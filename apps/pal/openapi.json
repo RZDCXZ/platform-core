@@ -1,5 +1,5 @@
 {
-  "hash": "1d45b6889b790d853c51f2a4d5b16bfb1ee66e7d8008aad7a81f8977a6076619",
+  "hash": "413418feb79513fc28d97254dbd26676d77de244c0afc4fe3570313949cc4bf6",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -16638,6 +16638,27 @@
         "description": "List userFigurineTokens",
         "parameters": [
           {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "obtainAt",
+                "-obtainAt",
+                "withdrawableAfter",
+                "-withdrawableAfter",
+                "transferUnlockAt",
+                "-transferUnlockAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
             "name": "transferringTo_exists",
             "required": false,
             "in": "query",
@@ -16668,7 +16689,7 @@
             "name": "transferUnlockAt_gte",
             "required": false,
             "in": "query",
-            "description": "解除锁定时间大于大于等于该时间",
+            "description": "解除锁定时间大于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -16678,7 +16699,7 @@
             "name": "transferUnlockAt_gt",
             "required": false,
             "in": "query",
-            "description": "解除锁定时间大于大于该时间",
+            "description": "解除锁定时间大于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -16688,7 +16709,7 @@
             "name": "transferUnlockAt_lt",
             "required": false,
             "in": "query",
-            "description": "解除锁定时间大于小于该时间",
+            "description": "解除锁定时间小于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -16699,6 +16720,46 @@
             "required": false,
             "in": "query",
             "description": "解除锁定时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_gte",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_gt",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_lt",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_lte",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"

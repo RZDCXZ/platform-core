@@ -1,4 +1,5 @@
 import {
+  ApiProperty,
   IntersectionType,
   OmitType,
   PartialType,
@@ -10,12 +11,16 @@ import {
   IsDate,
   IsMongoId,
   IsOptional,
+  IsString,
 } from "class-validator";
 
 import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
 import { CreateUserFigurineTokenDto } from "./create-user-figurine-token.dto";
 import { UserFigurineTokenDoc } from "../entities/user-figurine-token.entity";
+
+const sortParams = getSortParams(UserFigurineTokenDoc);
 
 export class ListUserFigurineTokenQuery extends IntersectionType(
   PartialType(CreateUserFigurineTokenDto),
@@ -44,7 +49,7 @@ export class ListUserFigurineTokenQuery extends IntersectionType(
   characterId?: string;
 
   /**
-   * 解除锁定时间大于大于等于该时间
+   * 解除锁定时间大于等于该时间
    */
   @IsOptional()
   @IsDate()
@@ -52,7 +57,7 @@ export class ListUserFigurineTokenQuery extends IntersectionType(
   "transferUnlockAt_gte"?: Date;
 
   /**
-   * 解除锁定时间大于大于该时间
+   * 解除锁定时间大于该时间
    */
   @IsOptional()
   @IsDate()
@@ -60,7 +65,7 @@ export class ListUserFigurineTokenQuery extends IntersectionType(
   "transferUnlockAt_gt"?: Date;
 
   /**
-   * 解除锁定时间大于小于该时间
+   * 解除锁定时间小于该时间
    */
   @IsOptional()
   @IsDate()
@@ -74,4 +79,44 @@ export class ListUserFigurineTokenQuery extends IntersectionType(
   @IsDate()
   @Type(() => Date)
   "transferUnlockAt_lte"?: Date;
+
+  /**
+   * 可撤销转移时间大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "withdrawableAfter_gte"?: Date;
+
+  /**
+   * 可撤销转移时间大于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "withdrawableAfter_gt"?: Date;
+
+  /**
+   * 可撤销转移时间小于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "withdrawableAfter_lt"?: Date;
+
+  /**
+   * 可撤销转移时间小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "withdrawableAfter_lte"?: Date;
+
+  /**
+   * 排序参数
+   */
+  @IsOptional()
+  @IsString()
+  @ApiProperty({ enum: sortParams })
+  _sort?: (typeof sortParams)[number];
 }

@@ -10357,6 +10357,10 @@ export type ListUserFigurineTokensData = {
          */
         _offset?: number;
         /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'obtainAt' | '-obtainAt' | 'withdrawableAfter' | '-withdrawableAfter' | 'transferUnlockAt' | '-transferUnlockAt';
+        /**
          * 角色ID
          */
         characterId?: string;
@@ -10401,15 +10405,15 @@ export type ListUserFigurineTokensData = {
          */
         transferringTo_exists?: boolean;
         /**
-         * 解除锁定时间大于大于该时间
+         * 解除锁定时间大于该时间
          */
         transferUnlockAt_gt?: Date;
         /**
-         * 解除锁定时间大于大于等于该时间
+         * 解除锁定时间大于等于该时间
          */
         transferUnlockAt_gte?: Date;
         /**
-         * 解除锁定时间大于小于该时间
+         * 解除锁定时间小于该时间
          */
         transferUnlockAt_lt?: Date;
         /**
@@ -10432,6 +10436,22 @@ export type ListUserFigurineTokensData = {
          * 更新时间小于等于该时间
          */
         updateAt_lte?: Date;
+        /**
+         * 可撤销转移时间大于该时间
+         */
+        withdrawableAfter_gt?: Date;
+        /**
+         * 可撤销转移时间大于等于该时间
+         */
+        withdrawableAfter_gte?: Date;
+        /**
+         * 可撤销转移时间小于该时间
+         */
+        withdrawableAfter_lt?: Date;
+        /**
+         * 可撤销转移时间小于等于该时间
+         */
+        withdrawableAfter_lte?: Date;
     };
 };
 

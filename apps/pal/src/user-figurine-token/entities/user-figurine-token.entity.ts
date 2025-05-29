@@ -8,9 +8,11 @@ import autopopulate from "mongoose-autopopulate";
 import { Figurine } from "src/figurine";
 import { FigurineCard } from "src/figurine-card";
 import { helper } from "src/lib/mongoose-helper";
+import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
 
 @Schema()
+@SortFields(["obtainAt", "withdrawableAfter", "transferUnlockAt"])
 export class UserFigurineTokenDoc {
   /**
    * 小塑像资源ID
