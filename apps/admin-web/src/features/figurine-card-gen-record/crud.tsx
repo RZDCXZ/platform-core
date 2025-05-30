@@ -22,4 +22,8 @@ export const useFigurineCardGenRecordList = (req: ListFigurineCardGenRecordReque
 /**
  * Api Error
  */
-export const figurineCardGenRecordApiErrorMap: { [key: string]: { [key: string]: string } } = {};
+export const figurineCardGenRecordApiErrorMap: { [key: string]: { [key: string]: string } } = {
+  FIGURINE_NOT_FOUND: {
+    figurineId: '未找到该小塑像 ID',
+  },
+};

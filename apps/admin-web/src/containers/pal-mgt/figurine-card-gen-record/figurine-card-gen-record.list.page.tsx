@@ -69,7 +69,6 @@ const FigurineCardGenRecordListPage: React.FC = () => {
       <AdTable
         loading={listFigurineState.loading}
         title="F卡生成记录"
-        onAddNew={() => {}}
         columns={columns}
         dataSource={listFigurineState.result}
         onChange={handleSearch}

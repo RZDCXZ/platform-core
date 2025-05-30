@@ -73,7 +73,14 @@ const FigurineCardListPage: React.FC = () => {
       key: '2',
       label: (
         // eslint-disable-next-line jsx-a11y/anchor-is-valid
-        <a rel="noopener noreferrer">批量创建</a>
+        <a
+          rel="noopener noreferrer"
+          onClick={() => {
+            nav('/pal/gtm/figurine-card-gen-records/new');
+          }}
+        >
+          批量创建
+        </a>
       ),
     },
   ];
