@@ -40,7 +40,7 @@ const toQuery = (
     }),
     scope,
     sort: "displayOrder",
-    scopeLevel: ScopeLevelEnum.NAMESPACE,
+    scopeLevel: ScopeLevelEnum.USER_SCOPE,
   };
 };
 

@@ -242,7 +242,7 @@ describe("AccessPolicyScheduleService", () => {
       const accessPolicy = await accessPolicyService.create({
         title: "access-policy",
         displayName: "displayName",
-        scopeLevel: ScopeLevel.NAMESPACE,
+        scopeLevel: ScopeLevel.USER_SCOPE,
         scope: "key",
         resourceType: ResourceType.CHARACTER,
         resource: character.id,

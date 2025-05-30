@@ -97,7 +97,7 @@ export class AccessPolicyService {
 
   async checkScope(scope: string, scopeLevel: ScopeLevel) {
     switch (scopeLevel) {
-      case ScopeLevel.NAMESPACE: {
+      case ScopeLevel.USER_SCOPE: {
         // scopeLevel = namespace时，scope是namespace的key而不是id
         if (isObjectIdOrHexString(scope)) {
           throw new BadRequestException({
@@ -260,7 +260,10 @@ export class AccessPolicyService {
     resourceType: ResourceType,
     resourceId: string,
   ): Promise<{ resourceName: string; filters?: string[] }> {
-    if (resourceType === ResourceType.CHARACTER) {
+    if (
+      resourceType === ResourceType.CHARACTER ||
+      resourceType === ResourceType.CHARACTER_FIGURINE
+    ) {
       const character = await this.characterService.get(resourceId);
       if (!character) {
         throw new NotFoundException({
@@ -374,7 +377,10 @@ export class AccessPolicyService {
       result.forEach((v) => {
         if (v.resourceType === ResourceType.VOICE) {
           voiceIds.push(v.resource);
-        } else if (v.resourceType === ResourceType.CHARACTER) {
+        } else if (
+          v.resourceType === ResourceType.CHARACTER ||
+          v.resourceType === ResourceType.CHARACTER_FIGURINE
+        ) {
           characterIds.push(v.resource);
         } else if (v.resourceType === ResourceType.CHAT_TOPIC) {
           chatTopicIds.push(v.resource);
@@ -399,7 +405,10 @@ export class AccessPolicyService {
         const res: AccessPolicyListResult = v.toObject();
         if (v.resourceType === ResourceType.VOICE) {
           res.voice = voices.find((voice) => String(voice.id) === v.resource);
-        } else if (v.resourceType === ResourceType.CHARACTER) {
+        } else if (
+          v.resourceType === ResourceType.CHARACTER ||
+          v.resourceType === ResourceType.CHARACTER_FIGURINE
+        ) {
           const character = characters.find(
             (character) => character.id === v.resource,
           );

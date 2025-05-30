@@ -1,5 +1,5 @@
 {
-  "hash": "0d85d1f4385632e884e455c3e1a9f979563e58e690562bc811e567d7aecd5db1",
+  "hash": "05be2cbf7fc5e5a040d29361fd401a4357eaffca78218706457ec48b81a03db2",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -24227,10 +24227,10 @@
         "type": "string",
         "description": "范围层级",
         "enum": [
-          "NAMESPACE",
+          "USER_SCOPE",
           "USER",
           "VIRTUAL_DEVICE",
-          "DEVICE_SERIES",
+          "DEVICE_SERIES_CODE",
           "DEVICE",
           "CHARACTER"
         ]
@@ -24241,7 +24241,8 @@
         "enum": [
           "CHARACTER",
           "VOICE",
-          "CHAT_TOPIC"
+          "CHAT_TOPIC",
+          "CHARACTER_FIGURINE"
         ]
       },
       "CreateAccessPolicyDto": {

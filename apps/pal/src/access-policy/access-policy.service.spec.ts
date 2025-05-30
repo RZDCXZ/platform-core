@@ -42,7 +42,7 @@ import {
 
 const mockAccessPolicy = (
   resource: string,
-  scopeLevel: ScopeLevel = ScopeLevel.NAMESPACE,
+  scopeLevel: ScopeLevel = ScopeLevel.USER_SCOPE,
   scope: string = "key",
 ): CreateAccessPolicyDto => ({
   title: "access-policy",
@@ -432,7 +432,7 @@ describe("AccessPolicyService", () => {
       await accessPolicyService.create({
         title: "access-policy",
         displayName: "displayName",
-        scopeLevel: ScopeLevel.NAMESPACE,
+        scopeLevel: ScopeLevel.USER_SCOPE,
         scope: "key",
         resourceType: ResourceType.CHARACTER,
         resource: character1.id,
@@ -442,7 +442,7 @@ describe("AccessPolicyService", () => {
       await accessPolicyService.create({
         title: "access-policy",
         displayName: "displayName",
-        scopeLevel: ScopeLevel.NAMESPACE,
+        scopeLevel: ScopeLevel.USER_SCOPE,
         scope: "key",
         resourceType: ResourceType.CHARACTER,
         resource: character2.id,
@@ -452,7 +452,7 @@ describe("AccessPolicyService", () => {
       await accessPolicyService.create({
         title: "access-policy",
         displayName: "displayName",
-        scopeLevel: ScopeLevel.NAMESPACE,
+        scopeLevel: ScopeLevel.USER_SCOPE,
         scope: "key",
         resourceType: ResourceType.CHARACTER,
         resource: character3.id,
@@ -503,17 +503,17 @@ describe("AccessPolicyService", () => {
       });
 
       await accessPolicyService.create(
-        mockAccessPolicy(character.id, ScopeLevel.NAMESPACE, "key"),
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key"),
       );
       await accessPolicyService.create(
-        mockAccessPolicy(character.id, ScopeLevel.NAMESPACE, "key2"),
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key2"),
       );
       await accessPolicyService.create(
-        mockAccessPolicy(character.id, ScopeLevel.NAMESPACE, "key3"),
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key3"),
       );
 
       const result = await accessPolicyService.list({
-        scopes: ["NAMESPACE:key"],
+        scopes: [`${ScopeLevel.USER_SCOPE}:key`],
       });
       expect(result).toHaveLength(1);
     });
@@ -524,17 +524,17 @@ describe("AccessPolicyService", () => {
       });
 
       await accessPolicyService.create(
-        mockAccessPolicy(character.id, ScopeLevel.NAMESPACE, "key"),
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key"),
       );
       await accessPolicyService.create(
-        mockAccessPolicy(character.id, ScopeLevel.NAMESPACE, "key2"),
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key2"),
       );
       await accessPolicyService.create(
-        mockAccessPolicy(character.id, ScopeLevel.NAMESPACE, "key3"),
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key3"),
       );
 
       const result = await accessPolicyService.list({
-        scopes: ["NAMESPACE:"],
+        scopes: [`${ScopeLevel.USER_SCOPE}:`],
       });
       expect(result).toHaveLength(3);
     });
@@ -545,13 +545,13 @@ describe("AccessPolicyService", () => {
       });
 
       await accessPolicyService.create(
-        mockAccessPolicy(character.id, ScopeLevel.NAMESPACE, "key"),
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key"),
       );
       await accessPolicyService.create(
-        mockAccessPolicy(character.id, ScopeLevel.NAMESPACE, "key2"),
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key2"),
       );
       await accessPolicyService.create(
-        mockAccessPolicy(character.id, ScopeLevel.NAMESPACE, "key3"),
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key3"),
       );
 
       const result = await accessPolicyService.list({
@@ -566,7 +566,7 @@ describe("AccessPolicyService", () => {
       });
 
       await accessPolicyService.create(
-        mockAccessPolicy(character.id, ScopeLevel.NAMESPACE, "key"),
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key"),
       );
 
       const userId = new ObjectId().toString();
@@ -592,7 +592,11 @@ describe("AccessPolicyService", () => {
       );
 
       const result = await accessPolicyService.list({
-        scopes: ["NAMESPACE:key", "USER:", `:${virtualDevice.id}`],
+        scopes: [
+          `${ScopeLevel.USER_SCOPE}:key`,
+          `${ScopeLevel.USER}:`,
+          `:${virtualDevice.id}`,
+        ],
       });
       expect(result).toHaveLength(3);
     });
@@ -661,7 +665,7 @@ describe("AccessPolicyService", () => {
       const accessPolicy = await accessPolicyService.create({
         title: "access-policy",
         displayName: "displayName",
-        scopeLevel: ScopeLevel.NAMESPACE,
+        scopeLevel: ScopeLevel.USER_SCOPE,
         scope: "key",
         resourceType: ResourceType.CHARACTER,
         resource: character.id,

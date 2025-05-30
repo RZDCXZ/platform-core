@@ -39,11 +39,10 @@ export const listAllCharacterInSeries = makeAction(
       const [charactersRes, policiesRes] = await Promise.all([
         listCharacterByPolicy(q),
         listAccessPolicies({
-          scope,
-          scopeLevel: ScopeLevelEnum.DEVICE_SERIES,
+          scopes: scope.map((v) => `${ScopeLevelEnum.DEVICE_SERIES_CODE}:${v}`),
           resourceType: ResourceTypeEnum.CHARACTER,
           limit: 1000,
-          enablePopulate: false,
+          populate: false,
         }),
       ]);
       const characters = charactersRes.result;
@@ -100,7 +99,7 @@ export const setAccessPolicyInSeries = makeAction(
       await deleteAccessPolicy(character.accessPolicy.id);
     } else {
       await createAccessPolicy({
-        scopeLevel: ScopeLevelEnum.DEVICE_SERIES,
+        scopeLevel: ScopeLevelEnum.DEVICE_SERIES_CODE,
         resourceType: ResourceTypeEnum.CHARACTER,
         scope: seriesId,
         resource: character.id,
@@ -127,7 +126,7 @@ export const setAllAccessPoliciesInSeries = makeAction(
       await Promise.all(
         characters.map(async (character) =>
           createAccessPolicy({
-            scopeLevel: ScopeLevelEnum.DEVICE_SERIES,
+            scopeLevel: ScopeLevelEnum.DEVICE_SERIES_CODE,
             resourceType: ResourceTypeEnum.CHARACTER,
             scope: seriesId,
             resource: character.id,
@@ -168,11 +167,10 @@ export const setDisplayOrder = makeAction(
 export const listAccessPoliciesWithCharacter = makeAction(
   async (scope: string[]) => {
     const { result: policies } = await listAccessPolicies({
-      scope,
-      scopeLevel: ScopeLevelEnum.DEVICE_SERIES,
+      scopes: scope.map((v) => `${ScopeLevelEnum.DEVICE_SERIES_CODE}:${v}`),
       resourceType: ResourceTypeEnum.CHARACTER,
       limit: 1000,
-      enablePopulate: true,
+      populate: true,
       sort: "displayOrder",
     });
 

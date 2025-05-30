@@ -3372,12 +3372,12 @@ export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED' | 'RELEASED';
 /**
  * 资源类型
  */
-export type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC';
+export type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC' | 'CHARACTER_FIGURINE';
 
 /**
  * 范围层级
  */
-export type ScopeLevel = 'NAMESPACE' | 'USER' | 'VIRTUAL_DEVICE' | 'DEVICE_SERIES' | 'DEVICE' | 'CHARACTER';
+export type ScopeLevel = 'USER_SCOPE' | 'USER' | 'VIRTUAL_DEVICE' | 'DEVICE_SERIES_CODE' | 'DEVICE' | 'CHARACTER';
 
 export type SetupDeviceDto = {
     /**

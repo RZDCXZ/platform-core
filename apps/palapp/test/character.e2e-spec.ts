@@ -1,20 +1,31 @@
 import { faker } from "@faker-js/faker";
+import {
+  createProjectGear,
+  deleteProjectGear,
+  Gear,
+} from "@haivivi/aiot-sdk-ts-fetch";
 import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
+  AccessPolicy,
+  bindDevice,
   createAccessPolicy,
   createCharacter,
   createTag,
   createTtsModel,
   createTunedLlm,
+  createVirtualDevice,
   createVoice,
+  deleteAccessPolicy,
   deleteCharacter,
   deleteTag,
   deleteTtsModel,
   deleteTunedLlm,
+  deleteVirtualDevice,
   deleteVoice,
   Tag,
   TtsModel,
   TunedLLM,
+  VirtualDevice,
   Voice,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { CACHE_MANAGER, CacheModule } from "@nestjs/cache-manager";
@@ -37,8 +48,10 @@ import {
   PalAppCharacter,
 } from "src/character";
 import { settings } from "src/config";
+import { SerialNumber } from "src/device";
 import { PalAppUser } from "src/user/entities/user.entity";
 
+import { generateSn } from "./factory/device";
 import { mockUser } from "./factory/user";
 
 describe("Character (e2e)", () => {
@@ -49,7 +62,18 @@ describe("Character (e2e)", () => {
   let tag: Tag;
   let voice: Voice;
   let character: PalAppCharacter;
+  let character2: PalAppCharacter;
+  let virtualDevice: VirtualDevice;
+  let gear: Gear;
   let token: string;
+  let accessPolicy1: AccessPolicy;
+  let accessPolicy2: AccessPolicy;
+  let accessPolicy3: AccessPolicy;
+  const device = {
+    eid: faker.string.uuid(),
+    sn: generateSn(),
+  };
+  let series: string;
 
   const mongoUrl = `${settings.mongo.testBaseUrl}/palapp-character-e2e`;
 
@@ -139,7 +163,34 @@ describe("Character (e2e)", () => {
     });
     tag = tagResp.data;
 
-    const characterResp = await createCharacter({
+    const virtualDeviceResp = await createVirtualDevice({
+      body: {
+        uid: user.id,
+      },
+    });
+    virtualDevice = virtualDeviceResp.data;
+
+    const gearResp = await createProjectGear({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
+      body: {
+        eid: device.eid,
+        sn: device.sn,
+      },
+    });
+    gear = gearResp.data;
+
+    await bindDevice({
+      path: {
+        virtualDeviceId: virtualDevice.id,
+      },
+      body: {
+        eid: device.eid,
+      },
+    });
+
+    let characterResp = await createCharacter({
       body: {
         displayOrder: 101,
         type: CharacterTypeEnum.IP,
@@ -167,16 +218,68 @@ describe("Character (e2e)", () => {
       },
     });
     character = PalAppCharacter.transToInstance(characterResp.data);
+    characterResp = await createCharacter({
+      body: {
+        displayOrder: 101,
+        type: CharacterTypeEnum.PRESET,
+        age: 10,
+        animator: {
+          name: faker.person.fullName(),
+          avatar: faker.image.avatar(),
+        },
+        avatar: faker.image.avatar(),
+        bgColor: "#FFFFE0",
+        designer: {
+          name: faker.person.fullName(),
+          avatar: faker.image.avatar(),
+        },
+        gender: GenderEnum.MALE,
+        intro: faker.person.fullName(),
+        name: faker.person.fullName(),
+        parameter: "",
+        portraitPhotoUrl: faker.image.url(),
+        prompt: faker.lorem.sentence(),
+        story: faker.lorem.sentence(),
+        tagIds: [tag.id],
+        tunedLLMId: tunedLLM.id,
+        voiceId: voice.id,
+      },
+    });
+    character2 = PalAppCharacter.transToInstance(characterResp.data);
 
-    await createAccessPolicy({
+    let accessPolicyResp = await createAccessPolicy({
       body: {
         scope: userMocked.namespace.key,
-        scopeLevel: "NAMESPACE",
+        scopeLevel: "USER_SCOPE",
         resourceType: "CHARACTER",
         resource: character.id,
         displayOrder: 1,
       },
     });
+    accessPolicy1 = accessPolicyResp.data;
+
+    accessPolicyResp = await createAccessPolicy({
+      body: {
+        scope: userMocked.namespace.key,
+        scopeLevel: "USER_SCOPE",
+        resourceType: "CHARACTER_FIGURINE",
+        resource: character.id,
+        displayOrder: 2,
+      },
+    });
+    accessPolicy2 = accessPolicyResp.data;
+
+    series = SerialNumber.decodeSn(device.sn).model.toString();
+    accessPolicyResp = await createAccessPolicy({
+      body: {
+        scope: series,
+        scopeLevel: "DEVICE_SERIES_CODE",
+        resourceType: "CHARACTER",
+        resource: character2.id,
+        displayOrder: 3,
+      },
+    });
+    accessPolicy3 = accessPolicyResp.data;
   });
 
   afterEach(async () => {
@@ -186,7 +289,32 @@ describe("Character (e2e)", () => {
       await deleteTunedLlm({ path: { tunedLLMId: tunedLLM.id } });
       await deleteTag({ path: { tagId: tag.id } });
       await deleteVoice({ path: { voiceId: voice.id } });
+      await deleteVirtualDevice({
+        path: { virtualDeviceId: virtualDevice.id },
+      });
       await deleteCharacter({ path: { characterId: character.id } });
+      await deleteCharacter({ path: { characterId: character2.id } });
+      await deleteProjectGear({
+        path: {
+          projectKeyOrId: settings.aiot.project.key,
+          gearId: gear.id,
+        },
+      });
+      await deleteAccessPolicy({
+        path: {
+          accessPolicyId: accessPolicy1.id,
+        },
+      });
+      await deleteAccessPolicy({
+        path: {
+          accessPolicyId: accessPolicy2.id,
+        },
+      });
+      await deleteAccessPolicy({
+        path: {
+          accessPolicyId: accessPolicy3.id,
+        },
+      });
     } catch (error) {
       console.error(error);
     }
@@ -206,20 +334,56 @@ describe("Character (e2e)", () => {
   });
 
   it("List characters", async () => {
-    // 获取声音列表
-    const listCharacterResp = await request(app.getHttpServer())
-      .get("/characters")
+    // 获取角色列表 series
+    let listCharacterResp = await request(app.getHttpServer())
+      .get(`/characters?series=${series}`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200);
-    const characterList1 = listCharacterResp.body;
-    expect(characterList1).toBeDefined();
-    expect(characterList1.length).toBeGreaterThanOrEqual(1);
+    let characterList = listCharacterResp.body;
+    expect(characterList).toBeDefined();
+    expect(characterList.length).toBe(2);
+
+    // 获取角色列表 type=IP
+    listCharacterResp = await request(app.getHttpServer())
+      .get("/characters?type=IP")
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    characterList = listCharacterResp.body;
+    expect(characterList).toBeDefined();
+    expect(characterList.length).toBe(1);
+
+    // 获取角色列表 figurine=true
+    listCharacterResp = await request(app.getHttpServer())
+      .get("/characters?figurine=true")
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    characterList = listCharacterResp.body;
+    expect(characterList).toBeDefined();
+    expect(characterList.length).toBe(1);
+
+    // 获取角色列表 virtualDeviceId查询
+    listCharacterResp = await request(app.getHttpServer())
+      .get(`/characters?virtualDeviceId=${virtualDevice.id}`)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    characterList = listCharacterResp.body;
+    expect(characterList).toBeDefined();
+    expect(characterList.length).toBe(2);
   });
 
   it("Get character", async () => {
-    // 获取声音(成功)
+    // 获取角色(成功)
     const characterResp = await request(app.getHttpServer())
       .get(`/characters/${character.id}`)
       .set("Authorization", `Bearer ${token}`)

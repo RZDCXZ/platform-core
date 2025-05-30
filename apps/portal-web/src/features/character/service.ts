@@ -115,6 +115,8 @@ export async function listCharacterByPolicy(query: ListCharacterByPolicyQuery) {
     name: title,
     id: resource,
     tagIds,
+    scope,
+    scopeLevel,
     ...rest
   } = query;
   const q = {
@@ -125,11 +127,12 @@ export async function listCharacterByPolicy(query: ListCharacterByPolicyQuery) {
   };
   const policies = await listAccessPolicies({
     ...q,
+    scopes: scope.map((v) => `${scopeLevel}:${v}`),
     resourceType: "CHARACTER",
     limit,
     offset,
     sort,
-    enablePopulate: true,
+    populate: true,
   });
   const characters = policies.result
     .filter((policy) => policy.character)
