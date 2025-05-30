@@ -21,6 +21,19 @@ export const getTriggerEditColumns = ({
   onDelete: (id: string) => void;
   canDelete: boolean;
 }) => [
+  columnHelper.accessor("name", {
+    header: "触发器名称",
+    cell: ({ cell, row, table }) => (
+      <EditableCellInput
+        columnId="name"
+        rowIndex={row.index}
+        schema={editTriggerInfoSchema.shape.name}
+        table={table}
+        updateField={handleUpdate}
+        value={cell.getValue()}
+      />
+    ),
+  }),
   columnHelper.accessor("description", {
     header: "触发器描述",
     cell: ({ cell, row, table }) => (

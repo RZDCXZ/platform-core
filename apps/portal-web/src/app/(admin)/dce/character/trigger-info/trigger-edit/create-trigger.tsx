@@ -41,6 +41,12 @@ export function CreateTriggerModal() {
                 placeholder="请输入"
               />
               <FormInput
+                label="触发器名称"
+                name="name"
+                control={createForm.control}
+                placeholder="请输入"
+              />
+              <FormInput
                 label="触发器描述"
                 name="description"
                 control={createForm.control}

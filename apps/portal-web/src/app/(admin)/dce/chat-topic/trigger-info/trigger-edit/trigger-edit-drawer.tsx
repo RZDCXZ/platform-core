@@ -20,6 +20,7 @@ import { CreateTriggerModal } from "./create-trigger";
 import { DeleteTriggerModal } from "./delete-trigger";
 import { triggerExportColumns } from "./trigger-column";
 import { TriggerEditTable } from "./trigger-edit-table";
+import TriggerSearchBar from "./trigger-search";
 
 export default function TriggerInfoDrawer() {
   const { openDrawer, setOpenDrawer, chatTopic } = useChatTopic();
@@ -38,6 +39,11 @@ export default function TriggerInfoDrawer() {
           <SheetHeader className="px-6">
             <SheetTitle className="text-sm font-medium">{`${chatTopic?.title} 的触发器`}</SheetTitle>
           </SheetHeader>
+
+          <div className="px-6">
+            <TriggerSearchBar />
+          </div>
+
           <div className="flex items-center justify-start gap-3 px-6">
             <PermissionGuard requiredPermissions={[permissions.dce.create]}>
               <Button

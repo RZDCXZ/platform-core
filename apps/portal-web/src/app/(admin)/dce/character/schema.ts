@@ -56,9 +56,14 @@ export const editCharacterAuthorInfoSchema = z.object({
 });
 
 export const editTriggerInfoSchema = z.object({
+  name: z.string().optional(),
   description: z.string().optional(),
   key: z.string().min(1, "KEY 不能为空"),
   type: z.enum(["CHARACTER_SKIN", "CHARACTER_AD", "CHARACTER"]),
+});
+
+export const listTriggersQuerySchema = z.object({
+  key: z.string().optional(),
 });
 
 export type SearchDceCharacterSchemaType = z.infer<
@@ -71,3 +76,7 @@ export type EditCharacterAuthorInfoSchemaType = z.infer<
 >;
 
 export type EditTriggerInfoSchemaType = z.infer<typeof editTriggerInfoSchema>;
+
+export type ListTriggersQuerySchemaType = z.infer<
+  typeof listTriggersQuerySchema
+>;

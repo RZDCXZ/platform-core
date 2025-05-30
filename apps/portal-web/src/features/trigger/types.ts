@@ -24,6 +24,7 @@ export type TriggerType =
 
 export interface Trigger {
   id: string;
+  name?: string;
   type: TriggerType;
   key: string;
   target: string;

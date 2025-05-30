@@ -1,6 +1,5 @@
 "use server";
 
-import { type CreateTriggerDto } from "@haivivi/pal-sdk-ts-fetch";
 import { revalidatePath } from "next/cache";
 
 import { triggerErrCodes } from "@/constants";
@@ -25,8 +24,10 @@ import {
   createTrigger,
   deleteTrigger,
   listTriggers,
+  type ListTriggersQuery,
   updateTrigger,
   type UpdateTriggerDto,
+  type CreateTriggerDto,
 } from "@/features/trigger";
 import { listVoices } from "@/features/voice";
 import { makeAction } from "@/lib/action";
@@ -120,12 +121,13 @@ export const listAllSeries = makeAction(
 );
 
 export const listTriggersAction = makeAction(
-  async (target: string) => {
+  async (target: string, query?: ListTriggersQuery) => {
     const res = await listTriggers({
       target,
       limit: 1000,
       count: false,
       type: ["CHARACTER", "CHARACTER_AD", "CHARACTER_SKIN"],
+      ...query,
     });
     return res.result;
   },

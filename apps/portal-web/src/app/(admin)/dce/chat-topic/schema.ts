@@ -30,10 +30,15 @@ export const editChatTopicTriggerInfoSchema = z.object({
 });
 
 export const editTriggerInfoSchema = z.object({
+  name: z.string().optional(),
   description: z.string().optional(),
   key: z.string().min(1, "KEY 不能为空"),
   // 只能是CHAT_TOPIC
   type: z.enum(["CHAT_TOPIC"]).default("CHAT_TOPIC"),
+});
+
+export const listTriggersQuerySchema = z.object({
+  key: z.string().optional(),
 });
 
 export type SearchDceChatTopicSchemaType = z.infer<
@@ -42,3 +47,7 @@ export type SearchDceChatTopicSchemaType = z.infer<
 export type CreateChatTopicSchemaType = z.infer<typeof createChatTopicSchema>;
 
 export type EditTriggerInfoSchemaType = z.infer<typeof editTriggerInfoSchema>;
+
+export type ListTriggersQuerySchemaType = z.infer<
+  typeof listTriggersQuerySchema
+>;

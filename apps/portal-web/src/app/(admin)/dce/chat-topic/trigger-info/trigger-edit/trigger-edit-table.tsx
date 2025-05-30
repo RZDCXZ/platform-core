@@ -24,7 +24,7 @@ export function TriggerEditTable() {
   return (
     <div className="flex-1 overflow-auto px-6">
       <ControlledDataTable
-        className="h-full"
+        className="bg-card border-border h-full rounded-lg border-[0.5px]"
         columns={columns}
         data={triggers}
         tableScroll={false}

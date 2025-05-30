@@ -8,6 +8,7 @@ import type { Trigger as BaseTrigger } from "@haivivi/pal-sdk-ts-fetch";
 
 export const toTrigger = (trigger: BaseTrigger): Trigger => ({
   id: trigger.id,
+  name: trigger.name,
   type: trigger.type,
   key: trigger.key,
   target: trigger.target,
