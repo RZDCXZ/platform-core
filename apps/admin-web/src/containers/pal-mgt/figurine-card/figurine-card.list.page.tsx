@@ -42,8 +42,8 @@ const toQuery = (values: SearchValues): ListFigurineCardRequest => {
 const FigurineCardListPage: React.FC = () => {
   const nav = useNavigate();
   const [search, setSearch] = useSearch<SearchValues>({ _sort: ListFigurineCardRequest.Sort.CREATE_AT_DESC });
-  const [listFigurineState, listFigurines] = useFigurineCardList(toQuery(search));
-  const { _limit: limit = 10, _offset: offset = 0 } = listFigurineState.request || {};
+  const [listFigurineCardState, listFigurineCards] = useFigurineCardList(toQuery(search));
+  const { _limit: limit = 10, _offset: offset = 0 } = listFigurineCardState.request || {};
   const handleSearch: SearchFormProps['onSearch'] = (values: SearchValues) => {
     setSearch({
       ...search, // 上一次留存的查询条件
@@ -51,7 +51,7 @@ const FigurineCardListPage: React.FC = () => {
       ...values, // 本次输入的查询条件，取消的条件用 undefined 覆盖上一次的查询条件
     });
   };
-  const handleRefresh = () => listFigurines(listFigurineState.request);
+  const handleRefresh = () => listFigurineCards(listFigurineCardState.request);
 
   const columns = getFigurineCardColumns({ search });
   const newItems: MenuProps['items'] = [
@@ -85,18 +85,18 @@ const FigurineCardListPage: React.FC = () => {
           ...search,
         }}
         onSearch={handleSearch}
-        loading={listFigurineState.loading}
+        loading={listFigurineCardState.loading}
       />
       <AdTable
-        loading={listFigurineState.loading}
+        loading={listFigurineCardState.loading}
         title="F卡管理"
         customAddItems={newItems}
         columns={columns}
-        dataSource={listFigurineState.result}
+        dataSource={listFigurineCardState.result}
         onChange={handleSearch}
         onRefresh={handleRefresh}
         pagination={{
-          total: listFigurineState.total,
+          total: listFigurineCardState.total,
           current: offset / limit + 1,
           pageSize: limit,
         }}

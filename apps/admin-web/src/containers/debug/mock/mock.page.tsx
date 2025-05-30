@@ -63,6 +63,7 @@ import { cookRecipients } from 'src/features/mock/mock/push/recipient';
 import { cookSMSTemplates } from 'src/features/mock/mock/push/sms-template';
 import { cookResource } from 'src/features/mock/mock/resource';
 import { cookResourceLabel } from 'src/features/mock/mock/resourceLabel';
+import { cookUserFigurineTokens } from 'src/features/mock/mock/user-figurine-token';
 import { useSlice } from 'src/lib/react-slice';
 
 type Step = {
@@ -116,6 +117,7 @@ const initState: State = {
     { id: 'init-chat-topics', name: '初始化聊天主题', status: 'waiting', handle: cookChatTopics },
     { id: 'init-figurine', name: '初始化小塑像', status: 'waiting', handle: cookFigurines },
     { id: 'init-figurineCard', name: '初始化F卡', status: 'waiting', handle: cookFigurineCards },
+    { id: 'init-user-figurine-token', name: '初始化UFT', status: 'waiting', handle: cookUserFigurineTokens },
     { id: 'init-virtual-devices', name: '初始化虚拟设备', status: 'waiting', handle: cookVirtualDevices },
     { id: 'init-achievement-progress', name: '初始化成就进度', status: 'waiting', handle: cookAchievementProgress },
     { id: 'init-devices', name: '初始化物理设备', status: 'waiting', handle: cookDevices },

@@ -110,6 +110,10 @@ import UserCheckInDebugPage from 'src/containers/pal-mgt/user-checkin/user-check
 import UserCheckInDetailLayout from 'src/containers/pal-mgt/user-checkin/user-checkin.detail.layout';
 import UserCheckInEditor from 'src/containers/pal-mgt/user-checkin/user-checkin.editor';
 import UserCheckInInfoPage from 'src/containers/pal-mgt/user-checkin/user-checkin.info';
+import UserFigurineTokenDetailLayout from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token-detail.layout';
+import UserFigurineTokenDebugPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.debug';
+import UserFigurineTokenInfoPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.info';
+import UserFigurineTokenListPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.list.page';
 import MembershipEditPage from 'src/containers/pal-mgt/user/membership.editor';
 import RedeemGiftCardPage from 'src/containers/pal-mgt/user/redeem-gift-card.page';
 import UserDebugPage from 'src/containers/pal-mgt/user/user-debug.page';
@@ -272,6 +276,16 @@ const figurineCardEntries: Entry[] = [
     element: <FigurineCardInfoPage />,
   },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <FigurineCardDebugPage /> },
+];
+const userFigurineTokenEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  {
+    title: '基本信息',
+    path: 'info',
+    no_breadcrumb: true,
+    element: <UserFigurineTokenInfoPage />,
+  },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <UserFigurineTokenDebugPage /> },
 ];
 
 const inboxMessageEntries: Entry[] = [
@@ -680,6 +694,27 @@ export const palMgtEntries: Entry[] = [
                 title: 'F卡管理详情',
                 element: <FigurineCardDetailLayout entities={figurineCardEntries} />,
                 children: figurineCardEntries,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: '潮玩',
+        path: 'toys',
+        children: [
+          { index: true, element: <Navigate to="user-figurine-tokens" replace /> },
+          {
+            title: 'UFT',
+            isLeaf: true,
+            path: 'user-figurine-tokens',
+            children: [
+              { index: true, element: <UserFigurineTokenListPage /> },
+              {
+                path: ':id',
+                title: 'UFT详情',
+                element: <UserFigurineTokenDetailLayout entities={userFigurineTokenEntries} />,
+                children: userFigurineTokenEntries,
               },
             ],
           },

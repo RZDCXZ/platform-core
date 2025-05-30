@@ -8,11 +8,11 @@ import { ymdhms } from 'src/lib/lang/time';
 import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
 import { pal } from 'src/services';
 
-type FigurineDetailLayoutProps = {
+type FigurineCardDetailLayoutProps = {
   entities: Entry[];
 };
 
-const FigurineCardDetailLayout: React.FC<FigurineDetailLayoutProps> = ({ entities }) => {
+const FigurineCardDetailLayout: React.FC<FigurineCardDetailLayoutProps> = ({ entities }) => {
   const matches = useMatches() as UIMatch<any, RouteHandle>[];
   const { id } = useParams();
   const [{ result: figurineCard, fetched, error }] = useFigurineCard(id);
