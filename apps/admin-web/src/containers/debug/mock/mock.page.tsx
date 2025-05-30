@@ -51,6 +51,7 @@ import { cookDeviceLogBackups } from 'src/features/mock/mock/device-log-backup';
 import { cookDiscountOrderTickets } from 'src/features/mock/mock/discount-order-ticket';
 import { cookFigurines } from 'src/features/mock/mock/figurine';
 import { cookFigurineCards } from 'src/features/mock/mock/figurine-card';
+import { cookFigurineCardGenRecords } from 'src/features/mock/mock/figurine-card-gen-record';
 import { cookPartner } from 'src/features/mock/mock/partner';
 import { cookPortalWebsiteConfig } from 'src/features/mock/mock/portal';
 import { cookPushChannels } from 'src/features/mock/mock/push/channels';
@@ -118,6 +119,12 @@ const initState: State = {
     { id: 'init-figurine', name: '初始化小塑像', status: 'waiting', handle: cookFigurines },
     { id: 'init-figurineCard', name: '初始化F卡', status: 'waiting', handle: cookFigurineCards },
     { id: 'init-user-figurine-token', name: '初始化UFT', status: 'waiting', handle: cookUserFigurineTokens },
+    {
+      id: 'init-figurineCardGenRecord',
+      name: '初始化F卡生成记录',
+      status: 'waiting',
+      handle: cookFigurineCardGenRecords,
+    },
     { id: 'init-virtual-devices', name: '初始化虚拟设备', status: 'waiting', handle: cookVirtualDevices },
     { id: 'init-achievement-progress', name: '初始化成就进度', status: 'waiting', handle: cookAchievementProgress },
     { id: 'init-devices', name: '初始化物理设备', status: 'waiting', handle: cookDevices },

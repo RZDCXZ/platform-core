@@ -56,6 +56,7 @@ import FeedbackDebugPage from 'src/containers/pal-mgt/feedbacks/feedback-debug.p
 import FeedbackDetailLayout from 'src/containers/pal-mgt/feedbacks/feedback-detail.layout';
 import FeedbackInfoPage from 'src/containers/pal-mgt/feedbacks/feedback-info.page';
 import FeedbackListPage from 'src/containers/pal-mgt/feedbacks/feedback.list.page';
+import FigurineCardGenRecordListPage from 'src/containers/pal-mgt/figurine-card-gen-record/figurine-card-gen-record.list.page';
 import FigurineCardDetailLayout from 'src/containers/pal-mgt/figurine-card/figurine-card-detail.layout';
 import FigurineCardDebugPage from 'src/containers/pal-mgt/figurine-card/figurine-card.debug';
 import FigurineCardInfoPage from 'src/containers/pal-mgt/figurine-card/figurine-card.info';
@@ -697,6 +698,12 @@ export const palMgtEntries: Entry[] = [
                 children: figurineCardEntries,
               },
             ],
+          },
+          {
+            title: 'F卡生成记录',
+            isLeaf: true,
+            path: 'figurine-card-gen-record',
+            children: [{ index: true, element: <FigurineCardGenRecordListPage /> }],
           },
         ],
       },
