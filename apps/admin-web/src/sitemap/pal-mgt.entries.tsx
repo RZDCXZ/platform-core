@@ -112,6 +112,7 @@ import UserCheckInEditor from 'src/containers/pal-mgt/user-checkin/user-checkin.
 import UserCheckInInfoPage from 'src/containers/pal-mgt/user-checkin/user-checkin.info';
 import UserFigurineTokenDetailLayout from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token-detail.layout';
 import UserFigurineTokenDebugPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.debug';
+import UserFigurineTokenEditorPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.editor.page';
 import UserFigurineTokenInfoPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.info';
 import UserFigurineTokenListPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.list.page';
 import MembershipEditPage from 'src/containers/pal-mgt/user/membership.editor';
@@ -715,6 +716,29 @@ export const palMgtEntries: Entry[] = [
                 title: 'UFT详情',
                 element: <UserFigurineTokenDetailLayout entities={userFigurineTokenEntries} />,
                 children: userFigurineTokenEntries,
+              },
+              {
+                path: 'new',
+                title: '新建',
+                element: <UserFigurineTokenEditorPage />,
+              },
+              {
+                path: 'edit',
+                children: [
+                  {
+                    path: ':id',
+                    crumbRender: (params) => [
+                      {
+                        title: `${params.id.slice(-6)}`,
+                        path: `info/${params.id}`,
+                      },
+                      {
+                        title: `编辑`,
+                      },
+                    ],
+                    element: <UserFigurineTokenEditorPage />,
+                  },
+                ],
               },
             ],
           },

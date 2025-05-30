@@ -26,4 +26,11 @@ export const BooleanUiList = [
 /**
  * Api Error
  */
-export const userFigurineTokenApiErrorMap: { [key: string]: { [key: string]: string } } = {};
+export const userFigurineTokenApiErrorMap: { [key: string]: { [key: string]: string } } = {
+  FIGURINE_NOT_FOUND: {
+    figurineId: '小塑像 ID不存在',
+  },
+  USER_NOT_FOUND: {
+    owner: '所属用户 ID不存在',
+  },
+};

@@ -35,6 +35,7 @@ const UserFigurineTokenDetailLayout: React.FC<UserFigurineTokenDetailLayoutProps
 
   const operators: OperatorProps[] = [
     {
+      url: `/pal/toys/user-figurine-tokens/edit/${id}`,
       label: '编辑',
     },
   ];

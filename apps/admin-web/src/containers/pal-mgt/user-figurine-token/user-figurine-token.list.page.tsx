@@ -1,6 +1,7 @@
 import { ListUserFigurineTokensRequest } from '@haivivi/pal-sdk-ts';
 import dayjs from 'dayjs';
 import { isArray } from 'lodash';
+import { useNavigate } from 'react-router-dom';
 
 import { AdTable } from 'src/components/antd/ad-table';
 import { SearchForm } from 'src/components/antd/search-form';
@@ -59,6 +60,7 @@ const UserFigurineTokenListPage: React.FC = () => {
   const [search, setSearch] = useSearch<SearchValues>({ _sort: ListUserFigurineTokensRequest.Sort.CREATE_AT_DESC });
   const [listUserFigurineTokenState, listUserFigurineToken] = useUserFigurineTokenList(toQuery(search));
   const { _limit: limit = 10, _offset: offset = 0 } = listUserFigurineTokenState.request || {};
+  const navigate = useNavigate();
   const handleSearch: SearchFormProps['onSearch'] = (values: SearchValues) => {
     const now = new Date().toISOString();
     setSearch({
@@ -85,6 +87,9 @@ const UserFigurineTokenListPage: React.FC = () => {
       <AdTable
         loading={listUserFigurineTokenState.loading}
         title="UFT"
+        onAddNew={() => {
+          navigate('/pal/toys/user-figurine-tokens/new');
+        }}
         columns={columns}
         dataSource={listUserFigurineTokenState.result}
         onChange={handleSearch}
