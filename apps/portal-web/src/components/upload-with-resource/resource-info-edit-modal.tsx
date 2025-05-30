@@ -120,7 +120,8 @@ export function ResourceInfoEditModal({
       setLabels(res.data ?? []);
     };
     void fetchLabels();
-  }, [presetLabelKeys]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 解决 presetLabelKeys 引用变化导致无限渲染的问题
+  }, [JSON.stringify(presetLabelKeys)]);
 
   const handleClick = handleSubmit(async (data) => {
     const { name, key = "", labelIds, allowSync, ...rest } = data;
