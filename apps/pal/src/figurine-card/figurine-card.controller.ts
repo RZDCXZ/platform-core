@@ -51,11 +51,8 @@ export class FigurineCardController {
     type: FigurineCard,
   })
   @Post()
-  create(
-    @Req() req: RequestWithPassport,
-    @Body() createDto: CreateFigurineCardDto,
-  ) {
-    return this.figurineCardService.create(req.user.subject, createDto);
+  create(@Body() createDto: CreateFigurineCardDto) {
+    return this.figurineCardService.create(createDto);
   }
 
   /**

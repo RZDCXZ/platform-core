@@ -1,5 +1,5 @@
 {
-  "hash": "9f16d3b965dd31c9fcb1bd510416b09a13c171164a7601a98b08f5d4583e4385",
+  "hash": "848691c656911f3641129626b7e6d212247cab21800dc4c5e969254a0a94deef",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -24786,14 +24786,6 @@
       "Figurine": {
         "type": "object",
         "properties": {
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
           "character": {
             "description": "角色ID",
             "allOf": [
@@ -24823,6 +24815,14 @@
             "format": "date-time",
             "type": "string",
             "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
           }
         },
         "required": [
@@ -24833,14 +24833,6 @@
       "UpdateFigurineDto": {
         "type": "object",
         "properties": {
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
           "figure": {
             "description": "媒体资源",
             "allOf": [
@@ -24871,14 +24863,6 @@
       "FigurineCard": {
         "type": "object",
         "properties": {
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
           "figurine": {
             "description": "figurine ID",
             "allOf": [
@@ -24904,9 +24888,9 @@
             "type": "string",
             "description": "生成记录ID"
           },
-          "uft": {
+          "uftId": {
             "type": "string",
-            "description": "UFT"
+            "description": "UFT ID"
           },
           "id": {
             "type": "string",
@@ -24921,6 +24905,14 @@
             "format": "date-time",
             "type": "string",
             "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
           }
         },
         "required": [
@@ -25080,14 +25072,6 @@
           "status": {
             "$ref": "#/components/schemas/FigurineCardGenRecordStatus"
           },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
           "figurine": {
             "description": "figurine ID",
             "allOf": [
@@ -25117,6 +25101,14 @@
             "format": "date-time",
             "type": "string",
             "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
           }
         },
         "required": [

@@ -208,10 +208,7 @@ describe("UserFigurineTokenService", () => {
       const character = await characterService.create(
         mockCharacter("character-name-1"),
       );
-      const figurine = await figurineService.create(
-        new ObjectId().toString(),
-        mockFigurine(character.id),
-      );
+      const figurine = await figurineService.create(mockFigurine(character.id));
       const toBeCreated = mockUserFigurineToken(figurine.id);
       const userFigurineToken =
         await userFigurineTokenService.create(toBeCreated);
@@ -227,10 +224,7 @@ describe("UserFigurineTokenService", () => {
       const character = await characterService.create(
         mockCharacter("character-name-1"),
       );
-      const figurine = await figurineService.create(
-        new ObjectId().toString(),
-        mockFigurine(character.id),
-      );
+      const figurine = await figurineService.create(mockFigurine(character.id));
       const toBeCreated = mockUserFigurineToken(figurine.id);
       const userFigurineToken =
         await userFigurineTokenService.create(toBeCreated);
@@ -254,10 +248,7 @@ describe("UserFigurineTokenService", () => {
       const character = await characterService.create(
         mockCharacter("character-name-1"),
       );
-      const figurine = await figurineService.create(
-        new ObjectId().toString(),
-        mockFigurine(character.id),
-      );
+      const figurine = await figurineService.create(mockFigurine(character.id));
 
       await userFigurineTokenService.create(mockUserFigurineToken(figurine.id));
       await userFigurineTokenService.create(mockUserFigurineToken(figurine.id));
@@ -273,10 +264,7 @@ describe("UserFigurineTokenService", () => {
       const character = await characterService.create(
         mockCharacter("character-name-1"),
       );
-      const figurine = await figurineService.create(
-        new ObjectId().toString(),
-        mockFigurine(character.id),
-      );
+      const figurine = await figurineService.create(mockFigurine(character.id));
 
       const toBeCreated = mockUserFigurineToken(figurine.id);
 
@@ -295,10 +283,7 @@ describe("UserFigurineTokenService", () => {
       const character = await characterService.create(
         mockCharacter("character-name-1"),
       );
-      const figurine = await figurineService.create(
-        new ObjectId().toString(),
-        mockFigurine(character.id),
-      );
+      const figurine = await figurineService.create(mockFigurine(character.id));
 
       const toBeCreated = mockUserFigurineToken(figurine.id);
       const userFigurineToken =

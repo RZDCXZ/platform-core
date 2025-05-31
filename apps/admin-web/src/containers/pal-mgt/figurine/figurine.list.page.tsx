@@ -70,6 +70,7 @@ const FigurineListPage: React.FC = () => {
         onAddNew={() => {
           navigate('/pal/setting/characters/figurines/new');
         }}
+        scroll={{ x: 'max-content' }}
         columns={columns}
         dataSource={listFigurineState.result}
         onChange={handleSearch}

@@ -132,10 +132,8 @@ describe("FigurineCardGenRecordService", () => {
         mockFigurine(new ObjectId().toString()),
       );
       const toBeCreated = mockFigurineCardGenRecord(figurine.id, 1);
-      const figurineCardGenRecord = await figurineCardGenRecordService.create(
-        new ObjectId().toString(),
-        toBeCreated,
-      );
+      const figurineCardGenRecord =
+        await figurineCardGenRecordService.create(toBeCreated);
       expect(figurineCardGenRecord).toBeDefined();
       const expected = {
         figurineId: figurineCardGenRecord.figurine.id,
@@ -152,15 +150,12 @@ describe("FigurineCardGenRecordService", () => {
         mockFigurine(new ObjectId().toString()),
       );
       await figurineCardGenRecordService.create(
-        new ObjectId().toString(),
         mockFigurineCardGenRecord(figurine.id, 1),
       );
       await figurineCardGenRecordService.create(
-        new ObjectId().toString(),
         mockFigurineCardGenRecord(figurine.id, 1),
       );
       await figurineCardGenRecordService.create(
-        new ObjectId().toString(),
         mockFigurineCardGenRecord(figurine.id, 1),
       );
       const FigurineCardGenRecords = await figurineCardGenRecordService.list(
@@ -177,15 +172,12 @@ describe("FigurineCardGenRecordService", () => {
         mockFigurine(new ObjectId().toString()),
       );
       await figurineCardGenRecordService.create(
-        new ObjectId().toString(),
         mockFigurineCardGenRecord(figurine.id, 1),
       );
       await figurineCardGenRecordService.create(
-        new ObjectId().toString(),
         mockFigurineCardGenRecord(figurine.id, 1),
       );
       await figurineCardGenRecordService.create(
-        new ObjectId().toString(),
         mockFigurineCardGenRecord(figurine.id, 1),
       );
       const count = await figurineCardGenRecordService.count({});
@@ -200,7 +192,6 @@ describe("FigurineCardGenRecordService", () => {
         mockFigurine(new ObjectId().toString()),
       );
       const FigurineCardGenRecord = await figurineCardGenRecordService.create(
-        new ObjectId().toString(),
         mockFigurineCardGenRecord(figurine.id, 1),
       );
       const found = await figurineCardGenRecordService.get(
@@ -217,7 +208,6 @@ describe("FigurineCardGenRecordService", () => {
         mockFigurine(new ObjectId().toString()),
       );
       const FigurineCardGenRecord = await figurineCardGenRecordService.create(
-        new ObjectId().toString(),
         mockFigurineCardGenRecord(figurine.id, 1),
       );
       const deleted = await figurineCardGenRecordService.delete(

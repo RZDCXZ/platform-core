@@ -47,11 +47,8 @@ export class FigurineController {
     type: Figurine,
   })
   @Post()
-  create(
-    @Req() req: RequestWithPassport,
-    @Body() createDto: CreateFigurineDto,
-  ) {
-    return this.figurineService.create(req.user.subject, createDto);
+  create(@Body() createDto: CreateFigurineDto) {
+    return this.figurineService.create(createDto);
   }
 
   /**
@@ -115,11 +112,7 @@ export class FigurineController {
     @Param("figurineId") figurineId: string,
     @Body() updateDto: UpdateFigurineDto,
   ) {
-    const figurine = await this.figurineService.update(
-      req.user.subject,
-      figurineId,
-      updateDto,
-    );
+    const figurine = await this.figurineService.update(figurineId, updateDto);
     if (!figurine)
       throw new NotFoundException({
         code: errCodes.NOT_FOUND,

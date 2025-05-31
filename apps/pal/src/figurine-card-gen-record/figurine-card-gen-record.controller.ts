@@ -9,7 +9,6 @@ import {
   Param,
   Post,
   Query,
-  Req,
   Res,
 } from "@nestjs/common";
 import {
@@ -22,7 +21,6 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { RequestWithPassport } from "src/auth";
 import { errCodes } from "src/common";
 
 import { CreateFigurineCardGenRecordDto } from "./dto/create-figurine-card-gen-record.dto";
@@ -47,14 +45,8 @@ export class FigurineCardGenRecordController {
     type: FigurineCardGenRecord,
   })
   @Post()
-  create(
-    @Req() req: RequestWithPassport,
-    @Body() createDto: CreateFigurineCardGenRecordDto,
-  ) {
-    return this.figurineCardGenRecordService.create(
-      req.user.subject,
-      createDto,
-    );
+  create(@Body() createDto: CreateFigurineCardGenRecordDto) {
+    return this.figurineCardGenRecordService.create(createDto);
   }
 
   /**

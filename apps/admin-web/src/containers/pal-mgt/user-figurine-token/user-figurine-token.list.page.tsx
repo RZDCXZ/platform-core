@@ -90,6 +90,7 @@ const UserFigurineTokenListPage: React.FC = () => {
         onAddNew={() => {
           navigate('/pal/toys/user-figurine-tokens/new');
         }}
+        scroll={{ x: 'max-content' }}
         columns={columns}
         dataSource={listUserFigurineTokenState.result}
         onChange={handleSearch}

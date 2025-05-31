@@ -9,11 +9,11 @@ import { Figurine } from "src/figurine/entities/figurine.entity";
 import { FigurineCard } from "src/figurine-card/entities/figurine-card.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
-import { MongoEntity } from "src/mongo";
+import { MongoBaseDoc, MongoEntity } from "src/mongo";
 
 @Schema()
 @SortFields(["obtainAt", "withdrawableAfter", "transferUnlockAt"])
-export class UserFigurineTokenDoc {
+export class UserFigurineTokenDoc extends MongoBaseDoc {
   /**
    * 小塑像资源ID
    */

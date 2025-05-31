@@ -147,10 +147,7 @@ describe("FigurineCardService", () => {
         mockFigurine(new ObjectId().toString()),
       );
       const toBeCreated = mockFigurineCard(figurine.id, "FIG001002003");
-      const figurineCard = await figurineCardService.create(
-        new ObjectId().toString(),
-        toBeCreated,
-      );
+      const figurineCard = await figurineCardService.create(toBeCreated);
 
       expect(figurineCard).toBeDefined();
       const expected = {
@@ -165,9 +162,9 @@ describe("FigurineCardService", () => {
         mockFigurine(new ObjectId().toString()),
       );
       const toBeCreated = mockFigurineCard(figurine.id, "CODE001002003");
-      await expect(
-        figurineCardService.create(new ObjectId().toString(), toBeCreated),
-      ).rejects.toThrow(BadRequestException);
+      await expect(figurineCardService.create(toBeCreated)).rejects.toThrow(
+        BadRequestException,
+      );
     });
   });
 
@@ -177,15 +174,12 @@ describe("FigurineCardService", () => {
         mockFigurine(new ObjectId().toString()),
       );
       await figurineCardService.create(
-        new ObjectId().toString(),
         mockFigurineCard(figurine.id, "FIG001002003"),
       );
       await figurineCardService.create(
-        new ObjectId().toString(),
         mockFigurineCard(figurine.id, "FIG001002004"),
       );
       await figurineCardService.create(
-        new ObjectId().toString(),
         mockFigurineCard(figurine.id, "FIG001002005"),
       );
       const figurineCards = await figurineCardService.list({});
@@ -200,15 +194,12 @@ describe("FigurineCardService", () => {
         mockFigurine(new ObjectId().toString()),
       );
       await figurineCardService.create(
-        new ObjectId().toString(),
         mockFigurineCard(figurine.id, "FIG001002003"),
       );
       await figurineCardService.create(
-        new ObjectId().toString(),
         mockFigurineCard(figurine.id, "FIG001002004"),
       );
       await figurineCardService.create(
-        new ObjectId().toString(),
         mockFigurineCard(figurine.id, "FIG001002005"),
       );
       const count = await figurineCardService.count({});
@@ -223,7 +214,6 @@ describe("FigurineCardService", () => {
         mockFigurine(new ObjectId().toString()),
       );
       const figurineCard = await figurineCardService.create(
-        new ObjectId().toString(),
         mockFigurineCard(figurine.id, "FIG001002003"),
       );
       const found = await figurineCardService.getByIdOrCode(figurineCard.id);
@@ -235,7 +225,6 @@ describe("FigurineCardService", () => {
         mockFigurine(new ObjectId().toString()),
       );
       const figurineCard = await figurineCardService.create(
-        new ObjectId().toString(),
         mockFigurineCard(figurine.id, "FIG001002004"),
       );
       const found = await figurineCardService.getByIdOrCode(figurineCard.code);
@@ -250,7 +239,6 @@ describe("FigurineCardService", () => {
         mockFigurine(new ObjectId().toString()),
       );
       const figurineCard = await figurineCardService.create(
-        new ObjectId().toString(),
         mockFigurineCard(figurine.id, "FIG001002003"),
       );
       const deleted = await figurineCardService.deleteByIdOrCode(
@@ -265,7 +253,6 @@ describe("FigurineCardService", () => {
         mockFigurine(new ObjectId().toString()),
       );
       const figurineCard = await figurineCardService.create(
-        new ObjectId().toString(),
         mockFigurineCard(figurine.id, "FIG001002004"),
       );
       const deleted = await figurineCardService.deleteByIdOrCode(

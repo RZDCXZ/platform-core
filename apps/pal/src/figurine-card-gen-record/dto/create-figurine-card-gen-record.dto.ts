@@ -5,7 +5,7 @@ import { FigurineCardGenRecordDoc } from "../entities/figurine-card-gen-record.e
 
 export class CreateFigurineCardGenRecordDto extends PickType(
   FigurineCardGenRecordDoc,
-  ["quantity", "description"] as const,
+  ["quantity", "description", "createBy"] as const,
 ) {
   /**
    * 小塑像ID

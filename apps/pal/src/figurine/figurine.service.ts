@@ -19,7 +19,7 @@ export class FigurineService {
     private readonly characterService: CharacterService,
   ) {}
 
-  async create(uid: string, createDto: CreateFigurineDto) {
+  async create(createDto: CreateFigurineDto) {
     const character = await this.characterService.get(createDto.characterId);
     if (!character)
       throw new NotFoundException({
@@ -35,7 +35,6 @@ export class FigurineService {
     const createdFigurine = new this.figurineModel({
       ...createDto,
       character: character.id,
-      createBy: uid,
     });
     return await createdFigurine.save();
   }
@@ -75,7 +74,6 @@ export class FigurineService {
   }
 
   async update(
-    uid: string,
     id: string,
     updateDto: UpdateFigurineDto,
   ): Promise<FigurineDocument> {
@@ -84,7 +82,6 @@ export class FigurineService {
         id,
         {
           ...updateDto,
-          updateBy: uid,
         },
         {
           new: true,

@@ -40,7 +40,7 @@ export class FigurineCardService {
     private readonly membershipService: MembershipService,
   ) {}
 
-  async create(uid: string, createDto: CreateFigurineCardDto) {
+  async create(createDto: CreateFigurineCardDto) {
     if (!createDto.code.startsWith("FIG")) {
       throw new BadRequestException({
         code: errCodes.FIGURINE_CARD_CODE_INVALID,
@@ -68,7 +68,6 @@ export class FigurineCardService {
     const createdFigurineCard = new this.figurineCardModel({
       ...createDto,
       figurine: figurine.id,
-      createBy: uid,
     });
     return await createdFigurineCard.save();
   }
@@ -203,7 +202,7 @@ export class FigurineCardService {
     //2.更新figurineCard
     figurineCard.useBy = redeemFigurineCardDto.uId;
     figurineCard.useAt = dayjs().toDate();
-    figurineCard.uft = userFigurineToken.id;
+    figurineCard.uftId = userFigurineToken.id;
     await figurineCard.save();
     //3.获取memberShip中的palId
     const menberShip = await this.membershipService.get(

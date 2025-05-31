@@ -61,12 +61,12 @@ export class FigurineCardDoc extends MongoBaseDoc {
   genRecordId?: string;
 
   /**
-   * UFT
+   * UFT ID
    */
   @IsOptional()
   @IsMongoId()
   @Prop()
-  uft?: string;
+  uftId?: string;
 }
 
 export const FigurineCardSchema = helper(

@@ -32,7 +32,7 @@ export class FigurineCardGenRecordService {
     private readonly figurineCardGenRecordQueue: Queue,
   ) {}
 
-  async create(uid: string, createDto: CreateFigurineCardGenRecordDto) {
+  async create(createDto: CreateFigurineCardGenRecordDto) {
     const figurine = await this.figurineService.get(createDto.figurineId);
     if (!figurine)
       throw new NotFoundException({
@@ -48,7 +48,6 @@ export class FigurineCardGenRecordService {
     const createdFigurineCardGenRecord = new this.FigurineCardGenRecordModel({
       ...createDto,
       figurine: figurine.id,
-      createBy: uid,
     });
     const figurineCardGenRecord = await createdFigurineCardGenRecord.save();
     await this.figurineCardGenRecordQueue.add(

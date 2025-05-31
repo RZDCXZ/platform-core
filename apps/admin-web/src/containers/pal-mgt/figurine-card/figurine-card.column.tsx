@@ -51,6 +51,12 @@ export const getFigurineCardColumns = ({
     ),
   },
   {
+    title: 'UFT ID',
+    dataIndex: 'uftId',
+    render: (value) =>
+      value ? <Link to={`/pal/toys/user-figurine-tokens/${value}/info`}>{value.slice(-6)}</Link> : '--',
+  },
+  {
     title: '兑换用户',
     dataIndex: 'useBy',
     render: (useBy) => (

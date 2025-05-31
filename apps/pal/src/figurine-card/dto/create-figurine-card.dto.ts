@@ -1,6 +1,11 @@
+import { PickType } from "@nestjs/swagger";
 import { IsNotEmpty, IsMongoId, IsString } from "class-validator";
 
-export class CreateFigurineCardDto {
+import { FigurineCardDoc } from "../entities/figurine-card.entity";
+
+export class CreateFigurineCardDto extends PickType(FigurineCardDoc, [
+  "createBy",
+] as const) {
   /**
    * 小塑像ID
    */

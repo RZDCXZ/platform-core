@@ -5,6 +5,7 @@ import { FigurineDoc } from "./../entities/figurine.entity";
 
 export class CreateFigurineDto extends PickType(FigurineDoc, [
   "figure",
+  "createBy",
 ] as const) {
   /**
    * 角色ID

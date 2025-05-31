@@ -225,10 +225,7 @@ describe("FigurineService", () => {
         mockCharacter("Test Character"),
       );
       const toBeCreated = mockFigurine(character.id);
-      const figurine = await figurineService.create(
-        new ObjectId().toString(),
-        toBeCreated,
-      );
+      const figurine = await figurineService.create(toBeCreated);
 
       expect(figurine).toBeDefined();
       const expected = {
@@ -245,10 +242,7 @@ describe("FigurineService", () => {
         mockCharacter("Test Character"),
       );
       const toBeCreated = mockFigurine(character.id);
-      const figurine = await figurineService.create(
-        new ObjectId().toString(),
-        toBeCreated,
-      );
+      const figurine = await figurineService.create(toBeCreated);
       const updateDoc = {
         figure: {
           image: {
@@ -258,11 +252,7 @@ describe("FigurineService", () => {
           },
         },
       };
-      const updated = await figurineService.update(
-        new ObjectId().toString(),
-        figurine.id,
-        updateDoc,
-      );
+      const updated = await figurineService.update(figurine.id, updateDoc);
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDoc);
     });
@@ -273,18 +263,9 @@ describe("FigurineService", () => {
       const character = await characterService.create(
         mockCharacter("Test Character"),
       );
-      await figurineService.create(
-        new ObjectId().toString(),
-        mockFigurine(character.id),
-      );
-      await figurineService.create(
-        new ObjectId().toString(),
-        mockFigurine(character.id),
-      );
-      await figurineService.create(
-        new ObjectId().toString(),
-        mockFigurine(character.id),
-      );
+      await figurineService.create(mockFigurine(character.id));
+      await figurineService.create(mockFigurine(character.id));
+      await figurineService.create(mockFigurine(character.id));
       const figurine = await figurineService.list({});
       expect(figurine).toBeDefined();
       expect(figurine).toHaveLength(3);
@@ -296,18 +277,9 @@ describe("FigurineService", () => {
       const character = await characterService.create(
         mockCharacter("Test Character"),
       );
-      await figurineService.create(
-        new ObjectId().toString(),
-        mockFigurine(character.id),
-      );
-      await figurineService.create(
-        new ObjectId().toString(),
-        mockFigurine(character.id),
-      );
-      await figurineService.create(
-        new ObjectId().toString(),
-        mockFigurine(character.id),
-      );
+      await figurineService.create(mockFigurine(character.id));
+      await figurineService.create(mockFigurine(character.id));
+      await figurineService.create(mockFigurine(character.id));
       const count = await figurineService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
@@ -320,10 +292,7 @@ describe("FigurineService", () => {
         mockCharacter("Test Character"),
       );
       const toBeCreated = mockFigurine(character.id);
-      const figurine = await figurineService.create(
-        new ObjectId().toString(),
-        toBeCreated,
-      );
+      const figurine = await figurineService.create(toBeCreated);
       const found = await figurineService.get(figurine.id);
       expect(found).toBeDefined();
       const expected = {
@@ -340,10 +309,7 @@ describe("FigurineService", () => {
         mockCharacter("Test Character"),
       );
       const toBeCreated = mockFigurine(character.id);
-      const figurine = await figurineService.create(
-        new ObjectId().toString(),
-        toBeCreated,
-      );
+      const figurine = await figurineService.create(toBeCreated);
       const deleted = await figurineService.delete(figurine.id);
       expect(deleted.id).toBe(figurine.id);
       const found = await figurineModel.findById(figurine.id);

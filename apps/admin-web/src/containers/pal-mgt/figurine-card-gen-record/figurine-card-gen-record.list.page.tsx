@@ -108,6 +108,7 @@ const FigurineCardGenRecordListPage: React.FC = () => {
         dataSource={listFigurineState.result}
         onChange={handleSearch}
         onRefresh={handleRefresh}
+        scroll={{ x: 'max-content' }}
         pagination={{
           total: listFigurineState.total,
           current: offset / limit + 1,

@@ -99,6 +99,7 @@ const FigurineCardListPage: React.FC = () => {
         title="F卡管理"
         customAddItems={newItems}
         columns={columns}
+        scroll={{ x: 'max-content' }}
         dataSource={listFigurineCardState.result}
         onChange={handleSearch}
         onRefresh={handleRefresh}

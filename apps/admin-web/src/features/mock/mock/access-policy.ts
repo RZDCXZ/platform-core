@@ -22,7 +22,7 @@ export const cookAccessPolicy = async (count: number = 100) => {
 
     let resource: string;
     const resourceType = faker.helpers.arrayElement(Object.values(ResourceType));
-    if (resourceType === ResourceType.CHARACTER) {
+    if (resourceType === ResourceType.CHARACTER || resourceType === ResourceType.CHARACTER_FIGURINE) {
       resource = faker.helpers.arrayElement(charactors).id;
     } else if (resourceType === ResourceType.VOICE) {
       resource = faker.helpers.arrayElement(voices).id;
