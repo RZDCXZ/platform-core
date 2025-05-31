@@ -1,4 +1,4 @@
-import { FigurineCardGenRecord, ListFigurineRequest } from '@haivivi/pal-sdk-ts';
+import { FigurineCardGenRecord, FigurineCardGenRecordStatus, ListFigurineRequest } from '@haivivi/pal-sdk-ts';
 import { Button, Flex } from 'antd';
 import { Link } from 'react-router-dom';
 
@@ -6,14 +6,12 @@ import { AdColumnsType } from 'src/components/antd/ad-table';
 import { MediaAssetsDisplay } from 'src/components/uploader';
 import { ymdhms } from 'src/lib/lang/time';
 
-export const getFigurineCardGenRecordColumns = ({
-  search,
-}: {
-  search: {
-    createAt?: any;
-    id?: string;
-  } & ListFigurineRequest;
-}): AdColumnsType<FigurineCardGenRecord> => [
+export const downloadColoumns = [
+  { title: 'F卡 code', dataIndex: 'code' },
+  { title: 'F卡 ID', dataIndex: 'id' },
+];
+
+export const getFigurineCardGenRecordColumns = (props): AdColumnsType<FigurineCardGenRecord> => [
   {
     title: '生成记录 ID',
     dataIndex: 'id',
@@ -58,11 +56,7 @@ export const getFigurineCardGenRecordColumns = ({
     compute: (value) => ymdhms(value),
     width: 240,
     sorter: true,
-    defaultSortOrder: search._sort?.includes('createAt')
-      ? (search._sort as String) === 'createAt'
-        ? 'ascend'
-        : 'descend'
-      : null,
+    defaultSortOrder: props.search?._sort ? (props.search._sort === 'createAt' ? 'ascend' : 'descend') : null,
   },
   {
     title: '更新时间',
@@ -70,16 +64,34 @@ export const getFigurineCardGenRecordColumns = ({
     compute: (value) => ymdhms(value),
     width: 240,
     sorter: true,
-    defaultSortOrder: search._sort?.includes('updateAt') ? (search._sort === 'updateAt' ? 'ascend' : 'descend') : null,
+    defaultSortOrder: props.search._sort ? (props.search._sort === 'updateAt' ? 'ascend' : 'descend') : null,
   },
   {
     title: '操作',
-    render: (_, record) => {
-      return (
-        <Flex gap="small" align="center" wrap="nowrap">
-          <Button type="link">下载</Button>
-        </Flex>
-      );
+    render: (text, record) => {
+      const { status } = record;
+      switch (status) {
+        case FigurineCardGenRecordStatus.DOING:
+          return '生成中';
+        case FigurineCardGenRecordStatus.DONE:
+          return (
+            <Button
+              type="link"
+              style={{
+                padding: 0,
+              }}
+              onClick={() => {
+                props.download?.(record.id, record.createAt, record.quantity);
+              }}
+            >
+              下载
+            </Button>
+          );
+        case FigurineCardGenRecordStatus.ERROR:
+          return '生成失败';
+        default:
+          return '--';
+      }
     },
   },
 ];

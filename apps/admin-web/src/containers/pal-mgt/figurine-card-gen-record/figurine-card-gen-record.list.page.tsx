@@ -1,14 +1,42 @@
 import { ListFigurineCardGenRecordRequest } from '@haivivi/pal-sdk-ts';
 import dayjs from 'dayjs';
 import { isArray } from 'lodash';
+import React from 'react';
 
 import { AdTable } from 'src/components/antd/ad-table';
 import { SearchForm } from 'src/components/antd/search-form';
+import { ExportModal } from 'src/components/xlsx-export-modal';
 import { useFigurineCardGenRecordList } from 'src/features/figurine-card-gen-record';
 import { useSearch } from 'src/hook/search';
+import { useSlice } from 'src/lib/react-slice';
+import { pal } from 'src/services';
 
-import { getFigurineCardGenRecordColumns } from './figurine-card-gen-record.column';
+import { downloadColoumns, getFigurineCardGenRecordColumns } from './figurine-card-gen-record.column';
 import { figurineCardGenRecordSearchItems } from './figurine-card-gen-record.search';
+
+interface State {
+  downloadVisible: boolean;
+  id: string;
+  genAt: string;
+  genTotal: number;
+}
+const initState: State = {
+  downloadVisible: false,
+  id: '',
+  genAt: '',
+  genTotal: 0,
+};
+const reducers = {
+  openExport(state: State, { id, genAt, genTotal }: { id: string; genAt: string; genTotal: number }) {
+    state.downloadVisible = true;
+    state.id = id;
+    state.genAt = genAt;
+    state.genTotal = genTotal;
+  },
+  closeExport(state: State) {
+    state.downloadVisible = false;
+  },
+};
 
 type SearchValues = {
   createAt?: any;
@@ -44,8 +72,8 @@ const toQuery = (values: SearchValues): ListFigurineCardGenRecordRequest => {
 const FigurineCardGenRecordListPage: React.FC = () => {
   const [search, setSearch] = useSearch<SearchValues>({ _sort: ListFigurineCardGenRecordRequest.Sort.CREATE_AT_DESC });
   const [listFigurineState, listFigurines] = useFigurineCardGenRecordList(toQuery(search));
-  // @ts-ignore
   const { _limit: limit = 10, _offset: offset = 0 } = listFigurineState.request || {};
+  const [{ downloadVisible, id, genAt, genTotal }, dispatch] = useSlice(reducers, initState);
   const handleSearch: SearchFormProps['onSearch'] = (values: SearchValues) => {
     setSearch({
       ...search, // 上一次留存的查询条件
@@ -54,8 +82,15 @@ const FigurineCardGenRecordListPage: React.FC = () => {
     });
   };
   const handleRefresh = () => listFigurines(listFigurineState.request);
+  const handleDownload = (id: string, createAt: string, total: number) => {
+    dispatch.openExport({ id: id, genAt: createAt, genTotal: total });
+  };
+  const columns = getFigurineCardGenRecordColumns({ search, download: handleDownload });
 
-  const columns = getFigurineCardGenRecordColumns({ search });
+  // 获取当前 figurine 的 id，用于 sheetName
+  const currentFigurine = listFigurineState.result?.find((item) => item.id === id);
+  const sheetName = currentFigurine?.id || 'Sheet1'; // 默认值
+
   return (
     <>
       <SearchForm
@@ -79,6 +114,18 @@ const FigurineCardGenRecordListPage: React.FC = () => {
           pageSize: limit,
         }}
       />
+      {downloadVisible && (
+        <ExportModal
+          api={pal.listFigurineCard}
+          args={{ genRecordId: id }}
+          columns={downloadColoumns}
+          filename={`F卡批量生成-${dayjs(genAt).format('YYYY-MM-DD')}.xlsx`}
+          options={{ sheetName: sheetName }}
+          onClose={dispatch.closeExport}
+          title="F卡导出"
+          total={genTotal}
+        />
+      )}
     </>
   );
 };
