@@ -33,12 +33,14 @@ export function ResourceInfoEditModal({
   onSubmit,
   defaultValues,
   presetLabelKeys = [],
+  onlySync = true,
 }: {
   open: boolean;
   onClose: () => void;
   onSubmit?: (data: Partial<ResourceInfoEditSchemaType>) => void;
   defaultValues?: Partial<ResourceInfoEditSchemaType>;
   presetLabelKeys?: PresetLabelKey[];
+  onlySync?: boolean; // 是否只同步到资源库
 }) {
   const [loading, setLoading] = useState<boolean>(true);
   const modalRef = useRef<HTMLDialogElement | null>(null);
@@ -234,17 +236,20 @@ export function ResourceInfoEditModal({
         >
           确定并同步到资源库
         </Button>
-        <Button
-          color="primary"
-          size="sm"
-          type="button"
-          onClick={() => {
-            setValue("allowSync", false);
-            void handleClick();
-          }}
-        >
-          确定
-        </Button>
+        {!onlySync ? (
+          <Button
+            color="primary"
+            size="sm"
+            type="button"
+            onClick={() => {
+              setValue("allowSync", false);
+              void handleClick();
+            }}
+          >
+            确定
+          </Button>
+        ) : null}
+
         <Button color="error" size="sm" onClick={onClose}>
           取消
         </Button>
