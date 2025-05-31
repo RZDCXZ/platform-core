@@ -47,6 +47,7 @@ export const PalAppDeviceLogType: { [K in DeviceLogType]: K } = {
   USER_POINT_ADDED: "USER_POINT_ADDED",
   USER_POINT_SUBTRACTED: "USER_POINT_SUBTRACTED",
   VD_EPITHET_UPDATED: "VD_EPITHET_UPDATED",
+  UFT_OWNERSHIP_CHANED: "UFT_OWNERSHIP_CHANED",
 };
 
 export class PalAppPointBalanceChangeDoc {
