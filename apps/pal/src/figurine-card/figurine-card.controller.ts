@@ -112,7 +112,7 @@ export class FigurineCardController {
   @Post(":searchCriteria/@redeem")
   @LogRecord({
     type: DeviceLogType.UFT_OWNERSHIP_CHANED,
-    action: LogRecordAction.MINT,
+    action: LogRecordAction.UFT_MINT,
   })
   async redeemByCode(
     @Param("searchCriteria") searchCriteria: string,

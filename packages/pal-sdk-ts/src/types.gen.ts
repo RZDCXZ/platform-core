@@ -5936,6 +5936,10 @@ export type ListDeviceLogBackupsData = {
          */
         updateAt_lte?: Date;
         /**
+         * uft ID 数组
+         */
+        userFigurineTokenIds?: Array<(string)>;
+        /**
          * 用户ID
          */
         userId?: string;

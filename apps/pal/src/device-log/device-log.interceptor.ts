@@ -29,6 +29,7 @@ import { CreateDeviceLogVdMitUpdatedDto } from "./dto/create-device-log-vd-mit-u
 import { CreateDeviceLogVdReportCreatedDto } from "./dto/create-device-log-vd-report-created.dto";
 import { CreateDeviceLogVdUpdatedDto } from "./dto/create-device-log-vd-updated.dto";
 import { DeviceLogSource, DeviceLogType } from "./entities/device-log.entity";
+import { UftOwnershipChangedType } from "./entities/payload-uft-chaned.entity";
 import { UserPointUpdateType } from "./entities/payload-user-point-updated.entity";
 import { VdInvitationType } from "./entities/payload-vd-invitation.entity";
 
@@ -395,7 +396,8 @@ export class DeviceLogInterceptor implements NestInterceptor {
       },
     };
   }
-  private buildDtoForUftChaned({
+  private buildDtoForUftMint({
+    request,
     response,
     responseBody,
     userId,
@@ -404,11 +406,11 @@ export class DeviceLogInterceptor implements NestInterceptor {
       source: DeviceLogSource.USER,
       type: DeviceLogType.UFT_OWNERSHIP_CHANED,
       userId: userId,
-      userIds: [responseBody.uft.owner],
-      userFigurineTokenIds: [responseBody.uft.id],
+      userIds: [request.body.uId],
+      userFigurineTokenIds: [responseBody.uftId],
       payload: {
-        type: LogRecordAction.MINT,
-        owner: responseBody.uft.owner,
+        type: UftOwnershipChangedType.MINT,
+        owner: request.body.uId,
         ownerPalId: response.getHeader("pal-id"),
       },
     };
@@ -422,8 +424,8 @@ export class DeviceLogInterceptor implements NestInterceptor {
     let buildDto: any;
     let createLog: any;
     switch (key) {
-      case `${DeviceLogType.UFT_OWNERSHIP_CHANED}.${LogRecordAction.MINT}`:
-        buildDto = this.buildDtoForUftChaned;
+      case `${DeviceLogType.UFT_OWNERSHIP_CHANED}.${LogRecordAction.UFT_MINT}`:
+        buildDto = this.buildDtoForUftMint;
         createLog = this.deviceLogService.createUftChanedLog.bind(
           this.deviceLogService,
         );

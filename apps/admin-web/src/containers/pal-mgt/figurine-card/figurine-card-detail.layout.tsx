@@ -31,7 +31,7 @@ const FigurineCardDetailLayout: React.FC<FigurineCardDetailLayoutProps> = ({ ent
   }
 
   const title = {
-    label: 'F卡code',
+    label: 'F 卡 code',
     content: figurineCard?.code,
   };
 
@@ -44,6 +44,7 @@ const FigurineCardDetailLayout: React.FC<FigurineCardDetailLayoutProps> = ({ ent
 
   const operators: OperatorProps[] = [
     {
+      url: `/pal/gtm/figurine-cards/redeem/${id}`,
       label: '兑换',
     },
     {

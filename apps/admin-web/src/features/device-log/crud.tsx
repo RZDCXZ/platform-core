@@ -58,6 +58,7 @@ export const deviceLogTypeUiList = [
   { value: DeviceLogType.AITO_OUTPUT_COMMAND, text: '输出指令' },
   { value: DeviceLogType.USER_POINT_ADDED, text: '积分增加' },
   { value: DeviceLogType.USER_POINT_SUBTRACTED, text: '积分减少' },
+  { value: DeviceLogType.UFT_OWNERSHIP_CHANED, text: '小塑像所有权变更' },
 ];
 export const toDeviceLogTypeText = (type: DeviceLogType) =>
   deviceLogTypeUiList.find((item) => item.value === type)?.text;
@@ -133,6 +134,23 @@ export const toDeviceLogTopic = (log: DeviceLog) => {
         topic = '接受了家庭成员邀请';
       } else if (payload?.type === 'CANCEL') {
         topic = '取消了家庭成员邀请';
+      } else {
+        topic = '其他';
+      }
+      break;
+    case DeviceLogType.UFT_OWNERSHIP_CHANED:
+      if (payload?.type === 'MINT') {
+        topic = '铸造';
+      } else if (payload?.type === 'DESTROYED') {
+        topic = '销毁';
+      } else if (payload?.type === 'TRANSFERRING') {
+        topic = '开始转移';
+      } else if (payload?.type === 'TRANSFER_WITHDRAWN') {
+        topic = '转移撤回';
+      } else if (payload?.type === 'TRANSFER_REJECT') {
+        topic = '转移拒绝';
+      } else if (payload?.type === 'TRANSFERED') {
+        topic = '已转移';
       } else {
         topic = '其他';
       }

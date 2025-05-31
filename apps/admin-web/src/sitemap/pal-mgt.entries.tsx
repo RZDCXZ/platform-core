@@ -59,6 +59,7 @@ import FeedbackListPage from 'src/containers/pal-mgt/feedbacks/feedback.list.pag
 import FigurineCardGenRecordEditor from 'src/containers/pal-mgt/figurine-card-gen-record/figurine-card-gen-record.editor.page';
 import FigurineCardGenRecordListPage from 'src/containers/pal-mgt/figurine-card-gen-record/figurine-card-gen-record.list.page';
 import FigurineCardDetailLayout from 'src/containers/pal-mgt/figurine-card/figurine-card-detail.layout';
+import FigurineCardRedeemPage from 'src/containers/pal-mgt/figurine-card/figurine-card-redeem.page';
 import FigurineCardDebugPage from 'src/containers/pal-mgt/figurine-card/figurine-card.debug';
 import FigurineCardInfoPage from 'src/containers/pal-mgt/figurine-card/figurine-card.info';
 import FigurineCardListPage from 'src/containers/pal-mgt/figurine-card/figurine-card.list.page';
@@ -682,7 +683,7 @@ export const palMgtEntries: Entry[] = [
             ],
           },
           {
-            title: 'F卡管理',
+            title: 'F 卡管理',
             isLeaf: true,
             path: 'figurine-cards',
             children: [
@@ -694,14 +695,32 @@ export const palMgtEntries: Entry[] = [
               },
               {
                 path: ':id',
-                title: 'F卡管理详情',
+                title: 'F 卡管理详情',
                 element: <FigurineCardDetailLayout entities={figurineCardEntries} />,
                 children: figurineCardEntries,
+              },
+              {
+                path: 'redeem',
+                children: [
+                  {
+                    path: ':id',
+                    crumbRender: (params) => [
+                      {
+                        title: `${params.id.slice(-6)}`,
+                        path: `${params.id}`,
+                      },
+                      {
+                        title: `兑换`,
+                      },
+                    ],
+                    element: <FigurineCardRedeemPage />,
+                  },
+                ],
               },
             ],
           },
           {
-            title: 'F卡生成记录',
+            title: 'F 卡生成记录',
             isLeaf: true,
             path: 'figurine-card-gen-records',
             children: [

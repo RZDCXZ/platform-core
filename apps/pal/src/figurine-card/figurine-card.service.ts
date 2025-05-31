@@ -1,3 +1,4 @@
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
   Injectable,
@@ -186,6 +187,20 @@ export class FigurineCardService {
           {
             field: "searchCriteria",
             message: `FigurineCard ${searchCriteria} already redeemed.`,
+          },
+        ],
+      });
+    }
+    try {
+      await getUser({ path: { userId: redeemFigurineCardDto.uId } });
+    } catch (error) {
+      throw new NotFoundException({
+        code: errCodes.USER_NOT_FOUND,
+        message: `User ${uid} not found.`,
+        details: [
+          {
+            field: "uId",
+            message: `User ${uid} not found.`,
           },
         ],
       });

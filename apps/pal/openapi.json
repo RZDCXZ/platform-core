@@ -1,5 +1,5 @@
 {
-  "hash": "848691c656911f3641129626b7e6d212247cab21800dc4c5e969254a0a94deef",
+  "hash": "9f1f6766a86d0ba89abb44018dcfe1a06af7b4cc608c42ef3f0f2c360212079e",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -2578,6 +2578,18 @@
               "type": "array",
               "items": {
                 "type": "number"
+              }
+            }
+          },
+          {
+            "name": "userFigurineTokenIds",
+            "required": false,
+            "in": "query",
+            "description": "uft ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
               }
             }
           },
