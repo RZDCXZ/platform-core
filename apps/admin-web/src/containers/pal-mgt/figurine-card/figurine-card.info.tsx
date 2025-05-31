@@ -15,8 +15,8 @@ const FigurineCardInfoPage: React.FC = () => {
       <Card title="基本信息">
         <Descriptions column={1}>
           <Descriptions.Item label="小塑像 ID">
-            <Link to={`/pal/setting/characters/figurines/${figurineCard?.figurine?.id}/info`}>
-              {figurineCard?.figurine?.id ?? '--'}
+            <Link to={`/pal/setting/characters/figurines/${figurineCard.figurine?.id}/info`}>
+              {figurineCard.figurine?.id ?? '--'}
             </Link>
           </Descriptions.Item>
           <Descriptions.Item label="小塑像形象">
@@ -30,11 +30,13 @@ const FigurineCardInfoPage: React.FC = () => {
           <Descriptions.Item label="角色头像">
             <MediaAssetsDisplay assets={figurineCard?.figurine?.character?.mediaAssets?.avatar} />
           </Descriptions.Item>
-          {/* <Descriptions.Item label="UFT ID">
-            <Link to={`/pal/toys/user-figurine-tokens/${figurineCard.uftId}/info`}>
-              {figurineCard?.figurine?.id ?? '--'}
-            </Link>
-          </Descriptions.Item> */}
+          <Descriptions.Item label="UFT ID">
+            {figurineCard?.uftId ? (
+              <Link to={`/pal/toys/user-figurine-tokens/${figurineCard.uftId}/info`}>{figurineCard.uftId}</Link>
+            ) : (
+              '--'
+            )}
+          </Descriptions.Item>
           <Descriptions.Item label="兑换用户">
             {figurineCard?.useBy ? (
               <Link to={`/pal/users/${figurineCard?.useBy}/info`}>{figurineCard?.useBy}</Link>
