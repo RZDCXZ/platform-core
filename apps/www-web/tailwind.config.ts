@@ -25,7 +25,7 @@ const config: Pick<Config, "content" | "presets" | "theme" | "plugins"> = {
       narrow: "640px",
       slim: "840px",
       wide: "1016px",
-      broad: "1400px",
+      broad: "1400px"
     },
     extend: {
       backgroundImage: {

@@ -22,7 +22,7 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { errCodes } from "src/common";
+import { errCodes, Public } from "src/common";
 
 import { CreateTriggerDto } from "./dto/create-trigger.dto";
 import { ListTriggerQuery } from "./dto/list-trigger.dto";
@@ -74,6 +74,7 @@ export class TriggerController {
   /**
    * Find trigger by id
    */
+  @Public()
   @ApiOperation({ operationId: "getTrigger" })
   @ApiOkResponse({
     description: "The trigger with expected id.",

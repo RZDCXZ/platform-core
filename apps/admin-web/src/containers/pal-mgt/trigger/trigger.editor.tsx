@@ -94,7 +94,7 @@ const TriggerEditor: React.FC = () => {
           <Form.Item label="触发器描述:" name="description">
             <Input placeholder="请输入触发器描述" allowClear />
           </Form.Item>
-          <MediaAssetsUploader label="头像:" fieldName={['websiteSettings', 'h201', 'avatar']} form={form} />
+          <MediaAssetsUploader label="头像:" fieldName={['websiteSettings', 'h201', 'character']} form={form} />
           <MediaAssetsUploader label="签名:" fieldName={['websiteSettings', 'h201', 'signature']} form={form} />
           <Form.Item label="展示音频" name={['websiteSettings', 'h201', 'audioUrl']}>
             <MultiSourceUploader fileType="audio" dir="trigger" maxFiles={1} />

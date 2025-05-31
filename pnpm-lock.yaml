@@ -2413,6 +2413,9 @@ importers:
       '@haivivi/auth-sdk-ts-fetch':
         specifier: workspace:*
         version: link:../../packages/auth-sdk-ts
+      '@haivivi/pal-sdk-ts-fetch':
+        specifier: workspace:*
+        version: link:../../packages/pal-sdk-ts
       '@haivivi/palapp-sdk-ts-fetch':
         specifier: workspace:*
         version: link:../../packages/palapp-sdk-ts
