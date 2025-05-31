@@ -69,19 +69,6 @@ const GenBatchEditorPage = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          {/*<Form.Item*/}
-          {/*  label="F卡Code"*/}
-          {/*  name="code"*/}
-          {/*  rules={[*/}
-          {/*    { required: true, message: '请输入F卡Code' },*/}
-          {/*    {*/}
-          {/*      pattern: /^[3-9A-Y]{12}$/, // 3456789ABCDEFGHJKMNPQRSTUVWXY 12位*/}
-          {/*      message: '格式有误，请输入"3456789ABCDEFGHJKMNPQRSTUVWXY"范围内的12位组合',*/}
-          {/*    },*/}
-          {/*  ]}*/}
-          {/*>*/}
-          {/*  <Input prefix="FIG-" placeholder="code" style={{ width: '100%' }} />*/}
-          {/*</Form.Item>*/}
           <Form.Item label="数量" name="quantity" rules={[{ required: true, message: '请输入数量' }]}>
             <InputNumber placeholder="数量" min={1} style={{ width: '100%' }} />
           </Form.Item>
