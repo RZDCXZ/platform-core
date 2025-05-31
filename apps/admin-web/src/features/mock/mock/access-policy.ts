@@ -32,12 +32,12 @@ export const cookAccessPolicy = async (count: number = 100) => {
 
     let scope: string;
     const scopeLevel = faker.helpers.arrayElement(Object.values(ScopeLevel));
-    if (scopeLevel === ScopeLevel.NAMESPACE) {
+    if (scopeLevel === ScopeLevel.USER_SCOPE) {
       const filteredNamespaces = namespaces.filter((item) => item.isScope === true);
       scope = faker.helpers.arrayElement(filteredNamespaces).key;
     } else if (scopeLevel === ScopeLevel.VIRTUAL_DEVICE) {
       scope = faker.helpers.arrayElement(virtualDevices).id;
-    } else if (scopeLevel === ScopeLevel.DEVICE_SERIES) {
+    } else if (scopeLevel === ScopeLevel.DEVICE_SERIES_CODE) {
       scope = faker.helpers.arrayElement(deviceSeries).seriesNo?.toString();
     } else if (scopeLevel === ScopeLevel.DEVICE) {
       scope = faker.helpers.arrayElement(gears).id;

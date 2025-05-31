@@ -1,5 +1,5 @@
-import { FigurineCardGenRecord, FigurineCardGenRecordStatus, ListFigurineRequest } from '@haivivi/pal-sdk-ts';
-import { Button, Flex } from 'antd';
+import { FigurineCardGenRecord, FigurineCardGenRecordStatus } from '@haivivi/pal-sdk-ts';
+import { Button } from 'antd';
 import { Link } from 'react-router-dom';
 
 import { AdColumnsType } from 'src/components/antd/ad-table';
