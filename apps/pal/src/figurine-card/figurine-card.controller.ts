@@ -11,6 +11,7 @@ import {
   Query,
   Req,
   Res,
+  UseInterceptors,
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
@@ -24,17 +25,22 @@ import { Response } from "express";
 
 import { RequestWithPassport } from "src/auth";
 import { errCodes } from "src/common";
+import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { DeviceLogType } from "src/device-log/entities/device-log.entity";
+import { LogRecord, LogRecordAction } from "src/lib/log";
 
 import { CreateFigurineCardDto } from "./dto/create-figurine-card.dto";
 import { ListFigurineCardQuery } from "./dto/list-figurine-card.dto";
+import { RedeemFigurineCardDto } from "./dto/redeem-figurine-card.dto";
 import { FigurineCard } from "./entities/figurine-card.entity";
 import { FigurineCardService } from "./figurine-card.service";
 
 @ApiTags("figurineCards")
 @ApiBearerAuth()
 @Controller("figurine-cards")
+@UseInterceptors(DeviceLogInterceptor)
 export class FigurineCardController {
-  constructor(private readonly figurineService: FigurineCardService) {}
+  constructor(private readonly figurineCardService: FigurineCardService) {}
 
   /**
    * Create figurineCards
@@ -49,7 +55,7 @@ export class FigurineCardController {
     @Req() req: RequestWithPassport,
     @Body() createDto: CreateFigurineCardDto,
   ) {
-    return this.figurineService.create(req.user.subject, createDto);
+    return this.figurineCardService.create(req.user.subject, createDto);
   }
 
   /**
@@ -62,10 +68,10 @@ export class FigurineCardController {
   })
   @Get()
   async list(@Query() query: ListFigurineCardQuery, @Res() res: Response) {
-    const data = await this.figurineService.list(query);
+    const data = await this.figurineCardService.list(query);
 
     if (query._count) {
-      const count = await this.figurineService.count(query);
+      const count = await this.figurineCardService.count(query);
       res.set({ "X-Total-Count": count.toString() }).json(data);
     } else {
       res.json(data);
@@ -84,7 +90,8 @@ export class FigurineCardController {
   })
   @Get(":searchCriteria")
   async get(@Param("searchCriteria") searchCriteria: string) {
-    const figurine = await this.figurineService.getByIdOrCode(searchCriteria);
+    const figurine =
+      await this.figurineCardService.getByIdOrCode(searchCriteria);
     if (!figurine)
       throw new NotFoundException({
         code: errCodes.FIGURINE_CARD_NOT_FOUND,
@@ -99,6 +106,32 @@ export class FigurineCardController {
     return figurine;
   }
 
+  @ApiOperation({ operationId: "redeemFigurineCard" })
+  @ApiOkResponse({
+    description: "The card has been redeemed successfully",
+    type: FigurineCard,
+  })
+  @HttpCode(HttpStatus.OK)
+  @Post(":searchCriteria/@redeem")
+  @LogRecord({
+    type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+    action: LogRecordAction.MINT,
+  })
+  async redeemByCode(
+    @Param("searchCriteria") searchCriteria: string,
+    @Req() req: RequestWithPassport,
+    @Res() res: Response,
+    @Body() body: RedeemFigurineCardDto,
+  ) {
+    const { palId, figurineCard } =
+      await this.figurineCardService.redeemByIdOrCode(
+        searchCriteria,
+        req.user.subject,
+        body,
+      );
+    res.set({ "pal-id": palId }).json(figurineCard);
+    return figurineCard;
+  }
   /**
    * Delete figurineCard
    */
@@ -107,6 +140,6 @@ export class FigurineCardController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(":searchCriteria")
   async delete(@Param("searchCriteria") searchCriteria: string) {
-    await this.figurineService.deleteByIdOrCode(searchCriteria);
+    await this.figurineCardService.deleteByIdOrCode(searchCriteria);
   }
 }

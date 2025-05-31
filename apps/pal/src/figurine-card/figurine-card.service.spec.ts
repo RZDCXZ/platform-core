@@ -7,8 +7,14 @@ import { connect, Connection, Model } from "mongoose";
 
 import { CharacterService } from "src/character";
 import { settings } from "src/config";
+import {
+  DeviceLog,
+  DeviceLogSchema,
+} from "src/device-log/entities/device-log.entity";
 import { Figurine, FigurineSchema, FigurineService } from "src/figurine";
 import { CreateFigurineDto } from "src/figurine/dto/create-figurine.dto";
+import { MembershipService } from "src/membership";
+import { UserFigurineToken } from "src/user-figurine-token";
 
 import { CreateFigurineCardDto } from "./dto/create-figurine-card.dto";
 import {
@@ -48,12 +54,13 @@ const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-figurine-card-servic
 jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
-
 describe("FigurineCardService", () => {
   let figurineCardService: FigurineCardService;
   let mongoConnection: Connection;
   let figurineCardModel: Model<FigurineCard>;
   let figurineModel: Model<Figurine>;
+  let userFigurineTokenModel: Model<UserFigurineToken>;
+  let deviceLogModel: Model<DeviceLog>;
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
     figurineCardModel = mongoConnection.model<FigurineCard>(
@@ -63,6 +70,10 @@ describe("FigurineCardService", () => {
     figurineModel = mongoConnection.model<Figurine>(
       Figurine.name,
       FigurineSchema,
+    );
+    deviceLogModel = mongoConnection.model<DeviceLog>(
+      DeviceLog.name,
+      DeviceLogSchema,
     );
 
     const module: TestingModule = await Test.createTestingModule({
@@ -79,8 +90,20 @@ describe("FigurineCardService", () => {
           useValue: figurineModel,
         },
         {
+          provide: getModelToken(UserFigurineToken.name),
+          useValue: userFigurineTokenModel,
+        },
+        {
+          provide: getModelToken(DeviceLog.name),
+          useValue: deviceLogModel,
+        },
+        {
           provide: CharacterService,
           useValue: {}, // 直接用 mock 替代
+        },
+        {
+          provide: MembershipService,
+          useValue: { get: jest.fn() },
         },
       ],
     }).compile();

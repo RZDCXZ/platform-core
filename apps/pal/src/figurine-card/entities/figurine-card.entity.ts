@@ -14,7 +14,6 @@ import autopopulate from "mongoose-autopopulate";
 import { Figurine } from "src/figurine";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
-
 @Schema()
 export class FigurineCardDoc extends MongoBaseDoc {
   /**
@@ -60,6 +59,14 @@ export class FigurineCardDoc extends MongoBaseDoc {
   @IsMongoId()
   @Prop()
   genRecordId?: string;
+
+  /**
+   * UFT
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Prop()
+  uft?: string;
 }
 
 export const FigurineCardSchema = helper(

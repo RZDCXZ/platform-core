@@ -2,18 +2,26 @@ import {
   BadRequestException,
   Injectable,
   NotFoundException,
+  PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
 import { isMongoId } from "class-validator";
 import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { Figurine, FigurineDocument, FigurineService } from "src/figurine";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { MembershipService } from "src/membership";
+import {
+  UserFigurineToken,
+  UserFigurineTokenDocument,
+} from "src/user-figurine-token/entities/user-figurine-token.entity";
 
 import { CreateFigurineCardDto } from "./dto/create-figurine-card.dto";
 import { GenFigurineCardDto } from "./dto/gen-figurine-card.dto";
 import { ListFigurineCardQuery } from "./dto/list-figurine-card.dto";
+import { RedeemFigurineCardDto } from "./dto/redeem-figurine-card.dto";
 import {
   FigurineCard,
   FigurineCardDocument,
@@ -26,7 +34,10 @@ export class FigurineCardService {
     private readonly figurineCardModel: Model<FigurineCardDocument>,
     @InjectModel(Figurine.name)
     private readonly figurineModel: Model<FigurineDocument>,
+    @InjectModel(UserFigurineToken.name)
+    private readonly userFigurineTokenModel: Model<UserFigurineTokenDocument>,
     private readonly figurineService: FigurineService,
+    private readonly membershipService: MembershipService,
   ) {}
 
   async create(uid: string, createDto: CreateFigurineCardDto) {
@@ -149,5 +160,58 @@ export class FigurineCardService {
     return this.figurineCardModel
       .findOneAndDelete({ code: searchCriteria })
       .exec();
+  }
+  async redeemByIdOrCode(
+    searchCriteria: string,
+    uid: string,
+    redeemFigurineCardDto: RedeemFigurineCardDto,
+  ) {
+    const figurineCard = await this.getByIdOrCode(searchCriteria);
+    if (!figurineCard) {
+      throw new NotFoundException({
+        code: errCodes.FIGURINE_CARD_NOT_FOUND,
+        message: `FigurineCard ${searchCriteria} not found.`,
+        details: [
+          {
+            field: "searchCriteria",
+            message: `FigurineCard ${searchCriteria} not found.`,
+          },
+        ],
+      });
+    }
+    if (figurineCard.useBy) {
+      throw new PreconditionFailedException({
+        code: errCodes.FIGURINE_CARD_ALREADY_USED,
+        message: `FigurineCard ${searchCriteria} already redeemed.`,
+        details: [
+          {
+            field: "searchCriteria",
+            message: `FigurineCard ${searchCriteria} already redeemed.`,
+          },
+        ],
+      });
+    }
+    //1.创建uft
+    const userFigurineToken = new this.userFigurineTokenModel({
+      figurine: figurineCard.figurine.id,
+      figurineCard: figurineCard.id,
+      transferUnlockAt: dayjs().add(30, "day").toDate(),
+      owner: redeemFigurineCardDto.uId,
+      createBy: uid,
+    });
+    await userFigurineToken.save();
+    //2.更新figurineCard
+    figurineCard.useBy = redeemFigurineCardDto.uId;
+    figurineCard.useAt = dayjs().toDate();
+    figurineCard.uft = userFigurineToken.id;
+    await figurineCard.save();
+    //3.获取memberShip中的palId
+    const menberShip = await this.membershipService.get(
+      userFigurineToken.owner,
+    );
+    return {
+      palId: menberShip?.palId,
+      figurineCard,
+    };
   }
 }

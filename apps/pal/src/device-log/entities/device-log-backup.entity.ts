@@ -227,6 +227,14 @@ export class DeviceLogBackupDoc {
   @IsMongoId({ each: true })
   @Prop()
   logIds?: string[];
+
+  /**
+   * uft ID 数组
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  @Prop()
+  userFigurineTokenIds?: string[];
 }
 
 export const DeviceLogBackupSchema = helper(

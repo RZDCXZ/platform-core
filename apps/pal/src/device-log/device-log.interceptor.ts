@@ -16,6 +16,7 @@ import {
 } from "src/lib/log";
 
 import { DeviceLogService } from "./device-log.service";
+import { CreateDeviceLogUftChanedDto } from "./dto/create-device-log-uft-chaned.dto";
 import { CreateDeviceLogUserPointUpdatedDto } from "./dto/create-device-log-user-point-updated.dto";
 import { CreateDeviceLogVdAchievementUpdatedDto } from "./dto/create-device-log-vd-achievement-updated.dto";
 import { CreateDeviceLogVdBindingChangedDto } from "./dto/create-device-log-vd-binding-changed.dto";
@@ -394,7 +395,24 @@ export class DeviceLogInterceptor implements NestInterceptor {
       },
     };
   }
-
+  private buildDtoForUftChaned({
+    response,
+    responseBody,
+    userId,
+  }: RecordLogDto): CreateDeviceLogUftChanedDto {
+    return {
+      source: DeviceLogSource.USER,
+      type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+      userId: userId,
+      userIds: [responseBody.uft.owner],
+      userFigurineTokenIds: [responseBody.uft.id],
+      payload: {
+        type: LogRecordAction.MINT,
+        owner: responseBody.uft.owner,
+        ownerPalId: response.getHeader("pal-id"),
+      },
+    };
+  }
   private getLogFun(options: LogRecordOptions): {
     buildDto: any;
     createLog: any;
@@ -404,6 +422,12 @@ export class DeviceLogInterceptor implements NestInterceptor {
     let buildDto: any;
     let createLog: any;
     switch (key) {
+      case `${DeviceLogType.UFT_OWNERSHIP_CHANED}.${LogRecordAction.MINT}`:
+        buildDto = this.buildDtoForUftChaned;
+        createLog = this.deviceLogService.createUftChanedLog.bind(
+          this.deviceLogService,
+        );
+        break;
       case DeviceLogType.VD_CREATED:
         buildDto = this.buildDtoForVdCreated;
         createLog = this.deviceLogService.createVdCreatedLog.bind(

@@ -1,7 +1,14 @@
-import { Module } from "@nestjs/common";
+import { Module, forwardRef } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
+import { DeviceLogModule } from "src/device-log";
 import { Figurine, FigurineModule, FigurineSchema } from "src/figurine";
+import { MembershipModule } from "src/membership";
+import { UserFigurineTokenModule } from "src/user-figurine-token";
+import {
+  UserFigurineToken,
+  UserFigurineTokenSchema,
+} from "src/user-figurine-token/entities/user-figurine-token.entity";
 
 import {
   FigurineCard,
@@ -21,8 +28,15 @@ import { FigurineCardService } from "./figurine-card.service";
         name: Figurine.name,
         schema: FigurineSchema,
       },
+      {
+        name: UserFigurineToken.name,
+        schema: UserFigurineTokenSchema,
+      },
     ]),
     FigurineModule,
+    forwardRef(() => UserFigurineTokenModule),
+    DeviceLogModule,
+    MembershipModule,
   ],
   controllers: [FigurineCardController],
   providers: [FigurineCardService],

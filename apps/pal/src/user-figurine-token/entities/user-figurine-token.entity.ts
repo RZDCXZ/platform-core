@@ -5,8 +5,8 @@ import { IsDate, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { Figurine } from "src/figurine";
-import { FigurineCard } from "src/figurine-card";
+import { Figurine } from "src/figurine/entities/figurine.entity";
+import { FigurineCard } from "src/figurine-card/entities/figurine-card.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
@@ -33,7 +33,7 @@ export class UserFigurineTokenDoc {
   @IsMongoId()
   @Prop({
     type: SchemaTypes.ObjectId,
-    ref: FigurineCard.name,
+    ref: "FigurineCard",
     autopopulate: true,
   })
   figurineCard?: FigurineCard;

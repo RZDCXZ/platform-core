@@ -1,7 +1,8 @@
-import { Module } from "@nestjs/common";
+import { Module, forwardRef } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { Figurine, FigurineModule, FigurineSchema } from "src/figurine";
+import { FigurineCardModule } from "src/figurine-card";
 import { UserModule } from "src/user";
 
 import {
@@ -10,7 +11,6 @@ import {
 } from "./entities/user-figurine-token.entity";
 import { UserFigurineTokenController } from "./user-figurine-token.controller";
 import { UserFigurineTokenService } from "./user-figurine-token.service";
-
 @Module({
   imports: [
     MongooseModule.forFeature([
@@ -25,6 +25,7 @@ import { UserFigurineTokenService } from "./user-figurine-token.service";
     ]),
     UserModule,
     FigurineModule,
+    forwardRef(() => FigurineCardModule),
   ],
   controllers: [UserFigurineTokenController],
   providers: [UserFigurineTokenService],

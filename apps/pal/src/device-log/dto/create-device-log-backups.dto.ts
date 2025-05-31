@@ -129,4 +129,11 @@ export class CreateDeviceLogBackupDto {
   @IsDate()
   @Type(() => Date)
   end: Date;
+
+  /**
+   * UTF ID 数组
+   */
+  @IsOptional()
+  @IsMongoId()
+  userFigurineTokenIds?: string;
 }

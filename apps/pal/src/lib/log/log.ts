@@ -17,6 +17,7 @@ export enum LogRecordAction {
   USER_CHECK_IN = "USER_CHECK_IN",
   GEAR_CHECK_IN = "GEAR_CHECK_IN",
   ADJUST = "ADJUST",
+  MINT = "UFT_MINT",
 }
 
 export type LogRecordOptions = {
