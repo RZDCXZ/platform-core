@@ -24,6 +24,7 @@ type FormUploadWithResourceProps<
   allowedResourceTypes?: ResourceSelectType[];
   presetLabelKeys?: PresetLabelKey[];
   onSyncResourceInfo?: (data: ResourceInfoEditSchemaType) => void;
+  onlySync?: boolean; // 是否只同步到资源库
 };
 
 export function FormUploadWithResource<
@@ -33,12 +34,13 @@ export function FormUploadWithResource<
   allowedResourceTypes,
   presetLabelKeys,
   onSyncResourceInfo,
+  onlySync = true,
   ...rest
 }: FormUploadWithResourceProps<TFieldValues, TName>) {
   const { control, name } = rest;
   const [fileName, setFileName] = useState<string>("");
   const [isEmpty, setIsEmpty] = useState<boolean>(
-    rest.defaultFiles?.length === 0,
+    !rest.defaultFiles || rest.defaultFiles.length === 0,
   );
   const onSelectedRef = useRef<((url: string) => void) | undefined>(undefined);
   const [showResourceSelectModal, setShowResourceSelectModal] =
@@ -125,6 +127,7 @@ export function FormUploadWithResource<
           }
           presetLabelKeys={presetLabelKeys}
           defaultValues={defaultResourceInfo}
+          onlySync={onlySync}
         />
       ) : null}
     </>

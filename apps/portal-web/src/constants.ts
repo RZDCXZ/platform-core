@@ -16,10 +16,10 @@ export const partnerErrCodes: Record<string, string> = {
 };
 export const resourceErrCodes: Record<string, string> = {
   RESOURCE_LABEL_NOT_FOUND: "标签不存在",
-  "DUPLICATE_PARTNER,KEY": "资源 KEY 已存在",
+  DUPLICATE_PARTNER_KEY: "资源 KEY 已存在",
 };
 export const resourceLabelErrCodes: Record<string, string> = {
-  "DUPLICATE_PARTNER,KEY": "标签 key 重复",
+  DUPLICATE_PARTNER_KEY: "标签 key 重复",
 };
 
 export const userErrCodes: Record<string, string> = {

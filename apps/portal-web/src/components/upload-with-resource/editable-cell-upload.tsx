@@ -18,11 +18,13 @@ import type { ResourceSelectType } from "./resource-select-modal";
 interface EditableCellUploadWithResourceProps extends EditableCellUploadProps {
   allowedResourceTypes?: ResourceSelectType[];
   presetLabelKeys?: PresetLabelKey[];
+  onlySync?: boolean; // 是否只同步到资源库
 }
 
 export function EditableCellUploadWithResource({
   allowedResourceTypes,
   presetLabelKeys,
+  onlySync = true,
   ...rest
 }: EditableCellUploadWithResourceProps) {
   const onSelectedRef = useRef<((url: string) => void) | undefined>(undefined);
@@ -97,6 +99,7 @@ export function EditableCellUploadWithResource({
                 : rest.editorProps.defaultFiles[0].url,
           }}
           presetLabelKeys={presetLabelKeys}
+          onlySync={onlySync}
         />
       ) : null}
     </>
