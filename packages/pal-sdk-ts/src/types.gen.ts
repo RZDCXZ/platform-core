@@ -2269,14 +2269,6 @@ export type FeedbackType = 'APP_WISH_LIST' | 'ABUSE_REPORT';
 
 export type Figurine = {
     /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
      * 角色ID
      */
     character: (Character);
@@ -2296,9 +2288,6 @@ export type Figurine = {
      * Entity updated at when
      */
     updateAt?: Date;
-};
-
-export type FigurineCard = {
     /**
      * Entity created by who
      */
@@ -2307,6 +2296,9 @@ export type FigurineCard = {
      * Entity updated by who
      */
     updateBy?: string;
+};
+
+export type FigurineCard = {
     /**
      * figurine ID
      */
@@ -2328,9 +2320,9 @@ export type FigurineCard = {
      */
     genRecordId?: string;
     /**
-     * UFT
+     * UFT ID
      */
-    uft?: string;
+    uftId?: string;
     /**
      * Entity id
      */
@@ -2343,10 +2335,6 @@ export type FigurineCard = {
      * Entity updated at when
      */
     updateAt?: Date;
-};
-
-export type FigurineCardGenRecord = {
-    status?: FigurineCardGenRecordStatus;
     /**
      * Entity created by who
      */
@@ -2355,6 +2343,10 @@ export type FigurineCardGenRecord = {
      * Entity updated by who
      */
     updateBy?: string;
+};
+
+export type FigurineCardGenRecord = {
+    status?: FigurineCardGenRecordStatus;
     /**
      * figurine ID
      */
@@ -2379,6 +2371,14 @@ export type FigurineCardGenRecord = {
      * Entity updated at when
      */
     updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 /**
@@ -3972,14 +3972,6 @@ export type UpdateFeedbackDto = {
 };
 
 export type UpdateFigurineDto = {
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * 媒体资源
      */

@@ -2,14 +2,6 @@
 
 export type Agent = {
     /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
      * 设备所属 project id
      */
     projectId: string;
@@ -33,6 +25,14 @@ export type Agent = {
      * Entity updated at when
      */
     updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 export type AgentState = {
@@ -118,14 +118,6 @@ export type CreateProjectDto = {
 
 export type Gear = {
     /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
      * 设备所属 project id
      */
     projectId: string;
@@ -174,6 +166,14 @@ export type Gear = {
      * Entity updated at when
      */
     updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 export type GearBattery = {
