@@ -1504,6 +1504,72 @@ export type PalAppTag = {
     updateBy?: string;
 };
 
+export type PalAppTransferUserFigurineTokenDto = {
+    palId: string;
+};
+
+export type PalAppUFTLog = {
+    source: PalAppUFTLogSource;
+    type: PalAppDeviceLogType;
+    /**
+     * 虚拟设备 ID
+     */
+    virtualDeviceId?: string;
+    /**
+     * 设备 ID
+     */
+    gearId?: string;
+    /**
+     * 角色 ID
+     */
+    characterId?: string;
+    /**
+     * 聊天主题 ID
+     */
+    chatTopicId?: string;
+    /**
+     * 报告 ID
+     */
+    reportId?: string;
+    /**
+     * 成就 ID
+     */
+    achievementId?: string;
+    /**
+     * UFT ID
+     */
+    userFigurineTokenId?: string;
+    /**
+     * 日志详情
+     */
+    payload?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+/**
+ * 来源
+ */
+export type PalAppUFTLogSource = 'User' | 'AIOT' | 'system';
+
 export type PalAppUpdateVdFamilyMemberDto = {
     relationship?: FamilyMemberRelationship;
 };
@@ -2881,7 +2947,7 @@ export type ListVirtualDeviceLogsData = {
     };
 };
 
-export type ListVirtualDeviceLogsResponse = (PalAppVirtualDeviceLog);
+export type ListVirtualDeviceLogsResponse = (Array<PalAppVirtualDeviceLog>);
 
 export type ListVirtualDeviceLogsError = unknown;
 
@@ -3652,6 +3718,107 @@ export type ListFeedbacksResponse = (Array<PalAppFeedback>);
 
 export type ListFeedbacksError = unknown;
 
+export type ListUserFigurineTokensData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'obtainAt' | '-obtainAt' | 'withdrawableAfter' | '-withdrawableAfter' | 'transferUnlockAt' | '-transferUnlockAt';
+        /**
+         * 角色ID
+         */
+        characterId?: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 小塑像资源 ID
+         */
+        figurineId?: string;
+        /**
+         * 是否在交易状态
+         */
+        transferringTo_exists?: boolean;
+        /**
+         * 解除锁定时间大于该时间
+         */
+        transferUnlockAt_gt?: Date;
+        /**
+         * 解除锁定时间大于等于该时间
+         */
+        transferUnlockAt_gte?: Date;
+        /**
+         * 解除锁定时间小于该时间
+         */
+        transferUnlockAt_lt?: Date;
+        /**
+         * 解除锁定时间小于等于该时间
+         */
+        transferUnlockAt_lte?: Date;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 可撤销转移时间大于该时间
+         */
+        withdrawableAfter_gt?: Date;
+        /**
+         * 可撤销转移时间大于等于该时间
+         */
+        withdrawableAfter_gte?: Date;
+        /**
+         * 可撤销转移时间小于该时间
+         */
+        withdrawableAfter_lt?: Date;
+        /**
+         * 可撤销转移时间小于等于该时间
+         */
+        withdrawableAfter_lte?: Date;
+    };
+};
+
+export type ListUserFigurineTokensResponse = (Array<PalAppUserFigurineToken>);
+
+export type ListUserFigurineTokensError = unknown;
+
 export type RedeemUftByCodeData = {
     body: RedeemUFTByCodeDto;
 };
@@ -3662,13 +3829,137 @@ export type RedeemUftByCodeError = unknown;
 
 export type GetUserFigurineTokenData = {
     path: {
-        uftId: string;
+        userFigurineTokenId: string;
     };
 };
 
 export type GetUserFigurineTokenResponse = (PalAppUserFigurineToken);
 
 export type GetUserFigurineTokenError = unknown;
+
+export type TransferUserFigurineTokenData = {
+    body: PalAppTransferUserFigurineTokenDto;
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type TransferUserFigurineTokenResponse = (PalAppUserFigurineToken);
+
+export type TransferUserFigurineTokenError = unknown;
+
+export type WithdrawUserFigurineTokenData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type WithdrawUserFigurineTokenResponse = (PalAppUserFigurineToken);
+
+export type WithdrawUserFigurineTokenError = unknown;
+
+export type AcceptUserFigurineTokenData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type AcceptUserFigurineTokenResponse = (PalAppUserFigurineToken);
+
+export type AcceptUserFigurineTokenError = unknown;
+
+export type RejectUserFigurineTokenData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type RejectUserFigurineTokenResponse = (PalAppUserFigurineToken);
+
+export type RejectUserFigurineTokenError = unknown;
+
+export type ListUftLogsData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 发生时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 发生时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListUftLogsResponse = (Array<PalAppUFTLog>);
+
+export type ListUftLogsError = unknown;
+
+export type GetUftLogData = {
+    path: {
+        deviceLogId: string;
+        userFigurineTokenId: string;
+    };
+};
+
+export type GetUftLogResponse = (PalAppUFTLog);
+
+export type GetUftLogError = unknown;
+
+export type GetUftLogFromBackupData = {
+    path: {
+        deviceLogBackupId: string;
+        deviceLogId: string;
+        userFigurineTokenId: string;
+    };
+};
+
+export type GetUftLogFromBackupResponse = (PalAppUFTLog);
+
+export type GetUftLogFromBackupError = unknown;
 
 export type ListAchievementTypeResponseTransformer = (data: any) => Promise<ListAchievementTypeResponse>;
 
@@ -4003,7 +4294,9 @@ export const PalAppVirtualDeviceLogModelResponseTransformer: PalAppVirtualDevice
 };
 
 export const ListVirtualDeviceLogsResponseTransformer: ListVirtualDeviceLogsResponseTransformer = async (data) => {
-    PalAppVirtualDeviceLogModelResponseTransformer(data);
+    if (Array.isArray(data)) {
+        data.forEach(PalAppVirtualDeviceLogModelResponseTransformer);
+    }
     return data;
 };
 
@@ -4326,7 +4619,7 @@ export const ListFeedbacksResponseTransformer: ListFeedbacksResponseTransformer 
     return data;
 };
 
-export type GetUserFigurineTokenResponseTransformer = (data: any) => Promise<GetUserFigurineTokenResponse>;
+export type ListUserFigurineTokensResponseTransformer = (data: any) => Promise<ListUserFigurineTokensResponse>;
 
 export type PalAppUserFigurineTokenModelResponseTransformer = (data: any) => PalAppUserFigurineToken;
 
@@ -4349,7 +4642,51 @@ export const PalAppUserFigurineTokenModelResponseTransformer: PalAppUserFigurine
     return data;
 };
 
+export const ListUserFigurineTokensResponseTransformer: ListUserFigurineTokensResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppUserFigurineTokenModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetUserFigurineTokenResponseTransformer = (data: any) => Promise<GetUserFigurineTokenResponse>;
+
 export const GetUserFigurineTokenResponseTransformer: GetUserFigurineTokenResponseTransformer = async (data) => {
     PalAppUserFigurineTokenModelResponseTransformer(data);
+    return data;
+};
+
+export type ListUftLogsResponseTransformer = (data: any) => Promise<ListUftLogsResponse>;
+
+export type PalAppUFTLogModelResponseTransformer = (data: any) => PalAppUFTLog;
+
+export const PalAppUFTLogModelResponseTransformer: PalAppUFTLogModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListUftLogsResponseTransformer: ListUftLogsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppUFTLogModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetUftLogResponseTransformer = (data: any) => Promise<GetUftLogResponse>;
+
+export const GetUftLogResponseTransformer: GetUftLogResponseTransformer = async (data) => {
+    PalAppUFTLogModelResponseTransformer(data);
+    return data;
+};
+
+export type GetUftLogFromBackupResponseTransformer = (data: any) => Promise<GetUftLogFromBackupResponse>;
+
+export const GetUftLogFromBackupResponseTransformer: GetUftLogFromBackupResponseTransformer = async (data) => {
+    PalAppUFTLogModelResponseTransformer(data);
     return data;
 };
