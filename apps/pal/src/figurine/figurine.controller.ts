@@ -12,6 +12,7 @@ import {
   Query,
   Req,
   Res,
+  UseInterceptors,
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
@@ -24,6 +25,7 @@ import {
 import { Response } from "express";
 
 import { RequestWithPassport } from "src/auth";
+import { ByWhoInterceptor } from "src/auth/by-who.interceptor";
 import { errCodes } from "src/common";
 
 import { CreateFigurineDto } from "./dto/create-figurine.dto";
@@ -35,6 +37,7 @@ import { FigurineService } from "./figurine.service";
 @ApiTags("figurines")
 @ApiBearerAuth()
 @Controller("figurines")
+@UseInterceptors(ByWhoInterceptor)
 export class FigurineController {
   constructor(private readonly figurineService: FigurineService) {}
 

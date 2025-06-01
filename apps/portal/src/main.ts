@@ -15,7 +15,7 @@ import { settings } from "src/config";
 import { MongoErrorsInterceptor } from "src/mongo";
 
 import { AppModule } from "./app.module";
-import { ByWhoInterceptor } from "./auth";
+// import { ByWhoInterceptor } from "./auth";
 import { AllExceptionsFilter } from "./common/all-exceptions.filter";
 import { exceptionFactory } from "./common/exception-factory";
 
@@ -73,7 +73,7 @@ async function bootstrap() {
   const { httpAdapter } = app.get(HttpAdapterHost);
   app.useGlobalFilters(new AllExceptionsFilter(httpAdapter));
   app.useGlobalInterceptors(new MongoErrorsInterceptor());
-  app.useGlobalInterceptors(new ByWhoInterceptor());
+  // app.useGlobalInterceptors(new ByWhoInterceptor());
   app.connectMicroservice<MicroserviceOptions>(
     {
       transport: Transport.MQTT,

@@ -10,6 +10,7 @@ import {
   Post,
   Query,
   Res,
+  UseInterceptors,
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
@@ -21,6 +22,7 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
+import { ByWhoInterceptor } from "src/auth/by-who.interceptor";
 import { errCodes } from "src/common";
 
 import { CreateFigurineCardGenRecordDto } from "./dto/create-figurine-card-gen-record.dto";
@@ -31,6 +33,7 @@ import { FigurineCardGenRecordService } from "./figurine-card-gen-record.service
 @ApiTags("FigurineCardGenRecords")
 @ApiBearerAuth()
 @Controller("figurine-cards-gen-records")
+@UseInterceptors(ByWhoInterceptor)
 export class FigurineCardGenRecordController {
   constructor(
     private readonly figurineCardGenRecordService: FigurineCardGenRecordService,

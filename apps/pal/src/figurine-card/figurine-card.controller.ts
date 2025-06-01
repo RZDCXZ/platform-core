@@ -24,6 +24,7 @@ import {
 import { Response } from "express";
 
 import { RequestWithPassport } from "src/auth";
+import { ByWhoInterceptor } from "src/auth/by-who.interceptor";
 import { errCodes } from "src/common";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
 import { DeviceLogType } from "src/device-log/entities/device-log.entity";
@@ -38,7 +39,7 @@ import { FigurineCardService } from "./figurine-card.service";
 @ApiTags("figurineCards")
 @ApiBearerAuth()
 @Controller("figurine-cards")
-@UseInterceptors(DeviceLogInterceptor)
+@UseInterceptors(ByWhoInterceptor, DeviceLogInterceptor)
 export class FigurineCardController {
   constructor(private readonly figurineCardService: FigurineCardService) {}
 

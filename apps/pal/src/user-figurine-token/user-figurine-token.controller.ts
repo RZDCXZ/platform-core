@@ -11,6 +11,7 @@ import {
   Post,
   Query,
   Res,
+  UseInterceptors,
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
@@ -22,6 +23,7 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
+import { ByWhoInterceptor } from "src/auth/by-who.interceptor";
 import { errCodes } from "src/common";
 
 import { CreateUserFigurineTokenDto } from "./dto/create-user-figurine-token.dto";
@@ -33,6 +35,7 @@ import { UserFigurineTokenService } from "./user-figurine-token.service";
 @ApiTags("user-figurine-tokens")
 @ApiBearerAuth()
 @Controller("user-figurine-tokens")
+@UseInterceptors(ByWhoInterceptor)
 export class UserFigurineTokenController {
   constructor(
     private readonly userFigurineTokenService: UserFigurineTokenService,
