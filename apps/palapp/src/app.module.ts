@@ -34,6 +34,7 @@ import { SettingsModule } from "./settings/settings.module";
 import { SubscriptionModule } from "./subscription";
 import { UploaderModule } from "./uploader";
 import { UserModule } from "./user";
+import { UserFigurineTokenModule } from "./user-figurine-token";
 import { VirtualDeviceModule } from "./virtual-device/virtual-device.module";
 import { VoiceModule } from "./voice";
 
@@ -87,6 +88,7 @@ import { VoiceModule } from "./voice";
     InvitationModule,
     FeedbackModule,
     ChatTopicModule,
+    UserFigurineTokenModule,
   ],
   controllers: [HelloController],
   providers: [

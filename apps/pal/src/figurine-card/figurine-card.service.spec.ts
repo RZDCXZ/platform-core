@@ -227,7 +227,9 @@ describe("FigurineCardService", () => {
       const figurineCard = await figurineCardService.create(
         mockFigurineCard(figurine.id, "FIG001002004"),
       );
-      const found = await figurineCardService.getByIdOrCode(figurineCard.code);
+      const found = await figurineCardService.getByIdOrCode(
+        `code:${figurineCard.code}`,
+      );
       expect(found).toBeDefined();
       expect(found.code).toMatch(figurineCard.code);
     });
@@ -256,7 +258,7 @@ describe("FigurineCardService", () => {
         mockFigurineCard(figurine.id, "FIG001002004"),
       );
       const deleted = await figurineCardService.deleteByIdOrCode(
-        figurineCard.code,
+        `code:${figurineCard.code}`,
       );
       expect(deleted.id).toBe(figurineCard.id);
       const found = await figurineModel.findById(figurineCard.id);

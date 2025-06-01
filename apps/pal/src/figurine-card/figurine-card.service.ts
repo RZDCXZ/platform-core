@@ -149,18 +149,35 @@ export class FigurineCardService {
   getByIdOrCode(searchCriteria: string): Promise<FigurineCardDocument> {
     if (isMongoId(searchCriteria)) {
       return this.figurineCardModel.findById(searchCriteria).exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value }; // 构造查询条件
+        return this.figurineCardModel.findOne(query).exec();
+      }
     }
-    return this.figurineCardModel.findOne({ code: searchCriteria }).exec();
+    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
   }
 
   deleteByIdOrCode(searchCriteria: string) {
+    // 检查是否是有效的 MongoDB ObjectId
     if (isMongoId(searchCriteria)) {
       return this.figurineCardModel.findByIdAndDelete(searchCriteria).exec();
+    } else {
+      // 检查是否符合 prop:value 格式
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value }; // 构造查询条件
+        return this.figurineCardModel.findOneAndDelete(query).exec();
+      }
     }
-    return this.figurineCardModel
-      .findOneAndDelete({ code: searchCriteria })
-      .exec();
+    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
   }
+
   async redeemByIdOrCode(
     searchCriteria: string,
     uid: string,
