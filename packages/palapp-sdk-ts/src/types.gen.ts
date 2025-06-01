@@ -658,7 +658,7 @@ export type PalAppDeviceLogSource = 'User' | 'AIOT' | 'system';
 /**
  * 类别
  */
-export type PalAppDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'VD_EPITHET_UPDATED';
+export type PalAppDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'VD_EPITHET_UPDATED' | 'UFT_OWNERSHIP_CHANED';
 
 export type PalAppEpithet = {
     title?: string;
@@ -1679,6 +1679,57 @@ export type PalAppUserCheckInRecord = {
     updateBy?: string;
 };
 
+export type PalAppUserFigurineToken = {
+    /**
+     * 小塑像资源ID
+     */
+    figurineId: string;
+    /**
+     * F卡资源ID
+     */
+    figurineCardId?: string;
+    /**
+     * 拥有者userId
+     */
+    owner: string;
+    /**
+     * 接收时间
+     */
+    obtainAt?: Date;
+    /**
+     * 转移目标用户 userId
+     */
+    transferringTo?: string;
+    /**
+     * 在此时间后，拥有者可以取消转移
+     */
+    withdrawableAfter?: Date;
+    /**
+     * 在此时间后，可以转移
+     */
+    transferUnlockAt?: Date;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
 export type PalAppVdFamilyMember = {
     relationship?: FamilyMemberRelationship;
     /**
@@ -1921,7 +1972,7 @@ export type PalAppVirtualDeviceLogSource = 'User' | 'AIOT' | 'system';
 /**
  * 类别
  */
-export type PalAppVirtualDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'VD_EPITHET_UPDATED';
+export type PalAppVirtualDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'VD_EPITHET_UPDATED' | 'UFT_OWNERSHIP_CHANED';
 
 export type PalAppVoice = {
     /**
@@ -2039,6 +2090,10 @@ export type ProjectSettings = {
      * Project settings
      */
     data: string;
+};
+
+export type RedeemUFTByCodeDto = {
+    code: string;
 };
 
 /**
@@ -3597,6 +3652,24 @@ export type ListFeedbacksResponse = (Array<PalAppFeedback>);
 
 export type ListFeedbacksError = unknown;
 
+export type RedeemUftByCodeData = {
+    body: RedeemUFTByCodeDto;
+};
+
+export type RedeemUftByCodeResponse = (PalAppUserFigurineToken);
+
+export type RedeemUftByCodeError = unknown;
+
+export type GetUserFigurineTokenData = {
+    path: {
+        uftId: string;
+    };
+};
+
+export type GetUserFigurineTokenResponse = (PalAppUserFigurineToken);
+
+export type GetUserFigurineTokenError = unknown;
+
 export type ListAchievementTypeResponseTransformer = (data: any) => Promise<ListAchievementTypeResponse>;
 
 export type PalAppAchievementTypeModelResponseTransformer = (data: any) => PalAppAchievementType;
@@ -4250,5 +4323,33 @@ export const ListFeedbacksResponseTransformer: ListFeedbacksResponseTransformer 
     if (Array.isArray(data)) {
         data.forEach(PalAppFeedbackModelResponseTransformer);
     }
+    return data;
+};
+
+export type GetUserFigurineTokenResponseTransformer = (data: any) => Promise<GetUserFigurineTokenResponse>;
+
+export type PalAppUserFigurineTokenModelResponseTransformer = (data: any) => PalAppUserFigurineToken;
+
+export const PalAppUserFigurineTokenModelResponseTransformer: PalAppUserFigurineTokenModelResponseTransformer = data => {
+    if (data?.obtainAt) {
+        data.obtainAt = new Date(data.obtainAt);
+    }
+    if (data?.withdrawableAfter) {
+        data.withdrawableAfter = new Date(data.withdrawableAfter);
+    }
+    if (data?.transferUnlockAt) {
+        data.transferUnlockAt = new Date(data.transferUnlockAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const GetUserFigurineTokenResponseTransformer: GetUserFigurineTokenResponseTransformer = async (data) => {
+    PalAppUserFigurineTokenModelResponseTransformer(data);
     return data;
 };
