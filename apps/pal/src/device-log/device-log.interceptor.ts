@@ -504,18 +504,22 @@ export class DeviceLogInterceptor implements NestInterceptor {
     responseBody,
     userId,
   }: RecordLogDto): CreateDeviceLogUftChanedDto {
+    const userIds = [responseBody.owner];
+    if (response.getHeader("recipient")) {
+      userIds.push(response.getHeader("recipient"));
+    }
     return {
       source: DeviceLogSource.USER,
       type: DeviceLogType.UFT_OWNERSHIP_CHANED,
       userId: userId,
-      userIds: [responseBody.owner, response.getHeader("recipient")],
+      userIds: userIds,
       userFigurineTokenIds: [responseBody.id],
       payload: {
         type: UftOwnershipChangedType.DESTROYED,
         owner: responseBody.owner,
         ownerPalId: response.getHeader("owner-pal-id"),
-        recipient: response.getHeader("recipient"),
-        recipientPalId: response.getHeader("recipient-pal-id"),
+        recipient: response.getHeader("recipient") || "",
+        recipientPalId: response.getHeader("recipient-pal-id") || "",
       },
     };
   }

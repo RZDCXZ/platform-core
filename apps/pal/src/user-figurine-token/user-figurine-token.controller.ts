@@ -193,11 +193,11 @@ export class UserFigurineTokenController {
     res
       .set({
         "owner-pal-id": ownerMembership.palId,
-        recipient: userFigurineToken.transferringTo,
-        "recipient-pal-id": recipientMembership?.palId,
+        recipient: userFigurineToken.transferringTo || "",
+        "recipient-pal-id": recipientMembership?.palId || "",
       })
       .json();
-    return;
+    return userFigurineToken;
   }
 
   /**
