@@ -397,21 +397,19 @@ export class DeviceLogInterceptor implements NestInterceptor {
     };
   }
   private buildDtoForUftMint({
-    request,
     response,
-    responseBody,
     userId,
   }: RecordLogDto): CreateDeviceLogUftChanedDto {
     return {
       source: DeviceLogSource.USER,
       type: DeviceLogType.UFT_OWNERSHIP_CHANED,
       userId: userId,
-      userIds: [request.body.uId],
-      userFigurineTokenIds: [responseBody.uftId],
+      userIds: [response.getHeader("owner")],
+      userFigurineTokenIds: [response.getHeader("uft-id")],
       payload: {
         type: UftOwnershipChangedType.MINT,
-        owner: request.body.uId,
-        ownerPalId: response.getHeader("pal-id"),
+        owner: response.getHeader("owner"),
+        ownerPalId: response.getHeader("owner-pal-id"),
       },
     };
   }

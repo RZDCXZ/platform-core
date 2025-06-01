@@ -32,40 +32,48 @@ const UserFigurineTokenInfoPage: React.FC = () => {
             <MediaAssetsDisplay assets={userFigurineToken?.figurine?.character?.mediaAssets?.avatar} />
           </Descriptions.Item>
           <Descriptions.Item label="所属用户">
-            <UserProvider id={userFigurineToken?.owner}>
-              {({ result, loading }) => (
-                <Spin spinning={loading}>
-                  {result ? (
-                    <Link to={`/pal/users/${result.id}/info`}>
-                      {[result.nickname, result.phone, result.email, result.username, result.id?.slice(-6)].find(
-                        Boolean
-                      )}
-                    </Link>
-                  ) : (
-                    <>--</>
-                  )}
-                </Spin>
-              )}
-            </UserProvider>
+            {userFigurineToken?.owner ? (
+              <UserProvider id={userFigurineToken?.owner}>
+                {({ result, loading }) => (
+                  <Spin spinning={loading}>
+                    {result ? (
+                      <Link to={`/pal/users/${result.id}/info`}>
+                        {[result.nickname, result.phone, result.email, result.username, result.id?.slice(-6)].find(
+                          Boolean
+                        )}
+                      </Link>
+                    ) : (
+                      <>--</>
+                    )}
+                  </Spin>
+                )}
+              </UserProvider>
+            ) : (
+              '--'
+            )}
           </Descriptions.Item>
           <Descriptions.Item label="转移目标用户">
-            <UserProvider id={userFigurineToken?.transferringTo}>
-              {({ result, loading }) => (
-                <Spin spinning={loading}>
-                  {result ? (
-                    <Link to={`/pal/users/${result.id}/info`}>
-                      {[result.nickname, result.phone, result.email, result.username, result.id?.slice(-6)].find(
-                        Boolean
-                      )}
-                    </Link>
-                  ) : (
-                    <>--</>
-                  )}
-                </Spin>
-              )}
-            </UserProvider>
+            {userFigurineToken?.transferringTo ? (
+              <UserProvider id={userFigurineToken?.transferringTo}>
+                {({ result, loading }) => (
+                  <Spin spinning={loading}>
+                    {result ? (
+                      <Link to={`/pal/users/${result.id}/info`}>
+                        {[result.nickname, result.phone, result.email, result.username, result.id?.slice(-6)].find(
+                          Boolean
+                        )}
+                      </Link>
+                    ) : (
+                      <>--</>
+                    )}
+                  </Spin>
+                )}
+              </UserProvider>
+            ) : (
+              '--'
+            )}
           </Descriptions.Item>
-          <Descriptions.Item label="接受转移时间">{ymdhms(userFigurineToken?.obtainAt) || '--'}</Descriptions.Item>
+          <Descriptions.Item label="获得时间">{ymdhms(userFigurineToken?.obtainAt) || '--'}</Descriptions.Item>
           <Descriptions.Item label="此后可转移">
             {ymdhms(userFigurineToken?.transferUnlockAt) || '--'}
           </Descriptions.Item>

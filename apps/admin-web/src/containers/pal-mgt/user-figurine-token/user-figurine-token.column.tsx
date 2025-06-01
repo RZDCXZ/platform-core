@@ -87,7 +87,7 @@ export const getUserFigurineTokenColumns = ({
     ),
   },
   {
-    title: '接受转移时间',
+    title: '获得时间',
     dataIndex: 'obtainAt',
     compute: (value) => ymdhms(value),
     width: 240,

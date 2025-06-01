@@ -1,5 +1,5 @@
 {
-  "hash": "a3cebe5f3ac822a56176782b315ce48aeb3d5253a762433522916e63b89044fc",
+  "hash": "5c9b0ba0811a8e08db3643d495bd65cb6e8d5f39d250e2729956b6d75bcff41f",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -17198,7 +17198,14 @@
             }
           },
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -17238,7 +17245,14 @@
             }
           },
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -17278,7 +17292,14 @@
             }
           },
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -17318,7 +17339,14 @@
             }
           },
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -25202,6 +25230,7 @@
           "figurine",
           "owner",
           "obtainAt",
+          "transferUnlockAt",
           "id"
         ]
       },

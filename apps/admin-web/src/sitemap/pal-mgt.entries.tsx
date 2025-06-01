@@ -114,6 +114,7 @@ import UserCheckInDetailLayout from 'src/containers/pal-mgt/user-checkin/user-ch
 import UserCheckInEditor from 'src/containers/pal-mgt/user-checkin/user-checkin.editor';
 import UserCheckInInfoPage from 'src/containers/pal-mgt/user-checkin/user-checkin.info';
 import UserFigurineTokenDetailLayout from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token-detail.layout';
+import UserFigurineTokenTransferPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token-transfer.page';
 import UserFigurineTokenDebugPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.debug';
 import UserFigurineTokenEditorPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.editor.page';
 import UserFigurineTokenInfoPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.info';
@@ -771,6 +772,24 @@ export const palMgtEntries: Entry[] = [
                       },
                     ],
                     element: <UserFigurineTokenEditorPage />,
+                  },
+                ],
+              },
+              {
+                path: 'transfer',
+                children: [
+                  {
+                    path: ':id',
+                    crumbRender: (params) => [
+                      {
+                        title: `${params.id.slice(-6)}`,
+                        path: `${params.id}`,
+                      },
+                      {
+                        title: `转移`,
+                      },
+                    ],
+                    element: <UserFigurineTokenTransferPage />,
                   },
                 ],
               },

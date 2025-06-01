@@ -55,9 +55,25 @@ export class UserFigurineTokenController {
     description: "The userFigurineToken has been created successfully.",
     type: UserFigurineToken,
   })
+  @LogRecord({
+    type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+    action: LogRecordAction.UFT_MINT,
+  })
   @Post()
-  create(@Body() createDto: CreateUserFigurineTokenDto) {
-    return this.userFigurineTokenService.create(createDto);
+  async create(
+    @Body() createDto: CreateUserFigurineTokenDto,
+    @Res() res: Response,
+  ) {
+    const uft = await this.userFigurineTokenService.create(createDto);
+    const owner = await this.membershipService.getByUId(uft.owner);
+    res
+      .set({
+        "owner-pal-id": owner.palId,
+        owner: uft.owner,
+        "uft-id": uft.id,
+      })
+      .json(uft);
+    return uft;
   }
 
   /**
@@ -209,6 +225,7 @@ export class UserFigurineTokenController {
     );
     const owner = await this.membershipService.getByUId(uft.owner);
     res.set({ "owner-pal-id": owner.palId }).json(uft);
+    return uft;
   }
 
   /**
@@ -243,6 +260,8 @@ export class UserFigurineTokenController {
         "recipient-pal-id": recipientMembership.palId,
       })
       .json(updatedUserFigurineToken);
+
+    return updatedUserFigurineToken;
   }
 
   /**
@@ -277,6 +296,7 @@ export class UserFigurineTokenController {
         "recipient-pal-id": recipientMembership.palId,
       })
       .json(updatedUserFigurineToken);
+    return updatedUserFigurineToken;
   }
 
   /**
@@ -312,5 +332,6 @@ export class UserFigurineTokenController {
         "recipient-pal-id": recipientMembership.palId,
       })
       .json(updatedUserFigurineToken);
+    return updatedUserFigurineToken;
   }
 }

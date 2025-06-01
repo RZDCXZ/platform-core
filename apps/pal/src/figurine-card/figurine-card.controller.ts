@@ -130,7 +130,13 @@ export class FigurineCardController {
         req.user.subject,
         body,
       );
-    res.set({ "pal-id": palId }).json(figurineCard);
+    res
+      .set({
+        "owner-pal-id": palId,
+        owner: figurineCard.useBy,
+        "uft-id": figurineCard.uftId,
+      })
+      .json(figurineCard);
     return figurineCard;
   }
 

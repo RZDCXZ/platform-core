@@ -15,7 +15,7 @@ type UserFigurineTokenDetailLayoutProps = {
 const UserFigurineTokenDetailLayout: React.FC<UserFigurineTokenDetailLayoutProps> = ({ entities }) => {
   const matches = useMatches() as UIMatch<any, RouteHandle>[];
   const { id } = useParams();
-  const [{ result: userFigurineToken, fetched, error }] = useUserFigurineToken(id);
+  const [{ result: userFigurineToken, fetched, error }, getUserFigurineToken] = useUserFigurineToken(id);
   const navigate = useNavigate();
 
   // 找到match的pathname中包含id的第一个match
@@ -42,10 +42,95 @@ const UserFigurineTokenDetailLayout: React.FC<UserFigurineTokenDetailLayoutProps
     });
   };
 
+  const handleWithdraw = (id: string) => {
+    pal
+      .withdrawUserFigurineToken({ userFigurineTokenId: id })
+      .then(() => {
+        message.success('取消转移成功');
+        getUserFigurineToken({ userFigurineTokenId: id });
+      })
+      .catch((error) => {
+        console.log(error);
+        message.error(`取消转移失败: ${error.response?.data?.message || error.message}`);
+      });
+  };
+
+  const handleAccept = (id: string) => {
+    pal
+      .acceptUserFigurineToken({ userFigurineTokenId: id })
+      .then(() => {
+        message.success('接受转移成功');
+        getUserFigurineToken({ userFigurineTokenId: id });
+      })
+      .catch((error) => {
+        console.log(error);
+        message.error(`接受转移失败: ${error.response?.data?.message || error.message}`);
+      });
+  };
+
+  const handleReject = (id: string) => {
+    pal
+      .rejectUserFigurineToken({ userFigurineTokenId: id })
+      .then(() => {
+        message.success('拒绝转移成功');
+        getUserFigurineToken({ userFigurineTokenId: id });
+      })
+      .catch((error) => {
+        console.log(error);
+        message.error(`拒绝转移失败: ${error.response?.data?.message || error.message}`);
+      });
+  };
+
   const operators: OperatorProps[] = [
     {
       url: `/pal/toys/user-figurine-tokens/edit/${id}`,
       label: '编辑',
+    },
+    {
+      url: `/pal/toys/user-figurine-tokens/transfer/${id}`,
+      label: '转移',
+    },
+    {
+      customOp: (
+        // eslint-disable-next-line jsx-a11y/anchor-is-valid
+        <a
+          rel="noopener noreferrer"
+          onClick={(e) => {
+            e.stopPropagation();
+            handleWithdraw(id);
+          }}
+        >
+          取消转移
+        </a>
+      ),
+    },
+    {
+      customOp: (
+        // eslint-disable-next-line jsx-a11y/anchor-is-valid
+        <a
+          rel="noopener noreferrer"
+          onClick={(e) => {
+            e.stopPropagation();
+            handleAccept(id);
+          }}
+        >
+          接受转移
+        </a>
+      ),
+    },
+    {
+      customOp: (
+        // eslint-disable-next-line jsx-a11y/anchor-is-valid
+        <a
+          rel="noopener noreferrer"
+          onClick={(e) => {
+            e.stopPropagation();
+            handleReject(id);
+          }}
+        >
+          拒绝转移
+        </a>
+      ),
     },
     {
       customOp: <DeleteOperator func={() => handleDelete(id)} />,

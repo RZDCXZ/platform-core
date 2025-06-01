@@ -78,7 +78,8 @@ export class UserFigurineTokenService {
     await this.checkParams(createDto);
     const createdUserFigurineToken = new this.userFigurineTokenModel({
       ...changeDto(createDto),
-      obtainAt: new Date(),
+      obtainAt: dayjs().toDate(),
+      transferUnlockAt: dayjs().add(30, "day").toDate(),
     });
     const created = await createdUserFigurineToken.save();
     return created;

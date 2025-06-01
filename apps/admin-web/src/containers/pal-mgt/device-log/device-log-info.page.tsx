@@ -1,4 +1,4 @@
-import { DeviceLog, PalUser } from '@haivivi/pal-sdk-ts';
+import { DeviceLog, DeviceLogType, PalUser } from '@haivivi/pal-sdk-ts';
 import { Button, Card, Descriptions, Dropdown, Flex, Space } from 'antd';
 import { Link, useOutletContext } from 'react-router-dom';
 import styled from 'styled-components';

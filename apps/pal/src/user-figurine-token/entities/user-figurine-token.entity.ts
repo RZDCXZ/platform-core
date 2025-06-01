@@ -75,11 +75,11 @@ export class UserFigurineTokenDoc extends MongoBaseDoc {
   /**
    * 在此时间后，可以转移
    */
-  @IsOptional()
+  @IsNotEmpty()
   @IsDate()
   @Type(() => Date)
   @Prop()
-  transferUnlockAt?: Date;
+  transferUnlockAt: Date;
 }
 
 export const UserFigurineTokenSchema = helper(

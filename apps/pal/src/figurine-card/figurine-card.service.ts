@@ -238,7 +238,7 @@ export class FigurineCardService {
     figurineCard.uftId = userFigurineToken.id;
     await figurineCard.save();
     //3.获取memberShip中的palId
-    const menberShip = await this.membershipService.get(
+    const menberShip = await this.membershipService.getByUId(
       userFigurineToken.owner,
     );
     return {
