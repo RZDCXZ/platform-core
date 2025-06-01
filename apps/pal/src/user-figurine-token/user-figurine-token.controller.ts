@@ -68,7 +68,7 @@ export class UserFigurineTokenController {
     const owner = await this.membershipService.getByUId(uft.owner);
     res
       .set({
-        "owner-pal-id": owner.palId,
+        "owner-pal-id": owner?.palId || "",
         owner: uft.owner,
         "uft-id": uft.id,
       })
@@ -192,7 +192,7 @@ export class UserFigurineTokenController {
       : null;
     res
       .set({
-        "owner-pal-id": ownerMembership.palId,
+        "owner-pal-id": ownerMembership?.palId || "",
         recipient: userFigurineToken.transferringTo || "",
         "recipient-pal-id": recipientMembership?.palId || "",
       })
@@ -224,7 +224,7 @@ export class UserFigurineTokenController {
       dto,
     );
     const owner = await this.membershipService.getByUId(uft.owner);
-    res.set({ "owner-pal-id": owner.palId }).json(uft);
+    res.set({ "owner-pal-id": owner?.palId || "" }).json(uft);
     return uft;
   }
 
@@ -255,9 +255,9 @@ export class UserFigurineTokenController {
       await this.membershipService.getByUId(transferringTo);
     res
       .set({
-        "owner-pal-id": owner.palId,
+        "owner-pal-id": owner?.palId || "",
         recipient: transferringTo,
-        "recipient-pal-id": recipientMembership.palId,
+        "recipient-pal-id": recipientMembership?.palId || "",
       })
       .json(updatedUserFigurineToken);
 
@@ -291,9 +291,9 @@ export class UserFigurineTokenController {
     res
       .set({
         owner: originalOwner,
-        "owner-pal-id": originalOwnerMembership.palId,
+        "owner-pal-id": originalOwnerMembership?.palId || "",
         recipient: updatedUserFigurineToken.owner,
-        "recipient-pal-id": recipientMembership.palId,
+        "recipient-pal-id": recipientMembership?.palId || "",
       })
       .json(updatedUserFigurineToken);
     return updatedUserFigurineToken;
@@ -327,9 +327,9 @@ export class UserFigurineTokenController {
       await this.membershipService.getByUId(transferringTo);
     res
       .set({
-        "owner-pal-id": owner.palId,
+        "owner-pal-id": owner?.palId || "",
         recipient: transferringTo,
-        "recipient-pal-id": recipientMembership.palId,
+        "recipient-pal-id": recipientMembership?.palId || "",
       })
       .json(updatedUserFigurineToken);
     return updatedUserFigurineToken;

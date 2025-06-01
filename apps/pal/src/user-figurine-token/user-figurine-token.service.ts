@@ -230,6 +230,19 @@ export class UserFigurineTokenService {
         ],
       });
     }
+
+    if (userFigurineToken.owner === membership.uid) {
+      throw new PreconditionFailedException({
+        code: errCodes.USER_FIGURINE_TOKEN_TRANSFER_FORBIDDEN,
+        message: `User figurine token ${userFigurineTokenId} cannot be transferred to the same user.`,
+        details: [
+          {
+            field: "userFigurineTokenId",
+            message: `User figurine token ${userFigurineTokenId} cannot be transferred to the same user.`,
+          },
+        ],
+      });
+    }
     userFigurineToken.transferringTo = membership.uid;
     userFigurineToken.withdrawableAfter = dayjs().add(24, "hours").toDate();
     return userFigurineToken.save();
@@ -272,14 +285,18 @@ export class UserFigurineTokenService {
     }
     const transferringTo = userFigurineToken.transferringTo;
     // 使用 unset 清除 withdrawableAfter 和 transferringTo 字段
-    const updatedUserFigurineToken =
-      await this.userFigurineTokenModel.findByIdAndUpdate(userFigurineTokenId, {
-        $unset: {
-          transferringTo: "",
-          withdrawableAfter: "",
+    const updatedUserFigurineToken = await this.userFigurineTokenModel
+      .findByIdAndUpdate(
+        userFigurineTokenId,
+        {
+          $unset: {
+            transferringTo: "",
+            withdrawableAfter: "",
+          },
         },
-        new: true,
-      });
+        { new: true },
+      )
+      .exec();
     return {
       transferringTo,
       updatedUserFigurineToken,
@@ -320,8 +337,8 @@ export class UserFigurineTokenService {
     }
     const originalOwner = userFigurineToken.owner;
     // 使用 unset 清除 withdrawableAfter 和 transferringTo 字段, 设置 obtainAt 和 owner 字段
-    const updatedUserFigurineToken =
-      await this.userFigurineTokenModel.findByIdAndUpdate(
+    const updatedUserFigurineToken = await this.userFigurineTokenModel
+      .findByIdAndUpdate(
         userFigurineTokenId,
         {
           $unset: {
@@ -334,7 +351,8 @@ export class UserFigurineTokenService {
         {
           new: true,
         },
-      );
+      )
+      .exec();
     return {
       originalOwner,
       updatedUserFigurineToken,
@@ -375,14 +393,18 @@ export class UserFigurineTokenService {
     }
     const transferringTo = userFigurineToken.transferringTo;
     // 使用 unset 清除 withdrawableAfter 和 transferringTo 字段
-    const updatedUserFigurineToken =
-      await this.userFigurineTokenModel.findByIdAndUpdate(userFigurineTokenId, {
-        $unset: {
-          transferringTo: "",
-          withdrawableAfter: "",
+    const updatedUserFigurineToken = await this.userFigurineTokenModel
+      .findByIdAndUpdate(
+        userFigurineTokenId,
+        {
+          $unset: {
+            transferringTo: "",
+            withdrawableAfter: "",
+          },
         },
-        new: true,
-      });
+        { new: true },
+      )
+      .exec();
     return {
       transferringTo,
       updatedUserFigurineToken,

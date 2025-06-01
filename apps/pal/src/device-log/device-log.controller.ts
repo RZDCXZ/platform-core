@@ -105,12 +105,12 @@ export class DeviceLogController {
   })
   @Get("@timeline")
   listDeviceLogsByTimeline(@Query() query: ListDeviceLogByTimelineQuery) {
-    const { userId, virtualDeviceIds, gearIds } = query;
-    if (!userId && !virtualDeviceIds && !gearIds) {
+    const { userId, virtualDeviceIds, gearIds, userIds } = query;
+    if (!userId && !virtualDeviceIds && !gearIds && !userIds) {
       throw new BadRequestException({
         code: errCodes.MISSING_QUERY_PARAMS,
         message:
-          "userId, virtualDeviceIds, or gearIds must be provided, at least one is required.",
+          "userId, userIds, virtualDeviceIds, or gearIds must be provided, at least one is required.",
       });
     }
     const {

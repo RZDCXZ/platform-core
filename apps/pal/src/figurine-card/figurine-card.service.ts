@@ -242,7 +242,7 @@ export class FigurineCardService {
       userFigurineToken.owner,
     );
     return {
-      palId: menberShip?.palId,
+      palId: menberShip?.palId || "",
       figurineCard,
     };
   }
