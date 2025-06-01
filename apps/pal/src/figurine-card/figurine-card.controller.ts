@@ -104,6 +104,9 @@ export class FigurineCardController {
     return figurine;
   }
 
+  /**
+   * Redeem figurineCard by code
+   */
   @ApiOperation({ operationId: "redeemFigurineCard" })
   @ApiOkResponse({
     description: "The card has been redeemed successfully",
@@ -130,6 +133,7 @@ export class FigurineCardController {
     res.set({ "pal-id": palId }).json(figurineCard);
     return figurineCard;
   }
+
   /**
    * Delete figurineCard
    */

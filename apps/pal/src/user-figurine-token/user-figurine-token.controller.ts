@@ -25,20 +25,26 @@ import { Response } from "express";
 
 import { ByWhoInterceptor } from "src/auth/by-who.interceptor";
 import { errCodes } from "src/common";
+import { DeviceLogType } from "src/device-log";
+import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { LogRecord, LogRecordAction } from "src/lib/log";
+import { MembershipService } from "src/membership";
 
 import { CreateUserFigurineTokenDto } from "./dto/create-user-figurine-token.dto";
 import { ListUserFigurineTokenQuery } from "./dto/list-user-figurine-token.dto";
-import { UpdateUserFigurineTokenDto } from "./dto/update-user-figurine-token.dto";
+import { TransferUserFigurineTokenDto } from "./dto/transfer-user-figurine-token.dto";
+import { UpdateUserFigurineTokenDto } from "./dto/update-user-figurine-token.dto copy";
 import { UserFigurineToken } from "./entities/user-figurine-token.entity";
 import { UserFigurineTokenService } from "./user-figurine-token.service";
 
 @ApiTags("user-figurine-tokens")
 @ApiBearerAuth()
 @Controller("user-figurine-tokens")
-@UseInterceptors(ByWhoInterceptor)
+@UseInterceptors(ByWhoInterceptor, DeviceLogInterceptor)
 export class UserFigurineTokenController {
   constructor(
     private readonly userFigurineTokenService: UserFigurineTokenService,
+    private readonly membershipService: MembershipService,
   ) {}
 
   /**
@@ -139,8 +145,172 @@ export class UserFigurineTokenController {
   @ApiOperation({ operationId: "deleteUserFigurineToken" })
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
+  @LogRecord({
+    type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+    action: LogRecordAction.UFT_DESTROYED,
+  })
   @Delete(":userFigurineTokenId")
-  async delete(@Param("userFigurineTokenId") userFigurineTokenId: string) {
+  async delete(
+    @Param("userFigurineTokenId") userFigurineTokenId: string,
+    @Res() res: Response,
+  ) {
+    const userFigurineToken =
+      await this.userFigurineTokenService.get(userFigurineTokenId);
+    if (!userFigurineToken)
+      throw new NotFoundException({
+        code: errCodes.USER_FIGURINE_TOKEN_NOT_FOUND,
+        message: `UserFigurineToken ${userFigurineTokenId} not found.`,
+        details: [
+          {
+            field: "userFigurineTokenId",
+            message: `UserFigurineToken ${userFigurineTokenId} not found.`,
+          },
+        ],
+      });
     await this.userFigurineTokenService.delete(userFigurineTokenId);
+    const ownerMembership = await this.membershipService.getByUId(
+      userFigurineToken.owner,
+    );
+    const recipientMembership = userFigurineToken.transferringTo
+      ? await this.membershipService.getByUId(userFigurineToken.transferringTo)
+      : null;
+    res
+      .set({
+        "owner-pal-id": ownerMembership.palId,
+        recipient: userFigurineToken.transferringTo,
+        "recipient-pal-id": recipientMembership?.palId,
+      })
+      .json();
+    return;
+  }
+
+  /**
+   * Transfer userFigurineToken
+   * This endpoint allows transferring a user figurine token to another user.
+   */
+  @ApiOperation({ operationId: "transferUserFigurineToken" })
+  @ApiOkResponse({
+    description: "The userFigurineToken has been transferred successfully.",
+    type: UserFigurineToken,
+  })
+  @LogRecord({
+    type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+    action: LogRecordAction.UFT_TRANSFERRING,
+  })
+  @Post(":userFigurineTokenId/@transfer")
+  async transfer(
+    @Param("userFigurineTokenId") userFigurineTokenId: string,
+    @Body() dto: TransferUserFigurineTokenDto,
+    @Res() res: Response,
+  ) {
+    const uft = await this.userFigurineTokenService.transfer(
+      userFigurineTokenId,
+      dto,
+    );
+    const owner = await this.membershipService.getByUId(uft.owner);
+    res.set({ "owner-pal-id": owner.palId }).json(uft);
+  }
+
+  /**
+   * Withdraw userFigurineToken
+   * This endpoint allows withdrawing a user figurine token that is currently being transferred.
+   */
+  @ApiOperation({ operationId: "withdrawUserFigurineToken" })
+  @ApiOkResponse({
+    description: "The userFigurineToken has been withdrawn successfully.",
+    type: UserFigurineToken,
+  })
+  @LogRecord({
+    type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+    action: LogRecordAction.UFT_TRANSFER_WITHDRAWN,
+  })
+  @Post(":userFigurineTokenId/@withdraw")
+  async withdraw(
+    @Param("userFigurineTokenId") userFigurineTokenId: string,
+    @Res() res: Response,
+  ) {
+    const { transferringTo, updatedUserFigurineToken } =
+      await this.userFigurineTokenService.withdraw(userFigurineTokenId);
+    const owner = await this.membershipService.getByUId(
+      updatedUserFigurineToken.owner,
+    );
+    const recipientMembership =
+      await this.membershipService.getByUId(transferringTo);
+    res
+      .set({
+        "owner-pal-id": owner.palId,
+        recipient: transferringTo,
+        "recipient-pal-id": recipientMembership.palId,
+      })
+      .json(updatedUserFigurineToken);
+  }
+
+  /**
+   * Accept userFigurineToken
+   */
+  @ApiOperation({ operationId: "acceptUserFigurineToken" })
+  @ApiOkResponse({
+    description: "The userFigurineToken has been accepted successfully.",
+    type: UserFigurineToken,
+  })
+  @LogRecord({
+    type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+    action: LogRecordAction.UFT_TRANSFERED,
+  })
+  @Post(":userFigurineTokenId/@accept")
+  async accept(
+    @Param("userFigurineTokenId") userFigurineTokenId: string,
+    @Res() res: Response,
+  ) {
+    const { originalOwner, updatedUserFigurineToken } =
+      await this.userFigurineTokenService.accept(userFigurineTokenId);
+    const originalOwnerMembership =
+      await this.membershipService.getByUId(originalOwner);
+    const recipientMembership = await this.membershipService.getByUId(
+      updatedUserFigurineToken.owner,
+    );
+    res
+      .set({
+        owner: originalOwner,
+        "owner-pal-id": originalOwnerMembership.palId,
+        recipient: updatedUserFigurineToken.owner,
+        "recipient-pal-id": recipientMembership.palId,
+      })
+      .json(updatedUserFigurineToken);
+  }
+
+  /**
+   * Reject userFigurineToken
+   * This endpoint allows rejecting a user figurine token that is currently being transferred.
+   */
+  @ApiOperation({ operationId: "rejectUserFigurineToken" })
+  @ApiOkResponse({
+    description:
+      "The userFigurineToken transfer has been rejected successfully.",
+    type: UserFigurineToken,
+  })
+  @LogRecord({
+    type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+    action: LogRecordAction.UFT_TRANSFER_REJECT,
+  })
+  @Post(":userFigurineTokenId/@reject")
+  async reject(
+    @Param("userFigurineTokenId") userFigurineTokenId: string,
+    @Res() res: Response,
+  ) {
+    const { transferringTo, updatedUserFigurineToken } =
+      await this.userFigurineTokenService.reject(userFigurineTokenId);
+    const owner = await this.membershipService.getByUId(
+      updatedUserFigurineToken.owner,
+    );
+    const recipientMembership =
+      await this.membershipService.getByUId(transferringTo);
+    res
+      .set({
+        "owner-pal-id": owner.palId,
+        recipient: transferringTo,
+        "recipient-pal-id": recipientMembership.palId,
+      })
+      .json(updatedUserFigurineToken);
   }
 }

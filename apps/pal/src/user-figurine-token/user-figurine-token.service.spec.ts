@@ -18,13 +18,14 @@ import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import { Figurine, FigurineSchema, FigurineService } from "src/figurine";
 import { CreateFigurineDto } from "src/figurine/dto/create-figurine.dto";
+import { MembershipService } from "src/membership";
 import { Tag, TagSchema, TagService } from "src/tag";
 import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 import { UserService } from "src/user/user.service";
 import { Voice, VoiceSchema, VoiceService } from "src/voice";
 
 import { CreateUserFigurineTokenDto } from "./dto/create-user-figurine-token.dto";
-import { UpdateUserFigurineTokenDto } from "./dto/update-user-figurine-token.dto";
+import { UpdateUserFigurineTokenDto } from "./dto/update-user-figurine-token.dto copy";
 import {
   UserFigurineToken,
   UserFigurineTokenSchema,
@@ -161,6 +162,10 @@ describe("UserFigurineTokenService", () => {
         {
           provide: getModelToken(ChatTopic.name),
           useValue: chatTopicModel,
+        },
+        {
+          provide: MembershipService,
+          useValue: { get: jest.fn() },
         },
       ],
     }).compile();

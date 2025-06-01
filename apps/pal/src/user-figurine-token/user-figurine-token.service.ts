@@ -1,15 +1,22 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import {
+  Injectable,
+  NotFoundException,
+  PreconditionFailedException,
+} from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
 import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { Figurine, FigurineDocument, FigurineService } from "src/figurine";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { UserService } from "src/user";
+import { MembershipService } from "src/membership";
 
 import { CreateUserFigurineTokenDto } from "./dto/create-user-figurine-token.dto";
 import { ListUserFigurineTokenQuery } from "./dto/list-user-figurine-token.dto";
-import { UpdateUserFigurineTokenDto } from "./dto/update-user-figurine-token.dto";
+import { TransferUserFigurineTokenDto } from "./dto/transfer-user-figurine-token.dto";
+import { UpdateUserFigurineTokenDto } from "./dto/update-user-figurine-token.dto copy";
 import {
   UserFigurineToken,
   UserFigurineTokenDocument,
@@ -33,7 +40,7 @@ export class UserFigurineTokenService {
     @InjectModel(Figurine.name)
     private readonly figurineModel: Model<FigurineDocument>,
     private readonly figurineService: FigurineService,
-    private readonly userService: UserService,
+    private readonly membershipService: MembershipService,
   ) {}
 
   async checkParams(dto: CreateUserFigurineTokenDto) {
@@ -50,8 +57,10 @@ export class UserFigurineTokenService {
         ],
       });
     }
-    const user = await this.userService.get(dto.owner);
-    if (!user) {
+
+    try {
+      await getUser({ path: { userId: dto.owner } });
+    } catch (error) {
       throw new NotFoundException({
         code: errCodes.USER_NOT_FOUND,
         message: `User ${dto.owner} not found.`,
@@ -67,9 +76,10 @@ export class UserFigurineTokenService {
 
   async create(createDto: CreateUserFigurineTokenDto) {
     await this.checkParams(createDto);
-    const createdUserFigurineToken = new this.userFigurineTokenModel(
-      changeDto(createDto),
-    );
+    const createdUserFigurineToken = new this.userFigurineTokenModel({
+      ...changeDto(createDto),
+      obtainAt: new Date(),
+    });
     const created = await createdUserFigurineToken.save();
     return created;
   }
@@ -160,5 +170,221 @@ export class UserFigurineTokenService {
     return this.userFigurineTokenModel
       .findByIdAndDelete(userFigurineTokenId)
       .exec();
+  }
+
+  async transfer(
+    userFigurineTokenId: string,
+    dto: TransferUserFigurineTokenDto,
+  ): Promise<UserFigurineTokenDocument> {
+    const userFigurineToken = await this.userFigurineTokenModel
+      .findById(userFigurineTokenId)
+      .exec();
+    if (!userFigurineToken) {
+      throw new NotFoundException({
+        code: errCodes.USER_FIGURINE_TOKEN_NOT_FOUND,
+        message: `User figurine token ${userFigurineTokenId} not found.`,
+        details: [
+          {
+            field: "userFigurineTokenId",
+            message: `User figurine token ${userFigurineTokenId} not found.`,
+          },
+        ],
+      });
+    }
+    if (dayjs(userFigurineToken.transferUnlockAt).isSameOrAfter(dayjs())) {
+      throw new PreconditionFailedException({
+        code: errCodes.USER_FIGURINE_TOKEN_LOCKED,
+        message: `User figurine token ${userFigurineTokenId} is locked and cannot be transferred.`,
+        details: [
+          {
+            field: "userFigurineTokenId",
+            message: `User figurine token ${userFigurineTokenId} is locked and cannot be transferred.`,
+          },
+        ],
+      });
+    }
+    if (userFigurineToken.transferringTo) {
+      throw new PreconditionFailedException({
+        code: errCodes.USER_FIGURINE_TOKEN_TRANSFERRING,
+        message: `User figurine token ${userFigurineTokenId} is already transferring.`,
+        details: [
+          {
+            field: "userFigurineTokenId",
+            message: `User figurine token ${userFigurineTokenId} is already transferring.`,
+          },
+        ],
+      });
+    }
+
+    const membership = await this.membershipService.getByPalId(dto.palId);
+    if (!membership) {
+      throw new NotFoundException({
+        code: errCodes.USER_NOT_FOUND,
+        message: `User for ${dto.palId} not found.`,
+        details: [
+          {
+            field: "palId",
+            message: `User for ${dto.palId} not found.`,
+          },
+        ],
+      });
+    }
+    userFigurineToken.transferringTo = membership.uid;
+    userFigurineToken.withdrawableAfter = dayjs().add(24, "hours").toDate();
+    return userFigurineToken.save();
+  }
+
+  async withdraw(userFigurineTokenId: string): Promise<{
+    transferringTo: string;
+    updatedUserFigurineToken: UserFigurineTokenDocument;
+  }> {
+    const userFigurineToken = await this.userFigurineTokenModel
+      .findById(userFigurineTokenId)
+      .exec();
+    if (!userFigurineToken) {
+      throw new NotFoundException({
+        code: errCodes.USER_FIGURINE_TOKEN_NOT_FOUND,
+        message: `User figurine token ${userFigurineTokenId} not found.`,
+        details: [
+          {
+            field: "userFigurineTokenId",
+            message: `User figurine token ${userFigurineTokenId} not found.`,
+          },
+        ],
+      });
+    }
+
+    if (
+      !userFigurineToken.transferringTo ||
+      dayjs(userFigurineToken.withdrawableAfter).isSameOrAfter(dayjs())
+    ) {
+      throw new PreconditionFailedException({
+        code: errCodes.USER_FIGURINE_TOKEN_WITHDRAW_UNABLE,
+        message: `User figurine token ${userFigurineTokenId} is not ready for withdrawal.`,
+        details: [
+          {
+            field: "userFigurineTokenId",
+            message: `User figurine token ${userFigurineTokenId} is not ready for withdrawal.`,
+          },
+        ],
+      });
+    }
+    const transferringTo = userFigurineToken.transferringTo;
+    // 使用 unset 清除 withdrawableAfter 和 transferringTo 字段
+    const updatedUserFigurineToken =
+      await this.userFigurineTokenModel.findByIdAndUpdate(userFigurineTokenId, {
+        $unset: {
+          transferringTo: "",
+          withdrawableAfter: "",
+        },
+        new: true,
+      });
+    return {
+      transferringTo,
+      updatedUserFigurineToken,
+    };
+  }
+
+  async accept(userFigurineTokenId: string): Promise<{
+    originalOwner: string;
+    updatedUserFigurineToken: UserFigurineTokenDocument;
+  }> {
+    const userFigurineToken = await this.userFigurineTokenModel
+      .findById(userFigurineTokenId)
+      .exec();
+    if (!userFigurineToken) {
+      throw new NotFoundException({
+        code: errCodes.USER_FIGURINE_TOKEN_NOT_FOUND,
+        message: `User figurine token ${userFigurineTokenId} not found.`,
+        details: [
+          {
+            field: "userFigurineTokenId",
+            message: `User figurine token ${userFigurineTokenId} not found.`,
+          },
+        ],
+      });
+    }
+
+    if (!userFigurineToken.transferringTo) {
+      throw new PreconditionFailedException({
+        code: errCodes.USER_FIGURINE_TOKEN_NOT_TRANSFERRING,
+        message: `User figurine token ${userFigurineTokenId} is not transferring.`,
+        details: [
+          {
+            field: "userFigurineTokenId",
+            message: `User figurine token ${userFigurineTokenId} is not transferring.`,
+          },
+        ],
+      });
+    }
+    const originalOwner = userFigurineToken.owner;
+    // 使用 unset 清除 withdrawableAfter 和 transferringTo 字段, 设置 obtainAt 和 owner 字段
+    const updatedUserFigurineToken =
+      await this.userFigurineTokenModel.findByIdAndUpdate(
+        userFigurineTokenId,
+        {
+          $unset: {
+            transferringTo: "",
+            withdrawableAfter: "",
+          },
+          obtainAt: new Date(),
+          owner: userFigurineToken.transferringTo,
+        },
+        {
+          new: true,
+        },
+      );
+    return {
+      originalOwner,
+      updatedUserFigurineToken,
+    };
+  }
+
+  async reject(userFigurineTokenId: string): Promise<{
+    transferringTo: string;
+    updatedUserFigurineToken: UserFigurineTokenDocument;
+  }> {
+    const userFigurineToken = await this.userFigurineTokenModel
+      .findById(userFigurineTokenId)
+      .exec();
+    if (!userFigurineToken) {
+      throw new NotFoundException({
+        code: errCodes.USER_FIGURINE_TOKEN_NOT_FOUND,
+        message: `User figurine token ${userFigurineTokenId} not found.`,
+        details: [
+          {
+            field: "userFigurineTokenId",
+            message: `User figurine token ${userFigurineTokenId} not found.`,
+          },
+        ],
+      });
+    }
+
+    if (!userFigurineToken.transferringTo) {
+      throw new PreconditionFailedException({
+        code: errCodes.USER_FIGURINE_TOKEN_NOT_TRANSFERRING,
+        message: `User figurine token ${userFigurineTokenId} is not transferring.`,
+        details: [
+          {
+            field: "userFigurineTokenId",
+            message: `User figurine token ${userFigurineTokenId} is not transferring.`,
+          },
+        ],
+      });
+    }
+    const transferringTo = userFigurineToken.transferringTo;
+    // 使用 unset 清除 withdrawableAfter 和 transferringTo 字段
+    const updatedUserFigurineToken =
+      await this.userFigurineTokenModel.findByIdAndUpdate(userFigurineTokenId, {
+        $unset: {
+          transferringTo: "",
+          withdrawableAfter: "",
+        },
+        new: true,
+      });
+    return {
+      transferringTo,
+      updatedUserFigurineToken,
+    };
   }
 }

@@ -229,6 +229,7 @@ export class FigurineCardService {
       transferUnlockAt: dayjs().add(30, "day").toDate(),
       owner: redeemFigurineCardDto.uId,
       createBy: uid,
+      obtainAt: dayjs().toDate(),
     });
     await userFigurineToken.save();
     //2.更新figurineCard

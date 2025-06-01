@@ -49,11 +49,11 @@ export class UserFigurineTokenDoc extends MongoBaseDoc {
   /**
    * 接收时间
    */
-  @IsOptional()
+  @IsNotEmpty()
   @IsDate()
   @Type(() => Date)
   @Prop()
-  obtainAt?: Date;
+  obtainAt: Date;
 
   /**
    * 转移目标用户 userId

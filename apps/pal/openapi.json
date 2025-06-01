@@ -1,5 +1,5 @@
 {
-  "hash": "9f1f6766a86d0ba89abb44018dcfe1a06af7b4cc608c42ef3f0f2c360212079e",
+  "hash": "a3cebe5f3ac822a56176782b315ce48aeb3d5253a762433522916e63b89044fc",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -16665,6 +16665,7 @@
       "post": {
         "operationId": "redeemFigurineCard",
         "summary": "",
+        "description": "Redeem figurineCard by code",
         "parameters": [
           {
             "name": "searchCriteria",
@@ -17148,6 +17149,176 @@
         "responses": {
           "204": {
             "description": "No content."
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}/@transfer": {
+      "post": {
+        "operationId": "transferUserFigurineToken",
+        "summary": "",
+        "description": "Transfer userFigurineToken\nThis endpoint allows transferring a user figurine token to another user.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransferUserFigurineTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The userFigurineToken has been transferred successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}/@withdraw": {
+      "post": {
+        "operationId": "withdrawUserFigurineToken",
+        "summary": "",
+        "description": "Withdraw userFigurineToken\nThis endpoint allows withdrawing a user figurine token that is currently being transferred.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The userFigurineToken has been withdrawn successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}/@accept": {
+      "post": {
+        "operationId": "acceptUserFigurineToken",
+        "summary": "",
+        "description": "Accept userFigurineToken",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The userFigurineToken has been accepted successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}/@reject": {
+      "post": {
+        "operationId": "rejectUserFigurineToken",
+        "summary": "",
+        "description": "Reject userFigurineToken\nThis endpoint allows rejecting a user figurine token that is currently being transferred.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The userFigurineToken transfer has been rejected successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": ""
           }
         },
         "tags": [
@@ -25030,6 +25201,7 @@
         "required": [
           "figurine",
           "owner",
+          "obtainAt",
           "id"
         ]
       },
@@ -25047,6 +25219,17 @@
             "description": "在此时间后，拥有者可以取消转移"
           }
         }
+      },
+      "TransferUserFigurineTokenDto": {
+        "type": "object",
+        "properties": {
+          "palId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "palId"
+        ]
       },
       "CreateFigurineCardGenRecordDto": {
         "type": "object",

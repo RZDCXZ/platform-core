@@ -116,6 +116,10 @@ export class MembershipService {
     return membership;
   }
 
+  async getByPalId(palId: string): Promise<MembershipDocument> {
+    return await this.membershipModel.findOne({ palId }).exec();
+  }
+
   async update(
     id: string,
     updateDto: UpdateMembershipDto,

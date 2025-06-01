@@ -41,16 +41,30 @@ export class DeviceLogPayloadUftChaned {
   type: string;
 
   /**
-   * 拥有者ID
+   * 拥有者 ID
    */
   @IsNotEmpty()
   @IsMongoId()
   owner: string;
 
   /**
-   * pal ID
+   * 拥有者 Pal ID
    */
   @IsOptional()
   @IsMongoId()
   ownerPalId?: string;
+
+  /**
+   * 接收方 ID
+   */
+  @IsOptional()
+  @IsMongoId()
+  recipient?: string;
+
+  /**
+   * 接收方 Pal ID
+   */
+  @IsOptional()
+  @IsMongoId()
+  recipientPalId?: string;
 }

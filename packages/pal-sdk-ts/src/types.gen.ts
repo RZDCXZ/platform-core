@@ -3522,6 +3522,10 @@ export type Tag = {
     updateBy?: string;
 };
 
+export type TransferUserFigurineTokenDto = {
+    palId: string;
+};
+
 export type Trigger = {
     type: TriggerType;
     /**
@@ -4648,7 +4652,7 @@ export type UserFigurineToken = {
     /**
      * 接收时间
      */
-    obtainAt?: Date;
+    obtainAt: Date;
     /**
      * 转移目标用户 userId
      */
@@ -10604,6 +10608,47 @@ export type DeleteUserFigurineTokenResponse = (void);
 
 export type DeleteUserFigurineTokenError = unknown;
 
+export type TransferUserFigurineTokenData = {
+    body: TransferUserFigurineTokenDto;
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type TransferUserFigurineTokenResponse = (UserFigurineToken | unknown);
+
+export type TransferUserFigurineTokenError = unknown;
+
+export type WithdrawUserFigurineTokenData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type WithdrawUserFigurineTokenResponse = (UserFigurineToken | unknown);
+
+export type WithdrawUserFigurineTokenError = unknown;
+
+export type AcceptUserFigurineTokenData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type AcceptUserFigurineTokenResponse = (UserFigurineToken | unknown);
+
+export type AcceptUserFigurineTokenError = unknown;
+
+export type RejectUserFigurineTokenData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type RejectUserFigurineTokenResponse = (UserFigurineToken | unknown);
+
+export type RejectUserFigurineTokenError = unknown;
+
 export type CreateFigurineCardGenRecordData = {
     body: CreateFigurineCardGenRecordDto;
 };
@@ -12562,6 +12607,42 @@ export type UpdateUserFigurineTokenResponseTransformer = (data: any) => Promise<
 
 export const UpdateUserFigurineTokenResponseTransformer: UpdateUserFigurineTokenResponseTransformer = async (data) => {
     UserFigurineTokenModelResponseTransformer(data);
+    return data;
+};
+
+export type TransferUserFigurineTokenResponseTransformer = (data: any) => Promise<TransferUserFigurineTokenResponse>;
+
+export const TransferUserFigurineTokenResponseTransformer: TransferUserFigurineTokenResponseTransformer = async (data) => {
+    if (data) {
+        UserFigurineTokenModelResponseTransformer(data);
+    }
+    return data;
+};
+
+export type WithdrawUserFigurineTokenResponseTransformer = (data: any) => Promise<WithdrawUserFigurineTokenResponse>;
+
+export const WithdrawUserFigurineTokenResponseTransformer: WithdrawUserFigurineTokenResponseTransformer = async (data) => {
+    if (data) {
+        UserFigurineTokenModelResponseTransformer(data);
+    }
+    return data;
+};
+
+export type AcceptUserFigurineTokenResponseTransformer = (data: any) => Promise<AcceptUserFigurineTokenResponse>;
+
+export const AcceptUserFigurineTokenResponseTransformer: AcceptUserFigurineTokenResponseTransformer = async (data) => {
+    if (data) {
+        UserFigurineTokenModelResponseTransformer(data);
+    }
+    return data;
+};
+
+export type RejectUserFigurineTokenResponseTransformer = (data: any) => Promise<RejectUserFigurineTokenResponse>;
+
+export const RejectUserFigurineTokenResponseTransformer: RejectUserFigurineTokenResponseTransformer = async (data) => {
+    if (data) {
+        UserFigurineTokenModelResponseTransformer(data);
+    }
     return data;
 };
 
