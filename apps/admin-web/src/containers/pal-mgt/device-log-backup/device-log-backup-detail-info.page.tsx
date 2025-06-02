@@ -53,7 +53,7 @@ const LogDetail = ({
         {user && (
           <Link to={`/pal/users/${user.id}/info`}>
             {user?.nickname ||
-              getPhoneNumber({ dialingPrefix: user?.dialingPrefix, phone: user?.phone, defaultValue: undefined }) ||
+              getPhoneNumber({ dialingPrefix: user?.dialingPrefix, phone: user?.phone, defaultValue: '' }) ||
               user?.email ||
               user?.id?.slice(-6)}
           </Link>

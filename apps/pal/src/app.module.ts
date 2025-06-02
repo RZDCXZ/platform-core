@@ -31,6 +31,9 @@ import { DeviceLogModule } from "./device-log";
 import { DgcGenRecordModule } from "./dgc-gen-record";
 import { DiscountOrderTicketModule } from "./discount-order-ticket";
 import { FeedbackModule } from "./feedback";
+import { FigurineModule } from "./figurine";
+import { FigurineCardModule } from "./figurine-card";
+import { FigurineCardGenRecordModule } from "./figurine-card-gen-record";
 import { GearCheckInRecordModule } from "./gear-check-in-record/gear-check-in-record.module";
 import { HelloController } from "./hello.controller";
 import { InboxMessageModule } from "./inbox-message";
@@ -53,6 +56,7 @@ import { TunedLLMModule } from "./tuned-llm";
 import { UploaderModule } from "./uploader";
 import { UserModule } from "./user/user.module";
 import { UserCheckInRecordModule } from "./user-check-in-record/user-check-in-record.module";
+import { UserFigurineTokenModule } from "./user-figurine-token";
 import { VirtualDeviceModule } from "./virtual-device/virtual-device.module";
 import { VoiceModule } from "./voice";
 
@@ -117,6 +121,10 @@ import { VoiceModule } from "./voice";
     UserCheckInRecordModule,
     GearCheckInRecordModule,
     ChatTopicModule,
+    FigurineModule,
+    FigurineCardModule,
+    FigurineCardGenRecordModule,
+    UserFigurineTokenModule,
   ],
   controllers: [HelloController],
   providers: [

@@ -572,6 +572,15 @@ export class VirtualDeviceDoc {
   bindAt?: Date;
 
   /**
+   * 首次绑定物理设备的时间
+   */
+  @IsOptional()
+  @Type(() => Date)
+  @Prop()
+  @IsDate()
+  firstBindAt?: Date;
+
+  /**
    * 解绑物理设备的时间
    */
   @IsOptional()

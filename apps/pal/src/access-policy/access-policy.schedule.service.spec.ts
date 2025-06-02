@@ -22,6 +22,7 @@ import { Plan, PlanSchema, PlanService } from "src/plan";
 import { TagService, Tag, TagSchema } from "src/tag";
 import { TunedLLMService, TunedLLM, TunedLLMSchema } from "src/tuned-llm";
 import { UserService } from "src/user";
+import { UserFigurineTokenService } from "src/user-figurine-token";
 import {
   VirtualDevice,
   VirtualDeviceSchema,
@@ -166,6 +167,10 @@ describe("AccessPolicyScheduleService", () => {
           provide: getModelToken(ChatTopic.name),
           useValue: chatTopicModel,
         },
+        {
+          provide: UserFigurineTokenService,
+          useValue: {},
+        },
       ],
     }).compile();
 
@@ -242,7 +247,7 @@ describe("AccessPolicyScheduleService", () => {
       const accessPolicy = await accessPolicyService.create({
         title: "access-policy",
         displayName: "displayName",
-        scopeLevel: ScopeLevel.NAMESPACE,
+        scopeLevel: ScopeLevel.USER_SCOPE,
         scope: "key",
         resourceType: ResourceType.CHARACTER,
         resource: character.id,

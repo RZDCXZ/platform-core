@@ -38,8 +38,7 @@ export const listAllCharactersWithPolicy = makeAction(
         offset: 0,
       }),
       listAccessPolicies({
-        scope,
-        scopeLevel: ScopeLevelEnum.NAMESPACE,
+        scopes: scope?.map((v) => `${ScopeLevelEnum.USER_SCOPE}:${v}`),
         resourceType: ResourceTypeEnum.CHARACTER,
         limit: 1000,
       }),
@@ -115,7 +114,7 @@ export const setAccessPolicy = makeAction(
       await deleteAccessPolicy(character.accessPolicy.id);
     } else {
       await createAccessPolicy({
-        scopeLevel: ScopeLevelEnum.NAMESPACE,
+        scopeLevel: ScopeLevelEnum.USER_SCOPE,
         resourceType: ResourceTypeEnum.CHARACTER,
         scope,
         resource: character.id,
@@ -144,7 +143,7 @@ export const setAllAccessPolicies = makeAction(
       await Promise.all(
         characters.map(async (character) =>
           createAccessPolicy({
-            scopeLevel: ScopeLevelEnum.NAMESPACE,
+            scopeLevel: ScopeLevelEnum.USER_SCOPE,
             resourceType: ResourceTypeEnum.CHARACTER,
             scope,
             resource: character.id,

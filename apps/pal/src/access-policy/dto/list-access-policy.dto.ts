@@ -5,13 +5,7 @@ import {
   PickType,
 } from "@nestjs/swagger";
 import { Transform, Type } from "class-transformer";
-import {
-  IsBoolean,
-  IsMongoId,
-  IsNumber,
-  IsOptional,
-  IsString,
-} from "class-validator";
+import { IsBoolean, IsNumber, IsOptional, IsString } from "class-validator";
 
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
@@ -22,20 +16,15 @@ import { AccessPolicyDoc } from "../entities/access-policy.entity";
 const sortParams = getSortParams(AccessPolicyDoc);
 
 export class ListAccessPolicyQuery extends IntersectionType(
-  PickType(UpdateAccessPolicyDto, [
-    "title",
-    "resource",
-    "resourceType",
-    "scopeLevel",
-  ] as const),
+  PickType(UpdateAccessPolicyDto, ["resource", "resourceType"] as const),
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**
-   * 按id筛选
+   * title 模糊查询
    */
   @IsOptional()
-  @IsMongoId({ each: true })
-  id?: string[];
+  @IsString()
+  title_like?: string;
 
   /**
    * filters数组的过滤条件，mongodb查询语句的json字符串
@@ -45,19 +34,43 @@ export class ListAccessPolicyQuery extends IntersectionType(
   filters?: string;
 
   /**
-   * scope
+   * scopes查询，每个元素格式为scopeLevel:scope
    */
   @IsOptional()
   @IsString({ each: true })
-  scope?: string[];
+  scopes?: string[];
 
   /**
-   * 排序值
+   * 排序值大于
    */
   @IsOptional()
   @IsNumber()
   @Type(() => Number)
-  displayOrder_gt?: number;
+  "displayOrder_gt"?: number;
+
+  /**
+   * 排序值大于等于
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  "displayOrder_gte"?: number;
+
+  /**
+   * 排序值小于
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  "displayOrder_lt"?: number;
+
+  /**
+   * 排序值小于等于
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  "displayOrder_lte"?: number;
 
   /**
    * 排序参数
@@ -73,5 +86,5 @@ export class ListAccessPolicyQuery extends IntersectionType(
   @IsOptional()
   @Transform(({ value }) => value === "true")
   @IsBoolean()
-  enablePopulate?: boolean;
+  populate?: boolean;
 }

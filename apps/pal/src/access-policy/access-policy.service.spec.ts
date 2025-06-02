@@ -18,9 +18,11 @@ import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import { Order, OrderDocument, OrderSchema, OrderService } from "src/order";
 import { Plan, PlanSchema, PlanService } from "src/plan";
+import { PresetPrompt, PresetPromptSchema } from "src/preset-prompt";
 import { Tag, TagSchema, TagService } from "src/tag";
 import { TunedLLM, TunedLLMSchema } from "src/tuned-llm";
 import { UserService } from "src/user";
+import { UserFigurineTokenService } from "src/user-figurine-token";
 import {
   VirtualDevice,
   VirtualDeviceSchema,
@@ -39,11 +41,15 @@ import {
   ScopeLevelText,
 } from "./entities/access-policy.entity";
 
-const mockAccessPolicy = (resource: string): CreateAccessPolicyDto => ({
+const mockAccessPolicy = (
+  resource: string,
+  scopeLevel: ScopeLevel = ScopeLevel.USER_SCOPE,
+  scope: string = "key",
+): CreateAccessPolicyDto => ({
   title: "access-policy",
   displayName: "displayName",
-  scopeLevel: ScopeLevel.NAMESPACE,
-  scope: "key",
+  scopeLevel,
+  scope,
   resourceType: ResourceType.CHARACTER,
   resource: resource,
   displayOrder: 2,
@@ -86,6 +92,7 @@ jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
 describe("AccessPolicyService", () => {
   let accessPolicyService: AccessPolicyService;
   let characterService: CharacterService;
+  let virtualDeviceService: VirtualDeviceService;
   let tagService: TagService;
   let mongoConnection: Connection;
   let accessPolicyModel: Model<AccessPolicy>;
@@ -94,6 +101,7 @@ describe("AccessPolicyService", () => {
   let tunedLLMModel: Model<TunedLLM>;
   let tagModel: Model<Tag>;
   let virtualDeviceModel: Model<VirtualDevice>;
+  let presetPromptModel: Model<PresetPrompt>;
   let orderModel: Model<OrderDocument>;
   let planModel: Model<Plan>;
   let chatTopicModel: Model<ChatTopic>;
@@ -120,6 +128,11 @@ describe("AccessPolicyService", () => {
       VirtualDevice.name,
       VirtualDeviceSchema,
     );
+    presetPromptModel = mongoConnection.model<PresetPrompt>(
+      PresetPrompt.name,
+      PresetPromptSchema,
+    );
+
     orderModel = mongoConnection.model<OrderDocument>(Order.name, OrderSchema);
     planModel = mongoConnection.model<Plan>(Plan.name, PlanSchema);
     chatTopicModel = mongoConnection.model<ChatTopic>(
@@ -159,6 +172,10 @@ describe("AccessPolicyService", () => {
           provide: getModelToken(VirtualDevice.name),
           useValue: virtualDeviceModel,
         },
+        {
+          provide: getModelToken(PresetPrompt.name),
+          useValue: presetPromptModel,
+        },
         OrderService,
         {
           provide: getModelToken(Order.name),
@@ -175,12 +192,18 @@ describe("AccessPolicyService", () => {
           provide: getModelToken(ChatTopic.name),
           useValue: chatTopicModel,
         },
+        {
+          provide: UserFigurineTokenService,
+          useValue: {},
+        },
       ],
     }).compile();
 
     accessPolicyService = module.get<AccessPolicyService>(AccessPolicyService);
     characterService = module.get<CharacterService>(CharacterService);
     tagService = module.get<TagService>(TagService);
+    virtualDeviceService =
+      module.get<VirtualDeviceService>(VirtualDeviceService);
     (getNamespace as jest.Mock).mockResolvedValue({
       data: {
         id: new ObjectId().toString(),
@@ -414,7 +437,7 @@ describe("AccessPolicyService", () => {
       await accessPolicyService.create({
         title: "access-policy",
         displayName: "displayName",
-        scopeLevel: ScopeLevel.NAMESPACE,
+        scopeLevel: ScopeLevel.USER_SCOPE,
         scope: "key",
         resourceType: ResourceType.CHARACTER,
         resource: character1.id,
@@ -424,7 +447,7 @@ describe("AccessPolicyService", () => {
       await accessPolicyService.create({
         title: "access-policy",
         displayName: "displayName",
-        scopeLevel: ScopeLevel.NAMESPACE,
+        scopeLevel: ScopeLevel.USER_SCOPE,
         scope: "key",
         resourceType: ResourceType.CHARACTER,
         resource: character2.id,
@@ -434,7 +457,7 @@ describe("AccessPolicyService", () => {
       await accessPolicyService.create({
         title: "access-policy",
         displayName: "displayName",
-        scopeLevel: ScopeLevel.NAMESPACE,
+        scopeLevel: ScopeLevel.USER_SCOPE,
         scope: "key",
         resourceType: ResourceType.CHARACTER,
         resource: character3.id,
@@ -477,6 +500,110 @@ describe("AccessPolicyService", () => {
         }),
       });
       expect(result).toHaveLength(2);
+    });
+
+    it("should list accessPolicy with [scopeLevel:scope] scopes", async () => {
+      const character = await characterModel.create({
+        name: "character",
+      });
+
+      await accessPolicyService.create(
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key"),
+      );
+      await accessPolicyService.create(
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key2"),
+      );
+      await accessPolicyService.create(
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key3"),
+      );
+
+      const result = await accessPolicyService.list({
+        scopes: [`${ScopeLevel.USER_SCOPE}:key`],
+      });
+      expect(result).toHaveLength(1);
+    });
+
+    it("should list accessPolicy with [scopeLevel:] scopes", async () => {
+      const character = await characterModel.create({
+        name: "character",
+      });
+
+      await accessPolicyService.create(
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key"),
+      );
+      await accessPolicyService.create(
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key2"),
+      );
+      await accessPolicyService.create(
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key3"),
+      );
+
+      const result = await accessPolicyService.list({
+        scopes: [`${ScopeLevel.USER_SCOPE}:`],
+      });
+      expect(result).toHaveLength(3);
+    });
+
+    it("should list accessPolicy with [:scope] scopes", async () => {
+      const character = await characterModel.create({
+        name: "character",
+      });
+
+      await accessPolicyService.create(
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key"),
+      );
+      await accessPolicyService.create(
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key2"),
+      );
+      await accessPolicyService.create(
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key3"),
+      );
+
+      const result = await accessPolicyService.list({
+        scopes: [":key"],
+      });
+      expect(result).toHaveLength(1);
+    });
+
+    it("should list accessPolicy with multiple scopes", async () => {
+      const character = await characterModel.create({
+        name: "character",
+      });
+
+      await accessPolicyService.create(
+        mockAccessPolicy(character.id, ScopeLevel.USER_SCOPE, "key"),
+      );
+
+      const userId = new ObjectId().toString();
+      await accessPolicyService.create(
+        mockAccessPolicy(character.id, ScopeLevel.USER, userId),
+      );
+
+      const virtualDevice = await virtualDeviceService.create({ uid: userId });
+      await accessPolicyService.create(
+        mockAccessPolicy(
+          character.id,
+          ScopeLevel.VIRTUAL_DEVICE,
+          virtualDevice.id,
+        ),
+      );
+      const gearId = new ObjectId().toString();
+      await accessPolicyService.create(
+        mockAccessPolicy(character.id, ScopeLevel.DEVICE, gearId),
+      );
+
+      await accessPolicyService.create(
+        mockAccessPolicy(character.id, ScopeLevel.CHARACTER, character.id),
+      );
+
+      const result = await accessPolicyService.list({
+        scopes: [
+          `${ScopeLevel.USER_SCOPE}:key`,
+          `${ScopeLevel.USER}:`,
+          `:${virtualDevice.id}`,
+        ],
+      });
+      expect(result).toHaveLength(3);
     });
   });
 
@@ -543,7 +670,7 @@ describe("AccessPolicyService", () => {
       const accessPolicy = await accessPolicyService.create({
         title: "access-policy",
         displayName: "displayName",
-        scopeLevel: ScopeLevel.NAMESPACE,
+        scopeLevel: ScopeLevel.USER_SCOPE,
         scope: "key",
         resourceType: ResourceType.CHARACTER,
         resource: character.id,

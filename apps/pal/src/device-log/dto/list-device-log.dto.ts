@@ -36,6 +36,7 @@ export class ListDeviceLogQuery extends IntersectionType(
     "achievementTypeIds",
     "achievementProgressIds",
     "deviceSeries",
+    "userFigurineTokenIds",
   ] as const),
   OmitType(QueryDto, ["_sort"]),
   PickType(DeviceLogDoc, ["userScope"] as const),

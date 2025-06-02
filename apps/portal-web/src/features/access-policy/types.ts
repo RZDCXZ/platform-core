@@ -5,10 +5,11 @@ import type {
 } from "@haivivi/pal-sdk-ts-fetch";
 
 type ListAccessPolicyQuery = Partial<
-  Pick<AccessPolicy, "scopeLevel" | "resource" | "resourceType" | "title">
+  Pick<AccessPolicy, "resource" | "resourceType">
 > & {
   limit?: number;
   offset?: number;
+  title_like?: string;
   sort?:
     | "createAt"
     | "-createAt"
@@ -17,19 +18,22 @@ type ListAccessPolicyQuery = Partial<
     | "displayOrder"
     | "-displayOrder";
   id?: string[];
-  scope?: string[];
+  scopes?: string[];
   displayOrder_gt?: number;
-  enablePopulate?: boolean;
+  displayOrder_gte?: number;
+  displayOrder_lt?: number;
+  displayOrder_lte?: number;
+  populate?: boolean;
   filters?: string;
 };
 
-type ResourceType = "CHARACTER" | "VOICE" | "CHAT_TOPIC";
+type ResourceType = "CHARACTER" | "VOICE" | "CHAT_TOPIC" | "CHARACTER_FIGURINE";
 
 type ScopeLevel =
-  | "NAMESPACE"
+  | "USER_SCOPE"
   | "USER"
   | "VIRTUAL_DEVICE"
-  | "DEVICE_SERIES"
+  | "DEVICE_SERIES_CODE"
   | "DEVICE"
   | "CHARACTER";
 

@@ -20,6 +20,7 @@ const DeviceLogResourcePage: React.FC = () => {
     achievementTypeIds,
     achievementProgressIds,
     chatTopicIds,
+    userFigurineTokenIds,
   } = deviceLog;
   return (
     <PageBox>
@@ -109,6 +110,17 @@ const DeviceLogResourcePage: React.FC = () => {
                 {chatTopicIds.map((chatTopicId, index) => (
                   <Link key={index} to={`/pal/setting/characters/chat-topics/${chatTopicId}/info`}>
                     {chatTopicId}
+                  </Link>
+                ))}
+              </Space>
+            </Descriptions.Item>
+          )}
+          {userFigurineTokenIds.length > 0 && (
+            <Descriptions.Item label="所涉 UFT">
+              <Space split={<span>;</span>}>
+                {userFigurineTokenIds.map((userFigurineTokenId, index) => (
+                  <Link key={index} to={`/pal/toys/user-figurine-tokens/${userFigurineTokenId}/info`}>
+                    {userFigurineTokenId}
                   </Link>
                 ))}
               </Space>

@@ -15,20 +15,20 @@ import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
 
 export enum ScopeLevel {
-  NAMESPACE = "NAMESPACE",
+  USER_SCOPE = "USER_SCOPE",
   USER = "USER",
   VIRTUAL_DEVICE = "VIRTUAL_DEVICE",
-  DEVICE_SERIES = "DEVICE_SERIES",
+  DEVICE_SERIES_CODE = "DEVICE_SERIES_CODE",
   DEVICE = "DEVICE",
   CHARACTER = "CHARACTER",
 }
 
 export const ScopeLevelText = {
-  [ScopeLevel.NAMESPACE]: "域名",
+  [ScopeLevel.USER_SCOPE]: "域名",
   [ScopeLevel.USER]: "用户",
   [ScopeLevel.VIRTUAL_DEVICE]: "虚拟设备",
   [ScopeLevel.DEVICE]: "设备",
-  [ScopeLevel.DEVICE_SERIES]: "设备系列",
+  [ScopeLevel.DEVICE_SERIES_CODE]: "设备系列",
   [ScopeLevel.CHARACTER]: "角色",
 };
 
@@ -37,12 +37,14 @@ export enum ResourceType {
   CHARACTER = "CHARACTER",
   VOICE = "VOICE",
   CHAT_TOPIC = "CHAT_TOPIC",
+  CHARACTER_FIGURINE = "CHARACTER_FIGURINE",
 }
 
 export const ResourceTypeText = {
   [ResourceType.CHARACTER]: "角色",
   [ResourceType.VOICE]: "声音",
   [ResourceType.CHAT_TOPIC]: "聊天主题",
+  [ResourceType.CHARACTER_FIGURINE]: "小塑像角色",
 };
 
 @Schema()

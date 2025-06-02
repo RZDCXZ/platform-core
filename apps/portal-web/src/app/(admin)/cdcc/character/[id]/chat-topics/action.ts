@@ -35,8 +35,7 @@ export const listAllChatTopicWithPolicy = makeAction(
         offset: 0,
       }),
       listAccessPolicies({
-        scope,
-        scopeLevel: ScopeLevelEnum.CHARACTER,
+        scopes: scope?.map((v) => `${ScopeLevelEnum.CHARACTER}:${v}`),
         resourceType: ResourceTypeEnum.CHAT_TOPIC,
         limit: 1000,
       }),
@@ -161,11 +160,10 @@ export const setDisplayOrder = makeAction(
 export const listAccessPoliciesWithCharacter = makeAction(
   async (scope: string[]) => {
     const { result: policies } = await listAccessPolicies({
-      scope,
-      scopeLevel: ScopeLevelEnum.CHARACTER,
+      scopes: scope.map((v) => `${ScopeLevelEnum.CHARACTER}:${v}`),
       resourceType: ResourceTypeEnum.CHAT_TOPIC,
       limit: 1000,
-      enablePopulate: true,
+      populate: true,
       sort: "displayOrder",
     });
 

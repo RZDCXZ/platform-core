@@ -275,6 +275,9 @@ const VirtualDeviceInfoPage: React.FC = () => {
                   <Descriptions.Item label="绑定时间">
                     {virtualDevice.bindAt ? ymdhms(virtualDevice.bindAt) : '--'}
                   </Descriptions.Item>
+                  <Descriptions.Item label="首次绑定时间">
+                    {virtualDevice.firstBindAt ? ymdhms(virtualDevice.firstBindAt) : '--'}
+                  </Descriptions.Item>
                   <Descriptions.Item label="解绑时间">
                     {' '}
                     {virtualDevice.unbindAt ? ymdhms(virtualDevice.unbindAt) : '--'}

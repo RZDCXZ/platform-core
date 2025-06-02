@@ -93,4 +93,10 @@ export const deviceLogBackupSearchItems: SearchFormItem[] = [
     element: <Input placeholder="请输入聊天主题ID" allowClear />,
     rules: [{ validator: validateMongoId, message: '请输入有效的聊天主题ID' }],
   },
+  {
+    label: 'UFT',
+    name: 'userFigurineTokenIds',
+    element: <Input placeholder="请输入UFT ID" allowClear />,
+    rules: [{ validator: validateMongoId, message: '请输入有效的 UFT ID' }],
+  },
 ];

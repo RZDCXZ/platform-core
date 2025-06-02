@@ -33,6 +33,7 @@ interface HookProp {
   characters: CharacterWithAccessPolicy[];
   accessPolicies: AccessPolicyListResult[];
   tags: Tag[];
+  seriesNo: string;
   seriesId: string;
   seriesName: string;
   total: number;
@@ -44,6 +45,7 @@ interface HookProp {
 const useHook = ({
   characters,
   tags,
+  seriesNo,
   seriesId,
   seriesName,
   pageSize,
@@ -139,12 +141,12 @@ const useHook = ({
     if (!characterInfo) {
       return;
     }
-    await setAccessPolicyInSeries(characterInfo, seriesId);
+    await setAccessPolicyInSeries(characterInfo, seriesId, seriesNo);
   };
 
   const handleSetDisplayOrder = async () => {
     const ids = sortList.map((item) => item.id ?? "");
-    await setDisplayOrder(ids, seriesId);
+    await setDisplayOrder(ids, seriesNo);
   };
 
   const handleSetAllPolicies = async () => {
@@ -157,6 +159,7 @@ const useHook = ({
       await setAllAccessPoliciesInSeries(
         {
           characters: currentPageData,
+          seriesNo,
           seriesId,
         },
         batchOperationType,

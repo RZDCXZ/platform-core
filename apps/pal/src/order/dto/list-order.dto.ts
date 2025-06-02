@@ -23,7 +23,7 @@ export class ListOrderQuery extends IntersectionType(
     "channel",
     "externalId",
   ] as const),
-  OmitType(QueryDto, ["_sort"]),
+  OmitType(QueryDto, ["id", "_sort"]),
   PickType(OrderDoc, ["userScope"] as const),
 ) {
   /**

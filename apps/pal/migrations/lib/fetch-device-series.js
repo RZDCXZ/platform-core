@@ -1,6 +1,6 @@
 const axios = require('axios');
 
-const { SerialNumber } = require('../../dist/src/device-log/utilities/sn');
+const { SerialNumber } = require('../../dist/device-log/utilities/sn');
 
 const auth_endpoint =
   process.env['AUTH_ENDPOINT'] ?? 'https://v13.uat.haivivi.com';

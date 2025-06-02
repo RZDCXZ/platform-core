@@ -57,7 +57,7 @@ const reducers = {
 export const useExport = <K = any, T extends Object = any>(
   list: (params: K) => Response<T[]>,
   columns: XlsxExportColumn<T>[],
-  options?: { onSuccess?: () => void; onFailure?: (error: any) => void; showRowNo?: boolean },
+  options?: { onSuccess?: () => void; onFailure?: (error: any) => void; showRowNo?: boolean; sheetName?: string },
   dataSource?: any[]
 ) => {
   const [state, actions] = useSlice(reducers, initialState);
@@ -112,6 +112,7 @@ export const useExport = <K = any, T extends Object = any>(
           rows: options?.showRowNo ? records.map((item, index) => ({ ...item, rowNo: index + 1 })) : records,
           columns: options?.showRowNo ? [...[{ title: '序号', dataIndex: 'rowNo' }], ...exportColumns] : exportColumns,
           distFile: filename,
+          sheetName: options?.sheetName || 'Sheet1',
         });
 
         actions.success();
