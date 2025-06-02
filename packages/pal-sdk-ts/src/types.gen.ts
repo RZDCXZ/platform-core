@@ -3282,6 +3282,14 @@ export type PublishMessage = {
  */
 export type PublishMessageStatus = 'CREATED' | 'DELIVERING' | 'DELIVERED';
 
+export type RebuildAccessPoliciesDto = {
+    uid: string;
+};
+
+export type RebuildAccessPoliciesResult = {
+    count: number;
+};
+
 export type RedeemByCodeDto = {
     /**
      * 用户 ID
@@ -10112,15 +10120,23 @@ export type SyncAccessPolicyResponse = (void);
 
 export type SyncAccessPolicyError = unknown;
 
-export type CreateTriggerData = {
-    body: CreateTriggerDto;
+export type RebuildAccessPoliciesFromUftData = {
+    body: RebuildAccessPoliciesDto;
 };
 
-export type CreateTriggerResponse = (Trigger);
+export type RebuildAccessPoliciesFromUftResponse = (RebuildAccessPoliciesResult);
 
-export type CreateTriggerError = unknown;
+export type RebuildAccessPoliciesFromUftError = unknown;
 
-export type ListTriggersData = {
+export type CreateUserFigurineTokenData = {
+    body: CreateUserFigurineTokenDto;
+};
+
+export type CreateUserFigurineTokenResponse = (UserFigurineToken);
+
+export type CreateUserFigurineTokenError = unknown;
+
+export type ListUserFigurineTokensData = {
     query?: {
         /**
          * 是否查询总数
@@ -10137,7 +10153,11 @@ export type ListTriggersData = {
         /**
          * 排序参数
          */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'obtainAt' | '-obtainAt' | 'withdrawableAfter' | '-withdrawableAfter' | 'transferUnlockAt' | '-transferUnlockAt';
+        /**
+         * 角色ID
+         */
+        characterId?: string;
         /**
          * 创建时间大于该时间
          */
@@ -10155,25 +10175,45 @@ export type ListTriggersData = {
          */
         createAt_lte?: Date;
         /**
-         * 触发器描述 模糊筛选
+         * 小塑像资源 ID
          */
-        description_like?: string;
+        figurineId?: string;
         /**
          * 按id筛选
          */
         id?: Array<(string)>;
         /**
-         * 唯一key
+         * 拥有者userId
          */
-        key?: string;
+        owner?: string;
         /**
-         * 目标角色
+         * 用来查询与某个用户有关的数据， owner 或 transferringTo
          */
-        target?: string;
+        relatedTo?: string;
         /**
-         * 类型
+         * 转移目标用户 userId
          */
-        type?: Array<TriggerType>;
+        transferringTo?: string;
+        /**
+         * 是否在交易状态
+         */
+        transferringTo_exists?: boolean;
+        /**
+         * 解除锁定时间大于该时间
+         */
+        transferUnlockAt_gt?: Date;
+        /**
+         * 解除锁定时间大于等于该时间
+         */
+        transferUnlockAt_gte?: Date;
+        /**
+         * 解除锁定时间小于该时间
+         */
+        transferUnlockAt_lt?: Date;
+        /**
+         * 解除锁定时间小于等于该时间
+         */
+        transferUnlockAt_lte?: Date;
         /**
          * 更新时间大于该时间
          */
@@ -10190,43 +10230,108 @@ export type ListTriggersData = {
          * 更新时间小于等于该时间
          */
         updateAt_lte?: Date;
+        /**
+         * 可撤销转移时间大于该时间
+         */
+        withdrawableAfter_gt?: Date;
+        /**
+         * 可撤销转移时间大于等于该时间
+         */
+        withdrawableAfter_gte?: Date;
+        /**
+         * 可撤销转移时间小于该时间
+         */
+        withdrawableAfter_lt?: Date;
+        /**
+         * 可撤销转移时间小于等于该时间
+         */
+        withdrawableAfter_lte?: Date;
     };
 };
 
-export type ListTriggersResponse = (Array<Trigger>);
+export type ListUserFigurineTokensResponse = (Array<UserFigurineToken>);
 
-export type ListTriggersError = unknown;
+export type ListUserFigurineTokensError = unknown;
 
-export type GetTriggerData = {
+export type GetUserFigurineTokenData = {
     path: {
-        triggerId: string;
+        userFigurineTokenId: string;
     };
 };
 
-export type GetTriggerResponse = (Trigger);
+export type GetUserFigurineTokenResponse = (UserFigurineToken);
 
-export type GetTriggerError = unknown;
+export type GetUserFigurineTokenError = unknown;
 
-export type UpdateTriggerData = {
-    body: UpdateTriggerDto;
+export type UpdateUserFigurineTokenData = {
+    body: UpdateUserFigurineTokenDto;
     path: {
-        triggerId: string;
+        userFigurineTokenId: string;
     };
 };
 
-export type UpdateTriggerResponse = (Trigger);
+export type UpdateUserFigurineTokenResponse = (UserFigurineToken);
 
-export type UpdateTriggerError = unknown;
+export type UpdateUserFigurineTokenError = unknown;
 
-export type DeleteTriggerData = {
+export type DeleteUserFigurineTokenData = {
     path: {
-        triggerId: string;
+        userFigurineTokenId: string;
     };
 };
 
-export type DeleteTriggerResponse = (void);
+export type DeleteUserFigurineTokenResponse = (void);
 
-export type DeleteTriggerError = unknown;
+export type DeleteUserFigurineTokenError = unknown;
+
+export type TransferUserFigurineTokenData = {
+    body: TransferUserFigurineTokenDto;
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type TransferUserFigurineTokenResponse = (UserFigurineToken | {
+    [key: string]: unknown;
+});
+
+export type TransferUserFigurineTokenError = unknown;
+
+export type WithdrawUserFigurineTokenData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type WithdrawUserFigurineTokenResponse = (UserFigurineToken | {
+    [key: string]: unknown;
+});
+
+export type WithdrawUserFigurineTokenError = unknown;
+
+export type AcceptUserFigurineTokenData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type AcceptUserFigurineTokenResponse = (UserFigurineToken | {
+    [key: string]: unknown;
+});
+
+export type AcceptUserFigurineTokenError = unknown;
+
+export type RejectUserFigurineTokenData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type RejectUserFigurineTokenResponse = (UserFigurineToken | {
+    [key: string]: unknown;
+});
+
+export type RejectUserFigurineTokenError = unknown;
 
 export type CreateFigurineData = {
     body: CreateFigurineDto;
@@ -10452,15 +10557,15 @@ export type RedeemFigurineCardResponse = (FigurineCard);
 
 export type RedeemFigurineCardError = unknown;
 
-export type CreateUserFigurineTokenData = {
-    body: CreateUserFigurineTokenDto;
+export type CreateTriggerData = {
+    body: CreateTriggerDto;
 };
 
-export type CreateUserFigurineTokenResponse = (UserFigurineToken);
+export type CreateTriggerResponse = (Trigger);
 
-export type CreateUserFigurineTokenError = unknown;
+export type CreateTriggerError = unknown;
 
-export type ListUserFigurineTokensData = {
+export type ListTriggersData = {
     query?: {
         /**
          * 是否查询总数
@@ -10477,11 +10582,7 @@ export type ListUserFigurineTokensData = {
         /**
          * 排序参数
          */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'obtainAt' | '-obtainAt' | 'withdrawableAfter' | '-withdrawableAfter' | 'transferUnlockAt' | '-transferUnlockAt';
-        /**
-         * 角色ID
-         */
-        characterId?: string;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
          * 创建时间大于该时间
          */
@@ -10499,45 +10600,25 @@ export type ListUserFigurineTokensData = {
          */
         createAt_lte?: Date;
         /**
-         * 小塑像资源 ID
+         * 触发器描述 模糊筛选
          */
-        figurineId?: string;
+        description_like?: string;
         /**
          * 按id筛选
          */
         id?: Array<(string)>;
         /**
-         * 拥有者userId
+         * 唯一key
          */
-        owner?: string;
+        key?: string;
         /**
-         * 用来查询与某个用户有关的数据， owner 或 transferringTo
+         * 目标角色
          */
-        relatedTo?: string;
+        target?: string;
         /**
-         * 转移目标用户 userId
+         * 类型
          */
-        transferringTo?: string;
-        /**
-         * 是否在交易状态
-         */
-        transferringTo_exists?: boolean;
-        /**
-         * 解除锁定时间大于该时间
-         */
-        transferUnlockAt_gt?: Date;
-        /**
-         * 解除锁定时间大于等于该时间
-         */
-        transferUnlockAt_gte?: Date;
-        /**
-         * 解除锁定时间小于该时间
-         */
-        transferUnlockAt_lt?: Date;
-        /**
-         * 解除锁定时间小于等于该时间
-         */
-        transferUnlockAt_lte?: Date;
+        type?: Array<TriggerType>;
         /**
          * 更新时间大于该时间
          */
@@ -10554,108 +10635,43 @@ export type ListUserFigurineTokensData = {
          * 更新时间小于等于该时间
          */
         updateAt_lte?: Date;
-        /**
-         * 可撤销转移时间大于该时间
-         */
-        withdrawableAfter_gt?: Date;
-        /**
-         * 可撤销转移时间大于等于该时间
-         */
-        withdrawableAfter_gte?: Date;
-        /**
-         * 可撤销转移时间小于该时间
-         */
-        withdrawableAfter_lt?: Date;
-        /**
-         * 可撤销转移时间小于等于该时间
-         */
-        withdrawableAfter_lte?: Date;
     };
 };
 
-export type ListUserFigurineTokensResponse = (Array<UserFigurineToken>);
+export type ListTriggersResponse = (Array<Trigger>);
 
-export type ListUserFigurineTokensError = unknown;
+export type ListTriggersError = unknown;
 
-export type GetUserFigurineTokenData = {
+export type GetTriggerData = {
     path: {
-        userFigurineTokenId: string;
+        triggerId: string;
     };
 };
 
-export type GetUserFigurineTokenResponse = (UserFigurineToken);
+export type GetTriggerResponse = (Trigger);
 
-export type GetUserFigurineTokenError = unknown;
+export type GetTriggerError = unknown;
 
-export type UpdateUserFigurineTokenData = {
-    body: UpdateUserFigurineTokenDto;
+export type UpdateTriggerData = {
+    body: UpdateTriggerDto;
     path: {
-        userFigurineTokenId: string;
+        triggerId: string;
     };
 };
 
-export type UpdateUserFigurineTokenResponse = (UserFigurineToken);
+export type UpdateTriggerResponse = (Trigger);
 
-export type UpdateUserFigurineTokenError = unknown;
+export type UpdateTriggerError = unknown;
 
-export type DeleteUserFigurineTokenData = {
+export type DeleteTriggerData = {
     path: {
-        userFigurineTokenId: string;
+        triggerId: string;
     };
 };
 
-export type DeleteUserFigurineTokenResponse = (void);
+export type DeleteTriggerResponse = (void);
 
-export type DeleteUserFigurineTokenError = unknown;
-
-export type TransferUserFigurineTokenData = {
-    body: TransferUserFigurineTokenDto;
-    path: {
-        userFigurineTokenId: string;
-    };
-};
-
-export type TransferUserFigurineTokenResponse = (UserFigurineToken | {
-    [key: string]: unknown;
-});
-
-export type TransferUserFigurineTokenError = unknown;
-
-export type WithdrawUserFigurineTokenData = {
-    path: {
-        userFigurineTokenId: string;
-    };
-};
-
-export type WithdrawUserFigurineTokenResponse = (UserFigurineToken | {
-    [key: string]: unknown;
-});
-
-export type WithdrawUserFigurineTokenError = unknown;
-
-export type AcceptUserFigurineTokenData = {
-    path: {
-        userFigurineTokenId: string;
-    };
-};
-
-export type AcceptUserFigurineTokenResponse = (UserFigurineToken | {
-    [key: string]: unknown;
-});
-
-export type AcceptUserFigurineTokenError = unknown;
-
-export type RejectUserFigurineTokenData = {
-    path: {
-        userFigurineTokenId: string;
-    };
-};
-
-export type RejectUserFigurineTokenResponse = (UserFigurineToken | {
-    [key: string]: unknown;
-});
-
-export type RejectUserFigurineTokenError = unknown;
+export type DeleteTriggerError = unknown;
 
 export type CreateFigurineCardGenRecordData = {
     body: CreateFigurineCardGenRecordDto;
@@ -12438,11 +12454,20 @@ export const UpdateAccessPolicyResponseTransformer: UpdateAccessPolicyResponseTr
     return data;
 };
 
-export type CreateTriggerResponseTransformer = (data: any) => Promise<CreateTriggerResponse>;
+export type CreateUserFigurineTokenResponseTransformer = (data: any) => Promise<CreateUserFigurineTokenResponse>;
 
-export type TriggerModelResponseTransformer = (data: any) => Trigger;
+export type UserFigurineTokenModelResponseTransformer = (data: any) => UserFigurineToken;
 
-export const TriggerModelResponseTransformer: TriggerModelResponseTransformer = data => {
+export const UserFigurineTokenModelResponseTransformer: UserFigurineTokenModelResponseTransformer = data => {
+    if (data?.obtainAt) {
+        data.obtainAt = new Date(data.obtainAt);
+    }
+    if (data?.withdrawableAfter) {
+        data.withdrawableAfter = new Date(data.withdrawableAfter);
+    }
+    if (data?.transferUnlockAt) {
+        data.transferUnlockAt = new Date(data.transferUnlockAt);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
@@ -12452,31 +12477,31 @@ export const TriggerModelResponseTransformer: TriggerModelResponseTransformer = 
     return data;
 };
 
-export const CreateTriggerResponseTransformer: CreateTriggerResponseTransformer = async (data) => {
-    TriggerModelResponseTransformer(data);
+export const CreateUserFigurineTokenResponseTransformer: CreateUserFigurineTokenResponseTransformer = async (data) => {
+    UserFigurineTokenModelResponseTransformer(data);
     return data;
 };
 
-export type ListTriggersResponseTransformer = (data: any) => Promise<ListTriggersResponse>;
+export type ListUserFigurineTokensResponseTransformer = (data: any) => Promise<ListUserFigurineTokensResponse>;
 
-export const ListTriggersResponseTransformer: ListTriggersResponseTransformer = async (data) => {
+export const ListUserFigurineTokensResponseTransformer: ListUserFigurineTokensResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
-        data.forEach(TriggerModelResponseTransformer);
+        data.forEach(UserFigurineTokenModelResponseTransformer);
     }
     return data;
 };
 
-export type GetTriggerResponseTransformer = (data: any) => Promise<GetTriggerResponse>;
+export type GetUserFigurineTokenResponseTransformer = (data: any) => Promise<GetUserFigurineTokenResponse>;
 
-export const GetTriggerResponseTransformer: GetTriggerResponseTransformer = async (data) => {
-    TriggerModelResponseTransformer(data);
+export const GetUserFigurineTokenResponseTransformer: GetUserFigurineTokenResponseTransformer = async (data) => {
+    UserFigurineTokenModelResponseTransformer(data);
     return data;
 };
 
-export type UpdateTriggerResponseTransformer = (data: any) => Promise<UpdateTriggerResponse>;
+export type UpdateUserFigurineTokenResponseTransformer = (data: any) => Promise<UpdateUserFigurineTokenResponse>;
 
-export const UpdateTriggerResponseTransformer: UpdateTriggerResponseTransformer = async (data) => {
-    TriggerModelResponseTransformer(data);
+export const UpdateUserFigurineTokenResponseTransformer: UpdateUserFigurineTokenResponseTransformer = async (data) => {
+    UserFigurineTokenModelResponseTransformer(data);
     return data;
 };
 
@@ -12567,20 +12592,11 @@ export const RedeemFigurineCardResponseTransformer: RedeemFigurineCardResponseTr
     return data;
 };
 
-export type CreateUserFigurineTokenResponseTransformer = (data: any) => Promise<CreateUserFigurineTokenResponse>;
+export type CreateTriggerResponseTransformer = (data: any) => Promise<CreateTriggerResponse>;
 
-export type UserFigurineTokenModelResponseTransformer = (data: any) => UserFigurineToken;
+export type TriggerModelResponseTransformer = (data: any) => Trigger;
 
-export const UserFigurineTokenModelResponseTransformer: UserFigurineTokenModelResponseTransformer = data => {
-    if (data?.obtainAt) {
-        data.obtainAt = new Date(data.obtainAt);
-    }
-    if (data?.withdrawableAfter) {
-        data.withdrawableAfter = new Date(data.withdrawableAfter);
-    }
-    if (data?.transferUnlockAt) {
-        data.transferUnlockAt = new Date(data.transferUnlockAt);
-    }
+export const TriggerModelResponseTransformer: TriggerModelResponseTransformer = data => {
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
@@ -12590,31 +12606,31 @@ export const UserFigurineTokenModelResponseTransformer: UserFigurineTokenModelRe
     return data;
 };
 
-export const CreateUserFigurineTokenResponseTransformer: CreateUserFigurineTokenResponseTransformer = async (data) => {
-    UserFigurineTokenModelResponseTransformer(data);
+export const CreateTriggerResponseTransformer: CreateTriggerResponseTransformer = async (data) => {
+    TriggerModelResponseTransformer(data);
     return data;
 };
 
-export type ListUserFigurineTokensResponseTransformer = (data: any) => Promise<ListUserFigurineTokensResponse>;
+export type ListTriggersResponseTransformer = (data: any) => Promise<ListTriggersResponse>;
 
-export const ListUserFigurineTokensResponseTransformer: ListUserFigurineTokensResponseTransformer = async (data) => {
+export const ListTriggersResponseTransformer: ListTriggersResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
-        data.forEach(UserFigurineTokenModelResponseTransformer);
+        data.forEach(TriggerModelResponseTransformer);
     }
     return data;
 };
 
-export type GetUserFigurineTokenResponseTransformer = (data: any) => Promise<GetUserFigurineTokenResponse>;
+export type GetTriggerResponseTransformer = (data: any) => Promise<GetTriggerResponse>;
 
-export const GetUserFigurineTokenResponseTransformer: GetUserFigurineTokenResponseTransformer = async (data) => {
-    UserFigurineTokenModelResponseTransformer(data);
+export const GetTriggerResponseTransformer: GetTriggerResponseTransformer = async (data) => {
+    TriggerModelResponseTransformer(data);
     return data;
 };
 
-export type UpdateUserFigurineTokenResponseTransformer = (data: any) => Promise<UpdateUserFigurineTokenResponse>;
+export type UpdateTriggerResponseTransformer = (data: any) => Promise<UpdateTriggerResponse>;
 
-export const UpdateUserFigurineTokenResponseTransformer: UpdateUserFigurineTokenResponseTransformer = async (data) => {
-    UserFigurineTokenModelResponseTransformer(data);
+export const UpdateTriggerResponseTransformer: UpdateTriggerResponseTransformer = async (data) => {
+    TriggerModelResponseTransformer(data);
     return data;
 };
 
