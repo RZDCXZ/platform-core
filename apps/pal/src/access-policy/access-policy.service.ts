@@ -14,6 +14,7 @@ import { ChatTopicService } from "src/chat-topic";
 import { errCodes } from "src/common";
 import { settings } from "src/config";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { UserFigurineTokenService } from "src/user-figurine-token";
 import { VirtualDeviceService } from "src/virtual-device";
 import { VoiceService } from "src/voice";
 
@@ -29,6 +30,7 @@ import {
   ScopeLevel,
   ScopeLevelText,
 } from "./entities/access-policy.entity";
+import { RebuildAccessPoliciesResult } from "./entities/rebuild-access-policies-result.entity";
 
 const buildFiltersQuery = (filters: string) => {
   if (!filters) return {};
@@ -93,6 +95,7 @@ export class AccessPolicyService {
     private readonly characterService: CharacterService,
     private readonly virtualDeviceService: VirtualDeviceService,
     private readonly chatTopicService: ChatTopicService,
+    private readonly userFigurineTokenService: UserFigurineTokenService,
   ) {}
 
   async checkScope(scope: string, scopeLevel: ScopeLevel) {
@@ -537,5 +540,41 @@ export class AccessPolicyService {
         { new: true },
       )
       .exec();
+  }
+
+  async rebuildFromUFT(uid: string): Promise<RebuildAccessPoliciesResult> {
+    // 删除符合条件的数据
+    await this.accessPolicyModel
+      .deleteMany({
+        scope: uid,
+        scopeLevel: ScopeLevel.USER,
+        resourceType: ResourceType.CHARACTER_FIGURINE,
+      })
+      .exec();
+
+    // 根据 uid 查询该用户拥有 uft 的列表
+    const uftList = await this.userFigurineTokenService.list({
+      owner: uid,
+      _limit: 1000, // 假设最多1000个
+    });
+    // 根据 uft.figurine.character 创建 accessPolicy
+    const accessPolicies: AccessPolicyDocument[] = [];
+    for (let index = 0; index < uftList.length; index++) {
+      const uft = uftList[index];
+      if (!uft.figurine || !uft.figurine.character) {
+        continue; // 如果没有 figurine 或 character，跳过
+      }
+      try {
+        const ccessPolicy = await this.create({
+          scope: uid,
+          scopeLevel: ScopeLevel.USER,
+          resourceType: ResourceType.CHARACTER_FIGURINE,
+          resource: uft.figurine.character.id,
+          displayOrder: index,
+        });
+        accessPolicies.push(ccessPolicy);
+      } catch {}
+    }
+    return { count: accessPolicies.length };
   }
 }

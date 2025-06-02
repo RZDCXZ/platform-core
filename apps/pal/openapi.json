@@ -1,5 +1,5 @@
 {
-  "hash": "5c9b0ba0811a8e08db3643d495bd65cb6e8d5f39d250e2729956b6d75bcff41f",
+  "hash": "2a3b916aaf711ea22992e786f143454b0741e12025d10dae66e71cefc37420d9",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -15674,36 +15674,84 @@
         ]
       }
     },
-    "/pal/v1/triggers": {
+    "/pal/v1/access-policies/@rebuildFromUFT": {
       "post": {
-        "operationId": "createTrigger",
+        "operationId": "rebuildAccessPoliciesFromUFT",
         "summary": "",
-        "description": "Create trigger",
+        "description": "Update accessPolicy",
         "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateTriggerDto"
+                "$ref": "#/components/schemas/RebuildAccessPoliciesDto"
               }
             }
           }
         },
         "responses": {
-          "201": {
-            "description": "The trigger has been successfully created.",
+          "200": {
+            "description": "The accessPolicy updated.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Trigger"
+                  "$ref": "#/components/schemas/RebuildAccessPoliciesResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RebuildAccessPoliciesResult"
                 }
               }
             }
           }
         },
         "tags": [
-          "triggers"
+          "access-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-figurine-tokens": {
+      "post": {
+        "operationId": "createUserFigurineToken",
+        "summary": "",
+        "description": "Create userFigurineToken",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserFigurineTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The userFigurineToken has been created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserFigurineToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
         ],
         "security": [
           {
@@ -15712,22 +15760,10 @@
         ]
       },
       "get": {
-        "operationId": "listTriggers",
+        "operationId": "listUserFigurineTokens",
         "summary": "",
-        "description": "List triggers",
+        "description": "List userFigurineTokens",
         "parameters": [
-          {
-            "name": "type",
-            "required": false,
-            "in": "query",
-            "description": "类型",
-            "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/TriggerType"
-              }
-            }
-          },
           {
             "name": "_sort",
             "required": false,
@@ -15738,8 +15774,148 @@
                 "createAt",
                 "-createAt",
                 "updateAt",
-                "-updateAt"
+                "-updateAt",
+                "obtainAt",
+                "-obtainAt",
+                "withdrawableAfter",
+                "-withdrawableAfter",
+                "transferUnlockAt",
+                "-transferUnlockAt"
               ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferringTo_exists",
+            "required": false,
+            "in": "query",
+            "description": "是否在交易状态",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "relatedTo",
+            "required": false,
+            "in": "query",
+            "description": "用来查询与某个用户有关的数据， owner 或 transferringTo",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "characterId",
+            "required": false,
+            "in": "query",
+            "description": "角色ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_gte",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_gt",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_lt",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_lte",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner",
+            "required": false,
+            "in": "query",
+            "description": "拥有者userId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "figurineId",
+            "required": false,
+            "in": "query",
+            "description": "小塑像资源 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferringTo",
+            "required": false,
+            "in": "query",
+            "description": "转移目标用户 userId",
+            "schema": {
               "type": "string"
             }
           },
@@ -15753,33 +15929,6 @@
               "items": {
                 "type": "string"
               }
-            }
-          },
-          {
-            "name": "description_like",
-            "required": false,
-            "in": "query",
-            "description": "触发器描述 模糊筛选",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "target",
-            "required": false,
-            "in": "query",
-            "description": "目标角色",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "key",
-            "required": false,
-            "in": "query",
-            "description": "唯一key",
-            "schema": {
-              "type": "string"
             }
           },
           {
@@ -15893,13 +16042,13 @@
         ],
         "responses": {
           "200": {
-            "description": "A paged array of trigger.",
+            "description": "A paged array of userFigurineTokens.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Trigger"
+                    "$ref": "#/components/schemas/UserFigurineToken"
                   }
                 }
               }
@@ -15907,7 +16056,7 @@
           }
         },
         "tags": [
-          "triggers"
+          "user-figurine-tokens"
         ],
         "security": [
           {
@@ -15916,14 +16065,14 @@
         ]
       }
     },
-    "/pal/v1/triggers/{triggerId}": {
+    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}": {
       "get": {
-        "operationId": "getTrigger",
+        "operationId": "getUserFigurineToken",
         "summary": "",
-        "description": "Find trigger by id",
+        "description": "Find userFigurineToken by id",
         "parameters": [
           {
-            "name": "triggerId",
+            "name": "userFigurineTokenId",
             "required": true,
             "in": "path",
             "schema": {
@@ -15933,18 +16082,18 @@
         ],
         "responses": {
           "200": {
-            "description": "The trigger with expected id.",
+            "description": "Get the userFigurineToken with expected id.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Trigger"
+                  "$ref": "#/components/schemas/UserFigurineToken"
                 }
               }
             }
           }
         },
         "tags": [
-          "triggers"
+          "user-figurine-tokens"
         ],
         "security": [
           {
@@ -15953,12 +16102,12 @@
         ]
       },
       "patch": {
-        "operationId": "updateTrigger",
+        "operationId": "updateUserFigurineToken",
         "summary": "",
-        "description": "Update trigger",
+        "description": "Update userFigurineToken",
         "parameters": [
           {
-            "name": "triggerId",
+            "name": "userFigurineTokenId",
             "required": true,
             "in": "path",
             "schema": {
@@ -15971,25 +16120,25 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateTriggerDto"
+                "$ref": "#/components/schemas/UpdateUserFigurineTokenDto"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "The trigger updated.",
+            "description": "The userFigurineToken updated.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Trigger"
+                  "$ref": "#/components/schemas/UserFigurineToken"
                 }
               }
             }
           }
         },
         "tags": [
-          "triggers"
+          "user-figurine-tokens"
         ],
         "security": [
           {
@@ -15998,12 +16147,12 @@
         ]
       },
       "delete": {
-        "operationId": "deleteTrigger",
+        "operationId": "deleteUserFigurineToken",
         "summary": "",
-        "description": "Delete trigger",
+        "description": "Delete userFigurineToken",
         "parameters": [
           {
-            "name": "triggerId",
+            "name": "userFigurineTokenId",
             "required": true,
             "in": "path",
             "schema": {
@@ -16017,7 +16166,205 @@
           }
         },
         "tags": [
-          "triggers"
+          "user-figurine-tokens"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}/@transfer": {
+      "post": {
+        "operationId": "transferUserFigurineToken",
+        "summary": "",
+        "description": "Transfer userFigurineToken\nThis endpoint allows transferring a user figurine token to another user.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransferUserFigurineTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The userFigurineToken has been transferred successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}/@withdraw": {
+      "post": {
+        "operationId": "withdrawUserFigurineToken",
+        "summary": "",
+        "description": "Withdraw userFigurineToken\nThis endpoint allows withdrawing a user figurine token that is currently being transferred.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The userFigurineToken has been withdrawn successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}/@accept": {
+      "post": {
+        "operationId": "acceptUserFigurineToken",
+        "summary": "",
+        "description": "Accept userFigurineToken",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The userFigurineToken has been accepted successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}/@reject": {
+      "post": {
+        "operationId": "rejectUserFigurineToken",
+        "summary": "",
+        "description": "Reject userFigurineToken\nThis endpoint allows rejecting a user figurine token that is currently being transferred.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The userFigurineToken transfer has been rejected successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
         ],
         "security": [
           {
@@ -16708,36 +17055,36 @@
         ]
       }
     },
-    "/pal/v1/user-figurine-tokens": {
+    "/pal/v1/triggers": {
       "post": {
-        "operationId": "createUserFigurineToken",
+        "operationId": "createTrigger",
         "summary": "",
-        "description": "Create userFigurineToken",
+        "description": "Create trigger",
         "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateUserFigurineTokenDto"
+                "$ref": "#/components/schemas/CreateTriggerDto"
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "The userFigurineToken has been created successfully.",
+            "description": "The trigger has been successfully created.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UserFigurineToken"
+                  "$ref": "#/components/schemas/Trigger"
                 }
               }
             }
           }
         },
         "tags": [
-          "user-figurine-tokens"
+          "triggers"
         ],
         "security": [
           {
@@ -16746,10 +17093,22 @@
         ]
       },
       "get": {
-        "operationId": "listUserFigurineTokens",
+        "operationId": "listTriggers",
         "summary": "",
-        "description": "List userFigurineTokens",
+        "description": "List triggers",
         "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "类型",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/TriggerType"
+              }
+            }
+          },
           {
             "name": "_sort",
             "required": false,
@@ -16760,148 +17119,8 @@
                 "createAt",
                 "-createAt",
                 "updateAt",
-                "-updateAt",
-                "obtainAt",
-                "-obtainAt",
-                "withdrawableAfter",
-                "-withdrawableAfter",
-                "transferUnlockAt",
-                "-transferUnlockAt"
+                "-updateAt"
               ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferringTo_exists",
-            "required": false,
-            "in": "query",
-            "description": "是否在交易状态",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "relatedTo",
-            "required": false,
-            "in": "query",
-            "description": "用来查询与某个用户有关的数据， owner 或 transferringTo",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "characterId",
-            "required": false,
-            "in": "query",
-            "description": "角色ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_gte",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_gt",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_lt",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_lte",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "owner",
-            "required": false,
-            "in": "query",
-            "description": "拥有者userId",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "figurineId",
-            "required": false,
-            "in": "query",
-            "description": "小塑像资源 ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferringTo",
-            "required": false,
-            "in": "query",
-            "description": "转移目标用户 userId",
-            "schema": {
               "type": "string"
             }
           },
@@ -16915,6 +17134,33 @@
               "items": {
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "description_like",
+            "required": false,
+            "in": "query",
+            "description": "触发器描述 模糊筛选",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "target",
+            "required": false,
+            "in": "query",
+            "description": "目标角色",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "required": false,
+            "in": "query",
+            "description": "唯一key",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -17028,13 +17274,13 @@
         ],
         "responses": {
           "200": {
-            "description": "A paged array of userFigurineTokens.",
+            "description": "A paged array of trigger.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/UserFigurineToken"
+                    "$ref": "#/components/schemas/Trigger"
                   }
                 }
               }
@@ -17042,7 +17288,7 @@
           }
         },
         "tags": [
-          "user-figurine-tokens"
+          "triggers"
         ],
         "security": [
           {
@@ -17051,14 +17297,14 @@
         ]
       }
     },
-    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}": {
+    "/pal/v1/triggers/{triggerId}": {
       "get": {
-        "operationId": "getUserFigurineToken",
+        "operationId": "getTrigger",
         "summary": "",
-        "description": "Find userFigurineToken by id",
+        "description": "Find trigger by id",
         "parameters": [
           {
-            "name": "userFigurineTokenId",
+            "name": "triggerId",
             "required": true,
             "in": "path",
             "schema": {
@@ -17068,18 +17314,18 @@
         ],
         "responses": {
           "200": {
-            "description": "Get the userFigurineToken with expected id.",
+            "description": "The trigger with expected id.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UserFigurineToken"
+                  "$ref": "#/components/schemas/Trigger"
                 }
               }
             }
           }
         },
         "tags": [
-          "user-figurine-tokens"
+          "triggers"
         ],
         "security": [
           {
@@ -17088,12 +17334,12 @@
         ]
       },
       "patch": {
-        "operationId": "updateUserFigurineToken",
+        "operationId": "updateTrigger",
         "summary": "",
-        "description": "Update userFigurineToken",
+        "description": "Update trigger",
         "parameters": [
           {
-            "name": "userFigurineTokenId",
+            "name": "triggerId",
             "required": true,
             "in": "path",
             "schema": {
@@ -17106,25 +17352,25 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateUserFigurineTokenDto"
+                "$ref": "#/components/schemas/UpdateTriggerDto"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "The userFigurineToken updated.",
+            "description": "The trigger updated.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UserFigurineToken"
+                  "$ref": "#/components/schemas/Trigger"
                 }
               }
             }
           }
         },
         "tags": [
-          "user-figurine-tokens"
+          "triggers"
         ],
         "security": [
           {
@@ -17133,12 +17379,12 @@
         ]
       },
       "delete": {
-        "operationId": "deleteUserFigurineToken",
+        "operationId": "deleteTrigger",
         "summary": "",
-        "description": "Delete userFigurineToken",
+        "description": "Delete trigger",
         "parameters": [
           {
-            "name": "userFigurineTokenId",
+            "name": "triggerId",
             "required": true,
             "in": "path",
             "schema": {
@@ -17152,205 +17398,7 @@
           }
         },
         "tags": [
-          "user-figurine-tokens"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}/@transfer": {
-      "post": {
-        "operationId": "transferUserFigurineToken",
-        "summary": "",
-        "description": "Transfer userFigurineToken\nThis endpoint allows transferring a user figurine token to another user.",
-        "parameters": [
-          {
-            "name": "userFigurineTokenId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TransferUserFigurineTokenDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The userFigurineToken has been transferred successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserFigurineToken"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "user-figurine-tokens"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}/@withdraw": {
-      "post": {
-        "operationId": "withdrawUserFigurineToken",
-        "summary": "",
-        "description": "Withdraw userFigurineToken\nThis endpoint allows withdrawing a user figurine token that is currently being transferred.",
-        "parameters": [
-          {
-            "name": "userFigurineTokenId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The userFigurineToken has been withdrawn successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserFigurineToken"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "user-figurine-tokens"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}/@accept": {
-      "post": {
-        "operationId": "acceptUserFigurineToken",
-        "summary": "",
-        "description": "Accept userFigurineToken",
-        "parameters": [
-          {
-            "name": "userFigurineTokenId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The userFigurineToken has been accepted successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserFigurineToken"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "user-figurine-tokens"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}/@reject": {
-      "post": {
-        "operationId": "rejectUserFigurineToken",
-        "summary": "",
-        "description": "Reject userFigurineToken\nThis endpoint allows rejecting a user figurine token that is currently being transferred.",
-        "parameters": [
-          {
-            "name": "userFigurineTokenId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The userFigurineToken transfer has been rejected successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserFigurineToken"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "user-figurine-tokens"
+          "triggers"
         ],
         "security": [
           {
@@ -24805,6 +24853,314 @@
           }
         }
       },
+      "RebuildAccessPoliciesDto": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ]
+      },
+      "RebuildAccessPoliciesResult": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "count"
+        ]
+      },
+      "CreateUserFigurineTokenDto": {
+        "type": "object",
+        "properties": {
+          "figurineId": {
+            "type": "string",
+            "description": "小塑像资源 ID"
+          },
+          "owner": {
+            "type": "string",
+            "description": "拥有者userId"
+          }
+        },
+        "required": [
+          "figurineId",
+          "owner"
+        ]
+      },
+      "Figurine": {
+        "type": "object",
+        "properties": {
+          "character": {
+            "description": "角色ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Character"
+              }
+            ]
+          },
+          "figure": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "character",
+          "id"
+        ]
+      },
+      "FigurineCard": {
+        "type": "object",
+        "properties": {
+          "figurine": {
+            "description": "figurine ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Figurine"
+              }
+            ]
+          },
+          "code": {
+            "type": "string",
+            "description": "code 唯一键"
+          },
+          "useAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "使用时间"
+          },
+          "useBy": {
+            "type": "string",
+            "description": "使用者ID"
+          },
+          "genRecordId": {
+            "type": "string",
+            "description": "生成记录ID"
+          },
+          "uftId": {
+            "type": "string",
+            "description": "UFT ID"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "figurine",
+          "code",
+          "id"
+        ]
+      },
+      "UserFigurineToken": {
+        "type": "object",
+        "properties": {
+          "figurine": {
+            "description": "小塑像资源ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Figurine"
+              }
+            ]
+          },
+          "figurineCard": {
+            "description": "F卡资源ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FigurineCard"
+              }
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "description": "拥有者userId"
+          },
+          "obtainAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "接收时间"
+          },
+          "transferringTo": {
+            "type": "string",
+            "description": "转移目标用户 userId"
+          },
+          "withdrawableAfter": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，拥有者可以取消转移"
+          },
+          "transferUnlockAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，可以转移"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "figurine",
+          "owner",
+          "obtainAt",
+          "transferUnlockAt",
+          "id"
+        ]
+      },
+      "UpdateUserFigurineTokenDto": {
+        "type": "object",
+        "properties": {
+          "transferUnlockAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，可以转移"
+          },
+          "withdrawableAfter": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，拥有者可以取消转移"
+          }
+        }
+      },
+      "TransferUserFigurineTokenDto": {
+        "type": "object",
+        "properties": {
+          "palId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "palId"
+        ]
+      },
+      "CreateFigurineDto": {
+        "type": "object",
+        "properties": {
+          "characterId": {
+            "type": "string",
+            "description": "角色ID"
+          },
+          "figure": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        },
+        "required": [
+          "characterId"
+        ]
+      },
+      "UpdateFigurineDto": {
+        "type": "object",
+        "properties": {
+          "figure": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        }
+      },
+      "CreateFigurineCardDto": {
+        "type": "object",
+        "properties": {
+          "figurineId": {
+            "type": "string",
+            "description": "小塑像ID"
+          },
+          "code": {
+            "type": "string",
+            "description": "兑换码"
+          }
+        },
+        "required": [
+          "figurineId",
+          "code"
+        ]
+      },
+      "RedeemFigurineCardDto": {
+        "type": "object",
+        "properties": {
+          "uId": {
+            "type": "string",
+            "description": "兑换用户ID"
+          }
+        },
+        "required": [
+          "uId"
+        ]
+      },
       "TriggerType": {
         "type": "string",
         "description": "类型",
@@ -24973,292 +25329,6 @@
             ]
           }
         }
-      },
-      "CreateFigurineDto": {
-        "type": "object",
-        "properties": {
-          "characterId": {
-            "type": "string",
-            "description": "角色ID"
-          },
-          "figure": {
-            "description": "媒体资源",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          }
-        },
-        "required": [
-          "characterId"
-        ]
-      },
-      "Figurine": {
-        "type": "object",
-        "properties": {
-          "character": {
-            "description": "角色ID",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Character"
-              }
-            ]
-          },
-          "figure": {
-            "description": "媒体资源",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "character",
-          "id"
-        ]
-      },
-      "UpdateFigurineDto": {
-        "type": "object",
-        "properties": {
-          "figure": {
-            "description": "媒体资源",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          }
-        }
-      },
-      "CreateFigurineCardDto": {
-        "type": "object",
-        "properties": {
-          "figurineId": {
-            "type": "string",
-            "description": "小塑像ID"
-          },
-          "code": {
-            "type": "string",
-            "description": "兑换码"
-          }
-        },
-        "required": [
-          "figurineId",
-          "code"
-        ]
-      },
-      "FigurineCard": {
-        "type": "object",
-        "properties": {
-          "figurine": {
-            "description": "figurine ID",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Figurine"
-              }
-            ]
-          },
-          "code": {
-            "type": "string",
-            "description": "code 唯一键"
-          },
-          "useAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "使用时间"
-          },
-          "useBy": {
-            "type": "string",
-            "description": "使用者ID"
-          },
-          "genRecordId": {
-            "type": "string",
-            "description": "生成记录ID"
-          },
-          "uftId": {
-            "type": "string",
-            "description": "UFT ID"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "figurine",
-          "code",
-          "id"
-        ]
-      },
-      "RedeemFigurineCardDto": {
-        "type": "object",
-        "properties": {
-          "uId": {
-            "type": "string",
-            "description": "兑换用户ID"
-          }
-        },
-        "required": [
-          "uId"
-        ]
-      },
-      "CreateUserFigurineTokenDto": {
-        "type": "object",
-        "properties": {
-          "figurineId": {
-            "type": "string",
-            "description": "小塑像资源 ID"
-          },
-          "owner": {
-            "type": "string",
-            "description": "拥有者userId"
-          }
-        },
-        "required": [
-          "figurineId",
-          "owner"
-        ]
-      },
-      "UserFigurineToken": {
-        "type": "object",
-        "properties": {
-          "figurine": {
-            "description": "小塑像资源ID",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Figurine"
-              }
-            ]
-          },
-          "figurineCard": {
-            "description": "F卡资源ID",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FigurineCard"
-              }
-            ]
-          },
-          "owner": {
-            "type": "string",
-            "description": "拥有者userId"
-          },
-          "obtainAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "接收时间"
-          },
-          "transferringTo": {
-            "type": "string",
-            "description": "转移目标用户 userId"
-          },
-          "withdrawableAfter": {
-            "format": "date-time",
-            "type": "string",
-            "description": "在此时间后，拥有者可以取消转移"
-          },
-          "transferUnlockAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "在此时间后，可以转移"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "figurine",
-          "owner",
-          "obtainAt",
-          "transferUnlockAt",
-          "id"
-        ]
-      },
-      "UpdateUserFigurineTokenDto": {
-        "type": "object",
-        "properties": {
-          "transferUnlockAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "在此时间后，可以转移"
-          },
-          "withdrawableAfter": {
-            "format": "date-time",
-            "type": "string",
-            "description": "在此时间后，拥有者可以取消转移"
-          }
-        }
-      },
-      "TransferUserFigurineTokenDto": {
-        "type": "object",
-        "properties": {
-          "palId": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "palId"
-        ]
       },
       "CreateFigurineCardGenRecordDto": {
         "type": "object",

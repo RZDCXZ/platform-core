@@ -22,6 +22,7 @@ import { PresetPrompt, PresetPromptSchema } from "src/preset-prompt";
 import { Tag, TagSchema, TagService } from "src/tag";
 import { TunedLLM, TunedLLMSchema } from "src/tuned-llm";
 import { UserService } from "src/user";
+import { UserFigurineTokenService } from "src/user-figurine-token";
 import {
   VirtualDevice,
   VirtualDeviceSchema,
@@ -190,6 +191,10 @@ describe("AccessPolicyService", () => {
         {
           provide: getModelToken(ChatTopic.name),
           useValue: chatTopicModel,
+        },
+        {
+          provide: UserFigurineTokenService,
+          useValue: {},
         },
       ],
     }).compile();

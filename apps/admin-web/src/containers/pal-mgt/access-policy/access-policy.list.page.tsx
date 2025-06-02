@@ -1,8 +1,9 @@
 import { ListAccessPolicyRequest } from '@haivivi/pal-sdk-ts';
-import { message } from 'antd';
+import { Button, message, Tooltip } from 'antd';
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import folderSyncIcon from 'src/assets/folder-sync.svg';
 import { AdTable } from 'src/components/antd/ad-table';
 import { SearchForm } from 'src/components/antd/search-form';
 import { useAccessPolicyList } from 'src/features/access-policy/crud';
@@ -64,6 +65,15 @@ const AccessPolicyListPage: React.FC = () => {
 
       <AdTable
         loading={listState.loading}
+        extraTools={
+          <Tooltip title="重建用户访问策略">
+            <Button
+              type="text"
+              style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
+              icon={<img style={{ width: '16px' }} alt="重建用户访问策略" src={folderSyncIcon} />}
+            />
+          </Tooltip>
+        }
         title="访问策略"
         onAddNew={handleOpenEditor}
         columns={columns}
