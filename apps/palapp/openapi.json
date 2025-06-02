@@ -1,5 +1,5 @@
 {
-  "hash": "f8ed96915e70bd772153f87b8854f5b25aa2fc343a3cd510236e67ead3707737",
+  "hash": "f6c2895de9862c59044bf2dccc292dc82cd7f50fe34380df2e94ded5142faaf4",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -2108,6 +2108,18 @@
             "required": false,
             "in": "query",
             "description": "类别",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "chatTopicIds",
+            "required": false,
+            "in": "query",
+            "description": "聊天主题 ID 数组",
             "schema": {
               "type": "array",
               "items": {

@@ -753,12 +753,18 @@ export class VirtualDeviceService {
     uid: string,
     query: PalAppListVirtualDeviceLogQuery,
   ): Promise<ListVirtualDeviceLogResult> {
-    const { _sort, ...rest } = query;
+    const { _sort, chatTopicIds, ...rest } = query;
+    const _chatTopicIds = chatTopicIds
+      ? Array.isArray(chatTopicIds)
+        ? chatTopicIds
+        : [chatTopicIds]
+      : undefined;
     const res = await listDeviceLogsByTimeline({
       query: {
         virtualDeviceIds: [virtualDeviceId],
         userId: uid,
         ...(_sort && { _sort: _sort }),
+        ...(_chatTopicIds && { chatTopicIds: _chatTopicIds }),
         ...rest,
       } as ListDeviceLogsByTimelineData,
     });

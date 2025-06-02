@@ -2917,6 +2917,10 @@ export type ListVirtualDeviceLogsData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
+         * 聊天主题 ID 数组
+         */
+        chatTopicIds?: Array<(string)>;
+        /**
          * 发生时间大于该时间
          */
         createAt_gt?: Date;
