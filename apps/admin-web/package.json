@@ -15,7 +15,7 @@
     "@faker-js/faker": "^8.4.1",
     "@haivivi/aiot-sdk-ts": "^1.42.0",
     "@haivivi/auth-sdk-ts": "1.50.0-pr-215-52e2533941",
-    "@haivivi/pal-sdk-ts": "1.51.4-pr-427-5c9b0ba081",
+    "@haivivi/pal-sdk-ts": "1.51.4-pr-427-2a3b916aaf",
     "@haivivi/pms-sdk-ts": "1.50.0-pr-269-ea51571491",
     "@haivivi/portal-sdk-ts-fetch": "workspace:*",
     "@haivivi/push-sdk-ts-fetch": "workspace:*",

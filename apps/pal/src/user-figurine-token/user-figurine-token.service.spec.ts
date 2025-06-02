@@ -6,6 +6,7 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
+import { AccessPolicyService } from "src/access-policy";
 import {
   Character,
   CharacterSchema,
@@ -166,6 +167,10 @@ describe("UserFigurineTokenService", () => {
         {
           provide: MembershipService,
           useValue: { get: jest.fn() },
+        },
+        {
+          provide: AccessPolicyService,
+          useValue: { rebuildFromUFT: jest.fn() },
         },
       ],
     }).compile();

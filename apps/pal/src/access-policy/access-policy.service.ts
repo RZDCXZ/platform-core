@@ -2,7 +2,9 @@ import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { getNamespace, getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
+  forwardRef,
   HttpStatus,
+  Inject,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
@@ -95,6 +97,7 @@ export class AccessPolicyService {
     private readonly characterService: CharacterService,
     private readonly virtualDeviceService: VirtualDeviceService,
     private readonly chatTopicService: ChatTopicService,
+    @Inject(forwardRef(() => UserFigurineTokenService))
     private readonly userFigurineTokenService: UserFigurineTokenService,
   ) {}
 
@@ -543,6 +546,22 @@ export class AccessPolicyService {
   }
 
   async rebuildFromUFT(uid: string): Promise<RebuildAccessPoliciesResult> {
+    // 检查 uid 是否有效
+    try {
+      await getUser({ path: { userId: uid } });
+    } catch {
+      throw new NotFoundException({
+        code: errCodes.USER_NOT_FOUND,
+        message: `User ${uid} not found.`,
+        details: [
+          {
+            field: "uid",
+            message: `User ${uid} not found.`,
+          },
+        ],
+      });
+    }
+
     // 删除符合条件的数据
     await this.accessPolicyModel
       .deleteMany({

@@ -1,10 +1,8 @@
 import { Button, Form, Input, message, Space } from 'antd';
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { styled } from 'styled-components';
 
-import { useApi } from 'src/lib/react-api';
-import { ApiError, pal, passPalApiErrors } from 'src/services';
+import { pal, passPalApiErrors } from 'src/services';
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -25,37 +23,29 @@ const Body = styled.div`
   justify-content: center;
 `;
 
-export default function FigurineCardRedeemPage() {
+export default function RebuildAccessPolicyPage() {
   const [form] = Form.useForm();
   const nav = useNavigate();
-  const { id: figurineCardId } = useParams();
-  const [errorMessage, setErrorMessage] = useState('');
-
-  const onSuccess = () => {
-    message.success('重建成功');
-    // 清空表单
-    form.resetFields();
-    nav(`/pal/gtm/figurine-cards/${figurineCardId}/info`);
-  };
-
-  const onFailure = (err: ApiError) => {
-    const ne = passPalApiErrors(err, {});
-    setErrorMessage(ne?.message[ne?.keys?.[0]] || ne?.message || 'F 卡兑换失败');
-  };
-
-  const [{ loading }, redeemFigurineCard] = useApi(pal.redeemFigurineCard, { onSuccess, onFailure });
 
   const handleFinished = async (values) => {
-    try {
-      await redeemFigurineCard({
-        searchCriteria: figurineCardId,
+    pal
+      .rebuildAccessPoliciesFromUFT({
         body: {
-          uId: values.uid,
+          uid: values.uid,
         },
+      })
+      .then((res) => {
+        message.success('重建用户访问策略' + res.data.count + '条');
+        nav(`/pal/access-policy`);
+      })
+      .catch((err) => {
+        const ne = passPalApiErrors(err.response.data, {});
+        if (ne.keys) {
+          ne.keys.forEach((key) => form.setFields([{ name: key, errors: [ne.message[key]] }]));
+        } else {
+          message.error(ne.message as string);
+        }
       });
-    } catch (error) {
-      console.error(error);
-    }
   };
 
   return (
@@ -72,12 +62,12 @@ export default function FigurineCardRedeemPage() {
           wrapperCol={{ span: 18 }}
         >
           <Form.Item label="用户 ID" name="uid" rules={[{ required: true, message: '请输入用户 ID' }]}>
-            <Input placeholder="请输入" onChange={() => setErrorMessage('')} />
+            <Input placeholder="请输入" />
           </Form.Item>
 
           <Form.Item wrapperCol={{ offset: 6, span: 18 }}>
             <Space>
-              <Button type="primary" htmlType="submit" loading={loading} disabled={!!errorMessage}>
+              <Button type="primary" htmlType="submit">
                 保存
               </Button>
               <Button type="default" onClick={() => nav(-1)}>

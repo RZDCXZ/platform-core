@@ -2,6 +2,7 @@
 import { SmileOutlined } from '@ant-design/icons';
 import { Navigate } from 'react-router-dom';
 
+import RebuildAccessPolicyPage from 'src/containers/pal-mgt/access-policy/access-policy-rebuild.page';
 import AccessPolicyDebugPage from 'src/containers/pal-mgt/access-policy/access-policy.debug';
 import AccessPolicyDetailLayout from 'src/containers/pal-mgt/access-policy/access-policy.detail.layout';
 import AccessPolicyInfoPage from 'src/containers/pal-mgt/access-policy/access-policy.info';
@@ -867,6 +868,11 @@ export const palMgtEntries: Entry[] = [
             path: 'new',
             title: '新建',
             element: <PolicyEditorPage />,
+          },
+          {
+            path: 'rebuild-from-uft',
+            title: '重建用户访问策略',
+            element: <RebuildAccessPolicyPage />,
           },
           {
             path: 'edit',

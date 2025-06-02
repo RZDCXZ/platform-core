@@ -1671,6 +1671,10 @@ export type CreateVirtualDeviceDto = {
      */
     avatar?: string;
     /**
+     * 首次绑定物理设备的时间
+     */
+    firstBindAt?: Date;
+    /**
      * 角色ID
      */
     characterId?: string;
@@ -4758,6 +4762,10 @@ export type VirtualDevice = {
      */
     bindAt?: Date;
     /**
+     * 首次绑定物理设备的时间
+     */
+    firstBindAt?: Date;
+    /**
      * 解绑物理设备的时间
      */
     unbindAt?: Date;
@@ -4882,6 +4890,10 @@ export type VirtualDeviceWithChar = {
      * 绑定物理设备的时间
      */
     bindAt?: Date;
+    /**
+     * 首次绑定物理设备的时间
+     */
+    firstBindAt?: Date;
     /**
      * 解绑物理设备的时间
      */
@@ -11213,6 +11225,9 @@ export const VirtualDeviceModelResponseTransformer: VirtualDeviceModelResponseTr
     if (data?.bindAt) {
         data.bindAt = new Date(data.bindAt);
     }
+    if (data?.firstBindAt) {
+        data.firstBindAt = new Date(data.firstBindAt);
+    }
     if (data?.unbindAt) {
         data.unbindAt = new Date(data.unbindAt);
     }
@@ -11316,6 +11331,9 @@ export const VirtualDeviceWithCharModelResponseTransformer: VirtualDeviceWithCha
     }
     if (data?.bindAt) {
         data.bindAt = new Date(data.bindAt);
+    }
+    if (data?.firstBindAt) {
+        data.firstBindAt = new Date(data.firstBindAt);
     }
     if (data?.unbindAt) {
         data.unbindAt = new Date(data.unbindAt);

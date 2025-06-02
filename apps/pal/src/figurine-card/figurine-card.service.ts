@@ -1,6 +1,8 @@
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
+  forwardRef,
+  Inject,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
@@ -10,6 +12,7 @@ import dayjs from "@repo/ts-utils/dayjs";
 import { isMongoId } from "class-validator";
 import { Model } from "mongoose";
 
+import { AccessPolicyService } from "src/access-policy";
 import { errCodes } from "src/common";
 import { Figurine, FigurineDocument, FigurineService } from "src/figurine";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
@@ -39,6 +42,8 @@ export class FigurineCardService {
     private readonly userFigurineTokenModel: Model<UserFigurineTokenDocument>,
     private readonly figurineService: FigurineService,
     private readonly membershipService: MembershipService,
+    @Inject(forwardRef(() => AccessPolicyService))
+    private readonly accessPolicyService: AccessPolicyService,
   ) {}
 
   async create(createDto: CreateFigurineCardDto) {
@@ -232,15 +237,21 @@ export class FigurineCardService {
       obtainAt: dayjs().toDate(),
     });
     await userFigurineToken.save();
+
+    // 更新 access policy
+    await this.accessPolicyService.rebuildFromUFT(redeemFigurineCardDto.uId);
+
     //2.更新figurineCard
     figurineCard.useBy = redeemFigurineCardDto.uId;
     figurineCard.useAt = dayjs().toDate();
     figurineCard.uftId = userFigurineToken.id;
     await figurineCard.save();
+
     //3.获取memberShip中的palId
     const menberShip = await this.membershipService.getByUId(
       userFigurineToken.owner,
     );
+
     return {
       palId: menberShip?.palId || "",
       figurineCard,

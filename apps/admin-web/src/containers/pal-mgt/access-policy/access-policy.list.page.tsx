@@ -12,7 +12,12 @@ import { useSearch } from 'src/hook/search';
 import { getAccessPolicyColumns } from './access-policy.column';
 import { accessPolicySearchItems } from './access-policy.search';
 
-type SearchValues = ListAccessPolicyRequest & {};
+type SearchValues = ListAccessPolicyRequest & {
+  scope?: string;
+  scopeLevel?: string;
+  resource?: string;
+  resourceType?: string;
+};
 
 type SearchFormProps = {
   onSearch: (values: SearchValues) => void;
@@ -22,7 +27,13 @@ type SearchFormProps = {
 const defaultQuery: SearchValues = { _limit: 10, _offset: 0, _sort: ListAccessPolicyRequest.Sort.DISPLAY_ORDER };
 
 const toQuery = (values: SearchValues): ListAccessPolicyRequest => {
-  return { ...defaultQuery, ...values };
+  console.log('toQuery', values);
+  const { scope, scopeLevel, ...rest } = values;
+  // 将 scope 和 resource 转换为对应的类型
+  if (scope || scopeLevel) {
+    rest.scopes = [`${scopeLevel || ''}:${scope || ''}`];
+  }
+  return { ...defaultQuery, ...rest };
 };
 
 const AccessPolicyListPage: React.FC = () => {
@@ -68,9 +79,10 @@ const AccessPolicyListPage: React.FC = () => {
         extraTools={
           <Tooltip title="重建用户访问策略">
             <Button
-              type="text"
+              type="link"
+              href="/pal/access-policy/rebuild-from-uft"
               style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-              icon={<img style={{ width: '16px' }} alt="重建用户访问策略" src={folderSyncIcon} />}
+              icon={<img style={{ width: '18px' }} alt="重建用户访问策略" src={folderSyncIcon} />}
             />
           </Tooltip>
         }

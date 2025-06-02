@@ -529,6 +529,14 @@ export class PalAppVirtualDeviceDoc {
   bindAt?: Date;
 
   /**
+   * 首次绑定物理设备的时间
+   */
+  @IsOptional()
+  @Type(() => Date)
+  @IsDate()
+  firstBindAt?: Date;
+
+  /**
    * 解绑物理设备的时间
    */
   @IsOptional()
@@ -720,6 +728,7 @@ export class PalAppVirtualDevice extends IntersectionType(
     const palappVD = new PalAppVirtualDevice();
     palappVD.avatar = vd.avatar;
     palappVD.bindAt = vd.bindAt;
+    palappVD.firstBindAt = vd.firstBindAt;
     palappVD.unbindAt = vd.unbindAt;
     palappVD.characterId = vd.characterId;
     palappVD.chatTopicId = vd.chatTopicId;

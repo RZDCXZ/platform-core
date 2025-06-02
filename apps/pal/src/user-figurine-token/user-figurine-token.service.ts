@@ -1,5 +1,7 @@
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
+  forwardRef,
+  Inject,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
@@ -8,6 +10,7 @@ import { InjectModel } from "@nestjs/mongoose";
 import dayjs from "@repo/ts-utils/dayjs";
 import { Model } from "mongoose";
 
+import { AccessPolicyService } from "src/access-policy";
 import { errCodes } from "src/common";
 import { Figurine, FigurineDocument, FigurineService } from "src/figurine";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
@@ -41,6 +44,8 @@ export class UserFigurineTokenService {
     private readonly figurineModel: Model<FigurineDocument>,
     private readonly figurineService: FigurineService,
     private readonly membershipService: MembershipService,
+    @Inject(forwardRef(() => AccessPolicyService))
+    private readonly accessPolicyService: AccessPolicyService,
   ) {}
 
   async checkParams(dto: CreateUserFigurineTokenDto) {
@@ -82,6 +87,8 @@ export class UserFigurineTokenService {
       transferUnlockAt: dayjs().add(30, "day").toDate(),
     });
     const created = await createdUserFigurineToken.save();
+    // 更新 access policy
+    await this.accessPolicyService.rebuildFromUFT(createDto.owner);
     return created;
   }
 
@@ -168,9 +175,12 @@ export class UserFigurineTokenService {
   }
 
   async delete(userFigurineTokenId: string) {
-    return this.userFigurineTokenModel
+    const deleted = await this.userFigurineTokenModel
       .findByIdAndDelete(userFigurineTokenId)
       .exec();
+    // 更新 access policy
+    await this.accessPolicyService.rebuildFromUFT(deleted.owner);
+    return deleted;
   }
 
   async transfer(
@@ -353,6 +363,11 @@ export class UserFigurineTokenService {
         },
       )
       .exec();
+    // 更新 access policy
+    await this.accessPolicyService.rebuildFromUFT(originalOwner);
+    await this.accessPolicyService.rebuildFromUFT(
+      updatedUserFigurineToken.owner,
+    );
     return {
       originalOwner,
       updatedUserFigurineToken,

@@ -593,6 +593,10 @@ export type PalAppCreateVirtualDeviceDto = {
      */
     avatar?: string;
     /**
+     * 首次绑定物理设备的时间
+     */
+    firstBindAt?: Date;
+    /**
      * 解绑物理设备的时间
      */
     unbindAt?: Date;
@@ -1875,6 +1879,10 @@ export type PalAppVirtualDevice = {
      * 绑定物理设备的时间
      */
     bindAt?: Date;
+    /**
+     * 首次绑定物理设备的时间
+     */
+    firstBindAt?: Date;
     /**
      * 解绑物理设备的时间
      */
@@ -4097,6 +4105,9 @@ export const PalAppPresetPromptModelResponseTransformer: PalAppPresetPromptModel
 export const PalAppVirtualDeviceModelResponseTransformer: PalAppVirtualDeviceModelResponseTransformer = data => {
     if (data?.bindAt) {
         data.bindAt = new Date(data.bindAt);
+    }
+    if (data?.firstBindAt) {
+        data.firstBindAt = new Date(data.firstBindAt);
     }
     if (data?.unbindAt) {
         data.unbindAt = new Date(data.unbindAt);

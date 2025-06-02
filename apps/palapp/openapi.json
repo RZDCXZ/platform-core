@@ -1,5 +1,5 @@
 {
-  "hash": "a79d7a06415326875d5263288b9bdecd968f6399dbadaa057632b30dd3ca7e4a",
+  "hash": "f8ed96915e70bd772153f87b8854f5b25aa2fc343a3cd510236e67ead3707737",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -6020,6 +6020,11 @@
             "type": "string",
             "description": "角色头像"
           },
+          "firstBindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "首次绑定物理设备的时间"
+          },
           "unbindAt": {
             "format": "date-time",
             "type": "string",
@@ -6337,6 +6342,11 @@
             "format": "date-time",
             "type": "string",
             "description": "绑定物理设备的时间"
+          },
+          "firstBindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "首次绑定物理设备的时间"
           },
           "unbindAt": {
             "format": "date-time",

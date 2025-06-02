@@ -19,6 +19,7 @@ export const accessPolicyResourceTypeUiList = [
   { value: ResourceType.VOICE, text: '声音' },
   { value: ResourceType.CHARACTER, text: '角色' },
   { value: ResourceType.CHAT_TOPIC, text: '聊天主题' },
+  { value: ResourceType.CHARACTER_FIGURINE, text: '小塑像角色' },
 ];
 
 export const toAccessPolicyResourceTypeText = (resourceType: ResourceType) =>
@@ -51,8 +52,12 @@ export const toAccessPolicyResourceUrl = (resourceType: ResourceType, id: string
     return `/pal/setting/characters/voices/info/${id}`;
   }
 
-  if (resourceType === ResourceType.CHARACTER) {
+  if (resourceType === ResourceType.CHARACTER || resourceType === ResourceType.CHARACTER_FIGURINE) {
     return `/pal/setting/characters/characters/${id}/info`;
+  }
+
+  if (resourceType === ResourceType.CHAT_TOPIC) {
+    return `/pal/setting/characters/chat-topics/${id}/info`;
   }
 
   return null;

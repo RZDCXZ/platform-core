@@ -1,5 +1,5 @@
 {
-  "hash": "2a3b916aaf711ea22992e786f143454b0741e12025d10dae66e71cefc37420d9",
+  "hash": "17b46b0e30999d7593b052b914189b30e88e73decc9dae65cd9d405eec985e23",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -18391,6 +18391,11 @@
             "type": "string",
             "description": "绑定物理设备的时间"
           },
+          "firstBindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "首次绑定物理设备的时间"
+          },
           "unbindAt": {
             "format": "date-time",
             "type": "string",
@@ -20420,6 +20425,11 @@
             "type": "string",
             "description": "角色头像"
           },
+          "firstBindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "首次绑定物理设备的时间"
+          },
           "characterId": {
             "type": "string",
             "description": "角色ID"
@@ -20738,6 +20748,11 @@
             "format": "date-time",
             "type": "string",
             "description": "绑定物理设备的时间"
+          },
+          "firstBindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "首次绑定物理设备的时间"
           },
           "unbindAt": {
             "format": "date-time",

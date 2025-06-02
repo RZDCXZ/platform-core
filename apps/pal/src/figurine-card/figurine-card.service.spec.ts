@@ -5,6 +5,7 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
+import { AccessPolicyService } from "src/access-policy";
 import { CharacterService } from "src/character";
 import { settings } from "src/config";
 import {
@@ -104,6 +105,10 @@ describe("FigurineCardService", () => {
         {
           provide: MembershipService,
           useValue: { get: jest.fn() },
+        },
+        {
+          provide: AccessPolicyService,
+          useValue: {},
         },
       ],
     }).compile();

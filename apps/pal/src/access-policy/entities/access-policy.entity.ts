@@ -44,7 +44,7 @@ export const ResourceTypeText = {
   [ResourceType.CHARACTER]: "角色",
   [ResourceType.VOICE]: "声音",
   [ResourceType.CHAT_TOPIC]: "聊天主题",
-  [ResourceType.CHARACTER_FIGURINE]: "小塑像",
+  [ResourceType.CHARACTER_FIGURINE]: "小塑像角色",
 };
 
 @Schema()

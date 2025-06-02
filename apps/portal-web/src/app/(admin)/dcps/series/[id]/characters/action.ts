@@ -94,14 +94,18 @@ export const listAllCharacterInSeries = makeAction(
 );
 
 export const setAccessPolicyInSeries = makeAction(
-  async (character: CharacterWithAccessPolicy, seriesId: string) => {
+  async (
+    character: CharacterWithAccessPolicy,
+    seriesId: string,
+    seriesNo: string,
+  ) => {
     if (character.accessPolicy) {
       await deleteAccessPolicy(character.accessPolicy.id);
     } else {
       await createAccessPolicy({
         scopeLevel: ScopeLevelEnum.DEVICE_SERIES_CODE,
         resourceType: ResourceTypeEnum.CHARACTER,
-        scope: seriesId,
+        scope: seriesNo,
         resource: character.id,
         displayOrder: dayjs().unix(),
       });
@@ -114,9 +118,11 @@ export const setAllAccessPoliciesInSeries = makeAction(
   async (
     {
       characters: input,
+      seriesNo,
       seriesId,
     }: {
       characters: CharacterWithAccessPolicy[];
+      seriesNo: string;
       seriesId: string;
     },
     operation: "put" | "remove",
@@ -128,7 +134,7 @@ export const setAllAccessPoliciesInSeries = makeAction(
           createAccessPolicy({
             scopeLevel: ScopeLevelEnum.DEVICE_SERIES_CODE,
             resourceType: ResourceTypeEnum.CHARACTER,
-            scope: seriesId,
+            scope: seriesNo,
             resource: character.id,
             displayOrder: dayjs().unix(),
           }),
@@ -148,9 +154,9 @@ export const setAllAccessPoliciesInSeries = makeAction(
   },
 );
 
-export const getDeviceSeriesName = makeAction(async (id: string) => {
+export const getDeviceSeriesDetail = makeAction(async (id: string) => {
   const series = await getDeviceSeries(id);
-  return series?.seriesName;
+  return series;
 });
 
 export const setDisplayOrder = makeAction(
