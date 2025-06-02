@@ -16,6 +16,7 @@ import {
 } from "src/lib/log";
 
 import { DeviceLogService } from "./device-log.service";
+import { CreateDeviceLogUftChanedDto } from "./dto/create-device-log-uft-chaned.dto";
 import { CreateDeviceLogUserPointUpdatedDto } from "./dto/create-device-log-user-point-updated.dto";
 import { CreateDeviceLogVdAchievementUpdatedDto } from "./dto/create-device-log-vd-achievement-updated.dto";
 import { CreateDeviceLogVdBindingChangedDto } from "./dto/create-device-log-vd-binding-changed.dto";
@@ -28,6 +29,7 @@ import { CreateDeviceLogVdMitUpdatedDto } from "./dto/create-device-log-vd-mit-u
 import { CreateDeviceLogVdReportCreatedDto } from "./dto/create-device-log-vd-report-created.dto";
 import { CreateDeviceLogVdUpdatedDto } from "./dto/create-device-log-vd-updated.dto";
 import { DeviceLogSource, DeviceLogType } from "./entities/device-log.entity";
+import { UftOwnershipChangedType } from "./entities/payload-uft-chaned.entity";
 import { UserPointUpdateType } from "./entities/payload-user-point-updated.entity";
 import { VdInvitationType } from "./entities/payload-vd-invitation.entity";
 
@@ -394,6 +396,133 @@ export class DeviceLogInterceptor implements NestInterceptor {
       },
     };
   }
+  private buildDtoForUftMint({
+    response,
+    userId,
+  }: RecordLogDto): CreateDeviceLogUftChanedDto {
+    return {
+      source: DeviceLogSource.USER,
+      type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+      userId: userId,
+      userIds: [response.getHeader("owner")],
+      userFigurineTokenIds: [response.getHeader("uft-id")],
+      payload: {
+        type: UftOwnershipChangedType.MINT,
+        owner: response.getHeader("owner"),
+        ownerPalId: response.getHeader("owner-pal-id"),
+      },
+    };
+  }
+
+  private buildDtoForUftTransferring({
+    request,
+    response,
+    responseBody,
+    userId,
+  }: RecordLogDto): CreateDeviceLogUftChanedDto {
+    return {
+      source: DeviceLogSource.USER,
+      type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+      userId: userId,
+      userIds: [responseBody.owner, responseBody.transferringTo],
+      userFigurineTokenIds: [responseBody.id],
+      payload: {
+        type: UftOwnershipChangedType.TRANSFERRING,
+        owner: responseBody.owner,
+        ownerPalId: response.getHeader("owner-pal-id"),
+        recipient: responseBody.transferringTo,
+        recipientPalId: request.body.palId,
+      },
+    };
+  }
+
+  private buildDtoForUftWithdraw({
+    response,
+    responseBody,
+    userId,
+  }: RecordLogDto): CreateDeviceLogUftChanedDto {
+    return {
+      source: DeviceLogSource.USER,
+      type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+      userId: userId,
+      userIds: [responseBody.owner, response.getHeader("recipient")],
+      userFigurineTokenIds: [responseBody.id],
+      payload: {
+        type: UftOwnershipChangedType.TRANSFER_WITHDRAWN,
+        owner: responseBody.owner,
+        ownerPalId: response.getHeader("owner-pal-id"),
+        recipient: response.getHeader("recipient"),
+        recipientPalId: response.getHeader("recipient-pal-id"),
+      },
+    };
+  }
+
+  private buildDtoForUftAccept({
+    response,
+    responseBody,
+    userId,
+  }: RecordLogDto): CreateDeviceLogUftChanedDto {
+    return {
+      source: DeviceLogSource.USER,
+      type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+      userId: userId,
+      userIds: [response.getHeader("owner"), response.getHeader("recipient")],
+      userFigurineTokenIds: [responseBody.id],
+      payload: {
+        type: UftOwnershipChangedType.TRANSFERED,
+        owner: response.getHeader("owner"),
+        ownerPalId: response.getHeader("owner-pal-id"),
+        recipient: response.getHeader("recipient"),
+        recipientPalId: response.getHeader("recipient-pal-id"),
+      },
+    };
+  }
+
+  private buildDtoForUftReject({
+    response,
+    responseBody,
+    userId,
+  }: RecordLogDto): CreateDeviceLogUftChanedDto {
+    return {
+      source: DeviceLogSource.USER,
+      type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+      userId: userId,
+      userIds: [responseBody.owner, response.getHeader("recipient")],
+      userFigurineTokenIds: [responseBody.id],
+      payload: {
+        type: UftOwnershipChangedType.TRANSFER_REJECT,
+        owner: responseBody.owner,
+        ownerPalId: response.getHeader("owner-pal-id"),
+        recipient: response.getHeader("recipient"),
+        recipientPalId: response.getHeader("recipient-pal-id"),
+      },
+    };
+  }
+
+  private buildDtoForUftDelete({
+    response,
+    responseBody,
+    userId,
+  }: RecordLogDto): CreateDeviceLogUftChanedDto {
+    const userIds = [responseBody.owner];
+    if (response.getHeader("recipient")) {
+      userIds.push(response.getHeader("recipient"));
+    }
+    return {
+      source: DeviceLogSource.USER,
+      type: DeviceLogType.UFT_OWNERSHIP_CHANED,
+      userId: userId,
+      userIds: userIds,
+      userFigurineTokenIds: [responseBody.id],
+      payload: {
+        type: UftOwnershipChangedType.DESTROYED,
+        owner: responseBody.owner,
+        ownerPalId: response.getHeader("owner-pal-id"),
+        recipient: response.getHeader("recipient") || "",
+        recipientPalId: response.getHeader("recipient-pal-id") || "",
+      },
+    };
+  }
 
   private getLogFun(options: LogRecordOptions): {
     buildDto: any;
@@ -404,6 +533,42 @@ export class DeviceLogInterceptor implements NestInterceptor {
     let buildDto: any;
     let createLog: any;
     switch (key) {
+      case `${DeviceLogType.UFT_OWNERSHIP_CHANED}.${LogRecordAction.UFT_MINT}`:
+        buildDto = this.buildDtoForUftMint;
+        createLog = this.deviceLogService.createUftChanedLog.bind(
+          this.deviceLogService,
+        );
+        break;
+      case `${DeviceLogType.UFT_OWNERSHIP_CHANED}.${LogRecordAction.UFT_TRANSFERRING}`:
+        buildDto = this.buildDtoForUftTransferring;
+        createLog = this.deviceLogService.createUftChanedLog.bind(
+          this.deviceLogService,
+        );
+        break;
+      case `${DeviceLogType.UFT_OWNERSHIP_CHANED}.${LogRecordAction.UFT_TRANSFER_WITHDRAWN}`:
+        buildDto = this.buildDtoForUftWithdraw;
+        createLog = this.deviceLogService.createUftChanedLog.bind(
+          this.deviceLogService,
+        );
+        break;
+      case `${DeviceLogType.UFT_OWNERSHIP_CHANED}.${LogRecordAction.UFT_TRANSFERED}`:
+        buildDto = this.buildDtoForUftAccept;
+        createLog = this.deviceLogService.createUftChanedLog.bind(
+          this.deviceLogService,
+        );
+        break;
+      case `${DeviceLogType.UFT_OWNERSHIP_CHANED}.${LogRecordAction.UFT_TRANSFER_REJECT}`:
+        buildDto = this.buildDtoForUftReject;
+        createLog = this.deviceLogService.createUftChanedLog.bind(
+          this.deviceLogService,
+        );
+        break;
+      case `${DeviceLogType.UFT_OWNERSHIP_CHANED}.${LogRecordAction.UFT_DESTROYED}`:
+        buildDto = this.buildDtoForUftDelete;
+        createLog = this.deviceLogService.createUftChanedLog.bind(
+          this.deviceLogService,
+        );
+        break;
       case DeviceLogType.VD_CREATED:
         buildDto = this.buildDtoForVdCreated;
         createLog = this.deviceLogService.createVdCreatedLog.bind(

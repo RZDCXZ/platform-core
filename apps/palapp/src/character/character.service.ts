@@ -1,11 +1,8 @@
 import {
-  CharacterType,
   getCharacter,
   getVirtualDevice,
   listAccessPolicy,
   ListAccessPolicyData,
-  listCharacters,
-  ListCharactersData,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { HttpStatus, Injectable, NotFoundException } from "@nestjs/common";
 
@@ -14,7 +11,6 @@ import { errCodes } from "src/common";
 import { SerialNumber } from "src/device";
 import { VirtualDeviceService } from "src/virtual-device";
 
-import { PalAppListCharacterQuery as PalAppListCharacterQueryByPolicy } from "./dto/list-character-by-policy.dto";
 import { PalAppListCharacterQuery } from "./dto/list-character.dto";
 import { PalAppCharacter } from "./entities/character.entity";
 
@@ -28,50 +24,27 @@ export type ListCharacterChatTopicResult = {
   count: number;
 };
 
-const buildFiltersQuery = (type: CharacterType, tagIds: string[]) => {
-  if (!type && !tagIds) {
-    return;
-  }
-  const filters = {};
-  if (type) {
-    filters["$all"] = `type:${type}`;
-  }
-  if (tagIds) {
-    filters["$in"] = Array.isArray(tagIds)
-      ? tagIds.map((tagId) => `tagId:${tagId}`)
-      : `tagId:${tagIds}`;
-  }
-  return JSON.stringify(filters);
-};
-
 @Injectable()
 export class CharacterService {
   constructor(
     private readonly virtualDeviceService: VirtualDeviceService,
     private readonly chatTopicService: ChatTopicService,
   ) {}
-  async listByPolicy(
-    query: PalAppListCharacterQueryByPolicy,
-    ns: string,
-  ): Promise<ListCharacterResult> {
-    const {
-      type,
-      tagIds,
-      name_like: title,
-      virtualDeviceId,
-      series,
-      ...rest
-    } = query;
-    const filters = buildFiltersQuery(type, tagIds);
-    const listQuery = {
-      title,
-      filters,
-      resourceType: "CHARACTER",
-      enablePopulate: true,
-      ...rest,
-    };
 
-    if (virtualDeviceId) {
+  async list(
+    query: PalAppListCharacterQuery,
+    ns: string,
+    uid: string,
+  ): Promise<ListCharacterResult> {
+    const { type, series, virtualDeviceId, figurine, ...rest } = query;
+    const scopes: string[] = [];
+    let seriesArray = series;
+    if (typeof series === "number") {
+      seriesArray = [series];
+    }
+    if (seriesArray?.length) {
+      scopes.push(...seriesArray.map((v) => `DEVICE_SERIES_CODE:${v}`));
+    } else if (virtualDeviceId) {
       const virtualDeviceResult = await getVirtualDevice({
         path: { virtualDeviceId },
       });
@@ -89,76 +62,25 @@ export class CharacterService {
       }
       const virtualDevice = virtualDeviceResult.data;
       const { gearId, deviceSn } = virtualDevice;
-
-      let hasDevicePolicy = !!gearId && !!deviceSn;
-
-      if (hasDevicePolicy) {
-        const [gp, sp] = await Promise.all([
-          // 使用virtualDevice的gearId过滤
-          listAccessPolicy({
-            query: {
-              scope: [gearId],
-              scopeLevel: "DEVICE",
-              _limit: 1,
-            },
-          }),
-          // 使用deviceSn的series过滤
-          listAccessPolicy({
-            query: {
-              scope: [SerialNumber.decodeSn(deviceSn).model.toString()],
-              scopeLevel: "DEVICE_SERIES",
-              _limit: 1,
-            },
-          }),
-        ]);
-        if (gp.data.length > 0) {
-          listQuery["scope"] = gearId;
-          listQuery["scopeLevel"] = "DEVICE";
-        } else if (sp.data.length > 0) {
-          listQuery["scope"] = SerialNumber.decodeSn(deviceSn).model.toString();
-          listQuery["scopeLevel"] = "DEVICE_SERIES";
-        } else {
-          hasDevicePolicy = false;
-        }
-      }
-
-      if (!hasDevicePolicy) {
-        // 使用当前用户的scope过滤
-        listQuery["scope"] = ns;
-        listQuery["scopeLevel"] = "NAMESPACE";
-      }
-    } else if (series) {
-      // 使用查询参数中的series过滤
-      listQuery["scope"] = series;
-      listQuery["scopeLevel"] = "DEVICE_SERIES";
-    } else {
-      // 使用当前用户的scope过滤
-      listQuery["scope"] = ns;
-      listQuery["scopeLevel"] = "NAMESPACE";
+      gearId && scopes.push(`DEVICE:${gearId}`);
+      deviceSn &&
+        scopes.push(
+          `DEVICE_SERIES_CODE:${SerialNumber.decodeSn(deviceSn).model.toString()}`,
+        );
     }
-
+    scopes.push(`USER_SCOPE:${ns}`);
+    scopes.push(`USER:${uid}`);
+    const resourceType = figurine ? "CHARACTER_FIGURINE" : "CHARACTER";
     const res = await listAccessPolicy({
-      query: listQuery,
+      query: {
+        scopes,
+        ...(type && { filters: `type:${type}` }),
+        resourceType,
+        ...rest,
+        populate: true,
+      },
     } as ListAccessPolicyData);
     const list = res.data.map(({ character }) =>
-      PalAppCharacter.transToInstance(character),
-    );
-    const count = Number(res.response.headers.get("x-total-count"));
-    return {
-      list,
-      count,
-    };
-  }
-
-  async list(query: PalAppListCharacterQuery): Promise<ListCharacterResult> {
-    const { type, ...rest } = query;
-    const res = await listCharacters({
-      query: {
-        ...rest,
-        type: type,
-      },
-    } as ListCharactersData);
-    const list = res.data.map((character) =>
       PalAppCharacter.transToInstance(character),
     );
     const count = Number(res.response.headers.get("x-total-count"));
@@ -175,27 +97,5 @@ export class CharacterService {
       },
     });
     return PalAppCharacter.transToInstance(res.data);
-  }
-
-  async getCharacterChatTopics(
-    id: string,
-  ): Promise<ListCharacterChatTopicResult> {
-    const accessPoliciesRes = await listAccessPolicy({
-      query: {
-        scope: [id],
-        scopeLevel: "CHARACTER",
-        resourceType: "CHAT_TOPIC",
-        enablePopulate: true,
-      },
-    });
-
-    const list = accessPoliciesRes.data.map(({ chatTopic }) => chatTopic);
-    const count = Number(
-      accessPoliciesRes.response.headers.get("x-total-count"),
-    );
-    return {
-      list,
-      count,
-    };
   }
 }

@@ -13,7 +13,7 @@ export const POST = async (req: NextRequest) => {
 
   const rawFile = body.file;
   const dir = (body.dir as string) || "";
-  const hashFile = Boolean(body.hashFile);
+  const hashFile = Boolean(body.hashFile || true);
   const shouldDownload = body.download === "true";
 
   try {

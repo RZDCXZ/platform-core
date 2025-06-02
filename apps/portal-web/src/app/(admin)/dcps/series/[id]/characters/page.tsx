@@ -1,4 +1,5 @@
 import { lodash } from "@repo/ts-utils/lodash";
+import { notFound } from "next/navigation";
 
 import { listAllTags } from "@/app/(admin)/dcpam/partners/[id]/characters/action";
 import { PageContainer } from "@/components/page-container";
@@ -11,7 +12,7 @@ import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import {
-  getDeviceSeriesName,
+  getDeviceSeriesDetail,
   listAccessPoliciesWithCharacter,
   listAllCharacterInSeries,
 } from "./action";
@@ -40,7 +41,7 @@ const toQuery = (
     }),
     scope,
     sort: "displayOrder",
-    scopeLevel: ScopeLevelEnum.NAMESPACE,
+    scopeLevel: ScopeLevelEnum.USER_SCOPE,
   };
 };
 
@@ -50,14 +51,18 @@ async function CharacterListPage(props: {
 }) {
   const searchParams = await props.searchParams;
   const params = await props.params;
+  const { data: series } = await getDeviceSeriesDetail(params.id);
+  if (!series) {
+    return notFound();
+  }
   const charactersResp = await listAllCharacterInSeries(
-    toQuery([params.id], searchParams),
+    toQuery([String(series.seriesNo)], searchParams),
   );
-  const { data: seriesName = "" } = await getDeviceSeriesName(params.id);
+
   const { data: tags = [] } = await listAllTags({});
 
   const { data: accessPolicies = [] } = await listAccessPoliciesWithCharacter([
-    params.id,
+    String(series.seriesNo),
   ]);
   return (
     <PageContainer
@@ -83,7 +88,8 @@ async function CharacterListPage(props: {
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
         seriesId={params.id}
-        seriesName={seriesName}
+        seriesNo={String(series.seriesNo)}
+        seriesName={series.seriesName}
         sorting={
           lodash.isArray(searchParams.sort)
             ? searchParams.sort[0]

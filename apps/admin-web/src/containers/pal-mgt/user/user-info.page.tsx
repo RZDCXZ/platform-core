@@ -48,6 +48,7 @@ const UserInfoPage: React.FC = () => {
           </Descriptions.Item>
           <Descriptions.Item label="gtm标签">{membership?.gtmLabels?.join(';') || '--'}</Descriptions.Item>
           <Descriptions.Item label="积分余额">{membership.pointBalance}</Descriptions.Item>
+          <Descriptions.Item label="Pal ID">{membership?.palId}</Descriptions.Item>
         </InfoDescriptions>
       </Card>
     </PageBox>

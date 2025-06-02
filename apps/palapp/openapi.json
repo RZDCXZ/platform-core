@@ -1,5 +1,5 @@
 {
-  "hash": "5e0042f89338cdc8f566f9cec71af8aceb4378394f0312a073258bb74ca558e0",
+  "hash": "f8ed96915e70bd772153f87b8854f5b25aa2fc343a3cd510236e67ead3707737",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -547,197 +547,6 @@
         ]
       }
     },
-    "/palapp/v1/characters/@byPolicy": {
-      "get": {
-        "operationId": "listCharactersByPolicy",
-        "summary": "",
-        "description": "List characters with policy",
-        "parameters": [
-          {
-            "name": "type",
-            "required": false,
-            "in": "query",
-            "description": "类型",
-            "schema": {
-              "$ref": "#/components/schemas/CharacterType"
-            }
-          },
-          {
-            "name": "tagIds",
-            "required": false,
-            "in": "query",
-            "description": "标签",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "name_like",
-            "required": false,
-            "in": "query",
-            "description": "名称 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "virtualDeviceId",
-            "required": false,
-            "in": "query",
-            "description": "虚拟设备 ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "series",
-            "required": false,
-            "in": "query",
-            "description": "系列编码列表",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              }
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_count",
-            "required": false,
-            "in": "query",
-            "description": "是否查询总数",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "createAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A paged array of characters.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/PalAppCharacter"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "characters"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
     "/palapp/v1/characters": {
       "get": {
         "operationId": "listCharacters",
@@ -754,59 +563,9 @@
             }
           },
           {
-            "name": "_sort",
+            "name": "title_like",
             "required": false,
             "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt",
-                "deviceNum",
-                "-deviceNum",
-                "displayOrder",
-                "-displayOrder"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "tagIds",
-            "required": false,
-            "in": "query",
-            "description": "标签",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "tunedLLMId",
-            "required": false,
-            "in": "query",
-            "description": "预训练模型Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "voiceId",
-            "required": false,
-            "in": "query",
-            "description": "声音资源Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "name_like",
-            "required": false,
-            "in": "query",
-            "description": "名称 模糊查询",
             "schema": {
               "type": "string"
             }
@@ -815,9 +574,26 @@
             "name": "displayOrder_gt",
             "required": false,
             "in": "query",
-            "description": "排序值",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "virtualDeviceId",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "figurine",
+            "required": false,
+            "in": "query",
+            "description": "是否是小塑像",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -988,46 +764,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PalAppCharacter"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "characters"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/palapp/v1/characters/{characterId}/chat-topics": {
-      "get": {
-        "operationId": "getCharacterChatTopics",
-        "summary": "",
-        "description": "Find chatTopics by characterId",
-        "parameters": [
-          {
-            "name": "characterId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The chatTopics of character",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/PalAppChatTopic"
-                  }
                 }
               }
             }
@@ -2494,7 +2230,10 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PalAppVirtualDeviceLog"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppVirtualDeviceLog"
+                  }
                 }
               }
             }
@@ -2600,6 +2339,171 @@
         },
         "tags": [
           "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/chat-topics": {
+      "get": {
+        "operationId": "getChatTopics",
+        "summary": "",
+        "description": "List chatTopics",
+        "parameters": [
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "query",
+            "description": "角色ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of chatTopics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppChatTopic"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "chat-topics"
         ],
         "security": [
           {
@@ -3459,164 +3363,6 @@
         ]
       }
     },
-    "/palapp/v1/voices/@byPolicy": {
-      "get": {
-        "operationId": "listVoicesByPolicy",
-        "summary": "",
-        "description": "List voices with policy",
-        "parameters": [
-          {
-            "name": "name_like",
-            "required": false,
-            "in": "query",
-            "description": "名称 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "virtualDeviceId",
-            "required": false,
-            "in": "query",
-            "description": "虚拟设备 ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_count",
-            "required": false,
-            "in": "query",
-            "description": "是否查询总数",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "createAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A paged array of voices.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/PalAppVoice"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "voices"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
     "/palapp/v1/voices": {
       "get": {
         "operationId": "listVoices",
@@ -3624,27 +3370,9 @@
         "description": "List voices",
         "parameters": [
           {
-            "name": "_sort",
+            "name": "title_like",
             "required": false,
             "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt",
-                "displayOrder",
-                "-displayOrder"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "name_like",
-            "required": false,
-            "in": "query",
-            "description": "名称 模糊查询",
             "schema": {
               "type": "string"
             }
@@ -3653,16 +3381,15 @@
             "name": "displayOrder_gt",
             "required": false,
             "in": "query",
-            "description": "排序值",
             "schema": {
               "type": "number"
             }
           },
           {
-            "name": "name",
+            "name": "characterId",
             "required": false,
             "in": "query",
-            "description": "声音名称",
+            "description": "角色ID",
             "schema": {
               "type": "string"
             }
@@ -4842,6 +4569,817 @@
           }
         ]
       }
+    },
+    "/palapp/v1/user-figurine-tokens": {
+      "get": {
+        "operationId": "listUserFigurineTokens",
+        "summary": "",
+        "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "obtainAt",
+                "-obtainAt",
+                "withdrawableAfter",
+                "-withdrawableAfter",
+                "transferUnlockAt",
+                "-transferUnlockAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "figurineId",
+            "required": false,
+            "in": "query",
+            "description": "小塑像资源 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferringTo_exists",
+            "required": false,
+            "in": "query",
+            "description": "是否在交易状态",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "characterId",
+            "required": false,
+            "in": "query",
+            "description": "角色ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_gte",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_gt",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_lt",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_lte",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of user figurine tokens.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "UserFigurineToken"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/user-figurine-tokens/@redeemByCode": {
+      "post": {
+        "operationId": "redeemUFTByCode",
+        "summary": "",
+        "description": "Redeem User Figurine Token (UFT) by figurine card code.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedeemUFTByCodeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Redeem uft by figurine card code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "UserFigurineToken"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/user-figurine-tokens/{userFigurineTokenId}": {
+      "get": {
+        "operationId": "getUserFigurineToken",
+        "summary": "",
+        "description": "Find User Figurine Token (UFT) by id.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user figurine token with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "UserFigurineToken"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/user-figurine-tokens/{userFigurineTokenId}/@transfer": {
+      "post": {
+        "operationId": "transferUserFigurineToken",
+        "summary": "",
+        "description": "Transfer User Figurine Token (UFT) to another user.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PalAppTransferUserFigurineTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The user figurine token with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "UserFigurineToken"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/user-figurine-tokens/{userFigurineTokenId}/@withdraw": {
+      "post": {
+        "operationId": "withdrawUserFigurineToken",
+        "summary": "",
+        "description": "Withdraw User Figurine Token (UFT) from transfer.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user figurine token with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "UserFigurineToken"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/user-figurine-tokens/{userFigurineTokenId}/@accept": {
+      "post": {
+        "operationId": "acceptUserFigurineToken",
+        "summary": "",
+        "description": "Accept User Figurine Token (UFT) transfer.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user figurine token with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "UserFigurineToken"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/user-figurine-tokens/{userFigurineTokenId}/@reject": {
+      "post": {
+        "operationId": "rejectUserFigurineToken",
+        "summary": "",
+        "description": "Reject User Figurine Token (UFT) transfer.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user figurine token with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "UserFigurineToken"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/user-figurine-tokens/{userFigurineTokenId}/logs": {
+      "get": {
+        "operationId": "listUFTLogs",
+        "summary": "",
+        "description": "List logs of a User Figurine Token (UFT).",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "发生时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "发生时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of user figurine token logs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppUFTLog"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "UserFigurineToken"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/user-figurine-tokens/{userFigurineTokenId}/logs/{deviceLogId}": {
+      "get": {
+        "operationId": "getUFTLog",
+        "summary": "",
+        "description": "Get a specific log of a User Figurine Token (UFT).",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceLogId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user figurine token log with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUFTLog"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "UserFigurineToken"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/user-figurine-tokens/{userFigurineTokenId}/logs/backups/{deviceLogBackupId}/device-logs/{deviceLogId}": {
+      "get": {
+        "operationId": "getUFTLogFromBackup",
+        "summary": "",
+        "description": "Get a specific log of a User Figurine Token (UFT) from backup.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceLogBackupId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceLogId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user figurine token log from backup with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUFTLog"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "UserFigurineToken"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -5348,106 +5886,6 @@
           "id"
         ]
       },
-      "ChatTopicMediaAssets": {
-        "type": "object",
-        "properties": {
-          "avatar": {
-            "description": "头像",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          },
-          "advertiseAvatar": {
-            "description": "广告头像",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          },
-          "cover": {
-            "description": "封面",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          }
-        }
-      },
-      "PalAppChatTopic": {
-        "type": "object",
-        "properties": {
-          "mediaAssets": {
-            "description": "媒体资源",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ChatTopicMediaAssets"
-              }
-            ]
-          },
-          "avatarUrl": {
-            "type": "string",
-            "description": "聊天主题头像"
-          },
-          "coverImageUrl": {
-            "type": "string",
-            "description": "聊天主题封面图 URL"
-          },
-          "title": {
-            "type": "string",
-            "description": "标题"
-          },
-          "subtitle": {
-            "type": "string",
-            "description": "副标题"
-          },
-          "description": {
-            "type": "string",
-            "description": "聊天主题简介"
-          },
-          "virtualDeviceCount": {
-            "type": "number",
-            "description": "设置了此聊天主题的虚拟设备数量"
-          },
-          "themeColor": {
-            "type": "string",
-            "description": "主题颜色"
-          },
-          "triggerCount": {
-            "type": "number",
-            "description": "触发器总数"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "title",
-          "id"
-        ]
-      },
       "PalAppVdPermissionType": {
         "type": "string",
         "description": "用户权限",
@@ -5581,6 +6019,11 @@
           "avatar": {
             "type": "string",
             "description": "角色头像"
+          },
+          "firstBindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "首次绑定物理设备的时间"
           },
           "unbindAt": {
             "format": "date-time",
@@ -5899,6 +6342,11 @@
             "format": "date-time",
             "type": "string",
             "description": "绑定物理设备的时间"
+          },
+          "firstBindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "首次绑定物理设备的时间"
           },
           "unbindAt": {
             "format": "date-time",
@@ -6964,7 +7412,8 @@
           "AITO_OUTPUT_COMMAND",
           "USER_POINT_ADDED",
           "USER_POINT_SUBTRACTED",
-          "VD_EPITHET_UPDATED"
+          "VD_EPITHET_UPDATED",
+          "UFT_OWNERSHIP_CHANED"
         ]
       },
       "PalAppVirtualDeviceLog": {
@@ -7030,6 +7479,106 @@
         "required": [
           "source",
           "type",
+          "id"
+        ]
+      },
+      "ChatTopicMediaAssets": {
+        "type": "object",
+        "properties": {
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "advertiseAvatar": {
+            "description": "广告头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "cover": {
+            "description": "封面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        }
+      },
+      "PalAppChatTopic": {
+        "type": "object",
+        "properties": {
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicMediaAssets"
+              }
+            ]
+          },
+          "avatarUrl": {
+            "type": "string",
+            "description": "聊天主题头像"
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "description": "聊天主题封面图 URL"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "副标题"
+          },
+          "description": {
+            "type": "string",
+            "description": "聊天主题简介"
+          },
+          "virtualDeviceCount": {
+            "type": "number",
+            "description": "设置了此聊天主题的虚拟设备数量"
+          },
+          "themeColor": {
+            "type": "string",
+            "description": "主题颜色"
+          },
+          "triggerCount": {
+            "type": "number",
+            "description": "触发器总数"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "title",
           "id"
         ]
       },
@@ -7714,7 +8263,8 @@
           "AITO_OUTPUT_COMMAND",
           "USER_POINT_ADDED",
           "USER_POINT_SUBTRACTED",
-          "VD_EPITHET_UPDATED"
+          "VD_EPITHET_UPDATED",
+          "UFT_OWNERSHIP_CHANED"
         ]
       },
       "PalAppPointBalanceChange": {
@@ -7939,6 +8489,170 @@
           "type",
           "uid",
           "content",
+          "id"
+        ]
+      },
+      "PalAppUserFigurineToken": {
+        "type": "object",
+        "properties": {
+          "figurineId": {
+            "type": "string",
+            "description": "小塑像资源ID"
+          },
+          "figurineCardId": {
+            "type": "string",
+            "description": "F卡资源ID"
+          },
+          "owner": {
+            "type": "string",
+            "description": "拥有者userId"
+          },
+          "obtainAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "接收时间"
+          },
+          "transferringTo": {
+            "type": "string",
+            "description": "转移目标用户 userId"
+          },
+          "withdrawableAfter": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，拥有者可以取消转移"
+          },
+          "transferUnlockAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，可以转移"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "figurineId",
+          "owner",
+          "id"
+        ]
+      },
+      "RedeemUFTByCodeDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "PalAppTransferUserFigurineTokenDto": {
+        "type": "object",
+        "properties": {
+          "palId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "palId"
+        ]
+      },
+      "PalAppUFTLogSource": {
+        "type": "string",
+        "description": "来源",
+        "enum": [
+          "User",
+          "AIOT",
+          "system"
+        ]
+      },
+      "PalAppUFTLog": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/PalAppUFTLogSource"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PalAppDeviceLogType"
+          },
+          "virtualDeviceId": {
+            "type": "string",
+            "description": "虚拟设备 ID"
+          },
+          "gearId": {
+            "type": "string",
+            "description": "设备 ID"
+          },
+          "characterId": {
+            "type": "string",
+            "description": "角色 ID"
+          },
+          "chatTopicId": {
+            "type": "string",
+            "description": "聊天主题 ID"
+          },
+          "reportId": {
+            "type": "string",
+            "description": "报告 ID"
+          },
+          "achievementId": {
+            "type": "string",
+            "description": "成就 ID"
+          },
+          "userFigurineTokenId": {
+            "type": "string",
+            "description": "UFT ID"
+          },
+          "payload": {
+            "type": "string",
+            "description": "日志详情"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "source",
+          "type",
           "id"
         ]
       }

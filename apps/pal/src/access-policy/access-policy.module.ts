@@ -1,10 +1,12 @@
 import { BullModule } from "@nestjs/bull";
-import { Module } from "@nestjs/common";
+import { forwardRef, Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
+import { AuthClientModule } from "src/auth-client";
 import { CharacterModule } from "src/character";
 import { ChatTopicModule } from "src/chat-topic";
 import { CRON_ACCESS_POLICY_SYNC } from "src/config/constants";
+import { UserFigurineTokenModule } from "src/user-figurine-token";
 import { VirtualDeviceModule } from "src/virtual-device";
 import { VoiceModule } from "src/voice";
 
@@ -32,6 +34,8 @@ import {
     BullModule.registerQueue({
       name: CRON_ACCESS_POLICY_SYNC,
     }),
+    forwardRef(() => UserFigurineTokenModule),
+    AuthClientModule,
   ],
   controllers: [AccessPolicyController],
   providers: [

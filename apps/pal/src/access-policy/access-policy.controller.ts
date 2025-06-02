@@ -28,8 +28,10 @@ import { AccessPolicyService } from "./access-policy.service";
 import { AccessPolicyListResult } from "./dto/access-policy-list-result.dto";
 import { CreateAccessPolicyDto } from "./dto/create-access-policy.dto";
 import { ListAccessPolicyQuery } from "./dto/list-access-policy.dto";
+import { RebuildAccessPoliciesDto } from "./dto/rebuild-access-policies.dto";
 import { UpdateAccessPolicyDto } from "./dto/update-access-policy.dto";
 import { AccessPolicy } from "./entities/access-policy.entity";
+import { RebuildAccessPoliciesResult } from "./entities/rebuild-access-policies-result.entity";
 
 @ApiTags("access-policies")
 @ApiBearerAuth()
@@ -148,5 +150,18 @@ export class AccessPolicyController {
   @Post(":accessPolicyId/@sync")
   async sync(@Param("accessPolicyId") accessPolicyId: string) {
     await this.accessPolicyService.sync(accessPolicyId);
+  }
+
+  /**
+   * Update accessPolicy
+   */
+  @ApiOperation({ operationId: "rebuildAccessPoliciesFromUFT" })
+  @ApiOkResponse({
+    description: "The accessPolicy updated.",
+    type: RebuildAccessPoliciesResult,
+  })
+  @Post("@rebuildFromUFT")
+  async rebuildFromUFT(@Body() dto: RebuildAccessPoliciesDto) {
+    return await this.accessPolicyService.rebuildFromUFT(dto.uid);
   }
 }

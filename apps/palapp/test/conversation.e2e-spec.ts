@@ -50,6 +50,7 @@ export const DeviceLogTypeEnum: { [K in DeviceLogType]: K } = {
   AITO_OUTPUT_COMMAND: "AITO_OUTPUT_COMMAND",
   USER_POINT_ADDED: "USER_POINT_ADDED",
   USER_POINT_SUBTRACTED: "USER_POINT_SUBTRACTED",
+  UFT_OWNERSHIP_CHANED: "UFT_OWNERSHIP_CHANED",
 };
 
 describe("Conversation (e2e)", () => {

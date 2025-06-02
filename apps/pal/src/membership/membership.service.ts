@@ -3,6 +3,7 @@ import { OnEvent } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
 import dayjs from "@repo/ts-utils/dayjs";
 import { Model } from "mongoose";
+import { customAlphabet } from "nanoid";
 
 import { settings } from "src/config";
 import { MembershipRenewedEvent } from "src/events";
@@ -32,6 +33,37 @@ export class MembershipService {
     private readonly userService: UserService,
   ) {}
 
+  async generatePalId(
+    membershipId: string,
+  ): Promise<MembershipDocument | void> {
+    const alphabet = "2346789abcdefghijkmnpqrtwxyzABCDEFGHJKLMNPQRTUVWXYZ";
+    let len = 6;
+    // 尝试生成 6 位 palId，最长不超过 8 位
+    while (len <= 8) {
+      try {
+        const palId = customAlphabet(alphabet, len)();
+        const membership = await this.membershipModel
+          .findByIdAndUpdate(
+            membershipId,
+            {
+              palId,
+            },
+            { new: true },
+          )
+          .exec();
+        return membership;
+      } catch (error: any) {
+        if (error?.code === 11000) {
+          // 如果是 duplicate key error，则继续尝试生成+1位的 palId
+          len++;
+        } else {
+          console.error("generatePalId err", error);
+          return;
+        }
+      }
+    }
+  }
+
   async create(createDto: CreateMembershipDto) {
     let user: PalUser;
     try {
@@ -46,7 +78,9 @@ export class MembershipService {
       ...createDto,
       userScope: user?.scope,
     });
-    return createdMembership.save();
+    const membership = await createdMembership.save();
+    const updatedMembership = await this.generatePalId(membership.id);
+    return updatedMembership || membership;
   }
 
   count(query: ListMembershipQuery): Promise<number> {
@@ -64,12 +98,26 @@ export class MembershipService {
       .exec();
   }
 
-  get(id: string): Promise<MembershipDocument> {
-    return this.membershipModel.findById(id).exec();
+  async get(id: string): Promise<MembershipDocument> {
+    const membership = await this.membershipModel.findById(id).exec();
+    if (membership && !membership.palId) {
+      const updatedMembership = await this.generatePalId(id);
+      return updatedMembership || membership;
+    }
+    return membership;
   }
 
-  getByUId(uid: string): Promise<MembershipDocument> {
-    return this.membershipModel.findOne({ uid }).exec();
+  async getByUId(uid: string): Promise<MembershipDocument> {
+    const membership = await this.membershipModel.findOne({ uid }).exec();
+    if (membership && !membership.palId) {
+      const updatedMembership = await this.generatePalId(membership.id);
+      return updatedMembership || membership;
+    }
+    return membership;
+  }
+
+  async getByPalId(palId: string): Promise<MembershipDocument> {
+    return await this.membershipModel.findOne({ palId }).exec();
   }
 
   async update(
@@ -138,7 +186,7 @@ export class MembershipService {
         error,
       );
     }
-    return this.membershipModel
+    const membership = await this.membershipModel
       .findOneAndUpdate(
         query,
         { $setOnInsert: update },
@@ -148,6 +196,12 @@ export class MembershipService {
         },
       )
       .exec();
+
+    if (!membership.palId) {
+      const updatedMembership = await this.generatePalId(membership.id);
+      return updatedMembership || membership;
+    }
+    return membership;
   }
 
   /**

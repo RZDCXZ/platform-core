@@ -2,7 +2,9 @@ import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { getNamespace, getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
+  forwardRef,
   HttpStatus,
+  Inject,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
@@ -14,6 +16,7 @@ import { ChatTopicService } from "src/chat-topic";
 import { errCodes } from "src/common";
 import { settings } from "src/config";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { UserFigurineTokenService } from "src/user-figurine-token";
 import { VirtualDeviceService } from "src/virtual-device";
 import { VoiceService } from "src/voice";
 
@@ -29,6 +32,7 @@ import {
   ScopeLevel,
   ScopeLevelText,
 } from "./entities/access-policy.entity";
+import { RebuildAccessPoliciesResult } from "./entities/rebuild-access-policies-result.entity";
 
 const buildFiltersQuery = (filters: string) => {
   if (!filters) return {};
@@ -41,8 +45,28 @@ const buildFiltersQuery = (filters: string) => {
   }
 };
 
+const buildScopesQuery = (scopes: string[]) => {
+  if (!scopes) return {};
+  let scopeArray = scopes;
+  if (typeof scopes === "string") {
+    scopeArray = [scopes as string];
+  }
+  const orConditions = [];
+  scopeArray.forEach((v) => {
+    const [scopeLevel, scope] = v.split(":");
+    if (scopeLevel && scope) {
+      orConditions.push({ $and: [{ scopeLevel }, { scope }] });
+    } else if (scope && !scopeLevel) {
+      orConditions.push({ scope });
+    } else if (!scope && scopeLevel) {
+      orConditions.push({ scopeLevel });
+    }
+  });
+  return { $or: orConditions };
+};
+
 const changeListQueryDto = (query: ListAccessPolicyQuery) => {
-  const { enablePopulate, filters, ...restQuery } = query;
+  const { populate, filters, scopes, ...restQuery } = query;
   const {
     limit = 10,
     sort,
@@ -50,14 +74,16 @@ const changeListQueryDto = (query: ListAccessPolicyQuery) => {
     filter,
   } = buildMongooseQuery(restQuery);
   const filtersCondition = buildFiltersQuery(filters);
+  const scopesCondition = buildScopesQuery(scopes);
   return {
     limit,
     sort,
     offset,
-    enablePopulate,
+    populate,
     filter: {
       ...filter,
       ...filtersCondition,
+      ...scopesCondition,
     },
   };
 };
@@ -71,11 +97,13 @@ export class AccessPolicyService {
     private readonly characterService: CharacterService,
     private readonly virtualDeviceService: VirtualDeviceService,
     private readonly chatTopicService: ChatTopicService,
+    @Inject(forwardRef(() => UserFigurineTokenService))
+    private readonly userFigurineTokenService: UserFigurineTokenService,
   ) {}
 
   async checkScope(scope: string, scopeLevel: ScopeLevel) {
     switch (scopeLevel) {
-      case ScopeLevel.NAMESPACE: {
+      case ScopeLevel.USER_SCOPE: {
         // scopeLevel = namespace时，scope是namespace的key而不是id
         if (isObjectIdOrHexString(scope)) {
           throw new BadRequestException({
@@ -238,7 +266,10 @@ export class AccessPolicyService {
     resourceType: ResourceType,
     resourceId: string,
   ): Promise<{ resourceName: string; filters?: string[] }> {
-    if (resourceType === ResourceType.CHARACTER) {
+    if (
+      resourceType === ResourceType.CHARACTER ||
+      resourceType === ResourceType.CHARACTER_FIGURINE
+    ) {
       const character = await this.characterService.get(resourceId);
       if (!character) {
         throw new NotFoundException({
@@ -337,8 +368,7 @@ export class AccessPolicyService {
   }
 
   async list(query: ListAccessPolicyQuery): Promise<AccessPolicyListResult[]> {
-    const { limit, sort, offset, filter, enablePopulate } =
-      changeListQueryDto(query);
+    const { limit, sort, offset, filter, populate } = changeListQueryDto(query);
     const result = await this.accessPolicyModel
       .find(filter)
       .sort(sort)
@@ -346,14 +376,17 @@ export class AccessPolicyService {
       .limit(limit)
       .exec();
 
-    if (Boolean(enablePopulate)) {
+    if (Boolean(populate)) {
       const voiceIds = [];
       const characterIds = [];
       const chatTopicIds = [];
       result.forEach((v) => {
         if (v.resourceType === ResourceType.VOICE) {
           voiceIds.push(v.resource);
-        } else if (v.resourceType === ResourceType.CHARACTER) {
+        } else if (
+          v.resourceType === ResourceType.CHARACTER ||
+          v.resourceType === ResourceType.CHARACTER_FIGURINE
+        ) {
           characterIds.push(v.resource);
         } else if (v.resourceType === ResourceType.CHAT_TOPIC) {
           chatTopicIds.push(v.resource);
@@ -378,7 +411,10 @@ export class AccessPolicyService {
         const res: AccessPolicyListResult = v.toObject();
         if (v.resourceType === ResourceType.VOICE) {
           res.voice = voices.find((voice) => String(voice.id) === v.resource);
-        } else if (v.resourceType === ResourceType.CHARACTER) {
+        } else if (
+          v.resourceType === ResourceType.CHARACTER ||
+          v.resourceType === ResourceType.CHARACTER_FIGURINE
+        ) {
           const character = characters.find(
             (character) => character.id === v.resource,
           );
@@ -507,5 +543,57 @@ export class AccessPolicyService {
         { new: true },
       )
       .exec();
+  }
+
+  async rebuildFromUFT(uid: string): Promise<RebuildAccessPoliciesResult> {
+    // 检查 uid 是否有效
+    try {
+      await getUser({ path: { userId: uid } });
+    } catch {
+      throw new NotFoundException({
+        code: errCodes.USER_NOT_FOUND,
+        message: `User ${uid} not found.`,
+        details: [
+          {
+            field: "uid",
+            message: `User ${uid} not found.`,
+          },
+        ],
+      });
+    }
+
+    // 删除符合条件的数据
+    await this.accessPolicyModel
+      .deleteMany({
+        scope: uid,
+        scopeLevel: ScopeLevel.USER,
+        resourceType: ResourceType.CHARACTER_FIGURINE,
+      })
+      .exec();
+
+    // 根据 uid 查询该用户拥有 uft 的列表
+    const uftList = await this.userFigurineTokenService.list({
+      owner: uid,
+      _limit: 1000, // 假设最多1000个
+    });
+    // 根据 uft.figurine.character 创建 accessPolicy
+    const accessPolicies: AccessPolicyDocument[] = [];
+    for (let index = 0; index < uftList.length; index++) {
+      const uft = uftList[index];
+      if (!uft.figurine || !uft.figurine.character) {
+        continue; // 如果没有 figurine 或 character，跳过
+      }
+      try {
+        const ccessPolicy = await this.create({
+          scope: uid,
+          scopeLevel: ScopeLevel.USER,
+          resourceType: ResourceType.CHARACTER_FIGURINE,
+          resource: uft.figurine.character.id,
+          displayOrder: index,
+        });
+        accessPolicies.push(ccessPolicy);
+      } catch {}
+    }
+    return { count: accessPolicies.length };
   }
 }

@@ -1,5 +1,5 @@
 {
-  "hash": "fb5d40e855ccae93d7178d1e9a52e8f0120314556dadc7b1a47d12b95ec44d0e",
+  "hash": "bd040194d818651704378be44d2f0e6905bacdb4ffdba4614ee2cb0191435d8b",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
@@ -2546,14 +2546,6 @@
       "Gear": {
         "type": "object",
         "properties": {
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
           "projectId": {
             "type": "string",
             "description": "设备所属 project id"
@@ -2608,6 +2600,14 @@
             "format": "date-time",
             "type": "string",
             "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
           }
         },
         "required": [
@@ -2755,14 +2755,6 @@
       "Agent": {
         "type": "object",
         "properties": {
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
           "projectId": {
             "type": "string",
             "description": "设备所属 project id"
@@ -2788,6 +2780,14 @@
             "format": "date-time",
             "type": "string",
             "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
           }
         },
         "required": [

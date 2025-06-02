@@ -21,6 +21,7 @@ interface EditableCellUploadWithResourceProps extends EditableCellUploadProps {
   uploadInputClassName?: string;
   uploadItemClassName?: string;
   uploadItemPreviewClassName?: string;
+  onlySync?: boolean; // 是否只同步到资源库
 }
 
 export function EditableCellUploadWithResource({
@@ -29,6 +30,7 @@ export function EditableCellUploadWithResource({
   uploadInputClassName,
   uploadItemClassName,
   uploadItemPreviewClassName,
+  onlySync = true,
   ...rest
 }: EditableCellUploadWithResourceProps) {
   const onSelectedRef = useRef<((url: string) => void) | undefined>(undefined);
@@ -106,6 +108,7 @@ export function EditableCellUploadWithResource({
                 : rest.editorProps.defaultFiles[0].url,
           }}
           presetLabelKeys={presetLabelKeys}
+          onlySync={onlySync}
         />
       ) : null}
     </>

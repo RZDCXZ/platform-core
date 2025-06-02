@@ -153,6 +153,7 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
         dir={dir}
         listType="media"
         mode="media"
+        onlySync={false}
         uploadItemClassName="size-24"
         name={`${field}.${assetType}` as Path<T>}
         hashFile

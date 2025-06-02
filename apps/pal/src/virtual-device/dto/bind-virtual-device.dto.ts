@@ -1,4 +1,10 @@
-import { IsDate, IsMongoId, IsNotEmpty, IsString } from "class-validator";
+import {
+  IsDate,
+  IsMongoId,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from "class-validator";
 
 export class BindVirtualDeviceDto {
   /**
@@ -21,6 +27,13 @@ export class BindVirtualDeviceDto {
   @IsNotEmpty()
   @IsDate()
   bindAt: Date;
+
+  /**
+   * 首次绑定时间
+   */
+  @IsOptional()
+  @IsDate()
+  firstBindAt?: Date;
 }
 
 export class BindDeviceDto {

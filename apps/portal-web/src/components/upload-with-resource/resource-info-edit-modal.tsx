@@ -39,12 +39,14 @@ export function ResourceInfoEditModal({
   onSubmit,
   defaultValues,
   presetLabelKeys = [],
+  onlySync = true,
 }: {
   open: boolean;
   onClose: () => void;
   onSubmit?: (data: Partial<ResourceInfoEditSchemaType>) => void;
   defaultValues?: Partial<ResourceInfoEditSchemaType>;
   presetLabelKeys?: PresetLabelKey[];
+  onlySync?: boolean; // 是否只同步到资源库
 }) {
   const [loading, setLoading] = useState<boolean>(true);
   const modalRef = useRef<HTMLDialogElement | null>(null);
@@ -127,7 +129,8 @@ export function ResourceInfoEditModal({
       setLabels(res.data ?? []);
     };
     void fetchLabels();
-  }, [presetLabelKeys]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 解决 presetLabelKeys 引用变化导致无限渲染的问题
+  }, [JSON.stringify(presetLabelKeys)]);
 
   const handleClick = handleSubmit(async (data) => {
     const { name, key = "", labelIds, allowSync, ...rest } = data;
@@ -206,17 +209,20 @@ export function ResourceInfoEditModal({
               >
                 确定并同步到资源库
               </Button>
-              <Button
-                color="primary"
-                size="sm"
-                type="button"
-                onClick={() => {
-                  setValue("allowSync", false);
-                  void handleClick();
-                }}
-              >
-                确定
-              </Button>
+              {onlySync ? null : (
+                <Button
+                  color="primary"
+                  size="sm"
+                  type="button"
+                  onClick={() => {
+                    setValue("allowSync", false);
+                    void handleClick();
+                  }}
+                >
+                  确定
+                </Button>
+              )}
+
               <DialogClose asChild>
                 <Button type="button" variant="secondary">
                   取消

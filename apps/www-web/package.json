@@ -3,7 +3,7 @@
   "version": "1.44.0",
   "private": true,
   "scripts": {
-    "dev": "NODE_OPTIONS='--inspect' next dev",
+    "dev": "next dev",
     "build": "next build",
     "build:docker": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-www:main .",
     "start": "next start",

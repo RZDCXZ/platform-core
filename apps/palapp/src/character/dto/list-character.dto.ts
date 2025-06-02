@@ -1,65 +1,30 @@
 import {
-  ApiProperty,
   IntersectionType,
   OmitType,
   PartialType,
   PickType,
 } from "@nestjs/swagger";
-import { Type } from "class-transformer";
-import { IsMongoId, IsNumber, IsOptional, IsString } from "class-validator";
+import { IsBooleanString, IsMongoId, IsOptional } from "class-validator";
 
-import { QueryDto } from "src/common";
-import { getSortParams } from "src/lib/sort";
+import { DigitalContentsQuery } from "src/common/digital-contents-query";
 
 import { PalAppCharacterDoc } from "../entities/character.entity";
 
-const sortParams = getSortParams(PalAppCharacterDoc);
-
 export class PalAppListCharacterQuery extends IntersectionType(
   PartialType(PickType(PalAppCharacterDoc, ["type", "series"] as const)),
-  OmitType(QueryDto, ["_sort"]),
+  OmitType(DigitalContentsQuery, ["_sort"]),
 ) {
   /**
-   * 标签
-   */
-  @IsOptional()
-  @IsMongoId({ each: true })
-  tagIds?: string[];
-
-  /**
-   * 预训练模型Id
+   * 虚拟设备 ID
    */
   @IsOptional()
   @IsMongoId()
-  tunedLLMId?: string;
+  virtualDeviceId?: string;
 
   /**
-   * 声音资源Id
+   * 是否是小塑像
    */
   @IsOptional()
-  @IsMongoId()
-  voiceId?: string;
-
-  /**
-   * 名称 模糊查询
-   */
-  @IsOptional()
-  @IsString()
-  name_like?: string;
-
-  /**
-   * 排序值
-   */
-  @IsOptional()
-  @IsNumber()
-  @Type(() => Number)
-  displayOrder_gt?: number;
-
-  /**
-   * 排序参数
-   */
-  @IsOptional()
-  @IsString()
-  @ApiProperty({ enum: sortParams })
-  _sort?: (typeof sortParams)[number];
+  @IsBooleanString()
+  figurine?: boolean;
 }

@@ -19,6 +19,7 @@ const getLogDetail = (log: DeviceLog) => {
     achievementTypeIds,
     achievementProgressIds,
     chatTopicIds,
+    userFigurineTokenIds,
   } = log;
 
   if (userIds && userIds.length > 0)
@@ -69,6 +70,13 @@ const getLogDetail = (log: DeviceLog) => {
       value: chatTopicIds[0],
       res: 'chatTopicIds',
       resId: chatTopicIds[0],
+    });
+  if (userFigurineTokenIds && userFigurineTokenIds.length > 0)
+    detailArr.push({
+      label: 'UFT',
+      value: userFigurineTokenIds[0],
+      res: 'userFigurineTokenIds',
+      resId: userFigurineTokenIds[0],
     });
 
   return detailArr

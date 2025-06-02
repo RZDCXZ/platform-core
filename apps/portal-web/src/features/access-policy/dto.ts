@@ -2,19 +2,19 @@ import type { AccessPolicy } from "./types";
 import type { AccessPolicy as BaseAccessPolicy } from "@haivivi/pal-sdk-ts-fetch";
 
 enum ScopeLevel {
-  NAMESPACE = "NAMESPACE",
+  USER_SCOPE = "USER_SCOPE",
   USER = "USER",
   VIRTUAL_DEVICE = "VIRTUAL_DEVICE",
-  DEVICE_SERIES = "DEVICE_SERIES",
+  DEVICE_SERIES_CODE = "DEVICE_SERIES_CODE",
   DEVICE = "DEVICE",
   CHARACTER = "CHARACTER",
 }
 const ScopeLevelText = {
-  [ScopeLevel.NAMESPACE]: "域名",
+  [ScopeLevel.USER_SCOPE]: "域名",
   [ScopeLevel.USER]: "用户",
   [ScopeLevel.VIRTUAL_DEVICE]: "虚拟设备",
   [ScopeLevel.DEVICE]: "设备",
-  [ScopeLevel.DEVICE_SERIES]: "设备系列",
+  [ScopeLevel.DEVICE_SERIES_CODE]: "设备系列",
   [ScopeLevel.CHARACTER]: "角色",
 };
 

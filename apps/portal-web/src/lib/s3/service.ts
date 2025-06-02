@@ -8,6 +8,9 @@
 import {
   type AbortMultipartUploadCommandOutput,
   type CompleteMultipartUploadCommandOutput,
+  CopyObjectCommand,
+  type CopyObjectCommandInput,
+  type CopyObjectCommandOutput,
   DeleteObjectCommand,
   GetObjectCommand,
   HeadObjectCommand,
@@ -154,6 +157,35 @@ export const getObjectMetadata = async (
     );
   } catch (err) {
     console.error("Error deleting object:", err);
+    return undefined;
+  }
+};
+
+/**
+ * 设置对象的元数据（会通过覆盖方式实现）
+ * @param fileUrl 文件 URL
+ * @param metadata 要设置的元数据键值对
+ */
+export const setObjectMetadata = async (
+  fileUrl: string,
+  metadata: Record<string, string>,
+): Promise<CopyObjectCommandOutput | undefined> => {
+  const bucket = settings.oss.bucket;
+  const [, key] = fileUrl.split(bucket);
+
+  const input: CopyObjectCommandInput = {
+    Bucket: bucket,
+    Key: key,
+    CopySource: `/${bucket}/${key}`,
+    Metadata: metadata,
+    MetadataDirective: "REPLACE", // 必须设置为 REPLACE，才会更新 metadata
+  };
+
+  try {
+    const result = await client.send(new CopyObjectCommand(input));
+    return result;
+  } catch (err) {
+    console.error("Error setting object metadata:", err);
     return undefined;
   }
 };

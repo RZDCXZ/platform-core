@@ -62,6 +62,14 @@ export class MembershipDoc {
   userScope?: string;
 
   /**
+   * pal ID
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  palId?: string;
+
+  /**
    * 激活状态
    */
   @IsBoolean()
@@ -103,3 +111,17 @@ MembershipSchema.virtual("expireAt").set(function (expireAt: Date) {
 MembershipSchema.virtual("active").get(function (): boolean {
   return dayjs(this.expireAt as Date).isSameOrAfter(dayjs());
 });
+
+MembershipSchema.index(
+  {
+    palId: 1,
+    userScope: 1,
+  },
+  {
+    unique: true,
+    partialFilterExpression: {
+      palId: { $exists: true },
+      userScope: { $exists: true },
+    },
+  },
+);

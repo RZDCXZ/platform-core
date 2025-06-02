@@ -363,6 +363,7 @@ const logBackupPipeline = (startDate: Date, endDate: Date) => [
         achievementTypeIds: "$achievementTypeIds",
         achievementProgressIds: "$achievementProgressIds",
         deviceSeries: "$deviceSeries",
+        userFigurineTokenIds: "$userFigurineTokenIds",
       },
       objectIds: { $push: "$_id" }, // 收集符合条件的 ObjectId
       size: { $sum: 1 },
@@ -387,6 +388,7 @@ const logBackupPipeline = (startDate: Date, endDate: Date) => [
       achievementTypeIds: "$_id.achievementTypeIds",
       achievementProgressIds: "$_id.achievementProgressIds",
       deviceSeries: "$_id.deviceSeries",
+      userFigurineTokenIds: "$_id.userFigurineTokenIds",
       size: 1,
       timeRange: {
         start: "$minCreateAt",

@@ -1,0 +1,49 @@
+import { faker } from '@faker-js/faker';
+import { CreateFigurineDto } from '@haivivi/pal-sdk-ts';
+import { times } from 'lodash';
+
+import { pal } from 'src/services';
+
+export const cookFigurines = async (count: number = 10) => {
+  const charactersResp = await pal.listCharacters({ _limit: 1000 });
+  const characters = charactersResp.data.map((d) => d.id);
+  const riv = [
+    'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/resource/1748360522012_f504bd4f.riv',
+    'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/resource/1748363121634_8f8df0bd.riv',
+  ];
+  const mp4 = [
+    'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/resource/1748360525288_d8c3c151.mp4',
+    'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/resource/1748363158255_735ff2a3.mov',
+    'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/resource/1748363189915_a8d69e1b.mp4',
+  ];
+  const gif = [
+    'https://media.giphy.com/media/3o6Zt6ML6BklcajjsA/giphy.gif',
+    'https://media.giphy.com/media/xT0xezQGU5xCDJuCPe/giphy.gif',
+  ];
+  await Promise.all(
+    times(count).map(async () => {
+      const dto: CreateFigurineDto = {
+        characterId: faker.helpers.arrayElement(characters),
+        figure: {
+          image: {
+            mimeType: 'image/png',
+            url: faker.image.avatar(),
+          },
+          mp4: {
+            mimeType: 'video/mp4',
+            url: faker.helpers.arrayElement(mp4),
+          },
+          riv: {
+            mimeType: 'application/riv',
+            url: faker.helpers.arrayElement(riv),
+          },
+          gif: {
+            mimeType: 'image/gif',
+            url: faker.helpers.arrayElement(gif),
+          },
+        },
+      };
+      await pal.createFigurine({ body: dto });
+    })
+  );
+};

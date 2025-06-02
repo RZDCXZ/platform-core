@@ -1,4 +1,6 @@
 import { Prop } from "@nestjs/mongoose";
+import { ApiHideProperty } from "@nestjs/swagger";
+import { IsOptional, IsString } from "class-validator";
 
 export class MongoEntity {
   /**
@@ -31,12 +33,18 @@ export class MongoBaseDoc {
   /**
    * Entity created by who
    */
+  @IsOptional()
+  @IsString()
   @Prop()
+  @ApiHideProperty()
   createBy?: string;
 
   /**
    * Entity updated by who
    */
+  @IsOptional()
+  @IsString()
   @Prop()
+  @ApiHideProperty()
   updateBy?: string;
 }

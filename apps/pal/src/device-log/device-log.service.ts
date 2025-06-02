@@ -24,6 +24,7 @@ import { CreateDeviceLogAiotInputCommandDto } from "./dto/create-device-aiot-inp
 import { CreateDeviceLogAiotInputMessageDto } from "./dto/create-device-aiot-input-message.dto";
 import { CreateDeviceLogAiotOutputCommandDto } from "./dto/create-device-aiot-output-command.dto";
 import { CreateDeviceLogAiotOutputMessageDto } from "./dto/create-device-aiot-output-message.dto";
+import { CreateDeviceLogUftChanedDto } from "./dto/create-device-log-uft-chaned.dto";
 import { CreateDeviceLogUserPointUpdatedDto } from "./dto/create-device-log-user-point-updated.dto";
 import { CreateDeviceLogVdAchievementUpdatedDto } from "./dto/create-device-log-vd-achievement-updated.dto";
 import { CreateDeviceLogVdBindingChangedDto } from "./dto/create-device-log-vd-binding-changed.dto";
@@ -482,6 +483,15 @@ export class DeviceLogService {
       type: DeviceLogType.VD_UPDATED,
       userScope: user?.scope,
       deviceSeries,
+    });
+    return await createdDeviceLog.save();
+  }
+
+  async createUftChanedLog(createDto: CreateDeviceLogUftChanedDto) {
+    const { payload, ...rest } = createDto;
+    const createdDeviceLog = new this.deviceLogModel({
+      ...rest,
+      payload: JSON.stringify(payload),
     });
     return await createdDeviceLog.save();
   }

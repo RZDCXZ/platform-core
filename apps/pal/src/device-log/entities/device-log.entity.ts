@@ -100,6 +100,10 @@ export enum DeviceLogType {
    * 积分减少
    */
   USER_POINT_SUBTRACTED = "USER_POINT_SUBTRACTED",
+  /**
+   * 兑换F卡
+   */
+  UFT_OWNERSHIP_CHANED = "UFT_OWNERSHIP_CHANED",
 }
 
 /**
@@ -253,6 +257,14 @@ export class DeviceLogDoc {
   @Type(() => Number)
   @Prop()
   deviceSeries?: number[];
+
+  /**
+   * uft ID 数组
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  @Prop()
+  userFigurineTokenIds?: string[];
 }
 
 export const DeviceLogSchema = helper(

@@ -24,12 +24,14 @@ type FormUploadWithResourceProps<T extends FieldValues> = Omit<
   allowedResourceTypes?: ResourceSelectType[];
   presetLabelKeys?: PresetLabelKey[];
   onSyncResourceInfo?: (data: ResourceInfoEditSchemaType) => void;
+  onlySync?: boolean; // 是否只同步到资源库
 };
 
 export function FormUploadWithResource<T extends FieldValues>({
   allowedResourceTypes,
   presetLabelKeys,
   onSyncResourceInfo,
+  onlySync = true,
   ...rest
 }: FormUploadWithResourceProps<T>) {
   const { control, name } = rest;
@@ -122,6 +124,7 @@ export function FormUploadWithResource<T extends FieldValues>({
           }
           presetLabelKeys={presetLabelKeys}
           defaultValues={defaultResourceInfo}
+          onlySync={onlySync}
         />
       ) : null}
     </>

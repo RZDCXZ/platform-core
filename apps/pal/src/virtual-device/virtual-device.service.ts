@@ -418,6 +418,9 @@ export class VirtualDeviceService {
       gearId: gear.id,
       deviceSn: gear.sn,
       bindAt: new Date(),
+      ...(!virtualDevice.firstBindAt && {
+        firstBindAt: new Date(),
+      }),
     });
 
     // 签发 token

@@ -29,8 +29,7 @@ export const listCharactersWithDigitalContents = makeAction(
         offset: 0,
       }),
       listAccessPolicies({
-        scope,
-        scopeLevel: ScopeLevelEnum.CHARACTER,
+        scopes: scope?.map((v) => `${ScopeLevelEnum.CHARACTER}:${v}`),
         resourceType: ResourceTypeEnum.CHAT_TOPIC,
         limit: 1000,
       }),

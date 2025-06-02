@@ -31,7 +31,7 @@ export class ListDiscountOrderTicketQuery extends IntersectionType(
     "planId",
     "deviceSn",
   ] as const),
-  OmitType(QueryDto, ["_sort"]),
+  OmitType(QueryDto, ["id", "_sort"]),
   PickType(DiscountOrderTicketDoc, ["customerScope"] as const),
 ) {
   @IsOptional()

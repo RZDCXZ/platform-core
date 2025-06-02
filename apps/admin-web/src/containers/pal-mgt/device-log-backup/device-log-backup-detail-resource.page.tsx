@@ -20,6 +20,7 @@ const DeviceLogBackupDetailResourcePage: React.FC = () => {
     achievementTypeIds,
     achievementProgressIds,
     chatTopicIds,
+    userFigurineTokenIds,
   } = backupDeviceLog;
   return (
     <PageBox>
@@ -108,6 +109,17 @@ const DeviceLogBackupDetailResourcePage: React.FC = () => {
               <Space split={<span>;</span>}>
                 {chatTopicIds.map((chatTopicId, index) => (
                   <span key={index}>{chatTopicId}</span>
+                ))}
+              </Space>
+            </Descriptions.Item>
+          )}
+          {userFigurineTokenIds.length > 0 && (
+            <Descriptions.Item label="所涉 UFT">
+              <Space split={<span>;</span>}>
+                {userFigurineTokenIds.map((userFigurineTokenId, index) => (
+                  <Link key={index} to={`/pal/toys/user-figurine-tokens/${userFigurineTokenId}/info`}>
+                    {userFigurineTokenId}
+                  </Link>
                 ))}
               </Space>
             </Descriptions.Item>

@@ -17,7 +17,7 @@ type ModalExportProps<K = any, T extends Object = any> = {
   title?: string;
   total?: number;
   width?: number;
-  options?: { onSuccess?: () => void; onFailure?: (error: any) => void; showRowNo?: boolean };
+  options?: { onSuccess?: () => void; onFailure?: (error: any) => void; showRowNo?: boolean; sheetName?: string };
 };
 
 function getTip(status: ExportStatus, error?: Error) {

@@ -7,6 +7,7 @@ export class CreateMembershipDto extends OmitType(MembershipDoc, [
   "expireAt",
   "expiryUnixSec",
   "userScope",
+  "palId",
 ] as const) {}
 
 export class GetMembershipByUserDto extends PickType(MembershipDoc, [

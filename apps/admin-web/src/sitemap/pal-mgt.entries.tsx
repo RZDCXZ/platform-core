@@ -2,6 +2,7 @@
 import { SmileOutlined } from '@ant-design/icons';
 import { Navigate } from 'react-router-dom';
 
+import RebuildAccessPolicyPage from 'src/containers/pal-mgt/access-policy/access-policy-rebuild.page';
 import AccessPolicyDebugPage from 'src/containers/pal-mgt/access-policy/access-policy.debug';
 import AccessPolicyDetailLayout from 'src/containers/pal-mgt/access-policy/access-policy.detail.layout';
 import AccessPolicyInfoPage from 'src/containers/pal-mgt/access-policy/access-policy.info';
@@ -56,6 +57,19 @@ import FeedbackDebugPage from 'src/containers/pal-mgt/feedbacks/feedback-debug.p
 import FeedbackDetailLayout from 'src/containers/pal-mgt/feedbacks/feedback-detail.layout';
 import FeedbackInfoPage from 'src/containers/pal-mgt/feedbacks/feedback-info.page';
 import FeedbackListPage from 'src/containers/pal-mgt/feedbacks/feedback.list.page';
+import FigurineCardGenRecordEditor from 'src/containers/pal-mgt/figurine-card-gen-record/figurine-card-gen-record.editor.page';
+import FigurineCardGenRecordListPage from 'src/containers/pal-mgt/figurine-card-gen-record/figurine-card-gen-record.list.page';
+import FigurineCardDetailLayout from 'src/containers/pal-mgt/figurine-card/figurine-card-detail.layout';
+import FigurineCardRedeemPage from 'src/containers/pal-mgt/figurine-card/figurine-card-redeem.page';
+import FigurineCardDebugPage from 'src/containers/pal-mgt/figurine-card/figurine-card.debug';
+import FigurineCardInfoPage from 'src/containers/pal-mgt/figurine-card/figurine-card.info';
+import FigurineCardListPage from 'src/containers/pal-mgt/figurine-card/figurine-card.list.page';
+import FigurineCardEditorPage from 'src/containers/pal-mgt/figurine-card/figurine.editor.page';
+import FigurineDetailLayout from 'src/containers/pal-mgt/figurine/figurine-detail.layout';
+import FigurineDebugPage from 'src/containers/pal-mgt/figurine/figurine.debug';
+import FigurineEditorPage from 'src/containers/pal-mgt/figurine/figurine.editor.page';
+import FigurineInfoPage from 'src/containers/pal-mgt/figurine/figurine.info';
+import FigurineListPage from 'src/containers/pal-mgt/figurine/figurine.list.page';
 import GearCheckInListPage from 'src/containers/pal-mgt/gear-checkin/gear-checkin-list.page';
 import GearCheckInDebugPage from 'src/containers/pal-mgt/gear-checkin/gear-checkin.debug';
 import GearCheckInDetailLayout from 'src/containers/pal-mgt/gear-checkin/gear-checkin.detail.layout';
@@ -100,6 +114,12 @@ import UserCheckInDebugPage from 'src/containers/pal-mgt/user-checkin/user-check
 import UserCheckInDetailLayout from 'src/containers/pal-mgt/user-checkin/user-checkin.detail.layout';
 import UserCheckInEditor from 'src/containers/pal-mgt/user-checkin/user-checkin.editor';
 import UserCheckInInfoPage from 'src/containers/pal-mgt/user-checkin/user-checkin.info';
+import UserFigurineTokenDetailLayout from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token-detail.layout';
+import UserFigurineTokenTransferPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token-transfer.page';
+import UserFigurineTokenDebugPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.debug';
+import UserFigurineTokenEditorPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.editor.page';
+import UserFigurineTokenInfoPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.info';
+import UserFigurineTokenListPage from 'src/containers/pal-mgt/user-figurine-token/user-figurine-token.list.page';
 import MembershipEditPage from 'src/containers/pal-mgt/user/membership.editor';
 import RedeemGiftCardPage from 'src/containers/pal-mgt/user/redeem-gift-card.page';
 import UserDebugPage from 'src/containers/pal-mgt/user/user-debug.page';
@@ -217,6 +237,11 @@ const chatTopicEntries: Entry[] = [
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <ChatTopicInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <ChatTopicDebugPage /> },
 ];
+const figurineEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <FigurineInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <FigurineDebugPage /> },
+];
 
 const publishMessageEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
@@ -247,6 +272,26 @@ const deviceGiftCardEntries: Entry[] = [
     element: <DeviceGiftCardInfoPage />,
   },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <DeviceGiftCardDebugPage /> },
+];
+const figurineCardEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  {
+    title: '基本信息',
+    path: 'info',
+    no_breadcrumb: true,
+    element: <FigurineCardInfoPage />,
+  },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <FigurineCardDebugPage /> },
+];
+const userFigurineTokenEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  {
+    title: '基本信息',
+    path: 'info',
+    no_breadcrumb: true,
+    element: <UserFigurineTokenInfoPage />,
+  },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <UserFigurineTokenDebugPage /> },
 ];
 
 const inboxMessageEntries: Entry[] = [
@@ -639,6 +684,118 @@ export const palMgtEntries: Entry[] = [
               },
             ],
           },
+          {
+            title: 'F 卡管理',
+            isLeaf: true,
+            path: 'figurine-cards',
+            children: [
+              { index: true, element: <FigurineCardListPage /> },
+              {
+                path: 'new',
+                title: '新建',
+                element: <FigurineCardEditorPage />,
+              },
+              {
+                path: ':id',
+                title: 'F 卡管理详情',
+                element: <FigurineCardDetailLayout entities={figurineCardEntries} />,
+                children: figurineCardEntries,
+              },
+              {
+                path: 'redeem',
+                children: [
+                  {
+                    path: ':id',
+                    crumbRender: (params) => [
+                      {
+                        title: `${params.id.slice(-6)}`,
+                        path: `${params.id}`,
+                      },
+                      {
+                        title: `兑换`,
+                      },
+                    ],
+                    element: <FigurineCardRedeemPage />,
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            title: 'F 卡生成记录',
+            isLeaf: true,
+            path: 'figurine-card-gen-records',
+            children: [
+              { index: true, element: <FigurineCardGenRecordListPage /> },
+              {
+                path: 'new',
+                title: '新建',
+                element: <FigurineCardGenRecordEditor />,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: '潮玩',
+        path: 'toys',
+        children: [
+          { index: true, element: <Navigate to="user-figurine-tokens" replace /> },
+          {
+            title: 'UFT',
+            isLeaf: true,
+            path: 'user-figurine-tokens',
+            children: [
+              { index: true, element: <UserFigurineTokenListPage /> },
+              {
+                path: ':id',
+                title: 'UFT详情',
+                element: <UserFigurineTokenDetailLayout entities={userFigurineTokenEntries} />,
+                children: userFigurineTokenEntries,
+              },
+              {
+                path: 'new',
+                title: '新建',
+                element: <UserFigurineTokenEditorPage />,
+              },
+              {
+                path: 'edit',
+                children: [
+                  {
+                    path: ':id',
+                    crumbRender: (params) => [
+                      {
+                        title: `${params.id.slice(-6)}`,
+                        path: `info/${params.id}`,
+                      },
+                      {
+                        title: `编辑`,
+                      },
+                    ],
+                    element: <UserFigurineTokenEditorPage />,
+                  },
+                ],
+              },
+              {
+                path: 'transfer',
+                children: [
+                  {
+                    path: ':id',
+                    crumbRender: (params) => [
+                      {
+                        title: `${params.id.slice(-6)}`,
+                        path: `${params.id}`,
+                      },
+                      {
+                        title: `转移`,
+                      },
+                    ],
+                    element: <UserFigurineTokenTransferPage />,
+                  },
+                ],
+              },
+            ],
+          },
         ],
       },
       {
@@ -711,6 +868,11 @@ export const palMgtEntries: Entry[] = [
             path: 'new',
             title: '新建',
             element: <PolicyEditorPage />,
+          },
+          {
+            path: 'rebuild-from-uft',
+            title: '重建用户访问策略',
+            element: <RebuildAccessPolicyPage />,
           },
           {
             path: 'edit',
@@ -967,6 +1129,43 @@ export const palMgtEntries: Entry[] = [
                     title: `详情`,
                     element: <ChatTopicDetailLayout entities={chatTopicEntries} />,
                     children: chatTopicEntries,
+                  },
+                ],
+              },
+              {
+                title: '小塑像管理',
+                path: 'figurines',
+                isLeaf: true,
+                children: [
+                  { index: true, element: <FigurineListPage /> },
+                  {
+                    path: 'new',
+                    title: '新建',
+                    element: <FigurineEditorPage />,
+                  },
+                  {
+                    path: 'edit',
+                    children: [
+                      {
+                        path: ':id',
+                        crumbRender: (params) => [
+                          {
+                            title: `${params.id.slice(-6)}`,
+                            path: `info/${params.id}`,
+                          },
+                          {
+                            title: `编辑`,
+                          },
+                        ],
+                        element: <FigurineEditorPage />,
+                      },
+                    ],
+                  },
+                  {
+                    path: ':id',
+                    title: `详情`,
+                    element: <FigurineDetailLayout entities={figurineEntries} />,
+                    children: figurineEntries,
                   },
                 ],
               },

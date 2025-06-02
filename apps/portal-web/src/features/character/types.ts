@@ -5,10 +5,10 @@ import type { Voice } from "src/features/voice";
 type CharacterType = "IP" | "PRESET";
 
 type ScopeLevel =
-  | "NAMESPACE"
+  | "USER_SCOPE"
   | "USER"
   | "VIRTUAL_DEVICE"
-  | "DEVICE_SERIES"
+  | "DEVICE_SERIES_CODE"
   | "DEVICE"
   | "CHARACTER";
 
@@ -44,10 +44,10 @@ enum CharacterTypeEnum {
 }
 
 enum ScopeLevelEnum {
-  NAMESPACE = "NAMESPACE",
+  USER_SCOPE = "USER_SCOPE",
   USER = "USER",
   VIRTUAL_DEVICE = "VIRTUAL_DEVICE",
-  DEVICE_SERIES = "DEVICE_SERIES",
+  DEVICE_SERIES_CODE = "DEVICE_SERIES_CODE",
   DEVICE = "DEVICE",
   CHARACTER = "CHARACTER",
 }

@@ -572,7 +572,7 @@ export class VirtualDeviceController {
   @ApiOperation({ operationId: "listVirtualDeviceLogs" })
   @ApiOkResponse({
     description: "logs of a virtual device.",
-    type: PalAppVirtualDeviceLog,
+    type: [PalAppVirtualDeviceLog],
   })
   @Get(":virtualDeviceId/logs")
   async listVirtualDeviceLogs(

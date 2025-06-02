@@ -1,5 +1,5 @@
 const axios = require('axios');
-const { settings } = require('../../dist/src/config');
+const { settings } = require('../../dist/config');
 
 const auth_endpoint = settings.auth.endpoint;
 const authClient = axios.create({
