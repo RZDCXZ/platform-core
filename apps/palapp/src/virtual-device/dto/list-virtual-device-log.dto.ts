@@ -1,6 +1,12 @@
 import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsDate, IsEnum, IsOptional, IsString } from "class-validator";
+import {
+  IsDate,
+  IsEnum,
+  IsMongoId,
+  IsOptional,
+  IsString,
+} from "class-validator";
 
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
@@ -21,6 +27,13 @@ export class PalAppListVirtualDeviceLogQuery extends IntersectionType(
   @IsOptional()
   @IsEnum(PalAppVirtualDeviceLogType, { each: true })
   type?: string[];
+
+  /**
+   * 聊天主题 ID 数组
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  chatTopicIds?: string[];
 
   /**
    * 发生时间小于该时间
