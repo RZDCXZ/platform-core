@@ -51,7 +51,7 @@ export default function RebuildAccessPolicyPage() {
   return (
     <>
       <Header>
-        <div className="title">重建用户访问策略</div>
+        <div className="title">同步小塑像访问策略</div>
       </Header>
       <Body>
         <Form
