@@ -1,6 +1,6 @@
 import { lodash } from "@repo/ts-utils/lodash";
 
-import { PageContainer } from "@/components/page-container";
+import { PageTitle } from "@/components/page-title";
 import type { ListChatTopicWithAccessPolicyQuery } from "@/features/chat-topics";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -48,23 +48,24 @@ async function ChatTopicListPage(props: {
     params.id,
   ]);
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "角色数字内容配置",
-          active: true,
-        },
-        {
-          label: "角色列表",
-          path: routes.apps.cdcc.index.path,
-        },
-        {
-          label: "聊天主题配置",
-          active: true,
-        },
-      ]}
-      title="聊天主题配置"
-    >
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "角色数字内容配置",
+            active: true,
+          },
+          {
+            label: "角色列表",
+            path: routes.apps.cdcc.index.path,
+          },
+          {
+            label: "聊天主题配置",
+            active: true,
+          },
+        ]}
+        title="聊天主题配置"
+      />
       <ChatTopicProvider
         accessPolicies={accessPolicies}
         characterName={characterName}
@@ -79,12 +80,12 @@ async function ChatTopicListPage(props: {
         }
         total={chatTopicResp.data?.total || 0}
       >
-        <div className="space-y-6 pt-4">
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <ChatTopicSearchBar />
           <ChatTopicTable />
         </div>
       </ChatTopicProvider>
-    </PageContainer>
+    </div>
   );
 }
 

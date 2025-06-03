@@ -1,7 +1,9 @@
 "use client";
 
 import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class";
 import { FormSelect } from "@/components/forms/select";
+import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 import { useChatTopic } from "./use-chat-topics";
@@ -19,6 +21,7 @@ function ChatTopicSearchBar() {
           name="id"
           placeholder="聊天主题 ID"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -31,6 +34,7 @@ function ChatTopicSearchBar() {
           name="title_like"
           placeholder="标题"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -45,6 +49,7 @@ function ChatTopicSearchBar() {
           options={statusOptions}
           placeholder="上下架状态"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },

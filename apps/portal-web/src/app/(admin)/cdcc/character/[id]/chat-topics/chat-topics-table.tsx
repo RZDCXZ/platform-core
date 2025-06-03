@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowUpDown } from "lucide-react";
+import { Check, X } from "lucide-react";
 
+import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
-import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,7 +15,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
   DialogClose,
@@ -24,15 +23,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/route";
 
 import { getChatTopicColumns } from "./chat-topics-columns";
+import { ChatTopicToolbar } from "./chat-topics-toolbar";
 import { SortList } from "./sort-list";
 import { useChatTopic } from "./use-chat-topics";
 
@@ -59,9 +53,6 @@ function ChatTopicTable() {
     pageIndex,
     pageSize,
     total,
-    isAllListed,
-    isAllUnlisted,
-    listedCount,
     canPublish,
   } = useChatTopic();
 
@@ -72,59 +63,8 @@ function ChatTopicTable() {
 
   return (
     <>
-      <Card>
-        <CardContent>
-          <div className="flex items-center justify-between">
-            <div className="inline-flex items-center gap-3" />
-            <div className="inline-flex items-center gap-3">
-              <PermissionGuard requiredPermissions={[permissions.cdcc.sort]}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <Button
-                      aria-label="Show role"
-                      color="ghost"
-                      disabled={!listedCount}
-                      onClick={() => {
-                        setShowSortChatTopicModal(true);
-                      }}
-                      size="sm"
-                    >
-                      <ArrowUpDown size={24} />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    {listedCount > 0
-                      ? "调整已上架聊天主题展示顺序"
-                      : "仅可对已上架聊天主题进行顺序调整"}
-                  </TooltipContent>
-                </Tooltip>
-              </PermissionGuard>
-              <PermissionGuard requiredPermissions={[permissions.cdcc.publish]}>
-                <Button
-                  className="hidden md:flex"
-                  color="primary"
-                  disabled={isAllListed}
-                  onClick={() => {
-                    showAllAccessPolicyOperation("put");
-                  }}
-                  size="sm"
-                >
-                  <span>该页全上架</span>
-                </Button>
-                <Button
-                  className="hidden md:flex"
-                  color="primary"
-                  disabled={isAllUnlisted}
-                  onClick={() => {
-                    showAllAccessPolicyOperation("remove");
-                  }}
-                  size="sm"
-                >
-                  <span>该页全下架</span>
-                </Button>
-              </PermissionGuard>
-            </div>
-          </div>
+      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+        <div className="bg-card grow overflow-auto">
           <ControlledDataTable
             columns={chatTopicColumns}
             data={chatTopics}
@@ -136,64 +76,75 @@ function ChatTopicTable() {
             ref={tableInstance}
             sorting={sorting ? stringToSortingState(sorting) : []}
             total={total}
+            showPagination={false}
+            toolbarComponent={ChatTopicToolbar}
           />
-        </CardContent>
-      </Card>
+        </div>
+      </NakedCard>
+
       <AlertDialog open={showAccessPolicyOptionModal}>
-        <AlertDialogContent>
+        <AlertDialogContent className="p-0">
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              {" "}
+            <AlertDialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
               {chatTopicInfo?.accessPolicy
                 ? "聊天主题下架确认"
                 : "聊天主题上架确认"}
             </AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogDescription className="px-5 py-3">
               {chatTopicInfo?.accessPolicy
                 ? `确认将 ${chatTopicInfo.title} 这个聊天主题从角色 ${characterName} 下架吗?`
                 : `确认将 ${chatTopicInfo?.title} 这个聊天主题上架至角色 ${characterName} 吗?`}
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
+            <AlertDialogAction onClick={handleSetPolicy} className="rounded-lg">
+              <Check size={16} />
+              确认
+            </AlertDialogAction>
             <AlertDialogCancel
+              className="rounded-lg"
               onClick={() => {
                 showAccessPolicyOperation();
               }}
             >
+              <X size={16} />
               取消
             </AlertDialogCancel>
-            <AlertDialogAction onClick={handleSetPolicy}>
-              确认
-            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
       <AlertDialog open={showAllAccessPolicyOptionModal}>
-        <AlertDialogContent>
+        <AlertDialogContent className="p-0">
           <AlertDialogHeader>
-            <AlertDialogTitle>
+            <AlertDialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
               {batchOperationType === "remove"
                 ? "聊天主题下架确认"
                 : "聊天主题上架确认"}
             </AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogDescription className="px-5 py-3">
               {batchOperationType === "remove"
                 ? `确认将这 ${amount} 个聊天主题从角色 ${characterName} 下架吗?`
                 : `确认将这 ${amount} 个聊天主题上架至角色 ${characterName} 吗?`}
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
+            <AlertDialogAction
+              onClick={handleSetAllPolicies}
+              className="rounded-lg"
+            >
+              <Check size={16} />
+              确认
+            </AlertDialogAction>
             <AlertDialogCancel
+              className="rounded-lg"
               onClick={() => {
                 showAllAccessPolicyOperation();
               }}
             >
+              <X size={16} />
               取消
             </AlertDialogCancel>
-            <AlertDialogAction onClick={handleSetAllPolicies}>
-              确认
-            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -202,20 +153,34 @@ function ChatTopicTable() {
         open={showSortChatTopicModal}
         onOpenChange={setShowSortChatTopicModal}
       >
-        <DialogContent>
+        <DialogContent className="p-0">
           <DialogHeader>
-            <DialogTitle>上架聊天主题排序</DialogTitle>
+            <DialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
+              上架聊天主题排序
+            </DialogTitle>
             <SortList />
           </DialogHeader>
-          <DialogFooter>
+          <DialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
+            <Button
+              type="button"
+              size="sm"
+              onClick={handleSetDisplayOrder}
+              className="rounded-lg"
+            >
+              <Check size={16} />
+              确认
+            </Button>
             <DialogClose asChild>
-              <Button type="button" variant="secondary">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="rounded-lg"
+              >
+                <X size={16} />
                 取消
               </Button>
             </DialogClose>
-            <Button type="button" onClick={handleSetDisplayOrder}>
-              确认
-            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

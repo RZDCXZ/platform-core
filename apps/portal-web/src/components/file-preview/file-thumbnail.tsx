@@ -23,15 +23,15 @@ function FileIcon({ type }: { type: FileTypes }) {
   // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- 其他的都使用默认 icon
   switch (type) {
     case FileTypes.IMAGE:
-      return <ImageIcon className="size-full bg-gray-200" />;
+      return <ImageIcon className="size-1/2" />;
     case FileTypes.VIDEO:
-      return <VideoIcon className="size-full bg-gray-300" />;
+      return <VideoIcon className="size-1/2" />;
     case FileTypes.PDF:
-      return <FileTextIcon className="size-full bg-gray-400" />;
+      return <FileTextIcon className="size-1/2" />;
     case FileTypes.AUDIO:
-      return <AudioLinesIcon className="size-full bg-gray-400" />;
+      return <AudioLinesIcon className="size-1/2" />;
     default:
-      return <File className="size-full bg-gray-400" />;
+      return <File className="size-1/2" />;
   }
 }
 

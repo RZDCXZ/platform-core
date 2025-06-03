@@ -24,7 +24,7 @@ const menuItems: IMenuItem[] = [
     label: "角色列表",
     permissions: routes.apps.cdcc.index.permissions,
     url: routes.apps.cdcc.index.path,
-    icon: <Bird />,
+    icon: <Bird size={16} />,
     children: [
       {
         key: "cdcc-character-chat-topic",
