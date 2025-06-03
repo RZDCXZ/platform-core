@@ -1,10 +1,11 @@
 "use client";
 
+import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
-import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
 
 import { characterColumns } from "./character-columns";
+import { CharacterTableToolbar } from "./character-table-toolbar";
 import { useCharacters } from "./use-character";
 
 function CharacterTable() {
@@ -21,8 +22,8 @@ function CharacterTable() {
   const columns = characterColumns();
 
   return (
-    <Card>
-      <CardContent>
+    <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+      <div className="bg-card grow overflow-auto">
         <ControlledDataTable
           columns={columns}
           data={characters}
@@ -33,9 +34,12 @@ function CharacterTable() {
           pageSize={pageSize}
           sorting={sorting ? stringToSortingState(sorting) : []}
           total={total}
+          tableScroll={false}
+          showPagination={false}
+          toolbarComponent={CharacterTableToolbar}
         />
-      </CardContent>
-    </Card>
+      </div>
+    </NakedCard>
   );
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { DiscAlbum, MessageCircleHeart } from "lucide-react";
+import { Music4, MessageCircleMore } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";
@@ -30,7 +30,9 @@ export const characterColumns = () => [
   columnHelper.accessor("avatar", {
     header: "角色头像",
     cell: ({ row }) =>
-      row.original.avatar ? <FilePreview file={row.original.avatar} /> : null,
+      row.original.avatar ? (
+        <FilePreview className="rounded-full" file={row.original.avatar} />
+      ) : null,
   }),
   columnHelper.accessor("series", {
     header: "角色系列",
@@ -46,7 +48,12 @@ export const characterColumns = () => [
       row.original.tags ? (
         <div className="flex max-w-96 flex-wrap items-center gap-1">
           {row.original.tags.map((tag) => (
-            <Badge key={tag.id}>{tag.name}</Badge>
+            <Badge
+              style={{ color: tag.color, backgroundColor: `${tag.color}1A` }}
+              key={tag.id}
+            >
+              {tag.name}
+            </Badge>
           ))}
         </div>
       ) : null,
@@ -67,7 +74,10 @@ export const characterColumns = () => [
           <div className="flex max-w-80 flex-wrap items-center gap-1">
             {row.original.accessPolicy.map(
               (item: ChatTopicWithAccessPolicy) => (
-                <Badge className="truncate" key={item.id}>
+                <Badge
+                  className="text-primary bg-primary/10 truncate"
+                  key={item.id}
+                >
                   {item.title}
                 </Badge>
               ),
@@ -91,8 +101,8 @@ function CharacterTableAction({ id }: { id: string }) {
         <Link aria-label="Show partner link" href={`#/${id}`}>
           <Tooltip>
             <TooltipTrigger>
-              <Button aria-label="Show role" color="ghost" size="sm">
-                <DiscAlbum className="text-base-content/70" size={16} />
+              <Button aria-label="Show role" variant="ghost" size="sm">
+                <Music4 className="aspect-square shrink-0" size={16} />
               </Button>
             </TooltipTrigger>
             <TooltipContent>专辑</TooltipContent>
@@ -106,9 +116,9 @@ function CharacterTableAction({ id }: { id: string }) {
         >
           <Tooltip>
             <TooltipTrigger>
-              <Button aria-label="Show role" color="ghost" size="sm">
-                <MessageCircleHeart
-                  className="text-base-content/70"
+              <Button aria-label="Show role" variant="ghost" size="sm">
+                <MessageCircleMore
+                  className="aspect-square shrink-0"
                   size={16}
                 />
               </Button>

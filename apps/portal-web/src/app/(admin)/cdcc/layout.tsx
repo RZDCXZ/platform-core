@@ -1,5 +1,7 @@
 "use client";
 
+import { Bird } from "lucide-react";
+
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
 import { routes } from "@/lib/route";
@@ -22,6 +24,7 @@ const menuItems: IMenuItem[] = [
     label: "角色列表",
     permissions: routes.apps.cdcc.index.permissions,
     url: routes.apps.cdcc.index.path,
+    icon: <Bird />,
     children: [
       {
         key: "cdcc-character-chat-topic",

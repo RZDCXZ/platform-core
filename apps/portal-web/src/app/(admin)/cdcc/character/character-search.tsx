@@ -1,7 +1,9 @@
 "use client";
 
 import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class";
 import { FormSelect } from "@/components/forms/select";
+import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 import { useCharacters } from "./use-character";
@@ -21,6 +23,7 @@ function CharacterSearchBar() {
           name="name_like"
           placeholder="角色名称"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -34,6 +37,7 @@ function CharacterSearchBar() {
           name="id"
           placeholder="角色 ID"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -47,6 +51,7 @@ function CharacterSearchBar() {
           name="series"
           placeholder="角色系列"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -74,6 +79,7 @@ function CharacterSearchBar() {
           ]}
           placeholder="角色性别"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },
@@ -90,6 +96,7 @@ function CharacterSearchBar() {
           options={tagsOptions}
           placeholder="标签"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },
@@ -102,6 +109,7 @@ function CharacterSearchBar() {
           name="designerName"
           placeholder="创作者名称"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -114,6 +122,7 @@ function CharacterSearchBar() {
           name="animatorName"
           placeholder="动画作者名称"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -129,6 +138,7 @@ function CharacterSearchBar() {
           options={chatTopicOptions}
           placeholder="已配置聊天主题"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },

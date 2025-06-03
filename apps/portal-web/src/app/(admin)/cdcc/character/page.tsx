@@ -1,6 +1,6 @@
 import { lodash } from "@repo/ts-utils/lodash";
 
-import { PageContainer } from "@/components/page-container";
+import { PageTitle } from "@/components/page-title";
 import type { Character } from "@/features/character";
 import type { ListCharacterWithAccessPolicyQuery } from "@/features/chat-topics";
 import { parsePaginationParams } from "@/helpers/search";
@@ -50,19 +50,20 @@ async function CharacterListPage(props: {
   const { data: chatTopics = [] } = await listAllChatTopics({});
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "角色数字内容配置",
-          active: true,
-        },
-        {
-          label: "角色列表",
-          active: true,
-        },
-      ]}
-      title="角色列表"
-    >
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "角色数字内容配置",
+            active: true,
+          },
+          {
+            label: "角色列表",
+            active: true,
+          },
+        ]}
+        title="角色列表"
+      />
       <CharactersProvider
         characters={charactersResp.data?.result as Character[]}
         chatTopics={chatTopics}
@@ -76,10 +77,12 @@ async function CharacterListPage(props: {
         tags={tags}
         total={charactersResp.data?.total || 0}
       >
-        <CharacterSearchBar />
-        <CharacterTable />
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <CharacterSearchBar />
+          <CharacterTable />
+        </div>
       </CharactersProvider>
-    </PageContainer>
+    </div>
   );
 }
 
