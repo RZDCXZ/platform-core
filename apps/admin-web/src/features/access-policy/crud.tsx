@@ -5,7 +5,7 @@ import { pal } from 'src/services';
 
 export const accessPolicyScopeLevelUiList = [
   { value: ScopeLevel.USER, text: '用户' },
-  { value: ScopeLevel.USER_SCOPE, text: '域名' },
+  { value: ScopeLevel.USER_SCOPE, text: 'User Scope' },
   { value: ScopeLevel.DEVICE_SERIES_CODE, text: '设备系列' },
   { value: ScopeLevel.VIRTUAL_DEVICE, text: '虚拟设备' },
   { value: ScopeLevel.DEVICE, text: '设备' },

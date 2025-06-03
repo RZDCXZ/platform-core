@@ -1,5 +1,5 @@
 {
-  "hash": "f6c2895de9862c59044bf2dccc292dc82cd7f50fe34380df2e94ded5142faaf4",
+  "hash": "ddb2c085d2d2580b6c75daa7c7e777f4b3351885071fd60e312631a89c3c3c3b",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -2157,15 +2157,6 @@
             }
           },
           {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
             "name": "_count",
             "required": false,
             "in": "query",
@@ -4209,15 +4200,6 @@
             }
           },
           {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
             "name": "_count",
             "required": false,
             "in": "query",
@@ -5186,15 +5168,6 @@
             "required": false,
             "in": "query",
             "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
             "schema": {
               "type": "number"
             }
@@ -6561,6 +6534,10 @@
                 "$ref": "#/components/schemas/PalAppPrivacySettings"
               }
             ]
+          },
+          "chatTopicId": {
+            "type": "string",
+            "description": "聊天主题ID"
           }
         }
       },

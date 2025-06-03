@@ -35,7 +35,7 @@ export default function RebuildAccessPolicyPage() {
         },
       })
       .then((res) => {
-        message.success('重建用户访问策略' + res.data.count + '条');
+        message.success('同步小塑像访问策略' + res.data.count + '条');
         nav(`/pal/access-policy`);
       })
       .catch((err) => {
@@ -51,7 +51,7 @@ export default function RebuildAccessPolicyPage() {
   return (
     <>
       <Header>
-        <div className="title">重建用户访问策略</div>
+        <div className="title">同步小塑像访问策略</div>
       </Header>
       <Body>
         <Form
@@ -68,7 +68,7 @@ export default function RebuildAccessPolicyPage() {
           <Form.Item wrapperCol={{ offset: 6, span: 18 }}>
             <Space>
               <Button type="primary" htmlType="submit">
-                保存
+                同步
               </Button>
               <Button type="default" onClick={() => nav(-1)}>
                 取消

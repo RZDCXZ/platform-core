@@ -871,7 +871,7 @@ export const palMgtEntries: Entry[] = [
           },
           {
             path: 'rebuild-from-uft',
-            title: '重建用户访问策略',
+            title: '同步小塑像访问策略',
             element: <RebuildAccessPolicyPage />,
           },
           {
