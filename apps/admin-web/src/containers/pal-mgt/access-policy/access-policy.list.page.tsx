@@ -77,12 +77,12 @@ const AccessPolicyListPage: React.FC = () => {
       <AdTable
         loading={listState.loading}
         extraTools={
-          <Tooltip title="重建用户访问策略">
+          <Tooltip title="同步小塑像访问策略">
             <Button
               type="link"
               href="/pal/access-policy/rebuild-from-uft"
               style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-              icon={<img style={{ width: '18px' }} alt="重建用户访问策略" src={folderSyncIcon} />}
+              icon={<img style={{ width: '18px' }} alt="同步小塑像访问策略" src={folderSyncIcon} />}
             />
           </Tooltip>
         }

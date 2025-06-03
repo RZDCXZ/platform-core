@@ -24,7 +24,7 @@ export enum ScopeLevel {
 }
 
 export const ScopeLevelText = {
-  [ScopeLevel.USER_SCOPE]: "域名",
+  [ScopeLevel.USER_SCOPE]: "User Scope",
   [ScopeLevel.USER]: "用户",
   [ScopeLevel.VIRTUAL_DEVICE]: "虚拟设备",
   [ScopeLevel.DEVICE]: "设备",

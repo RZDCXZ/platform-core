@@ -331,7 +331,7 @@ export class AccessPolicyService {
   ) {
     const scopeLevelText = ScopeLevelText[scopeLevel];
     const resourceTypeText = ResourceTypeText[resourceType];
-    return `${scopeLevelText}${scope}的${resourceTypeText}${resource}的访问策略`;
+    return `${scopeLevelText} ${scope} 的 ${resourceTypeText} ${resource} 的访问策略`;
   }
 
   async create(createDto: CreateAccessPolicyDto) {

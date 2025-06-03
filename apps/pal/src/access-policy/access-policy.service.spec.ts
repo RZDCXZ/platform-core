@@ -273,7 +273,7 @@ describe("AccessPolicyService", () => {
 
       const accessPolicy = await accessPolicyService.create(toBeCreated);
 
-      const expectDisplayName = `${ScopeLevelText[toBeCreated.scopeLevel]}${toBeCreated.scope}的${ResourceTypeText[toBeCreated.resourceType]}${toBeCreated.resource}的访问策略`;
+      const expectDisplayName = `${ScopeLevelText[toBeCreated.scopeLevel]} ${toBeCreated.scope} 的 ${ResourceTypeText[toBeCreated.resourceType]} ${toBeCreated.resource} 的访问策略`;
 
       expect(accessPolicy).toBeDefined();
       expect(accessPolicy.displayName).toBe(expectDisplayName);
@@ -379,7 +379,7 @@ describe("AccessPolicyService", () => {
         updateDoc,
       );
 
-      const expectDisplayName = `${ScopeLevelText[toBeCreated.scopeLevel]}${toBeCreated.scope}的${ResourceTypeText[updateDoc.resourceType]}${updateDoc.resource}的访问策略`;
+      const expectDisplayName = `${ScopeLevelText[toBeCreated.scopeLevel]} ${toBeCreated.scope} 的 ${ResourceTypeText[updateDoc.resourceType]} ${updateDoc.resource} 的访问策略`;
 
       expect(updated.displayName).toBe(expectDisplayName);
       expect(updated.title).toBe(toBeCreated.title);
