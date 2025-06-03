@@ -1,6 +1,7 @@
 "use client";
 
 import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
 
 import { useSeries } from "./use-series";
@@ -19,6 +20,7 @@ function SeriesSearchBar() {
           name="seriesName"
           placeholder="设备系列名称"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -32,6 +34,7 @@ function SeriesSearchBar() {
           name="id"
           placeholder="系列 ID"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -45,6 +48,7 @@ function SeriesSearchBar() {
           name="seriesNo"
           placeholder="系列编号"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },

@@ -2,7 +2,7 @@ import { lodash } from "@repo/ts-utils/lodash";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { listDeviceSeriesByPartner } from "@/app/(admin)/dcps/series/action";
-import { PageContainer } from "@/components/page-container";
+import { PageTitle } from "@/components/page-title";
 import type { ListDeviceSeriesQuery } from "@/features/device-series";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
@@ -40,19 +40,21 @@ async function SeriesListPage(props: {
     toQuery(searchParams, partner?.loginNsKey || ""),
   );
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "数字内容企业自管理",
-          active: true,
-        },
-        {
-          label: "设备系列",
-          active: true,
-        },
-      ]}
-      title="Device Series 列表"
-    >
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "数字内容企业自管理",
+            active: true,
+          },
+          {
+            label: "设备系列",
+            active: true,
+          },
+        ]}
+        title="设备系列列表"
+      />
+
       <SeriesProvider
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
@@ -64,12 +66,12 @@ async function SeriesListPage(props: {
         }
         total={deviceSeriesResp.data?.total || 0}
       >
-        <div className="space-y-6 pt-4">
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <SeriesSearchBar />
           <SeriesTable />
         </div>
       </SeriesProvider>
-    </PageContainer>
+    </div>
   );
 }
 

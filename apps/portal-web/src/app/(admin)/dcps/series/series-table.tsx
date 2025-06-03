@@ -1,10 +1,11 @@
 "use client";
 
+import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
-import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
 
 import { getSeriesColumns } from "./series-columns";
+import { SeriesTableToolbar } from "./series-table-toolbar";
 import { useSeries } from "./use-series";
 
 function SeriesTable() {
@@ -21,8 +22,8 @@ function SeriesTable() {
   const seriesColumns = getSeriesColumns();
 
   return (
-    <Card>
-      <CardContent>
+    <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+      <div className="bg-card grow overflow-auto">
         <ControlledDataTable
           columns={seriesColumns}
           data={series}
@@ -33,9 +34,12 @@ function SeriesTable() {
           pageSize={pageSize}
           sorting={sorting ? stringToSortingState(sorting) : []}
           total={total}
+          tableScroll
+          showPagination={false}
+          toolbarComponent={SeriesTableToolbar}
         />
-      </CardContent>
-    </Card>
+      </div>
+    </NakedCard>
   );
 }
 
