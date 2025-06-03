@@ -697,6 +697,7 @@ export class DeviceLogService {
     } else {
       const fileUrl = path.join(
         settings.oss.bucket,
+        settings.oss.prefix,
         "device_logs/v1",
         `${key}.jsonl`,
       );
