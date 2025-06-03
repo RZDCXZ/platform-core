@@ -1,3 +1,5 @@
+import { UsersRound } from "lucide-react";
+
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
 import { routes } from "@/lib/route";
@@ -16,6 +18,7 @@ const menuItems: IMenuItem[] = [
     label: "合作伙伴管理",
     url: routes.apps.partner.index.path,
     permissions: routes.apps.partner.index.permissions,
+    icon: <UsersRound size={16} />,
   },
 ];
 

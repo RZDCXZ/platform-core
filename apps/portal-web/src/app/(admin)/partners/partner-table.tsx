@@ -1,10 +1,9 @@
 "use client";
 
-import { Plus } from "lucide-react";
-import Link from "next/link";
+import { Check, X } from "lucide-react";
 
+import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
-import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,12 +14,10 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
-import { routes } from "@/lib/route";
 
 import { getPartnerColumns } from "./partner-columns";
+import { PartnerTableToolbar } from "./partner-table-toolbar";
 import { usePartners } from "./use-partners";
 
 function PartnerTable() {
@@ -43,26 +40,8 @@ function PartnerTable() {
 
   return (
     <>
-      <Card>
-        <CardContent>
-          <div className="flex items-center justify-between">
-            <div className="inline-flex items-center gap-3" />
-            <PermissionGuard
-              requiredPermissions={routes.apps.partner.create.permissions}
-            >
-              <div className="inline-flex items-center gap-3">
-                <Link
-                  aria-label="Create partner link"
-                  href={routes.apps.partner.create.path}
-                >
-                  <Button className="hidden md:flex" color="primary" size="sm">
-                    <Plus size={16} />
-                    <span>新建合作伙伴</span>
-                  </Button>
-                </Link>
-              </div>
-            </PermissionGuard>
-          </div>
+      <NakedCard className="flex max-h-full w-full flex-col overflow-hidden bg-transparent">
+        <div className="bg-card grow overflow-auto">
           <ControlledDataTable
             columns={partnerColumns}
             data={partners}
@@ -73,30 +52,40 @@ function PartnerTable() {
             pageSize={pageSize}
             sorting={sorting ? stringToSortingState(sorting) : []}
             total={total}
+            showPagination={false}
+            toolbarComponent={PartnerTableToolbar}
           />
-        </CardContent>
-      </Card>
+        </div>
+      </NakedCard>
 
       <AlertDialog open={!!partnerToBeDelete}>
-        <AlertDialogContent>
+        <AlertDialogContent className="p-0">
           <AlertDialogHeader>
-            <AlertDialogTitle>确认删除</AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
+              确认删除
+            </AlertDialogTitle>
+            <AlertDialogDescription className="px-5 py-3">
               您即将删除合作伙伴 <b>{partnerToBeDelete?.name}</b>
               。您确定要继续吗？
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
+            <AlertDialogAction
+              className="rounded-lg"
+              onClick={handleDeletePartner}
+            >
+              <Check size={16} />
+              确认
+            </AlertDialogAction>
             <AlertDialogCancel
+              className="rounded-lg"
               onClick={() => {
                 showDeletePartnerConfirmation();
               }}
             >
+              <X size={16} />
               取消
             </AlertDialogCancel>
-            <AlertDialogAction onClick={handleDeletePartner}>
-              删除
-            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

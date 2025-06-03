@@ -1,6 +1,6 @@
 import { lodash } from "@repo/ts-utils/lodash";
 
-import { PageContainer } from "@/components/page-container";
+import { PageTitle } from "@/components/page-title";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
@@ -30,15 +30,16 @@ async function PartnerListPage(props: {
   const partnersResp = await listAllPartners(toQuery(searchParams));
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "合作伙伴管理",
-          active: true,
-        },
-      ]}
-      title="合作伙伴管理"
-    >
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "合作伙伴管理",
+            active: true,
+          },
+        ]}
+        title="合作伙伴管理"
+      />
       <PartnersProvider
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
@@ -52,7 +53,7 @@ async function PartnerListPage(props: {
       >
         <PartnerTable />
       </PartnersProvider>
-    </PageContainer>
+    </div>
   );
 }
 

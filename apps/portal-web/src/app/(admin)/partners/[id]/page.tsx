@@ -1,4 +1,4 @@
-import { PencilLine } from "lucide-react";
+import { PenLine } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -36,27 +36,24 @@ async function PartnerDetailPage(props: { params: Promise<{ id: string }> }) {
             path: routes.apps.partner.index.path,
           },
           {
-            label: "详情",
+            label: "合作伙伴详情",
             active: true,
           },
         ]}
         title={
-          <div className="flex items-center justify-start gap-2">
-            <div>合作伙伴</div>
+          <div className="flex items-center justify-start gap-3">
+            <div>合作伙伴: {partner.loginNsKey}</div>
             <PermissionGuard
               requiredPermissions={routes.apps.partner.edit.permissions}
             >
               <Link href={routes.apps.partner.edit.path(params.id)}>
-                <PencilLine
-                  className="text-2xl text-[#1677FF]"
-                  data-cy="column-edit-button"
-                />
+                <PenLine className="text-primary" size={20} />
               </Link>
             </PermissionGuard>
           </div>
         }
       />
-      <div className="mt-5">
+      <div className="mt-6">
         <PartnerDetail partner={partner} />
       </div>
     </>

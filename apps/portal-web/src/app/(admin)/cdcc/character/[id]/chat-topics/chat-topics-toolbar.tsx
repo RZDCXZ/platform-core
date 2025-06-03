@@ -26,7 +26,7 @@ export function ChatTopicToolbar({ pagination }: ChatTopicToolbarProps) {
     setShowSortChatTopicModal,
   } = useChatTopic();
   return (
-    <div className="bg-card border-border-table flex items-center justify-between border-b-[0.5px] p-4">
+    <div className="bg-card border-border-table flex items-center justify-between gap-3 border-b-[0.5px] p-4">
       <div className="flex items-center justify-center gap-3">
         <PermissionGuard requiredPermissions={[permissions.cdcc.publish]}>
           <Button

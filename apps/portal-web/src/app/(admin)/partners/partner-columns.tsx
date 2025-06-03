@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, Pencil, Trash } from "lucide-react";
+import { Eye, PenLine, Trash2 } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";
@@ -40,7 +40,7 @@ function PartnerTableAction({
   id: string;
 }) {
   return (
-    <div className="inline-flex w-fit space-x-2">
+    <div className="inline-flex w-fit">
       <PermissionGuard
         requiredPermissions={routes.apps.partner.edit.permissions}
       >
@@ -53,11 +53,11 @@ function PartnerTableAction({
         >
           <Button
             aria-label="Dummy edit partner"
-            color="ghost"
+            variant="ghost"
             data-cy="partner-edit-button"
             size="sm"
           >
-            <Pencil className="text-base-content/70" size={15} />
+            <PenLine size={16} />
           </Button>
         </Link>
       </PermissionGuard>
@@ -70,11 +70,11 @@ function PartnerTableAction({
         >
           <Button
             aria-label="Show partner"
-            color="ghost"
+            variant="ghost"
             data-cy="partner-detail-button"
             size="sm"
           >
-            <Eye className="text-base-content/70" size={16} />
+            <Eye size={16} />
           </Button>
         </Link>
       </PermissionGuard>
@@ -83,7 +83,7 @@ function PartnerTableAction({
         <Button
           aria-label="Dummy delete partner"
           className="text-error/70! hover:bg-error/20!"
-          color="ghost"
+          variant="ghost"
           data-cy="partner-delete-button"
           onClick={(event) => {
             event.stopPropagation();
@@ -91,7 +91,7 @@ function PartnerTableAction({
           }}
           size="sm"
         >
-          <Trash size={16} />
+          <Trash2 size={16} />
         </Button>
       </PermissionGuard>
     </div>
