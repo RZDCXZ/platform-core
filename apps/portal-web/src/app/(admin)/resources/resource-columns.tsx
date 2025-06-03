@@ -1,11 +1,11 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Eye, Pencil, Trash } from "lucide-react";
+import { Eye, PenLine, Trash2 } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";
-import { FileThumbnail } from "@/components/file-preview";
+import { FilePreview } from "@/components/file-preview";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -31,9 +31,17 @@ export const getResourceColumns = ({
   columnHelper.accessor("name", {
     header: "资源",
     cell: ({ row }) => (
-      <div className="flex items-center gap-3">
-        {row.original.url ? <FileThumbnail file={row.original.url} /> : null}
-        <div>{row.original.name}</div>
+      <div className="flex items-center items-stretch gap-3 pl-4">
+        {row.original.url ? (
+          <FilePreview
+            className="border-1 h-[44px] w-[44px] rounded"
+            fileThumbnailClassName="![width:auto] ![height:auto] object-contain！"
+            file={row.original.url}
+          />
+        ) : null}
+        <div className="flex items-center justify-center text-sm font-normal leading-5 text-[#1E2328]">
+          {row.original.name}
+        </div>
       </div>
     ),
   }),
@@ -43,7 +51,10 @@ export const getResourceColumns = ({
     cell: ({ row }) => (
       <div className="flex w-80 flex-wrap gap-3">
         {row.original.labels?.map((label, index) => (
-          <Badge className="!text-base-content/80" key={`role-${index + 1}`}>
+          <Badge
+            className="text-primary bg-primary/10 truncate"
+            key={`role-${index + 1}`}
+          >
             {label.name}
           </Badge>
         ))}
@@ -104,8 +115,8 @@ function ResourceTableAction({
             event.stopPropagation();
           }}
         >
-          <Button aria-label="Dummy edit resource" color="ghost" size="sm">
-            <Pencil className="text-base-content/70" size={15} />
+          <Button aria-label="Dummy edit resource" variant="ghost" size="sm">
+            <PenLine className="text-base-content/70" size={16} />
           </Button>
         </Link>
       </PermissionGuard>
@@ -116,7 +127,7 @@ function ResourceTableAction({
           aria-label="Show resource link"
           href={routes.apps.resource.show.path(id)}
         >
-          <Button aria-label="Show resource" color="ghost" size="sm">
+          <Button aria-label="Show resource" variant="ghost" size="sm">
             <Eye className="text-base-content/70" size={16} />
           </Button>
         </Link>
@@ -126,14 +137,14 @@ function ResourceTableAction({
         <Button
           aria-label="Dummy delete resource"
           className="text-error/70! hover:bg-error/20!"
-          color="ghost"
+          variant="ghost"
           onClick={(event) => {
             event.stopPropagation();
             onDelete(id);
           }}
           size="sm"
         >
-          <Trash size={16} />
+          <Trash2 size={16} />
         </Button>
       </PermissionGuard>
     </div>

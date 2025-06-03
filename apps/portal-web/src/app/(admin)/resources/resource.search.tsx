@@ -3,7 +3,9 @@
 import React from "react";
 
 import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class.ts";
 import { FormSelect } from "@/components/forms/select";
+import { searchFormSelectClassNames } from "@/components/forms/select/class.ts";
 import { SearchForm } from "@/components/search-form";
 
 import { useResource } from "./use-resource";
@@ -23,6 +25,7 @@ function ResourceSearchBar() {
           name="id"
           placeholder="资源 ID"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -36,6 +39,7 @@ function ResourceSearchBar() {
           name="name"
           placeholder="资源名"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -52,6 +56,7 @@ function ResourceSearchBar() {
           options={resourceLabelOptions}
           placeholder="标签"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },
@@ -65,6 +70,7 @@ function ResourceSearchBar() {
           name="contentTypeStart"
           placeholder="请输入前缀或全部"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },

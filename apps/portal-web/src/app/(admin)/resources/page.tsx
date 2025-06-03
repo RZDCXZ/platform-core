@@ -2,7 +2,7 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
-import { PageContainer } from "@/components/page-container";
+import { PageTitle } from "@/components/page-title";
 import type { ListResourceQuery } from "@/features/resource";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
@@ -52,19 +52,21 @@ async function ResourceListPage(props: {
   });
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "资源管理",
-          active: true,
-        },
-        {
-          label: "所有资源",
-          active: true,
-        },
-      ]}
-      title="所有资源"
-    >
+    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-6 overflow-hidden">
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "资源管理",
+            active: true,
+          },
+          {
+            label: "所有资源",
+            active: true,
+          },
+        ]}
+        title="所有资源"
+      />
+
       <ResourceProvider
         labels={labels}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -81,12 +83,12 @@ async function ResourceListPage(props: {
         }
         total={resourceResp.data?.total || 0}
       >
-        <div className="space-y-6 pt-4">
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <ResourceSearchBar />
           <ResourceTable />
         </div>
       </ResourceProvider>
-    </PageContainer>
+    </div>
   );
 }
 

@@ -42,7 +42,7 @@ export default async function ProductPage(props: {
             active: true,
           },
           {
-            label: "产品信息1",
+            label: "产品信息",
             active: true,
           },
         ]}

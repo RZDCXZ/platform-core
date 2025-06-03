@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Database, Plus, Tag } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import AdminLayout from "@/app/(admin)/(layout)";
@@ -34,7 +34,7 @@ export default async function ResourceLayout({
     },
     {
       key: "resource-label-create",
-      label: "标签",
+      label: "标签管理",
       permissions: routes.apps.resourceLabels.index.permissions,
       action: {
         icon: <Plus size={16} />,
@@ -48,12 +48,14 @@ export default async function ResourceLayout({
         url: routes.apps.resourceLabels.show.path(label.id),
         permissions: routes.apps.resourceLabels.show.permissions,
       })),
+      icon: <Tag size={16} />,
     },
     {
       key: "resource-manage",
       label: "所有资源",
       url: routes.apps.resource.index.path,
       permissions: routes.apps.resource.index.permissions,
+      icon: <Database size={16} />,
     },
   ];
   return (
