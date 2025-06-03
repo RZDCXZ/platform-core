@@ -1,8 +1,8 @@
-import { Square, SquareCheck } from "lucide-react";
 import Image from "next/image";
 
 import { createColumnHelper } from "@/components/data-table";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import type { CharacterWithAccessPolicy } from "@/features/character";
 
 const columnHelper = createColumnHelper<CharacterWithAccessPolicy>();
@@ -35,10 +35,11 @@ export const getCharacterColumns = ({
     cell: ({ row }) => (
       <div className="inline-flex items-center justify-center gap-[10px] text-sm leading-6">
         <Image
+          className="rounded-full"
           alt="avatar"
-          height={24}
+          height={44}
           src={row.original.avatar ?? ""}
-          width={24}
+          width={44}
         />
         <span>{row.original.name}</span>
       </div>
@@ -51,7 +52,10 @@ export const getCharacterColumns = ({
       return (
         <div className="flex w-80 flex-wrap gap-3">
           {tags?.map((tag, index) => (
-            <Badge className="!text-base-content/80" key={`role-${index + 1}`}>
+            <Badge
+              style={{ color: tag.color, backgroundColor: `${tag.color}1A` }}
+              key={`role-${index + 1}`}
+            >
               {tag.name}
             </Badge>
           ))}
@@ -73,18 +77,14 @@ export const getCharacterColumns = ({
   columnHelper.accessor("accessPolicy", {
     header: "已上架",
     cell: ({ row }) => (
-      <div
-        className={isDisabled ? "cursor-not-allowed opacity-20" : ""}
-        onClick={() => {
+      <Switch
+        checked={!!row.original.accessPolicy}
+        onCheckedChange={() => {
           onSetPolicy?.(row.original);
         }}
-      >
-        {row.original.accessPolicy ? (
-          <SquareCheck size={24} />
-        ) : (
-          <Square size={24} />
-        )}
-      </div>
+        disabled={isDisabled}
+        className="data-[state=checked]:bg-primary/10 data-[state=checked]:border-primary data-[state=unchecked]:border-foreground/40 [&>span]:data-[state=checked]:bg-primary! [&>span]:data-[state=unchecked]:bg-foreground/40! data-[state=unchecked]:bg-foreground/10 cursor-pointer p-1 [&>span]:size-3"
+      />
     ),
   }),
 ];

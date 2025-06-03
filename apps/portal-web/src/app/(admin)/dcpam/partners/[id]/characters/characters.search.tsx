@@ -2,7 +2,9 @@
 
 import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
 import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class";
 import { FormSelect } from "@/components/forms/select";
+import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 function CharactersSearchBar() {
@@ -26,6 +28,7 @@ function CharactersSearchBar() {
           name="id"
           placeholder="角色 ID"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -39,6 +42,7 @@ function CharactersSearchBar() {
           name="name_like"
           placeholder="角色名称"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -55,6 +59,7 @@ function CharactersSearchBar() {
           options={tagsOptions}
           placeholder="标签"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },
@@ -63,13 +68,13 @@ function CharactersSearchBar() {
       name: "tunedLLMId",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
           control={filterForm.control}
           id="tunedLLMId"
           name="tunedLLMId"
           options={tunedLlmOptions}
           placeholder="大模型"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },
@@ -78,13 +83,13 @@ function CharactersSearchBar() {
       name: "status",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
           control={filterForm.control}
           id="status"
           name="status"
           options={statusOptions}
           placeholder="上下架状态"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },

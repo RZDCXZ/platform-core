@@ -2,8 +2,8 @@
 
 import { getCharacterColumns } from "@/app/(admin)/dcpam/partners/[id]/characters/character-columns";
 import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
+import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
-import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,8 +14,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -24,9 +22,9 @@ import {
 } from "@/components/ui/dialog";
 import { type Character } from "@/features/character";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/route";
 
 import { CharacterInfo } from "./character-info";
+import { CharacterToolbar } from "./character-toolbar";
 
 function CharacterTable() {
   const {
@@ -51,8 +49,6 @@ function CharacterTable() {
     pageIndex,
     pageSize,
     total,
-    isAllListed,
-    isAllUnlisted,
     isDisabled,
   } = useCharacters();
 
@@ -67,38 +63,8 @@ function CharacterTable() {
 
   return (
     <>
-      <Card>
-        <CardContent>
-          <PermissionGuard requiredPermissions={[permissions.dcpam.edit]}>
-            <div className="flex items-center justify-between">
-              <div className="inline-flex items-center gap-3" />
-              <div className="inline-flex items-center gap-3">
-                <Button
-                  className="hidden md:flex"
-                  color="primary"
-                  disabled={isAllListed}
-                  onClick={() => {
-                    showAllAccessPolicyOperation("put");
-                  }}
-                  size="sm"
-                >
-                  <span>该页全上架</span>
-                </Button>
-                <Button
-                  className="hidden md:flex"
-                  color="primary"
-                  disabled={isAllUnlisted}
-                  onClick={() => {
-                    showAllAccessPolicyOperation("remove");
-                  }}
-                  size="sm"
-                >
-                  <span>该页全下架</span>
-                </Button>
-              </div>
-            </div>
-          </PermissionGuard>
-
+      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+        <div className="bg-card grow overflow-auto">
           <ControlledDataTable
             columns={characterColumns}
             data={characters}
@@ -110,32 +76,37 @@ function CharacterTable() {
             ref={tableInstance}
             sorting={sorting ? stringToSortingState(sorting) : []}
             total={total}
+            tableScroll={false}
+            showPagination={false}
+            toolbarComponent={CharacterToolbar}
           />
-        </CardContent>
-      </Card>
+        </div>
+      </NakedCard>
 
       <Dialog open={showCharacterInfo} onOpenChange={setShowCharacterInfo}>
-        <DialogContent>
+        <DialogContent className="p-0">
           <DialogHeader>
-            <DialogTitle>角色详情</DialogTitle>
+            <DialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
+              角色详情
+            </DialogTitle>
             <CharacterInfo character={characterInfo} />
           </DialogHeader>
         </DialogContent>
       </Dialog>
 
       <AlertDialog open={showAccessPolicyOptionModal}>
-        <AlertDialogContent>
+        <AlertDialogContent className="p-0">
           <AlertDialogHeader>
-            <AlertDialogTitle>
+            <AlertDialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
               {characterInfo?.accessPolicy ? "角色下架确认" : "角色上架确认"}
             </AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogDescription className="px-5 py-3">
               {characterInfo?.accessPolicy
                 ? `确认将 ${characterInfo.name} 这个角色从企业 ${scope} 下架吗?`
                 : `确认将 ${characterInfo?.name} 这个角色上架至企业 ${scope} 吗?`}
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
             <AlertDialogCancel
               onClick={() => {
                 showAccessPolicyOperation();
@@ -151,20 +122,20 @@ function CharacterTable() {
       </AlertDialog>
 
       <AlertDialog open={showAllAccessPolicyOptionModal}>
-        <AlertDialogContent>
+        <AlertDialogContent className="p-0">
           <AlertDialogHeader>
-            <AlertDialogTitle>
+            <AlertDialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
               {batchOperationType === "remove"
                 ? "角色下架确认"
                 : "角色上架确认"}
             </AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogDescription className="px-5 py-3">
               {batchOperationType === "remove"
                 ? `确认将这 ${amount} 个角色从企业 ${scope} 下架吗?`
                 : `确认将这 ${amount} 个角色上架至企业 ${scope} 吗?`}
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
             <AlertDialogCancel
               onClick={() => {
                 showAllAccessPolicyOperation();
