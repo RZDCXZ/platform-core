@@ -1,3 +1,5 @@
+import { Server } from "lucide-react";
+
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
 import { routes } from "@/lib/route";
@@ -20,6 +22,7 @@ const menuItems: IMenuItem[] = [
     label: "设备系列",
     url: routes.apps.dcps.index.path,
     permissions: routes.apps.dcps.index.permission,
+    icon: <Server size={16} />,
     children: [
       {
         key: "dcps-series-character",

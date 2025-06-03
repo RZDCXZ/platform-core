@@ -2,7 +2,9 @@
 
 import { useCharactersInSeries } from "@/app/(admin)/dcps/series/[id]/characters/use-characters";
 import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class";
 import { FormSelect } from "@/components/forms/select";
+import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 function CharactersSearchBarInSeries() {
@@ -20,6 +22,7 @@ function CharactersSearchBarInSeries() {
           name="id"
           placeholder="角色 ID"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -33,6 +36,7 @@ function CharactersSearchBarInSeries() {
           name="name"
           placeholder="角色名称"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -49,6 +53,7 @@ function CharactersSearchBarInSeries() {
           options={tagsOptions}
           placeholder="角色标签"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },
@@ -64,6 +69,7 @@ function CharactersSearchBarInSeries() {
           options={statusOptions}
           placeholder="上下架状态"
           allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },

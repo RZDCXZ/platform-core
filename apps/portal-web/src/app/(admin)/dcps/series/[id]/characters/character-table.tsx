@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowUpDown } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 import { CharacterInfo } from "@/app/(admin)/dcpam/partners/[id]/characters/character-info";
 import { SortList } from "@/app/(admin)/dcps/series/[id]/characters/sort-list";
+import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
-import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -17,7 +17,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
   DialogClose,
@@ -26,16 +25,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { type Character } from "@/features/character";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/route";
 
 import { getCharacterColumnsInSeries } from "./character-columns";
+import { CharacterTableToolbar } from "./character-table-toolbar";
 import { useCharactersInSeries } from "./use-characters";
 
 function CharacterTableInSeries() {
@@ -65,9 +59,6 @@ function CharacterTableInSeries() {
     showSortCharacterModal,
     handleSetDisplayOrder,
     resetSortList,
-    isAllListed,
-    isAllUnlisted,
-    listedCount,
     isDisabled,
   } = useCharactersInSeries();
 
@@ -82,60 +73,8 @@ function CharacterTableInSeries() {
 
   return (
     <>
-      <Card>
-        <CardContent>
-          <PermissionGuard requiredPermissions={[permissions.dcps.edit]}>
-            <div className="flex items-center justify-between">
-              <div className="inline-flex items-center gap-3" />
-              <div className="inline-flex items-center gap-3">
-                <Tooltip>
-                  <TooltipTrigger>
-                    <Button
-                      aria-label="Show role"
-                      color="ghost"
-                      disabled={!listedCount}
-                      onClick={() => {
-                        setShowSortCharacterModal(true);
-                      }}
-                      size="sm"
-                    >
-                      <ArrowUpDown size={24} />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>
-                      {listedCount > 0
-                        ? "调整已上架角色展示顺序"
-                        : "仅可对已上架角色进行顺序调整"}
-                    </p>
-                  </TooltipContent>
-                </Tooltip>
-
-                <Button
-                  className="hidden md:flex"
-                  color="primary"
-                  disabled={isAllListed}
-                  onClick={() => {
-                    showAllAccessPolicyOperation("put");
-                  }}
-                  size="sm"
-                >
-                  <span>该页全上架</span>
-                </Button>
-                <Button
-                  className="hidden md:flex"
-                  color="primary"
-                  disabled={isAllUnlisted}
-                  onClick={() => {
-                    showAllAccessPolicyOperation("remove");
-                  }}
-                  size="sm"
-                >
-                  <span>该页全下架</span>
-                </Button>
-              </div>
-            </div>
-          </PermissionGuard>
+      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+        <div className="bg-card grow overflow-auto">
           <ControlledDataTable
             columns={characterColumns}
             data={characters}
@@ -147,9 +86,12 @@ function CharacterTableInSeries() {
             ref={tableInstance}
             sorting={sorting ? stringToSortingState(sorting) : []}
             total={total}
+            tableScroll={false}
+            showPagination={false}
+            toolbarComponent={CharacterTableToolbar}
           />
-        </CardContent>
-      </Card>
+        </div>
+      </NakedCard>
       <Dialog open={showCharacterInfo} onOpenChange={setShowCharacterInfo}>
         <DialogContent>
           <DialogHeader>
@@ -160,57 +102,66 @@ function CharacterTableInSeries() {
       </Dialog>
 
       <AlertDialog open={showAccessPolicyOptionModal}>
-        <AlertDialogContent>
+        <AlertDialogContent className="p-0">
           <AlertDialogHeader>
-            <AlertDialogTitle>
+            <AlertDialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
               {characterInfo?.accessPolicy ? "角色下架确认" : "角色上架确认"}
             </AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogDescription className="px-5 py-3">
               {characterInfo?.accessPolicy
                 ? `确认将 ${characterInfo.name} 这个角色从设备系列 ${seriesName} 下架吗?`
                 : `确认将 ${characterInfo?.name} 这个角色上架至设备系列 ${seriesName} 吗?`}
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
+            <AlertDialogAction onClick={handleSetPolicy} className="rounded">
+              <Check size={16} />
+              确认
+            </AlertDialogAction>
             <AlertDialogCancel
+              className="rounded"
               onClick={() => {
                 showAccessPolicyOperation();
               }}
             >
+              <X size={16} />
               取消
             </AlertDialogCancel>
-            <AlertDialogAction onClick={handleSetPolicy}>
-              确认
-            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
       <AlertDialog open={showAllAccessPolicyOptionModal}>
-        <AlertDialogContent>
+        <AlertDialogContent className="p-0">
           <AlertDialogHeader>
-            <AlertDialogTitle>
+            <AlertDialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
               {batchOperationType === "remove"
                 ? "角色下架确认"
                 : "角色上架确认"}
             </AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogDescription className="px-5 py-3">
               {batchOperationType === "remove"
                 ? `确认将这 ${amount} 个角色从设备系列 ${seriesName} 下架吗?`
                 : `确认将这 ${amount} 个角色上架至设备系列 ${seriesName} 吗?`}
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
+            <AlertDialogAction
+              onClick={handleSetAllPolicies}
+              className="rounded"
+            >
+              <Check size={16} />
+              确认
+            </AlertDialogAction>
             <AlertDialogCancel
               onClick={() => {
                 showAllAccessPolicyOperation();
               }}
+              className="rounded"
             >
+              <X size={16} />
               取消
             </AlertDialogCancel>
-            <AlertDialogAction onClick={handleSetAllPolicies}>
-              确认
-            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -222,20 +173,34 @@ function CharacterTableInSeries() {
           resetSortList();
         }}
       >
-        <DialogContent>
+        <DialogContent className="p-0">
           <DialogHeader>
-            <DialogTitle>上架角色排序</DialogTitle>
+            <DialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
+              上架角色排序
+            </DialogTitle>
             <SortList />
           </DialogHeader>
-          <DialogFooter>
+          <DialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
+            <Button
+              type="button"
+              onClick={handleSetDisplayOrder}
+              size="sm"
+              className="rounded"
+            >
+              <Check size={16} />
+              确认
+            </Button>
             <DialogClose asChild>
-              <Button type="button" variant="secondary">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded"
+              >
+                <X size={16} />
                 取消
               </Button>
             </DialogClose>
-            <Button type="button" onClick={handleSetDisplayOrder}>
-              确认
-            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

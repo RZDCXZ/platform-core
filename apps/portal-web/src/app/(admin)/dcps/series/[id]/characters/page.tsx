@@ -2,7 +2,7 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { notFound } from "next/navigation";
 
 import { listAllTags } from "@/app/(admin)/dcpam/partners/[id]/characters/action";
-import { PageContainer } from "@/components/page-container";
+import { PageTitle } from "@/components/page-title";
 import {
   ScopeLevelEnum,
   type ListCharacterByPolicyQuery,
@@ -65,23 +65,24 @@ async function CharacterListPage(props: {
     String(series.seriesNo),
   ]);
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "数字内容企业自管理",
-          active: true,
-        },
-        {
-          label: "设备系列",
-          path: routes.apps.dcps.index.path,
-        },
-        {
-          label: "角色上下架",
-          active: true,
-        },
-      ]}
-      title="角色上下架"
-    >
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "数字内容企业自管理",
+            active: true,
+          },
+          {
+            label: "设备系列",
+            path: routes.apps.dcps.index.path,
+          },
+          {
+            label: "角色上下架",
+            active: true,
+          },
+        ]}
+        title="角色上下架"
+      />
       <CharactersInSeriesProvider
         accessPolicies={accessPolicies}
         characters={charactersResp.data?.result || []}
@@ -98,12 +99,12 @@ async function CharacterListPage(props: {
         tags={tags}
         total={charactersResp.data?.total || 0}
       >
-        <div className="space-y-6 pt-4">
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <CharactersSearchBarInSeries />
           <CharacterTableInSeries />
         </div>
       </CharactersInSeriesProvider>
-    </PageContainer>
+    </div>
   );
 }
 

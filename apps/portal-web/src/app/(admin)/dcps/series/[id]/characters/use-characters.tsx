@@ -146,6 +146,7 @@ const useHook = ({
       return;
     }
     await setAccessPolicyInSeries(characterInfo, seriesId, seriesNo);
+    showAccessPolicyOperation();
   };
 
   const handleSetDisplayOrder = async () => {
