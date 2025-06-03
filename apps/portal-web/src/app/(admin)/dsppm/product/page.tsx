@@ -34,7 +34,7 @@ export default async function ProductPage(props: {
   const productRes = await listProductsAction(toQuery(searchParams));
 
   return (
-    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
+    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
           {
@@ -42,7 +42,7 @@ export default async function ProductPage(props: {
             active: true,
           },
           {
-            label: "产品信息",
+            label: "产品信息1",
             active: true,
           },
         ]}
@@ -60,7 +60,7 @@ export default async function ProductPage(props: {
         }
         total={productRes.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-4 overflow-hidden">
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <ProductSearchBar />
           <ProductTable />
         </div>

@@ -1,3 +1,5 @@
+import { Package } from "lucide-react";
+
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
 import { routes } from "@/lib/route";
@@ -20,6 +22,7 @@ const menuItems: IMenuItem[] = [
     label: "产品信息",
     permissions: routes.apps.dsppm.index.permission,
     url: routes.apps.dsppm.index.path,
+    icon: <Package size={16} />,
   },
 ];
 

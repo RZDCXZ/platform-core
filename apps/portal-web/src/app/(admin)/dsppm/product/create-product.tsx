@@ -1,4 +1,4 @@
-import { Loader2 } from "lucide-react";
+import { Check, Loader2, X } from "lucide-react";
 
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
@@ -24,11 +24,13 @@ export function CreateProductModal() {
   } = useProduct();
   return (
     <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
-      <DialogContent>
+      <DialogContent className="bg-card gap-0 p-0">
+        <DialogHeader className="border-b-[0.5px] border-[#2222220D] px-5 py-4">
+          <DialogTitle className="text-sm font-medium">创建产品</DialogTitle>
+        </DialogHeader>
         <Form {...createForm}>
           <form onSubmit={handleCreateProduct}>
-            <DialogHeader>
-              <DialogTitle>创建产品</DialogTitle>
+            <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
               <FormInput
                 label="产品名称"
                 name="name"
@@ -41,22 +43,33 @@ export function CreateProductModal() {
                 placeholder="SKU"
                 control={createForm.control}
               />
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button type="button" variant="secondary">
-                  取消
-                </Button>
-              </DialogClose>
+            </div>
+            <DialogFooter className="gap-3 px-5 py-3">
               <Button
                 color="primary"
                 disabled={isLoading}
                 size="sm"
                 type="submit"
+                className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
               >
-                {isLoading ? <Loader2 className="mr-2 animate-spin" /> : null}
+                {isLoading ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <Check className="size-4" />
+                )}
                 确定
               </Button>
+              <DialogClose asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
+                >
+                  <X className="size-4" />
+                  取消
+                </Button>
+              </DialogClose>
             </DialogFooter>
           </form>
         </Form>

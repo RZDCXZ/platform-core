@@ -3,6 +3,7 @@
 import { Check } from "lucide-react";
 import {
   type Control,
+  FormProvider,
   type Path,
   type PathValue,
   useForm,
@@ -282,7 +283,7 @@ export function MediaAssetsEditCell({
     }
   });
 
-  const { handleSubmit, control, reset, formState, setValue } = useForm<
+  const form = useForm<
     Record<
       string,
       Record<string, { url: string; mimeType: string; settings: string }>
@@ -292,7 +293,7 @@ export function MediaAssetsEditCell({
   });
 
   const handleUpdate = async () => {
-    await handleSubmit((data) => {
+    await form.handleSubmit((data) => {
       // 先更新本地表格数据
       // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里是为了确保 row 和 table 存在
       if (table && row) {
@@ -307,23 +308,25 @@ export function MediaAssetsEditCell({
   };
 
   return (
-    <EditableCellCustomForm
-      onEdit={reset}
-      table={table}
-      onSubmit={async () => {
-        await handleUpdate();
-        return formState.isValid;
-      }}
-      renderEdit={() => (
-        <MediaAssetsEdit
-          mediaAssets={mediaAssets}
-          control={control}
-          setValue={setValue}
-          dir={dir}
-        />
-      )}
-      renderView={() => <MediaAssetsView mediaAssets={mediaAssets} />}
-      title="多媒体资源"
-    />
+    <FormProvider {...form}>
+      <EditableCellCustomForm
+        onEdit={form.reset}
+        table={table}
+        onSubmit={async () => {
+          await handleUpdate();
+          return form.formState.isValid;
+        }}
+        renderEdit={() => (
+          <MediaAssetsEdit
+            mediaAssets={mediaAssets}
+            control={form.control}
+            setValue={form.setValue}
+            dir={dir}
+          />
+        )}
+        renderView={() => <MediaAssetsView mediaAssets={mediaAssets} />}
+        title="多媒体资源"
+      />
+    </FormProvider>
   );
 }

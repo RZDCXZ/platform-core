@@ -1,6 +1,7 @@
 "use client";
 
 import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class.ts";
 import { SearchForm } from "@/components/search-form";
 
 import { useProduct } from "./use-product";
@@ -18,6 +19,7 @@ function ProductSearchBar() {
           name="id"
           placeholder="产品ID"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -31,6 +33,7 @@ function ProductSearchBar() {
           name="name"
           placeholder="产品名"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -44,6 +47,7 @@ function ProductSearchBar() {
           name="model"
           placeholder="产品代号"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -57,6 +61,7 @@ function ProductSearchBar() {
           name="sku"
           placeholder="SKU"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -70,6 +75,7 @@ function ProductSearchBar() {
           name="barcode"
           placeholder="条码"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },

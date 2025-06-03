@@ -1,13 +1,9 @@
 "use client";
 
-import { Plus } from "lucide-react";
-
+import { ProductTopicTableToolbar } from "@/app/(admin)/dsppm/product/product-topic-table-toolbar.tsx";
+import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
-import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/route";
 
 import { CreateProductModal } from "./create-product";
 import { DeleteProductModal } from "./delete-product";
@@ -24,7 +20,6 @@ export function ProductTable() {
     pageSize,
     sorting,
     total,
-    setShowCreateModal,
     canDelete,
     showDeleteConfirm,
   } = useProduct();
@@ -37,38 +32,23 @@ export function ProductTable() {
 
   return (
     <>
-      <Card className="flex grow flex-col overflow-hidden">
-        <CardContent className="pb-0! h-full">
-          <div className="flex flex-none items-center justify-between">
-            <PermissionGuard requiredPermissions={[permissions.dce.create]}>
-              <Button
-                className="no-underline! outline-hidden! ml-auto"
-                onClick={() => {
-                  setShowCreateModal(true);
-                }}
-                variant="link"
-              >
-                <Plus size={16} />
-                新增
-              </Button>
-            </PermissionGuard>
-          </div>
-
-          <div className="flex-1 overflow-auto">
-            <ControlledDataTable
-              columns={columns}
-              data={products}
-              onPageChange={handlePageChange}
-              onSortChange={handleSortChange}
-              pageIndex={pageIndex}
-              pageSize={pageSize}
-              sorting={sorting ? stringToSortingState(sorting) : []}
-              tableScroll={false}
-              total={total}
-            />
-          </div>
-        </CardContent>
-      </Card>
+      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+        <div className="bg-card grow overflow-auto">
+          <ControlledDataTable
+            columns={columns}
+            data={products}
+            onPageChange={handlePageChange}
+            onSortChange={handleSortChange}
+            pageIndex={pageIndex}
+            pageSize={pageSize}
+            sorting={sorting ? stringToSortingState(sorting) : []}
+            tableScroll={false}
+            total={total}
+            showPagination={false}
+            toolbarComponent={ProductTopicTableToolbar}
+          />
+        </div>
+      </NakedCard>
       <CreateProductModal />
       <DeleteProductModal />
     </>
