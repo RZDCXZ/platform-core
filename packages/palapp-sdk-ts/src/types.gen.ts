@@ -2913,10 +2913,6 @@ export type ListVirtualDeviceLogsData = {
          */
         _limit?: number;
         /**
-         * 分页偏移
-         */
-        _offset?: number;
-        /**
          * 排序参数
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
@@ -3601,10 +3597,6 @@ export type ListPointBalanceChangesData = {
          */
         _limit?: number;
         /**
-         * 分页偏移
-         */
-        _offset?: number;
-        /**
          * 排序参数
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
@@ -3907,10 +3899,6 @@ export type ListUftLogsData = {
          * 分页大小
          */
         _limit?: number;
-        /**
-         * 分页偏移
-         */
-        _offset?: number;
         /**
          * 排序参数
          */

@@ -10,7 +10,7 @@ import { PalAppUFTLogDoc } from "../entities/user-figurine-token-log.entity";
 const sortParams = getSortParams(PalAppUFTLogDoc);
 
 export class PalAppListUFTLogQuery extends IntersectionType(
-  OmitType(QueryDto, ["_sort"]),
+  OmitType(QueryDto, ["_sort", "_offset"]),
 ) {
   /**
    * 发生时间小于该时间

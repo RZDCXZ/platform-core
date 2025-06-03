@@ -19,7 +19,7 @@ import {
 const sortParams = getSortParams(PalAppVirtualDeviceLogDoc);
 
 export class PalAppListVirtualDeviceLogQuery extends IntersectionType(
-  OmitType(QueryDto, ["_sort"]),
+  OmitType(QueryDto, ["_sort", "_offset"]),
 ) {
   /**
    * 类别

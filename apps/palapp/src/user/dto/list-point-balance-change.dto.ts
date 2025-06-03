@@ -10,7 +10,7 @@ import { PalAppPointBalanceChangeDoc } from "../entities/point-balance-change.en
 const sortParams = getSortParams(PalAppPointBalanceChangeDoc);
 
 export class PalAppListPointBalanceChangeQuery extends IntersectionType(
-  OmitType(QueryDto, ["_sort"]),
+  OmitType(QueryDto, ["_sort", "_offset"]),
 ) {
   /**
    * 发生时间小于该时间
