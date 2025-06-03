@@ -25,7 +25,7 @@ export const stockItemColumns = [
         <div className="flex flex-wrap gap-3">
           {row.original.abnormalStates?.map((item, index) => (
             <Badge
-              className="!text-base-content/80"
+              className="text-destructive bg-destructive/10 rounded"
               key={`abnormalStates-${index + 1}`}
             >
               {toDeviceAbnormalStateText(item)}

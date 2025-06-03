@@ -9,7 +9,7 @@ import {
   listAllSeries,
   listStockItem,
 } from "@/app/(admin)/stock/action";
-import { PageContainer } from "@/components/page-container";
+import { PageTitle } from "@/components/page-title";
 import type { Device } from "@/features/device";
 import type { SearchParamsType } from "@/types/search";
 
@@ -45,19 +45,20 @@ async function StockItemListPage(props: {
   const { data: sellers = [] } = await listAllSellers();
   const { data: mfrs = [] } = await listAllMfrs();
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "库存管理",
-          active: true,
-        },
-        {
-          label: "库存明细",
-          active: true,
-        },
-      ]}
-      title="库存明细"
-    >
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "库存管理",
+            active: true,
+          },
+          {
+            label: "库存明细",
+            active: true,
+          },
+        ]}
+        title="库存明细"
+      />
       <StockItemProvider
         devices={devices}
         mfrs={mfrs}
@@ -73,12 +74,12 @@ async function StockItemListPage(props: {
         }
         total={total}
       >
-        <div className="space-y-6">
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <StockItemSearchBar />
           <StockItemTable />
         </div>
       </StockItemProvider>
-    </PageContainer>
+    </div>
   );
 }
 

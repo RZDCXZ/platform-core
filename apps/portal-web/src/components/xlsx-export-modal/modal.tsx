@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/switch-exhaustiveness-check -- 历史遗留问题，暂时忽略 */
 import { lodash } from "@repo/ts-utils/lodash";
-import { Loader2 } from "lucide-react";
+import { Check, Loader2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { MAX_TABLE_RECORDS } from "src/config";
 import { ExportStatus, useExport } from "src/lib/react-xlsx";
@@ -157,18 +157,22 @@ export function ExportModal<K extends object, T extends object = object>(
         </AlertDialogDescription>
         <AlertDialogFooter className="gap-3 px-5 py-3">
           <AlertDialogAction
+            className="h-8 cursor-pointer rounded"
             onClick={handleOk}
             disabled={[ExportStatus.FETCHING].includes(status)}
           >
             {getLoading(status) && <Loader2 className="mr-2 animate-spin" />}
+            <Check size={16} />
             {getOkText(status)}
           </AlertDialogAction>
           <AlertDialogCancel
+            className="h-8 cursor-pointer rounded"
             disabled={
               status !== ExportStatus.WRITING && status !== ExportStatus.INIT
             }
             onClick={handleClose}
           >
+            <X size={16} />
             取消
           </AlertDialogCancel>
         </AlertDialogFooter>
