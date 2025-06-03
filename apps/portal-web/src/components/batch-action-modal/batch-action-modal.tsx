@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle, Loader2, MinusCircle, XCircle } from "lucide-react";
+import { BadgeCheck, Loader2, MinusCircle, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as XLSX from "xlsx-js-style";
 
@@ -12,7 +12,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Progress } from "@/components/ui/progress";
 import { useAuthContext } from "@/contexts/auth";
 import dayjs from "@/dayjs-config";
 
@@ -29,7 +28,7 @@ export interface StatusItem {
 export const StatusIcon = {
   waiting: <MinusCircle className="text-gray-400" size={16} />,
   doing: <Loader2 className="animate-spin text-blue-500" size={16} />,
-  success: <CheckCircle className="text-green-500" size={16} />,
+  success: <BadgeCheck className="text-green-500" size={16} />,
   danger: <XCircle className="text-red-500" size={16} />,
 };
 
@@ -440,15 +439,20 @@ export function BatchActionModal<T extends ProcessableItem>({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
+      <DialogContent className="!w-auto !min-w-[660px] !max-w-full !px-0">
+        <DialogHeader className="border-border border-b pb-4 pl-5">
+          <DialogTitle className="text-foreground/80 text-sm font-medium">
+            {title}
+          </DialogTitle>
         </DialogHeader>
-        <div className="mb-4 flex items-center justify-between">
-          <div className="text-sm text-gray-500">
-            已完成 {finishCount}/{processedData.length} 失败 {errorCount}
+        <div className="border-border flex items-center justify-between border-b px-5 pb-4">
+          <div className="text-foreground/80 text-sm font-semibold">
+            <span className="font-medium">已完成</span> {finishCount}/
+            {processedData.length} <span className="font-medium">失败</span>{" "}
+            {errorCount}
           </div>
           <Button
+            className="underline"
             disabled={
               finishCount !== processedData.length || processedData.length === 0
             }
@@ -459,11 +463,6 @@ export function BatchActionModal<T extends ProcessableItem>({
             点击下载日志
           </Button>
         </div>
-        <Progress
-          className="mb-4"
-          color="success"
-          value={(finishCount / Math.max(processedData.length, 1)) * 100}
-        />
         <DataTable
           columns={processedColumns}
           data={tableData}

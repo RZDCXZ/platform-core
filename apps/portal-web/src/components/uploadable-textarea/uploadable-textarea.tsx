@@ -3,13 +3,14 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument -- 遗留问题 */
 /* eslint-disable @typescript-eslint/no-explicit-any -- 遗留问题 */
 
-import { UploadIcon } from "lucide-react";
+import { PlusIcon } from "lucide-react";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as XLSX from "xlsx";
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 interface DrawerContentProps {
   label: string;
@@ -17,6 +18,7 @@ interface DrawerContentProps {
   onChange?: (value: string[]) => void;
   validate?: (value: string) => boolean;
   onError?: (hasError: boolean) => void;
+  className?: string;
 }
 
 export function UploadableTextarea({
@@ -25,6 +27,7 @@ export function UploadableTextarea({
   onChange,
   validate,
   onError,
+  className,
 }: DrawerContentProps) {
   const toaster = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -130,17 +133,20 @@ export function UploadableTextarea({
 
   return (
     <>
-      <p className="pb-2 pt-4">
+      <p className="text-foreground/60 pb-2 pt-5">
         已输入 {validContent.length + invalidContent.length} 个条件
       </p>
       <Textarea
-        className="focus:outline-0! w-full"
+        className={cn(
+          "focus:outline-0! h-100 text-foreground/80 w-[420px] rounded-lg text-sm leading-5 !ring-0",
+          className,
+        )}
         onChange={handleTextareaInputChange} // Update content and call onChange when modified
         rows={10}
         value={content} // Use the state variable for the textarea content
       />
       {invalidContent.length > 0 && (
-        <div className="mt-3">
+        <div className="border-border mt-3 border-b pb-6">
           <span className="text-error text-sm">
             {label}格式错误,请检查后重新输入 :
           </span>
@@ -151,9 +157,10 @@ export function UploadableTextarea({
           ))}
         </div>
       )}
-      <div className="mt-8">
+      <div className="mt-6">
         <Button
-          color="primary"
+          className="rounded-lg"
+          variant="outline"
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -161,7 +168,7 @@ export function UploadableTextarea({
           }}
           size="sm"
         >
-          <UploadIcon size={14} />
+          <PlusIcon size={14} />
           上传文件
         </Button>
         <input
@@ -171,7 +178,7 @@ export function UploadableTextarea({
           ref={fileInputRef}
           type="file"
         />
-        <p className="text-base-content/60 pt-1 text-[12px]">
+        <p className="text-foreground/60 pt-2 text-sm">
           支持excel文件,每行一个{label}
         </p>
       </div>

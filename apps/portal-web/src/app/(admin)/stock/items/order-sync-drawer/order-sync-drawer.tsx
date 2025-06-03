@@ -1,6 +1,6 @@
 "use client";
 
-import { UploadIcon } from "lucide-react";
+import { UploadIcon, Check, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -63,28 +63,31 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
           handleCancel();
         }}
       >
-        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
-          <div className="flex h-full w-[380px] flex-col text-sm">
+        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[460px] rounded-none">
+          <div className="flex h-full flex-col text-sm">
             <div className="flex-1">
-              <SheetHeader>
-                <SheetTitle>零售数据同步</SheetTitle>
+              <SheetHeader className="border-border border-b !p-0 !py-4">
+                <SheetTitle className="!text-foreground/80 pl-4">
+                  零售数据同步
+                </SheetTitle>
               </SheetHeader>
-              <form className="px-6 py-4">
-                <div className="flex items-center gap-2">
-                  <div>类型：</div>
+              <form className="flex flex-col gap-4 px-4 pt-5">
+                <div className="flex flex-col gap-2">
+                  <div className="text-foreground/60">类型</div>
                   <ControlledSelect
-                    className="w-[280px] bg-[#F5F5F5]"
+                    className="bg-muted"
                     isDisabled
                     name="type"
                     options={selectOptions}
                     value="RETAIL"
                   />
                 </div>
-                <div className="flex items-center gap-2">
-                  <div>零售数据：</div>
+                <div className="flex flex-col gap-2">
+                  <div className="text-foreground/60">零售数据</div>
                   <div className="flex items-center gap-2">
                     <Button
-                      color="primary"
+                      className="rounded-lg"
+                      variant="outline"
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -103,15 +106,15 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
                       type="file"
                     />
                     <Link
-                      className="hover:text-blue-800! text-[12px] text-blue-500"
+                      className="text-primary hover:text-primary/80 text-sm underline"
                       href="/templates/关联订单号模板.xlsx"
                     >
-                      下载文件模板
+                      点击下载Excel模板
                     </Link>
                   </div>
                   {parsedData.length > 0 && (
                     <div className="mt-2 text-sm">
-                      <div className="ml-[84px] mt-1 text-xs text-black/50">
+                      <div className="text-foreground/60 ml-21 mt-1 text-xs">
                         已上传 {parsedData.length} 条数据
                       </div>
                     </div>
@@ -126,16 +129,25 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
                 </div>
               </form>
             </div>
-            <div className="flex items-center justify-end gap-4 px-6 py-4 text-[16px]">
+            <div className="border-border flex items-center justify-end gap-4 border-t px-5 py-3">
               <Button
-                color="primary"
+                className="rounded-lg"
+                variant="default"
                 disabled={parsedData.length === 0}
                 onClick={handleSubmit}
                 size="sm"
               >
+                <Check size={14} />
                 确定
               </Button>
-              <Button onClick={handleCancel} size="sm" type="button">
+              <Button
+                className="rounded-lg"
+                variant="outline"
+                onClick={handleCancel}
+                size="sm"
+                type="button"
+              >
+                <X size={14} />
                 取消
               </Button>
             </div>

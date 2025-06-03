@@ -92,7 +92,7 @@ function DataTable({
 
   useImperativeHandle(ref, () => ({ table }));
 
-  const paginationComponent = (
+  const paginationComponent = showPagination ? (
     <ControlledPagination
       current={table.getState().pagination.pageIndex}
       onPageChange={(index: number, size: number) => {
@@ -104,7 +104,7 @@ function DataTable({
       showTotal
       total={table.getRowCount()}
     />
-  );
+  ) : null;
 
   return (
     <div className={cn("flex h-full flex-col", className)}>

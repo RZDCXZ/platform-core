@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, SquarePen, X } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -16,7 +17,6 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
 } from "@/components/ui/sheet";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 import { deviceStatusUiList } from "@/features/device";
@@ -42,51 +42,53 @@ export function UpdateStatus() {
   } = useUpdateStatus();
   return (
     <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button className="rounded-lg border" variant="ghost" size="sm">
+            <SquarePen size={16} />
+            修改销售状态
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          {deviceStatusUiList.map((item) => (
+            <DropdownMenuItem
+              key={item.value}
+              onSelect={(e) => {
+                e.stopPropagation();
+                setValue("snList", []);
+                setStatusToUpdate(item);
+                setOpen(true);
+              }}
+            >
+              <div className="flex flex-nowrap items-center gap-3">
+                <Image
+                  alt={item.text}
+                  className="size-[18px] max-w-none"
+                  height={100}
+                  src={item.icon}
+                  width={32}
+                />
+                <div className="whitespace-nowrap">{item.text}</div>
+              </div>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
       <Sheet
         open={open}
         onOpenChange={() => {
           setOpen(false);
         }}
       >
-        <SheetTrigger asChild>
-          <DropdownMenu>
-            <DropdownMenuTrigger>
-              <Button color="primary" size="sm">
-                修改销售状态
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              {deviceStatusUiList.map((item) => (
-                <DropdownMenuItem
-                  key={item.value}
-                  onSelect={(e) => {
-                    e.stopPropagation();
-                    setValue("snList", []);
-                    setStatusToUpdate(item);
-                    setOpen(true);
-                  }}
-                >
-                  <div className="flex flex-nowrap items-center gap-3">
-                    <Image
-                      alt={item.text}
-                      className="size-[18px] max-w-none"
-                      height={100}
-                      src={item.icon}
-                      width={32}
-                    />
-                    <div className="whitespace-nowrap">{item.text}</div>
-                  </div>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </SheetTrigger>
-        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
-          <div className="flex h-full w-96 flex-col p-4 text-sm">
-            <SheetHeader>
-              <SheetTitle>{`修改销售状态: ${statusToUpdate?.text}`}</SheetTitle>
+        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[460px] rounded-none">
+          <div className="flex h-full flex-col text-sm">
+            <SheetHeader className="border-border border-b !p-0 !py-4">
+              <SheetTitle className="!text-foreground/80 pl-4">
+                {`修改销售状态: ${statusToUpdate?.text}`}
+              </SheetTitle>
             </SheetHeader>
-            <div className="grow overflow-y-scroll">
+            <div className="grow overflow-y-auto px-4">
               <UploadableTextarea
                 label="sn"
                 onChange={(val) => {
@@ -102,9 +104,10 @@ export function UpdateStatus() {
               />
             </div>
 
-            <div className="flex flex-none justify-end gap-4 text-[16px]">
+            <div className="border-border flex flex-none justify-end gap-4 border-t px-5 py-3">
               <Button
-                color="primary"
+                className="rounded-lg"
+                variant="default"
                 disabled={hasError || !watch("snList").length}
                 onClick={(e) => {
                   e.preventDefault();
@@ -114,9 +117,12 @@ export function UpdateStatus() {
                 }}
                 size="sm"
               >
+                <Check size={14} />
                 确定
               </Button>
               <Button
+                className="rounded-lg"
+                variant="outline"
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
@@ -124,6 +130,7 @@ export function UpdateStatus() {
                 }}
                 size="sm"
               >
+                <X size={14} />
                 取消
               </Button>
             </div>

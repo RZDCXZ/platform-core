@@ -1,7 +1,7 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { XIcon } from "lucide-react";
+import { PlusIcon, XIcon, FilterIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -53,15 +53,11 @@ export function StockStatsTextFilter({
       <SheetTrigger asChild>
         <div
           className={cn(
-            "flex h-10 cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm",
-            {
-              "bg-[#2962FF26]": normalizedValue.length > 0,
-              "bg-[#0000000D]": normalizedValue.length === 0,
-            },
+            "border-border flex h-8 cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-xs",
           )}
         >
           <div
-            className="flex flex-nowrap items-center justify-between gap-2"
+            className="flex flex-nowrap items-center justify-between gap-2 text-xs"
             onClick={(e) => {
               e.stopPropagation();
               setOpen(true);
@@ -69,29 +65,41 @@ export function StockStatsTextFilter({
           >
             <div>{label}</div>
             {normalizedValue.length > 0 && (
-              <Badge color="primary">{normalizedValue.length}</Badge>
+              <Badge color="primary" className="h-5 rounded-[100px]">
+                {normalizedValue.length}
+              </Badge>
             )}
+            <span className="bg-foreground/20 h-4.5 inline-block w-[0.5px]" />
           </div>
-          {normalizedValue.length > 0 && (
-            <Button
-              color="ghost"
+          {normalizedValue.length > 0 ? (
+            <XIcon
               onClick={() => {
                 onChange?.([]);
-                setContent("");
+                setContent(normalizedValue.join("\n"));
               }}
-              size="sm"
-            >
-              <XIcon className="text-secondary" size={24} />
-            </Button>
+              className="text-foreground"
+              size={14}
+            />
+          ) : (
+            <PlusIcon
+              onClick={(e) => {
+                e.stopPropagation();
+                setOpen(true);
+              }}
+              className="text-foreground"
+              size={14}
+            />
           )}
         </div>
       </SheetTrigger>
-      <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
-        <div className="flex h-full w-96 flex-col p-4 text-sm">
-          <SheetHeader>
-            <SheetTitle>{`筛选: ${label}`}</SheetTitle>
+      <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[460px] rounded-none">
+        <div className="flex h-full flex-col text-sm">
+          <SheetHeader className="border-border border-b !p-0 !py-4">
+            <SheetTitle className="!text-foreground/80 pl-4">
+              {`筛选: ${label}`}
+            </SheetTitle>
           </SheetHeader>
-          <div className="grow overflow-y-scroll">
+          <div className="grow overflow-y-auto pl-4">
             <UploadableTextarea
               label={label}
               onChange={(val) => {
@@ -105,9 +113,10 @@ export function StockStatsTextFilter({
             />
           </div>
 
-          <div className="flex flex-none justify-end gap-4 text-[16px]">
+          <div className="border-border flex flex-none justify-end gap-4 border-t px-5 py-3">
             <Button
               color="primary"
+              className="rounded-lg"
               disabled={hasError || !lodash.trim(content)}
               onClick={(e) => {
                 e.preventDefault();
@@ -119,9 +128,12 @@ export function StockStatsTextFilter({
               }}
               size="sm"
             >
-              确定
+              <FilterIcon size={14} />
+              筛选
             </Button>
             <Button
+              variant="outline"
+              className="rounded-lg"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -130,6 +142,7 @@ export function StockStatsTextFilter({
               }}
               size="sm"
             >
+              <XIcon size={14} />
               取消
             </Button>
           </div>

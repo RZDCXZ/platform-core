@@ -1,6 +1,6 @@
 "use client";
 
-import { Download } from "lucide-react";
+import { LucideFileSymlink, Upload } from "lucide-react";
 
 import { ControlledDataTable } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
@@ -39,22 +39,11 @@ function StockItemTable() {
   return (
     <Card>
       <CardContent>
-        <div className="flex items-center justify-between">
-          <div className="inline-flex items-center gap-3" />
+        <div className="flex items-center justify-start border-b pb-4">
           <PermissionGuard
             requiredPermissions={routes.apps.stock.items.permissions}
           >
-            <div className="inline-flex items-center gap-2">
-              <Button
-                color="ghost"
-                onClick={() => {
-                  setExportVisible(true);
-                }}
-                size="sm"
-              >
-                <Download size={20} />
-              </Button>
-
+            <div className="inline-flex items-center gap-3">
               <OrderSyncDrawer
                 isOpen={orderSyncDrawerVisible}
                 onClose={() => {
@@ -65,13 +54,14 @@ function StockItemTable() {
                 requiredPermissions={[permissions.stock.orderSync]}
               >
                 <Button
-                  className="hidden md:flex"
-                  color="primary"
+                  className="hidden rounded-lg border md:flex"
+                  variant="ghost"
                   onClick={() => {
                     setOrderSyncDrawerVisible(true);
                   }}
                   size="sm"
                 >
+                  <LucideFileSymlink size={16} />
                   关联订单号
                 </Button>
               </PermissionGuard>
@@ -103,6 +93,17 @@ function StockItemTable() {
                   title="库存明细导出"
                 />
               ) : null}
+              <Button
+                className="rounded-lg"
+                color="ghost"
+                onClick={() => {
+                  setExportVisible(true);
+                }}
+                size="sm"
+              >
+                <Upload size={20} />
+                导出
+              </Button>
             </div>
           </PermissionGuard>
         </div>
