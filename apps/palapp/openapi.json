@@ -1,5 +1,5 @@
 {
-  "hash": "f6c2895de9862c59044bf2dccc292dc82cd7f50fe34380df2e94ded5142faaf4",
+  "hash": "9c543dfc6048803d2414b2f7e514afcba0d50b1e71cd92f75440936140155de9",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -6561,6 +6561,10 @@
                 "$ref": "#/components/schemas/PalAppPrivacySettings"
               }
             ]
+          },
+          "chatTopicId": {
+            "type": "string",
+            "description": "聊天主题ID"
           }
         }
       },

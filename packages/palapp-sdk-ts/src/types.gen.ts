@@ -1620,6 +1620,10 @@ export type PalAppUpdateVirtualDeviceDto = {
      * 隐私设置
      */
     privacySettings?: (PalAppPrivacySettings);
+    /**
+     * 聊天主题ID
+     */
+    chatTopicId?: string;
 };
 
 export type PalAppUser = {
