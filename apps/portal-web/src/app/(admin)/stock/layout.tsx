@@ -1,3 +1,5 @@
+import { LayoutDashboard, Layers, Store, DatabaseBackup } from "lucide-react";
+
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
 import { routes } from "@/lib/route";
@@ -16,24 +18,28 @@ const menuItems: IMenuItem[] = [
     label: "概览",
     url: routes.apps.stock.stats.path,
     permissions: routes.apps.stock.stats.permissions,
+    icon: <LayoutDashboard />,
   },
   {
     key: "stock-items",
     label: "库存明细",
     url: routes.apps.stock.items.path,
     permissions: routes.apps.stock.items.permissions,
+    icon: <Layers />,
   },
   {
     key: "stock-reseller",
     label: "经销商",
     url: routes.apps.stock.reseller.index.path,
     permissions: routes.apps.stock.reseller.index.permissions,
+    icon: <Store />,
   },
   {
     key: "stock-erp-sync",
     label: "同步 ERP 数据",
     url: routes.apps.stock.erpSync.index.path,
     permissions: routes.apps.stock.erpSync.index.permissions,
+    icon: <DatabaseBackup />,
   },
 ];
 

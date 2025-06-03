@@ -56,7 +56,6 @@ export default async function StockStatsPage(props: {
           active: true,
         },
       ]}
-      contentClassName="bg-[#F2F5F8] p-0!"
       title="库存状态概览"
     >
       <StockStatsProvider
