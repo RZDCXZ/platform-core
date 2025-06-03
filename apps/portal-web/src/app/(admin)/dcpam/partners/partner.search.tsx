@@ -1,9 +1,9 @@
 "use client";
 
+import { usePartners } from "@/app/(admin)/dcpam/partners/use-partners";
 import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class.ts";
 import { SearchForm } from "@/components/search-form";
-
-import { usePartners } from "./use-partners";
 
 function PartnerSearchBar() {
   const { reset, handleSearch, filterForm } = usePartners();
@@ -19,6 +19,7 @@ function PartnerSearchBar() {
           name="name_like"
           placeholder="企业名称"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -32,6 +33,7 @@ function PartnerSearchBar() {
           name="fullName_like"
           placeholder="企业全称"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -45,6 +47,7 @@ function PartnerSearchBar() {
           name="loginNsKey"
           placeholder="命名空间"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -58,6 +61,7 @@ function PartnerSearchBar() {
           name="loginEmailDomain"
           placeholder="登录邮箱域"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -71,6 +75,7 @@ function PartnerSearchBar() {
           name="contactName"
           placeholder="企业联系人"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -84,6 +89,7 @@ function PartnerSearchBar() {
           name="contactNum"
           placeholder="联系方式"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },

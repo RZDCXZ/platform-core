@@ -1,3 +1,5 @@
+import { BriefcaseBusiness } from "lucide-react";
+
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
 import { routes } from "@/lib/route";
@@ -20,6 +22,7 @@ const menuItems: IMenuItem[] = [
     label: "企业列表",
     url: routes.apps.dcpam.index.path,
     permissions: routes.apps.dcpam.index.permission,
+    icon: <BriefcaseBusiness size={16} />,
     children: [
       {
         key: "dcpam-partner-character",

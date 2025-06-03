@@ -1,6 +1,6 @@
 "use client";
 
-import { Smile } from "lucide-react";
+import { Bird } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";
@@ -53,8 +53,8 @@ function PartnerTableAction({ id }: { id: string }) {
         >
           <Tooltip>
             <TooltipTrigger>
-              <Button aria-label="Show role" color="ghost" size="sm">
-                <Smile className="text-base-content/70" size={16} />
+              <Button aria-label="Show role" variant="ghost" size="sm">
+                <Bird className="aspect-square shrink-0" size={16} />
               </Button>
             </TooltipTrigger>
             <TooltipContent>

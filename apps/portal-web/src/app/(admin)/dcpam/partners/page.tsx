@@ -1,14 +1,13 @@
 import { lodash } from "@repo/ts-utils/lodash";
 
-import { PageContainer } from "@/components/page-container";
+import { listAllPartners } from "@/app/(admin)/dcpam/partners/action";
+import { PartnerTable } from "@/app/(admin)/dcpam/partners/partner-table";
+import PartnerSearchBar from "@/app/(admin)/dcpam/partners/partner.search";
+import { PartnersProvider } from "@/app/(admin)/dcpam/partners/use-partners";
+import { PageTitle } from "@/components/page-title";
 import type { ListPartnerQuery } from "@/features/partner";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
-
-import { listAllPartners } from "./action";
-import { PartnerTable } from "./partner-table";
-import PartnerSearchBar from "./partner.search";
-import { PartnersProvider } from "./use-partners";
 
 import type { Metadata } from "next";
 
@@ -30,19 +29,20 @@ async function PartnerListPage(props: {
   const searchParams = await props.searchParams;
   const partnersResp = await listAllPartners(toQuery(searchParams));
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "数字内容企业访问权限管理",
-          active: true,
-        },
-        {
-          label: "企业列表",
-          active: true,
-        },
-      ]}
-      title="企业列表"
-    >
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "数字内容企业访问权限管理",
+            active: true,
+          },
+          {
+            label: "企业列表",
+            active: true,
+          },
+        ]}
+        title="企业列表"
+      />
       <PartnersProvider
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
@@ -54,10 +54,12 @@ async function PartnerListPage(props: {
         }
         total={partnersResp.data?.total || 0}
       >
-        <PartnerSearchBar />
-        <PartnerTable />
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <PartnerSearchBar />
+          <PartnerTable />
+        </div>
       </PartnersProvider>
-    </PageContainer>
+    </div>
   );
 }
 
