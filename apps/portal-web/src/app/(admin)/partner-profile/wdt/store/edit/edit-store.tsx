@@ -1,8 +1,8 @@
 "use client";
 
-import { Loader2, Plus } from "lucide-react";
-import React from "react";
+import { Loader2, Plus, Check, X } from "lucide-react";
 
+import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { FormInput } from "@/components/forms/input";
 import { FormSelect } from "@/components/forms/select";
@@ -18,7 +18,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
   DialogClose,
@@ -56,62 +55,85 @@ export function EditPortalStoreList() {
 
   return (
     <>
-      <Card className="h-full">
-        <CardContent className="h-full">
-          <div className="flex flex-none justify-end">
-            <PermissionGuard
-              requiredPermissions={[permissions.partnerProfile.create]}
+      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+        <div className="bg-card border-separator flex flex-none justify-start border-b-[0.5px] p-4">
+          <PermissionGuard
+            requiredPermissions={[permissions.partnerProfile.create]}
+          >
+            <Button
+              onClick={() => {
+                setShowCreateModal(true);
+              }}
+              variant="outline"
+              className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
             >
-              <Button
-                className="no-underline! outline-hidden!"
-                onClick={() => {
-                  setShowCreateModal(true);
-                }}
-                variant="link"
-              >
-                <Plus size={16} />
-                新增
-              </Button>
-            </PermissionGuard>
-          </div>
+              <Plus size={16} />
+              新增店铺
+            </Button>
+          </PermissionGuard>
+        </div>
+        <div className="bg-card grow overflow-auto">
+          <ControlledDataTable
+            columns={columns}
+            data={storeList}
+            showPagination={false}
+            tableScroll={false}
+          />
+        </div>
+      </NakedCard>
 
-          <div className="flex-1 overflow-auto">
-            <ControlledDataTable
-              columns={columns}
-              data={storeList}
-              showPagination={false}
-              tableScroll={false}
-            />
-          </div>
-        </CardContent>
-      </Card>
       <AlertDialog open={!!toBeDelete}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>确认删除</AlertDialogTitle>
-            <AlertDialogDescription>
+        <AlertDialogContent className="w-[460px] gap-0 px-5 py-0">
+          <AlertDialogHeader className="gap-0">
+            <AlertDialogTitle className="py-4 text-sm font-normal leading-5">
+              确认删除
+            </AlertDialogTitle>
+            <AlertDialogDescription className="test-sm text-foreground py-5 leading-5">
               您即将删除店铺 <b>{toBeDelete?.name}</b>。您确定要继续吗？
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="gap-3 py-3">
+            <AlertDialogAction
+              disabled={isLoading}
+              onClick={handleDelete}
+              className="w-[70px] cursor-pointer gap-1.5 rounded-lg text-xs leading-[18px]"
+            >
+              {isLoading ? (
+                <Loader2 size={16} className="size-4 animate-spin" />
+              ) : (
+                <Check size={16} className="size-4" />
+              )}
+              确定
+            </AlertDialogAction>
             <AlertDialogCancel
+              className="w-[70px] cursor-pointer gap-1.5 rounded-lg text-xs leading-[18px]"
               onClick={() => {
                 showDeleteConfirmation();
               }}
             >
+              <X size={16} className="size-4" />
               取消
             </AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete}>确认</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
-      <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
-        <DialogContent>
+      <Dialog
+        open={showCreateModal}
+        onOpenChange={(open) => {
+          if (!open) {
+            form.reset();
+          }
+          setShowCreateModal(open);
+        }}
+      >
+        <DialogContent className="bg-card gap-0 p-0">
+          <DialogHeader className="border-border border-b-[0.5px] px-5 py-4">
+            <DialogTitle className="text-sm font-normal">新增店铺</DialogTitle>
+          </DialogHeader>
           <Form {...form}>
             <form onSubmit={handleCreateStore}>
-              <DialogHeader>
-                <DialogTitle>创建店铺</DialogTitle>
+              <div className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
                 <FormInput
                   label="店铺名"
                   placeholder="店铺名"
@@ -126,6 +148,7 @@ export function EditPortalStoreList() {
                   options={resellers}
                   placeholder="经销商"
                   label="经销商"
+                  className="text-sm"
                 />
                 <FormSelect
                   control={form.control}
@@ -138,23 +161,35 @@ export function EditPortalStoreList() {
                   ]}
                   placeholder="销售类型"
                   label="销售类型"
+                  className="text-sm"
                 />
-              </DialogHeader>
-              <DialogFooter>
-                <DialogClose asChild>
-                  <Button type="button" variant="secondary">
-                    取消
-                  </Button>
-                </DialogClose>
+              </div>
+              <DialogFooter className="gap-3 px-5 py-3">
                 <Button
                   color="primary"
                   disabled={isLoading}
-                  size="sm"
                   type="submit"
+                  size="sm"
+                  className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
                 >
-                  {isLoading ? <Loader2 className="mr-2 animate-spin" /> : null}
+                  {isLoading ? (
+                    <Loader2 size={16} className="size-4 animate-spin" />
+                  ) : (
+                    <Check size={16} className="size-4" />
+                  )}
                   确定
                 </Button>
+                <DialogClose asChild>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
+                  >
+                    <X size={16} className="size-4" />
+                    取消
+                  </Button>
+                </DialogClose>
               </DialogFooter>
             </form>
           </Form>

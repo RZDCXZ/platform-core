@@ -1,6 +1,6 @@
 "use client";
 
-import { Trash } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import React from "react";
 
 import {
@@ -83,6 +83,7 @@ export const getEditStoreColumns = ({
   columnHelper.display({
     id: "actions",
     header: "操作",
+    size: 1,
     cell: ({ row }) => (
       <StoreEditTableAction id={row.original.id} onDelete={onDelete} />
     ),
@@ -103,15 +104,14 @@ function StoreEditTableAction({
         <Button
           aria-label="Dummy delete partner"
           className="text-error/70! hover:bg-error/20!"
-          color="ghost"
+          variant="ghost"
           data-cy="partner-delete-button"
           onClick={(event) => {
             event.stopPropagation();
             onDelete(id);
           }}
-          size="sm"
         >
-          <Trash size={16} />
+          <Trash2 size={20} className="size-5" />
         </Button>
       </PermissionGuard>
     </div>

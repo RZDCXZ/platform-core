@@ -42,7 +42,7 @@ async function PortalStorelicationPage() {
         },
       ]}
       title={
-        <div className="flex items-center justify-start gap-2">
+        <div className="flex items-center justify-start gap-3">
           <div>「旺店通委外序列」导入配置</div>
           <PermissionGuard
             requiredPermissions={
@@ -50,7 +50,7 @@ async function PortalStorelicationPage() {
             }
           >
             <Link href={routes.apps.partnerProfile.wdt.store.edit.path}>
-              <PencilLineIcon className="text-2xl text-[#1677FF]" />
+              <PencilLineIcon className="text-primary text-2xl" />
             </Link>
           </PermissionGuard>
         </div>
