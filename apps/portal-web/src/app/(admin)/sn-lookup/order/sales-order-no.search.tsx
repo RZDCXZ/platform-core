@@ -1,8 +1,11 @@
 "use client";
 
+import { Search } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 
 import { useSnLookup } from "@/app/(admin)/sn-lookup/use-sn-lookup";
+import { NakedCard } from "@/components/card-container";
 import { ControlledInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 
@@ -11,9 +14,10 @@ function SalesOrderNoSearch() {
   const { handleHistoricalSearchSalesOrderNo } = useSnLookup();
   const [isError, setIsError] = useState(false);
   return (
-    <div className="flex items-center justify-center">
+    <NakedCard className="py-10! flex items-center justify-start gap-8">
+      <Image src="/sn-frame.svg" alt="frame" width={260} height={193} />
       <div className="flex h-8 flex-col items-center justify-start gap-2">
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex items-center justify-center gap-3">
           <ControlledInput
             onChange={(e) => {
               setIsError(false);
@@ -23,11 +27,12 @@ function SalesOrderNoSearch() {
             value={salesOrderNo}
             allowClear
             classNames={{
-              wrapper: "lg:w-[512px]",
+              wrapper: "lg:w-[480px]",
             }}
+            prefix={<Search size={16} className="text-foreground" />}
           />
           <Button
-            color="primary"
+            className="rounded-lg text-xs"
             disabled={!salesOrderNo}
             onClick={async () => {
               try {
@@ -36,8 +41,8 @@ function SalesOrderNoSearch() {
                 setIsError(true);
               }
             }}
-            size="lg"
           >
+            <Search size={16} />
             检索
           </Button>
         </div>
@@ -45,7 +50,7 @@ function SalesOrderNoSearch() {
           <span className="text-error text-sm">该订单号不存在</span>
         ) : null}
       </div>
-    </div>
+    </NakedCard>
   );
 }
 

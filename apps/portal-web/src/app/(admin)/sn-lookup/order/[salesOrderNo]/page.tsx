@@ -1,19 +1,9 @@
-import { Eye } from "lucide-react";
-import Link from "next/link";
+import { PageTitle } from "@/components/page-title";
+import { listDevice, type ListDeviceQuery } from "@/features/device";
+import { parsePaginationParams } from "@/helpers/search";
+import { type SearchParamsType } from "@/types/search";
 
-import { PageContainer } from "@/components/page-container";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { listDevice } from "@/features/device";
-import { routes } from "@/lib/route";
+import { SnTable } from "./sn-table";
 
 import type { Metadata } from "next";
 
@@ -21,59 +11,46 @@ export const metadata: Metadata = {
   title: "SN 检索 - Portal",
 };
 
+const toQuery = (searchParams: SearchParamsType): ListDeviceQuery => {
+  const { limit, offset } = parsePaginationParams(searchParams);
+  return {
+    offset,
+    limit,
+    ...searchParams,
+  };
+};
+
 async function SnListPage(props: {
   params: Promise<{ salesOrderNo: string }>;
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const params = await props.params;
-  const { result } = await listDevice({ salesOrderNo: [params.salesOrderNo] });
-  const snList = result.map((device) => device.sn);
-  return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "SN 检索",
-          active: true,
-        },
-      ]}
-      title="订单号检索"
-    >
-      <Card>
-        <CardContent>
-          <div className="text-sm">
-            请选择订单号 {params.salesOrderNo} 下的设备：
-          </div>
-          <Table>
-            <TableHeader className="text-sm! text-black! bg-gray-100">
-              <TableRow>
-                <TableHead>设备 SN</TableHead>
-                <TableHead>操作</TableHead>
-              </TableRow>
-            </TableHeader>
+  const { result, total } = await listDevice({
+    salesOrderNo: [params.salesOrderNo],
+    ...toQuery(searchParams),
+  });
 
-            <TableBody>
-              {snList.map((sn) => (
-                <TableRow key={sn}>
-                  <TableCell>{sn}</TableCell>
-                  <TableCell>
-                    <Link
-                      aria-label="Show sn detail"
-                      href={routes.apps.snLookup.order.sn.baseInfo.path(
-                        params.salesOrderNo,
-                        sn,
-                      )}
-                    >
-                      <Button aria-label="Show partner" color="ghost" size="sm">
-                        <Eye className="text-base-content/70" size={24} />
-                      </Button>
-                    </Link>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
-    </PageContainer>
+  const snList = result.map((device) => ({ sn: device.sn }));
+  return (
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "订单号检索",
+            active: true,
+          },
+        ]}
+        title="订单号检索"
+      />
+      <SnTable
+        snList={snList}
+        order={params.salesOrderNo}
+        pageIndex={Number(searchParams.pageIndex ?? 0)}
+        pageSize={Number(searchParams.pageSize ?? 10)}
+        total={total}
+      />
+    </div>
   );
 }
 

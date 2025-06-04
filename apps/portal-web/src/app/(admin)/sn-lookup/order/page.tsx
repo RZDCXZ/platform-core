@@ -15,7 +15,7 @@ function OrderSearchPage() {
     <PageContainer
       breadCrumbItems={[
         {
-          label: "SN 检索",
+          label: "订单号检索",
           active: true,
         },
       ]}
