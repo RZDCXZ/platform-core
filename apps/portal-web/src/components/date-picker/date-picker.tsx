@@ -157,7 +157,7 @@ export function DatePicker({
   return (
     <ReactDatePicker
       className={cn(
-        "outline-hidden rounded-md border border-gray-300 px-3 py-2 text-sm",
+        "outline-hidden placeholder:!text-foreground/40 border-border rounded-md border px-3 py-2 text-sm",
         className,
       )}
       dateFormat={dateFormat}
@@ -176,7 +176,13 @@ export function DatePicker({
       {...getDatePickerProps()}
       {...props}
     >
-      <Button color="primary" onClick={handleConfirm} size="sm" type="button">
+      <Button
+        className="rounded-lg"
+        color="primary"
+        onClick={handleConfirm}
+        size="sm"
+        type="button"
+      >
         确认
       </Button>
     </ReactDatePicker>

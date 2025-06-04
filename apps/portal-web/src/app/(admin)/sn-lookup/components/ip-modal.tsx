@@ -1,6 +1,7 @@
 "use client";
 
 import { copyToClipboard } from "@repo/ts-utils/helpers";
+import { X } from "lucide-react";
 import { useState } from "react";
 
 import {
@@ -8,6 +9,7 @@ import {
   DescriptionContent,
   DescriptionItem,
 } from "@/components/description";
+import { Loading } from "@/components/loading";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -44,29 +46,34 @@ export function IpModal({ isOpen, onClose, ipInfo }: IpModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>详情</DialogTitle>
+      <DialogContent className="!p-0">
+        <DialogHeader className="border-border border-b px-5 py-4">
+          <DialogTitle className="text-foreground/80 text-sm">详情</DialogTitle>
         </DialogHeader>
         <Description>
-          <DescriptionContent>
-            {ipInfo
-              ? Object.entries(ipInfo).map(([key, value]) => (
-                  <DescriptionItem key={key} label={key}>
-                    {typeof value === "object"
-                      ? JSON.stringify(value)
-                      : String(value)}
-                  </DescriptionItem>
-                ))
-              : null}
+          <DescriptionContent className="flex flex-col gap-6 px-5 pb-5">
+            {ipInfo ? (
+              Object.entries(ipInfo).map(([key, value]) => (
+                <DescriptionItem key={key} label={key}>
+                  {typeof value === "object"
+                    ? JSON.stringify(value)
+                    : String(value)}
+                </DescriptionItem>
+              ))
+            ) : (
+              <div className="flex h-full items-center justify-center">
+                <Loading />
+              </div>
+            )}
           </DescriptionContent>
         </Description>
-        <DialogFooter>
+        <DialogFooter className="border-border border-t px-5 py-3">
           <Button
-            className="h-[32px]! min-h-[32px]! rounded-lg! text-[12px]! w-[100px]"
-            color="neutral"
+            variant="outline"
+            className="rounded-lg text-sm font-medium"
             onClick={copyAndClose}
           >
+            <X size={14} />
             复制并关闭
           </Button>
         </DialogFooter>

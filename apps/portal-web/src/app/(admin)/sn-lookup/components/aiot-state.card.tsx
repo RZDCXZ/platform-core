@@ -1,7 +1,7 @@
 "use client";
 
 import { copyToClipboard } from "@repo/ts-utils/helpers";
-import { Copy } from "lucide-react";
+import { Copy, PackageOpen } from "lucide-react";
 
 import { Description, DescriptionTitle } from "@/components/description";
 import {
@@ -19,13 +19,14 @@ function AIoTStateCard({ gearStateResult }: { gearStateResult?: unknown }) {
     <ContentCard>
       <Description>
         <DescriptionTitle
+          className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
           title={
-            <div className="flex items-center justify-start">
+            <div className="flex items-center justify-between">
               AIoT 实时状态
               <Tooltip>
                 <TooltipTrigger>
                   <Copy
-                    className="cursor-pointer bg-[#e1e3e8] pl-2 text-[#005bf6]"
+                    className="text-foreground/60 cursor-pointer"
                     onClick={() => {
                       if (gearStateResult) {
                         copyToClipboard(
@@ -34,6 +35,7 @@ function AIoTStateCard({ gearStateResult }: { gearStateResult?: unknown }) {
                         toaster.success("复制成功");
                       }
                     }}
+                    size={14}
                   />
                 </TooltipTrigger>
                 <TooltipContent>
@@ -44,12 +46,13 @@ function AIoTStateCard({ gearStateResult }: { gearStateResult?: unknown }) {
           }
         />
         {gearStateResult ? (
-          <pre className="max-h-[600px] overflow-auto whitespace-pre-wrap">
+          <pre className="h-[600px] overflow-auto whitespace-pre-wrap p-5">
             {JSON.stringify(gearStateResult, null, 2)}
           </pre>
         ) : (
-          <div className="flex min-h-40 items-center justify-center">
-            无数据
+          <div className="text-foreground/60 gap-4.5 min-h-50 flex flex-col items-center justify-center">
+            <PackageOpen size={24} />
+            暂无数据
           </div>
         )}
       </Description>

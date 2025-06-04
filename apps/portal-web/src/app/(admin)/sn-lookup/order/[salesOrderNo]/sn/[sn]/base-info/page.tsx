@@ -54,14 +54,26 @@ async function SnBaseInfoPage(props: {
           active: true,
         },
       ]}
-      contentClassName="bg-[#F2F5F8] p-0!"
+      contentClassName="bg-background p-0!"
       title={`设备 SN: ${params.sn}`}
     >
       <div className="space-y-6">
-        <Tabs defaultValue="base-info" className="w-fit">
-          <TabsList>
-            <TabsTrigger value="base-info">基本信息</TabsTrigger>
-            <TabsTrigger value="logs" asChild>
+        <Tabs
+          defaultValue="base-info"
+          className="bg-card !h-10 !min-h-10 justify-center overflow-hidden rounded-lg !border !px-4 shadow-sm"
+        >
+          <TabsList className="bg-card !p-0">
+            <TabsTrigger
+              value="base-info"
+              className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 h-10 cursor-pointer px-4 text-sm !shadow-none"
+            >
+              基本信息
+            </TabsTrigger>
+            <TabsTrigger
+              value="logs"
+              asChild
+              className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 h-10 cursor-pointer px-4 text-sm !shadow-none"
+            >
               <Link
                 href={routes.apps.snLookup.order.sn.log.path(
                   params.salesOrderNo,

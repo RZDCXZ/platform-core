@@ -1,6 +1,7 @@
 "use client";
 
 import { formatTime, toFriendlyTimeFormat } from "@repo/ts-utils/helpers";
+import { PackageOpen } from "lucide-react";
 
 import {
   Description,
@@ -19,9 +20,12 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
   return (
     <ContentCard>
       <Description>
-        <DescriptionTitle title="AIoT 基本信息" />
+        <DescriptionTitle
+          className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
+          title="AIoT 基本信息"
+        />
         {gearInfo ? (
-          <DescriptionContent>
+          <DescriptionContent className="flex h-[300px] flex-col gap-6 p-5">
             <DescriptionItem label="激活时间">
               {gearInfo.firstSeenAt
                 ? formatTime(gearInfo.firstSeenAt, "YYYY-MM-DD HH:mm:ss")
@@ -30,7 +34,7 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
             <DescriptionItem label="激活IP">
               {gearInfo.firstSeenIp ? (
                 <span
-                  className="cursor-pointer text-blue-500"
+                  className="text-primary cursor-pointer underline"
                   onClick={() => {
                     if (gearInfo.firstSeenIp) {
                       handleIpClick(gearInfo.firstSeenIp);
@@ -54,7 +58,7 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
             <DescriptionItem label="最后活跃IP">
               {gearInfo.lastSeenIp ? (
                 <span
-                  className="cursor-pointer text-blue-500"
+                  className="text-primary cursor-pointer underline"
                   onClick={() => {
                     if (gearInfo.lastSeenIp) {
                       handleIpClick(gearInfo.lastSeenIp);
@@ -69,8 +73,9 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
             </DescriptionItem>
           </DescriptionContent>
         ) : (
-          <div className="flex min-h-40 items-center justify-center">
-            无数据
+          <div className="text-foreground/60 gap-4.5 min-h-75 flex flex-col items-center justify-center">
+            <PackageOpen size={24} />
+            暂无数据
           </div>
         )}
       </Description>

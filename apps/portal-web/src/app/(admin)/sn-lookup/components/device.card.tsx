@@ -1,3 +1,5 @@
+import { PackageOpen } from "lucide-react";
+
 import {
   Description,
   DescriptionContent,
@@ -26,9 +28,12 @@ function DeviceCard({ deviceInfo }: { deviceInfo: Device | undefined }) {
   return (
     <ContentCard>
       <Description>
-        <DescriptionTitle title="设备状态" />
+        <DescriptionTitle
+          className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
+          title="设备状态"
+        />
         {deviceInfo ? (
-          <DescriptionContent>
+          <DescriptionContent className="flex h-[300px] flex-col gap-6 p-5">
             <DescriptionItem label="销售状态">
               {salesStatusText || "--"}
             </DescriptionItem>
@@ -40,8 +45,9 @@ function DeviceCard({ deviceInfo }: { deviceInfo: Device | undefined }) {
             </DescriptionItem>
           </DescriptionContent>
         ) : (
-          <div className="flex min-h-40 items-center justify-center">
-            无数据
+          <div className="text-foreground/60 gap-4.5 min-h-75 flex flex-col items-center justify-center">
+            <PackageOpen size={24} />
+            暂无数据
           </div>
         )}
       </Description>

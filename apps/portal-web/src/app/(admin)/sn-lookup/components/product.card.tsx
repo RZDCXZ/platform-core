@@ -1,5 +1,7 @@
 "use client";
 
+import { PackageOpen } from "lucide-react";
+
 import type { CardsInfo } from "@/app/(admin)/sn-lookup/action";
 import {
   Description,
@@ -21,9 +23,12 @@ function ProductCard({
   return (
     <ContentCard>
       <Description>
-        <DescriptionTitle title="商品信息" />
+        <DescriptionTitle
+          className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
+          title="商品信息"
+        />
         {productInfo ? (
-          <DescriptionContent>
+          <DescriptionContent className="flex h-[600px] flex-col gap-6 p-5">
             <DescriptionItem label="制造商">
               {device?.mfr?.mfrName || "--"}
             </DescriptionItem>
@@ -38,15 +43,20 @@ function ProductCard({
             </DescriptionItem>
             <DescriptionItem label="图片">
               {product?.picture ? (
-                <FilePreview file={product.picture} thumbnailClassName="w-20" />
+                <FilePreview
+                  className="w-30 h-30"
+                  file={product.picture}
+                  thumbnailClassName="w-30 h-30"
+                />
               ) : (
                 "--"
               )}
             </DescriptionItem>
           </DescriptionContent>
         ) : (
-          <div className="flex min-h-40 items-center justify-center">
-            无数据
+          <div className="text-foreground/60 gap-4.5 min-h-50 flex flex-col items-center justify-center">
+            <PackageOpen size={24} />
+            暂无数据
           </div>
         )}
       </Description>

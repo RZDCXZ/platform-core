@@ -5,6 +5,7 @@ import {
   getFormattedPhoneNumber,
   toFriendlyTimeFormat,
 } from "@repo/ts-utils/helpers";
+import { PackageOpen } from "lucide-react";
 
 import type { CardsInfo } from "@/app/(admin)/sn-lookup/action";
 import {
@@ -35,9 +36,12 @@ function UserCard({
   return (
     <ContentCard>
       <Description>
-        <DescriptionTitle title="用户信息" />
+        <DescriptionTitle
+          className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
+          title="用户信息"
+        />
         {userInfo ? (
-          <DescriptionContent>
+          <DescriptionContent className="flex h-[600px] flex-col gap-6 p-5">
             <DescriptionItem label="注册时间">
               {user?.createAt
                 ? toFriendlyTimeFormat(user.createAt, {
@@ -59,13 +63,21 @@ function UserCard({
               {gearCount ?? "--"}
             </DescriptionItem>
             <DescriptionItem label="GTM标签">
-              {membership?.gtmLabels && membership.gtmLabels.length > 0
-                ? membership.gtmLabels.map((label) => (
-                    <Badge className="mx-[2px]" key={label} variant="outline">
+              {membership?.gtmLabels && membership.gtmLabels.length > 0 ? (
+                <div className="flex flex-wrap gap-2">
+                  {membership.gtmLabels.map((label) => (
+                    <Badge
+                      className="bg-primary/10 text-primary rounded-lg border-none px-3 py-1"
+                      key={label}
+                      variant="outline"
+                    >
                       {label}
                     </Badge>
-                  ))
-                : "--"}
+                  ))}
+                </div>
+              ) : (
+                "--"
+              )}
             </DescriptionItem>
             <DescriptionItem label="会员有效期">
               {membership?.expireAt
@@ -93,8 +105,9 @@ function UserCard({
             </DescriptionItem>
           </DescriptionContent>
         ) : (
-          <div className="flex min-h-40 items-center justify-center">
-            无数据
+          <div className="text-foreground/60 gap-4.5 min-h-50 flex flex-col items-center justify-center">
+            <PackageOpen size={24} />
+            暂无数据
           </div>
         )}
       </Description>

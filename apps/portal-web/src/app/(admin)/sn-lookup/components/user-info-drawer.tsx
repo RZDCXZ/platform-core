@@ -5,6 +5,7 @@ import {
   getFormattedPhoneNumber,
   toFriendlyTimeFormat,
 } from "@repo/ts-utils/helpers";
+import { X } from "lucide-react";
 import { useState } from "react";
 
 import { type CardsInfo, getUserInfo } from "@/app/(admin)/sn-lookup/action";
@@ -33,7 +34,6 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
 
   // 获取用户信息
   const handleOpenDrawer = () => {
-    setOpen(true);
     if (userId) {
       setIsLoading(true);
       void getUserInfo(userId)
@@ -50,6 +50,14 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
     }
   };
 
+  // 处理 Sheet 状态变化
+  const handleOpenChange = (newOpen: boolean) => {
+    setOpen(newOpen);
+    if (newOpen) {
+      handleOpenDrawer();
+    }
+  };
+
   // 添加辅助函数处理实名制状态显示
   const getVerificationStatus = (verified?: boolean) => {
     if (verified === undefined) return "--";
@@ -58,35 +66,27 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
 
   return (
     <>
-      <Sheet
-        open={open}
-        onOpenChange={() => {
-          setOpen(false);
-        }}
-      >
+      <Sheet open={open} onOpenChange={handleOpenChange}>
         <SheetTrigger asChild>
-          <span
-            className="cursor-pointer text-[#2962FF] hover:underline"
-            onClick={handleOpenDrawer}
-          >
+          <span className="text-primary cursor-pointer underline hover:underline">
             {userId ? userId.slice(-6) : "--"}
           </span>
         </SheetTrigger>
-        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[430px] rounded-none">
-          <div className="flex h-full w-[400px] flex-col p-4">
+        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[460px] rounded-none">
+          <div className="flex h-full flex-col p-0">
             {isLoading ? (
               <div className="flex size-full items-center justify-center">
                 <Loading />
               </div>
             ) : (
               <>
-                <Description className="pl-4">
+                <Description className="">
                   <DescriptionTitle
-                    className="bg-transparent! pl-0!"
+                    className="bg-transparent! border-border text-foreground/80 border-b px-5 py-4 font-medium"
                     title="所属用户信息"
                   />
                   {userInfo ? (
-                    <DescriptionContent>
+                    <DescriptionContent className="pl-5">
                       <DescriptionItem label="注册时间">
                         {userInfo.user?.createAt
                           ? toFriendlyTimeFormat(userInfo.user.createAt, {
@@ -113,7 +113,7 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                           ? userInfo.membership.gtmLabels.map(
                               (label: string) => (
                                 <Badge
-                                  className="mx-[2px]"
+                                  className="bg-primary/10 text-primary rounded-lg border-none px-3 py-1 text-sm"
                                   key={label}
                                   variant="outline"
                                 >
@@ -134,7 +134,7 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                       <DescriptionItem label="注册 IP">
                         {userInfo.user?.registerIp ? (
                           <span
-                            className="cursor-pointer text-blue-500"
+                            className="text-primary cursor-pointer underline"
                             onClick={() => {
                               if (userInfo.user?.registerIp) {
                                 handleIpClick(userInfo.user.registerIp);
@@ -159,15 +159,16 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                     </div>
                   )}
                 </Description>
-                <div className="mr-4 mt-auto flex justify-end">
+                <div className="border-border mt-auto flex justify-end border-t px-5 py-3">
                   <Button
                     className="rounded-lg!"
-                    color="primary"
+                    variant="outline"
                     onClick={() => {
                       setOpen(false);
                     }}
                     size="sm"
                   >
+                    <X className="size-4" />
                     关闭
                   </Button>
                 </div>

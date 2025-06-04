@@ -1,4 +1,5 @@
 import { lodash } from "@repo/ts-utils/lodash";
+import { PackageOpen } from "lucide-react";
 import { useMemo } from "react";
 
 import {
@@ -24,9 +25,12 @@ function SnCard({ snInfo }: { snInfo?: SnInfo }) {
   return (
     <ContentCard>
       <Description>
-        <DescriptionTitle title="序列号信息" />
+        <DescriptionTitle
+          className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
+          title="序列号信息"
+        />
         {snInfo ? (
-          <DescriptionContent>
+          <DescriptionContent className="flex h-[300px] flex-col gap-6 p-5">
             <DescriptionItem label="制造商">
               {snInfo.mfrNo || "-"}
             </DescriptionItem>
@@ -39,8 +43,9 @@ function SnCard({ snInfo }: { snInfo?: SnInfo }) {
             <DescriptionItem label="批次">{`${snInfo.year}${lodash.padStart(snInfo.week.toString(), 2, "0")} (${batchDays[0] || ""}-${batchDays[1] || "-"})`}</DescriptionItem>
           </DescriptionContent>
         ) : (
-          <div className="flex min-h-40 items-center justify-center">
-            无数据
+          <div className="text-foreground/60 gap-4.5 min-h-75 flex flex-col items-center justify-center">
+            <PackageOpen size={24} />
+            暂无数据
           </div>
         )}
       </Description>

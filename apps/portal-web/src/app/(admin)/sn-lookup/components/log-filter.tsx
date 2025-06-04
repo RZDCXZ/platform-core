@@ -1,11 +1,17 @@
 "use client";
 
 import { copyToClipboard } from "@repo/ts-utils/helpers";
-import { Bug } from "lucide-react";
+import {
+  Copy,
+  ArrowLeftToLine,
+  ArrowRightToLine,
+  CalendarFold,
+} from "lucide-react";
 
 import { useLog } from "@/app/(admin)/sn-lookup/use-log";
 import { DatePicker } from "@/components/date-picker";
 import { ControlledSelect } from "@/components/forms/select";
+import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -33,31 +39,48 @@ export function LogFilter() {
   const toaster = useToast();
 
   return (
-    <Card className="mb-6 px-6 py-3">
+    <Card className="h-18 flex justify-center rounded-lg px-5">
       <CardContent className="flex-row! p-0! flex items-center justify-between">
-        <div className="flex items-center text-sm">
-          <div className="w-14">类别：</div>
-          <ControlledSelect
-            className="w-[200px] border-0 text-base"
-            id="type"
-            instanceId="type"
-            isMulti
-            name="type"
-            onChange={(selectedValues) => {
-              onTypeChange(selectedValues as DeviceLogType[]);
-            }}
-            options={deviceLogTypeUiList}
-            placeholder="请选择"
-            allowClear
-            value={selectedTypes}
-          />
+        <div className="border-border flex w-full max-w-[320px] items-start gap-2 rounded-lg border-[0.5px] px-3 py-[7px]">
+          <label
+            className="text-foreground/60 shrink-0 truncate text-xs leading-[18px]"
+            htmlFor="type"
+          >
+            类别
+          </label>
+          <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
+          <div className="w-full">
+            <ControlledSelect
+              className="border-0 text-base"
+              classNames={searchFormSelectClassNames}
+              id="type"
+              instanceId="type"
+              isMulti
+              name="type"
+              onChange={(selectedValues) => {
+                onTypeChange(selectedValues as DeviceLogType[]);
+              }}
+              options={deviceLogTypeUiList}
+              placeholder="请选择"
+              allowClear
+              value={selectedTypes}
+            />
+          </div>
         </div>
         <div className="flex items-center">
-          <Button disabled={!canPrevPage} onClick={onPrevPage} size="sm">
+          <Button
+            className="rounded-lg"
+            disabled={!canPrevPage}
+            onClick={onPrevPage}
+            variant="outline"
+            size="sm"
+          >
+            <ArrowLeftToLine className="size-4" />
             上一页
           </Button>
           <div className="mx-2">
             <DatePicker
+              icon={<CalendarFold className="size-4" />}
               className="h-[32px] w-[200px]"
               dateFormat="yyyy-MM-dd HH:mm"
               onConfirm={onTimeChange}
@@ -66,19 +89,30 @@ export function LogFilter() {
               showTimeSelect
             />
           </div>
-          <Button disabled={!hasNextPage} onClick={onNextPage} size="sm">
+          <Button
+            className="rounded-lg"
+            disabled={!hasNextPage}
+            onClick={onNextPage}
+            variant="outline"
+            size="sm"
+          >
+            <ArrowRightToLine className="size-4" />
             下一页
           </Button>
 
           <Tooltip>
-            <TooltipTrigger>
-              <Bug
-                className="ml-2 size-5 cursor-pointer"
+            <TooltipTrigger className="flex items-center">
+              <Button
+                className="ml-3 rounded-lg"
+                size="sm"
                 onClick={() => {
                   copyToClipboard(generateLogUrl());
                   toaster.success("链接已复制到剪贴板");
                 }}
-              />
+              >
+                <Copy className="size-4" />
+                复制
+              </Button>
             </TooltipTrigger>
             <TooltipContent>
               <p>复制内容并发送给工程师检查</p>
