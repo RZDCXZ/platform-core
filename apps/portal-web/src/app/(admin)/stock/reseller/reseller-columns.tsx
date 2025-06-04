@@ -1,7 +1,7 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Eye, Pencil, Trash } from "lucide-react";
+import { Eye, PenLine, Trash2 } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";
@@ -35,7 +35,7 @@ export const getResellerColumns = ({
     },
   ),
   columnHelper.accessor("totalOutboundQty", {
-    header: "总出库量",
+    header: "总出库数量",
   }),
   columnHelper.display({
     id: "actions",
@@ -65,8 +65,8 @@ function ResellerTableAction({
             event.stopPropagation();
           }}
         >
-          <Button aria-label="Edit reseller" color="ghost" size="sm">
-            <Pencil className="text-base-content/70" size={15} />
+          <Button aria-label="Edit reseller" variant="ghost" size="sm">
+            <PenLine className="text-base-content/70" size={16} />
           </Button>
         </Link>
       </PermissionGuard>
@@ -78,7 +78,7 @@ function ResellerTableAction({
           aria-label="Show reseller link"
           href={routes.apps.stock.reseller.show.path(id)}
         >
-          <Button aria-label="Show reseller" color="ghost" size="sm">
+          <Button aria-label="Show reseller" variant="ghost" size="sm">
             <Eye className="text-base-content/70" size={16} />
           </Button>
         </Link>
@@ -88,14 +88,14 @@ function ResellerTableAction({
         <Button
           aria-label="Delete reseller"
           className="text-error/70! hover:bg-error/20!"
-          color="ghost"
+          variant="ghost"
           onClick={(event) => {
             event.stopPropagation();
             onDelete(id);
           }}
           size="sm"
         >
-          <Trash size={16} />
+          <Trash2 size={16} />
         </Button>
       </PermissionGuard>
     </div>

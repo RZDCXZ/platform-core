@@ -3,6 +3,7 @@
 import React from "react";
 
 import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class.ts";
 import { SearchForm } from "@/components/search-form";
 
 import { useReseller } from "./use-reseller";
@@ -21,6 +22,7 @@ function ResellerSearchBar() {
           name="name_like"
           placeholder="经销商名"
           allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },

@@ -2,7 +2,7 @@ import { toShortMongoId } from "@repo/ts-utils/helpers";
 import { notFound } from "next/navigation";
 
 import { getResellerById } from "@/app/(admin)/stock/reseller/action";
-import { PageTitle } from "@/components/page-title/page-title";
+import { PageContainer } from "@/components/page-container";
 import type { Reseller } from "@/features/reseller";
 import { routes } from "@/lib/route";
 
@@ -27,30 +27,28 @@ async function EditResellerPage(props: { params: Promise<{ id: string }> }) {
   }
 
   return (
-    <div>
-      <PageTitle
-        breadCrumbItems={[
-          {
-            label: "库存管理",
-            path: routes.apps.stock.reseller.index.path,
-          },
-          {
-            label: toShortMongoId(params.id),
-            path: routes.apps.stock.reseller.show.path(params.id),
-          },
-          {
-            label: "编辑经销商",
-            active: true,
-          },
-        ]}
-        title="编辑经销商"
-      />
-      <div className="mt-5">
-        <EditResellerProvider reseller={reseller}>
-          <EditReseller />
-        </EditResellerProvider>
-      </div>
-    </div>
+    <PageContainer
+      breadCrumbItems={[
+        {
+          label: "库存管理",
+          path: routes.apps.stock.reseller.index.path,
+        },
+        {
+          label: toShortMongoId(params.id),
+          path: routes.apps.stock.reseller.show.path(params.id),
+        },
+        {
+          label: "编辑经销商",
+          active: true,
+        },
+      ]}
+      title="编辑经销商"
+      contentClassName="bg-transparent"
+    >
+      <EditResellerProvider reseller={reseller}>
+        <EditReseller />
+      </EditResellerProvider>
+    </PageContainer>
   );
 }
 

@@ -2,7 +2,7 @@
 
 import { Check, X } from "lucide-react";
 
-import { ResourceTopicTableToolbar } from "@/app/(admin)/resources/resource-topic-toolbar.tsx";
+import { ResourceTopicTableToolbar } from "@/app/(admin)/resources/resource-table-toolbar";
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import {

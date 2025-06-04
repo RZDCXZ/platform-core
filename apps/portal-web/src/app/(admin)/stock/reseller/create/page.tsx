@@ -23,6 +23,10 @@ async function CreateResellerPage() {
     <PageContainer
       breadCrumbItems={[
         {
+          label: "库存管理",
+          path: routes.apps.stock.reseller.index.path,
+        },
+        {
           label: "经销商管理",
           path: routes.apps.stock.reseller.index.path,
         },
