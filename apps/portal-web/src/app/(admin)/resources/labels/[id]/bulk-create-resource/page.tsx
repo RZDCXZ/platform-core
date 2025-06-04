@@ -34,7 +34,7 @@ export default async function BulkCreateResourcePage(props: {
   const id = result?.id || "";
 
   return (
-    <>
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
           {
@@ -52,11 +52,11 @@ export default async function BulkCreateResourcePage(props: {
         ]}
         title="批量新建资源"
       />
-      <div className="mt-5">
+      <div className="flex grow flex-col gap-y-6 overflow-hidden">
         <BulkCreateResourceProvider id={id} label={resourceLabel}>
           <BulkCreateResource />
         </BulkCreateResourceProvider>
       </div>
-    </>
+    </div>
   );
 }

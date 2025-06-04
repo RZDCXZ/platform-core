@@ -31,7 +31,11 @@ export function FormColorPicker<T extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem>
-          {label ? <FormLabel>{label}</FormLabel> : null}
+          {label ? (
+            <FormLabel className="text-foreground/60 text-sm font-normal leading-5">
+              {label}
+            </FormLabel>
+          ) : null}
           <FormControl>
             <ColorPicker {...field} {...colorPickerProps} />
           </FormControl>

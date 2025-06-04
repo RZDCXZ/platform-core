@@ -2,6 +2,7 @@
 
 import { UploadDropZone as BaseUploadDropZone } from "@rpldy/upload-drop-zone";
 import { useUploady } from "@rpldy/uploady";
+import { Upload } from "lucide-react";
 import { useEffect } from "react";
 
 import { cn } from "@/lib/utils";
@@ -37,7 +38,7 @@ export function UploadDropZone({ className }: { className?: string }) {
   return (
     <BaseUploadDropZone
       className={cn(
-        "flex h-full w-full flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 p-6 transition-all focus-within:border-blue-500 hover:border-blue-500",
+        "flex h-full w-full flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 p-6 text-sm transition-all focus-within:border-blue-500 hover:border-blue-500",
         className,
       )}
       htmlDirContentParams={{
@@ -45,17 +46,17 @@ export function UploadDropZone({ className }: { className?: string }) {
         withFullPath: true,
       }}
     >
+      <Upload size={24} className="text-foreground/60 mb-5" />
       <div className="flex items-center justify-center">
-        <div className="text-lg font-medium text-gray-700">
-          拖拽文件或文件夹到此处或
-        </div>
+        <div>拖拽文件到此处或</div>
         <div
-          className="text-primary cursor-pointer px-2 text-lg underline-offset-1"
+          className="text-primary cursor-pointer px-2 underline underline-offset-1"
           onClick={handleClickUpload}
         >
           浏览
         </div>
       </div>
+      <div>支持选择文件夹或多个文件</div>
     </BaseUploadDropZone>
   );
 }

@@ -52,8 +52,9 @@ export const getResourceColumns = ({
       <div className="flex w-80 flex-wrap gap-3">
         {row.original.labels?.map((label, index) => (
           <Badge
-            className="text-primary bg-primary/10 truncate"
+            className="truncate"
             key={`role-${index + 1}`}
+            style={{ color: label.color, backgroundColor: `${label.color}1A` }}
           >
             {label.name}
           </Badge>

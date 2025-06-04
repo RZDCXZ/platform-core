@@ -1,10 +1,10 @@
 "use client";
 
-import { RotateCw, Trash } from "lucide-react";
+import { RotateCw, Trash2 } from "lucide-react";
 
 import { createColumnHelper, EditableCellInput } from "@/components/data-table";
 import type { UpdateFieldDto } from "@/components/data-table";
-import { FileThumbnail } from "@/components/file-preview";
+import { FilePreview } from "@/components/file-preview";
 import { Button } from "@/components/ui/button";
 
 import { importResourceItemSchema } from "./schema";
@@ -45,11 +45,15 @@ export const getResourceCreationColumns = ({
 }) => [
   columnHelper.accessor("file", {
     header: "资源",
-    cell: ({ getValue, row }) => (
-      <div>
-        <FileThumbnail file={getValue()} />
+    cell: ({ row }) => (
+      <div className="flex items-center gap-3 pl-4">
+        <FilePreview
+          className="border-1 h-[56px] w-[56px] rounded"
+          fileThumbnailClassName="![width:auto] ![height:auto] object-contain！"
+          file={row.original.file}
+        />
         {row.original.errors?.file ? (
-          <div className="ui-mt-1 ui-text-sm ui-text-error ui-whitespace-nowrap">
+          <div className="flex h-[56px] w-[56px] items-center justify-center text-sm font-normal leading-5 text-[#1E2328]">
             {row.original.errors.file}
           </div>
         ) : null}
@@ -123,8 +127,9 @@ export const getResourceCreationColumns = ({
               remove(row.index);
             }}
             size="sm"
+            variant="ghost"
           >
-            <Trash size={16} />
+            <Trash2 size={16} />
           </Button>
         ) : null}
         {row.original.state === ResourceCreationState.FAILED ? (

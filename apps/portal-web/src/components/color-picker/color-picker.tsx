@@ -48,7 +48,7 @@ export function ColorPicker({
   const pickerRef = useRef<HTMLDivElement>(null);
   const isInitialMount = useRef(true);
   const prevColorRef = useRef(value || defaultValue || "");
-
+  const pickerPanelRef = useRef<HTMLDivElement>(null);
   const classes = cn(
     "flex h-8 w-fit items-center p-1! pl-3 pr-3 text-sm leading-8",
     className,
@@ -61,7 +61,8 @@ export function ColorPicker({
     const handleClickOutside = (event: MouseEvent) => {
       if (
         pickerRef.current &&
-        !pickerRef.current.contains(event.target as Node)
+        !pickerRef.current.contains(event.target as Node) &&
+        !pickerPanelRef.current?.contains(event.target as Node)
       ) {
         setIsOpen(false);
       }
@@ -138,7 +139,7 @@ export function ColorPicker({
 
   return (
     <div className="relative">
-      <div className={classes} onClick={handleClick}>
+      <div className={classes} onClick={handleClick} ref={pickerRef}>
         <div
           className={cn(
             "aspect-square h-full rounded shadow-[inset_0px_0px_0px_1px_rgba(0,0,0,0.06)]",
@@ -156,7 +157,7 @@ export function ColorPicker({
         ) : null}
       </div>
       {isOpen && !disabled && !readonly ? (
-        <div className="absolute z-10 mt-2">
+        <div className="absolute z-10 mt-2" ref={pickerPanelRef}>
           <div className="overflow-hidden rounded bg-white shadow-[0_0_8px_rgba(0,0,0,0.15)]">
             {allowClear ? (
               <div className="flex justify-end border-b p-2">

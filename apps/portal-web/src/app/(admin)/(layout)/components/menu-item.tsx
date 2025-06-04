@@ -59,30 +59,30 @@ export function MenuItem({ item, activeKeys }: MenuItemProps) {
       {item.children?.length ? (
         <SidebarMenuSub>
           {item.children.map((child) => (
-            <SidebarMenuSubItem
-              key={child.key}
-              className="flex items-center justify-between"
-            >
+            <SidebarMenuSubItem key={child.key} className="flex items-center">
               <SidebarMenuSubButton
                 asChild
+                className="grow gap-0"
                 isActive={activeKeys.has(child.key)}
-                className="grow"
               >
                 {child.disabled ? (
                   <div>
                     {child.icon ? child.icon : null}
                     <span>{child.label}</span>
+                    {child.badge !== undefined ? (
+                      <span className="grow-1">({child.badge})</span>
+                    ) : null}
                   </div>
                 ) : (
                   <Link href={child.url || ""}>
                     {child.icon ? child.icon : null}
                     <span>{child.label}</span>
+                    {child.badge !== undefined ? (
+                      <span className="grow-1">({child.badge})</span>
+                    ) : null}
                   </Link>
                 )}
               </SidebarMenuSubButton>
-              {child.badge !== undefined ? (
-                <span className="grow-0">{child.badge}</span>
-              ) : null}
             </SidebarMenuSubItem>
           ))}
         </SidebarMenuSub>
