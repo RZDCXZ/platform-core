@@ -26,14 +26,18 @@ export const getFigurineColumns = ({
   {
     title: '角色名称',
     dataIndex: ['character', 'name'],
-    render: (value, record) => (
-      <Link to={`/pal/setting/characters/characters/${record.character.id}/info`}>{value}</Link>
-    ),
+    render: (value, record) =>
+      record?.character ? (
+        <Link to={`/pal/setting/characters/characters/${record.character.id}/info`}>{value}</Link>
+      ) : null,
   },
   {
     title: '角色头像',
     dataIndex: ['character', 'mediaAssets', 'avatar'],
-    render: (_, record) => <MediaAssetsDisplay assets={record?.character?.mediaAssets?.avatar} showFirstOnly={true} />,
+    render: (_, record) =>
+      record?.character?.mediaAssets?.avatar ? (
+        <MediaAssetsDisplay assets={record?.character?.mediaAssets?.avatar} showFirstOnly={true} />
+      ) : null,
   },
   {
     title: '创建时间',
