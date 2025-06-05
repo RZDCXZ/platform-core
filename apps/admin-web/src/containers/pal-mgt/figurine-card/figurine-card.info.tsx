@@ -15,17 +15,26 @@ const FigurineCardInfoPage: React.FC = () => {
       <Card title="基本信息">
         <Descriptions column={1}>
           <Descriptions.Item label="小塑像 ID">
-            <Link to={`/pal/setting/characters/figurines/${figurineCard.figurine?.id}/info`}>
-              {figurineCard.figurine?.id ?? '--'}
-            </Link>
+            {figurineCard.figurine ? (
+              <Link to={`/pal/setting/characters/figurines/${figurineCard.figurine?.id}/info`}>
+                {figurineCard.figurine?.id ?? '--'}
+              </Link>
+            ) : (
+              '--'
+            )}
           </Descriptions.Item>
           <Descriptions.Item label="小塑像形象">
             <MediaAssetsDisplay assets={figurineCard?.figurine?.figure} />
           </Descriptions.Item>
+
           <Descriptions.Item label="角色名称">
-            <Link to={`/pal/setting/characters/characters/${figurineCard?.figurine?.character?.id}/info`}>
-              {figurineCard?.figurine?.character?.name ?? '--'}
-            </Link>
+            {figurineCard?.figurine?.character ? (
+              <Link to={`/pal/setting/characters/characters/${figurineCard?.figurine?.character?.id}/info`}>
+                {figurineCard?.figurine?.character?.name ?? '--'}
+              </Link>
+            ) : (
+              '--'
+            )}
           </Descriptions.Item>
           <Descriptions.Item label="角色头像">
             <MediaAssetsDisplay assets={figurineCard?.figurine?.character?.mediaAssets?.avatar} />

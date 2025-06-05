@@ -16,17 +16,25 @@ const UserFigurineTokenInfoPage: React.FC = () => {
       <Card title="基本信息">
         <Descriptions column={1}>
           <Descriptions.Item label="小塑像 ID">
-            <Link to={`/pal/setting/characters/figurines/${userFigurineToken?.figurine?.id}/info`}>
-              {userFigurineToken?.figurine?.id ?? '--'}
-            </Link>
+            {userFigurineToken?.figurine ? (
+              <Link to={`/pal/setting/characters/figurines/${userFigurineToken?.figurine?.id}/info`}>
+                {userFigurineToken?.figurine?.id ?? '--'}
+              </Link>
+            ) : (
+              '--'
+            )}
           </Descriptions.Item>
           <Descriptions.Item label="小塑像形象">
             <MediaAssetsDisplay assets={userFigurineToken?.figurine?.figure} />
           </Descriptions.Item>
           <Descriptions.Item label="角色名称">
-            <Link to={`/pal/setting/characters/characters/${userFigurineToken?.figurine?.character?.id}/info`}>
-              {userFigurineToken?.figurine?.character?.name ?? '--'}
-            </Link>
+            {userFigurineToken?.figurine?.character ? (
+              <Link to={`/pal/setting/characters/characters/${userFigurineToken?.figurine?.character?.id}/info`}>
+                {userFigurineToken?.figurine?.character?.name ?? '--'}
+              </Link>
+            ) : (
+              '--'
+            )}
           </Descriptions.Item>
           <Descriptions.Item label="角色头像">
             <MediaAssetsDisplay assets={userFigurineToken?.figurine?.character?.mediaAssets?.avatar} />

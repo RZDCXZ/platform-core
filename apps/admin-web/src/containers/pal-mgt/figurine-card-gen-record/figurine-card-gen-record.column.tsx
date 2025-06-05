@@ -27,9 +27,13 @@ export const getFigurineCardGenRecordColumns = (props): AdColumnsType<FigurineCa
   {
     title: '小塑像 ID',
     dataIndex: ['figurine', 'id'],
-    render: (value, record) => (
-      <Link to={`/pal/setting/characters/figurines/${record?.figurine?.id}/info`}>{value.slice(-6)}</Link>
-    ),
+    render: (value, record) => {
+      return value ? (
+        <Link to={`/pal/setting/characters/figurines/${record?.figurine?.id}/info`}>{value.slice(-6)}</Link>
+      ) : (
+        <>--</>
+      );
+    },
   },
   {
     title: '小塑像形象',
