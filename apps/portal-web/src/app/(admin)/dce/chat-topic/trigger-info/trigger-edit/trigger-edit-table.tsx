@@ -10,15 +10,26 @@ import { getTriggerEditColumns } from "./trigger-column";
 
 export function TriggerEditTable() {
   const { canDelete, canEdit } = useChatTopic();
-  const { handleUpdateTrigger, showDeleteConfirm, triggers } = useTrigger();
+  const {
+    handleUpdateTrigger,
+    showDeleteConfirm,
+    triggers,
+    handleUpdateWebsiteSettingInfo,
+  } = useTrigger();
   const columns = useMemo(
     () =>
       getTriggerEditColumns({
         handleUpdate: handleUpdateTrigger,
         onDelete: showDeleteConfirm,
         canDelete,
+        handleUpdateWebsiteSettingInfo,
       }),
-    [canDelete, handleUpdateTrigger, showDeleteConfirm],
+    [
+      canDelete,
+      handleUpdateTrigger,
+      handleUpdateWebsiteSettingInfo,
+      showDeleteConfirm,
+    ],
   );
 
   return (

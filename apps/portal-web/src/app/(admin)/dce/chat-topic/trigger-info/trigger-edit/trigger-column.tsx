@@ -8,7 +8,7 @@ import {
   type UpdateFieldDto,
 } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
-import { type Trigger } from "@/features/trigger";
+import { type TriggerWebsiteSettings, type Trigger } from "@/features/trigger";
 
 const columnHelper = createColumnHelper<Trigger>();
 
@@ -16,10 +16,15 @@ export const getTriggerEditColumns = ({
   handleUpdate,
   onDelete,
   canDelete,
+  handleUpdateWebsiteSettingInfo,
 }: {
   handleUpdate: (props: UpdateFieldDto) => void;
   onDelete: (id: string) => void;
   canDelete: boolean;
+  handleUpdateWebsiteSettingInfo: (params: {
+    id: Trigger["id"];
+    setting: TriggerWebsiteSettings;
+  }) => Promise<void>;
 }) => [
   columnHelper.accessor("name", {
     header: "触发器名称",
@@ -67,6 +72,7 @@ export const getTriggerEditColumns = ({
         setting={row.original.websiteSettings}
         id={row.original.id}
         table={table}
+        handleUpdateWebsiteSettingInfo={handleUpdateWebsiteSettingInfo}
       />
     ),
   }),

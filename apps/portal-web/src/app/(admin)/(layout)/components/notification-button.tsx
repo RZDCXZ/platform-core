@@ -16,7 +16,7 @@ import {
 function NotificationButton() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
           className="flex h-8 w-8 items-center justify-center"

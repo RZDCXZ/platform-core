@@ -4,7 +4,7 @@ import { ChevronDown, Menu as MenuIcon, Phone } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { NotificationButton } from "@/app/(admin)/(layout)/components/notification-button";
+// import { NotificationButton } from "@/app/(admin)/(layout)/components/notification-button";
 import { Logo } from "@/components/logo";
 import { ThemeToggleButton } from "@/components/theme-toggle-button";
 import { Button } from "@/components/ui/button";
@@ -130,7 +130,7 @@ export function Topbar({
 
             <div className="inline-flex items-center justify-start gap-8">
               <Logo darkLogo={darkLogo} lightLogo={lightLogo} size={30} />
-              <div className="flex hidden items-center justify-start gap-2.5 px-2 lg:block">
+              <div className="hidden items-center justify-start gap-2.5 px-2 lg:block">
                 <div className="h-5 w-[0.50px] bg-neutral-800/20" />
               </div>
               <div className="-ml-4 hidden flex-none lg:inline-flex">
@@ -235,7 +235,7 @@ export function Topbar({
                 </div>
               </div>
             ) : null}
-            <div className="flex hidden items-center justify-start gap-2.5 px-2 sm:block">
+            <div className="hidden items-center justify-start gap-2.5 px-2 sm:block">
               <div className="h-5 w-[0.50px] bg-neutral-800/20" />
             </div>
             <div className="flex h-8 w-8 items-center justify-center gap-2.5">
@@ -245,9 +245,9 @@ export function Topbar({
                 className="border-none"
               />
             </div>
-            <div className="flex h-8 w-8 items-center justify-center gap-2.5">
+            {/* <div className="flex h-8 w-8 items-center justify-center gap-2.5">
               <NotificationButton />
-            </div>
+            </div> */}
             <UserMenu avatar={avatar} name={name} scope={scope} />
           </div>
         </div>

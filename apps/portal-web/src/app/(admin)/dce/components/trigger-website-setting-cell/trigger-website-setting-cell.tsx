@@ -3,7 +3,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
-import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
 import {
   EditableCellCustomForm,
   type TableType,
@@ -24,6 +23,7 @@ import {
 } from "@/components/upload-with-resource/media-assets-edit-cell";
 import {
   toTriggerWebsiteTypeLabel,
+  type Trigger,
   triggerWebsiteTypeUiList,
   type TriggerWebsiteSettings,
 } from "@/features/trigger";
@@ -41,7 +41,7 @@ export function TriggerWebsiteSettingView({
 }) {
   const mediaAssets = [
     {
-      label: "角色",
+      label: "头像",
       field: "character",
       mediaAssets: setting?.h201?.character || {},
     },
@@ -87,14 +87,19 @@ export function TriggerWebsiteSettingEditCell({
   id,
   setting,
   table,
+  handleUpdateWebsiteSettingInfo,
 }: {
   id: string;
   setting?: TriggerWebsiteSettings;
   table?: TableType;
+  handleUpdateWebsiteSettingInfo: (params: {
+    id: Trigger["id"];
+    setting: TriggerWebsiteSettings;
+  }) => Promise<void>;
 }) {
   const mediaAssets = [
     {
-      label: "角色",
+      label: "头像",
       field: "character",
       mediaAssets: setting?.h201?.character || {},
     },
@@ -104,7 +109,6 @@ export function TriggerWebsiteSettingEditCell({
       mediaAssets: setting?.h201?.signature || {},
     },
   ];
-  const { handleUpdateWebsiteSettingInfo } = useTrigger();
 
   const {
     control: assetsControl,

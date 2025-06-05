@@ -1,11 +1,12 @@
-import { CreateTriggerDto } from '@haivivi/pal-sdk-ts';
+import { CreateTriggerDto, TriggerWebsiteType } from '@haivivi/pal-sdk-ts';
 import { Button, Form, Input, message, Space, Spin } from 'antd';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
 import ErrorBoundary from 'src/components/error-boundary';
 import { MediaAssetsUploader, MultiSourceUploader } from 'src/components/uploader';
-import { apiErrorMap, TriggerSelect, useTrigger } from 'src/features/trigger';
+import { apiErrorMap, TriggerSelect, TriggerWebsiteTypeSelect, useTrigger } from 'src/features/trigger';
 import { useApi } from 'src/lib/react-api';
 import { validateMongoId } from 'src/lib/validate';
 import { ApiError, pal, passPalApiErrors } from 'src/services';
@@ -18,6 +19,7 @@ const TriggerEditor: React.FC = () => {
   const isEdit = !location.pathname.endsWith('new');
 
   const [{ result: trigger, fetched, error }] = useTrigger(params.id);
+  const [websiteType, setWebsiteType] = useState<TriggerWebsiteType | undefined>();
   const onSuccess = () => {
     message.success(isEdit ? '编辑成功' : '创建成功');
 
@@ -39,9 +41,15 @@ const TriggerEditor: React.FC = () => {
   const [updateState, updateTrigger] = useApi(pal.updateTrigger, { onSuccess, onFailure });
 
   const handleFinished = (values: CreateTriggerDto) => {
+    if (values.websiteSettings.type === TriggerWebsiteType.H201) {
+      delete values.websiteSettings.redirectTo;
+    }
+    if (values.websiteSettings.type === TriggerWebsiteType.REDIRECT) {
+      delete values.websiteSettings.h201;
+    }
     if (isEdit) {
       updateTrigger({
-        triggerId: params.id,
+        searchCriteria: params.id,
         body: { ...values },
       });
     } else {
@@ -50,6 +58,11 @@ const TriggerEditor: React.FC = () => {
       });
     }
   };
+  useEffect(() => {
+    if (isEdit && fetched && trigger) {
+      setWebsiteType(trigger.websiteSettings?.type);
+    }
+  }, [fetched, isEdit, trigger]);
   const [form] = Form.useForm();
   if (isEdit) {
     // 请求未结束
@@ -91,21 +104,38 @@ const TriggerEditor: React.FC = () => {
           >
             <Input placeholder="请输入目标 ID" allowClear />
           </Form.Item>
+          <Form.Item label="触发器名称:" name="name">
+            <Input placeholder="请输入触发器名称" allowClear />
+          </Form.Item>
           <Form.Item label="触发器描述:" name="description">
             <Input placeholder="请输入触发器描述" allowClear />
           </Form.Item>
-          <MediaAssetsUploader label="头像:" fieldName={['websiteSettings', 'h201', 'character']} form={form} />
-          <MediaAssetsUploader label="签名:" fieldName={['websiteSettings', 'h201', 'signature']} form={form} />
-          <Form.Item label="展示音频" name={['websiteSettings', 'h201', 'audioUrl']}>
-            <MultiSourceUploader fileType="audio" dir="trigger" maxFiles={1} />
+          <Form.Item
+            label="打开网页类型:"
+            name={['websiteSettings', 'type']}
+            rules={[{ required: true, message: '请选择打开网页类型' }]}
+          >
+            <TriggerWebsiteTypeSelect onSelect={(v) => setWebsiteType(v)} />
           </Form.Item>
+          {websiteType === TriggerWebsiteType.H201 && (
+            <>
+              <MediaAssetsUploader label="头像:" fieldName={['websiteSettings', 'h201', 'character']} form={form} />
+              <MediaAssetsUploader label="签名:" fieldName={['websiteSettings', 'h201', 'signature']} form={form} />
+              <Form.Item label="展示音频" name={['websiteSettings', 'h201', 'audioUrl']}>
+                <MultiSourceUploader fileType="audio" dir="trigger" maxFiles={1} />
+              </Form.Item>
 
-          <Form.Item label="购买链接:" name={['websiteSettings', 'h201', 'buyLink']}>
-            <Input placeholder="请输入购买链接" allowClear />
-          </Form.Item>
-          <Form.Item label="跳转链接:" name={['websiteSettings', 'redirectTo']}>
-            <Input placeholder="请输入跳转链接" allowClear />
-          </Form.Item>
+              <Form.Item label="购买链接:" name={['websiteSettings', 'h201', 'buyLink']}>
+                <Input placeholder="请输入购买链接" allowClear />
+              </Form.Item>
+            </>
+          )}
+          {websiteType === TriggerWebsiteType.REDIRECT && (
+            <Form.Item label="跳转链接:" name={['websiteSettings', 'redirectTo']}>
+              <Input placeholder="请输入跳转链接" allowClear />
+            </Form.Item>
+          )}
+
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>

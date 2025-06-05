@@ -1,4 +1,6 @@
 import Image from "next/image";
+import AudioPlayer from "src/components/audio-player/audio-player";
+import MediaDisplay from "src/components/media-display/media-display";
 import { type MediaAssets } from "src/features/pal";
 
 interface NFCContentProps {
@@ -10,21 +12,19 @@ interface NFCContentProps {
 export default function NFCContent({
   character,
   signature,
+  audioUrl,
   lang,
 }: NFCContentProps) {
   return (
-    <div className="flex w-full grow items-center justify-center overflow-y-auto">
+    <div className="flex w-full grow items-center justify-center">
       <div className="flex h-full min-h-[450px] w-full min-w-[320px] max-w-[430px] flex-col items-center justify-center">
-        <div className="aspect-square w-[60.47%] p-[7.7%]">
-          <div className="relative h-full w-full">
-            <Image
-              fill
-              src={character?.image?.url ?? ""}
-              alt="avatar"
-              objectFit="cover"
-            />
+        {character ? (
+          <div className="aspect-square w-[60.47%] p-[7.7%]">
+            <div className="relative h-full w-full">
+              <MediaDisplay assets={character} />
+            </div>
           </div>
-        </div>
+        ) : null}
 
         <div className="mb-[5.58%] mt-[2.8%] w-full px-[11.6%]">
           <div className="relative aspect-[4.34] w-full">
@@ -66,22 +66,30 @@ export default function NFCContent({
             </div>
           </div>
         </div>
-        <div className="flex w-full flex-col items-center justify-center space-y-[1.86%] pb-[7.44%] pt-[3.72%]">
-          <span className="font-poppins text-[clamp(14.88px,4.65vw,20px)] font-medium leading-[120%]">
-            HELLO, I AM
-          </span>
-          <div className="relative aspect-[3.25] w-[60.5%]">
-            <Image
-              fill
-              src={signature?.image?.url ?? ""}
-              alt="signature"
-              objectFit="cover"
-            />
+        {audioUrl || signature ? (
+          <div className="flex w-full flex-col items-center justify-center space-y-[1.86%] pb-[7.44%] pt-[3.72%]">
+            {signature ? (
+              <>
+                <span className="font-poppins text-[clamp(14.88px,4.65vw,20px)] font-medium leading-[120%]">
+                  {lang === "zh" ? "嗨，我是" : "HELLO, I AM"}
+                </span>
+                <div className="relative aspect-[3.25] w-[60.5%]">
+                  <Image
+                    fill
+                    src={signature.image?.url ?? ""}
+                    alt="signature"
+                    objectFit="cover"
+                  />
+                </div>
+              </>
+            ) : null}
+            {audioUrl ? (
+              <div className="relative aspect-square">
+                <AudioPlayer audioUrl={audioUrl} />
+              </div>
+            ) : null}
           </div>
-          <div className="relative aspect-square w-[7.44%]">
-            <Image src="/assets/play-icon-blue.svg" alt="play" fill />
-          </div>
-        </div>
+        ) : null}
       </div>
     </div>
   );

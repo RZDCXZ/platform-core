@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import {
   toTriggerTypeText,
+  type TriggerWebsiteSettings,
   type Trigger,
   type TriggerType,
 } from "@/features/trigger";
@@ -22,6 +23,7 @@ export const getTriggerEditColumns = ({
   onDelete,
   canDelete,
   triggerOptions,
+  handleUpdateWebsiteSettingInfo,
 }: {
   handleUpdate: (props: UpdateFieldDto) => void;
   onDelete: (id: string) => void;
@@ -30,6 +32,10 @@ export const getTriggerEditColumns = ({
     label: string;
     value: Partial<TriggerType>;
   }[];
+  handleUpdateWebsiteSettingInfo: (params: {
+    id: Trigger["id"];
+    setting: TriggerWebsiteSettings;
+  }) => Promise<void>;
 }) => [
   columnHelper.accessor("name", {
     header: "触发器名称",
@@ -96,6 +102,7 @@ export const getTriggerEditColumns = ({
         setting={row.original.websiteSettings}
         id={row.original.id}
         table={table}
+        handleUpdateWebsiteSettingInfo={handleUpdateWebsiteSettingInfo}
       />
     ),
   }),

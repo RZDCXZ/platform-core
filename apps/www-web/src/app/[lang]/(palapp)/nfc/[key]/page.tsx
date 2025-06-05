@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import NFCContent from "src/components/palapp/nfc/nfc-content";
 import NFCFooter from "src/components/palapp/nfc/nfc-footer";
 import NFCHeader from "src/components/palapp/nfc/nfc-header";
@@ -14,18 +14,21 @@ interface NFCPageProps {
 export default async function NFCPage({ params: { lang, key } }: NFCPageProps) {
   const res = await getTrigger(key);
   if (!res?.data.websiteSettings) {
-    return notFound();
+    return redirect("/");
   }
   const {
-    websiteSettings: { h201, redirectTo },
+    websiteSettings: { h201, redirectTo, type },
   } = res.data;
 
-  if (redirectTo) {
-    redirect(redirectTo);
+  if (type === "REDIRECT") {
+    if (redirectTo) {
+      return redirect(redirectTo);
+    }
+    return redirect("/");
   }
 
   if (!h201) {
-    return notFound();
+    return redirect("/");
   }
 
   const { buyLink, character, signature, audioUrl } = h201;

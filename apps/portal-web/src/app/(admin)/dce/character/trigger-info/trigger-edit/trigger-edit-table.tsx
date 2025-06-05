@@ -10,8 +10,13 @@ import { getTriggerEditColumns } from "./trigger-column";
 
 export function TriggerEditTable() {
   const { canDelete, canEdit } = useCharacter();
-  const { handleUpdateTrigger, showDeleteConfirm, triggerOptions, triggers } =
-    useTrigger();
+  const {
+    handleUpdateTrigger,
+    showDeleteConfirm,
+    triggerOptions,
+    triggers,
+    handleUpdateWebsiteSettingInfo,
+  } = useTrigger();
 
   const columns = useMemo(
     () =>
@@ -20,8 +25,15 @@ export function TriggerEditTable() {
         triggerOptions,
         onDelete: showDeleteConfirm,
         canDelete,
+        handleUpdateWebsiteSettingInfo,
       }),
-    [canDelete, handleUpdateTrigger, showDeleteConfirm, triggerOptions],
+    [
+      canDelete,
+      handleUpdateTrigger,
+      showDeleteConfirm,
+      triggerOptions,
+      handleUpdateWebsiteSettingInfo,
+    ],
   );
 
   return (
