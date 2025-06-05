@@ -17,9 +17,13 @@ const FigurineInfoPage: React.FC = () => {
             <MediaAssetsDisplay assets={figurine?.figure} />
           </Descriptions.Item>
           <Descriptions.Item label="角色名称">
-            <Link to={`/pal/setting/characters/characters/${figurine?.character?.id}/info`}>
-              {figurine?.character?.name ?? '--'}
-            </Link>
+            {figurine?.character ? (
+              <Link to={`/pal/setting/characters/characters/${figurine?.character?.id}/info`}>
+                {figurine?.character?.name ?? '--'}
+              </Link>
+            ) : (
+              '--'
+            )}
           </Descriptions.Item>
           <Descriptions.Item label="角色头像">
             <MediaAssetsDisplay assets={figurine?.character?.mediaAssets?.avatar} />

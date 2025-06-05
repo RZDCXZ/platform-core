@@ -1,4 +1,5 @@
 import type { AccessPolicy } from "@/features/access-policy";
+import { type ListCharactersQuery } from "@/features/character";
 
 export interface TunedLLM {
   secrets: string;
@@ -88,7 +89,8 @@ export interface ListChatTopicWithAccessPolicyQuery extends ListChatTopicQuery {
 export interface ChatTopicWithAccessPolicy extends ChatTopic {
   accessPolicy?: AccessPolicy;
 }
-export interface ListCharacterWithAccessPolicyQuery extends ListChatTopicQuery {
+export interface ListCharacterWithAccessPolicyQuery
+  extends ListCharactersQuery {
   scope?: string[];
   chatTopicTitle?: string[]; // 已配置聊天主题
 }

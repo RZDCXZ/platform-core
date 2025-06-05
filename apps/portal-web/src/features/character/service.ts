@@ -121,7 +121,7 @@ export async function listCharacterByPolicy(query: ListCharacterByPolicyQuery) {
   } = query;
   const q = {
     resource,
-    title,
+    title_like: title,
     filters: buildFiltersQuery(tagIds),
     ...rest,
   };

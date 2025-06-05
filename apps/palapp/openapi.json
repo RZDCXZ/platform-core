@@ -1,5 +1,5 @@
 {
-  "hash": "ddb2c085d2d2580b6c75daa7c7e777f4b3351885071fd60e312631a89c3c3c3b",
+  "hash": "dc06bd61e56cd6b84f2180ca1926fe0de400819f3bf86c09eba94f0a9429dade",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -8481,16 +8481,132 @@
           "id"
         ]
       },
+      "PalAppFigurine": {
+        "type": "object",
+        "properties": {
+          "character": {
+            "description": "角色",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppCharacter"
+              }
+            ]
+          },
+          "figure": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "character",
+          "id"
+        ]
+      },
+      "PalAppFigurineCard": {
+        "type": "object",
+        "properties": {
+          "figurine": {
+            "description": "figurine ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppFigurine"
+              }
+            ]
+          },
+          "code": {
+            "type": "string",
+            "description": "code 唯一键"
+          },
+          "useAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "使用时间"
+          },
+          "useBy": {
+            "type": "string",
+            "description": "使用者ID"
+          },
+          "genRecordId": {
+            "type": "string",
+            "description": "生成记录ID"
+          },
+          "uftId": {
+            "type": "string",
+            "description": "UFT ID"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "figurine",
+          "code",
+          "id"
+        ]
+      },
       "PalAppUserFigurineToken": {
         "type": "object",
         "properties": {
-          "figurineId": {
-            "type": "string",
-            "description": "小塑像资源ID"
+          "figurine": {
+            "description": "小塑像资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppFigurine"
+              }
+            ]
           },
-          "figurineCardId": {
-            "type": "string",
-            "description": "F卡资源ID"
+          "figurineCard": {
+            "description": "F卡资源ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppFigurineCard"
+              }
+            ]
           },
           "owner": {
             "type": "string",
@@ -8539,7 +8655,7 @@
           }
         },
         "required": [
-          "figurineId",
+          "figurine",
           "owner",
           "id"
         ]
