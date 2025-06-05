@@ -1,11 +1,12 @@
 "use client";
 
-import { Plus, Trash } from "lucide-react";
+import { Check, X } from "lucide-react";
 
+import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { FileUpload } from "@/components/file-upload";
 import { ControlledSelect } from "@/components/forms/select";
-import { PermissionGuard } from "@/components/permission-guard";
+import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -17,7 +18,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -27,9 +27,9 @@ import {
 } from "@/components/ui/dialog";
 import { erpSyncTemplateUiList, type SyncSource } from "@/features/erp-sync";
 import { stringToSortingState } from "@/helpers/search";
-import { routes } from "@/lib/route";
 
 import { getErpSyncRecordColumns } from "./erp-sync-columns";
+import { ErpSyncTableToolbar } from "./erp-sync-table-toolbar";
 import { useErpSync } from "./use-erp-sync";
 
 export function ErpSyncTable() {
@@ -40,7 +40,6 @@ export function ErpSyncTable() {
     filePickerVisible,
     setFilePickerVisible,
     clearError,
-    showModal,
     handleValidateFile,
     handleProcessFile,
     onSubmit,
@@ -68,26 +67,8 @@ export function ErpSyncTable() {
 
   return (
     <>
-      <Card>
-        <CardContent>
-          <div className="flex items-center justify-between">
-            <div className="inline-flex items-center gap-3" />
-            <PermissionGuard
-              requiredPermissions={routes.apps.stock.erpSync.create.permissions}
-            >
-              <div className="inline-flex items-center gap-3">
-                <Button
-                  className="hidden md:flex"
-                  color="primary"
-                  onClick={showModal}
-                  size="sm"
-                >
-                  <Plus size={16} />
-                  <span>新增</span>
-                </Button>
-              </div>
-            </PermissionGuard>
-          </div>
+      <NakedCard className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div className="flex-1 overflow-auto">
           <ControlledDataTable
             columns={columns}
             data={erpSyncRecords}
@@ -98,50 +79,36 @@ export function ErpSyncTable() {
             pageSize={pageSize}
             sorting={sorting ? stringToSortingState(sorting) : []}
             total={total}
+            tableScroll={false}
+            showPagination={false}
+            toolbarComponent={ErpSyncTableToolbar}
           />
-        </CardContent>
-      </Card>
+        </div>
+      </NakedCard>
 
       <Dialog open={filePickerVisible} onOpenChange={setFilePickerVisible}>
-        <DialogContent>
+        <DialogContent className="p-0">
           <DialogHeader>
-            <DialogTitle>选择文件</DialogTitle>
+            <DialogTitle className="border-border text-foreground/80 border-b px-5 py-3 text-sm font-medium">
+              选择文件
+            </DialogTitle>
           </DialogHeader>
-          {errorFile ? (
-            <div className="text-error mb-2 flex items-center justify-center gap-2 text-sm">
-              {errorFile.name}
-              <Trash
-                className="cursor-pointer"
-                onClick={clearError}
-                size={14}
-              />
-            </div>
-          ) : null}
-          {errorMessage ? (
-            <div className="text-error mb-2 text-center text-sm">
-              {errorMessage}
-            </div>
-          ) : null}
-          <div>
-            {filePickerVisible ? (
-              <FileUpload
-                accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                dir="portal/erp-sync"
-                fileFilter={(file) => handleValidateFile(file)}
-                maxFiles={1}
-                mode="drag"
-                multiple={false}
-                onUploadDone={(files) => {
-                  // eslint-disable-next-line no-console -- ss
-                  console.log("files", files);
-                  handleProcessFile(files);
-                }}
-              />
-            ) : null}
-            <div className="mx-auto -mt-2 mb-4 w-fit text-center text-base">
-              表格模板:
+
+          <div className="border-border mx-auto mt-2 flex w-full max-w-[342px] items-start gap-2 rounded-lg border px-3 py-[7px]">
+            <label
+              className="text-foreground/60 shrink-0 truncate text-xs leading-[18px]"
+              htmlFor="template"
+            >
+              表格模板
+            </label>
+            <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
+            <div className="w-full">
               <ControlledSelect
-                className="border-none"
+                className="text-foreground/80 border-0"
+                classNames={searchFormSelectClassNames}
+                id="template"
+                instanceId="template"
+                name="template"
                 onChange={(value) => {
                   if (typeof value === "string" || typeof value === "number") {
                     const selectedValue = value as SyncSource;
@@ -159,14 +126,43 @@ export function ErpSyncTable() {
               />
             </div>
           </div>
-          <DialogFooter>
+          <div className="px-5">
+            {filePickerVisible ? (
+              <FileUpload
+                accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                uploadInputClassName="h-42"
+                uploadItemClassName="border-border border-dashed border-2 h-42"
+                dir="portal/erp-sync"
+                fileFilter={(file) => handleValidateFile(file)}
+                maxFiles={1}
+                mode="drag"
+                multiple={false}
+                errorInfo={
+                  errorFile || errorMessage
+                    ? {
+                        name: errorFile?.name || "",
+                        message: errorMessage || "",
+                      }
+                    : null
+                }
+                onClearError={clearError}
+                onUploadDone={(files) => {
+                  // eslint-disable-next-line no-console -- ss
+                  console.log("files", files);
+                  handleProcessFile(files);
+                }}
+              />
+            ) : null}
+          </div>
+          <DialogFooter className="border-border border-t px-5 py-3">
             <Button
-              className="w-full"
+              className="rounded-lg"
               color="primary"
               disabled={!fileUrl}
               onClick={onSubmit}
               size="sm"
             >
+              <Check className="size-4" />
               导入
             </Button>
           </DialogFooter>
@@ -174,26 +170,34 @@ export function ErpSyncTable() {
       </Dialog>
 
       <AlertDialog open={!!erpSyncRecordToBeDelete}>
-        <AlertDialogContent>
+        <AlertDialogContent className="gap-0 p-0">
           <AlertDialogHeader>
-            <AlertDialogTitle>确认删除</AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogTitle className="border-border border-b px-5 py-4 text-sm font-medium">
+              确认删除
+            </AlertDialogTitle>
+            <AlertDialogDescription className="border-border text-foreground h-25 border-b p-5">
               您即将删除 ERP 数据同步任务{" "}
               <b>{erpSyncRecordToBeDelete?.filename}</b>
               。您确定要继续吗？
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="gap-3 px-5 py-3">
+            <AlertDialogAction
+              onClick={handleDeleteERPSync}
+              className="w-17 leading-4.5 h-8 cursor-pointer gap-1.5 rounded-lg text-xs"
+            >
+              <Check className="size-4" />
+              确定
+            </AlertDialogAction>
             <AlertDialogCancel
               onClick={() => {
                 showDeleteErpSyncRecordConfirmation();
               }}
+              className="w-17 leading-4.5 h-8 cursor-pointer gap-1.5 rounded-lg text-xs"
             >
+              <X className="size-4" />
               取消
             </AlertDialogCancel>
-            <AlertDialogAction onClick={handleDeleteERPSync}>
-              删除
-            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

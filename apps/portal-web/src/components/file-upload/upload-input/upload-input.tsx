@@ -12,6 +12,8 @@ interface UploadInputProps {
   mode?: UploadMode;
   className?: string;
   uploadMediaCustomActions?: UploadMediaCustomAction[];
+  errorInfo?: { name: string; message: string } | null;
+  onClearError?: () => void;
 }
 
 export function UploadInput({
@@ -19,6 +21,8 @@ export function UploadInput({
   mode = "button",
   className = "",
   uploadMediaCustomActions,
+  errorInfo,
+  onClearError,
 }: UploadInputProps) {
   return (
     <div>
@@ -28,7 +32,13 @@ export function UploadInput({
           text={`上传文件${directory ? "夹" : ""}`}
         />
       )}
-      {mode === "drag" && <UploadDropZone className={className} />}
+      {mode === "drag" && (
+        <UploadDropZone
+          className={className}
+          errorInfo={errorInfo}
+          onClearError={onClearError}
+        />
+      )}
       {mode === "media" && (
         <UploadMedia
           className={className}

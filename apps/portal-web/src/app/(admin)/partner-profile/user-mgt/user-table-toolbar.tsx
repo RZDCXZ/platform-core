@@ -20,7 +20,7 @@ export function UserTableToolbar({ pagination }: UserTableToolbarProps) {
   const { selectedNamespace } = usePartnerProfile();
 
   return (
-    <div className="bg-card border-border-table flex flex-none justify-between border-b-[0.5px] p-4">
+    <div className="bg-card border-border h-13 flex flex-none items-center justify-between border-b px-4">
       <div className="inline-flex items-center gap-3">
         <h2 className="text-foreground/80 truncate text-lg font-medium">
           {selectedNamespace?.name}

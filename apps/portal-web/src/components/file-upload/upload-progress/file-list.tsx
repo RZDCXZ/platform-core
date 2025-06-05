@@ -1,5 +1,5 @@
 import { FILE_STATES } from "@rpldy/uploady";
-import { Paperclip, Trash } from "lucide-react";
+import { Trash2, FileSpreadsheet } from "lucide-react";
 
 import type { Upload, UploadsState } from "@/components/file-upload/types";
 import { Loading } from "@/components/loading";
@@ -25,15 +25,15 @@ function UploadItem({
     return (
       <div
         className={cn(
-          "flex w-full items-center justify-start gap-2",
+          "flex w-full flex-col items-center justify-center gap-3",
           className,
         )}
       >
-        <Paperclip className="flex-none" size={14} />
-        <div className="flex grow items-center justify-between">
+        <FileSpreadsheet className="text-foreground/60 size-6" />
+        <div className="flex items-center justify-center">
           {success && url ? (
             <a
-              className="cursor-pointer text-sm no-underline"
+              className="text-foreground/80 cursor-pointer text-sm no-underline"
               color="primary"
               href={url}
               target="_blank"
@@ -47,14 +47,14 @@ function UploadItem({
           <Button
             aria-label="Remove file"
             className="text-error/70! hover:bg-error/20!"
-            color="ghost"
+            variant="ghost"
             onClick={(event) => {
               event.stopPropagation();
               onDelete(id);
             }}
             size="sm"
           >
-            <Trash size={14} />
+            <Trash2 size={14} />
           </Button>
         </div>
       </div>
@@ -63,21 +63,21 @@ function UploadItem({
 
   if (state === FILE_STATES.ERROR) {
     return (
-      <div className="flex w-full items-center justify-start gap-2">
-        <Paperclip className="flex-none" size={14} />
+      <div className="flex w-full flex-col items-center gap-3">
+        <FileSpreadsheet className="text-foreground/60 size-5" />
         <div className="flex grow items-center justify-between">
           <div className="text-error text-sm">{name}</div>
           <Button
             aria-label="Remove file"
             className="text-error/70! hover:bg-error/20!"
-            color="ghost"
+            variant="ghost"
             onClick={(event) => {
               event.stopPropagation();
               onDelete(id);
             }}
             size="sm"
           >
-            <Trash size={14} />
+            <Trash2 size={14} />
           </Button>
         </div>
       </div>
@@ -86,12 +86,11 @@ function UploadItem({
 
   return (
     <div className="flex w-full items-start justify-start gap-2">
-      <Loading color="primary" />
+      <Loading />
       <div className="w-full">
         <div className="text-sm">{name}</div>
         <Progress
-          className="h-0.5 leading-none"
-          color="primary"
+          className="[&>div]:bg-primary h-0.5 leading-none"
           max={100}
           value={lastProgress}
         />

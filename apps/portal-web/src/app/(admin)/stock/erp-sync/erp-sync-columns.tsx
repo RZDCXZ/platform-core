@@ -1,12 +1,14 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Trash } from "lucide-react";
+import { Trash2 } from "lucide-react";
 
 import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  type SyncStatus,
   toERPSyncRecordSourceText,
   toERPSyncRecordStatusText,
   type ERPSyncRecord,
@@ -27,25 +29,50 @@ export const getErpSyncRecordColumns = ({
     id: "inputFile",
     header: "同步表格",
     cell: ({ row }) => (
-      <span
-        className="cursor-pointer text-[#2962FF]"
+      <div
+        className="text-primary inline-flex w-fit cursor-pointer underline"
         onClick={() => downloadFile(row.original.filename, row.original.input)}
       >
         {row.original.filename}
-      </span>
+      </div>
     ),
   }),
   columnHelper.accessor((row) => toERPSyncRecordSourceText(row.source) || "", {
     id: "source",
     header: "同步来源",
   }),
-  columnHelper.accessor(
-    (row) => (row.status && toERPSyncRecordStatusText(row.status)) || "",
-    {
-      id: "status",
-      header: "导入状态",
+  columnHelper.accessor("status", {
+    header: "导入状态",
+    cell: ({ row }) => {
+      const status = row.original.status;
+      const statusText = status ? toERPSyncRecordStatusText(status) : "";
+
+      const getBadgeClassName = (statusValue: SyncStatus | undefined) => {
+        switch (statusValue) {
+          case "PENDING":
+          case "SYNCING":
+            return "text-primary bg-primary/10 border-primary/20";
+          case "SUCCESS":
+            return "text-success bg-success/10 border-success/20";
+          case "FAILED":
+            return "text-error bg-error/10 border-error/20";
+          default:
+            return "text-primary bg-primary/10 border-primary/20";
+        }
+      };
+
+      return (
+        <div className="flex flex-wrap gap-3">
+          <Badge
+            className={`rounded-lg border-none px-3 py-1 ${getBadgeClassName(status)}`}
+            key={status}
+          >
+            {statusText}
+          </Badge>
+        </div>
+      );
     },
-  ),
+  }),
   columnHelper.accessor(
     (row) =>
       row.result
@@ -65,18 +92,23 @@ export const getErpSyncRecordColumns = ({
     header: "日志",
     cell: ({ row }) => {
       const log = row.original.log;
-      const textColor = log ? "text-[#2962FF]" : "";
       return (
-        <span
-          className={`cursor-pointer ${textColor}`}
-          onClick={() => {
-            if (log) {
-              void downloadFile("日志", log);
-            }
-          }}
-        >
-          {log ? "点击下载" : "--"}
-        </span>
+        <>
+          {log ? (
+            <span
+              className="text-primary inline-flex w-fit cursor-pointer underline"
+              onClick={() => {
+                if (log) {
+                  void downloadFile("日志", log);
+                }
+              }}
+            >
+              点击下载
+            </span>
+          ) : (
+            <span>--</span>
+          )}
+        </>
       );
     },
   }),
@@ -87,16 +119,16 @@ export const getErpSyncRecordColumns = ({
       <div className="inline-flex w-fit">
         <PermissionGuard requiredPermissions={[permissions.erpSync.delete]}>
           <Button
-            aria-label="Dummy delete reseller"
+            aria-label="Dummy delete erp-sync"
             className="text-error/70! hover:bg-error/20!"
-            color="ghost"
+            variant="ghost"
             onClick={(event) => {
               event.stopPropagation();
               onDelete(row.original.id);
             }}
             size="sm"
           >
-            <Trash size={16} />
+            <Trash2 size={12} />
           </Button>
         </PermissionGuard>
       </div>

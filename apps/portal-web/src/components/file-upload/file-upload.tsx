@@ -39,6 +39,8 @@ export type FileUploadProps = HTMLAttributes<HTMLDivElement> &
     directory?: true; // make the type either true or undefined. uploady enable directory even if the value is false
     uploadMediaCustomActions?: UploadMediaCustomAction[];
     hashFile?: boolean;
+    errorInfo?: { name: string; message: string } | null;
+    onClearError?: () => void;
   };
 
 function FileUpload({
@@ -64,6 +66,8 @@ function FileUpload({
   filePreviewClassName,
   uploadMediaCustomActions,
   hashFile,
+  errorInfo,
+  onClearError,
   ...props
 }: FileUploadProps) {
   const [uploads, setUploads] = useState<UploadsState>({});
@@ -148,6 +152,8 @@ function FileUpload({
               directory={directory}
               mode={mode}
               uploadMediaCustomActions={uploadMediaCustomActions}
+              errorInfo={errorInfo}
+              onClearError={onClearError}
             />
           )}
           <UploadProgress
