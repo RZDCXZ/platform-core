@@ -7,21 +7,24 @@ import { IsDate, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
 
+import { PalAppFigurineCard } from "./figurine-card.entity";
+import { PalAppFigurine } from "./figurine.entity";
+
 @SortFields(["obtainAt", "withdrawableAfter", "transferUnlockAt"])
 export class PalAppUserFigurineTokenDoc {
   /**
-   * 小塑像资源ID
+   * 小塑像资源
    */
   @IsNotEmpty()
   @IsMongoId()
-  figurineId: string;
+  figurine: PalAppFigurine;
 
   /**
    * F卡资源ID
    */
   @IsOptional()
   @IsMongoId()
-  figurineCardId?: string;
+  figurineCard?: PalAppFigurineCard;
 
   /**
    * 拥有者userId
@@ -71,8 +74,10 @@ export class PalAppUserFigurineToken extends IntersectionType(
   ): PalAppUserFigurineToken | null {
     const palAppUFT = new PalAppUserFigurineToken();
     if (!uft) return null;
-    palAppUFT.figurineId = uft.figurine.id;
-    palAppUFT.figurineCardId = uft.figurineCard?.id;
+    palAppUFT.figurine = PalAppFigurine.transToInstance(uft.figurine);
+    palAppUFT.figurineCard = PalAppFigurineCard.transToInstance(
+      uft.figurineCard,
+    );
     palAppUFT.owner = uft.owner;
     palAppUFT.obtainAt = uft.obtainAt;
     palAppUFT.transferringTo = uft.transferringTo;

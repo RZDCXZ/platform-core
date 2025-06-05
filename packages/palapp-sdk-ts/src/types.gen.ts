@@ -698,6 +698,84 @@ export type PalAppFeedback = {
     updateBy?: string;
 };
 
+export type PalAppFigurine = {
+    /**
+     * 角色
+     */
+    character: (PalAppCharacter);
+    /**
+     * 媒体资源
+     */
+    figure?: (MediaAssets);
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+export type PalAppFigurineCard = {
+    /**
+     * figurine ID
+     */
+    figurine: (PalAppFigurine);
+    /**
+     * code 唯一键
+     */
+    code: string;
+    /**
+     * 使用时间
+     */
+    useAt?: Date;
+    /**
+     * 使用者ID
+     */
+    useBy?: string;
+    /**
+     * 生成记录ID
+     */
+    genRecordId?: string;
+    /**
+     * UFT ID
+     */
+    uftId?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
 export type PalAppGearBattery = {
     /**
      * 当前的百分比
@@ -1755,13 +1833,13 @@ export type PalAppUserCheckInRecord = {
 
 export type PalAppUserFigurineToken = {
     /**
-     * 小塑像资源ID
+     * 小塑像资源
      */
-    figurineId: string;
+    figurine: (PalAppFigurine);
     /**
      * F卡资源ID
      */
-    figurineCardId?: string;
+    figurineCard?: (PalAppFigurineCard);
     /**
      * 拥有者userId
      */
