@@ -1,12 +1,13 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { CirclePlus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Tree } from "@/components/tree";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Tooltip,
@@ -69,42 +70,44 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
   };
 
   return (
-    <div className={cn("space-y-2 pt-5", className)} data-cy="namespace-tree">
-      <div className="absolute left-5 top-10 h-6 w-[200px] text-[24px] font-semibold leading-6">
-        <Tooltip>
-          <TooltipTrigger>
-            <div
-              className="w-full cursor-pointer overflow-hidden text-ellipsis"
-              onClick={handleClickTitle}
-            >
-              {myScope}
-            </div>
-          </TooltipTrigger>
-          <TooltipContent>
-            <p>{myScope}</p>
-          </TooltipContent>
-        </Tooltip>
-      </div>
-      <div className="h-6" />
-      <PermissionGuard
-        requiredPermissions={
-          routes.apps.partnerProfile.namespace.create.permissions
-        }
-      >
-        <div
-          className="flex cursor-pointer items-center gap-x-2 text-sm leading-6"
-          data-cy="ns-create-button"
-          onClick={() => {
-            router.push(
-              `${routes.apps.partnerProfile.namespace.create.path}?parent=${myScope}`,
-            );
-          }}
-        >
-          <CirclePlus size={16} />
-          <span>新建部门</span>
+    <div className={cn("", className)} data-cy="namespace-tree">
+      <div className="h-13 border-border flex items-center justify-between border-b px-4">
+        <div className="text-foreground/80 flex items-center justify-center text-lg font-medium">
+          <Tooltip>
+            <TooltipTrigger>
+              <div
+                className="w-full cursor-pointer overflow-hidden text-ellipsis"
+                onClick={handleClickTitle}
+              >
+                {myScope}
+              </div>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>{myScope}</p>
+            </TooltipContent>
+          </Tooltip>
         </div>
-      </PermissionGuard>
-      <div className="flex items-center gap-x-2 text-sm leading-6">
+        <div className="h-6" />
+        <PermissionGuard
+          requiredPermissions={
+            routes.apps.partnerProfile.namespace.create.permissions
+          }
+        >
+          <Button
+            className="border-border h-8 w-8 rounded-lg border"
+            data-cy="ns-create-button"
+            onClick={() => {
+              router.push(
+                `${routes.apps.partnerProfile.namespace.create.path}?parent=${myScope}`,
+              );
+            }}
+            variant="ghost"
+          >
+            <Plus size={16} />
+          </Button>
+        </PermissionGuard>
+      </div>
+      <div className="h-13 border-border text-foreground/80 flex items-center gap-2 border-b px-4 text-sm">
         <Checkbox
           checked={isCheck}
           onClick={() => {
@@ -114,6 +117,7 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
         <span>包含子分组成员</span>
       </div>
       <Tree
+        className="p-4"
         canCreate={canCreate}
         canDelete={canDelete}
         canView={canView}

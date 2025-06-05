@@ -1,59 +1,62 @@
 "use client";
 
-import { Check, Loader2 } from "lucide-react";
+import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
 import { FormInput } from "@/components/forms/input";
 import { FormPasswordInput } from "@/components/forms/password-input";
 import { FormSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
 
 import { useCreateUser } from "./use-create-user";
 
 export function CreateUser() {
-  const { form, onSubmit, isLoading, roleOptions } = useCreateUser();
+  const { form, onSubmit, isLoading, roleOptions, handleCancel } =
+    useCreateUser();
 
   return (
-    <Card>
+    <div>
       <Form {...form}>
         <form onSubmit={onSubmit}>
-          <CardContent>
-            <FormInput
-              label="昵称"
-              control={form.control}
-              placeholder="请输入昵称"
-              name="nickname"
-            />
-            <FormPasswordInput
-              label="密码"
-              control={form.control}
-              id="password"
-              name="password"
-              placeholder="请输入密码"
-            />
-            <FormInput
-              label="邮箱"
-              control={form.control}
-              placeholder="请输入邮箱"
-              name="email"
-            />
-            <FormSelect
-              control={form.control}
-              id="roles"
-              instanceId="roles"
-              isMulti
-              name="roles"
-              options={roleOptions}
-              placeholder="角色"
-              label="角色"
-            />
-          </CardContent>
-          <CardFooter>
+          <Card className="w-[360px] rounded-lg py-5">
+            <CardContent className="flex h-full flex-col justify-between space-y-6">
+              <FormInput
+                label="昵称"
+                control={form.control}
+                placeholder="请输入昵称"
+                name="nickname"
+              />
+              <FormPasswordInput
+                label="密码"
+                control={form.control}
+                id="password"
+                name="password"
+                placeholder="请输入密码"
+              />
+              <FormInput
+                label="邮箱"
+                control={form.control}
+                placeholder="请输入邮箱"
+                name="email"
+              />
+              <FormSelect
+                control={form.control}
+                id="roles"
+                instanceId="roles"
+                isMulti
+                name="roles"
+                options={roleOptions}
+                placeholder="角色"
+                label="角色"
+              />
+            </CardContent>
+          </Card>
+          <div className="mt-6 space-x-3">
             <Button
-              className="w-full lg:w-[calc(25%-44px)]"
               color="primary"
+              className="rounded-lg"
               disabled={isLoading}
               size="sm"
               type="submit"
@@ -61,13 +64,25 @@ export function CreateUser() {
               {isLoading ? (
                 <Loader2 className="animate-spin" size={16} />
               ) : (
-                <Check size={18} />
+                <Save size={18} />
               )}
               保存
             </Button>
-          </CardFooter>
+            <Button
+              color="primary"
+              className="rounded-lg"
+              disabled={isLoading}
+              size="sm"
+              type="button"
+              variant="outline"
+              onClick={handleCancel}
+            >
+              <X size={18} />
+              取消
+            </Button>
+          </div>
         </form>
       </Form>
-    </Card>
+    </div>
   );
 }

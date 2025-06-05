@@ -1,4 +1,4 @@
-import { PencilLine } from "lucide-react";
+import { PenLine } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -55,7 +55,7 @@ async function NamespaceDetailPage(props: { params: Promise<{ id: string }> }) {
               <Link
                 href={routes.apps.partnerProfile.namespace.edit.path(params.id)}
               >
-                <PencilLine className="text-2xl text-[#1677FF]" />
+                <PenLine className="text-primary size-5" />
               </Link>
             </PermissionGuard>
           </div>

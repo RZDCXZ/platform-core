@@ -2,7 +2,7 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { notFound } from "next/navigation";
 
 import { getLoginUserInfo } from "@/app/action";
-import { PageContainer } from "@/components/page-container";
+import { PageTitle } from "@/components/page-title";
 import type { ListUsersQuery } from "@/features/user";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
@@ -74,19 +74,21 @@ async function PartnerProfilePage(props: {
   }
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "我的企业",
-          active: true,
-        },
-        {
-          label: "用户管理",
-          active: true,
-        },
-      ]}
-      title="用户管理"
-    >
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "我的企业",
+            active: true,
+          },
+          {
+            label: "用户管理",
+            active: true,
+          },
+        ]}
+        title="用户管理"
+      />
+
       <PartnerProfileProvider
         filterNs={
           (searchParams.ns as string) ||
@@ -103,7 +105,7 @@ async function PartnerProfilePage(props: {
       >
         <PartnerProfileCard />
       </PartnerProfileProvider>
-    </PageContainer>
+    </div>
   );
 }
 

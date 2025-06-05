@@ -10,10 +10,10 @@ import type { User } from "@/features/user";
 
 function UserDetail({ user }: { user: User }) {
   return (
-    <Card>
+    <Card className="w-[744px] rounded-lg py-5">
       <CardContent>
         <Description>
-          <DescriptionContent className="lg:grid-cols-2">
+          <DescriptionContent>
             <DescriptionItem key="1" label="邮箱:">
               {user.email || "--"}
             </DescriptionItem>
@@ -21,8 +21,9 @@ function UserDetail({ user }: { user: User }) {
               {user.roles?.length
                 ? user.roles.map((role, index) => (
                     <Badge
-                      className="!text-base-content/80 mb-2 mr-2"
+                      className="!text-foreground mb-2 mr-2 rounded-lg"
                       key={`role-${index + 1}`}
+                      variant="secondary"
                     >
                       {getRoleText(role)}
                     </Badge>

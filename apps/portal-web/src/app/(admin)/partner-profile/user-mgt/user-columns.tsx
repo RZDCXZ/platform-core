@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, Pencil, Trash } from "lucide-react";
+import { Eye, PenLine, Trash2 } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";
@@ -27,9 +27,13 @@ export const getUserColumns = ({
   columnHelper.accessor("roles", {
     header: "许可角色",
     cell: ({ row }) => (
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3 py-4">
         {row.original.roles?.map((role, index) => (
-          <Badge className="!text-base-content/80" key={`role-${index + 1}`}>
+          <Badge
+            className="!text-foreground rounded-lg"
+            variant="secondary"
+            key={`role-${index + 1}`}
+          >
             {getRoleText(role)}
           </Badge>
         ))}
@@ -53,7 +57,7 @@ function UserTableAction({
   id: string;
 }) {
   return (
-    <div className="inline-flex w-fit space-x-2">
+    <div className="inline-flex w-fit">
       <PermissionGuard
         requiredPermissions={routes.apps.partnerProfile.user.edit.permissions}
       >
@@ -67,10 +71,12 @@ function UserTableAction({
           <Button
             aria-label="Edit user"
             color="ghost"
+            className="h-8 w-8"
             data-cy="user-edit"
             size="sm"
+            variant="link"
           >
-            <Pencil className="text-base-content/70" size={15} />
+            <PenLine className="text-foreground/70" size={16} />
           </Button>
         </Link>
       </PermissionGuard>
@@ -86,9 +92,11 @@ function UserTableAction({
             aria-label="Show user"
             color="ghost"
             data-cy="user-view"
+            className="h-8 w-8"
             size="sm"
+            variant="link"
           >
-            <Eye className="text-base-content/70" size={16} />
+            <Eye className="text-foreground/70" size={16} />
           </Button>
         </Link>
       </PermissionGuard>
@@ -98,7 +106,7 @@ function UserTableAction({
       >
         <Button
           aria-label="Delete user"
-          className="text-error/70! hover:bg-error/20!"
+          className="text-error/70! h-8 w-8"
           color="ghost"
           data-cy="user-delete"
           onClick={(event) => {
@@ -106,8 +114,9 @@ function UserTableAction({
             onDelete(id);
           }}
           size="sm"
+          variant="link"
         >
-          <Trash size={16} />
+          <Trash2 size={16} />
         </Button>
       </PermissionGuard>
     </div>

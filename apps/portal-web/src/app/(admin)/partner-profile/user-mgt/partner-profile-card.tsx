@@ -1,5 +1,8 @@
 "use client";
 
+import { Check, X } from "lucide-react";
+
+import { NakedCard } from "@/components/card-container";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -10,8 +13,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 
 import { NamespaceTree } from "./namespace-tree";
 import { usePartnerProfile } from "./use-partner-profile";
@@ -29,62 +30,75 @@ function PartnerProfileCard() {
 
   return (
     <>
-      <Card className="bg-base-100" data-cy="organization-table">
-        <CardContent className="p-0">
-          <div className="flex items-start justify-start overflow-x-auto">
-            <NamespaceTree className="h-full w-[200px] shrink-0" />
-            <Separator
-              className="mx-4 min-h-[630px] shrink-0"
-              orientation="vertical"
-            />
-            <UserTable className="min-w-[400px] grow" />
-          </div>
-        </CardContent>
-      </Card>
+      <NakedCard
+        className="bg-card min-h-0 flex-1 rounded-lg"
+        data-cy="organization-table"
+      >
+        <div className="flex h-full items-start justify-start">
+          <NamespaceTree className="border-border h-full w-[240px] shrink-0 overflow-auto border-r" />
+          <UserTable className="min-w-[400px] grow" />
+        </div>
+      </NakedCard>
 
       <AlertDialog open={!!userToBeDelete}>
-        <AlertDialogContent>
+        <AlertDialogContent className="p-0">
           <AlertDialogHeader>
-            <AlertDialogTitle>确认删除</AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogTitle className="border-border text-foreground/80 border-b px-5 py-3 text-sm font-medium">
+              确认删除
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-foreground h-25 p-5">
               您即将删除用户 <b>{userToBeDelete?.nickname}</b>。您确定要继续吗？
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="border-border border-t px-5 py-3">
+            <AlertDialogAction
+              className="w-17 leading-4.5 h-8 cursor-pointer gap-1.5 rounded-lg text-xs"
+              onClick={handleDeleteUser}
+            >
+              <Check />
+              确认
+            </AlertDialogAction>
             <AlertDialogCancel
+              className="w-17 leading-4.5 h-8 cursor-pointer gap-1.5 rounded-lg text-xs"
               onClick={() => {
                 showDeleteUserConfirmation();
               }}
             >
+              <X />
               取消
             </AlertDialogCancel>
-            <AlertDialogAction onClick={handleDeleteUser}>
-              确认
-            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
       <AlertDialog open={!!namespaceToBeDelete}>
-        <AlertDialogContent>
+        <AlertDialogContent className="p-0">
           <AlertDialogHeader>
-            <AlertDialogTitle>确认删除</AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogTitle className="border-border text-foreground/80 border-b px-5 py-3 text-sm font-medium">
+              确认删除
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-foreground h-25 p-5">
               您即将删除组织 <b>{namespaceToBeDelete?.name}</b>
               。您确定要继续吗？
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="border-border border-t px-5 py-3">
+            <AlertDialogAction
+              className="w-17 leading-4.5 h-8 cursor-pointer gap-1.5 rounded-lg text-xs"
+              onClick={handleDeleteNamespace}
+            >
+              <Check />
+              确认
+            </AlertDialogAction>
             <AlertDialogCancel
+              className="w-17 leading-4.5 h-8 cursor-pointer gap-1.5 rounded-lg text-xs"
               onClick={() => {
                 showDeleteNamespaceConfirmation();
               }}
             >
+              <X />
               取消
             </AlertDialogCancel>
-            <AlertDialogAction onClick={handleDeleteNamespace}>
-              确认
-            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

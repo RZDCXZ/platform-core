@@ -11,7 +11,7 @@ import { CreateUserProvider } from "./use-create-user";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "新建用户",
+  title: "创建用户",
 };
 
 async function CreateUserPage(props: {
@@ -40,7 +40,7 @@ async function CreateUserPage(props: {
           path: routes.apps.partnerProfile.user.view.path,
         },
         {
-          label: "新建用户",
+          label: "创建用户",
           active: true,
         },
       ]}
