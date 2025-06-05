@@ -86,9 +86,13 @@ const OrganizationUserEditPage: React.FC = () => {
     const requestParams = values;
     if (values?.phoneNumber?.dialingPrefix) {
       requestParams.dialingPrefix = values.phoneNumber.dialingPrefix;
+    } else {
+      requestParams.dialingPrefix = '';
     }
     if (values?.phoneNumber?.phone) {
       requestParams.phone = values.phoneNumber.phone;
+    } else {
+      requestParams.phone = '';
     }
     delete requestParams.phoneNumber;
     if (isEdit) {

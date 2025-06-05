@@ -158,7 +158,11 @@ UserSchema.index(
 );
 
 UserSchema.virtual("phone").set(function (phone: string) {
-  this.phoneEncrypted = phone ? aesEncrypt(phone) : undefined;
+  this.phoneEncrypted = phone
+    ? aesEncrypt(phone)
+    : phone === undefined
+      ? undefined
+      : "";
   return phone;
 });
 
