@@ -27,6 +27,7 @@ interface EditableCellSelectProps extends EditableCellProps {
     | "placeholder"
     | "onlyNumbers"
     | "canCreate"
+    | "isSearchable"
   >;
   renderType?: "tag" | "text";
   // 数据表中对应的字段名 （用于columnId和字段名不一致的情况，更新表格时要使用字段名更新数据）
@@ -94,8 +95,14 @@ export function EditableCellSelect({
     setValue(initialValue);
   }, [initialValue]);
 
-  const { className, options, isMulti, menuPosition, ...rest } =
-    editorProps || {};
+  const {
+    className,
+    options,
+    isMulti,
+    menuPosition,
+    isSearchable = false,
+    ...rest
+  } = editorProps || {};
 
   let displayContent: React.ReactNode = null;
 
@@ -126,10 +133,7 @@ export function EditableCellSelect({
         </div>
       ) : (
         allSelectedOptions.map((opt) => (
-          <span
-            className="inline-block w-[30px] pt-1"
-            key={`series-${opt.value}`}
-          >
+          <span className="inline-flex w-fit" key={`series-${opt.value}`}>
             {opt.label} ;
           </span>
         ))
@@ -147,6 +151,7 @@ export function EditableCellSelect({
           {...rest}
           className={cn("w-full border-0 p-2 transition-all", className)}
           isMulti={isMulti}
+          isSearchable={isSearchable}
           menuPosition={menuPosition || "fixed"}
           onBlur={(e) => {
             e.preventDefault();
@@ -157,10 +162,12 @@ export function EditableCellSelect({
           }}
           options={options || []}
           value={value as ControlledSelectProps["value"]}
+          // eslint-disable-next-line jsx-a11y/no-autofocus -- need to focus on the select when editing
+          autoFocus
         />
       ) : (
         <div
-          className={`m-2 min-h-[35px] w-full px-2 ${!disableEdit && "hover:cursor-pointer hover:border"} grid grid-cols-3 items-center gap-2 rounded-[4px]`}
+          className={`m-2 min-h-[35px] w-full px-2 ${!disableEdit && "hover:cursor-pointer hover:border"} flex flex-wrap items-center gap-2 rounded-[4px]`}
           onClick={() => {
             reset();
             setIsEditing(true);
