@@ -439,14 +439,14 @@ export function BatchActionModal<T extends ProcessableItem>({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="!w-auto !min-w-[660px] !max-w-full !px-0">
-        <DialogHeader className="border-border border-b pb-4 pl-5">
+      <DialogContent className="flex !max-h-[500px] !w-auto !min-w-[660px] !max-w-full flex-col gap-0 !px-0">
+        <DialogHeader className="border-border shrink-0 border-b pb-4 pl-5">
           <DialogTitle className="text-foreground/80 text-sm font-medium">
             {title}
           </DialogTitle>
         </DialogHeader>
-        <div className="border-border flex items-center justify-between border-b px-5 pb-4">
-          <div className="text-foreground/80 text-sm font-semibold">
+        <div className="border-border flex shrink-0 items-center justify-between border-b px-5 pb-4">
+          <div className="text-foreground/80 pt-4 text-sm font-semibold">
             <span className="font-medium">已完成</span> {finishCount}/
             {processedData.length} <span className="font-medium">失败</span>{" "}
             {errorCount}
@@ -463,11 +463,13 @@ export function BatchActionModal<T extends ProcessableItem>({
             点击下载日志
           </Button>
         </div>
-        <DataTable
-          columns={processedColumns}
-          data={tableData}
-          showPagination={false}
-        />
+        <div className="flex-1 overflow-auto">
+          <DataTable
+            columns={processedColumns}
+            data={tableData}
+            showPagination={false}
+          />
+        </div>
       </DialogContent>
     </Dialog>
   );

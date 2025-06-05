@@ -31,15 +31,11 @@ export function UploadableTextarea({
 }: DrawerContentProps) {
   const toaster = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
+
   // State variable to manage content
-  const [content, setContent] = useState<string>(
+  const [content, setContent] = useState<string>(() =>
     Array.isArray(value) ? value.join("\n") : value || "",
   );
-
-  // Update content when value prop changes
-  useEffect(() => {
-    setContent(Array.isArray(value) ? value.join("\n") : value || "");
-  }, [value]);
 
   const [validContent, invalidContent] = useMemo(() => {
     if (!content) {
