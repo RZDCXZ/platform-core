@@ -70,12 +70,8 @@ const useHook = ({
       series: "",
       gender: "",
       tagIds: [],
-      designer: {
-        name: "",
-      },
-      animator: {
-        name: "",
-      },
+      designerName: "",
+      animatorName: "",
       albumIds: [],
       chatThemeIds: [],
       chatTopicTitle: [],

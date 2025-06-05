@@ -105,13 +105,13 @@ function CharacterSearchBar() {
     },
     {
       label: "创作者名称",
-      name: "designer.name",
+      name: "designerName",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
           control={filterControl}
-          id="designer.name"
-          name="designer.name"
+          id="designerName"
+          name="designerName"
           placeholder="创作者名称"
           showClear
           size="sm"
@@ -120,13 +120,13 @@ function CharacterSearchBar() {
     },
     {
       label: "动画作者名称",
-      name: "animator.name",
+      name: "animatorName",
       renderComponent: (
         <FormInput
           className="w-full !border-0 focus:!outline-0"
           control={filterControl}
-          id="animator.name"
-          name="animator.name"
+          id="animatorName"
+          name="animatorName"
           placeholder="动画作者名称"
           showClear
           size="sm"

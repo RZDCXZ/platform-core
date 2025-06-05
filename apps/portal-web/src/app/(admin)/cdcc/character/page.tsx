@@ -2,7 +2,7 @@ import { lodash } from "@repo/ts-utils/lodash";
 
 import { PageContainer } from "@/components/page-container";
 import type { Character } from "@/features/character";
-import type { ListPartnerQuery } from "@/features/partner";
+import { type ListCharacterWithAccessPolicyQuery } from "@/features/chat-topics";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
@@ -20,11 +20,19 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "角色数字内容配置 - Portal",
 };
-const toQuery = (searchParams: SearchParamsType): ListPartnerQuery => {
+const toQuery = (
+  searchParams: SearchParamsType,
+): ListCharacterWithAccessPolicyQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
   return {
     offset,
     limit,
+    ...(searchParams.designerName && {
+      "designer.name": searchParams.designerName as string,
+    }),
+    ...(searchParams.animatorName && {
+      "animator.name": searchParams.animatorName as string,
+    }),
     ...searchParams,
   };
 };
