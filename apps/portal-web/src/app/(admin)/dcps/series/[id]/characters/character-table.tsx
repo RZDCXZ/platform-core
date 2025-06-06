@@ -4,6 +4,7 @@ import { Check, X } from "lucide-react";
 
 import { CharacterInfo } from "@/app/(admin)/dcpam/partners/[id]/characters/character-info";
 import { SortList } from "@/app/(admin)/dcps/series/[id]/characters/sort-list";
+import { BatchProgressModal } from "@/components/batch-progress-modal";
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import {
@@ -43,7 +44,7 @@ function CharacterTableInSeries() {
     showAccessPolicyOptionModal,
     showAccessPolicyOperation,
     handleSetPolicy,
-    showAllAccessPolicyOperation,
+
     handleSetAllPolicies,
     batchOperationType,
     showAllAccessPolicyOptionModal,
@@ -60,6 +61,11 @@ function CharacterTableInSeries() {
     handleSetDisplayOrder,
     resetSortList,
     isDisabled,
+    // 批量处理相关
+    showBatchProgressModal,
+    closeBatchOperation,
+    cancelBatchOperation,
+    executeBatchOperation,
   } = useCharactersInSeries();
 
   const characterColumns = getCharacterColumnsInSeries({
@@ -154,9 +160,7 @@ function CharacterTableInSeries() {
               确认
             </AlertDialogAction>
             <AlertDialogCancel
-              onClick={() => {
-                showAllAccessPolicyOperation();
-              }}
+              onClick={cancelBatchOperation}
               className="rounded"
             >
               <X size={16} />
@@ -204,6 +208,13 @@ function CharacterTableInSeries() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <BatchProgressModal
+        open={showBatchProgressModal}
+        title={`${batchOperationType === "remove" ? "角色下架" : "角色上架"}进度`}
+        onExecute={executeBatchOperation}
+        onClose={closeBatchOperation}
+      />
     </>
   );
 }

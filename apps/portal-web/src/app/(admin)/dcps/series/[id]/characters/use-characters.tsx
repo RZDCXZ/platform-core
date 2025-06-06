@@ -7,7 +7,6 @@ import { useForm } from "react-hook-form";
 
 import {
   setAccessPolicyInSeries,
-  setAllAccessPoliciesInSeries,
   setDisplayOrder,
 } from "@/app/(admin)/dcps/series/[id]/characters/action";
 import type { SortingState } from "@/components/data-table";
@@ -64,6 +63,9 @@ const useHook = ({
     useState<boolean>(false);
   const [showAllAccessPolicyOptionModal, setShowAllAccessPolicyOptionModal] =
     useState<boolean>(false);
+
+  // 批量处理进度相关状态
+  const [showBatchProgressModal, setShowBatchProgressModal] = useState(false);
 
   const [showSortCharacterModal, setShowSortCharacterModal] = useState(false);
   const [amount, setAmount] = useState(0);
@@ -141,37 +143,48 @@ const useHook = ({
     }
   };
 
-  const handleSetPolicy = async () => {
-    if (!characterInfo) {
-      return;
-    }
-    await setAccessPolicyInSeries(characterInfo, seriesId, seriesNo);
-    showAccessPolicyOperation();
+  const handleSetAllPolicies = () => {
+    // 关闭确认对话框，显示进度对话框
+    setShowAllAccessPolicyOptionModal(false);
+    setShowBatchProgressModal(true);
   };
 
-  const handleSetDisplayOrder = async () => {
-    const ids = sortList.map((item) => item.id ?? "");
-    await setDisplayOrder(ids, seriesNo);
-    setShowSortCharacterModal(false);
-  };
-
-  const handleSetAllPolicies = async () => {
+  // 批量操作执行函数，供 BatchProgressModal 调用
+  const executeBatchOperation = () => {
     const currentPageData = tableInstance.current
       ? tableInstance.current.table
           .getRowModel()
           .rows.map((row) => row.original)
       : [];
-    if (currentPageData.length && batchOperationType) {
-      await setAllAccessPoliciesInSeries(
-        {
-          characters: currentPageData,
-          seriesNo,
-          seriesId,
-        },
-        batchOperationType,
-      );
+
+    if (!currentPageData.length || !batchOperationType) {
+      return { items: [], processItem: async () => {} };
     }
-    showAllAccessPolicyOperation();
+
+    // 筛选需要处理的角色
+    const charactersToProcess =
+      batchOperationType === "put"
+        ? currentPageData.filter((character) => !character.accessPolicy)
+        : currentPageData.filter((character) => character.accessPolicy);
+
+    return {
+      items: charactersToProcess,
+      processItem: async (item: unknown) => {
+        const character = item as CharacterWithAccessPolicy;
+        await setAccessPolicyInSeries(character, seriesId, seriesNo);
+      },
+    };
+  };
+
+  const closeBatchOperation = () => {
+    setShowBatchProgressModal(false);
+    setBatchOperationType(undefined);
+    setAmount(0);
+  };
+
+  const cancelBatchOperation = () => {
+    setBatchOperationType(undefined);
+    setShowAllAccessPolicyOptionModal(false);
   };
 
   const statusOptions = [
@@ -234,6 +247,20 @@ const useHook = ({
     router.push(`?${queryString}`);
   };
 
+  const handleSetPolicy = async () => {
+    if (!characterInfo) {
+      return;
+    }
+    await setAccessPolicyInSeries(characterInfo, seriesId, seriesNo);
+    showAccessPolicyOperation();
+  };
+
+  const handleSetDisplayOrder = async () => {
+    const ids = sortList.map((item) => item.id ?? "");
+    await setDisplayOrder(ids, seriesNo);
+    setShowSortCharacterModal(false);
+  };
+
   return {
     seriesName,
     characters,
@@ -256,21 +283,25 @@ const useHook = ({
     characterInfo,
     showAccessPolicyOptionModal,
     showAccessPolicyOperation,
-    handleSetPolicy,
     handleSetAllPolicies,
     showAllAccessPolicyOperation,
     showAllAccessPolicyOptionModal,
     batchOperationType,
     tableInstance,
     amount,
-    setShowSortCharacterModal,
-    showSortCharacterModal,
-    handleSetDisplayOrder,
-    resetSortList,
+    listedCount,
     isAllListed,
     isAllUnlisted,
-    listedCount,
     isDisabled,
+    resetSortList,
+    showSortCharacterModal,
+    setShowSortCharacterModal,
+    handleSetPolicy,
+    handleSetDisplayOrder,
+    showBatchProgressModal,
+    closeBatchOperation,
+    cancelBatchOperation,
+    executeBatchOperation,
   };
 };
 

@@ -1,7 +1,10 @@
 "use client";
 
+import { Check, X } from "lucide-react";
+
 import { getCharacterColumns } from "@/app/(admin)/dcpam/partners/[id]/characters/character-columns";
 import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
+import { BatchProgressModal } from "@/components/batch-progress-modal";
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import {
@@ -37,7 +40,6 @@ function CharacterTable() {
     showAccessPolicyOperation,
     showAccessPolicyOptionModal,
     handleSetPolicy,
-    showAllAccessPolicyOperation,
     handleSetAllPolicies,
     batchOperationType,
     showAllAccessPolicyOptionModal,
@@ -50,6 +52,11 @@ function CharacterTable() {
     pageSize,
     total,
     isDisabled,
+    // 批量处理相关
+    showBatchProgressModal,
+    closeBatchOperation,
+    cancelBatchOperation,
+    executeBatchOperation,
   } = useCharacters();
 
   const characterColumns = getCharacterColumns({
@@ -107,16 +114,19 @@ function CharacterTable() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
+            <AlertDialogAction className="rounded-lg" onClick={handleSetPolicy}>
+              <Check size={16} />
+              确认
+            </AlertDialogAction>
             <AlertDialogCancel
+              className="rounded-lg"
               onClick={() => {
                 showAccessPolicyOperation();
               }}
             >
+              <X size={16} />
               取消
             </AlertDialogCancel>
-            <AlertDialogAction onClick={handleSetPolicy}>
-              确认
-            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -136,19 +146,32 @@ function CharacterTable() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
-            <AlertDialogCancel
-              onClick={() => {
-                showAllAccessPolicyOperation();
-              }}
+            <AlertDialogAction
+              className="rounded-lg"
+              onClick={handleSetAllPolicies}
             >
-              取消
-            </AlertDialogCancel>
-            <AlertDialogAction onClick={handleSetAllPolicies}>
+              <Check size={16} />
               确认
             </AlertDialogAction>
+            <AlertDialogCancel
+              className="rounded-lg"
+              onClick={() => {
+                cancelBatchOperation();
+              }}
+            >
+              <X size={16} />
+              取消
+            </AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      <BatchProgressModal
+        open={showBatchProgressModal}
+        title={`${batchOperationType === "remove" ? "角色下架" : "角色上架"}进度`}
+        onExecute={executeBatchOperation}
+        onClose={closeBatchOperation}
+      />
     </>
   );
 }

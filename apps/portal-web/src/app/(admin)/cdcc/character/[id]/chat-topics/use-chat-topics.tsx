@@ -17,11 +17,7 @@ import {
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { permissions, checkPermission } from "@/lib/route";
 
-import {
-  setAccessPolicyInCharacters,
-  setAllAccessPoliciesInCharacters,
-  setDisplayOrder,
-} from "./action";
+import { setAccessPolicyInCharacters, setDisplayOrder } from "./action";
 import { searchChatTopicSchema } from "./schema";
 
 import type { SearchChatTopicSchemaType } from "./schema";
@@ -58,6 +54,7 @@ const useHook = ({
   const chatTopicInfoRef = useRef<HTMLDialogElement>(null);
   const [showAllAccessPolicyOptionModal, setShowAllAccessPolicyOptionModal] =
     useState<boolean>(false);
+  const [showBatchProgressModal, setShowBatchProgressModal] = useState(false);
   const [showSortChatTopicModal, setShowSortChatTopicModal] =
     useState<boolean>(false);
   const [amount, setAmount] = useState(0);
@@ -148,23 +145,45 @@ const useHook = ({
     setShowSortChatTopicModal(false);
   };
 
-  const handleSetAllPolicies = async () => {
+  const handleSetAllPolicies = () => {
+    setShowAllAccessPolicyOptionModal(false);
+    setShowBatchProgressModal(true);
+  };
+
+  const executeBatchOperation = () => {
     const currentPageData = tableInstance.current
       ? tableInstance.current.table
           .getRowModel()
           .rows.map((row) => row.original)
       : [];
-    if (currentPageData.length && batchOperationType) {
-      await setAllAccessPoliciesInCharacters(
-        {
-          chatTopics: currentPageData,
-          chatTopicsId,
-        },
-        batchOperationType,
-      );
+
+    if (!currentPageData.length || !batchOperationType) {
+      return { items: [], processItem: async () => {} };
     }
+
+    const chatTopicsToProcess =
+      batchOperationType === "put"
+        ? currentPageData.filter((chatTopic) => !chatTopic.accessPolicy)
+        : currentPageData.filter((chatTopic) => chatTopic.accessPolicy);
+
+    return {
+      items: chatTopicsToProcess,
+      processItem: async (item: unknown) => {
+        const chatTopic = item as ChatTopicWithAccessPolicy;
+        await setAccessPolicyInCharacters(chatTopic, chatTopicsId);
+      },
+    };
+  };
+
+  const closeBatchOperation = () => {
+    setShowBatchProgressModal(false);
     setBatchOperationType(undefined);
-    showAllAccessPolicyOperation();
+    setAmount(0);
+  };
+
+  const cancelBatchOperation = () => {
+    setBatchOperationType(undefined);
+    setShowAllAccessPolicyOptionModal(false);
   };
 
   const statusOptions = [
@@ -261,6 +280,10 @@ const useHook = ({
     listedCount,
     canPublish,
     filterForm,
+    showBatchProgressModal,
+    closeBatchOperation,
+    cancelBatchOperation,
+    executeBatchOperation,
   };
 };
 

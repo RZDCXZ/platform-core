@@ -2,6 +2,7 @@
 
 import { Check, X } from "lucide-react";
 
+import { BatchProgressModal } from "@/components/batch-progress-modal";
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import {
@@ -54,6 +55,9 @@ function ChatTopicTable() {
     pageSize,
     total,
     canPublish,
+    showBatchProgressModal,
+    closeBatchOperation,
+    executeBatchOperation,
   } = useChatTopic();
 
   const chatTopicColumns = getChatTopicColumns({
@@ -184,6 +188,13 @@ function ChatTopicTable() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <BatchProgressModal
+        open={showBatchProgressModal}
+        title={`${batchOperationType === "remove" ? "聊天主题下架" : "聊天主题上架"}进度`}
+        onExecute={executeBatchOperation}
+        onClose={closeBatchOperation}
+      />
     </>
   );
 }
