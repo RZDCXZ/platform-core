@@ -8,6 +8,7 @@ export interface SelectOption {
   value: string | number;
   label: string;
   isDisabled?: boolean;
+  color?: string;
 }
 
 export type ControlledSelectProps = Omit<

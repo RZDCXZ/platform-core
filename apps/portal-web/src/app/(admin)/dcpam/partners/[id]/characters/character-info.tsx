@@ -77,7 +77,11 @@ function CharacterInfo({ character }: { character?: Character }) {
                 ? character.tags.map((tag, index) => (
                     <Badge
                       key={`resource-${index + 1}`}
-                      className="flex h-6 items-center gap-1.5 rounded bg-sky-400/10 px-3 text-sm leading-tight text-sky-400"
+                      style={{
+                        color: tag.color,
+                        backgroundColor: `${tag.color}1A`,
+                      }}
+                      className="flex h-6 items-center gap-1.5 rounded px-3 text-sm leading-tight"
                     >
                       {tag.name}
                     </Badge>

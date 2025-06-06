@@ -101,6 +101,7 @@ const useHook = ({
       tags.map((item) => ({
         label: item.name,
         value: item.id,
+        color: item.color,
       })),
     [tags],
   );

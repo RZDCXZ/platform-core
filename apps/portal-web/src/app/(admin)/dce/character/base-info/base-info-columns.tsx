@@ -33,7 +33,7 @@ export const getBaseInfoColumns = ({
   onDelete: (id: string) => void;
   canDelete: boolean;
   seriesOptions: { label: string; value: number }[];
-  tagOptions: { label: string; value: string }[];
+  tagOptions: { label: string; value: string; color: string }[];
   genderOptions: { label: string; value: string }[];
 }) => [
   columnHelper.accessor("name", {

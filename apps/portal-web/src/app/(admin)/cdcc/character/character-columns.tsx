@@ -14,9 +14,9 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { type AccessPolicyListResult } from "@/features/access-policy";
 import type { CharacterWithAccessPolicy } from "@/features/character";
 import { toGenderName } from "@/features/character/dto";
-import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
 import { permissions, routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<CharacterWithAccessPolicy>();
@@ -72,16 +72,17 @@ export const characterColumns = () => [
       if (Array.isArray(row.original.accessPolicy)) {
         return (
           <div className="flex max-w-80 flex-wrap items-center gap-1">
-            {row.original.accessPolicy.map(
-              (item: ChatTopicWithAccessPolicy) => (
-                <Badge
-                  className="text-primary bg-primary/10 truncate"
-                  key={item.id}
-                >
-                  {item.title}
-                </Badge>
-              ),
-            )}
+            {row.original.accessPolicy.map((item: AccessPolicyListResult) => (
+              <Badge
+                style={{
+                  color: item.chatTopic?.themeColor ?? "#00a4da",
+                  backgroundColor: `${item.chatTopic?.themeColor ?? "#00a4da"}1A`,
+                }}
+                key={item.id}
+              >
+                {item.title}
+              </Badge>
+            ))}
           </div>
         );
       }

@@ -31,6 +31,7 @@ const useHook = ({ resource, labels, id }: HookProp) => {
         .map((label) => ({
           label: label.name,
           value: label.id,
+          color: label.color,
         })),
     [labels],
   );

@@ -11,6 +11,7 @@ import {
   ControlledSelect,
   type ControlledSelectProps,
 } from "@/components/forms/select";
+import { type SelectOption } from "@/components/forms/select/controlled-select";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -115,6 +116,7 @@ export function EditableCellSelect({
       .map((val) => ({
         value: val as string | number,
         label: val as string,
+        color: val as string,
       }));
     // 合并选中的选项和新建的选项
     const allSelectedOptions = [...selectedOptionsFromList, ...createdOptions];
@@ -124,7 +126,7 @@ export function EditableCellSelect({
         <div className="flex flex-wrap gap-1">
           {allSelectedOptions.map((opt) => (
             <Badge
-              className="!text-base-content/80 my-1"
+              style={{ color: opt.color, backgroundColor: `${opt.color}1A` }}
               key={`role-${opt.value}`}
             >
               {opt.label}
@@ -164,6 +166,17 @@ export function EditableCellSelect({
           value={value as ControlledSelectProps["value"]}
           // eslint-disable-next-line jsx-a11y/no-autofocus -- need to focus on the select when editing
           autoFocus
+          styles={{
+            multiValue: (base, state) => {
+              const data = state.data as SelectOption;
+              const color = data.color || "";
+              return {
+                ...base,
+                color: color,
+                backgroundColor: `${color}70`,
+              };
+            },
+          }}
         />
       ) : (
         <div

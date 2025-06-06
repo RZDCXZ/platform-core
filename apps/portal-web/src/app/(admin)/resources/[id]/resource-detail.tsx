@@ -38,7 +38,10 @@ function ResourceDetail({ resource }: { resource: Resource }) {
               {resource.labels?.length
                 ? resource.labels.map((item, index) => (
                     <Badge
-                      className="!text-base-content/80 mr-2"
+                      style={{
+                        color: item.color,
+                        backgroundColor: `${item.color}1A`,
+                      }}
                       key={`resource-${index + 1}`}
                     >
                       {item.name}

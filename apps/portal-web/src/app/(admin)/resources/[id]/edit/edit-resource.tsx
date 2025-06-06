@@ -71,6 +71,28 @@ function EditResource() {
               options={labelOptions}
               placeholder="请输入"
               label="标签"
+              styles={{
+                multiValue: (base, state) => {
+                  const data = state.data as {
+                    label: string;
+                    value: string;
+                    color: string | undefined;
+                  };
+                  const color = data.color || "";
+                  return {
+                    ...base,
+                    color: color,
+                    backgroundColor: `${color}70`,
+                  };
+                },
+                input: (base) => ({
+                  ...base,
+                  caretColor: "transparent",
+                }),
+              }}
+              classNames={{
+                valueContainer: () => "p-2!",
+              }}
             />
             <FormInput
               label="文件类型"
