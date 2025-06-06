@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, X } from "lucide-react";
+import { Check, Eye, Loader2, PenLine, X } from "lucide-react";
 import { useState } from "react";
 
 import { type TableType } from "@/components/data-table/types";
@@ -43,12 +43,15 @@ export function EditableCellCustomForm({
 }: EditableCellCustomFormProps) {
   const disableEdit = table?.options.meta?.context.disableEdit;
   const [open, setOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   return (
     <div className="size-full">
       <div className="flex items-center justify-start gap-1">
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="link">查看</Button>
+            <Button variant="ghost">
+              <Eye size={16} />
+            </Button>
           </DialogTrigger>
           <DialogContent
             className={cn(
@@ -72,13 +75,14 @@ export function EditableCellCustomForm({
 
         {!disableEdit && (
           <Button
-            variant="link"
+            variant="ghost"
             onClick={() => {
               setOpen(true);
+              setIsLoading(false);
               onEdit?.();
             }}
           >
-            编辑
+            <PenLine size={16} />
           </Button>
         )}
       </div>
@@ -106,11 +110,16 @@ export function EditableCellCustomForm({
             </DialogTitle>
             <form
               onSubmit={async (e) => {
+                setIsLoading(true);
                 e.preventDefault();
-                const shouldClose = await onSubmit();
-                if (shouldClose) {
-                  setOpen(false);
-                }
+                await new Promise<void>((resolve) => {
+                  setTimeout(async () => {
+                    const shouldClose = await onSubmit();
+                    if (shouldClose) setOpen(false);
+                    resolve();
+                  }, 500);
+                });
+                setIsLoading(false);
               }}
             >
               {renderEdit()}
@@ -121,7 +130,11 @@ export function EditableCellCustomForm({
                   type="submit"
                   className="gap-[6px] rounded-lg"
                 >
-                  <Check size={16} />
+                  {isLoading ? (
+                    <Loader2 className="animate-spin" size={16} />
+                  ) : (
+                    <Check size={16} />
+                  )}
                   确定
                 </Button>
                 <DialogClose asChild>

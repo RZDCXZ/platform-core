@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, Eye, Loader2, PenLine, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import type {
@@ -44,7 +45,7 @@ export function EditableCellTextarea({
   const [value, setValue] = useState<string>(initialValue as string);
   const [open, setOpen] = useState(false);
   const disableEdit = table.options.meta?.context.disableEdit;
-
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
     columnId,
@@ -66,6 +67,7 @@ export function EditableCellTextarea({
             }
           : props,
       );
+      setIsLoading(false);
       setOpen(false);
     },
     initialError,
@@ -84,7 +86,9 @@ export function EditableCellTextarea({
           <div className="flex items-center justify-start gap-1">
             <Dialog>
               <DialogTrigger asChild>
-                <Button variant="link">查看</Button>
+                <Button variant="ghost">
+                  <Eye size={16} />
+                </Button>
               </DialogTrigger>
               <DialogContent className="w-[800px]! max-w-[800px]!">
                 <DialogHeader>
@@ -98,10 +102,11 @@ export function EditableCellTextarea({
                 onClick={() => {
                   reset();
                   setOpen(true);
+                  setIsLoading(false);
                 }}
-                variant="link"
+                variant="ghost"
               >
-                编辑
+                <PenLine size={16} />
               </Button>
             )}
           </div>
@@ -142,26 +147,34 @@ export function EditableCellTextarea({
             </div>
           ) : null}
           <DialogFooter>
-            <DialogClose>
-              <Button
-                color="error"
-                data-cy="delete-confirmation-cancel"
-                size="sm"
-              >
-                取消
-              </Button>
-            </DialogClose>
             <Button
               color="primary"
               data-cy="delete-confirmation"
               size="sm"
               type="submit"
               onClick={() => {
+                setIsLoading(true);
                 validateAndUpdate(value);
               }}
             >
+              {isLoading ? (
+                <Loader2 className="animate-spin" size={16} />
+              ) : (
+                <Check size={16} />
+              )}
               确定
             </Button>
+            <DialogClose>
+              <Button
+                color="error"
+                data-cy="delete-confirmation-cancel"
+                size="sm"
+                variant="outline"
+              >
+                <X size={16} />
+                取消
+              </Button>
+            </DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>

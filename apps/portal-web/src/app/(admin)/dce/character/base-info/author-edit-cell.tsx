@@ -32,7 +32,7 @@ export function AuthorInfoView({
 }) {
   return (
     <Description>
-      <DescriptionContent>
+      <DescriptionContent className="flex flex-col gap-6 p-5">
         <DescriptionItem key="1" label="创作者">
           {designer?.name || "--"}
         </DescriptionItem>
@@ -128,46 +128,48 @@ export function AuthorInfoEditCell({
         return formState.isValid;
       }}
       renderEdit={() => (
-        <Form {...form}>
-          <FormInput
-            label="创作者"
-            name="designer.name"
-            control={form.control}
-            placeholder="创作者"
-          />
-          <FormUploadWithResource
-            accept="image/*"
-            key={`${formKey}-designer`} // 强制重置
-            allowedResourceTypes={["image/"]} // 允许的资源类型
-            control={control}
-            defaultFiles={designer?.avatar ? [designer.avatar] : []}
-            dir="portal/character"
-            listType="media"
-            mode="media"
-            name="designer.avatar"
-            presetLabelKeys={[PresetLabelKey.CHARACTER_DESIGNER_AVATAR]}
-            label="创作者头像"
-          />
-          <FormInput
-            label="动画作者"
-            name="animator.name"
-            control={form.control}
-            placeholder="动画作者"
-          />
-          <FormUploadWithResource
-            accept="image/*"
-            key={`${formKey}-animator`} // 强制重置
-            allowedResourceTypes={["image/"]} // 允许的资源类型
-            control={control}
-            defaultFiles={animator?.avatar ? [animator.avatar] : []}
-            dir="portal/character"
-            listType="media"
-            mode="media"
-            name="animator.avatar"
-            presetLabelKeys={[PresetLabelKey.CHARACTER_ANIMATOR_AVATAR]}
-            label="动画作者头像"
-          />
-        </Form>
+        <div className="flex flex-col gap-6 p-5">
+          <Form {...form}>
+            <FormInput
+              label="创作者"
+              name="designer.name"
+              control={form.control}
+              placeholder="创作者"
+            />
+            <FormUploadWithResource
+              accept="image/*"
+              key={`${formKey}-designer`} // 强制重置
+              allowedResourceTypes={["image/"]} // 允许的资源类型
+              control={control}
+              defaultFiles={designer?.avatar ? [designer.avatar] : []}
+              dir="portal/character"
+              listType="media"
+              mode="media"
+              name="designer.avatar"
+              presetLabelKeys={[PresetLabelKey.CHARACTER_DESIGNER_AVATAR]}
+              label="创作者头像"
+            />
+            <FormInput
+              label="动画作者"
+              name="animator.name"
+              control={form.control}
+              placeholder="动画作者"
+            />
+            <FormUploadWithResource
+              accept="image/*"
+              key={`${formKey}-animator`} // 强制重置
+              allowedResourceTypes={["image/"]} // 允许的资源类型
+              control={control}
+              defaultFiles={animator?.avatar ? [animator.avatar] : []}
+              dir="portal/character"
+              listType="media"
+              mode="media"
+              name="animator.avatar"
+              presetLabelKeys={[PresetLabelKey.CHARACTER_ANIMATOR_AVATAR]}
+              label="动画作者头像"
+            />
+          </Form>
+        </div>
       )}
       renderView={() => (
         <AuthorInfoView animator={animator} designer={designer} />

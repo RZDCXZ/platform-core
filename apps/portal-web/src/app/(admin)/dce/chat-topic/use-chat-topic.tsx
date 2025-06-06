@@ -127,6 +127,7 @@ const useHook = ({
         [columnId]: value,
       });
       if (response.success) {
+        toaster.success("聊天主题列表更新成功");
       } else {
         toaster.error(response.message || "聊天主题列表更新失败");
       }
@@ -199,6 +200,7 @@ const useHook = ({
 
   const handleDelete = async () => {
     if (toBeDelete) {
+      setIsLoading(true);
       try {
         const response = await deleteChatTopicsAction(toBeDelete.id);
         if (response.success) {

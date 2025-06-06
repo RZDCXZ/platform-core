@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, X } from "lucide-react";
+import { Check, Loader2, X } from "lucide-react";
 
 import {
   AlertDialog,
@@ -16,7 +16,8 @@ import {
 import { useChatTopic } from "./use-chat-topic";
 
 export function DeleteChatTopicModal() {
-  const { showDeleteConfirm, toBeDelete, handleDelete } = useChatTopic();
+  const { showDeleteConfirm, toBeDelete, handleDelete, isLoading } =
+    useChatTopic();
   return (
     <AlertDialog open={!!toBeDelete}>
       <AlertDialogContent className="bg-card gap-0 p-0">
@@ -33,7 +34,11 @@ export function DeleteChatTopicModal() {
             onClick={handleDelete}
             className="h-[32px] w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
           >
-            <Check className="size-4" />
+            {isLoading ? (
+              <Loader2 className="animate-spin" size={16} />
+            ) : (
+              <Check size={16} />
+            )}
             确定
           </AlertDialogAction>
           <AlertDialogCancel
