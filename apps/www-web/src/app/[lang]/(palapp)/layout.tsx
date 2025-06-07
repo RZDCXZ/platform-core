@@ -30,8 +30,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <link href="/favicon.ico" rel="icon" sizes="any" />
-      <body className="flex justify-center p-[24px] text-[17px]">
-        <div className="w-full max-w-[480px] overflow-x-hidden">{children}</div>
+      <body className="flex h-screen justify-center p-[24px] text-[17px]">
+        <div className="w-full overflow-x-hidden">{children}</div>
       </body>
     </html>
   );

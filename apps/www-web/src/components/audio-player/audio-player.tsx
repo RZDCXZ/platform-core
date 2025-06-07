@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Alignment,
   Fit,
   Layout,
   useRive,
@@ -22,14 +23,25 @@ function AudioPlayer({ audioUrl, className }: Props) {
     autoplay: false,
   });
 
-  const { rive, RiveComponent } = useRive({
-    src: RIVE_FILE,
-    stateMachines: STATE_MACHINE,
-    autoplay: true, // 启动状态机（不是动画播放）
-    layout: new Layout({
-      fit: Fit.FitWidth,
-    }),
-  });
+  const { rive, RiveComponent } = useRive(
+    {
+      src: RIVE_FILE,
+      stateMachines: STATE_MACHINE,
+      autoplay: true, // 启动状态机（不是动画播放）
+      layout: new Layout({
+        fit: Fit.FitWidth,
+        alignment: Alignment.TopCenter,
+      }),
+    },
+    {
+      shouldResizeCanvasToContainer: true,
+      fitCanvasToArtboardHeight: true,
+      useDevicePixelRatio: true,
+      customDevicePixelRatio: 1,
+      useOffscreenRenderer: false,
+      shouldUseIntersectionObserver: true,
+    },
+  );
 
   // 获取 play Boolean 输入
   const playInput = useStateMachineInput(rive, STATE_MACHINE, BOOLEAN_INPUT);
@@ -47,10 +59,10 @@ function AudioPlayer({ audioUrl, className }: Props) {
 
   return (
     <div
-      className={`cursor-pointe h-20 w-screen ${className}`}
+      className={`h-20 w-full bg-transparent [&>div>canvas]:h-full [&>div>canvas]:w-full [&>div>canvas]:bg-transparent ${className}`}
       onClick={toggle}
     >
-      <RiveComponent className="" />
+      <RiveComponent />
     </div>
   );
 }

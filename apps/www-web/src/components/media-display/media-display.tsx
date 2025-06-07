@@ -14,11 +14,7 @@ function MediaDisplay({ assets, className }: Props) {
   const { riv, mp4, gif, image } = assets;
 
   if (riv?.url) {
-    return (
-      <div className={`h-full w-full ${className}`}>
-        <Rive src={riv.url} />
-      </div>
-    );
+    return <Rive src={riv.url} className={className} />;
   }
 
   if (mp4?.url) {
@@ -40,7 +36,7 @@ function MediaDisplay({ assets, className }: Props) {
         fill
         src={gif.url}
         alt="gif"
-        className={`h-full w-full object-contain ${className}`}
+        className={`object-contain ${className}`}
       />
     );
   }
@@ -51,7 +47,7 @@ function MediaDisplay({ assets, className }: Props) {
         fill
         src={image.url}
         alt="image"
-        className={`h-full w-full object-contain ${className}`}
+        className={`object-contain ${className}`}
       />
     );
   }
