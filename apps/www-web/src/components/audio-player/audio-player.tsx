@@ -33,14 +33,14 @@ function AudioPlayer({ audioUrl, className }: Props) {
         alignment: Alignment.TopCenter,
       }),
     },
-    {
-      shouldResizeCanvasToContainer: true,
-      fitCanvasToArtboardHeight: true,
-      useDevicePixelRatio: true,
-      customDevicePixelRatio: 1,
-      useOffscreenRenderer: false,
-      shouldUseIntersectionObserver: true,
-    },
+    // {
+    //   shouldResizeCanvasToContainer: true,
+    //   fitCanvasToArtboardHeight: true,
+    //   useDevicePixelRatio: true,
+    //   customDevicePixelRatio: 1,
+    //   useOffscreenRenderer: false,
+    //   shouldUseIntersectionObserver: true,
+    // },
   );
 
   // 获取 play Boolean 输入
@@ -59,7 +59,7 @@ function AudioPlayer({ audioUrl, className }: Props) {
 
   return (
     <div
-      className={`h-20 w-full bg-transparent [&>div>canvas]:h-full [&>div>canvas]:w-full [&>div>canvas]:bg-transparent ${className}`}
+      className={`h-10 w-full bg-transparent [&>div>canvas]:h-full [&>div>canvas]:w-full [&>div>canvas]:bg-transparent ${className}`}
       onClick={toggle}
     >
       <RiveComponent />

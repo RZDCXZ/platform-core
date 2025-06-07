@@ -33,14 +33,16 @@ export default async function NFCPage({ params: { lang, key } }: NFCPageProps) {
   const { buyLink, character, signature, audioUrl } = h201;
 
   return (
-    <div className="bg-top-right flex h-full max-h-full flex-col justify-between overflow-hidden bg-[url(/assets/nfc-comet.svg)] bg-auto bg-no-repeat">
+    <div className="bg-top-right customMobile:bg-[length:840px_444px] broad:bg-[length:1728px_888px] flex h-screen w-screen flex-col justify-between overflow-hidden bg-[url('/assets/nfc/bg.svg')] bg-fixed bg-[position:10%_50%] bg-no-repeat py-6">
       <NFCHeader />
-      <NFCContent
-        character={character}
-        signature={signature}
-        audioUrl={audioUrl}
-        lang={lang}
-      />
+      <div className="flex-grow overflow-y-scroll px-6">
+        <NFCContent
+          character={character}
+          signature={signature}
+          audioUrl={audioUrl}
+          lang={lang}
+        />
+      </div>
       <NFCFooter lang={lang} buyLink={buyLink} />
     </div>
   );

@@ -17,7 +17,7 @@ export default async function DeleteAccountPage({
   const regions = await getRegionsData();
 
   return (
-    <div id="delete-account-page" className="h-full w-full max-w-[480px]">
+    <div id="delete-account-page" className="h-full w-full max-w-[480px] p-6">
       <DeleteAccount dict={dict} lang={lang} regions={regions} />
     </div>
   );

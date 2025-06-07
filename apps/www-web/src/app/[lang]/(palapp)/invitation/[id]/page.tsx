@@ -56,7 +56,7 @@ export default async function InvitationPage({
   const regions = await getRegionsData();
 
   return (
-    <div className="h-full w-full max-w-[480px]">
+    <div className="h-full w-full max-w-[480px] p-6">
       <Invitation
         dict={dict}
         invitation={invitation}
