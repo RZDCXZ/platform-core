@@ -93,8 +93,8 @@ export function EditableCellTextarea({
               <DialogContent className="w-[800px]! max-w-[800px]!">
                 <DialogHeader>
                   <DialogTitle>{title}</DialogTitle>
-                  {value}
                 </DialogHeader>
+                <div className="whitespace-pre-line">{value}</div>
               </DialogContent>
             </Dialog>
             {!disableEdit && (
@@ -134,7 +134,10 @@ export function EditableCellTextarea({
           </DialogHeader>
           <Textarea
             {...rest}
-            className={cn("w-full border p-2 focus:outline-0", className)}
+            className={cn(
+              "focus:outline-0! ring-0! w-full border p-2",
+              className,
+            )}
             onChange={(e) => {
               setValue(e.target.value);
             }}
@@ -164,7 +167,7 @@ export function EditableCellTextarea({
               )}
               确定
             </Button>
-            <DialogClose>
+            <DialogClose asChild>
               <Button
                 color="error"
                 data-cy="delete-confirmation-cancel"
