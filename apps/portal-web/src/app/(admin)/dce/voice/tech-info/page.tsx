@@ -5,6 +5,7 @@ import {
   listAllVoices,
 } from "@/app/(admin)/dce/voice/action";
 import { VoiceProvider } from "@/app/(admin)/dce/voice/use-voice";
+import { VoiceTab } from "@/app/(admin)/dce/voice/voice-tab";
 import { PageTitle } from "@/components/page-title";
 import type { ListVoiceQuery } from "@/features/voice";
 import { parsePaginationParams } from "@/helpers/search";
@@ -28,15 +29,14 @@ const toQuery = (searchParams: SearchParamsType): ListVoiceQuery => {
   };
 };
 
-export default async function VoiceTechInfoPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+export default async function VoiceTechInfoPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const voiceRes = await listAllVoices(toQuery(searchParams));
   const ttsModels = (await listAllTTSModels()).data ?? [];
   return (
-    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
           {
@@ -63,7 +63,8 @@ export default async function VoiceTechInfoPage({
         ttsModels={ttsModels}
         voices={voiceRes.data?.result || []}
       >
-        <div className="flex grow flex-col overflow-hidden">
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <VoiceTab />
           <VoiceTechInfoTable />
         </div>
       </VoiceProvider>

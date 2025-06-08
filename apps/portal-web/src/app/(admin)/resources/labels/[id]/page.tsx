@@ -1,4 +1,4 @@
-import { Search, PencilLine, Upload } from "@repo/ui/icons";
+import { Search, PencilLine, Upload } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -15,11 +15,10 @@ export const metadata: Metadata = {
   title: "标签详情 - Portal",
 };
 
-export default async function ResourceLabelPage({
-  params,
-}: {
-  params: { id: string };
+export default async function ResourceLabelPage(props: {
+  params: Promise<{ id: string }>;
 }) {
+  const params = await props.params;
   const rResourceLabel = await getResourceLabelById(params.id);
 
   if (!rResourceLabel.success || !rResourceLabel.data) {

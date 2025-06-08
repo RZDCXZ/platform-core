@@ -1,4 +1,4 @@
-import { ListTriggersRequest, TriggerType } from '@haivivi/pal-sdk-ts';
+import { ListTriggersRequest, TriggerType, TriggerWebsiteType } from '@haivivi/pal-sdk-ts';
 
 import { useQuery } from 'src/lib/react-api';
 import { pal } from 'src/services';
@@ -18,7 +18,7 @@ export const useTriggerList = (req: ListTriggersRequest) => {
  * @returns [state, getTrigger]
  */
 export const useTrigger = (triggerId: string) => {
-  const [state, getTrigger] = useQuery(pal.getTrigger, { triggerId });
+  const [state, getTrigger] = useQuery(pal.getTrigger, { searchCriteria: triggerId });
   return [state, getTrigger] as const;
 };
 
@@ -33,6 +33,13 @@ export const triggerUiList = [
   { value: TriggerType.CHAT_TOPIC, text: '聊天主题' },
 ];
 export const toTriggerText = (source) => triggerUiList.find((item) => item.value === source)?.text;
+
+export const triggerWebsiteTypeUiList = [
+  { value: TriggerWebsiteType.H201, text: 'h201 专属页面' },
+  { value: TriggerWebsiteType.REDIRECT, text: '自定义跳转页面' },
+];
+export const toTriggerWebsiteTypeText = (type) => triggerWebsiteTypeUiList.find((item) => item.value === type)?.text;
+
 /**
  * Api Error
  */

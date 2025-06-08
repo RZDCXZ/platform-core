@@ -115,7 +115,7 @@ export function SortList() {
   );
 
   return (
-    <div className="flex w-full flex-col items-center justify-start gap-2 overflow-auto">
+    <div className="flex w-full flex-col items-center justify-start gap-2 overflow-auto px-3 pt-1">
       {items.map((item, index) => (
         <SortListItem
           index={index}

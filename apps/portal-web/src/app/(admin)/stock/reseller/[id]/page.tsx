@@ -1,9 +1,9 @@
-import { PencilLine } from "@repo/ui/icons";
+import { PenLine } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getResellerById } from "@/app/(admin)/stock/reseller/action";
-import { PageTitle } from "@/components/page-title/page-title";
+import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
 import type { Reseller } from "@/features/reseller";
 import { routes } from "@/lib/route";
@@ -13,10 +13,11 @@ import { ResellerDetail } from "./reseller-detail";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "资源详情 - Portal",
+  title: "库存管理 - Portal",
 };
 
-async function ResellerDetailPage({ params }: { params: { id: string } }) {
+async function ResellerDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let reseller: Reseller | null = null;
   const rReseller = await getResellerById(params.id);
 
@@ -27,39 +28,41 @@ async function ResellerDetailPage({ params }: { params: { id: string } }) {
   }
 
   return (
-    <>
-      <PageTitle
-        breadCrumbItems={[
-          {
-            label: "库存管理",
-            path: routes.apps.stock.reseller.index.path,
-          },
-          {
-            label: "经销商管理",
-            active: true,
-          },
-          {
-            label: reseller.id.slice(-6),
-            active: true,
-          },
-        ]}
-        title={
-          <div className="flex items-center justify-start gap-2">
-            <div>经销商: {reseller.name}</div>
-            <PermissionGuard
-              requiredPermissions={routes.apps.stock.reseller.edit.permissions}
-            >
-              <Link href={routes.apps.stock.reseller.edit.path(params.id)}>
-                <PencilLine className="text-2xl text-[#1677FF]" />
-              </Link>
-            </PermissionGuard>
-          </div>
-        }
-      />
-      <div className="mt-5">
-        <ResellerDetail reseller={reseller} />
-      </div>
-    </>
+    <PageContainer
+      breadCrumbItems={[
+        {
+          label: "库存管理",
+          path: routes.apps.stock.reseller.index.path,
+        },
+        {
+          label: "经销商管理",
+          active: true,
+        },
+        {
+          label: reseller.id.slice(-6),
+          active: true,
+        },
+      ]}
+      title={
+        <div className="flex items-center justify-start gap-3">
+          <div>经销商: {reseller.name}</div>
+          <PermissionGuard
+            requiredPermissions={routes.apps.stock.reseller.edit.permissions}
+          >
+            <Link href={routes.apps.stock.reseller.edit.path(params.id)}>
+              <PenLine
+                size={20}
+                className="text-primary text-2xl"
+                data-cy="ad-edit-button"
+              />
+            </Link>
+          </PermissionGuard>
+        </div>
+      }
+      contentClassName="bg-transparent"
+    >
+      <ResellerDetail reseller={reseller} />
+    </PageContainer>
   );
 }
 

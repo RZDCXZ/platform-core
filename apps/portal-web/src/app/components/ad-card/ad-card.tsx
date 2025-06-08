@@ -1,8 +1,14 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
-import { Carousel, CarouselItem } from "@repo/ui/carousel";
-import { cn } from "@repo/ui/helpers";
+import Autoplay from "embla-carousel-autoplay";
+import Image from "next/image";
+import React from "react";
+
+import { Card, CardContent } from "@/components/ui/card";
+import { CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import { cn } from "@/lib/utils";
+
+import { CarouselWithDots } from "./carousel-with-dots";
 
 interface AdCardProps {
   images: string[];
@@ -10,26 +16,35 @@ interface AdCardProps {
 }
 
 export function AdCard({ images, className }: AdCardProps) {
+  const plugin = React.useRef(
+    Autoplay({ delay: 2000, stopOnInteraction: true }),
+  );
   return (
     <Card
-      className={cn("overflow-hidden border-none", className)}
+      className={cn("overflow-hidden rounded-lg border-none py-0", className)}
       data-cy="ad-card"
     >
-      <CardBody className="relative size-full !p-0">
-        <Carousel
-          autoplay
-          dots
-          dotsClass="slick-dots absolute !bottom-1 !text-lg"
+      <CardContent className="relative size-full p-0">
+        <CarouselWithDots
+          plugins={[plugin.current]}
+          className="w-full"
+          onMouseEnter={plugin.current.stop}
+          onMouseLeave={plugin.current.reset}
         >
-          {images.map((image, index) => (
-            <CarouselItem
-              className="relative h-[200px]"
-              key={`${index + 1}`}
-              src={image}
-            />
-          ))}
-        </Carousel>
-      </CardBody>
+          <CarouselContent>
+            {images.map((image, index) => (
+              <CarouselItem key={image} className="relative h-[200px]">
+                <Image
+                  src={image}
+                  alt={`slide-${index}`}
+                  fill
+                  className="object-cover"
+                />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </CarouselWithDots>
+      </CardContent>
     </Card>
   );
 }

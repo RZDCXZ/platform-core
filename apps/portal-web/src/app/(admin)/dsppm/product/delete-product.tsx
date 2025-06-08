@@ -1,45 +1,50 @@
-import { Button } from "@repo/ui/button";
-import { X } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Check, X } from "lucide-react";
+
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 import { useProduct } from "./use-product";
 
 export function DeleteProductModal() {
-  const { deleteConfirmRef, toBeDelete, handleDelete } = useProduct();
+  const { showDeleteConfirm, toBeDelete, handleDelete } = useProduct();
   return (
-    <Modal backdrop ref={deleteConfirmRef}>
-      <form method="dialog">
-        <Button
-          aria-label="Close modal"
-          className="absolute right-2 top-2"
-          color="ghost"
-          shape="circle"
-          size="sm"
-        >
-          <X className="h-4" />
-        </Button>
-      </form>
-      <ModalHeader className="font-bold">确认删除</ModalHeader>
-      <ModalBody>
-        您即将删除产品 <b>{toBeDelete?.name}</b>。您确定要继续吗？
-      </ModalBody>
-      <ModalActions>
-        <form method="dialog">
-          <Button color="error" data-cy="delete-confirmation-cancel" size="sm">
-            取消
-          </Button>
-        </form>
-        <form method="dialog">
-          <Button
-            color="primary"
-            data-cy="delete-confirmation"
+    <AlertDialog open={!!toBeDelete}>
+      <AlertDialogContent className="bg-card gap-0 p-0">
+        <AlertDialogHeader className="border-b-[0.5px] border-[#2222220D] p-5">
+          <AlertDialogTitle className="text-sm font-medium">
+            确认删除
+          </AlertDialogTitle>
+          <AlertDialogDescription className="text-foreground/100 border-b-[0.5px] border-[#2222220D] p-5">
+            您即将删除产品 <b>{toBeDelete?.name}</b>。您确定要继续吗？
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter className="gap-3 px-5 py-3">
+          <AlertDialogAction
             onClick={handleDelete}
-            size="sm"
+            className="h-[32px] w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
           >
-            删除
-          </Button>
-        </form>
-      </ModalActions>
-    </Modal>
+            <Check className="size-4" />
+            确定
+          </AlertDialogAction>
+          <AlertDialogCancel
+            onClick={() => {
+              showDeleteConfirm();
+            }}
+            className="h-[32px] w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
+          >
+            <X className="size-4" />
+            取消
+          </AlertDialogCancel>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

@@ -1,7 +1,4 @@
-import { Button } from "@repo/ui/button";
-import { Dropdown, DropdownMenu, DropdownToggle } from "@repo/ui/dropdown";
-import { Bell, X } from "@repo/ui/icons";
-import { maskClassesFn } from "@repo/ui/mask";
+import { Bell, X } from "lucide-react";
 import Image from "next/image";
 
 import avatar1Img from "@/assets/images/avatars/1.png";
@@ -9,25 +6,30 @@ import avatar2Img from "@/assets/images/avatars/2.png";
 import avatar3Img from "@/assets/images/avatars/3.png";
 import avatar4Img from "@/assets/images/avatars/4.png";
 import avatar5Img from "@/assets/images/avatars/5.png";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 function NotificationButton() {
   return (
-    <Dropdown end vertical="bottom">
-      <DropdownToggle
-        button={false}
-        className="ui-btn ui-btn-circle ui-btn-ghost ui-btn-sm"
-      >
-        <Bell size={20} />
-      </DropdownToggle>
-      <DropdownMenu className="card card-compact m-1 w-96 p-3 shadow">
-        <div className="flex items-center justify-between px-2">
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          variant="ghost"
+          className="flex h-8 w-8 items-center justify-center"
+        >
+          <Bell className="h-5 w-5" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <div className="flex items-center justify-between p-2">
           <p className="text-base font-medium">Notification</p>
-          <Button
-            color="ghost"
-            shape="circle"
-            size="sm"
-            startIcon={<X size={16} />}
-          />
+          <Button color="ghost" size="sm">
+            <X size={16} />
+          </Button>
         </div>
         <div className="flex items-center justify-center">
           <div className="border-base-content/10 rounded-full border px-3 text-center">
@@ -38,7 +40,7 @@ function NotificationButton() {
           <div className="rounded-box hover:bg-base-content/5 my-0.5 flex cursor-pointer items-center gap-3 p-1.5 transition-all active:scale-[.98]">
             <Image
               alt=""
-              className={`bg-base-content/10 size-9 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
+              className="bg-base-content/10 size-9 p-0.5"
               src={avatar4Img}
             />
             <div className="grow">
@@ -51,7 +53,7 @@ function NotificationButton() {
           <div className="rounded-box hover:bg-base-content/5 my-0.5 flex cursor-pointer items-center gap-3 p-1.5 transition-all active:scale-[.98]">
             <Image
               alt=""
-              className={`bg-base-content/10 size-9 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
+              className="bg-base-content/10 size-9 p-0.5"
               src={avatar5Img}
             />
             <div className="grow">
@@ -71,7 +73,7 @@ function NotificationButton() {
           <div className="rounded-box hover:bg-base-content/5 my-0.5 flex cursor-pointer items-center gap-3 p-1.5 transition-all active:scale-[.98]">
             <Image
               alt=""
-              className={`bg-base-content/10 size-9 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
+              className="bg-base-content/10 size-9 p-0.5"
               src={avatar1Img}
             />
             <div className="grow">
@@ -84,7 +86,7 @@ function NotificationButton() {
           <div className="rounded-box hover:bg-base-content/5 my-0.5 flex cursor-pointer items-center gap-3 p-1.5 transition-all active:scale-[.98]">
             <Image
               alt=""
-              className={`bg-base-content/10 size-9 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
+              className="bg-base-content/10 size-9 p-0.5"
               src={avatar2Img}
             />
             <div className="grow">
@@ -98,7 +100,7 @@ function NotificationButton() {
           <div className="rounded-box hover:bg-base-content/5 my-0.5 flex cursor-pointer items-center gap-3 p-1.5 transition-all active:scale-[.98]">
             <Image
               alt=""
-              className={`bg-base-content/10 size-9 p-0.5 ${maskClassesFn({ variant: "circle" })}`}
+              className="bg-base-content/10 size-9 p-0.5"
               src={avatar3Img}
             />
             <div className="grow">
@@ -109,23 +111,15 @@ function NotificationButton() {
         </div>
         <hr className="border-base-content/10 -mx-2 mt-2" />
         <div className="flex items-center justify-between pt-2">
-          <Button
-            className="text-primary hover:bg-primary/10"
-            color="ghost"
-            size="sm"
-          >
+          <Button className="" size="sm">
             View All
           </Button>
-          <Button
-            className="text-base-content/80 hover:bg-base-content/10"
-            color="ghost"
-            size="sm"
-          >
+          <Button className="" size="sm">
             Mark as read
           </Button>
         </div>
-      </DropdownMenu>
-    </Dropdown>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 

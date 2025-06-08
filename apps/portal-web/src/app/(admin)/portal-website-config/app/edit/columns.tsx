@@ -1,21 +1,20 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
+import { Trash2 } from "lucide-react";
+
+import type { UpdateFieldDto } from "@/components/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
-} from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
-
+} from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import type { PortalApp } from "@/features/portal-website-config";
 import { permissions } from "@/lib/route";
 
 import { portalAppEditSchema } from "./schema";
-
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<PortalApp>();
 export const getPortalAppEditColumns = ({
@@ -125,7 +124,7 @@ export const getPortalAppEditColumns = ({
             { label: "是", value: "true" },
             { label: "否", value: "false" },
           ],
-          className: "w-full !w-[100px]",
+          className: "w-full w-[100px]!",
         }}
         rowIndex={row.index}
         schema={portalAppEditSchema.shape.showInList}
@@ -160,17 +159,15 @@ function PortalAppEditTableAction({
       >
         <Button
           aria-label="Dummy delete partner"
-          className="!text-error/70 hover:!bg-error/20"
-          color="ghost"
+          className="text-error/70! hover:bg-error/20!"
+          variant="ghost"
           data-cy="partner-delete-button"
           onClick={(event) => {
             event.stopPropagation();
             onDelete(id);
           }}
-          shape="square"
-          size="sm"
         >
-          <Trash size={16} />
+          <Trash2 size={20} className="size-5" />
         </Button>
       </PermissionGuard>
     </div>

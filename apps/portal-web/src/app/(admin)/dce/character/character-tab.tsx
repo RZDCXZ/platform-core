@@ -1,14 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { routes } from "@/lib/route";
 
 interface TabItem {
   label: string;
   url: string;
 }
+
 const tabItems: TabItem[] = [
   {
     label: "基本信息",
@@ -26,18 +27,33 @@ const tabItems: TabItem[] = [
 
 export default function CharacterTab() {
   const pathname = usePathname();
+  const router = useRouter();
+
+  // 根据当前路径确定活跃的标签页
+  const getCurrentTab = () =>
+    pathname || routes.apps.dce.character.baseInfo.path;
+
+  const handleTabChange = (url: string) => {
+    router.push(url);
+  };
 
   return (
-    <div className="flex items-start gap-8 text-[14px] leading-6">
-      {tabItems.map((tab) => (
-        <Link
-          className={tab.url === pathname ? "text-[#1677FF] underline" : ""}
-          href={tab.url}
-          key={tab.url}
-        >
-          {tab.label}
-        </Link>
-      ))}
-    </div>
+    <Tabs
+      className="bg-card !h-10 !min-h-10 justify-center overflow-hidden rounded-lg !border !px-4 shadow-sm"
+      value={getCurrentTab()}
+      onValueChange={handleTabChange}
+    >
+      <TabsList className="bg-card !p-0">
+        {tabItems.map((tab) => (
+          <TabsTrigger
+            className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 h-10 cursor-pointer px-4 text-sm !shadow-none"
+            key={tab.url}
+            value={tab.url}
+          >
+            {tab.label}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   );
 }

@@ -17,6 +17,11 @@ const nextConfig = {
     // your project has ESLint errors.
     ignoreDuringBuilds: true,
   },
+  logging: {
+    incomingRequests: {
+      ignore: [/\/src\//, /^\/_next.*/],
+    },
+  },
 };
 
 export default nextConfig;

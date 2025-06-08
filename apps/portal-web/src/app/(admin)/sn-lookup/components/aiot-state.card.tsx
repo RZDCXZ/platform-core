@@ -1,10 +1,14 @@
 "use client";
 
 import { copyToClipboard } from "@repo/ts-utils/helpers";
-import { Description, DescriptionTitle } from "@repo/ui/description";
-import { Copy } from "@repo/ui/icons";
-import { Tooltip } from "@repo/ui/tooltip";
+import { Copy, PackageOpen } from "lucide-react";
 
+import { Description, DescriptionTitle } from "@/components/description";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
 
 import { ContentCard } from "./content.card";
@@ -15,30 +19,40 @@ function AIoTStateCard({ gearStateResult }: { gearStateResult?: unknown }) {
     <ContentCard>
       <Description>
         <DescriptionTitle
+          className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
           title={
-            <div className="flex items-center justify-start">
+            <div className="flex items-center justify-between">
               AIoT 实时状态
-              <Tooltip dataTheme="light" message="复制" position="top">
-                <Copy
-                  className="cursor-pointer bg-[#e1e3e8] pl-2 text-[#005bf6]"
-                  onClick={() => {
-                    if (gearStateResult) {
-                      copyToClipboard(JSON.stringify(gearStateResult, null, 2));
-                      toaster.success("复制成功");
-                    }
-                  }}
-                />
+              <Tooltip>
+                <TooltipTrigger>
+                  <Copy
+                    className="text-foreground/60 cursor-pointer"
+                    onClick={() => {
+                      if (gearStateResult) {
+                        copyToClipboard(
+                          JSON.stringify(gearStateResult, null, 2),
+                        );
+                        toaster.success("复制成功");
+                      }
+                    }}
+                    size={14}
+                  />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>复制</p>
+                </TooltipContent>
               </Tooltip>
             </div>
           }
         />
         {gearStateResult ? (
-          <pre className="max-h-[600px] overflow-auto whitespace-pre-wrap">
+          <pre className="h-[600px] overflow-auto whitespace-pre-wrap p-5">
             {JSON.stringify(gearStateResult, null, 2)}
           </pre>
         ) : (
-          <div className="flex min-h-40 items-center justify-center">
-            无数据
+          <div className="text-foreground/60 gap-4.5 min-h-50 flex flex-col items-center justify-center">
+            <PackageOpen size={24} />
+            暂无数据
           </div>
         )}
       </Description>

@@ -1,10 +1,10 @@
 "use client";
 
-import { FormUpload, type FormUploadProps } from "@repo/ui/forms";
-import { FileType2, Package } from "@repo/ui/icons";
-import { type UploadMediaCustomAction } from "node_modules/@repo/ui/src/components/file-upload/types";
+import { FileType2, Package } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
+import { type UploadMediaCustomAction } from "@/components/file-upload/types";
+import { FormUpload, type FormUploadProps } from "@/components/forms/upload";
 import { type MediaAssets } from "@/features/character";
 import { type PresetLabelKey } from "@/features/resource-label";
 
@@ -13,30 +13,27 @@ import { ResourceInfoEditModal } from "./resource-info-edit-modal";
 import { ResourceSelectModal } from "./resource-select-modal";
 import { type ResourceInfoEditSchemaType } from "./schema";
 
-import type { FieldPath, FieldValues } from "react-hook-form";
-// eslint-disable-next-line import/order -- disable rule for this file
+import type { FieldValues } from "react-hook-form";
+// eslint-disable-next-line import/order -- disable rule for next line
 import type { ResourceSelectType } from "./resource-select-modal";
 
-type FormUploadWithResourceProps<
-  TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
-> = Omit<FormUploadProps<TFieldValues, TName>, "uploadMediaCustomActions"> & {
+type FormUploadWithResourceProps<T extends FieldValues> = Omit<
+  FormUploadProps<T>,
+  "uploadMediaCustomActions"
+> & {
   allowedResourceTypes?: ResourceSelectType[];
   presetLabelKeys?: PresetLabelKey[];
   onSyncResourceInfo?: (data: ResourceInfoEditSchemaType) => void;
   onlySync?: boolean; // 是否只同步到资源库
 };
 
-export function FormUploadWithResource<
-  TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
->({
+export function FormUploadWithResource<T extends FieldValues>({
   allowedResourceTypes,
   presetLabelKeys,
   onSyncResourceInfo,
   onlySync = true,
   ...rest
-}: FormUploadWithResourceProps<TFieldValues, TName>) {
+}: FormUploadWithResourceProps<T>) {
   const { control, name } = rest;
   const [fileName, setFileName] = useState<string>("");
   const [isEmpty, setIsEmpty] = useState<boolean>(
@@ -52,11 +49,11 @@ export function FormUploadWithResource<
     string,
     MediaAssetResourceType,
   ];
-  const formValues = control._formValues;
+  const formValues = control?._formValues;
   const defaultResourceInfo: Partial<ResourceInfoEditSchemaType> = {
-    settings: (formValues[field] as MediaAssets)[assetType]?.settings,
-    mimeType: (formValues[field] as MediaAssets)[assetType]?.mimeType,
-    url: (formValues[field] as MediaAssets)[assetType]?.url,
+    settings: (formValues?.[field] as MediaAssets)[assetType]?.settings,
+    mimeType: (formValues?.[field] as MediaAssets)[assetType]?.mimeType,
+    url: (formValues?.[field] as MediaAssets)[assetType]?.url,
     name: fileName,
   };
 

@@ -1,6 +1,8 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
+import { Trash2 } from "lucide-react";
+
+import { editCharacterBaseInfoSchema } from "@/app/(admin)/dce/character/schema";
 import {
   createColumnHelper,
   EditableCellColorPicker,
@@ -8,10 +10,8 @@ import {
   EditableCellSelect,
   EditableCellTextarea,
   type UpdateFieldDto,
-} from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
-
-import { editCharacterBaseInfoSchema } from "@/app/(admin)/dce/character/schema";
+} from "@/components/data-table";
+import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { Character } from "@/features/character";
@@ -33,7 +33,7 @@ export const getBaseInfoColumns = ({
   onDelete: (id: string) => void;
   canDelete: boolean;
   seriesOptions: { label: string; value: number }[];
-  tagOptions: { label: string; value: string }[];
+  tagOptions: { label: string; value: string; color: string }[];
   genderOptions: { label: string; value: string }[];
 }) => [
   columnHelper.accessor("name", {
@@ -68,6 +68,9 @@ export const getBaseInfoColumns = ({
         schema={editCharacterBaseInfoSchema.shape.avatar}
         table={table}
         updateField={handleUpdate}
+        uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
+        uploadItemClassName="w-19 h-19 rounded-full border-0"
+        uploadItemPreviewClassName="rounded-full"
       />
     ),
   }),
@@ -91,6 +94,9 @@ export const getBaseInfoColumns = ({
         schema={editCharacterBaseInfoSchema.shape.portraitPhotoUrl}
         table={table}
         updateField={handleUpdate}
+        uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
+        uploadItemClassName="w-19 h-19 rounded-full border-0"
+        uploadItemPreviewClassName="rounded-full"
       />
     ),
   }),
@@ -143,9 +149,6 @@ export const getBaseInfoColumns = ({
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="age"
-        editorProps={{
-          className: "w-full",
-        }}
         onlyNumber
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.age}
@@ -160,9 +163,6 @@ export const getBaseInfoColumns = ({
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="genderString"
-        editorProps={{
-          className: "w-full",
-        }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.genderString}
         table={table}
@@ -176,9 +176,6 @@ export const getBaseInfoColumns = ({
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="ageString"
-        editorProps={{
-          className: "w-full",
-        }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.ageString}
         table={table}
@@ -334,17 +331,15 @@ export const getBaseInfoColumns = ({
             <div className="inline-flex w-fit space-x-2">
               <Button
                 aria-label="Dummy delete partner"
-                className="!text-error/70 hover:!bg-error/20"
-                color="ghost"
+                className="text-error/70! hover:bg-error/20!"
+                variant="ghost"
                 data-cy="partner-delete-button"
                 onClick={(event) => {
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                shape="square"
-                size="sm"
               >
-                <Trash size={16} />
+                <Trash2 size={20} className="size-5" />
               </Button>
             </div>
           ),

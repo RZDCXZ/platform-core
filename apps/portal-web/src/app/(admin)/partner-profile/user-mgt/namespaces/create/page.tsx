@@ -14,11 +14,10 @@ export const metadata: Metadata = {
   title: "新建部门",
 };
 
-async function CreateNamespacePage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | undefined>;
+async function CreateNamespacePage(props: {
+  searchParams: Promise<Record<string, string | undefined>>;
 }) {
+  const searchParams = await props.searchParams;
   if (!searchParams.parent) {
     return notFound();
   }

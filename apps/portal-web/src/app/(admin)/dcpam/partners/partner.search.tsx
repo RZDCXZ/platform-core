@@ -1,13 +1,12 @@
 "use client";
 
-import { FormInput } from "@repo/ui/forms";
-
+import { usePartners } from "@/app/(admin)/dcpam/partners/use-partners";
+import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class.ts";
 import { SearchForm } from "@/components/search-form";
 
-import { usePartners } from "./use-partners";
-
 function PartnerSearchBar() {
-  const { reset, handleSearch, filterControl } = usePartners();
+  const { reset, handleSearch, filterForm } = usePartners();
 
   const searchColumns = [
     {
@@ -15,13 +14,12 @@ function PartnerSearchBar() {
       name: "name_like",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="name_like"
           name="name_like"
           placeholder="企业名称"
-          showClear
-          size="sm"
+          allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -30,13 +28,12 @@ function PartnerSearchBar() {
       name: "fullName_like",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="fullName_like"
           name="fullName_like"
           placeholder="企业全称"
-          showClear
-          size="sm"
+          allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -45,13 +42,12 @@ function PartnerSearchBar() {
       name: "loginNsKey",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="loginNsKey"
           name="loginNsKey"
           placeholder="命名空间"
-          showClear
-          size="sm"
+          allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -60,13 +56,12 @@ function PartnerSearchBar() {
       name: "loginEmailDomain",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="loginEmailDomain"
           name="loginEmailDomain"
           placeholder="登录邮箱域"
-          showClear
-          size="sm"
+          allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -75,13 +70,12 @@ function PartnerSearchBar() {
       name: "contactName",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="contactName"
           name="contactName"
           placeholder="企业联系人"
-          showClear
-          size="sm"
+          allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -90,13 +84,12 @@ function PartnerSearchBar() {
       name: "contactNum",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="contactNum"
           name="contactNum"
           placeholder="联系方式"
-          showClear
-          size="sm"
+          allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -108,6 +101,7 @@ function PartnerSearchBar() {
       isLoading={false}
       onReset={reset}
       onSearch={handleSearch}
+      form={filterForm}
     />
   );
 }

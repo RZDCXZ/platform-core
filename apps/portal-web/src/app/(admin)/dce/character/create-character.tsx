@@ -1,70 +1,74 @@
-import { Button } from "@repo/ui/button";
-import { FormLabel } from "@repo/ui/form";
-import { FormInput } from "@repo/ui/forms";
-import { X } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Check, Loader2, X } from "lucide-react";
 
-import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { FormInput } from "@/components/forms/input";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Form } from "@/components/ui/form";
 
 import { useCharacter } from "./use-character";
 
 export function CreateCharacterModal() {
-  const { createRef, createControl, handleCreateCharacter, isLoading } =
-    useCharacter();
+  const {
+    showCreateModal,
+    setShowCreateModal,
+    createForm,
+    handleCreateCharacter,
+    isLoading,
+  } = useCharacter();
 
   return (
-    <Modal backdrop ref={createRef}>
-      <form onSubmit={handleCreateCharacter}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2 !outline-none"
-            color="ghost"
-            shape="circle"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">创建角色</ModalHeader>
-        <ModalBody>
-          <FormLayout>
-            <FormContainer className="gap-8">
-              <FormItem>
-                <FormLabel htmlFor="name" title="角色名称" />
-                <FormInput
-                  className="w-full !border-0 focus:!outline-0"
-                  control={createControl}
-                  id="name"
-                  name="name"
-                  placeholder="角色名称"
+    <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
+      <DialogContent className="bg-card gap-0 p-0">
+        <DialogHeader className="border-b-[0.5px] border-[#2222220D] px-5 py-4">
+          <DialogTitle className="text-sm font-medium">新建角色</DialogTitle>
+        </DialogHeader>
+        <Form {...createForm}>
+          <form onSubmit={handleCreateCharacter}>
+            <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
+              <FormInput
+                name="name"
+                label="角色名"
+                control={createForm.control}
+                placeholder="请输入"
+              />
+            </div>
+            <DialogFooter className="gap-3 px-5 py-3">
+              <Button
+                color="primary"
+                disabled={isLoading}
+                size="sm"
+                type="submit"
+                className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
+              >
+                {isLoading ? (
+                  <Loader2 size={16} className="size-4 animate-spin" />
+                ) : (
+                  <Check size={16} className="size-4" />
+                )}
+                确定
+              </Button>
+              <DialogClose asChild>
+                <Button
+                  type="button"
+                  variant="outline"
                   size="sm"
-                />
-              </FormItem>
-            </FormContainer>
-          </FormLayout>
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button
-              color="error"
-              data-cy="delete-confirmation-cancel"
-              size="sm"
-            >
-              取消
-            </Button>
+                  className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
+                >
+                  <X size={16} className="size-4" />
+                  取消
+                </Button>
+              </DialogClose>
+            </DialogFooter>
           </form>
-          <Button
-            color="primary"
-            disabled={isLoading}
-            loading={isLoading}
-            size="sm"
-            type="submit"
-          >
-            确定
-          </Button>
-        </ModalActions>
-      </form>
-    </Modal>
+        </Form>
+      </DialogContent>
+    </Dialog>
   );
 }

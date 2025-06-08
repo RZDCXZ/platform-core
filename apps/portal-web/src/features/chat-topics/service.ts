@@ -59,3 +59,7 @@ export async function updateChatTopic(
   });
   return toChatTopic(res.data);
 }
+export async function getChatTopic(chatTopicId: string): Promise<ChatTopic> {
+  const res = await pal.getChatTopic({ path: { chatTopicId } });
+  return toChatTopic(res.data);
+}

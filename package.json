@@ -17,9 +17,9 @@
     "build:docker:admin-web": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-admin-web:main -f apps/admin-web/Dockerfile .",
     "build:docker:portal-web": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-portal-web:main -f apps/portal-web/Dockerfile .",
     "build:docker:storybook": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-storybook:main -f packages/ui/.storybook/Dockerfile .",
-    "test": "turbo test --ui tui --concurrency=5",
-    "test:e2e": "turbo test:e2e --ui tui --concurrency=5",
-    "lint": "turbo lint --ui tui --concurrency=5",
+    "test": "turbo test --ui tui --concurrency=3",
+    "test:e2e": "turbo test:e2e --ui tui --concurrency=3",
+    "lint": "turbo lint --ui tui --concurrency=3",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "prepare": "husky",
     "gen:sdk": "turbo gen:sdk --ui tui --concurrency=5",
@@ -53,7 +53,6 @@
       "@nestjs/schematics": "9.2.0",
       "axios": "1.6.7",
       "chokidar": "3.5.3",
-      "eslint": "8.57.1",
       "reflect-metadata": "0.1.14",
       "typescript": "5.5.4"
     },
@@ -67,9 +66,6 @@
         "require-from-string"
       ]
     }
-  },
-  "peerDependencies": {
-    "eslint-plugin-import": "^2.28.1"
   },
   "patchedDependencies": {
     "@testboxlab/react-bubble-chart-d3@2.2.1": "apps/admin-web/patches/@testboxlab__react-bubble-chart-d3@2.2.1.patch"

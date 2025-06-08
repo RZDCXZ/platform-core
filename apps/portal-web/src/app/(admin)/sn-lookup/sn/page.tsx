@@ -22,11 +22,7 @@ function SnSearchPage() {
       className="h-full"
       title="SN 检索"
     >
-      <div className="bg-base-100 flex h-full items-center justify-center rounded-[8px]">
-        <div className="mt-[-25vh] w-full max-w-lg">
-          <SnSearch />
-        </div>
-      </div>
+      <SnSearch />
     </PageContainer>
   );
 }

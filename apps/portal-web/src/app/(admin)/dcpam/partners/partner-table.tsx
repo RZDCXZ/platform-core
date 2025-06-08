@@ -1,12 +1,13 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
-import { ControlledDataTable } from "@repo/ui/data-table";
+import React from "react";
 
+import { partnerColumns } from "@/app/(admin)/dcpam/partners/partner-columns";
+import { PartnerTopicTableToolbar } from "@/app/(admin)/dcpam/partners/partner-topic-table-toolbar.tsx";
+import { usePartners } from "@/app/(admin)/dcpam/partners/use-partners";
+import { NakedCard } from "@/components/card-container";
+import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
-
-import { partnerColumns } from "./partner-columns";
-import { usePartners } from "./use-partners";
 
 function PartnerTable() {
   const {
@@ -22,8 +23,8 @@ function PartnerTable() {
   const columns = partnerColumns();
 
   return (
-    <Card>
-      <CardBody>
+    <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+      <div className="bg-card grow overflow-auto">
         <ControlledDataTable
           columns={columns}
           data={partners}
@@ -34,9 +35,12 @@ function PartnerTable() {
           pageSize={pageSize}
           sorting={sorting ? stringToSortingState(sorting) : []}
           total={total}
+          tableScroll={false}
+          showPagination={false}
+          toolbarComponent={PartnerTopicTableToolbar}
         />
-      </CardBody>
-    </Card>
+      </div>
+    </NakedCard>
   );
 }
 

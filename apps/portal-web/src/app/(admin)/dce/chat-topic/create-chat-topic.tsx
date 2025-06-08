@@ -1,66 +1,79 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { FormLabel } from "@repo/ui/form";
-import { FormInput } from "@repo/ui/forms";
-import { X } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Loader2, Check, X } from "lucide-react";
 
-import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { FormInput } from "@/components/forms/input";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Form } from "@/components/ui/form";
 
 import { useChatTopic } from "./use-chat-topic";
 
 export function CreateChatTopicModal() {
-  const { createRef, createControl, handleCreateChatTopic, isLoading } =
-    useChatTopic();
+  const {
+    showCreateModal,
+    setShowCreateModal,
+    createForm,
+    handleCreateChatTopic,
+    isLoading,
+  } = useChatTopic();
 
   return (
-    <Modal backdrop ref={createRef}>
-      <form onSubmit={handleCreateChatTopic}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2 !outline-none"
-            color="ghost"
-            shape="circle"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">创建聊天主题</ModalHeader>
-        <ModalBody>
-          <FormLayout>
-            <FormContainer className="gap-8">
-              <FormItem>
-                <FormLabel htmlFor="title" title="聊天主题标题" />
-                <FormInput
-                  className="w-full !border-0 focus:!outline-0"
-                  control={createControl}
-                  id="title"
-                  name="title"
-                  placeholder="聊天主题标题"
+    <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
+      <DialogContent className="bg-card gap-0 p-0">
+        <DialogHeader className="border-b-[0.5px] border-[#2222220D] px-5 py-4">
+          <DialogTitle className="text-sm font-medium">
+            新建聊天主题
+          </DialogTitle>
+        </DialogHeader>
+        <Form {...createForm}>
+          <form onSubmit={handleCreateChatTopic}>
+            <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
+              <FormInput
+                name="title"
+                label="聊天主题标题"
+                control={createForm.control}
+                placeholder="请输入"
+              />
+            </div>
+
+            <DialogFooter className="gap-3 px-5 py-3">
+              <Button
+                color="primary"
+                disabled={isLoading}
+                size="sm"
+                type="submit"
+                className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
+              >
+                {isLoading ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <Check className="size-4" />
+                )}
+                确定
+              </Button>
+              <DialogClose asChild>
+                <Button
+                  type="button"
+                  variant="outline"
                   size="sm"
-                />
-              </FormItem>
-            </FormContainer>
-          </FormLayout>
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button
-              color="error"
-              data-cy="delete-confirmation-cancel"
-              size="sm"
-            >
-              取消
-            </Button>
+                  className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
+                >
+                  <X className="size-4" />
+                  取消
+                </Button>
+              </DialogClose>
+            </DialogFooter>
           </form>
-          <Button color="primary" disabled={isLoading} size="sm" type="submit">
-            确定
-          </Button>
-        </ModalActions>
-      </form>
-    </Modal>
+        </Form>
+      </DialogContent>
+    </Dialog>
   );
 }

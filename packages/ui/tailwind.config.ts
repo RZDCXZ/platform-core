@@ -1,4 +1,3 @@
-import sharedConfig from "@repo/tailwind-config";
 import daisyuiPlugin from "daisyui";
 import type { Config } from "tailwindcss";
 import plugin from "tailwindcss/plugin";
@@ -26,7 +25,6 @@ const config: Pick<
     "./.storybook/**/*.{js,jsx,ts,tsx,mdx}",
   ],
   prefix: "ui-",
-  presets: [sharedConfig],
   plugins: [daisyuiPlugin, myPlugin],
   darkMode: "class",
   daisyui: getDaisyUIConfig(),

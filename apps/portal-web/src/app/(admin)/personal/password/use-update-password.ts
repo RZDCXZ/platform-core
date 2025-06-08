@@ -23,13 +23,15 @@ const useUpdatePassword = () => {
 
   type FormSchemaType = z.infer<typeof formSchema>;
 
-  const { control, handleSubmit, setError } = useForm<FormSchemaType>({
+  const form = useForm<FormSchemaType>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       oldPassword: "",
       newPassword: "",
     },
   });
+
+  const { handleSubmit, setError, control } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
@@ -58,6 +60,7 @@ const useUpdatePassword = () => {
     isLoading,
     control,
     onSubmit,
+    form,
   };
 };
 

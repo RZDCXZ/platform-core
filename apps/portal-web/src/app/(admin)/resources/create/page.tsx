@@ -40,6 +40,7 @@ async function CreateResourcePage() {
         },
       ]}
       title="新建资源"
+      contentClassName="bg-transparent"
     >
       <CreateResourceProvider id={id} labels={labels}>
         <CreateResource />

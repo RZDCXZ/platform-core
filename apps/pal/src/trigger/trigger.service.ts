@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { Model } from "mongoose";
+import { isValidObjectId, Model } from "mongoose";
 
 import { CharacterService } from "src/character";
 import { ChatTopicService } from "src/chat-topic";
@@ -90,22 +90,75 @@ export class TriggerService {
       .exec();
   }
 
-  get(id: string): Promise<TriggerDocument> {
-    return this.triggerModel.findById(id).exec();
+  get(searchCriteria: string): Promise<TriggerDocument> {
+    // 检查是否是有效的 MongoDB ObjectId
+    if (isValidObjectId(searchCriteria)) {
+      return this.triggerModel.findById(searchCriteria).exec();
+    } else {
+      // 检查是否符合 prop:value 格式
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value }; // 构造查询条件
+        return this.triggerModel.findOne(query).exec();
+      }
+    }
+    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
   }
 
   async update(
-    id: string,
+    searchCriteria: string,
     updateDto: UpdateTriggerDto,
   ): Promise<TriggerDocument> {
     await this.checkTarget(updateDto.type, updateDto.target);
-    return this.triggerModel
-      .findByIdAndUpdate(id, updateDto, { new: true })
-      .exec();
+
+    // 检查是否是有效的 MongoDB ObjectId
+    if (isValidObjectId(searchCriteria)) {
+      return this.triggerModel
+        .findByIdAndUpdate(searchCriteria, updateDto, {
+          new: true,
+        })
+        .exec();
+    } else {
+      // 检查是否符合 prop:value 格式
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value }; // 构造查询条件
+        return this.triggerModel
+          .findOneAndUpdate(query, updateDto, {
+            new: true,
+          })
+          .exec();
+      }
+    }
+    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
   }
 
-  async delete(id: string) {
-    const trigger = await this.triggerModel.findByIdAndDelete(id).exec();
+  async delete(searchCriteria: string) {
+    let trigger: TriggerDocument | null = null;
+    // 检查是否是有效的 MongoDB ObjectId
+    if (isValidObjectId(searchCriteria)) {
+      trigger = await this.triggerModel
+        .findByIdAndDelete(searchCriteria, { new: true })
+        .exec();
+    } else {
+      // 检查是否符合 prop:value 格式
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value }; // 构造查询条件
+        trigger = await this.triggerModel
+          .findOneAndDelete(query, { new: true })
+          .exec();
+      }
+    }
+    if (!trigger) {
+      return;
+    }
+
     if (
       trigger.type === TriggerType.CHARACTER ||
       trigger.type === TriggerType.CHARACTER_AD ||

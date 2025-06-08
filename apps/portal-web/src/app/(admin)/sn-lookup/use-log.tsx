@@ -11,6 +11,7 @@ import {
   SORTING_ASC,
   SORTING_DESC,
 } from "@/app/(admin)/sn-lookup/constants";
+import type { SortingState } from "@/components/data-table";
 import dayjs from "@/dayjs-config";
 import type { DeviceLog, DeviceLogType } from "@/features/device-logs";
 import {
@@ -21,7 +22,6 @@ import {
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
 import type { Dayjs } from "@repo/ts-utils/dayjs";
-import type { SortingState } from "@repo/ui/data-table";
 
 export type DeviceLogWithContent = DeviceLog & {
   content: string;

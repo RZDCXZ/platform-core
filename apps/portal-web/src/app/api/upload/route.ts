@@ -94,6 +94,7 @@ export const POST = async (req: NextRequest) => {
       },
     });
   } catch (error) {
+    console.error("Upload error:", error);
     return NextResponse.json(
       {
         success: false,

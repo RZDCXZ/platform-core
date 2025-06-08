@@ -1,12 +1,16 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { createColumnHelper } from "@repo/ui/data-table";
-import { Smile } from "@repo/ui/icons";
-import { Tooltip } from "@repo/ui/tooltip";
+import { Bird } from "lucide-react";
 import Link from "next/link";
 
+import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Partner } from "@/features/partner";
 import { routes } from "@/lib/route";
 
@@ -41,26 +45,21 @@ function PartnerTableAction({ id }: { id: string }) {
   return (
     <div className="inline-flex w-fit space-x-2">
       <PermissionGuard
-        requiredPermissions={[routes.apps.dcpam.partner.show.permission]}
+        requiredPermissions={routes.apps.dcpam.partner.show.permission}
       >
         <Link
           aria-label="Show partner link"
           href={routes.apps.dcpam.partner.character.view.path(id)}
         >
-          <Tooltip
-            color="secondary"
-            dataTheme="light"
-            message="角色"
-            position="top"
-          >
-            <Button
-              aria-label="Show role"
-              color="ghost"
-              shape="square"
-              size="sm"
-            >
-              <Smile className="text-base-content/70" size={16} />
-            </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button aria-label="Show role" variant="ghost" size="sm">
+                <Bird className="aspect-square shrink-0" size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>角色</p>
+            </TooltipContent>
           </Tooltip>
         </Link>
       </PermissionGuard>

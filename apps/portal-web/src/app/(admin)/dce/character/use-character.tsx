@@ -2,9 +2,10 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState, UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import {
   CharacterTypeEnum,
@@ -35,7 +36,6 @@ import type {
   CreateCharacterSchemaType,
   SearchDceCharacterSchemaType,
 } from "./schema";
-import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   pageSize: number;
@@ -64,8 +64,7 @@ const useHook = ({
   const searchParams = useSearchParams();
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const createRef = useRef<HTMLDialogElement>(null);
-  const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
+  const [showCreateModal, setShowCreateModal] = useState<boolean>(false);
   const [toBeDelete, setToBeDelete] = useState<Character>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
@@ -102,6 +101,7 @@ const useHook = ({
       tags.map((item) => ({
         label: item.name,
         value: item.id,
+        color: item.color,
       })),
     [tags],
   );
@@ -124,13 +124,7 @@ const useHook = ({
     [series],
   );
 
-  const {
-    control: filterControl,
-    handleSubmit,
-    reset,
-    setValue,
-    getValues,
-  } = useForm<SearchDceCharacterSchemaType>({
+  const filterForm = useForm<SearchDceCharacterSchemaType>({
     resolver: zodResolver(searchDceCharacterSchema),
     defaultValues: {
       voiceId: "",
@@ -140,6 +134,8 @@ const useHook = ({
       name: "",
     },
   });
+
+  const { handleSubmit, reset, setValue, getValues } = filterForm;
 
   useEffect(() => {
     parseAndSetFormValues<SearchDceCharacterSchemaType>(
@@ -191,10 +187,11 @@ const useHook = ({
         [columnId]: value,
       });
       if (response.success) {
+        toaster.success("角色列表更新成功");
       } else {
         toaster.error(response.message || "角色列表更新失败");
       }
-    } catch (error) {
+    } catch {
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
@@ -217,27 +214,28 @@ const useHook = ({
         animator,
       });
       if (response.success) {
+        toaster.success("角色列表更新成功");
       } else {
         toaster.error(response.message || "角色列表更新失败");
       }
-    } catch (error) {
+    } catch {
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
     }
   };
 
-  const {
-    control: createControl,
-    handleSubmit: handleSubmitCreate,
-    reset: resetCreate,
-    setError: setErrorCreate,
-  } = useForm<CreateCharacterSchemaType>({
+  const createForm = useForm<CreateCharacterSchemaType>({
     resolver: zodResolver(createCharacterSchema),
     defaultValues: {
       name: "",
     },
   });
+  const {
+    handleSubmit: handleSubmitCreate,
+    reset: resetCreate,
+    setError: setErrorCreate,
+  } = createForm;
 
   const handleCreateCharacter = handleSubmitCreate(async (data) => {
     setIsLoading(true);
@@ -249,7 +247,7 @@ const useHook = ({
       toaster.success("角色创建成功");
       resetCreate();
       reset();
-      createRef.current?.close();
+      setShowCreateModal(false);
     } else if (response.errors) {
       Object.entries(response.errors).forEach(([key, value]) => {
         setErrorCreate(key as keyof CreateCharacterSchemaType, {
@@ -279,21 +277,26 @@ const useHook = ({
     setCanEdit(editPermission);
   }, [user?.permissions]);
 
-  const showDeleteConfirm = (id: Character["id"]) => {
-    deleteConfirmRef.current?.showModal();
-    setToBeDelete(characters.find(({ id: cid }) => cid === id));
+  const showDeleteConfirm = (id?: Character["id"]) => {
+    if (!id) {
+      setToBeDelete(undefined);
+    } else {
+      setToBeDelete(characters.find(({ id: cid }) => cid === id));
+    }
   };
 
   const handleDelete = async () => {
     if (toBeDelete) {
+      setIsLoading(true);
       try {
         const response = await deleteCharacterAction(toBeDelete.id);
         if (response.success) {
           toaster.success("角色删除成功");
+          showDeleteConfirm();
         } else {
           toaster.error(response.message || "角色删除失败");
         }
-      } catch (error) {
+      } catch {
         toaster.error("删除失败，请重试");
       } finally {
         setIsLoading(false);
@@ -306,7 +309,7 @@ const useHook = ({
     pageSize,
     sorting,
     total,
-    filterControl,
+    filterForm,
     handleSearch,
     reset,
     voiceOptions,
@@ -317,11 +320,11 @@ const useHook = ({
     handleSortChange,
     handlePageChange,
     handleUpdateCharacter,
-    createControl,
+    createForm,
     handleCreateCharacter,
-    createRef,
+    showCreateModal,
+    setShowCreateModal,
     isLoading,
-    deleteConfirmRef,
     canDelete,
     canEdit,
     toBeDelete,

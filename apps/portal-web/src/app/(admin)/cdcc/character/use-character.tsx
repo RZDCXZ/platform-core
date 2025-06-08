@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState } from "@/components/data-table";
 import type { Tag, Character } from "@/features/character";
 import type { ChatTopic } from "@/features/chat-topics";
 import {
@@ -17,7 +18,6 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { searchCharacterSchema } from "./schema";
 
 import type { SearchCharacterSchemaType } from "./schema";
-import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   tags: Tag[];
@@ -56,13 +56,7 @@ const useHook = ({
       })),
     [chatTopics],
   );
-  const {
-    control: filterControl,
-    setValue,
-    reset,
-    handleSubmit,
-    getValues,
-  } = useForm({
+  const filterForm = useForm({
     resolver: zodResolver(searchCharacterSchema),
     defaultValues: {
       name_like: "",
@@ -77,6 +71,8 @@ const useHook = ({
       chatTopicTitle: [],
     },
   });
+  const { setValue, reset, handleSubmit, getValues } = filterForm;
+
   useEffect(() => {
     parseAndSetFormValues<SearchCharacterSchemaType>(
       searchParams,
@@ -117,7 +113,6 @@ const useHook = ({
     characters,
     tagsOptions,
     chatTopicOptions,
-    filterControl,
     handleSearch,
     handlePageChange,
     handleSortChange,
@@ -125,6 +120,7 @@ const useHook = ({
     pageIndex,
     pageSize,
     sorting,
+    filterForm,
   };
 };
 

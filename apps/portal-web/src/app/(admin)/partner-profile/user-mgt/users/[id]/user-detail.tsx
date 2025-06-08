@@ -1,20 +1,19 @@
-import { Badge } from "@repo/ui/badge";
-import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from "@repo/ui/description";
-
+} from "@/components/description";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { getRoleText } from "@/features/role";
 import type { User } from "@/features/user";
 
 function UserDetail({ user }: { user: User }) {
   return (
-    <Card>
-      <CardBody>
+    <Card className="w-[744px] rounded-lg py-5">
+      <CardContent>
         <Description>
-          <DescriptionContent className="lg:grid-cols-2">
+          <DescriptionContent>
             <DescriptionItem key="1" label="邮箱:">
               {user.email || "--"}
             </DescriptionItem>
@@ -22,9 +21,9 @@ function UserDetail({ user }: { user: User }) {
               {user.roles?.length
                 ? user.roles.map((role, index) => (
                     <Badge
-                      className="!text-base-content/80 mb-2 mr-2"
+                      className="!text-foreground mb-2 mr-2 rounded-lg"
                       key={`role-${index + 1}`}
-                      size="md"
+                      variant="secondary"
                     >
                       {getRoleText(role)}
                     </Badge>
@@ -33,7 +32,7 @@ function UserDetail({ user }: { user: User }) {
             </DescriptionItem>
           </DescriptionContent>
         </Description>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

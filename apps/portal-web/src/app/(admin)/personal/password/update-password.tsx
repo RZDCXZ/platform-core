@@ -1,84 +1,70 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { Card, CardBody } from "@repo/ui/cards";
-import { FormLabel } from "@repo/ui/form";
-import { FormInputPassword } from "@repo/ui/forms";
-import { Check, KeyRound } from "@repo/ui/icons";
-import React from "react";
+import { Loader2, Save, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 
-import {
-  FormContainer,
-  FormLayout,
-  FormItem,
-  FormAction,
-} from "@/components/edit-form";
+import { FormPasswordInput } from "@/components/forms/password-input";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Form } from "@/components/ui/form";
 
 import { useUpdatePassword } from "./use-update-password";
 
 export function UpdatePassword() {
-  const { isLoading, control, onSubmit } = useUpdatePassword();
+  const { isLoading, control, onSubmit, form } = useUpdatePassword();
+  const router = useRouter();
 
   return (
-    <Card>
-      <CardBody>
-        <form onSubmit={onSubmit}>
-          <FormLayout className="lg:grid-cols-4">
-            <FormContainer className="gap-8">
-              <FormItem>
-                <FormLabel htmlFor="oldPassword" title="旧密码:" />
-                <FormInputPassword
-                  borderOffset={false}
-                  bordered={false}
-                  className="w-full focus:!border-transparent focus:!outline-0"
-                  control={control}
-                  data-cy="old-password-input"
-                  id="oldPassword"
-                  name="oldPassword"
-                  placeholder="请输入旧密码"
-                  showClear={false}
-                  size="sm"
-                  startIcon={
-                    <KeyRound className="text-base-content/80" size={18} />
-                  }
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="newPassword" title="新密码:" />
-                <FormInputPassword
-                  borderOffset={false}
-                  bordered={false}
-                  className="w-full focus:!border-transparent focus:!outline-0"
-                  control={control}
-                  data-cy="new-password-input"
-                  id="newPassword"
-                  name="newPassword"
-                  placeholder="请输入新密码"
-                  showClear={false}
-                  size="sm"
-                  startIcon={
-                    <KeyRound className="text-base-content/80" size={18} />
-                  }
-                />
-              </FormItem>
-            </FormContainer>
-            <FormAction className="justify-start">
-              <Button
-                className="w-full lg:w-[calc(25%-44px)]"
-                color="primary"
-                data-cy="submit-button"
-                disabled={isLoading}
-                loading={isLoading}
-                size="sm"
-                startIcon={<Check size={18} />}
-                type="submit"
-              >
-                保存
-              </Button>
-            </FormAction>
-          </FormLayout>
-        </form>
-      </CardBody>
-    </Card>
+    <Form {...form}>
+      <form onSubmit={onSubmit} className="bg-background flex flex-col gap-6">
+        <Card className="w-[360px] rounded-lg border-[0.5px] p-5 shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
+          <CardContent className="p-0! flex flex-col gap-6">
+            <FormPasswordInput
+              label="旧密码"
+              control={control}
+              data-cy="old-password-input"
+              id="oldPassword"
+              name="oldPassword"
+              placeholder="请输入"
+            />
+            <FormPasswordInput
+              label="新密码"
+              control={control}
+              data-cy="new-password-input"
+              id="newPassword"
+              name="newPassword"
+              placeholder="请输入"
+            />
+          </CardContent>
+        </Card>
+        <div className="flex gap-3">
+          <Button
+            className="h-8 w-[70px] gap-2 rounded-lg text-[12px] leading-[18px]"
+            color="primary"
+            data-cy="submit-button"
+            disabled={isLoading}
+            type="submit"
+          >
+            {isLoading ? (
+              <Loader2 className="animate-spin" size={12} />
+            ) : (
+              <Save size={12} />
+            )}
+            保存
+          </Button>
+          <Button
+            className="h-8 w-[70px] gap-2 rounded-lg border-[0.5px] bg-transparent text-[12px] leading-[18px]"
+            variant="outline"
+            onClick={() => {
+              router.back();
+            }}
+            type="button"
+          >
+            <X size={12} />
+            取消
+          </Button>
+        </div>
+      </form>
+    </Form>
   );
 }

@@ -1,17 +1,20 @@
 "use client";
 
-import { EditableCellCustomForm, type TableType } from "@repo/ui/data-table";
-import { FilePreview } from "@repo/ui/file-preview";
-import { Check } from "@repo/ui/icons";
+import { Check } from "lucide-react";
 import {
   type Control,
+  FormProvider,
   type Path,
   type PathValue,
   useForm,
   type UseFormSetValue,
 } from "react-hook-form";
 
-import { FormItem } from "@/components/edit-form";
+import {
+  EditableCellCustomForm,
+  type TableType,
+} from "@/components/data-table";
+import { FilePreview } from "@/components/file-preview";
 import type { Asset, MediaAssets } from "@/features/character/types";
 
 import { FormUploadWithResource } from "./form-upload-with-resource";
@@ -60,7 +63,7 @@ export const hasAnyAsset = (mediaAssets?: MediaAssets): boolean => {
 const renderAsset = (asset?: Asset) => {
   if (!asset?.url) {
     return (
-      <div className="flex size-[96px] items-center justify-center text-black/35">
+      <div className="flex size-[56px] items-center justify-center text-black/35">
         无
       </div>
     );
@@ -76,7 +79,7 @@ export function MediaAssetsView({
 }) {
   return (
     <div className="w-full">
-      <div className="grid grid-cols-6 gap-4 border-b bg-black/5 py-2 font-medium">
+      <div className="border-border text-foreground/60 grid grid-cols-6 gap-4 border-b-[0.5px] border-t-[0.5px] bg-transparent py-4 text-sm font-medium leading-5">
         <div className="col-span-1" />
         <div className="col-span-1 text-center">图片</div>
         <div className="col-span-1 text-center">GIF</div>
@@ -85,8 +88,8 @@ export function MediaAssetsView({
         <div className="col-span-1 text-center">已填</div>
       </div>
       {mediaAssets.map((item) => (
-        <div key={item.field} className="grid grid-cols-6 gap-4 border-b py-2">
-          <div className="col-span-1 flex items-center justify-center font-medium">
+        <div key={item.field} className="grid grid-cols-6 gap-4 border-b py-3">
+          <div className="col-span-1 flex items-center justify-center text-sm font-normal leading-5">
             {item.label}
           </div>
           <div className="col-span-1 flex items-center justify-center">
@@ -142,68 +145,67 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
       : [];
 
     return (
-      <FormItem className="m-0">
-        <FormUploadWithResource
-          accept={accept}
-          allowedResourceTypes={allowedResourceTypes}
-          className="!gap-0"
-          control={control}
-          defaultFiles={defaultFiles}
-          dir={dir}
-          listType="media"
-          mode="media"
-          name={`${field}.${assetType}` as Path<T>}
-          hashFile
-          onlySync={false}
-          onUploadResult={(files) => {
-            if (files.length > 0) {
-              const uploadedFile = files[0];
-              const { url, mimeType } = uploadedFile;
+      <FormUploadWithResource
+        accept={accept}
+        allowedResourceTypes={allowedResourceTypes}
+        className="gap-0!"
+        control={control}
+        defaultFiles={defaultFiles}
+        dir={dir}
+        listType="media"
+        mode="media"
+        onlySync={false}
+        uploadItemClassName="size-24"
+        name={`${field}.${assetType}` as Path<T>}
+        hashFile
+        onUploadResult={(files) => {
+          if (files.length > 0) {
+            const uploadedFile = files[0];
+            const { url, mimeType } = uploadedFile;
 
-              // 获取当前字段的所有值
-              const formValues = { ...control._formValues };
-
-              // 确保字段存在
-              if (!formValues[field]) {
-                formValues[field] = {};
-              }
-
-              // 更新特定资源类型，保留其他类型
-              // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- 历史遗留问题
-              setValue(field as Path<T>, {
-                ...formValues[field],
-                [assetType]: {
-                  url,
-                  mimeType,
-                },
-              });
-            }
-          }}
-          onSyncResourceInfo={(data) => {
-            const { settings, mimeType } = data;
+            // 获取当前字段的所有值
             const formValues = { ...control._formValues };
-            const defaultValue = formValues[field] as MediaAssets;
 
-            setValue(
-              field as Path<T>,
-              {
-                ...defaultValue,
-                [assetType]: {
-                  url: defaultValue[assetType]?.url || "",
-                  mimeType,
-                  settings,
-                },
-              } as PathValue<T, Path<T>>,
-            );
-          }}
-        />
-      </FormItem>
+            // 确保字段存在
+            if (!formValues[field]) {
+              formValues[field] = {};
+            }
+
+            // 更新特定资源类型，保留其他类型
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- 历史遗留问题
+            setValue(field as Path<T>, {
+              ...formValues[field],
+              [assetType]: {
+                url,
+                mimeType,
+              },
+            });
+          }
+        }}
+        onSyncResourceInfo={(data) => {
+          const { settings, mimeType } = data;
+          const formValues = { ...control._formValues };
+          const defaultValue = formValues[field] as MediaAssets;
+
+          setValue(
+            field as Path<T>,
+            {
+              ...defaultValue,
+              [assetType]: {
+                url: defaultValue[assetType]?.url || "",
+                mimeType,
+                settings,
+              },
+            } as PathValue<T, Path<T>>,
+          );
+        }}
+      />
     );
   };
 
   return (
     <div className="w-full">
-      <div className="grid grid-cols-6 gap-4 border-b bg-black/5 py-2 font-medium">
+      <div className="border-border text-foreground/60 grid grid-cols-6 gap-4 border-b-[0.5px] border-t-[0.5px] bg-transparent py-4 text-sm font-medium leading-5">
         <div className="col-span-1" />
         <div className="col-span-1 text-center">图片</div>
         <div className="col-span-1 text-center">GIF</div>
@@ -212,8 +214,8 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
         <div className="col-span-1 text-center">已填</div>
       </div>
       {mediaAssets.map((item) => (
-        <div key={item.field} className="grid grid-cols-6 gap-4 border-b py-2">
-          <div className="col-span-1 flex items-center justify-center font-medium">
+        <div key={item.field} className="grid grid-cols-6 gap-4 border-b py-3">
+          <div className="col-span-1 flex items-center justify-center text-sm font-normal leading-5">
             {item.label}
           </div>
           <div className="col-span-1 flex items-center justify-center">
@@ -281,7 +283,7 @@ export function MediaAssetsEditCell({
     }
   });
 
-  const { handleSubmit, control, reset, formState, setValue } = useForm<
+  const form = useForm<
     Record<
       string,
       Record<string, { url: string; mimeType: string; settings: string }>
@@ -291,7 +293,7 @@ export function MediaAssetsEditCell({
   });
 
   const handleUpdate = async () => {
-    await handleSubmit((data) => {
+    await form.handleSubmit((data) => {
       // 先更新本地表格数据
       // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里是为了确保 row 和 table 存在
       if (table && row) {
@@ -306,23 +308,25 @@ export function MediaAssetsEditCell({
   };
 
   return (
-    <EditableCellCustomForm
-      onEdit={reset}
-      table={table}
-      onSubmit={async () => {
-        await handleUpdate();
-        return formState.isValid;
-      }}
-      renderEdit={() => (
-        <MediaAssetsEdit
-          mediaAssets={mediaAssets}
-          control={control}
-          setValue={setValue}
-          dir={dir}
-        />
-      )}
-      renderView={() => <MediaAssetsView mediaAssets={mediaAssets} />}
-      title="多媒体资源"
-    />
+    <FormProvider {...form}>
+      <EditableCellCustomForm
+        onEdit={form.reset}
+        table={table}
+        onSubmit={async () => {
+          await handleUpdate();
+          return form.formState.isValid;
+        }}
+        renderEdit={() => (
+          <MediaAssetsEdit
+            mediaAssets={mediaAssets}
+            control={form.control}
+            setValue={form.setValue}
+            dir={dir}
+          />
+        )}
+        renderView={() => <MediaAssetsView mediaAssets={mediaAssets} />}
+        title="多媒体资源"
+      />
+    </FormProvider>
   );
 }

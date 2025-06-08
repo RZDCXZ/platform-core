@@ -1,12 +1,17 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { Drawer } from "@repo/ui/drawer";
-import { Download, Plus } from "@repo/ui/icons";
+import { Download, Plus } from "lucide-react";
 
 import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { ExportModal } from "@/components/xlsx-export-modal";
 import dayjs from "@/dayjs-config";
 import { permissions } from "@/lib/route";
@@ -15,52 +20,58 @@ import { CreateTriggerModal } from "./create-trigger";
 import { DeleteTriggerModal } from "./delete-trigger";
 import { triggerExportColumns } from "./trigger-column";
 import { TriggerEditTable } from "./trigger-edit-table";
+import TriggerSearchBar from "./trigger-search";
 
 export default function TriggerInfoDrawer() {
   const { openDrawer, setOpenDrawer, character } = useCharacter();
-  const { createTriggerRef, exportVisible, setExportVisible, handleExport } =
+  const { setShowCreateModal, exportVisible, setExportVisible, handleExport } =
     useTrigger();
 
-  const side = (
-    <div className="flex h-full w-[666px] flex-col gap-6 bg-white p-6 text-[14px]">
-      <div className="flex-none font-semibold">{`${character?.name} 的触发器`}</div>
-      <div className="flex items-center justify-start gap-6">
-        <PermissionGuard requiredPermissions={[permissions.dce.create]}>
-          <Button
-            className="flex items-center justify-center gap-[10px] !outline-none"
-            onClick={() => createTriggerRef.current?.showModal()}
-            size="sm"
-          >
-            <Plus />
-            新建
-          </Button>
-        </PermissionGuard>
-
-        <Button
-          className="flex items-center justify-center gap-[10px]"
-          onClick={() => {
-            setExportVisible(true);
-          }}
-          size="sm"
-        >
-          <Download />
-          导出
-        </Button>
-      </div>
-      <TriggerEditTable />
-    </div>
-  );
-
   return (
-    <Drawer
-      end
-      side={side}
-      open={openDrawer}
-      className="z-50 !w-fit"
-      onClickOverlay={() => {
-        setOpenDrawer(false);
-      }}
-    >
+    <>
+      <Sheet
+        open={openDrawer}
+        onOpenChange={() => {
+          setOpenDrawer(false);
+        }}
+      >
+        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[666px] rounded-none pb-4">
+          <SheetHeader className="px-6">
+            <SheetTitle className="text-sm font-medium">{`${character?.name} 的触发器`}</SheetTitle>
+          </SheetHeader>
+
+          <div className="px-6">
+            <TriggerSearchBar />
+          </div>
+
+          <div className="flex items-center justify-start gap-3 px-6">
+            <PermissionGuard requiredPermissions={[permissions.dce.create]}>
+              <Button
+                className="outline-hidden! flex items-center justify-center gap-[10px] rounded-lg"
+                onClick={() => {
+                  setShowCreateModal(true);
+                }}
+                size="sm"
+              >
+                <Plus />
+                新建
+              </Button>
+            </PermissionGuard>
+
+            <Button
+              className="flex items-center justify-center gap-[10px] rounded-lg"
+              onClick={() => {
+                setExportVisible(true);
+              }}
+              size="sm"
+            >
+              <Download />
+              导出
+            </Button>
+          </div>
+          <TriggerEditTable />
+        </SheetContent>
+      </Sheet>
       <CreateTriggerModal />
       <DeleteTriggerModal />
       {exportVisible ? (
@@ -74,6 +85,6 @@ export default function TriggerInfoDrawer() {
           title="触发器导出"
         />
       ) : null}
-    </Drawer>
+    </>
   );
 }

@@ -1,3 +1,3 @@
 export * from "./dto";
 export * from "./service";
-export * from "./type";
+export type * from "./type";

@@ -1,15 +1,13 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { cn } from "@repo/ui/helpers";
-import { Menu } from "@repo/ui/icons";
-import { Navbar, NavbarCenter, NavbarEnd, NavbarStart } from "@repo/ui/navbar";
+// import { SearchButton } from "@/app/(admin)/(layout)/components/search-button";
+import { Menu } from "lucide-react";
 
-import { NotificationButton } from "@/app/(admin)/(layout)/components/notification-button";
-import { SearchButton } from "@/app/(admin)/(layout)/components/search-button";
 import { ThemeToggleButton } from "@/components/theme-toggle-button";
+import { Button } from "@/components/ui/button";
+import { useSidebar } from "@/components/ui/sidebar";
 import { UserMenu } from "@/components/user-menu";
-import { useLayoutContext } from "@/contexts/layout";
+import { cn } from "@/lib/utils";
 
 interface ITopbarProps {
   className?: string;
@@ -19,36 +17,34 @@ interface ITopbarProps {
 }
 
 function Topbar({ className, avatar, name, scope }: ITopbarProps) {
-  const { hideLeftbar, state } = useLayoutContext();
-
+  const { toggleSidebar } = useSidebar();
   return (
-    <Navbar
+    <div
       className={cn(
-        "topbar-wrapper border-base-200 z-10 !min-h-[56px] border-b !px-[56px]",
+        "topbar-wrapper bg-sidebar! min-h-[64px]! px-4! py-2! border-b-[0.5px]! z-10 flex items-center justify-between border-[#2222220D]",
         className,
       )}
     >
-      <NavbarStart className="gap-3">
+      <div className="flex h-9 items-center justify-start gap-1.5">
         <Button
-          aria-label="Leftmenu toggle"
-          color="ghost"
-          onClick={() => {
-            hideLeftbar(!state.leftbar.hide);
-          }}
-          shape="square"
-          size="sm"
+          data-sidebar="trigger"
+          data-slot="sidebar-trigger"
+          variant="ghost"
+          size="icon"
+          className={cn("size-8", className)}
+          onClick={toggleSidebar}
         >
-          <Menu className="inline-block" size={20} />
+          <Menu size={20} />
+          <span className="sr-only">Toggle Sidebar</span>
         </Button>
-        <SearchButton />
-      </NavbarStart>
-      <NavbarCenter />
-      <NavbarEnd className="gap-1.5">
-        <ThemeToggleButton color="ghost" shape="circle" size="sm" />
-        <NotificationButton />
-        <UserMenu avatar={avatar} className="ml-2" name={name} scope={scope} />
-      </NavbarEnd>
-    </Navbar>
+        {/* <SearchButton /> */}
+      </div>
+      <div className="flex items-center justify-end gap-1.5">
+        <ThemeToggleButton color="ghost" size="sm" className="border-none" />
+        {/* <NotificationButton /> */}
+        <UserMenu avatar={avatar} name={name} scope={scope} />
+      </div>
+    </div>
   );
 }
 

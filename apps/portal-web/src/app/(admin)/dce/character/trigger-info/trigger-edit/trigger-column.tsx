@@ -1,16 +1,17 @@
-import { Button } from "@repo/ui/button";
+import { Trash2 } from "lucide-react";
+
+import { editTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
+import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trigger-website-setting-cell";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
   type UpdateFieldDto,
-} from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
-
-import { editTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
-import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trigger-website-setting-cell";
+} from "@/components/data-table";
+import { Button } from "@/components/ui/button";
 import {
   toTriggerTypeText,
+  type TriggerWebsiteSettings,
   type Trigger,
   type TriggerType,
 } from "@/features/trigger";
@@ -22,6 +23,7 @@ export const getTriggerEditColumns = ({
   onDelete,
   canDelete,
   triggerOptions,
+  handleUpdateWebsiteSettingInfo,
 }: {
   handleUpdate: (props: UpdateFieldDto) => void;
   onDelete: (id: string) => void;
@@ -30,7 +32,24 @@ export const getTriggerEditColumns = ({
     label: string;
     value: Partial<TriggerType>;
   }[];
+  handleUpdateWebsiteSettingInfo: (params: {
+    id: Trigger["id"];
+    setting: TriggerWebsiteSettings;
+  }) => Promise<void>;
 }) => [
+  columnHelper.accessor("name", {
+    header: "触发器名称",
+    cell: ({ cell, row, table }) => (
+      <EditableCellInput
+        columnId="name"
+        rowIndex={row.index}
+        schema={editTriggerInfoSchema.shape.name}
+        table={table}
+        updateField={handleUpdate}
+        value={cell.getValue()}
+      />
+    ),
+  }),
   columnHelper.accessor("description", {
     header: "触发器描述",
     cell: ({ cell, row, table }) => (
@@ -64,7 +83,7 @@ export const getTriggerEditColumns = ({
         columnId="type"
         editorProps={{
           options: triggerOptions,
-          className: "w-full !min-w-24",
+          className: "w-full min-w-24!",
           placeholder: "请选择触发器类型",
           menuPosition: "absolute",
         }}
@@ -83,6 +102,7 @@ export const getTriggerEditColumns = ({
         setting={row.original.websiteSettings}
         id={row.original.id}
         table={table}
+        handleUpdateWebsiteSettingInfo={handleUpdateWebsiteSettingInfo}
       />
     ),
   }),
@@ -95,17 +115,16 @@ export const getTriggerEditColumns = ({
             <div className="inline-flex w-fit space-x-2">
               <Button
                 aria-label="Dummy delete partner"
-                className="!text-error/70 hover:!bg-error/20"
-                color="ghost"
+                className="text-error/70! hover:bg-error/20!"
+                variant="ghost"
                 data-cy="partner-delete-button"
                 onClick={(event) => {
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                shape="square"
                 size="sm"
               >
-                <Trash size={16} />
+                <Trash2 size={20} className="size-5" />
               </Button>
             </div>
           ),
@@ -126,24 +145,33 @@ export const triggerExportColumns = [
     header: "触发器类型",
   }),
   columnHelper.accessor(
-    (row) => row.websiteSettings?.h201?.avatar?.image?.url,
+    (row) => row.websiteSettings?.h201?.character?.image?.url,
     {
-      id: "avatarImage",
-      header: "头像图片",
+      id: "characterImage",
+      header: "角色图片",
     },
   ),
-  columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.gif?.url, {
-    id: "avatarGif",
-    header: "头像GIF",
-  }),
-  columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.riv?.url, {
-    id: "avatarRiv",
-    header: "头像RIV",
-  }),
-  columnHelper.accessor((row) => row.websiteSettings?.h201?.avatar?.mp4?.url, {
-    id: "avatarMp4",
-    header: "头像视频",
-  }),
+  columnHelper.accessor(
+    (row) => row.websiteSettings?.h201?.character?.gif?.url,
+    {
+      id: "characterGif",
+      header: "角色GIF",
+    },
+  ),
+  columnHelper.accessor(
+    (row) => row.websiteSettings?.h201?.character?.riv?.url,
+    {
+      id: "characterRiv",
+      header: "角色RIV",
+    },
+  ),
+  columnHelper.accessor(
+    (row) => row.websiteSettings?.h201?.character?.mp4?.url,
+    {
+      id: "characterMp4",
+      header: "角色视频",
+    },
+  ),
   columnHelper.accessor(
     (row) => row.websiteSettings?.h201?.signature?.image?.url,
     {

@@ -1,4 +1,3 @@
-import { generateRandomIntegerAround } from "@repo/ts-utils/helpers";
 import { Meta, StoryObj } from "@storybook/react";
 import AreaSelectionChart, {
   AreaSelectionChartProps,
@@ -34,6 +33,12 @@ const meta: Meta<AreaSelectionChartProps> = {
 };
 
 export default meta;
+
+const generateRandomIntegerAround = (base: number, delta: number) => {
+  const min = base - delta;
+  const max = base + delta;
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+};
 
 const generateSetOfRandomNumber = () => {
   const records = [50];

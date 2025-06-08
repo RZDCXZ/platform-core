@@ -4,6 +4,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState } from "@/components/data-table";
 import { type Partner } from "@/features/partner";
 import {
   generateQueryString,
@@ -13,7 +14,6 @@ import {
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
 import type { SearchPartnerSchemaType } from "./schema";
-import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   partners: Partner[];
@@ -32,13 +32,7 @@ const useHook = ({
 }: HookProp) => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const {
-    control: filterControl,
-    setValue,
-    getValues,
-    reset,
-    handleSubmit,
-  } = useForm({
+  const filterForm = useForm({
     defaultValues: {
       name_like: "",
       fullName_like: "",
@@ -48,6 +42,8 @@ const useHook = ({
       contactNum: "",
     },
   });
+  const { setValue, getValues, reset, handleSubmit } = filterForm;
+
   useEffect(() => {
     parseAndSetFormValues<SearchPartnerSchemaType>(
       searchParams,
@@ -86,7 +82,7 @@ const useHook = ({
   return {
     reset,
     partners,
-    filterControl,
+    filterForm,
     handleSearch,
     handlePageChange,
     handleSortChange,

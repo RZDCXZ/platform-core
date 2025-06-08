@@ -2,7 +2,7 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
-import { PageContainer } from "@/components/page-container";
+import { PageTitle } from "@/components/page-title";
 import type { ListErpSyncRecordQuery } from "@/features/erp-sync";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
@@ -30,11 +30,8 @@ const toQuery = (
   };
 };
 
-async function ErpSyncPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
-}) {
+async function ErpSyncPage(props: { searchParams: Promise<SearchParamsType> }) {
+  const searchParams = await props.searchParams;
   const { data: partner } = await getPartnerByCurrentUser();
   if (!partner) {
     return notFound();
@@ -45,19 +42,8 @@ async function ErpSyncPage({
   );
 
   return (
-    <ErpSyncProvider
-      erpSyncRecords={erpSyncRecordsResp.data?.result || []}
-      pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
-      pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
-      partnerId={partner.id}
-      sorting={
-        lodash.isArray(searchParams.sort)
-          ? searchParams.sort[0]
-          : searchParams.sort
-      }
-      total={erpSyncRecordsResp.data?.total || 0}
-    >
-      <PageContainer
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+      <PageTitle
         breadCrumbItems={[
           {
             label: "库存管理",
@@ -69,10 +55,23 @@ async function ErpSyncPage({
           },
         ]}
         title="同步 ERP 数据"
+      />
+
+      <ErpSyncProvider
+        erpSyncRecords={erpSyncRecordsResp.data?.result || []}
+        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        partnerId={partner.id}
+        sorting={
+          lodash.isArray(searchParams.sort)
+            ? searchParams.sort[0]
+            : searchParams.sort
+        }
+        total={erpSyncRecordsResp.data?.total || 0}
       >
         <ErpSyncTable />
-      </PageContainer>
-    </ErpSyncProvider>
+      </ErpSyncProvider>
+    </div>
   );
 }
 

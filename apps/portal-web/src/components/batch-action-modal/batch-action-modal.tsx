@@ -1,23 +1,19 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { type ColumnDef, DataTable } from "@repo/ui/data-table";
-import {
-  CheckCircle,
-  XCircle,
-  MinusCircle,
-  Loader2,
-  Close,
-} from "@repo/ui/icons";
-import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
-import { Progress } from "@repo/ui/progress";
-import { useCallback, useEffect, useRef, useState, useMemo } from "react";
+import { BadgeCheck, Loader2, MinusCircle, XCircle } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as XLSX from "xlsx-js-style";
 
+import { type ColumnDef, DataTable } from "@/components/data-table";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { useAuthContext } from "@/contexts/auth";
 import dayjs from "@/dayjs-config";
-
-import type { RefObject } from "react";
 
 // 定义基础类型
 export type SyncStatus = "waiting" | "doing" | "success" | "danger";
@@ -32,7 +28,7 @@ export interface StatusItem {
 export const StatusIcon = {
   waiting: <MinusCircle className="text-gray-400" size={16} />,
   doing: <Loader2 className="animate-spin text-blue-500" size={16} />,
-  success: <CheckCircle className="text-green-500" size={16} />,
+  success: <BadgeCheck className="text-green-500" size={16} />,
   danger: <XCircle className="text-red-500" size={16} />,
 };
 
@@ -63,7 +59,6 @@ export interface ProcessableItem {
 
 // 修改BatchActionModalProps接口
 interface BatchActionModalProps<T extends ProcessableItem> {
-  modalRef: RefObject<HTMLDialogElement>;
   rawData?: T[];
   processItem?: (item: T) => Promise<T>;
   isOpen?: boolean;
@@ -73,7 +68,6 @@ interface BatchActionModalProps<T extends ProcessableItem> {
 }
 
 export function BatchActionModal<T extends ProcessableItem>({
-  modalRef,
   rawData = [],
   processItem,
   isOpen = false,
@@ -182,9 +176,6 @@ export function BatchActionModal<T extends ProcessableItem>({
     setFinishCount(0);
     setErrorCount(0);
 
-    // 打开模态框
-    modalRef.current?.showModal();
-
     // 开始处理
     processingRef.current = true;
     timeRef.current.startTime = new Date().getTime();
@@ -255,7 +246,7 @@ export function BatchActionModal<T extends ProcessableItem>({
     };
 
     void processAllItems();
-  }, [isOpen, rawData, modalRef, processItem, columns]);
+  }, [isOpen, rawData, processItem, columns]);
 
   // 监听isOpen变化
   useEffect(() => {
@@ -447,25 +438,21 @@ export function BatchActionModal<T extends ProcessableItem>({
   ]);
 
   return (
-    <Modal className="fixed top-10 !max-w-[1080px]" ref={modalRef}>
-      <ModalHeader className="flex justify-between">
-        <span className="!text-[16px] font-bold">{title}</span>
-        <span
-          className="cursor-pointer"
-          onClick={() => {
-            modalRef.current?.close();
-            onClose?.();
-          }}
-        >
-          <Close color="gray" />
-        </span>
-      </ModalHeader>
-      <ModalBody>
-        <div className="mb-4 flex items-center justify-between">
-          <div className="text-sm text-gray-500">
-            已完成 {finishCount}/{processedData.length} 失败 {errorCount}
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="flex !max-h-[500px] !w-auto !min-w-[660px] !max-w-full flex-col gap-0 !px-0">
+        <DialogHeader className="border-border shrink-0 border-b pb-4 pl-5">
+          <DialogTitle className="text-foreground/80 text-sm font-medium">
+            {title}
+          </DialogTitle>
+        </DialogHeader>
+        <div className="border-border flex shrink-0 items-center justify-between border-b px-5 pb-4">
+          <div className="text-foreground/80 pt-4 text-sm font-semibold">
+            <span className="font-medium">已完成</span> {finishCount}/
+            {processedData.length} <span className="font-medium">失败</span>{" "}
+            {errorCount}
           </div>
           <Button
+            className="underline"
             disabled={
               finishCount !== processedData.length || processedData.length === 0
             }
@@ -476,17 +463,14 @@ export function BatchActionModal<T extends ProcessableItem>({
             点击下载日志
           </Button>
         </div>
-        <Progress
-          className="mb-4"
-          color="success"
-          value={(finishCount / Math.max(processedData.length, 1)) * 100}
-        />
-        <DataTable
-          columns={processedColumns}
-          data={tableData}
-          showPagination={false}
-        />
-      </ModalBody>
-    </Modal>
+        <div className="flex-1 overflow-auto">
+          <DataTable
+            columns={processedColumns}
+            data={tableData}
+            showPagination={false}
+          />
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }

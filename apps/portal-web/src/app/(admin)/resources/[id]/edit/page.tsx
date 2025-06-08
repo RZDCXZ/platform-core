@@ -6,7 +6,7 @@ import {
   getResourceById,
   listAllResourceLabel,
 } from "@/app/(admin)/resources/action";
-import { PageTitle } from "@/components/page-title/page-title";
+import { PageContainer } from "@/components/page-container";
 import type { Resource } from "@/features/resource";
 import { routes } from "@/lib/route";
 
@@ -19,7 +19,8 @@ export const metadata: Metadata = {
   title: "编辑资源",
 };
 
-async function EditResourcePage({ params }: { params: { id: string } }) {
+async function EditResourcePage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let resource: Resource | null = null;
   const rResource = await getResourceById(params.id);
 
@@ -38,30 +39,28 @@ async function EditResourcePage({ params }: { params: { id: string } }) {
   });
   const id = result.id || "";
   return (
-    <div>
-      <PageTitle
-        breadCrumbItems={[
-          {
-            label: "资源管理",
-            path: routes.apps.resource.index.path,
-          },
-          {
-            label: toShortMongoId(params.id),
-            path: routes.apps.resource.show.path(params.id),
-          },
-          {
-            label: "编辑",
-            active: true,
-          },
-        ]}
-        title="编辑资源"
-      />
-      <div className="mt-5">
-        <EditResourceProvider id={id} labels={labels} resource={resource}>
-          <EditResource />
-        </EditResourceProvider>
-      </div>
-    </div>
+    <PageContainer
+      breadCrumbItems={[
+        {
+          label: "资源管理",
+          path: routes.apps.resource.index.path,
+        },
+        {
+          label: toShortMongoId(params.id),
+          path: routes.apps.resource.show.path(params.id),
+        },
+        {
+          label: "编辑",
+          active: true,
+        },
+      ]}
+      title="编辑资源"
+      contentClassName="bg-transparent"
+    >
+      <EditResourceProvider id={id} labels={labels} resource={resource}>
+        <EditResource />
+      </EditResourceProvider>
+    </PageContainer>
   );
 }
 

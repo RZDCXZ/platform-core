@@ -5,6 +5,7 @@ import pLimit from "p-limit";
 import { useState } from "react";
 
 import { createResourceWithBaseInfo } from "@/app/(admin)/resources/action";
+import type { UpdateFieldDto } from "@/components/data-table";
 import type { ResourceLabel } from "@/features/resource-label";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
@@ -16,7 +17,6 @@ import type {
   ResourceWithCreationState,
   BulkCreateResourceStage,
 } from "./types";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   label: ResourceLabel;
@@ -64,7 +64,7 @@ const useHook = ({ label, id }: HookProp) => {
 
       if (!uploadResp.ok) {
         updateState(index, ResourceCreationState.FAILED);
-        return Promise.reject(new Error("文件上传失败"));
+        return await Promise.reject(new Error("文件上传失败"));
       }
       // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- The response is parsed from JSON and assigned to a variable
       const uploadData = await uploadResp.json();
@@ -88,12 +88,12 @@ const useHook = ({ label, id }: HookProp) => {
           errors[errorKey] = errMessage;
         });
         updateState(index, ResourceCreationState.FAILED, errors);
-        return Promise.reject(new Error("创建失败"));
+        return await Promise.reject(new Error("创建失败"));
       } else {
         updateState(index, ResourceCreationState.FAILED);
-        return Promise.reject(new Error("创建失败"));
+        return await Promise.reject(new Error("创建失败"));
       }
-    } catch (error) {
+    } catch {
       updateState(index, ResourceCreationState.FAILED);
       return Promise.reject(new Error("创建失败"));
     }
@@ -125,7 +125,7 @@ const useHook = ({ label, id }: HookProp) => {
         toaster.success("新建资源成功");
         router.push(`${routes.apps.resource.index.path}?labelIds=${label.id}`);
       }
-    } catch (error) {
+    } catch {
       toaster.error("新建资源失败");
     } finally {
       setIsLoading(false);

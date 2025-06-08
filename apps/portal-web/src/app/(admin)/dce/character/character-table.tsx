@@ -1,19 +1,14 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { Card, CardBody } from "@repo/ui/cards";
-import { type ColumnDef, ControlledDataTable } from "@repo/ui/data-table";
-import { Plus } from "@repo/ui/icons";
-
-import CharacterTab from "@/app/(admin)/dce/character/character-tab";
-import { useCharacter } from "@/app/(admin)/dce/character/use-character";
-import { PermissionGuard } from "@/components/permission-guard";
+import { type ColumnDef, ControlledDataTable } from "@/components/data-table";
+import { Card, CardContent } from "@/components/ui/card";
 import { type Character } from "@/features/character";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/route";
 
+import { CharacterTableToolbar } from "./character-table-toolbar";
 import { CreateCharacterModal } from "./create-character";
 import { DeleteCharacterModal } from "./delete-character";
+import { useCharacter } from "./use-character";
 
 export function CharacterTable({
   columns,
@@ -29,28 +24,13 @@ export function CharacterTable({
     pageSize,
     sorting,
     total,
-    createRef,
     canEdit,
   } = useCharacter();
 
   return (
     <>
-      <Card className="flex grow flex-col overflow-hidden">
-        <CardBody className="h-full !pb-0">
-          <div className="flex flex-none items-center justify-between">
-            <CharacterTab />
-            <PermissionGuard requiredPermissions={[permissions.dce.create]}>
-              <Button
-                className="!no-underline !outline-none"
-                onClick={() => createRef.current?.showModal()}
-                startIcon={<Plus size={16} />}
-                variant="link"
-              >
-                新增
-              </Button>
-            </PermissionGuard>
-          </div>
-
+      <Card className="flex grow flex-col overflow-hidden !rounded-lg !py-0 shadow-sm">
+        <CardContent className="flex h-full flex-col !px-0 !pb-0">
           <div className="flex-1 overflow-auto">
             <ControlledDataTable
               columns={columns}
@@ -63,9 +43,11 @@ export function CharacterTable({
               tableScroll={false}
               total={total}
               context={{ disableEdit: !canEdit }}
+              showPagination={false}
+              toolbarComponent={CharacterTableToolbar}
             />
           </div>
-        </CardBody>
+        </CardContent>
       </Card>
       <CreateCharacterModal />
       <DeleteCharacterModal />

@@ -1,17 +1,33 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { Card, CardBody } from "@repo/ui/cards";
-import { ControlledDataTable } from "@repo/ui/data-table";
-import { X, ArrowUpDown } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
-import { Tooltip } from "@repo/ui/tooltip";
+import { Check, X } from "lucide-react";
 
-import { PermissionGuard } from "@/components/permission-guard";
+import { BatchProgressModal } from "@/components/batch-progress-modal";
+import { NakedCard } from "@/components/card-container";
+import { ControlledDataTable } from "@/components/data-table";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/route";
 
 import { getChatTopicColumns } from "./chat-topics-columns";
+import { ChatTopicToolbar } from "./chat-topics-toolbar";
 import { SortList } from "./sort-list";
 import { useChatTopic } from "./use-chat-topics";
 
@@ -20,29 +36,28 @@ function ChatTopicTable() {
     characterName,
     chatTopics,
     chatTopicInfo,
-    accessPolicyOperationRef,
     showAccessPolicyOperation,
     handleSetPolicy,
+    showAccessPolicyOptionModal,
     showAllAccessPolicyOperation,
     handleSetAllPolicies,
     batchOperationType,
-    allAccessPolicyOperationRef,
+    showAllAccessPolicyOptionModal,
     tableInstance,
     amount,
     handlePageChange,
     handleSortChange,
+    handleSetDisplayOrder,
+    showSortChatTopicModal,
+    setShowSortChatTopicModal,
     sorting,
     pageIndex,
     pageSize,
     total,
-    sortChatTopicRef,
-    showSortChatTopicModal,
-    handleSetDisplayOrder,
-    resetSortList,
-    isAllListed,
-    isAllUnlisted,
-    listedCount,
     canPublish,
+    showBatchProgressModal,
+    closeBatchOperation,
+    executeBatchOperation,
   } = useChatTopic();
 
   const chatTopicColumns = getChatTopicColumns({
@@ -52,58 +67,8 @@ function ChatTopicTable() {
 
   return (
     <>
-      <Card>
-        <CardBody>
-          <div className="flex items-center justify-between">
-            <div className="inline-flex items-center gap-3" />
-            <div className="inline-flex items-center gap-3">
-              <PermissionGuard requiredPermissions={[permissions.cdcc.sort]}>
-                <Tooltip
-                  message={
-                    listedCount > 0
-                      ? "调整已上架聊天主题展示顺序"
-                      : "仅可对已上架聊天主题进行顺序调整"
-                  }
-                  position="top"
-                >
-                  <Button
-                    aria-label="Show role"
-                    color="ghost"
-                    disabled={!listedCount}
-                    onClick={showSortChatTopicModal}
-                    shape="square"
-                    size="sm"
-                  >
-                    <ArrowUpDown size={24} />
-                  </Button>
-                </Tooltip>
-              </PermissionGuard>
-              <PermissionGuard requiredPermissions={[permissions.cdcc.publish]}>
-                <Button
-                  className="hidden md:flex"
-                  color="primary"
-                  disabled={isAllListed}
-                  onClick={() => {
-                    showAllAccessPolicyOperation("put");
-                  }}
-                  size="sm"
-                >
-                  <span>该页全上架</span>
-                </Button>
-                <Button
-                  className="hidden md:flex"
-                  color="primary"
-                  disabled={isAllUnlisted}
-                  onClick={() => {
-                    showAllAccessPolicyOperation("remove");
-                  }}
-                  size="sm"
-                >
-                  <span>该页全下架</span>
-                </Button>
-              </PermissionGuard>
-            </div>
-          </div>
+      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+        <div className="bg-card grow overflow-auto">
           <ControlledDataTable
             columns={chatTopicColumns}
             data={chatTopics}
@@ -115,130 +80,121 @@ function ChatTopicTable() {
             ref={tableInstance}
             sorting={sorting ? stringToSortingState(sorting) : []}
             total={total}
+            showPagination={false}
+            toolbarComponent={ChatTopicToolbar}
           />
-        </CardBody>
-      </Card>
-      <Modal backdrop ref={accessPolicyOperationRef}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            shape="circle"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">
-          {chatTopicInfo?.accessPolicy
-            ? "聊天主题下架确认"
-            : "聊天主题上架确认"}
-        </ModalHeader>
-        <ModalBody>
-          {chatTopicInfo?.accessPolicy
-            ? `确认将 ${chatTopicInfo.title} 这个聊天主题从角色 ${characterName} 下架吗?`
-            : `确认将 ${chatTopicInfo?.title} 这个聊天主题上架至角色 ${characterName} 吗?`}
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button color="error" data-cy="delete-namespace-cancel" size="sm">
-              取消
-            </Button>
-          </form>
-          <form method="dialog">
-            <Button
-              color="primary"
-              data-cy="delete-namespace-confirm"
-              onClick={handleSetPolicy}
-              size="sm"
-            >
+        </div>
+      </NakedCard>
+
+      <AlertDialog open={showAccessPolicyOptionModal}>
+        <AlertDialogContent className="p-0">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
+              {chatTopicInfo?.accessPolicy
+                ? "聊天主题下架确认"
+                : "聊天主题上架确认"}
+            </AlertDialogTitle>
+            <AlertDialogDescription className="px-5 py-3">
+              {chatTopicInfo?.accessPolicy
+                ? `确认将 ${chatTopicInfo.title} 这个聊天主题从角色 ${characterName} 下架吗?`
+                : `确认将 ${chatTopicInfo?.title} 这个聊天主题上架至角色 ${characterName} 吗?`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
+            <AlertDialogAction onClick={handleSetPolicy} className="rounded-lg">
+              <Check size={16} />
               确认
-            </Button>
-          </form>
-        </ModalActions>
-      </Modal>
-      <Modal backdrop ref={allAccessPolicyOperationRef}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            shape="circle"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">
-          {batchOperationType === "remove"
-            ? "聊天主题下架确认"
-            : "聊天主题上架确认"}
-        </ModalHeader>
-        <ModalBody>
-          {batchOperationType === "remove"
-            ? `确认将这 ${amount} 个聊天主题从角色 ${characterName} 下架吗?`
-            : `确认将这 ${amount} 个聊天主题上架至角色 ${characterName} 吗?`}
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button color="error" data-cy="delete-namespace-cancel" size="sm">
+            </AlertDialogAction>
+            <AlertDialogCancel
+              className="rounded-lg"
+              onClick={() => {
+                showAccessPolicyOperation();
+              }}
+            >
+              <X size={16} />
               取消
-            </Button>
-          </form>
-          <form method="dialog">
-            <Button
-              color="primary"
-              data-cy="delete-namespace-confirm"
+            </AlertDialogCancel>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={showAllAccessPolicyOptionModal}>
+        <AlertDialogContent className="p-0">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
+              {batchOperationType === "remove"
+                ? "聊天主题下架确认"
+                : "聊天主题上架确认"}
+            </AlertDialogTitle>
+            <AlertDialogDescription className="px-5 py-3">
+              {batchOperationType === "remove"
+                ? `确认将这 ${amount} 个聊天主题从角色 ${characterName} 下架吗?`
+                : `确认将这 ${amount} 个聊天主题上架至角色 ${characterName} 吗?`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
+            <AlertDialogAction
               onClick={handleSetAllPolicies}
-              size="sm"
+              className="rounded-lg"
             >
+              <Check size={16} />
               确认
-            </Button>
-          </form>
-        </ModalActions>
-      </Modal>
-      <Modal
-        backdrop
-        className="overflow-hidden"
-        onClose={() => {
-          resetSortList();
-        }}
-        ref={sortChatTopicRef}
-      >
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2"
-            color="ghost"
-            shape="circle"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">上架聊天主题排序</ModalHeader>
-        <ModalBody>
-          <SortList />
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button color="error" data-cy="delete-namespace-cancel" size="sm">
+            </AlertDialogAction>
+            <AlertDialogCancel
+              className="rounded-lg"
+              onClick={() => {
+                showAllAccessPolicyOperation();
+              }}
+            >
+              <X size={16} />
               取消
-            </Button>
-          </form>
-          <form method="dialog">
+            </AlertDialogCancel>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <Dialog
+        open={showSortChatTopicModal}
+        onOpenChange={setShowSortChatTopicModal}
+      >
+        <DialogContent className="p-0">
+          <DialogHeader>
+            <DialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
+              上架聊天主题排序
+            </DialogTitle>
+            <SortList />
+          </DialogHeader>
+          <DialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
             <Button
-              color="primary"
-              data-cy="delete-namespace-confirm"
-              onClick={handleSetDisplayOrder}
+              type="button"
               size="sm"
+              onClick={handleSetDisplayOrder}
+              className="rounded-lg"
             >
+              <Check size={16} />
               确认
             </Button>
-          </form>
-        </ModalActions>
-      </Modal>
+            <DialogClose asChild>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="rounded-lg"
+              >
+                <X size={16} />
+                取消
+              </Button>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <BatchProgressModal
+        open={showBatchProgressModal}
+        title={`${batchOperationType === "remove" ? "聊天主题下架" : "聊天主题上架"}进度`}
+        onExecute={executeBatchOperation}
+        onClose={closeBatchOperation}
+      />
     </>
   );
 }

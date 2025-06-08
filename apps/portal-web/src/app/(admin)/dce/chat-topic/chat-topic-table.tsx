@@ -1,16 +1,11 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { Card, CardBody } from "@repo/ui/cards";
-import { type ColumnDef, ControlledDataTable } from "@repo/ui/data-table";
-import { Plus } from "@repo/ui/icons";
-
-import { PermissionGuard } from "@/components/permission-guard";
+import { NakedCard } from "@/components/card-container";
+import { type ColumnDef, ControlledDataTable } from "@/components/data-table";
 import { type ChatTopic } from "@/features/chat-topics";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/route";
 
-import ChatTopicTab from "./chat-topic-tab";
+import { ChatTopicTableToolbar } from "./chat-topic-table-toolbar";
 import { CreateChatTopicModal } from "./create-chat-topic";
 import { DeleteChatTopicModal } from "./delete-chat-topic";
 import { useChatTopic } from "./use-chat-topic";
@@ -29,44 +24,29 @@ export function ChatTopicTable({
     pageSize,
     sorting,
     total,
-    createRef,
     canEdit,
   } = useChatTopic();
 
   return (
     <>
-      <Card className="flex grow flex-col overflow-hidden">
-        <CardBody className="h-full !pb-0">
-          <div className="flex flex-none items-center justify-between">
-            <ChatTopicTab />
-            <PermissionGuard requiredPermissions={[permissions.dce.create]}>
-              <Button
-                className="!no-underline !outline-none"
-                onClick={() => createRef.current?.showModal()}
-                startIcon={<Plus size={16} />}
-                variant="link"
-              >
-                新增
-              </Button>
-            </PermissionGuard>
-          </div>
-
-          <div className="flex-1 overflow-auto">
-            <ControlledDataTable
-              columns={columns}
-              data={chatTopics}
-              onPageChange={handlePageChange}
-              onSortChange={handleSortChange}
-              pageIndex={pageIndex}
-              pageSize={pageSize}
-              sorting={sorting ? stringToSortingState(sorting) : []}
-              tableScroll={false}
-              total={total}
-              context={{ disableEdit: !canEdit }}
-            />
-          </div>
-        </CardBody>
-      </Card>
+      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+        <div className="bg-card grow overflow-auto">
+          <ControlledDataTable
+            columns={columns}
+            data={chatTopics}
+            onPageChange={handlePageChange}
+            onSortChange={handleSortChange}
+            pageIndex={pageIndex}
+            pageSize={pageSize}
+            sorting={sorting ? stringToSortingState(sorting) : []}
+            tableScroll={false}
+            total={total}
+            context={{ disableEdit: !canEdit }}
+            showPagination={false}
+            toolbarComponent={ChatTopicTableToolbar}
+          />
+        </div>
+      </NakedCard>
       <CreateChatTopicModal />
       <DeleteChatTopicModal />
     </>

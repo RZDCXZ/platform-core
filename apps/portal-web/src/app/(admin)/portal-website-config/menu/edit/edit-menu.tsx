@@ -1,19 +1,21 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { FormInput } from "@repo/ui/forms";
-import { Check, Plus, X } from "@repo/ui/icons";
-import { useFieldArray, FormProvider, useFormContext } from "react-hook-form";
+import { Plus, X, Loader2, Save, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useFieldArray, useFormContext } from "react-hook-form";
 
-import { FormAction, FormContainer } from "@/components/edit-form";
+import { FormInput } from "@/components/forms/input";
 import { PermissionGuard } from "@/components/permission-guard";
-import { permissions } from "@/lib/route";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Form } from "@/components/ui/form";
+import { permissions, routes } from "@/lib/route";
 
 import { useEditPortalMenu } from "./use-edit-menu";
 
 export function EditPortalMenu() {
   const { onSubmit, isLoading, formMethods } = useEditPortalMenu();
-
+  const router = useRouter();
   const { control } = formMethods;
   const { fields, append, remove } = useFieldArray({
     control,
@@ -21,216 +23,194 @@ export function EditPortalMenu() {
   });
 
   return (
-    <FormProvider {...formMethods}>
+    <Form {...formMethods}>
       <form onSubmit={onSubmit}>
-        <FormContainer className="w-1/2 !grid-cols-1">
-          {/* 新增一级菜单 */}
-          <PermissionGuard
-            requiredPermissions={[permissions.portalWebsiteConfig.create]}
-          >
-            <Button
-              className="!justify-start gap-3 !pl-0 text-base !no-underline"
-              color="ghost"
-              data-cy="add-main-menu"
-              onClick={() => {
-                append({ title: "", url: "", children: [] });
-              }}
-              size="sm"
-              startIcon={<Plus size={16} />}
-              type="button"
-              variant="link"
-            >
-              新增一级菜单
-            </Button>
-          </PermissionGuard>
+        <Card className="w-fit min-w-[744px] max-w-[1200px] rounded-lg">
+          <CardContent>
+            <div className="space-y-4">
+              {/* 新增一级菜单 */}
+              <PermissionGuard
+                requiredPermissions={[permissions.portalWebsiteConfig.create]}
+              >
+                <Button
+                  className="bg-card cursor-pointer rounded-lg text-sm font-medium"
+                  data-cy="add-main-menu"
+                  onClick={() => {
+                    append({ title: "", url: "", children: [] });
+                  }}
+                  size="sm"
+                  type="button"
+                  color="ghost"
+                  variant="outline"
+                >
+                  <Plus size={12} />
+                  新增一级菜单
+                </Button>
+              </PermissionGuard>
 
-          {/* 渲染每个菜单项 */}
-          {fields.map((field, index) => (
-            <div data-cy="menu-item" key={field.id}>
-              <div className="form-control">
-                <div className="flex items-start gap-2">
-                  <div className="grid flex-1 grid-cols-3">
-                    <div>
-                      <FormInput
-                        borderOffset={false}
-                        bordered={false}
-                        className="w-full focus:!border-transparent focus:!outline-0"
-                        control={control}
-                        data-cy="menu-title-input"
-                        id={`items.${index}.title`}
-                        name={`items.${index}.title`}
-                        placeholder="请输入菜单名"
-                        size="sm"
-                        wrapperClassName="!border-r-0 !rounded-br-none !rounded-tr-none"
-                      />
-                    </div>
-                    <div className="col-span-2">
-                      <FormInput
-                        borderOffset={false}
-                        bordered={false}
-                        className="w-full focus:!border-transparent focus:!outline-0"
-                        control={control}
-                        data-cy="menu-url-input"
-                        id={`items.${index}.url`}
-                        name={`items.${index}.url`}
-                        placeholder="请输入跳转链接"
-                        size="sm"
-                        wrapperClassName="!rounded-bl-none !rounded-tl-none"
-                      />
-                    </div>
-                  </div>
-                  <PermissionGuard
-                    requiredPermissions={[
-                      permissions.portalWebsiteConfig.delete,
-                    ]}
-                  >
-                    <div className="inline-flex w-fit">
-                      {/* 删除菜单按钮 */}
-                      <Button
-                        aria-label="Dummy delete partner"
-                        className="!text-error/70 hover:!bg-error/20"
-                        color="ghost"
-                        data-cy="delete-button"
-                        onClick={() => {
-                          remove(index);
-                        }}
-                        shape="square"
-                        size="sm"
-                        type="button"
-                      >
-                        <X size={16} />
-                      </Button>
-                    </div>
-                  </PermissionGuard>
-                </div>
-              </div>
-              {/* 递归渲染子菜单 */}
-              <MenuItemField nestIndex={index} parentName="items" />
+              {/* 渲染每个菜单项 */}
+              {fields.map((field, index) => (
+                <MenuItemComponent
+                  key={field.id}
+                  index={index}
+                  parentPath="items"
+                  onRemove={() => {
+                    remove(index);
+                  }}
+                />
+              ))}
             </div>
-          ))}
-        </FormContainer>
-        <FormAction>
+          </CardContent>
+        </Card>
+        <div className="mt-6 flex items-center gap-3">
           <Button
-            className="w-full md:w-auto"
+            className="w-full cursor-pointer rounded-lg md:w-auto"
             color="primary"
             data-cy="save-button"
             disabled={isLoading}
-            loading={isLoading}
             size="sm"
-            startIcon={<Check size={18} />}
             type="submit"
           >
+            {isLoading ? (
+              <Loader2 className="mr-2 animate-spin" />
+            ) : (
+              <Save size={12} />
+            )}
             保存
           </Button>
-        </FormAction>
+          <Button
+            className="w-full cursor-pointer rounded-lg md:w-auto"
+            color="secondary"
+            data-cy="cancel-button"
+            size="sm"
+            type="button"
+            variant="outline"
+            onClick={() => {
+              router.push(routes.apps.portalWebsiteConfig.menu.index.path);
+            }}
+          >
+            <X size={12} />
+            取消
+          </Button>
+        </div>
       </form>
-    </FormProvider>
+    </Form>
   );
 }
 
-// 子菜单字段组件，递归渲染子菜单
-function MenuItemField({
-  nestIndex,
-  parentName,
+// 通用菜单项组件
+function MenuItemComponent({
+  index,
+  parentPath,
+  onRemove,
 }: {
-  nestIndex: number;
-  parentName: string;
+  index: number;
+  parentPath: string;
+  onRemove: () => void;
 }) {
   const { control } = useFormContext();
-  const { fields, append, remove } = useFieldArray({
+
+  const {
+    fields: childrenFields,
+    append: appendChild,
+    remove: removeChild,
+  } = useFieldArray({
     control,
-    name: `${parentName}.${nestIndex}.children`,
+    name: `${parentPath}.${index}.children`,
   });
 
-  return (
-    <div className="mt-3 pl-8">
-      {/* 新增子菜单按钮 */}
-      <PermissionGuard
-        requiredPermissions={[permissions.portalWebsiteConfig.create]}
-      >
-        <Button
-          className="!justify-start gap-3 !pl-0 text-base !no-underline"
-          color="ghost"
-          data-cy="add-submenu"
-          onClick={() => {
-            append({
-              title: "",
-              url: "",
-              children: [],
-            });
-          }}
-          size="sm"
-          startIcon={<Plus size={16} />}
-          type="button"
-          variant="link"
-        >
-          新增子菜单
-        </Button>
-      </PermissionGuard>
+  const isTopLevel = parentPath === "items";
 
-      {/* 渲染子菜单项 */}
-      {fields.map((field, index) => (
-        <div className="mt-3" data-cy="submenu-item" key={field.id}>
-          <div className="form-control">
-            <div className="flex items-start gap-2">
-              <div className="grid flex-1 grid-cols-3">
-                <div>
-                  <FormInput
-                    borderOffset={false}
-                    bordered={false}
-                    className="w-full focus:!border-transparent focus:!outline-0"
-                    control={control}
-                    id={`${parentName}.${nestIndex}.children.${index}.title`}
-                    name={`${parentName}.${nestIndex}.children.${index}.title`}
-                    placeholder="请输入菜单名"
-                    size="sm"
-                    wrapperClassName="!border-r-0 !rounded-br-none !rounded-tr-none"
-                  />
-                </div>
-                <div className="col-span-2">
-                  <FormInput
-                    borderOffset={false}
-                    bordered={false}
-                    className="w-full focus:!border-transparent focus:!outline-0"
-                    control={control}
-                    id={`${parentName}.${nestIndex}.children.${index}.url`}
-                    name={`${parentName}.${nestIndex}.children.${index}.url`}
-                    placeholder="请输入跳转链接"
-                    size="sm"
-                    wrapperClassName="!rounded-bl-none !rounded-tl-none"
-                  />
-                </div>
-              </div>
-              <PermissionGuard
-                requiredPermissions={[permissions.portalWebsiteConfig.delete]}
-              >
-                <div className="inline-flex w-fit">
-                  {/* 删除子菜单按钮 */}
-                  <Button
-                    aria-label="Dummy delete partner"
-                    className="!text-error/70 hover:!bg-error/20"
-                    color="ghost"
-                    data-cy="delete-button"
-                    onClick={() => {
-                      remove(index);
-                    }}
-                    shape="square"
-                    size="sm"
-                    type="button"
-                  >
-                    <X size={16} />
-                  </Button>
-                </div>
-              </PermissionGuard>
-            </div>
+  return (
+    <div
+      className={isTopLevel ? "" : "mt-4"}
+      data-cy={isTopLevel ? "menu-item" : "submenu-item"}
+    >
+      <div className="flex items-start gap-2">
+        <div className="grid flex-1 grid-cols-3">
+          <div>
+            <FormInput
+              control={control}
+              classNames={{
+                input: "text-foreground/60",
+                wrapper: "rounded-r-none bg-card",
+              }}
+              id={`${parentPath}.${index}.title`}
+              name={`${parentPath}.${index}.title`}
+              placeholder="请输入菜单名"
+            />
           </div>
-          {/* 递归渲染子菜单的子菜单 */}
-          <MenuItemField
-            nestIndex={index}
-            parentName={`${parentName}.${nestIndex}.children`}
-          />
+          <div className="col-span-2">
+            <FormInput
+              control={control}
+              classNames={{
+                input: "text-foreground/60",
+                wrapper: "rounded-l-none border-l-0 bg-card",
+              }}
+              data-cy="menu-url-input"
+              id={`${parentPath}.${index}.url`}
+              name={`${parentPath}.${index}.url`}
+              placeholder="请输入跳转链接"
+            />
+          </div>
         </div>
-      ))}
+        <PermissionGuard
+          requiredPermissions={[permissions.portalWebsiteConfig.create]}
+        >
+          <div className="inline-flex w-fit">
+            <Button
+              aria-label="Add submenu"
+              className="text-foreground/60 hover:text-primary cursor-pointer"
+              color="ghost"
+              data-cy="add-submenu"
+              onClick={() => {
+                appendChild({
+                  title: "",
+                  url: "",
+                  children: [],
+                });
+              }}
+              size="sm"
+              type="button"
+              variant="link"
+            >
+              <Plus size={16} />
+            </Button>
+          </div>
+        </PermissionGuard>
+        <PermissionGuard
+          requiredPermissions={[permissions.portalWebsiteConfig.delete]}
+        >
+          <div className="inline-flex w-fit">
+            <Button
+              aria-label="Delete item"
+              className="text-foreground/60 hover:text-error cursor-pointer"
+              color="ghost"
+              data-cy="delete-button"
+              onClick={onRemove}
+              size="sm"
+              type="button"
+              variant="link"
+            >
+              <Trash2 size={16} />
+            </Button>
+          </div>
+        </PermissionGuard>
+      </div>
+
+      <div className="mt-4 pl-8">
+        {/* 渲染子菜单项 */}
+        {childrenFields.map((field, childIndex) => (
+          <MenuItemComponent
+            key={field.id}
+            index={childIndex}
+            parentPath={`${parentPath}.${index}.children`}
+            onRemove={() => {
+              removeChild(childIndex);
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 }

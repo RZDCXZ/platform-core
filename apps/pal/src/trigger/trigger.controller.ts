@@ -22,7 +22,7 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { errCodes } from "src/common";
+import { errCodes, Public } from "src/common";
 
 import { CreateTriggerDto } from "./dto/create-trigger.dto";
 import { ListTriggerQuery } from "./dto/list-trigger.dto";
@@ -74,22 +74,23 @@ export class TriggerController {
   /**
    * Find trigger by id
    */
+  @Public()
   @ApiOperation({ operationId: "getTrigger" })
   @ApiOkResponse({
     description: "The trigger with expected id.",
     type: Trigger,
   })
-  @Get(":triggerId")
-  async get(@Param("triggerId") triggerId: string) {
-    const trigger = await this.triggerService.get(triggerId);
+  @Get(":searchCriteria")
+  async get(@Param("searchCriteria") searchCriteria: string) {
+    const trigger = await this.triggerService.get(searchCriteria);
     if (!trigger)
       throw new NotFoundException({
         code: errCodes.TRIGGER_NOT_FOUND,
-        message: `Trigger ${triggerId} not found.`,
+        message: `Trigger ${searchCriteria} not found.`,
         details: [
           {
-            field: "triggerId",
-            message: `Trigger ${triggerId} not found.`,
+            field: "searchCriteria",
+            message: `Trigger ${searchCriteria} not found.`,
           },
         ],
       });
@@ -104,20 +105,20 @@ export class TriggerController {
     description: "The trigger updated.",
     type: Trigger,
   })
-  @Patch(":triggerId")
+  @Patch(":searchCriteria")
   async update(
-    @Param("triggerId") triggerId: string,
+    @Param("searchCriteria") searchCriteria: string,
     @Body() updateDto: UpdateTriggerDto,
   ) {
-    const trigger = await this.triggerService.update(triggerId, updateDto);
+    const trigger = await this.triggerService.update(searchCriteria, updateDto);
     if (!trigger)
       throw new NotFoundException({
         code: errCodes.TRIGGER_NOT_FOUND,
-        message: `trigger ${triggerId} not found.`,
+        message: `trigger ${searchCriteria} not found.`,
         details: [
           {
-            field: "triggerId",
-            message: `Trigger ${triggerId} not found.`,
+            field: "searchCriteria",
+            message: `Trigger ${searchCriteria} not found.`,
           },
         ],
       });
@@ -130,8 +131,8 @@ export class TriggerController {
   @ApiOperation({ operationId: "deleteTrigger" })
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(":triggerId")
-  async delete(@Param("triggerId") triggerId: string) {
-    await this.triggerService.delete(triggerId);
+  @Delete(":searchCriteria")
+  async delete(@Param("searchCriteria") searchCriteria: string) {
+    await this.triggerService.delete(searchCriteria);
   }
 }

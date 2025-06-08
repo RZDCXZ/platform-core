@@ -1,4 +1,4 @@
-import { PencilLineIcon } from "@repo/ui/icons";
+import { PenLine } from "lucide-react";
 import Link from "next/link";
 
 import { getBaseInfo } from "@/app/(admin)/portal-website-config/action";
@@ -38,14 +38,15 @@ async function PortalBaseInfoPage() {
             }
           >
             <Link href={routes.apps.portalWebsiteConfig.baseInfo.edit.path}>
-              <PencilLineIcon
-                className="text-2xl text-[#1677FF]"
+              <PenLine
+                className="text-primary text-2xl"
                 data-cy="base-info-edit-btn"
               />
             </Link>
           </PermissionGuard>
         </div>
       }
+      contentClassName="bg-transparent"
     >
       <PortalBaseInfoCard baseInfo={baseInfo} />
     </PageContainer>

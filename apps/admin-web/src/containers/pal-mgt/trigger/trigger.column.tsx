@@ -11,6 +11,11 @@ export const getTriggerColumns = ({ search }): any => [
     render: (id) => <Link to={id}>{id.slice(-6)}</Link>,
   },
   {
+    title: '触发器规则名称',
+    dataIndex: 'name',
+    compute: (name) => name || '--',
+  },
+  {
     title: '创建时间',
     dataIndex: 'createAt',
     compute: ymdhms,

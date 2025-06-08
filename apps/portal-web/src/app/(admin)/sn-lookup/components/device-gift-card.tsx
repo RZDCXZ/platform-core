@@ -1,13 +1,14 @@
 "use client";
 
 import { formatTime } from "@repo/ts-utils/helpers";
-import { type ColumnDef, DataTable } from "@repo/ui/data-table";
+import { PackageOpen } from "lucide-react";
+
+import { type ColumnDef, DataTable } from "@/components/data-table";
 import {
   Description,
   DescriptionContent,
   DescriptionTitle,
-} from "@repo/ui/description";
-
+} from "@/components/description";
 import type { DeviceGiftCard as DeviceGiftCardType } from "@/features/device-gift-card";
 
 import { ContentCard } from "./content.card";
@@ -49,12 +50,16 @@ function DeviceGiftCard({
           : "--",
     },
   ];
+
   return (
     <ContentCard large>
       <Description>
-        <DescriptionTitle title="设备礼品卡信息" />
+        <DescriptionTitle
+          className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
+          title="设备礼品卡信息"
+        />
         {deviceGiftCardInfo?.length ? (
-          <DescriptionContent>
+          <DescriptionContent className="flex h-[300px] flex-col gap-6 px-5 pt-5">
             <DataTable
               columns={columns}
               data={deviceGiftCardInfo}
@@ -62,8 +67,9 @@ function DeviceGiftCard({
             />
           </DescriptionContent>
         ) : (
-          <div className="flex min-h-40 items-center justify-center">
-            无数据
+          <div className="text-foreground/60 gap-4.5 min-h-50 flex flex-col items-center justify-center">
+            <PackageOpen size={24} />
+            暂无数据
           </div>
         )}
       </Description>

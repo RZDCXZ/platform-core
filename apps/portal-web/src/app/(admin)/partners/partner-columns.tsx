@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { createColumnHelper } from "@repo/ui/data-table";
-import { Eye, Pencil, Trash } from "@repo/ui/icons";
+import { Eye, PenLine, Trash2 } from "lucide-react";
 import Link from "next/link";
 
+import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import type { Partner } from "@/features/partner";
 import { permissions, routes } from "@/lib/route";
 
@@ -40,7 +40,7 @@ function PartnerTableAction({
   id: string;
 }) {
   return (
-    <div className="inline-flex w-fit space-x-2">
+    <div className="inline-flex w-fit">
       <PermissionGuard
         requiredPermissions={routes.apps.partner.edit.permissions}
       >
@@ -53,12 +53,11 @@ function PartnerTableAction({
         >
           <Button
             aria-label="Dummy edit partner"
-            color="ghost"
+            variant="ghost"
             data-cy="partner-edit-button"
-            shape="square"
             size="sm"
           >
-            <Pencil className="text-base-content/70" size={15} />
+            <PenLine size={16} />
           </Button>
         </Link>
       </PermissionGuard>
@@ -71,12 +70,11 @@ function PartnerTableAction({
         >
           <Button
             aria-label="Show partner"
-            color="ghost"
+            variant="ghost"
             data-cy="partner-detail-button"
-            shape="square"
             size="sm"
           >
-            <Eye className="text-base-content/70" size={16} />
+            <Eye size={16} />
           </Button>
         </Link>
       </PermissionGuard>
@@ -84,17 +82,16 @@ function PartnerTableAction({
       <PermissionGuard requiredPermissions={[permissions.partner.delete]}>
         <Button
           aria-label="Dummy delete partner"
-          className="!text-error/70 hover:!bg-error/20"
-          color="ghost"
+          className="text-error/70! hover:bg-error/20!"
+          variant="ghost"
           data-cy="partner-delete-button"
           onClick={(event) => {
             event.stopPropagation();
             onDelete(id);
           }}
-          shape="square"
           size="sm"
         >
-          <Trash size={16} />
+          <Trash2 size={16} />
         </Button>
       </PermissionGuard>
     </div>

@@ -15,7 +15,6 @@ import { getShopQrCodeUrl } from "./action";
 
 import type { Metadata, Viewport } from "next";
 
-import "@repo/ui/styles.css";
 import "animate.css";
 import "./globals.css";
 

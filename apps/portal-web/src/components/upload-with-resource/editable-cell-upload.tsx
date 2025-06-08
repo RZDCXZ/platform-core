@@ -1,13 +1,13 @@
 "use client";
 
+import { FileType2, Package } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+
 import {
   EditableCellUpload,
   type EditableCellUploadProps,
-} from "@repo/ui/data-table";
-import { FileType2, Package } from "@repo/ui/icons";
-import { type UploadMediaCustomAction } from "node_modules/@repo/ui/src/components/file-upload/types";
-import { useMemo, useRef, useState } from "react";
-
+} from "@/components/data-table";
+import { type UploadMediaCustomAction } from "@/components/file-upload/types";
 import { type PresetLabelKey } from "@/features/resource-label";
 
 import { ResourceInfoEditModal } from "./resource-info-edit-modal";
@@ -18,12 +18,18 @@ import type { ResourceSelectType } from "./resource-select-modal";
 interface EditableCellUploadWithResourceProps extends EditableCellUploadProps {
   allowedResourceTypes?: ResourceSelectType[];
   presetLabelKeys?: PresetLabelKey[];
+  uploadInputClassName?: string;
+  uploadItemClassName?: string;
+  uploadItemPreviewClassName?: string;
   onlySync?: boolean; // 是否只同步到资源库
 }
 
 export function EditableCellUploadWithResource({
   allowedResourceTypes,
   presetLabelKeys,
+  uploadInputClassName,
+  uploadItemClassName,
+  uploadItemPreviewClassName,
   onlySync = true,
   ...rest
 }: EditableCellUploadWithResourceProps) {
@@ -71,6 +77,9 @@ export function EditableCellUploadWithResource({
           hashFile: true,
           dir: rest.editorProps?.dir ?? `portal/${rest.columnId}`,
         }}
+        uploadInputClassName={uploadInputClassName}
+        uploadItemClassName={uploadItemClassName}
+        uploadItemPreviewClassName={uploadItemPreviewClassName}
       />
       {showResourceSelectModal ? (
         <ResourceSelectModal

@@ -1,15 +1,16 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { createColumnHelper, EditableCellInput } from "@repo/ui/data-table";
-import { FileThumbnail } from "@repo/ui/file-preview";
-import { RotateCw, Trash } from "@repo/ui/icons";
+import { RotateCw, Trash2 } from "lucide-react";
+
+import { createColumnHelper, EditableCellInput } from "@/components/data-table";
+import type { UpdateFieldDto } from "@/components/data-table";
+import { FilePreview } from "@/components/file-preview";
+import { Button } from "@/components/ui/button";
 
 import { importResourceItemSchema } from "./schema";
 import { ResourceCreationState } from "./types";
 
 import type { ResourceWithCreationState } from "./types";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 export const ResourceCreationMap = {
   [ResourceCreationState.WAITING]: {
@@ -25,7 +26,7 @@ export const ResourceCreationMap = {
     text: "成功",
   },
   [ResourceCreationState.FAILED]: {
-    // icon: <XCircle className="!text-error/70" size={16} />,
+    // icon: <XCircle className="text-error/70!" size={16} />,
     text: "失败",
   },
 };
@@ -44,11 +45,15 @@ export const getResourceCreationColumns = ({
 }) => [
   columnHelper.accessor("file", {
     header: "资源",
-    cell: ({ getValue, row }) => (
-      <div>
-        <FileThumbnail file={getValue()} />
+    cell: ({ row }) => (
+      <div className="flex items-center gap-3 pl-4">
+        <FilePreview
+          className="border-1 h-[56px] w-[56px] rounded"
+          fileThumbnailClassName="![width:auto] ![height:auto] object-contain！"
+          file={row.original.file}
+        />
         {row.original.errors?.file ? (
-          <div className="ui-mt-1 ui-text-sm ui-text-error ui-whitespace-nowrap">
+          <div className="flex h-[56px] w-[56px] items-center justify-center text-sm font-normal leading-5 text-[#1E2328]">
             {row.original.errors.file}
           </div>
         ) : null}
@@ -114,17 +119,17 @@ export const getResourceCreationColumns = ({
         {row.original.state === ResourceCreationState.WAITING ? (
           <Button
             aria-label="Dummy delete resource"
-            className="!text-error/70 hover:!bg-error/20"
+            className="text-error/70! hover:bg-error/20!"
             color="ghost"
             disabled={loading}
             onClick={(event) => {
               event.stopPropagation();
               remove(row.index);
             }}
-            shape="square"
             size="sm"
+            variant="ghost"
           >
-            <Trash size={16} />
+            <Trash2 size={16} />
           </Button>
         ) : null}
         {row.original.state === ResourceCreationState.FAILED ? (
@@ -134,7 +139,6 @@ export const getResourceCreationColumns = ({
             onClick={() => {
               retry(row.index);
             }}
-            shape="square"
             size="sm"
           >
             <RotateCw size={16} />

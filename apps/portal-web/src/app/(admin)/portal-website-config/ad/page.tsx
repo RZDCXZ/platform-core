@@ -1,10 +1,11 @@
-import { PencilLineIcon } from "@repo/ui/icons";
+import { PenLine } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { getAd } from "@/app/(admin)/portal-website-config/action";
 import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Card, CardContent } from "@/components/ui/card";
 import { routes } from "@/lib/route";
 
 import type { Metadata } from "next";
@@ -37,26 +38,31 @@ async function PortalAdPage() {
             }
           >
             <Link href={routes.apps.portalWebsiteConfig.ad.edit.path}>
-              <PencilLineIcon
-                className="text-2xl text-[#1677FF]"
+              <PenLine
+                className="text-primary text-2xl"
                 data-cy="ad-edit-button"
               />
             </Link>
           </PermissionGuard>
         </div>
       }
+      contentClassName="bg-transparent"
     >
-      {ads.data?.images.map((image, index) => (
-        <Image
-          alt="portal-ad"
-          className="h-[200px] object-cover"
-          data-cy="ad-image"
-          height={200}
-          key={`${index + 1}`}
-          src={image}
-          width={640}
-        />
-      ))}
+      <Card className="w-[744px] rounded border-[0.5px] p-5">
+        <CardContent className="flex flex-col gap-5 p-0">
+          {ads.data?.images.map((image, index) => (
+            <Image
+              alt="portal-ad"
+              className="h-[200px] rounded object-cover"
+              data-cy="ad-image"
+              height={220}
+              key={`${index + 1}`}
+              src={image}
+              width={704}
+            />
+          ))}
+        </CardContent>
+      </Card>
     </PageContainer>
   );
 }

@@ -1,16 +1,16 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
+import { Trash2 } from "lucide-react";
+import React from "react";
+
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
   type UpdateFieldDto,
-} from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
-import React from "react";
-
+} from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { permissions } from "@/lib/route";
 
 import { wdtWarehouseEditSchema } from "./schema";
@@ -51,7 +51,7 @@ export const getEditWarehouseColumns = ({
             { label: "普通仓", value: "NORMAL" },
             { label: "售后仓", value: "AFTER_SALE" },
           ],
-          className: "w-full !w-[500px]",
+          className: "w-full w-[500px]!",
         }}
         rowIndex={row.index}
         schema={wdtWarehouseEditSchema.shape.type}
@@ -64,6 +64,7 @@ export const getEditWarehouseColumns = ({
   columnHelper.display({
     id: "actions",
     header: "操作",
+    size: 1,
     cell: ({ row }) => (
       <WarehouseEditTableAction id={row.original.id} onDelete={onDelete} />
     ),
@@ -84,17 +85,15 @@ function WarehouseEditTableAction({
       >
         <Button
           aria-label="Dummy delete partner"
-          className="!text-error/70 hover:!bg-error/20"
-          color="ghost"
+          className="text-error/70! hover:bg-error/20!"
+          variant="ghost"
           data-cy="partner-delete-button"
           onClick={(event) => {
             event.stopPropagation();
             onDelete(id);
           }}
-          shape="square"
-          size="sm"
         >
-          <Trash size={16} />
+          <Trash2 size={20} className="size-5" />
         </Button>
       </PermissionGuard>
     </div>

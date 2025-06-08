@@ -1,13 +1,12 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { createColumnHelper, EditableCellInput } from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
+import { Trash2 } from "lucide-react";
 
 import { editCharacterTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
+import { createColumnHelper, EditableCellInput } from "@/components/data-table";
+import type { UpdateFieldDto } from "@/components/data-table";
+import { Button } from "@/components/ui/button";
 import { type Character } from "@/features/character";
-
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<Character>();
 
@@ -61,17 +60,15 @@ export const getTriggerInfoColumns = ({
             <div className="inline-flex w-fit space-x-2">
               <Button
                 aria-label="Dummy delete partner"
-                className="!text-error/70 hover:!bg-error/20"
-                color="ghost"
+                className="text-error/70! hover:bg-error/20!"
+                variant="ghost"
                 data-cy="partner-delete-button"
                 onClick={(event) => {
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                shape="square"
-                size="sm"
               >
-                <Trash size={16} />
+                <Trash2 size={20} className="size-5" />
               </Button>
             </div>
           ),

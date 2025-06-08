@@ -1,27 +1,27 @@
 "use client";
 
-import { FormInput, FormSelect } from "@repo/ui/forms";
-
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
+import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class";
+import { FormSelect } from "@/components/forms/select";
+import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 function ChatTopicTechInfoSearchBar() {
-  const { filterControl, reset, handleSearch, tunedLlmOptions } =
-    useChatTopic();
+  const { filterForm, reset, handleSearch, tunedLlmOptions } = useChatTopic();
   const safeTunedLlmOptions = tunedLlmOptions ?? [];
   const techColumns = [
     {
       label: "标题",
-      name: "title",
+      name: "title_like",
       renderComponent: (
         <FormInput
-          className="w-full grow !border-0 text-base focus:!outline-0"
-          control={filterControl}
+          control={filterForm.control}
           id="title_like"
           name="title_like"
-          placeholder="标题"
-          showClear
-          size="sm"
+          placeholder="请输入"
+          allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -30,14 +30,13 @@ function ChatTopicTechInfoSearchBar() {
       name: "tunedLLMId",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
-          control={filterControl}
+          control={filterForm.control}
           id="tunedLLMId"
           name="tunedLLMId"
           options={safeTunedLlmOptions}
-          placeholder="预训练大模型"
-          showClear
-          size="sm"
+          placeholder="请选择"
+          allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },
@@ -48,6 +47,7 @@ function ChatTopicTechInfoSearchBar() {
       isLoading={false}
       onReset={reset}
       onSearch={handleSearch}
+      form={filterForm}
     />
   );
 }

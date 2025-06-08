@@ -46,9 +46,11 @@ export const wrapWithElementIfInvalid = ({
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access -- 模板遗留问题，暂时忽略
       {
         ...props,
+        // @ts-expect-error -- 历史遗留问题，暂时忽略
         className: cn(node.props?.className, props?.className),
       },
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access -- 模板遗留问题，暂时忽略
+      // @ts-expect-error -- 历史遗留问题，暂时忽略
       node.props.children,
     );
   }
@@ -56,6 +58,7 @@ export const wrapWithElementIfInvalid = ({
   return cloneElement(node, {
     ...props,
     // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-argument -- 模板遗留问题，暂时忽略
+    // @ts-expect-error -- 历史遗留问题，暂时忽略
     className: cn(node.props?.className, props?.className),
   });
 };
@@ -66,4 +69,5 @@ export const isSingleStringChild = (children?: ReactNode) =>
   Children.count(children) === 1 &&
   isValidElement(children) &&
   // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- 模板遗留问题，暂时忽略
+  // @ts-expect-error -- 历史遗留问题，暂时忽略
   typeof children.props.children === "string";

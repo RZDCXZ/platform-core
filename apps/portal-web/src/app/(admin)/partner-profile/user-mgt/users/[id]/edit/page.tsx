@@ -19,7 +19,8 @@ export const metadata: Metadata = {
   title: "编辑用户",
 };
 
-async function EditUserPage({ params }: { params: { id: string } }) {
+async function EditUserPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let user: User | null = null;
   const rUser = await getUserById(params.id);
 

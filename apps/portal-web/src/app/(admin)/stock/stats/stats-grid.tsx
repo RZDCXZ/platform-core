@@ -7,14 +7,14 @@ import { useStockStats } from "./use-stock-stats";
 
 function StatsGrid() {
   const itemColors = {
-    availableStock: "rgba(151, 95, 228, 1)",
-    toBeDestroyed: "rgba(55, 203, 203, 1)",
-    destroyed: "rgba(250, 211, 55, 1)",
-    toBeReceived: "rgba(0, 186, 251, 1)",
-    abnormalShipped: "rgba(255, 77, 79, 1)",
-    toBeShipped: "rgba(82, 196, 26, 1)",
-    refundOnly: "rgba(255, 158, 205, 1)",
-    usedAfterDestroyed: "rgba(142, 142, 142, 1)",
+    availableStock: "#3393FF",
+    toBeDestroyed: "#FFBE71",
+    destroyed: "#8ED077",
+    toBeReceived: "#AF71FF",
+    abnormalShipped: "#68D0C4",
+    toBeShipped: "#FA5D6F",
+    refundOnly: "#6DB4E8",
+    usedAfterDestroyed: "#F292CC",
   };
   const { stats: data, latestState } = useStockStats();
   const yesterday = dayjs().subtract(1, "day");

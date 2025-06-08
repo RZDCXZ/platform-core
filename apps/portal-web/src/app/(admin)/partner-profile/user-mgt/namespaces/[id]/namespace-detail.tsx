@@ -1,20 +1,19 @@
-import { Badge } from "@repo/ui/badge";
-import { Card, CardBody } from "@repo/ui/cards";
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from "@repo/ui/description";
-
+} from "@/components/description";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import type { Namespace } from "@/features/namespace";
 import { getRoleText } from "@/features/role";
 
 function NamesapceDetail({ namespace }: { namespace: Namespace }) {
   return (
-    <Card>
-      <CardBody>
+    <Card className="w-[360px] rounded-lg py-5">
+      <CardContent>
         <Description>
-          <DescriptionContent className="lg:grid-cols-2">
+          <DescriptionContent>
             <DescriptionItem key="1" label="ID:">
               {namespace.key || "--"}
             </DescriptionItem>
@@ -22,8 +21,9 @@ function NamesapceDetail({ namespace }: { namespace: Namespace }) {
               {namespace.registerDefaultRoles?.length
                 ? namespace.registerDefaultRoles.map((role, index) => (
                     <Badge
-                      className="!text-base-content/80 mr-2"
+                      className="!text-foreground mr-2 rounded-lg"
                       key={`role-${index + 1}`}
+                      variant="secondary"
                     >
                       {getRoleText(role)}
                     </Badge>
@@ -32,7 +32,7 @@ function NamesapceDetail({ namespace }: { namespace: Namespace }) {
             </DescriptionItem>
           </DescriptionContent>
         </Description>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

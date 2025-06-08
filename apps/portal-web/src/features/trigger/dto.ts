@@ -8,6 +8,7 @@ import type { Trigger as BaseTrigger } from "@haivivi/pal-sdk-ts-fetch";
 
 export const toTrigger = (trigger: BaseTrigger): Trigger => ({
   id: trigger.id,
+  name: trigger.name,
   type: trigger.type,
   key: trigger.key,
   target: trigger.target,
@@ -42,5 +43,13 @@ export const triggerTypeUiList: TriggerTypeUiItem[] = [
   },
 ];
 
+export const triggerWebsiteTypeUiList = [
+  { value: "H201", label: "h201专属页面" },
+  { value: "REDIRECT", label: "自定义跳转页面" },
+];
+
 export const toTriggerTypeText = (type: TriggerType) =>
   triggerTypeUiList.find((item) => item.value === type)?.text;
+
+export const toTriggerWebsiteTypeLabel = (value: string) =>
+  triggerWebsiteTypeUiList.find((item) => item.value === value)?.label;

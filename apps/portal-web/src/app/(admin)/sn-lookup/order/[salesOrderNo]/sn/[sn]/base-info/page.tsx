@@ -1,4 +1,4 @@
-import { Tab, Tabs } from "@repo/ui/tabs";
+import Link from "next/link";
 
 import { getAllCardInfo } from "@/app/(admin)/sn-lookup/action";
 import { AIoTStateCard } from "@/app/(admin)/sn-lookup/components/aiot-state.card";
@@ -11,6 +11,7 @@ import { ProductCard } from "@/app/(admin)/sn-lookup/components/product.card";
 import { SnCard } from "@/app/(admin)/sn-lookup/components/sn.card";
 import { UserCard } from "@/app/(admin)/sn-lookup/components/user.card";
 import { PageContainer } from "@/components/page-container";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { routes } from "@/lib/route";
 
 import type { Metadata } from "next";
@@ -19,11 +20,10 @@ export const metadata: Metadata = {
   title: "SN 检索 - Portal",
 };
 
-async function SnBaseInfoPage({
-  params,
-}: {
-  params: { salesOrderNo: string; sn: string };
+async function SnBaseInfoPage(props: {
+  params: Promise<{ salesOrderNo: string; sn: string }>;
 }) {
+  const params = await props.params;
   const { data } = await getAllCardInfo(params.sn);
 
   const {
@@ -54,20 +54,36 @@ async function SnBaseInfoPage({
           active: true,
         },
       ]}
-      contentClassName="bg-[#F2F5F8] !p-0"
+      contentClassName="bg-background p-0!"
       title={`设备 SN: ${params.sn}`}
     >
       <div className="space-y-6">
-        <Tabs className="w-fit !bg-white !p-0" variant="boxed">
-          <Tab active>基本信息</Tab>
-          <Tab
-            href={routes.apps.snLookup.order.sn.log.path(
-              params.salesOrderNo,
-              params.sn,
-            )}
-          >
-            日志
-          </Tab>
+        <Tabs
+          defaultValue="base-info"
+          className="bg-card !h-10 !min-h-10 justify-center overflow-hidden rounded-lg !border !px-4 shadow-sm"
+        >
+          <TabsList className="bg-card !p-0">
+            <TabsTrigger
+              value="base-info"
+              className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 h-10 cursor-pointer px-4 text-sm !shadow-none"
+            >
+              基本信息
+            </TabsTrigger>
+            <TabsTrigger
+              value="logs"
+              asChild
+              className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 h-10 cursor-pointer px-4 text-sm !shadow-none"
+            >
+              <Link
+                href={routes.apps.snLookup.order.sn.log.path(
+                  params.salesOrderNo,
+                  params.sn,
+                )}
+              >
+                日志
+              </Link>
+            </TabsTrigger>
+          </TabsList>
         </Tabs>
         <div className="flex flex-wrap items-start gap-6">
           <SnCard snInfo={snInfo} />

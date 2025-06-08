@@ -1,10 +1,11 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { updateStoreById } from "@/app/(admin)/partner-profile/user-mgt/action";
+import type { UpdateFieldDto } from "@/components/data-table";
 import type { Store } from "@/features/partner";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
@@ -12,7 +13,6 @@ import { useToast } from "@/hooks/use-toast";
 import { wdtStoreEditSchema } from "./schema";
 
 import type { WdtStoreEditSchemaType } from "./schema";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 export interface ListStore extends Store {
   id: string;
@@ -31,18 +31,19 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [toBeDelete, setToBeDelete] = useState<ListStore>();
-  const deleteConfirmationRef = useRef<HTMLDialogElement | null>(null);
-  const createRef = useRef<HTMLDialogElement | null>(null);
 
-  const { control, handleSubmit, setError, reset } =
-    useForm<WdtStoreEditSchemaType>({
-      resolver: zodResolver(wdtStoreEditSchema),
-      defaultValues: {
-        name: "",
-        reseller: "",
-        outboundType: "",
-      },
-    });
+  const [showCreateModal, setShowCreateModal] = useState(false);
+
+  const form = useForm<WdtStoreEditSchemaType>({
+    resolver: zodResolver(wdtStoreEditSchema),
+    defaultValues: {
+      name: "",
+      reseller: "",
+      outboundType: "",
+    },
+  });
+
+  const { handleSubmit, setError, reset } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     Object.entries(errors).forEach(([key, value]) => {
@@ -60,7 +61,7 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
     const response = await updateStoreById(id, transformedData);
     if (response.success) {
       toaster.success("店铺管理列表创建成功");
-      createRef.current?.close();
+      setShowCreateModal(false);
       reset();
     } else if (response.errors) {
       setErrors(response.errors);
@@ -95,16 +96,19 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
       } else {
         toaster.error(response.message || "店铺管理列表更新失败");
       }
-    } catch (error) {
+    } catch {
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
     }
   };
 
-  const showDeleteConfirmation = (storeId: ListStore["id"]) => {
-    deleteConfirmationRef.current?.showModal();
-    setToBeDelete(storeList.find(({ id: cid }) => cid === storeId));
+  const showDeleteConfirmation = (storeId?: ListStore["id"]) => {
+    if (storeId) {
+      setToBeDelete(storeList.find(({ id: cid }) => cid === storeId));
+    } else {
+      setToBeDelete(undefined);
+    }
   };
 
   const handleDelete = async () => {
@@ -119,11 +123,12 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
       try {
         const response = await updateStoreById(id, transformedData);
         if (response.success) {
-          toaster.success("店铺管理列表删除成功");
+          toaster.success("店铺删除成功");
+          showDeleteConfirmation();
         } else {
-          toaster.error(response.message || "店铺管理列表删除失败");
+          toaster.error(response.message || "店铺删除失败");
         }
-      } catch (error) {
+      } catch {
         toaster.error("删除失败，请重试");
       } finally {
         setIsLoading(false);
@@ -135,13 +140,13 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
     handleUpdateStore,
     handleDelete,
     showDeleteConfirmation,
-    deleteConfirmationRef,
+    showCreateModal,
+    setShowCreateModal,
     toBeDelete,
     isLoading,
     storeList,
     handleCreateStore,
-    control,
-    createRef,
+    form,
     resellers,
   };
 };

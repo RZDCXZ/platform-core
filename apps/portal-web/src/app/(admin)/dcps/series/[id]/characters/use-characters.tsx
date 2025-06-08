@@ -7,9 +7,10 @@ import { useForm } from "react-hook-form";
 
 import {
   setAccessPolicyInSeries,
-  setAllAccessPoliciesInSeries,
   setDisplayOrder,
 } from "@/app/(admin)/dcps/series/[id]/characters/action";
+import type { SortingState } from "@/components/data-table";
+import { type TableInstaceProps } from "@/components/data-table/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import type { CharacterWithAccessPolicy, Tag } from "@/features/character";
 import {
@@ -26,8 +27,6 @@ import {
 } from "./schema";
 
 import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
-import type { SortingState } from "@repo/ui/data-table";
-import type { TableInstaceProps } from "node_modules/@repo/ui/src/components/data-table/data-table";
 
 interface HookProp {
   characters: CharacterWithAccessPolicy[];
@@ -59,10 +58,16 @@ const useHook = ({
 
   const [characterInfo, setCharacterInfo] =
     useState<CharacterWithAccessPolicy>();
-  const characterInfoRef = useRef<HTMLDialogElement>(null);
-  const accessPolicyOperationRef = useRef<HTMLDialogElement>(null);
-  const allAccessPolicyOperationRef = useRef<HTMLDialogElement>(null);
-  const sortCharacterRef = useRef<HTMLDialogElement>(null);
+  const [showCharacterInfo, setShowCharacterInfo] = useState(false);
+  const [showAccessPolicyOptionModal, setShowAccessPolicyOptionModal] =
+    useState<boolean>(false);
+  const [showAllAccessPolicyOptionModal, setShowAllAccessPolicyOptionModal] =
+    useState<boolean>(false);
+
+  // 批量处理进度相关状态
+  const [showBatchProgressModal, setShowBatchProgressModal] = useState(false);
+
+  const [showSortCharacterModal, setShowSortCharacterModal] = useState(false);
   const [amount, setAmount] = useState(0);
   const [sortList, setSortList] =
     useState<AccessPolicyListResult[]>(accessPolicies);
@@ -110,62 +115,76 @@ const useHook = ({
     [tags],
   );
 
-  const showCharacterInfo = (character: CharacterWithAccessPolicy) => {
-    characterInfoRef.current?.showModal();
-    setCharacterInfo(character);
-  };
-
-  const showAccessPolicyOperation = (character: CharacterWithAccessPolicy) => {
+  const showAccessPolicyOperation = (character?: CharacterWithAccessPolicy) => {
     if (isDisabled) {
       return;
     }
-    accessPolicyOperationRef.current?.showModal();
-    setCharacterInfo(character);
-  };
-
-  const showSortCharacterModal = () => {
-    sortCharacterRef.current?.showModal();
+    if (character) {
+      setCharacterInfo(character);
+      setShowAccessPolicyOptionModal(true);
+    } else {
+      setCharacterInfo(undefined);
+      setShowAccessPolicyOptionModal(false);
+    }
   };
 
   const resetSortList = () => {
     setSortList(accessPolicies);
   };
 
-  const showAllAccessPolicyOperation = (operation: "put" | "remove") => {
-    setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
-    setBatchOperationType(operation);
-    allAccessPolicyOperationRef.current?.showModal();
-  };
-
-  const handleSetPolicy = async () => {
-    if (!characterInfo) {
-      return;
+  const showAllAccessPolicyOperation = (operation?: "put" | "remove") => {
+    if (operation) {
+      setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
+      setBatchOperationType(operation);
+      setShowAllAccessPolicyOptionModal(true);
+    } else {
+      setBatchOperationType(undefined);
+      setShowAllAccessPolicyOptionModal(false);
     }
-    await setAccessPolicyInSeries(characterInfo, seriesId, seriesNo);
   };
 
-  const handleSetDisplayOrder = async () => {
-    const ids = sortList.map((item) => item.id ?? "");
-    await setDisplayOrder(ids, seriesNo);
+  const handleSetAllPolicies = () => {
+    // 关闭确认对话框，显示进度对话框
+    setShowAllAccessPolicyOptionModal(false);
+    setShowBatchProgressModal(true);
   };
 
-  const handleSetAllPolicies = async () => {
+  // 批量操作执行函数，供 BatchProgressModal 调用
+  const executeBatchOperation = () => {
     const currentPageData = tableInstance.current
       ? tableInstance.current.table
           .getRowModel()
           .rows.map((row) => row.original)
       : [];
-    if (currentPageData.length && batchOperationType) {
-      await setAllAccessPoliciesInSeries(
-        {
-          characters: currentPageData,
-          seriesNo,
-          seriesId,
-        },
-        batchOperationType,
-      );
+
+    if (!currentPageData.length || !batchOperationType) {
+      return { items: [], processItem: async () => {} };
     }
+
+    // 筛选需要处理的角色
+    const charactersToProcess =
+      batchOperationType === "put"
+        ? currentPageData.filter((character) => !character.accessPolicy)
+        : currentPageData.filter((character) => character.accessPolicy);
+
+    return {
+      items: charactersToProcess,
+      processItem: async (item: unknown) => {
+        const character = item as CharacterWithAccessPolicy;
+        await setAccessPolicyInSeries(character, seriesId, seriesNo);
+      },
+    };
+  };
+
+  const closeBatchOperation = () => {
+    setShowBatchProgressModal(false);
     setBatchOperationType(undefined);
+    setAmount(0);
+  };
+
+  const cancelBatchOperation = () => {
+    setBatchOperationType(undefined);
+    setShowAllAccessPolicyOptionModal(false);
   };
 
   const statusOptions = [
@@ -179,13 +198,7 @@ const useHook = ({
     },
   ];
 
-  const {
-    control: filterControl,
-    handleSubmit,
-    reset,
-    setValue,
-    getValues,
-  } = useForm<SearchCharacterSchemaType>({
+  const filterForm = useForm<SearchCharacterSchemaType>({
     resolver: zodResolver(searchCharacterSchema),
     defaultValues: {
       id: "",
@@ -194,6 +207,8 @@ const useHook = ({
       status: undefined,
     },
   });
+
+  const { handleSubmit, reset, setValue, getValues } = filterForm;
 
   useEffect(() => {
     parseAndSetFormValues<SearchCharacterSchemaType>(
@@ -232,13 +247,27 @@ const useHook = ({
     router.push(`?${queryString}`);
   };
 
+  const handleSetPolicy = async () => {
+    if (!characterInfo) {
+      return;
+    }
+    await setAccessPolicyInSeries(characterInfo, seriesId, seriesNo);
+    showAccessPolicyOperation();
+  };
+
+  const handleSetDisplayOrder = async () => {
+    const ids = sortList.map((item) => item.id ?? "");
+    await setDisplayOrder(ids, seriesNo);
+    setShowSortCharacterModal(false);
+  };
+
   return {
     seriesName,
     characters,
     sortList,
     setSortList,
     tagsOptions,
-    filterControl,
+    filterForm,
     statusOptions,
     reset,
     handleSearch,
@@ -248,26 +277,31 @@ const useHook = ({
     pageIndex,
     pageSize,
     sorting,
-    characterInfoRef,
+    setShowCharacterInfo,
+    setCharacterInfo,
     showCharacterInfo,
     characterInfo,
-    accessPolicyOperationRef,
+    showAccessPolicyOptionModal,
     showAccessPolicyOperation,
-    handleSetPolicy,
     handleSetAllPolicies,
     showAllAccessPolicyOperation,
-    allAccessPolicyOperationRef,
+    showAllAccessPolicyOptionModal,
     batchOperationType,
     tableInstance,
     amount,
-    sortCharacterRef,
-    showSortCharacterModal,
-    handleSetDisplayOrder,
-    resetSortList,
+    listedCount,
     isAllListed,
     isAllUnlisted,
-    listedCount,
     isDisabled,
+    resetSortList,
+    showSortCharacterModal,
+    setShowSortCharacterModal,
+    handleSetPolicy,
+    handleSetDisplayOrder,
+    showBatchProgressModal,
+    closeBatchOperation,
+    cancelBatchOperation,
+    executeBatchOperation,
   };
 };
 

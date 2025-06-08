@@ -1,12 +1,12 @@
 "use client";
 
-import { FormSelect } from "@repo/ui/forms";
-
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
+import { FormSelect } from "@/components/forms/select";
+import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 function TechInfoSearchBar() {
-  const { filterControl, reset, handleSearch, voiceOptions, tunedLlmOptions } =
+  const { filterForm, reset, handleSearch, voiceOptions, tunedLlmOptions } =
     useCharacter();
 
   const techColumns = [
@@ -15,14 +15,13 @@ function TechInfoSearchBar() {
       name: "voiceId",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
-          control={filterControl}
+          control={filterForm.control}
           id="voiceId"
           name="voiceId"
           options={voiceOptions}
-          placeholder="声音资源"
-          showClear
-          size="sm"
+          placeholder="请选择"
+          allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },
@@ -31,14 +30,13 @@ function TechInfoSearchBar() {
       name: "tunedLLMId",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
-          control={filterControl}
+          control={filterForm.control}
           id="tunedLLMId"
           name="tunedLLMId"
           options={tunedLlmOptions}
-          placeholder="预训练大模型"
-          showClear
-          size="sm"
+          placeholder="请选择"
+          allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },
@@ -50,6 +48,7 @@ function TechInfoSearchBar() {
       isLoading={false}
       onReset={reset}
       onSearch={handleSearch}
+      form={filterForm}
     />
   );
 }

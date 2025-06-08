@@ -1,21 +1,20 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import {
-  createColumnHelper,
-  EditableCellInput,
-  EditableCellSelect,
-  EditableCellTextarea,
-} from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
+import { Trash2 } from "lucide-react";
 
 import {
   editCharacterBaseInfoSchema,
   editCharacterTechInfoSchema,
 } from "@/app/(admin)/dce/character/schema";
+import {
+  createColumnHelper,
+  EditableCellInput,
+  EditableCellSelect,
+  EditableCellTextarea,
+} from "@/components/data-table";
+import type { UpdateFieldDto } from "@/components/data-table";
+import { Button } from "@/components/ui/button";
 import { type Character } from "@/features/character";
-
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<Character>();
 
@@ -55,7 +54,7 @@ export const getTechInfoColumns = ({
         dataFieldName="voice"
         editorProps={{
           options: voiceOptions,
-          className: "w-full !w-[400px]",
+          className: "w-full w-[400px]!",
           placeholder: "请选择声音",
         }}
         rowIndex={row.index}
@@ -90,7 +89,7 @@ export const getTechInfoColumns = ({
         dataFieldName="tunedLLM"
         editorProps={{
           options: tunedLlmOptions,
-          className: "w-full !w-[400px]",
+          className: "w-full w-[400px]!",
           placeholder: "请选择预训练大模型",
         }}
         rowIndex={row.index}
@@ -111,17 +110,15 @@ export const getTechInfoColumns = ({
             <div className="inline-flex w-fit space-x-2">
               <Button
                 aria-label="Dummy delete partner"
-                className="!text-error/70 hover:!bg-error/20"
-                color="ghost"
+                className="text-error/70! hover:bg-error/20!"
+                variant="ghost"
                 data-cy="partner-delete-button"
                 onClick={(event) => {
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                shape="square"
-                size="sm"
               >
-                <Trash size={16} />
+                <Trash2 size={20} className="size-5" />
               </Button>
             </div>
           ),

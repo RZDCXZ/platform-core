@@ -38,6 +38,13 @@ export class ListTriggerQuery extends IntersectionType(
   type?: TriggerType[];
 
   /**
+   * 名称 模糊查询
+   */
+  @IsOptional()
+  @IsString()
+  "name_like"?: string;
+
+  /**
    * 触发器描述 模糊筛选
    */
   @IsOptional()

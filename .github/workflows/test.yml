@@ -10,7 +10,7 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: mock-env
     services:
       mongodb:
         image: mongo
@@ -103,7 +103,7 @@ jobs:
         run:  TURBO_LOG_LEVEL=trace turbo build --concurrency=10 --filter=@haivivi/*-sdk-ts-fetch --filter=@repo/* --force
 
       - name: Eslint
-        run: turbo lint --concurrency=10
+        run: turbo lint --concurrency=3
 
       - name: Start Local Services
         run: |
@@ -160,7 +160,7 @@ jobs:
           done
 
       - name: Unit Test
-        run: turbo test --concurrency=10
+        run: turbo test --concurrency=3
 
       - name: Integration Test
         run: turbo test:e2e --concurrency=2

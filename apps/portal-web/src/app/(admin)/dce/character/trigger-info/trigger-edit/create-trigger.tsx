@@ -1,97 +1,97 @@
-import { Button } from "@repo/ui/button";
-import { FormLabel } from "@repo/ui/form";
-import { FormInput, FormSelect } from "@repo/ui/forms";
-import { X } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Check, Loader2, X } from "lucide-react";
 
 import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
-import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Form } from "@/components/ui/form";
 
 export function CreateTriggerModal() {
   const {
-    createTriggerRef,
-    createControl,
+    showCreateModal,
+    setShowCreateModal,
+    createForm,
     handleCreateTrigger,
     triggerOptions,
     isLoading,
   } = useTrigger();
   return (
-    <Modal backdrop ref={createTriggerRef} className="!overflow-visible">
-      <form onSubmit={handleCreateTrigger}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2 !outline-none"
-            color="ghost"
-            shape="circle"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">创建触发器</ModalHeader>
-        <ModalBody>
-          <FormLayout>
-            <FormContainer className="gap-8">
-              <FormItem>
-                <FormLabel htmlFor="key" title="唯一 KEY" />
-                <FormInput
-                  className="w-full !border-0 focus:!outline-0"
-                  control={createControl}
-                  id="key"
-                  name="key"
-                  placeholder="请输入"
+    <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
+      <DialogContent className="bg-card gap-0 p-0">
+        <Form {...createForm}>
+          <form onSubmit={handleCreateTrigger}>
+            <DialogHeader className="border-border border-b-[0.5px] px-5 py-4">
+              <DialogTitle className="text-foreground text-sm font-medium">
+                创建触发器
+              </DialogTitle>
+            </DialogHeader>
+            <div className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
+              <FormInput
+                label="唯一 KEY"
+                name="key"
+                control={createForm.control}
+                placeholder="请输入"
+              />
+              <FormInput
+                label="触发器名称"
+                name="name"
+                control={createForm.control}
+                placeholder="请输入"
+              />
+              <FormInput
+                label="触发器描述"
+                name="description"
+                control={createForm.control}
+                placeholder="请输入"
+              />
+              <FormSelect
+                label="触发器类型"
+                control={createForm.control}
+                id="type"
+                name="type"
+                instanceId="type"
+                options={triggerOptions}
+                placeholder="请输入"
+              />
+            </div>
+            <DialogFooter className="gap-3 px-5 py-3">
+              <Button
+                color="primary"
+                disabled={isLoading}
+                size="sm"
+                type="submit"
+                className="leading-4.5 w-17.5 gap-1.5 rounded-lg text-xs"
+              >
+                {isLoading ? (
+                  <Loader2 size={16} className="size-4 animate-spin" />
+                ) : (
+                  <Check size={16} className="size-4" />
+                )}
+                确定
+              </Button>
+              <DialogClose asChild>
+                <Button
+                  type="button"
+                  variant="outline"
                   size="sm"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="type" title="触发器类型" />
-                <FormSelect
-                  className="w-full !border-0 focus:!outline-0"
-                  control={createControl}
-                  id="type"
-                  name="type"
-                  instanceId="type"
-                  options={triggerOptions}
-                  placeholder="请输入"
-                  size="sm"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="description" title="触发器描述" />
-                <FormInput
-                  className="w-full !border-0 focus:!outline-0"
-                  control={createControl}
-                  id="description"
-                  name="description"
-                  placeholder="请输入"
-                  size="sm"
-                />
-              </FormItem>
-            </FormContainer>
-          </FormLayout>
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button
-              color="error"
-              data-cy="delete-confirmation-cancel"
-              size="sm"
-            >
-              取消
-            </Button>
+                  className="leading-4.5 w-17.5 gap-1.5 rounded-lg text-xs"
+                >
+                  <X size={16} className="size-4" />
+                  取消
+                </Button>
+              </DialogClose>
+            </DialogFooter>
           </form>
-          <Button
-            color="primary"
-            disabled={isLoading}
-            loading={isLoading}
-            size="sm"
-            type="submit"
-          >
-            确定
-          </Button>
-        </ModalActions>
-      </form>
-    </Modal>
+        </Form>
+      </DialogContent>
+    </Dialog>
   );
 }

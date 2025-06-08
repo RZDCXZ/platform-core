@@ -1,15 +1,23 @@
 "use client";
 
 import { copyToClipboard } from "@repo/ts-utils/helpers";
-import { Button } from "@repo/ui/button";
+import { X } from "lucide-react";
+import { useState } from "react";
+
 import {
   Description,
   DescriptionContent,
   DescriptionItem,
-} from "@repo/ui/description";
-import { X } from "@repo/ui/icons";
-import { Modal, ModalBody, ModalHeader, ModalActions } from "@repo/ui/modal";
-import { useState } from "react";
+} from "@/components/description";
+import { Loading } from "@/components/loading";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export interface IpInfo {
   ip: string;
@@ -37,36 +45,40 @@ export function IpModal({ isOpen, onClose, ipInfo }: IpModalProps) {
   };
 
   return (
-    <Modal className="relative !p-0" open={isOpen}>
-      <ModalHeader className="sticky top-0 z-10 !mb-4 flex items-center justify-between bg-white p-6 !text-[16px]">
-        详情
-        <X className="size-4 cursor-pointer" onClick={onClose} />
-      </ModalHeader>
-      <ModalBody className="px-6 pb-6">
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="!p-0">
+        <DialogHeader className="border-border border-b px-5 py-4">
+          <DialogTitle className="text-foreground/80 text-sm">详情</DialogTitle>
+        </DialogHeader>
         <Description>
-          <DescriptionContent>
-            {ipInfo
-              ? Object.entries(ipInfo).map(([key, value]) => (
-                  <DescriptionItem key={key} label={key}>
-                    {typeof value === "object"
-                      ? JSON.stringify(value)
-                      : String(value)}
-                  </DescriptionItem>
-                ))
-              : null}
+          <DescriptionContent className="flex flex-col gap-6 px-5 pb-5">
+            {ipInfo ? (
+              Object.entries(ipInfo).map(([key, value]) => (
+                <DescriptionItem key={key} label={key}>
+                  {typeof value === "object"
+                    ? JSON.stringify(value)
+                    : String(value)}
+                </DescriptionItem>
+              ))
+            ) : (
+              <div className="flex h-full items-center justify-center">
+                <Loading />
+              </div>
+            )}
           </DescriptionContent>
         </Description>
-      </ModalBody>
-      <ModalActions className="!justify-start px-6 pb-6">
-        <Button
-          className="!h-[32px] !min-h-[32px] w-[100px] !rounded-lg !text-[12px]"
-          color="neutral"
-          onClick={copyAndClose}
-        >
-          复制并关闭
-        </Button>
-      </ModalActions>
-    </Modal>
+        <DialogFooter className="border-border border-t px-5 py-3">
+          <Button
+            variant="outline"
+            className="rounded-lg text-sm font-medium"
+            onClick={copyAndClose}
+          >
+            <X size={14} />
+            复制并关闭
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
 

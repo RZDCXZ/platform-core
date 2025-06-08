@@ -1,0 +1,40 @@
+"use client";
+
+import { type Table } from "@tanstack/react-table";
+import { Plus } from "lucide-react";
+
+import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
+import { type ChatTopic } from "@/features/chat-topics";
+import { permissions } from "@/lib/route";
+
+import { useChatTopic } from "./use-chat-topic";
+
+interface ChatTopicTableToolbarProps {
+  table?: Table<ChatTopic>;
+  pagination?: React.ReactNode;
+}
+
+export function ChatTopicTableToolbar({
+  pagination,
+}: ChatTopicTableToolbarProps) {
+  const { setShowCreateModal } = useChatTopic();
+
+  return (
+    <div className="bg-card border-border-table flex flex-none justify-start border-b-[0.5px] p-4">
+      <PermissionGuard requiredPermissions={[permissions.dce.create]}>
+        <Button
+          className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+          onClick={() => {
+            setShowCreateModal(true);
+          }}
+          variant="outline"
+        >
+          <Plus size={16} />
+          新增聊天主题
+        </Button>
+        <div className="ml-auto">{pagination}</div>
+      </PermissionGuard>
+    </div>
+  );
+}

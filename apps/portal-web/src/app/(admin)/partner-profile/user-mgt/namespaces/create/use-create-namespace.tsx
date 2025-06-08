@@ -31,15 +31,16 @@ const useHook = ({ parent, roles }: HookProp) => {
     [roles],
   );
 
-  const { control, handleSubmit, setError, formState } =
-    useForm<CreateNamespaceSchemaType>({
-      resolver: zodResolver(createNamespaceSchema),
-      defaultValues: {
-        name: "",
-        registerDefaultRoles: [],
-        key: "",
-      },
-    });
+  const form = useForm<CreateNamespaceSchemaType>({
+    resolver: zodResolver(createNamespaceSchema),
+    defaultValues: {
+      name: "",
+      registerDefaultRoles: [],
+      key: "",
+    },
+  });
+
+  const { handleSubmit, setError, formState } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
@@ -71,7 +72,7 @@ const useHook = ({ parent, roles }: HookProp) => {
   };
 
   return {
-    control,
+    form,
     onSubmit,
     handleCancel,
     isLoading,

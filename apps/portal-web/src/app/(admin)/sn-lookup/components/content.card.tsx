@@ -1,5 +1,5 @@
-import { Card, CardBody } from "@repo/ui/cards";
-import { cn } from "@repo/ui/helpers";
+import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 import type { ReactNode } from "react";
 
@@ -16,12 +16,12 @@ function ContentCard({
 }: ContentCardProps) {
   return (
     <Card
-      className={cn("bg-base-100 w-[344px] flex-none", {
-        "w-[712px]": wide,
-        "w-[1080px]": large,
+      className={cn("bg-card w-[360px] flex-none rounded-lg !p-0", {
+        "w-[744px]": wide,
+        "w-[1128px]": large,
       })}
     >
-      <CardBody>{children}</CardBody>
+      <CardContent className="!p-0">{children}</CardContent>
     </Card>
   );
 }

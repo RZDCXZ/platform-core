@@ -185,7 +185,7 @@ jobs:
     if: |
       always() &&
       needs.test.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: contabo-hosted
     steps:
       - name: Extract env from pr body
         if: ${{ github.event_name == 'pull_request' }}
@@ -348,9 +348,6 @@ jobs:
                         "tag": "a",
                         "text": "${{ github.event.pull_request.title }}\n",
                         "href": "${{ github.event.pull_request.html_url }}"
-                      },{
-                        "tag": "text",
-                        "text": "'"${MESSAGE}"'"
                       }]
                     ]
                   }
@@ -387,7 +384,7 @@ jobs:
         (needs.portal.outputs.new_axios_sdk == 'true') ||
         (needs.push.outputs.new_axios_sdk == 'true')
       )
-    runs-on: ubuntu-latest
+    runs-on: contabo-hosted
     steps:
       - name: Assemble Message
         id: assemble_message
@@ -458,9 +455,6 @@ jobs:
                         "tag": "a",
                         "text": "${{ github.event.pull_request.title }}\n",
                         "href": "${{ github.event.pull_request.html_url }}"
-                      },{
-                        "tag": "text",
-                        "text": "'"$MESSAGE"'"
                       }]
                     ]
                   }

@@ -1,21 +1,21 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
+import { Trash2 } from "lucide-react";
+import React from "react";
+
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
-} from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
-import React from "react";
-
+} from "@/components/data-table";
+import type { UpdateFieldDto } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import { permissions } from "@/lib/route";
 
 import { wdtStoreEditSchema } from "./schema";
 
 import type { ListStore, Reseller } from "./use-edit-store";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<ListStore>();
 export const getEditStoreColumns = ({
@@ -49,7 +49,7 @@ export const getEditStoreColumns = ({
         columnId="reseller"
         editorProps={{
           options: resellers,
-          className: "w-full !w-[500px]",
+          className: "w-full w-[500px]!",
         }}
         rowIndex={row.index}
         schema={wdtStoreEditSchema.shape.reseller}
@@ -70,7 +70,7 @@ export const getEditStoreColumns = ({
             { label: "零售", value: "RETAIL" },
             { label: "批发", value: "WHOLESALE" },
           ],
-          className: "w-full !w-[500px]",
+          className: "w-full w-[500px]!",
         }}
         rowIndex={row.index}
         schema={wdtStoreEditSchema.shape.outboundType}
@@ -83,6 +83,7 @@ export const getEditStoreColumns = ({
   columnHelper.display({
     id: "actions",
     header: "操作",
+    size: 1,
     cell: ({ row }) => (
       <StoreEditTableAction id={row.original.id} onDelete={onDelete} />
     ),
@@ -102,17 +103,15 @@ function StoreEditTableAction({
       >
         <Button
           aria-label="Dummy delete partner"
-          className="!text-error/70 hover:!bg-error/20"
-          color="ghost"
+          className="text-error/70! hover:bg-error/20!"
+          variant="ghost"
           data-cy="partner-delete-button"
           onClick={(event) => {
             event.stopPropagation();
             onDelete(id);
           }}
-          shape="square"
-          size="sm"
         >
-          <Trash size={16} />
+          <Trash2 size={20} className="size-5" />
         </Button>
       </PermissionGuard>
     </div>

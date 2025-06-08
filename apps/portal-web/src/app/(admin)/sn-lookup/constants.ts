@@ -1,4 +1,4 @@
-import type { SortingState } from "@repo/ui/data-table";
+import type { SortingState } from "@/components/data-table";
 
 export const SORTING_DESC: SortingState = [
   {

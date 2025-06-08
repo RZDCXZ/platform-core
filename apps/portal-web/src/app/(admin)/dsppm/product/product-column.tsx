@@ -1,15 +1,15 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
+import { Trash2 } from "lucide-react";
+
 import {
   createColumnHelper,
   EditableCellColorPicker,
   EditableCellInput,
   EditableCellSelect,
   type UpdateFieldDto,
-} from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
-
+} from "@/components/data-table";
+import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import { capabilitiesOptions, type Product } from "@/features/product";
@@ -124,7 +124,7 @@ export const getProductColumns = ({
         columnId="capatibilities"
         editorProps={{
           options: capabilitiesOptions,
-          className: "w-full !min-w-24",
+          className: "w-full min-w-24!",
           placeholder: "请选择功能列表",
           menuPosition: "fixed",
           isMulti: true,
@@ -202,17 +202,16 @@ export const getProductColumns = ({
             <div className="inline-flex w-fit space-x-2">
               <Button
                 aria-label="Dummy delete partner"
-                className="!text-error/70 hover:!bg-error/20"
-                color="ghost"
+                className="text-error/70! hover:bg-error/20!"
+                variant="ghost"
                 data-cy="partner-delete-button"
                 onClick={(event) => {
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                shape="square"
                 size="sm"
               >
-                <Trash size={16} />
+                <Trash2 size={20} />
               </Button>
             </div>
           ),

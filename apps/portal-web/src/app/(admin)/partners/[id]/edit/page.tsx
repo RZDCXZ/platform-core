@@ -1,4 +1,3 @@
-import { toShortMongoId } from "@repo/ts-utils/helpers";
 import { notFound } from "next/navigation";
 
 import {
@@ -21,7 +20,8 @@ export const metadata: Metadata = {
   title: "编辑合作伙伴",
 };
 
-async function EditPartnerPage({ params }: { params: { id: string } }) {
+async function EditPartnerPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let partner: Partner | null = null;
   const rPartner = await getPartnerById(params.id);
 
@@ -47,17 +47,17 @@ async function EditPartnerPage({ params }: { params: { id: string } }) {
             path: routes.apps.partner.index.path,
           },
           {
-            label: toShortMongoId(params.id),
+            label: partner.name,
             path: routes.apps.partner.show.path(params.id),
           },
           {
-            label: "编辑",
+            label: "编辑合作伙伴",
             active: true,
           },
         ]}
         title="编辑合作伙伴"
       />
-      <div className="mt-5">
+      <div className="mt-6">
         <EditPartnerProvider
           namespaces={namespaces}
           partner={partner}

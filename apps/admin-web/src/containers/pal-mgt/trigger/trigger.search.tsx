@@ -12,6 +12,11 @@ export const TriggerSearchItems: SearchFormItem[] = [
     rules: [{ validator: validateMongoId, message: '请输入有效的 触发器规则 ID' }],
   },
   {
+    label: '唯一 KEY',
+    name: 'key',
+    element: <Input placeholder="请输入唯一 KEY" allowClear />,
+  },
+  {
     label: '类型',
     name: 'type',
     element: <TriggerSelect placeholder="请选择类型" allowClear />,

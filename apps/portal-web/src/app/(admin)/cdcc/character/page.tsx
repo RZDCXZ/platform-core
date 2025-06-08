@@ -1,8 +1,8 @@
 import { lodash } from "@repo/ts-utils/lodash";
 
-import { PageContainer } from "@/components/page-container";
+import { PageTitle } from "@/components/page-title";
 import type { Character } from "@/features/character";
-import { type ListCharacterWithAccessPolicyQuery } from "@/features/chat-topics";
+import type { ListCharacterWithAccessPolicyQuery } from "@/features/chat-topics";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
@@ -17,6 +17,8 @@ import { CharactersProvider } from "./use-character";
 
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "角色数字内容配置 - Portal",
 };
@@ -27,21 +29,20 @@ const toQuery = (
   return {
     offset,
     limit,
+    ...searchParams,
     ...(searchParams.designerName && {
       "designer.name": searchParams.designerName as string,
     }),
     ...(searchParams.animatorName && {
       "animator.name": searchParams.animatorName as string,
     }),
-    ...searchParams,
   };
 };
 
-async function CharacterListPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+async function CharacterListPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const charactersResp = await listCharactersWithDigitalContents(
     toQuery(searchParams),
   );
@@ -49,19 +50,20 @@ async function CharacterListPage({
   const { data: chatTopics = [] } = await listAllChatTopics({});
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "角色数字内容配置",
-          active: true,
-        },
-        {
-          label: "角色列表",
-          active: true,
-        },
-      ]}
-      title="角色列表"
-    >
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "角色数字内容配置",
+            active: true,
+          },
+          {
+            label: "角色列表",
+            active: true,
+          },
+        ]}
+        title="角色列表"
+      />
       <CharactersProvider
         characters={charactersResp.data?.result as Character[]}
         chatTopics={chatTopics}
@@ -75,10 +77,12 @@ async function CharacterListPage({
         tags={tags}
         total={charactersResp.data?.total || 0}
       >
-        <CharacterSearchBar />
-        <CharacterTable />
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <CharacterSearchBar />
+          <CharacterTable />
+        </div>
       </CharactersProvider>
-    </PageContainer>
+    </div>
   );
 }
 

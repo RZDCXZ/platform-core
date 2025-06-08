@@ -1,4 +1,4 @@
-import { PencilLine } from "@repo/ui/icons";
+import { PenLine } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   title: "部门详情 - Portal",
 };
 
-async function NamespaceDetailPage({ params }: { params: { id: string } }) {
+async function NamespaceDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let namespace: Namespace | null = null;
   const rNamespace = await getNamespaceByIdOrNs(params.id);
 
@@ -54,7 +55,7 @@ async function NamespaceDetailPage({ params }: { params: { id: string } }) {
               <Link
                 href={routes.apps.partnerProfile.namespace.edit.path(params.id)}
               >
-                <PencilLine className="text-2xl text-[#1677FF]" />
+                <PenLine className="text-primary size-5" />
               </Link>
             </PermissionGuard>
           </div>

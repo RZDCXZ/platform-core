@@ -1,4 +1,3 @@
-/* eslint-disable tailwindcss/enforces-shorthand -- 历史遗留问题 */
 import Link from "next/link";
 
 interface ComponentProps {

@@ -1,7 +1,0 @@
-
-# Ignore everything
-*
-
-# But not this file
-!.gitignore
-!config.json

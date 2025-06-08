@@ -18,11 +18,10 @@ export const metadata: Metadata = {
   title: "编辑标签 - Portal",
 };
 
-export default async function EditResourceLabelPage({
-  params,
-}: {
-  params: { id: string };
+export default async function EditResourceLabelPage(props: {
+  params: Promise<{ id: string }>;
 }) {
+  const params = await props.params;
   const rResourceLabel = await getResourceLabelById(params.id);
 
   if (!rResourceLabel.success || !rResourceLabel.data) {

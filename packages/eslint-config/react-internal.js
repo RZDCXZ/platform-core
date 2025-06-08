@@ -9,10 +9,10 @@
  * @type {import("eslint").Linter.Config}
  */
 module.exports = {
-  plugins: ["tailwindcss", "react", "react-hooks"],
+  plugins: ["react", "react-hooks"],
   extends: [
     "./base.js",
-    "plugin:tailwindcss/recommended",
+    // "plugin:tailwindcss/recommended",
     "plugin:react/recommended",
     "plugin:react-hooks/recommended",
   ],

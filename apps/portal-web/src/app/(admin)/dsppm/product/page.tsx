@@ -27,15 +27,14 @@ const toQuery = (searchParams: SearchParamsType): ListProductQuery => {
   };
 };
 
-export default async function ProductPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+export default async function ProductPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const productRes = await listProductsAction(toQuery(searchParams));
 
   return (
-    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
+    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
           {
@@ -61,7 +60,7 @@ export default async function ProductPage({
         }
         total={productRes.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-4 overflow-hidden">
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <ProductSearchBar />
           <ProductTable />
         </div>

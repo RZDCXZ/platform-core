@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { read, utils } from "xlsx";
 
+import type { SortingState } from "@/components/data-table";
+import type { UploadFile } from "@/components/file-upload";
 import {
   erpSyncTemplateUiList,
   type ERPSyncRecord,
@@ -17,9 +19,6 @@ import {
   createErpSyncRecordWithBaseInfo,
   deleteErpSyncRecordById,
 } from "./action";
-
-import type { SortingState } from "@repo/ui/data-table";
-import type { UploadFile } from "@repo/ui/file-upload";
 
 interface HookProps {
   erpSyncRecords: ERPSyncRecord[];
@@ -52,7 +51,6 @@ const useHook = ({
 
   const [erpSyncRecordToBeDelete, setERPSyncRecordToBeDelete] =
     useState<ERPSyncRecord>();
-  const erpSyncDeleteConfirmationRef = useRef<HTMLDialogElement | null>(null);
 
   // 创建同步记录
   const validateExcelHeaders = async (file: File): Promise<boolean> => {
@@ -175,8 +173,14 @@ const useHook = ({
   };
 
   // 数据删除
-  const showDeleteErpSyncRecordConfirmation = (id: ERPSyncRecord["id"]) => {
-    erpSyncDeleteConfirmationRef.current?.showModal();
+  const showDeleteErpSyncRecordConfirmation = (id?: ERPSyncRecord["id"]) => {
+    if (id) {
+      setERPSyncRecordToBeDelete(
+        erpSyncRecords.find(({ id: cId }) => cId === id),
+      );
+    } else {
+      setERPSyncRecordToBeDelete(undefined);
+    }
     setERPSyncRecordToBeDelete(
       erpSyncRecords.find(({ id: cId }) => cId === id),
     );
@@ -187,7 +191,7 @@ const useHook = ({
         erpSyncRecordToBeDelete.id,
       );
       if (response.success) {
-        setERPSyncRecordToBeDelete(undefined);
+        showDeleteErpSyncRecordConfirmation();
         toaster.success("ERP 数据同步任务删除成功");
       }
     }
@@ -206,7 +210,6 @@ const useHook = ({
     handleProcessFile,
     onSubmit,
     showDeleteErpSyncRecordConfirmation,
-    erpSyncDeleteConfirmationRef,
     handleDeleteERPSync,
     erpSyncRecordToBeDelete,
     erpSyncRecords,

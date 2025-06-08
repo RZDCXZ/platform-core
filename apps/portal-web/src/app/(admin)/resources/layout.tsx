@@ -1,11 +1,9 @@
-import { Plus } from "@repo/ui/icons";
-import Link from "next/link";
+import { Database, Plus, Tag } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
-import { PermissionGuard } from "@/components/permission-guard";
 import { routes } from "@/lib/route";
 import type { IMenuItem } from "@/types/layout/admin";
 
@@ -36,37 +34,28 @@ export default async function ResourceLayout({
     },
     {
       key: "resource-label-create",
-      label: (
-        <div className="flex items-center gap-3">
-          标签
-          <PermissionGuard
-            requiredPermissions={routes.apps.resourceLabels.create.permissions}
-          >
-            <Link href={routes.apps.resourceLabels.create.path}>
-              <Plus className="size-5" />
-            </Link>
-          </PermissionGuard>
-        </div>
-      ),
-      permissions: routes.apps.resourceLabels.create.permissions,
-      url: routes.apps.resourceLabels.create.path,
+      label: "标签管理",
+      permissions: routes.apps.resourceLabels.index.permissions,
+      action: {
+        icon: <Plus size={16} />,
+        url: routes.apps.resourceLabels.create.path,
+        permissions: routes.apps.resourceLabels.create.permissions,
+      },
       children: resourceLabels.map((label) => ({
         key: `resource-label-${label.id}`,
-        label: (
-          <div className="group-[.active]:font-medium">
-            {label.name}({label.resourceCount})
-          </div>
-        ),
+        label: label.name,
+        badge: label.resourceCount ?? 0,
         url: routes.apps.resourceLabels.show.path(label.id),
-        matchUrls: [routes.apps.resourceLabels.edit.path(label.id)],
         permissions: routes.apps.resourceLabels.show.permissions,
       })),
+      icon: <Tag size={16} />,
     },
     {
       key: "resource-manage",
       label: "所有资源",
       url: routes.apps.resource.index.path,
       permissions: routes.apps.resource.index.permissions,
+      icon: <Database size={16} />,
     },
   ];
   return (

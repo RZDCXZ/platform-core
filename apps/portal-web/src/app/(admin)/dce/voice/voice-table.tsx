@@ -1,19 +1,14 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { Card, CardBody } from "@repo/ui/cards";
-import { type ColumnDef, ControlledDataTable } from "@repo/ui/data-table";
-import { Plus } from "@repo/ui/icons";
-
-import { PermissionGuard } from "@/components/permission-guard";
+import { NakedCard } from "@/components/card-container";
+import { type ColumnDef, ControlledDataTable } from "@/components/data-table";
 import { type Voice } from "@/features/voice";
 import { stringToSortingState } from "@/helpers/search";
-import { permissions } from "@/lib/route";
 
 import { CreateVoiceModal } from "./ceate-voice";
 import { DeleteVoiceModal } from "./delete-voice";
 import { useVoice } from "./use-voice";
-import { VoiceTab } from "./voice-tab";
+import { VoiceTableToolbar } from "./voice-table-toolbar";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 历史遗留问题
 export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
@@ -25,44 +20,29 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
     pageSize,
     sorting,
     total,
-    createRef,
     canEdit,
   } = useVoice();
 
   return (
     <>
-      <Card className="flex grow flex-col overflow-hidden">
-        <CardBody className="h-full !pb-0">
-          <div className="flex flex-none items-center justify-between">
-            <VoiceTab />
-            <PermissionGuard requiredPermissions={[permissions.dce.create]}>
-              <Button
-                className="!no-underline !outline-none"
-                onClick={() => createRef.current?.showModal()}
-                startIcon={<Plus size={16} />}
-                variant="link"
-              >
-                新增
-              </Button>
-            </PermissionGuard>
-          </div>
-
-          <div className="flex-1 overflow-auto">
-            <ControlledDataTable
-              columns={columns}
-              data={voices}
-              onPageChange={handlePageChange}
-              onSortChange={handleSortChange}
-              pageIndex={pageIndex}
-              pageSize={pageSize}
-              sorting={sorting ? stringToSortingState(sorting) : []}
-              tableScroll={false}
-              total={total}
-              context={{ disableEdit: !canEdit }}
-            />
-          </div>
-        </CardBody>
-      </Card>
+      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+        <div className="bg-card grow overflow-auto">
+          <ControlledDataTable
+            columns={columns}
+            data={voices}
+            onPageChange={handlePageChange}
+            onSortChange={handleSortChange}
+            pageIndex={pageIndex}
+            pageSize={pageSize}
+            sorting={sorting ? stringToSortingState(sorting) : []}
+            tableScroll={false}
+            total={total}
+            context={{ disableEdit: !canEdit }}
+            showPagination={false}
+            toolbarComponent={VoiceTableToolbar}
+          />
+        </div>
+      </NakedCard>
       <CreateVoiceModal />
       <DeleteVoiceModal />
     </>

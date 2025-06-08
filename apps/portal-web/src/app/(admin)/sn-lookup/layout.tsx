@@ -7,8 +7,10 @@ import { SnLookupProvider } from "./use-sn-lookup";
 
 export const dynamic = "force-dynamic";
 
+import type { JSX } from "react";
+
 interface AppLayoutLayoutProps {
-  children: React.ReactNode;
+  children: JSX.Element;
 }
 
 export default function AppLayout({ children }: AppLayoutLayoutProps) {

@@ -1,71 +1,74 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { Card, CardBody } from "@repo/ui/cards";
-import { FormLabel } from "@repo/ui/form";
-import { FormInput, FormSelect } from "@repo/ui/forms";
-import { Check } from "@repo/ui/icons";
+import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
-import {
-  FormContainer,
-  FormLayout,
-  FormItem,
-  FormAction,
-} from "@/components/edit-form";
+import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Form } from "@/components/ui/form";
 
 import { useEditNamespace } from "./use-edit-namespace";
 
 export function EditNamespace() {
-  const { control, onSubmit, isLoading, roleOptions } = useEditNamespace();
+  const { form, onSubmit, isLoading, roleOptions, handleCancel } =
+    useEditNamespace();
 
   return (
-    <Card>
-      <CardBody>
-        <FormLayout className="lg:grid-cols-4">
-          <FormContainer className="gap-8">
-            <FormItem>
-              <FormLabel htmlFor="name" title="部门名称" />
+    <div>
+      <Form {...form}>
+        <form onSubmit={onSubmit}>
+          <Card className="w-[360px] rounded-lg py-5">
+            <CardContent className="flex h-full flex-col justify-between space-y-6">
               <FormInput
-                borderOffset={false}
-                bordered={false}
-                className="w-full focus:!border-transparent focus:!outline-0"
-                control={control}
-                id="name"
+                label="部门名称"
                 name="name"
                 placeholder="请输入部门名称"
-                size="sm"
+                control={form.control}
               />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="registerDefaultRoles" title="默认角色" />
               <FormSelect
-                className="w-full border-0 text-base"
-                control={control}
+                control={form.control}
                 id="registerDefaultRoles"
                 instanceId="registerDefaultRoles"
                 isMulti
                 name="registerDefaultRoles"
                 options={roleOptions}
                 placeholder="默认角色"
-                size="sm"
+                label="默认角色"
               />
-            </FormItem>
-          </FormContainer>
-          <FormAction className="justify-start">
+            </CardContent>
+          </Card>
+          <div className="mt-6 space-x-3">
             <Button
-              className="w-full lg:w-[calc(25%-44px)]"
               color="primary"
-              loading={isLoading}
-              onClick={onSubmit}
+              className="rounded-lg"
+              disabled={isLoading}
               size="sm"
-              startIcon={<Check size={18} />}
+              type="submit"
             >
+              {isLoading ? (
+                <Loader2 className="animate-spin" size={16} />
+              ) : (
+                <Save size={18} />
+              )}
               保存
             </Button>
-          </FormAction>
-        </FormLayout>
-      </CardBody>
-    </Card>
+            <Button
+              color="primary"
+              className="rounded-lg"
+              disabled={isLoading}
+              size="sm"
+              type="button"
+              variant="outline"
+              onClick={handleCancel}
+            >
+              <X size={18} />
+              取消
+            </Button>
+          </div>
+        </form>
+      </Form>
+    </div>
   );
 }

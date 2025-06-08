@@ -5,6 +5,7 @@ import {
   listAllTunedLlm,
   listAllVoices,
 } from "@/app/(admin)/dce/character/action";
+import CharacterTab from "@/app/(admin)/dce/character/character-tab";
 import { CharacterProvider } from "@/app/(admin)/dce/character/use-character";
 import { PageTitle } from "@/components/page-title";
 import {
@@ -36,11 +37,10 @@ const toQuery = (searchParams: SearchParamsType): ListCharactersQuery => {
   };
 };
 
-export default async function InfoPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+export default async function InfoPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   let voices: Voice[] = [];
   let tunedLlms: TunedLLM[] = [];
 
@@ -50,7 +50,7 @@ export default async function InfoPage({
   const characterRes = await listAllCharacters(toQuery(searchParams));
 
   return (
-    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
           {
@@ -78,7 +78,8 @@ export default async function InfoPage({
         tunedLlms={tunedLlms}
         voices={voices}
       >
-        <div className="flex grow flex-col gap-y-4 overflow-hidden">
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <CharacterTab />
           <TechInfoSearchBar />
           <TechInfoTable />
         </div>

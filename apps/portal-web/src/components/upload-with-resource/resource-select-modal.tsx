@@ -1,21 +1,29 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Badge } from "@repo/ui/badge";
-import { Button } from "@repo/ui/button";
-import { Divider } from "@repo/ui/divider";
-import { FilePreview } from "@repo/ui/file-preview";
-import { X } from "@repo/ui/icons";
-import { Input } from "@repo/ui/input";
-import { LoadingOverlay } from "@repo/ui/loading";
-import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
-import { Tooltip } from "@repo/ui/tooltip";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   listPresetResourceLabelByPartner,
   listResourceByPartner,
 } from "@/app/(admin)/action";
+import { FilePreview } from "@/components/file-preview";
+import { ControlledInput } from "@/components/forms/input";
+import { LoadingOverlay } from "@/components/loading";
+import { Badge } from "@/components/ui/badge";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Separator } from "@/components/ui/separator";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Resource } from "@/features/resource";
 import type { PresetLabelKey, ResourceLabel } from "@/features/resource-label";
 
@@ -144,24 +152,15 @@ export function ResourceSelectModal({
   }, [selectedLabelIds, selectedTypes, keywords, availableTypes]);
 
   return (
-    <Modal className="!w-2/3 !max-w-3xl" onClose={onClose} ref={modalRef}>
-      <form method="dialog">
-        <Button
-          aria-label="Close modal"
-          className="ui-absolute ui-right-2 ui-top-2"
-          color="ghost"
-          shape="circle"
-          size="sm"
-        >
-          <X className="ui-h-4" />
-        </Button>
-      </form>
-      <ModalHeader className="!ui-text-base -ui-mt-2">请选择资源</ModalHeader>
-      <ModalBody>
+    <Dialog open onOpenChange={onClose}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>请选择资源</DialogTitle>
+        </DialogHeader>
         <LoadingOverlay
           className="w-full"
           isLoading={loading}
-          overlayClassName="!bg-white/50"
+          overlayClassName="bg-white/50!"
         >
           <div className="flex items-start justify-start overflow-x-auto">
             <div className="w-1/4 shrink-0 space-y-8">
@@ -225,10 +224,9 @@ export function ResourceSelectModal({
                   文本筛选
                 </div>
                 <div>
-                  <Input
-                    className="w-full focus:!outline-0"
-                    onClear={() => {
-                      setKeywords("");
+                  <ControlledInput
+                    onChange={(e) => {
+                      setKeywords(e.target.value);
                     }}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
@@ -236,13 +234,16 @@ export function ResourceSelectModal({
                       }
                     }}
                     placeholder="请输入资源名称"
-                    showClear
-                    size="sm"
+                    allowClear
+                    value={keywords}
                   />
                 </div>
               </div>
             </div>
-            <Divider className="mx-0 shrink-0" horizontal />
+            <Separator
+              className="mx-4 min-h-[330px] shrink-0"
+              orientation="vertical"
+            />
             <div className="grow">
               <div className="mb-8 flex items-end justify-start gap-2">
                 <div className="font-bold">资源</div>
@@ -250,31 +251,38 @@ export function ResourceSelectModal({
               </div>
               <div className="flex flex-wrap gap-2">
                 {resources.map((item) => (
-                  <Tooltip key={item.id} message={item.name}>
-                    <FilePreview
-                      className="hover:!border-primary !h-16 !w-16 cursor-pointer hover:!border"
-                      controllPreview
-                      file={item.url || ""}
-                      onClick={() => {
-                        setPreviewingId(item.id);
-                      }}
-                      onClosePreview={() => {
-                        setPreviewingId(null);
-                      }}
-                      onDoubleClick={() => {
-                        modalRef.current?.close();
-                        onSelcted?.(item.url || "");
-                      }}
-                      showPreview={previewingId === item.id}
-                      thumbnailClassName="w-full h-full object-cover"
-                    />
-                  </Tooltip>
+                  <TooltipProvider key={item.id}>
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <FilePreview
+                          className="hover:border-primary! h-16! w-16! hover:border! cursor-pointer"
+                          controllPreview
+                          file={item.url || ""}
+                          onClick={() => {
+                            setPreviewingId(item.id);
+                          }}
+                          onClosePreview={() => {
+                            setPreviewingId(null);
+                          }}
+                          onDoubleClick={() => {
+                            modalRef.current?.close();
+                            onSelcted?.(item.url || "");
+                          }}
+                          showPreview={previewingId === item.id}
+                          thumbnailClassName="w-full h-full object-cover"
+                        />
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>{item.name}</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
                 ))}
               </div>
             </div>
           </div>
         </LoadingOverlay>
-      </ModalBody>
-    </Modal>
+      </DialogContent>
+    </Dialog>
   );
 }

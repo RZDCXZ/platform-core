@@ -1,12 +1,12 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Button } from "@repo/ui/button";
-import { createColumnHelper } from "@repo/ui/data-table";
-import { Eye, Pencil, Trash } from "@repo/ui/icons";
+import { Eye, PenLine, Trash2 } from "lucide-react";
 import Link from "next/link";
 
+import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
 import type { Reseller } from "@/features/reseller";
 import { permissions, routes } from "@/lib/route";
 
@@ -35,7 +35,7 @@ export const getResellerColumns = ({
     },
   ),
   columnHelper.accessor("totalOutboundQty", {
-    header: "总出库量",
+    header: "总出库数量",
   }),
   columnHelper.display({
     id: "actions",
@@ -65,13 +65,8 @@ function ResellerTableAction({
             event.stopPropagation();
           }}
         >
-          <Button
-            aria-label="Edit reseller"
-            color="ghost"
-            shape="square"
-            size="sm"
-          >
-            <Pencil className="text-base-content/70" size={15} />
+          <Button aria-label="Edit reseller" variant="ghost" size="sm">
+            <PenLine className="text-base-content/70" size={16} />
           </Button>
         </Link>
       </PermissionGuard>
@@ -83,12 +78,7 @@ function ResellerTableAction({
           aria-label="Show reseller link"
           href={routes.apps.stock.reseller.show.path(id)}
         >
-          <Button
-            aria-label="Show reseller"
-            color="ghost"
-            shape="square"
-            size="sm"
-          >
+          <Button aria-label="Show reseller" variant="ghost" size="sm">
             <Eye className="text-base-content/70" size={16} />
           </Button>
         </Link>
@@ -97,16 +87,15 @@ function ResellerTableAction({
       <PermissionGuard requiredPermissions={[permissions.reseller.delete]}>
         <Button
           aria-label="Delete reseller"
-          className="!text-error/70 hover:!bg-error/20"
-          color="ghost"
+          className="text-error/70! hover:bg-error/20!"
+          variant="ghost"
           onClick={(event) => {
             event.stopPropagation();
             onDelete(id);
           }}
-          shape="square"
           size="sm"
         >
-          <Trash size={16} />
+          <Trash2 size={16} />
         </Button>
       </PermissionGuard>
     </div>

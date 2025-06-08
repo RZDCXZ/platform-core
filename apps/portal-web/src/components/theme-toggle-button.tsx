@@ -1,26 +1,72 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { Moon, Sun } from "@repo/ui/icons";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
+import { useEffect } from "react";
 
-import { useGlobalContext } from "@/contexts/global";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-import type { ButtonProps } from "@repo/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "./ui/dropdown-menu";
 
-function ThemeToggleButton(props: ButtonProps) {
-  const { state, changeThemeMode } = useGlobalContext();
+function ThemeToggleButton(props: React.ComponentProps<typeof Button>) {
+  const { className, ...rest } = props;
+  const { theme, setTheme, resolvedTheme } = useTheme();
+
+  useEffect(() => {
+    if (theme) return;
+    setTheme("system");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- should not depends on setTheme
+  }, []);
 
   return (
-    <Button
-      {...props}
-      aria-label="Theme toggler"
-      onClick={() => {
-        changeThemeMode(state.theme.mode === "dark" ? "light" : "dark");
-      }}
-    >
-      {state.theme.mode === "dark" && <Sun size={20} />}
-      {state.theme.mode === "light" && <Moon size={20} />}
-    </Button>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          {...rest}
+          aria-label="Theme toggler"
+          variant="outline"
+          className={cn(
+            "focus-visible:border-border size-12 rounded-full border bg-transparent shadow-none focus-visible:ring-0",
+            className,
+          )}
+        >
+          {resolvedTheme === "light" ? <Sun size={20} /> : <Moon size={20} />}
+          <span className="sr-only">Toggle theme</span>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="z-[99] rounded-lg">
+        <DropdownMenuCheckboxItem
+          checked={theme === "light"}
+          onClick={() => {
+            setTheme("light");
+          }}
+        >
+          亮色
+        </DropdownMenuCheckboxItem>
+        <DropdownMenuCheckboxItem
+          checked={theme === "dark"}
+          onClick={() => {
+            setTheme("dark");
+          }}
+        >
+          暗色
+        </DropdownMenuCheckboxItem>
+        <DropdownMenuCheckboxItem
+          checked={theme === "system"}
+          onClick={() => {
+            setTheme("system");
+          }}
+        >
+          系统
+        </DropdownMenuCheckboxItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 

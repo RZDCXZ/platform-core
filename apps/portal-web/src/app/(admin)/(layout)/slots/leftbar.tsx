@@ -1,13 +1,16 @@
 "use client";
 
-import { cn } from "@repo/ui/helpers";
+import { House } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import SimpleBar from "simplebar-react";
-import "simplebar-react/dist/simplebar.min.css";
 
 import { Logo } from "@/components/logo";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+} from "@/components/ui/sidebar";
 import { useApplicationContext } from "@/contexts/application";
 import { routes } from "@/lib/route";
 
@@ -43,23 +46,26 @@ function Leftbar({ children, darkLogo, lightLogo }: LeftbarProps) {
   }, [pathname]);
 
   return (
-    <div className={cn("leftmenu-wrapper")}>
-      <Link
-        className="flex h-16 items-center justify-center"
-        href={routes.home.index.path}
-      >
-        <Logo darkLogo={darkLogo} lightLogo={lightLogo} size={30} />
-      </Link>
-      <SimpleBar className="h-[calc(100vh-64px)] lg:h-full" ref={scrollRef}>
+    <Sidebar className="border-r-[0.5px]! border-[#2222220D]">
+      <SidebarHeader className="p-0!">
         <Link
-          className="inline-block px-6 pt-2 text-base font-normal text-gray-400"
+          className="flex h-16 items-center justify-center"
           href={routes.home.index.path}
         >
-          返回 {scope}
+          <Logo darkLogo={darkLogo} lightLogo={lightLogo} size={30} />
         </Link>
-        {children}
-      </SimpleBar>
-    </div>
+      </SidebarHeader>
+      <SidebarHeader className="px-5!">
+        <Link
+          href={routes.home.index.path}
+          className="flex items-center justify-start gap-2"
+        >
+          <House size={16} />
+          <span>返回 {scope}</span>
+        </Link>
+      </SidebarHeader>
+      <SidebarContent>{children}</SidebarContent>
+    </Sidebar>
   );
 }
 

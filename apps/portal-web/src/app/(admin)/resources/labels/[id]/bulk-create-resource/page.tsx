@@ -18,11 +18,10 @@ export const metadata: Metadata = {
   title: "批量新建资源 - Portal",
 };
 
-export default async function BulkCreateResourcePage({
-  params,
-}: {
-  params: { id: string };
+export default async function BulkCreateResourcePage(props: {
+  params: Promise<{ id: string }>;
 }) {
+  const params = await props.params;
   const rResourceLabel = await getResourceLabelById(params.id);
 
   if (!rResourceLabel.success || !rResourceLabel.data) {
@@ -35,7 +34,7 @@ export default async function BulkCreateResourcePage({
   const id = result?.id || "";
 
   return (
-    <>
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
           {
@@ -53,11 +52,11 @@ export default async function BulkCreateResourcePage({
         ]}
         title="批量新建资源"
       />
-      <div className="mt-5">
+      <div className="flex grow flex-col gap-y-6 overflow-hidden">
         <BulkCreateResourceProvider id={id} label={resourceLabel}>
           <BulkCreateResource />
         </BulkCreateResourceProvider>
       </div>
-    </>
+    </div>
   );
 }

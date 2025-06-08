@@ -1,6 +1,9 @@
-import AdminLayout from "@/app/(admin)/(layout)";
+import { BriefcaseBusiness } from "lucide-react";
 
-import { DcpamLeftbar } from "./dcpam-leftbar";
+import AdminLayout from "@/app/(admin)/(layout)";
+import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
+import { routes } from "@/lib/route";
+import { type IMenuItem } from "@/types/layout/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -8,6 +11,33 @@ interface AppLayoutLayoutProps {
   children: React.ReactNode;
 }
 
+const menuItems: IMenuItem[] = [
+  {
+    key: "dcpam-title",
+    isTitle: true,
+    label: "数字内容企业访问权限管理",
+  },
+  {
+    key: "dcpam-partner",
+    label: "企业列表",
+    url: routes.apps.dcpam.index.path,
+    permissions: routes.apps.dcpam.index.permission,
+    icon: <BriefcaseBusiness size={16} />,
+    children: [
+      {
+        key: "dcpam-partner-character",
+        label: "角色上下架",
+        disabled: true,
+        matchRegex: routes.apps.dcpam.partner.character.view.path(":id"),
+      },
+    ],
+  },
+];
+
 export default function AppLayout({ children }: AppLayoutLayoutProps) {
-  return <AdminLayout leftbar={<DcpamLeftbar />}>{children}</AdminLayout>;
+  return (
+    <AdminLayout leftbar={<MenuList menuItems={menuItems} />}>
+      {children}
+    </AdminLayout>
+  );
 }

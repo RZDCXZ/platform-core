@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState } from "@/components/data-table";
 import type { DeviceSeries } from "@/features/device";
 import {
   generateQueryString,
@@ -16,7 +17,6 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { searchSeriesSchema } from "./schema";
 
 import type { SearchSeriesSchemaType } from "./schema";
-import type { SortingState } from "@repo/ui/data-table";
 
 interface HookProp {
   series: DeviceSeries[];
@@ -30,13 +30,7 @@ const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const {
-    handleSubmit,
-    setValue,
-    getValues,
-    control: filterControl,
-    reset,
-  } = useForm({
+  const filterForm = useForm({
     resolver: zodResolver(searchSeriesSchema),
     defaultValues: {
       seriesName: "",
@@ -44,6 +38,8 @@ const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
       seriesNo: "",
     },
   });
+
+  const { handleSubmit, setValue, getValues, reset } = filterForm;
 
   useEffect(() => {
     parseAndSetFormValues<SearchSeriesSchemaType>(
@@ -86,7 +82,7 @@ const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
   return {
     series,
     reset,
-    filterControl,
+    filterForm,
     handleSearch,
     handlePageChange,
     handleSortChange,

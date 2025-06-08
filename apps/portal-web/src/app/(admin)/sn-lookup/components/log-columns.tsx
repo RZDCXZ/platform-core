@@ -1,13 +1,10 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Button } from "@repo/ui/button";
-import { createColumnHelper } from "@repo/ui/data-table";
-import { X } from "@repo/ui/icons";
-import { Modal, ModalBody } from "@repo/ui/modal";
-import { useRef } from "react";
 
 import { type DeviceLogWithContent } from "@/app/(admin)/sn-lookup/use-log";
+import { createColumnHelper } from "@/components/data-table";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import {
   toDeviceLogsModerationText,
   toDeviceLogSourceText,
@@ -21,48 +18,30 @@ interface PayloadViewerProps {
 }
 
 function PayloadViewer({ log }: PayloadViewerProps) {
-  const modalRef = useRef<HTMLDialogElement>(null);
-
   const formatJSON = (jsonString: string) => {
     try {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- ignore type check
       const obj = JSON.parse(jsonString);
       return JSON.stringify(obj, null, 2);
-    } catch (error) {
+    } catch {
       return jsonString;
     }
   };
 
   return (
-    <>
-      <div
-        className="hover:text-primary cursor-pointer truncate"
-        onClick={() => {
-          modalRef.current?.showModal();
-        }}
-      >
-        {toDeviceLogSourceText(log.source) || log.source}/
-        {toDeviceLogTypeText(log.type) || log.type}: {log.payload}
-      </div>
-
-      <Modal className="w-11/12 max-w-4xl" ref={modalRef}>
-        <form method="dialog">
-          <Button
-            className="absolute right-2 top-2"
-            color="ghost"
-            shape="circle"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalBody>
-          <pre className="max-h-[60vh] overflow-auto rounded-lg bg-gray-100 p-4 text-sm">
-            {log.payload ? formatJSON(log.payload) : ""}
-          </pre>
-        </ModalBody>
-      </Modal>
-    </>
+    <Dialog>
+      <DialogTrigger asChild>
+        <div className="hover:text-primary cursor-pointer truncate">
+          {toDeviceLogSourceText(log.source) || log.source}/
+          {toDeviceLogTypeText(log.type) || log.type}: {log.payload}
+        </div>
+      </DialogTrigger>
+      <DialogContent>
+        <pre className="max-h-[60vh] overflow-auto rounded-lg bg-gray-100 p-4 text-sm">
+          {log.payload ? formatJSON(log.payload) : ""}
+        </pre>
+      </DialogContent>
+    </Dialog>
   );
 }
 

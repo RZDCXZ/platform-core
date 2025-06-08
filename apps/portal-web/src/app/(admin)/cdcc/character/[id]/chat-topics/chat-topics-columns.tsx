@@ -1,8 +1,7 @@
-import { createColumnHelper } from "@repo/ui/data-table";
-import { FilePreview } from "@repo/ui/file-preview";
-import { Square, SquareCheck } from "@repo/ui/icons";
-import { TextTruncate } from "@repo/ui/text-truncate";
-
+import { createColumnHelper } from "@/components/data-table";
+import { FilePreview } from "@/components/file-preview";
+import { TextTruncate } from "@/components/text-truncate";
+import { Switch } from "@/components/ui/switch";
 import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
 
 const columnHelper = createColumnHelper<ChatTopicWithAccessPolicy>();
@@ -22,14 +21,20 @@ export const getChatTopicColumns = ({
     header: "聊天主题头像",
     cell: ({ row }) =>
       row.original.avatarUrl ? (
-        <FilePreview file={row.original.avatarUrl} />
+        <FilePreview
+          file={row.original.avatarUrl}
+          className="rounded-full bg-transparent"
+        />
       ) : null,
   }),
   columnHelper.accessor("coverImageUrl", {
     header: "聊天主题封面图",
     cell: ({ row }) =>
       row.original.coverImageUrl ? (
-        <FilePreview file={row.original.coverImageUrl} />
+        <FilePreview
+          file={row.original.coverImageUrl}
+          className="h-[44px] w-20 rounded-lg"
+        />
       ) : null,
   }),
   columnHelper.accessor("title", {
@@ -47,18 +52,14 @@ export const getChatTopicColumns = ({
   columnHelper.accessor("accessPolicy", {
     header: "已上架",
     cell: ({ row }) => (
-      <div
-        className={!canPublish ? "cursor-not-allowed opacity-20" : ""}
-        onClick={() => {
+      <Switch
+        checked={!!row.original.accessPolicy}
+        onCheckedChange={() => {
           onSetPolicy?.(row.original);
         }}
-      >
-        {row.original.accessPolicy ? (
-          <SquareCheck size={24} />
-        ) : (
-          <Square size={24} />
-        )}
-      </div>
+        disabled={!canPublish}
+        className="data-[state=checked]:bg-primary/10 data-[state=checked]:border-primary data-[state=unchecked]:border-foreground/40 [&>span]:data-[state=checked]:bg-primary! [&>span]:data-[state=unchecked]:bg-foreground/40! data-[state=unchecked]:bg-foreground/10 cursor-pointer p-1 [&>span]:size-3"
+      />
     ),
   }),
 ];

@@ -34,6 +34,15 @@ const useUpdateStockStatus = () => {
     useState<DeviceStockStatusUiItem>();
   const [updateDtos, setUpdateDtos] = useState<UpdateStockStatusDto[]>([]);
   const [showProcess, setShowProcess] = useState<boolean>(false);
+  const formMethods = useForm<UpdateStockStatusSchemaType>({
+    resolver: zodResolver(updateStockStatusSchema),
+    defaultValues: {
+      snList: [],
+      outboundType: "WHOLESALE",
+      resellerId: "",
+    },
+  });
+
   const {
     handleSubmit,
     setValue,
@@ -42,14 +51,7 @@ const useUpdateStockStatus = () => {
     clearErrors,
     formState,
     control,
-  } = useForm<UpdateStockStatusSchemaType>({
-    resolver: zodResolver(updateStockStatusSchema),
-    defaultValues: {
-      snList: [],
-      outboundType: "WHOLESALE",
-      resellerId: "",
-    },
-  });
+  } = formMethods;
 
   const handleSubmitSnList = handleSubmit((data) => {
     const dtos: UpdateStockStatusDto[] = data.snList.map(
@@ -123,6 +125,7 @@ const useUpdateStockStatus = () => {
     showProcess,
     setShowProcess,
     updateDtos,
+    formMethods,
   };
 };
 export { useUpdateStockStatus };

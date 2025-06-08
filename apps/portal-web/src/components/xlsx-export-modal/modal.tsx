@@ -1,10 +1,22 @@
+/* eslint-disable @typescript-eslint/switch-exhaustiveness-check -- 历史遗留问题，暂时忽略 */
 import { lodash } from "@repo/ts-utils/lodash";
-import { Button } from "@repo/ui/button";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
-import { Progress } from "@repo/ui/progress";
+import { Check, Loader2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { MAX_TABLE_RECORDS } from "src/config";
 import { ExportStatus, useExport } from "src/lib/react-xlsx";
+
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { Progress } from "@/components/ui/progress";
+import { cn } from "@/lib/utils";
 
 import type { ApiResult } from "src/lib/react-xlsx";
 
@@ -123,57 +135,48 @@ export function ExportModal<K extends object, T extends object = object>(
   }, [api, args, totalProps]);
 
   return (
-    <Modal backdrop={false} open title={title}>
-      {/* <form method="dialog">
-        <Button
-          aria-label="Close modal"
-          className="absolute right-2 top-2"
-          color="ghost"
-          disabled={status !== ExportStatus.WRITING}
-          onClick={handleClose}
-          shape="circle"
-          size="sm"
-        >
-          <X className="h-4" />
-        </Button>
-      </form> */}
-      <ModalHeader className="!text-[16px] font-bold">{title}</ModalHeader>
-      <ModalBody className="text-[14px]">
-        {`本次将导出 ${lodash.min([totalProps || total, MAX_TABLE_RECORDS])} 条记录。`}
-        <p className="my-2" style={{ color: getColor(status) }}>
-          {getTip(status, error)}
-        </p>
-        <Progress
-          className="h-[20px] w-[450px]"
-          color={status === ExportStatus.FAILURE ? "error" : "primary"}
-          value={progress}
-        />
-      </ModalBody>
-      <ModalActions className="flex gap-4">
-        <form method="dialog">
-          <Button
-            color="error"
+    <AlertDialog open>
+      <AlertDialogContent className="bg-card gap-0 p-0">
+        <AlertDialogHeader className="border-border border-b-[0.5px] px-5 py-4">
+          <AlertDialogTitle className="text-foreground text-sm font-medium">
+            {title}
+          </AlertDialogTitle>
+        </AlertDialogHeader>
+        <AlertDialogDescription className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
+          {`本次将导出 ${lodash.min([totalProps || total, MAX_TABLE_RECORDS])} 条记录。`}
+          <p className="my-2" style={{ color: getColor(status) }}>
+            {getTip(status, error)}
+          </p>
+          <Progress
+            className={cn(
+              "h-[20px] w-[450px]",
+              status === ExportStatus.FAILURE && "[&>div]:bg-error", // 失败时进度条颜色为error色
+            )}
+            value={progress}
+          />
+        </AlertDialogDescription>
+        <AlertDialogFooter className="gap-3 px-5 py-3">
+          <AlertDialogAction
+            className="h-8 cursor-pointer rounded"
+            onClick={handleOk}
+            disabled={[ExportStatus.FETCHING].includes(status)}
+          >
+            {getLoading(status) && <Loader2 className="mr-2 animate-spin" />}
+            <Check size={16} />
+            {getOkText(status)}
+          </AlertDialogAction>
+          <AlertDialogCancel
+            className="h-8 cursor-pointer rounded"
             disabled={
               status !== ExportStatus.WRITING && status !== ExportStatus.INIT
             }
             onClick={handleClose}
-            size="sm"
           >
+            <X size={16} />
             取消
-          </Button>
-        </form>
-        <form method="dialog">
-          <Button
-            color="primary"
-            disabled={[ExportStatus.FETCHING].includes(status)}
-            loading={getLoading(status)}
-            onClick={handleOk}
-            size="sm"
-          >
-            {getOkText(status)}
-          </Button>
-        </form>
-      </ModalActions>
-    </Modal>
+          </AlertDialogCancel>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

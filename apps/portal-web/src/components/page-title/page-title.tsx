@@ -1,4 +1,12 @@
-import { Breadcrumbs, BreadcrumbsItem } from "@repo/ui/breadcrumbs";
+import React from "react";
+
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 
 import type { ReactNode } from "react";
 
@@ -25,13 +33,29 @@ export function PageTitle({
       <h3 className="text-lg font-medium">{title}</h3>
       {centerItems !== null && centerItems}
       {breadCrumbItems ? (
-        <Breadcrumbs className="hidden p-0 sm:inline">
-          {breadCrumbItems.map((breadCrumbItem, index) => (
-            <BreadcrumbsItem href={breadCrumbItem.path} key={`${index + 1}`}>
-              {breadCrumbItem.label}
-            </BreadcrumbsItem>
-          ))}
-        </Breadcrumbs>
+        <Breadcrumb className="hidden p-0 sm:inline">
+          <BreadcrumbList>
+            {breadCrumbItems.map((breadCrumbItem, index) => (
+              <React.Fragment key={`${index + 1}`}>
+                <BreadcrumbItem>
+                  {breadCrumbItem.active ? (
+                    <span className="text-foreground text-sm font-normal">
+                      {breadCrumbItem.label}
+                    </span>
+                  ) : (
+                    <BreadcrumbLink
+                      className="text-foreground text-sm font-normal"
+                      href={breadCrumbItem.path}
+                    >
+                      {breadCrumbItem.label}
+                    </BreadcrumbLink>
+                  )}
+                </BreadcrumbItem>
+                {index < breadCrumbItems.length - 1 && <BreadcrumbSeparator />}
+              </React.Fragment>
+            ))}
+          </BreadcrumbList>
+        </Breadcrumb>
       ) : null}
     </div>
   );

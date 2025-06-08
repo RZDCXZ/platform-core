@@ -21,6 +21,7 @@ import {
   type CreateTriggerDto,
   deleteTrigger,
   listTriggers,
+  type ListTriggersQuery,
   updateTrigger,
   type UpdateTriggerDto,
 } from "@/features/trigger";
@@ -84,11 +85,13 @@ export const updateChatTopicAction = makeAction(
 );
 
 export const listTriggersAction = makeAction(
-  async (target: string) => {
+  async (target: string, query?: ListTriggersQuery) => {
     const res = await listTriggers({
       target,
       limit: 1000,
+      count: false,
       type: ["CHAT_TOPIC"],
+      ...query,
     });
     return res.result;
   },

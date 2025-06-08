@@ -1,0 +1,106 @@
+import { type Table } from "@tanstack/react-table";
+import dayjs from "dayjs";
+import { LucideFileSymlink, Upload } from "lucide-react";
+
+import { PermissionGuard } from "@/components/permission-guard";
+import { Button } from "@/components/ui/button";
+import { ExportModal } from "@/components/xlsx-export-modal";
+import { type Device } from "@/features/device";
+import { permissions, routes } from "@/lib/route";
+
+import { toQuery } from "./helper";
+import { OrderSyncDrawer } from "./order-sync-drawer/order-sync-drawer";
+import { stockItemColumns } from "./stock-item-columns";
+import { UpdateStatus } from "./update-status/update-status";
+import { UpdateStockStatus } from "./update-stock-status/update-stock-status";
+import { useStockItem } from "./use-stock-item";
+
+interface StockItemToolbarProps {
+  table?: Table<Device>;
+  pagination?: React.ReactNode;
+}
+export function StockItemTableToolbar({ pagination }: StockItemToolbarProps) {
+  const {
+    exportVisible,
+    setExportVisible,
+    orderSyncDrawerVisible,
+    setOrderSyncDrawerVisible,
+    sorting,
+    handleFetchForExport,
+    watch,
+    series,
+  } = useStockItem();
+  return (
+    <div className="bg-card border-border-table flex items-center justify-between border-b-[0.5px] p-4">
+      <div className="flex items-center justify-start">
+        <PermissionGuard
+          requiredPermissions={routes.apps.stock.items.permissions}
+        >
+          <div className="inline-flex items-center gap-3">
+            <OrderSyncDrawer
+              isOpen={orderSyncDrawerVisible}
+              onClose={() => {
+                setOrderSyncDrawerVisible(false);
+              }}
+            />
+            <PermissionGuard
+              requiredPermissions={[permissions.stock.orderSync]}
+            >
+              <Button
+                className="hidden rounded-lg border md:flex"
+                variant="ghost"
+                onClick={() => {
+                  setOrderSyncDrawerVisible(true);
+                }}
+                size="sm"
+              >
+                <LucideFileSymlink size={16} />
+                关联订单号
+              </Button>
+            </PermissionGuard>
+            <PermissionGuard
+              requiredPermissions={[permissions.stock.updateStatus]}
+            >
+              <UpdateStatus />
+            </PermissionGuard>
+            <PermissionGuard
+              requiredPermissions={[permissions.stock.updateStockStatus]}
+            >
+              <UpdateStockStatus />
+            </PermissionGuard>
+            {exportVisible ? (
+              <ExportModal
+                api={handleFetchForExport}
+                args={toQuery(
+                  {
+                    ...watch(),
+                    sorting,
+                  },
+                  series,
+                )}
+                columns={stockItemColumns}
+                filename={`库存明细${dayjs().format("YYYY-MM-DD")}.xlsx`}
+                onClose={() => {
+                  setExportVisible(false);
+                }}
+                title="库存明细导出"
+              />
+            ) : null}
+            <Button
+              className="rounded-lg"
+              color="ghost"
+              onClick={() => {
+                setExportVisible(true);
+              }}
+              size="sm"
+            >
+              <Upload size={20} />
+              导出
+            </Button>
+          </div>
+        </PermissionGuard>
+      </div>
+      {pagination}
+    </div>
+  );
+}

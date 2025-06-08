@@ -457,7 +457,6 @@ export function HomeIntroductoryWithMobile({
               <Image alt="bub3" fill src="/assets/home-product-bubble-3.png" />
             </div>
             <div
-              // eslint-disable-next-line tailwindcss/no-unnecessary-arbitrary-value -- 历史遗留问题
               className={`absolute left-[50%] top-1/4 z-0 h-[20em] w-[16em] opacity-0 ${see ? "animate__animated animate__fadeIn" : ""}`}
             >
               <Image

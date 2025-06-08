@@ -1,14 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EditableCellCustomForm, type TableType } from "@repo/ui/data-table";
-import {
-  Description,
-  DescriptionContent,
-  DescriptionItem,
-} from "@repo/ui/description";
-import { FormLabel } from "@repo/ui/form";
-import { FormInput } from "@repo/ui/forms";
 import Image from "next/image";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -16,7 +8,17 @@ import { useForm } from "react-hook-form";
 import type { EditCharacterAuthorInfoSchemaType } from "@/app/(admin)/dce/character/schema";
 import { editCharacterAuthorInfoSchema } from "@/app/(admin)/dce/character/schema";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
-import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import {
+  EditableCellCustomForm,
+  type TableType,
+} from "@/components/data-table";
+import {
+  Description,
+  DescriptionContent,
+  DescriptionItem,
+} from "@/components/description";
+import { FormInput } from "@/components/forms/input";
+import { Form } from "@/components/ui/form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
 import type { Character } from "@/features/character";
 import { PresetLabelKey } from "@/features/resource-label";
@@ -30,7 +32,7 @@ export function AuthorInfoView({
 }) {
   return (
     <Description>
-      <DescriptionContent>
+      <DescriptionContent className="flex flex-col gap-6 p-5">
         <DescriptionItem key="1" label="创作者">
           {designer?.name || "--"}
         </DescriptionItem>
@@ -80,21 +82,20 @@ export function AuthorInfoEditCell({
   table?: TableType;
 }) {
   const [formKey, setFormKey] = useState(0);
-  const { control, reset, handleSubmit, formState } =
-    useForm<EditCharacterAuthorInfoSchemaType>({
-      resolver: zodResolver(editCharacterAuthorInfoSchema),
-      defaultValues: {
-        designer: {
-          name: designer?.name || "",
-          avatar: designer?.avatar || "",
-        },
-        animator: {
-          name: animator?.name || "",
-          avatar: animator?.avatar || "",
-        },
+  const form = useForm<EditCharacterAuthorInfoSchemaType>({
+    resolver: zodResolver(editCharacterAuthorInfoSchema),
+    defaultValues: {
+      designer: {
+        name: designer?.name || "",
+        avatar: designer?.avatar || "",
       },
-    });
-
+      animator: {
+        name: animator?.name || "",
+        avatar: animator?.avatar || "",
+      },
+    },
+  });
+  const { control, reset, handleSubmit, formState } = form;
   const { handleUpdateCharacterAuthorInfo } = useCharacter();
 
   const handleUpdate = handleSubmit(async (data) => {
@@ -127,62 +128,48 @@ export function AuthorInfoEditCell({
         return formState.isValid;
       }}
       renderEdit={() => (
-        <FormLayout>
-          <FormContainer className="gap-8">
-            <FormItem>
-              <FormLabel htmlFor="designerName" title="创作者" />
-              <FormInput
-                className="w-full !border-0 focus:!outline-0"
-                control={control}
-                id="designerName"
-                name="designer.name"
-                placeholder="创作者"
-                size="sm"
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="designerAvatar" title="创作者头像" />
-              <FormUploadWithResource
-                accept="image/*"
-                key={`${formKey}-designer`} // 强制重置
-                allowedResourceTypes={["image/"]} // 允许的资源类型
-                control={control}
-                defaultFiles={designer?.avatar ? [designer.avatar] : []}
-                dir="portal/character"
-                listType="media"
-                mode="media"
-                name="designer.avatar"
-                presetLabelKeys={[PresetLabelKey.CHARACTER_DESIGNER_AVATAR]}
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="animatorName" title="动画作者" />
-              <FormInput
-                className="w-full !border-0 focus:!outline-0"
-                control={control}
-                id="animatorName"
-                name="animator.name"
-                placeholder="动画作者"
-                size="sm"
-              />
-            </FormItem>
-            <FormItem>
-              <FormLabel htmlFor="animatorAvatar" title="动画者头像" />
-              <FormUploadWithResource
-                accept="image/*"
-                key={`${formKey}-animator`} // 强制重置
-                allowedResourceTypes={["image/"]} // 允许的资源类型
-                control={control}
-                defaultFiles={animator?.avatar ? [animator.avatar] : []}
-                dir="portal/character"
-                listType="media"
-                mode="media"
-                name="animator.avatar"
-                presetLabelKeys={[PresetLabelKey.CHARACTER_ANIMATOR_AVATAR]}
-              />
-            </FormItem>
-          </FormContainer>
-        </FormLayout>
+        <div className="flex flex-col gap-6 p-5">
+          <Form {...form}>
+            <FormInput
+              label="创作者"
+              name="designer.name"
+              control={form.control}
+              placeholder="创作者"
+            />
+            <FormUploadWithResource
+              accept="image/*"
+              key={`${formKey}-designer`} // 强制重置
+              allowedResourceTypes={["image/"]} // 允许的资源类型
+              control={control}
+              defaultFiles={designer?.avatar ? [designer.avatar] : []}
+              dir="portal/character"
+              listType="media"
+              mode="media"
+              name="designer.avatar"
+              presetLabelKeys={[PresetLabelKey.CHARACTER_DESIGNER_AVATAR]}
+              label="创作者头像"
+            />
+            <FormInput
+              label="动画作者"
+              name="animator.name"
+              control={form.control}
+              placeholder="动画作者"
+            />
+            <FormUploadWithResource
+              accept="image/*"
+              key={`${formKey}-animator`} // 强制重置
+              allowedResourceTypes={["image/"]} // 允许的资源类型
+              control={control}
+              defaultFiles={animator?.avatar ? [animator.avatar] : []}
+              dir="portal/character"
+              listType="media"
+              mode="media"
+              name="animator.avatar"
+              presetLabelKeys={[PresetLabelKey.CHARACTER_ANIMATOR_AVATAR]}
+              label="动画作者头像"
+            />
+          </Form>
+        </div>
       )}
       renderView={() => (
         <AuthorInfoView animator={animator} designer={designer} />

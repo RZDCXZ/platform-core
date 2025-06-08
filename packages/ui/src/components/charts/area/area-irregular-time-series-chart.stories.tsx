@@ -1,8 +1,4 @@
-import {
-  addDays,
-  generateRandomIntegerAround,
-  minusMonths,
-} from "@repo/ts-utils/helpers";
+import { addDays, minusMonths } from "@repo/ts-utils/helpers";
 import { Meta, StoryObj } from "@storybook/react";
 import { useMemo } from "react";
 import AreaIrregularTimeSeriesChart, {
@@ -79,6 +75,12 @@ export const Default: Story = {
         currentIndex++;
       }
       return data;
+    };
+
+    const generateRandomIntegerAround = (base: number, delta: number) => {
+      const min = base - delta;
+      const max = base + delta;
+      return Math.floor(Math.random() * (max - min + 1)) + min;
     };
 
     const generateSetOfRandomNumber = (initialValue: number, delta: number) => {

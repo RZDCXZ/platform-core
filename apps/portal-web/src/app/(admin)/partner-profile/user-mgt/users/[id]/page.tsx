@@ -1,4 +1,4 @@
-import { PencilLine } from "@repo/ui/icons";
+import { PenLine } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   title: "用户详情 - Portal",
 };
 
-async function UserDetailPage({ params }: { params: { id: string } }) {
+async function UserDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let user: User | null = null;
   const rUser = await getUserById(params.id);
 
@@ -51,7 +52,7 @@ async function UserDetailPage({ params }: { params: { id: string } }) {
             }
           >
             <Link href={routes.apps.partnerProfile.user.edit.path(params.id)}>
-              <PencilLine className="text-2xl text-[#1677FF]" />
+              <PenLine className="text-primary size-5" />
             </Link>
           </PermissionGuard>
         </div>

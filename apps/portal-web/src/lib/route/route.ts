@@ -168,24 +168,24 @@ export const routes = {
     dsppm: {
       index: {
         path: "/dsppm/product",
-        permission: permissions.dsppm.view,
+        permission: [permissions.dsppm.view],
       },
     },
     dcpam: {
       index: {
         path: "/dcpam/partners",
-        permission: permissions.dcpam.view,
+        permission: [permissions.dsppm.view],
       },
       partner: {
         show: {
           path: "/dcpam/partners",
-          permission: permissions.dcpam.view,
+          permission: [permissions.dsppm.view],
         },
         character: {
           view: {
             path: (partrner: string): string =>
               `/dcpam/partners/${partrner}/characters`,
-            permission: permissions.dcpam.view,
+            permission: [permissions.dsppm.view],
           },
         },
       },
@@ -193,18 +193,18 @@ export const routes = {
     dcps: {
       index: {
         path: "/dcps/series",
-        permission: permissions.dcps.view,
+        permission: [permissions.dcps.view],
       },
       series: {
         show: {
           path: "/dcps/series",
-          permission: permissions.dcps.view,
+          permission: [permissions.dcps.view],
         },
         character: {
           view: {
             path: (series: string): string =>
               `/dcps/series/${series}/characters`,
-            permission: permissions.dcps.view,
+            permission: [permissions.dcps.view],
           },
         },
       },

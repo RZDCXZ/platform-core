@@ -19,9 +19,13 @@ import type {
  * 获取基本信息
  * @returns portal 基本信息
  */
-export async function getPortalBaseInfo(): Promise<PortalBaseInfo> {
-  const res = await portal.getPortalBaseinfo();
-  return toPortalBaseInfo(res.data);
+export async function getPortalBaseInfo(): Promise<PortalBaseInfo | null> {
+  try {
+    const res = await portal.getPortalBaseinfo();
+    return toPortalBaseInfo(res.data);
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -39,9 +43,13 @@ export async function upsertPortalBaseInfo(
  * 获取菜单
  * @returns portal 菜单
  */
-export async function getPortalMenu(): Promise<PortalMenu> {
-  const res = await portal.getPortalMenu();
-  return toPortalMenu(res.data);
+export async function getPortalMenu(): Promise<PortalMenu | null> {
+  try {
+    const res = await portal.getPortalMenu();
+    return toPortalMenu(res.data);
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -59,9 +67,13 @@ export async function upsertPortalMenu(
  * 获取广告图片
  * @returns portal 广告图片
  */
-export async function getPortalAd(): Promise<PortalAd> {
-  const res = await portal.getPortalAd();
-  return toPortalAd(res.data);
+export async function getPortalAd(): Promise<PortalAd | null> {
+  try {
+    const res = await portal.getPortalAd();
+    return toPortalAd(res.data);
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -80,8 +92,12 @@ export async function upsertPortalAd(
  * @returns portal app 列表
  */
 export async function getPortalAppList(): Promise<PortalApp[]> {
-  const res = await portal.getPortalAppList();
-  return res.data.items.map(toPortalApp);
+  try {
+    const res = await portal.getPortalAppList();
+    return res.data.items.map(toPortalApp);
+  } catch {
+    return [];
+  }
 }
 
 /**

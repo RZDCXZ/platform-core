@@ -1,74 +1,79 @@
-import { Button } from "@repo/ui/button";
-import { FormLabel } from "@repo/ui/form";
-import { FormInput } from "@repo/ui/forms";
-import { X } from "@repo/ui/icons";
-import { Modal, ModalActions, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { Check, Loader2, X } from "lucide-react";
 
-import { FormContainer, FormItem, FormLayout } from "@/components/edit-form";
+import { FormInput } from "@/components/forms/input";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Form } from "@/components/ui/form";
 
 import { useProduct } from "./use-product";
 
 export function CreateProductModal() {
-  const { createRef, createControl, handleCreateProduct, isLoading } =
-    useProduct();
+  const {
+    showCreateModal,
+    setShowCreateModal,
+    createForm,
+    handleCreateProduct,
+    isLoading,
+  } = useProduct();
   return (
-    <Modal backdrop ref={createRef}>
-      <form onSubmit={handleCreateProduct}>
-        <form method="dialog">
-          <Button
-            aria-label="Close modal"
-            className="absolute right-2 top-2 !outline-none"
-            color="ghost"
-            shape="circle"
-            size="sm"
-          >
-            <X className="h-4" />
-          </Button>
-        </form>
-        <ModalHeader className="font-bold">创建产品</ModalHeader>
-        <ModalBody>
-          <FormLayout>
-            <FormContainer className="gap-8">
-              <FormItem>
-                <FormLabel htmlFor="name" title="产品名称" />
-                <FormInput
-                  className="w-full !border-0 focus:!outline-0"
-                  control={createControl}
-                  id="name"
-                  name="name"
-                  placeholder="产品名称"
+    <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
+      <DialogContent className="bg-card gap-0 p-0">
+        <DialogHeader className="border-b-[0.5px] border-[#2222220D] px-5 py-4">
+          <DialogTitle className="text-sm font-medium">创建产品</DialogTitle>
+        </DialogHeader>
+        <Form {...createForm}>
+          <form onSubmit={handleCreateProduct}>
+            <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
+              <FormInput
+                label="产品名称"
+                name="name"
+                placeholder="产品名称"
+                control={createForm.control}
+              />
+              <FormInput
+                label="SKU"
+                name="sku"
+                placeholder="SKU"
+                control={createForm.control}
+              />
+            </div>
+            <DialogFooter className="gap-3 px-5 py-3">
+              <Button
+                color="primary"
+                disabled={isLoading}
+                size="sm"
+                type="submit"
+                className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
+              >
+                {isLoading ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <Check className="size-4" />
+                )}
+                确定
+              </Button>
+              <DialogClose asChild>
+                <Button
+                  type="button"
+                  variant="outline"
                   size="sm"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="sku" title="SKU" />
-                <FormInput
-                  className="w-full !border-0 focus:!outline-0"
-                  control={createControl}
-                  id="sku"
-                  name="sku"
-                  placeholder="SKU"
-                  size="sm"
-                />
-              </FormItem>
-            </FormContainer>
-          </FormLayout>
-        </ModalBody>
-        <ModalActions>
-          <form method="dialog">
-            <Button
-              color="error"
-              data-cy="delete-confirmation-cancel"
-              size="sm"
-            >
-              取消
-            </Button>
+                  className="w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
+                >
+                  <X className="size-4" />
+                  取消
+                </Button>
+              </DialogClose>
+            </DialogFooter>
           </form>
-          <Button color="primary" disabled={isLoading} size="sm" type="submit">
-            确定
-          </Button>
-        </ModalActions>
-      </form>
-    </Modal>
+        </Form>
+      </DialogContent>
+    </Dialog>
   );
 }

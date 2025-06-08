@@ -1,20 +1,22 @@
 "use client";
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Alert } from "@repo/ui/alert";
-import { Button } from "@repo/ui/button";
-import { FormLabel } from "@repo/ui/form";
-import { FormInput, FormInputPassword } from "@repo/ui/forms";
-import { KeyRound, LogIn, Mail, XCircle } from "@repo/ui/icons";
-import React, { useEffect, useState, useCallback } from "react";
+import { KeyRound, Loader2, LogIn, Mail, XCircle } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 import { useWatch } from "react-hook-form";
+
+import { FormInput } from "@/components/forms/input";
+import { FormPasswordInput } from "@/components/forms/password-input";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Form } from "@/components/ui/form";
 
 import { useLogin } from "./use-login";
 
 function LoginAuth() {
   const {
     isLoading,
-    control,
+    form,
     onSubmit,
     setValue,
     loginFailed,
@@ -25,12 +27,12 @@ function LoginAuth() {
   const [scope, setScope] = useState("");
 
   const emailField = useWatch({
-    control,
+    control: form.control,
     name: "email",
   });
 
   const scopeField = useWatch({
-    control,
+    control: form.control,
     name: "scope",
   });
 
@@ -54,7 +56,7 @@ function LoginAuth() {
     if (trimmedEmail !== emailField) {
       setValue("email", trimmedEmail);
     }
-    if (trimmedEmail) {
+    if (trimmedEmail && !showScopeInput) {
       debouncedGetScope(trimmedEmail);
     }
 
@@ -62,95 +64,87 @@ function LoginAuth() {
     return () => {
       debouncedGetScope.cancel();
     };
-  }, [emailField, setValue, debouncedGetScope]);
+  }, [emailField, setValue, debouncedGetScope, showScopeInput]);
 
   useEffect(() => {
     setScope(scopeField);
   }, [scopeField]);
 
   return (
-    <form onSubmit={onSubmit}>
-      <div>
-        {loginFailed && !partnerNotFound ? (
-          <Alert icon={<XCircle />} status="error">
-            <span>邮箱或密码错误，请重新输入后重试</span>
-          </Alert>
-        ) : null}
-        {partnerNotFound ? (
-          <Alert icon={<XCircle />} status="error">
-            <span>您所属的企业还不是该portal系统的合作伙伴，请联系管理员</span>
-          </Alert>
-        ) : null}
-        <div className="form-control">
-          <FormLabel htmlFor="email" title="邮箱地址" />
+    <Form {...form}>
+      <form onSubmit={onSubmit}>
+        <div className="space-y-3">
+          {loginFailed && !partnerNotFound ? (
+            <Alert variant="destructive">
+              <XCircle className="size-4" />
+              <span>邮箱或密码错误，请重新输入后重试</span>
+            </Alert>
+          ) : null}
+          {partnerNotFound ? (
+            <Alert variant="destructive">
+              <XCircle className="size-4" />
+              <span>
+                您所属的企业还不是该portal系统的合作伙伴，请联系管理员
+              </span>
+            </Alert>
+          ) : null}
           <FormInput
-            borderOffset={false}
-            bordered={false}
-            className="w-full focus:!border-transparent focus:!outline-0"
-            control={control}
-            id="email"
+            label="邮箱地址"
+            control={form.control}
             name="email"
             placeholder="请输入邮箱地址"
-            size="sm"
-            startIcon={<Mail className="text-base-content/80" size={18} />}
+            prefix={<Mail className="text-base-content/80" size={14} />}
           />
-        </div>
-        <div className="form-control mt-3">
-          <FormLabel htmlFor="password" title="密码" />
-          <FormInputPassword
-            borderOffset={false}
-            bordered={false}
-            className="w-full focus:!border-transparent focus:!outline-0"
-            control={control}
+          <FormPasswordInput
+            label="密码"
+            control={form.control}
             id="password"
             name="password"
             placeholder="请输入密码"
-            showClear={false}
-            size="sm"
-            startIcon={<KeyRound className="text-base-content/80" size={18} />}
+            size={16}
+            startIcon={<KeyRound className="text-base-content/80" size={14} />}
           />
-        </div>
-        <div
-          className={`mt-3 flex items-center justify-between text-sm ${showScopeInput || !scope ? "hidden" : ""}`}
-        >
-          <div>企业：{scope}</div>
-          <button
-            className="text-primary hover:underline"
-            onClick={() => {
-              setShowScopeInput(true);
-            }}
-            type="button"
+          <div
+            className={`text-foreground/60 flex items-center justify-between text-sm ${showScopeInput || !scope ? "hidden" : ""}`}
           >
-            不是该企业
-          </button>
+            <div>企业：{scope}</div>
+            <Button
+              variant="link"
+              className="text-primary cursor-pointer hover:underline"
+              onClick={() => {
+                setShowScopeInput(true);
+                void form.trigger("scope");
+              }}
+              type="button"
+            >
+              不是该企业
+            </Button>
+          </div>
+          {showScopeInput ? (
+            <FormInput
+              label="企业"
+              control={form.control}
+              name="scope"
+              placeholder="请输入 scope"
+            />
+          ) : null}
         </div>
-        <div className={`form-control mt-3 ${!showScopeInput ? "hidden" : ""}`}>
-          <FormLabel htmlFor="scope" title="企业" />
-          <FormInput
-            borderOffset={false}
-            bordered={false}
-            className="w-full focus:!border-transparent focus:!outline-0"
-            control={control}
-            id="scope"
-            name="scope"
-            placeholder="请输入scope"
-            size="sm"
-          />
+        <div className="mt-4 md:mt-6">
+          <Button
+            className="w-full gap-3 rounded-lg text-sm"
+            color="primary"
+            type="submit"
+          >
+            {isLoading ? (
+              <Loader2 className="animate-spin" size={12} />
+            ) : (
+              <LogIn size={12} />
+            )}
+            登录
+          </Button>
         </div>
-      </div>
-      <div className="mt-4 md:mt-6">
-        <Button
-          className="gap-3 text-base"
-          color="primary"
-          fullWidth
-          loading={isLoading}
-          startIcon={<LogIn size={16} />}
-          type="submit"
-        >
-          登录
-        </Button>
-      </div>
-    </form>
+      </form>
+    </Form>
   );
 }
 

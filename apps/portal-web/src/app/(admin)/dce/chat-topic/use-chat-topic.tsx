@@ -2,9 +2,10 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState, UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import { type TunedLLM } from "@/features/character";
 import type { ChatTopic } from "@/features/chat-topics";
@@ -28,7 +29,6 @@ import type {
   CreateChatTopicSchemaType,
   SearchDceChatTopicSchemaType,
 } from "./schema";
-import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   pageSize: number;
@@ -51,8 +51,7 @@ const useHook = ({
   const searchParams = useSearchParams();
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const createRef = useRef<HTMLDialogElement>(null);
-  const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
+  const [showCreateModal, setShowCreateModal] = useState(false);
   const [toBeDelete, setToBeDelete] = useState<ChatTopic>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
@@ -68,19 +67,15 @@ const useHook = ({
     [tunedLlms],
   );
 
-  const {
-    control: filterControl,
-    handleSubmit,
-    reset,
-    setValue,
-    getValues,
-  } = useForm<SearchDceChatTopicSchemaType>({
+  const filterForm = useForm<SearchDceChatTopicSchemaType>({
     resolver: zodResolver(searchDceChatTopicSchema),
     defaultValues: {
       title_like: "",
       tunedLLMId: "",
     },
   });
+
+  const { handleSubmit, reset, setValue, getValues } = filterForm;
 
   useEffect(() => {
     parseAndSetFormValues<SearchDceChatTopicSchemaType>(
@@ -132,27 +127,29 @@ const useHook = ({
         [columnId]: value,
       });
       if (response.success) {
+        toaster.success("聊天主题列表更新成功");
       } else {
         toaster.error(response.message || "聊天主题列表更新失败");
       }
-    } catch (error) {
+    } catch {
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
     }
   };
 
-  const {
-    control: createControl,
-    handleSubmit: handleSubmitCreate,
-    reset: resetCreate,
-    setError: setErrorCreate,
-  } = useForm<CreateChatTopicSchemaType>({
+  const createForm = useForm<CreateChatTopicSchemaType>({
     resolver: zodResolver(createChatTopicSchema),
     defaultValues: {
       title: "",
     },
   });
+
+  const {
+    handleSubmit: handleSubmitCreate,
+    reset: resetCreate,
+    setError: setErrorCreate,
+  } = createForm;
 
   const handleCreateChatTopic = handleSubmitCreate(async (data) => {
     setIsLoading(true);
@@ -163,7 +160,7 @@ const useHook = ({
       toaster.success("聊天主题创建成功");
       resetCreate();
       reset();
-      createRef.current?.close();
+      setShowCreateModal(false);
     } else if (response.errors) {
       Object.entries(response.errors).forEach(([key, value]) => {
         setErrorCreate(key as keyof CreateChatTopicSchemaType, {
@@ -193,21 +190,26 @@ const useHook = ({
     setCanEdit(editPermission);
   }, [user?.permissions]);
 
-  const showDeleteConfirm = (id: ChatTopic["id"]) => {
-    deleteConfirmRef.current?.showModal();
-    setToBeDelete(chatTopics.find(({ id: cid }) => cid === id));
+  const showDeleteConfirm = (id?: ChatTopic["id"]) => {
+    if (id) {
+      setToBeDelete(chatTopics.find(({ id: cid }) => cid === id));
+    } else {
+      setToBeDelete(undefined);
+    }
   };
 
   const handleDelete = async () => {
     if (toBeDelete) {
+      setIsLoading(true);
       try {
         const response = await deleteChatTopicsAction(toBeDelete.id);
         if (response.success) {
           toaster.success("聊天主题删除成功");
+          setToBeDelete(undefined);
         } else {
           toaster.error(response.message || "聊天主题删除失败");
         }
-      } catch (error) {
+      } catch {
         toaster.error("删除失败，请重试");
       } finally {
         setIsLoading(false);
@@ -220,7 +222,7 @@ const useHook = ({
     pageSize,
     sorting,
     total,
-    filterControl,
+    filterForm,
     handleSearch,
     reset,
     tunedLlmOptions,
@@ -228,11 +230,11 @@ const useHook = ({
     handleSortChange,
     handlePageChange,
     handleUpdateChatTopic,
-    createControl,
+    createForm,
     handleCreateChatTopic,
-    createRef,
+    showCreateModal,
+    setShowCreateModal,
     isLoading,
-    deleteConfirmRef,
     canDelete,
     canEdit,
     toBeDelete,

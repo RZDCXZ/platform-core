@@ -10,12 +10,11 @@ import {
   type Edge,
   extractClosestEdge,
 } from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
-import { Button } from "@repo/ui/button";
-import { FormUpload } from "@repo/ui/forms";
-import { Grid, X } from "@repo/ui/icons";
+import { GripVertical, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import invariant from "tiny-invariant";
 
+import { FormUpload } from "@/components/forms/upload";
 import { PermissionGuard } from "@/components/permission-guard";
 import { permissions } from "@/lib/route";
 
@@ -52,9 +51,9 @@ type ItemState =
       closestEdge: Edge | null;
     };
 
-const stateStyles: {
-  [Key in ItemState["type"]]?: HTMLAttributes<HTMLDivElement>["className"];
-} = {
+const stateStyles: Partial<
+  Record<ItemState["type"], HTMLAttributes<HTMLDivElement>["className"]>
+> = {
   "is-dragging": "opacity-40",
 };
 
@@ -164,22 +163,16 @@ export function AdInputItem({
     <div className="relative">
       <div
         // Adding data-attribute as a way to query for this for our post drop flash
-        className={`relative flex items-center justify-start gap-3 hover:cursor-grab hover:bg-slate-100 lg:w-1/3 ${
+        className={`relative flex justify-start gap-3 hover:cursor-grab lg:w-1/3 ${
           stateStyles[state.type] ?? ""
         }`}
         data-field-id={field.id}
         ref={ref}
       >
-        <Button
-          aria-label="drag"
-          className="text-base-content/70"
-          color="ghost"
-          shape="square"
-          size="sm"
-        >
-          <Grid size={16} />
-        </Button>
-        <div className="form-control grow">
+        <div className="flex h-[150px] items-center">
+          <GripVertical size={20} />
+        </div>
+        <div>
           <FormUpload
             accept="image/*"
             control={control}
@@ -188,26 +181,23 @@ export function AdInputItem({
             listType="media"
             mode="media"
             name={`items.${index}.image`}
-            uploadInputClassName="!w-[640px] !h-[200px]"
-            uploadItemClassName="!w-[640px] !h-[200px]"
+            uploadInputClassName="w-[480px] h-[150px] rounded bg-[#1E23281A] border-0 "
+            uploadItemClassName="w-[480px] h-[150px] rounded border-0"
+            uploadItemPreviewClassName="rounded"
           />
         </div>
         <PermissionGuard
           requiredPermissions={[permissions.portalWebsiteConfig.delete]}
         >
-          <Button
-            aria-label="Delete image"
-            className="!text-error/70 hover:!bg-error/20"
-            color="ghost"
-            data-cy="ad-remove"
-            onClick={() => {
-              remove(index);
-            }}
-            shape="square"
-            size="sm"
-          >
-            <X size={16} />
-          </Button>
+          <div className="flex h-[150px] items-center">
+            <Trash2
+              size={20}
+              className="text-[#F31260]"
+              onClick={() => {
+                remove(index);
+              }}
+            />
+          </div>
         </PermissionGuard>
       </div>
       {state.type === "is-dragging-over" && state.closestEdge ? (

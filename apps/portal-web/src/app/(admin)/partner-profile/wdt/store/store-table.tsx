@@ -1,8 +1,7 @@
 "use client";
 
-import { Card, CardBody } from "@repo/ui/cards";
-import { DataTable } from "@repo/ui/data-table";
-
+import { DataTable } from "@/components/data-table";
+import { Card, CardContent } from "@/components/ui/card";
 import type { Store } from "@/features/partner";
 import type { Reseller } from "@/features/reseller";
 
@@ -17,9 +16,9 @@ function PortalStoreListTable({ storeList, resellers }: PartnerTableProps) {
   const columns = getPortalStoreListColumns(resellers);
   return (
     <Card>
-      <CardBody>
+      <CardContent>
         <DataTable columns={columns} data={storeList} showPagination={false} />
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

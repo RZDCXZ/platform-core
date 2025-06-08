@@ -1,18 +1,22 @@
 "use client";
 
-import { Badge } from "@repo/ui/badge";
-import { Button } from "@repo/ui/button";
-import { createColumnHelper } from "@repo/ui/data-table";
-import { FilePreview } from "@repo/ui/file-preview";
-import { DiscAlbum, MessageCircleHeart } from "@repo/ui/icons";
-import { TextTruncate } from "@repo/ui/text-truncate";
-import { Tooltip } from "@repo/ui/tooltip";
+import { Music4, MessageCircleMore } from "lucide-react";
 import Link from "next/link";
 
+import { createColumnHelper } from "@/components/data-table";
+import { FilePreview } from "@/components/file-preview";
 import { PermissionGuard } from "@/components/permission-guard";
+import { TextTruncate } from "@/components/text-truncate";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { type AccessPolicyListResult } from "@/features/access-policy";
 import type { CharacterWithAccessPolicy } from "@/features/character";
 import { toGenderName } from "@/features/character/dto";
-import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
 import { permissions, routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<CharacterWithAccessPolicy>();
@@ -26,7 +30,9 @@ export const characterColumns = () => [
   columnHelper.accessor("avatar", {
     header: "角色头像",
     cell: ({ row }) =>
-      row.original.avatar ? <FilePreview file={row.original.avatar} /> : null,
+      row.original.avatar ? (
+        <FilePreview className="rounded-full" file={row.original.avatar} />
+      ) : null,
   }),
   columnHelper.accessor("series", {
     header: "角色系列",
@@ -42,7 +48,12 @@ export const characterColumns = () => [
       row.original.tags ? (
         <div className="flex max-w-96 flex-wrap items-center gap-1">
           {row.original.tags.map((tag) => (
-            <Badge key={tag.id}>{tag.name}</Badge>
+            <Badge
+              style={{ color: tag.color, backgroundColor: `${tag.color}1A` }}
+              key={tag.id}
+            >
+              {tag.name}
+            </Badge>
           ))}
         </div>
       ) : null,
@@ -61,13 +72,17 @@ export const characterColumns = () => [
       if (Array.isArray(row.original.accessPolicy)) {
         return (
           <div className="flex max-w-80 flex-wrap items-center gap-1">
-            {row.original.accessPolicy.map(
-              (item: ChatTopicWithAccessPolicy) => (
-                <Badge className="truncate" key={item.id}>
-                  {item.title}
-                </Badge>
-              ),
-            )}
+            {row.original.accessPolicy.map((item: AccessPolicyListResult) => (
+              <Badge
+                style={{
+                  color: item.chatTopic?.themeColor ?? "#00a4da",
+                  backgroundColor: `${item.chatTopic?.themeColor ?? "#00a4da"}1A`,
+                }}
+                key={item.id}
+              >
+                {item.title}
+              </Badge>
+            ))}
           </div>
         );
       }
@@ -85,20 +100,13 @@ function CharacterTableAction({ id }: { id: string }) {
     <div className="inline-flex w-fit space-x-2">
       <PermissionGuard requiredPermissions={[permissions.cdcc.view]}>
         <Link aria-label="Show partner link" href={`#/${id}`}>
-          <Tooltip
-            color="secondary"
-            dataTheme="light"
-            message="专辑"
-            position="top"
-          >
-            <Button
-              aria-label="Show role"
-              color="ghost"
-              shape="square"
-              size="sm"
-            >
-              <DiscAlbum className="text-base-content/70" size={16} />
-            </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button aria-label="Show role" variant="ghost" size="sm">
+                <Music4 className="aspect-square shrink-0" size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>专辑</TooltipContent>
           </Tooltip>
         </Link>
       </PermissionGuard>
@@ -107,20 +115,16 @@ function CharacterTableAction({ id }: { id: string }) {
           aria-label="Show partner link"
           href={routes.apps.cdcc.chatTopics.character.view.path(id)}
         >
-          <Tooltip
-            color="secondary"
-            dataTheme="light"
-            message="聊天主题"
-            position="top"
-          >
-            <Button
-              aria-label="Show role"
-              color="ghost"
-              shape="square"
-              size="sm"
-            >
-              <MessageCircleHeart className="text-base-content/70" size={16} />
-            </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button aria-label="Show role" variant="ghost" size="sm">
+                <MessageCircleMore
+                  className="aspect-square shrink-0"
+                  size={16}
+                />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>聊天主题</TooltipContent>
           </Tooltip>
         </Link>
       </PermissionGuard>

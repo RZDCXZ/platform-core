@@ -1,48 +1,36 @@
 "use client";
 
-import { cn } from "@repo/ui/helpers";
-import { Trash2, AlertCircle } from "@repo/ui/icons";
-import { Menu, MenuItem, MenuTitle } from "@repo/ui/menu";
-import { Tooltip } from "@repo/ui/tooltip";
+import {
+  AlertCircle,
+  ChevronLeft,
+  FileDigit,
+  Hash,
+  Trash2,
+} from "lucide-react";
 import Link from "next/link";
 
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import {
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarMenuAction,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+} from "@/components/ui/sidebar";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { routes } from "@/lib/route";
+import { cn } from "@/lib/utils";
 
 import { useSnLookup } from "./use-sn-lookup";
-
-interface HistoryItemProps {
-  item: string;
-  path: string;
-  isActive: boolean;
-  onRemove: (item: string) => void;
-}
-
-// 历史记录每一项的结构样式
-function HistoryItem({ item, path, isActive, onRemove }: HistoryItemProps) {
-  return (
-    <div className="my-2 flex items-center gap-2" key={`history-${item}`}>
-      <Link href={path} title={item}>
-        <div
-          className={cn(
-            "flex w-[160px] items-center justify-center rounded-lg border border-black px-1 py-0.5 text-sm text-black/35",
-            { "text-primary border-primary": isActive },
-          )}
-        >
-          <span className="truncate text-[14px]">{item}</span>
-        </div>
-      </Link>
-      <Trash2
-        className="hover:text-error cursor-pointer text-black/35"
-        onClick={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          onRemove(item);
-        }}
-        size={16}
-      />
-    </div>
-  );
-}
 
 export function SnLookupLeftbar() {
   const {
@@ -59,76 +47,157 @@ export function SnLookupLeftbar() {
   if (!isLoaded) {
     return null;
   }
+
   const snHistoryReverse = snHistory.length > 0 ? [...snHistory].reverse() : [];
   const orderHistoryReverse =
     orderHistory.length > 0 ? [...orderHistory].reverse() : [];
   return (
-    <Menu className="mb-6">
-      <MenuTitle className="font-semibold">SN 检索</MenuTitle>
+    <div className="mt-2 flex flex-col gap-0.5">
+      <span className="text-foreground/60 mb-1.5 px-5 text-sm font-medium">
+        SN 查询
+      </span>
+      <SidebarGroup className="py-0">
+        <Collapsible defaultOpen>
+          <CollapsibleTrigger asChild className="group/collapsible">
+            <SidebarGroupLabel
+              className={cn(
+                "flex w-full items-center justify-between rounded-lg px-3",
+                {
+                  "bg-sidebar-primary": isMenuActive(
+                    routes.apps.snLookup.sn.index.path,
+                  ),
+                },
+              )}
+            >
+              <Link href={routes.apps.snLookup.sn.index.path}>
+                <div className="text-foreground flex items-center gap-1">
+                  <Hash size={16} />
+                  <span className="text-sm">SN 检索</span>
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <AlertCircle size={16} />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>历史记录为本地记录</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+              </Link>
+              <ChevronLeft className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-[-90deg]" />
+            </SidebarGroupLabel>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <SidebarMenuSub className="mr-1.5 px-0 pl-2">
+              {snHistoryReverse.map((sn) => (
+                <SidebarMenuItem
+                  key={`sn-${sn}`}
+                  className={cn("rounded-lg hover:bg-transparent", {
+                    "bg-sidebar-primary": isSnHistoryActive(sn),
+                  })}
+                >
+                  <Link
+                    href={routes.apps.snLookup.sn.baseInfo.path(sn)}
+                    title={sn}
+                  >
+                    <SidebarMenuButton className="cursor-pointer rounded-lg">
+                      <div
+                        className={cn(
+                          "text-foreground flex items-center justify-center px-1 py-0.5 text-sm",
+                        )}
+                      >
+                        <span className="truncate text-sm">{sn}</span>
+                      </div>
+                    </SidebarMenuButton>
+                  </Link>
+                  <SidebarMenuAction>
+                    <Trash2
+                      className="hover:text-error text-foreground cursor-pointer"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        removeSnHistory(sn);
+                      }}
+                      size={16}
+                    />
+                  </SidebarMenuAction>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenuSub>
+          </CollapsibleContent>
+        </Collapsible>
+      </SidebarGroup>
 
-      {/* SN 检索菜单 */}
-      <MenuItem className="mb-0.5 pl-4">
-        <Link
-          className={cn({
-            active: isMenuActive(routes.apps.snLookup.sn.index.path),
-          })}
-          href={routes.apps.snLookup.sn.index.path}
-        >
-          <div className="flex items-center gap-3">
-            <span>SN 检索</span>
-            <Tooltip className="secondary" message="历史记录为本地记录">
-              <AlertCircle size={20} />
-            </Tooltip>
-          </div>
-        </Link>
-      </MenuItem>
+      <SidebarGroup className="py-0">
+        <Collapsible defaultOpen>
+          <CollapsibleTrigger asChild className="group/collapsible">
+            <SidebarGroupLabel
+              className={cn(
+                "flex w-full items-center justify-between rounded-lg px-3",
+                {
+                  "bg-sidebar-primary": isMenuActive(
+                    routes.apps.snLookup.order.index.path,
+                  ),
+                },
+              )}
+            >
+              <Link href={routes.apps.snLookup.order.index.path}>
+                <div className="text-foreground flex items-center gap-1">
+                  <FileDigit size={16} />
+                  <span className="text-sm">订单号检索</span>
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <AlertCircle size={16} />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>历史记录为本地记录</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+              </Link>
+              <ChevronLeft className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-[-90deg]" />
+            </SidebarGroupLabel>
+          </CollapsibleTrigger>
 
-      {/* SN 历史记录 */}
-      {snHistoryReverse.length > 0 && (
-        <div className="pl-8">
-          {snHistoryReverse.map((sn) => (
-            <HistoryItem
-              isActive={isSnHistoryActive(sn)}
-              item={sn}
-              key={`sn-${sn}`}
-              onRemove={removeSnHistory}
-              path={routes.apps.snLookup.sn.baseInfo.path(sn)}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* 订单号检索菜单 */}
-      <MenuItem className="mb-0.5 pl-4">
-        <Link
-          className={cn({
-            active: isMenuActive(routes.apps.snLookup.order.index.path),
-          })}
-          href={routes.apps.snLookup.order.index.path}
-        >
-          <div className="flex items-center gap-3">
-            <span>订单号检索</span>
-            <Tooltip className="secondary" message="历史记录为本地记录">
-              <AlertCircle size={20} />
-            </Tooltip>
-          </div>
-        </Link>
-      </MenuItem>
-
-      {/* 订单历史记录 */}
-      {orderHistoryReverse.length > 0 && (
-        <div className="pl-8">
-          {orderHistoryReverse.map((order) => (
-            <HistoryItem
-              isActive={isOrderHistoryActive(order)}
-              item={order}
-              key={`order-${order}`}
-              onRemove={removeOrderHistory}
-              path={routes.apps.snLookup.order.snList.path(order)}
-            />
-          ))}
-        </div>
-      )}
-    </Menu>
+          <CollapsibleContent>
+            <SidebarMenuSub className="mr-1.5 px-0 pl-2">
+              {orderHistoryReverse.map((order) => (
+                <SidebarMenuItem
+                  key={`order-${order}`}
+                  className={cn("rounded-lg hover:bg-transparent", {
+                    "bg-sidebar-primary": isOrderHistoryActive(order),
+                  })}
+                >
+                  <Link
+                    href={routes.apps.snLookup.order.snList.path(order)}
+                    title={order}
+                  >
+                    <SidebarMenuButton className="cursor-pointer rounded-lg">
+                      <div
+                        className={cn(
+                          "text-foreground flex items-center justify-center px-1 py-0.5 text-sm",
+                        )}
+                      >
+                        <span className="truncate text-sm">{order}</span>
+                      </div>
+                    </SidebarMenuButton>
+                  </Link>
+                  <SidebarMenuAction>
+                    <Trash2
+                      className="hover:text-error text-foreground cursor-pointer"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        removeOrderHistory(order);
+                      }}
+                      size={16}
+                    />
+                  </SidebarMenuAction>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenuSub>
+          </CollapsibleContent>
+        </Collapsible>
+      </SidebarGroup>
+    </div>
   );
 }

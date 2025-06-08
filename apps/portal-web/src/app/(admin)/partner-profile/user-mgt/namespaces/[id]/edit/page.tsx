@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   title: "编辑部门",
 };
 
-async function EditNamespacePage({ params }: { params: { id: string } }) {
+async function EditNamespacePage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   let namespace: Namespace | null = null;
   const rNamespace = await getNamespaceByIdOrNs(params.id);
 

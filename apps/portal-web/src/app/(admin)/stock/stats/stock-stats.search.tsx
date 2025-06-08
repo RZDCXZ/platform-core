@@ -1,9 +1,9 @@
 "use client";
-
-import { Card, CardBody } from "@repo/ui/cards";
-import { cn } from "@repo/ui/helpers";
+import { RotateCcw } from "lucide-react";
 
 import { CheckboxList } from "@/components/checkbox-list";
+import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 import { StockStatsTextFilter } from "./stock-stats.text-filter";
 import { useStockStats } from "./use-stock-stats";
@@ -22,28 +22,9 @@ function StockStatsSearchBar() {
 
   const hasValue = Object.values(watch()).some((val) => val.length > 0);
   return (
-    <Card className="px-6 py-3">
-      <CardBody className="!p-0">
-        <form className="flex gap-2">
-          <div
-            className={cn(
-              "flex h-10 items-center whitespace-nowrap rounded-lg px-4 py-2 text-[14px]",
-              {
-                "bg-[#2962FF26]": hasValue,
-                "bg-[#0000000D]": !hasValue,
-                "cursor-pointer": hasValue,
-                "not-allowed": !hasValue,
-              },
-            )}
-            onClick={() => {
-              if (hasValue) {
-                reset();
-                void handleSearch();
-              }
-            }}
-          >
-            清除全部
-          </div>
+    <Card className="rounded-lg !p-0">
+      <CardContent className="!p-5">
+        <form className="flex flex-wrap items-center gap-3">
           <StockStatsTextFilter
             label="生产批次"
             onChange={(val) => {
@@ -105,8 +86,22 @@ function StockStatsSearchBar() {
             value={watch("reseller")}
             valueProp="id"
           />
+          <div
+            className={cn(
+              "text-foreground border-border ml-auto flex h-8 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border px-3 py-2 text-xs",
+            )}
+            onClick={() => {
+              if (hasValue) {
+                reset();
+                void handleSearch();
+              }
+            }}
+          >
+            <RotateCcw size={14} />
+            重置
+          </div>
         </form>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

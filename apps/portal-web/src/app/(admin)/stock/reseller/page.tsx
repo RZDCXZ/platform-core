@@ -2,7 +2,7 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
-import { PageContainer } from "@/components/page-container";
+import { PageTitle } from "@/components/page-title";
 import type { ListResellerQuery } from "@/features/reseller";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
@@ -31,11 +31,10 @@ const toQuery = (
   };
 };
 
-async function ResellerListPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsType;
+async function ResellerListPage(props: {
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
   const { data: partner } = await getPartnerByCurrentUser();
   if (!partner) {
     return notFound();
@@ -45,19 +44,20 @@ async function ResellerListPage({
     toQuery(searchParams, partner.loginNsKey),
   );
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "库存管理",
-          active: true,
-        },
-        {
-          label: "经销商管理",
-          active: true,
-        },
-      ]}
-      title="经销商管理"
-    >
+    <div className="flex h-full flex-col gap-y-6 overflow-hidden">
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "库存管理",
+            active: true,
+          },
+          {
+            label: "经销商管理",
+            active: true,
+          },
+        ]}
+        title="经销商管理"
+      />
       <ResellerProvider
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
@@ -69,12 +69,12 @@ async function ResellerListPage({
         }
         total={resellersResp.data?.total || 0}
       >
-        <div className="space-y-6 pt-4">
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <ResellerSearchBar />
           <ResellerTable />
         </div>
       </ResellerProvider>
-    </PageContainer>
+    </div>
   );
 }
 

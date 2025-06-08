@@ -2,9 +2,10 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import type { SortingState, UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import { type Product } from "@/features/product/types.ts";
 import {
@@ -27,7 +28,6 @@ import type {
   CreateProductSchemaType,
   SearchProductSchemaType,
 } from "./schema.ts";
-import type { SortingState, UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   pageSize: number;
@@ -48,18 +48,11 @@ const useHook = ({
   const searchParams = useSearchParams();
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const createRef = useRef<HTMLDialogElement>(null);
-  const deleteConfirmRef = useRef<HTMLDialogElement | null>(null);
+  const [showCreateModal, setShowCreateModal] = useState(false);
   const [toBeDelete, setToBeDelete] = useState<Product>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
 
-  const {
-    control: filterControl,
-    handleSubmit,
-    reset,
-    getValues,
-    setValue,
-  } = useForm<SearchProductSchemaType>({
+  const filterForm = useForm<SearchProductSchemaType>({
     resolver: zodResolver(searchProductSchema),
     defaultValues: {
       id: "",
@@ -69,6 +62,8 @@ const useHook = ({
       barcode: "",
     },
   });
+
+  const { handleSubmit, reset, getValues, setValue } = filterForm;
 
   useEffect(() => {
     parseAndSetFormValues<SearchProductSchemaType>(
@@ -123,25 +118,26 @@ const useHook = ({
       } else {
         toaster.error(response.message || "产品列表更新失败");
       }
-    } catch (error) {
+    } catch {
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
     }
   };
 
-  const {
-    control: createControl,
-    handleSubmit: handleSubmitCreate,
-    reset: resetCreate,
-    setError: setErrorCreate,
-  } = useForm<CreateProductSchemaType>({
+  const createForm = useForm<CreateProductSchemaType>({
     resolver: zodResolver(createProductSchema),
     defaultValues: {
       name: "",
       sku: "",
     },
   });
+
+  const {
+    handleSubmit: handleSubmitCreate,
+    reset: resetCreate,
+    setError: setErrorCreate,
+  } = createForm;
 
   const handleCreateProduct = handleSubmitCreate(async (data) => {
     setIsLoading(true);
@@ -150,7 +146,7 @@ const useHook = ({
       toaster.success("产品创建成功");
       resetCreate();
       reset();
-      createRef.current?.close();
+      setShowCreateModal(false);
     } else if (response.errors) {
       Object.entries(response.errors).forEach(([key, value]) => {
         setErrorCreate(key as keyof CreateProductSchemaType, {
@@ -175,9 +171,12 @@ const useHook = ({
     setCanDelete(deletePermission);
   }, [user?.permissions]);
 
-  const showDeleteConfirm = (id: Product["id"]) => {
-    deleteConfirmRef.current?.showModal();
-    setToBeDelete(products.find(({ id: pid }) => pid === id));
+  const showDeleteConfirm = (id?: Product["id"]) => {
+    if (id) {
+      setToBeDelete(products.find(({ id: pid }) => pid === id));
+    } else {
+      setToBeDelete(undefined);
+    }
   };
 
   const handleDelete = async () => {
@@ -186,10 +185,11 @@ const useHook = ({
         const response = await deleteProductAction(toBeDelete.id);
         if (response.success) {
           toaster.success("产品删除成功");
+          setToBeDelete(undefined);
         } else {
           toaster.error(response.message || "产品删除失败");
         }
-      } catch (error) {
+      } catch {
         toaster.error("删除失败，请重试");
       } finally {
         setIsLoading(false);
@@ -202,18 +202,18 @@ const useHook = ({
     pageSize,
     sorting,
     total,
-    filterControl,
+    filterForm,
     handleSearch,
     reset,
     products,
     handleSortChange,
     handlePageChange,
     handleUpdateProduct,
-    createControl,
+    createForm,
     handleCreateProduct,
-    createRef,
+    showCreateModal,
+    setShowCreateModal,
     isLoading,
-    deleteConfirmRef,
     canDelete,
     toBeDelete,
     showDeleteConfirm,

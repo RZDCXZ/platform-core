@@ -4,13 +4,20 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- 遗留问题 */
 
 import { lodash } from "@repo/ts-utils/lodash";
-import { Badge } from "@repo/ui/badge";
-import { Button } from "@repo/ui/button";
-import { Checkbox } from "@repo/ui/checkbox";
-import { Drawer } from "@repo/ui/drawer";
-import { cn } from "@repo/ui/helpers";
-import { XIcon } from "@repo/ui/icons";
-import React, { useEffect, useMemo, useState } from "react";
+import { XIcon, PlusIcon, FilterIcon } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
 // CheckboxListProps 支持泛型
 interface CheckboxListProps {
@@ -39,8 +46,8 @@ export function CheckboxList({
   const [checkedOptions, setCheckedOptions] =
     useState<string[]>(normalizedValue);
 
-  const onCheckAllChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setCheckedOptions(e.target.checked ? lodash.map(options, valueProp) : []);
+  const onCheckAllChange = (checked: boolean) => {
+    setCheckedOptions(checked ? lodash.map(options, valueProp) : []);
   };
 
   useEffect(() => {
@@ -48,32 +55,79 @@ export function CheckboxList({
   }, [normalizedValue]);
 
   return (
-    <Drawer
-      className="!w-fit"
-      end
-      onClickOverlay={() => {
+    <Sheet
+      open={open}
+      onOpenChange={() => {
         setCheckedOptions(normalizedValue);
         setOpen(false);
       }}
-      open={open}
-      side={
-        <div className="flex h-full w-96 flex-col bg-white p-4 text-[14px]">
-          <div className="flex-none font-semibold">{`筛选: ${label}`}</div>
-          <div className="flex flex-nowrap items-center gap-2 pb-2 pt-4">
+    >
+      <SheetTrigger asChild>
+        <div
+          className={cn(
+            "border-border flex h-8 cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-xs",
+          )}
+        >
+          <div
+            className="flex flex-nowrap items-center justify-between gap-2 text-xs"
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpen(true);
+            }}
+          >
+            <div>{label}</div>
+            {normalizedValue.length > 0 && (
+              <Badge color="primary" className="h-5 rounded-[100px]">
+                {normalizedValue.length}
+              </Badge>
+            )}
+            {/* <span className="text-foreground/20">|</span> */}
+            <span className="bg-foreground/20 h-4.5 inline-block w-[0.5px]" />
+          </div>
+          {normalizedValue.length > 0 ? (
+            <XIcon
+              onClick={() => {
+                onChange?.([]);
+                setCheckedOptions([]);
+              }}
+              className="text-foreground"
+              size={14}
+            />
+          ) : (
+            <PlusIcon
+              onClick={(e) => {
+                e.stopPropagation();
+                setOpen(true);
+              }}
+              className="text-foreground"
+              size={14}
+            />
+          )}
+        </div>
+      </SheetTrigger>
+      <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[460px] rounded-none">
+        <div className="flex h-full flex-col text-sm">
+          <SheetHeader className="border-border border-b !p-0 !py-4">
+            <SheetTitle className="!text-foreground/80 pl-4">
+              {`筛选: ${label}`}
+            </SheetTitle>
+          </SheetHeader>
+          <div className="flex flex-nowrap items-center gap-2 px-4 pb-6 pt-5">
             <Checkbox
-              checked={checkedOptions.length === options.length}
-              color="primary"
-              indeterminate={
+              className="!ring-0"
+              checked={
                 checkedOptions.length > 0 &&
                 checkedOptions.length < options.length
+                  ? "indeterminate"
+                  : checkedOptions.length === options.length
               }
-              onChange={onCheckAllChange}
-              size="xs"
+              color="primary"
+              onCheckedChange={onCheckAllChange}
             />
             全选
           </div>
-          <div className="grow overflow-y-scroll">
-            <div className="flex flex-col gap-2">
+          <div className="h-full grow overflow-y-auto px-4">
+            <div className="flex flex-col gap-6">
               {options.map((item) => (
                 <div
                   className="flex flex-nowrap items-center gap-2"
@@ -86,8 +140,7 @@ export function CheckboxList({
                       ) >= 0
                     }
                     color="primary"
-                    onChange={(e) => {
-                      const checked = e.target.checked;
+                    onCheckedChange={(checked) => {
                       if (checked) {
                         setCheckedOptions([
                           ...checkedOptions,
@@ -101,7 +154,6 @@ export function CheckboxList({
                         );
                       }
                     }}
-                    size="xs"
                   />
                   {item[labelProp]}
                 </div>
@@ -109,8 +161,9 @@ export function CheckboxList({
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-4 pt-4 text-[16px]">
+          <div className="border-border flex flex-none justify-end gap-4 border-t px-5 py-3">
             <Button
+              className="rounded-lg"
               color="primary"
               onClick={(e) => {
                 e.preventDefault();
@@ -120,9 +173,12 @@ export function CheckboxList({
               }}
               size="sm"
             >
-              确定
+              <FilterIcon size={14} />
+              筛选
             </Button>
             <Button
+              className="rounded-lg"
+              variant="outline"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -131,48 +187,12 @@ export function CheckboxList({
               }}
               size="sm"
             >
+              <XIcon size={14} />
               取消
             </Button>
           </div>
         </div>
-      }
-      sideClassName="z-[50]"
-    >
-      <div
-        className={cn(
-          "flex h-10 cursor-pointer flex-nowrap items-center justify-between gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-[14px]",
-          {
-            "bg-[#2962FF26]": normalizedValue.length > 0,
-            "bg-[#0000000D]": normalizedValue.length === 0,
-          },
-        )}
-      >
-        <div
-          className="flex flex-nowrap items-center justify-between gap-4 text-[14px]"
-          onClick={(e) => {
-            e.stopPropagation();
-            setOpen(true);
-          }}
-        >
-          <div>{label}</div>
-          {normalizedValue.length > 0 && (
-            <Badge color="primary">{normalizedValue.length}</Badge>
-          )}
-        </div>
-        {normalizedValue.length > 0 && (
-          <Button
-            color="ghost"
-            onClick={() => {
-              onChange?.([]);
-              setCheckedOptions([]);
-            }}
-            shape="circle"
-            size="xs"
-          >
-            <XIcon className="text-secondary" size={24} />
-          </Button>
-        )}
-      </div>
-    </Drawer>
+      </SheetContent>
+    </Sheet>
   );
 }

@@ -1,13 +1,21 @@
 "use client";
 
-import { Card } from "@repo/ui/cards";
-import { AnnotationLineChart } from "@repo/ui/charts/line";
-import { Search, X } from "@repo/ui/icons";
-import { Modal, ModalBody, ModalHeader } from "@repo/ui/modal";
+import { FileText, X } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 
 import { useStockStats } from "@/app/(admin)/stock/stats/use-stock-stats";
+import AnnotationLineChart from "@/components/charts/annotation-line-chart";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { generateQueryString } from "@/helpers/search";
 
 import type { ApexOptions } from "apexcharts";
@@ -53,8 +61,12 @@ function formatNumber(num: number) {
   return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
-// 创建自定义tooltip
-function createCustomTooltip(trend: StatsCardProps["trend"]) {
+// 创建自定义<tooltip></tooltip>
+function createCustomTooltip(
+  trend: StatsCardProps["trend"],
+  title: string,
+  primaryColor: string,
+) {
   return function custom({
     series,
     seriesIndex,
@@ -71,12 +83,24 @@ function createCustomTooltip(trend: StatsCardProps["trend"]) {
       const year = dateParts[0];
       const month = dateParts[1].padStart(2, "0");
       const day = dateParts[2].padStart(2, "0");
-      formattedDate = `${year}年${month}月${day}日`;
+      formattedDate = `${year}-${month}-${day}`;
     }
     const value = formatNumber(series[seriesIndex][dataPointIndex]);
-    return `<div style="background: white;color: rgba(0,0,0,0.85); font-size: 14px; padding: 8px 12px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
-        <div>${formattedDate}</div>
-        <div style="font-weight: bold;">${value}</div>
+    // 检测是否为暗色模式
+    const isDarkMode = document.documentElement.classList.contains("dark");
+    const titleBg = isDarkMode ? "#121416" : "#e6e6e6";
+    const tooltipBg = isDarkMode ? "#121416" : "";
+    return `<div style="width:160px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); background:${tooltipBg}">
+        <div style="padding:10px 12px; background:${titleBg}" >${title}</div>
+        <div style="display:flex; justify-content:space-between;align-items:center; padding:10px 12px;" >
+          <div style="display:flex; align-items:center;" >
+            <div style="width:12px;height:12px; border-radius:50%; background:${primaryColor};margin-right:8px;margin-top:1px" ></div>
+            <div>${formattedDate}</div>
+          </div>
+
+          <div style="font-weight: bold">${value}</div>
+        </div>
+
       </div>`;
   };
 }
@@ -119,11 +143,6 @@ function ChartModal({
     modalRef.current.close();
   }
 
-  // 阻止点击背景关闭模态框
-  const handleBackdropClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-  };
-
   const chartOptions: ApexOptions = {
     chart: {
       toolbar: {
@@ -132,7 +151,7 @@ function ChartModal({
       dropShadow: dropShadowConfig,
     },
     tooltip: {
-      custom: createCustomTooltip(trend),
+      custom: createCustomTooltip(trend, title, primaryColor),
     },
     yaxis: {
       labels: {
@@ -148,40 +167,48 @@ function ChartModal({
   };
 
   return (
-    <Modal
-      className="!max-w-[704px]"
-      onClick={handleBackdropClick}
-      ref={modalRef}
-    >
-      <ModalHeader className="flex items-center justify-between">
-        <div className="flex w-full items-center justify-between">
-          <div className="flex items-center gap-4">
-            <span className="!text-[14px] font-bold text-black/85">
-              {title}
-            </span>
-            <Link
-              className="flex items-center gap-1 text-[12px] text-[#1677ff] focus:outline-none"
-              href={`/stock/items?${linkParamString}${itemsQueryString ? `&${itemsQueryString}` : ""}`}
-            >
-              <Search className="size-3.5" />
-              <span>查看明细</span>
-            </Link>
-          </div>
-          <div className="flex items-center gap-4">
-            <X className="h-4 cursor-pointer" onClick={onClose} />
-          </div>
-        </div>
-      </ModalHeader>
-      <ModalBody>
+    <AlertDialog open={open}>
+      <AlertDialogContent className="gap-0 p-0">
+        <AlertDialogHeader>
+          <AlertDialogTitle>
+            <div className="flex h-[52px] w-full items-center justify-between p-5">
+              <div className="flex items-center gap-4">
+                <span className="text-sm! text-foreground/80 font-medium">
+                  {title}
+                </span>
+                <Link
+                  className="focus:outline-hidden text-primary flex items-center gap-1 text-sm"
+                  href={`/stock/items?${linkParamString}${itemsQueryString ? `&${itemsQueryString}` : ""}`}
+                >
+                  <FileText className="size-4" />
+                  <span className="font-normal underline">查看明细</span>
+                </Link>
+              </div>
+            </div>
+          </AlertDialogTitle>
+        </AlertDialogHeader>
+        <Separator className="h-[0.5px]! bg-card-foreground/5" />
         <AnnotationLineChart
-          height={320}
+          height={285}
+          className="box-border p-5"
           options={chartOptions}
           primaryColor={primaryColor}
           seriesData={trend.map((item) => item.total)}
           xAxisLabels={trend.map((item) => item.date)}
         />
-      </ModalBody>
-    </Modal>
+        <Separator className="h-[0.5px]! bg-card-foreground/5" />
+        <AlertDialogFooter className="h-[56px] px-5 py-3">
+          <Button
+            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            onClick={onClose}
+            variant="outline"
+          >
+            <X size={16} />
+            关闭
+          </Button>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }
 
@@ -229,40 +256,39 @@ export function StatsCard({
       show: false,
     },
     tooltip: {
-      custom: createCustomTooltip(trend),
+      custom: createCustomTooltip(trend, title, primaryColor),
     },
   };
 
   return (
     <>
       <Card
-        bordered={false}
-        className="h-[160px] w-[252px] cursor-pointer bg-white shadow-md"
+        className="h-[228.5px] w-[266px] cursor-pointer rounded px-5 py-4"
         onClick={() => {
           setVisible(true);
         }}
       >
-        <div className="flex flex-col justify-between p-4">
-          <div>
-            <div className="text-[14px] text-gray-500">{title}</div>
-            <div className="text-[24px] font-bold text-black/85">
+        <div className="flex flex-col justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <div className="text-foreground/60 text-sm">{title}</div>
+            <div className="h-8 text-[24px] font-medium">
               {formatNumber(latest)}
             </div>
           </div>
 
           <AnnotationLineChart
-            height={35}
+            height={72}
             options={miniChartOptions}
             primaryColor={primaryColor}
             seriesData={trend.map((item) => item.total)}
             xAxisLabels={trend.map((item) => item.date)}
           />
 
-          <div className="my-[10px] h-px bg-black/5" />
+          <div className="bg-foreground/20 h-[0.5px]" />
 
-          <div className="flex text-[14px] text-black/35">
-            <div>{yesterdayTitle}</div>
-            <div className="ml-2">{formatNumber(yesterdayTotal)}</div>
+          <div className="flex justify-between text-sm">
+            <div className="text-foreground/60">{yesterdayTitle}</div>
+            <div className="font-medium">{formatNumber(yesterdayTotal)}</div>
           </div>
         </div>
       </Card>

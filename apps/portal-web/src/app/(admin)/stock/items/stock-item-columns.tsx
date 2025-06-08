@@ -1,9 +1,9 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Badge } from "@repo/ui/badge";
-import { createColumnHelper } from "@repo/ui/data-table";
 
+import { createColumnHelper } from "@/components/data-table";
+import { Badge } from "@/components/ui/badge";
 import type { Device } from "@/features/device";
 import {
   toDeviceAbnormalStateText,
@@ -25,9 +25,8 @@ export const stockItemColumns = [
         <div className="flex flex-wrap gap-3">
           {row.original.abnormalStates?.map((item, index) => (
             <Badge
-              className="!text-base-content/80"
+              className="text-destructive bg-destructive/10 rounded"
               key={`abnormalStates-${index + 1}`}
-              size="md"
             >
               {toDeviceAbnormalStateText(item)}
             </Badge>

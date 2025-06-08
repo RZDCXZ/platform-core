@@ -1,21 +1,26 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { Drawer } from "@repo/ui/drawer";
-import {
-  Dropdown,
-  DropdownItem,
-  DropdownMenu,
-  DropdownToggle,
-} from "@repo/ui/dropdown";
-import { FormLabel } from "@repo/ui/form";
-import { FormSelect } from "@repo/ui/forms";
+import { Archive, Check, X } from "lucide-react";
 import Image from "next/image";
-import React, { useRef, useState } from "react";
+import { useState } from "react";
+import { FormProvider } from "react-hook-form";
 
 import { useStockItem } from "@/app/(admin)/stock/items/use-stock-item";
 import { BatchActionModal } from "@/components/batch-action-modal";
-import { FormContainer, FormItem } from "@/components/edit-form";
+import { FormSelect } from "@/components/forms/select";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 import { deviceStockStatusUiList } from "@/features/device";
 import { stockTxnOutboundTypeUiList } from "@/features/stock";
@@ -28,7 +33,6 @@ import type { UpdateStockStatusDto } from "./use-update-stock-status";
 export function UpdateStockStatus() {
   const [open, setOpen] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const modalRef = useRef<HTMLDialogElement>(null);
   const {
     watch,
     setValue,
@@ -40,31 +44,64 @@ export function UpdateStockStatus() {
     handleSubmitSnList,
     updateDtos,
     control,
+    formMethods,
   } = useUpdateStockStatus();
   const { resellers } = useStockItem();
   return (
     <>
-      <Drawer
-        className="!w-fit"
-        end
-        onClickOverlay={() => {
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button className="rounded-lg border" variant="ghost" size="sm">
+            <Archive size={16} />
+            修改库存状态
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          {deviceStockStatusUiList.map((item) => (
+            <DropdownMenuItem
+              key={item.value}
+              onSelect={(e) => {
+                e.stopPropagation();
+                setValue("snList", []);
+                setValue("outboundType", "WHOLESALE");
+                setValue("resellerId", "");
+                setStatusToUpdate(item);
+                setOpen(true);
+              }}
+            >
+              <div className="flex flex-nowrap items-center gap-3">
+                <Image
+                  alt={item.actionText}
+                  className="size-[18px] max-w-none"
+                  height={100}
+                  src={item.icon}
+                  width={32}
+                />
+                <div className="whitespace-nowrap">{item.actionText}</div>
+              </div>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <Sheet
+        open={open}
+        onOpenChange={() => {
           setOpen(false);
         }}
-        open={open}
-        side={
-          <div className="flex h-full w-96 flex-col bg-white p-4 text-[14px]">
-            <div className="flex-none pb-4 font-medium">{`设备${statusToUpdate?.actionText}`}</div>
-            <div className="grow space-y-3 overflow-y-scroll">
-              {statusToUpdate?.value === "STOCK_OUT" && (
-                <FormContainer className="lg:grid-cols-1">
-                  <FormItem className="flex w-full flex-nowrap items-center gap-2">
-                    <FormLabel
-                      className="flex-none"
-                      htmlFor="outboundType"
-                      title="出库类型 :"
-                    />
+      >
+        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[460px] rounded-none">
+          <FormProvider {...formMethods}>
+            <div className="flex h-full flex-col text-sm">
+              <SheetHeader className="border-border border-b !p-0 !py-4">
+                <SheetTitle className="!text-foreground/80 pl-4">
+                  {`设备${statusToUpdate?.actionText}`}
+                </SheetTitle>
+              </SheetHeader>
+              <div className="grow overflow-y-auto px-4 pt-5">
+                {statusToUpdate?.value === "STOCK_OUT" && (
+                  <div className="border-border flex flex-col gap-6 border-b pb-6">
                     <FormSelect
-                      className="w-full grow border-0 text-base"
                       control={control}
                       id="outboundType"
                       instanceId="outboundType"
@@ -73,18 +110,10 @@ export function UpdateStockStatus() {
                         label: item.text,
                         value: item.value,
                       }))}
-                      placeholder="出库类型"
-                      size="sm"
-                    />
-                  </FormItem>
-                  <FormItem className="flex w-full flex-nowrap items-center gap-2">
-                    <FormLabel
-                      className="flex-none"
-                      htmlFor="resellerId"
-                      title="经销商 :"
+                      placeholder="请选择"
+                      label="出库类型"
                     />
                     <FormSelect
-                      className="w-full grow border-0 text-base"
                       control={control}
                       id="resellerId"
                       instanceId="resellerId"
@@ -93,93 +122,65 @@ export function UpdateStockStatus() {
                         label: item.name,
                         value: item.id,
                       }))}
-                      placeholder="经销商"
-                      size="sm"
+                      placeholder="请选择"
+                      label="经销商"
                     />
-                  </FormItem>
-                </FormContainer>
-              )}
+                  </div>
+                )}
 
-              <UploadableTextarea
-                label="sn"
-                onChange={(val) => {
-                  setValue("snList", val);
-                }}
-                onError={(has: boolean) => {
-                  setHasError(has);
-                }}
-                validate={(val) =>
-                  /^[0-9A-Z]{16}$/.test(val) && !val.includes("=")
-                }
-                value={watch("snList")}
-              />
-            </div>
-
-            <div className="flex flex-none justify-end gap-4 text-[16px]">
-              <Button
-                color="primary"
-                disabled={hasError || !watch("snList").length}
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  void handleSubmitSnList();
-                  setOpen(false);
-                }}
-                size="sm"
-              >
-                确定
-              </Button>
-              <Button
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setOpen(false);
-                }}
-                size="sm"
-              >
-                取消
-              </Button>
-            </div>
-          </div>
-        }
-        sideClassName="z-[50]"
-      >
-        <Dropdown>
-          <DropdownToggle color="primary" size="sm">
-            修改库存状态
-          </DropdownToggle>
-          <DropdownMenu className="z-50">
-            {deviceStockStatusUiList.map((item) => (
-              <DropdownItem anchor={false} key={item.value}>
-                <div
-                  className="flex flex-nowrap items-center gap-3 !py-2"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setValue("snList", []);
-                    setValue("outboundType", "WHOLESALE");
-                    setValue("resellerId", "");
-                    setStatusToUpdate(item);
-                    setOpen(true);
+                <UploadableTextarea
+                  className="h-70"
+                  label="sn"
+                  onChange={(val) => {
+                    setValue("snList", val);
                   }}
+                  onError={(has: boolean) => {
+                    setHasError(has);
+                  }}
+                  validate={(val) =>
+                    /^[0-9A-Z]{16}$/.test(val) && !val.includes("=")
+                  }
+                  value={watch("snList")}
+                />
+              </div>
+
+              <div className="border-border flex flex-none justify-end gap-4 border-t px-5 py-3">
+                <Button
+                  className="rounded-lg"
+                  variant="default"
+                  disabled={hasError || !watch("snList").length}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    void handleSubmitSnList();
+                    setOpen(false);
+                  }}
+                  size="sm"
                 >
-                  <Image
-                    alt={item.actionText}
-                    className="size-[18px] max-w-none"
-                    height={100}
-                    src={item.icon}
-                    width={32}
-                  />
-                  <div className="whitespace-nowrap">{item.actionText}</div>
-                </div>
-              </DropdownItem>
-            ))}
-          </DropdownMenu>
-        </Dropdown>
-      </Drawer>
+                  <Check size={14} />
+                  确定
+                </Button>
+                <Button
+                  className="rounded-lg"
+                  variant="outline"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setOpen(false);
+                  }}
+                  size="sm"
+                >
+                  <X size={14} />
+                  取消
+                </Button>
+              </div>
+            </div>
+          </FormProvider>
+        </SheetContent>
+      </Sheet>
       <BatchActionModal<UpdateStockStatusDto>
         columns={updateStockStatusColumns}
         isOpen={showProcess}
-        modalRef={modalRef}
         onClose={() => {
           setShowProcess(false);
         }}

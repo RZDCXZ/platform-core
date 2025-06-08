@@ -1,10 +1,11 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { upsertAppList } from "@/app/(admin)/portal-website-config/action";
+import type { UpdateFieldDto } from "@/components/data-table";
 import type { PortalApp } from "@/features/portal-website-config";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
@@ -12,7 +13,6 @@ import { useToast } from "@/hooks/use-toast";
 import { portalAppEditSchema } from "./schema";
 
 import type { PortalAppEditSchemaType } from "./schema";
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 interface HookProp {
   appList: PortalApp[];
@@ -22,10 +22,9 @@ const useHook = ({ appList }: HookProp) => {
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [toBeDelete, setToBeDelete] = useState<PortalApp>();
-  const deleteConfirmationRef = useRef<HTMLDialogElement | null>(null);
-  const createRef = useRef<HTMLDialogElement | null>(null);
+  const [showCreateModal, setShowCreateModal] = useState(false);
 
-  const { control, handleSubmit, setError } = useForm<PortalAppEditSchemaType>({
+  const form = useForm<PortalAppEditSchemaType>({
     resolver: zodResolver(portalAppEditSchema),
     defaultValues: {
       icon: "",
@@ -37,6 +36,8 @@ const useHook = ({ appList }: HookProp) => {
       showInList: "true",
     },
   });
+
+  const { handleSubmit, setError } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     Object.entries(errors).forEach(([key, value]) => {
@@ -55,12 +56,13 @@ const useHook = ({ appList }: HookProp) => {
     ]);
     if (response.success) {
       toaster.success("portal App 创建成功");
-      createRef.current?.close();
+      setShowCreateModal(false);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
       toaster.error(response.message || "portal App 列表创建失败");
     }
+    form.reset();
     setIsLoading(false);
   });
 
@@ -93,29 +95,34 @@ const useHook = ({ appList }: HookProp) => {
       } else {
         toaster.error(response.message || "portal App 列表更新失败");
       }
-    } catch (error) {
+    } catch {
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
     }
   };
 
-  const showDeleteConfirmation = (id: PortalApp["appId"]) => {
-    deleteConfirmationRef.current?.showModal();
-    setToBeDelete(appList.find(({ appId }) => appId === id));
+  const showDeleteConfirmation = (id?: PortalApp["appId"]) => {
+    if (id) {
+      setToBeDelete(appList.find(({ appId }) => appId === id));
+    } else {
+      setToBeDelete(undefined);
+    }
   };
 
   const handleDelete = async () => {
     if (toBeDelete) {
+      setIsLoading(true);
       const newList = appList.filter(({ appId }) => appId !== toBeDelete.appId);
       try {
         const response = await upsertAppList(newList);
         if (response.success) {
           toaster.success("portal App 删除成功");
+          showDeleteConfirmation();
         } else {
           toaster.error(response.message || "portal App 删除失败");
         }
-      } catch (error) {
+      } catch {
         toaster.error("删除失败，请重试");
       } finally {
         setIsLoading(false);
@@ -127,13 +134,13 @@ const useHook = ({ appList }: HookProp) => {
     handleUpdateField,
     handleDelete,
     showDeleteConfirmation,
-    deleteConfirmationRef,
     toBeDelete,
     isLoading,
     appList,
     handleCreatePortalApp,
-    control,
-    createRef,
+    form,
+    showCreateModal,
+    setShowCreateModal,
     handleReorderField,
   };
 };

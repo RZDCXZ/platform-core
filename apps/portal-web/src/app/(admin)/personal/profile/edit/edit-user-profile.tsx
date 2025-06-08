@@ -1,79 +1,78 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { Card, CardBody } from "@repo/ui/cards";
-import { FormLabel } from "@repo/ui/form";
-import { FormInput, FormUpload } from "@repo/ui/forms";
-import { Check } from "@repo/ui/icons";
+import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
-import {
-  FormContainer,
-  FormLayout,
-  FormItem,
-  FormAction,
-} from "@/components/edit-form";
+import { FormInput } from "@/components/forms/input";
+import { FormUpload } from "@/components/forms/upload";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Form } from "@/components/ui/form";
 
 import { useEditUserProfile } from "./use-edit-user-profile";
 
 export function EditUserProfile() {
-  const { control, onSubmit, isLoading, myInfo } = useEditUserProfile();
+  const { form, onSubmit, handleCancel, isLoading, myInfo } =
+    useEditUserProfile();
 
   return (
-    <Card>
-      <CardBody>
-        <form onSubmit={onSubmit}>
-          <FormLayout className="lg:grid-cols-4">
-            <FormContainer className="gap-8">
-              <FormItem>
-                <div className="flex items-center gap-2">
-                  <FormLabel htmlFor="avatar" title="头像:" />
-                  <span className="text-[12px] text-black/35">
-                    建议尺寸 144*144
-                  </span>
-                </div>
-                <FormUpload
-                  accept="image/*"
-                  control={control}
-                  defaultFiles={myInfo?.avatar ? [myInfo.avatar] : []}
-                  dir="portal/personal"
-                  listType="media"
-                  mode="media"
-                  name="avatar"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="nickname" title="昵称:" />
-                <FormInput
-                  borderOffset={false}
-                  bordered={false}
-                  className="w-full focus:!border-transparent focus:!outline-0"
-                  control={control}
-                  data-cy="nickname-input"
-                  id="nickname"
-                  name="nickname"
-                  placeholder="请输入昵称"
-                  size="sm"
-                />
-              </FormItem>
-            </FormContainer>
-            <FormAction className="justify-start">
-              <Button
-                className="w-full lg:w-[calc(25%-44px)]"
-                color="primary"
-                data-cy="submit-button"
-                disabled={isLoading}
-                loading={isLoading}
-                size="sm"
-                startIcon={<Check size={18} />}
-                type="submit"
-              >
-                保存
-              </Button>
-            </FormAction>
-          </FormLayout>
-        </form>
-      </CardBody>
-    </Card>
+    <Form {...form}>
+      <form onSubmit={onSubmit}>
+        <Card className="h-[300px] w-[360px] rounded py-5">
+          <CardContent className="px-5">
+            <FormUpload
+              className="mb-6"
+              label="头像（建议尺寸 144*144像素）"
+              accept="image/*"
+              control={form.control}
+              defaultFiles={myInfo?.avatar ? [myInfo.avatar] : []}
+              dir="portal/personal"
+              listType="media"
+              mode="media"
+              name="avatar"
+              uploadInputClassName="w-[144px] h-[144px] rounded-full bg-[#1E23281A] border-0"
+              uploadItemClassName="w-[144px] h-[144px] rounded-full border-0"
+              uploadItemPreviewClassName="rounded-full"
+            />
+
+            <FormInput
+              control={form.control}
+              name="nickname"
+              placeholder="请输入昵称"
+              label="昵称"
+            />
+          </CardContent>
+        </Card>
+
+        <div className="mt-6 flex justify-start gap-3">
+          <Button
+            className="h-[32px] w-[70px] rounded text-xs"
+            color="primary"
+            data-cy="submit-button"
+            disabled={isLoading}
+            size="sm"
+            type="submit"
+          >
+            {isLoading ? (
+              <Loader2 className="animate-spin" size={12} />
+            ) : (
+              <Save size={12} />
+            )}
+            保存
+          </Button>
+
+          <Button
+            className="h-[32px] w-[70px] rounded text-xs"
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleCancel}
+          >
+            <X size={12} />
+            取消
+          </Button>
+        </div>
+      </form>
+    </Form>
   );
 }

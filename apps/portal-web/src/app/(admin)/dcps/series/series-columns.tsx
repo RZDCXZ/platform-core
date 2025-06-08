@@ -1,11 +1,9 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { createColumnHelper } from "@repo/ui/data-table";
-import { Smile } from "@repo/ui/icons";
-import { Tooltip } from "@repo/ui/tooltip";
+import { Bird } from "lucide-react";
 import Link from "next/link";
 
+import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import type { DeviceSeries } from "@/features/device";
 import { routes } from "@/lib/route";
@@ -32,27 +30,13 @@ function SeriesTableTaction({ id }: { id: string }) {
   return (
     <div className="inline-flex w-fit">
       <PermissionGuard
-        requiredPermissions={[routes.apps.dcps.series.show.permission]}
+        requiredPermissions={routes.apps.dcps.series.show.permission}
       >
         <Link
           aria-label="Show series link"
           href={routes.apps.dcps.series.character.view.path(id)}
         >
-          <Tooltip
-            color="secondary"
-            dataTheme="light"
-            message="角色"
-            position="top"
-          >
-            <Button
-              aria-label="Show role"
-              color="ghost"
-              shape="square"
-              size="sm"
-            >
-              <Smile className="text-base-content/70" size={16} />
-            </Button>
-          </Tooltip>
+          <Bird />
         </Link>
       </PermissionGuard>
     </div>

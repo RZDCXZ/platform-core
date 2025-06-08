@@ -1,4 +1,3 @@
-/* eslint-disable tailwindcss/no-unnecessary-arbitrary-value -- 历史遗留问题 */
 /* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题 */
 "use client";
 

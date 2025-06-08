@@ -102,6 +102,7 @@ export function UploadMedia({
           <UploadUrlInput
             className="ui-file-input ui-input-sm ui-file-input-bordered ui-w-full ui-transition-all focus:!ui-outline-offset-0 focus:!outline-0"
             placeholder="请输入 URL"
+            // @ts-expect-error -- 历史遗留问题，暂时忽略
             uploadRef={urlUploadRef}
           />
         </ModalBody>

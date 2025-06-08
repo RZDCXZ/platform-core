@@ -23,15 +23,20 @@ export enum TriggerType {
   CHAT_TOPIC = "CHAT_TOPIC",
 }
 
+export enum TriggerWebsiteType {
+  H201 = "H201",
+  REDIRECT = "REDIRECT",
+}
+
 @Schema({ _id: false })
 export class H201TriggerWebsiteDoc {
   /**
-   * 头像
+   * 角色
    */
   @IsOptional()
   @ApiProperty({ type: MediaAssets })
   @Prop()
-  avatar?: MediaAssets;
+  character?: MediaAssets;
 
   /**
    * 签名
@@ -64,6 +69,18 @@ export class H201TriggerWebsite extends H201TriggerWebsiteDoc {}
 
 @Schema({ _id: false })
 class TriggerWebsiteSettingsDoc {
+  /**
+   * 跳转类型
+   */
+  @IsNotEmpty()
+  @IsEnum(TriggerWebsiteType)
+  @ApiProperty({
+    enum: TriggerWebsiteType,
+    enumName: "TriggerWebsiteType",
+  })
+  @Prop()
+  type: TriggerWebsiteType;
+
   @IsOptional()
   @Type(() => H201TriggerWebsite)
   @Prop({ type: H201TriggerWebsiteSchema })
@@ -90,6 +107,14 @@ export class TriggerDoc {
   @IsString()
   @Prop({ unique: true })
   key: string;
+
+  /**
+   * 名称
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  name?: string;
 
   /**
    * 类型

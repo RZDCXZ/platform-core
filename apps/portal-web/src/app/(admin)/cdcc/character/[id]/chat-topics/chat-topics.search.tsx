@@ -1,13 +1,15 @@
 "use client";
 
-import { FormInput, FormSelect } from "@repo/ui/forms";
-
+import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class";
+import { FormSelect } from "@/components/forms/select";
+import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 import { useChatTopic } from "./use-chat-topics";
 
 function ChatTopicSearchBar() {
-  const { reset, handleSearch, filterControl, statusOptions } = useChatTopic();
+  const { reset, handleSearch, statusOptions, filterForm } = useChatTopic();
 
   const searchColumns = [
     {
@@ -15,13 +17,11 @@ function ChatTopicSearchBar() {
       name: "id",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
-          id="id"
+          control={filterForm.control}
           name="id"
           placeholder="聊天主题 ID"
-          showClear
-          size="sm"
+          allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -30,13 +30,11 @@ function ChatTopicSearchBar() {
       name: "title_like",
       renderComponent: (
         <FormInput
-          className="w-full !border-0 focus:!outline-0"
-          control={filterControl}
-          id="title_like"
+          control={filterForm.control}
           name="title_like"
           placeholder="标题"
-          showClear
-          size="sm"
+          allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },
@@ -45,14 +43,13 @@ function ChatTopicSearchBar() {
       name: "status",
       renderComponent: (
         <FormSelect
-          className="w-full grow border-0 text-base"
-          control={filterControl}
+          control={filterForm.control}
           id="status"
           name="status"
           options={statusOptions}
           placeholder="上下架状态"
-          showClear
-          size="sm"
+          allowClear
+          classNames={searchFormSelectClassNames}
         />
       ),
     },
@@ -64,6 +61,7 @@ function ChatTopicSearchBar() {
       isLoading={false}
       onReset={reset}
       onSearch={handleSearch}
+      form={filterForm}
     />
   );
 }

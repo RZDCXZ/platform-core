@@ -1,18 +1,17 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
+import { Trash2 } from "lucide-react";
+
+import { editVoiceTechInfoSchema } from "@/app/(admin)/dce/voice/schema";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
   EditableCellTextarea,
-} from "@repo/ui/data-table";
-import { Trash } from "@repo/ui/icons";
-
-import { editVoiceTechInfoSchema } from "@/app/(admin)/dce/voice/schema";
+} from "@/components/data-table";
+import type { UpdateFieldDto } from "@/components/data-table";
+import { Button } from "@/components/ui/button";
 import type { Voice } from "@/features/voice";
-
-import type { UpdateFieldDto } from "@repo/ui/data-table";
 
 const columnHelper = createColumnHelper<Voice>();
 export const getVoiceTechInfoColumns = ({
@@ -50,7 +49,7 @@ export const getVoiceTechInfoColumns = ({
         dataFieldName="ttsModel"
         editorProps={{
           options: ttsModelOptions,
-          className: "w-full !w-[400px]",
+          className: "w-full w-[400px]!",
         }}
         rowIndex={row.index}
         schema={editVoiceTechInfoSchema.shape.ttsModelId}
@@ -84,17 +83,16 @@ export const getVoiceTechInfoColumns = ({
             <div className="inline-flex w-fit space-x-2">
               <Button
                 aria-label="Dummy delete partner"
-                className="!text-error/70 hover:!bg-error/20"
-                color="ghost"
+                className="text-error/70! hover:bg-error/20!"
+                variant="ghost"
                 data-cy="partner-delete-button"
                 onClick={(event) => {
                   event.stopPropagation();
                   onDelete(row.original.id);
                 }}
-                shape="square"
                 size="sm"
               >
-                <Trash size={16} />
+                <Trash2 size={20} className="size-5" />
               </Button>
             </div>
           ),

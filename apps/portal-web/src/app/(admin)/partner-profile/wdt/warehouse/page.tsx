@@ -1,4 +1,4 @@
-import { PencilLineIcon } from "@repo/ui/icons";
+import { PencilLineIcon } from "lucide-react";
 import Link from "next/link";
 
 import { getwdt } from "@/app/(admin)/partner-profile/user-mgt/action";
@@ -23,6 +23,8 @@ async function PortalWarehouselicationPage() {
 
   return (
     <PageContainer
+      className="h-full"
+      contentClassName="overflow-hidden"
       breadCrumbItems={[
         {
           label: "我的企业",
@@ -38,7 +40,7 @@ async function PortalWarehouselicationPage() {
         },
       ]}
       title={
-        <div className="flex items-center justify-start gap-2">
+        <div className="flex items-center justify-start gap-3">
           <div>「旺店通委外序列」导入配置</div>
           <PermissionGuard
             requiredPermissions={
@@ -46,7 +48,7 @@ async function PortalWarehouselicationPage() {
             }
           >
             <Link href={routes.apps.partnerProfile.wdt.warehouse.edit.path}>
-              <PencilLineIcon className="text-2xl text-[#1677FF]" />
+              <PencilLineIcon className="text-primary text-2xl" />
             </Link>
           </PermissionGuard>
         </div>

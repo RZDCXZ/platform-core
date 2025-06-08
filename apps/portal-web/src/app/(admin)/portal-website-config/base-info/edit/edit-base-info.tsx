@@ -1,101 +1,83 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { Card, CardBody } from "@repo/ui/cards";
-import { FormLabel } from "@repo/ui/form";
-import { FormInput, FormUpload } from "@repo/ui/forms";
-import { Check } from "@repo/ui/icons";
+import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
-import {
-  FormContainer,
-  FormLayout,
-  FormItem,
-  FormAction,
-} from "@/components/edit-form";
+import { FormInput } from "@/components/forms/input";
+import { FormUpload } from "@/components/forms/upload";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Form } from "@/components/ui/form";
 
 import { useEditPortalBaseInfo } from "./use-edit-base-info";
 
 export function EditPortalBaseInfo() {
-  const { control, baseInfo, onSubmit, isLoading } = useEditPortalBaseInfo();
+  const { form, baseInfo, onSubmit, isLoading, handleCancel } =
+    useEditPortalBaseInfo();
 
   return (
-    <Card>
-      <CardBody>
-        <form onSubmit={onSubmit}>
-          <FormLayout className="lg:grid-cols-4">
-            <FormContainer className="gap-8">
-              <FormItem className="w-full">
-                <div className="flex items-baseline gap-2">
-                  <FormLabel htmlFor="logo" title="logo:" />
-                  <span className="text-[12px] text-black/35">
-                    建议尺寸：120px * 40px
-                  </span>
-                </div>
-                <FormUpload
-                  accept="image/*"
-                  control={control}
-                  defaultFiles={baseInfo?.logo ? [baseInfo.logo] : []}
-                  dir="portal/settings"
-                  listType="media"
-                  mode="media"
-                  name="logo"
-                />
-              </FormItem>
-              <FormItem className="w-full">
-                <FormLabel
-                  className="mb-2"
-                  htmlFor="contactNum"
-                  title="联系电话:"
-                />
-                <FormInput
-                  borderOffset={false}
-                  bordered={false}
-                  className="w-full focus:!border-transparent focus:!outline-0"
-                  control={control}
-                  data-cy="contact-input"
-                  id="contactNum"
-                  name="contactNum"
-                  placeholder="联系电话"
-                  size="sm"
-                />
-              </FormItem>
-              <FormItem className="w-full">
-                <FormLabel
-                  className="mb-2"
-                  htmlFor="welcomeMessage"
-                  title="欢迎语:"
-                />
-                <FormInput
-                  borderOffset={false}
-                  bordered={false}
-                  className="w-full focus:!border-transparent focus:!outline-0"
-                  control={control}
-                  data-cy="welcome-textarea"
-                  id="welcomeMessage"
-                  name="welcomeMessage"
-                  placeholder="欢迎语"
-                  size="sm"
-                />
-              </FormItem>
-            </FormContainer>
-            <FormAction className="justify-start">
-              <Button
-                className="w-full lg:w-[calc(25%-44px)]"
-                color="primary"
-                data-cy="submit-button"
-                disabled={isLoading}
-                loading={isLoading}
-                size="sm"
-                startIcon={<Check size={18} />}
-                type="submit"
-              >
-                保存
-              </Button>
-            </FormAction>
-          </FormLayout>
-        </form>
-      </CardBody>
-    </Card>
+    <Form {...form}>
+      <form onSubmit={onSubmit}>
+        <Card className="h-[350px] w-[360px] rounded border-[0.5px] p-5">
+          <CardContent className="flex flex-col gap-6 p-0">
+            <FormUpload
+              label="Logo (建议尺寸240x80像素)"
+              accept="image/*"
+              control={form.control}
+              defaultFiles={baseInfo?.logo ? [baseInfo.logo] : []}
+              dir="portal/settings"
+              listType="media"
+              mode="media"
+              name="logo"
+              className="mb-[-20px]"
+              uploadInputClassName="w-[320px] h-[106px] rounded bg-[#1E23281A] border-0"
+              uploadItemClassName="w-[320px] h-[106px] rounded border-0"
+              fileThumbnailClassName="object-contain"
+              filePreviewClassName="object-contain"
+              uploadItemPreviewClassName="rounded"
+            />
+            <FormInput
+              label="联系电话"
+              placeholder="请输入"
+              name="contactNum"
+              control={form.control}
+            />
+            <FormInput
+              label="欢迎语"
+              placeholder="请输入15字以内的欢迎语"
+              name="welcomeMessage"
+              control={form.control}
+            />
+          </CardContent>
+        </Card>
+        <div className="mt-6 flex justify-start gap-3">
+          <Button
+            className="h-[32px] w-[70px] rounded text-xs"
+            color="primary"
+            data-cy="submit-button"
+            disabled={isLoading}
+            size="sm"
+            type="submit"
+          >
+            {isLoading ? (
+              <Loader2 className="animate-spin" size={12} />
+            ) : (
+              <Save size={12} />
+            )}
+            保存
+          </Button>
+          <Button
+            className="h-[32px] w-[70px] rounded text-xs"
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleCancel}
+          >
+            <X size={12} />
+            取消
+          </Button>
+        </div>
+      </form>
+    </Form>
   );
 }

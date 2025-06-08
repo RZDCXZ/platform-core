@@ -1,5 +1,5 @@
-import { AuthThemeToggle } from "@/app/auth/components/theme-toggle";
 import { Logo } from "@/components/logo";
+import { ThemeToggleButton } from "@/components/theme-toggle-button";
 
 import { ForgotPasswordAuth } from "./forgot-password-auth";
 
@@ -14,7 +14,7 @@ function ForgotPasswordPage() {
     <div className="flex flex-col items-stretch p-8 lg:p-16">
       <div className="flex items-center justify-between">
         <Logo />
-        <AuthThemeToggle />
+        <ThemeToggleButton />
       </div>
       <h3 className="mt-8 text-center text-xl font-semibold md:mt-12 lg:mt-24">
         Forgot Password

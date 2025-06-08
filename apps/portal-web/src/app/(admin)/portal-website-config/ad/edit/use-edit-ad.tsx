@@ -23,13 +23,13 @@ const useHook = ({ images }: HookProp) => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
-  const { control, formState, handleSubmit, setError, watch } =
-    useForm<FormSchemaType>({
-      resolver: zodResolver(formSchema),
-      defaultValues: {
-        items: images?.map((image) => ({ image })) || [{ image: "" }],
-      },
-    });
+  const form = useForm<FormSchemaType>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      items: images?.map((image) => ({ image })) || [{ image: "" }],
+    },
+  });
+  const { handleSubmit, setError, control, formState, watch } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
@@ -81,6 +81,7 @@ const useHook = ({ images }: HookProp) => {
     move,
     replace,
     prepend,
+    form,
   };
 };
 

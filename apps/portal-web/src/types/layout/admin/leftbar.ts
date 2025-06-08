@@ -1,11 +1,17 @@
-import type { LucideIcon } from "@repo/ui/icons";
-
 export interface IMenuItem {
   key: string;
-  icon?: LucideIcon;
+  icon?: React.ReactNode;
   label: string | React.ReactNode;
   isTitle?: boolean;
   url?: string;
   children?: IMenuItem[];
   permissions?: string[];
+  action?: {
+    icon: React.ReactNode;
+    url: string;
+    permissions?: string[];
+  };
+  badge?: string | number;
+  disabled?: boolean;
+  matchRegex?: string;
 }

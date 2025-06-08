@@ -1,6 +1,5 @@
 // tailwind config is required for editor support
 
-import sharedConfig from "@repo/tailwind-config";
 import type { Config } from "tailwindcss";
 import defaultTheme from "tailwindcss/defaultTheme";
 
@@ -11,7 +10,6 @@ const config: Pick<Config, "content" | "presets" | "theme" | "plugins"> = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/templates/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  presets: [sharedConfig],
   theme: {
     screens: {
       mobile: "720px",
@@ -27,7 +25,7 @@ const config: Pick<Config, "content" | "presets" | "theme" | "plugins"> = {
       narrow: "640px",
       slim: "840px",
       wide: "1016px",
-      broad: "1400px",
+      broad: "1400px"
     },
     extend: {
       backgroundImage: {

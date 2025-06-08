@@ -1,4 +1,3 @@
-import { forwardRef } from "react";
 import Slider from "react-slick";
 
 import type { HTMLAttributes } from "react";
@@ -19,44 +18,40 @@ export type CarouselProps = HTMLAttributes<HTMLDivElement> & {
   vertical?: boolean;
   dotsClass?: string;
 };
-const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
-  (
-    {
-      dots = true,
-      infinite = true,
-      speed = 500,
-      slidesToShow = 1,
-      slidesToScroll = 1,
-      autoplay = true,
-      autoplaySpeed = 3000,
-      pauseOnHover = true,
-      vertical = false,
-      dotsClass = "slick-dots",
-      children,
-      ...props
-    },
-    ref,
-  ) => {
-    const settings = {
-      dots,
-      infinite,
-      speed,
-      slidesToShow,
-      slidesToScroll,
-      autoplay,
-      autoplaySpeed,
-      pauseOnHover,
-      vertical,
-      dotsClass,
-    };
+const Carousel = ({
+  dots = true,
+  infinite = true,
+  speed = 500,
+  slidesToShow = 1,
+  slidesToScroll = 1,
+  autoplay = true,
+  autoplaySpeed = 3000,
+  pauseOnHover = true,
+  vertical = false,
+  dotsClass = "slick-dots",
+  children,
+  ...props
+}: CarouselProps) => {
+  const settings = {
+    dots,
+    infinite,
+    speed,
+    slidesToShow,
+    slidesToScroll,
+    autoplay,
+    autoplaySpeed,
+    pauseOnHover,
+    vertical,
+    dotsClass,
+  };
 
-    return (
-      <div className="h-full w-full !rounded" ref={ref} {...props}>
-        <Slider {...settings}>{children}</Slider>
-      </div>
-    );
-  },
-);
+  return (
+    <div className="h-full w-full !rounded" {...props}>
+      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any -- 遗留问题，暂时忽略 */}
+      <Slider {...settings}>{children as any}</Slider>
+    </div>
+  );
+};
 
 Carousel.displayName = "Carousel";
 

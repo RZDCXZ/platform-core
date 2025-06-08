@@ -9,7 +9,7 @@ import {
 import { CharacterTable } from "@/app/(admin)/dcpam/partners/[id]/characters/character-table";
 import CharactersSearchBar from "@/app/(admin)/dcpam/partners/[id]/characters/characters.search";
 import { CharactersProvider } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
-import { PageContainer } from "@/components/page-container";
+import { PageTitle } from "@/components/page-title";
 import type { ListCharacterWithAccessPolicyQuery } from "@/features/character";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -33,13 +33,12 @@ const toQuery = (
   };
 };
 
-async function CharacterListPage({
-  params,
-  searchParams,
-}: {
-  params: Record<string, string>;
-  searchParams: SearchParamsType;
+async function CharacterListPage(props: {
+  params: Promise<Record<string, string>>;
+  searchParams: Promise<SearchParamsType>;
 }) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const { data: scope = "" } = await getPartnerScope(params.id);
   const charactersResp = await listAllCharactersWithPolicy(
     toQuery([scope], searchParams),
@@ -47,23 +46,24 @@ async function CharacterListPage({
   const { data: tunedLlm = [] } = await listAllTunedLlm({});
   const { data: tags = [] } = await listAllTags({});
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "数字内容企业访问权限管理",
-          active: true,
-        },
-        {
-          label: "企业列表",
-          path: routes.apps.dcpam.index.path,
-        },
-        {
-          label: "角色上下架",
-          active: true,
-        },
-      ]}
-      title="角色上下架"
-    >
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "数字内容企业访问权限管理",
+            active: true,
+          },
+          {
+            label: "企业列表",
+            path: routes.apps.dcpam.index.path,
+          },
+          {
+            label: "角色上下架",
+            active: true,
+          },
+        ]}
+        title="角色上下架"
+      />
       <CharactersProvider
         characters={charactersResp.data?.result || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -79,12 +79,12 @@ async function CharacterListPage({
         total={charactersResp.data?.total || 0}
         tunedLlm={tunedLlm}
       >
-        <div className="space-y-6 pt-4">
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <CharactersSearchBar />
           <CharacterTable />
         </div>
       </CharactersProvider>
-    </PageContainer>
+    </div>
   );
 }
 

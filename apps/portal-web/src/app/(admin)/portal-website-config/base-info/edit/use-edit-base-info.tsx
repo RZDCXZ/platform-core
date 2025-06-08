@@ -13,7 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
 
 interface HookProp {
-  baseInfo?: PortalBaseInfo;
+  baseInfo?: PortalBaseInfo | null;
 }
 
 const useHook = ({ baseInfo }: HookProp) => {
@@ -32,15 +32,16 @@ const useHook = ({ baseInfo }: HookProp) => {
 
   type FormSchemaType = z.infer<typeof formSchema>;
 
-  const { control, formState, handleSubmit, setError } =
-    useForm<FormSchemaType>({
-      resolver: zodResolver(formSchema),
-      defaultValues: {
-        logo: baseInfo?.logo || "",
-        contactNum: baseInfo?.contactNum || "",
-        welcomeMessage: baseInfo?.welcomeMessage || "",
-      },
-    });
+  const form = useForm<FormSchemaType>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      logo: baseInfo?.logo || "",
+      contactNum: baseInfo?.contactNum || "",
+      welcomeMessage: baseInfo?.welcomeMessage || "",
+    },
+  });
+
+  const { handleSubmit, setError } = form;
 
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
@@ -69,8 +70,7 @@ const useHook = ({ baseInfo }: HookProp) => {
   };
 
   return {
-    formState,
-    control,
+    form,
     onSubmit,
     handleCancel,
     baseInfo,

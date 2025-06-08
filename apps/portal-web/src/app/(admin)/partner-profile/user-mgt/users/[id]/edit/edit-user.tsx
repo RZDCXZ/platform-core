@@ -1,87 +1,80 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { Card, CardBody } from "@repo/ui/cards";
-import { FormLabel } from "@repo/ui/form";
-import { FormInput, FormSelect } from "@repo/ui/forms";
-import { Check } from "@repo/ui/icons";
+import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
-import {
-  FormContainer,
-  FormLayout,
-  FormItem,
-  FormAction,
-} from "@/components/edit-form";
+import { FormInput } from "@/components/forms/input";
+import { FormSelect } from "@/components/forms/select";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Form } from "@/components/ui/form";
 
 import { useEditUser } from "./use-edit-user";
 
 export function EditUser() {
-  const { control, onSubmit, isLoading, roleOptions } = useEditUser();
+  const { form, onSubmit, isLoading, roleOptions, handleCancel } =
+    useEditUser();
 
   return (
-    <Card>
-      <CardBody>
+    <div>
+      <Form {...form}>
         <form onSubmit={onSubmit}>
-          <FormLayout className="lg:grid-cols-4">
-            <FormContainer className="gap-8">
-              <FormItem>
-                <FormLabel htmlFor="nickname" title="昵称" />
-                <FormInput
-                  borderOffset={false}
-                  bordered={false}
-                  className="w-full focus:!border-transparent focus:!outline-0"
-                  control={control}
-                  id="nickname"
-                  name="nickname"
-                  placeholder="请输入昵称"
-                  size="sm"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="email" title="邮箱" />
-                <FormInput
-                  borderOffset={false}
-                  bordered={false}
-                  className="w-full focus:!border-transparent focus:!outline-0"
-                  control={control}
-                  id="email"
-                  name="email"
-                  placeholder="请输入邮箱"
-                  size="sm"
-                />
-              </FormItem>
-              <FormItem>
-                <FormLabel htmlFor="roles" title="角色" />
-                <FormSelect
-                  className="w-full border-0 text-base"
-                  control={control}
-                  id="roles"
-                  instanceId="roles"
-                  isMulti
-                  name="roles"
-                  options={roleOptions}
-                  placeholder="角色"
-                  size="sm"
-                />
-              </FormItem>
-            </FormContainer>
-            <FormAction className="justify-start">
-              <Button
-                className="w-full lg:w-[calc(25%-44px)]"
-                color="primary"
-                disabled={isLoading}
-                loading={isLoading}
-                size="sm"
-                startIcon={<Check size={18} />}
-                type="submit"
-              >
-                保存
-              </Button>
-            </FormAction>
-          </FormLayout>
+          <Card className="w-[360px] rounded-lg py-5">
+            <CardContent className="flex h-full flex-col justify-between space-y-6">
+              <FormInput
+                label="昵称"
+                control={form.control}
+                placeholder="请输入昵称"
+                name="nickname"
+              />
+              <FormInput
+                label="邮箱"
+                control={form.control}
+                placeholder="请输入邮箱"
+                name="email"
+              />
+              <FormSelect
+                control={form.control}
+                id="roles"
+                instanceId="roles"
+                isMulti
+                name="roles"
+                options={roleOptions}
+                placeholder="角色"
+                label="角色"
+              />
+            </CardContent>
+          </Card>
+          <div className="mt-6 space-x-3">
+            <Button
+              color="primary"
+              className="rounded-lg"
+              disabled={isLoading}
+              size="sm"
+              type="submit"
+            >
+              {isLoading ? (
+                <Loader2 className="animate-spin" size={16} />
+              ) : (
+                <Save size={18} />
+              )}
+              保存
+            </Button>
+            <Button
+              color="primary"
+              className="rounded-lg"
+              disabled={isLoading}
+              size="sm"
+              type="button"
+              variant="outline"
+              onClick={handleCancel}
+            >
+              <X size={18} />
+              取消
+            </Button>
+          </div>
         </form>
-      </CardBody>
-    </Card>
+      </Form>
+    </div>
   );
 }

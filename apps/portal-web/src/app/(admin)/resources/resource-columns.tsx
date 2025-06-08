@@ -1,15 +1,19 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Badge } from "@repo/ui/badge";
-import { Button } from "@repo/ui/button";
-import { createColumnHelper } from "@repo/ui/data-table";
-import { FileThumbnail } from "@repo/ui/file-preview";
-import { Eye, Pencil, Trash } from "@repo/ui/icons";
-import { Tooltip } from "@repo/ui/tooltip";
+import { Eye, PenLine, Trash2 } from "lucide-react";
 import Link from "next/link";
 
+import { createColumnHelper } from "@/components/data-table";
+import { FilePreview } from "@/components/file-preview";
 import { PermissionGuard } from "@/components/permission-guard";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Resource } from "@/features/resource";
 import { permissions, routes } from "@/lib/route";
 
@@ -27,9 +31,17 @@ export const getResourceColumns = ({
   columnHelper.accessor("name", {
     header: "资源",
     cell: ({ row }) => (
-      <div className="flex items-center gap-3">
-        {row.original.url ? <FileThumbnail file={row.original.url} /> : null}
-        <div>{row.original.name}</div>
+      <div className="flex items-center items-stretch gap-3 pl-4">
+        {row.original.url ? (
+          <FilePreview
+            className="border-1 h-[44px] w-[44px] rounded"
+            fileThumbnailClassName="![width:auto] ![height:auto] object-contain！"
+            file={row.original.url}
+          />
+        ) : null}
+        <div className="flex items-center justify-center text-sm font-normal leading-5 text-[#1E2328]">
+          {row.original.name}
+        </div>
       </div>
     ),
   }),
@@ -40,9 +52,9 @@ export const getResourceColumns = ({
       <div className="flex w-80 flex-wrap gap-3">
         {row.original.labels?.map((label, index) => (
           <Badge
-            className="!text-base-content/80"
+            className="truncate"
             key={`role-${index + 1}`}
-            size="md"
+            style={{ color: label.color, backgroundColor: `${label.color}1A` }}
           >
             {label.name}
           </Badge>
@@ -54,8 +66,15 @@ export const getResourceColumns = ({
   columnHelper.accessor("contentType", {
     header: "文件类型",
     cell: ({ row }) => (
-      <Tooltip message={row.original.contentType || ""}>
-        <div className="max-w-[200px] truncate">{row.original.contentType}</div>
+      <Tooltip>
+        <TooltipTrigger>
+          <div className="max-w-[200px] truncate">
+            {row.original.contentType}
+          </div>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>{row.original.contentType || ""}</p>
+        </TooltipContent>
       </Tooltip>
     ),
   }),
@@ -97,13 +116,8 @@ function ResourceTableAction({
             event.stopPropagation();
           }}
         >
-          <Button
-            aria-label="Dummy edit resource"
-            color="ghost"
-            shape="square"
-            size="sm"
-          >
-            <Pencil className="text-base-content/70" size={15} />
+          <Button aria-label="Dummy edit resource" variant="ghost" size="sm">
+            <PenLine className="text-base-content/70" size={16} />
           </Button>
         </Link>
       </PermissionGuard>
@@ -114,12 +128,7 @@ function ResourceTableAction({
           aria-label="Show resource link"
           href={routes.apps.resource.show.path(id)}
         >
-          <Button
-            aria-label="Show resource"
-            color="ghost"
-            shape="square"
-            size="sm"
-          >
+          <Button aria-label="Show resource" variant="ghost" size="sm">
             <Eye className="text-base-content/70" size={16} />
           </Button>
         </Link>
@@ -128,16 +137,15 @@ function ResourceTableAction({
       <PermissionGuard requiredPermissions={[permissions.resource.delete]}>
         <Button
           aria-label="Dummy delete resource"
-          className="!text-error/70 hover:!bg-error/20"
-          color="ghost"
+          className="text-error/70! hover:bg-error/20!"
+          variant="ghost"
           onClick={(event) => {
             event.stopPropagation();
             onDelete(id);
           }}
-          shape="square"
           size="sm"
         >
-          <Trash size={16} />
+          <Trash2 size={16} />
         </Button>
       </PermissionGuard>
     </div>

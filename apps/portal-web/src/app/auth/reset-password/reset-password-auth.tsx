@@ -1,53 +1,45 @@
 "use client";
 
-import { Button } from "@repo/ui/button";
-import { Checkbox } from "@repo/ui/checkbox";
-import { FormLabel } from "@repo/ui/form";
-import { FormInputPassword } from "@repo/ui/forms";
-import { Check, KeyRound } from "@repo/ui/icons";
+import { Check, KeyRound, Loader2 } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
+import { FormPasswordInput } from "@/components/forms/password-input";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Form } from "@/components/ui/form";
 import { routes } from "@/lib/route";
 
 import { useResetPassword } from "./use-reset-password";
 
 function ResetPasswordAuth() {
-  const { isLoading, control, onSubmit } = useResetPassword();
+  const { isLoading, control, onSubmit, form } = useResetPassword();
 
   return (
-    <>
+    <Form {...form}>
       <div>
         <div className="form-control">
-          <FormLabel htmlFor="password" title="Password" />
-          <FormInputPassword
-            borderOffset={false}
-            bordered={false}
-            className="w-full focus:border-transparent focus:outline-0"
+          <FormPasswordInput
+            label="Password"
             control={control}
             id="password"
             name="password"
             placeholder="Password"
-            size="sm"
             startIcon={<KeyRound className="text-base-content/80" size={18} />}
           />
         </div>
         <div className="form-control mt-3">
-          <FormLabel htmlFor="confirmPassword" title="Confirm Password" />
-          <FormInputPassword
-            borderOffset={false}
-            bordered={false}
-            className="w-full focus:border-transparent focus:outline-0"
+          <FormPasswordInput
+            label="Confirm Password"
             control={control}
             id="confirmPassword"
             name="confirmPassword"
             placeholder="Confirm Password"
-            size="sm"
             startIcon={<KeyRound className="text-base-content/80" size={18} />}
           />
         </div>
         <div className="mt-4 flex items-center gap-3 md:mt-6">
-          <Checkbox color="primary" id="agreement" name="agreement" size="xs" />
+          <Checkbox color="primary" id="agreement" name="agreement" />
           <label htmlFor="agreement">
             I agree with{" "}
             <span className="text-primary cursor-pointer underline">
@@ -58,13 +50,15 @@ function ResetPasswordAuth() {
       </div>
       <div className="mt-4 md:mt-6">
         <Button
-          className="gap-3 text-base"
+          className="w-full gap-3 text-base"
           color="primary"
-          fullWidth
-          loading={isLoading}
           onClick={onSubmit}
-          startIcon={<Check size={16} />}
         >
+          {isLoading ? (
+            <Loader2 className="animate-spin" size={16} />
+          ) : (
+            <Check size={16} />
+          )}
           Change Password
         </Button>
       </div>
@@ -77,7 +71,7 @@ function ResetPasswordAuth() {
           Login
         </Link>
       </p>
-    </>
+    </Form>
   );
 }
 
