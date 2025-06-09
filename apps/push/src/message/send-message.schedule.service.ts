@@ -82,7 +82,6 @@ export class SendMessageScheduleService {
 
     while (userIds.length > 0) {
       const existsRecipients = await this.recipientService.list({
-        userId: userIds,
         _limit: userIds.length,
       });
       const deliveryRecordsData: CreateDeliveryRecordDto[] = [];

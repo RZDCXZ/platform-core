@@ -1,5 +1,4 @@
 import { OmitType } from "@nestjs/swagger";
-import { Expose } from "class-transformer";
 import { IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
 
 import { RecipientDoc } from "../entities/recipient.entity";
@@ -15,7 +14,6 @@ export class CreateRecipientDto extends OmitType(RecipientDoc, [
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Expose({ name: "project" })
   projectId!: string;
 
   /**
