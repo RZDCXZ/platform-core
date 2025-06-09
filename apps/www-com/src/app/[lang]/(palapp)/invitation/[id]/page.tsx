@@ -56,12 +56,14 @@ export default async function InvitationPage({
   const regions = await getRegionsData();
 
   return (
-    <Invitation
-      dict={dict}
-      invitation={invitation}
-      lang={lang}
-      onAccept={handleAccept}
-      regions={regions}
-    />
+    <div className="h-full w-full max-w-[480px] p-6">
+      <Invitation
+        dict={dict}
+        invitation={invitation}
+        lang={lang}
+        onAccept={handleAccept}
+        regions={regions}
+      />
+    </div>
   );
 }
