@@ -1,5 +1,5 @@
 {
-  "hash": "06a2bf5bf036c6ab9b480ec1e10d7383d52d5e5463b56f6dc201207cc372f0d8",
+  "hash": "687a003e2a5d372106843bebd802ed642971e2174750c4014783cee343353c21",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2094,6 +2094,24 @@
         "description": "List recipients",
         "parameters": [
           {
+            "name": "phone",
+            "required": false,
+            "in": "query",
+            "description": "手机号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -2108,39 +2126,6 @@
             }
           },
           {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "userId",
-            "required": false,
-            "in": "query",
-            "description": "按userId筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "projectId",
-            "required": false,
-            "in": "query",
-            "description": "项目ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "email",
             "required": false,
             "in": "query",
@@ -2150,31 +2135,19 @@
             }
           },
           {
-            "name": "phone",
+            "name": "userId",
             "required": false,
             "in": "query",
-            "description": "手机号码",
+            "description": "用户ID",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "language",
+            "name": "id",
             "required": false,
             "in": "query",
-            "description": "主要语言 ['zh-CN', 'en-US'] 按优先级排序",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "tags",
-            "required": false,
-            "in": "query",
-            "description": "标签",
+            "description": "ID",
             "schema": {
               "type": "array",
               "items": {
@@ -2484,53 +2457,6 @@
         "responses": {
           "204": {
             "description": "No content."
-          }
-        },
-        "tags": [
-          "recipient"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/push/v1/recipients/users/{userId}/sync": {
-      "post": {
-        "operationId": "syncRecipient",
-        "summary": "",
-        "description": "Sync recipient",
-        "parameters": [
-          {
-            "name": "userId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Sync recipient.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Recipient"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
           }
         },
         "tags": [
@@ -5742,51 +5668,13 @@
           }
         }
       },
-      "Notification": {
-        "type": "object",
-        "properties": {
-          "doNotDisturbStart": {
-            "format": "date-time",
-            "type": "string",
-            "description": "勿扰开始时间"
-          },
-          "doNotDisturbEnd": {
-            "format": "date-time",
-            "type": "string",
-            "description": "勿扰结束时间"
-          },
-          "doNotDisturbTimeZone": {
-            "type": "string"
-          },
-          "allowedNotificationTags": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "blockedNotificationTags": {
-            "description": "屏蔽的通知tag",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "UserPreference": {
-        "type": "object",
-        "properties": {
-          "notification": {
-            "$ref": "#/components/schemas/Notification"
-          }
-        },
-        "required": [
-          "notification"
-        ]
-      },
       "CreateRecipientDto": {
         "type": "object",
         "properties": {
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
           "projectId": {
             "type": "string",
             "description": "项目ID"
@@ -5798,44 +5686,19 @@
           "email": {
             "type": "string",
             "description": "电子邮箱"
-          },
-          "phone": {
-            "type": "string",
-            "description": "手机号码"
-          },
-          "language": {
-            "description": "主要语言 ['zh-CN', 'en-US'] 按优先级排序",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "preferences": {
-            "description": "偏好设置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserPreference"
-              }
-            ]
           }
         },
         "required": [
-          "projectId",
-          "userId",
-          "language",
-          "preferences"
+          "userId"
         ]
       },
       "Recipient": {
         "type": "object",
         "properties": {
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
           "userId": {
             "type": "string",
             "description": "用户ID"
@@ -5851,32 +5714,6 @@
           "email": {
             "type": "string",
             "description": "电子邮箱"
-          },
-          "phone": {
-            "type": "string",
-            "description": "手机号码"
-          },
-          "language": {
-            "description": "主要语言 ['zh-CN', 'en-US'] 按优先级排序",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "preferences": {
-            "description": "偏好设置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserPreference"
-              }
-            ]
           },
           "id": {
             "type": "string",
@@ -5913,14 +5750,20 @@
         "required": [
           "userId",
           "project",
-          "language",
-          "preferences",
           "id"
         ]
       },
       "UpdateRecipientDto": {
         "type": "object",
         "properties": {
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
           "userId": {
             "type": "string",
             "description": "用户ID"
@@ -5928,36 +5771,6 @@
           "email": {
             "type": "string",
             "description": "电子邮箱"
-          },
-          "phone": {
-            "type": "string",
-            "description": "手机号码"
-          },
-          "language": {
-            "description": "主要语言 ['zh-CN', 'en-US'] 按优先级排序",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "preferences": {
-            "description": "偏好设置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserPreference"
-              }
-            ]
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
           }
         }
       },

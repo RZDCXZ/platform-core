@@ -63,22 +63,11 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
   createBy: new ObjectId().toString(),
 });
 
-const mockRecipient = (projectId: string): CreateRecipientDto => ({
+const mockRecipient = (project: string): CreateRecipientDto => ({
   userId,
-  projectId,
+  project,
   email: faker.internet.email(),
   phone: faker.phone.number(),
-  language: [],
-  tags: [faker.string.alphanumeric()],
-  preferences: {
-    notification: {
-      allowedNotificationTags: ["a"],
-      blockedNotificationTags: ["b"],
-      doNotDisturbStart: faker.date.past(),
-      doNotDisturbEnd: faker.date.future(),
-      doNotDisturbTimeZone: "Asia/Shanghai",
-    },
-  },
   createBy: new ObjectId().toString(),
 });
 

@@ -1,21 +1,21 @@
 import { faker } from "@faker-js/faker";
 import {
+  client,
+  createNamespace,
   createUser,
   CreateUserDto,
-  login,
-  User,
-  client,
-  Namespace,
   getNamespace,
-  createNamespace,
+  login,
+  Namespace,
+  User,
 } from "@haivivi/auth-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
 import { ObjectId } from "mongodb";
-import { Types, Connection } from "mongoose";
+import { Connection, Types } from "mongoose";
 import request from "supertest";
 
 import { ByWhoInterceptor, JwtPayload } from "src/auth";
@@ -128,26 +128,16 @@ const mockDeliveryRecord = (
 });
 
 export const mockRecipient = (
-  projectId: string,
+  project: string,
   userId: string,
-): CreateRecipientDto => ({
-  userId,
-  projectId,
-  email: faker.internet.email(),
-  phone: faker.phone.number(),
-  language: [],
-  tags: [faker.string.alphanumeric()],
-  preferences: {
-    notification: {
-      allowedNotificationTags: ["a"],
-      blockedNotificationTags: ["b"],
-      doNotDisturbStart: faker.date.past(),
-      doNotDisturbEnd: faker.date.future(),
-      doNotDisturbTimeZone: "Asia/Shanghai",
-    },
-  },
-  createBy: new ObjectId().toString(),
-});
+): CreateRecipientDto =>
+  ({
+    userId,
+    projectId: project,
+    email: faker.internet.email(),
+    phone: faker.phone.number(),
+    createBy: new ObjectId().toString(),
+  }) as unknown as CreateRecipientDto;
 
 const mockMessage = (
   projectId: string,
