@@ -1,7 +1,6 @@
 import { faker } from "@faker-js/faker";
 import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { getUser, listUsers, ListUsersData } from "@haivivi/auth-sdk-ts-fetch";
-import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
@@ -62,7 +61,6 @@ import { MessageService } from "./message.service";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -81,10 +79,6 @@ const mockUsers = [
 
 jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   listUsers: jest.fn(),
-}));
-
-jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
-  getPartner: jest.fn(),
 }));
 
 jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
@@ -329,13 +323,6 @@ describe("MessageService", () => {
     });
 
     (getProjectGear as jest.Mock).mockResolvedValue({
-      data: {},
-      response: {
-        status: 200,
-      },
-    });
-
-    (getPartner as jest.Mock).mockResolvedValue({
       data: {},
       response: {
         status: 200,

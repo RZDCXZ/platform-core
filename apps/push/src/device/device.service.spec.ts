@@ -1,6 +1,5 @@
 import { faker } from "@faker-js/faker";
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
-import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
@@ -57,7 +56,6 @@ const mockProvider = (projectId: string): CreateProviderDto => ({
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -96,10 +94,6 @@ const mockDevice = (
   deviceModel: faker.string.alphanumeric(),
   createBy: new ObjectId().toString(),
 });
-
-jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
-  getPartner: jest.fn(),
-}));
 
 jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getNamespace: jest.fn(),
@@ -164,13 +158,6 @@ describe("DeviceService", () => {
     projectService = module.get<ProjectService>(ProjectService);
     providerService = module.get<ProviderService>(ProviderService);
     recipientService = module.get<RecipientService>(RecipientService);
-
-    (getPartner as jest.Mock).mockResolvedValue({
-      data: {},
-      response: {
-        status: 200,
-      },
-    });
 
     (getUser as jest.Mock).mockResolvedValue({
       data: {

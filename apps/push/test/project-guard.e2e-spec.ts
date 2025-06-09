@@ -9,11 +9,6 @@ import {
   getNamespace,
   createNamespace,
 } from "@haivivi/auth-sdk-ts-fetch";
-import {
-  createPartner,
-  getPartner,
-  Partner,
-} from "@haivivi/portal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
@@ -57,7 +52,6 @@ const ns = "push-project-guard";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: ns,
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -215,7 +209,6 @@ describe("Guard project (e2e)", () => {
   let namespace: Namespace;
   let jwtService: JwtService;
   let superUser: string;
-  let partner: Partner;
 
   const mongoUrl = `${settings.mongo.testBaseUrl}/push-guard-project-e2e`;
 
@@ -289,25 +282,6 @@ describe("Guard project (e2e)", () => {
       },
     });
     token = loginResp.data.token;
-
-    try {
-      partner = (
-        await getPartner({
-          path: { searchCriteria: `loginNsKey:${ns}` },
-        })
-      )?.data;
-    } catch (error) {}
-    if (!partner) {
-      partner = (
-        await createPartner({
-          body: {
-            name: "push",
-            loginNsKey: ns,
-            loginEmailDomain: "push-guard@test.com",
-          },
-        })
-      )?.data;
-    }
   });
 
   afterEach(async () => {
@@ -319,7 +293,7 @@ describe("Guard project (e2e)", () => {
   it("should guard project", async () => {
     // Create project1
     let resp = await request(app.getHttpServer())
-      .post("/projects")
+      .post("/project")
       .send(mockProject("project1"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -330,7 +304,7 @@ describe("Guard project (e2e)", () => {
 
     // Create project2
     resp = await request(app.getHttpServer())
-      .post("/projects")
+      .post("/project")
       .send(mockProject("project2"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -341,7 +315,7 @@ describe("Guard project (e2e)", () => {
 
     // Create project2
     resp = await request(app.getHttpServer())
-      .post("/projects")
+      .post("/project")
       .send(mockProject("project3"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -352,7 +326,7 @@ describe("Guard project (e2e)", () => {
 
     // Delete project2
     await request(app.getHttpServer())
-      .delete(`/projects/${project2.id}`)
+      .delete(`/project/${project2.id}`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

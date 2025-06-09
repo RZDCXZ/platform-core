@@ -1,11 +1,10 @@
-import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
 import {
-  HttpStatus,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import { isMongoId } from "class-validator";
 import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
@@ -24,28 +23,7 @@ export class ProjectService {
     private readonly ProjectModel: Model<ProjectDocument>,
   ) {}
 
-  async checkParams(dto: CreateProjectDto | UpdateProjectDto) {
-    if (dto.partner) {
-      const partner = await getPartner({
-        path: { searchCriteria: `loginNsKey:${dto.partner}` },
-      });
-      if (partner.response.status !== HttpStatus.OK) {
-        throw new NotFoundException({
-          code: errCodes.PARTNER_NOT_FOUND,
-          message: `Partner ${dto.partner} not found.`,
-          details: [
-            {
-              field: "partner",
-              message: `Partner ${dto.partner} not found.`,
-            },
-          ],
-        });
-      }
-    }
-  }
-
   async create(createDto: CreateProjectDto): Promise<ProjectDocument> {
-    await this.checkParams(createDto);
     const createdRecord = new this.ProjectModel(createDto);
     return createdRecord.save();
   }
@@ -64,34 +42,107 @@ export class ProjectService {
       .exec();
   }
 
-  get(projectId: string): Promise<ProjectDocument | null> {
-    return this.ProjectModel.findById(projectId).exec();
+  async getByIdOrProjectKey(
+    searchCriteria: string,
+  ): Promise<ProjectDocument | null> {
+    if (isMongoId(searchCriteria)) {
+      return this.ProjectModel.findById(searchCriteria).exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value }; // 构造查询条件
+        return this.ProjectModel.findOne(query).exec();
+      }
+    }
+    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
   }
 
-  async update(
-    id: string,
+  async updateByIdOrProjectKey(
+    searchCriteria: string,
     updateDto: UpdateProjectDto,
   ): Promise<ProjectDocument | null> {
-    await this.checkParams(updateDto);
-    return this.ProjectModel.findByIdAndUpdate(id, updateDto, {
-      new: true,
-    }).exec();
-  }
-
-  delete(id: string, deleteDto: BaseDeleteDto) {
-    return this.ProjectModel.findByIdAndUpdate(id, deleteDto).exec();
-  }
-
-  async restore(projectId: string) {
-    const project = await this.ProjectModel.findById(projectId);
+    // 首先检查项目是否存在
+    const project = await this.getByIdOrProjectKey(searchCriteria);
     if (!project) {
       throw new NotFoundException({
         code: errCodes.PROJECT_NOT_FOUND,
-        message: `Project ${projectId} not found.`,
+        message: `Project ${searchCriteria} not found.`,
         details: [
           {
-            field: "projectId",
-            message: `Project ${projectId} not found.`,
+            field: "searchCriteria",
+            message: `Project ${searchCriteria} not found.`,
+          },
+        ],
+      });
+    }
+
+    // 根据查询条件类型执行更新
+    if (isMongoId(searchCriteria)) {
+      return this.ProjectModel.findByIdAndUpdate(searchCriteria, updateDto, {
+        new: true,
+      }).exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        return this.ProjectModel.findOneAndUpdate(query, updateDto, {
+          new: true,
+        }).exec();
+      }
+    }
+    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
+  }
+
+  async deleteByIdOrProjectKey(
+    searchCriteria: string,
+    deleteDto: BaseDeleteDto,
+  ) {
+    const project = await this.getByIdOrProjectKey(searchCriteria);
+    if (!project) {
+      throw new NotFoundException({
+        code: errCodes.PROJECT_NOT_FOUND,
+        message: `Project ${searchCriteria} not found.`,
+        details: [
+          {
+            field: "searchCriteria",
+            message: `Project ${searchCriteria} not found.`,
+          },
+        ],
+      });
+    }
+    // 检查是否是有效的 MongoDB ObjectId
+    if (isMongoId(searchCriteria)) {
+      return this.ProjectModel.findByIdAndUpdate(
+        searchCriteria,
+        deleteDto,
+      ).exec();
+    } else {
+      // 检查是否符合 prop:value 格式
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value }; // 构造查询条件
+        return this.ProjectModel.findOneAndUpdate(query, deleteDto).exec();
+      }
+    }
+    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
+  }
+
+  async restoreByIdOrProjectKey(searchCriteria: string) {
+    const project = await this.getByIdOrProjectKey(searchCriteria);
+    if (!project) {
+      throw new NotFoundException({
+        code: errCodes.PROJECT_NOT_FOUND,
+        message: `Project ${searchCriteria} not found.`,
+        details: [
+          {
+            field: "searchCriteria",
+            message: `Project ${searchCriteria} not found.`,
           },
         ],
       });
@@ -99,24 +150,36 @@ export class ProjectService {
     if (!project?.deleteBy || !project?.deleteAt) {
       throw new PreconditionFailedException({
         code: errCodes.PROJECT_CANNOT_RESTORE,
-        message: `Project ${projectId} is not deleted and cannot be restored.`,
+        message: `Project ${searchCriteria} is not deleted and cannot be restored.`,
         details: [
           {
             field: "projectId",
-            message: `Project ${projectId} is not in a deleted state.`,
+            message: `Project ${searchCriteria} is not in a deleted state.`,
           },
         ],
       });
     }
-    return this.ProjectModel.findByIdAndUpdate(
-      projectId,
-      {
-        $unset: {
-          deleteBy: 1,
-          deleteAt: 1,
-        },
+    const updateQuery = {
+      $unset: {
+        deleteBy: 1,
+        deleteAt: 1,
       },
-      { new: true },
-    ).exec();
+    };
+    if (isMongoId(searchCriteria)) {
+      return this.ProjectModel.findByIdAndUpdate(searchCriteria, updateQuery, {
+        new: true,
+      }).exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        return this.ProjectModel.findOneAndUpdate(query, updateQuery, {
+          new: true,
+        }).exec();
+      }
+    }
+    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
   }
 }

@@ -1,5 +1,5 @@
 {
-  "hash": "a1e1151d4981d4e3c6547cf74ea7f42cf4b336ca1b1c443c48548ceb7e06e3b9",
+  "hash": "06a2bf5bf036c6ab9b480ec1e10d7383d52d5e5463b56f6dc201207cc372f0d8",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -25,7 +25,7 @@
         ]
       }
     },
-    "/push/v1/projects": {
+    "/push/v1/project": {
       "post": {
         "operationId": "createProject",
         "summary": "",
@@ -63,7 +63,7 @@
         ]
       },
       "get": {
-        "operationId": "listProjects",
+        "operationId": "listProject",
         "summary": "",
         "description": "List projects",
         "parameters": [
@@ -94,10 +94,10 @@
             }
           },
           {
-            "name": "name_like",
+            "name": "name",
             "required": false,
             "in": "query",
-            "description": "项目名称 模糊查询",
+            "description": "项目名称",
             "schema": {
               "type": "string"
             }
@@ -106,34 +106,7 @@
             "name": "projectKey",
             "required": false,
             "in": "query",
-            "description": "对外的项目唯一标识",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "partner",
-            "required": false,
-            "in": "query",
-            "description": "合作伙伴 loginNsKey",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "description",
-            "required": false,
-            "in": "query",
-            "description": "项目描述",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "icon",
-            "required": false,
-            "in": "query",
-            "description": "项目图标",
+            "description": "对外的项目唯一标识 (唯一)",
             "schema": {
               "type": "string"
             }
@@ -342,14 +315,14 @@
         ]
       }
     },
-    "/push/v1/projects/{projectId}": {
+    "/push/v1/project/{searchCriteria}": {
       "get": {
         "operationId": "getProject",
         "summary": "",
         "description": "Find project by id",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -384,7 +357,7 @@
         "description": "Update project",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -429,7 +402,7 @@
         "description": "Delete project",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -462,14 +435,14 @@
         ]
       }
     },
-    "/push/v1/projects/{projectId}/@restore": {
+    "/push/v1/project/{searchCriteria}/@restore": {
       "post": {
         "operationId": "restoreProject",
         "summary": "",
         "description": "restore project",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -4492,15 +4465,11 @@
           },
           "projectKey": {
             "type": "string",
-            "description": "对外的项目唯一标识"
+            "description": "对外的项目唯一标识 (唯一)"
           },
           "name": {
             "type": "string",
             "description": "项目名称"
-          },
-          "partner": {
-            "type": "string",
-            "description": "合作伙伴 loginNsKey"
           },
           "description": {
             "type": "string",
@@ -4512,9 +4481,9 @@
           }
         },
         "required": [
+          "status",
           "projectKey",
-          "name",
-          "partner"
+          "name"
         ]
       },
       "Project": {
@@ -4525,15 +4494,11 @@
           },
           "projectKey": {
             "type": "string",
-            "description": "对外的项目唯一标识"
+            "description": "对外的项目唯一标识 (唯一)"
           },
           "name": {
             "type": "string",
             "description": "项目名称"
-          },
-          "partner": {
-            "type": "string",
-            "description": "合作伙伴 loginNsKey"
           },
           "description": {
             "type": "string",
@@ -4576,9 +4541,9 @@
           }
         },
         "required": [
+          "status",
           "projectKey",
           "name",
-          "partner",
           "id"
         ]
       },
@@ -4590,15 +4555,11 @@
           },
           "projectKey": {
             "type": "string",
-            "description": "对外的项目唯一标识"
+            "description": "对外的项目唯一标识 (唯一)"
           },
           "name": {
             "type": "string",
             "description": "项目名称"
-          },
-          "partner": {
-            "type": "string",
-            "description": "合作伙伴 loginNsKey"
           },
           "description": {
             "type": "string",

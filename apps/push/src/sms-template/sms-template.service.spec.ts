@@ -1,5 +1,4 @@
 import { faker } from "@faker-js/faker";
-import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
@@ -31,7 +30,6 @@ import { SMSTemplateService } from "./sms-template.service";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -71,10 +69,6 @@ const mockSMSTemplate = (
   description: faker.string.alphanumeric(),
   createBy: new ObjectId().toString(),
 });
-
-jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
-  getPartner: jest.fn(),
-}));
 
 describe("SMSTemplateService", () => {
   let smsTemplateService: SMSTemplateService;
@@ -125,13 +119,6 @@ describe("SMSTemplateService", () => {
     smsTemplateService = module.get<SMSTemplateService>(SMSTemplateService);
     projectService = module.get<ProjectService>(ProjectService);
     providerService = module.get<ProviderService>(ProviderService);
-
-    (getPartner as jest.Mock).mockResolvedValue({
-      data: {},
-      response: {
-        status: 200,
-      },
-    });
   });
 
   // 所有测试完成后清理数据库连接

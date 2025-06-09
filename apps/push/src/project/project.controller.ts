@@ -33,7 +33,7 @@ import { ProjectService } from "./project.service";
 
 @ApiTags("project")
 @ApiBearerAuth()
-@Controller("projects")
+@Controller("project")
 export class ProjectController {
   constructor(private readonly projectService: ProjectService) {}
 
@@ -54,7 +54,7 @@ export class ProjectController {
   /**
    * List projects
    */
-  @ApiOperation({ operationId: "listProjects" })
+  @ApiOperation({ operationId: "listProject" })
   @ApiOkResponse({
     description: "List projects.",
     type: [Project],
@@ -81,17 +81,18 @@ export class ProjectController {
     description: "Get project by id.",
     type: Project,
   })
-  @Get(":projectId")
-  async get(@Param("projectId") projectId: string) {
-    const project = await this.projectService.get(projectId);
+  @Get(":searchCriteria")
+  async get(@Param("searchCriteria") searchCriteria: string) {
+    const project =
+      await this.projectService.getByIdOrProjectKey(searchCriteria);
     if (!project)
       throw new NotFoundException({
         code: errCodes.PROJECT_NOT_FOUND,
-        message: `project ${projectId} not found.`,
+        message: `project ${searchCriteria} not found.`,
         details: [
           {
             field: "searchCriteria",
-            message: `project ${projectId} not found.`,
+            message: `project ${searchCriteria} not found.`,
           },
         ],
       });
@@ -106,20 +107,23 @@ export class ProjectController {
     description: "Update project.",
     type: Project,
   })
-  @Patch(":projectId")
+  @Patch(":searchCriteria")
   async update(
-    @Param("projectId") projectId: string,
+    @Param("searchCriteria") searchCriteria: string,
     @Body() updateDto: UpdateProjectDto,
   ) {
-    const project = await this.projectService.update(projectId, updateDto);
+    const project = await this.projectService.updateByIdOrProjectKey(
+      searchCriteria,
+      updateDto,
+    );
     if (!project)
       throw new NotFoundException({
         code: errCodes.PROJECT_NOT_FOUND,
-        message: `project ${projectId} not found.`,
+        message: `project ${searchCriteria} not found.`,
         details: [
           {
-            field: "projectId",
-            message: `project ${projectId} not found.`,
+            field: "searchCriteria",
+            message: `project ${searchCriteria} not found.`,
           },
         ],
       });
@@ -132,12 +136,17 @@ export class ProjectController {
   @ApiOperation({ operationId: "deleteProject" })
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(":projectId")
+  @Delete(":searchCriteria")
   async delete(
-    @Param("projectId") projectId: string,
+    @Param("searchCriteria") searchCriteria: string,
     @Body() deleteDto: BaseDeleteDto,
   ) {
-    await this.projectService.delete(projectId, deleteDto);
+    {
+      await this.projectService.deleteByIdOrProjectKey(
+        searchCriteria,
+        deleteDto,
+      );
+    }
   }
 
   /**
@@ -148,8 +157,8 @@ export class ProjectController {
     description: "Restore project.",
     type: Project,
   })
-  @Post(":projectId/@restore")
-  async restore(@Param("projectId") projectId: string) {
-    return this.projectService.restore(projectId);
+  @Post(":searchCriteria/@restore")
+  async restore(@Param("searchCriteria") searchCriteria: string) {
+    return this.projectService.restoreByIdOrProjectKey(searchCriteria);
   }
 }
