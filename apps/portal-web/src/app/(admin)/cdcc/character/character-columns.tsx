@@ -1,6 +1,6 @@
 "use client";
 
-import { Music4, MessageCircleMore } from "lucide-react";
+import { MessageCircleMore, AudioLines } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";
@@ -72,17 +72,43 @@ export const characterColumns = () => [
       if (Array.isArray(row.original.accessPolicy)) {
         return (
           <div className="flex max-w-80 flex-wrap items-center gap-1">
-            {row.original.accessPolicy.map((item: AccessPolicyListResult) => (
-              <Badge
-                style={{
-                  color: item.chatTopic?.themeColor ?? "#00a4da",
-                  backgroundColor: `${item.chatTopic?.themeColor ?? "#00a4da"}1A`,
-                }}
-                key={item.id}
-              >
-                {item.title}
-              </Badge>
-            ))}
+            {row.original.accessPolicy
+              .filter(
+                (item: AccessPolicyListResult) =>
+                  item.resourceType === "CHAT_TOPIC",
+              )
+              .map((item: AccessPolicyListResult) => (
+                <Badge
+                  style={{
+                    color: item.chatTopic?.themeColor ?? "#00a4da",
+                    backgroundColor: `${item.chatTopic?.themeColor ?? "#00a4da"}1A`,
+                  }}
+                  key={item.id}
+                >
+                  {item.title}
+                </Badge>
+              ))}
+          </div>
+        );
+      }
+      return null;
+    },
+  }),
+  columnHelper.accessor("accessPolicy", {
+    header: "已配置声音",
+    cell: ({ row }) => {
+      if (Array.isArray(row.original.accessPolicy)) {
+        return (
+          <div className="flex max-w-80 flex-wrap items-center gap-1">
+            {row.original.accessPolicy
+              .filter(
+                (item: AccessPolicyListResult) => item.resourceType === "VOICE",
+              )
+              .map((item: AccessPolicyListResult) => (
+                <Badge className="text-primary bg-primary/10" key={item.id}>
+                  {item.title}
+                </Badge>
+              ))}
           </div>
         );
       }
@@ -99,21 +125,9 @@ function CharacterTableAction({ id }: { id: string }) {
   return (
     <div className="inline-flex w-fit space-x-2">
       <PermissionGuard requiredPermissions={[permissions.cdcc.view]}>
-        <Link aria-label="Show partner link" href={`#/${id}`}>
-          <Tooltip>
-            <TooltipTrigger>
-              <Button aria-label="Show role" variant="ghost" size="sm">
-                <Music4 className="aspect-square shrink-0" size={16} />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>专辑</TooltipContent>
-          </Tooltip>
-        </Link>
-      </PermissionGuard>
-      <PermissionGuard requiredPermissions={[permissions.cdcc.view]}>
         <Link
           aria-label="Show partner link"
-          href={routes.apps.cdcc.chatTopics.character.view.path(id)}
+          href={routes.apps.cdcc.chatTopics.path(id)}
         >
           <Tooltip>
             <TooltipTrigger>
@@ -125,6 +139,21 @@ function CharacterTableAction({ id }: { id: string }) {
               </Button>
             </TooltipTrigger>
             <TooltipContent>聊天主题</TooltipContent>
+          </Tooltip>
+        </Link>
+      </PermissionGuard>
+      <PermissionGuard requiredPermissions={[permissions.cdcc.view]}>
+        <Link
+          aria-label="Show voice link"
+          href={routes.apps.cdcc.voices.path(id)}
+        >
+          <Tooltip>
+            <TooltipTrigger>
+              <Button aria-label="Show voice" variant="ghost" size="sm">
+                <AudioLines className="aspect-square shrink-0" size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>声音</TooltipContent>
           </Tooltip>
         </Link>
       </PermissionGuard>

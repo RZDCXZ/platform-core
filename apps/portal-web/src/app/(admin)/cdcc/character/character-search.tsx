@@ -9,8 +9,14 @@ import { SearchForm } from "@/components/search-form";
 import { useCharacters } from "./use-character";
 
 function CharacterSearchBar() {
-  const { reset, handleSearch, tagsOptions, chatTopicOptions, filterForm } =
-    useCharacters();
+  const {
+    reset,
+    handleSearch,
+    tagsOptions,
+    chatTopicOptions,
+    voiceOptions,
+    filterForm,
+  } = useCharacters();
 
   const searchColumns = [
     {
@@ -128,15 +134,31 @@ function CharacterSearchBar() {
     },
     {
       label: "已配置聊天主题",
-      name: "chatTopicTitle",
+      name: "chatTopicIds",
       renderComponent: (
         <FormSelect
           control={filterForm.control}
-          id="chatTopicTitle"
+          id="chatTopicIds"
           isMulti
-          name="chatTopicTitle"
+          name="chatTopicIds"
           options={chatTopicOptions}
           placeholder="已配置聊天主题"
+          allowClear
+          classNames={searchFormSelectClassNames}
+        />
+      ),
+    },
+    {
+      label: "已配置声音",
+      name: "voiceIds",
+      renderComponent: (
+        <FormSelect
+          control={filterForm.control}
+          id="voiceIds"
+          isMulti
+          name="voiceIds"
+          options={voiceOptions}
+          placeholder="已配置声音"
           allowClear
           classNames={searchFormSelectClassNames}
         />

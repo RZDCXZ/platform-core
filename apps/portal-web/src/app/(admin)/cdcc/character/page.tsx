@@ -10,6 +10,7 @@ import {
   listCharactersWithDigitalContents,
   listAllTags,
   listAllChatTopics,
+  listAllVoices,
 } from "./action";
 import CharacterSearchBar from "./character-search";
 import { CharacterTable } from "./character-table";
@@ -48,6 +49,7 @@ async function CharacterListPage(props: {
   );
   const { data: tags = [] } = await listAllTags({});
   const { data: chatTopics = [] } = await listAllChatTopics({});
+  const { data: voices = [] } = await listAllVoices({});
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -67,6 +69,7 @@ async function CharacterListPage(props: {
       <CharactersProvider
         characters={charactersResp.data?.result as Character[]}
         chatTopics={chatTopics}
+        voices={voices}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
         sorting={
