@@ -567,19 +567,15 @@ export type CreateMessageDto = {
 };
 
 export type CreateProjectDto = {
-    status?: ProjectStatus;
+    status: ProjectStatus;
     /**
-     * 对外的项目唯一标识
+     * 对外的项目唯一标识 (唯一)
      */
     projectKey: string;
     /**
      * 项目名称
      */
     name: string;
-    /**
-     * 合作伙伴 loginNsKey
-     */
-    partner: string;
     /**
      * 项目描述
      */
@@ -1433,19 +1429,15 @@ export type Notification = {
 };
 
 export type Project = {
-    status?: ProjectStatus;
+    status: ProjectStatus;
     /**
-     * 对外的项目唯一标识
+     * 对外的项目唯一标识 (唯一)
      */
     projectKey: string;
     /**
      * 项目名称
      */
     name: string;
-    /**
-     * 合作伙伴 loginNsKey
-     */
-    partner: string;
     /**
      * 项目描述
      */
@@ -2033,17 +2025,13 @@ export type UpdateMessageDto = {
 export type UpdateProjectDto = {
     status?: ProjectStatus;
     /**
-     * 对外的项目唯一标识
+     * 对外的项目唯一标识 (唯一)
      */
     projectKey?: string;
     /**
      * 项目名称
      */
     name?: string;
-    /**
-     * 合作伙伴 loginNsKey
-     */
-    partner?: string;
     /**
      * 项目描述
      */
@@ -2221,7 +2209,7 @@ export type CreateProjectResponse = (Project);
 
 export type CreateProjectError = unknown;
 
-export type ListProjectsData = {
+export type ListProjectData = {
     query?: {
         /**
          * 是否查询总数
@@ -2289,11 +2277,7 @@ export type ListProjectsData = {
          */
         onlyDeleted?: boolean;
         /**
-         * 合作伙伴 loginNsKey
-         */
-        partner?: string;
-        /**
-         * 对外的项目唯一标识
+         * 对外的项目唯一标识 (唯一)
          */
         projectKey?: string;
         /**
@@ -2323,13 +2307,13 @@ export type ListProjectsData = {
     };
 };
 
-export type ListProjectsResponse = (Array<Project>);
+export type ListProjectResponse = (Array<Project>);
 
-export type ListProjectsError = unknown;
+export type ListProjectError = unknown;
 
 export type GetProjectData = {
     path: {
-        projectId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2340,7 +2324,7 @@ export type GetProjectError = unknown;
 export type UpdateProjectData = {
     body: UpdateProjectDto;
     path: {
-        projectId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2351,7 +2335,7 @@ export type UpdateProjectError = unknown;
 export type DeleteProjectData = {
     body: BaseDeleteDto;
     path: {
-        projectId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2361,7 +2345,7 @@ export type DeleteProjectError = unknown;
 
 export type RestoreProjectData = {
     path: {
-        projectId: string;
+        searchCriteria: string;
     };
 };
 
@@ -3675,9 +3659,9 @@ export const CreateProjectResponseTransformer: CreateProjectResponseTransformer 
     return data;
 };
 
-export type ListProjectsResponseTransformer = (data: any) => Promise<ListProjectsResponse>;
+export type ListProjectResponseTransformer = (data: any) => Promise<ListProjectResponse>;
 
-export const ListProjectsResponseTransformer: ListProjectsResponseTransformer = async (data) => {
+export const ListProjectResponseTransformer: ListProjectResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
         data.forEach(ProjectModelResponseTransformer);
     }

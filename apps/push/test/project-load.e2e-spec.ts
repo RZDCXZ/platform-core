@@ -9,11 +9,6 @@ import {
   getNamespace,
   createNamespace,
 } from "@haivivi/auth-sdk-ts-fetch";
-import {
-  createPartner,
-  getPartner,
-  Partner,
-} from "@haivivi/portal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
@@ -60,7 +55,6 @@ const ns = "push-project-load";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: ns,
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -218,7 +212,6 @@ describe("Load project middleware (e2e)", () => {
   let namespace: Namespace;
   let jwtService: JwtService;
   let superUser: string;
-  let partner: Partner;
 
   const mongoUrl = `${settings.mongo.testBaseUrl}/push-load-project-e2e`;
 
@@ -291,26 +284,6 @@ describe("Load project middleware (e2e)", () => {
       },
     });
     token = loginResp.data.token;
-
-    try {
-      partner = (
-        await getPartner({
-          path: { searchCriteria: `loginNsKey:${ns}` },
-        })
-      )?.data;
-    } catch (error) {}
-
-    if (!partner) {
-      partner = (
-        await createPartner({
-          body: {
-            name: "push",
-            loginNsKey: ns,
-            loginEmailDomain: "push-load@test.com",
-          },
-        })
-      )?.data;
-    }
   });
 
   afterEach(async () => {

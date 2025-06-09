@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker";
-import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
+import { NotFoundException, PreconditionFailedException } from "@nestjs/common";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
@@ -17,17 +17,12 @@ import { ProjectService } from "./project.service";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
   status: ProjectStatus.ENABLED,
   createBy: new ObjectId().toString(),
 });
-
-jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
-  getPartner: jest.fn(),
-}));
 
 describe("ProjectService", () => {
   let projectService: ProjectService;
@@ -54,12 +49,6 @@ describe("ProjectService", () => {
     }).compile();
 
     projectService = module.get<ProjectService>(ProjectService);
-    (getPartner as jest.Mock).mockResolvedValue({
-      data: {},
-      response: {
-        status: 200,
-      },
-    });
   });
 
   // 所有测试完成后清理数据库连接
@@ -94,16 +83,45 @@ describe("ProjectService", () => {
   });
 
   describe("updateProject", () => {
-    it("should update a project", async () => {
+    it("should update a project by id", async () => {
       const project = await projectService.create(mockProject("project1"));
       const updateDto = {
         status: ProjectStatus.DISABLED,
         updateBy: new ObjectId().toString(),
       };
-      const updated = await projectService.update(project.id, updateDto);
+      const updated = await projectService.updateByIdOrProjectKey(
+        project.id,
+        updateDto,
+      );
 
       expect(updated).toBeDefined();
       expect(updated?.status).toBe(updateDto.status);
+    });
+
+    it("should update a project by projectKey", async () => {
+      const project = await projectService.create(mockProject("project1"));
+      const updateDto = {
+        status: ProjectStatus.DISABLED,
+        updateBy: new ObjectId().toString(),
+      };
+      const updated = await projectService.updateByIdOrProjectKey(
+        `projectKey:${project.projectKey}`,
+        updateDto,
+      );
+
+      expect(updated).toBeDefined();
+      expect(updated?.status).toBe(updateDto.status);
+    });
+
+    it("should throw NotFoundException when project not found", async () => {
+      const updateDto = {
+        status: ProjectStatus.DISABLED,
+        updateBy: new ObjectId().toString(),
+      };
+
+      await expect(
+        projectService.updateByIdOrProjectKey("nonexistent:key", updateDto),
+      ).rejects.toThrow(NotFoundException);
     });
   });
 
@@ -127,7 +145,7 @@ describe("ProjectService", () => {
       expect(projects).toBeDefined();
       expect(projects).toHaveLength(3);
 
-      await projectService.delete(project1.id, {
+      await projectService.deleteByIdOrProjectKey(project1.id, {
         deleteAt: new Date(),
         deleteBy: new ObjectId().toString(),
       });
@@ -147,7 +165,7 @@ describe("ProjectService", () => {
       expect(projects).toBeDefined();
       expect(projects).toHaveLength(3);
 
-      await projectService.delete(project1.id, {
+      await projectService.deleteByIdOrProjectKey(project1.id, {
         deleteAt: new Date(),
         deleteBy: new ObjectId().toString(),
       });
@@ -172,49 +190,116 @@ describe("ProjectService", () => {
   });
 
   describe("getProject", () => {
-    it("should get a project", async () => {
+    it("should get a project by id", async () => {
       const created = await projectService.create(mockProject("project1"));
-      const found = await projectService.get(created.id);
+      const found = await projectService.getByIdOrProjectKey(created.id);
 
       expect(found).toBeDefined();
       expect(found?.id).toBe(created.id);
     });
 
+    it("should get a project by projectKey", async () => {
+      const project = await projectService.create(mockProject("project1"));
+      const found = await projectService.getByIdOrProjectKey(
+        `projectKey:${project.projectKey}`,
+      );
+
+      expect(found).toBeDefined();
+      expect(found?.projectKey).toBe("project1");
+    });
+
     it("should return null for non-existent project", async () => {
-      const found = await projectService.get(faker.database.mongodbObjectId());
+      const found = await projectService.getByIdOrProjectKey(
+        faker.database.mongodbObjectId(),
+      );
+      expect(found).toBeNull();
+    });
+
+    it("should return null for invalid search criteria", async () => {
+      const found = await projectService.getByIdOrProjectKey("invalid-format");
       expect(found).toBeNull();
     });
   });
 
   describe("deleteProject", () => {
-    it("should delete a project", async () => {
+    it("should delete a project by id", async () => {
       const project = await projectService.create(mockProject("project1"));
-      await projectService.delete(project.id, {
+      const deleted = await projectService.deleteByIdOrProjectKey(project.id, {
         deleteAt: new Date(),
         deleteBy: new ObjectId().toString(),
       });
 
-      const deleted = await projectModel.findById(project.id);
-      expect(deleted?.deleteAt).toBeDefined();
+      expect(deleted).toBeDefined();
+
+      const found = await projectModel.findById(project.id);
+      expect(found).toBeDefined();
+      expect(found?.deleteAt).toBeDefined();
+    });
+
+    it("should delete a project by projectKey", async () => {
+      const project = await projectService.create(mockProject("project1"));
+      const deleted = await projectService.deleteByIdOrProjectKey(
+        `projectKey:${project.projectKey}`,
+        {
+          deleteAt: new Date(),
+          deleteBy: new ObjectId().toString(),
+        },
+      );
+
+      expect(deleted).toBeDefined();
+
+      const found = await projectModel.findOne({
+        projectKey: project.projectKey,
+      });
+      expect(found).toBeDefined();
+      expect(found?.deleteAt).toBeDefined();
     });
   });
 
   describe("restoreProject", () => {
-    it("should restore a project", async () => {
+    it("should restore a project by id", async () => {
       const project = await projectService.create(mockProject("project1"));
-      await projectService.delete(project.id, {
+      await projectService.deleteByIdOrProjectKey(project.id, {
         deleteAt: new Date(),
         deleteBy: new ObjectId().toString(),
       });
+      const restored = await projectService.restoreByIdOrProjectKey(project.id);
 
-      const deleted = await projectModel.findById(project.id);
-      expect(deleted?.deleteAt).toBeDefined();
-      expect(deleted?.deleteBy).toBeDefined();
-
-      const restored = await projectService.restore(project.id);
       expect(restored).toBeDefined();
       expect(restored?.deleteAt).toBeUndefined();
       expect(restored?.deleteBy).toBeUndefined();
+    });
+
+    it("should restore a project by projectKey", async () => {
+      const project = await projectService.create(mockProject("project1"));
+
+      await projectService.deleteByIdOrProjectKey(
+        `projectKey:${project.projectKey}`,
+        {
+          deleteAt: new Date(),
+          deleteBy: new ObjectId().toString(),
+        },
+      );
+      const restored = await projectService.restoreByIdOrProjectKey(
+        "projectKey:project1",
+      );
+
+      expect(restored).toBeDefined();
+      expect(restored?.deleteAt).toBeUndefined();
+      expect(restored?.deleteBy).toBeUndefined();
+    });
+
+    it("should throw NotFoundException when project not found", async () => {
+      await expect(
+        projectService.restoreByIdOrProjectKey("nonexistent:key"),
+      ).rejects.toThrow(NotFoundException);
+    });
+
+    it("should throw PreconditionFailedException when project is not deleted", async () => {
+      const project = await projectService.create(mockProject("project1"));
+      await expect(
+        projectService.restoreByIdOrProjectKey(project.id),
+      ).rejects.toThrow(PreconditionFailedException);
     });
   });
 });
