@@ -49,6 +49,7 @@ export default async function ResourceLayout({
         permissions: routes.apps.resourceLabels.show.permissions,
       })),
       icon: <Tag size={16} />,
+      scrollable: true,
     },
     {
       key: "resource-manage",
