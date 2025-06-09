@@ -97,7 +97,7 @@ const GenBatchEditorPage = () => {
                 type="default"
                 danger
                 onClick={() => {
-                  navigate('/pal/gtm/figurine-card-gen-records', { replace: true });
+                  navigate('/pal/gtm/figurine-cards', { replace: true });
                 }}
               >
                 取消

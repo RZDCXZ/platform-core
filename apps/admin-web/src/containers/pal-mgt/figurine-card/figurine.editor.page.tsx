@@ -107,7 +107,7 @@ const FigurineCardEditorPage = () => {
                 type="default"
                 danger
                 onClick={() => {
-                  navigate('/pal/gtm/device-gift-cards', { replace: true });
+                  navigate('/pal/gtm/figurine-cards', { replace: true });
                 }}
               >
                 取消
