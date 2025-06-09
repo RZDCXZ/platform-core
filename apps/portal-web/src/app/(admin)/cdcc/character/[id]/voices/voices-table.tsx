@@ -15,8 +15,18 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { stringToSortingState } from "@/helpers/search";
 
+import { SortList } from "./sort-list";
 import { useVoice } from "./use-voices";
 import { getVoiceColumns } from "./voices-columns";
 import { VoiceToolbar } from "./voices-toolbar";
@@ -45,6 +55,9 @@ function VoiceTable() {
     showBatchProgressModal,
     closeBatchOperation,
     executeBatchOperation,
+    showSortVoiceModal,
+    setShowSortVoiceModal,
+    handleSetDisplayOrder,
   } = useVoice();
 
   const voiceColumns = getVoiceColumns({
@@ -137,7 +150,38 @@ function VoiceTable() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-
+      <Dialog open={showSortVoiceModal} onOpenChange={setShowSortVoiceModal}>
+        <DialogContent className="p-0">
+          <DialogHeader>
+            <DialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
+              上架声音排序
+            </DialogTitle>
+            <SortList />
+          </DialogHeader>
+          <DialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
+            <Button
+              type="button"
+              size="sm"
+              onClick={handleSetDisplayOrder}
+              className="rounded-lg"
+            >
+              <Check size={16} />
+              确认
+            </Button>
+            <DialogClose asChild>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="rounded-lg"
+              >
+                <X size={16} />
+                取消
+              </Button>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       <BatchProgressModal
         open={showBatchProgressModal}
         title={`${batchOperationType === "remove" ? "声音下架" : "声音上架"}进度`}

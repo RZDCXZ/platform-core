@@ -8,6 +8,7 @@ import {
   createAccessPolicy,
   deleteAccessPolicy,
   listAccessPolicies,
+  updateAccessPolicy,
 } from "@/features/access-policy";
 import {
   getCharacter,
@@ -155,5 +156,29 @@ export const listAllTTSModels = makeAction(
     permission: {
       requiredPermissions: [permissions.cdcc.view],
     },
+  },
+);
+
+export const setDisplayOrder = makeAction(
+  async (ids: string[], characterId: string) => {
+    await Promise.all(
+      ids.map(async (id, index) =>
+        updateAccessPolicy(id, { displayOrder: index }),
+      ),
+    );
+    revalidatePath(routes.apps.cdcc.voices.path(characterId));
+  },
+);
+export const listAccessPoliciesWithVoice = makeAction(
+  async (scope: string[]) => {
+    const { result: policies } = await listAccessPolicies({
+      scopes: scope.map((v) => `${ScopeLevelEnum.CHARACTER}:${v}`),
+      resourceType: ResourceTypeEnum.VOICE,
+      limit: 1000,
+      populate: true,
+      sort: "displayOrder",
+    });
+
+    return policies;
   },
 );

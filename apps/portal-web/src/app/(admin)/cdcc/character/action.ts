@@ -34,6 +34,7 @@ export const listCharactersWithDigitalContents = makeAction(
       listAccessPolicies({
         scopes: scope?.map((v) => `${ScopeLevelEnum.CHARACTER}:${v}`),
         populate: true,
+        sort: "displayOrder",
         limit: 1000,
       }),
     ]);

@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import type { SortingState } from "@/components/data-table";
 import { type TableInstaceProps } from "@/components/data-table/data-table";
 import { useAuthContext } from "@/contexts/auth";
+import { type AccessPolicyListResult } from "@/features/access-policy";
 import { type TtsModel, type VoiceWithAccessPolicy } from "@/features/voice";
 import {
   generateQueryString,
@@ -17,7 +18,7 @@ import {
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { permissions, checkPermission } from "@/lib/route";
 
-import { setAccessPolicyInVoices } from "./action";
+import { setAccessPolicyInVoices, setDisplayOrder } from "./action";
 import { searchVoiceSchema } from "./schema";
 
 import type { SearchVoiceSchemaType } from "./schema";
@@ -31,6 +32,7 @@ interface HookProp {
   pageIndex: number;
   sorting?: string;
   ttsModels: TtsModel[];
+  accessPolicies: AccessPolicyListResult[];
 }
 
 const useHook = ({
@@ -40,6 +42,7 @@ const useHook = ({
   pageSize,
   pageIndex,
   sorting,
+  accessPolicies,
   total,
   ttsModels,
 }: HookProp) => {
@@ -55,20 +58,25 @@ const useHook = ({
   const [showBatchProgressModal, setShowBatchProgressModal] = useState(false);
 
   const [amount, setAmount] = useState(0);
-
+  const [showSortVoiceModal, setShowSortVoiceModal] = useState<boolean>(false);
+  const [sortList, setSortList] =
+    useState<AccessPolicyListResult[]>(accessPolicies);
   const [isAllListed, setIsAllListed] = useState<boolean>(false);
   const [isAllUnlisted, setIsAllUnlisted] = useState<boolean>(false);
 
+  const [listedCount, setListedCount] = useState<number>(0);
   const [canPublish, setCanPublish] = useState<boolean>(false);
 
   useEffect(() => {
     const listed = voices.filter((char) => char.accessPolicy).length;
     const unlisted = voices.filter((char) => !char.accessPolicy).length;
-
+    setListedCount(listed);
     setIsAllListed(listed === voices.length || !voices.length);
     setIsAllUnlisted(unlisted === voices.length || !voices.length);
   }, [voices]);
-
+  useEffect(() => {
+    setSortList(accessPolicies);
+  }, [accessPolicies]);
   const {
     state: { user },
   } = useAuthContext();
@@ -130,6 +138,12 @@ const useHook = ({
     }
     await setAccessPolicyInVoices(voiceInfo, characterId);
     showAccessPolicyOperation();
+  };
+
+  const handleSetDisplayOrder = async () => {
+    const ids = sortList.map((item) => item.id ?? "");
+    await setDisplayOrder(ids, characterId);
+    setShowSortVoiceModal(false);
   };
 
   const handleSetAllPolicies = () => {
@@ -265,6 +279,12 @@ const useHook = ({
     cancelBatchOperation,
     ttsModelsOptions,
     executeBatchOperation,
+    sortList,
+    setSortList,
+    showSortVoiceModal,
+    handleSetDisplayOrder,
+    setShowSortVoiceModal,
+    listedCount,
   };
 };
 

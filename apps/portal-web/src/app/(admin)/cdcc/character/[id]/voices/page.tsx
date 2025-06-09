@@ -8,6 +8,7 @@ import type { SearchParamsType } from "@/types/search";
 
 import {
   getCharacterName,
+  listAccessPoliciesWithVoice,
   listAllTTSModels,
   listAllVoiceWithPolicy,
 } from "./action";
@@ -45,6 +46,9 @@ async function VoiceListPage(props: {
   const { data: characterName = "" } = await getCharacterName(params.id);
 
   const { data: ttsModels = [] } = await listAllTTSModels({});
+  const { data: accessPolicies = [] } = await listAccessPoliciesWithVoice([
+    params.id,
+  ]);
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
@@ -65,6 +69,7 @@ async function VoiceListPage(props: {
         title="声音配置"
       />
       <VoiceProvider
+        accessPolicies={accessPolicies}
         characterName={characterName}
         voices={voiceResp.data?.result || []}
         characterId={params.id}
