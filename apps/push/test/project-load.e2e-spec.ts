@@ -128,15 +128,16 @@ const mockDeliveryRecord = (
 });
 
 export const mockRecipient = (
-  projectId: string,
+  project: string,
   userId: string,
-): CreateRecipientDto => ({
-  userId,
-  projectId,
-  email: faker.internet.email(),
-  phone: faker.phone.number(),
-  createBy: new ObjectId().toString(),
-});
+): CreateRecipientDto =>
+  ({
+    userId,
+    projectId: project,
+    email: faker.internet.email(),
+    phone: faker.phone.number(),
+    createBy: new ObjectId().toString(),
+  }) as unknown as CreateRecipientDto;
 
 const mockMessage = (
   projectId: string,

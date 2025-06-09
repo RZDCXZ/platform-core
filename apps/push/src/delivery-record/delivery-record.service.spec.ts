@@ -97,11 +97,11 @@ const mockUsers = [
 ];
 
 const mockRecipient = (
-  projectId: string,
+  project: string,
   userId: string,
 ): CreateRecipientDto => ({
   userId,
-  projectId,
+  project,
   email: faker.internet.email(),
   phone: faker.phone.number(),
   createBy: new ObjectId().toString(),

@@ -9,7 +9,6 @@ import { isValidObjectId, Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { ProjectService } from "src/project/project.service";
 
@@ -30,7 +29,7 @@ export class RecipientService {
     dto: CreateRecipientDto | UpdateRecipientDto,
     updateId?: string,
   ) {
-    const { projectId, userId } = dto;
+    const { project: projectId, userId } = dto;
     if (projectId) {
       const project = await this.projectService.getByIdOrProjectKey(projectId);
       if (!project) {
@@ -73,22 +72,17 @@ export class RecipientService {
 
   async create(createDto: CreateRecipientDto): Promise<RecipientDocument> {
     await this.checkParams(createDto);
-    const created = new this.RecipientModel(changeProjectDto(createDto));
+    const created = new this.RecipientModel(createDto);
     return created.save();
   }
 
   count(query: ListRecipientQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeProjectDto(query));
+    const { filter } = buildMongooseQuery(query);
     return this.RecipientModel.countDocuments(filter).exec();
   }
 
   list(query: ListRecipientQuery): Promise<RecipientDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeProjectDto(query));
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.RecipientModel.find(filter)
       .sort(sort)
       .skip(offset)
@@ -120,7 +114,7 @@ export class RecipientService {
     await this.checkParams(updateDto, id);
     const recipient = await this.RecipientModel.findByIdAndUpdate(
       id,
-      changeProjectDto(updateDto),
+      updateDto,
       {
         new: true,
       },

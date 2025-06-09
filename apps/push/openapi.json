@@ -1,5 +1,5 @@
 {
-  "hash": "32f65969e5f99a8f5a946170a7492366caaf0f48ca8bd2b23c3759ba9f5efa2d",
+  "hash": "19a044d888331c4a22e2d80f554dbac5b492dcad19e3de6ffa88214b2b8833e9",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2103,6 +2103,15 @@
             }
           },
           {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -2113,15 +2122,6 @@
                 "updateAt",
                 "-updateAt"
               ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "projectId",
-            "required": false,
-            "in": "query",
-            "description": "项目ID",
-            "schema": {
               "type": "string"
             }
           },
@@ -5693,7 +5693,6 @@
           }
         },
         "required": [
-          "projectId",
           "userId"
         ]
       },
@@ -5765,6 +5764,10 @@
             "type": "string",
             "description": "手机号"
           },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
           "userId": {
             "type": "string",
             "description": "用户ID"
@@ -5776,10 +5779,6 @@
           "phoneEncrypted": {
             "type": "string",
             "description": "手机号码(加密后)"
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
           }
         }
       },

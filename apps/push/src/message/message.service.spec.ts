@@ -144,11 +144,11 @@ jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
 }));
 
 export const mockRecipient = (
-  projectId: string,
+  project: string,
   userId: string,
 ): CreateRecipientDto => ({
   userId,
-  projectId,
+  project,
   email: faker.internet.email(),
   phone: faker.phone.number(),
   createBy: new ObjectId().toString(),

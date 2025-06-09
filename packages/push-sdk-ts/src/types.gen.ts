@@ -630,7 +630,7 @@ export type CreateRecipientDto = {
     /**
      * 项目ID
      */
-    projectId: string;
+    projectId?: string;
     /**
      * 用户ID
      */
@@ -2058,6 +2058,10 @@ export type UpdateRecipientDto = {
      */
     phone?: string;
     /**
+     * 项目ID
+     */
+    projectId?: string;
+    /**
      * 用户ID
      */
     userId?: string;
@@ -2069,10 +2073,6 @@ export type UpdateRecipientDto = {
      * 手机号码(加密后)
      */
     phoneEncrypted?: string;
-    /**
-     * 项目ID
-     */
-    projectId?: string;
 };
 
 export type UpdateSMSTemplateDto = {

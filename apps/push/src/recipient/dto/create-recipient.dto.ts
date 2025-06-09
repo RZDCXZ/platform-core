@@ -1,5 +1,6 @@
-import { OmitType } from "@nestjs/swagger";
-import { IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { ApiProperty, OmitType } from "@nestjs/swagger";
+import { Expose } from "class-transformer";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
 import { RecipientDoc } from "../entities/recipient.entity";
 
@@ -12,9 +13,10 @@ export class CreateRecipientDto extends OmitType(RecipientDoc, [
   /**
    * 项目ID
    */
-  @IsNotEmpty()
   @IsMongoId()
-  projectId!: string;
+  @Expose({ name: "projectId" })
+  @ApiProperty({ name: "projectId" })
+  project?: string;
 
   /**
    * 电话号码
