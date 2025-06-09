@@ -1,5 +1,5 @@
 {
-  "hash": "94ef78e3055b31072b80f2dfe67235f2bf23d2feae0ce8b1fe33d0cdae68b67e",
+  "hash": "06a2bf5bf036c6ab9b480ec1e10d7383d52d5e5463b56f6dc201207cc372f0d8",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -94,10 +94,10 @@
             }
           },
           {
-            "name": "name_like",
+            "name": "name",
             "required": false,
             "in": "query",
-            "description": "项目名称 模糊查询",
+            "description": "项目名称",
             "schema": {
               "type": "string"
             }
@@ -107,24 +107,6 @@
             "required": false,
             "in": "query",
             "description": "对外的项目唯一标识 (唯一)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "description",
-            "required": false,
-            "in": "query",
-            "description": "项目描述",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "icon",
-            "required": false,
-            "in": "query",
-            "description": "项目图标",
             "schema": {
               "type": "string"
             }

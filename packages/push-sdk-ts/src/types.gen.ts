@@ -2257,21 +2257,13 @@ export type ListProjectData = {
          */
         deleteAt_lte?: Date;
         /**
-         * 项目描述
-         */
-        description?: string;
-        /**
-         * 项目图标
-         */
-        icon?: string;
-        /**
          * ID
          */
         id?: Array<(string)>;
         /**
-         * 项目名称 模糊查询
+         * 项目名称
          */
-        name_like?: string;
+        name?: string;
         /**
          * 是否只包含已删除的数据
          */

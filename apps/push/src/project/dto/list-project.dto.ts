@@ -15,16 +15,9 @@ import { ProjectStatus } from "../entities/project.entity";
 const sortParams = getSortParams({});
 
 export class ListProjectQuery extends IntersectionType(
-  PickType(UpdateProjectDto, ["projectKey", "description", "icon"]),
+  PickType(UpdateProjectDto, ["name", "projectKey"]),
   OmitType(QueryDto, ["_sort"]),
 ) {
-  /**
-   * 项目名称 模糊查询
-   */
-  @IsOptional()
-  @IsString()
-  "name_like"?: string;
-
   /**
    * 项目状态
    */
