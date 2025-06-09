@@ -151,7 +151,7 @@ export class DeviceScheduleService {
     const sn = originRow["SN码"];
     const warehouseName = originRow["仓库"];
     const businessType = originRow["业务类型"];
-    const salesOrderNo = originRow["原始单号"];
+    const salesOrderNo = originRow["原始单号"]?.split(/[,，]/)[0];
     const storeName = originRow["店铺"];
 
     let error = "";
