@@ -295,7 +295,7 @@ describe("Load project middleware (e2e)", () => {
   it("should load project middleware", async () => {
     // Create project1
     let resp = await request(app.getHttpServer())
-      .post("/projects")
+      .post("/project")
       .send(mockProject("project1"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -306,7 +306,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Create project2
     resp = await request(app.getHttpServer())
-      .post("/projects")
+      .post("/project")
       .send(mockProject("project2"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -317,7 +317,7 @@ describe("Load project middleware (e2e)", () => {
 
     // Delete project2
     await request(app.getHttpServer())
-      .delete(`/projects/${project2.id}`)
+      .delete(`/project/${project2.id}`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

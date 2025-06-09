@@ -293,7 +293,7 @@ describe("Guard project (e2e)", () => {
   it("should guard project", async () => {
     // Create project1
     let resp = await request(app.getHttpServer())
-      .post("/projects")
+      .post("/project")
       .send(mockProject("project1"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -304,7 +304,7 @@ describe("Guard project (e2e)", () => {
 
     // Create project2
     resp = await request(app.getHttpServer())
-      .post("/projects")
+      .post("/project")
       .send(mockProject("project2"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -315,7 +315,7 @@ describe("Guard project (e2e)", () => {
 
     // Create project2
     resp = await request(app.getHttpServer())
-      .post("/projects")
+      .post("/project")
       .send(mockProject("project3"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -326,7 +326,7 @@ describe("Guard project (e2e)", () => {
 
     // Delete project2
     await request(app.getHttpServer())
-      .delete(`/projects/${project2.id}`)
+      .delete(`/project/${project2.id}`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

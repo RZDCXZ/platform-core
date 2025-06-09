@@ -17,7 +17,7 @@ export class ProjectDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsString()
-  @Prop({ unique: true })
+  @Prop()
   projectKey!: string;
 
   /**
