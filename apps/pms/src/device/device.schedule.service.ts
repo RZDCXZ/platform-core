@@ -189,6 +189,12 @@ export class DeviceScheduleService {
           stockStateStatus: DeviceStockStatus.IN_STOCK,
         };
       }
+    } else if (businessType === "委外出库") {
+      data = {
+        sn,
+        status: DeviceStatus.DESTROYED,
+        stockStateStatus: DeviceStockStatus.IN_STOCK,
+      };
     } else {
       error = `格式错误：未知的业务类型[${businessType}]`;
     }
