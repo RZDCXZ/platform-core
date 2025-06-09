@@ -1,4 +1,5 @@
 import { faker } from "@faker-js/faker";
+import { Provider } from "@nestjs/common";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
@@ -18,7 +19,6 @@ import { UpdateProviderQuotasDto } from "./dto/update-provider-quotas.dto";
 import { UpdateProviderStatusDto } from "./dto/update-provider-status.dto";
 import { ProviderQuotaResetPeriod } from "./entities/provider-quotas.entity";
 import {
-  Provider,
   ProviderSchema,
   ProviderStatus,
   ProviderType,

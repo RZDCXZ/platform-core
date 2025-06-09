@@ -1,4 +1,5 @@
-import { OmitType } from "@nestjs/swagger";
+import { ApiProperty, OmitType } from "@nestjs/swagger";
+import { Expose } from "class-transformer";
 import { IsMongoId, IsNotEmpty } from "class-validator";
 
 import { ProviderDoc } from "../entities/provider.entity";
@@ -13,7 +14,9 @@ export class CreateProviderDto extends OmitType(ProviderDoc, [
   /**
    * 项目ID
    */
-  @IsNotEmpty()
   @IsMongoId()
-  projectId!: string;
+  @IsNotEmpty()
+  @Expose({ name: "projectId" })
+  @ApiProperty({ name: "projectId" })
+  project!: string;
 }
