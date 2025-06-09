@@ -14,13 +14,7 @@ import { UpdateRecipientDto } from "./update-recipient.dto";
 const sortParams = getSortParams({});
 
 export class ListRecipientQuery extends IntersectionType(
-  PickType(UpdateRecipientDto, [
-    "projectId",
-    "email",
-    "phone",
-    "language",
-    "tags",
-  ]),
+  PickType(UpdateRecipientDto, ["projectId", "email", "phone"]),
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**

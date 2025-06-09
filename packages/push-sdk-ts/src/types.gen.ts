@@ -624,6 +624,10 @@ export type CreateProviderDto = {
 
 export type CreateRecipientDto = {
     /**
+     * 手机号
+     */
+    phone?: string;
+    /**
      * 项目ID
      */
     projectId: string;
@@ -636,21 +640,9 @@ export type CreateRecipientDto = {
      */
     email?: string;
     /**
-     * 手机号码
+     * 手机号码(加密后)
      */
-    phone?: string;
-    /**
-     * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
-     */
-    language: Array<(string)>;
-    /**
-     * 标签
-     */
-    tags?: Array<(string)>;
-    /**
-     * 偏好设置
-     */
-    preferences: (UserPreference);
+    phoneEncrypted?: string;
 };
 
 export type CreateSMSContentDto = {
@@ -1411,23 +1403,6 @@ export type MessageStatusSummary = {
     failed: number;
 };
 
-export type Notification = {
-    /**
-     * 勿扰开始时间
-     */
-    doNotDisturbStart?: Date;
-    /**
-     * 勿扰结束时间
-     */
-    doNotDisturbEnd?: Date;
-    doNotDisturbTimeZone?: string;
-    allowedNotificationTags?: Array<(string)>;
-    /**
-     * 屏蔽的通知tag
-     */
-    blockedNotificationTags?: Array<(string)>;
-};
-
 export type Project = {
     status: ProjectStatus;
     /**
@@ -1667,6 +1642,10 @@ export type ProviderType = 'JIGUANG' | 'UMENG' | 'HUOSHAN' | 'ALI_YUN' | 'NODE_M
 
 export type Recipient = {
     /**
+     * 手机号
+     */
+    phone?: string;
+    /**
      * 用户ID
      */
     userId: string;
@@ -1678,22 +1657,6 @@ export type Recipient = {
      * 电子邮箱
      */
     email?: string;
-    /**
-     * 手机号码
-     */
-    phone?: string;
-    /**
-     * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
-     */
-    language: Array<(string)>;
-    /**
-     * 标签
-     */
-    tags?: Array<(string)>;
-    /**
-     * 偏好设置
-     */
-    preferences: (UserPreference);
     /**
      * Entity id
      */
@@ -2091,6 +2054,10 @@ export type UpdateProviderStatusDto = {
 
 export type UpdateRecipientDto = {
     /**
+     * 手机号
+     */
+    phone?: string;
+    /**
      * 用户ID
      */
     userId?: string;
@@ -2099,21 +2066,9 @@ export type UpdateRecipientDto = {
      */
     email?: string;
     /**
-     * 手机号码
+     * 手机号码(加密后)
      */
-    phone?: string;
-    /**
-     * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
-     */
-    language?: Array<(string)>;
-    /**
-     * 标签
-     */
-    tags?: Array<(string)>;
-    /**
-     * 偏好设置
-     */
-    preferences?: (UserPreference);
+    phoneEncrypted?: string;
     /**
      * 项目ID
      */
@@ -2146,10 +2101,6 @@ export type UpdateSMSTemplateDto = {
      * 项目ID
      */
     projectId?: string;
-};
-
-export type UserPreference = {
-    notification: Notification;
 };
 
 export type VendorChannelConfig = {
@@ -2913,25 +2864,17 @@ export type ListRecipientsData = {
          */
         id?: Array<(string)>;
         /**
-         * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
-         */
-        language?: Array<(string)>;
-        /**
          * 是否只包含已删除的数据
          */
         onlyDeleted?: boolean;
         /**
-         * 手机号码
+         * 手机号
          */
         phone?: string;
         /**
          * 项目ID
          */
         projectId?: string;
-        /**
-         * 标签
-         */
-        tags?: Array<(string)>;
         /**
          * 更新时间大于该时间
          */
@@ -2994,18 +2937,6 @@ export type DeleteRecipientData = {
 export type DeleteRecipientResponse = (void);
 
 export type DeleteRecipientError = unknown;
-
-export type SyncRecipientData = {
-    path: {
-        userId: string;
-    };
-};
-
-export type SyncRecipientResponse = (Recipient | {
-    [key: string]: unknown;
-});
-
-export type SyncRecipientError = unknown;
 
 export type RestoreRecipientData = {
     path: {

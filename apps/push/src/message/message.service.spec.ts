@@ -19,8 +19,8 @@ import { DeliveryRecordService } from "src/delivery-record/delivery-record.servi
 import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery-record.dto";
 import {
   DeliveryRecord,
-  DeliveryStatus,
   DeliveryRecordSchema,
+  DeliveryStatus,
 } from "src/delivery-record/entities/delivery-record.entity";
 import {
   Message,
@@ -151,17 +151,6 @@ export const mockRecipient = (
   projectId,
   email: faker.internet.email(),
   phone: faker.phone.number(),
-  language: [],
-  tags: [faker.string.alphanumeric()],
-  preferences: {
-    notification: {
-      allowedNotificationTags: ["a"],
-      blockedNotificationTags: ["b"],
-      doNotDisturbStart: faker.date.past(),
-      doNotDisturbEnd: faker.date.future(),
-      doNotDisturbTimeZone: "Asia/Shanghai",
-    },
-  },
   createBy: new ObjectId().toString(),
 });
 

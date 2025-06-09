@@ -1,6 +1,5 @@
-import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
-  HttpStatus,
+  ConflictException,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
@@ -12,6 +11,7 @@ import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { ProjectService } from "src/project/project.service";
 
 import { CreateRecipientDto } from "./dto/create-recipient.dto";
 import { ListRecipientQuery } from "./dto/list-recipient.dto";
@@ -23,19 +23,47 @@ export class RecipientService {
   constructor(
     @InjectModel(Recipient.name)
     private readonly RecipientModel: Model<RecipientDocument>,
+    private readonly projectService: ProjectService,
   ) {}
 
-  async checkParams(dto: CreateRecipientDto | UpdateRecipientDto) {
-    if (dto.userId) {
-      const user = await getUser({ path: { userId: dto.userId } });
-      if (!user) {
+  async checkParams(
+    dto: CreateRecipientDto | UpdateRecipientDto,
+    updateId?: string,
+  ) {
+    const { projectId, userId } = dto;
+    if (projectId) {
+      const project = await this.projectService.get(projectId);
+      if (!project) {
         throw new NotFoundException({
-          code: errCodes.USER_NOT_FOUND,
-          message: `User ${dto.userId} not found.`,
+          code: errCodes.PROJECT_NOT_FOUND,
+          message: `Project ${projectId} not found.`,
           details: [
             {
+              field: "project",
+              message: `Project ${projectId} not found.`,
+            },
+          ],
+        });
+      }
+    }
+    if (projectId && userId) {
+      const exist = await this.RecipientModel.findOne({
+        project: projectId,
+        userId,
+      });
+      if (exist) {
+        if (exist.id === updateId) return;
+        throw new ConflictException({
+          code: errCodes.PROJECT_USER_ID_DUPLICATE,
+          message: `Project ${projectId} with User ${userId} already exist`,
+          detail: [
+            {
+              field: "project",
+              message: `Project ${projectId} with User ${userId} already exist`,
+            },
+            {
               field: "userId",
-              message: `User ${dto.userId} not found.`,
+              message: `Project ${projectId} with User ${userId} already exist`,
             },
           ],
         });
@@ -89,14 +117,30 @@ export class RecipientService {
     id: string,
     updateDto: UpdateRecipientDto,
   ): Promise<RecipientDocument | null> {
-    await this.checkParams(updateDto);
-    return this.RecipientModel.findByIdAndUpdate(
+    await this.checkParams(updateDto, id);
+    const recipient = await this.RecipientModel.findByIdAndUpdate(
       id,
       changeProjectDto(updateDto),
       {
         new: true,
       },
-    ).exec();
+    );
+    if (!recipient)
+      throw new NotFoundException({
+        code: errCodes.RECIPIENT_NOT_FOUND,
+        message: `recipient ${id} not found.`,
+        details: [
+          {
+            field: "recipientId",
+            message: `recipient ${id} not found.`,
+          },
+        ],
+      });
+    if (updateDto.phone) {
+      recipient.phone = updateDto.phone;
+      await recipient.save();
+    }
+    return recipient;
   }
 
   delete(id: string, deleteDto: BaseDeleteDto) {
@@ -135,34 +179,6 @@ export class RecipientService {
         $unset: {
           deleteBy: 1,
           deleteAt: 1,
-        },
-      },
-      { new: true },
-    ).exec();
-  }
-
-  async syncUser(userId: string) {
-    const user = await getUser({ path: { userId } });
-    if (user.response.status !== HttpStatus.OK) {
-      throw new NotFoundException({
-        code: errCodes.USER_NOT_FOUND,
-        message: `User ${userId} not found.`,
-        details: [
-          {
-            field: "userId",
-            message: `User ${userId} not found.`,
-          },
-        ],
-      });
-    }
-    const { email, phone, language } = user.data;
-    return this.RecipientModel.findOneAndUpdate(
-      { userId },
-      {
-        $set: {
-          email,
-          phone,
-          language: language ? [language] : [],
         },
       },
       { new: true },

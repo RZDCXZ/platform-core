@@ -9,8 +9,6 @@ import { ProjectModule } from "src/project/project.module";
 import { Recipient, RecipientSchema } from "./entities/recipient.entity";
 import { RecipientController } from "./recipient.controller";
 import { RecipientService } from "./recipient.service";
-import { UserSyncProcessor } from "./user-sync.processor";
-import { UserSyncScheduleService } from "./user-sync.schedule.service";
 
 @Module({
   imports: [
@@ -27,7 +25,7 @@ import { UserSyncScheduleService } from "./user-sync.schedule.service";
     }),
   ],
   controllers: [RecipientController],
-  providers: [RecipientService, UserSyncScheduleService, UserSyncProcessor],
+  providers: [RecipientService],
   exports: [RecipientService],
 })
 export class RecipientModule {}

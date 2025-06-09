@@ -33,17 +33,6 @@ export const mockRecipient = (projectId: string): CreateRecipientDto => ({
   projectId,
   email: faker.internet.email(),
   phone: faker.phone.number(),
-  language: [],
-  tags: [faker.string.alphanumeric()],
-  preferences: {
-    notification: {
-      allowedNotificationTags: ["a"],
-      blockedNotificationTags: ["b"],
-      doNotDisturbStart: faker.date.past(),
-      doNotDisturbEnd: faker.date.future(),
-      doNotDisturbTimeZone: "Asia/Shanghai",
-    },
-  },
   createBy: new ObjectId().toString(),
 });
 
@@ -282,20 +271,20 @@ describe("RecipientService", () => {
     });
   });
 
-  describe("syncUser", () => {
-    it("should sync user", async () => {
-      const project = await projectService.create(mockProject("key"));
-      const recipient = await recipientService.create(
-        mockRecipient(project.id),
-      );
-      await recipientService.syncUser(recipient.userId);
+  // describe("syncUser", () => {
+  //   it("should sync user", async () => {
+  //     const project = await projectService.create(mockProject("key"));
+  //     const recipient = await recipientService.create(
+  //       mockRecipient(project.id),
+  //     );
+  //     await recipientService.syncUser(recipient.userId);
 
-      const syncResult = await recipientModel.findById(recipient.id);
-      expect(syncResult).toMatchObject({
-        email,
-        phone,
-        language: [language],
-      });
-    });
-  });
+  //     const syncResult = await recipientModel.findById(recipient.id);
+  //     expect(syncResult).toMatchObject({
+  //       email,
+  //       phone,
+  //       language: [language],
+  //     });
+  //   });
+  // });
 });
