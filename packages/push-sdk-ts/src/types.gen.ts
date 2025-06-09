@@ -639,10 +639,6 @@ export type CreateRecipientDto = {
      * 电子邮箱
      */
     email?: string;
-    /**
-     * 手机号码(加密后)
-     */
-    phoneEncrypted?: string;
 };
 
 export type CreateSMSContentDto = {
@@ -2069,10 +2065,6 @@ export type UpdateRecipientDto = {
      * 电子邮箱
      */
     email?: string;
-    /**
-     * 手机号码(加密后)
-     */
-    phoneEncrypted?: string;
 };
 
 export type UpdateSMSTemplateDto = {

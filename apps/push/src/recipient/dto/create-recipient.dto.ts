@@ -9,6 +9,7 @@ export class CreateRecipientDto extends OmitType(RecipientDoc, [
   "updateBy",
   "deleteAt",
   "deleteBy",
+  "phoneEncrypted",
 ]) {
   /**
    * 项目ID

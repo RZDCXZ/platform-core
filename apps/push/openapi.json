@@ -1,5 +1,5 @@
 {
-  "hash": "19a044d888331c4a22e2d80f554dbac5b492dcad19e3de6ffa88214b2b8833e9",
+  "hash": "687a003e2a5d372106843bebd802ed642971e2174750c4014783cee343353c21",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -5686,10 +5686,6 @@
           "email": {
             "type": "string",
             "description": "电子邮箱"
-          },
-          "phoneEncrypted": {
-            "type": "string",
-            "description": "手机号码(加密后)"
           }
         },
         "required": [
@@ -5775,10 +5771,6 @@
           "email": {
             "type": "string",
             "description": "电子邮箱"
-          },
-          "phoneEncrypted": {
-            "type": "string",
-            "description": "手机号码(加密后)"
           }
         }
       },
