@@ -28,6 +28,7 @@ export const getBaseInfoColumns = ({
   seriesOptions,
   tagOptions,
   genderOptions,
+  typeOptions,
 }: {
   handleUpdate: (props: UpdateFieldDto) => void;
   onDelete: (id: string) => void;
@@ -35,6 +36,7 @@ export const getBaseInfoColumns = ({
   seriesOptions: { label: string; value: number }[];
   tagOptions: { label: string; value: string; color: string }[];
   genderOptions: { label: string; value: string }[];
+  typeOptions: { label: string; value: string }[];
 }) => [
   columnHelper.accessor("name", {
     header: "角色名称",
@@ -47,6 +49,21 @@ export const getBaseInfoColumns = ({
         table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
+      />
+    ),
+  }),
+  columnHelper.accessor("type", {
+    header: "角色类型",
+    size: 170,
+    cell: ({ row, table }) => (
+      <EditableCellSelect
+        columnId="type"
+        editorProps={{ options: typeOptions }}
+        rowIndex={row.index}
+        schema={editCharacterBaseInfoSchema.shape.type}
+        table={table}
+        updateField={handleUpdate}
+        value={row.original.type}
       />
     ),
   }),

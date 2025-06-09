@@ -3,6 +3,7 @@ import type {
   Character as BaseCharacter,
   Tag as BaseTag,
   TunedLLM as BaseTunedLLM,
+  CharacterType,
 } from "@haivivi/pal-sdk-ts-fetch";
 
 const genderName: Record<Gender, string> = {
@@ -11,7 +12,14 @@ const genderName: Record<Gender, string> = {
   UNKNOWN: "Unknown",
 };
 
+const typeName: Record<CharacterType, string> = {
+  IP: "经典IP",
+  PRESET: "预置角色",
+};
+
 export const toGenderName = (gender: Gender) => genderName[gender];
+
+export const toTypeName = (type: CharacterType) => typeName[type];
 
 export function toTag(tag: BaseTag): Tag {
   return {

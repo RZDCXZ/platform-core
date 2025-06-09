@@ -15,6 +15,7 @@ export function BaseInfoTable() {
     tagOptions,
     seriesOptions,
     genderOptions,
+    typeOptions,
   } = useCharacter();
 
   const columns = useMemo(
@@ -26,6 +27,7 @@ export function BaseInfoTable() {
         onDelete: showDeleteConfirm,
         seriesOptions,
         genderOptions,
+        typeOptions,
       }),
     [
       canDelete,
@@ -34,6 +36,7 @@ export function BaseInfoTable() {
       showDeleteConfirm,
       tagOptions,
       genderOptions,
+      typeOptions,
     ],
   );
 
