@@ -49,6 +49,7 @@ function ResourceSearchBar() {
       renderComponent: (
         <FormSelect
           control={filterForm.control}
+          className="overflow-hidden"
           id="labelIds"
           instanceId="labelIds"
           isMulti
@@ -57,6 +58,7 @@ function ResourceSearchBar() {
           placeholder="标签"
           allowClear
           classNames={searchFormSelectClassNames}
+          menuPosition="fixed"
         />
       ),
     },

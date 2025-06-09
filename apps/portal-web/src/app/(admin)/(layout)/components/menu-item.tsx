@@ -56,17 +56,17 @@ function SubMenuItems({
             {child.disabled ? (
               <div>
                 {child.icon ? child.icon : null}
-                <span>{child.label}</span>
+                <span className="grow">{child.label}</span>
                 {child.badge !== undefined ? (
-                  <span className="grow-1">({child.badge})</span>
+                  <span>({child.badge})</span>
                 ) : null}
               </div>
             ) : (
               <Link href={child.url || ""}>
                 {child.icon ? child.icon : null}
-                <span>{child.label}</span>
+                <span className="grow">{child.label}</span>
                 {child.badge !== undefined ? (
-                  <span className="grow-1">({child.badge})</span>
+                  <span>({child.badge})</span>
                 ) : null}
               </Link>
             )}

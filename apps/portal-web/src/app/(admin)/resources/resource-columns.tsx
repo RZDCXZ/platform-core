@@ -7,6 +7,7 @@ import Link from "next/link";
 import { createColumnHelper } from "@/components/data-table";
 import { FilePreview } from "@/components/file-preview";
 import { PermissionGuard } from "@/components/permission-guard";
+import { TextTruncate } from "@/components/text-truncate";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,7 +32,7 @@ export const getResourceColumns = ({
   columnHelper.accessor("name", {
     header: "资源",
     cell: ({ row }) => (
-      <div className="flex items-center items-stretch gap-3 pl-4">
+      <div className="flex items-center gap-3 pl-4">
         {row.original.url ? (
           <FilePreview
             className="border-1 h-[44px] w-[44px] rounded"
@@ -56,7 +57,7 @@ export const getResourceColumns = ({
             key={`role-${index + 1}`}
             style={{ color: label.color, backgroundColor: `${label.color}1A` }}
           >
-            {label.name}
+            <TextTruncate maxLength={10} text={label.name} />
           </Badge>
         ))}
       </div>
