@@ -2860,7 +2860,7 @@ export type ListRecipientsData = {
          */
         email?: string;
         /**
-         * 按id筛选
+         * ID
          */
         id?: Array<(string)>;
         /**
@@ -2892,9 +2892,9 @@ export type ListRecipientsData = {
          */
         updateAt_lte?: Date;
         /**
-         * 按userId筛选
+         * 用户ID
          */
-        userId?: Array<(string)>;
+        userId?: string;
         /**
          * 是否包含已删除的数据
          */

@@ -32,7 +32,7 @@ export class RecipientService {
   ) {
     const { projectId, userId } = dto;
     if (projectId) {
-      const project = await this.projectService.get(projectId);
+      const project = await this.projectService.getByIdOrProjectKey(projectId);
       if (!project) {
         throw new NotFoundException({
           code: errCodes.PROJECT_NOT_FOUND,
