@@ -40,15 +40,15 @@ export interface Recipient {
   /**
    * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
    */
-  language: string[];
+  // language: string[];
   /**
    * 标签
    */
-  tags?: string[];
+  // tags?: string[];
   /**
    * 偏好设置
    */
-  preferences: UserPreference;
+  // preferences: UserPreference;
   /**
    * Entity id
    */
