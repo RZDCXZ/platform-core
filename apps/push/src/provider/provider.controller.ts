@@ -31,6 +31,7 @@ import {
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
 import { ListProviderQuery } from "./dto/list-provider.dto";
+import { UpdateProviderStatusDto } from "./dto/update-provider-status.dto";
 import { UpdateProviderDto } from "./dto/update-provider.dto";
 import { Provider } from "./entities/provider.entity";
 import { ProviderService } from "./provider.service";
@@ -125,36 +126,25 @@ export class ProviderController {
     return provider;
   }
 
-  // /**
-  //  * Update provider status
-  //  */
-  // @ApiOperation({ operationId: "updateProviderStatus" })
-  // @ApiOkResponse({
-  //   description: "Update provider status.",
-  //   type: Provider,
-  // })
-  // @Patch(":providerId/status")
-  // async updateStatus(
-  //   @Param("providerId") providerId: string,
-  //   @Body() updateDto: UpdateProviderStatusDto,
-  // ) {
-  //   const provider = await this.providerService.updateStatus(
-  //     providerId,
-  //     updateDto,
-  //   );
-  //   if (!provider)
-  //     throw new NotFoundException({
-  //       code: errCodes.PROVIDER_NOT_FOUND,
-  //       message: `provider ${providerId} not found.`,
-  //       details: [
-  //         {
-  //           field: "providerId",
-  //           message: `provider ${providerId} not found.`,
-  //         },
-  //       ],
-  //     });
-  //   return provider;
-  // }
+  /**
+   * Update provider status
+   */
+  @ApiOperation({ operationId: "updateProviderStatus" })
+  @ApiOkResponse({
+    description: "Update provider status.",
+    type: Provider,
+  })
+  @Patch(":searchCriteria/@status")
+  async updateStatus(
+    @Param("searchCriteria") searchCriteria: string,
+    @Body() updateStatusDto: UpdateProviderStatusDto,
+  ) {
+    const provider = await this.providerService.updateStatus(
+      searchCriteria,
+      updateStatusDto,
+    );
+    return provider;
+  }
 
   /**
    * Delete provider

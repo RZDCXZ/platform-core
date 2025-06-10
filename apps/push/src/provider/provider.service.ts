@@ -14,6 +14,7 @@ import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
 import { ListProviderQuery } from "./dto/list-provider.dto";
+import { UpdateProviderStatusDto } from "./dto/update-provider-status.dto";
 import { UpdateProviderDto } from "./dto/update-provider.dto";
 import { ChannelType } from "./entities/channel-config/channel-config.entity";
 import { Provider, ProviderDocument } from "./entities/provider.entity";
@@ -110,8 +111,26 @@ export class ProviderService {
     searchCriteria: string,
     updateDto: UpdateProviderDto,
   ): Promise<ProviderDocument | null> {
-    const provider = await this.get(searchCriteria);
-    if (!provider) {
+    let updated: ProviderDocument | null = null;
+    if (isMongoId(searchCriteria)) {
+      updated = await this.ProviderModel.findByIdAndUpdate(
+        searchCriteria,
+        updateDto,
+        {
+          new: true,
+        },
+      );
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        updated = await this.ProviderModel.findOneAndUpdate(query, updateDto, {
+          new: true,
+        });
+      }
+    }
+    if (!updated) {
       throw new NotFoundException({
         code: errCodes.PROVIDER_NOT_FOUND,
         message: `Provider ${searchCriteria} not found.`,
@@ -123,31 +142,50 @@ export class ProviderService {
         ],
       });
     }
+    return updated;
+  }
+
+  async updateStatus(
+    searchCriteria: string,
+    updateStatusDto: UpdateProviderStatusDto,
+  ) {
+    let updated: ProviderDocument | null = null;
     if (isMongoId(searchCriteria)) {
-      return this.ProviderModel.findByIdAndUpdate(searchCriteria, updateDto, {
-        new: true,
-      }).exec();
+      updated = await this.ProviderModel.findByIdAndUpdate(
+        searchCriteria,
+        updateStatusDto,
+        {
+          new: true,
+        },
+      );
     } else {
       const parts = searchCriteria.split(":");
       if (parts.length === 2) {
         const [prop, value] = parts;
         const query = { [prop as string]: value };
-        return this.ProviderModel.findOneAndUpdate(query, updateDto, {
-          new: true,
-        }).exec();
+        updated = await this.ProviderModel.findOneAndUpdate(
+          query,
+          updateStatusDto,
+          {
+            new: true,
+          },
+        );
       }
     }
-    return Promise.resolve(null);
+    if (!updated) {
+      throw new NotFoundException({
+        code: errCodes.PROVIDER_NOT_FOUND,
+        message: `Provider ${searchCriteria} not found.`,
+        detail: [
+          {
+            field: "searchCriteria",
+            message: `Provider ${searchCriteria} not found.`,
+          },
+        ],
+      });
+    }
+    return updated;
   }
-
-  // async updateStatus(
-  //   providerId: string,
-  //   updateStatusDto: UpdateProviderStatusDto,
-  // ) {
-  //   return this.ProviderModel.findByIdAndUpdate(providerId, updateStatusDto, {
-  //     new: true,
-  //   }).exec();
-  // }
 
   async delete(searchCriteria: string, deleteDto: BaseDeleteDto) {
     const provider = await this.get(searchCriteria);

@@ -1,5 +1,5 @@
 {
-  "hash": "526fb1d8631284fd33e900075c8ff7a76361fb55a4670001acf7bc61d0565b7d",
+  "hash": "1095e301f207909479787bed215b826d5f3e6d98fb49bedacb92801259491852",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -1358,6 +1358,7 @@
       "delete": {
         "operationId": "deleteProvider",
         "summary": "",
+        "description": "Delete provider",
         "parameters": [
           {
             "name": "searchCriteria",
@@ -1381,6 +1382,53 @@
         "responses": {
           "204": {
             "description": "No content."
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers/{searchCriteria}/@status": {
+      "patch": {
+        "operationId": "updateProviderStatus",
+        "summary": "",
+        "description": "Update provider status",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProviderStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update provider status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Provider"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -5110,9 +5158,6 @@
           "type": {
             "$ref": "#/components/schemas/ProviderType"
           },
-          "status": {
-            "$ref": "#/components/schemas/ProviderStatus"
-          },
           "projectId": {
             "type": "string",
             "description": "项目ID"
@@ -5144,6 +5189,14 @@
                 "$ref": "#/components/schemas/ProviderContact"
               }
             ]
+          }
+        }
+      },
+      "UpdateProviderStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ProviderStatus"
           }
         }
       },

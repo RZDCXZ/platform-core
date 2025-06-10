@@ -1843,7 +1843,6 @@ export type UpdateProjectDto = {
 
 export type UpdateProviderDto = {
     type?: ProviderType;
-    status?: ProviderStatus;
     /**
      * 项目ID
      */
@@ -1868,6 +1867,10 @@ export type UpdateProviderDto = {
      * 联系信息
      */
     contact?: (ProviderContact);
+};
+
+export type UpdateProviderStatusDto = {
+    status?: ProviderStatus;
 };
 
 export type UpdateRecipientDto = {
@@ -2407,6 +2410,17 @@ export type DeleteProviderData = {
 export type DeleteProviderResponse = (void);
 
 export type DeleteProviderError = unknown;
+
+export type UpdateProviderStatusData = {
+    body: UpdateProviderStatusDto;
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type UpdateProviderStatusResponse = (Provider);
+
+export type UpdateProviderStatusError = unknown;
 
 export type RestoreProviderData = {
     path: {
@@ -3469,6 +3483,13 @@ export const GetProviderResponseTransformer: GetProviderResponseTransformer = as
 export type UpdateProviderResponseTransformer = (data: any) => Promise<UpdateProviderResponse>;
 
 export const UpdateProviderResponseTransformer: UpdateProviderResponseTransformer = async (data) => {
+    ProviderModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateProviderStatusResponseTransformer = (data: any) => Promise<UpdateProviderStatusResponse>;
+
+export const UpdateProviderStatusResponseTransformer: UpdateProviderStatusResponseTransformer = async (data) => {
     ProviderModelResponseTransformer(data);
     return data;
 };
