@@ -1,0 +1,17 @@
+{
+  "projectId": "683ff17cb606fc7483679387",
+  "title": "收件人验证测试-无效收件人",
+  "recipient": [
+    "123456789012345678901234",
+    "234567890123456789012345"
+  ],
+  "channelConfig": [
+    {
+      "channelType": "EMAIL",
+      "emailType": "NODEMAILER",
+      "content": "测试邮件内容"
+    }
+  ],
+  "publish": true,
+  "expiresAt": "2026-12-31T23:59:59.000Z"
+} 

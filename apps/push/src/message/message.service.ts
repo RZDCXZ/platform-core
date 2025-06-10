@@ -38,6 +38,35 @@ export class MessageService {
   async create(createDto: CreateMessageDto): Promise<MessageDocument> {
     const projectId = createDto.projectId;
 
+    // 验证收件人是否属于该项目
+    if (createDto.recipient && Array.isArray(createDto.recipient) && createDto.recipient.length > 0) {
+      const invalidRecipients: string[] = [];
+      
+      for (const recipientId of createDto.recipient) {
+        try {
+          const recipient = await this.recipientService.get(recipientId);
+          if (!recipient) {
+            invalidRecipients.push(recipientId);
+          } else if (recipient.project?.toString() !== projectId) {
+            invalidRecipients.push(recipientId);
+          }
+        } catch (error) {
+          invalidRecipients.push(recipientId);
+        }
+      }
+
+      if (invalidRecipients.length > 0) {
+        throw new BadRequestException({
+          code: errCodes.PROJECT_NOT_MATCH,
+          message: `Recipients ${invalidRecipients.join(', ')} do not belong to project ${projectId}`,
+          details: invalidRecipients.map((recipientId) => ({
+            field: "recipient",
+            message: `Recipient ${recipientId} does not belong to project ${projectId}`,
+          })),
+        });
+      }
+    }
+
     // 构造消息对象
     const messageData = {
       project: projectId,
