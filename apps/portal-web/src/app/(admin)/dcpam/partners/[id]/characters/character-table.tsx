@@ -44,7 +44,6 @@ function CharacterTable() {
     batchOperationType,
     showAllAccessPolicyOptionModal,
     tableInstance,
-    amount,
     handlePageChange,
     handleSortChange,
     sorting,
@@ -141,8 +140,8 @@ function CharacterTable() {
             </AlertDialogTitle>
             <AlertDialogDescription className="px-5 py-3">
               {batchOperationType === "remove"
-                ? `确认将这 ${amount} 个角色从企业 ${scope} 下架吗?`
-                : `确认将这 ${amount} 个角色上架至企业 ${scope} 吗?`}
+                ? `确认将该页角色全部从企业 ${scope} 下架吗?`
+                : `确认将该页角色全部从企业 ${scope} 上架吗?`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
