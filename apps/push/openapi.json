@@ -1,5 +1,5 @@
 {
-  "hash": "1095e301f207909479787bed215b826d5f3e6d98fb49bedacb92801259491852",
+  "hash": "2dea18beaee6d90c3ca7719793378a06c39f7d40fc1df5dc6233487a85e47461",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -1441,14 +1441,14 @@
         ]
       }
     },
-    "/push/v1/providers/{providerId}/@restore": {
+    "/push/v1/providers/{searchCriteria}/@restore": {
       "post": {
         "operationId": "restoreProvider",
         "summary": "",
         "description": "restore provider",
         "parameters": [
           {
-            "name": "providerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -1459,6 +1459,168 @@
         "responses": {
           "200": {
             "description": "Restore provider.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Provider"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers/{searchCriteria}/quotas": {
+      "get": {
+        "operationId": "getProviderQuotas",
+        "summary": "",
+        "description": "Get provider quotas",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get provider quotas.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Quotas"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers/{searchCriteria}/@quotas": {
+      "post": {
+        "operationId": "updateProviderQuotas",
+        "summary": "",
+        "description": "Update provider quotas",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProviderQuotasDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update provider quotas.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quotas"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quotas"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers/{searchCriteria}/{channelType}/@update": {
+      "post": {
+        "operationId": "updateProviderChannel",
+        "summary": "",
+        "description": "Update provider channel config",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "channelType",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProviderChannelDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update provider channel config.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5197,6 +5359,107 @@
         "properties": {
           "status": {
             "$ref": "#/components/schemas/ProviderStatus"
+          }
+        }
+      },
+      "Quotas": {
+        "type": "object",
+        "properties": {
+          "reset": {
+            "$ref": "#/components/schemas/ResetPeriod"
+          },
+          "type": {
+            "description": "渠道类型",
+            "enum": [
+              "SMS",
+              "MKTSMS",
+              "EMAIL",
+              "MKTEMAIL"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "type": "number",
+            "description": "限制配置"
+          },
+          "used": {
+            "type": "number",
+            "description": "已使用数量"
+          }
+        },
+        "required": [
+          "reset",
+          "type",
+          "limit",
+          "used"
+        ]
+      },
+      "UpdateProviderQuotasDto": {
+        "type": "object",
+        "properties": {
+          "reset": {
+            "$ref": "#/components/schemas/ResetPeriod"
+          },
+          "type": {
+            "description": "渠道类型",
+            "enum": [
+              "SMS",
+              "MKTSMS",
+              "EMAIL",
+              "MKTEMAIL"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "type": "number",
+            "description": "限制配置"
+          },
+          "used": {
+            "type": "number",
+            "description": "已使用数量"
+          }
+        },
+        "required": [
+          "reset",
+          "type",
+          "limit",
+          "used"
+        ]
+      },
+      "UpdateProviderChannelDto": {
+        "type": "object",
+        "properties": {
+          "sms": {
+            "description": "普通短信配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SMSChannelConfig"
+              }
+            ]
+          },
+          "marketSms": {
+            "description": "营销短信配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SMSChannelConfig"
+              }
+            ]
+          },
+          "email": {
+            "description": "普通邮件配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailChannelConfig"
+              }
+            ]
+          },
+          "marketEmail": {
+            "description": "营销邮件配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailChannelConfig"
+              }
+            ]
           }
         }
       },

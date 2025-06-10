@@ -55,7 +55,7 @@ export class RecipientService {
         throw new ConflictException({
           code: errCodes.PROJECT_USER_ID_DUPLICATE,
           message: `Project ${projectId} with User ${userId} already exist`,
-          detail: [
+          details: [
             {
               field: "project",
               message: `Project ${projectId} with User ${userId} already exist`,

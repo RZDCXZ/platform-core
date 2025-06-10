@@ -1489,6 +1489,27 @@ export type ProviderStatus = 'ENABLED' | 'DISABLED' | 'ERROR';
  */
 export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK';
 
+export type Quotas = {
+    reset: ResetPeriod;
+    /**
+     * 渠道类型
+     */
+    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
+    /**
+     * 限制配置
+     */
+    limit: number;
+    /**
+     * 已使用数量
+     */
+    used: number;
+};
+
+/**
+ * 渠道类型
+ */
+export type type = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
+
 export type Recipient = {
     /**
      * 手机号
@@ -1841,6 +1862,25 @@ export type UpdateProjectDto = {
     icon?: string;
 };
 
+export type UpdateProviderChannelDto = {
+    /**
+     * 普通短信配置
+     */
+    sms?: (SMSChannelConfig);
+    /**
+     * 营销短信配置
+     */
+    marketSms?: (SMSChannelConfig);
+    /**
+     * 普通邮件配置
+     */
+    email?: (EmailChannelConfig);
+    /**
+     * 营销邮件配置
+     */
+    marketEmail?: (EmailChannelConfig);
+};
+
 export type UpdateProviderDto = {
     type?: ProviderType;
     /**
@@ -1867,6 +1907,22 @@ export type UpdateProviderDto = {
      * 联系信息
      */
     contact?: (ProviderContact);
+};
+
+export type UpdateProviderQuotasDto = {
+    reset: ResetPeriod;
+    /**
+     * 渠道类型
+     */
+    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
+    /**
+     * 限制配置
+     */
+    limit: number;
+    /**
+     * 已使用数量
+     */
+    used: number;
 };
 
 export type UpdateProviderStatusDto = {
@@ -2424,7 +2480,7 @@ export type UpdateProviderStatusError = unknown;
 
 export type RestoreProviderData = {
     path: {
-        providerId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2433,6 +2489,41 @@ export type RestoreProviderResponse = (Provider | {
 });
 
 export type RestoreProviderError = unknown;
+
+export type GetProviderQuotasData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type GetProviderQuotasResponse = (Array<Quotas>);
+
+export type GetProviderQuotasError = unknown;
+
+export type UpdateProviderQuotasData = {
+    body: UpdateProviderQuotasDto;
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type UpdateProviderQuotasResponse = (Quotas);
+
+export type UpdateProviderQuotasError = unknown;
+
+export type UpdateProviderChannelData = {
+    body: UpdateProviderChannelDto;
+    path: {
+        channelType: string;
+        searchCriteria: string;
+    };
+};
+
+export type UpdateProviderChannelResponse = (Provider | {
+    [key: string]: unknown;
+});
+
+export type UpdateProviderChannelError = unknown;
 
 export type CreateChannelData = {
     body: CreateChannelDto;

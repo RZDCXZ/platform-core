@@ -7,6 +7,7 @@ import {
   IsOptional,
   IsString,
 } from "class-validator";
+import { Document } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
 import { aesDecrypt, aesEncrypt } from "src/lib/crypt/aes-crypto";

@@ -12,6 +12,7 @@ import {
   IsString,
   ValidateNested,
 } from "class-validator";
+import { Document } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
 import { Channel } from "src/channel/entities/channel.entity";

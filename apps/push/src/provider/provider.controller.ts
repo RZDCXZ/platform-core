@@ -31,9 +31,12 @@ import {
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
 import { ListProviderQuery } from "./dto/list-provider.dto";
+import { UpdateProviderChannelDto } from "./dto/update-provider-channel.dto";
+import { UpdateProviderQuotasDto } from "./dto/update-provider-quotas.dto";
 import { UpdateProviderStatusDto } from "./dto/update-provider-status.dto";
 import { UpdateProviderDto } from "./dto/update-provider.dto";
 import { Provider } from "./entities/provider.entity";
+import { Quotas } from "./entities/quotas.entity";
 import { ProviderService } from "./provider.service";
 
 @ApiTags("provider")
@@ -168,8 +171,60 @@ export class ProviderController {
     description: "Restore provider.",
     type: Provider,
   })
-  @Post(":providerId/@restore")
-  async restore(@Param("providerId") providerId: string) {
-    return this.providerService.restore(providerId);
+  @Post(":searchCriteria/@restore")
+  async restore(@Param("searchCriteria") searchCriteria: string) {
+    return this.providerService.restore(searchCriteria);
+  }
+
+  /**
+   * Get provider quotas
+   */
+  @ApiOperation({ operationId: "getProviderQuotas" })
+  @ApiOkResponse({
+    description: "Get provider quotas.",
+    type: [Quotas],
+  })
+  @Get(":searchCriteria/quotas")
+  async getQuotas(
+    @Param("searchCriteria") searchCriteria: string,
+  ): Promise<Quotas[]> {
+    return this.providerService.getQuotas(searchCriteria);
+  }
+
+  /**
+   * Update provider quotas
+   */
+  @ApiOperation({ operationId: "updateProviderQuotas" })
+  @ApiOkResponse({
+    description: "Update provider quotas.",
+    type: Quotas,
+  })
+  @Post(":searchCriteria/@quotas")
+  async updateQuotas(
+    @Param("searchCriteria") searchCriteria: string,
+    @Body() updateQuotasDto: UpdateProviderQuotasDto,
+  ): Promise<Quotas> {
+    return this.providerService.updateQuotas(searchCriteria, updateQuotasDto);
+  }
+
+  /**
+   * Update provider channel config
+   */
+  @ApiOperation({ operationId: "updateProviderChannel" })
+  @ApiOkResponse({
+    description: "Update provider channel config.",
+    type: Provider,
+  })
+  @Post(":searchCriteria/:channelType/@update")
+  async updateProviderChannel(
+    @Param("searchCriteria") searchCriteria: string,
+    @Param("channelType") channelType: string,
+    @Body() updateProviderChannelDto: UpdateProviderChannelDto,
+  ) {
+    return this.providerService.updateChannel(
+      searchCriteria,
+      channelType,
+      updateProviderChannelDto,
+    );
   }
 }
