@@ -226,7 +226,7 @@ export const StatusSummarySchema =
 export class StatusSummary extends StatusSummaryDoc {}
 
 // 消息实体
-@Schema({ collection: "message" })
+@Schema({ collection: "push_message" })
 @SortFields(["scheduledAt", "expiresAt"])
 export class MessageDoc extends MongoBaseDoc {
   /**
