@@ -70,6 +70,49 @@ function IsValidChannelConfig(validationOptions?: ValidationOptions) {
   };
 }
 
+// 自定义验证器：验证签名是否在项目供应商中存在（假验证，永远返回true）
+function IsValidSignature(validationOptions?: ValidationOptions) {
+  return function (object: Object, propertyName: string) {
+    registerDecorator({
+      name: 'isValidSignature',
+      target: object.constructor,
+      propertyName: propertyName,
+      options: validationOptions,
+      validator: {
+        validate(value: any, args: ValidationArguments) {
+          if (!Array.isArray(value)) {
+            return false;
+          }
+
+          for (const config of value) {
+            if (!config || typeof config !== 'object') {
+              continue;
+            }
+
+            // 如果有signature字段，验证是否在项目供应商中存在
+            if (config.signature) {
+              // TODO: 实际验证逻辑 - 检查signature是否在项目供应商中存在
+              // 目前永远返回true（假验证）
+              // const dto = args.object as any;
+              // const projectId = dto.projectId;
+              // const signature = config.signature;
+              // 查询项目供应商中是否存在该signature
+              
+              // 假验证：永远返回true
+              return true;
+            }
+          }
+
+          return true;
+        },
+        defaultMessage(args: ValidationArguments) {
+          return 'signature必须在该项目的供应商中存在';
+        },
+      },
+    });
+  };
+}
+
 // 自定义验证器：验证时间字段
 function IsValidDatetime(validationOptions?: ValidationOptions) {
   return function (object: Object, propertyName: string) {
@@ -186,6 +229,9 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
   @IsArray()
   @IsValidChannelConfig({
     message: '渠道配置验证失败：SMS/MKTSMS渠道需要smsTemplateId和signature；EMAIL/MKTEMAIL渠道需要emailType和content'
+  })
+  @IsValidSignature({
+    message: 'signature必须在该项目的供应商中存在'
   })
   @ApiProperty({ 
     description: "渠道信息配置",
