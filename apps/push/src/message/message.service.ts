@@ -13,6 +13,7 @@ import { RecipientService } from "src/recipient/recipient.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageDto } from "./dto/list-message.dto";
+import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
   ChannelType,
   Message,
@@ -271,6 +272,114 @@ export class MessageService {
     message.messageStatus = MessageStatus.REVOKED;
     message.updateAt = new Date();
     
+    return message.save();
+  }
+
+  async update(messageId: string, updateDto: UpdateMessageDto): Promise<MessageDocument> {
+    // 首先查找消息
+    const message = await this.MessageModel.findById(messageId).exec();
+    
+    if (!message) {
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `Message with ID ${messageId} not found`,
+      });
+    }
+
+    // 检查消息状态是否为DRAFT
+    if (message.messageStatus !== MessageStatus.DRAFT) {
+      throw new ConflictException({
+        code: errCodes.MESSAGE_STATUS_INVALID,
+        message: `Cannot update message with status ${message.messageStatus}. Only DRAFT messages can be updated.`,
+        details: {
+          currentStatus: message.messageStatus,
+          allowedStatus: MessageStatus.DRAFT,
+        },
+      });
+    }
+
+    // 如果提供了新的项目ID，验证项目是否存在
+    if (updateDto.projectId) {
+      const project = await this.projectService.get(updateDto.projectId);
+      if (!project) {
+        throw new NotFoundException({
+          code: errCodes.PROJECT_NOT_FOUND,
+          message: `Project with ID ${updateDto.projectId} not found`,
+        });
+      }
+    }
+
+    // 使用新项目ID或保持原项目ID
+    const projectId = updateDto.projectId || message.project.toString();
+
+    // 验证收件人是否属于该项目（如果提供了收件人）
+    if (updateDto.recipient && Array.isArray(updateDto.recipient) && updateDto.recipient.length > 0) {
+      const invalidRecipients: string[] = [];
+      
+      for (const recipientId of updateDto.recipient) {
+        try {
+          const recipient = await this.recipientService.get(recipientId);
+          if (!recipient) {
+            invalidRecipients.push(recipientId);
+          } else if (recipient.project?.toString() !== projectId) {
+            invalidRecipients.push(recipientId);
+          }
+        } catch (error) {
+          invalidRecipients.push(recipientId);
+        }
+      }
+
+      if (invalidRecipients.length > 0) {
+        throw new BadRequestException({
+          code: errCodes.VALIDATE_FAILED,
+          message: `Recipients ${invalidRecipients.join(', ')} do not belong to project ${projectId}`,
+          details: invalidRecipients.map((recipientId) => ({
+            field: "recipient",
+            message: `Recipient ${recipientId} does not belong to project ${projectId}`,
+          })),
+        });
+      }
+    }
+
+    // 更新消息字段（只更新提供的字段）
+    if (updateDto.projectId !== undefined) {
+      message.project = updateDto.projectId;
+    }
+    if (updateDto.title !== undefined) {
+      message.title = updateDto.title;
+    }
+    if (updateDto.tags !== undefined) {
+      message.tags = updateDto.tags;
+    }
+    if (updateDto.recipient !== undefined) {
+      message.recipient = updateDto.recipient;
+    }
+    if (updateDto.channelConfig !== undefined) {
+      message.channelConfig = updateDto.channelConfig;
+    }
+    if (updateDto.expiresAt !== undefined) {
+      message.expiresAt = updateDto.expiresAt;
+    }
+    if (updateDto.scheduledAt !== undefined) {
+      message.scheduledAt = updateDto.scheduledAt;
+    }
+
+    // 更新消息状态和相关字段
+    message.messageStatus = updateDto.publish ? MessageStatus.PENDING : MessageStatus.DRAFT;
+    message.jobId = updateDto.publish ? `job_${Date.now()}_${Math.random().toString(36).substr(2, 9)}` : undefined;
+    message.updateAt = new Date();
+
+    // 重置状态统计
+    message.statusSummary = {
+      recipientCount: 0,
+      sentCount: 0,
+      deliveredCount: 0,
+      readCount: 0,
+      failedCount: 0,
+    };
+
+    // TODO: 如果 publish 为 true，需要添加到发送队列
+
     return message.save();
   }
 } 

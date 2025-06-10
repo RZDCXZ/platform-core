@@ -6,11 +6,13 @@ import {
   Get,
   NotFoundException,
   Param,
+  Patch,
   Post,
   Query,
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
+  ApiBadRequestResponse,
   ApiConflictResponse,
   ApiCreatedResponse,
   ApiNoContentResponse,
@@ -24,6 +26,7 @@ import { errCodes } from "src/common";
 import { ProjectGuardModule, WithProjectGuard } from "../project/project.guard";
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageDto } from "./dto/list-message.dto";
+import { UpdateMessageDto } from "./dto/update-message.dto";
 import { Message } from "./entities/message.entity";
 import { MessageService } from "./message.service";
 
@@ -144,6 +147,29 @@ export class MessageController {
   @Post(':messageId/@recall')
   async recall(@Param('messageId') messageId: string) {
     const message = await this.messageService.recall(messageId);
+    return message;
+  }
+
+  /**
+   * Update message by ID
+   */
+  @ApiOperation({ operationId: "updateMessage" })
+  @ApiOkResponse({
+    description: "Message updated successfully.",
+    type: Message,
+  })
+  @ApiNotFoundResponse({
+    description: "Message not found or project not found.",
+  })
+  @ApiConflictResponse({
+    description: "Message status invalid for update.",
+  })
+  @ApiBadRequestResponse({
+    description: "Validation failed.",
+  })
+  @Patch(':messageId')
+  async update(@Param('messageId') messageId: string, @Body() updateDto: UpdateMessageDto) {
+    const message = await this.messageService.update(messageId, updateDto);
     return message;
   }
 } 
