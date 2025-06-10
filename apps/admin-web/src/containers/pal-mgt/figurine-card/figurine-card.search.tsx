@@ -1,6 +1,7 @@
 import { DatePicker, Input } from 'antd';
 
 import { SearchFormItem } from 'src/components/antd/search-form';
+import { BooleanSelect } from 'src/features/figurine-card';
 import { validateMongoId } from 'src/lib/validate';
 
 export const figurineCardSearchItems: SearchFormItem[] = [
@@ -21,6 +22,17 @@ export const figurineCardSearchItems: SearchFormItem[] = [
     name: 'characterId',
     element: <Input placeholder="请输入角色 ID" allowClear />,
     rules: [{ validator: validateMongoId, message: '请输入有效的角色 ID' }],
+  },
+  {
+    label: '是否兑换',
+    name: 'useBy_exists',
+    element: <BooleanSelect placeholder="请选择是否兑换" allowClear />,
+  },
+  {
+    label: '兑换用户 ID',
+    name: 'useBy',
+    element: <Input placeholder="兑换用户 ID" allowClear />,
+    rules: [{ validator: validateMongoId, message: '请输入有效的兑换用户 ID' }],
   },
   {
     label: '创建时间',
