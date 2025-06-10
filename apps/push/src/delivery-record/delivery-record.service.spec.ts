@@ -1,7 +1,6 @@
 import { faker } from "@faker-js/faker";
 import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { getUser, listUsers } from "@haivivi/auth-sdk-ts-fetch";
-import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
@@ -58,7 +57,6 @@ import {
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -66,23 +64,17 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
   createBy: new ObjectId().toString(),
 });
 
-const mockProvider = (projectId: string): CreateProviderDto => ({
-  projectId,
+const mockProvider = (project: string): CreateProviderDto => ({
+  project,
   name: faker.string.alphanumeric(),
   type: faker.helpers.arrayElement([
-    ProviderType.JIGUANG,
-    ProviderType.UMENG,
-    ProviderType.HUOSHAN,
+    ProviderType.ALIYUN,
+    ProviderType.HUOSHANYUN,
+    ProviderType.NODEMAILER,
+    ProviderType.POSTMARK,
   ]),
   code: faker.string.alphanumeric(),
-  auth: {
-    appKey: faker.string.alphanumeric(),
-    appSecret: faker.string.alphanumeric(),
-    appId: faker.string.alphanumeric(),
-    masterSecret: faker.string.alphanumeric(),
-    accessKeyId: faker.string.alphanumeric(),
-    accessKeySecret: faker.string.alphanumeric(),
-  },
+
   createBy: new ObjectId().toString(),
 });
 
@@ -99,24 +91,13 @@ const mockUsers = [
 ];
 
 const mockRecipient = (
-  projectId: string,
+  project: string,
   userId: string,
 ): CreateRecipientDto => ({
   userId,
-  projectId,
+  project,
   email: faker.internet.email(),
   phone: faker.phone.number(),
-  language: [],
-  tags: [faker.string.alphanumeric()],
-  preferences: {
-    notification: {
-      allowedNotificationTags: ["a"],
-      blockedNotificationTags: ["b"],
-      doNotDisturbStart: faker.date.past(),
-      doNotDisturbEnd: faker.date.future(),
-      doNotDisturbTimeZone: "Asia/Shanghai",
-    },
-  },
   createBy: new ObjectId().toString(),
 });
 
@@ -184,10 +165,6 @@ jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
 
 jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
   getProjectGear: jest.fn(),
-}));
-
-jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
-  getPartner: jest.fn(),
 }));
 
 describe("DeliveryRecordService", () => {
@@ -295,12 +272,6 @@ describe("DeliveryRecordService", () => {
     });
     (listUsers as jest.Mock).mockResolvedValue({
       data: mockUsers,
-      response: {
-        status: 200,
-      },
-    });
-    (getPartner as jest.Mock).mockResolvedValue({
-      data: {},
       response: {
         status: 200,
       },

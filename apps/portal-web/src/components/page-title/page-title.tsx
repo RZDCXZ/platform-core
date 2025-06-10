@@ -1,5 +1,6 @@
 import React from "react";
 
+import { TextTruncate } from "@/components/text-truncate";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -40,14 +41,20 @@ export function PageTitle({
                 <BreadcrumbItem>
                   {breadCrumbItem.active ? (
                     <span className="text-foreground text-sm font-normal">
-                      {breadCrumbItem.label}
+                      <TextTruncate
+                        maxLength={10}
+                        text={breadCrumbItem.label}
+                      />
                     </span>
                   ) : (
                     <BreadcrumbLink
                       className="text-foreground text-sm font-normal"
                       href={breadCrumbItem.path}
                     >
-                      {breadCrumbItem.label}
+                      <TextTruncate
+                        maxLength={10}
+                        text={breadCrumbItem.label}
+                      />
                     </BreadcrumbLink>
                   )}
                 </BreadcrumbItem>

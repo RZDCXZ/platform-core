@@ -120,17 +120,7 @@ export class RecipientController {
       recipientId,
       updateDto,
     );
-    if (!recipient)
-      throw new NotFoundException({
-        code: errCodes.RECIPIENT_NOT_FOUND,
-        message: `recipient ${recipientId} not found.`,
-        details: [
-          {
-            field: "recipientId",
-            message: `recipient ${recipientId} not found.`,
-          },
-        ],
-      });
+
     return recipient;
   }
 
@@ -146,31 +136,6 @@ export class RecipientController {
     @Body() deleteDto: BaseDeleteDto,
   ) {
     await this.recipientService.delete(recipientId, deleteDto);
-  }
-
-  /**
-   * Sync recipient
-   */
-  @ApiOperation({ operationId: "syncRecipient" })
-  @ApiOkResponse({
-    description: "Sync recipient.",
-    type: Recipient,
-  })
-  @Post("users/:userId/sync")
-  async syncUser(@Param("userId") userId: string) {
-    const recipient = await this.recipientService.syncUser(userId);
-    if (!recipient)
-      throw new NotFoundException({
-        code: errCodes.RECIPIENT_NOT_FOUND,
-        message: `recipient with userId ${userId} not found.`,
-        details: [
-          {
-            field: "userId",
-            message: `recipient with userId ${userId} not found.`,
-          },
-        ],
-      });
-    return recipient;
   }
 
   /**

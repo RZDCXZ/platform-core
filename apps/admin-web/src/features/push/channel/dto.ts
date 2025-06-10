@@ -6,12 +6,12 @@ export function toChannel(channel: BaseChannel): Channel {
   return {
     type: channel.type,
     status: channel.status,
-    project: channel.project,
+    // project: channel.project,
     name: channel.name,
-    providers: channel.providers.map((provider) => ({
-      ...provider,
-      projectId: channel.project.id,
-    })),
+    // providers: channel.providers.map((provider) => ({
+    //   ...provider,
+    //   projectId: channel.project.id,
+    // })),
     statusMessage: channel.statusMessage,
     id: channel.id,
     createAt: channel.createAt,

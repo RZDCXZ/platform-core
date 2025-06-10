@@ -17,6 +17,6 @@ export function toDevice(device: BaseDevice): PushDevice {
     updateAt: device.updateAt,
     createby: device.createBy,
     updateBy: device.updateBy,
-    project: device.project,
+    // project: device.project,
   };
 }

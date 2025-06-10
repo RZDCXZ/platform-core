@@ -1,5 +1,6 @@
 import fs from "fs";
 import os from "os";
+import path from "path";
 import { Readable, Stream } from "stream";
 
 import {
@@ -151,7 +152,7 @@ export class DeviceScheduleService {
     const sn = originRow["SN码"];
     const warehouseName = originRow["仓库"];
     const businessType = originRow["业务类型"];
-    const salesOrderNo = originRow["原始单号"];
+    const salesOrderNo = originRow["原始单号"]?.split(/[,，]/)[0];
     const storeName = originRow["店铺"];
 
     let error = "";
@@ -189,6 +190,12 @@ export class DeviceScheduleService {
           stockStateStatus: DeviceStockStatus.IN_STOCK,
         };
       }
+    } else if (businessType === "委外出库") {
+      data = {
+        sn,
+        status: DeviceStatus.DESTROYED,
+        stockStateStatus: DeviceStockStatus.IN_STOCK,
+      };
     } else {
       error = `格式错误：未知的业务类型[${businessType}]`;
     }
@@ -202,6 +209,10 @@ export class DeviceScheduleService {
   }
 
   appendMultipleLines(filePath: string, lines: string[]) {
+    // 确保目录存在
+    if (!fs.existsSync(path.dirname(filePath))) {
+      fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    }
     fs.appendFileSync(filePath, lines.join(os.EOL), {
       encoding: "utf-8",
     });

@@ -84,31 +84,29 @@ export const listAllChatTopicWithPolicy = makeAction(
   },
 );
 export const setAccessPolicyInCharacters = makeAction(
-  async (chatTopic: ChatTopicWithAccessPolicy, chatTopicsId: string) => {
+  async (chatTopic: ChatTopicWithAccessPolicy, characterId: string) => {
     if (chatTopic.accessPolicy) {
       await deleteAccessPolicy(chatTopic.accessPolicy.id);
     } else {
       await createAccessPolicy({
         scopeLevel: ScopeLevelEnum.CHARACTER,
         resourceType: ResourceTypeEnum.CHAT_TOPIC,
-        scope: chatTopicsId,
+        scope: characterId,
         resource: chatTopic.id,
         displayOrder: dayjs().unix(),
       });
     }
-    revalidatePath(
-      routes.apps.cdcc.chatTopics.character.view.path(chatTopicsId),
-    );
+    revalidatePath(routes.apps.cdcc.chatTopics.path(characterId));
   },
 );
 export const setAllAccessPoliciesInCharacters = makeAction(
   async (
     {
       chatTopics: input,
-      chatTopicsId,
+      characterId,
     }: {
       chatTopics: ChatTopicWithAccessPolicy[];
-      chatTopicsId: string;
+      characterId: string;
     },
     operation: "put" | "remove",
   ) => {
@@ -119,7 +117,7 @@ export const setAllAccessPoliciesInCharacters = makeAction(
           createAccessPolicy({
             scopeLevel: ScopeLevelEnum.CHARACTER,
             resourceType: ResourceTypeEnum.CHAT_TOPIC,
-            scope: chatTopicsId,
+            scope: characterId,
             resource: chatTopic.id,
             displayOrder: dayjs().unix(),
           }),
@@ -135,9 +133,7 @@ export const setAllAccessPoliciesInCharacters = makeAction(
         ),
       );
     }
-    revalidatePath(
-      routes.apps.cdcc.chatTopics.character.view.path(chatTopicsId),
-    );
+    revalidatePath(routes.apps.cdcc.chatTopics.path(characterId));
   },
 );
 // 获取角色名称
@@ -146,15 +142,13 @@ export const getCharacterName = makeAction(async (id: string) => {
   return character.name;
 });
 export const setDisplayOrder = makeAction(
-  async (ids: string[], chatTopicsId: string) => {
+  async (ids: string[], characterId: string) => {
     await Promise.all(
       ids.map(async (id, index) =>
         updateAccessPolicy(id, { displayOrder: index }),
       ),
     );
-    revalidatePath(
-      routes.apps.cdcc.chatTopics.character.view.path(chatTopicsId),
-    );
+    revalidatePath(routes.apps.cdcc.chatTopics.path(characterId));
   },
 );
 export const listAccessPoliciesWithCharacter = makeAction(

@@ -1,12 +1,11 @@
 export type PushProjectStatus = 'ENABLED' | 'DISABLED';
 export interface PushProject {
-  status?: PushProjectStatus;
+  status: PushProjectStatus;
   projectKey: string;
   name: string;
   description?: string;
   icon?: string;
   id: string;
-  partner: string;
   createAt?: Date;
   updateAt?: Date;
   deleteAt?: Date;
@@ -21,11 +20,8 @@ export interface ListPushProjectQuery {
   createAt_lt?: string;
   createAt_lte?: string;
   id?: string[];
-  description?: string;
-  icon?: string;
-  name_like?: string;
+  name?: string;
   onlyDeleted?: boolean;
-  partner?: string;
   projectKey?: string;
   status?: Array<PushProjectStatus>;
   withDeleted?: boolean;
@@ -40,7 +36,6 @@ export interface CreatePushProjectDto {
   name: string;
   description?: string;
   icon?: string;
-  partner: string;
 }
 
 export interface UpdatePushProjectDto {
@@ -49,5 +44,4 @@ export interface UpdatePushProjectDto {
   name?: string;
   description?: string;
   icon?: string;
-  partner?: string;
 }

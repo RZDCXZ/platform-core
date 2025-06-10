@@ -36,13 +36,13 @@ export type DeliveryRecordContent = {
 export interface PushDeliveryRecord {
   id?: string;
   messageId: string;
-  project: PushProject;
+  // project: PushProject;
   userId: string;
   recipientId: string;
   channel?: MessageChannel;
   channelId?: string;
   language: string;
-  contents?: DeliveryRecordContent;
+  // contents?: DeliveryRecordContent;
   providerId: string;
   status: DeliveryStatus;
   deviceId?: string;

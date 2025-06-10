@@ -70,7 +70,7 @@ async function ChatTopicListPage(props: {
         accessPolicies={accessPolicies}
         characterName={characterName}
         chatTopics={chatTopicResp.data?.result || []}
-        chatTopicsId={params.id}
+        characterId={params.id}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
         sorting={

@@ -1,15 +1,15 @@
 import { PushProject } from '../project';
+import { Provider } from '../provider';
 
-export type SMSTemplateType = 'CAPTCHA' | 'NOTICE' | 'MARKETING';
+export type SMSTemplateType = 'VERIFICATION' | 'NOTIFICATION' | 'MARKETING';
 export type SMSTemplate = {
   type: SMSTemplateType;
   project: PushProject;
-  providerId: string;
+  provider: Provider;
   providerTemplateId: string;
   name: string;
   description: string;
   id: string;
-  content?: string;
   createAt?: Date;
   updateAt?: Date;
   createBy?: string;
@@ -29,7 +29,7 @@ export interface ListSMSTemplatesQuery {
   description?: string;
   id?: Array<string>;
   onlyDeleted?: boolean;
-  name_like?: string;
+  name?: string;
   projectId?: string;
   withDeleted?: boolean;
   createAt_gt?: string;
@@ -53,7 +53,6 @@ export type CreateSMSTemplateDto = {
   providerTemplateId: string;
   name: string;
   description: string;
-  content?: string;
 };
 
 export type UpdateSMSTemplateDto = {
@@ -63,5 +62,4 @@ export type UpdateSMSTemplateDto = {
   providerTemplateId?: string;
   name?: string;
   description?: string;
-  content?: string;
 };

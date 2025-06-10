@@ -1,5 +1,4 @@
 import { Button, Form, Input, message, Space, Spin } from 'antd';
-import TextArea from 'antd/lib/input/TextArea';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
@@ -81,6 +80,7 @@ const SMSTemplateEditor: React.FC = () => {
     ? {
         ...data,
         projectId: data?.project?.id,
+        providerId: data.provider.id,
       }
     : {};
 
@@ -115,14 +115,12 @@ const SMSTemplateEditor: React.FC = () => {
           <Form.Item label="模版名称" name="name" rules={[{ required: true, message: '请输入模版名称' }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="模版描述" name="description" rules={[{ required: true, message: '请输入模版描述' }]}>
-            <Input placeholder="请输入" allowClear />
-          </Form.Item>
+
           <Form.Item label="模版类型" name="type" rules={[{ required: true, message: '请选择模版类型' }]}>
             <SMSTemplateTypeSelect placeholder="请选择" allowClear />
           </Form.Item>
-          <Form.Item label="短信内容" name="content">
-            <TextArea placeholder="请输入" allowClear />
+          <Form.Item label="模版描述" name="description" rules={[{ required: true, message: '请输入模版描述' }]}>
+            <Input.TextArea placeholder="请输入" allowClear rows={3} />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>

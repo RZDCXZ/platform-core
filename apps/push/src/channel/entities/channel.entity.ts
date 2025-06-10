@@ -7,7 +7,7 @@ import {
   IsOptional,
   IsString,
 } from "class-validator";
-import { SchemaTypes } from "mongoose";
+import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";

@@ -1,5 +1,5 @@
 {
-  "hash": "a1e1151d4981d4e3c6547cf74ea7f42cf4b336ca1b1c443c48548ceb7e06e3b9",
+  "hash": "2dea18beaee6d90c3ca7719793378a06c39f7d40fc1df5dc6233487a85e47461",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -25,7 +25,7 @@
         ]
       }
     },
-    "/push/v1/projects": {
+    "/push/v1/project": {
       "post": {
         "operationId": "createProject",
         "summary": "",
@@ -63,7 +63,7 @@
         ]
       },
       "get": {
-        "operationId": "listProjects",
+        "operationId": "listProject",
         "summary": "",
         "description": "List projects",
         "parameters": [
@@ -94,10 +94,10 @@
             }
           },
           {
-            "name": "name_like",
+            "name": "name",
             "required": false,
             "in": "query",
-            "description": "项目名称 模糊查询",
+            "description": "项目名称",
             "schema": {
               "type": "string"
             }
@@ -106,34 +106,7 @@
             "name": "projectKey",
             "required": false,
             "in": "query",
-            "description": "对外的项目唯一标识",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "partner",
-            "required": false,
-            "in": "query",
-            "description": "合作伙伴 loginNsKey",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "description",
-            "required": false,
-            "in": "query",
-            "description": "项目描述",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "icon",
-            "required": false,
-            "in": "query",
-            "description": "项目图标",
+            "description": "对外的项目唯一标识 (唯一)",
             "schema": {
               "type": "string"
             }
@@ -342,14 +315,14 @@
         ]
       }
     },
-    "/push/v1/projects/{projectId}": {
+    "/push/v1/project/{searchCriteria}": {
       "get": {
         "operationId": "getProject",
         "summary": "",
         "description": "Find project by id",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -384,7 +357,7 @@
         "description": "Update project",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -429,7 +402,7 @@
         "description": "Delete project",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -462,14 +435,14 @@
         ]
       }
     },
-    "/push/v1/projects/{projectId}/@restore": {
+    "/push/v1/project/{searchCriteria}/@restore": {
       "post": {
         "operationId": "restoreProject",
         "summary": "",
         "description": "restore project",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -552,6 +525,24 @@
         "description": "List smsTemplates",
         "parameters": [
           {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "providerId",
+            "required": false,
+            "in": "query",
+            "description": "提供商ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "type",
             "required": false,
             "in": "query",
@@ -578,49 +569,10 @@
             }
           },
           {
-            "name": "id",
+            "name": "name",
             "required": false,
             "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "name_like",
-            "required": false,
-            "in": "query",
-            "description": "模板名称 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "description",
-            "required": false,
-            "in": "query",
-            "description": "模板描述",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "projectId",
-            "required": false,
-            "in": "query",
-            "description": "项目ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "providerId",
-            "required": false,
-            "in": "query",
-            "description": "提供商ID",
+            "description": "短信模板名称",
             "schema": {
               "type": "string"
             }
@@ -629,9 +581,21 @@
             "name": "providerTemplateId",
             "required": false,
             "in": "query",
-            "description": "提供商侧的模板ID",
+            "description": "提供商模板 ID",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "ID",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -1045,6 +1009,15 @@
             }
           },
           {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "status",
             "required": false,
             "in": "query",
@@ -1068,14 +1041,14 @@
             }
           },
           {
-            "name": "id",
+            "name": "channelType",
             "required": false,
             "in": "query",
-            "description": "按id筛选",
+            "description": "渠道类型",
             "schema": {
               "type": "array",
               "items": {
-                "type": "string"
+                "$ref": "#/components/schemas/ChannelType"
               }
             }
           },
@@ -1089,21 +1062,24 @@
             }
           },
           {
-            "name": "projectId",
+            "name": "code",
             "required": false,
             "in": "query",
-            "description": "项目ID",
+            "description": "提供商代码(用于URL和标识,不少于8位)",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "code",
+            "name": "id",
             "required": false,
             "in": "query",
-            "description": "提供商代码(用于URL和标识)",
+            "description": "ID",
             "schema": {
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -1298,14 +1274,14 @@
         ]
       }
     },
-    "/push/v1/providers/{providerId}": {
+    "/push/v1/providers/{searchCriteria}": {
       "get": {
         "operationId": "getProvider",
         "summary": "",
         "description": "Find provider by id",
         "parameters": [
           {
-            "name": "providerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -1340,7 +1316,7 @@
         "description": "Update provider",
         "parameters": [
           {
-            "name": "providerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -1385,7 +1361,7 @@
         "description": "Delete provider",
         "parameters": [
           {
-            "name": "providerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -1418,14 +1394,14 @@
         ]
       }
     },
-    "/push/v1/providers/{providerId}/status": {
+    "/push/v1/providers/{searchCriteria}/@status": {
       "patch": {
         "operationId": "updateProviderStatus",
         "summary": "",
         "description": "Update provider status",
         "parameters": [
           {
-            "name": "providerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -1465,14 +1441,14 @@
         ]
       }
     },
-    "/push/v1/providers/{providerId}/quotas": {
-      "get": {
-        "operationId": "getProviderQuotas",
+    "/push/v1/providers/{searchCriteria}/@restore": {
+      "post": {
+        "operationId": "restoreProvider",
         "summary": "",
-        "description": "Get provider quotas",
+        "description": "restore provider",
         "parameters": [
           {
-            "name": "providerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -1482,11 +1458,21 @@
         ],
         "responses": {
           "200": {
-            "description": "Get provider quotas.",
+            "description": "Restore provider.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProviderQuotaConfigDoc"
+                  "$ref": "#/components/schemas/Provider"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
                 }
               }
             }
@@ -1500,14 +1486,56 @@
             "bearer": []
           }
         ]
-      },
-      "put": {
+      }
+    },
+    "/push/v1/providers/{searchCriteria}/quotas": {
+      "get": {
+        "operationId": "getProviderQuotas",
+        "summary": "",
+        "description": "Get provider quotas",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get provider quotas.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Quotas"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers/{searchCriteria}/@quotas": {
+      "post": {
         "operationId": "updateProviderQuotas",
         "summary": "",
         "description": "Update provider quotas",
         "parameters": [
           {
-            "name": "providerId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -1531,7 +1559,17 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Provider"
+                  "$ref": "#/components/schemas/Quotas"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quotas"
                 }
               }
             }
@@ -1547,14 +1585,22 @@
         ]
       }
     },
-    "/push/v1/providers/{providerId}/@restore": {
+    "/push/v1/providers/{searchCriteria}/{channelType}/@update": {
       "post": {
-        "operationId": "restoreProvider",
+        "operationId": "updateProviderChannel",
         "summary": "",
-        "description": "restore provider",
+        "description": "Update provider channel config",
         "parameters": [
           {
-            "name": "providerId",
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "channelType",
             "required": true,
             "in": "path",
             "schema": {
@@ -1562,9 +1608,19 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProviderChannelDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Restore provider.",
+            "description": "Update provider channel config.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2121,6 +2177,24 @@
         "description": "List recipients",
         "parameters": [
           {
+            "name": "phone",
+            "required": false,
+            "in": "query",
+            "description": "手机号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -2135,39 +2209,6 @@
             }
           },
           {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "userId",
-            "required": false,
-            "in": "query",
-            "description": "按userId筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "projectId",
-            "required": false,
-            "in": "query",
-            "description": "项目ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "email",
             "required": false,
             "in": "query",
@@ -2177,31 +2218,19 @@
             }
           },
           {
-            "name": "phone",
+            "name": "userId",
             "required": false,
             "in": "query",
-            "description": "手机号码",
+            "description": "用户ID",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "language",
+            "name": "id",
             "required": false,
             "in": "query",
-            "description": "主要语言 ['zh-CN', 'en-US'] 按优先级排序",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "tags",
-            "required": false,
-            "in": "query",
-            "description": "标签",
+            "description": "ID",
             "schema": {
               "type": "array",
               "items": {
@@ -2511,53 +2540,6 @@
         "responses": {
           "204": {
             "description": "No content."
-          }
-        },
-        "tags": [
-          "recipient"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/push/v1/recipients/users/{userId}/sync": {
-      "post": {
-        "operationId": "syncRecipient",
-        "summary": "",
-        "description": "Sync recipient",
-        "parameters": [
-          {
-            "name": "userId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Sync recipient.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Recipient"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
           }
         },
         "tags": [
@@ -4492,15 +4474,11 @@
           },
           "projectKey": {
             "type": "string",
-            "description": "对外的项目唯一标识"
+            "description": "对外的项目唯一标识 (唯一)"
           },
           "name": {
             "type": "string",
             "description": "项目名称"
-          },
-          "partner": {
-            "type": "string",
-            "description": "合作伙伴 loginNsKey"
           },
           "description": {
             "type": "string",
@@ -4512,9 +4490,9 @@
           }
         },
         "required": [
+          "status",
           "projectKey",
-          "name",
-          "partner"
+          "name"
         ]
       },
       "Project": {
@@ -4525,15 +4503,11 @@
           },
           "projectKey": {
             "type": "string",
-            "description": "对外的项目唯一标识"
+            "description": "对外的项目唯一标识 (唯一)"
           },
           "name": {
             "type": "string",
             "description": "项目名称"
-          },
-          "partner": {
-            "type": "string",
-            "description": "合作伙伴 loginNsKey"
           },
           "description": {
             "type": "string",
@@ -4576,9 +4550,9 @@
           }
         },
         "required": [
+          "status",
           "projectKey",
           "name",
-          "partner",
           "id"
         ]
       },
@@ -4590,15 +4564,11 @@
           },
           "projectKey": {
             "type": "string",
-            "description": "对外的项目唯一标识"
+            "description": "对外的项目唯一标识 (唯一)"
           },
           "name": {
             "type": "string",
             "description": "项目名称"
-          },
-          "partner": {
-            "type": "string",
-            "description": "合作伙伴 loginNsKey"
           },
           "description": {
             "type": "string",
@@ -4616,10 +4586,10 @@
       },
       "SMSTemplateType": {
         "type": "string",
-        "description": "模板类型",
+        "description": "提供商类型，枚举值",
         "enum": [
-          "CAPTCHA",
-          "NOTICE",
+          "VERIFICATION",
+          "NOTIFICATION",
           "MARKETING"
         ]
       },
@@ -4637,215 +4607,46 @@
             "type": "string",
             "description": "提供商ID"
           },
-          "providerTemplateId": {
-            "type": "string",
-            "description": "提供商侧的模板ID"
-          },
           "name": {
             "type": "string",
-            "description": "模板名称"
+            "description": "短信模板名称"
+          },
+          "providerTemplateId": {
+            "type": "string",
+            "description": "提供商模板 ID"
           },
           "description": {
             "type": "string",
             "description": "模板描述"
-          },
-          "content": {
-            "type": "string",
-            "description": "短信内容"
           }
         },
         "required": [
           "type",
           "projectId",
           "providerId",
-          "providerTemplateId",
           "name",
+          "providerTemplateId",
           "description"
         ]
-      },
-      "SMSTemplate": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/SMSTemplateType"
-          },
-          "project": {
-            "description": "项目",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Project"
-              }
-            ]
-          },
-          "providerId": {
-            "type": "string",
-            "description": "提供商ID"
-          },
-          "providerTemplateId": {
-            "type": "string",
-            "description": "提供商侧的模板ID"
-          },
-          "name": {
-            "type": "string",
-            "description": "模板名称"
-          },
-          "description": {
-            "type": "string",
-            "description": "模板描述"
-          },
-          "content": {
-            "type": "string",
-            "description": "短信内容"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
-          "deleteAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity deleted at when"
-          },
-          "deleteBy": {
-            "type": "string",
-            "description": "Entity deleted by who"
-          }
-        },
-        "required": [
-          "type",
-          "project",
-          "providerId",
-          "providerTemplateId",
-          "name",
-          "description",
-          "id"
-        ]
-      },
-      "UpdateSMSTemplateDto": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/SMSTemplateType"
-          },
-          "providerId": {
-            "type": "string",
-            "description": "提供商ID"
-          },
-          "providerTemplateId": {
-            "type": "string",
-            "description": "提供商侧的模板ID"
-          },
-          "name": {
-            "type": "string",
-            "description": "模板名称"
-          },
-          "description": {
-            "type": "string",
-            "description": "模板描述"
-          },
-          "content": {
-            "type": "string",
-            "description": "短信内容"
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
-          }
-        }
       },
       "ProviderType": {
         "type": "string",
         "description": "提供商类型",
         "enum": [
-          "JIGUANG",
-          "UMENG",
-          "HUOSHAN",
-          "ALI_YUN",
-          "NODE_MAILER",
+          "HUOSHANYUN",
+          "ALIYUN",
+          "NODEMAILER",
           "POSTMARK"
         ]
       },
-      "ProviderCertificate": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "description": "证书类型 ('apns'/'p12'/'p8'/'fcm'等)"
-          },
-          "content": {
-            "type": "string",
-            "description": "Base64编码的证书内容"
-          },
-          "password": {
-            "type": "string",
-            "description": "证书密码(如需)"
-          },
-          "environment": {
-            "type": "string"
-          }
-        }
-      },
-      "ProviderAuth": {
-        "type": "object",
-        "properties": {
-          "appKey": {
-            "type": "string",
-            "description": "应用密钥 (极光、友盟、阿里云等)"
-          },
-          "appSecret": {
-            "type": "string",
-            "description": "应用密钥 (大多数服务商)"
-          },
-          "appId": {
-            "type": "string",
-            "description": "应用ID (华为、个推等)"
-          },
-          "masterSecret": {
-            "type": "string",
-            "description": "主密钥 (极光、个推等)"
-          },
-          "accessKeyId": {
-            "type": "string",
-            "description": "访问密钥ID (阿里云、腾讯云等)"
-          },
-          "accessKeySecret": {
-            "type": "string",
-            "description": "访问密钥Secret"
-          },
-          "serverKey": {
-            "type": "string",
-            "description": "服务器密钥 (FCM等)"
-          },
-          "certificates": {
-            "description": "证书",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ProviderCertificate"
-            }
-          },
-          "extra": {
-            "type": "string",
-            "description": "扩展字段"
-          }
-        }
+      "ProviderStatus": {
+        "type": "string",
+        "description": "状态",
+        "enum": [
+          "ENABLED",
+          "DISABLED",
+          "ERROR"
+        ]
       },
       "IOSPushConfig": {
         "type": "object",
@@ -5091,139 +4892,77 @@
           }
         }
       },
-      "SMSChannelLimits": {
-        "type": "object",
-        "properties": {
-          "maxLength": {
-            "type": "number",
-            "description": "最大长度"
-          },
-          "dailyLimit": {
-            "type": "number",
-            "description": "每日限额"
-          },
-          "rateLimitPerMinute": {
-            "type": "number",
-            "description": "每分钟限制"
-          }
-        }
+      "ResetPeriod": {
+        "type": "string",
+        "description": "重置周期",
+        "enum": [
+          "DAY",
+          "MONTH",
+          "NEVER"
+        ]
       },
       "SMSChannelConfig": {
         "type": "object",
         "properties": {
+          "reset": {
+            "$ref": "#/components/schemas/ResetPeriod"
+          },
+          "signatures": {
+            "description": "签名配置",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "enabled": {
             "type": "boolean",
             "description": "是否启用"
           },
-          "signatures": {
-            "type": "string",
-            "description": "签名配置"
-          },
-          "limits": {
-            "description": "限制配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SMSChannelLimits"
-              }
-            ]
-          },
-          "region": {
-            "type": "string",
-            "description": "地区"
-          }
-        }
-      },
-      "EmailChannelSmtp": {
-        "type": "object",
-        "properties": {
-          "host": {
-            "type": "string",
-            "description": "服务器地址"
-          },
-          "port": {
+          "limit": {
             "type": "number",
-            "description": "端口号"
+            "description": "限制配置"
           },
-          "secure": {
-            "type": "boolean",
-            "description": "是否使用安全连接"
-          },
-          "username": {
-            "type": "string",
-            "description": "用户名"
-          },
-          "password": {
-            "type": "string",
-            "description": "密码"
-          }
-        }
-      },
-      "EmailChannelSender": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string",
-            "description": "发件人邮箱"
-          },
-          "name": {
-            "type": "string",
-            "description": "发件人名称"
-          }
-        }
-      },
-      "EmailChannelLimits": {
-        "type": "object",
-        "properties": {
-          "maxAttachmentSize": {
+          "used": {
             "type": "number",
-            "description": "最大附件大小"
-          },
-          "dailyLimit": {
-            "type": "number",
-            "description": "每日发送限制"
-          },
-          "maxRecipients": {
-            "type": "number",
-            "description": "最大收件人数"
+            "description": "已使用数量"
           }
-        }
+        },
+        "required": [
+          "reset",
+          "signatures",
+          "enabled",
+          "limit"
+        ]
       },
       "EmailChannelConfig": {
         "type": "object",
         "properties": {
+          "reset": {
+            "$ref": "#/components/schemas/ResetPeriod"
+          },
+          "outbox": {
+            "type": "string",
+            "description": "发件箱"
+          },
           "enabled": {
             "type": "boolean",
             "description": "是否启用"
           },
-          "smtp": {
-            "description": "SMTP服务器配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EmailChannelSmtp"
-              }
-            ]
+          "limit": {
+            "type": "number",
+            "description": "限制配置"
           },
-          "sender": {
-            "description": "发件人配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EmailChannelSender"
-              }
-            ]
-          },
-          "templates": {
-            "type": "string",
-            "description": "模板ID映射"
-          },
-          "limits": {
-            "description": "发送限制",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EmailChannelLimits"
-              }
-            ]
+          "used": {
+            "type": "number",
+            "description": "已使用数量"
           }
-        }
+        },
+        "required": [
+          "reset",
+          "outbox",
+          "enabled",
+          "limit"
+        ]
       },
       "InboxChannelConfig": {
         "type": "object",
@@ -5269,8 +5008,24 @@
               }
             ]
           },
+          "marketSms": {
+            "description": "MARKET SMS MARKET短信发送通道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SMSChannelConfig"
+              }
+            ]
+          },
           "email": {
             "description": "EMAIL 邮件发送通道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailChannelConfig"
+              }
+            ]
+          },
+          "marketEmail": {
+            "description": "MARKET EMAIL MARKET邮件发送通道配置",
             "allOf": [
               {
                 "$ref": "#/components/schemas/EmailChannelConfig"
@@ -5312,119 +5067,6 @@
           }
         }
       },
-      "ProviderQuotaResetPeriod": {
-        "type": "string",
-        "description": "重置周期",
-        "enum": [
-          "DAILY",
-          "MONTHLY",
-          "NEVER"
-        ]
-      },
-      "ProviderQuota": {
-        "type": "object",
-        "properties": {
-          "reset": {
-            "$ref": "#/components/schemas/ProviderQuotaResetPeriod"
-          },
-          "limit": {
-            "type": "number",
-            "description": "限额"
-          },
-          "used": {
-            "type": "number",
-            "description": "已使用"
-          }
-        }
-      },
-      "ProviderQuotaConfig": {
-        "type": "object",
-        "properties": {
-          "appPush": {
-            "$ref": "#/components/schemas/ProviderQuota"
-          },
-          "sms": {
-            "$ref": "#/components/schemas/ProviderQuota"
-          },
-          "email": {
-            "$ref": "#/components/schemas/ProviderQuota"
-          },
-          "inbox": {
-            "$ref": "#/components/schemas/ProviderQuota"
-          }
-        }
-      },
-      "CreateProviderDto": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/ProviderType"
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
-          },
-          "name": {
-            "type": "string",
-            "description": "提供商名称"
-          },
-          "code": {
-            "type": "string",
-            "description": "提供商代码(用于URL和标识)"
-          },
-          "auth": {
-            "description": "认证配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ProviderAuth"
-              }
-            ]
-          },
-          "channelConfig": {
-            "description": "渠道配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ChannelConfig"
-              }
-            ]
-          },
-          "extras": {
-            "type": "string",
-            "description": "提供商特定配置"
-          },
-          "contact": {
-            "description": "联系信息",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ProviderContact"
-              }
-            ]
-          },
-          "quotas": {
-            "description": "配额信息",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ProviderQuotaConfig"
-              }
-            ]
-          }
-        },
-        "required": [
-          "type",
-          "projectId",
-          "name",
-          "code"
-        ]
-      },
-      "ProviderStatus": {
-        "type": "string",
-        "description": "状态",
-        "enum": [
-          "ACTIVE",
-          "INACTIVE",
-          "ERROR"
-        ]
-      },
       "Provider": {
         "type": "object",
         "properties": {
@@ -5448,15 +5090,7 @@
           },
           "code": {
             "type": "string",
-            "description": "提供商代码(用于URL和标识)"
-          },
-          "auth": {
-            "description": "认证配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ProviderAuth"
-              }
-            ]
+            "description": "提供商代码(用于URL和标识,不少于8位)"
           },
           "channelConfig": {
             "description": "渠道配置",
@@ -5475,14 +5109,6 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/ProviderContact"
-              }
-            ]
-          },
-          "quotas": {
-            "description": "配额信息",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ProviderQuotaConfig"
               }
             ]
           },
@@ -5526,11 +5152,122 @@
           "id"
         ]
       },
-      "UpdateProviderDto": {
+      "SMSTemplate": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SMSTemplateType"
+          },
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
+          },
+          "provider": {
+            "description": "提供商",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Provider"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "短信模板名称"
+          },
+          "providerTemplateId": {
+            "type": "string",
+            "description": "提供商模板 ID"
+          },
+          "description": {
+            "type": "string",
+            "description": "模板描述"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          }
+        },
+        "required": [
+          "type",
+          "project",
+          "provider",
+          "name",
+          "providerTemplateId",
+          "description",
+          "id"
+        ]
+      },
+      "UpdateSMSTemplateDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SMSTemplateType"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "providerId": {
+            "type": "string",
+            "description": "提供商ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "短信模板名称"
+          },
+          "providerTemplateId": {
+            "type": "string",
+            "description": "提供商模板 ID"
+          },
+          "description": {
+            "type": "string",
+            "description": "模板描述"
+          }
+        }
+      },
+      "CreateProviderDto": {
         "type": "object",
         "properties": {
           "type": {
             "$ref": "#/components/schemas/ProviderType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProviderStatus"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
           },
           "name": {
             "type": "string",
@@ -5538,15 +5275,7 @@
           },
           "code": {
             "type": "string",
-            "description": "提供商代码(用于URL和标识)"
-          },
-          "auth": {
-            "description": "认证配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ProviderAuth"
-              }
-            ]
+            "description": "提供商代码(用于URL和标识,不少于8位)"
           },
           "channelConfig": {
             "description": "渠道配置",
@@ -5567,18 +5296,61 @@
                 "$ref": "#/components/schemas/ProviderContact"
               }
             ]
-          },
-          "quotas": {
-            "description": "配额信息",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ProviderQuotaConfig"
-              }
-            ]
+          }
+        },
+        "required": [
+          "type",
+          "projectId",
+          "name",
+          "code"
+        ]
+      },
+      "ChannelType": {
+        "type": "string",
+        "enum": [
+          "SMS",
+          "MKTSMS",
+          "EMAIL",
+          "MKTEMAIL"
+        ]
+      },
+      "UpdateProviderDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ProviderType"
           },
           "projectId": {
             "type": "string",
             "description": "项目ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "提供商名称"
+          },
+          "code": {
+            "type": "string",
+            "description": "提供商代码(用于URL和标识,不少于8位)"
+          },
+          "channelConfig": {
+            "description": "渠道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChannelConfig"
+              }
+            ]
+          },
+          "extras": {
+            "type": "string",
+            "description": "提供商特定配置"
+          },
+          "contact": {
+            "description": "联系信息",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProviderContact"
+              }
+            ]
           }
         }
       },
@@ -5590,37 +5362,104 @@
           }
         }
       },
-      "ProviderQuotaConfigDoc": {
+      "Quotas": {
         "type": "object",
         "properties": {
-          "appPush": {
-            "$ref": "#/components/schemas/ProviderQuota"
+          "reset": {
+            "$ref": "#/components/schemas/ResetPeriod"
           },
-          "sms": {
-            "$ref": "#/components/schemas/ProviderQuota"
+          "type": {
+            "description": "渠道类型",
+            "enum": [
+              "SMS",
+              "MKTSMS",
+              "EMAIL",
+              "MKTEMAIL"
+            ],
+            "type": "string"
           },
-          "email": {
-            "$ref": "#/components/schemas/ProviderQuota"
+          "limit": {
+            "type": "number",
+            "description": "限制配置"
           },
-          "inbox": {
-            "$ref": "#/components/schemas/ProviderQuota"
+          "used": {
+            "type": "number",
+            "description": "已使用数量"
           }
-        }
+        },
+        "required": [
+          "reset",
+          "type",
+          "limit",
+          "used"
+        ]
       },
       "UpdateProviderQuotasDto": {
         "type": "object",
         "properties": {
-          "appPush": {
-            "$ref": "#/components/schemas/ProviderQuota"
+          "reset": {
+            "$ref": "#/components/schemas/ResetPeriod"
           },
+          "type": {
+            "description": "渠道类型",
+            "enum": [
+              "SMS",
+              "MKTSMS",
+              "EMAIL",
+              "MKTEMAIL"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "type": "number",
+            "description": "限制配置"
+          },
+          "used": {
+            "type": "number",
+            "description": "已使用数量"
+          }
+        },
+        "required": [
+          "reset",
+          "type",
+          "limit",
+          "used"
+        ]
+      },
+      "UpdateProviderChannelDto": {
+        "type": "object",
+        "properties": {
           "sms": {
-            "$ref": "#/components/schemas/ProviderQuota"
+            "description": "普通短信配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SMSChannelConfig"
+              }
+            ]
+          },
+          "marketSms": {
+            "description": "营销短信配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SMSChannelConfig"
+              }
+            ]
           },
           "email": {
-            "$ref": "#/components/schemas/ProviderQuota"
+            "description": "普通邮件配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailChannelConfig"
+              }
+            ]
           },
-          "inbox": {
-            "$ref": "#/components/schemas/ProviderQuota"
+          "marketEmail": {
+            "description": "营销邮件配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailChannelConfig"
+              }
+            ]
           }
         }
       },
@@ -5781,51 +5620,13 @@
           }
         }
       },
-      "Notification": {
-        "type": "object",
-        "properties": {
-          "doNotDisturbStart": {
-            "format": "date-time",
-            "type": "string",
-            "description": "勿扰开始时间"
-          },
-          "doNotDisturbEnd": {
-            "format": "date-time",
-            "type": "string",
-            "description": "勿扰结束时间"
-          },
-          "doNotDisturbTimeZone": {
-            "type": "string"
-          },
-          "allowedNotificationTags": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "blockedNotificationTags": {
-            "description": "屏蔽的通知tag",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "UserPreference": {
-        "type": "object",
-        "properties": {
-          "notification": {
-            "$ref": "#/components/schemas/Notification"
-          }
-        },
-        "required": [
-          "notification"
-        ]
-      },
       "CreateRecipientDto": {
         "type": "object",
         "properties": {
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
           "projectId": {
             "type": "string",
             "description": "项目ID"
@@ -5837,44 +5638,20 @@
           "email": {
             "type": "string",
             "description": "电子邮箱"
-          },
-          "phone": {
-            "type": "string",
-            "description": "手机号码"
-          },
-          "language": {
-            "description": "主要语言 ['zh-CN', 'en-US'] 按优先级排序",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "preferences": {
-            "description": "偏好设置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserPreference"
-              }
-            ]
           }
         },
         "required": [
           "projectId",
-          "userId",
-          "language",
-          "preferences"
+          "userId"
         ]
       },
       "Recipient": {
         "type": "object",
         "properties": {
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
           "userId": {
             "type": "string",
             "description": "用户ID"
@@ -5890,32 +5667,6 @@
           "email": {
             "type": "string",
             "description": "电子邮箱"
-          },
-          "phone": {
-            "type": "string",
-            "description": "手机号码"
-          },
-          "language": {
-            "description": "主要语言 ['zh-CN', 'en-US'] 按优先级排序",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "preferences": {
-            "description": "偏好设置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserPreference"
-              }
-            ]
           },
           "id": {
             "type": "string",
@@ -5952,14 +5703,20 @@
         "required": [
           "userId",
           "project",
-          "language",
-          "preferences",
           "id"
         ]
       },
       "UpdateRecipientDto": {
         "type": "object",
         "properties": {
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
           "userId": {
             "type": "string",
             "description": "用户ID"
@@ -5967,36 +5724,6 @@
           "email": {
             "type": "string",
             "description": "电子邮箱"
-          },
-          "phone": {
-            "type": "string",
-            "description": "手机号码"
-          },
-          "language": {
-            "description": "主要语言 ['zh-CN', 'en-US'] 按优先级排序",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "preferences": {
-            "description": "偏好设置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UserPreference"
-              }
-            ]
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
           }
         }
       },

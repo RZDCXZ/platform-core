@@ -114,6 +114,12 @@ export class UserFigurineTokenService {
 
   async count(query: ListUserFigurineTokenQuery): Promise<number> {
     const { relatedTo, figurineId, characterId, ...rest } = query;
+    if (
+      query.transferringTo &&
+      String(query.transferringTo_exists) === "false"
+    ) {
+      return 0;
+    }
     const { filter } = buildMongooseQuery(rest);
     const relatedToFilter = {
       ...(relatedTo && {
@@ -129,6 +135,7 @@ export class UserFigurineTokenService {
         ...filter,
         ...relatedToFilter,
         ...figurineFilter,
+        ...(query.transferringTo && { transferringTo: query.transferringTo }),
       })
       .exec();
   }
@@ -137,6 +144,12 @@ export class UserFigurineTokenService {
     query: ListUserFigurineTokenQuery,
   ): Promise<UserFigurineTokenDocument[]> {
     const { relatedTo, figurineId, characterId, ...rest } = query;
+    if (
+      query.transferringTo &&
+      String(query.transferringTo_exists) === "false"
+    ) {
+      return [];
+    }
     const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(rest);
     const relatedToFilter = {
       ...(relatedTo && {
@@ -152,6 +165,7 @@ export class UserFigurineTokenService {
         ...filter,
         ...relatedToFilter,
         ...figurineFilter,
+        ...(query.transferringTo && { transferringTo: query.transferringTo }),
       })
       .sort(sort)
       .skip(offset)

@@ -15,7 +15,9 @@ export class LoadProjectMiddleware implements NestMiddleware {
     let project: Project | undefined;
     if (projectId) {
       try {
-        project = (await this.projectService.get(projectId)) as Project;
+        project = (await this.projectService.getByIdOrProjectKey(
+          projectId,
+        )) as Project;
         lodash.set(req, "state.project", project);
       } catch (error) {
         // 处理查询项目失败的情况

@@ -1,5 +1,4 @@
 import { Button, DatePicker, Form, Input, message, Space, Spin } from 'antd';
-import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
@@ -76,13 +75,13 @@ const RecipientEditor: React.FC = () => {
         projectId: data?.project?.id,
         preferences: {
           notification: {
-            doNotDisturbStart: data.preferences.notification.doNotDisturbStart
-              ? dayjs(data.preferences.notification.doNotDisturbStart)
-              : undefined,
-            doNotDisturbEnd: data.preferences.notification.doNotDisturbEnd
-              ? dayjs(data.preferences.notification.doNotDisturbEnd)
-              : undefined,
-            doNotDisturbTimeZone: data.preferences.notification.doNotDisturbTimeZone,
+            // doNotDisturbStart: data.preferences.notification.doNotDisturbStart
+            //   ? dayjs(data.preferences.notification.doNotDisturbStart)
+            //   : undefined,
+            // doNotDisturbEnd: data.preferences.notification.doNotDisturbEnd
+            //   ? dayjs(data.preferences.notification.doNotDisturbEnd)
+            //   : undefined,
+            // doNotDisturbTimeZone: data.preferences.notification.doNotDisturbTimeZone,
           },
         },
       }

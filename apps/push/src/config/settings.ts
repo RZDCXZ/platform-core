@@ -50,4 +50,9 @@ export const settings = env({
   json: {
     limit: "200kb",
   },
+  crypto: {
+    // encryptSecret 必须是16位、24位或32位字符,否则不能正确解密
+    secret: "EncryptSecretAES",
+    salt: "EncryptSalt",
+  },
 });

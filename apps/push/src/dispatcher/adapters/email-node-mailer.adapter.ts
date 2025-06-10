@@ -11,7 +11,7 @@ import {
 @Injectable()
 export class EmailNodeMailerAdapter implements MessageAdapter {
   readonly channel = ChannelType.EMAIL;
-  readonly provider = ProviderType.NODE_MAILER;
+  readonly provider = ProviderType.NODEMAILER;
 
   async send(payload: MessagePayload): Promise<void> {
     // eslint-disable-next-line no-console -- debug

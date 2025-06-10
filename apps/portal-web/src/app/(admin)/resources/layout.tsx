@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
+import { TextTruncate } from "@/components/text-truncate";
 import { routes } from "@/lib/route";
 import type { IMenuItem } from "@/types/layout/admin";
 
@@ -43,12 +44,13 @@ export default async function ResourceLayout({
       },
       children: resourceLabels.map((label) => ({
         key: `resource-label-${label.id}`,
-        label: label.name,
+        label: <TextTruncate maxLength={10} text={label.name} />,
         badge: label.resourceCount ?? 0,
         url: routes.apps.resourceLabels.show.path(label.id),
         permissions: routes.apps.resourceLabels.show.permissions,
       })),
       icon: <Tag size={16} />,
+      scrollable: true,
     },
     {
       key: "resource-manage",

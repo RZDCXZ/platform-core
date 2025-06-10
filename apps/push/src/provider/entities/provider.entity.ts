@@ -7,8 +7,10 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
+  MinLength,
   ValidateNested,
 } from "class-validator";
+import { Document } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
@@ -19,28 +21,21 @@ import {
   ChannelConfig,
   ChannelConfigSchema,
 } from "./channel-config/channel-config.entity";
-import { ProviderAuth, ProviderAuthSchema } from "./provider-auth.entity";
 import {
   ProviderContact,
   ProviderContactSchema,
 } from "./provider-contact.entity";
-import {
-  ProviderQuotaConfig,
-  ProviderQuotaConfigSchema,
-} from "./provider-quotas.entity";
 
 export enum ProviderType {
-  JIGUANG = "JIGUANG", // 极光
-  UMENG = "UMENG", // 友盟
-  HUOSHAN = "HUOSHAN", // 火山云
-  ALI_YUN = "ALI_YUN", // 阿里云
-  NODE_MAILER = "NODE_MAILER", // NODE_MAILER
+  HUOSHANYUN = "HUOSHANYUN", // 火山云
+  ALIYUN = "ALIYUN", // 阿里云
+  NODEMAILER = "NODEMAILER", // NODE_MAILER
   POSTMARK = "POSTMARK", // POSTMARK
 }
 
 export enum ProviderStatus {
-  ACTIVE = "ACTIVE",
-  INACTIVE = "INACTIVE",
+  ENABLED = "ENABLED",
+  DISABLED = "DISABLED",
   ERROR = "ERROR",
 }
 
@@ -67,6 +62,15 @@ export class ProviderDoc extends MongoBaseDoc {
   name!: string;
 
   /**
+   * 提供商代码(用于URL和标识,不少于8位)
+   */
+  @IsNotEmpty()
+  @IsString()
+  @MinLength(8, { message: "code 字符串长度不能少于 8 位" })
+  @Prop()
+  code!: string;
+
+  /**
    * 提供商类型
    */
   @IsNotEmpty()
@@ -79,14 +83,6 @@ export class ProviderDoc extends MongoBaseDoc {
   type!: ProviderType;
 
   /**
-   * 提供商代码(用于URL和标识)
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  code!: string;
-
-  /**
    * 状态
    */
   @IsOptional()
@@ -95,17 +91,8 @@ export class ProviderDoc extends MongoBaseDoc {
     enum: ProviderStatus,
     enumName: "ProviderStatus",
   })
-  @Prop({ default: ProviderStatus.ACTIVE })
+  @Prop({ default: ProviderStatus.ENABLED })
   status?: ProviderStatus;
-
-  /**
-   * 认证配置
-   */
-  @IsOptional()
-  @Type(() => ProviderAuth)
-  @Prop({ type: ProviderAuthSchema })
-  @ValidateNested()
-  auth?: ProviderAuth;
 
   /**
    * 渠道配置
@@ -131,15 +118,6 @@ export class ProviderDoc extends MongoBaseDoc {
   @Prop({ type: ProviderContactSchema })
   @ValidateNested()
   contact?: ProviderContact;
-
-  /**
-   * 配额信息
-   */
-  @IsOptional()
-  @Type(() => ProviderQuotaConfig)
-  @Prop({ type: ProviderQuotaConfigSchema })
-  @ValidateNested()
-  quotas?: ProviderQuotaConfig;
 }
 
 export const ProviderSchema = helper(SchemaFactory.createForClass(ProviderDoc));

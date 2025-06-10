@@ -298,17 +298,6 @@ export class MessageService {
       });
     }
 
-    // 如果提供了新的项目ID，验证项目是否存在
-    if (updateDto.projectId) {
-      const project = await this.projectService.get(updateDto.projectId);
-      if (!project) {
-        throw new NotFoundException({
-          code: errCodes.PROJECT_NOT_FOUND,
-          message: `Project with ID ${updateDto.projectId} not found`,
-        });
-      }
-    }
-
     // 使用新项目ID或保持原项目ID
     const projectId = updateDto.projectId || message.project.toString();
 

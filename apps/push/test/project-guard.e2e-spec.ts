@@ -1,26 +1,21 @@
 import { faker } from "@faker-js/faker";
 import {
+  client,
+  createNamespace,
   createUser,
   CreateUserDto,
-  login,
-  User,
-  client,
-  Namespace,
   getNamespace,
-  createNamespace,
+  login,
+  Namespace,
+  User,
 } from "@haivivi/auth-sdk-ts-fetch";
-import {
-  createPartner,
-  getPartner,
-  Partner,
-} from "@haivivi/portal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
 import { ObjectId } from "mongodb";
-import { Types, Connection } from "mongoose";
+import { Connection, Types } from "mongoose";
 import request from "supertest";
 
 import { ByWhoInterceptor, JwtPayload } from "src/auth";
@@ -44,7 +39,6 @@ import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
 import { Provider, ProviderType } from "src/provider/entities/provider.entity";
 import { CreateRecipientDto } from "src/recipient/dto/create-recipient.dto";
 import { Recipient } from "src/recipient/entities/recipient.entity";
-import { CreateSMSTemplateDto } from "src/sms-template/dto/create-sms-template.dto";
 import {
   SMSTemplate,
   SMSTemplateType,
@@ -57,7 +51,6 @@ const ns = "push-project-guard";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: ns,
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -65,31 +58,28 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
   createBy: new ObjectId().toString(),
 });
 
-export const mockProvider = (projectId: string): CreateProviderDto => ({
-  projectId,
-  name: faker.string.alphanumeric(),
-  type: faker.helpers.arrayElement([
-    ProviderType.JIGUANG,
-    ProviderType.UMENG,
-    ProviderType.HUOSHAN,
-  ]),
-  code: faker.string.alphanumeric(),
-  auth: {
-    appKey: faker.string.alphanumeric(),
-    appSecret: faker.string.alphanumeric(),
-    appId: faker.string.alphanumeric(),
-    masterSecret: faker.string.alphanumeric(),
-    accessKeyId: faker.string.alphanumeric(),
-    accessKeySecret: faker.string.alphanumeric(),
-  },
-  createBy: new ObjectId().toString(),
-});
+export const mockProvider = (project: string): CreateProviderDto =>
+  ({
+    projectId: project,
+    name: faker.string.alphanumeric(),
+    type: faker.helpers.arrayElement([
+      ProviderType.ALIYUN,
+      ProviderType.HUOSHANYUN,
+      ProviderType.NODEMAILER,
+      ProviderType.POSTMARK,
+    ]),
+    code: faker.string.alphanumeric({
+      length: {
+        min: 8,
+        max: 12,
+      },
+    }),
 
-const mockSMSTemplate = (
-  projectId: string,
-  providerId: string,
-): CreateSMSTemplateDto => ({
-  type: SMSTemplateType.CAPTCHA,
+    createBy: new ObjectId().toString(),
+  }) as unknown as CreateProviderDto;
+
+const mockSMSTemplate = (projectId: string, providerId: string) => ({
+  type: SMSTemplateType.VERIFICATION,
   projectId,
   providerId,
   providerTemplateId: faker.string.alphanumeric(),
@@ -131,26 +121,16 @@ const mockDeliveryRecord = (
 });
 
 export const mockRecipient = (
-  projectId: string,
+  project: string,
   userId: string,
-): CreateRecipientDto => ({
-  userId,
-  projectId,
-  email: faker.internet.email(),
-  phone: faker.phone.number(),
-  language: [],
-  tags: [faker.string.alphanumeric()],
-  preferences: {
-    notification: {
-      allowedNotificationTags: ["a"],
-      blockedNotificationTags: ["b"],
-      doNotDisturbStart: faker.date.past(),
-      doNotDisturbEnd: faker.date.future(),
-      doNotDisturbTimeZone: "Asia/Shanghai",
-    },
-  },
-  createBy: new ObjectId().toString(),
-});
+): CreateRecipientDto =>
+  ({
+    userId,
+    projectId: project,
+    email: faker.internet.email(),
+    phone: faker.phone.number(),
+    createBy: new ObjectId().toString(),
+  }) as unknown as CreateRecipientDto;
 
 const mockMessage = (
   projectId: string,
@@ -215,7 +195,6 @@ describe("Guard project (e2e)", () => {
   let namespace: Namespace;
   let jwtService: JwtService;
   let superUser: string;
-  let partner: Partner;
 
   const mongoUrl = `${settings.mongo.testBaseUrl}/push-guard-project-e2e`;
 
@@ -289,25 +268,6 @@ describe("Guard project (e2e)", () => {
       },
     });
     token = loginResp.data.token;
-
-    try {
-      partner = (
-        await getPartner({
-          path: { searchCriteria: `loginNsKey:${ns}` },
-        })
-      )?.data;
-    } catch (error) {}
-    if (!partner) {
-      partner = (
-        await createPartner({
-          body: {
-            name: "push",
-            loginNsKey: ns,
-            loginEmailDomain: "push-guard@test.com",
-          },
-        })
-      )?.data;
-    }
   });
 
   afterEach(async () => {
@@ -319,7 +279,7 @@ describe("Guard project (e2e)", () => {
   it("should guard project", async () => {
     // Create project1
     let resp = await request(app.getHttpServer())
-      .post("/projects")
+      .post("/project")
       .send(mockProject("project1"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -330,7 +290,7 @@ describe("Guard project (e2e)", () => {
 
     // Create project2
     resp = await request(app.getHttpServer())
-      .post("/projects")
+      .post("/project")
       .send(mockProject("project2"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -341,7 +301,7 @@ describe("Guard project (e2e)", () => {
 
     // Create project2
     resp = await request(app.getHttpServer())
-      .post("/projects")
+      .post("/project")
       .send(mockProject("project3"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -352,7 +312,7 @@ describe("Guard project (e2e)", () => {
 
     // Delete project2
     await request(app.getHttpServer())
-      .delete(`/projects/${project2.id}`)
+      .delete(`/project/${project2.id}`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

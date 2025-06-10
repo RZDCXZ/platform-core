@@ -1,6 +1,5 @@
 import { faker } from "@faker-js/faker";
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
-import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
@@ -22,7 +21,6 @@ import { RecipientService } from "./recipient.service";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -30,22 +28,11 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
   createBy: new ObjectId().toString(),
 });
 
-export const mockRecipient = (projectId: string): CreateRecipientDto => ({
+export const mockRecipient = (project: string): CreateRecipientDto => ({
   userId: new ObjectId().toString(),
-  projectId,
+  project,
   email: faker.internet.email(),
   phone: faker.phone.number(),
-  language: [],
-  tags: [faker.string.alphanumeric()],
-  preferences: {
-    notification: {
-      allowedNotificationTags: ["a"],
-      blockedNotificationTags: ["b"],
-      doNotDisturbStart: faker.date.past(),
-      doNotDisturbEnd: faker.date.future(),
-      doNotDisturbTimeZone: "Asia/Shanghai",
-    },
-  },
   createBy: new ObjectId().toString(),
 });
 
@@ -56,10 +43,6 @@ const language = "zh-CN";
 jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getNamespace: jest.fn(),
   getUser: jest.fn(),
-}));
-
-jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
-  getPartner: jest.fn(),
 }));
 
 describe("RecipientService", () => {
@@ -111,12 +94,6 @@ describe("RecipientService", () => {
         status: 200,
       },
     });
-    (getPartner as jest.Mock).mockResolvedValue({
-      data: {},
-      response: {
-        status: 200,
-      },
-    });
   });
 
   // 所有测试完成后清理数据库连接
@@ -145,7 +122,7 @@ describe("RecipientService", () => {
       const project = await projectService.create(mockProject("key"));
       const toBeCreated = mockRecipient(project.id);
       const recipient = await recipientService.create(toBeCreated);
-      const { projectId, ...rest } = toBeCreated;
+      const { project: projectId, ...rest } = toBeCreated;
       expect(recipient).toBeDefined();
       expect(recipient).toMatchObject(rest);
       expect(recipient.project.id).toBe(projectId);
@@ -291,23 +268,6 @@ describe("RecipientService", () => {
       expect(restored).toBeDefined();
       expect(restored?.deleteAt).toBeUndefined();
       expect(restored?.deleteBy).toBeUndefined();
-    });
-  });
-
-  describe("syncUser", () => {
-    it("should sync user", async () => {
-      const project = await projectService.create(mockProject("key"));
-      const recipient = await recipientService.create(
-        mockRecipient(project.id),
-      );
-      await recipientService.syncUser(recipient.userId);
-
-      const syncResult = await recipientModel.findById(recipient.id);
-      expect(syncResult).toMatchObject({
-        email,
-        phone,
-        language: [language],
-      });
     });
   });
 });

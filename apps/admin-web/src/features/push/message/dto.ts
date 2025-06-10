@@ -7,7 +7,7 @@ import { Message, MessagePushActionEnum, MessageStatus } from './types';
 export function toMessage(message: BaseMessage): Message {
   return {
     status: message.status,
-    project: message.project,
+    // project: message.project,
     title: message.title,
     // contents: message.contents,
     tags: message.tags,

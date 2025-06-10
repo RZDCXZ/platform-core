@@ -12,6 +12,7 @@
   "dependencies": {
     "@formatjs/intl-localematcher": "^0.5.4",
     "@haivivi/auth-sdk-ts-fetch": "workspace:*",
+    "@haivivi/pal-sdk-ts-fetch": "workspace:*",
     "@haivivi/palapp-sdk-ts-fetch": "workspace:*",
     "@haivivi/pms-sdk-ts-fetch": "workspace:*",
     "@headlessui/react": "^1.7.18",

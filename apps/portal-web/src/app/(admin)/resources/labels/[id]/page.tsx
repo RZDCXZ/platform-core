@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getResourceLabelById } from "@/app/(admin)/resources/labels/action";
 import { PageTitle } from "@/components/page-title/page-title";
 import { PermissionGuard } from "@/components/permission-guard";
+import { TextTruncate } from "@/components/text-truncate";
 import { routes } from "@/lib/route";
 
 import { ResourceLabelDetail } from "./resource-label-detail";
@@ -46,7 +47,9 @@ export default async function ResourceLabelPage(props: {
         ]}
         title={
           <div className="flex items-center justify-start gap-4">
-            <div>标签: {resourceLabel.name}</div>
+            <div className="flex items-center gap-2">
+              标签: <TextTruncate maxLength={10} text={resourceLabel.name} />
+            </div>
             <div className="flex items-center gap-2">
               <PermissionGuard
                 requiredPermissions={
@@ -54,7 +57,7 @@ export default async function ResourceLabelPage(props: {
                 }
               >
                 <Link href={routes.apps.resourceLabels.edit.path(params.id)}>
-                  <PencilLine className="text-2xl text-[#1677FF]" />
+                  <PencilLine className="text-primary text-2xl" />
                 </Link>
               </PermissionGuard>
               <PermissionGuard
@@ -65,7 +68,7 @@ export default async function ResourceLabelPage(props: {
                 <Link
                   href={`${routes.apps.resource.index.path}?labelIds=${resourceLabel.id}`}
                 >
-                  <Search className="text-2xl text-[#1677FF]" />
+                  <Search className="text-primary text-2xl" />
                 </Link>
               </PermissionGuard>
               <PermissionGuard
@@ -78,7 +81,7 @@ export default async function ResourceLabelPage(props: {
                     params.id,
                   )}
                 >
-                  <Upload className="text-2xl text-[#1677FF]" />
+                  <Upload className="text-primary text-2xl" />
                 </Link>
               </PermissionGuard>
             </div>

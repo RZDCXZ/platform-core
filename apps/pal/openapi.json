@@ -1,5 +1,5 @@
 {
-  "hash": "22e4c347552ba3df394375d4042ef7d534aba3efcdb3abf15c77deed9bc90e32",
+  "hash": "bc8e6a369cb68b39c34563f6d404d7de7f9c698ef6207826b8a3a909b153f455",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -16807,6 +16807,15 @@
             "description": "按使用者Id筛选",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "useBy_exists",
+            "required": false,
+            "in": "query",
+            "description": "按是否兑换筛选",
+            "schema": {
+              "type": "boolean"
             }
           },
           {

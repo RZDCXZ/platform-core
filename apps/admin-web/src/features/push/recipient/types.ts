@@ -1,4 +1,4 @@
-import { PushProject } from '../project';
+import { Project } from '@haivivi/push-sdk-ts-fetch';
 
 export interface Notification {
   /**
@@ -20,7 +20,11 @@ export interface Notification {
 export interface UserPreference {
   notification: Notification;
 }
-export interface Recipient {
+export type Recipient = {
+  /**
+   * 手机号
+   */
+  phone?: string;
   /**
    * 用户ID
    */
@@ -28,27 +32,11 @@ export interface Recipient {
   /**
    * 项目
    */
-  project: PushProject;
+  project: Project;
   /**
    * 电子邮箱
    */
   email?: string;
-  /**
-   * 手机号码
-   */
-  phone?: string;
-  /**
-   * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
-   */
-  language: string[];
-  /**
-   * 标签
-   */
-  tags?: string[];
-  /**
-   * 偏好设置
-   */
-  preferences: UserPreference;
   /**
    * Entity id
    */
@@ -77,7 +65,7 @@ export interface Recipient {
    * Entity deleted by who
    */
   deleteBy?: string;
-}
+};
 
 export interface CreateRecipientDto {
   userId: string;

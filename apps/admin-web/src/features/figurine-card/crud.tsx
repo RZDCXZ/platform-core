@@ -18,6 +18,11 @@ export const useFigurineCard = (searchCriteria: string) => {
   return [state, getFigurineCard] as const;
 };
 
+export const BooleanUiList = [
+  { value: true, text: '是' },
+  { value: false, text: '否' },
+];
+
 /**
  * Api Error
  */

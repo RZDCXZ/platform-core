@@ -52,17 +52,17 @@ const ProviderEditor: React.FC = () => {
           reset: channelData?.reset || null,
         };
       });
-      const smsLimit = data?.channelConfig?.sms?.limits ? [data.channelConfig.sms.limits] : [{}];
-      const emailSmtp = data?.channelConfig?.email?.smtp ? [data.channelConfig.email.smtp] : [{}];
-      const emailSender = data?.channelConfig?.email?.sender ? [data.channelConfig.email.sender] : [{}];
-      const emailLimit = data?.channelConfig?.email?.limits ? [data.channelConfig.email.limits] : [{}];
-      form.setFieldsValue({
-        quotas: quotasArray,
-        channelConfig: {
-          sms: { limits: smsLimit },
-          email: { smtp: emailSmtp, sender: emailSender, limits: emailLimit },
-        },
-      });
+      // const smsLimit = data?.channelConfig?.sms?.limits ? [data.channelConfig.sms.limits] : [{}];
+      // const emailSmtp = data?.channelConfig?.email?.smtp ? [data.channelConfig.email.smtp] : [{}];
+      // const emailSender = data?.channelConfig?.email?.sender ? [data.channelConfig.email.sender] : [{}];
+      // const emailLimit = data?.channelConfig?.email?.limits ? [data.channelConfig.email.limits] : [{}];
+      // form.setFieldsValue({
+      //   quotas: quotasArray,
+      //   channelConfig: {
+      //     sms: { limits: smsLimit },
+      //     email: { smtp: emailSmtp, sender: emailSender, limits: emailLimit },
+      //   },
+      // });
     }
   }, [data]);
   const onSuccess = () => {

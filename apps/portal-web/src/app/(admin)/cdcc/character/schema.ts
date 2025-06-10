@@ -16,7 +16,8 @@ export const searchCharacterSchema = z.object({
   animatorName: z.string().optional(),
   albumIds: z.array(z.string()).optional(),
   chatThemeIds: z.array(z.string()).optional(),
-  chatTopicTitle: z.array(z.string()).optional(),
+  chatTopicIds: z.array(z.string()).optional(),
+  voiceIds: z.array(z.string()).optional(),
 });
 
 export type SearchCharacterSchemaType = z.infer<typeof searchCharacterSchema>;

@@ -11,7 +11,7 @@ import {
 @Injectable()
 export class SmsAliyunAdapter implements MessageAdapter {
   readonly channel = ChannelType.SMS;
-  readonly provider = ProviderType.ALI_YUN;
+  readonly provider = ProviderType.ALIYUN;
 
   async send(payload: MessagePayload): Promise<void> {
     // eslint-disable-next-line no-console -- debug

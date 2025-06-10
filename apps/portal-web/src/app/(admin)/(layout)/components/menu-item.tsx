@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   SidebarMenuAction,
   SidebarMenuBadge,
@@ -18,6 +20,61 @@ import type { IMenuItem } from "@/types/layout/admin";
 interface MenuItemProps {
   item: IMenuItem;
   activeKeys: Set<string>;
+}
+
+function SubMenuItems({
+  items,
+  activeKeys,
+}: {
+  items: IMenuItem[];
+  activeKeys: Set<string>;
+}) {
+  const activeItemRef = useRef<HTMLLIElement>(null);
+
+  useEffect(() => {
+    if (activeItemRef.current) {
+      activeItemRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    }
+  }, [activeKeys]);
+
+  return (
+    <>
+      {items.map((child) => (
+        <SidebarMenuSubItem
+          key={child.key}
+          className="flex items-center"
+          ref={activeKeys.has(child.key) ? activeItemRef : undefined}
+        >
+          <SidebarMenuSubButton
+            asChild
+            className="grow gap-0"
+            isActive={activeKeys.has(child.key)}
+          >
+            {child.disabled ? (
+              <div>
+                {child.icon ? child.icon : null}
+                <span className="grow">{child.label}</span>
+                {child.badge !== undefined ? (
+                  <span>({child.badge})</span>
+                ) : null}
+              </div>
+            ) : (
+              <Link href={child.url || ""}>
+                {child.icon ? child.icon : null}
+                <span className="grow">{child.label}</span>
+                {child.badge !== undefined ? (
+                  <span>({child.badge})</span>
+                ) : null}
+              </Link>
+            )}
+          </SidebarMenuSubButton>
+        </SidebarMenuSubItem>
+      ))}
+    </>
+  );
 }
 
 export function MenuItem({ item, activeKeys }: MenuItemProps) {
@@ -58,33 +115,13 @@ export function MenuItem({ item, activeKeys }: MenuItemProps) {
       ) : null}
       {item.children?.length ? (
         <SidebarMenuSub>
-          {item.children.map((child) => (
-            <SidebarMenuSubItem key={child.key} className="flex items-center">
-              <SidebarMenuSubButton
-                asChild
-                className="grow gap-0"
-                isActive={activeKeys.has(child.key)}
-              >
-                {child.disabled ? (
-                  <div>
-                    {child.icon ? child.icon : null}
-                    <span>{child.label}</span>
-                    {child.badge !== undefined ? (
-                      <span className="grow-1">({child.badge})</span>
-                    ) : null}
-                  </div>
-                ) : (
-                  <Link href={child.url || ""}>
-                    {child.icon ? child.icon : null}
-                    <span>{child.label}</span>
-                    {child.badge !== undefined ? (
-                      <span className="grow-1">({child.badge})</span>
-                    ) : null}
-                  </Link>
-                )}
-              </SidebarMenuSubButton>
-            </SidebarMenuSubItem>
-          ))}
+          {item.scrollable ? (
+            <ScrollArea className="max-h-72 overflow-y-auto">
+              <SubMenuItems items={item.children} activeKeys={activeKeys} />
+            </ScrollArea>
+          ) : (
+            <SubMenuItems items={item.children} activeKeys={activeKeys} />
+          )}
         </SidebarMenuSub>
       ) : null}
     </SidebarMenuItem>

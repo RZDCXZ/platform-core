@@ -9,7 +9,6 @@ import {
   Param,
   Patch,
   Post,
-  Put,
   Query,
   Res,
 } from "@nestjs/common";
@@ -32,11 +31,12 @@ import {
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
 import { ListProviderQuery } from "./dto/list-provider.dto";
+import { UpdateProviderChannelDto } from "./dto/update-provider-channel.dto";
 import { UpdateProviderQuotasDto } from "./dto/update-provider-quotas.dto";
 import { UpdateProviderStatusDto } from "./dto/update-provider-status.dto";
 import { UpdateProviderDto } from "./dto/update-provider.dto";
-import { ProviderQuotaConfigDoc } from "./entities/provider-quotas.entity";
 import { Provider } from "./entities/provider.entity";
+import { Quotas } from "./entities/quotas.entity";
 import { ProviderService } from "./provider.service";
 
 @ApiTags("provider")
@@ -90,17 +90,17 @@ export class ProviderController {
     description: "Get provider by provider.",
     type: Provider,
   })
-  @Get(":providerId")
-  async get(@Param("providerId") providerId: string) {
-    const provider = await this.providerService.get(providerId);
+  @Get(":searchCriteria")
+  async get(@Param("searchCriteria") searchCriteria: string) {
+    const provider = await this.providerService.get(searchCriteria);
     if (!provider)
       throw new NotFoundException({
         code: errCodes.PROVIDER_NOT_FOUND,
-        message: `provider ${providerId} not found.`,
+        message: `provider ${searchCriteria} not found.`,
         details: [
           {
             field: "providerId",
-            message: `provider ${providerId} not found.`,
+            message: `provider ${searchCriteria} not found.`,
           },
         ],
       });
@@ -116,23 +116,16 @@ export class ProviderController {
     type: Provider,
   })
   @WithProjectGuard({ module: ProjectGuardModule.PROVIDER })
-  @Patch(":providerId")
+  @Patch(":searchCriteria")
   async update(
-    @Param("providerId") providerId: string,
+    @Param("searchCriteria") searchCriteria: string,
     @Body() updateDto: UpdateProviderDto,
   ) {
-    const provider = await this.providerService.update(providerId, updateDto);
-    if (!provider)
-      throw new NotFoundException({
-        code: errCodes.PROVIDER_NOT_FOUND,
-        message: `provider ${providerId} not found.`,
-        details: [
-          {
-            field: "providerId",
-            message: `provider ${providerId} not found.`,
-          },
-        ],
-      });
+    const provider = await this.providerService.update(
+      searchCriteria,
+      updateDto,
+    );
+
     return provider;
   }
 
@@ -144,71 +137,15 @@ export class ProviderController {
     description: "Update provider status.",
     type: Provider,
   })
-  @Patch(":providerId/status")
+  @Patch(":searchCriteria/@status")
   async updateStatus(
-    @Param("providerId") providerId: string,
-    @Body() updateDto: UpdateProviderStatusDto,
+    @Param("searchCriteria") searchCriteria: string,
+    @Body() updateStatusDto: UpdateProviderStatusDto,
   ) {
     const provider = await this.providerService.updateStatus(
-      providerId,
-      updateDto,
+      searchCriteria,
+      updateStatusDto,
     );
-    if (!provider)
-      throw new NotFoundException({
-        code: errCodes.PROVIDER_NOT_FOUND,
-        message: `provider ${providerId} not found.`,
-        details: [
-          {
-            field: "providerId",
-            message: `provider ${providerId} not found.`,
-          },
-        ],
-      });
-    return provider;
-  }
-
-  /**
-   * Get provider quotas
-   */
-  @ApiOperation({ operationId: "getProviderQuotas" })
-  @ApiOkResponse({
-    description: "Get provider quotas.",
-    type: ProviderQuotaConfigDoc,
-  })
-  @Get(":providerId/quotas")
-  async getQuotas(@Param("providerId") providerId: string) {
-    const quotas = await this.providerService.getQuotas(providerId);
-    return quotas;
-  }
-
-  /**
-   * Update provider quotas
-   */
-  @ApiOperation({ operationId: "updateProviderQuotas" })
-  @ApiOkResponse({
-    description: "Update provider quotas.",
-    type: Provider,
-  })
-  @Put(":providerId/quotas")
-  async updateQuotas(
-    @Param("providerId") providerId: string,
-    @Body() updateDto: UpdateProviderQuotasDto,
-  ) {
-    const provider = await this.providerService.updateQuotas(
-      providerId,
-      updateDto,
-    );
-    if (!provider)
-      throw new NotFoundException({
-        code: errCodes.PROVIDER_NOT_FOUND,
-        message: `provider ${providerId} not found.`,
-        details: [
-          {
-            field: "providerId",
-            message: `provider ${providerId} not found.`,
-          },
-        ],
-      });
     return provider;
   }
 
@@ -218,12 +155,12 @@ export class ProviderController {
   @ApiOperation({ operationId: "deleteProvider" })
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(":providerId")
+  @Delete(":searchCriteria")
   async delete(
-    @Param("providerId") providerId: string,
+    @Param("searchCriteria") searchCriteria: string,
     @Body() deleteDto: BaseDeleteDto,
   ) {
-    await this.providerService.delete(providerId, deleteDto);
+    await this.providerService.delete(searchCriteria, deleteDto);
   }
 
   /**
@@ -234,8 +171,60 @@ export class ProviderController {
     description: "Restore provider.",
     type: Provider,
   })
-  @Post(":providerId/@restore")
-  async restore(@Param("providerId") providerId: string) {
-    return this.providerService.restore(providerId);
+  @Post(":searchCriteria/@restore")
+  async restore(@Param("searchCriteria") searchCriteria: string) {
+    return this.providerService.restore(searchCriteria);
+  }
+
+  /**
+   * Get provider quotas
+   */
+  @ApiOperation({ operationId: "getProviderQuotas" })
+  @ApiOkResponse({
+    description: "Get provider quotas.",
+    type: [Quotas],
+  })
+  @Get(":searchCriteria/quotas")
+  async getQuotas(
+    @Param("searchCriteria") searchCriteria: string,
+  ): Promise<Quotas[]> {
+    return this.providerService.getQuotas(searchCriteria);
+  }
+
+  /**
+   * Update provider quotas
+   */
+  @ApiOperation({ operationId: "updateProviderQuotas" })
+  @ApiOkResponse({
+    description: "Update provider quotas.",
+    type: Quotas,
+  })
+  @Post(":searchCriteria/@quotas")
+  async updateQuotas(
+    @Param("searchCriteria") searchCriteria: string,
+    @Body() updateQuotasDto: UpdateProviderQuotasDto,
+  ): Promise<Quotas> {
+    return this.providerService.updateQuotas(searchCriteria, updateQuotasDto);
+  }
+
+  /**
+   * Update provider channel config
+   */
+  @ApiOperation({ operationId: "updateProviderChannel" })
+  @ApiOkResponse({
+    description: "Update provider channel config.",
+    type: Provider,
+  })
+  @Post(":searchCriteria/:channelType/@update")
+  async updateProviderChannel(
+    @Param("searchCriteria") searchCriteria: string,
+    @Param("channelType") channelType: string,
+    @Body() updateProviderChannelDto: UpdateProviderChannelDto,
+  ) {
+    return this.providerService.updateChannel(
+      searchCriteria,
+      channelType,
+      updateProviderChannelDto,
+    );
   }
 }

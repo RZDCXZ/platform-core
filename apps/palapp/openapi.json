@@ -1,5 +1,5 @@
 {
-  "hash": "dc06bd61e56cd6b84f2180ca1926fe0de400819f3bf86c09eba94f0a9429dade",
+  "hash": "c6ea1f26277fb84306a71d4a3a2d2e1c89c5dabd5135df9e185f5130a0cc7801",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -7828,6 +7828,10 @@
           "pointsBalance": {
             "type": "number",
             "description": "积分余额"
+          },
+          "palId": {
+            "type": "string",
+            "description": "pal ID"
           },
           "id": {
             "type": "string",
