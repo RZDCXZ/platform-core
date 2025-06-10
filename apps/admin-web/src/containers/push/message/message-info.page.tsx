@@ -99,7 +99,7 @@ function MessageInfoPage() {
             <div key={index}>
               <Descriptions column={1}>
                 <Descriptions.Item label="语言">{s.languageCode ?? '--'}</Descriptions.Item>
-                <Descriptions.Item label="短信内容">{s.template.content ?? '--'}</Descriptions.Item>
+                {/* <Descriptions.Item label="短信内容">{s.template.content ?? '--'}</Descriptions.Item> */}
                 <Descriptions.Item label="短信签名">{s.signature ?? '--'}</Descriptions.Item>
                 <Descriptions.Item label="短信模版 ID">{s.template.id ?? '--'}</Descriptions.Item>
                 <Descriptions.Item label="模版变量">{s.variables ?? '--'}</Descriptions.Item>

@@ -1,8 +1,6 @@
 import { Card, Descriptions } from 'antd';
 import { Link, useOutletContext } from 'react-router-dom';
 
-import { toSMSTemplateTypeText } from 'src/features/push/sms-template';
-
 import { OutletContextData } from './type';
 
 function SMSTemplateInfoPage() {
@@ -15,11 +13,11 @@ function SMSTemplateInfoPage() {
           <Descriptions.Item label="所属项目">
             <Link to={`/push/projects/${smsTemplate?.project?.id}/info`}>{smsTemplate?.project?.name}</Link>
           </Descriptions.Item>
-          <Descriptions.Item label="提供商 ID">{smsTemplate.providerId ?? '--'}</Descriptions.Item>
+          {/* <Descriptions.Item label="提供商 ID">{smsTemplate.providerId ?? '--'}</Descriptions.Item> */}
           <Descriptions.Item label="提供商模版 ID">{smsTemplate.providerTemplateId ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="模版描述">{smsTemplate.description ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="模版类型">{toSMSTemplateTypeText(smsTemplate.type)}</Descriptions.Item>
-          <Descriptions.Item label="短信内容">{smsTemplate.content ?? '--'}</Descriptions.Item>
+          {/* <Descriptions.Item label="模版类型">{toSMSTemplateTypeText(smsTemplate.type)}</Descriptions.Item> */}
+          {/* <Descriptions.Item label="短信内容">{smsTemplate.content ?? '--'}</Descriptions.Item> */}
           <Descriptions.Item label="创建人">
             <Link to={`/organization/user/${smsTemplate.createBy}/info`}>{smsTemplate.createBy}</Link>
           </Descriptions.Item>

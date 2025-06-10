@@ -4,14 +4,14 @@ import type { SMSTemplate, SMSTemplateType } from './types';
 
 export function toSMSTemplate(smsTemplate: BaseSMSTemplate): SMSTemplate {
   return {
-    type: smsTemplate.type,
+    // type: smsTemplate.type,
     project: smsTemplate.project,
-    providerId: smsTemplate.providerId,
+    // providerId: smsTemplate.providerId,
     providerTemplateId: smsTemplate.providerTemplateId,
     name: smsTemplate.name,
     description: smsTemplate.description,
     id: smsTemplate.id,
-    content: smsTemplate.content,
+    // content: smsTemplate.content,
     createAt: smsTemplate.createAt,
     updateAt: smsTemplate.updateAt,
     createBy: smsTemplate.createBy,
