@@ -150,10 +150,10 @@ function ProviderInfoPage() {
   });
   // // 将数据结构调整为表格可以使用的格式
   const getArrayData = <T,>(data: T | undefined): T[] => (data ? [data] : []);
-  const smslimitData = getArrayData(provider?.channelConfig?.sms?.limits);
-  const smtpData = getArrayData(provider?.channelConfig?.email?.smtp);
-  const senderData = getArrayData(provider?.channelConfig?.email?.sender);
-  const emaillimitData = getArrayData(provider?.channelConfig?.email?.limits);
+  const smslimitData = getArrayData(provider?.channelConfig?.sms);
+  const smtpData = getArrayData(provider?.channelConfig?.email);
+  const senderData = getArrayData(provider?.channelConfig?.email);
+  const emaillimitData = getArrayData(provider?.channelConfig?.email);
 
   return (
     <>
@@ -284,7 +284,7 @@ function ProviderInfoPage() {
               <Descriptions.Item>
                 <Table columns={smslimitColumns} dataSource={smslimitData} pagination={false} size="small" />
               </Descriptions.Item>
-              <Descriptions.Item label="地区">{provider?.channelConfig?.sms?.region ?? '--'}</Descriptions.Item>
+              <Descriptions.Item label="地区">{'--'}</Descriptions.Item>
             </Descriptions>
           </Card>
         </Col>
@@ -300,9 +300,7 @@ function ProviderInfoPage() {
               <Descriptions.Item>
                 <Table columns={senderColumns} dataSource={senderData} pagination={false} size="small" />
               </Descriptions.Item>
-              <Descriptions.Item label="模版 ID 映射">
-                {provider?.channelConfig?.email?.templates ?? '--'}
-              </Descriptions.Item>
+              <Descriptions.Item label="模版 ID 映射">{'--'}</Descriptions.Item>
               <Descriptions.Item>
                 <Table columns={emaillimitColumns} dataSource={emaillimitData} pagination={false} size="small" />
               </Descriptions.Item>
