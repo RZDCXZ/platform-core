@@ -34,23 +34,16 @@ import { Device, DeviceSchema } from "./entities/device.entity";
 
 const userId = new ObjectId().toString();
 
-const mockProvider = (projectId: string): CreateProviderDto => ({
-  projectId,
+const mockProvider = (project: string): CreateProviderDto => ({
+  project,
   name: faker.string.alphanumeric(),
   type: faker.helpers.arrayElement([
-    ProviderType.JIGUANG,
-    ProviderType.UMENG,
-    ProviderType.HUOSHAN,
+    ProviderType.ALIYUN,
+    ProviderType.HUOSHANYUN,
+    ProviderType.NODEMAILER,
+    ProviderType.POSTMARK,
   ]),
   code: faker.string.alphanumeric(),
-  auth: {
-    appKey: faker.string.alphanumeric(),
-    appSecret: faker.string.alphanumeric(),
-    appId: faker.string.alphanumeric(),
-    masterSecret: faker.string.alphanumeric(),
-    accessKeyId: faker.string.alphanumeric(),
-    accessKeySecret: faker.string.alphanumeric(),
-  },
   createBy: new ObjectId().toString(),
 });
 
