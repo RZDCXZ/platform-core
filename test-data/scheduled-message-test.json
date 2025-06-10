@@ -1,0 +1,14 @@
+{
+  "projectId": "683ff17cb606fc7483679387",
+  "title": "计划发送消息测试",
+  "channelConfig": [
+    {
+      "channelType": "EMAIL",
+      "emailType": "NODEMAILER",
+      "content": "测试邮件内容"
+    }
+  ],
+  "publish": true,
+  "expiresAt": "2026-12-31T23:59:59.000Z",
+  "scheduledAt": "2025-12-25T10:00:00.000Z"
+} 

@@ -1,0 +1,13 @@
+{
+  "projectId": "683ff17cb606fc7483679387",
+  "title": "草稿消息测试",
+  "channelConfig": [
+    {
+      "channelType": "EMAIL",
+      "emailType": "NODEMAILER",
+      "content": "测试邮件内容"
+    }
+  ],
+  "publish": false,
+  "expiresAt": "2026-12-31T23:59:59.000Z"
+} 

@@ -57,7 +57,7 @@ export class MessageService {
 
       if (invalidRecipients.length > 0) {
         throw new BadRequestException({
-          code: errCodes.PROJECT_NOT_MATCH,
+          code: errCodes.VALIDATE_FAILED,
           message: `Recipients ${invalidRecipients.join(', ')} do not belong to project ${projectId}`,
           details: invalidRecipients.map((recipientId) => ({
             field: "recipient",
@@ -77,6 +77,7 @@ export class MessageService {
       expiresAt: createDto.expiresAt,
       scheduledAt: createDto.scheduledAt,
       messageStatus: createDto.publish ? MessageStatus.PENDING : MessageStatus.DRAFT,
+      jobId: createDto.publish ? `job_${Date.now()}_${Math.random().toString(36).substr(2, 9)}` : undefined,
       statusSummary: {
         recipientCount: 0,
         sentCount: 0,
