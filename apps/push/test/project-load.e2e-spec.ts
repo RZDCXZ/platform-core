@@ -71,7 +71,12 @@ export const mockProvider = (project: string): CreateProviderDto =>
       ProviderType.NODEMAILER,
       ProviderType.POSTMARK,
     ]),
-    code: faker.string.alphanumeric(),
+    code: faker.string.alphanumeric({
+      length: {
+        min: 8,
+        max: 12,
+      },
+    }),
 
     createBy: new ObjectId().toString(),
   }) as unknown as CreateProviderDto;
