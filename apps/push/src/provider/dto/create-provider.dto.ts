@@ -7,7 +7,6 @@ import { ProviderDoc } from "../entities/provider.entity";
 export class CreateProviderDto extends OmitType(ProviderDoc, [
   "project",
   "updateBy",
-  "status",
   "deleteAt",
   "deleteBy",
 ]) {

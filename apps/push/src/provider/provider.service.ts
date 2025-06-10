@@ -4,20 +4,62 @@ import {
   PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { Model } from "mongoose";
+import { lodash } from "@repo/ts-utils/lodash";
+import { isMongoId } from "class-validator";
+import { isValidObjectId, Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
 import { ListProviderQuery } from "./dto/list-provider.dto";
-import { UpdateProviderQuotasDto } from "./dto/update-provider-quotas.dto";
-import { UpdateProviderStatusDto } from "./dto/update-provider-status.dto";
 import { UpdateProviderDto } from "./dto/update-provider.dto";
-import { ProviderQuotaConfigDoc } from "./entities/provider-quotas.entity";
+import { ChannelType } from "./entities/channel-config/channel-config.entity";
 import { Provider, ProviderDocument } from "./entities/provider.entity";
+
+const buildQueryFilter = (query: ListProviderQuery) => {
+  const { channelType, ...rest } = query;
+  const typeFilter = {};
+  if (channelType && channelType.length) {
+    channelType.forEach((type) => {
+      switch (type) {
+        case ChannelType.SMS:
+          typeFilter["channelConfig.sms"] = { $exists: true };
+          break;
+        case ChannelType.MKTSMS:
+          typeFilter["channelConfig.marketSms"] = { $exists: true };
+          break;
+        case ChannelType.EMAIL:
+          typeFilter["channelConfig.email"] = { $exists: true };
+          break;
+        case ChannelType.MKTEMAIL:
+          typeFilter["channelConfig.marketEmail"] = { $exists: true };
+          break;
+        default:
+          break;
+      }
+    });
+  }
+  const {
+    limit = 10,
+    sort,
+    offset = 0,
+    filter: _filter,
+  } = buildMongooseQuery(rest);
+  const filter = !lodash.isEmpty(typeFilter)
+    ? {
+        ..._filter,
+        ...typeFilter,
+      }
+    : _filter;
+  return {
+    limit,
+    sort,
+    offset,
+    filter,
+  };
+};
 
 @Injectable()
 export class ProviderService {
@@ -27,22 +69,17 @@ export class ProviderService {
   ) {}
 
   async create(createDto: CreateProviderDto): Promise<ProviderDocument> {
-    const created = new this.ProviderModel(changeProjectDto(createDto));
+    const created = new this.ProviderModel(createDto);
     return created.save();
   }
 
   count(query: ListProviderQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeProjectDto(query));
+    const { filter } = buildQueryFilter(query);
     return this.ProviderModel.countDocuments(filter).exec();
   }
 
   list(query: ListProviderQuery): Promise<ProviderDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeProjectDto(query));
+    const { limit = 10, sort, offset = 0, filter } = buildQueryFilter(query);
     return this.ProviderModel.find(filter)
       .sort(sort)
       .skip(offset)
@@ -50,66 +87,92 @@ export class ProviderService {
       .exec();
   }
 
-  get(providerId: string): Promise<ProviderDocument | null> {
-    return this.ProviderModel.findById(providerId).exec();
+  get(searchCriteria: string): Promise<ProviderDocument | null> {
+    if (isValidObjectId(searchCriteria)) {
+      return this.ProviderModel.findById(searchCriteria).exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value }; // 构造查询条件
+        return this.ProviderModel.findOne(query).exec();
+      }
+    }
+    return Promise.resolve(null);
   }
 
   async update(
-    id: string,
+    searchCriteria: string,
     updateDto: UpdateProviderDto,
   ): Promise<ProviderDocument | null> {
-    return this.ProviderModel.findByIdAndUpdate(
-      id,
-      changeProjectDto(updateDto),
-      {
-        new: true,
-      },
-    ).exec();
-  }
-
-  async updateStatus(
-    providerId: string,
-    updateStatusDto: UpdateProviderStatusDto,
-  ) {
-    return this.ProviderModel.findByIdAndUpdate(providerId, updateStatusDto, {
-      new: true,
-    }).exec();
-  }
-
-  async getQuotas(
-    providerId: string,
-  ): Promise<ProviderQuotaConfigDoc | undefined> {
-    const provider = await this.ProviderModel.findById(providerId);
+    const provider = await this.get(searchCriteria);
     if (!provider) {
       throw new NotFoundException({
         code: errCodes.PROVIDER_NOT_FOUND,
-        message: `Provider ${providerId} not found.`,
-        details: [
+        message: `Provider ${searchCriteria} not found.`,
+        detail: [
           {
-            field: "providerId",
-            message: `Provider ${providerId} not found.`,
+            field: "searchCriteria",
+            message: `Provider ${searchCriteria} not found.`,
           },
         ],
       });
     }
-    return provider.quotas;
-  }
-
-  async updateQuotas(
-    providerId: string,
-    updateQuotasDto: UpdateProviderQuotasDto,
-  ) {
-    return this.ProviderModel.findByIdAndUpdate(
-      providerId,
-      { $set: { quotas: updateQuotasDto } },
-      {
+    if (isMongoId(searchCriteria)) {
+      return this.ProviderModel.findByIdAndUpdate(searchCriteria, updateDto, {
         new: true,
-      },
-    ).exec();
+      }).exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        return this.ProviderModel.findOneAndUpdate(query, updateDto, {
+          new: true,
+        }).exec();
+      }
+    }
+    return Promise.resolve(null);
   }
 
-  delete(id: string, deleteDto: BaseDeleteDto) {
-    return this.ProviderModel.findByIdAndUpdate(id, deleteDto).exec();
+  // async updateStatus(
+  //   providerId: string,
+  //   updateStatusDto: UpdateProviderStatusDto,
+  // ) {
+  //   return this.ProviderModel.findByIdAndUpdate(providerId, updateStatusDto, {
+  //     new: true,
+  //   }).exec();
+  // }
+
+  async delete(searchCriteria: string, deleteDto: BaseDeleteDto) {
+    const provider = await this.get(searchCriteria);
+    if (!provider) {
+      throw new NotFoundException({
+        code: errCodes.PROVIDER_NOT_FOUND,
+        message: `Provider ${searchCriteria} not found.`,
+        detail: [
+          {
+            field: "searchCriteria",
+            message: `Provider ${searchCriteria} not found.`,
+          },
+        ],
+      });
+    }
+    if (isMongoId(searchCriteria)) {
+      return this.ProviderModel.findByIdAndUpdate(searchCriteria, deleteDto, {
+        new: true,
+      }).exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        return this.ProviderModel.findOneAndUpdate(query, deleteDto, {
+          new: true,
+        }).exec();
+      }
+    }
+    return Promise.resolve(null);
   }
 
   async restore(providerId: string) {

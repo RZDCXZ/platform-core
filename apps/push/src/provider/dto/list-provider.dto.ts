@@ -10,6 +10,7 @@ import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
 import { UpdateProviderDto } from "./update-provider.dto";
+import { ChannelType } from "../entities/channel-config/channel-config.entity";
 import { ProviderStatus } from "../entities/provider.entity";
 
 const sortParams = getSortParams({});
@@ -40,4 +41,16 @@ export class ListProviderQuery extends IntersectionType(
   @IsString()
   @ApiProperty({ enum: sortParams })
   "_sort"?: (typeof sortParams)[number];
+
+  /**
+   * 渠道类型
+   */
+  @IsOptional()
+  @IsEnum(ChannelType, { each: true })
+  @ApiProperty({
+    enum: ChannelType,
+    enumName: "ChannelType",
+    isArray: true,
+  })
+  channelType?: ChannelType[];
 }

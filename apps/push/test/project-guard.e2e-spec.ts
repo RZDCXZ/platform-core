@@ -58,25 +58,20 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
   createBy: new ObjectId().toString(),
 });
 
-export const mockProvider = (projectId: string): CreateProviderDto => ({
-  projectId,
-  name: faker.string.alphanumeric(),
-  type: faker.helpers.arrayElement([
-    ProviderType.JIGUANG,
-    ProviderType.UMENG,
-    ProviderType.HUOSHAN,
-  ]),
-  code: faker.string.alphanumeric(),
-  auth: {
-    appKey: faker.string.alphanumeric(),
-    appSecret: faker.string.alphanumeric(),
-    appId: faker.string.alphanumeric(),
-    masterSecret: faker.string.alphanumeric(),
-    accessKeyId: faker.string.alphanumeric(),
-    accessKeySecret: faker.string.alphanumeric(),
-  },
-  createBy: new ObjectId().toString(),
-});
+export const mockProvider = (project: string): CreateProviderDto =>
+  ({
+    projectId: project,
+    name: faker.string.alphanumeric(),
+    type: faker.helpers.arrayElement([
+      ProviderType.ALIYUN,
+      ProviderType.HUOSHANYUN,
+      ProviderType.NODEMAILER,
+      ProviderType.POSTMARK,
+    ]),
+    code: faker.string.alphanumeric(),
+
+    createBy: new ObjectId().toString(),
+  }) as unknown as CreateProviderDto;
 
 const mockSMSTemplate = (projectId: string, providerId: string) => ({
   type: SMSTemplateType.VERIFICATION,

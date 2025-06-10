@@ -7,6 +7,7 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
+  MinLength,
   ValidateNested,
 } from "class-validator";
 import autopopulate from "mongoose-autopopulate";
@@ -60,10 +61,11 @@ export class ProviderDoc extends MongoBaseDoc {
   name!: string;
 
   /**
-   * 提供商代码(用于URL和标识)
+   * 提供商代码(用于URL和标识,不少于8位)
    */
   @IsNotEmpty()
   @IsString()
+  @MinLength(8, { message: "code 字符串长度不能少于 8 位" })
   @Prop()
   code!: string;
 

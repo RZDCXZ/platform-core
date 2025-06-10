@@ -19,6 +19,13 @@ import {
   SMSChannelConfigSchema,
 } from "./sms-channel-config.entity";
 
+export enum ChannelType {
+  SMS = "SMS",
+  MKTSMS = "MKTSMS",
+  EMAIL = "EMAIL",
+  MKTEMAIL = "MKTEMAIL",
+}
+
 /**
  * 渠道配置信息
  */

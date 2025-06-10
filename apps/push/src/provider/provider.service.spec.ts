@@ -1,5 +1,4 @@
 import { faker } from "@faker-js/faker";
-import { Provider } from "@nestjs/common";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
@@ -15,50 +14,24 @@ import {
 import { ProjectService } from "src/project/project.service";
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
-import { UpdateProviderQuotasDto } from "./dto/update-provider-quotas.dto";
-import { UpdateProviderStatusDto } from "./dto/update-provider-status.dto";
-import { ProviderQuotaResetPeriod } from "./entities/provider-quotas.entity";
 import {
+  Provider,
   ProviderSchema,
-  ProviderStatus,
   ProviderType,
 } from "./entities/provider.entity";
 import { ProviderService } from "./provider.service";
 
-const mockProvider = (projectId: string): CreateProviderDto => ({
-  projectId,
+const mockProvider = (project: string): CreateProviderDto => ({
+  project,
   name: faker.string.alphanumeric(),
   type: faker.helpers.arrayElement([
-    ProviderType.JIGUANG,
-    ProviderType.UMENG,
-    ProviderType.HUOSHAN,
+    ProviderType.ALIYUN,
+    ProviderType.HUOSHANYUN,
+    ProviderType.NODEMAILER,
+    ProviderType.POSTMARK,
   ]),
   code: faker.string.alphanumeric(),
-  auth: {
-    appKey: faker.string.alphanumeric(),
-    appSecret: faker.string.alphanumeric(),
-    appId: faker.string.alphanumeric(),
-    masterSecret: faker.string.alphanumeric(),
-    accessKeyId: faker.string.alphanumeric(),
-    accessKeySecret: faker.string.alphanumeric(),
-  },
-  quotas: {
-    appPush: {
-      limit: faker.number.int({
-        min: 1,
-        max: 10000,
-      }),
-      used: faker.number.int({
-        min: 0,
-        max: 10000,
-      }),
-      reset: faker.helpers.arrayElement([
-        "DAILY",
-        "MONTHLY",
-        "NEVER",
-      ]) as ProviderQuotaResetPeriod,
-    },
-  },
+
   createBy: new ObjectId().toString(),
 });
 
@@ -136,7 +109,7 @@ describe("ProviderService", () => {
       const project = await projectService.create(mockProject("key"));
       const toBeCreated = mockProvider(project.id);
       const provider = await providerService.create(toBeCreated);
-      const { projectId, ...rest } = toBeCreated;
+      const { project: projectId, ...rest } = toBeCreated;
 
       expect(provider).toBeDefined();
       expect(provider).toMatchObject(rest);
@@ -158,22 +131,22 @@ describe("ProviderService", () => {
     });
   });
 
-  describe("updateProviderStatus", () => {
-    it("should update a provider status", async () => {
-      const project = await projectService.create(mockProject("key"));
-      const provider = await providerService.create(mockProvider(project.id));
-      const updateDto: UpdateProviderStatusDto = {
-        status: ProviderStatus.INACTIVE,
-      };
-      const updated = await providerService.updateStatus(
-        provider.id,
-        updateDto,
-      );
+  // describe("updateProviderStatus", () => {
+  //   it("should update a provider status", async () => {
+  //     const project = await projectService.create(mockProject("key"));
+  //     const provider = await providerService.create(mockProvider(project.id));
+  //     const updateDto: UpdateProviderStatusDto = {
+  //       status: ProviderStatus.DISABLED,
+  //     };
+  //     const updated = await providerService.updateStatus(
+  //       provider.id,
+  //       updateDto,
+  //     );
 
-      expect(updated).toBeDefined();
-      expect(updated?.status).toBe(updateDto.status);
-    });
-  });
+  //     expect(updated).toBeDefined();
+  //     expect(updated?.status).toBe(updateDto.status);
+  //   });
+  // });
 
   describe("listProvider", () => {
     it("should list providers", async () => {
@@ -293,34 +266,34 @@ describe("ProviderService", () => {
     });
   });
 
-  describe("getQuotas", () => {
-    it("should get quotas", async () => {
-      const project = await projectService.create(mockProject("key"));
-      const toBeCreated = mockProvider(project.id);
-      const provider = await providerService.create(toBeCreated);
-      const quotas = await providerService.getQuotas(provider.id);
-      expect(quotas).toMatchObject(toBeCreated.quotas!);
-    });
-  });
+  // describe("getQuotas", () => {
+  //   it("should get quotas", async () => {
+  //     const project = await projectService.create(mockProject("key"));
+  //     const toBeCreated = mockProvider(project.id);
+  //     const provider = await providerService.create(toBeCreated);
+  //     const quotas = await providerService.getQuotas(provider.id);
+  //     expect(quotas).toMatchObject(toBeCreated.quotas!);
+  //   });
+  // });
 
-  describe("updateQuotas", () => {
-    it("should update quotas", async () => {
-      const project = await projectService.create(mockProject("key"));
-      const provider = await providerService.create(mockProvider(project.id));
-      const updateDto: UpdateProviderQuotasDto = {
-        appPush: {
-          limit: 1,
-          used: 1,
-          reset: ProviderQuotaResetPeriod.DAILY,
-        },
-      };
-      const updated = await providerService.updateQuotas(
-        provider.id,
-        updateDto,
-      );
+  // describe("updateQuotas", () => {
+  //   it("should update quotas", async () => {
+  //     const project = await projectService.create(mockProject("key"));
+  //     const provider = await providerService.create(mockProvider(project.id));
+  //     const updateDto: UpdateProviderQuotasDto = {
+  //       appPush: {
+  //         limit: 1,
+  //         used: 1,
+  //         reset: ProviderQuotaResetPeriod.DAILY,
+  //       },
+  //     };
+  //     const updated = await providerService.updateQuotas(
+  //       provider.id,
+  //       updateDto,
+  //     );
 
-      expect(updated).toBeDefined();
-      expect(updated?.quotas).toMatchObject(updateDto);
-    });
-  });
+  //     expect(updated).toBeDefined();
+  //     expect(updated?.quotas).toMatchObject(updateDto);
+  //   });
+  // });
 });
