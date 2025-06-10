@@ -80,6 +80,7 @@ const SMSTemplateEditor: React.FC = () => {
     ? {
         ...data,
         projectId: data?.project?.id,
+        providerId: data.provider.id,
       }
     : {};
 

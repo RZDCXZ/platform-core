@@ -88,8 +88,8 @@ function MessageInfoPage() {
           ))}
         </Card>
       ) : null}
-
-      {message.contents?.sms ? (
+ */}
+      {/* {message.contents?.sms ? (
         <Card
           title={`渠道: 短信(ID:${message.contents.sms.channel?.id ?? '--'})`}
           style={{ height: '100%', width: 'calc((100% - 24px)/2)' }}
@@ -98,7 +98,7 @@ function MessageInfoPage() {
             <div key={index}>
               <Descriptions column={1}>
                 <Descriptions.Item label="语言">{s.languageCode ?? '--'}</Descriptions.Item>
-                {/* <Descriptions.Item label="短信内容">{s.template.content ?? '--'}</Descriptions.Item> */}
+                <Descriptions.Item label="短信内容">{s.template.content ?? '--'}</Descriptions.Item>
                 <Descriptions.Item label="短信签名">{s.signature ?? '--'}</Descriptions.Item>
                 <Descriptions.Item label="短信模版 ID">{s.template.id ?? '--'}</Descriptions.Item>
                 <Descriptions.Item label="模版变量">{s.variables ?? '--'}</Descriptions.Item>
@@ -107,9 +107,9 @@ function MessageInfoPage() {
             </div>
           ))}
         </Card>
-      ) : null}
+      ) : null} */}
 
-      {message.contents?.email ? (
+      {/* {message.contents?.email ? (
         <Card
           title={`渠道: 电子邮件(ID:${message.contents.email.channel?.id ?? '--'})`}
           style={{ height: '100%', width: 'calc((100% - 24px)/2)' }}
@@ -141,8 +141,8 @@ function MessageInfoPage() {
             </div>
           ))}
         </Card>
-      ) : null}
-      {message.contents?.inbox ? (
+      ) : null} */}
+      {/* {message.contents?.inbox ? (
         <Card
           title={`渠道: 应用内消息(ID:${message.contents.inbox.channel?.id ?? '--'})`}
           style={{ height: '100%', width: 'calc((100% - 24px)/2)' }}
