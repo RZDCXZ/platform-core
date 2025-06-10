@@ -25,11 +25,11 @@ export const getMessageColumns = (props: MessageColumnsProps): AdColumnsType<Mes
       dataIndex: 'id',
       render: (id, record) => <Link to={`/push/messages/${record.id}/info`}>{id.slice(-6)}</Link>,
     },
-    {
-      title: '所属项目',
-      dataIndex: 'projectId',
-      render: (id, record) => <Link to={`/push/projects/${record?.project?.id}/info`}>{record?.project?.name}</Link>,
-    },
+    // {
+    //   title: '所属项目',
+    //   dataIndex: 'projectId',
+    //   render: (id, record) => <Link to={`/push/projects/${record?.project?.id}/info`}>{record?.project?.name}</Link>,
+    // },
     {
       title: '消息标签',
       dataIndex: 'tags',

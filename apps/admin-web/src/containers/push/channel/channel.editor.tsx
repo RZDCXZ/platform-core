@@ -86,8 +86,8 @@ const ChannelEditor: React.FC = () => {
   const initialValue = isEdit
     ? {
         ...data,
-        providerIds: data.providers.map((item) => item.id).join(','),
-        projectId: data.project.id,
+        // providerIds: data.providers.map((item) => item.id).join(','),
+        // projectId: data.project.id,
       }
     : {};
 

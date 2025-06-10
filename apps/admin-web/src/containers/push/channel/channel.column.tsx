@@ -23,11 +23,11 @@ export const getChannelColumns = (props: ChannelColumnsProps): AdColumnsType<Cha
       dataIndex: 'id',
       render: (id, record) => <Link to={`/push/channels/${record.id}/info`}>{id.slice(-6)}</Link>,
     },
-    {
-      title: '所属项目',
-      dataIndex: 'projectId',
-      render: (id, record) => <Link to={`/push/projects/${record?.project?.id}/info`}>{record?.project?.name}</Link>,
-    },
+    // {
+    //   title: '所属项目',
+    //   dataIndex: 'projectId',
+    //   render: (id, record) => <Link to={`/push/projects/${record?.project?.id}/info`}>{record?.project?.name}</Link>,
+    // },
     {
       title: '渠道类型',
       dataIndex: 'type',
