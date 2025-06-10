@@ -2,11 +2,8 @@ import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
-  IsArray,
-  IsBoolean,
   IsDate,
   IsEnum,
-  IsJSON,
   IsMongoId,
   IsNotEmpty,
   IsNumber,
@@ -14,22 +11,12 @@ import {
   IsString,
   ValidateNested,
 } from "class-validator";
+import { Document } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { Channel } from "src/channel/entities/channel.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
-import { Project } from "src/project/entities/project.entity";
-import { SMSTemplate } from "src/sms-template/entities/sms-template.entity";
-
-// 消息渠道枚举
-export enum MessageChannel {
-  APP_PUSH = "APP_PUSH",
-  SMS = "SMS",
-  EMAIL = "EMAIL",
-  INBOX = "INBOX",
-}
 
 // 消息状态枚举
 export enum MessageStatus {
@@ -38,634 +25,201 @@ export enum MessageStatus {
   SENDING = "SENDING", // 发送中
   SENT = "SENT", // 已发送
   FAILED = "FAILED", // 发送失败
-  RECALLED = "RECALLED", // 已撤回
+  REVOKED = "REVOKED", // 已撤回
   EXPIRED = "EXPIRED", // 已过期
+  DELETED = "DELETED", // 已删除
 }
 
-export enum MessagePushActionEnum {
-  URL = "URL",
-  INTERNAL_ACTION = "INTERNAL_ACTION",
+// 渠道类型枚举
+export enum ChannelType {
+  SMS = "SMS",
+  MKTSMS = "MKTSMS",
+  EMAIL = "EMAIL",
+  MKTEMAIL = "MKTEMAIL",
 }
 
-@Schema({ _id: false })
-export class AppPushContentActionDoc {
+// 邮件类型枚举
+export enum EmailType {
+  NODEMAILER = "NODEMAILER",
+  POSTMARK = "POSTMARK",
+}
+
+// 基础渠道配置
+@Schema({
+  _id: false,
+  discriminatorKey: "channelType",
+})
+export class MessageChannelConfigDoc {
+  /**
+   * 渠道类型
+   */
   @IsNotEmpty()
-  @IsEnum(MessagePushActionEnum)
+  @IsEnum(ChannelType)
   @ApiProperty({
-    enum: MessagePushActionEnum,
-    enumName: "MessagePushActionEnum",
+    enum: ChannelType,
+    enumName: "ChannelType",
   })
   @Prop()
-  type!: MessagePushActionEnum;
-
-  /**
-   * URL、深链接或内部动作
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  value!: string;
+  channelType!: ChannelType;
 }
-export const AppPushContentActionSchema = SchemaFactory.createForClass(
-  AppPushContentActionDoc,
+export const MessageChannelConfigSchema = SchemaFactory.createForClass(
+  MessageChannelConfigDoc,
 );
-export class AppPushContentAction extends AppPushContentActionDoc {}
+export class MessageChannelConfig extends MessageChannelConfigDoc {}
 
+// 短信渠道配置
 @Schema({ _id: false })
-export class AppPushContentLanguageItemDoc {
+export class SmsMsgChannelConfigDoc extends MessageChannelConfigDoc {
   /**
-   * 语言
+   * 短信模版Id
    */
   @IsNotEmpty()
   @IsString()
   @Prop()
-  languageCode!: string;
+  smsTemplateId!: string;
 
   /**
-   * 推送标题
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  title?: string;
-
-  /**
-   * 推送内容
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  body!: string;
-
-  /**
-   * 图标URL
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  icon?: string;
-
-  /**
-   * 大图URL
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  imageUrl?: string;
-
-  /**
-   * 提示音
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  sound?: string;
-
-  /**
-   * 角标数
-   */
-  @IsOptional()
-  @IsNumber()
-  @Prop()
-  badge?: number;
-
-  @IsOptional()
-  @Type(() => AppPushContentAction)
-  @Prop({ type: AppPushContentActionSchema })
-  @ValidateNested()
-  action?: AppPushContentAction;
-
-  /**
-   * 展示样式类型
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  displayType?: string;
-
-  /**
-   * 展示样式
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  displayStyle?: string;
-
-  /**
-   * 额外数据
-   */
-  @IsOptional()
-  @IsJSON()
-  @Prop()
-  extras?: string;
-}
-export const AppPushContentLanguageItemSchema = SchemaFactory.createForClass(
-  AppPushContentLanguageItemDoc,
-);
-export class AppPushContentLanguageItem extends AppPushContentLanguageItemDoc {}
-
-@Schema({ _id: false })
-export class AppPushContentDoc {
-  /**
-   * 渠道
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop({
-    type: String,
-    ref: "Channel",
-    autopopulate: true,
-  })
-  channel!: Channel;
-
-  @IsNotEmpty()
-  @Type(() => AppPushContentLanguageItem)
-  @Prop({ type: [AppPushContentLanguageItem] })
-  @ValidateNested({ each: true })
-  languageItems!: AppPushContentLanguageItem[];
-}
-
-export const AppPushContentSchema =
-  SchemaFactory.createForClass(AppPushContentDoc);
-export class AppPushContent extends AppPushContentDoc {}
-
-@Schema({ _id: false })
-export class SMSContentLanguageItemDoc {
-  /**
-   * 语言
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  languageCode!: string;
-
-  /**
-   * 短信签名
+   * 签名
    */
   @IsNotEmpty()
   @IsString()
   @Prop()
   signature!: string;
-
-  /**
-   * 短信模板
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop({
-    type: String,
-    ref: "SMSTemplate",
-    autopopulate: true,
-  })
-  template!: SMSTemplate;
-
-  /**
-   * 模板变量
-   */
-  @IsOptional()
-  @IsJSON()
-  @Prop()
-  variables?: string;
 }
-export const SMSContentLanguageItemSchema = SchemaFactory.createForClass(
-  SMSContentLanguageItemDoc,
+export const SmsMsgChannelConfigSchema = SchemaFactory.createForClass(
+  SmsMsgChannelConfigDoc,
 );
-export class SMSContentLanguageItem extends SMSContentLanguageItemDoc {}
+export class SmsMsgChannelConfig extends SmsMsgChannelConfigDoc {}
 
+// 营销短信渠道配置
 @Schema({ _id: false })
-export class SMSContentDoc {
+export class MktSmsMsgChannelConfigDoc extends MessageChannelConfigDoc {
   /**
-   * 渠道
+   * 短信模版Id
    */
   @IsNotEmpty()
-  @IsMongoId()
-  @Prop({
-    type: String,
-    ref: "Channel",
-    autopopulate: true,
-  })
-  channel!: Channel;
+  @IsString()
+  @Prop()
+  smsTemplateId!: string;
 
+  /**
+   * 签名
+   */
   @IsNotEmpty()
-  @Type(() => SMSContentLanguageItem)
-  @Prop({ type: [SMSContentLanguageItem] })
-  @ValidateNested({ each: true })
-  languageItems!: SMSContentLanguageItem[];
+  @IsString()
+  @Prop()
+  signature!: string;
 }
+export const MktSmsMsgChannelConfigSchema = SchemaFactory.createForClass(
+  MktSmsMsgChannelConfigDoc,
+);
+export class MktSmsMsgChannelConfig extends MktSmsMsgChannelConfigDoc {}
 
-export const SMSContentSchema = SchemaFactory.createForClass(SMSContentDoc);
-export class SMSContent extends SMSContentDoc {}
-
+// 邮件渠道配置
 @Schema({ _id: false })
-export class EmailAttachmentDoc {
+export class EmailMsgChannelConfigDoc extends MessageChannelConfigDoc {
   /**
-   * 附件名称
+   * 邮件类型
    */
   @IsNotEmpty()
-  @IsString()
+  @IsEnum(EmailType)
+  @ApiProperty({
+    enum: EmailType,
+    enumName: "EmailType",
+  })
   @Prop()
-  name!: string;
+  emailType!: EmailType;
 
   /**
-   * 内容类型
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  contentType!: string;
-
-  /**
-   * 附件内容
+   * 邮件内容
    */
   @IsNotEmpty()
   @IsString()
   @Prop()
   content!: string;
 }
-
-export const EmailAttachmentSchema =
-  SchemaFactory.createForClass(EmailAttachmentDoc);
-export class EmailAttachment extends EmailAttachmentDoc {}
-
-@Schema({ _id: false })
-export class EmailFromDoc {
-  /**
-   * 发件人邮箱
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  email!: string;
-
-  /**
-   * 发件人名称
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  name?: string;
-}
-export const EmailFromSchema = SchemaFactory.createForClass(EmailFromDoc);
-export class EmailFrom extends EmailFromDoc {}
-
-@Schema({ _id: false })
-export class EmailContentLanguageItemDoc {
-  /**
-   * 语言
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  languageCode!: string;
-
-  /**
-   * 邮件主题
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  subject!: string;
-
-  /**
-   * 纯文本内容
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  textBody!: string;
-
-  /**
-   * HTML内容
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  htmlBody!: string;
-
-  /**
-   * 附件
-   */
-  @IsNotEmpty()
-  @Type(() => EmailAttachment)
-  @Prop({
-    type: [EmailAttachment],
-    default: [],
-  })
-  @ValidateNested({ each: true })
-  attachments?: EmailAttachment[];
-
-  /**
-   * 发件人
-   */
-  @IsOptional()
-  @Type(() => EmailFrom)
-  @Prop({ type: EmailFromSchema })
-  @ValidateNested()
-  from?: EmailFrom;
-
-  /**
-   * 回复地址
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  replyTo?: string;
-}
-export const EmailContentLanguageItemSchema = SchemaFactory.createForClass(
-  EmailContentLanguageItemDoc,
+export const EmailMsgChannelConfigSchema = SchemaFactory.createForClass(
+  EmailMsgChannelConfigDoc,
 );
-export class EmailContentLanguageItem extends EmailContentLanguageItemDoc {}
+export class EmailMsgChannelConfig extends EmailMsgChannelConfigDoc {}
 
+// 营销邮件渠道配置
 @Schema({ _id: false })
-export class EmailContentDoc {
+export class MktEmailMsgChannelConfigDoc extends MessageChannelConfigDoc {
   /**
-   * 渠道
+   * 邮件类型
    */
   @IsNotEmpty()
-  @IsMongoId()
-  @Prop({
-    type: String,
-    ref: "Channel",
-    autopopulate: true,
+  @IsEnum(EmailType)
+  @ApiProperty({
+    enum: EmailType,
+    enumName: "EmailType",
   })
-  channel!: Channel;
+  @Prop()
+  emailType!: EmailType;
 
+  /**
+   * 邮件内容
+   */
   @IsNotEmpty()
-  @Type(() => EmailContentLanguageItem)
-  @Prop({ type: [EmailContentLanguageItem] })
-  @ValidateNested({ each: true })
-  languageItems!: EmailContentLanguageItem[];
+  @IsString()
+  @Prop()
+  content!: string;
 }
-export const EmailContentSchema = SchemaFactory.createForClass(EmailContentDoc);
-export class EmailContent extends EmailContentDoc {}
-
-export class InboxContentLanguageItemDoc {
-  /**
-   * 语言
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  languageCode!: string;
-
-  /**
-   * 标题
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  title!: string;
-
-  /**
-   * 内容
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  content?: string;
-  /**
-   * HTML内容
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  html?: string;
-
-  /**
-   * Markdown内容
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  markdown?: string;
-
-  @IsOptional()
-  @Type(() => AppPushContentAction)
-  @Prop({ type: AppPushContentActionSchema })
-  @ValidateNested()
-  action?: AppPushContentAction;
-
-  /**
-   * 是否置顶
-   */
-  @IsOptional()
-  @IsBoolean()
-  @Prop()
-  isPinned?: boolean;
-
-  /**
-   * 过期时间(秒)
-   */
-  @IsOptional()
-  @IsNumber()
-  @Prop()
-  expireAfter?: number;
-
-  /**
-   * 额外数据
-   */
-  @IsOptional()
-  @IsJSON()
-  @Prop()
-  extras?: string;
-}
-export const InboxContentLanguageItemSchema = SchemaFactory.createForClass(
-  InboxContentLanguageItemDoc,
+export const MktEmailMsgChannelConfigSchema = SchemaFactory.createForClass(
+  MktEmailMsgChannelConfigDoc,
 );
-export class InboxContentLanguageItem extends InboxContentLanguageItemDoc {}
+export class MktEmailMsgChannelConfig extends MktEmailMsgChannelConfigDoc {}
+
+// 消息发送统计信息
 @Schema({ _id: false })
-export class InboxContentDoc {
+export class StatusSummaryDoc {
   /**
-   * 渠道
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop({
-    type: String,
-    ref: "Channel",
-    autopopulate: true,
-  })
-  channel!: Channel;
-
-  @IsNotEmpty()
-  @Type(() => InboxContentLanguageItem)
-  @Prop({ type: [InboxContentLanguageItem] })
-  @ValidateNested({ each: true })
-  languageItems!: InboxContentLanguageItem[];
-}
-export const InboxContentSchema = SchemaFactory.createForClass(InboxContentDoc);
-export class InboxContent extends InboxContentDoc {}
-
-@Schema({ _id: false })
-export class MessageContentDoc {
-  @IsOptional()
-  @Type(() => AppPushContent)
-  @Prop({ type: AppPushContentSchema })
-  @ValidateNested()
-  appPush?: AppPushContent;
-
-  @IsOptional()
-  @Type(() => InboxContent)
-  @Prop({ type: InboxContentSchema })
-  @ValidateNested()
-  inbox?: InboxContent;
-
-  @IsOptional()
-  @Type(() => SMSContent)
-  @Prop({ type: SMSContentSchema })
-  @ValidateNested()
-  sms?: SMSContent;
-
-  @IsOptional()
-  @Type(() => EmailContent)
-  @Prop({ type: EmailContentSchema })
-  @ValidateNested()
-  email?: EmailContent;
-}
-export const MessageContentSchema =
-  SchemaFactory.createForClass(MessageContentDoc);
-export class MessageContent extends MessageContentDoc {}
-
-@Schema({ _id: false })
-export class MessageStatusSummaryDoc {
-  /**
-   * 总接收者数
+   * 收件人总数
    */
   @IsNotEmpty()
   @IsNumber()
-  @Prop()
-  total!: number;
+  @Prop({ default: 0 })
+  recipientCount!: number;
 
   /**
    * 发送成功数
    */
   @IsNotEmpty()
   @IsNumber()
-  @Prop()
-  sent!: number;
+  @Prop({ default: 0 })
+  sentCount!: number;
 
   /**
    * 送达数
    */
   @IsNotEmpty()
   @IsNumber()
-  @Prop()
-  delivered!: number;
+  @Prop({ default: 0 })
+  deliveredCount!: number;
 
   /**
    * 已读数
    */
   @IsNotEmpty()
   @IsNumber()
-  @Prop()
-  read!: number;
+  @Prop({ default: 0 })
+  readCount!: number;
 
   /**
    * 发送失败数量
    */
   @IsNotEmpty()
   @IsNumber()
-  @Prop()
-  failed!: number;
+  @Prop({ default: 0 })
+  failedCount!: number;
 }
-export const MessageStatusSummarySchema = SchemaFactory.createForClass(
-  MessageStatusSummaryDoc,
-);
-export class MessageStatusSummary extends MessageStatusSummaryDoc {}
+export const StatusSummarySchema =
+  SchemaFactory.createForClass(StatusSummaryDoc);
+export class StatusSummary extends StatusSummaryDoc {}
 
-@Schema({ _id: false })
-export class LastActiveTimeDoc {
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  @Prop()
-  start?: Date;
-
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  @Prop()
-  end?: Date;
-}
-export const LastActiveTimeSchema =
-  SchemaFactory.createForClass(LastActiveTimeDoc);
-export class LastActiveTime extends LastActiveTimeDoc {}
-
-@Schema({ _id: false })
-export class RecipientFilterDoc {
-  /**
-   * 最近活跃时间
-   */
-  @IsOptional()
-  @Type(() => LastActiveTime)
-  @Prop({ type: LastActiveTimeSchema })
-  @ValidateNested()
-  lastActiveTime?: LastActiveTime;
-
-  /**
-   * 平台
-   */
-  @IsOptional()
-  @IsArray()
-  @Prop({
-    type: [String],
-    default: [],
-  })
-  platform?: string[];
-}
-export const RecipientFilterSchema =
-  SchemaFactory.createForClass(RecipientFilterDoc);
-export class RecipientFilter extends RecipientFilterDoc {}
-
-@Schema({ _id: false })
-export class MessageRecipientsDoc {
-  /**
-   * 指定用户ID
-   */
-  @IsOptional()
-  @IsArray()
-  @Prop({
-    type: [String],
-    default: [],
-  })
-  userIds?: string[];
-
-  /**
-   * 用户组ID
-   */
-  @IsOptional()
-  @IsArray()
-  @Prop({
-    type: [String],
-    default: [],
-  })
-  groupIds?: string[];
-
-  /**
-   * 用户标签
-   */
-  @IsOptional()
-  @IsArray()
-  @Prop({
-    type: [String],
-    default: [],
-  })
-  tags?: string[];
-
-  /**
-   * 筛选条件
-   */
-  @IsOptional()
-  @Type(() => RecipientFilter)
-  @Prop({ type: RecipientFilterSchema })
-  @ValidateNested()
-  filter?: RecipientFilter;
-}
-export const MessageRecipientsSchema =
-  SchemaFactory.createForClass(MessageRecipientsDoc);
-export class MessageRecipients extends MessageRecipientsDoc {}
-
-@Schema({ collection: "push_messages" })
+// 消息实体
+@Schema({ collection: "message" })
 @SortFields(["scheduledAt", "expiresAt"])
 export class MessageDoc extends MongoBaseDoc {
   /**
@@ -678,7 +232,8 @@ export class MessageDoc extends MongoBaseDoc {
     ref: "Project",
     autopopulate: true,
   })
-  project!: Project;
+  project!: string; // 字符串ID引用Project
+
   /**
    * 消息标题
    */
@@ -686,15 +241,6 @@ export class MessageDoc extends MongoBaseDoc {
   @IsString()
   @Prop()
   title!: string;
-
-  /**
-   * 渠道特定内容
-   */
-  @IsOptional()
-  @Type(() => MessageContent)
-  @Prop({ type: MessageContentSchema })
-  @ValidateNested()
-  contents?: MessageContent;
 
   /**
    * 标签
@@ -705,7 +251,33 @@ export class MessageDoc extends MongoBaseDoc {
   tags?: string[];
 
   /**
-   * 发送状态
+   * 收件人id集合，为空时给项目下所有的收件人发送消息
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  @Prop({ type: [String] })
+  recipient?: string[];
+
+  /**
+   * 渠道信息配置
+   */
+  @IsNotEmpty()
+  @Type(() => MessageChannelConfig)
+  @Prop({ type: [MessageChannelConfigSchema] })
+  @ValidateNested({ each: true })
+  channelConfig!: MessageChannelConfig[];
+
+  /**
+   * 消息统计信息
+   */
+  @IsOptional()
+  @Type(() => StatusSummary)
+  @Prop({ type: StatusSummarySchema })
+  @ValidateNested()
+  statusSummary?: StatusSummary;
+
+  /**
+   * 消息状态
    */
   @IsNotEmpty()
   @IsEnum(MessageStatus)
@@ -714,16 +286,19 @@ export class MessageDoc extends MongoBaseDoc {
     enumName: "MessageStatus",
   })
   @Prop()
-  status!: MessageStatus;
-
-  @IsOptional()
-  @Type(() => MessageStatusSummary)
-  @Prop({ type: MessageStatusSummarySchema })
-  @ValidateNested()
-  statusSummary?: MessageStatusSummary;
+  messageStatus!: MessageStatus;
 
   /**
-   * 计划发送时间
+   * 消息过期时间
+   */
+  @IsNotEmpty()
+  @IsDate()
+  @Type(() => Date)
+  @Prop()
+  expiresAt!: Date;
+
+  /**
+   * 计划发送时间，为空则立即发送
    */
   @IsOptional()
   @IsDate()
@@ -732,30 +307,14 @@ export class MessageDoc extends MongoBaseDoc {
   scheduledAt?: Date;
 
   /**
-   * 消息过期时间
+   * 消息队列Id
    */
   @IsOptional()
-  @IsDate()
-  @Type(() => Date)
+  @IsString()
   @Prop()
-  expiresAt?: Date;
-
-  /**
-   * 用户选择条件，默认所有人
-   * 如果不传recipients或者当recipients={}和null时为查询所有人
-   * 如果传了内部字段则按照筛选结果计算
-   */
-  @IsOptional()
-  @Type(() => MessageRecipients)
-  @Prop({ type: MessageRecipientsSchema })
-  @ValidateNested()
-  recipients?: MessageRecipients;
-
-  @IsOptional()
-  @IsJSON()
-  @Prop()
-  extras?: string;
+  jobId?: string;
 }
+
 export const MessageSchema = helper(SchemaFactory.createForClass(MessageDoc));
 export class Message extends IntersectionType(MessageDoc, MongoEntity) {}
 export type MessageDocument = Message & Document;
