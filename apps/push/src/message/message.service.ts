@@ -11,6 +11,7 @@ import { ProjectService } from "src/project/project.service";
 import { RecipientService } from "src/recipient/recipient.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
+import { ListMessageDto } from "./dto/list-message.dto";
 import {
   ChannelType,
   Message,
@@ -95,5 +96,80 @@ export class MessageService {
 
   async get(messageId: string): Promise<MessageDocument | null> {
     return this.MessageModel.findById(messageId).exec();
+  }
+
+  async list(queryDto: ListMessageDto): Promise<MessageDocument[]> {
+    const filter: any = {};
+
+    // 项目ID过滤
+    if (queryDto.projectId) {
+      filter.project = queryDto.projectId;
+    }
+
+    // 标题过滤（模糊匹配）
+    if (queryDto.title) {
+      filter.title = { $regex: queryDto.title, $options: 'i' };
+    }
+
+    // 标签过滤（包含任一标签）
+    if (queryDto.tags && queryDto.tags.length > 0) {
+      filter.tags = { $in: queryDto.tags };
+    }
+
+    // 渠道类型过滤（检查channelConfig中是否包含指定类型）
+    if (queryDto.channelTypes && queryDto.channelTypes.length > 0) {
+      filter.channelConfig = {
+        $elemMatch: {
+          channelType: { $in: queryDto.channelTypes }
+        }
+      };
+    }
+
+    // 消息状态过滤
+    if (queryDto.messageStatus && queryDto.messageStatus.length > 0) {
+      filter.messageStatus = { $in: queryDto.messageStatus };
+    }
+
+    // 过期时间范围过滤
+    const expiresAtFilter: any = {};
+    if (queryDto.expiresAt_gt) {
+      expiresAtFilter.$gt = queryDto.expiresAt_gt;
+    }
+    if (queryDto.expiresAt_gte) {
+      expiresAtFilter.$gte = queryDto.expiresAt_gte;
+    }
+    if (queryDto.expiresAt_lt) {
+      expiresAtFilter.$lt = queryDto.expiresAt_lt;
+    }
+    if (queryDto.expiresAt_lte) {
+      expiresAtFilter.$lte = queryDto.expiresAt_lte;
+    }
+    if (Object.keys(expiresAtFilter).length > 0) {
+      filter.expiresAt = expiresAtFilter;
+    }
+
+    // 计划发送时间范围过滤
+    const scheduledAtFilter: any = {};
+    if (queryDto.scheduledAt_gt) {
+      scheduledAtFilter.$gt = queryDto.scheduledAt_gt;
+    }
+    if (queryDto.scheduledAt_gte) {
+      scheduledAtFilter.$gte = queryDto.scheduledAt_gte;
+    }
+    if (queryDto.scheduledAt_lt) {
+      scheduledAtFilter.$lt = queryDto.scheduledAt_lt;
+    }
+    if (queryDto.scheduledAt_lte) {
+      scheduledAtFilter.$lte = queryDto.scheduledAt_lte;
+    }
+    if (Object.keys(scheduledAtFilter).length > 0) {
+      filter.scheduledAt = scheduledAtFilter;
+    }
+
+    return this.MessageModel
+      .find(filter)
+      .populate('project')  // auto populate project
+      .sort({ createAt: -1 })  // 按创建时间倒序
+      .exec();
   }
 } 
