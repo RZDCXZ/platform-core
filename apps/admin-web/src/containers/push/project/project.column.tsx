@@ -29,11 +29,6 @@ export const getProjectColumns = (props: ProjectColumnsProps): AdColumnsType<Pus
       render: (val) => val || '--',
     },
     {
-      title: '合作伙伴',
-      dataIndex: 'partner',
-      render: (val) => val || '--',
-    },
-    {
       title: '图标',
       dataIndex: 'icon',
       render: (value) => (value ? <img src={value} alt="icon" width={20} height={20} /> : <div />),
