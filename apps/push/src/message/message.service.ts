@@ -15,7 +15,6 @@ import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageDto } from "./dto/list-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
-  ChannelType,
   Message,
   MessageDocument,
   MessageStatus,
@@ -27,24 +26,28 @@ export class MessageService {
     @InjectModel(Message.name)
     private readonly MessageModel: Model<MessageDocument>,
     private readonly projectService: ProjectService,
-    private readonly recipientService: RecipientService,
+    private readonly recipientService: RecipientService
   ) {}
 
-    // 在MessageService中添加
+  // 在MessageService中添加
   async onModuleInit() {
     // 创建collection和索引
     await this.MessageModel.createCollection();
     await this.MessageModel.syncIndexes();
-    console.log('Message collection and indexes created');
+    console.log("Message collection and indexes created");
   }
 
   async create(createDto: CreateMessageDto): Promise<MessageDocument> {
     const projectId = createDto.projectId;
 
     // 验证收件人是否属于该项目
-    if (createDto.recipient && Array.isArray(createDto.recipient) && createDto.recipient.length > 0) {
+    if (
+      createDto.recipient &&
+      Array.isArray(createDto.recipient) &&
+      createDto.recipient.length > 0
+    ) {
       const invalidRecipients: string[] = [];
-      
+
       for (const recipientId of createDto.recipient) {
         try {
           const recipient = await this.recipientService.get(recipientId);
@@ -61,7 +64,9 @@ export class MessageService {
       if (invalidRecipients.length > 0) {
         throw new BadRequestException({
           code: errCodes.VALIDATE_FAILED,
-          message: `Recipients ${invalidRecipients.join(', ')} do not belong to project ${projectId}`,
+          message: `Recipients ${invalidRecipients.join(
+            ", "
+          )} do not belong to project ${projectId}`,
           details: invalidRecipients.map((recipientId) => ({
             field: "recipient",
             message: `Recipient ${recipientId} does not belong to project ${projectId}`,
@@ -79,8 +84,12 @@ export class MessageService {
       channelConfig: createDto.channelConfig,
       expiresAt: createDto.expiresAt,
       scheduledAt: createDto.scheduledAt,
-      messageStatus: createDto.publish ? MessageStatus.PENDING : MessageStatus.DRAFT,
-      jobId: createDto.publish ? `job_${Date.now()}_${Math.random().toString(36).substr(2, 9)}` : undefined,
+      messageStatus: createDto.publish
+        ? MessageStatus.PENDING
+        : MessageStatus.DRAFT,
+      jobId: createDto.publish
+        ? `job_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+        : undefined,
       statusSummary: {
         recipientCount: 0,
         sentCount: 0,
@@ -97,7 +106,7 @@ export class MessageService {
   }
 
   async get(messageId: string): Promise<MessageDocument | null> {
-    return this.MessageModel.findById(messageId).populate('project').exec();
+    return this.MessageModel.findById(messageId).populate("project").exec();
   }
 
   async list(queryDto: ListMessageDto): Promise<MessageDocument[]> {
@@ -110,7 +119,7 @@ export class MessageService {
 
     // 标题过滤（模糊匹配）
     if (queryDto.title) {
-      filter.title = { $regex: queryDto.title, $options: 'i' };
+      filter.title = { $regex: queryDto.title, $options: "i" };
     }
 
     // 标签过滤（包含任一标签）
@@ -122,8 +131,8 @@ export class MessageService {
     if (queryDto.channelTypes && queryDto.channelTypes.length > 0) {
       filter.channelConfig = {
         $elemMatch: {
-          channelType: { $in: queryDto.channelTypes }
-        }
+          channelType: { $in: queryDto.channelTypes },
+        },
       };
     }
 
@@ -168,17 +177,16 @@ export class MessageService {
       filter.scheduledAt = scheduledAtFilter;
     }
 
-    return this.MessageModel
-      .find(filter)
-      .populate('project')  // auto populate project
-      .sort({ createAt: -1 })  // 按创建时间倒序
+    return this.MessageModel.find(filter)
+      .populate("project") // auto populate project
+      .sort({ createAt: -1 }) // 按创建时间倒序
       .exec();
   }
 
   async delete(messageId: string): Promise<void> {
     // 首先查找消息
     const message = await this.MessageModel.findById(messageId).exec();
-    
+
     if (!message) {
       throw new NotFoundException({
         code: errCodes.MESSAGE_NOT_FOUND,
@@ -187,7 +195,11 @@ export class MessageService {
     }
 
     // 检查消息状态是否允许删除
-    const allowedStatuses = [MessageStatus.DRAFT, MessageStatus.FAILED, MessageStatus.EXPIRED];
+    const allowedStatuses = [
+      MessageStatus.DRAFT,
+      MessageStatus.FAILED,
+      MessageStatus.EXPIRED,
+    ];
     if (!allowedStatuses.includes(message.messageStatus)) {
       throw new ConflictException({
         code: errCodes.MESSAGE_STATUS_INVALID,
@@ -205,8 +217,10 @@ export class MessageService {
 
   async send(messageId: string): Promise<MessageDocument> {
     // 首先查找消息
-    const message = await this.MessageModel.findById(messageId).populate('project').exec();
-    
+    const message = await this.MessageModel.findById(messageId)
+      .populate("project")
+      .exec();
+
     if (!message) {
       throw new NotFoundException({
         code: errCodes.MESSAGE_NOT_FOUND,
@@ -235,14 +249,16 @@ export class MessageService {
     // 暂时更新消息状态为SENDING
     message.messageStatus = MessageStatus.SENDING;
     message.updateAt = new Date();
-    
+
     return message.save();
   }
 
   async recall(messageId: string): Promise<MessageDocument> {
     // 首先查找消息
-    const message = await this.MessageModel.findById(messageId).populate('project').exec();
-    
+    const message = await this.MessageModel.findById(messageId)
+      .populate("project")
+      .exec();
+
     if (!message) {
       throw new NotFoundException({
         code: errCodes.MESSAGE_NOT_FOUND,
@@ -271,14 +287,17 @@ export class MessageService {
     // 更新消息状态为REVOKED
     message.messageStatus = MessageStatus.REVOKED;
     message.updateAt = new Date();
-    
+
     return message.save();
   }
 
-  async update(messageId: string, updateDto: UpdateMessageDto): Promise<MessageDocument> {
+  async update(
+    messageId: string,
+    updateDto: UpdateMessageDto
+  ): Promise<MessageDocument> {
     // 首先查找消息
     const message = await this.MessageModel.findById(messageId).exec();
-    
+
     if (!message) {
       throw new NotFoundException({
         code: errCodes.MESSAGE_NOT_FOUND,
@@ -302,9 +321,13 @@ export class MessageService {
     const projectId = updateDto.projectId || message.project.toString();
 
     // 验证收件人是否属于该项目（如果提供了收件人）
-    if (updateDto.recipient && Array.isArray(updateDto.recipient) && updateDto.recipient.length > 0) {
+    if (
+      updateDto.recipient &&
+      Array.isArray(updateDto.recipient) &&
+      updateDto.recipient.length > 0
+    ) {
       const invalidRecipients: string[] = [];
-      
+
       for (const recipientId of updateDto.recipient) {
         try {
           const recipient = await this.recipientService.get(recipientId);
@@ -321,7 +344,9 @@ export class MessageService {
       if (invalidRecipients.length > 0) {
         throw new BadRequestException({
           code: errCodes.VALIDATE_FAILED,
-          message: `Recipients ${invalidRecipients.join(', ')} do not belong to project ${projectId}`,
+          message: `Recipients ${invalidRecipients.join(
+            ", "
+          )} do not belong to project ${projectId}`,
           details: invalidRecipients.map((recipientId) => ({
             field: "recipient",
             message: `Recipient ${recipientId} does not belong to project ${projectId}`,
@@ -354,8 +379,12 @@ export class MessageService {
     }
 
     // 更新消息状态和相关字段
-    message.messageStatus = updateDto.publish ? MessageStatus.PENDING : MessageStatus.DRAFT;
-    message.jobId = updateDto.publish ? `job_${Date.now()}_${Math.random().toString(36).substr(2, 9)}` : undefined;
+    message.messageStatus = updateDto.publish
+      ? MessageStatus.PENDING
+      : MessageStatus.DRAFT;
+    message.jobId = updateDto.publish
+      ? `job_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+      : undefined;
     message.updateAt = new Date();
 
     // 重置状态统计
@@ -371,4 +400,4 @@ export class MessageService {
 
     return message.save();
   }
-} 
+}

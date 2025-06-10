@@ -1,6 +1,5 @@
 import {
   Body,
-  ConflictException,
   Controller,
   Delete,
   Get,
@@ -23,6 +22,7 @@ import {
 } from "@nestjs/swagger";
 
 import { errCodes } from "src/common";
+
 import { ProjectGuardModule, WithProjectGuard } from "../project/project.guard";
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageDto } from "./dto/list-message.dto";
@@ -79,8 +79,8 @@ export class MessageController {
   @ApiNotFoundResponse({
     description: "Message not found.",
   })
-  @Get(':messageId')
-  async get(@Param('messageId') messageId: string) {
+  @Get(":messageId")
+  async get(@Param("messageId") messageId: string) {
     const message = await this.messageService.get(messageId);
     if (!message) {
       throw new NotFoundException({
@@ -104,8 +104,8 @@ export class MessageController {
   @ApiConflictResponse({
     description: "Message status invalid for deletion.",
   })
-  @Delete(':messageId')
-  async delete(@Param('messageId') messageId: string) {
+  @Delete(":messageId")
+  async delete(@Param("messageId") messageId: string) {
     await this.messageService.delete(messageId);
     // 返回 204 No Content（无内容响应）
   }
@@ -124,8 +124,8 @@ export class MessageController {
   @ApiConflictResponse({
     description: "Message status invalid for sending.",
   })
-  @Post(':messageId/@send')
-  async send(@Param('messageId') messageId: string) {
+  @Post(":messageId/@send")
+  async send(@Param("messageId") messageId: string) {
     const message = await this.messageService.send(messageId);
     return message;
   }
@@ -144,8 +144,8 @@ export class MessageController {
   @ApiConflictResponse({
     description: "Message status invalid for recall.",
   })
-  @Post(':messageId/@recall')
-  async recall(@Param('messageId') messageId: string) {
+  @Post(":messageId/@recall")
+  async recall(@Param("messageId") messageId: string) {
     const message = await this.messageService.recall(messageId);
     return message;
   }
@@ -167,9 +167,12 @@ export class MessageController {
   @ApiBadRequestResponse({
     description: "Validation failed.",
   })
-  @Patch(':messageId')
-  async update(@Param('messageId') messageId: string, @Body() updateDto: UpdateMessageDto) {
+  @Patch(":messageId")
+  async update(
+    @Param("messageId") messageId: string,
+    @Body() updateDto: UpdateMessageDto,
+  ) {
     const message = await this.messageService.update(messageId, updateDto);
     return message;
   }
-} 
+}

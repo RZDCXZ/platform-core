@@ -8,30 +8,33 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
-  ValidateNested,
   registerDecorator,
   ValidationOptions,
   ValidationArguments,
 } from "class-validator";
 
-import { MessageChannelConfig, MessageDoc, ChannelType } from "../entities/message.entity";
+import {
+  MessageChannelConfig,
+  MessageDoc,
+  ChannelType,
+} from "../entities/message.entity";
 
 // 自定义验证器：验证渠道配置
 function IsValidChannelConfig(validationOptions?: ValidationOptions) {
-  return function (object: Object, propertyName: string) {
+  return function (object: object, propertyName: string) {
     registerDecorator({
-      name: 'isValidChannelConfig',
+      name: "isValidChannelConfig",
       target: object.constructor,
       propertyName: propertyName,
       options: validationOptions,
       validator: {
-        validate(value: any, args: ValidationArguments) {
+        validate(value: any) {
           if (!Array.isArray(value)) {
             return false;
           }
 
           for (const config of value) {
-            if (!config || typeof config !== 'object') {
+            if (!config || typeof config !== "object") {
               return false;
             }
 
@@ -62,8 +65,8 @@ function IsValidChannelConfig(validationOptions?: ValidationOptions) {
 
           return true;
         },
-        defaultMessage(args: ValidationArguments) {
-          return '渠道配置验证失败：SMS/MKTSMS渠道需要smsTemplateId和signature；EMAIL/MKTEMAIL渠道需要emailType和content';
+        defaultMessage() {
+          return "渠道配置验证失败：SMS/MKTSMS渠道需要smsTemplateId和signature；EMAIL/MKTEMAIL渠道需要emailType和content";
         },
       },
     });
@@ -72,20 +75,20 @@ function IsValidChannelConfig(validationOptions?: ValidationOptions) {
 
 // 自定义验证器：验证签名是否在项目供应商中存在（假验证，永远返回true）
 function IsValidSignature(validationOptions?: ValidationOptions) {
-  return function (object: Object, propertyName: string) {
+  return function (object: object, propertyName: string) {
     registerDecorator({
-      name: 'isValidSignature',
+      name: "isValidSignature",
       target: object.constructor,
       propertyName: propertyName,
       options: validationOptions,
       validator: {
-        validate(value: any, args: ValidationArguments) {
+        validate(value: any) {
           if (!Array.isArray(value)) {
             return false;
           }
 
           for (const config of value) {
-            if (!config || typeof config !== 'object') {
+            if (!config || typeof config !== "object") {
               continue;
             }
 
@@ -97,7 +100,7 @@ function IsValidSignature(validationOptions?: ValidationOptions) {
               // const projectId = dto.projectId;
               // const signature = config.signature;
               // 查询项目供应商中是否存在该signature
-              
+
               // 假验证：永远返回true
               return true;
             }
@@ -105,8 +108,8 @@ function IsValidSignature(validationOptions?: ValidationOptions) {
 
           return true;
         },
-        defaultMessage(args: ValidationArguments) {
-          return 'signature必须在该项目的供应商中存在';
+        defaultMessage() {
+          return "signature必须在该项目的供应商中存在";
         },
       },
     });
@@ -115,15 +118,14 @@ function IsValidSignature(validationOptions?: ValidationOptions) {
 
 // 自定义验证器：验证时间字段
 function IsValidDatetime(validationOptions?: ValidationOptions) {
-  return function (object: Object, propertyName: string) {
+  return function (object: object, propertyName: string) {
     registerDecorator({
-      name: 'isValidDatetime',
+      name: "isValidDatetime",
       target: object.constructor,
       propertyName: propertyName,
       options: validationOptions,
       validator: {
-        validate(value: any, args: ValidationArguments) {
-          const dto = args.object as any;
+        validate(value: any) {
           const now = new Date();
 
           // 如果有值，必须大于当前时间
@@ -143,9 +145,9 @@ function IsValidDatetime(validationOptions?: ValidationOptions) {
 
 // 自定义验证器：验证过期时间必须大于计划时间
 function IsExpiresAtValid(validationOptions?: ValidationOptions) {
-  return function (object: Object, propertyName: string) {
+  return function (object: object, propertyName: string) {
     registerDecorator({
-      name: 'isExpiresAtValid',
+      name: "isExpiresAtValid",
       target: object.constructor,
       propertyName: propertyName,
       options: validationOptions,
@@ -153,7 +155,9 @@ function IsExpiresAtValid(validationOptions?: ValidationOptions) {
         validate(value: any, args: ValidationArguments) {
           const dto = args.object as any;
           const expiresAt = new Date(value);
-          const scheduledAt = dto.scheduledAt ? new Date(dto.scheduledAt) : null;
+          const scheduledAt = dto.scheduledAt
+            ? new Date(dto.scheduledAt)
+            : null;
 
           // 如果有计划时间，过期时间必须大于计划时间
           if (scheduledAt && expiresAt <= scheduledAt) {
@@ -162,8 +166,8 @@ function IsExpiresAtValid(validationOptions?: ValidationOptions) {
 
           return true;
         },
-        defaultMessage(args: ValidationArguments) {
-          return 'expiresAt必须大于scheduledAt';
+        defaultMessage() {
+          return "expiresAt必须大于scheduledAt";
         },
       },
     });
@@ -202,10 +206,10 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  @ApiProperty({ 
-    description: "标签", 
-    type: [String], 
-    required: false 
+  @ApiProperty({
+    description: "标签",
+    type: [String],
+    required: false,
   })
   tags?: string[];
 
@@ -215,10 +219,10 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  @ApiProperty({ 
-    description: "收件人id集合，为空时给项目下所有的收件人发送消息", 
-    type: [String], 
-    required: false 
+  @ApiProperty({
+    description: "收件人id集合，为空时给项目下所有的收件人发送消息",
+    type: [String],
+    required: false,
   })
   recipient?: string[];
 
@@ -228,14 +232,15 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
   @IsNotEmpty()
   @IsArray()
   @IsValidChannelConfig({
-    message: '渠道配置验证失败：SMS/MKTSMS渠道需要smsTemplateId和signature；EMAIL/MKTEMAIL渠道需要emailType和content'
+    message:
+      "渠道配置验证失败：SMS/MKTSMS渠道需要smsTemplateId和signature；EMAIL/MKTEMAIL渠道需要emailType和content",
   })
   @IsValidSignature({
-    message: 'signature必须在该项目的供应商中存在'
+    message: "signature必须在该项目的供应商中存在",
   })
-  @ApiProperty({ 
+  @ApiProperty({
     description: "渠道信息配置",
-    type: [MessageChannelConfig]
+    type: [MessageChannelConfig],
   })
   channelConfig!: any[];
 
@@ -245,8 +250,8 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
   @IsNotEmpty()
   @IsDate()
   @Type(() => Date)
-  @IsValidDatetime({ message: 'expiresAt必须大于当前时间' })
-  @IsExpiresAtValid({ message: 'expiresAt必须大于scheduledAt' })
+  @IsValidDatetime({ message: "expiresAt必须大于当前时间" })
+  @IsExpiresAtValid({ message: "expiresAt必须大于scheduledAt" })
   @ApiProperty({ description: "消息过期时间" })
   expiresAt!: Date;
 
@@ -256,10 +261,10 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  @IsValidDatetime({ message: 'scheduledAt必须大于当前时间' })
-  @ApiProperty({ 
-    description: "计划发送时间，为空则立即发送", 
-    required: false 
+  @IsValidDatetime({ message: "scheduledAt必须大于当前时间" })
+  @ApiProperty({
+    description: "计划发送时间，为空则立即发送",
+    required: false,
   })
   scheduledAt?: Date;
 
@@ -270,4 +275,4 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
   @IsBoolean()
   @ApiProperty({ description: "是否发送状态" })
   publish!: boolean;
-} 
+}

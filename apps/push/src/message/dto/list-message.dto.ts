@@ -18,9 +18,9 @@ export class ListMessageDto {
   @IsOptional()
   @IsMongoId()
   @Expose({ name: "project" })
-  @ApiPropertyOptional({ 
+  @ApiPropertyOptional({
     description: "项目ID",
-    name: "project"
+    name: "project",
   })
   projectId?: string;
 
@@ -38,9 +38,9 @@ export class ListMessageDto {
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  @ApiPropertyOptional({ 
-    description: "标签", 
-    type: [String]
+  @ApiPropertyOptional({
+    description: "标签",
+    type: [String],
   })
   tags?: string[];
 
@@ -50,10 +50,10 @@ export class ListMessageDto {
   @IsOptional()
   @IsArray()
   @IsEnum(ChannelType, { each: true })
-  @ApiPropertyOptional({ 
+  @ApiPropertyOptional({
     description: "渠道类型",
     enum: ChannelType,
-    isArray: true
+    isArray: true,
   })
   channelTypes?: ChannelType[];
 
@@ -63,10 +63,10 @@ export class ListMessageDto {
   @IsOptional()
   @IsArray()
   @IsEnum(MessageStatus, { each: true })
-  @ApiPropertyOptional({ 
+  @ApiPropertyOptional({
     description: "消息状态",
     enum: MessageStatus,
-    isArray: true
+    isArray: true,
   })
   messageStatus?: MessageStatus[];
 
@@ -141,4 +141,4 @@ export class ListMessageDto {
   @Type(() => Date)
   @ApiPropertyOptional({ description: "计划发送时间小于等于" })
   scheduledAt_lte?: Date;
-} 
+}

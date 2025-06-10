@@ -13,7 +13,7 @@ export class LoadMessageMiddleware implements NestMiddleware {
   async use(req: Request, res: Response, next: NextFunction) {
     const messageId = req.params.messageId;
     let message: Message | undefined;
-    
+
     if (messageId) {
       try {
         message = (await this.messageService.get(messageId)) as Message;
@@ -37,4 +37,4 @@ export class LoadMessageMiddleware implements NestMiddleware {
     }
     next();
   }
-} 
+}
