@@ -1,5 +1,6 @@
 import fs from "fs";
 import os from "os";
+import path from "path";
 import { Readable, Stream } from "stream";
 
 import {
@@ -208,6 +209,10 @@ export class DeviceScheduleService {
   }
 
   appendMultipleLines(filePath: string, lines: string[]) {
+    // 确保目录存在
+    if (!fs.existsSync(path.dirname(filePath))) {
+      fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    }
     fs.appendFileSync(filePath, lines.join(os.EOL), {
       encoding: "utf-8",
     });

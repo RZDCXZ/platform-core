@@ -113,7 +113,7 @@ export class ErpSyncProcessor {
     } catch (error) {
       job.log(`erp sync error: ${error}`);
       result.success = false;
-      result.message = error.toString();
+      result.message = (error as any).message;
       this.deviceScheduleService.appendMultipleLines(logPath, [
         `同步异常：${error}`,
       ]);
