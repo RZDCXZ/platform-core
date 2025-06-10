@@ -9,9 +9,66 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
+  registerDecorator,
+  ValidationOptions,
+  ValidationArguments,
 } from "class-validator";
 
-import { MessageChannelConfig, MessageDoc } from "../entities/message.entity";
+import { MessageChannelConfig, MessageDoc, ChannelType } from "../entities/message.entity";
+
+// 自定义验证器：验证渠道配置
+function IsValidChannelConfig(validationOptions?: ValidationOptions) {
+  return function (object: Object, propertyName: string) {
+    registerDecorator({
+      name: 'isValidChannelConfig',
+      target: object.constructor,
+      propertyName: propertyName,
+      options: validationOptions,
+      validator: {
+        validate(value: any, args: ValidationArguments) {
+          if (!Array.isArray(value)) {
+            return false;
+          }
+
+          for (const config of value) {
+            if (!config || typeof config !== 'object') {
+              return false;
+            }
+
+            const { channelType } = config;
+
+            switch (channelType) {
+              case ChannelType.SMS:
+              case ChannelType.MKTSMS:
+                // SMS和MKTSMS渠道需要smsTemplateId和signature
+                if (!config.smsTemplateId || !config.signature) {
+                  return false;
+                }
+                break;
+
+              case ChannelType.EMAIL:
+              case ChannelType.MKTEMAIL:
+                // EMAIL和MKTEMAIL渠道需要emailType和content
+                if (!config.emailType || !config.content) {
+                  return false;
+                }
+                break;
+
+              default:
+                // 未知的渠道类型
+                return false;
+            }
+          }
+
+          return true;
+        },
+        defaultMessage(args: ValidationArguments) {
+          return '渠道配置验证失败：SMS/MKTSMS渠道需要smsTemplateId和signature；EMAIL/MKTEMAIL渠道需要emailType和content';
+        },
+      },
+    });
+  };
+}
 
 export class CreateMessageDto extends OmitType(MessageDoc, [
   "project",
@@ -70,6 +127,9 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
    */
   @IsNotEmpty()
   @IsArray()
+  @IsValidChannelConfig({
+    message: '渠道配置验证失败：SMS/MKTSMS渠道需要smsTemplateId和signature；EMAIL/MKTEMAIL渠道需要emailType和content'
+  })
   @ApiProperty({ 
     description: "渠道信息配置",
     type: [MessageChannelConfig]
