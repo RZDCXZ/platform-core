@@ -2334,17 +2334,13 @@ export type ListSmsTemplatesData = {
          */
         deleteAt_lte?: Date;
         /**
-         * 模板描述
-         */
-        description?: string;
-        /**
-         * 按id筛选
+         * ID
          */
         id?: Array<(string)>;
         /**
-         * 模板名称 模糊查询
+         * 短信模板名称
          */
-        name_like?: string;
+        name?: string;
         /**
          * 是否只包含已删除的数据
          */

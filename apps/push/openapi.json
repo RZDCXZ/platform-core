@@ -1,5 +1,5 @@
 {
-  "hash": "08f2790b3ad10a0bf999d0161df2ec7230abb65a34008a49a1384a38a42fa5cc",
+  "hash": "0a30f57da356a287e745922745684fcd3f7d6fe097edb74144a464b5794f0ee9",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -569,31 +569,10 @@
             }
           },
           {
-            "name": "id",
+            "name": "name",
             "required": false,
             "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "name_like",
-            "required": false,
-            "in": "query",
-            "description": "模板名称 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "description",
-            "required": false,
-            "in": "query",
-            "description": "模板描述",
+            "description": "短信模板名称",
             "schema": {
               "type": "string"
             }
@@ -605,6 +584,18 @@
             "description": "提供商模板 ID",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "ID",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
