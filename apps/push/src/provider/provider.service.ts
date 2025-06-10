@@ -2,6 +2,7 @@ import {
   Injectable,
   NotFoundException,
   PreconditionFailedException,
+  BadRequestException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { lodash } from "@repo/ts-utils/lodash";
@@ -14,10 +15,13 @@ import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
 import { ListProviderQuery } from "./dto/list-provider.dto";
+import { UpdateProviderChannelDto } from "./dto/update-provider-channel.dto";
+import { UpdateProviderQuotasDto } from "./dto/update-provider-quotas.dto";
 import { UpdateProviderStatusDto } from "./dto/update-provider-status.dto";
 import { UpdateProviderDto } from "./dto/update-provider.dto";
 import { ChannelType } from "./entities/channel-config/channel-config.entity";
 import { Provider, ProviderDocument } from "./entities/provider.entity";
+import { Quotas } from "./entities/quotas.entity";
 
 const buildQueryFilter = (query: ListProviderQuery) => {
   const { channelType: _channelType, ...rest } = query;
@@ -134,7 +138,7 @@ export class ProviderService {
       throw new NotFoundException({
         code: errCodes.PROVIDER_NOT_FOUND,
         message: `Provider ${searchCriteria} not found.`,
-        detail: [
+        details: [
           {
             field: "searchCriteria",
             message: `Provider ${searchCriteria} not found.`,
@@ -176,7 +180,7 @@ export class ProviderService {
       throw new NotFoundException({
         code: errCodes.PROVIDER_NOT_FOUND,
         message: `Provider ${searchCriteria} not found.`,
-        detail: [
+        details: [
           {
             field: "searchCriteria",
             message: `Provider ${searchCriteria} not found.`,
@@ -193,7 +197,7 @@ export class ProviderService {
       throw new NotFoundException({
         code: errCodes.PROVIDER_NOT_FOUND,
         message: `Provider ${searchCriteria} not found.`,
-        detail: [
+        details: [
           {
             field: "searchCriteria",
             message: `Provider ${searchCriteria} not found.`,
@@ -218,34 +222,44 @@ export class ProviderService {
     return Promise.resolve(null);
   }
 
-  async restore(providerId: string) {
-    const provider = await this.ProviderModel.findById(providerId);
+  async restore(searchCriteria: string) {
+    let provider: ProviderDocument | null = null;
+    if (isMongoId(searchCriteria)) {
+      provider = await this.ProviderModel.findById(searchCriteria);
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        provider = await this.ProviderModel.findOne(query);
+      }
+    }
     if (!provider) {
       throw new NotFoundException({
         code: errCodes.PROVIDER_NOT_FOUND,
-        message: `Provider ${providerId} not found.`,
+        message: `Provider ${searchCriteria} not found.`,
         details: [
           {
-            field: "providerId",
-            message: `Provider ${providerId} not found.`,
+            field: "searchCriteria",
+            message: `Provider ${searchCriteria} not found.`,
           },
         ],
       });
     }
-    if (!provider?.deleteBy || !provider?.deleteAt) {
+    if (!provider.deleteBy || !provider.deleteAt) {
       throw new PreconditionFailedException({
         code: errCodes.PROVIDER_CANNOT_RESTORE,
-        message: `Provider ${providerId} is not deleted and cannot be restored.`,
+        message: `Provider ${searchCriteria} is not deleted and cannot be restored.`,
         details: [
           {
-            field: "providerId",
-            message: `Provider ${providerId} is not in a deleted state.`,
+            field: "searchCriteria",
+            message: `Provider ${searchCriteria} is not in a deleted state.`,
           },
         ],
       });
     }
     return this.ProviderModel.findByIdAndUpdate(
-      providerId,
+      provider.id,
       {
         $unset: {
           deleteBy: 1,
@@ -254,5 +268,237 @@ export class ProviderService {
       },
       { new: true },
     ).exec();
+  }
+
+  async getQuotas(searchCriteria: string): Promise<Quotas[]> {
+    let provider: ProviderDocument | null = null;
+    if (isMongoId(searchCriteria)) {
+      provider = await this.ProviderModel.findById(searchCriteria);
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        provider = await this.ProviderModel.findOne(query);
+      }
+    }
+    if (!provider) {
+      throw new NotFoundException({
+        code: errCodes.PROVIDER_NOT_FOUND,
+        message: `Provider ${searchCriteria} not found.`,
+        details: [
+          {
+            field: "searchCriteria",
+            message: `Provider ${searchCriteria} not found.`,
+          },
+        ],
+      });
+    }
+    const channelConfig = provider.channelConfig || {};
+    const quotas: Quotas[] = [];
+    if (channelConfig.sms) {
+      quotas.push({
+        type: ChannelType.SMS,
+        limit: channelConfig.sms.limit,
+        used: channelConfig.sms.used ?? 0,
+        reset: channelConfig.sms.reset,
+      });
+    }
+    if (channelConfig.marketSms) {
+      quotas.push({
+        type: ChannelType.MKTSMS,
+        limit: channelConfig.marketSms.limit,
+        used: channelConfig.marketSms.used ?? 0,
+        reset: channelConfig.marketSms.reset,
+      });
+    }
+    if (channelConfig.email) {
+      quotas.push({
+        type: ChannelType.EMAIL,
+        limit: channelConfig.email.limit,
+        used: channelConfig.email.used ?? 0,
+        reset: channelConfig.email.reset,
+      });
+    }
+    if (channelConfig.marketEmail) {
+      quotas.push({
+        type: ChannelType.MKTEMAIL,
+        limit: channelConfig.marketEmail.limit,
+        used: channelConfig.marketEmail.used ?? 0,
+        reset: channelConfig.marketEmail.reset,
+      });
+    }
+    return quotas;
+  }
+
+  async updateQuotas(
+    searchCriteria: string,
+    updateQuotasDto: UpdateProviderQuotasDto,
+  ): Promise<Quotas> {
+    let provider: ProviderDocument | null = null;
+    if (isMongoId(searchCriteria)) {
+      provider = await this.ProviderModel.findById(searchCriteria);
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        provider = await this.ProviderModel.findOne(query);
+      }
+    }
+    if (!provider) {
+      throw new NotFoundException({
+        code: errCodes.PROVIDER_NOT_FOUND,
+        message: `Provider ${searchCriteria} not found.`,
+        details: [
+          {
+            field: "searchCriteria",
+            message: `Provider ${searchCriteria} not found.`,
+          },
+        ],
+      });
+    }
+    const channelConfig = provider.channelConfig || {};
+    switch (updateQuotasDto.type) {
+      case ChannelType.SMS:
+        if (channelConfig.sms) {
+          channelConfig.sms.limit = updateQuotasDto.limit;
+          channelConfig.sms.used = updateQuotasDto.used;
+          channelConfig.sms.reset = updateQuotasDto.reset;
+        }
+        break;
+      case ChannelType.MKTSMS:
+        if (channelConfig.marketSms) {
+          channelConfig.marketSms.limit = updateQuotasDto.limit;
+          channelConfig.marketSms.used = updateQuotasDto.used;
+          channelConfig.marketSms.reset = updateQuotasDto.reset;
+        }
+        break;
+      case ChannelType.EMAIL:
+        if (channelConfig.email) {
+          channelConfig.email.limit = updateQuotasDto.limit;
+          channelConfig.email.used = updateQuotasDto.used;
+          channelConfig.email.reset = updateQuotasDto.reset;
+        }
+        break;
+      case ChannelType.MKTEMAIL:
+        if (channelConfig.marketEmail) {
+          channelConfig.marketEmail.limit = updateQuotasDto.limit;
+          channelConfig.marketEmail.used = updateQuotasDto.used;
+          channelConfig.marketEmail.reset = updateQuotasDto.reset;
+        }
+        break;
+      default:
+        break;
+    }
+    await provider.save();
+    return updateQuotasDto;
+  }
+
+  async updateChannel(
+    searchCriteria: string,
+    channelType: string,
+    updateChannelDto: UpdateProviderChannelDto,
+  ): Promise<ProviderDocument> {
+    let provider: ProviderDocument | null = null;
+    if (isMongoId(searchCriteria)) {
+      provider = await this.ProviderModel.findById(searchCriteria);
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        provider = await this.ProviderModel.findOne(query);
+      }
+    }
+    if (!provider) {
+      throw new NotFoundException({
+        code: errCodes.PROVIDER_NOT_FOUND,
+        message: `Provider ${searchCriteria} not found.`,
+        details: [
+          {
+            field: "searchCriteria",
+            message: `Provider ${searchCriteria} not found.`,
+          },
+        ],
+      });
+    }
+    const channelConfig = provider.channelConfig || {};
+    switch (channelType) {
+      case ChannelType.SMS:
+        if (!updateChannelDto.sms) {
+          throw new BadRequestException({
+            code: errCodes.VALIDATION_FAILED,
+            message: "sms cannot be empty",
+            details: [
+              {
+                field: "sms",
+                message: "sms cannot be empty",
+              },
+            ],
+          });
+        }
+        channelConfig.sms = updateChannelDto.sms;
+        break;
+      case ChannelType.MKTSMS:
+        if (!updateChannelDto.marketSms) {
+          throw new BadRequestException({
+            code: errCodes.VALIDATION_FAILED,
+            message: "marketSms cannot be empty",
+            details: [
+              {
+                field: "marketSms",
+                message: "marketSms cannot be empty",
+              },
+            ],
+          });
+        }
+        channelConfig.marketSms = updateChannelDto.marketSms;
+        break;
+      case ChannelType.EMAIL:
+        if (!updateChannelDto.email) {
+          throw new BadRequestException({
+            code: errCodes.VALIDATION_FAILED,
+            message: "email cannot be empty",
+            details: [
+              {
+                field: "email",
+                message: "email cannot be empty",
+              },
+            ],
+          });
+        }
+        channelConfig.email = updateChannelDto.email;
+        break;
+      case ChannelType.MKTEMAIL:
+        if (!updateChannelDto.marketEmail) {
+          throw new BadRequestException({
+            code: errCodes.VALIDATION_FAILED,
+            message: "marketEmail cannot be empty",
+            details: [
+              {
+                field: "marketEmail",
+                message: "marketEmail cannot be empty",
+              },
+            ],
+          });
+        }
+        channelConfig.marketEmail = updateChannelDto.marketEmail;
+        break;
+      default:
+        throw new BadRequestException({
+          code: errCodes.VALIDATION_FAILED,
+          message: `unsupported channelType: ${channelType}`,
+          details: [
+            {
+              field: "channelType",
+              message: `unsupported channelType: ${channelType}`,
+            },
+          ],
+        });
+    }
+    provider.channelConfig = channelConfig;
+    await provider.save();
+    return provider;
   }
 }

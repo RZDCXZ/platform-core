@@ -14,6 +14,8 @@ import {
 import { ProjectService } from "src/project/project.service";
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
+import { ResetPeriod } from "./entities/channel-config/base-channel-config.entity";
+import { ChannelType } from "./entities/channel-config/channel-config.entity";
 import {
   Provider,
   ProviderSchema,
@@ -266,34 +268,103 @@ describe("ProviderService", () => {
     });
   });
 
-  // describe("getQuotas", () => {
-  //   it("should get quotas", async () => {
-  //     const project = await projectService.create(mockProject("key"));
-  //     const toBeCreated = mockProvider(project.id);
-  //     const provider = await providerService.create(toBeCreated);
-  //     const quotas = await providerService.getQuotas(provider.id);
-  //     expect(quotas).toMatchObject(toBeCreated.quotas!);
-  //   });
-  // });
+  describe("getQuotas", () => {
+    it("should get quotas", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      // 手动初始化 channelConfig.sms
+      provider.channelConfig = {
+        sms: {
+          enabled: true,
+          signatures: ["test"],
+          limit: 100,
+          used: 10,
+          reset: ResetPeriod.DAY,
+        },
+      };
+      await provider.save();
+      const quotas = await providerService.getQuotas(provider.id);
+      expect(quotas).toBeDefined();
+      expect(Array.isArray(quotas)).toBe(true);
+      expect(quotas[0]).toMatchObject({
+        type: "SMS",
+        limit: 100,
+        used: 10,
+        reset: "DAY",
+      });
+    });
+  });
 
-  // describe("updateQuotas", () => {
-  //   it("should update quotas", async () => {
-  //     const project = await projectService.create(mockProject("key"));
-  //     const provider = await providerService.create(mockProvider(project.id));
-  //     const updateDto: UpdateProviderQuotasDto = {
-  //       appPush: {
-  //         limit: 1,
-  //         used: 1,
-  //         reset: ProviderQuotaResetPeriod.DAILY,
-  //       },
-  //     };
-  //     const updated = await providerService.updateQuotas(
-  //       provider.id,
-  //       updateDto,
-  //     );
+  describe("updateQuotas", () => {
+    it("should update quotas", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      // 初始化 channelConfig.sms
+      provider.channelConfig = {
+        sms: {
+          enabled: true,
+          signatures: ["test"],
+          limit: 100,
+          used: 10,
+          reset: ResetPeriod.DAY,
+        },
+      };
+      await provider.save();
+      const updateDto = {
+        type: ChannelType.SMS,
+        limit: 200,
+        used: 20,
+        reset: ResetPeriod.MONTH,
+      };
+      const updated = await providerService.updateQuotas(
+        provider.id,
+        updateDto,
+      );
+      expect(updated).toBeDefined();
+      expect(updated).toMatchObject(updateDto);
+      const quotas = await providerService.getQuotas(provider.id);
+      expect(quotas[0]).toMatchObject(updateDto);
+    });
+  });
 
-  //     expect(updated).toBeDefined();
-  //     expect(updated?.quotas).toMatchObject(updateDto);
-  //   });
-  // });
+  describe("updateChannel", () => {
+    it("should update sms channel config", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        sms: {
+          enabled: true,
+          signatures: ["test"],
+          limit: 100,
+          used: 10,
+          reset: ResetPeriod.DAY,
+        },
+      };
+      await provider.save();
+      const updateDto = {
+        sms: {
+          enabled: false,
+          signatures: ["updated"],
+          limit: 200,
+          used: 20,
+          reset: ResetPeriod.MONTH,
+        },
+      };
+      const updated = await providerService.updateChannel(
+        provider.id,
+        ChannelType.SMS,
+        updateDto,
+      );
+      expect(updated.channelConfig?.sms).toMatchObject(updateDto.sms);
+    });
+
+    it("should throw BadRequestException if sms is missing", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      await provider.save();
+      await expect(
+        providerService.updateChannel(provider.id, ChannelType.SMS, {}),
+      ).rejects.toThrowError(/sms cannot be empty/);
+    });
+  });
 });
