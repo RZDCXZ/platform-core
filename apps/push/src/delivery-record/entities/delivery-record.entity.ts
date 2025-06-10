@@ -14,15 +14,9 @@ import {
 } from "class-validator";
 import autopopulate from "mongoose-autopopulate";
 
-import { Channel } from "src/channel/entities/channel.entity";
 import { helper } from "src/lib/mongoose-helper";
-import {
-  AppPushContentLanguageItem,
-  EmailContentLanguageItem,
-  InboxContentLanguageItem,
-  MessageChannel,
-  SMSContentLanguageItem,
-} from "src/message/entities/message.entity";
+import { Channel } from "src/channel/entities/channel.entity";
+import { ChannelType } from "src/message/entities/message.entity";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
 
@@ -38,8 +32,11 @@ export enum DeliveryStatus {
   EXPIRED = "EXPIRED", // 已过期
 }
 
+// 基础内容类
+class BaseContentLanguageItem {}
+
 @Schema({ _id: false })
-export class DeliveryRecordAppPushContentDoc extends AppPushContentLanguageItem {
+export class DeliveryRecordAppPushContentDoc extends BaseContentLanguageItem {
   /**
    * 渠道
    */
@@ -59,7 +56,7 @@ export const DeliveryRecordAppPushContentSchema = SchemaFactory.createForClass(
 export class DeliveryRecordAppPushContent extends DeliveryRecordAppPushContentDoc {}
 
 @Schema({ _id: false })
-export class DeliveryRecordSMSContentDoc extends SMSContentLanguageItem {
+export class DeliveryRecordSMSContentDoc extends BaseContentLanguageItem {
   /**
    * 渠道
    */
@@ -79,7 +76,7 @@ export const DeliveryRecordSMSContentSchema = SchemaFactory.createForClass(
 export class DeliveryRecordSMSContent extends DeliveryRecordSMSContentDoc {}
 
 @Schema({ _id: false })
-export class DeliveryRecordEmailContentDoc extends EmailContentLanguageItem {
+export class DeliveryRecordEmailContentDoc extends BaseContentLanguageItem {
   /**
    * 渠道
    */
@@ -98,7 +95,7 @@ export const DeliveryRecordEmailContentSchema = SchemaFactory.createForClass(
 export class DeliveryRecordEmailContent extends DeliveryRecordEmailContentDoc {}
 
 @Schema({ _id: false })
-export class DeliveryRecordInboxContentDoc extends InboxContentLanguageItem {
+export class DeliveryRecordInboxContentDoc extends BaseContentLanguageItem {
   /**
    * 渠道
    */
@@ -189,13 +186,13 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
    * 渠道类型
    */
   @IsNotEmpty()
-  @IsEnum(MessageChannel)
+  @IsEnum(ChannelType)
   @ApiProperty({
-    enum: MessageChannel,
-    enumName: "MessageChannel",
+    enum: ChannelType,
+    enumName: "ChannelType",
   })
   @Prop()
-  channel!: MessageChannel;
+  channel!: ChannelType;
 
   /**
    * 支持的语言列表

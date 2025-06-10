@@ -6,7 +6,7 @@ import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
-import { MessageChannel } from "src/message/entities/message.entity";
+import { ChannelType } from "src/message/entities/message.entity";
 import { CreateProjectDto } from "src/project/dto/create-project.dto";
 import {
   Project,
@@ -67,7 +67,7 @@ const mockChannel = (
   projectId,
   providerIds,
   status: ChannelStatus.ACTIVE,
-  type: "APP_PUSH" as MessageChannel,
+  type: "APP_PUSH" as any,
   name: faker.string.uuid(),
   createBy: new ObjectId().toString(),
 });

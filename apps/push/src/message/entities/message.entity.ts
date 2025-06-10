@@ -32,6 +32,7 @@ export enum MessageStatus {
 
 // 渠道类型枚举
 export enum ChannelType {
+  APP_PUSH = "APP_PUSH",
   SMS = "SMS",
   MKTSMS = "MKTSMS",
   EMAIL = "EMAIL",
@@ -42,6 +43,12 @@ export enum ChannelType {
 export enum EmailType {
   NODEMAILER = "NODEMAILER",
   POSTMARK = "POSTMARK",
+}
+
+// 消息推送动作枚举
+export enum MessagePushActionEnum {
+  URL = "URL",
+  INTERNAL_ACTION = "INTERNAL_ACTION",
 }
 
 // 基础渠道配置

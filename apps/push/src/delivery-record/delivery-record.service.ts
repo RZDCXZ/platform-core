@@ -89,14 +89,14 @@ export class DeliveryRecordService {
         });
       }
 
-      if (message.project.id !== projectId) {
+      if ((message.project as any).id !== projectId) {
         throw new NotFoundException({
           code: errCodes.PROJECT_NOT_MATCH,
-          message: `Message(messageId: ${message.id})'s projectId ${message.project.id} not match with deliveryRecord's projectId ${projectId}.`,
+          message: `Message(messageId: ${message.id})'s projectId ${(message.project as any).id} not match with deliveryRecord's projectId ${projectId}.`,
           details: [
             {
               field: "messageId",
-              message: `Message(messageId: ${message.id})'s projectId ${message.project.id} not match with deliveryRecord's projectId ${projectId}.`,
+              message: `Message(messageId: ${message.id})'s projectId ${(message.project as any).id} not match with deliveryRecord's projectId ${projectId}.`,
             },
           ],
         });
