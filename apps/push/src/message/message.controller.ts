@@ -20,6 +20,7 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 
+import { errCodes } from "src/common";
 import { ProjectGuardModule, WithProjectGuard } from "../project/project.guard";
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageDto } from "./dto/list-message.dto";
@@ -80,7 +81,7 @@ export class MessageController {
     const message = await this.messageService.get(messageId);
     if (!message) {
       throw new NotFoundException({
-        code: 'MESSAGE_NOT_FOUND',
+        code: errCodes.MESSAGE_NOT_FOUND,
         message: `Message with ID ${messageId} not found`,
       });
     }
@@ -123,6 +124,26 @@ export class MessageController {
   @Post(':messageId/@send')
   async send(@Param('messageId') messageId: string) {
     const message = await this.messageService.send(messageId);
+    return message;
+  }
+
+  /**
+   * Recall message by ID
+   */
+  @ApiOperation({ operationId: "recallMessage" })
+  @ApiCreatedResponse({
+    description: "Message recalled successfully.",
+    type: Message,
+  })
+  @ApiNotFoundResponse({
+    description: "Message not found.",
+  })
+  @ApiConflictResponse({
+    description: "Message status invalid for recall.",
+  })
+  @Post(':messageId/@recall')
+  async recall(@Param('messageId') messageId: string) {
+    const message = await this.messageService.recall(messageId);
     return message;
   }
 } 

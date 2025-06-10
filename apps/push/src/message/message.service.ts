@@ -237,4 +237,40 @@ export class MessageService {
     
     return message.save();
   }
+
+  async recall(messageId: string): Promise<MessageDocument> {
+    // 首先查找消息
+    const message = await this.MessageModel.findById(messageId).populate('project').exec();
+    
+    if (!message) {
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `Message with ID ${messageId} not found`,
+      });
+    }
+
+    // 检查消息状态是否为PENDING或SENDING
+    const allowedStatuses = [MessageStatus.PENDING, MessageStatus.SENDING];
+    if (!allowedStatuses.includes(message.messageStatus)) {
+      throw new ConflictException({
+        code: errCodes.MESSAGE_STATUS_INVALID,
+        message: `Cannot recall message with status ${message.messageStatus}. Only PENDING or SENDING messages can be recalled.`,
+        details: {
+          currentStatus: message.messageStatus,
+          allowedStatuses: allowedStatuses,
+        },
+      });
+    }
+
+    // TODO: 实际的撤回消息逻辑
+    // 1. 如果消息正在发送中，需要停止发送任务
+    // 2. 如果有关联的jobId，需要取消相关的异步任务
+    // 3. 可能需要通知相关服务停止处理该消息
+
+    // 更新消息状态为REVOKED
+    message.messageStatus = MessageStatus.REVOKED;
+    message.updateAt = new Date();
+    
+    return message.save();
+  }
 } 
