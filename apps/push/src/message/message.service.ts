@@ -95,7 +95,7 @@ export class MessageService {
   }
 
   async get(messageId: string): Promise<MessageDocument | null> {
-    return this.MessageModel.findById(messageId).exec();
+    return this.MessageModel.findById(messageId).populate('project').exec();
   }
 
   async list(queryDto: ListMessageDto): Promise<MessageDocument[]> {

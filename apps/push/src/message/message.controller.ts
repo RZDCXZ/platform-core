@@ -2,12 +2,15 @@ import {
   Body,
   Controller,
   Get,
+  NotFoundException,
+  Param,
   Post,
   Query,
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
+  ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
@@ -55,5 +58,28 @@ export class MessageController {
   async list(@Query() queryDto: ListMessageDto) {
     const messages = await this.messageService.list(queryDto);
     return messages;
+  }
+
+  /**
+   * Get message by ID
+   */
+  @ApiOperation({ operationId: "getMessage" })
+  @ApiOkResponse({
+    description: "Get message details.",
+    type: Message,
+  })
+  @ApiNotFoundResponse({
+    description: "Message not found.",
+  })
+  @Get(':messageId')
+  async get(@Param('messageId') messageId: string) {
+    const message = await this.messageService.get(messageId);
+    if (!message) {
+      throw new NotFoundException({
+        code: 'MESSAGE_NOT_FOUND',
+        message: `Message with ID ${messageId} not found`,
+      });
+    }
+    return message;
   }
 } 
