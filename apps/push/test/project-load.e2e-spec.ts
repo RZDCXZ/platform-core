@@ -42,7 +42,6 @@ import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
 import { Provider, ProviderType } from "src/provider/entities/provider.entity";
 import { CreateRecipientDto } from "src/recipient/dto/create-recipient.dto";
 import { Recipient } from "src/recipient/entities/recipient.entity";
-import { CreateSMSTemplateDto } from "src/sms-template/dto/create-sms-template.dto";
 import {
   SMSTemplate,
   SMSTemplateType,
@@ -82,11 +81,8 @@ export const mockProvider = (projectId: string): CreateProviderDto => ({
   createBy: new ObjectId().toString(),
 });
 
-const mockSMSTemplate = (
-  projectId: string,
-  providerId: string,
-): CreateSMSTemplateDto => ({
-  type: SMSTemplateType.CAPTCHA,
+const mockSMSTemplate = (projectId: string, providerId: string) => ({
+  type: SMSTemplateType.VERIFICATION,
   projectId,
   providerId,
   providerTemplateId: faker.string.alphanumeric(),
