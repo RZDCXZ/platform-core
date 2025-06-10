@@ -24,14 +24,14 @@ type FormUploadWithResourceProps<T extends FieldValues> = Omit<
   allowedResourceTypes?: ResourceSelectType[];
   presetLabelKeys?: PresetLabelKey[];
   onSyncResourceInfo?: (data: ResourceInfoEditSchemaType) => void;
-  onlySync?: boolean; // 是否只同步到资源库
+  showInfoEdit?: boolean; // 是否显示信息编辑功能，默认为false
 };
 
 export function FormUploadWithResource<T extends FieldValues>({
   allowedResourceTypes,
   presetLabelKeys,
   onSyncResourceInfo,
-  onlySync = true,
+  showInfoEdit = false,
   ...rest
 }: FormUploadWithResourceProps<T>) {
   const { control, name } = rest;
@@ -72,16 +72,17 @@ export function FormUploadWithResource<T extends FieldValues>({
               };
             },
           },
-          !isEmpty && {
-            label: "信息",
-            icon: <FileType2 size={18} />,
-            onClick: () => {
-              setShowMediaAssetsInfoModal(true);
+          !isEmpty &&
+            showInfoEdit && {
+              label: "信息",
+              icon: <FileType2 size={18} />,
+              onClick: () => {
+                setShowMediaAssetsInfoModal(true);
+              },
             },
-          },
         ] as UploadMediaCustomAction[]
       ).filter(Boolean),
-    [isEmpty],
+    [isEmpty, showInfoEdit],
   );
 
   return (
@@ -113,7 +114,7 @@ export function FormUploadWithResource<T extends FieldValues>({
           open={showResourceSelectModal}
         />
       ) : null}
-      {showMediaAssetsInfoModal ? (
+      {showMediaAssetsInfoModal && showInfoEdit ? (
         <ResourceInfoEditModal
           onClose={() => {
             setShowMediaAssetsInfoModal(false);
@@ -122,9 +123,7 @@ export function FormUploadWithResource<T extends FieldValues>({
           onSubmit={(data: ResourceInfoEditSchemaType) =>
             onSyncResourceInfo?.(data)
           }
-          presetLabelKeys={presetLabelKeys}
           defaultValues={defaultResourceInfo}
-          onlySync={onlySync}
         />
       ) : null}
     </>
