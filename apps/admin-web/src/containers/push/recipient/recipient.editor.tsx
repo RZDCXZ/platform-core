@@ -36,7 +36,6 @@ const RecipientEditor: React.FC = () => {
   };
   const onFailure = (err: ApiError) => {
     const ne = passPushApiErrors(err, apiErrorMap);
-    console.log(ne);
     if (ne.keys) {
       ne.keys.forEach((key) =>
         form.setFields([{ name: key.includes('.') ? key.split('.') : key, errors: [ne.message[key]] }])
