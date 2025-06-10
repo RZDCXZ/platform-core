@@ -49,6 +49,13 @@ export class PalAppMembershipDoc {
   @IsNumber()
   @Type(() => Number)
   pointsBalance?: number;
+
+  /**
+   * pal ID
+   */
+  @IsOptional()
+  @IsString()
+  palId?: string;
 }
 
 export class PalAppMembership extends IntersectionType(
@@ -68,6 +75,7 @@ export class PalAppMembership extends IntersectionType(
     palappMembership.updateAt = membership.updateAt;
     palappMembership.updateBy = membership.updateBy;
     palappMembership.pointsBalance = membership.pointBalance;
+    palappMembership.palId = membership.palId;
     return removeUndefinedProperties(palappMembership);
   }
 }

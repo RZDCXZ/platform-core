@@ -113,6 +113,9 @@ export class FigurineCardService {
   }
   async count(query: ListFigurineCardQuery): Promise<number> {
     const { characterId, figurineId, ...restQuery } = query;
+    if (query.useBy && String(query.useBy_exists) === "false") {
+      return 0;
+    }
     // 查询符合 characterId 的 figurineIds
     const figurineIds = await this.getFigurineIdsFromQuery(
       characterId,
@@ -122,12 +125,16 @@ export class FigurineCardService {
     const finalFilter = {
       ...filter,
       ...(figurineIds && { figurine: { $in: figurineIds } }),
+      ...(query.useBy && { useBy: query.useBy }),
     };
     return this.figurineCardModel.countDocuments(finalFilter).exec();
   }
 
   async list(query: ListFigurineCardQuery): Promise<FigurineCardDocument[]> {
     const { characterId, figurineId, ...restQuery } = query;
+    if (query.useBy && String(query.useBy_exists) === "false") {
+      return [];
+    }
     // 查询符合 characterId 的 figurineIds
     const figurineIds = await this.getFigurineIdsFromQuery(
       characterId,
@@ -142,6 +149,7 @@ export class FigurineCardService {
     const finalFilter = {
       ...filter,
       ...(figurineIds && { figurine: { $in: figurineIds } }),
+      ...(query.useBy && { useBy: query.useBy }),
     };
     return this.figurineCardModel
       .find(finalFilter)

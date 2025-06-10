@@ -1066,6 +1066,10 @@ export type PalAppMembership = {
      */
     pointsBalance?: number;
     /**
+     * pal ID
+     */
+    palId?: string;
+    /**
      * Entity id
      */
     id: string;
