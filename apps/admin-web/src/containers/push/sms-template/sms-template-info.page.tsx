@@ -16,7 +16,7 @@ function SMSTemplateInfoPage() {
             <Link to={`/push/projects/${smsTemplate?.project?.id}/info`}>{smsTemplate?.project?.name}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="提供商 ID">
-            <Link to={`/push/providers/${smsTemplate?.provider?.id}/info`}>{smsTemplate.provider.id ?? '--'}</Link>
+            <Link to={`/push/providers/${smsTemplate?.provider?.id}/info`}>{smsTemplate?.provider?.id ?? '--'}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="提供商模版 ID">{smsTemplate.providerTemplateId ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="模版名称">{smsTemplate.name ?? '--'}</Descriptions.Item>
