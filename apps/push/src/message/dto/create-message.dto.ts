@@ -70,6 +70,63 @@ function IsValidChannelConfig(validationOptions?: ValidationOptions) {
   };
 }
 
+// 自定义验证器：验证时间字段
+function IsValidDatetime(validationOptions?: ValidationOptions) {
+  return function (object: Object, propertyName: string) {
+    registerDecorator({
+      name: 'isValidDatetime',
+      target: object.constructor,
+      propertyName: propertyName,
+      options: validationOptions,
+      validator: {
+        validate(value: any, args: ValidationArguments) {
+          const dto = args.object as any;
+          const now = new Date();
+
+          // 如果有值，必须大于当前时间
+          if (value && new Date(value) <= now) {
+            return false;
+          }
+
+          return true;
+        },
+        defaultMessage(args: ValidationArguments) {
+          return `${args.property}必须大于当前时间`;
+        },
+      },
+    });
+  };
+}
+
+// 自定义验证器：验证过期时间必须大于计划时间
+function IsExpiresAtValid(validationOptions?: ValidationOptions) {
+  return function (object: Object, propertyName: string) {
+    registerDecorator({
+      name: 'isExpiresAtValid',
+      target: object.constructor,
+      propertyName: propertyName,
+      options: validationOptions,
+      validator: {
+        validate(value: any, args: ValidationArguments) {
+          const dto = args.object as any;
+          const expiresAt = new Date(value);
+          const scheduledAt = dto.scheduledAt ? new Date(dto.scheduledAt) : null;
+
+          // 如果有计划时间，过期时间必须大于计划时间
+          if (scheduledAt && expiresAt <= scheduledAt) {
+            return false;
+          }
+
+          return true;
+        },
+        defaultMessage(args: ValidationArguments) {
+          return 'expiresAt必须大于scheduledAt';
+        },
+      },
+    });
+  };
+}
+
 export class CreateMessageDto extends OmitType(MessageDoc, [
   "project",
   "statusSummary",
@@ -142,6 +199,8 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
   @IsNotEmpty()
   @IsDate()
   @Type(() => Date)
+  @IsValidDatetime({ message: 'expiresAt必须大于当前时间' })
+  @IsExpiresAtValid({ message: 'expiresAt必须大于scheduledAt' })
   @ApiProperty({ description: "消息过期时间" })
   expiresAt!: Date;
 
@@ -151,6 +210,7 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
   @IsOptional()
   @IsDate()
   @Type(() => Date)
+  @IsValidDatetime({ message: 'scheduledAt必须大于当前时间' })
   @ApiProperty({ 
     description: "计划发送时间，为空则立即发送", 
     required: false 
