@@ -17,8 +17,8 @@ const sortParams = getSortParams({});
 export class ListSMSTemplateQuery extends IntersectionType(
   PickType(UpdateSMSTemplateDto, [
     "description",
-    "projectId",
-    "providerId",
+    "project",
+    "provider",
     "providerTemplateId",
   ]),
   OmitType(QueryDto, ["_sort"]),

@@ -1,5 +1,5 @@
 {
-  "hash": "687a003e2a5d372106843bebd802ed642971e2174750c4014783cee343353c21",
+  "hash": "08f2790b3ad10a0bf999d0161df2ec7230abb65a34008a49a1384a38a42fa5cc",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -525,6 +525,24 @@
         "description": "List smsTemplates",
         "parameters": [
           {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "providerId",
+            "required": false,
+            "in": "query",
+            "description": "提供商ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "type",
             "required": false,
             "in": "query",
@@ -581,28 +599,10 @@
             }
           },
           {
-            "name": "projectId",
-            "required": false,
-            "in": "query",
-            "description": "项目ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "providerId",
-            "required": false,
-            "in": "query",
-            "description": "提供商ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "providerTemplateId",
             "required": false,
             "in": "query",
-            "description": "提供商侧的模板ID",
+            "description": "提供商模板 ID",
             "schema": {
               "type": "string"
             }
@@ -4503,10 +4503,10 @@
       },
       "SMSTemplateType": {
         "type": "string",
-        "description": "模板类型",
+        "description": "提供商类型，枚举值",
         "enum": [
-          "CAPTCHA",
-          "NOTICE",
+          "VERIFICATION",
+          "NOTIFICATION",
           "MARKETING"
         ]
       },
@@ -4524,139 +4524,27 @@
             "type": "string",
             "description": "提供商ID"
           },
-          "providerTemplateId": {
-            "type": "string",
-            "description": "提供商侧的模板ID"
-          },
           "name": {
             "type": "string",
-            "description": "模板名称"
+            "description": "短信模板名称"
+          },
+          "providerTemplateId": {
+            "type": "string",
+            "description": "提供商模板 ID"
           },
           "description": {
             "type": "string",
             "description": "模板描述"
-          },
-          "content": {
-            "type": "string",
-            "description": "短信内容"
           }
         },
         "required": [
           "type",
           "projectId",
           "providerId",
-          "providerTemplateId",
           "name",
+          "providerTemplateId",
           "description"
         ]
-      },
-      "SMSTemplate": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/SMSTemplateType"
-          },
-          "project": {
-            "description": "项目",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Project"
-              }
-            ]
-          },
-          "providerId": {
-            "type": "string",
-            "description": "提供商ID"
-          },
-          "providerTemplateId": {
-            "type": "string",
-            "description": "提供商侧的模板ID"
-          },
-          "name": {
-            "type": "string",
-            "description": "模板名称"
-          },
-          "description": {
-            "type": "string",
-            "description": "模板描述"
-          },
-          "content": {
-            "type": "string",
-            "description": "短信内容"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
-          "deleteAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity deleted at when"
-          },
-          "deleteBy": {
-            "type": "string",
-            "description": "Entity deleted by who"
-          }
-        },
-        "required": [
-          "type",
-          "project",
-          "providerId",
-          "providerTemplateId",
-          "name",
-          "description",
-          "id"
-        ]
-      },
-      "UpdateSMSTemplateDto": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/SMSTemplateType"
-          },
-          "providerId": {
-            "type": "string",
-            "description": "提供商ID"
-          },
-          "providerTemplateId": {
-            "type": "string",
-            "description": "提供商侧的模板ID"
-          },
-          "name": {
-            "type": "string",
-            "description": "模板名称"
-          },
-          "description": {
-            "type": "string",
-            "description": "模板描述"
-          },
-          "content": {
-            "type": "string",
-            "description": "短信内容"
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
-          }
-        }
       },
       "ProviderType": {
         "type": "string",
@@ -4668,6 +4556,15 @@
           "ALI_YUN",
           "NODE_MAILER",
           "POSTMARK"
+        ]
+      },
+      "ProviderStatus": {
+        "type": "string",
+        "description": "状态",
+        "enum": [
+          "ACTIVE",
+          "INACTIVE",
+          "ERROR"
         ]
       },
       "ProviderCertificate": {
@@ -5241,77 +5138,6 @@
           }
         }
       },
-      "CreateProviderDto": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/ProviderType"
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目ID"
-          },
-          "name": {
-            "type": "string",
-            "description": "提供商名称"
-          },
-          "code": {
-            "type": "string",
-            "description": "提供商代码(用于URL和标识)"
-          },
-          "auth": {
-            "description": "认证配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ProviderAuth"
-              }
-            ]
-          },
-          "channelConfig": {
-            "description": "渠道配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ChannelConfig"
-              }
-            ]
-          },
-          "extras": {
-            "type": "string",
-            "description": "提供商特定配置"
-          },
-          "contact": {
-            "description": "联系信息",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ProviderContact"
-              }
-            ]
-          },
-          "quotas": {
-            "description": "配额信息",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ProviderQuotaConfig"
-              }
-            ]
-          }
-        },
-        "required": [
-          "type",
-          "projectId",
-          "name",
-          "code"
-        ]
-      },
-      "ProviderStatus": {
-        "type": "string",
-        "description": "状态",
-        "enum": [
-          "ACTIVE",
-          "INACTIVE",
-          "ERROR"
-        ]
-      },
       "Provider": {
         "type": "object",
         "properties": {
@@ -5411,6 +5237,172 @@
           "name",
           "code",
           "id"
+        ]
+      },
+      "SMSTemplate": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SMSTemplateType"
+          },
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
+          },
+          "provider": {
+            "description": "提供商",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Provider"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "短信模板名称"
+          },
+          "providerTemplateId": {
+            "type": "string",
+            "description": "提供商模板 ID"
+          },
+          "description": {
+            "type": "string",
+            "description": "模板描述"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          }
+        },
+        "required": [
+          "type",
+          "project",
+          "provider",
+          "name",
+          "providerTemplateId",
+          "description",
+          "id"
+        ]
+      },
+      "UpdateSMSTemplateDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SMSTemplateType"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "providerId": {
+            "type": "string",
+            "description": "提供商ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "短信模板名称"
+          },
+          "providerTemplateId": {
+            "type": "string",
+            "description": "提供商模板 ID"
+          },
+          "description": {
+            "type": "string",
+            "description": "模板描述"
+          }
+        }
+      },
+      "CreateProviderDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ProviderType"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "提供商名称"
+          },
+          "code": {
+            "type": "string",
+            "description": "提供商代码(用于URL和标识)"
+          },
+          "auth": {
+            "description": "认证配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProviderAuth"
+              }
+            ]
+          },
+          "channelConfig": {
+            "description": "渠道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChannelConfig"
+              }
+            ]
+          },
+          "extras": {
+            "type": "string",
+            "description": "提供商特定配置"
+          },
+          "contact": {
+            "description": "联系信息",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProviderContact"
+              }
+            ]
+          },
+          "quotas": {
+            "description": "配额信息",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProviderQuotaConfig"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "projectId",
+          "name",
+          "code"
         ]
       },
       "UpdateProviderDto": {

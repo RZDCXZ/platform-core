@@ -35,6 +35,7 @@ import { ListSMSTemplateQuery } from "./dto/list-sms-template.dto";
 import { UpdateSMSTemplateDto } from "./dto/update-sms-template.dto";
 import { SMSTemplate } from "./entities/sms-template.entity";
 import { SMSTemplateService } from "./sms-template.service";
+
 @ApiTags("sms-template")
 @ApiBearerAuth()
 @Controller("sms-templates")
