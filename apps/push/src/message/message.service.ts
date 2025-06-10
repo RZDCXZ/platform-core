@@ -201,4 +201,40 @@ export class MessageService {
     // 删除消息
     await this.MessageModel.findByIdAndDelete(messageId).exec();
   }
+
+  async send(messageId: string): Promise<MessageDocument> {
+    // 首先查找消息
+    const message = await this.MessageModel.findById(messageId).populate('project').exec();
+    
+    if (!message) {
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `Message with ID ${messageId} not found`,
+      });
+    }
+
+    // 检查消息状态是否为PENDING
+    if (message.messageStatus !== MessageStatus.PENDING) {
+      throw new ConflictException({
+        code: errCodes.MESSAGE_STATUS_INVALID,
+        message: `Cannot send message with status ${message.messageStatus}. Only PENDING messages can be sent.`,
+        details: {
+          currentStatus: message.messageStatus,
+          allowedStatus: MessageStatus.PENDING,
+        },
+      });
+    }
+
+    // TODO: 实际的发送消息逻辑
+    // 1. 根据channelConfig中的配置，选择对应的发送渠道
+    // 2. 调用相应的发送服务（邮件、短信、推送等）
+    // 3. 处理发送结果和状态更新
+    // 4. 更新statusSummary中的统计信息
+
+    // 暂时更新消息状态为SENDING
+    message.messageStatus = MessageStatus.SENDING;
+    message.updateAt = new Date();
+    
+    return message.save();
+  }
 } 

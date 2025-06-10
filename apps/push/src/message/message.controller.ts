@@ -105,4 +105,24 @@ export class MessageController {
     await this.messageService.delete(messageId);
     // 返回 204 No Content（无内容响应）
   }
+
+  /**
+   * Send message by ID
+   */
+  @ApiOperation({ operationId: "sendMessage" })
+  @ApiCreatedResponse({
+    description: "Message sent successfully.",
+    type: Message,
+  })
+  @ApiNotFoundResponse({
+    description: "Message not found.",
+  })
+  @ApiConflictResponse({
+    description: "Message status invalid for sending.",
+  })
+  @Post(':messageId/@send')
+  async send(@Param('messageId') messageId: string) {
+    const message = await this.messageService.send(messageId);
+    return message;
+  }
 } 
