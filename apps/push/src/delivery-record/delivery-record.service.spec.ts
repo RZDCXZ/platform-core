@@ -8,7 +8,12 @@ import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
 import { ChannelService } from "src/channel/channel.service";
-import { Channel, ChannelSchema } from "src/channel/entities/channel.entity";
+import { CreateChannelDto } from "src/channel/dto/create-channel.dto";
+import {
+  Channel,
+  ChannelSchema,
+  ChannelStatus,
+} from "src/channel/entities/channel.entity";
 import { settings } from "src/config";
 import { CreateMessageDto } from "src/message/dto/create-message.dto";
 import {
@@ -19,7 +24,6 @@ import {
   MessageStatus,
 } from "src/message/entities/message.entity";
 import { MessageService } from "src/message/message.service";
-import { mockChannel } from "src/message/message.service.spec";
 import { CreateProjectDto } from "src/project/dto/create-project.dto";
 import {
   Project,
@@ -92,7 +96,7 @@ const mockUsers = [
 
 const mockRecipient = (
   project: string,
-  userId: string,
+  userId: string
 ): CreateRecipientDto => ({
   userId,
   project,
@@ -101,9 +105,22 @@ const mockRecipient = (
   createBy: new ObjectId().toString(),
 });
 
+const mockChannel = (
+  projectId: string,
+  type: ChannelType,
+  providerIds: string[]
+): CreateChannelDto => ({
+  projectId,
+  providerIds,
+  status: ChannelStatus.ACTIVE,
+  type,
+  name: faker.string.uuid(),
+  createBy: new ObjectId().toString(),
+});
+
 const mockMessage = (
   projectId: string,
-  appPushChannelId: string,
+  appPushChannelId: string
 ): CreateMessageDto => ({
   projectId,
   status: MessageStatus.DRAFT,
@@ -143,7 +160,7 @@ const mockDeliveryRecord = (
   messageId: string,
   providerId: string,
   recipientId: string,
-  userId: string,
+  userId: string
 ): CreateDeliveryRecordDto => ({
   projectId,
   providerId,
@@ -191,22 +208,22 @@ describe("DeliveryRecordService", () => {
     mongoConnection = (await connect(mongoUrl)).connection;
     deliveryRecordModel = mongoConnection.model<DeliveryRecord>(
       DeliveryRecord.name,
-      DeliveryRecordSchema,
+      DeliveryRecordSchema
     );
     projectModel = mongoConnection.model<Project>(Project.name, ProjectSchema);
     providerModel = mongoConnection.model<Provider>(
       Provider.name,
-      ProviderSchema,
+      ProviderSchema
     );
     messageModel = mongoConnection.model<Message>(Message.name, MessageSchema);
     channelModel = mongoConnection.model<Channel>(Channel.name, ChannelSchema);
     recipientModel = mongoConnection.model<Recipient>(
       Recipient.name,
-      RecipientSchema,
+      RecipientSchema
     );
     smsTemplateModel = mongoConnection.model<SMSTemplate>(
       SMSTemplate.name,
-      SMSTemplateSchema,
+      SMSTemplateSchema
     );
 
     // 创建测试模块
@@ -251,7 +268,7 @@ describe("DeliveryRecordService", () => {
     }).compile();
 
     deliveryRecordService = module.get<DeliveryRecordService>(
-      DeliveryRecordService,
+      DeliveryRecordService
     );
     projectService = module.get<ProjectService>(ProjectService);
     providerService = module.get<ProviderService>(ProviderService);
@@ -304,20 +321,20 @@ describe("DeliveryRecordService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const appPushChannel = await channelService.create(
-        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
+        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id])
       );
       const message = await messageService.create(
-        mockMessage(project.id, appPushChannel.id),
+        mockMessage(project.id, appPushChannel.id)
       );
       const recipient = await recipientService.create(
-        mockRecipient(project.id, mockUsers[0]!.id),
+        mockRecipient(project.id, mockUsers[0]!.id)
       );
       const toBeCreated = mockDeliveryRecord(
         project.id,
         message.id,
         provider.id,
         recipient.id,
-        mockUsers[0]!.id,
+        mockUsers[0]!.id
       );
       const deliveryRecord = await deliveryRecordService.create(toBeCreated);
       const { projectId, ...rest } = toBeCreated;
@@ -333,13 +350,13 @@ describe("DeliveryRecordService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const appPushChannel = await channelService.create(
-        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
+        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id])
       );
       const message = await messageService.create(
-        await mockMessage(project.id, appPushChannel.id),
+        await mockMessage(project.id, appPushChannel.id)
       );
       const recipient = await recipientService.create(
-        mockRecipient(project.id, mockUsers[0]!.id),
+        mockRecipient(project.id, mockUsers[0]!.id)
       );
       const deliveryRecord = await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -347,15 +364,15 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient.id,
-          mockUsers[0]!.id,
-        ),
+          mockUsers[0]!.id
+        )
       );
       const updateDto: UpdateDeliveryRecordDto = {
         language: "en-US",
       };
       const updated = await deliveryRecordService.update(
         deliveryRecord.id,
-        updateDto,
+        updateDto
       );
 
       expect(updated).toBeDefined();
@@ -368,19 +385,19 @@ describe("DeliveryRecordService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const appPushChannel = await channelService.create(
-        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
+        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id])
       );
       const message = await messageService.create(
-        mockMessage(project.id, appPushChannel.id),
+        mockMessage(project.id, appPushChannel.id)
       );
       const recipient1 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[0]!.id),
+        mockRecipient(project.id, mockUsers[0]!.id)
       );
       const recipient2 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[1]!.id),
+        mockRecipient(project.id, mockUsers[1]!.id)
       );
       const recipient3 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[2]!.id),
+        mockRecipient(project.id, mockUsers[2]!.id)
       );
       await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -388,8 +405,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient1.id,
-          mockUsers[0]!.id,
-        ),
+          mockUsers[0]!.id
+        )
       );
       await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -397,8 +414,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient2.id,
-          mockUsers[1]!.id,
-        ),
+          mockUsers[1]!.id
+        )
       );
       await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -406,8 +423,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient3.id,
-          mockUsers[2]!.id,
-        ),
+          mockUsers[2]!.id
+        )
       );
 
       const deliveryRecords = await deliveryRecordService.list({});
@@ -419,19 +436,19 @@ describe("DeliveryRecordService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const appPushChannel = await channelService.create(
-        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
+        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id])
       );
       const message = await messageService.create(
-        mockMessage(project.id, appPushChannel.id),
+        mockMessage(project.id, appPushChannel.id)
       );
       const recipient1 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[0]!.id),
+        mockRecipient(project.id, mockUsers[0]!.id)
       );
       const recipient2 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[1]!.id),
+        mockRecipient(project.id, mockUsers[1]!.id)
       );
       const recipient3 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[2]!.id),
+        mockRecipient(project.id, mockUsers[2]!.id)
       );
       const deliveryRecord1 = await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -439,8 +456,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient1.id,
-          mockUsers[0]!.id,
-        ),
+          mockUsers[0]!.id
+        )
       );
       await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -448,8 +465,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient2.id,
-          mockUsers[1]!.id,
-        ),
+          mockUsers[1]!.id
+        )
       );
       await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -457,8 +474,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient3.id,
-          mockUsers[2]!.id,
-        ),
+          mockUsers[2]!.id
+        )
       );
 
       let deliveryRecords = await deliveryRecordService.list({});
@@ -480,19 +497,19 @@ describe("DeliveryRecordService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const appPushChannel = await channelService.create(
-        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
+        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id])
       );
       const message = await messageService.create(
-        mockMessage(project.id, appPushChannel.id),
+        mockMessage(project.id, appPushChannel.id)
       );
       const recipient1 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[0]!.id),
+        mockRecipient(project.id, mockUsers[0]!.id)
       );
       const recipient2 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[1]!.id),
+        mockRecipient(project.id, mockUsers[1]!.id)
       );
       const recipient3 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[2]!.id),
+        mockRecipient(project.id, mockUsers[2]!.id)
       );
       const deliveryRecord1 = await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -500,8 +517,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient1.id,
-          mockUsers[0]!.id,
-        ),
+          mockUsers[0]!.id
+        )
       );
       await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -509,8 +526,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient2.id,
-          mockUsers[1]!.id,
-        ),
+          mockUsers[1]!.id
+        )
       );
       await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -518,8 +535,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient3.id,
-          mockUsers[2]!.id,
-        ),
+          mockUsers[2]!.id
+        )
       );
 
       let deliveryRecords = await deliveryRecordService.list({});
@@ -543,19 +560,19 @@ describe("DeliveryRecordService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const appPushChannel = await channelService.create(
-        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
+        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id])
       );
       const message = await messageService.create(
-        mockMessage(project.id, appPushChannel.id),
+        mockMessage(project.id, appPushChannel.id)
       );
       const recipient1 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[0]!.id),
+        mockRecipient(project.id, mockUsers[0]!.id)
       );
       const recipient2 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[1]!.id),
+        mockRecipient(project.id, mockUsers[1]!.id)
       );
       const recipient3 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[2]!.id),
+        mockRecipient(project.id, mockUsers[2]!.id)
       );
       await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -563,8 +580,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient1.id,
-          mockUsers[0]!.id,
-        ),
+          mockUsers[0]!.id
+        )
       );
       await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -572,8 +589,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient2.id,
-          mockUsers[1]!.id,
-        ),
+          mockUsers[1]!.id
+        )
       );
       await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -581,8 +598,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient3.id,
-          mockUsers[2]!.id,
-        ),
+          mockUsers[2]!.id
+        )
       );
 
       const count = await deliveryRecordService.count({});
@@ -596,13 +613,13 @@ describe("DeliveryRecordService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const appPushChannel = await channelService.create(
-        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
+        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id])
       );
       const message = await messageService.create(
-        mockMessage(project.id, appPushChannel.id),
+        mockMessage(project.id, appPushChannel.id)
       );
       const recipient = await recipientService.create(
-        mockRecipient(project.id, mockUsers[0]!.id),
+        mockRecipient(project.id, mockUsers[0]!.id)
       );
       const created = await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -610,8 +627,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient.id,
-          mockUsers[0]!.id,
-        ),
+          mockUsers[0]!.id
+        )
       );
       const found = await deliveryRecordService.get(created.id);
 
@@ -621,7 +638,7 @@ describe("DeliveryRecordService", () => {
 
     it("should return null for non-existent delivery record", async () => {
       const found = await deliveryRecordService.get(
-        faker.database.mongodbObjectId(),
+        faker.database.mongodbObjectId()
       );
       expect(found).toBeNull();
     });
@@ -632,13 +649,13 @@ describe("DeliveryRecordService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const appPushChannel = await channelService.create(
-        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
+        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id])
       );
       const message = await messageService.create(
-        mockMessage(project.id, appPushChannel.id),
+        mockMessage(project.id, appPushChannel.id)
       );
       const recipient = await recipientService.create(
-        mockRecipient(project.id, mockUsers[0]!.id),
+        mockRecipient(project.id, mockUsers[0]!.id)
       );
       const deliveryRecord = await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -646,8 +663,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient.id,
-          mockUsers[0]!.id,
-        ),
+          mockUsers[0]!.id
+        )
       );
       await deliveryRecordService.delete(deliveryRecord.id, {
         deleteAt: new Date(),
@@ -664,13 +681,13 @@ describe("DeliveryRecordService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const appPushChannel = await channelService.create(
-        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
+        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id])
       );
       const message = await messageService.create(
-        mockMessage(project.id, appPushChannel.id),
+        mockMessage(project.id, appPushChannel.id)
       );
       const recipient = await recipientService.create(
-        mockRecipient(project.id, mockUsers[0]!.id),
+        mockRecipient(project.id, mockUsers[0]!.id)
       );
       const deliveryRecord = await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -678,8 +695,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient.id,
-          mockUsers[0]!.id,
-        ),
+          mockUsers[0]!.id
+        )
       );
       await deliveryRecordService.delete(deliveryRecord.id, {
         deleteAt: new Date(),
@@ -703,13 +720,13 @@ describe("DeliveryRecordService", () => {
 
       const provider = await providerService.create(mockProvider(project.id));
       const appPushChannel = await channelService.create(
-        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
+        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id])
       );
       const message = await messageService.create(
-        mockMessage(project.id, appPushChannel.id),
+        mockMessage(project.id, appPushChannel.id)
       );
       const recipient = await recipientService.create(
-        mockRecipient(project.id, mockUsers[0]!.id),
+        mockRecipient(project.id, mockUsers[0]!.id)
       );
       const deliveryRecord = await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -717,8 +734,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient.id,
-          mockUsers[0]!.id,
-        ),
+          mockUsers[0]!.id
+        )
       );
 
       const recalled = await deliveryRecordService.recall(deliveryRecord.id);
@@ -733,7 +750,7 @@ describe("DeliveryRecordService", () => {
           response: expect.objectContaining({
             code: "DELIVERY_RECORD_NOT_FOUND",
           }),
-        }),
+        })
       );
     });
   });
@@ -743,16 +760,16 @@ describe("DeliveryRecordService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const appPushChannel = await channelService.create(
-        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
+        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id])
       );
       const message = await messageService.create(
-        mockMessage(project.id, appPushChannel.id),
+        mockMessage(project.id, appPushChannel.id)
       );
       const recipient1 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[0]!.id),
+        mockRecipient(project.id, mockUsers[0]!.id)
       );
       const recipient2 = await recipientService.create(
-        mockRecipient(project.id, mockUsers[1]!.id),
+        mockRecipient(project.id, mockUsers[1]!.id)
       );
 
       // 创建多个投递记录
@@ -762,8 +779,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient1.id,
-          mockUsers[0]!.id,
-        ),
+          mockUsers[0]!.id
+        )
       );
       const deliveryRecord2 = await deliveryRecordService.create(
         mockDeliveryRecord(
@@ -771,8 +788,8 @@ describe("DeliveryRecordService", () => {
           message.id,
           provider.id,
           recipient2.id,
-          mockUsers[1]!.id,
-        ),
+          mockUsers[1]!.id
+        )
       );
 
       // 调用recallByMessageId
@@ -781,10 +798,10 @@ describe("DeliveryRecordService", () => {
 
       // 验证所有投递记录的状态都已更新
       const updatedRecord1 = await deliveryRecordModel.findById(
-        deliveryRecord1.id,
+        deliveryRecord1.id
       );
       const updatedRecord2 = await deliveryRecordModel.findById(
-        deliveryRecord2.id,
+        deliveryRecord2.id
       );
 
       expect(updatedRecord1?.status).toBe(DeliveryStatus.RECALLED);
@@ -795,10 +812,10 @@ describe("DeliveryRecordService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const appPushChannel = await channelService.create(
-        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
+        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id])
       );
       const message = await messageService.create(
-        mockMessage(project.id, appPushChannel.id),
+        mockMessage(project.id, appPushChannel.id)
       );
 
       // 调用recallByMessageId

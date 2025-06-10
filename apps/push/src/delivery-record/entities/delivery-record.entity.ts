@@ -15,8 +15,8 @@ import {
 import { Document } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { helper } from "src/lib/mongoose-helper";
 import { Channel } from "src/channel/entities/channel.entity";
+import { helper } from "src/lib/mongoose-helper";
 import { ChannelType } from "src/message/entities/message.entity";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";

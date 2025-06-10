@@ -34,7 +34,6 @@ export class MessageService {
     // 创建collection和索引
     await this.MessageModel.createCollection();
     await this.MessageModel.syncIndexes();
-    console.log("Message collection and indexes created");
   }
 
   async create(createDto: CreateMessageDto): Promise<MessageDocument> {
@@ -138,7 +137,10 @@ export class MessageService {
 
     // 标题过滤（模糊匹配）
     if (queryDto.title) {
-      filter.title = { $regex: queryDto.title, $options: "i" };
+      filter.title = {
+        $regex: queryDto.title,
+        $options: "i",
+      };
     }
 
     // 标签过滤（包含任一标签）
