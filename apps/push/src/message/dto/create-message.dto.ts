@@ -70,8 +70,6 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
    */
   @IsNotEmpty()
   @IsArray()
-  @Type(() => Object)
-  @ValidateNested({ each: true })
   @ApiProperty({ 
     description: "渠道信息配置",
     type: [MessageChannelConfig]

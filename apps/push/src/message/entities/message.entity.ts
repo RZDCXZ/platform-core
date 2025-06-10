@@ -11,7 +11,7 @@ import {
   IsString,
   ValidateNested,
 } from "class-validator";
-import { Document } from "mongoose";
+import { Document, Schema as MongooseSchema } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
@@ -269,10 +269,8 @@ export class MessageDoc extends MongoBaseDoc {
    * 渠道信息配置
    */
   @IsNotEmpty()
-  @Type(() => MessageChannelConfig)
-  @Prop({ type: [MessageChannelConfigSchema] })
-  @ValidateNested({ each: true })
-  channelConfig!: MessageChannelConfig[];
+  @Prop({ type: [MongooseSchema.Types.Mixed] })
+  channelConfig!: any[];
 
   /**
    * 消息统计信息
