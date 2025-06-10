@@ -53,8 +53,27 @@ export class MessageService {
           const recipient = await this.recipientService.get(recipientId);
           if (!recipient) {
             invalidRecipients.push(recipientId);
-          } else if (recipient.project?.toString() !== projectId) {
-            invalidRecipients.push(recipientId);
+          } else {
+            // 处理 project 字段可能是字符串或被populate的对象
+            let recipientProjectId: string;
+            if (typeof recipient.project === "string") {
+              recipientProjectId = recipient.project;
+            } else if (
+              recipient.project &&
+              typeof recipient.project === "object"
+            ) {
+              // 如果是被populate的对象，尝试获取_id或id字段
+              recipientProjectId =
+                (recipient.project as any)._id?.toString() ||
+                (recipient.project as any).id?.toString() ||
+                recipient.project.toString();
+            } else {
+              recipientProjectId = String(recipient.project);
+            }
+
+            if (recipientProjectId !== projectId) {
+              invalidRecipients.push(recipientId);
+            }
           }
         } catch (error) {
           invalidRecipients.push(recipientId);
@@ -318,7 +337,22 @@ export class MessageService {
     }
 
     // 使用新项目ID或保持原项目ID
-    const projectId = updateDto.projectId || message.project.toString();
+    let projectId: string;
+    if (updateDto.projectId) {
+      projectId = updateDto.projectId;
+    } else {
+      // 处理message.project可能被populate的情况
+      if (typeof message.project === "string") {
+        projectId = message.project;
+      } else if (message.project && typeof message.project === "object") {
+        projectId =
+          (message.project as any)._id?.toString() ||
+          (message.project as any).id?.toString() ||
+          String(message.project);
+      } else {
+        projectId = String(message.project);
+      }
+    }
 
     // 验证收件人是否属于该项目（如果提供了收件人）
     if (
@@ -333,8 +367,27 @@ export class MessageService {
           const recipient = await this.recipientService.get(recipientId);
           if (!recipient) {
             invalidRecipients.push(recipientId);
-          } else if (recipient.project?.toString() !== projectId) {
-            invalidRecipients.push(recipientId);
+          } else {
+            // 处理 project 字段可能是字符串或被populate的对象
+            let recipientProjectId: string;
+            if (typeof recipient.project === "string") {
+              recipientProjectId = recipient.project;
+            } else if (
+              recipient.project &&
+              typeof recipient.project === "object"
+            ) {
+              // 如果是被populate的对象，尝试获取_id或id字段
+              recipientProjectId =
+                (recipient.project as any)._id?.toString() ||
+                (recipient.project as any).id?.toString() ||
+                recipient.project.toString();
+            } else {
+              recipientProjectId = String(recipient.project);
+            }
+
+            if (recipientProjectId !== projectId) {
+              invalidRecipients.push(recipientId);
+            }
           }
         } catch (error) {
           invalidRecipients.push(recipientId);
