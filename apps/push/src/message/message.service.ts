@@ -26,7 +26,7 @@ export class MessageService {
     @InjectModel(Message.name)
     private readonly MessageModel: Model<MessageDocument>,
     private readonly projectService: ProjectService,
-    private readonly recipientService: RecipientService
+    private readonly recipientService: RecipientService,
   ) {}
 
   // 在MessageService中添加
@@ -34,7 +34,6 @@ export class MessageService {
     // 创建collection和索引
     await this.MessageModel.createCollection();
     await this.MessageModel.syncIndexes();
-    console.log("Message collection and indexes created");
   }
 
   async create(createDto: CreateMessageDto): Promise<MessageDocument> {
@@ -84,7 +83,7 @@ export class MessageService {
         throw new BadRequestException({
           code: errCodes.VALIDATE_FAILED,
           message: `Recipients ${invalidRecipients.join(
-            ", "
+            ", ",
           )} do not belong to project ${projectId}`,
           details: invalidRecipients.map((recipientId) => ({
             field: "recipient",
@@ -138,7 +137,10 @@ export class MessageService {
 
     // 标题过滤（模糊匹配）
     if (queryDto.title) {
-      filter.title = { $regex: queryDto.title, $options: "i" };
+      filter.title = {
+        $regex: queryDto.title,
+        $options: "i",
+      };
     }
 
     // 标签过滤（包含任一标签）
@@ -312,7 +314,7 @@ export class MessageService {
 
   async update(
     messageId: string,
-    updateDto: UpdateMessageDto
+    updateDto: UpdateMessageDto,
   ): Promise<MessageDocument> {
     // 首先查找消息
     const message = await this.MessageModel.findById(messageId).exec();
@@ -398,7 +400,7 @@ export class MessageService {
         throw new BadRequestException({
           code: errCodes.VALIDATE_FAILED,
           message: `Recipients ${invalidRecipients.join(
-            ", "
+            ", ",
           )} do not belong to project ${projectId}`,
           details: invalidRecipients.map((recipientId) => ({
             field: "recipient",

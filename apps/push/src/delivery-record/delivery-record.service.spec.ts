@@ -8,7 +8,12 @@ import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
 import { ChannelService } from "src/channel/channel.service";
-import { Channel, ChannelSchema } from "src/channel/entities/channel.entity";
+import { CreateChannelDto } from "src/channel/dto/create-channel.dto";
+import {
+  Channel,
+  ChannelSchema,
+  ChannelStatus,
+} from "src/channel/entities/channel.entity";
 import { settings } from "src/config";
 import { CreateMessageDto } from "src/message/dto/create-message.dto";
 import {
@@ -19,7 +24,6 @@ import {
   MessageStatus,
 } from "src/message/entities/message.entity";
 import { MessageService } from "src/message/message.service";
-import { mockChannel } from "src/message/message.service.spec";
 import { CreateProjectDto } from "src/project/dto/create-project.dto";
 import {
   Project,
@@ -98,6 +102,19 @@ const mockRecipient = (
   project,
   email: faker.internet.email(),
   phone: faker.phone.number(),
+  createBy: new ObjectId().toString(),
+});
+
+const mockChannel = (
+  projectId: string,
+  type: ChannelType,
+  providerIds: string[],
+): CreateChannelDto => ({
+  projectId,
+  providerIds,
+  status: ChannelStatus.ACTIVE,
+  type,
+  name: faker.string.uuid(),
   createBy: new ObjectId().toString(),
 });
 
