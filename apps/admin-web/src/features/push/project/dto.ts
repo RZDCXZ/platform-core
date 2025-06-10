@@ -10,7 +10,7 @@ export function toProject(project: BaseProject): PushProject {
     description: project.description,
     icon: project.icon,
     id: project.id,
-    partner: project.partner,
+    // partner: project.partner,
     createAt: project.createAt,
     updateAt: project.updateAt,
     deleteAt: project.deleteAt,

@@ -6,7 +6,7 @@ export interface PushProject {
   description?: string;
   icon?: string;
   id: string;
-  partner: string;
+  // partner: string;
   createAt?: Date;
   updateAt?: Date;
   deleteAt?: Date;
@@ -25,7 +25,7 @@ export interface ListPushProjectQuery {
   icon?: string;
   name_like?: string;
   onlyDeleted?: boolean;
-  partner?: string;
+  // partner?: string;
   projectKey?: string;
   status?: Array<PushProjectStatus>;
   withDeleted?: boolean;
@@ -40,7 +40,7 @@ export interface CreatePushProjectDto {
   name: string;
   description?: string;
   icon?: string;
-  partner: string;
+  // partner: string;
 }
 
 export interface UpdatePushProjectDto {
@@ -49,5 +49,5 @@ export interface UpdatePushProjectDto {
   name?: string;
   description?: string;
   icon?: string;
-  partner?: string;
+  // partner?: string;
 }

@@ -45,11 +45,6 @@ export const getRecipientsColumns = (props: RecipientColumnsProps): AdColumnsTyp
       render: (val) => val || '--',
     },
     {
-      title: '主要语言',
-      dataIndex: 'language',
-      render: (val) => val || '--',
-    },
-    {
       title: '是否删除',
       dataIndex: 'deleteAt',
       render: (val) => (val ? '是' : '否'),

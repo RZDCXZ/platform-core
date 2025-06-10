@@ -22,6 +22,10 @@ export interface UserPreference {
 }
 export interface Recipient {
   /**
+   * 手机号
+   */
+  phone?: string;
+  /**
    * 用户ID
    */
   userId: string;
@@ -33,22 +37,6 @@ export interface Recipient {
    * 电子邮箱
    */
   email?: string;
-  /**
-   * 手机号码
-   */
-  phone?: string;
-  /**
-   * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
-   */
-  language: string[];
-  /**
-   * 标签
-   */
-  tags?: string[];
-  /**
-   * 偏好设置
-   */
-  preferences: UserPreference;
   /**
    * Entity id
    */
@@ -80,13 +68,22 @@ export interface Recipient {
 }
 
 export interface CreateRecipientDto {
-  userId: string;
-  projectId: string;
-  email?: string;
+  /**
+   * 手机号
+   */
   phone?: string;
-  language: string[];
-  tags?: string;
-  preferences: UserPreference;
+  /**
+   * 项目ID
+   */
+  projectId?: string;
+  /**
+   * 用户ID
+   */
+  userId: string;
+  /**
+   * 电子邮箱
+   */
+  email?: string;
 }
 
 export interface ListRecipientQuery {
@@ -101,11 +98,8 @@ export interface ListRecipientQuery {
   sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
 }
 export type UpdateRecipientDto = {
+  phone?: string;
+  projectId?: string;
   userId?: string;
   email?: string;
-  phone?: string;
-  language?: Array<string>;
-  tags?: Array<string>;
-  preferences?: UserPreference;
-  projectId?: string;
 };
