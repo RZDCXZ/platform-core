@@ -19,22 +19,27 @@ import { ChannelType } from "./entities/channel-config/channel-config.entity";
 import { Provider, ProviderDocument } from "./entities/provider.entity";
 
 const buildQueryFilter = (query: ListProviderQuery) => {
-  const { channelType, ...rest } = query;
-  const typeFilter = {};
+  const { channelType: _channelType, ...rest } = query;
+  const channelType = _channelType
+    ? typeof _channelType === "string"
+      ? [_channelType]
+      : _channelType
+    : undefined;
+  const orConditions: unknown[] = [];
   if (channelType && channelType.length) {
     channelType.forEach((type) => {
       switch (type) {
         case ChannelType.SMS:
-          typeFilter["channelConfig.sms"] = { $exists: true };
+          orConditions.push({ "channelConfig.sms": { $exists: true } });
           break;
         case ChannelType.MKTSMS:
-          typeFilter["channelConfig.marketSms"] = { $exists: true };
+          orConditions.push({ "channelConfig.marketSms": { $exists: true } });
           break;
         case ChannelType.EMAIL:
-          typeFilter["channelConfig.email"] = { $exists: true };
+          orConditions.push({ "channelConfig.email": { $exists: true } });
           break;
         case ChannelType.MKTEMAIL:
-          typeFilter["channelConfig.marketEmail"] = { $exists: true };
+          orConditions.push({ "channelConfig.marketEmail": { $exists: true } });
           break;
         default:
           break;
@@ -47,10 +52,10 @@ const buildQueryFilter = (query: ListProviderQuery) => {
     offset = 0,
     filter: _filter,
   } = buildMongooseQuery(rest);
-  const filter = !lodash.isEmpty(typeFilter)
+  const filter = !lodash.isEmpty(orConditions)
     ? {
         ..._filter,
-        ...typeFilter,
+        $or: orConditions,
       }
     : _filter;
   return {
