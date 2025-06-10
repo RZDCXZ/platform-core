@@ -1,3 +1,4 @@
+import { Badge } from 'antd';
 import { Link } from 'react-router-dom';
 
 import { AdColumnsType } from 'src/components/antd/ad-table';
@@ -41,7 +42,12 @@ export const getProjectColumns = (props: ProjectColumnsProps): AdColumnsType<Pus
     {
       title: '状态',
       dataIndex: 'status',
-      compute: (value) => toPushProjectStatusText(value),
+      render: (value) => (
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <Badge status={value === 'ENABLED' ? 'success' : 'default'} />
+          <div>{toPushProjectStatusText(value)}</div>
+        </div>
+      ),
     },
     {
       title: '是否删除',
