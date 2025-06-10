@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
@@ -171,5 +172,33 @@ export class MessageService {
       .populate('project')  // auto populate project
       .sort({ createAt: -1 })  // 按创建时间倒序
       .exec();
+  }
+
+  async delete(messageId: string): Promise<void> {
+    // 首先查找消息
+    const message = await this.MessageModel.findById(messageId).exec();
+    
+    if (!message) {
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `Message with ID ${messageId} not found`,
+      });
+    }
+
+    // 检查消息状态是否允许删除
+    const allowedStatuses = [MessageStatus.DRAFT, MessageStatus.FAILED, MessageStatus.EXPIRED];
+    if (!allowedStatuses.includes(message.messageStatus)) {
+      throw new ConflictException({
+        code: errCodes.MESSAGE_STATUS_INVALID,
+        message: `Cannot delete message with status ${message.messageStatus}. Only DRAFT, FAILED, or EXPIRED messages can be deleted.`,
+        details: {
+          currentStatus: message.messageStatus,
+          allowedStatuses: allowedStatuses,
+        },
+      });
+    }
+
+    // 删除消息
+    await this.MessageModel.findByIdAndDelete(messageId).exec();
   }
 } 

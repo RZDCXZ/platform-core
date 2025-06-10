@@ -1,6 +1,8 @@
 import {
   Body,
+  ConflictException,
   Controller,
+  Delete,
   Get,
   NotFoundException,
   Param,
@@ -9,7 +11,9 @@ import {
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
+  ApiConflictResponse,
   ApiCreatedResponse,
+  ApiNoContentResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
@@ -81,5 +85,24 @@ export class MessageController {
       });
     }
     return message;
+  }
+
+  /**
+   * Delete message by ID
+   */
+  @ApiOperation({ operationId: "deleteMessage" })
+  @ApiNoContentResponse({
+    description: "Message deleted successfully.",
+  })
+  @ApiNotFoundResponse({
+    description: "Message not found.",
+  })
+  @ApiConflictResponse({
+    description: "Message status invalid for deletion.",
+  })
+  @Delete(':messageId')
+  async delete(@Param('messageId') messageId: string) {
+    await this.messageService.delete(messageId);
+    // 返回 204 No Content（无内容响应）
   }
 } 
