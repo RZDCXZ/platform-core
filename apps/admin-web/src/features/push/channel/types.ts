@@ -1,14 +1,11 @@
-import { PushProject } from '../project';
-import { Provider } from '../provider';
-
 export type ChannelStatus = 'ACTIVE' | 'INACTIVE';
 export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX';
 export interface Channel {
   type: MessageChannel;
   status: ChannelStatus;
-  project: PushProject;
+  // project: PushProject;
   name: string;
-  providers: Array<Provider>;
+  // providers: Array<Provider>;
   statusMessage?: string;
   id: string;
   createAt?: Date;

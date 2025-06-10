@@ -1,9 +1,8 @@
-import { Card, Descriptions, Divider, Flex, Image, Space } from 'antd';
+import { Card, Descriptions, Flex } from 'antd';
 import { isArray } from 'lodash';
 import { Link, useOutletContext } from 'react-router-dom';
 
-import { AssetDisplay } from 'src/components/uploader';
-import { toAppPushActionText, toMessageStatusText } from 'src/features/push/message';
+import { toMessageStatusText } from 'src/features/push/message';
 import { ymdhms } from 'src/lib/lang/time';
 
 import { OutletContextData } from './type';
@@ -16,9 +15,9 @@ function MessageInfoPage() {
       <Card className="item" title="基本信息" style={{ height: '100%', width: 'calc((100% - 24px)/2)' }}>
         <Descriptions column={1}>
           <Descriptions.Item label="消息 ID">{message.id ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="所属项目">
+          {/* <Descriptions.Item label="所属项目">
             <Link to={`/push/projects/${message?.project?.id}/info`}>{message?.project?.name}</Link>
-          </Descriptions.Item>
+          </Descriptions.Item> */}
           <Descriptions.Item label="消息标签">
             {isArray(message.tags) ? message.tags.join(', ') : '--'}
           </Descriptions.Item>
@@ -51,7 +50,7 @@ function MessageInfoPage() {
         </Descriptions>
       </Card>
 
-      {message.contents?.appPush ? (
+      {/* {message.contents?.appPush ? (
         <Card
           title={`渠道: 推送通知(ID:${message.contents.appPush?.channel?.id ?? '--'})`}
           style={{ height: '100%', width: 'calc((100% - 24px)/2)' }}
@@ -164,7 +163,7 @@ function MessageInfoPage() {
             </div>
           ))}
         </Card>
-      ) : null}
+      ) : null} */}
     </Flex>
   );
 }

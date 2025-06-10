@@ -1,5 +1,4 @@
 import { Channel } from '../channel';
-import { PushProject } from '../project';
 import { SMSTemplate } from '../sms-template';
 
 export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'RECALLED' | 'EXPIRED';
@@ -102,9 +101,9 @@ export type MessageRecipients = {
 };
 export interface Message {
   status: MessageStatus;
-  project: PushProject;
+  // project: PushProject;
   title: string;
-  contents?: MessageContent;
+  // contents?: MessageContent;
   tags?: Array<string>;
   statusSummary?: MessageStatusSummary;
   scheduledAt?: Date;

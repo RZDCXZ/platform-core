@@ -12,7 +12,6 @@ import {
   Message,
   MessageContent,
   RecipientInput,
-  toMessageChannel,
   toMessageChannelFields,
   updateMessage,
 } from 'src/features/push/message';
@@ -129,12 +128,12 @@ const MessageEditor: React.FC = () => {
         tags: data.tags.join(','),
         scheduledAt: dayjs(data.scheduledAt),
         expiresAt: dayjs(data.expiresAt),
-        contents: Object.entries(data.contents ?? {})?.map(([key, values]) => ({
-          ...values,
-          channelType: toMessageChannel(key),
-          channelId: values.channel.id,
-        })),
-        projectId: data.project.id,
+        // contents: Object.entries(data.contents ?? {})?.map(([key, values]) => ({
+        //   ...values,
+        //   channelType: toMessageChannel(key),
+        //   channelId: values.channel.id,
+        // })),
+        // projectId: data.project.id,
         recipients: data.recipients,
       }
     : {};
