@@ -9,6 +9,7 @@ interface NFCContentProps {
   audioUrl?: string;
   lang: string;
 }
+
 export default function NFCContent({
   character,
   signature,
@@ -32,7 +33,7 @@ export default function NFCContent({
             {lang === "zh" ? (
               <div className="flex h-full w-full flex-col items-center justify-center">
                 <div className="flex w-full items-center justify-center">
-                  <span>搭配</span>
+                  <span className="whitespace-nowrap">搭配</span>
                   <div className="relative mx-1 -mt-[2px] aspect-[5.88] w-[40%]">
                     <Image
                       fill
@@ -40,7 +41,7 @@ export default function NFCContent({
                       alt="art-font"
                     />
                   </div>
-                  <span>AI 互动玩具</span>
+                  <span className="whitespace-nowrap">AI 互动玩具</span>
                 </div>
                 <span className="whitespace-nowrap">快乐互动随时开启</span>
               </div>
