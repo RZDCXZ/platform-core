@@ -10549,6 +10549,10 @@ export type ListFigurineCardData = {
          * 按使用者Id筛选
          */
         useBy?: string;
+        /**
+         * 按是否兑换筛选
+         */
+        useBy_exists?: boolean;
     };
 };
 

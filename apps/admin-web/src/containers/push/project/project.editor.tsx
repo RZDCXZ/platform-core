@@ -4,7 +4,6 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
 import { CommonUploader } from 'src/components/uploader';
-import { PartnerSelect } from 'src/features/partner';
 import { apiErrorMap, createPushProject, getPushProject, PushProject, updateProject } from 'src/features/push/project';
 import { ApiError, passPushApiErrors } from 'src/services';
 
@@ -96,9 +95,6 @@ const PushProjectEditor: React.FC = () => {
           </Form.Item>
           <Form.Item label="项目 KEY" name="projectKey" rules={[{ required: true, message: '请输入项目 KEY' }]}>
             <Input placeholder="请输入" allowClear />
-          </Form.Item>
-          <Form.Item label="合作伙伴" name="partner" rules={[{ required: true, message: '请选择合作伙伴' }]}>
-            <PartnerSelect valueField="loginNsKey" placeholder="请选择合作伙伴" allowClear />
           </Form.Item>
           <Form.Item label="项目描述" name="description">
             <Input placeholder="请输入" allowClear />

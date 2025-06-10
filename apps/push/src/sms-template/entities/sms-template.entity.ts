@@ -12,18 +12,19 @@ import autopopulate from "mongoose-autopopulate";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
+import { Provider } from "src/provider/entities/provider.entity";
 
 export enum SMSTemplateType {
   /**
-   * 验证码类
+   * 验证码短信
    */
-  CAPTCHA = "CAPTCHA",
+  VERIFICATION = "VERIFICATION",
   /**
-   * 通知类
+   * 通知短信
    */
-  NOTICE = "NOTICE",
+  NOTIFICATION = "NOTIFICATION",
   /**
-   * 营销类
+   * 营销短信
    */
   MARKETING = "MARKETING",
 }
@@ -43,23 +44,19 @@ export class SMSTemplateDoc extends MongoBaseDoc {
   project!: Project;
 
   /**
-   * 提供商ID
+   * 提供商
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  providerId!: string;
+  @Prop({
+    type: String,
+    ref: "Provider",
+    autopopulate: true,
+  })
+  provider!: Provider;
 
   /**
-   * 提供商侧的模板ID
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  providerTemplateId!: string;
-
-  /**
-   * 模板名称
+   * 短信模板名称
    */
   @IsNotEmpty()
   @IsString()
@@ -67,15 +64,15 @@ export class SMSTemplateDoc extends MongoBaseDoc {
   name!: string;
 
   /**
-   * 模板描述
+   * 提供商模板 ID
    */
-  @IsOptional()
+  @IsNotEmpty()
   @IsString()
   @Prop()
-  description!: string;
+  providerTemplateId!: string;
 
   /**
-   * 模板类型
+   * 提供商类型，枚举值
    */
   @IsNotEmpty()
   @IsEnum(SMSTemplateType)
@@ -87,12 +84,12 @@ export class SMSTemplateDoc extends MongoBaseDoc {
   type!: SMSTemplateType;
 
   /**
-   * 短信内容
+   * 模板描述
    */
   @IsOptional()
   @IsString()
   @Prop()
-  content?: string;
+  description!: string;
 }
 
 export const SMSTemplateSchema = helper(

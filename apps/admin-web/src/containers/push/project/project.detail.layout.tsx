@@ -83,6 +83,7 @@ const PushProjectDetailLayout: React.FC<PushProjectDetailLayoutProps> = ({ entit
       <DetailLayout
         menuItems={menuItems}
         title={{
+          label: '项目',
           content: data.name,
         }}
         time={{

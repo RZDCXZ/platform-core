@@ -8,7 +8,6 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateSMSTemplateDto } from "./dto/create-sms-template.dto";
@@ -27,22 +26,17 @@ export class SMSTemplateService {
   ) {}
 
   async create(createDto: CreateSMSTemplateDto): Promise<SMSTemplateDocument> {
-    const created = new this.SMSTemplateModel(changeProjectDto(createDto));
+    const created = new this.SMSTemplateModel(createDto);
     return created.save();
   }
 
   count(query: ListSMSTemplateQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeProjectDto(query));
+    const { filter } = buildMongooseQuery(query);
     return this.SMSTemplateModel.countDocuments(filter).exec();
   }
 
   list(query: ListSMSTemplateQuery): Promise<SMSTemplateDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeProjectDto(query));
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.SMSTemplateModel.find(filter)
       .sort(sort)
       .skip(offset)
@@ -58,13 +52,9 @@ export class SMSTemplateService {
     id: string,
     updateDto: UpdateSMSTemplateDto,
   ): Promise<SMSTemplateDocument | null> {
-    return this.SMSTemplateModel.findByIdAndUpdate(
-      id,
-      changeProjectDto(updateDto),
-      {
-        new: true,
-      },
-    ).exec();
+    return this.SMSTemplateModel.findByIdAndUpdate(id, updateDto, {
+      new: true,
+    }).exec();
   }
 
   delete(id: string, deleteDto: BaseDeleteDto) {

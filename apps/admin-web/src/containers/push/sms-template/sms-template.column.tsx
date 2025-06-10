@@ -28,11 +28,11 @@ export const getSMSTemplateColumns = (props: SMSTemplateColumnsProps): AdColumns
       dataIndex: 'projectId',
       render: (id, record) => <Link to={`/push/projects/${record?.project?.id}/info`}>{record?.project?.name}</Link>,
     },
-    {
-      title: '提供商 ID',
-      dataIndex: 'providerId',
-      render: (id, record) => <Link to={`/push/providers/${record.providerId}/info`}>{id.slice(-6)}</Link>,
-    },
+    // {
+    //   title: '提供商 ID',
+    //   dataIndex: 'providerId',
+    //   render: (id, record) => <Link to={`/push/providers/${record.providerId}/info`}>{id.slice(-6)}</Link>,
+    // },
     {
       title: '提供商模版 ID',
       dataIndex: 'providerTemplateId',

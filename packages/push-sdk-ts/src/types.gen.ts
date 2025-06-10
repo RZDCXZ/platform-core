@@ -679,21 +679,17 @@ export type CreateSMSTemplateDto = {
      */
     providerId: string;
     /**
-     * 提供商侧的模板ID
-     */
-    providerTemplateId: string;
-    /**
-     * 模板名称
+     * 短信模板名称
      */
     name: string;
+    /**
+     * 提供商模板 ID
+     */
+    providerTemplateId: string;
     /**
      * 模板描述
      */
     description: string;
-    /**
-     * 短信内容
-     */
-    content?: string;
 };
 
 export type DeliveryRecord = {
@@ -1762,25 +1758,21 @@ export type SMSTemplate = {
      */
     project: (Project);
     /**
-     * 提供商ID
+     * 提供商
      */
-    providerId: string;
+    provider: (Provider);
     /**
-     * 提供商侧的模板ID
-     */
-    providerTemplateId: string;
-    /**
-     * 模板名称
+     * 短信模板名称
      */
     name: string;
+    /**
+     * 提供商模板 ID
+     */
+    providerTemplateId: string;
     /**
      * 模板描述
      */
     description: string;
-    /**
-     * 短信内容
-     */
-    content?: string;
     /**
      * Entity id
      */
@@ -1812,9 +1804,9 @@ export type SMSTemplate = {
 };
 
 /**
- * 模板类型
+ * 提供商类型，枚举值
  */
-export type SMSTemplateType = 'CAPTCHA' | 'NOTICE' | 'MARKETING';
+export type SMSTemplateType = 'VERIFICATION' | 'NOTIFICATION' | 'MARKETING';
 
 export type UpdateChannelDto = {
     type?: MessageChannel;
@@ -2070,29 +2062,25 @@ export type UpdateRecipientDto = {
 export type UpdateSMSTemplateDto = {
     type?: SMSTemplateType;
     /**
+     * 项目ID
+     */
+    projectId?: string;
+    /**
      * 提供商ID
      */
     providerId?: string;
     /**
-     * 提供商侧的模板ID
-     */
-    providerTemplateId?: string;
-    /**
-     * 模板名称
+     * 短信模板名称
      */
     name?: string;
+    /**
+     * 提供商模板 ID
+     */
+    providerTemplateId?: string;
     /**
      * 模板描述
      */
     description?: string;
-    /**
-     * 短信内容
-     */
-    content?: string;
-    /**
-     * 项目ID
-     */
-    projectId?: string;
 };
 
 export type VendorChannelConfig = {
@@ -2346,17 +2334,13 @@ export type ListSmsTemplatesData = {
          */
         deleteAt_lte?: Date;
         /**
-         * 模板描述
-         */
-        description?: string;
-        /**
-         * 按id筛选
+         * ID
          */
         id?: Array<(string)>;
         /**
-         * 模板名称 模糊查询
+         * 短信模板名称
          */
-        name_like?: string;
+        name?: string;
         /**
          * 是否只包含已删除的数据
          */
@@ -2370,7 +2354,7 @@ export type ListSmsTemplatesData = {
          */
         providerId?: string;
         /**
-         * 提供商侧的模板ID
+         * 提供商模板 ID
          */
         providerTemplateId?: string;
         /**

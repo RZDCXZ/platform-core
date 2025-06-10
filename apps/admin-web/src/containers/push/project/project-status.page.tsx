@@ -91,7 +91,7 @@ const PushProjectStatus = () => {
           onFinish={handleFinished}
           form={form}
         >
-          <Form.Item label="状态" name="status">
+          <Form.Item label="状态" name="status" rules={[{ required: true, message: '请选择状态' }]}>
             <PushProjectStatusSelect placeholder="请选择" allowClear />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>

@@ -1,5 +1,10 @@
 import { ApiProperty, OmitType } from "@nestjs/swagger";
-import { IsMongoId, IsOptional, IsString } from "class-validator";
+import {
+  IsBooleanString,
+  IsMongoId,
+  IsOptional,
+  IsString,
+} from "class-validator";
 
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
@@ -50,6 +55,14 @@ export class ListFigurineCardQuery extends OmitType(QueryDto, ["_sort"]) {
   @IsOptional()
   @IsMongoId()
   "useBy"?: string;
+
+  /**
+   * 按是否兑换筛选
+   */
+  @IsOptional()
+  @IsBooleanString()
+  "useBy_exists"?: boolean;
+
   /**
    * 排序参数
    */

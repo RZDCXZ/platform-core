@@ -58,12 +58,12 @@ const mockProvider = (projectId: string): CreateProviderDto => ({
 });
 
 const mockSMSTemplate = (
-  projectId: string,
-  providerId: string,
+  project: string,
+  provider: string,
 ): CreateSMSTemplateDto => ({
-  type: SMSTemplateType.CAPTCHA,
-  projectId,
-  providerId,
+  type: SMSTemplateType.VERIFICATION,
+  project,
+  provider,
   providerTemplateId: faker.string.alphanumeric(),
   name: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -149,10 +149,11 @@ describe("SMSTemplateService", () => {
       const toBeCreated = mockSMSTemplate(project.id, provider.id);
       const smsTemplate = await smsTemplateService.create(toBeCreated);
 
-      const { projectId, ...rest } = toBeCreated;
+      const { project: projectId, provider: providerId, ...rest } = toBeCreated;
       expect(smsTemplate).toBeDefined();
       expect(smsTemplate).toMatchObject(rest);
       expect(smsTemplate.project.id).toBe(projectId);
+      expect(smsTemplate.provider.id).toBe(providerId);
     });
   });
 

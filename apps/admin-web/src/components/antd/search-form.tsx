@@ -1,5 +1,5 @@
 import { DownOutlined, UpOutlined } from '@ant-design/icons';
-import { Button, Card, Col, Form, Grid, Row, Space } from 'antd';
+import { Button, Card, Col, Form, Grid, Row, Space, Typography } from 'antd';
 import { Rule } from 'antd/es/form';
 import { FormInstance } from 'antd/lib';
 import { concat, map } from 'lodash';
@@ -120,7 +120,12 @@ export function SearchForm<FormValues>({
 
             return (
               <Col {...colLayout} key={item.name as string} style={item.hidden ? { display: 'none' } : {}}>
-                <Form.Item label={item.label} name={item.name as string} rules={rules} hidden={item.hidden}>
+                <Form.Item
+                  label={<Typography.Text ellipsis={{ tooltip: item.label }}>{item.label}</Typography.Text>}
+                  name={item.name as string}
+                  rules={rules}
+                  hidden={item.hidden}
+                >
                   {item.element}
                 </Form.Item>
               </Col>
