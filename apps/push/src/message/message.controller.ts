@@ -10,6 +10,7 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 
+import { ProjectGuardModule, WithProjectGuard } from "../project/project.guard";
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { Message } from "./entities/message.entity";
 import { MessageService } from "./message.service";
@@ -27,6 +28,10 @@ export class MessageController {
   @ApiCreatedResponse({
     description: "Create message.",
     type: Message,
+  })
+  @WithProjectGuard({
+    module: ProjectGuardModule.MESSAGE,
+    checkDeleted: true,
   })
   @Post()
   async create(@Body() createDto: CreateMessageDto) {
