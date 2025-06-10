@@ -1,5 +1,4 @@
 import { Card, Descriptions } from 'antd';
-import dayjs from 'dayjs';
 import { Link, useOutletContext } from 'react-router-dom';
 
 import { OutletContextData } from './type';
@@ -18,8 +17,8 @@ export function RecipientInfoPage() {
           </Descriptions.Item>
           <Descriptions.Item label="电子邮箱">{recipient.email ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="手机号码">{recipient.phone ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="主要语言">{recipient.language ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="勿扰开始时间">
+          {/* <Descriptions.Item label="主要语言">{recipient.language ?? '--'}</Descriptions.Item> */}
+          {/* <Descriptions.Item label="勿扰开始时间">
             {recipient.preferences?.notification?.doNotDisturbStart
               ? dayjs(recipient.preferences.notification.doNotDisturbStart).format('HH:mm')
               : '--'}
@@ -31,7 +30,7 @@ export function RecipientInfoPage() {
           </Descriptions.Item>
           <Descriptions.Item label="勿扰时区">
             {recipient.preferences?.notification?.doNotDisturbTimeZone ?? '--'}
-          </Descriptions.Item>
+          </Descriptions.Item> */}
 
           <Descriptions.Item label="创建人">
             <Link to={`/organization/user/${recipient.createBy}/info`}>{recipient.createBy}</Link>

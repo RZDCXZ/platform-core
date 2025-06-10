@@ -2,14 +2,14 @@ import { PushProject } from '../project';
 
 export type SMSTemplateType = 'CAPTCHA' | 'NOTICE' | 'MARKETING';
 export type SMSTemplate = {
-  type: SMSTemplateType;
+  // type: SMSTemplateType;
   project: PushProject;
-  providerId: string;
+  // providerId: string;
   providerTemplateId: string;
   name: string;
   description: string;
   id: string;
-  content?: string;
+  // content?: string;
   createAt?: Date;
   updateAt?: Date;
   createBy?: string;
