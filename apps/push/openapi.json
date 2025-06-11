@@ -1,5 +1,5 @@
 {
-  "hash": "bed9ef1dce5c2d49bf373e9925eba6f0025ea1edbe5576726ff7a63467058aee",
+  "hash": "5c6c56b367c6cfe93baf27622f1f99ce54e301211e9df69fb005e89be9bf3fa4",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2642,37 +2642,12 @@
         "description": "List messages",
         "parameters": [
           {
-            "name": "project",
+            "name": "projectId",
             "required": false,
             "in": "query",
             "description": "项目ID",
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "title",
-            "required": false,
-            "in": "query",
-            "description": "消息标题",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "tags",
-            "required": false,
-            "in": "query",
-            "description": "标签筛选，支持多个值。格式: tags[]=测试&tags[]=邮件 或 tags=测试",
-            "example": [
-              "测试",
-              "邮件"
-            ],
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
             }
           },
           {
@@ -2689,7 +2664,6 @@
               "items": {
                 "type": "string",
                 "enum": [
-                  "APP_PUSH",
                   "SMS",
                   "MKTSMS",
                   "EMAIL",
@@ -2799,6 +2773,205 @@
             "required": false,
             "in": "query",
             "description": "计划发送时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "消息标题",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags",
+            "required": false,
+            "in": "query",
+            "description": "标签",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "ID",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -5157,7 +5330,6 @@
         "type": "string",
         "description": "渠道类型",
         "enum": [
-          "APP_PUSH",
           "SMS",
           "MKTSMS",
           "EMAIL",
@@ -5567,15 +5739,94 @@
           }
         }
       },
-      "MessageChannelConfig": {
+      "SmsMsgChannelConfig": {
         "type": "object",
         "properties": {
           "channelType": {
             "$ref": "#/components/schemas/ChannelType"
+          },
+          "smsTemplateId": {
+            "type": "string",
+            "description": "短信模版Id"
+          },
+          "signature": {
+            "type": "string",
+            "description": "签名"
           }
         },
         "required": [
-          "channelType"
+          "channelType",
+          "smsTemplateId",
+          "signature"
+        ]
+      },
+      "MktSmsMsgChannelConfig": {
+        "type": "object",
+        "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
+          "smsTemplateId": {
+            "type": "string",
+            "description": "短信模版Id"
+          },
+          "signature": {
+            "type": "string",
+            "description": "签名"
+          }
+        },
+        "required": [
+          "channelType",
+          "smsTemplateId",
+          "signature"
+        ]
+      },
+      "EmailType": {
+        "type": "string",
+        "description": "邮件类型",
+        "enum": [
+          "NODEMAILER",
+          "POSTMARK"
+        ]
+      },
+      "EmailMsgChannelConfig": {
+        "type": "object",
+        "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
+          "emailType": {
+            "$ref": "#/components/schemas/EmailType"
+          },
+          "content": {
+            "type": "string",
+            "description": "邮件内容"
+          }
+        },
+        "required": [
+          "channelType",
+          "emailType",
+          "content"
+        ]
+      },
+      "MktEmailMsgChannelConfig": {
+        "type": "object",
+        "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
+          "emailType": {
+            "$ref": "#/components/schemas/EmailType"
+          },
+          "content": {
+            "type": "string",
+            "description": "邮件内容"
+          }
+        },
+        "required": [
+          "channelType",
+          "emailType",
+          "content"
         ]
       },
       "CreateMessageDto": {
@@ -5604,10 +5855,23 @@
             }
           },
           "channelConfig": {
-            "description": "渠道信息配置",
             "type": "array",
+            "description": "消息渠道配置",
             "items": {
-              "$ref": "#/components/schemas/MessageChannelConfig"
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktSmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/EmailMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktEmailMsgChannelConfig"
+                }
+              ]
             }
           },
           "expiresAt": {
@@ -5686,11 +5950,12 @@
             "$ref": "#/components/schemas/MessageStatus"
           },
           "project": {
-            "type": "string",
+            "type": "object",
             "description": "项目"
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "消息标题"
           },
           "tags": {
             "description": "标签",
@@ -5776,6 +6041,10 @@
           "id"
         ]
       },
+      "SchemaMixed": {
+        "type": "object",
+        "properties": {}
+      },
       "UpdateMessageDto": {
         "type": "object",
         "properties": {
@@ -5783,9 +6052,16 @@
             "type": "string",
             "description": "项目ID"
           },
-          "title": {
-            "type": "string",
-            "description": "消息标题"
+          "channelConfig": {
+            "description": "渠道信息配置",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SchemaMixed"
+            }
+          },
+          "publish": {
+            "type": "boolean",
+            "description": "是否发送状态，为true时发送消息，修改消息状态为PENDING；为false时修改消息状态为DRAFT，不发送消息"
           },
           "tags": {
             "description": "标签",
@@ -5801,13 +6077,6 @@
               "type": "string"
             }
           },
-          "channelConfig": {
-            "description": "渠道信息配置",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/MessageChannelConfig"
-            }
-          },
           "expiresAt": {
             "format": "date-time",
             "type": "string",
@@ -5818,15 +6087,16 @@
             "type": "string",
             "description": "计划发送时间，为空则立即发送"
           },
-          "publish": {
-            "type": "boolean",
-            "description": "是否发送状态，为true时发送消息，修改消息状态为PENDING；为false时修改消息状态为DRAFT，不发送消息"
+          "title": {
+            "type": "string",
+            "description": "消息标题"
           }
         },
         "required": [
           "channelConfig",
+          "publish",
           "expiresAt",
-          "publish"
+          "title"
         ]
       },
       "DeliveryStatus": {

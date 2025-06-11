@@ -1,3 +1,4 @@
+import { Project } from "@haivivi/aiot-sdk-ts-fetch";
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
@@ -11,14 +12,16 @@ import {
   IsString,
   ValidateNested,
 } from "class-validator";
-import { Document, Schema as MongooseSchema } from "mongoose";
+import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 
-// 消息状态枚举
+/**
+ * 消息状态枚举
+ */
 export enum MessageStatus {
   DRAFT = "DRAFT", // 草稿
   PENDING = "PENDING", // 待发送
@@ -30,9 +33,10 @@ export enum MessageStatus {
   DELETED = "DELETED", // 已删除
 }
 
-// 渠道类型枚举
+/**
+ * 渠道类型枚举
+ */
 export enum ChannelType {
-  APP_PUSH = "APP_PUSH",
   SMS = "SMS",
   MKTSMS = "MKTSMS",
   EMAIL = "EMAIL",
@@ -44,19 +48,13 @@ export enum EmailType {
   NODEMAILER = "NODEMAILER",
   POSTMARK = "POSTMARK",
 }
+export type MessageChannelConfig =
+  | SmsMsgChannelConfig
+  | MktSmsMsgChannelConfig
+  | EmailMsgChannelConfig
+  | MktEmailMsgChannelConfig;
 
-// 消息推送动作枚举
-export enum MessagePushActionEnum {
-  URL = "URL",
-  INTERNAL_ACTION = "INTERNAL_ACTION",
-}
-
-// 基础渠道配置
-@Schema({
-  _id: false,
-  discriminatorKey: "channelType",
-})
-export class MessageChannelConfigDoc {
+export class MessageChannelConfigBase {
   /**
    * 渠道类型
    */
@@ -69,14 +67,7 @@ export class MessageChannelConfigDoc {
   @Prop()
   channelType!: ChannelType;
 }
-export const MessageChannelConfigSchema = SchemaFactory.createForClass(
-  MessageChannelConfigDoc,
-);
-export class MessageChannelConfig extends MessageChannelConfigDoc {}
-
-// 短信渠道配置
-@Schema({ _id: false })
-export class SmsMsgChannelConfigDoc extends MessageChannelConfigDoc {
+export class SmsMsgChannelConfigBase extends MessageChannelConfigBase {
   /**
    * 短信模版Id
    */
@@ -93,94 +84,40 @@ export class SmsMsgChannelConfigDoc extends MessageChannelConfigDoc {
   @Prop()
   signature!: string;
 }
-export const SmsMsgChannelConfigSchema = SchemaFactory.createForClass(
-  SmsMsgChannelConfigDoc,
-);
-export class SmsMsgChannelConfig extends SmsMsgChannelConfigDoc {}
+// 普通短信渠道配置
+export class SmsMsgChannelConfig extends SmsMsgChannelConfigBase {}
 
 // 营销短信渠道配置
-@Schema({ _id: false })
-export class MktSmsMsgChannelConfigDoc extends MessageChannelConfigDoc {
+export class MktSmsMsgChannelConfig extends SmsMsgChannelConfigBase {}
+
+export class EmailMsgChannelConfigBase extends MessageChannelConfigBase {
   /**
-   * 短信模版Id
+   * 邮件类型
    */
   @IsNotEmpty()
-  @IsString()
+  @IsEnum(EmailType)
+  @ApiProperty({
+    enum: EmailType,
+    enumName: "EmailType",
+  })
   @Prop()
-  smsTemplateId!: string;
+  emailType!: EmailType;
 
   /**
-   * 签名
+   * 邮件内容
    */
   @IsNotEmpty()
   @IsString()
   @Prop()
-  signature!: string;
+  content!: string;
 }
-export const MktSmsMsgChannelConfigSchema = SchemaFactory.createForClass(
-  MktSmsMsgChannelConfigDoc,
-);
-export class MktSmsMsgChannelConfig extends MktSmsMsgChannelConfigDoc {}
-
 // 邮件渠道配置
-@Schema({ _id: false })
-export class EmailMsgChannelConfigDoc extends MessageChannelConfigDoc {
-  /**
-   * 邮件类型
-   */
-  @IsNotEmpty()
-  @IsEnum(EmailType)
-  @ApiProperty({
-    enum: EmailType,
-    enumName: "EmailType",
-  })
-  @Prop()
-  emailType!: EmailType;
-
-  /**
-   * 邮件内容
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  content!: string;
-}
-export const EmailMsgChannelConfigSchema = SchemaFactory.createForClass(
-  EmailMsgChannelConfigDoc,
-);
-export class EmailMsgChannelConfig extends EmailMsgChannelConfigDoc {}
-
+export class EmailMsgChannelConfig extends EmailMsgChannelConfigBase {}
 // 营销邮件渠道配置
-@Schema({ _id: false })
-export class MktEmailMsgChannelConfigDoc extends MessageChannelConfigDoc {
-  /**
-   * 邮件类型
-   */
-  @IsNotEmpty()
-  @IsEnum(EmailType)
-  @ApiProperty({
-    enum: EmailType,
-    enumName: "EmailType",
-  })
-  @Prop()
-  emailType!: EmailType;
-
-  /**
-   * 邮件内容
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  content!: string;
-}
-export const MktEmailMsgChannelConfigSchema = SchemaFactory.createForClass(
-  MktEmailMsgChannelConfigDoc,
-);
-export class MktEmailMsgChannelConfig extends MktEmailMsgChannelConfigDoc {}
+export class MktEmailMsgChannelConfig extends EmailMsgChannelConfigBase {}
 
 // 消息发送统计信息
-@Schema({ _id: false })
-export class StatusSummaryDoc {
+export class StatusSummary {
   /**
    * 收件人总数
    */
@@ -221,12 +158,9 @@ export class StatusSummaryDoc {
   @Prop({ default: 0 })
   failedCount!: number;
 }
-export const StatusSummarySchema =
-  SchemaFactory.createForClass(StatusSummaryDoc);
-export class StatusSummary extends StatusSummaryDoc {}
 
 // 消息实体
-@Schema({ collection: "push_message" })
+@Schema({ collection: "push_messages" })
 @SortFields(["scheduledAt", "expiresAt"])
 export class MessageDoc extends MongoBaseDoc {
   /**
@@ -235,11 +169,11 @@ export class MessageDoc extends MongoBaseDoc {
   @IsNotEmpty()
   @IsMongoId()
   @Prop({
-    type: String,
+    type: SchemaTypes.ObjectId,
     ref: "Project",
     autopopulate: true,
   })
-  project!: string; // 字符串ID引用Project
+  project!: Project;
 
   /**
    * 消息标题
@@ -269,15 +203,15 @@ export class MessageDoc extends MongoBaseDoc {
    * 渠道信息配置
    */
   @IsNotEmpty()
-  @Prop({ type: [MongooseSchema.Types.Mixed] })
-  channelConfig!: any[];
+  @Prop({ type: [SchemaTypes.Mixed] })
+  channelConfig!: MessageChannelConfig[];
 
   /**
    * 消息统计信息
    */
   @IsOptional()
   @Type(() => StatusSummary)
-  @Prop({ type: StatusSummarySchema })
+  @Prop({ type: StatusSummary })
   @ValidateNested()
   statusSummary?: StatusSummary;
 

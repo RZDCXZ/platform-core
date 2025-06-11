@@ -29,7 +29,11 @@ import {
 import { CreateDeviceDto } from "src/device/dto/create-device.dto";
 import { Device } from "src/device/entities/device.entity";
 import { CreateMessageDto } from "src/message/dto/create-message.dto";
-import { Message, ChannelType } from "src/message/entities/message.entity";
+import {
+  Message,
+  ChannelType,
+  EmailType,
+} from "src/message/entities/message.entity";
 import { MongoErrorsInterceptor } from "src/mongo";
 import { CreateProjectDto } from "src/project/dto/create-project.dto";
 import { Project, ProjectStatus } from "src/project/entities/project.entity";
@@ -109,7 +113,7 @@ const mockDeliveryRecord = (
   projectId,
   providerId,
   messageId,
-  channel: ChannelType.APP_PUSH,
+  channel: ChannelType.EMAIL,
   language: "zh-CN",
   status: DeliveryStatus.PENDING,
   userId,
@@ -137,7 +141,9 @@ const mockMessage = (projectId: string): CreateMessageDto => ({
   recipient: [], // 空数组表示给项目下所有收件人发送
   channelConfig: [
     {
-      channelType: ChannelType.APP_PUSH,
+      channelType: ChannelType.EMAIL,
+      content: faker.string.alphanumeric(),
+      emailType: EmailType.NODEMAILER,
     },
   ],
   publish: false, // false表示创建为DRAFT状态
@@ -337,7 +343,7 @@ describe.skip("Load project middleware (e2e)", () => {
     await request(app.getHttpServer())
       .post("/channels")
       .send(
-        mockChannel(new ObjectId().toString(), ChannelType.APP_PUSH, [
+        mockChannel(new ObjectId().toString(), ChannelType.EMAIL, [
           provider1.id,
         ]),
       )
@@ -349,7 +355,7 @@ describe.skip("Load project middleware (e2e)", () => {
     // Create channel 400
     await request(app.getHttpServer())
       .post("/channels")
-      .send(mockChannel(project2.id, ChannelType.APP_PUSH, [provider1.id]))
+      .send(mockChannel(project2.id, ChannelType.EMAIL, [provider1.id]))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -358,7 +364,7 @@ describe.skip("Load project middleware (e2e)", () => {
     // Create channel1
     resp = await request(app.getHttpServer())
       .post("/channels")
-      .send(mockChannel(project1.id, ChannelType.APP_PUSH, [provider1.id]))
+      .send(mockChannel(project1.id, ChannelType.EMAIL, [provider1.id]))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

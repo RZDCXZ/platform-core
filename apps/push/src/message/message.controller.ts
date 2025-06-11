@@ -8,6 +8,7 @@ import {
   Patch,
   Post,
   Query,
+  Res,
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
@@ -19,6 +20,7 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
+  ApiExtraModels,
 } from "@nestjs/swagger";
 
 import { errCodes } from "src/common";
@@ -27,12 +29,24 @@ import { ProjectGuardModule, WithProjectGuard } from "../project/project.guard";
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageDto } from "./dto/list-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
-import { Message } from "./entities/message.entity";
+import {
+  EmailMsgChannelConfig,
+  Message,
+  MktEmailMsgChannelConfig,
+  MktSmsMsgChannelConfig,
+  SmsMsgChannelConfig,
+} from "./entities/message.entity";
 import { MessageService } from "./message.service";
 
 @ApiTags("message")
 @ApiBearerAuth()
 @Controller("message")
+@ApiExtraModels(
+  SmsMsgChannelConfig,
+  MktSmsMsgChannelConfig,
+  EmailMsgChannelConfig,
+  MktEmailMsgChannelConfig,
+)
 export class MessageController {
   constructor(private readonly messageService: MessageService) {}
 
@@ -63,8 +77,15 @@ export class MessageController {
     type: [Message],
   })
   @Get()
-  async list(@Query() queryDto: ListMessageDto) {
+  async list(@Query() queryDto: ListMessageDto, @Res() res) {
     const messages = await this.messageService.list(queryDto);
+    if (queryDto._count) {
+      const count = await this.messageService.count(queryDto);
+      res.set({ "X-Total-Count": count.toString() }).json(messages);
+    } else {
+      res.json(messages);
+    }
+
     return messages;
   }
 

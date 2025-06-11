@@ -14,6 +14,8 @@ import { SMSTemplateModule } from "src/sms-template/sms-template.module";
 import { Message, MessageSchema } from "./entities/message.entity";
 import { MessageController } from "./message.controller";
 import { MessageService } from "./message.service";
+import { SendMessageProcessor } from "./send-message.processor";
+import { SendMessageScheduleService } from "./send-message.schedule.service";
 
 @Module({
   imports: [
@@ -35,7 +37,7 @@ import { MessageService } from "./message.service";
     }),
   ],
   controllers: [MessageController],
-  providers: [MessageService],
+  providers: [MessageService, SendMessageScheduleService, SendMessageProcessor],
   exports: [MessageService],
 })
 export class MessageModule {}
