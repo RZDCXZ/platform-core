@@ -134,7 +134,7 @@ const MessageEditor: React.FC = () => {
         //   channelId: values.channel.id,
         // })),
         // projectId: data.project.id,
-        recipients: data.recipients,
+        recipients: data.recipient ? { userIds: data.recipient } : undefined,
       }
     : {};
 

@@ -11,7 +11,7 @@ import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
-import { MessageChannel } from "src/message/entities/message.entity";
+import { ChannelType } from "src/message/entities/message.entity";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
 import { Provider } from "src/provider/entities/provider.entity";
@@ -39,13 +39,13 @@ export class ChannelDoc extends MongoBaseDoc {
    * 渠道类型
    */
   @IsNotEmpty()
-  @IsEnum(MessageChannel)
+  @IsEnum(ChannelType)
   @ApiProperty({
-    enum: MessageChannel,
-    enumName: "MessageChannel",
+    enum: ChannelType,
+    enumName: "ChannelType",
   })
   @Prop()
-  type!: MessageChannel;
+  type!: ChannelType;
 
   /**
    * 渠道名称

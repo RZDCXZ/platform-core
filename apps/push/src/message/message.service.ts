@@ -1,27 +1,18 @@
-import { listUsers } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
-  forwardRef,
-  Inject,
+  ConflictException,
   Injectable,
   NotFoundException,
-  PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import dayjs from "@repo/ts-utils/dayjs";
-import { toUpperSnakeCase } from "@repo/ts-utils/helpers";
 import { Model } from "mongoose";
 
-import { ChannelService } from "src/channel/channel.service";
 import { errCodes } from "src/common";
-import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { changeProjectDto } from "src/common/change-project-dto";
-import { DeliveryRecordService } from "src/delivery-record/delivery-record.service";
-import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { SMSTemplateService } from "src/sms-template/sms-template.service";
+import { ProjectService } from "src/project/project.service";
+import { RecipientService } from "src/recipient/recipient.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
-import { ListMessageQuery } from "./dto/list-message.dto";
+import { ListMessageDto } from "./dto/list-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
   Message,
@@ -29,332 +20,439 @@ import {
   MessageStatus,
 } from "./entities/message.entity";
 
-const changeDto = (dto: CreateMessageDto | UpdateMessageDto) => {
-  const { contents, ...rest } = dto;
-  return {
-    ...changeProjectDto(rest),
-    ...(contents && {
-      contents: Object.keys(contents).reduce((acc, key) => {
-        if (!contents[key]) {
-          return acc;
-        }
-        if (key === "sms") {
-          contents[key]!.languageItems = contents[key]!.languageItems.map(
-            (item) => ({
-              ...item,
-              template: item.templateId,
-            }),
-          );
-        }
-        return {
-          ...acc,
-          [key]: contents[key] && {
-            ...contents[key],
-            channel: contents[key].channelId,
-          },
-        };
-      }, {}),
-    }),
-  };
-};
 @Injectable()
 export class MessageService {
   constructor(
     @InjectModel(Message.name)
     private readonly MessageModel: Model<MessageDocument>,
-    @Inject(forwardRef(() => DeliveryRecordService))
-    private readonly deliveryRecordService: DeliveryRecordService,
-    private readonly channelService: ChannelService,
-    private readonly smsTemplateService: SMSTemplateService,
+    private readonly projectService: ProjectService,
+    private readonly recipientService: RecipientService,
   ) {}
 
-  async checkParams(dto: CreateMessageDto | UpdateMessageDto, id?: string) {
-    let projectId = dto.projectId;
-    if (id && !projectId) {
-      const message = await this.get(id);
-      projectId = message?.project.id;
-    }
+  // 在MessageService中添加
+  async onModuleInit() {
+    // 创建collection和索引
+    await this.MessageModel.createCollection();
+    await this.MessageModel.syncIndexes();
+  }
 
-    if (dto.recipients?.userIds) {
-      const users = await listUsers({
-        query: {
-          id: dto.recipients.userIds,
-          _limit: dto.recipients.userIds.length,
-        },
-      });
-      const notFountUsers = dto.recipients?.userIds.filter(
-        (id) => !users.data.find((user) => user.id === id),
-      );
-      if (notFountUsers.length > 0) {
+  async create(createDto: CreateMessageDto): Promise<MessageDocument> {
+    const projectId = createDto.projectId;
+
+    // 验证收件人是否属于该项目
+    if (
+      createDto.recipient &&
+      Array.isArray(createDto.recipient) &&
+      createDto.recipient.length > 0
+    ) {
+      const invalidRecipients: string[] = [];
+
+      for (const recipientId of createDto.recipient) {
+        try {
+          const recipient = await this.recipientService.get(recipientId);
+          if (!recipient) {
+            invalidRecipients.push(recipientId);
+          } else {
+            // 处理 project 字段可能是字符串或被populate的对象
+            let recipientProjectId: string;
+            if (typeof recipient.project === "string") {
+              recipientProjectId = recipient.project;
+            } else if (
+              recipient.project &&
+              typeof recipient.project === "object"
+            ) {
+              // 如果是被populate的对象，尝试获取_id或id字段
+              recipientProjectId =
+                (recipient.project as any)._id?.toString() ||
+                (recipient.project as any).id?.toString() ||
+                recipient.project.toString();
+            } else {
+              recipientProjectId = String(recipient.project);
+            }
+
+            if (recipientProjectId !== projectId) {
+              invalidRecipients.push(recipientId);
+            }
+          }
+        } catch (error) {
+          invalidRecipients.push(recipientId);
+        }
+      }
+
+      if (invalidRecipients.length > 0) {
         throw new BadRequestException({
-          code: errCodes.USER_NOT_FOUND,
-          message: `User ${notFountUsers.join(",")} not found.`,
-          details: [
-            {
-              field: "recipients",
-              message: `User ${notFountUsers.join(",")} not found.`,
-            },
-          ],
+          code: errCodes.VALIDATE_FAILED,
+          message: `Recipients ${invalidRecipients.join(
+            ", ",
+          )} do not belong to project ${projectId}`,
+          details: invalidRecipients.map((recipientId) => ({
+            field: "recipient",
+            message: `Recipient ${recipientId} does not belong to project ${projectId}`,
+          })),
         });
       }
     }
 
-    if (dto.contents) {
-      for (const key of Object.keys(dto.contents)) {
-        if (!dto.contents[key]) {
-          continue;
-        }
-        const { channelId, languageItems } = dto.contents[key];
-        const channel = await this.channelService.get(channelId);
-        if (!channel) {
-          throw new BadRequestException({
-            code: errCodes.CHANNEL_NOT_FOUND,
-            message: `Channel ${channelId} not found.`,
-            details: [
-              {
-                field: `contents.${key}.channelId`,
-                message: `Channel ${channelId} not found.`,
-              },
-            ],
-          });
-        }
+    // 构造消息对象
+    const messageData = {
+      project: projectId,
+      title: createDto.title,
+      tags: createDto.tags,
+      recipient: createDto.recipient,
+      channelConfig: createDto.channelConfig,
+      expiresAt: createDto.expiresAt,
+      scheduledAt: createDto.scheduledAt,
+      messageStatus: createDto.publish
+        ? MessageStatus.PENDING
+        : MessageStatus.DRAFT,
+      jobId: createDto.publish
+        ? `job_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+        : undefined,
+      statusSummary: {
+        recipientCount: 0,
+        sentCount: 0,
+        deliveredCount: 0,
+        readCount: 0,
+        failedCount: 0,
+      },
+    };
 
-        if (channel.project.id !== projectId) {
-          throw new BadRequestException({
-            code: errCodes.PROJECT_NOT_MATCH,
-            message: `Channel(channelId: ${channelId})'s projectId ${channel.project.id} is not match with message's projectId ${projectId}`,
-            details: [
-              {
-                field: `contents.${key}.channelId`,
-                message: `Channel(channelId: ${channelId})'s projectId ${channel.project.id} is not match with message's projectId ${projectId}`,
-              },
-            ],
-          });
-        }
+    // TODO: 如果 publish 为 true，需要添加到发送队列
 
-        if (channel.type.toString() !== toUpperSnakeCase(key)) {
-          throw new BadRequestException({
-            code: errCodes.CHANNEL_TYPE_NOT_MATCH,
-            message: `Channel type ${channel.type} not match with message content type ${key}`,
-            details: [
-              {
-                field: `contents.${key}.channelId`,
-                message: `Channel type ${channel.type} not match with message content type ${key}`,
-              },
-            ],
-          });
-        }
-        if (key === "sms") {
-          const templateIds = languageItems.map((item) => item.templateId!);
-          const templates = await this.smsTemplateService.list({
-            id: templateIds,
-            _limit: templateIds.length,
-          });
+    const createdMessage = new this.MessageModel(messageData);
+    return createdMessage.save();
+  }
 
-          if (templates.length !== templateIds.length) {
-            throw new BadRequestException({
-              code: errCodes.SMS_TEMPLATE_NOT_FOUND,
-              message: `SMS template ${templateIds.join(",")} not found.`,
-              details: [
-                {
-                  field: `contents.${key}.languageItems.templateId`,
-                  message: `SMS template ${templateIds.join(",")} not found.`,
-                },
-              ],
-            });
-          }
-          for (const template of templates) {
-            if (template.project.id !== projectId) {
-              throw new BadRequestException({
-                code: errCodes.PROJECT_NOT_MATCH,
-                message: `SMSTemplate(templateId: ${template.id})'s projectId ${template.project.id} is not match with message's projectId ${projectId}`,
-                details: [
-                  {
-                    field: `contents.${key}.languageItems.templateId`,
-                    message: `SMSTemplate(templateId: ${template.id})'s projectId ${template.project.id} is not match with message's projectId ${projectId}`,
-                  },
-                ],
-              });
-            }
-          }
-        }
-      }
+  async get(messageId: string): Promise<MessageDocument | null> {
+    return this.MessageModel.findById(messageId).populate("project").exec();
+  }
+
+  async list(queryDto: ListMessageDto): Promise<MessageDocument[]> {
+    const filter: any = {};
+
+    // 项目ID过滤
+    if (queryDto.projectId) {
+      filter.project = queryDto.projectId;
     }
-  }
 
-  async create(createDto: CreateMessageDto): Promise<MessageDocument> {
-    await this.checkParams(createDto);
-    const created = new this.MessageModel(changeDto(createDto));
-    return created.save();
-  }
+    // 标题过滤（模糊匹配）
+    if (queryDto.title) {
+      filter.title = {
+        $regex: queryDto.title,
+        $options: "i",
+      };
+    }
 
-  count(query: ListMessageQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeProjectDto(query));
-    return this.MessageModel.countDocuments(filter).exec();
-  }
+    // 标签过滤（包含任一标签）
+    if (queryDto.tags && queryDto.tags.length > 0) {
+      filter.tags = { $in: queryDto.tags };
+    }
 
-  list(query: ListMessageQuery): Promise<MessageDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeProjectDto(query));
+    // 渠道类型过滤（检查channelConfig中是否包含指定类型）
+    if (queryDto.channelTypes && queryDto.channelTypes.length > 0) {
+      filter.channelConfig = {
+        $elemMatch: {
+          channelType: { $in: queryDto.channelTypes },
+        },
+      };
+    }
+
+    // 消息状态过滤
+    if (queryDto.messageStatus && queryDto.messageStatus.length > 0) {
+      filter.messageStatus = { $in: queryDto.messageStatus };
+    }
+
+    // 过期时间范围过滤
+    const expiresAtFilter: any = {};
+    if (queryDto.expiresAt_gt) {
+      expiresAtFilter.$gt = queryDto.expiresAt_gt;
+    }
+    if (queryDto.expiresAt_gte) {
+      expiresAtFilter.$gte = queryDto.expiresAt_gte;
+    }
+    if (queryDto.expiresAt_lt) {
+      expiresAtFilter.$lt = queryDto.expiresAt_lt;
+    }
+    if (queryDto.expiresAt_lte) {
+      expiresAtFilter.$lte = queryDto.expiresAt_lte;
+    }
+    if (Object.keys(expiresAtFilter).length > 0) {
+      filter.expiresAt = expiresAtFilter;
+    }
+
+    // 计划发送时间范围过滤
+    const scheduledAtFilter: any = {};
+    if (queryDto.scheduledAt_gt) {
+      scheduledAtFilter.$gt = queryDto.scheduledAt_gt;
+    }
+    if (queryDto.scheduledAt_gte) {
+      scheduledAtFilter.$gte = queryDto.scheduledAt_gte;
+    }
+    if (queryDto.scheduledAt_lt) {
+      scheduledAtFilter.$lt = queryDto.scheduledAt_lt;
+    }
+    if (queryDto.scheduledAt_lte) {
+      scheduledAtFilter.$lte = queryDto.scheduledAt_lte;
+    }
+    if (Object.keys(scheduledAtFilter).length > 0) {
+      filter.scheduledAt = scheduledAtFilter;
+    }
+
     return this.MessageModel.find(filter)
-      .sort(sort)
-      .skip(offset)
-      .limit(limit)
+      .populate("project") // auto populate project
+      .sort({ createAt: -1 }) // 按创建时间倒序
       .exec();
   }
 
-  get(messageId: string): Promise<MessageDocument | null> {
-    return this.MessageModel.findById(messageId).exec();
+  async delete(messageId: string): Promise<void> {
+    // 首先查找消息
+    const message = await this.MessageModel.findById(messageId).exec();
+
+    if (!message) {
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `Message with ID ${messageId} not found`,
+      });
+    }
+
+    // 检查消息状态是否允许删除
+    const allowedStatuses = [
+      MessageStatus.DRAFT,
+      MessageStatus.FAILED,
+      MessageStatus.EXPIRED,
+    ];
+    if (!allowedStatuses.includes(message.messageStatus)) {
+      throw new ConflictException({
+        code: errCodes.MESSAGE_STATUS_INVALID,
+        message: `Cannot delete message with status ${message.messageStatus}. Only DRAFT, FAILED, or EXPIRED messages can be deleted.`,
+        details: {
+          currentStatus: message.messageStatus,
+          allowedStatuses: allowedStatuses,
+        },
+      });
+    }
+
+    // 删除消息
+    await this.MessageModel.findByIdAndDelete(messageId).exec();
+  }
+
+  async send(messageId: string): Promise<MessageDocument> {
+    // 首先查找消息
+    const message = await this.MessageModel.findById(messageId)
+      .populate("project")
+      .exec();
+
+    if (!message) {
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `Message with ID ${messageId} not found`,
+      });
+    }
+
+    // 检查消息状态是否为PENDING
+    if (message.messageStatus !== MessageStatus.PENDING) {
+      throw new ConflictException({
+        code: errCodes.MESSAGE_STATUS_INVALID,
+        message: `Cannot send message with status ${message.messageStatus}. Only PENDING messages can be sent.`,
+        details: {
+          currentStatus: message.messageStatus,
+          allowedStatus: MessageStatus.PENDING,
+        },
+      });
+    }
+
+    // TODO: 实际的发送消息逻辑
+    // 1. 根据channelConfig中的配置，选择对应的发送渠道
+    // 2. 调用相应的发送服务（邮件、短信、推送等）
+    // 3. 处理发送结果和状态更新
+    // 4. 更新statusSummary中的统计信息
+
+    // 暂时更新消息状态为SENDING
+    message.messageStatus = MessageStatus.SENDING;
+    message.updateAt = new Date();
+
+    return message.save();
+  }
+
+  async recall(messageId: string): Promise<MessageDocument> {
+    // 首先查找消息
+    const message = await this.MessageModel.findById(messageId)
+      .populate("project")
+      .exec();
+
+    if (!message) {
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `Message with ID ${messageId} not found`,
+      });
+    }
+
+    // 检查消息状态是否为PENDING或SENDING
+    const allowedStatuses = [MessageStatus.PENDING, MessageStatus.SENDING];
+    if (!allowedStatuses.includes(message.messageStatus)) {
+      throw new ConflictException({
+        code: errCodes.MESSAGE_STATUS_INVALID,
+        message: `Cannot recall message with status ${message.messageStatus}. Only PENDING or SENDING messages can be recalled.`,
+        details: {
+          currentStatus: message.messageStatus,
+          allowedStatuses: allowedStatuses,
+        },
+      });
+    }
+
+    // TODO: 实际的撤回消息逻辑
+    // 1. 如果消息正在发送中，需要停止发送任务
+    // 2. 如果有关联的jobId，需要取消相关的异步任务
+    // 3. 可能需要通知相关服务停止处理该消息
+
+    // 更新消息状态为REVOKED
+    message.messageStatus = MessageStatus.REVOKED;
+    message.updateAt = new Date();
+
+    return message.save();
   }
 
   async update(
-    id: string,
+    messageId: string,
     updateDto: UpdateMessageDto,
-  ): Promise<MessageDocument | null> {
-    await this.checkParams(updateDto, id);
-    return this.MessageModel.findByIdAndUpdate(id, changeDto(updateDto), {
-      new: true,
-    }).exec();
-  }
+  ): Promise<MessageDocument> {
+    // 首先查找消息
+    const message = await this.MessageModel.findById(messageId).exec();
 
-  delete(id: string, deleteDto: BaseDeleteDto) {
-    return this.MessageModel.findByIdAndUpdate(id, deleteDto).exec();
-  }
-
-  async restore(messageId: string) {
-    const message = await this.MessageModel.findById(messageId);
     if (!message) {
       throw new NotFoundException({
         code: errCodes.MESSAGE_NOT_FOUND,
-        message: `Message ${messageId} not found.`,
-        details: [
-          {
-            field: "messageId",
-            message: `Message ${messageId} not found.`,
-          },
-        ],
+        message: `Message with ID ${messageId} not found`,
       });
     }
-    if (!message?.deleteBy || !message?.deleteAt) {
-      throw new PreconditionFailedException({
-        code: errCodes.MESSAGE_CANNOT_RESTORE,
-        message: `Message ${messageId} is not deleted and cannot be restored.`,
-        details: [
-          {
-            field: "messageId",
-            message: `Message ${messageId} is not in a deleted state.`,
-          },
-        ],
-      });
-    }
-    return this.MessageModel.findByIdAndUpdate(
-      messageId,
-      {
-        $unset: {
-          deleteBy: 1,
-          deleteAt: 1,
+
+    // 检查消息状态是否为DRAFT
+    if (message.messageStatus !== MessageStatus.DRAFT) {
+      throw new ConflictException({
+        code: errCodes.MESSAGE_STATUS_INVALID,
+        message: `Cannot update message with status ${message.messageStatus}. Only DRAFT messages can be updated.`,
+        details: {
+          currentStatus: message.messageStatus,
+          allowedStatus: MessageStatus.DRAFT,
         },
-      },
-      { new: true },
-    ).exec();
-  }
-
-  async recall(messageId: string) {
-    const message = await this.MessageModel.findById(messageId);
-    if (!message) {
-      throw new NotFoundException({
-        code: errCodes.MESSAGE_NOT_FOUND,
-        message: `Message ${messageId} not found.`,
-        details: [
-          {
-            field: "messageId",
-            message: `Message ${messageId} not found.`,
-          },
-        ],
       });
     }
 
-    // 使用DeliveryRecordService撤回所有相关投递记录
-    await this.deliveryRecordService.recallByMessageId(messageId);
-
-    // 更新消息状态为已撤回
-    return this.MessageModel.findByIdAndUpdate(
-      messageId,
-      { status: MessageStatus.RECALLED },
-      {
-        new: true,
-      },
-    ).exec();
-  }
-
-  async publish(message: MessageDocument): Promise<MessageDocument | null> {
-    const { project, scheduledAt, expiresAt, status } = message;
-    if (status !== MessageStatus.DRAFT) {
-      throw new BadRequestException({
-        code: errCodes.MESSAGE_STATUS_NOT_DRAFT,
-        message: `Message ${message.id} status is not in draft.`,
-        details: [
-          {
-            field: "messageId",
-            message: `Message ${message.id} status is not in draft.`,
-          },
-        ],
-      });
+    // 使用新项目ID或保持原项目ID
+    let projectId: string;
+    if (updateDto.projectId) {
+      projectId = updateDto.projectId;
+    } else {
+      // 处理message.project可能被populate的情况
+      if (typeof message.project === "string") {
+        projectId = message.project;
+      } else if (message.project && typeof message.project === "object") {
+        projectId =
+          (message.project as any)._id?.toString() ||
+          (message.project as any).id?.toString() ||
+          String(message.project);
+      } else {
+        projectId = String(message.project);
+      }
     }
 
-    // 所属项目不能是已删除项目
-    if (project?.deleteAt) {
-      throw new BadRequestException({
-        code: errCodes.PROJECT_DELETED,
-        message: `Project ${project.id} is deleted`,
-        details: [
-          {
-            field: "projectId",
-            message: `Project ${project.id} is deleted`,
-          },
-        ],
-      });
+    // 验证收件人是否属于该项目（如果提供了收件人）
+    if (
+      updateDto.recipient &&
+      Array.isArray(updateDto.recipient) &&
+      updateDto.recipient.length > 0
+    ) {
+      const invalidRecipients: string[] = [];
+
+      for (const recipientId of updateDto.recipient) {
+        try {
+          const recipient = await this.recipientService.get(recipientId);
+          if (!recipient) {
+            invalidRecipients.push(recipientId);
+          } else {
+            // 处理 project 字段可能是字符串或被populate的对象
+            let recipientProjectId: string;
+            if (typeof recipient.project === "string") {
+              recipientProjectId = recipient.project;
+            } else if (
+              recipient.project &&
+              typeof recipient.project === "object"
+            ) {
+              // 如果是被populate的对象，尝试获取_id或id字段
+              recipientProjectId =
+                (recipient.project as any)._id?.toString() ||
+                (recipient.project as any).id?.toString() ||
+                recipient.project.toString();
+            } else {
+              recipientProjectId = String(recipient.project);
+            }
+
+            if (recipientProjectId !== projectId) {
+              invalidRecipients.push(recipientId);
+            }
+          }
+        } catch (error) {
+          invalidRecipients.push(recipientId);
+        }
+      }
+
+      if (invalidRecipients.length > 0) {
+        throw new BadRequestException({
+          code: errCodes.VALIDATE_FAILED,
+          message: `Recipients ${invalidRecipients.join(
+            ", ",
+          )} do not belong to project ${projectId}`,
+          details: invalidRecipients.map((recipientId) => ({
+            field: "recipient",
+            message: `Recipient ${recipientId} does not belong to project ${projectId}`,
+          })),
+        });
+      }
     }
 
-    // 过期时间需要在计划发送时间之后
-    if (expiresAt && dayjs(expiresAt).isBefore(scheduledAt || dayjs())) {
-      throw new BadRequestException({
-        code: errCodes.MESSAGE_EXPIRES_BEFORE_SCHEDULED,
-        message: `Message ${message.id} expiresAt before scheduledAt`,
-        details: [
-          {
-            field: "expiresAt",
-            message: `Message ${message.id} expiresAt before scheduledAt`,
-          },
-        ],
-      });
+    // 更新消息字段（只更新提供的字段）
+    if (updateDto.projectId !== undefined) {
+      message.project = updateDto.projectId;
+    }
+    if (updateDto.title !== undefined) {
+      message.title = updateDto.title;
+    }
+    if (updateDto.tags !== undefined) {
+      message.tags = updateDto.tags;
+    }
+    if (updateDto.recipient !== undefined) {
+      message.recipient = updateDto.recipient;
+    }
+    if (updateDto.channelConfig !== undefined) {
+      message.channelConfig = updateDto.channelConfig;
+    }
+    if (updateDto.expiresAt !== undefined) {
+      message.expiresAt = updateDto.expiresAt;
+    }
+    if (updateDto.scheduledAt !== undefined) {
+      message.scheduledAt = updateDto.scheduledAt;
     }
 
-    // 计划发送时间需要在当前时间之后
-    if (scheduledAt && dayjs(scheduledAt).isBefore(dayjs())) {
-      throw new BadRequestException({
-        code: errCodes.MESSAGE_SCHEDULED_BEFORE_NOW,
-        message: `Message ${message.id} scheduledAt before now`,
-        details: [
-          {
-            field: "scheduledAt",
-            message: `Message ${message.id} scheduledAt before now`,
-          },
-        ],
-      });
-    }
+    // 更新消息状态和相关字段
+    message.messageStatus = updateDto.publish
+      ? MessageStatus.PENDING
+      : MessageStatus.DRAFT;
+    message.jobId = updateDto.publish
+      ? `job_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+      : undefined;
+    message.updateAt = new Date();
 
-    return this.MessageModel.findByIdAndUpdate(
-      message.id,
-      {
-        status: MessageStatus.PENDING,
-        scheduledAt: scheduledAt || new Date(),
-      },
-      { new: true },
-    ).exec();
+    // 重置状态统计
+    message.statusSummary = {
+      recipientCount: 0,
+      sentCount: 0,
+      deliveredCount: 0,
+      readCount: 0,
+      failedCount: 0,
+    };
+
+    // TODO: 如果 publish 为 true，需要添加到发送队列
+
+    return message.save();
   }
 }

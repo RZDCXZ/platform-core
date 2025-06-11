@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 
-import { MessageChannel } from "src/message/entities/message.entity";
+import { ChannelType } from "src/message/entities/message.entity";
 import { ProviderType } from "src/provider/entities/provider.entity";
 
 import {
@@ -10,7 +10,7 @@ import {
 
 @Injectable()
 export class EmailNodeMailerAdapter implements MessageAdapter {
-  readonly channel = MessageChannel.EMAIL;
+  readonly channel = ChannelType.EMAIL;
   readonly provider = ProviderType.NODEMAILER;
 
   async send(payload: MessagePayload): Promise<void> {

@@ -10,22 +10,15 @@ import { MessageService } from "./message.service";
 export class LoadMessageMiddleware implements NestMiddleware {
   constructor(private readonly messageService: MessageService) {}
 
-  getMessageId(req: Request): string | undefined {
-    const match = req.originalUrl.match(/messages\/([^\/]+)/);
-    if (match) {
-      return match[1];
-    }
-  }
-
   async use(req: Request, res: Response, next: NextFunction) {
-    const messageId = req.body.messageId || this.getMessageId(req);
+    const messageId = req.params.messageId;
     let message: Message | undefined;
+
     if (messageId) {
       try {
         message = (await this.messageService.get(messageId)) as Message;
         lodash.set(req, "state.message", message);
       } catch (error) {
-        // 处理查询失败的情况
         console.error("Error loading message:", error);
       }
 

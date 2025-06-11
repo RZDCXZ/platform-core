@@ -53,14 +53,14 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
     }
   };
 
-  const isStatusValidForDelete = ['DRAFT', 'EXPIRED', 'PENDING'].includes(data?.status ?? '');
-  const isStatusValidForRecall = ['SENDING', 'PENDING'].includes(data?.status ?? '');
+  const isStatusValidForDelete = ['DRAFT', 'EXPIRED', 'PENDING'].includes(data?.messageStatus ?? '');
+  const isStatusValidForRecall = ['SENDING', 'PENDING'].includes(data?.messageStatus ?? '');
 
   const operators: OperatorProps[] = [
     {
       url: `/push/messages/edit/${id}`,
       label: '编辑',
-      disabled: data.status !== 'DRAFT' || !!data.deleteAt,
+      disabled: data.messageStatus !== 'DRAFT' || !!data.deleteAt,
     },
     {
       customOp: (

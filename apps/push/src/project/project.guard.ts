@@ -54,6 +54,14 @@ export class ProjectGuard implements CanActivate {
     let projectId: string | undefined;
     const errorFields: string[] = [];
     switch (this.options.module) {
+      case ProjectGuardModule.MESSAGE: {
+        projectId = request.body.projectId;
+        if (!projectId) {
+          const message = lodash.get(request, "state.message");
+          projectId = message?.project?.id;
+        }
+        break;
+      }
       case ProjectGuardModule.DEVICE: {
         projectId = request.body.projectId;
         if (!projectId) {

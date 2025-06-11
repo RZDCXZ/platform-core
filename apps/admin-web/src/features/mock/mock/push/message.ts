@@ -14,16 +14,16 @@ export const cookPushMessages = async (count: number = 10) => {
       const delivered = faker.number.int({ min: 0, max: sent });
       const read = faker.number.int({ min: 0, max: delivered });
       const dto: CreateMessageDto = {
-        status: faker.helpers.arrayElement(['DRAFT', 'PENDING', 'SENDING', 'SENT', 'FAILED', 'RECALLED', 'EXPIRED']),
+        status: faker.helpers.arrayElement(['DRAFT', 'PENDING', 'SENDING', 'SENT', 'FAILED', 'REVOKED', 'EXPIRED']),
         projectId: faker.helpers.arrayElement(projectIds),
         title: faker.commerce.productName(),
         tags: faker.helpers.arrayElements(['tag1', 'tag2', 'tag3']),
         statusSummary: {
-          total: total, // 总接收者数
-          sent: sent, // 发送成功数
-          delivered: delivered, // 送达数
-          read: read, // 已读数
-          failed: failed, // 发送失败数
+          recipientCount: total, // 总接收者数
+          sentCount: sent, // 发送成功数
+          deliveredCount: delivered, // 送达数
+          readCount: read, // 已读数
+          failedCount: failed, // 发送失败数
         },
         scheduledAt: faker.date.future(),
         expiresAt: faker.date.soon(),
