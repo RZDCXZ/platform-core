@@ -51,3 +51,21 @@ export const encryptionMethodUiList = [
   { value: 'AES256', text: 'AES256' },
   { value: 'RSA2048', text: 'RSA2048' },
 ];
+
+export const channelTypeUiList = [
+  { text: '短信', value: 'SMS' },
+  { text: '营销短信', value: 'MKTSMS' },
+  { text: '电子邮件', value: 'EMAIL' },
+  { text: '营销邮件', value: 'MKTEMAIL' },
+];
+
+export const toChannelTypeText = (types: string[]) => {
+  if (!Array.isArray(types)) return '--';
+
+  const labels = types.map((type) => {
+    const found = channelTypeUiList.find((item) => item.value === type);
+    return found ? found.text : '--';
+  });
+
+  return labels.join(', ') || '--';
+};
