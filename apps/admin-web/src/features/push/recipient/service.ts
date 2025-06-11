@@ -120,7 +120,10 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   PROJECT_DELETED: {
     projectId: 'project 不存在',
   },
-  DUPLICATE: {
+  PROJECT_USER_ID_DUPLICATE: {
     userId: '用户 ID 重复',
+  },
+  VALIDATE_FAILED: {
+    userId: '用户 ID 无效',
   },
 };
