@@ -1,5 +1,5 @@
 {
-  "hash": "e7975036a624a3167b92ae0113722cba606f8c8fd0181e53a02f8c8c8904cfde",
+  "hash": "bed9ef1dce5c2d49bf373e9925eba6f0025ea1edbe5576726ff7a63467058aee",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2663,7 +2663,11 @@
             "name": "tags",
             "required": false,
             "in": "query",
-            "description": "标签",
+            "description": "标签筛选，支持多个值。格式: tags[]=测试&tags[]=邮件 或 tags=测试",
+            "example": [
+              "测试",
+              "邮件"
+            ],
             "schema": {
               "type": "array",
               "items": {
@@ -2675,7 +2679,11 @@
             "name": "channelTypes",
             "required": false,
             "in": "query",
-            "description": "渠道类型",
+            "description": "渠道类型筛选，支持多个值。格式: channelTypes[]=EMAIL&channelTypes[]=SMS 或 channelTypes=EMAIL",
+            "example": [
+              "EMAIL",
+              "SMS"
+            ],
             "schema": {
               "type": "array",
               "items": {
@@ -2694,7 +2702,11 @@
             "name": "messageStatus",
             "required": false,
             "in": "query",
-            "description": "消息状态",
+            "description": "消息状态筛选，支持多个值。格式: messageStatus[]=DRAFT&messageStatus[]=PENDING 或 messageStatus=DRAFT",
+            "example": [
+              "DRAFT",
+              "PENDING"
+            ],
             "schema": {
               "type": "array",
               "items": {

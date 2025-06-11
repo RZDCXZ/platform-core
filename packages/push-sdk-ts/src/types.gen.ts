@@ -2305,7 +2305,7 @@ export type CreateMessageError = unknown;
 export type ListMessageData = {
     query?: {
         /**
-         * 渠道类型
+         * 渠道类型筛选，支持多个值。格式: channelTypes[]=EMAIL&channelTypes[]=SMS 或 channelTypes=EMAIL
          */
         channelTypes?: Array<('APP_PUSH' | 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL')>;
         /**
@@ -2325,7 +2325,7 @@ export type ListMessageData = {
          */
         expiresAt_lte?: Date;
         /**
-         * 消息状态
+         * 消息状态筛选，支持多个值。格式: messageStatus[]=DRAFT&messageStatus[]=PENDING 或 messageStatus=DRAFT
          */
         messageStatus?: Array<('DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'REVOKED' | 'EXPIRED' | 'DELETED')>;
         /**
@@ -2349,7 +2349,7 @@ export type ListMessageData = {
          */
         scheduledAt_lte?: Date;
         /**
-         * 标签
+         * 标签筛选，支持多个值。格式: tags[]=测试&tags[]=邮件 或 tags=测试
          */
         tags?: Array<(string)>;
         /**
