@@ -52,7 +52,7 @@ const mockProvider = (project: string): CreateProviderDto => ({
 
 const mockChannel = (
   projectId: string,
-  providerIds: string[]
+  providerIds: string[],
 ): CreateChannelDto => ({
   projectId,
   providerIds,
@@ -81,7 +81,7 @@ describe("ChannelService", () => {
     projectModel = mongoConnection.model<Project>(Project.name, ProjectSchema);
     providerModel = mongoConnection.model<Provider>(
       Provider.name,
-      ProviderSchema
+      ProviderSchema,
     );
 
     // 创建测试模块
@@ -155,7 +155,7 @@ describe("ChannelService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const channel = await channelService.create(
-        mockChannel(project.id, [provider.id])
+        mockChannel(project.id, [provider.id]),
       );
       const updateDto = {
         name: faker.string.alphanumeric(),
@@ -185,7 +185,7 @@ describe("ChannelService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const channel1 = await channelService.create(
-        mockChannel(project.id, [provider.id])
+        mockChannel(project.id, [provider.id]),
       );
       await channelService.create(mockChannel(project.id, [provider.id]));
       await channelService.create(mockChannel(project.id, [provider.id]));
@@ -209,7 +209,7 @@ describe("ChannelService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const channel1 = await channelService.create(
-        mockChannel(project.id, [provider.id])
+        mockChannel(project.id, [provider.id]),
       );
       await channelService.create(mockChannel(project.id, [provider.id]));
       await channelService.create(mockChannel(project.id, [provider.id]));
@@ -249,7 +249,7 @@ describe("ChannelService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const created = await channelService.create(
-        mockChannel(project.id, [provider.id])
+        mockChannel(project.id, [provider.id]),
       );
       const found = await channelService.get(created.id);
 
@@ -268,7 +268,7 @@ describe("ChannelService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const channel = await channelService.create(
-        mockChannel(project.id, [provider.id])
+        mockChannel(project.id, [provider.id]),
       );
       await channelService.delete(channel.id, {
         deleteAt: new Date(),
@@ -285,7 +285,7 @@ describe("ChannelService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       const channel = await channelService.create(
-        mockChannel(project.id, [provider.id])
+        mockChannel(project.id, [provider.id]),
       );
       await channelService.delete(channel.id, {
         deleteAt: new Date(),
