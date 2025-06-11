@@ -50,7 +50,6 @@ export const getProviderColumns = (props: ProviderColumnsProps): AdColumnsType<P
       dataIndex: 'channelConfig',
       compute: (value) => {
         const keys = Object.keys(value || {});
-        console.log(keys);
         const transformedKeys = keys.map((key) => {
           if (key === 'sms') return 'SMS';
           if (key === 'marketSms') return 'MKTSMS';
