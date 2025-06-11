@@ -1,6 +1,7 @@
 import { DatePicker, Input } from 'antd';
 
 import { SearchFormItem } from 'src/components/antd/search-form';
+import { ChannelTypeSelect } from 'src/features/push/channel';
 import { DeleteStatusSelect } from 'src/features/push/common';
 import { ProjectSelect } from 'src/features/push/project';
 import { ProviderStatusSelect, ProviderTypeSelect } from 'src/features/push/provider';
@@ -19,14 +20,19 @@ export const providerSearchItems: SearchFormItem[] = [
     element: <ProjectSelect placeholder="请选择" allowClear defaultfirst={undefined} />,
   },
   {
+    label: '提供商名称',
+    name: 'name_like',
+    element: <Input placeholder="请输入提供商名称" allowClear />,
+  },
+  {
     label: '提供商类型',
     name: 'type',
     element: <ProviderTypeSelect placeholder="请选择" allowClear defaultfirst={undefined} />,
   },
   {
-    label: '提供商名称',
-    name: 'name_like',
-    element: <Input placeholder="请输入提供商名称" allowClear />,
+    label: '渠道类型',
+    name: 'channelType',
+    element: <ChannelTypeSelect placeholder="请选择" allowClear defaultfirst={undefined} />,
   },
 
   {
