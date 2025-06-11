@@ -1,6 +1,6 @@
 import { Select } from 'antd';
 
-import { booleanUiList, providerStatusUiList, providerTypeUiList, resetUiList } from './dto';
+import { booleanUiList, encryptionMethodUiList, providerStatusUiList, providerTypeUiList, resetUiList } from './dto';
 
 export function ProviderStatusSelect({ ...props }) {
   return (
@@ -40,6 +40,18 @@ export function ResetSelect({ ...props }) {
   return (
     <Select placeholder="请选择" optionFilterProp="children" {...props}>
       {resetUiList.map((item) => (
+        <Select.Option key={item.text} value={item.value}>
+          {item.text}
+        </Select.Option>
+      ))}
+    </Select>
+  );
+}
+// 加密方式
+export function EncryptionMethodSelect({ ...props }) {
+  return (
+    <Select placeholder="请选择" optionFilterProp="children" {...props}>
+      {encryptionMethodUiList.map((item) => (
         <Select.Option key={item.text} value={item.value}>
           {item.text}
         </Select.Option>

@@ -61,6 +61,7 @@ const ProviderDetailLayout: React.FC<ProviderDetailLayoutProps> = ({ entities })
       <DetailLayout
         menuItems={menuItems}
         title={{
+          label: '提供商',
           content: data.name,
         }}
         time={{

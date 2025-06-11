@@ -1,7 +1,14 @@
+import { Badge } from 'antd';
 import { Link } from 'react-router-dom';
 
 import { AdColumnsType } from 'src/components/antd/ad-table';
-import { ListProviderQuery, Provider, toProviderStatusText, toProviderTypeText } from 'src/features/push/provider';
+import {
+  ListProviderQuery,
+  Provider,
+  toChannelTypeText,
+  toProviderStatusText,
+  toProviderTypeText,
+} from 'src/features/push/provider';
 import { ymdhms } from 'src/lib/lang/time';
 
 export type ListRequest = ListProviderQuery;
@@ -39,9 +46,27 @@ export const getProviderColumns = (props: ProviderColumnsProps): AdColumnsType<P
       compute: (value) => toProviderTypeText(value),
     },
     {
-      title: '通道状态',
+      title: '渠道类型',
+      dataIndex: 'channelConfig',
+      compute: (value) => {
+        const keys = Object.keys(value || {});
+        const transformedKeys = keys.map((key) => {
+          if (key === 'sms') return 'SMS';
+          if (key === 'marketSms') return 'MKTSMS';
+          return key;
+        });
+        return toChannelTypeText(transformedKeys);
+      },
+    },
+    {
+      title: '状态',
       dataIndex: 'status',
-      compute: (value) => toProviderStatusText(value),
+      render: (value) => (
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <Badge status={value === 'ENABLED' ? 'success' : value === 'ERROR' ? 'error' : 'default'} />
+          <div>{toProviderStatusText(value)}</div>
+        </div>
+      ),
     },
     {
       title: '是否删除',
@@ -61,16 +86,6 @@ export const getProviderColumns = (props: ProviderColumnsProps): AdColumnsType<P
       compute: ymdhms,
       sorter: true,
       defaultSortOrder: search?.sort?.includes('updateAt') ? (search.sort === 'updateAt' ? 'ascend' : 'descend') : null,
-    },
-    {
-      title: '创建人',
-      dataIndex: 'createBy',
-      render: (val) => val || '--',
-    },
-    {
-      title: '更新人',
-      dataIndex: 'updateBy',
-      render: (val) => val || '--',
     },
   ];
 };

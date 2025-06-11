@@ -1,6 +1,6 @@
-import type { Provider as BaseProvider, ProviderStatus, ProviderType } from '@haivivi/push-sdk-ts-fetch';
+import type { Provider as BaseProvider } from '@haivivi/push-sdk-ts-fetch';
 
-import type { Provider, QuotaReset } from './types';
+import type { Provider, ProviderStatus, ProviderType, ResetPeriod } from './types';
 
 export function toProvider(provider: BaseProvider): Provider {
   return {
@@ -22,13 +22,18 @@ export function toProvider(provider: BaseProvider): Provider {
   };
 }
 export const providerStatusUiList = [
-  { value: 'ACTIVE', text: '启用' },
-  { value: 'INACTIVE', text: '禁用' },
+  { value: 'ENABLED', text: '启用' },
+  { value: 'DISABLED', text: '禁用' },
   { value: 'ERROR', text: 'ERROR' },
 ];
 export const toProviderStatusText = (status: ProviderStatus) =>
   providerStatusUiList.find((item) => item.value === status)?.text;
-export const providerTypeUiList: { value: ProviderType; text: string }[] = [];
+export const providerTypeUiList: { value: ProviderType; text: string }[] = [
+  { value: 'HUOSHANYUN', text: '火山云' },
+  { value: 'ALIYUN', text: '阿里云' },
+  { value: 'NODEMAILER', text: 'NODEMAILER' },
+  { value: 'POSTMARK', text: 'POSTMARK' },
+];
 export const toProviderTypeText = (type: ProviderType) => providerTypeUiList.find((item) => item.value === type)?.text;
 
 export const booleanUiList = [
@@ -37,17 +42,30 @@ export const booleanUiList = [
 ];
 export const toBooleanText = (type: boolean) => booleanUiList.find((item) => item.value === type)?.text;
 export const resetUiList = [
-  { value: 'DAILY', text: '每日' },
-  { value: 'MONTHLY', text: '每月' },
+  { value: 'DAY', text: '每日' },
+  { value: 'MONTH', text: '每月' },
   { value: 'NEVER', text: '从不' },
 ];
-export const toResetText = (type: QuotaReset) => resetUiList.find((item) => item.value === type)?.text;
-
-export const channelUiList = [
-  { text: '推送通知', value: 'appPush' },
-  { text: '短信', value: 'sms' },
-  { text: '电子邮件', value: 'email' },
-  { text: '应用内消息', value: 'inbox' },
+export const toResetText = (type: ResetPeriod) => resetUiList.find((item) => item.value === type)?.text;
+export const encryptionMethodUiList = [
+  { value: 'AES256', text: 'AES256' },
+  { value: 'RSA2048', text: 'RSA2048' },
 ];
 
-export const toChannelText = (type: string) => channelUiList.find((item) => item.value === type)?.text;
+export const channelTypeUiList = [
+  { text: '短信', value: 'SMS' },
+  { text: '营销短信', value: 'MKTSMS' },
+  { text: '电子邮件', value: 'EMAIL' },
+  { text: '营销邮件', value: 'MKTEMAIL' },
+];
+
+export const toChannelTypeText = (types: string[]) => {
+  if (!Array.isArray(types)) return '--';
+
+  const labels = types.map((type) => {
+    const found = channelTypeUiList.find((item) => item.value === type);
+    return found ? found.text : '--';
+  });
+
+  return labels.join(', ') || '--';
+};

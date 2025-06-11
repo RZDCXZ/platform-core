@@ -1,26 +1,11 @@
-import { ChannelConfig, ProviderStatus, ProviderType } from '@haivivi/push-sdk-ts-fetch';
-
 import { PushProject } from '../project';
 
-export type QuotaReset = 'DAILY' | 'MONTHLY' | 'NEVER';
 export type VendorChannelConfigStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR';
-export type ProviderAuth = {
-  appKey?: string;
-  appSecret?: string;
-  appId?: string;
-  masterSecret?: string;
-  accessKeyId?: string;
-  accessKeySecret?: string;
-  serverKey?: string;
-  certificates?: ProviderCertificate[];
-  extra?: string;
-};
-export type ProviderCertificate = {
-  environment?: string;
-  type?: string;
-  content?: string;
-  password?: string;
-};
+export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK';
+export type ProviderStatus = 'ENABLED' | 'DISABLED' | 'ERROR';
+export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
+export type ResetPeriod = 'DAY' | 'MONTH' | 'NEVER';
+
 export type IOSPushConfig = {
   environment?: string;
   bundleId?: string;
@@ -83,10 +68,11 @@ export type SMSChannelLimits = {
   rateLimitPerMinute?: number;
 };
 export type SMSChannelConfig = {
+  reset: ResetPeriod;
   enabled?: boolean;
-  signatures?: string;
-  limits?: SMSChannelLimits;
-  region?: string;
+  signatures: Array<string>;
+  limit: number;
+  used?: number;
 };
 export type EmailChannelSmtp = {
   host?: string;
@@ -105,11 +91,11 @@ export type EmailChannelLimits = {
   maxRecipients?: number;
 };
 export type EmailChannelConfig = {
-  enabled?: boolean;
-  smtp?: EmailChannelSmtp;
-  sender?: EmailChannelSender;
-  templates?: string;
-  limits?: EmailChannelLimits;
+  reset: ResetPeriod;
+  outbox: string;
+  enabled: boolean;
+  limit: number;
+  used?: number;
 };
 export type InboxChannelConfig = {
   enabled?: boolean;
@@ -125,16 +111,14 @@ export type ProviderContact = {
   website?: string;
   notes?: string;
 };
-export type ProviderQuota = {
-  reset?: QuotaReset;
-  limit?: number;
-  used?: number;
-};
-export type ProviderQuotaConfig = {
-  appPush?: ProviderQuota;
-  sms?: ProviderQuota;
-  email?: ProviderQuota;
-  inbox?: ProviderQuota;
+
+export type ChannelConfig = {
+  appPush?: AppPushChannelConfig;
+  sms?: SMSChannelConfig;
+  marketSms?: SMSChannelConfig;
+  email?: EmailChannelConfig;
+  marketEmail?: EmailChannelConfig;
+  inbox?: InboxChannelConfig;
 };
 export type Provider = {
   type: ProviderType;
@@ -142,11 +126,9 @@ export type Provider = {
   project: PushProject;
   name: string;
   code: string;
-  auth?: ProviderAuth;
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;
-  quotas?: ProviderQuotaConfig;
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -156,6 +138,7 @@ export type Provider = {
   deleteBy?: string;
 };
 export interface ListProviderQuery {
+  channelType?: Array<ChannelType>;
   code?: string;
   id?: Array<string>;
   name_like?: string;
@@ -182,14 +165,13 @@ export interface ListProviderQuery {
 }
 export type CreateProviderDto = {
   type: ProviderType;
+  status?: ProviderStatus;
   projectId: string;
   name: string;
   code: string;
-  auth?: ProviderAuth;
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;
-  quotas?: ProviderQuotaConfig;
 };
 
 export type UpdateProviderDto = {
@@ -197,11 +179,9 @@ export type UpdateProviderDto = {
   projectId?: string;
   name?: string;
   code?: string;
-  auth?: ProviderAuth;
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;
-  quotas?: ProviderQuotaConfig;
 };
 export type UpdateProviderStatusDto = {
   status?: ProviderStatus;

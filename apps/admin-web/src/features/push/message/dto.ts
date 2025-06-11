@@ -11,7 +11,7 @@ export function toMessage(message: BaseMessage): Message {
     title: message.title,
     // contents: message.contents,
     tags: message.tags,
-    statusSummary: message.statusSummary,
+    // statusSummary: message.statusSummary,
     scheduledAt: message.scheduledAt,
     expiresAt: message.expiresAt,
     recipient: message.recipient,
