@@ -125,7 +125,7 @@ export async function getProvider(id: string): Promise<Provider | undefined> {
 export async function updateProviderStatus(id: string, dto: UpdateProviderStatusDto): Promise<Provider> {
   try {
     const res = await pushClient.patch<BaseProvider>({
-      url: `/providers/${id}/status`,
+      url: `/providers/${id}/@status`,
       path: {
         providerId: id,
       },
@@ -137,10 +137,6 @@ export async function updateProviderStatus(id: string, dto: UpdateProviderStatus
   }
 }
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
-  VALIDATE_FAILED: {
-    'channelConfig.email.smtp.port': '端口号必须是数字',
-    'channelConfig.email.templates': '模版 ID 映射必须是JSON格式',
-  },
   PROJECT_DELETED: {
     projectId: '所属项目已被删除',
   },
