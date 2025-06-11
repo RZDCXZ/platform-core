@@ -168,7 +168,7 @@ export type ChannelStatus = 'ACTIVE' | 'INACTIVE';
 /**
  * 渠道类型
  */
-export type ChannelType = 'APP_PUSH' | 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
+export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
 
 export type CreateChannelDto = {
     type: ChannelType;
@@ -348,9 +348,9 @@ export type CreateMessageDto = {
      */
     recipient?: Array<(string)>;
     /**
-     * 渠道信息配置
+     * 消息渠道配置
      */
-    channelConfig: Array<MessageChannelConfig>;
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
     /**
      * 消息过期时间
      */
@@ -675,6 +675,20 @@ export type EmailChannelConfig = {
     used?: number;
 };
 
+export type EmailMsgChannelConfig = {
+    channelType: ChannelType;
+    emailType: EmailType;
+    /**
+     * 邮件内容
+     */
+    content: string;
+};
+
+/**
+ * 邮件类型
+ */
+export type EmailType = 'NODEMAILER' | 'POSTMARK';
+
 export type FCMConfig = {
     /**
      * 是否启用
@@ -756,7 +770,12 @@ export type Message = {
     /**
      * 项目
      */
-    project: string;
+    project: {
+        [key: string]: unknown;
+    };
+    /**
+     * 消息标题
+     */
     title: string;
     /**
      * 标签
@@ -818,14 +837,31 @@ export type Message = {
     deleteBy?: string;
 };
 
-export type MessageChannelConfig = {
-    channelType: ChannelType;
-};
-
 /**
  * 消息状态
  */
 export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'REVOKED' | 'EXPIRED' | 'DELETED';
+
+export type MktEmailMsgChannelConfig = {
+    channelType: ChannelType;
+    emailType: EmailType;
+    /**
+     * 邮件内容
+     */
+    content: string;
+};
+
+export type MktSmsMsgChannelConfig = {
+    channelType: ChannelType;
+    /**
+     * 短信模版Id
+     */
+    smsTemplateId: string;
+    /**
+     * 签名
+     */
+    signature: string;
+};
 
 export type Project = {
     status: ProjectStatus;
@@ -1043,6 +1079,10 @@ export type Recipient = {
  */
 export type ResetPeriod = 'DAY' | 'MONTH' | 'NEVER';
 
+export type SchemaMixed = {
+    [key: string]: unknown;
+};
+
 export type SMSChannelConfig = {
     reset: ResetPeriod;
     /**
@@ -1061,6 +1101,18 @@ export type SMSChannelConfig = {
      * 已使用数量
      */
     used?: number;
+};
+
+export type SmsMsgChannelConfig = {
+    channelType: ChannelType;
+    /**
+     * 短信模版Id
+     */
+    smsTemplateId: string;
+    /**
+     * 签名
+     */
+    signature: string;
 };
 
 export type SMSTemplate = {
@@ -1274,9 +1326,13 @@ export type UpdateMessageDto = {
      */
     projectId?: string;
     /**
-     * 消息标题
+     * 渠道信息配置
      */
-    title?: string;
+    channelConfig: Array<SchemaMixed>;
+    /**
+     * 是否发送状态，为true时发送消息，修改消息状态为PENDING；为false时修改消息状态为DRAFT，不发送消息
+     */
+    publish: boolean;
     /**
      * 标签
      */
@@ -1286,10 +1342,6 @@ export type UpdateMessageDto = {
      */
     recipient?: Array<(string)>;
     /**
-     * 渠道信息配置
-     */
-    channelConfig: Array<MessageChannelConfig>;
-    /**
      * 消息过期时间
      */
     expiresAt: Date;
@@ -1298,9 +1350,9 @@ export type UpdateMessageDto = {
      */
     scheduledAt?: Date;
     /**
-     * 是否发送状态，为true时发送消息，修改消息状态为PENDING；为false时修改消息状态为DRAFT，不发送消息
+     * 消息标题
      */
-    publish: boolean;
+    title: string;
 };
 
 export type UpdateProjectDto = {
@@ -2305,9 +2357,53 @@ export type CreateMessageError = unknown;
 export type ListMessageData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
          * 渠道类型筛选，支持多个值。格式: channelTypes[]=EMAIL&channelTypes[]=SMS 或 channelTypes=EMAIL
          */
-        channelTypes?: Array<('APP_PUSH' | 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL')>;
+        channelTypes?: Array<('SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL')>;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
         /**
          * 过期时间大于
          */
@@ -2325,13 +2421,21 @@ export type ListMessageData = {
          */
         expiresAt_lte?: Date;
         /**
+         * ID
+         */
+        id?: Array<(string)>;
+        /**
          * 消息状态筛选，支持多个值。格式: messageStatus[]=DRAFT&messageStatus[]=PENDING 或 messageStatus=DRAFT
          */
         messageStatus?: Array<('DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'REVOKED' | 'EXPIRED' | 'DELETED')>;
         /**
+         * 是否只包含已删除的数据
+         */
+        onlyDeleted?: boolean;
+        /**
          * 项目ID
          */
-        project?: string;
+        projectId?: string;
         /**
          * 计划发送时间大于
          */
@@ -2349,13 +2453,33 @@ export type ListMessageData = {
          */
         scheduledAt_lte?: Date;
         /**
-         * 标签筛选，支持多个值。格式: tags[]=测试&tags[]=邮件 或 tags=测试
+         * 标签
          */
         tags?: Array<(string)>;
         /**
          * 消息标题
          */
         title?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 是否包含已删除的数据
+         */
+        withDeleted?: boolean;
     };
 };
 
