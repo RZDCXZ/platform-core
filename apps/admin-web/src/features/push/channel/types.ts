@@ -1,5 +1,5 @@
 export type ChannelStatus = 'ACTIVE' | 'INACTIVE';
-export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX';
+export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX' | 'MKTSMS' | 'MKTEMAIL';
 export interface Channel {
   type: MessageChannel;
   status: ChannelStatus;

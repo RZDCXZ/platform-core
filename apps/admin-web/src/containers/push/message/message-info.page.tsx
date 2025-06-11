@@ -21,7 +21,7 @@ function MessageInfoPage() {
           <Descriptions.Item label="消息标签">
             {isArray(message.tags) ? message.tags.join(', ') : '--'}
           </Descriptions.Item>
-          <Descriptions.Item label="状态">{toMessageStatusText(message.status)}</Descriptions.Item>
+          <Descriptions.Item label="状态">{toMessageStatusText(message.messageStatus)}</Descriptions.Item>
           <Descriptions.Item label="计划发送时间">{ymdhms(message.scheduledAt) ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="过期时间">{ymdhms(message.expiresAt) ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="创建人">
@@ -42,11 +42,11 @@ function MessageInfoPage() {
 
       <Card className="item" title="状态概览" style={{ height: '100%', width: 'calc((100% - 24px)/2)' }}>
         <Descriptions column={1}>
-          <Descriptions.Item label="总接收者数">{message.statusSummary?.total ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="发送成功数">{message.statusSummary?.sent ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="送达数">{message.statusSummary?.delivered ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="已读数">{message.statusSummary?.read ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="发送失败数">{message.statusSummary?.failed ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="总接收者数">{message.statusSummary?.recipientCount ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="发送成功数">{message.statusSummary?.sentCount ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="送达数">{message.statusSummary?.deliveredCount ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="已读数">{message.statusSummary?.readCount ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="发送失败数">{message.statusSummary?.failedCount ?? '--'}</Descriptions.Item>
         </Descriptions>
       </Card>
 

@@ -1,7 +1,7 @@
 import { Channel } from '../channel';
 import { SMSTemplate } from '../sms-template';
 
-export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'RECALLED' | 'EXPIRED';
+export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'REVOKED' | 'EXPIRED' | 'DELETED';
 export type MessagePushActionEnum = 'URL' | 'INTERNAL_ACTION';
 export type AppPushContentAction = {
   type: MessagePushActionEnum;
@@ -79,11 +79,11 @@ export type MessageContent = {
   email?: EmailContent;
 };
 export type MessageStatusSummary = {
-  total: number;
-  sent: number;
-  delivered: number;
-  read: number;
-  failed: number;
+  recipientCount: number;
+  sentCount: number;
+  deliveredCount: number;
+  readCount: number;
+  failedCount: number;
 };
 export type LastActiveTime = {
   start?: Date;
@@ -100,7 +100,7 @@ export type MessageRecipients = {
   filter?: RecipientFilter;
 };
 export interface Message {
-  status: MessageStatus;
+  messageStatus: MessageStatus;
   // project: PushProject;
   title: string;
   // contents?: MessageContent;
@@ -108,8 +108,7 @@ export interface Message {
   statusSummary?: MessageStatusSummary;
   scheduledAt?: Date;
   expiresAt?: Date;
-  recipients?: MessageRecipients;
-  extras?: string;
+  recipient?: Array<string>;
   id: string;
   createAt?: Date;
   updateAt?: Date;

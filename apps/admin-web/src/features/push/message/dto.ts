@@ -6,7 +6,7 @@ import { Message, MessagePushActionEnum, MessageStatus } from './types';
 
 export function toMessage(message: BaseMessage): Message {
   return {
-    status: message.status,
+    messageStatus: message.messageStatus,
     // project: message.project,
     title: message.title,
     // contents: message.contents,
@@ -14,8 +14,7 @@ export function toMessage(message: BaseMessage): Message {
     statusSummary: message.statusSummary,
     scheduledAt: message.scheduledAt,
     expiresAt: message.expiresAt,
-    recipients: message.recipients,
-    extras: message.extras,
+    recipient: message.recipient,
     id: message.id,
     createAt: message.createAt,
     updateAt: message.updateAt,
@@ -31,8 +30,9 @@ export const messageStatusUiList = [
   { value: 'SENDING', text: '发送中' },
   { value: 'SENT', text: '已发送' },
   { value: 'FAILED', text: '发送失败' },
-  { value: 'RECALLED', text: '已撤回' },
+  { value: 'REVOKED', text: '已撤回' },
   { value: 'EXPIRED', text: '已过期' },
+  { value: 'DELETED', text: '已删除' },
 ];
 export const toMessageStatusText = (status: MessageStatus) =>
   messageStatusUiList.find((item) => item.value === status)?.text;
