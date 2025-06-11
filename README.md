@@ -96,3 +96,13 @@ palapp: PORT=9534 pnpm run dev
 ## VS Code 设置说明
 
 项目要求使用 `.vscode/settings.json` 统一 ESLint 行为，其他个性化设置请放在你的全局配置里（Command Palette → Preferences → Open Settings (JSON)）。
+
+## 本地 build 生产包 (以 portal web 为例)
+```sh
+turbo prune @haivivi/portal-web
+cd out/
+pnpm install
+pnpm build --filter=@haivivi/portal-web
+cd apps/portal-web
+pnpm start
+```
