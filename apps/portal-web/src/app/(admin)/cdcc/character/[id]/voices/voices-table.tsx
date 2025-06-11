@@ -44,7 +44,6 @@ function VoiceTable() {
     batchOperationType,
     showAllAccessPolicyOptionModal,
     tableInstance,
-    amount,
     handlePageChange,
     handleSortChange,
     sorting,
@@ -126,8 +125,8 @@ function VoiceTable() {
             </AlertDialogTitle>
             <AlertDialogDescription className="px-5 py-3">
               {batchOperationType === "remove"
-                ? `确认将这 ${amount} 个声音从角色 ${characterName} 下架吗?`
-                : `确认将这 ${amount} 个声音上架至角色 ${characterName} 吗?`}
+                ? `确认将该页声音全部从角色 ${characterName} 下架吗?`
+                : `确认将该页声音全部从角色 ${characterName} 上架吗?`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">

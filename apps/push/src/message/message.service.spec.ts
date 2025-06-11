@@ -85,23 +85,16 @@ jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
   getProjectGear: jest.fn(),
 }));
 
-export const mockProvider = (projectId: string): CreateProviderDto => ({
-  projectId,
+export const mockProvider = (project: string): CreateProviderDto => ({
+  project,
   name: faker.string.alphanumeric(),
   type: faker.helpers.arrayElement([
-    ProviderType.JIGUANG,
-    ProviderType.UMENG,
-    ProviderType.HUOSHAN,
+    ProviderType.ALIYUN,
+    ProviderType.HUOSHANYUN,
+    ProviderType.NODEMAILER,
+    ProviderType.POSTMARK,
   ]),
   code: faker.string.alphanumeric(),
-  auth: {
-    appKey: faker.string.alphanumeric(),
-    appSecret: faker.string.alphanumeric(),
-    appId: faker.string.alphanumeric(),
-    masterSecret: faker.string.alphanumeric(),
-    accessKeyId: faker.string.alphanumeric(),
-    accessKeySecret: faker.string.alphanumeric(),
-  },
   createBy: new ObjectId().toString(),
 });
 

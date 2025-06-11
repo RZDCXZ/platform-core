@@ -1,3 +1,3 @@
-import { ProviderQuotaConfigDoc } from "../entities/provider-quotas.entity";
+import { Quotas } from "../entities/quotas.entity";
 
-export class UpdateProviderQuotasDto extends ProviderQuotaConfigDoc {}
+export class UpdateProviderQuotasDto extends Quotas {}

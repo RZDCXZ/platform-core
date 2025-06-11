@@ -44,7 +44,6 @@ function ChatTopicTable() {
     batchOperationType,
     showAllAccessPolicyOptionModal,
     tableInstance,
-    amount,
     handlePageChange,
     handleSortChange,
     handleSetDisplayOrder,
@@ -128,8 +127,8 @@ function ChatTopicTable() {
             </AlertDialogTitle>
             <AlertDialogDescription className="px-5 py-3">
               {batchOperationType === "remove"
-                ? `确认将这 ${amount} 个聊天主题从角色 ${characterName} 下架吗?`
-                : `确认将这 ${amount} 个聊天主题上架至角色 ${characterName} 吗?`}
+                ? `确认将该页聊天主题全部从角色 ${characterName} 下架吗?`
+                : `确认将该页聊天主题全部从角色 ${characterName} 上架吗?`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">

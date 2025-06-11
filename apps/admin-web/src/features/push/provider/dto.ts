@@ -1,6 +1,6 @@
-import type { Provider as BaseProvider } from '@haivivi/push-sdk-ts-fetch';
+import type { Provider as BaseProvider, ProviderStatus, ProviderType } from '@haivivi/push-sdk-ts-fetch';
 
-import type { Provider, ProviderStatus, ProviderType, QuotaReset } from './types';
+import type { Provider, QuotaReset } from './types';
 
 export function toProvider(provider: BaseProvider): Provider {
   return {
@@ -9,11 +9,9 @@ export function toProvider(provider: BaseProvider): Provider {
     project: provider.project,
     name: provider.name,
     code: provider.code,
-    auth: provider.auth,
     channelConfig: provider.channelConfig,
     extras: provider.extras,
     contact: provider.contact,
-    quotas: provider.quotas,
     id: provider.id,
     createAt: provider.createAt,
     updateAt: provider.updateAt,
@@ -30,14 +28,7 @@ export const providerStatusUiList = [
 ];
 export const toProviderStatusText = (status: ProviderStatus) =>
   providerStatusUiList.find((item) => item.value === status)?.text;
-export const providerTypeUiList: { value: ProviderType; text: string }[] = [
-  { value: 'JIGUANG', text: '极光' },
-  { value: 'UMENG', text: '友盟' },
-  { value: 'HUOSHAN', text: '火山云' },
-  { value: 'ALI_YUN', text: '阿里云' },
-  { value: 'NODE_MAILER', text: 'NODE_MAILER' },
-  { value: 'POSTMARK', text: 'POSTMARK' },
-];
+export const providerTypeUiList: { value: ProviderType; text: string }[] = [];
 export const toProviderTypeText = (type: ProviderType) => providerTypeUiList.find((item) => item.value === type)?.text;
 
 export const booleanUiList = [

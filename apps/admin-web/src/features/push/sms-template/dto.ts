@@ -4,14 +4,13 @@ import type { SMSTemplate, SMSTemplateType } from './types';
 
 export function toSMSTemplate(smsTemplate: BaseSMSTemplate): SMSTemplate {
   return {
-    // type: smsTemplate.type,
+    type: smsTemplate.type,
     project: smsTemplate.project,
-    // providerId: smsTemplate.providerId,
+    provider: smsTemplate.provider,
     providerTemplateId: smsTemplate.providerTemplateId,
     name: smsTemplate.name,
     description: smsTemplate.description,
     id: smsTemplate.id,
-    // content: smsTemplate.content,
     createAt: smsTemplate.createAt,
     updateAt: smsTemplate.updateAt,
     createBy: smsTemplate.createBy,
@@ -21,9 +20,9 @@ export function toSMSTemplate(smsTemplate: BaseSMSTemplate): SMSTemplate {
   };
 }
 export const smsTemplateTypeUiList = [
-  { value: 'CAPTCHA', text: '验证码' },
-  { value: 'NOTICE', text: '通知' },
-  { value: 'MARKETING', text: '营销' },
+  { value: 'VERIFICATION', text: '验证码短信' },
+  { value: 'NOTIFICATION', text: '通知短信' },
+  { value: 'MARKETING', text: '营销短信' },
 ];
 export const toSMSTemplateTypeText = (type: SMSTemplateType) =>
   smsTemplateTypeUiList.find((item) => item.value === type)?.text;

@@ -1,7 +1,7 @@
+import { ChannelConfig, ProviderStatus, ProviderType } from '@haivivi/push-sdk-ts-fetch';
+
 import { PushProject } from '../project';
 
-export type ProviderStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR';
-export type ProviderType = 'JIGUANG' | 'UMENG' | 'HUOSHAN' | 'ALI_YUN' | 'NODE_MAILER' | 'POSTMARK';
 export type QuotaReset = 'DAILY' | 'MONTHLY' | 'NEVER';
 export type VendorChannelConfigStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR';
 export type ProviderAuth = {
@@ -117,12 +117,6 @@ export type InboxChannelConfig = {
   defaultAction?: string;
   maxRetention?: number;
   badgeEnabled?: boolean;
-};
-export type ChannelConfig = {
-  appPush?: AppPushChannelConfig;
-  sms?: SMSChannelConfig;
-  email?: EmailChannelConfig;
-  inbox?: InboxChannelConfig;
 };
 export type ProviderContact = {
   name?: string;

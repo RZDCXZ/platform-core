@@ -15,6 +15,7 @@ export const getVoiceColumns = ({
 }: VoiceColumnsProps) => [
   columnHelper.accessor("id", {
     header: "声音 ID",
+    cell: ({ row }) => row.original.id.slice(-6),
   }),
   columnHelper.accessor("name", {
     header: "声音名称",
