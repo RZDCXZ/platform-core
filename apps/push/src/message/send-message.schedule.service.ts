@@ -5,15 +5,10 @@ import { HydratedDocument } from "mongoose";
 
 import { DeliveryRecordService } from "src/delivery-record/delivery-record.service";
 import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery-record.dto";
-import { DeliveryStatus } from "src/delivery-record/entities/delivery-record.entity";
+import { DeliveryRecordStatus } from "src/delivery-record/entities/delivery-record.entity";
 import { RecipientService } from "src/recipient/recipient.service";
 
-import {
-  ChannelType,
-  Message,
-  MessageDoc,
-  MessageStatus,
-} from "./entities/message.entity";
+import { Message, MessageDoc, MessageStatus } from "./entities/message.entity";
 import { MessageService } from "./message.service";
 
 @Injectable()
@@ -88,23 +83,11 @@ export class SendMessageScheduleService {
           Object.keys(contents).forEach((key) => {
             if (contents[key]) {
               deliveryRecordsData.push({
-                status: DeliveryStatus.PENDING,
+                status: DeliveryRecordStatus.PENDING,
                 projectId: project.id,
                 messageId,
                 userId: recipient.userId,
                 recipientId: recipient.id,
-                channel: ChannelType.EMAIL,
-                language: contents[key].languageItems[0].languageCode,
-                contents: {
-                  [key]: {
-                    ...contents[key].languageItems[0],
-                    ...(key === "sms" &&
-                      contents[key].languageItems[0]?.template && {
-                        template: contents[key].languageItems[0]?.template.id,
-                      }),
-                    channelId: contents[key].channel.id,
-                  },
-                },
                 // 取渠道的第一个提供商
                 providerId: contents[key].channel.providers[0].id,
                 createBy: message.createBy,

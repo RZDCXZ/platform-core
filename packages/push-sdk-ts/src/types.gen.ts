@@ -191,61 +191,30 @@ export type CreateChannelDto = {
     statusMessage?: string;
 };
 
-export type CreateDeliveryRecordAppPushContentDto = {
-    /**
-     * 渠道 ID
-     */
-    channelId: string;
-};
-
-export type CreateDeliveryRecordContentDto = {
-    appPush?: CreateDeliveryRecordAppPushContentDto;
-    inbox?: CreateDeliveryRecordInboxContentDto;
-    sms?: CreateDeliveryRecordSMSContentDto;
-    email?: CreateDeliveryRecordEmailContentDto;
-};
-
 export type CreateDeliveryRecordDto = {
-    channel: ChannelType;
-    status: DeliveryStatus;
+    status: DeliveryRecordStatus;
     /**
      * 项目ID
      */
     projectId: string;
     /**
-     * 渠道特定内容
-     */
-    contents?: (CreateDeliveryRecordContentDto);
-    /**
      * 消息ID
      */
     messageId: string;
     /**
-     * 用户ID
-     */
-    userId: string;
-    /**
-     * 接收人ID
+     * 收件人ID
      */
     recipientId: string;
-    /**
-     * 支持的语言列表
-     */
-    language: string;
     /**
      * 提供商ID
      */
     providerId: string;
     /**
-     * 设备ID
+     * 自定义用户Id
      */
-    deviceId?: string;
+    userId: string;
     /**
-     * 平台
-     */
-    platform?: string;
-    /**
-     * 提供商消息ID
+     * 服务商消息Id
      */
     providerMsgId?: string;
     /**
@@ -273,34 +242,13 @@ export type CreateDeliveryRecordDto = {
      */
     retryCount?: number;
     /**
-     * 下次重试时间
+     * 重试时间
      */
     retryAt?: Date;
     /**
-     * 元数据
+     * 消息队列的jobId
      */
-    extras?: string;
-};
-
-export type CreateDeliveryRecordEmailContentDto = {
-    /**
-     * 渠道 ID
-     */
-    channelId: string;
-};
-
-export type CreateDeliveryRecordInboxContentDto = {
-    /**
-     * 渠道 ID
-     */
-    channelId: string;
-};
-
-export type CreateDeliveryRecordSMSContentDto = {
-    /**
-     * 渠道 ID
-     */
-    channelId: string;
+    jobId?: string;
 };
 
 export type CreateDeviceDto = {
@@ -458,43 +406,29 @@ export type CreateSMSTemplateDto = {
 };
 
 export type DeliveryRecord = {
-    channel: ChannelType;
-    status: DeliveryStatus;
+    status: DeliveryRecordStatus;
     /**
-     * 项目
+     * 项目Id，auto populate
      */
     project: (Project);
     /**
-     * 消息ID
+     * 消息Id，auto populate
      */
-    messageId: string;
+    message: (Message);
     /**
-     * 用户ID
+     * 收件人Id，auto populate
+     */
+    recipient: (Recipient);
+    /**
+     * 提供商Id，auto populate
+     */
+    provider: (Provider);
+    /**
+     * 自定义用户Id
      */
     userId: string;
     /**
-     * 接收人ID
-     */
-    recipientId: string;
-    /**
-     * 支持的语言列表
-     */
-    language: string;
-    contents?: DeliveryRecordContent;
-    /**
-     * 提供商ID
-     */
-    providerId: string;
-    /**
-     * 设备ID
-     */
-    deviceId?: string;
-    /**
-     * 平台
-     */
-    platform?: string;
-    /**
-     * 提供商消息ID
+     * 服务商消息Id
      */
     providerMsgId?: string;
     /**
@@ -522,13 +456,13 @@ export type DeliveryRecord = {
      */
     retryCount?: number;
     /**
-     * 下次重试时间
+     * 重试时间
      */
     retryAt?: Date;
     /**
-     * 元数据
+     * 消息队列的jobId
      */
-    extras?: string;
+    jobId?: string;
     /**
      * Entity id
      */
@@ -559,42 +493,10 @@ export type DeliveryRecord = {
     deleteBy?: string;
 };
 
-export type DeliveryRecordAppPushContent = {
-    /**
-     * 渠道
-     */
-    channel: (Channel);
-};
-
-export type DeliveryRecordContent = {
-    appPush?: DeliveryRecordAppPushContent;
-    inbox?: DeliveryRecordInboxContent;
-    sms?: DeliveryRecordSMSContent;
-    email?: DeliveryRecordEmailContent;
-};
-
-export type DeliveryRecordEmailContent = {
-    /**
-     * 渠道
-     */
-    channel: (Channel);
-};
-
-export type DeliveryRecordInboxContent = {
-    /**
-     * 渠道
-     */
-    channel: (Channel);
-};
-
-export type DeliveryRecordSMSContent = {
-    /**
-     * 渠道
-     */
-    channel: (Channel);
-};
-
-export type DeliveryStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'RECALLED' | 'EXPIRED';
+/**
+ * 投递记录状态
+ */
+export type DeliveryRecordStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'REVOKED' | 'EXPIRED';
 
 export type Device = {
     /**
@@ -1217,38 +1119,13 @@ export type UpdateChannelDto = {
 };
 
 export type UpdateDeliveryRecordDto = {
-    channel?: ChannelType;
-    status?: DeliveryStatus;
+    status?: DeliveryRecordStatus;
     /**
-     * 消息ID
-     */
-    messageId?: string;
-    /**
-     * 用户ID
+     * 自定义用户Id
      */
     userId?: string;
     /**
-     * 接收人ID
-     */
-    recipientId?: string;
-    /**
-     * 支持的语言列表
-     */
-    language?: string;
-    /**
-     * 提供商ID
-     */
-    providerId?: string;
-    /**
-     * 设备ID
-     */
-    deviceId?: string;
-    /**
-     * 平台
-     */
-    platform?: string;
-    /**
-     * 提供商消息ID
+     * 服务商消息Id
      */
     providerMsgId?: string;
     /**
@@ -1276,21 +1153,29 @@ export type UpdateDeliveryRecordDto = {
      */
     retryCount?: number;
     /**
-     * 下次重试时间
+     * 重试时间
      */
     retryAt?: Date;
     /**
-     * 元数据
+     * 消息队列的jobId
      */
-    extras?: string;
+    jobId?: string;
     /**
      * 项目ID
      */
     projectId?: string;
     /**
-     * 渠道特定内容
+     * 消息ID
      */
-    contents?: (CreateDeliveryRecordContentDto);
+    messageId?: string;
+    /**
+     * 收件人ID
+     */
+    recipientId?: string;
+    /**
+     * 提供商ID
+     */
+    providerId?: string;
 };
 
 export type UpdateDeviceDto = {
@@ -2562,10 +2447,6 @@ export type ListDeliveryRecordsData = {
         _offset?: number;
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
-         * 渠道类型
-         */
-        channel?: ChannelType;
-        /**
          * 创建时间大于该时间
          */
         createAt_gt?: Date;
@@ -2618,17 +2499,9 @@ export type ListDeliveryRecordsData = {
          */
         deliveredAt_lte?: Date;
         /**
-         * 设备ID
-         */
-        deviceId?: string;
-        /**
          * 按id筛选
          */
         id?: Array<(string)>;
-        /**
-         * 支持的语言列表
-         */
-        language?: string;
         /**
          * 消息ID
          */
@@ -2637,10 +2510,6 @@ export type ListDeliveryRecordsData = {
          * 是否只包含已删除的数据
          */
         onlyDeleted?: boolean;
-        /**
-         * 平台
-         */
-        platform?: string;
         /**
          * 项目ID
          */
@@ -2670,11 +2539,11 @@ export type ListDeliveryRecordsData = {
          */
         readAt_lte?: Date;
         /**
-         * 接收人ID
+         * 收件人ID
          */
         recipientId?: string;
         /**
-         * 下次重试时间
+         * 重试时间
          */
         retryAt?: Date;
         /**
@@ -2720,7 +2589,7 @@ export type ListDeliveryRecordsData = {
         /**
          * 状态
          */
-        status?: Array<DeliveryStatus>;
+        status?: Array<DeliveryRecordStatus>;
         /**
          * 更新时间大于该时间
          */
@@ -2738,7 +2607,7 @@ export type ListDeliveryRecordsData = {
          */
         updateAt_lte?: Date;
         /**
-         * 用户ID
+         * 自定义用户Id
          */
         userId?: string;
         /**

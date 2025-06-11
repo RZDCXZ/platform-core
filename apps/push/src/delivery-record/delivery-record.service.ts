@@ -1,4 +1,3 @@
-import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
@@ -15,7 +14,6 @@ import { Model } from "mongoose";
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { changeProjectDto } from "src/common/change-project-dto";
-import { settings } from "src/config";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { MessageService } from "src/message/message.service";
 import { ProviderService } from "src/provider/provider.service";
@@ -31,25 +29,17 @@ import { UpdateDeliveryRecordDto } from "./dto/update-delivery-record.dto";
 import {
   DeliveryRecord,
   DeliveryRecordDocument,
-  DeliveryStatus,
+  DeliveryRecordStatus,
 } from "./entities/delivery-record.entity";
 
 const changeDto = (dto: CreateDeliveryRecordDto | UpdateDeliveryRecordDto) => {
-  const { contents, ...rest } = dto;
+  const { projectId, messageId, recipientId, providerId, ...rest } = dto;
   return {
-    ...changeProjectDto(rest),
-    ...(contents && {
-      contents: Object.keys(contents).reduce(
-        (acc, key) => ({
-          ...acc,
-          [key]: contents[key] && {
-            ...contents[key],
-            channel: contents[key].channelId,
-          },
-        }),
-        {},
-      ),
-    }),
+    project: projectId,
+    message: messageId,
+    recipient: recipientId,
+    provider: providerId,
+    ...rest,
   };
 };
 
@@ -181,27 +171,6 @@ export class DeliveryRecordService {
             {
               field: "providerId",
               message: `Provider(providerId: ${provider.id})'s projectId ${provider.project.id} is not match with deliveryRecord's projectId ${projectId}`,
-            },
-          ],
-        });
-      }
-    }
-
-    if (dto.deviceId) {
-      const device = await getProjectGear({
-        path: {
-          projectKeyOrId: settings.aiot.project.key,
-          gearId: dto.deviceId,
-        },
-      });
-      if (device.response.status !== HttpStatus.OK) {
-        throw new NotFoundException({
-          code: errCodes.DEVICE_NOT_FOUND,
-          message: `Device ${dto.deviceId} not found.`,
-          details: [
-            {
-              field: "deviceId",
-              message: `Device ${dto.deviceId} not found.`,
             },
           ],
         });
@@ -345,7 +314,7 @@ export class DeliveryRecordService {
     // 更新投递记录状态为已撤回
     return this.DeliveryRecordModel.findByIdAndUpdate(
       deliveryRecordId,
-      { status: DeliveryStatus.RECALLED },
+      { status: DeliveryRecordStatus.REVOKED },
       {
         new: true,
       },
@@ -355,8 +324,8 @@ export class DeliveryRecordService {
   async recallByMessageId(messageId: string) {
     // 更新此消息的所有投递记录状态为已撤回
     const result = await this.DeliveryRecordModel.updateMany(
-      { messageId: messageId },
-      { $set: { status: DeliveryStatus.RECALLED } },
+      { message: messageId },
+      { $set: { status: DeliveryRecordStatus.REVOKED } },
     );
     return result;
   }
@@ -376,12 +345,9 @@ export class DeliveryRecordService {
     return this.DeliveryRecordModel.findByIdAndUpdate(
       deliveryRecordId,
       {
-        status: DeliveryStatus.SENT,
-        sendAt: new Date(),
+        status: DeliveryRecordStatus.SENDING,
       },
-      {
-        new: true,
-      },
+      { new: true },
     ).exec();
   }
 }

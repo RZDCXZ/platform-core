@@ -17,7 +17,7 @@ import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
 import { UpdateDeliveryRecordDto } from "./update-delivery-record.dto";
-import { DeliveryStatus } from "../entities/delivery-record.entity";
+import { DeliveryRecordStatus } from "../entities/delivery-record.entity";
 
 const sortParams = getSortParams({});
 
@@ -27,11 +27,7 @@ export class ListDeliveryRecordQuery extends IntersectionType(
     "messageId",
     "userId",
     "recipientId",
-    "channel",
-    "language",
     "providerId",
-    "deviceId",
-    "platform",
     "retryCount",
     "sendAt",
     "deliveredAt",
@@ -51,13 +47,13 @@ export class ListDeliveryRecordQuery extends IntersectionType(
    * 状态
    */
   @IsOptional()
-  @IsEnum(DeliveryStatus, { each: true })
+  @IsEnum(DeliveryRecordStatus, { each: true })
   @ApiProperty({
-    enum: DeliveryStatus,
-    enumName: "DeliveryStatus",
+    enum: DeliveryRecordStatus,
+    enumName: "DeliveryRecordStatus",
     isArray: true,
   })
-  status?: DeliveryStatus[];
+  status?: DeliveryRecordStatus[];
 
   /**
    * 发送时间大于
