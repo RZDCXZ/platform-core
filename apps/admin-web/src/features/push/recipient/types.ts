@@ -68,13 +68,22 @@ export type Recipient = {
 };
 
 export interface CreateRecipientDto {
-  userId: string;
-  projectId: string;
-  email?: string;
+  /**
+   * 手机号
+   */
   phone?: string;
-  language: string[];
-  tags?: string;
-  preferences: UserPreference;
+  /**
+   * 项目ID
+   */
+  projectId?: string;
+  /**
+   * 用户ID
+   */
+  userId: string;
+  /**
+   * 电子邮箱
+   */
+  email?: string;
 }
 
 export interface ListRecipientQuery {
@@ -89,11 +98,8 @@ export interface ListRecipientQuery {
   sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
 }
 export type UpdateRecipientDto = {
+  phone?: string;
+  projectId?: string;
   userId?: string;
   email?: string;
-  phone?: string;
-  language?: Array<string>;
-  tags?: Array<string>;
-  preferences?: UserPreference;
-  projectId?: string;
 };

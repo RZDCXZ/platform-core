@@ -19,12 +19,6 @@ export const cookRecipients = async (count: number = 30) => {
       projectId: projectId,
       email: user.email,
       phone: user.phone,
-      language: user.language ? [user.language] : ['zh-CN'],
-      preferences: {
-        notification: {
-          blockedNotificationTags: ['test'],
-        },
-      },
     });
   }
 };

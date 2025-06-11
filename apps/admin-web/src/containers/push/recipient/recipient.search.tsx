@@ -31,7 +31,7 @@ export const pushRecipientSearchItems: SearchFormItem[] = [
     rules: [{ type: 'email', message: '请输入有效的电子邮箱' }],
   },
   {
-    label: '手机号码',
+    label: '手机号',
     name: 'phone',
     element: <Input placeholder="请输入" allowClear />,
     rules: [{ validator: validatePhone, message: '请输入有效的手机号码' }],
