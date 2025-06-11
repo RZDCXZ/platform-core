@@ -26,10 +26,6 @@ export type Recipient = {
    */
   phone?: string;
   /**
-   * 手机号
-   */
-  phone?: string;
-  /**
    * 用户ID
    */
   userId: string;
