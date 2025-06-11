@@ -30,9 +30,9 @@ export const channelStatusUiList = [
 export const toChannelStatusText = (status: ChannelStatus) =>
   channelStatusUiList.find((item) => item.value === status)?.text;
 export const channelTypeUiList = [
-  { value: 'APP_PUSH', text: '推送通知' },
   { value: 'SMS', text: '短信' },
+  { value: 'MKTSMS', text: '营销短信' },
   { value: 'EMAIL', text: '电子邮件' },
-  { value: 'INBOX', text: '应用内消息' },
+  { value: 'MKTEMAIL', text: '营销邮件' },
 ];
 export const toChannelTypeText = (type: MessageChannel) => channelTypeUiList.find((item) => item.value === type)?.text;
