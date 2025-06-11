@@ -54,11 +54,16 @@ export function UploadProgress({
       batch.items.forEach((item) => {
         const id = replaceFileId || item.id;
         if (item.file) {
+          // 特殊处理 riv 文件的 mimeType
+          let mimeType = item.file.type;
+          if (!mimeType && item.file.name.toLowerCase().endsWith(".riv")) {
+            mimeType = "application/rive";
+          }
           newUploads[id] = {
             name: item.file.name || "未知文件",
             progress: [0],
             state: item.state,
-            mimeType: item.file.type,
+            mimeType,
             extension: item.file.name.split(".")[1] ?? "",
             size: item.file.size,
             nameWithoutExtension: item.file.name
@@ -67,16 +72,21 @@ export function UploadProgress({
               .join("."),
           };
         } else if (item.url) {
+          const fileName = item.url.split("/").pop() || "未知文件";
+          // 特殊处理 riv 文件的 mimeType
+          let mimeType = "";
+          if (fileName.toLowerCase().endsWith(".riv")) {
+            mimeType = "application/rive";
+          }
           newUploads[id] = {
-            name: item.url.split("/").pop() || "未知文件",
+            name: fileName,
             progress: [0],
             state: item.state,
-            mimeType: "", // URL 无法推断 mimeType
+            mimeType, // URL 无法推断 mimeType
             extension: item.url.split(".").pop() || "",
             size: 0, // URL 没有实际大小，或者根据需要修改
             nameWithoutExtension:
-              item.url.split("/").pop()?.split(".").slice(0, -1).join(".") ||
-              "未知文件",
+              fileName.split(".").slice(0, -1).join(".") || "未知文件",
           };
         }
       });
@@ -140,19 +150,28 @@ export function UploadProgress({
         const values = Object.values(updatedUploads);
         const successFiles: UploadFile[] = values
           .filter((_item) => _item.success && _item.url)
-          .map((_item) => ({
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- item.url 经过处理一定有值
-            url: _item.url!,
-            name: _item.name,
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
-            mimeType: _item.mimeType,
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
-            extension: _item.extension,
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
-            size: _item.size,
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
-            nameWithoutExtension: _item.nameWithoutExtension,
-          }));
+          .map((_item) => {
+            // 特殊处理 riv 文件的 mimeType
+            let mimeType = _item.mimeType;
+            if (
+              !mimeType &&
+              (_item.name || _item.url || "").toLowerCase().endsWith(".riv")
+            ) {
+              mimeType = "application/rive";
+            }
+            return {
+              // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- item.url 经过处理一定有值
+              url: _item.url!,
+              name: _item.name,
+              mimeType,
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
+              extension: _item.extension,
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
+              size: _item.size,
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
+              nameWithoutExtension: _item.nameWithoutExtension,
+            };
+          });
         onUploadDone?.(successFiles);
       }
 
@@ -172,10 +191,15 @@ export function UploadProgress({
       return rest;
     });
     if (onDelete && file?.url) {
+      // 特殊处理 riv 文件的 mimeType
+      let mimeType = file.mimeType;
+      if (!mimeType && (file.name || file.url).toLowerCase().endsWith(".riv")) {
+        mimeType = "application/rive";
+      }
       onDelete({
         url: file.url,
         name: file.name,
-        mimeType: file.mimeType,
+        mimeType,
         extension: file.extension,
         size: file.size,
         nameWithoutExtension: file.nameWithoutExtension,
