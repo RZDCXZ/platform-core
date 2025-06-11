@@ -3,6 +3,7 @@ import {
   DeleteOutlined,
   EditOutlined,
   EyeOutlined,
+  FileExclamationOutlined,
   LinkOutlined,
   PlusOutlined,
   UploadOutlined,
@@ -126,7 +127,8 @@ const RiveContainer = styled.div`
 
 export interface MultiSourceUploadFile extends PalUploadFile {
   type?: string;
-  mineType?: string;
+  mimeType?: string;
+  settings?: string;
 }
 const getBase64 = (file: RcFile): Promise<string> =>
   new Promise((resolve, reject) => {
@@ -154,6 +156,7 @@ export interface MultiSourceUploaderProp<T = any> {
   urlKey?: keyof T;
   uploadButtonText?: string;
   accept?: string[];
+  showInfoMenu?: boolean;
 }
 
 const isImageFile = (file: UploadFile) => {
@@ -169,7 +172,7 @@ const isVideoFile = (file: UploadFile) => {
 
 const isRiveFile = (file: UploadFile) => {
   // 判断是否为 rive 文件 - 由于浏览器无法识别riv文件的类型导致mimeType为空，因此需要通过文件后缀名来判断
-  return file.url?.endsWith('.riv');
+  return file.type === 'application/rive' || file.url?.endsWith('.riv');
 };
 
 export function MultiSourceUploader({
@@ -190,6 +193,7 @@ export function MultiSourceUploader({
   urlKey = 'content',
   uploadButtonText = '上传',
   accept,
+  showInfoMenu = true,
 }: MultiSourceUploaderProp) {
   if (value && ((maxFiles === 1 && isArray(value)) || (maxFiles > 1 && !isArray(value)))) {
     throw new Error('请传递正确的maxFiles和value！');
@@ -214,6 +218,9 @@ export function MultiSourceUploader({
   const [editingFile, setEditingFile] = useState<UploadFile | null>(null);
   const uploadInputRef = useRef<HTMLInputElement>(null);
   const [previewRiveVisible, setPreviewRiveVisible] = useState(false);
+  const [infoModalVisible, setInfoModalVisible] = useState(false);
+  const [infoMimeType, setInfoMimeType] = useState<string>('');
+  const [infoSettings, setInfoSettings] = useState<string>('');
 
   const fileOptions: FileOption[] = [
     {
@@ -248,7 +255,8 @@ export function MultiSourceUploader({
             name: typeof file === 'string' ? file : file.name,
             status: 'done',
             url: typeof file === 'string' ? file : file.url,
-            type: typeof file === 'string' ? parseFileTypeFromUrl(file) : file.type || file.mineType,
+            type: typeof file === 'string' ? parseFileTypeFromUrl(file) : file.type || file.mimeType,
+            settings: typeof file === 'string' ? '' : file.settings,
           }) as UploadFile
       );
       setInternalFileList(newFileList);
@@ -358,6 +366,11 @@ export function MultiSourceUploader({
   };
 
   const handleChange: UploadProps['onChange'] = ({ fileList: newFileList }) => {
+    newFileList.forEach((file) => {
+      if (!file.type && file.url) {
+        file.type = parseFileTypeFromUrl(file.url);
+      }
+    });
     setInternalFileList(newFileList);
 
     const uploading = newFileList.some((file) => file.status === 'uploading');
@@ -387,8 +400,15 @@ export function MultiSourceUploader({
       const files = successFileList.map((file) => file.url);
       return onChange(maxFiles <= 1 ? files[files.length - 1] : files);
     }
+
     const palUploadFiles = successFileList.map(
-      (file) => ({ name: file.name, url: file.url, type: file.type }) as MultiSourceUploadFile
+      (file) =>
+        ({
+          name: file.name,
+          url: file.url,
+          type: file.type,
+          settings: (file as MultiSourceUploadFile).settings,
+        }) as MultiSourceUploadFile
     );
     return onChange(maxFiles <= 1 ? palUploadFiles[palUploadFiles.length - 1] : palUploadFiles);
   };
@@ -467,6 +487,27 @@ export function MultiSourceUploader({
     setUrlInputVisible(false);
   };
 
+  const handleInfoSubmit = () => {
+    const newFile: UploadFile & MultiSourceUploadFile = {
+      uid: editingFile.uid,
+      name: editingFile.name,
+      status: 'done',
+      url: editingFile.url,
+      type: infoMimeType,
+      settings: infoSettings,
+    };
+    const updatedFileList = editingFile
+      ? internalFileList.map((item) => (item.uid === editingFile.uid ? newFile : item))
+      : [...internalFileList, newFile];
+
+    setInternalFileList(updatedFileList);
+    handleChange({
+      fileList: updatedFileList,
+      file: newFile,
+    });
+    setInfoModalVisible(false);
+  };
+
   const handleMenuClick = (key: string, file: UploadFile) => {
     if (key === 'upload') {
       setEditingFile(file);
@@ -486,6 +527,11 @@ export function MultiSourceUploader({
         fileList: newFileList,
         file: deletedFile,
       });
+    } else if (key === 'info') {
+      setEditingFile(file);
+      setInfoMimeType(file.type || '');
+      setInfoSettings((file as MultiSourceUploadFile).settings || '');
+      setInfoModalVisible(true);
     }
   };
 
@@ -531,6 +577,19 @@ export function MultiSourceUploader({
           </>
         ),
       },
+      ...(showInfoMenu
+        ? [
+            {
+              key: 'info',
+              label: (
+                <>
+                  <FileExclamationOutlined style={{ marginRight: 5 }} />
+                  信息
+                </>
+              ),
+            },
+          ]
+        : []),
       {
         key: 'delete',
         danger: true,
@@ -697,6 +756,22 @@ export function MultiSourceUploader({
         onOk={handleUrlSubmit}
       >
         <Input placeholder="输入URL" value={url} onChange={(e) => setUrl(e.target.value)} />
+      </Modal>
+
+      <Modal
+        title="完善该文件信息"
+        open={infoModalVisible}
+        onCancel={() => setInfoModalVisible(false)}
+        onOk={handleInfoSubmit}
+      >
+        <Form layout="vertical">
+          <Form.Item label="文件类型">
+            <Input value={infoMimeType} onChange={(e) => setInfoMimeType(e.target.value)} />
+          </Form.Item>
+          <Form.Item label="settings">
+            <Input value={infoSettings} onChange={(e) => setInfoSettings(e.target.value)} />
+          </Form.Item>
+        </Form>
       </Modal>
 
       <input

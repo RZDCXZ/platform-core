@@ -77,7 +77,7 @@ export const AssetDisplay: React.FC<AssetDisplayProps> = ({ file, preview, thumb
 
   return (
     <>
-      {fileType === 'rive' ? (
+      {fileType === 'application/rive' ? (
         <div
           style={{
             width: preview ? 100 : 30,
