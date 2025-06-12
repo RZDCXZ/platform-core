@@ -12,6 +12,7 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { ACTION_SEND_MESSAGE, JOB_SEND_MESSAGE } from "src/config/constants";
+import { DeliveryRecordService } from "src/delivery-record/delivery-record.service";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { ProviderService } from "src/provider/provider.service";
 import { RecipientService } from "src/recipient/recipient.service";
@@ -36,6 +37,7 @@ export class MessageService {
     private readonly MessageModel: Model<MessageDocument>,
     private readonly providerService: ProviderService,
     private readonly recipientService: RecipientService,
+    private readonly deliveryRecordService: DeliveryRecordService,
     @InjectQueue(JOB_SEND_MESSAGE)
     private readonly sendMessageQueue: Queue,
   ) {}
@@ -408,5 +410,29 @@ export class MessageService {
       return this.public(newMessage);
     }
     return newMessage;
+  }
+
+  async collectMessageStatus(messageId: string): Promise<MessageDocument> {
+    const message = await this.MessageModel.findById(messageId);
+    if (!message) {
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `Message with ID ${messageId} not found`,
+        details: [
+          {
+            field: "messageId",
+            message: `Message with ID ${messageId} not found`,
+          },
+        ],
+      });
+    }
+
+    const statusSummary =
+      await this.deliveryRecordService.collectMessageStatusByMessageId(
+        messageId,
+      );
+    message.statusSummary = statusSummary;
+    await message.save();
+    return message;
   }
 }
