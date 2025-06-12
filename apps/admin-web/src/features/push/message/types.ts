@@ -1,7 +1,11 @@
+import { PushProject } from '../project';
+import { ChannelType } from '../provider';
 import { SMSTemplate } from '../sms-template';
 
 export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'REVOKED' | 'EXPIRED' | 'DELETED';
 export type MessagePushActionEnum = 'URL' | 'INTERNAL_ACTION';
+export type EmailType = 'NODEMAILER' | 'POSTMARK';
+
 export type AppPushContentAction = {
   type: MessagePushActionEnum;
   value: string;
@@ -20,9 +24,6 @@ export type AppPushContentLanguageItem = {
   displayStyle?: string;
   extras?: string;
 };
-export type AppPushContent = {
-  languageItems: Array<AppPushContentLanguageItem>;
-};
 export type InboxContentLanguageItem = {
   languageCode: string;
   title: string;
@@ -33,9 +34,6 @@ export type InboxContentLanguageItem = {
   isPinned?: boolean;
   expireAfter?: number;
   extras?: string;
-};
-export type InboxContent = {
-  languageItems: Array<InboxContentLanguageItem>;
 };
 export type EmailAttachment = {
   name: string;
@@ -59,20 +57,10 @@ export type SMSContentLanguageItem = {
   languageCode: string;
   signature: string;
   template?: SMSTemplate;
+  smsTemplateId?: string;
   variables?: string;
 };
-export type SMSContent = {
-  languageItems: Array<SMSContentLanguageItem>;
-};
-export type EmailContent = {
-  languageItems: Array<EmailContentLanguageItem>;
-};
-export type MessageContent = {
-  appPush?: AppPushContent;
-  inbox?: InboxContent;
-  sms?: SMSContent;
-  email?: EmailContent;
-};
+
 export type MessageStatusSummary = {
   recipientCount: number;
   sentCount: number;
@@ -80,30 +68,41 @@ export type MessageStatusSummary = {
   readCount: number;
   failedCount: number;
 };
-export type LastActiveTime = {
-  start?: Date;
-  end?: Date;
+
+export type SmsMsgChannelConfig = {
+  channelType: ChannelType;
+  smsTemplateId: string;
+  signature: string;
 };
-export type RecipientFilter = {
-  lastActiveTime?: LastActiveTime;
-  platform?: Array<string>;
+
+export type MktSmsMsgChannelConfig = {
+  channelType: ChannelType;
+  smsTemplateId: string;
+  signature: string;
 };
-export type MessageRecipients = {
-  userIds?: Array<string>;
-  groupIds?: Array<string>;
-  tags?: Array<string>;
-  filter?: RecipientFilter;
+
+export type EmailMsgChannelConfig = {
+  channelType: ChannelType;
+  emailType: EmailType;
+  content: string;
 };
+
+export type MktEmailMsgChannelConfig = {
+  channelType: ChannelType;
+  emailType: EmailType;
+  content: string;
+};
+
 export interface Message {
   messageStatus: MessageStatus;
-  // project: PushProject;
+  project: PushProject;
   title: string;
-  // contents?: MessageContent;
   tags?: Array<string>;
   statusSummary?: MessageStatusSummary;
   scheduledAt?: Date;
   expiresAt?: Date;
   recipient?: Array<string>;
+  channelConfig: Array<SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig>;
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -118,7 +117,7 @@ export interface ListMessageQuery {
   onlyDeleted?: boolean;
   projectId?: string;
   status?: Array<MessageStatus>;
-  title_like?: string;
+  title?: string;
   withDeleted?: boolean;
   tags?: Array<string>;
   limit?: number;
@@ -155,29 +154,23 @@ export interface ListMessageQuery {
 }
 
 export type CreateMessageDto = {
-  status: MessageStatus;
   projectId: string;
   title: string;
-  contents?: MessageContent;
   tags?: Array<string>;
-  statusSummary?: MessageStatusSummary;
+  recipient?: Array<string>;
+  channelConfig: Array<SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig>;
+  expiresAt: Date;
   scheduledAt?: Date;
-  expiresAt?: Date;
-  recipients?: MessageRecipients;
-  extras?: string;
-  publish?: boolean;
+  publish: boolean;
 };
 
 export type UpdateMessageDto = {
-  status?: MessageStatus;
   projectId?: string;
-  title?: string;
-  contents?: MessageContent;
+  channelConfig: Array<SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig>;
+  publish: boolean;
   tags?: Array<string>;
-  statusSummary?: MessageStatusSummary;
+  recipient?: Array<string>;
+  expiresAt: Date;
   scheduledAt?: Date;
-  expiresAt?: Date;
-  recipients?: MessageRecipients;
-  extras?: string;
-  publish?: boolean;
+  title: string;
 };
