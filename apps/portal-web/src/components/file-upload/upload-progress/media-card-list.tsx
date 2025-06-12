@@ -130,53 +130,52 @@ function MediaCard({
                 <Edit3 className="text-white! cursor-pointer" size={18} />
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenu>
-                  <DropdownMenuItem className="text-nowrap">
-                    <div
-                      className="flex cursor-pointer items-center gap-1 text-nowrap"
-                      onClick={handleClickUpload}
-                    >
-                      <UploadIcon size={18} />
-                      <div className="text-nowrap">文件</div>
+                <DropdownMenuItem
+                  className="cursor-pointer text-nowrap"
+                  onClick={handleClickUpload}
+                >
+                  <div className="flex items-center gap-1 text-nowrap">
+                    <UploadIcon size={18} />
+                    <div className="text-nowrap">文件</div>
+                  </div>
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  className="cursor-pointer"
+                  onClick={() => {
+                    setIsUrlInputOpen(true);
+                  }}
+                >
+                  <div className="flex items-center gap-1">
+                    <LinkIcon size={18} />
+                    <div className="text-nowrap">URL</div>
+                  </div>
+                </DropdownMenuItem>
+                {customActions?.map((action, idx) => (
+                  <DropdownMenuItem
+                    key={`${idx + 1}`}
+                    className="cursor-pointer"
+                    onClick={() => {
+                      setReplaceFileId(id);
+                      action.onClick(appendToList);
+                    }}
+                  >
+                    <div className="flex items-center gap-1">
+                      {action.icon}
+                      <div className="text-nowrap">{action.label}</div>
                     </div>
                   </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <div
-                      className="flex cursor-pointer items-center gap-1"
-                      onClick={() => {
-                        setIsUrlInputOpen(true);
-                      }}
-                    >
-                      <LinkIcon size={18} />
-                      <div className="text-nowrap">URL</div>
-                    </div>
-                  </DropdownMenuItem>
-                  {customActions?.map((action, idx) => (
-                    <DropdownMenuItem key={`${idx + 1}`}>
-                      <div
-                        className="flex cursor-pointer items-center gap-1"
-                        onClick={() => {
-                          setReplaceFileId(id);
-                          action.onClick(appendToList);
-                        }}
-                      >
-                        {action.icon}
-                        <div className="text-nowrap">{action.label}</div>
-                      </div>
-                    </DropdownMenuItem>
-                  ))}
-                  <DropdownMenuItem>
-                    <div
-                      className="flex cursor-pointer items-center gap-1"
-                      onClick={() => {
-                        onDelete(id);
-                      }}
-                    >
-                      <Trash className="text-error cursor-pointer" size={18} />
-                      <div className="text-error text-nowrap">删除</div>
-                    </div>
-                  </DropdownMenuItem>
-                </DropdownMenu>
+                ))}
+                <DropdownMenuItem
+                  className="cursor-pointer"
+                  onClick={() => {
+                    onDelete(id);
+                  }}
+                >
+                  <div className="flex items-center gap-1">
+                    <Trash className="text-error" size={18} />
+                    <div className="text-error text-nowrap">删除</div>
+                  </div>
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
