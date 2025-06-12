@@ -196,4 +196,21 @@ export class MessageController {
     const message = await this.messageService.update(messageId, updateDto);
     return message;
   }
+
+  /**
+   * Collect message status statistics
+   */
+  @ApiOperation({ operationId: "collectMessageStatus" })
+  @ApiOkResponse({
+    description: "Collect message status statistics.",
+    type: Message,
+  })
+  @ApiNotFoundResponse({
+    description: "Message not found.",
+  })
+  @Post(":messageId/@collectStatus")
+  async collectMessageStatus(@Param("messageId") messageId: string) {
+    const message = await this.messageService.collectMessageStatus(messageId);
+    return message;
+  }
 }

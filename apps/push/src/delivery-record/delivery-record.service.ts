@@ -350,4 +350,92 @@ export class DeliveryRecordService {
       { new: true },
     ).exec();
   }
+
+  /**
+   * 统计指定消息的投递状态
+   */
+  async collectMessageStatusByMessageId(messageId: string) {
+    const pipeline = [
+      // 1. 只筛选本消息的所有投递记录
+      { $match: { message: messageId } },
+      // 2. 按收件人分组，收集该收件人所有渠道的状态
+      {
+        $group: {
+          _id: "$recipient",
+          statuses: { $addToSet: "$status" },
+        },
+      },
+      // 3. 计算每个收件人是否属于sent/delivered/read/failed
+      {
+        $project: {
+          statuses: 1,
+          // sent: 任一渠道为SENT/DELIVERED/READ
+          sent: {
+            $anyElementTrue: [
+              {
+                $map: {
+                  input: [
+                    DeliveryRecordStatus.SENT,
+                    DeliveryRecordStatus.DELIVERED,
+                    DeliveryRecordStatus.READ,
+                  ],
+                  as: "s",
+                  in: { $in: ["$$s", "$statuses"] },
+                },
+              },
+            ],
+          },
+          // delivered: 任一渠道为DELIVERED/READ
+          delivered: {
+            $anyElementTrue: [
+              {
+                $map: {
+                  input: [
+                    DeliveryRecordStatus.DELIVERED,
+                    DeliveryRecordStatus.READ,
+                  ],
+                  as: "s",
+                  in: { $in: ["$$s", "$statuses"] },
+                },
+              },
+            ],
+          },
+          // read: 任一渠道为READ
+          read: { $in: [DeliveryRecordStatus.READ, "$statuses"] },
+          // failed: 所有渠道都FAILED/EXPIRED/REVOKED
+          failed: {
+            $setIsSubset: [
+              "$statuses",
+              [
+                DeliveryRecordStatus.FAILED,
+                DeliveryRecordStatus.EXPIRED,
+                DeliveryRecordStatus.REVOKED,
+              ],
+            ],
+          },
+        },
+      },
+      // 4. 汇总所有收件人的统计结果
+      {
+        $group: {
+          _id: null,
+          recipientCount: { $sum: 1 },
+          sentCount: { $sum: { $cond: ["$sent", 1, 0] } },
+          deliveredCount: { $sum: { $cond: ["$delivered", 1, 0] } },
+          readCount: { $sum: { $cond: ["$read", 1, 0] } },
+          failedCount: { $sum: { $cond: ["$failed", 1, 0] } },
+        },
+      },
+    ];
+    const [result] = await this.DeliveryRecordModel.aggregate(pipeline).exec();
+    return (
+      result || {
+        recipientCount: 0,
+        sentCount: 0,
+        deliveredCount: 0,
+        readCount: 0,
+        failedCount: 0,
+      }
+    );
+  }
 }

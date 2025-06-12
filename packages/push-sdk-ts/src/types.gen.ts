@@ -2423,6 +2423,18 @@ export type RecallMessageResponse = (Message);
 
 export type RecallMessageError = (unknown);
 
+export type CollectMessageStatusData = {
+    path: {
+        messageId: string;
+    };
+};
+
+export type CollectMessageStatusResponse = (Message | {
+    [key: string]: unknown;
+});
+
+export type CollectMessageStatusError = (unknown);
+
 export type CreateDeliveryRecordData = {
     body: CreateDeliveryRecordDto;
 };
