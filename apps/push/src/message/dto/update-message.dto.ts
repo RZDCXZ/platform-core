@@ -1,15 +1,8 @@
 import { ApiProperty, PickType } from "@nestjs/swagger";
 import { Expose } from "class-transformer";
-import {
-  IsArray,
-  IsBoolean,
-  IsMongoId,
-  IsNotEmpty,
-  IsOptional,
-} from "class-validator";
-import { SchemaTypes } from "mongoose";
+import { IsBoolean, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 
-import { MessageChannelConfig, MessageDoc } from "../entities/message.entity";
+import { MessageDoc } from "../entities/message.entity";
 
 export class UpdateMessageDto extends PickType(MessageDoc, [
   "tags",
@@ -18,6 +11,7 @@ export class UpdateMessageDto extends PickType(MessageDoc, [
   "scheduledAt",
   "title",
   "updateBy",
+  "channelConfig",
 ]) {
   /**
    * 项目ID
@@ -27,17 +21,6 @@ export class UpdateMessageDto extends PickType(MessageDoc, [
   @Expose({ name: "projectId" })
   @ApiProperty({ name: "projectId" })
   project?: string;
-
-  /**
-   * 渠道信息配置
-   */
-  @IsNotEmpty()
-  @IsArray()
-  @ApiProperty({
-    description: "渠道信息配置",
-    type: [SchemaTypes.Mixed],
-  })
-  channelConfig!: MessageChannelConfig[];
   /**
    * 是否发送状态
    */

@@ -205,6 +205,10 @@ export type CreateDeviceDto = {
 
 export type CreateMessageDto = {
     /**
+     * 渠道信息配置
+     */
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
+    /**
      * 项目ID
      */
     projectId: string;
@@ -220,10 +224,6 @@ export type CreateMessageDto = {
      * 收件人id集合，为空时给项目下所有的收件人发送消息
      */
     recipient?: Array<(string)>;
-    /**
-     * 消息渠道配置
-     */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
     /**
      * 消息过期时间
      */
@@ -595,11 +595,13 @@ export type IOSPushConfig = {
 export type Message = {
     messageStatus: MessageStatus;
     /**
+     * 渠道信息配置
+     */
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
+    /**
      * 项目
      */
-    project: {
-        [key: string]: unknown;
-    };
+    project: (Project);
     /**
      * 消息标题
      */
@@ -612,12 +614,6 @@ export type Message = {
      * 收件人id集合，为空时给项目下所有的收件人发送消息
      */
     recipient?: Array<(string)>;
-    /**
-     * 渠道信息配置
-     */
-    channelConfig: Array<{
-        [key: string]: unknown;
-    }>;
     /**
      * 消息统计信息
      */
@@ -906,10 +902,6 @@ export type Recipient = {
  */
 export type ResetPeriod = 'DAY' | 'MONTH' | 'NEVER';
 
-export type SchemaMixed = {
-    [key: string]: unknown;
-};
-
 export type SMSChannelConfig = {
     reset: ResetPeriod;
     /**
@@ -1111,13 +1103,13 @@ export type UpdateDeviceDto = {
 
 export type UpdateMessageDto = {
     /**
+     * 渠道信息配置
+     */
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
+    /**
      * 项目ID
      */
     projectId?: string;
-    /**
-     * 渠道信息配置
-     */
-    channelConfig: Array<SchemaMixed>;
     /**
      * 是否发送状态，为true时发送消息，修改消息状态为PENDING；为false时修改消息状态为DRAFT，不发送消息
      */
@@ -1999,6 +1991,7 @@ export type ListMessageData = {
          * 分页偏移
          */
         _offset?: number;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'scheduledAt' | '-scheduledAt' | 'expiresAt' | '-expiresAt';
         /**
          * 渠道类型筛选，支持多个值。格式: channelTypes[]=EMAIL&channelTypes[]=SMS 或 channelTypes=EMAIL
          */

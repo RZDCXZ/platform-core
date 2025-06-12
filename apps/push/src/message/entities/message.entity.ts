@@ -1,6 +1,5 @@
-import { Project } from "@haivivi/aiot-sdk-ts-fetch";
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { ApiProperty, IntersectionType, getSchemaPath } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
   IsDate,
@@ -18,6 +17,7 @@ import autopopulate from "mongoose-autopopulate";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { Project } from "src/project/entities/project.entity";
 
 /**
  * 消息状态枚举
@@ -170,7 +170,7 @@ export class MessageDoc extends MongoBaseDoc {
   @IsMongoId()
   @Prop({
     type: SchemaTypes.ObjectId,
-    ref: "Project",
+    ref: Project.name,
     autopopulate: true,
   })
   project!: Project;
@@ -198,13 +198,6 @@ export class MessageDoc extends MongoBaseDoc {
   @IsString({ each: true })
   @Prop({ type: [String] })
   recipient?: string[];
-
-  /**
-   * 渠道信息配置
-   */
-  @IsNotEmpty()
-  @Prop({ type: [SchemaTypes.Mixed] })
-  channelConfig!: MessageChannelConfig[];
 
   /**
    * 消息统计信息
@@ -252,6 +245,22 @@ export class MessageDoc extends MongoBaseDoc {
   @IsString()
   @Prop()
   jobId?: string;
+
+  /**
+   * 渠道信息配置
+   */
+  @IsNotEmpty()
+  @Prop({ type: [SchemaTypes.Mixed] })
+  @ApiProperty({
+    type: "array",
+    oneOf: [
+      { $ref: getSchemaPath(SmsMsgChannelConfig) },
+      { $ref: getSchemaPath(MktSmsMsgChannelConfig) },
+      { $ref: getSchemaPath(EmailMsgChannelConfig) },
+      { $ref: getSchemaPath(MktEmailMsgChannelConfig) },
+    ],
+  })
+  channelConfig!: MessageChannelConfig[];
 }
 
 export const MessageSchema = helper(SchemaFactory.createForClass(MessageDoc));

@@ -1,4 +1,4 @@
-import { ApiProperty, OmitType, getSchemaPath } from "@nestjs/swagger";
+import { ApiProperty, OmitType } from "@nestjs/swagger";
 import { Expose, Type } from "class-transformer";
 import {
   IsArray,
@@ -10,14 +10,7 @@ import {
   IsString,
 } from "class-validator";
 
-import {
-  EmailMsgChannelConfig,
-  MessageChannelConfig,
-  MessageDoc,
-  MktEmailMsgChannelConfig,
-  MktSmsMsgChannelConfig,
-  SmsMsgChannelConfig,
-} from "../entities/message.entity";
+import { MessageDoc } from "../entities/message.entity";
 
 export class CreateMessageDto extends OmitType(MessageDoc, [
   "project",
@@ -27,7 +20,6 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
   "updateBy",
   "deleteAt",
   "deleteBy",
-  "channelConfig",
 ]) {
   /**
    * 项目ID
@@ -71,21 +63,6 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
     required: false,
   })
   recipient?: string[];
-
-  /**
-   * 消息渠道配置
-   */
-  @IsNotEmpty()
-  @ApiProperty({
-    type: "array",
-    oneOf: [
-      { $ref: getSchemaPath(SmsMsgChannelConfig) },
-      { $ref: getSchemaPath(MktSmsMsgChannelConfig) },
-      { $ref: getSchemaPath(EmailMsgChannelConfig) },
-      { $ref: getSchemaPath(MktEmailMsgChannelConfig) },
-    ],
-  })
-  channelConfig!: MessageChannelConfig[];
 
   /**
    * 消息过期时间
