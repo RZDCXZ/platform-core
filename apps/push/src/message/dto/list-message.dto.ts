@@ -15,12 +15,22 @@ import {
 } from "class-validator";
 
 import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { ChannelType, MessageStatus } from "../entities/message.entity";
-
+import {
+  ChannelType,
+  MessageDoc,
+  MessageStatus,
+} from "../entities/message.entity";
+const sortParams = getSortParams(MessageDoc);
 export class ListMessageDto extends IntersectionType(
   OmitType(QueryDto, ["_sort"]),
 ) {
+  @IsOptional()
+  @IsString()
+  @ApiProperty({ enum: sortParams })
+  "_sort"?: (typeof sortParams)[number];
+
   /**
    * 项目ID
    */

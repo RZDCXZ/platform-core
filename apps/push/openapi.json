@@ -1,5 +1,5 @@
 {
-  "hash": "daa334037cbc3ea56dfe5038d19059d9e4289f480dd9b40ce4521926afa3f0ac",
+  "hash": "6c5fbdaa17548da3dfa4c862089bb439fb1d1d2e6c49ca18ec4609243e280acc",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2157,6 +2157,24 @@
         "summary": "",
         "description": "List messages",
         "parameters": [
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "scheduledAt",
+                "-scheduledAt",
+                "expiresAt",
+                "-expiresAt"
+              ],
+              "type": "string"
+            }
+          },
           {
             "name": "projectId",
             "required": false,
@@ -5190,6 +5208,26 @@
       "CreateMessageDto": {
         "type": "object",
         "properties": {
+          "channelConfig": {
+            "type": "array",
+            "description": "渠道信息配置",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktSmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/EmailMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktEmailMsgChannelConfig"
+                }
+              ]
+            }
+          },
           "projectId": {
             "type": "string",
             "description": "项目ID"
@@ -5212,26 +5250,6 @@
               "type": "string"
             }
           },
-          "channelConfig": {
-            "type": "array",
-            "description": "消息渠道配置",
-            "items": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/SmsMsgChannelConfig"
-                },
-                {
-                  "$ref": "#/components/schemas/MktSmsMsgChannelConfig"
-                },
-                {
-                  "$ref": "#/components/schemas/EmailMsgChannelConfig"
-                },
-                {
-                  "$ref": "#/components/schemas/MktEmailMsgChannelConfig"
-                }
-              ]
-            }
-          },
           "expiresAt": {
             "format": "date-time",
             "type": "string",
@@ -5248,9 +5266,9 @@
           }
         },
         "required": [
+          "channelConfig",
           "projectId",
           "title",
-          "channelConfig",
           "expiresAt",
           "publish"
         ]
@@ -5307,9 +5325,33 @@
           "messageStatus": {
             "$ref": "#/components/schemas/MessageStatus"
           },
+          "channelConfig": {
+            "type": "array",
+            "description": "渠道信息配置",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktSmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/EmailMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktEmailMsgChannelConfig"
+                }
+              ]
+            }
+          },
           "project": {
-            "type": "object",
-            "description": "项目"
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
           },
           "title": {
             "type": "string",
@@ -5327,13 +5369,6 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
-          },
-          "channelConfig": {
-            "description": "渠道信息配置",
-            "type": "array",
-            "items": {
-              "type": "object"
             }
           },
           "statusSummary": {
@@ -5392,30 +5427,39 @@
         },
         "required": [
           "messageStatus",
+          "channelConfig",
           "project",
           "title",
-          "channelConfig",
           "expiresAt",
           "id"
         ]
       },
-      "SchemaMixed": {
-        "type": "object",
-        "properties": {}
-      },
       "UpdateMessageDto": {
         "type": "object",
         "properties": {
+          "channelConfig": {
+            "type": "array",
+            "description": "渠道信息配置",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktSmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/EmailMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktEmailMsgChannelConfig"
+                }
+              ]
+            }
+          },
           "projectId": {
             "type": "string",
             "description": "项目ID"
-          },
-          "channelConfig": {
-            "description": "渠道信息配置",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SchemaMixed"
-            }
           },
           "publish": {
             "type": "boolean",
