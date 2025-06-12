@@ -33,12 +33,12 @@ export const cookDeliveryRecords = async (count: number = 30) => {
 
   // 构建 project => messages 映射
   const messagesByProjectId = new Map<string, typeof messages>();
-  for (const msg of messages) {
-    // if (!messagesByProjectId.has(msg.project.id)) {
-    //   messagesByProjectId.set(msg.project.id, []);
-    // }
-    // messagesByProjectId.get(msg.project.id)!.push(msg);
-  }
+  // for (const msg of messages) {
+  //   // if (!messagesByProjectId.has(msg.project.id)) {
+  //   //   messagesByProjectId.set(msg.project.id, []);
+  //   // }
+  //   // messagesByProjectId.get(msg.project.id)!.push(msg);
+  // }
 
   // 构建 project => providers 映射
   const providersByProjectId = new Map<string, typeof providers>();
