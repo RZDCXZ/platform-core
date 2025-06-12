@@ -57,7 +57,7 @@ import { DeliveryRecordService } from "./delivery-record.service";
 import {
   DeliveryRecord,
   DeliveryRecordSchema,
-  // DeliveryStatus,
+  // DeliveryRecordStatus,
 } from "./entities/delivery-record.entity";
 
 // const mockProject = (projectKey: string): CreateProjectDto => ({
@@ -149,13 +149,9 @@ const mockUsers = [
 //   projectId,
 //   providerId,
 //   messageId,
-//   channel: ChannelType.SMS,
-//   language: "zh-CN",
-//   status: DeliveryStatus.PENDING,
+//   status: DeliveryRecordStatus.PENDING,
 //   userId,
 //   recipientId,
-//   deviceId: new ObjectId().toString(),
-//   platform: "iOS",
 //   createBy: new ObjectId().toString(),
 // });
 
@@ -311,7 +307,7 @@ describe("DeliveryRecordService", () => {
   //     const project = await projectService.create(mockProject("key"));
   //     const provider = await providerService.create(mockProvider(project.id));
   //     await channelService.create(
-  //       mockChannel(project.id, ChannelType.SMS, [provider.id]),
+  //       mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
   //     );
   //     const message = await messageService.create(mockMessage(project.id));
   //     const recipient = await recipientService.create(
@@ -325,46 +321,45 @@ describe("DeliveryRecordService", () => {
   //       mockUsers[0]!.id,
   //     );
   //     const deliveryRecord = await deliveryRecordService.create(toBeCreated);
-  //     const { projectId, ...rest } = toBeCreated;
-
   //     expect(deliveryRecord).toBeDefined();
-  //     expect(deliveryRecord).toMatchObject(rest);
-  //     expect(deliveryRecord.project.id).toBe(projectId);
+  //     expect(deliveryRecord.project.id).toBe(toBeCreated.projectId);
+  //     expect(deliveryRecord.userId).toBe(toBeCreated.userId);
+  //     expect(deliveryRecord.status).toBe(toBeCreated.status);
   //   });
   // });
 
-  // describe("updateDeliveryRecord", () => {
-  //   it("should update a delivery record", async () => {
-  //     const project = await projectService.create(mockProject("key"));
-  //     const provider = await providerService.create(mockProvider(project.id));
-  //     await channelService.create(
-  //       mockChannel(project.id, ChannelType.SMS, [provider.id]),
-  //     );
-  //     const message = await messageService.create(mockMessage(project.id));
-  //     const recipient = await recipientService.create(
-  //       mockRecipient(project.id, mockUsers[0]!.id),
-  //     );
-  //     const deliveryRecord = await deliveryRecordService.create(
-  //       mockDeliveryRecord(
-  //         project.id,
-  //         message.id,
-  //         provider.id,
-  //         recipient.id,
-  //         mockUsers[0]!.id,
-  //       ),
-  //     );
-  //     const updateDto: UpdateDeliveryRecordDto = {
-  //       language: "en-US",
-  //     };
-  //     const updated = await deliveryRecordService.update(
-  //       deliveryRecord.id,
-  //       updateDto,
-  //     );
+  /*   describe("updateDeliveryRecord", () => {
+    it("should update a delivery record", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      await channelService.create(
+        mockChannel(project.id, ChannelType.APP_PUSH, [provider.id]),
+      );
+      const message = await messageService.create(mockMessage(project.id));
+      const recipient = await recipientService.create(
+        mockRecipient(project.id, mockUsers[0]!.id),
+      );
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient.id,
+          mockUsers[0]!.id,
+        ),
+      );
+      const updateDto: UpdateDeliveryRecordDto = {
+        status: DeliveryRecordStatus.SENT,
+      };
+      const updated = await deliveryRecordService.update(
+        deliveryRecord.id,
+        updateDto,
+      );
 
-  //     expect(updated).toBeDefined();
-  //     expect(updated?.language).toBe(updateDto.language);
-  //   });
-  // });
+      expect(updated).toBeDefined();
+      expect(updated?.status).toBe(updateDto.status);
+    });
+  }); */
 
   // describe("listDeliveryRecord", () => {
   //   it("should list delivery record", async () => {
@@ -708,10 +703,10 @@ describe("DeliveryRecordService", () => {
   //       ),
   //     );
 
-  //     const recalled = await deliveryRecordService.recall(deliveryRecord.id);
-  //     expect(recalled).toBeDefined();
-  //     expect(recalled?.status).toBe(DeliveryStatus.RECALLED);
-  //   });
+  //   const recalled = await deliveryRecordService.recall(deliveryRecord.id);
+  //   expect(recalled).toBeDefined();
+  //   expect(recalled?.status).toBe(DeliveryRecordStatus.REVOKED);
+  // });
 
   //   it("should throw NotFoundException when recalling non-existent delivery record", async () => {
   //     const nonExistentId = new ObjectId().toString();
@@ -772,9 +767,9 @@ describe("DeliveryRecordService", () => {
   //       deliveryRecord2.id,
   //     );
 
-  //     expect(updatedRecord1?.status).toBe(DeliveryStatus.RECALLED);
-  //     expect(updatedRecord2?.status).toBe(DeliveryStatus.RECALLED);
-  //   });
+  //   expect(updatedRecord1?.status).toBe(DeliveryRecordStatus.REVOKED);
+  //   expect(updatedRecord2?.status).toBe(DeliveryRecordStatus.REVOKED);
+  // });
 
   //   it("should handle message with no delivery records", async () => {
   //     const project = await projectService.create(mockProject("key"));

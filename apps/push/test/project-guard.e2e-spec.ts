@@ -22,7 +22,7 @@ import { ByWhoInterceptor, JwtPayload } from "src/auth";
 import { CreateChannelDto } from "src/channel/dto/create-channel.dto";
 import { Channel, ChannelStatus } from "src/channel/entities/channel.entity";
 import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery-record.dto";
-import { DeliveryStatus } from "src/delivery-record/entities/delivery-record.entity";
+import { DeliveryRecordStatus } from "src/delivery-record/entities/delivery-record.entity";
 import { CreateDeviceDto } from "src/device/dto/create-device.dto";
 import { Device } from "src/device/entities/device.entity";
 import { CreateMessageDto } from "src/message/dto/create-message.dto";
@@ -110,12 +110,9 @@ const mockDeliveryRecord = (
   projectId,
   providerId,
   messageId,
-  channel: ChannelType.EMAIL,
-  language: "zh-CN",
-  status: DeliveryStatus.PENDING,
+  status: DeliveryRecordStatus.PENDING,
   userId,
   recipientId,
-  platform: "iOS",
   createBy: new ObjectId().toString(),
 });
 

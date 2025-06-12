@@ -4,151 +4,38 @@ import { Type } from "class-transformer";
 import {
   IsDate,
   IsEnum,
-  IsJSON,
   IsMongoId,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
-  ValidateNested,
 } from "class-validator";
 import { Document } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { Channel } from "src/channel/entities/channel.entity";
 import { helper } from "src/lib/mongoose-helper";
-import { ChannelType } from "src/message/entities/message.entity";
+import { Message } from "src/message/entities/message.entity";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
+import { Provider } from "src/provider/entities/provider.entity";
+import { Recipient } from "src/recipient/entities/recipient.entity";
 
-// 投递状态枚举
-export enum DeliveryStatus {
+// 投递记录状态枚举
+export enum DeliveryRecordStatus {
   PENDING = "PENDING", // 待发送
   SENDING = "SENDING", // 发送中
   SENT = "SENT", // 已发送
   DELIVERED = "DELIVERED", // 已送达
   READ = "READ", // 已读取
   FAILED = "FAILED", // 发送失败
-  RECALLED = "RECALLED", // 已撤回
+  REVOKED = "REVOKED", // 已撤回
   EXPIRED = "EXPIRED", // 已过期
 }
-
-// 基础内容类
-class BaseContentLanguageItem {}
-
-@Schema({ _id: false })
-export class DeliveryRecordAppPushContentDoc extends BaseContentLanguageItem {
-  /**
-   * 渠道
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop({
-    type: String,
-    ref: "Channel",
-    autopopulate: true,
-  })
-  channel!: Channel;
-}
-
-export const DeliveryRecordAppPushContentSchema = SchemaFactory.createForClass(
-  DeliveryRecordAppPushContentDoc,
-);
-export class DeliveryRecordAppPushContent extends DeliveryRecordAppPushContentDoc {}
-
-@Schema({ _id: false })
-export class DeliveryRecordSMSContentDoc extends BaseContentLanguageItem {
-  /**
-   * 渠道
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop({
-    type: String,
-    ref: "Channel",
-    autopopulate: true,
-  })
-  channel!: Channel;
-}
-
-export const DeliveryRecordSMSContentSchema = SchemaFactory.createForClass(
-  DeliveryRecordSMSContentDoc,
-);
-export class DeliveryRecordSMSContent extends DeliveryRecordSMSContentDoc {}
-
-@Schema({ _id: false })
-export class DeliveryRecordEmailContentDoc extends BaseContentLanguageItem {
-  /**
-   * 渠道
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop({
-    type: String,
-    ref: "Channel",
-    autopopulate: true,
-  })
-  channel!: Channel;
-}
-export const DeliveryRecordEmailContentSchema = SchemaFactory.createForClass(
-  DeliveryRecordEmailContentDoc,
-);
-export class DeliveryRecordEmailContent extends DeliveryRecordEmailContentDoc {}
-
-@Schema({ _id: false })
-export class DeliveryRecordInboxContentDoc extends BaseContentLanguageItem {
-  /**
-   * 渠道
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop({
-    type: String,
-    ref: "Channel",
-    autopopulate: true,
-  })
-  channel!: Channel;
-}
-export const DeliveryRecordInboxContentSchema = SchemaFactory.createForClass(
-  DeliveryRecordInboxContentDoc,
-);
-export class DeliveryRecordInboxContent extends DeliveryRecordInboxContentDoc {}
-
-@Schema({ _id: false })
-export class DeliveryRecordContentDoc {
-  @IsOptional()
-  @Type(() => DeliveryRecordAppPushContent)
-  @Prop({ type: DeliveryRecordAppPushContentSchema })
-  @ValidateNested()
-  appPush?: DeliveryRecordAppPushContent;
-
-  @IsOptional()
-  @Type(() => DeliveryRecordInboxContent)
-  @Prop({ type: DeliveryRecordInboxContentSchema })
-  @ValidateNested()
-  inbox?: DeliveryRecordInboxContent;
-
-  @IsOptional()
-  @Type(() => DeliveryRecordSMSContent)
-  @Prop({ type: DeliveryRecordSMSContentSchema })
-  @ValidateNested()
-  sms?: DeliveryRecordSMSContent;
-
-  @IsOptional()
-  @Type(() => DeliveryRecordEmailContent)
-  @Prop({ type: DeliveryRecordEmailContentSchema })
-  @ValidateNested()
-  email?: DeliveryRecordEmailContent;
-}
-export const DeliveryRecordContentSchema = helper(
-  SchemaFactory.createForClass(DeliveryRecordContentDoc),
-);
-export class DeliveryRecordContent extends DeliveryRecordContentDoc {}
 
 @Schema({ collection: "push_deliveryrecords" })
 export class DeliveryRecordDoc extends MongoBaseDoc {
   /**
-   * 项目
+   * 项目Id，auto populate
    */
   @IsNotEmpty()
   @IsMongoId()
@@ -160,100 +47,68 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
   project!: Project;
 
   /**
-   * 消息ID
+   * 消息Id，auto populate
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  messageId!: string;
+  @Prop({
+    type: String,
+    ref: "Message",
+    autopopulate: true,
+  })
+  message!: Message;
 
   /**
-   * 用户ID
+   * 收件人Id，auto populate
    */
   @IsNotEmpty()
   @IsMongoId()
+  @Prop({
+    type: String,
+    ref: "Recipient",
+    autopopulate: true,
+  })
+  recipient!: Recipient;
+
+  /**
+   * 提供商Id，auto populate
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  @Prop({
+    type: String,
+    ref: "Provider",
+    autopopulate: true,
+  })
+  provider!: Provider;
+
+  /**
+   * 自定义用户Id
+   */
+  @IsNotEmpty()
+  @IsString()
   @Prop()
   userId!: string;
 
   /**
-   * 接收人ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop()
-  recipientId!: string;
-
-  /**
-   * 渠道类型
-   */
-  @IsNotEmpty()
-  @IsEnum(ChannelType)
-  @ApiProperty({
-    enum: ChannelType,
-    enumName: "ChannelType",
-  })
-  @Prop()
-  channel!: ChannelType;
-
-  /**
-   * 支持的语言列表
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  language!: string; // 支持的语言列表
-
-  /**
-   * 渠道特定内容 - 每个渠道独立配置
-   */
-  @IsOptional()
-  @Type(() => DeliveryRecordContent)
-  @Prop({ type: DeliveryRecordContentSchema })
-  @ValidateNested()
-  contents?: DeliveryRecordContent;
-  /**
-   * 提供商ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop()
-  providerId!: string; // 提供商ID
-
-  /**
-   * 投递状态
-   */
-  @IsNotEmpty()
-  @IsEnum(DeliveryStatus)
-  @ApiProperty({
-    enum: DeliveryStatus,
-    enumName: "DeliveryStatus",
-  })
-  @Prop()
-  status!: DeliveryStatus;
-
-  /**
-   * 设备ID
-   */
-  @IsOptional()
-  @IsMongoId()
-  @Prop()
-  deviceId?: string;
-
-  /**
-   * 平台
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  platform?: string;
-
-  /**
-   * 提供商消息ID
+   * 服务商消息Id
    */
   @IsOptional()
   @IsString()
   @Prop()
   providerMsgId?: string;
+
+  /**
+   * 投递记录状态
+   */
+  @IsNotEmpty()
+  @IsEnum(DeliveryRecordStatus)
+  @ApiProperty({
+    enum: DeliveryRecordStatus,
+    enumName: "DeliveryRecordStatus",
+  })
+  @Prop()
+  status!: DeliveryRecordStatus;
 
   /**
    * 错误代码
@@ -307,7 +162,7 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
   retryCount?: number;
 
   /**
-   * 下次重试时间
+   * 重试时间
    */
   @IsOptional()
   @IsDate()
@@ -316,12 +171,12 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
   retryAt?: Date;
 
   /**
-   * 元数据
+   * 消息队列的jobId
    */
   @IsOptional()
-  @IsJSON()
+  @IsString()
   @Prop()
-  extras?: string;
+  jobId?: string;
 }
 
 export const DeliveryRecordSchema = helper(
@@ -332,14 +187,7 @@ export class DeliveryRecord extends IntersectionType(
   DeliveryRecordDoc,
   MongoEntity,
 ) {}
+
 export type DeliveryRecordDocument = DeliveryRecord & Document;
 
-DeliveryRecordSchema.index(
-  {
-    messageId: 1,
-    userId: 1,
-    channel: 1,
-  },
-  { unique: true },
-);
 DeliveryRecordSchema.plugin(autopopulate);
