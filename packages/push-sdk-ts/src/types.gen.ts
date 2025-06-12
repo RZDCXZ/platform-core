@@ -84,55 +84,6 @@ export type BaseDeleteDto = {
     [key: string]: unknown;
 };
 
-export type Channel = {
-    type: ChannelType;
-    status: ChannelStatus;
-    /**
-     * 项目
-     */
-    project: (Project);
-    /**
-     * 渠道名称
-     */
-    name: string;
-    /**
-     * 提供商ID，顺序即优先级
-     */
-    providers: Array<Provider>;
-    /**
-     * 渠道状态描述信息
-     */
-    statusMessage?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
-     * Entity deleted at when
-     */
-    deleteAt?: Date;
-    /**
-     * Entity deleted by who
-     */
-    deleteBy?: string;
-};
-
 export type ChannelConfig = {
     /**
      * APP_PUSH 推送通道配置
@@ -161,35 +112,9 @@ export type ChannelConfig = {
 };
 
 /**
- * 渠道状态
- */
-export type ChannelStatus = 'ACTIVE' | 'INACTIVE';
-
-/**
  * 渠道类型
  */
 export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
-
-export type CreateChannelDto = {
-    type: ChannelType;
-    status: ChannelStatus;
-    /**
-     * 项目ID
-     */
-    projectId: string;
-    /**
-     * 提供商ID数组
-     */
-    providerIds?: Array<(string)>;
-    /**
-     * 渠道名称
-     */
-    name: string;
-    /**
-     * 渠道状态描述信息
-     */
-    statusMessage?: string;
-};
 
 export type CreateDeliveryRecordDto = {
     status: DeliveryRecordStatus;
@@ -1097,27 +1022,6 @@ export type StatusSummary = {
     failedCount: number;
 };
 
-export type UpdateChannelDto = {
-    type?: ChannelType;
-    status?: ChannelStatus;
-    /**
-     * 渠道名称
-     */
-    name?: string;
-    /**
-     * 渠道状态描述信息
-     */
-    statusMessage?: string;
-    /**
-     * 项目ID
-     */
-    projectId?: string;
-    /**
-     * 提供商ID数组
-     */
-    providerIds?: Array<(string)>;
-};
-
 export type UpdateDeliveryRecordDto = {
     status?: DeliveryRecordStatus;
     /**
@@ -1922,164 +1826,6 @@ export type UpdateProviderChannelResponse = (Provider | {
 });
 
 export type UpdateProviderChannelError = unknown;
-
-export type CreateChannelData = {
-    body: CreateChannelDto;
-};
-
-export type CreateChannelResponse = (Channel);
-
-export type CreateChannelError = unknown;
-
-export type ListChannelsData = {
-    query?: {
-        /**
-         * 是否查询总数
-         */
-        _count?: boolean;
-        /**
-         * 分页大小
-         */
-        _limit?: number;
-        /**
-         * 分页偏移
-         */
-        _offset?: number;
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
-        /**
-         * 创建时间大于该时间
-         */
-        createAt_gt?: Date;
-        /**
-         * 创建时间大于等于该时间
-         */
-        createAt_gte?: Date;
-        /**
-         * 创建时间小于该时间
-         */
-        createAt_lt?: Date;
-        /**
-         * 更新时间小于等于该时间
-         */
-        createAt_lte?: Date;
-        /**
-         * 删除时间大于该时间
-         */
-        deleteAt_gt?: Date;
-        /**
-         * 删除时间大于等于该时间
-         */
-        deleteAt_gte?: Date;
-        /**
-         * 删除时间小于该时间
-         */
-        deleteAt_lt?: Date;
-        /**
-         * 删除时间小于等于该时间
-         */
-        deleteAt_lte?: Date;
-        /**
-         * 按id筛选
-         */
-        id?: Array<(string)>;
-        /**
-         * 渠道名称 模糊查询
-         */
-        name_like?: string;
-        /**
-         * 是否只包含已删除的数据
-         */
-        onlyDeleted?: boolean;
-        /**
-         * 项目ID
-         */
-        projectId?: string;
-        /**
-         * 提供商ID数组
-         */
-        providerIds?: Array<(string)>;
-        /**
-         * 渠道状态
-         */
-        status?: ChannelStatus;
-        /**
-         * 渠道状态描述信息
-         */
-        statusMessage?: string;
-        /**
-         * 渠道类型
-         */
-        type?: ChannelType;
-        /**
-         * 更新时间大于该时间
-         */
-        updateAt_gt?: Date;
-        /**
-         * 更新时间大于等于该时间
-         */
-        updateAt_gte?: Date;
-        /**
-         * 更新时间小于该时间
-         */
-        updateAt_lt?: Date;
-        /**
-         * 更新时间小于等于该时间
-         */
-        updateAt_lte?: Date;
-        /**
-         * 是否包含已删除的数据
-         */
-        withDeleted?: boolean;
-    };
-};
-
-export type ListChannelsResponse = (Array<Channel>);
-
-export type ListChannelsError = unknown;
-
-export type GetChannelData = {
-    path: {
-        channelId: string;
-    };
-};
-
-export type GetChannelResponse = (Channel);
-
-export type GetChannelError = unknown;
-
-export type UpdateChannelData = {
-    body: UpdateChannelDto;
-    path: {
-        channelId: string;
-    };
-};
-
-export type UpdateChannelResponse = (Channel);
-
-export type UpdateChannelError = unknown;
-
-export type DeleteChannelData = {
-    body: BaseDeleteDto;
-    path: {
-        channelId: string;
-    };
-};
-
-export type DeleteChannelResponse = (void);
-
-export type DeleteChannelError = unknown;
-
-export type RestoreChannelData = {
-    path: {
-        channelId: string;
-    };
-};
-
-export type RestoreChannelResponse = (Channel | {
-    [key: string]: unknown;
-});
-
-export type RestoreChannelError = unknown;
 
 export type CreateRecipientData = {
     body: CreateRecipientDto;
@@ -2975,54 +2721,6 @@ export type UpdateProviderStatusResponseTransformer = (data: any) => Promise<Upd
 
 export const UpdateProviderStatusResponseTransformer: UpdateProviderStatusResponseTransformer = async (data) => {
     ProviderModelResponseTransformer(data);
-    return data;
-};
-
-export type CreateChannelResponseTransformer = (data: any) => Promise<CreateChannelResponse>;
-
-export type ChannelModelResponseTransformer = (data: any) => Channel;
-
-export const ChannelModelResponseTransformer: ChannelModelResponseTransformer = data => {
-    if (Array.isArray(data?.providers)) {
-        data.providers.forEach(ProviderModelResponseTransformer);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.deleteAt) {
-        data.deleteAt = new Date(data.deleteAt);
-    }
-    return data;
-};
-
-export const CreateChannelResponseTransformer: CreateChannelResponseTransformer = async (data) => {
-    ChannelModelResponseTransformer(data);
-    return data;
-};
-
-export type ListChannelsResponseTransformer = (data: any) => Promise<ListChannelsResponse>;
-
-export const ListChannelsResponseTransformer: ListChannelsResponseTransformer = async (data) => {
-    if (Array.isArray(data)) {
-        data.forEach(ChannelModelResponseTransformer);
-    }
-    return data;
-};
-
-export type GetChannelResponseTransformer = (data: any) => Promise<GetChannelResponse>;
-
-export const GetChannelResponseTransformer: GetChannelResponseTransformer = async (data) => {
-    ChannelModelResponseTransformer(data);
-    return data;
-};
-
-export type UpdateChannelResponseTransformer = (data: any) => Promise<UpdateChannelResponse>;
-
-export const UpdateChannelResponseTransformer: UpdateChannelResponseTransformer = async (data) => {
-    ChannelModelResponseTransformer(data);
     return data;
 };
 

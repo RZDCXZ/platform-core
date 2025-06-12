@@ -24,9 +24,6 @@ function DeliveryRecordInfoPage() {
           <Descriptions.Item label="消息 ID">
             <Link to={`/push/messages/${deliveryRecord.messageId}/info`}>{deliveryRecord.messageId}</Link>
           </Descriptions.Item>
-          <Descriptions.Item label="渠道 ID">
-            <Link to={`/push/channels/${deliveryRecord.channelId}/info`}>{deliveryRecord.channelId}</Link>
-          </Descriptions.Item>
           <Descriptions.Item label="提供商 ID">
             <Link to={`/push/providers/${deliveryRecord.providerId}/info`}>{deliveryRecord.providerId}</Link>
           </Descriptions.Item>

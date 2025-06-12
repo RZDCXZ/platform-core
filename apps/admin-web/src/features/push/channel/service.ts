@@ -1,5 +1,3 @@
-import type { Channel as BaseChannel } from '@haivivi/push-sdk-ts-fetch';
-
 import { pushClient } from 'src/lib/sdk';
 import { IResponsePaginated } from 'src/types/actions';
 
@@ -13,7 +11,7 @@ import { Channel, CreateChannelDto, ListChannelQuery, UpdateChannelDto } from '.
  */
 export async function listChannels(query: ListChannelQuery = {}): Promise<IResponsePaginated<Channel>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
-  const res = await pushClient.get<BaseChannel[]>({
+  const res = await pushClient.get<Channel[]>({
     url: '/channels',
     query: {
       _limit: limit,
@@ -23,7 +21,7 @@ export async function listChannels(query: ListChannelQuery = {}): Promise<IRespo
     },
   });
   const _total = res.response.headers.get('x-total-count');
-  const data = res.data as BaseChannel[];
+  const data = res.data as Channel[];
   return {
     result: data.map(toChannel),
     total: _total !== null ? Number(_total) : 0,
@@ -36,7 +34,7 @@ export async function listChannels(query: ListChannelQuery = {}): Promise<IRespo
  */
 export async function createChannel(dto: CreateChannelDto): Promise<Channel> {
   try {
-    const res = await pushClient.post<BaseChannel>({
+    const res = await pushClient.post<Channel>({
       url: `/channels`,
       body: dto as unknown as Record<string, unknown>,
     });
@@ -91,7 +89,7 @@ export async function restoreChannel(id: string): Promise<void> {
  */
 export async function updateChannel(id: string, dto: UpdateChannelDto): Promise<Channel> {
   try {
-    const res = await pushClient.patch<BaseChannel>({
+    const res = await pushClient.patch<Channel>({
       url: `/channels/${id}`,
       path: {
         channelId: id,
@@ -111,7 +109,7 @@ export async function updateChannel(id: string, dto: UpdateChannelDto): Promise<
  * @returns 渠道详情
  */
 export async function getChannel(id: string): Promise<Channel | undefined> {
-  const res = await pushClient.get<BaseChannel>({
+  const res = await pushClient.get<Channel>({
     url: `/channels/${id}`,
     path: {
       channelId: id,

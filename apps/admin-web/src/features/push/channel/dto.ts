@@ -1,8 +1,6 @@
-import type { Channel as BaseChannel } from '@haivivi/push-sdk-ts-fetch';
-
 import type { Channel, ChannelStatus, MessageChannel } from './types';
 
-export function toChannel(channel: BaseChannel): Channel {
+export function toChannel(channel: Channel): Channel {
   return {
     type: channel.type,
     status: channel.status,

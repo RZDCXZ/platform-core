@@ -47,11 +47,6 @@ export const getDeliveryRecordsColumns = (props: DeliveryRecordColumnsProps): Ad
       render: (id, record) => <Link to={`/push/messages/${record.messageId}/info`}>{id?.slice(-6)}</Link>,
     },
     {
-      title: '渠道 ID',
-      dataIndex: 'channelId',
-      render: (id, record) => <Link to={`/push/channels/${record.channelId}/info`}>{id?.slice(-6)}</Link>,
-    },
-    {
       title: '提供商 ID',
       dataIndex: 'providerId',
       render: (id, record) => <Link to={`/push/providers/${record.providerId}/info`}>{id?.slice(-6)}</Link>,

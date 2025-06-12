@@ -15,8 +15,6 @@ import { AccessControlModule, PushAccessControlGuard } from "./access-control";
 import { AiotClientModule } from "./aiot-client";
 import { AuthModule, JwtAuthGuard } from "./auth";
 import { AuthClientModule } from "./auth-client";
-import { LoadChannelMiddleware } from "./channel/channel-load.middleware";
-import { ChannelModule } from "./channel/channel.module";
 import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
 import { settings } from "./config";
 import { DeliveryRecordModule } from "./delivery-record/delivery-record.module";
@@ -67,7 +65,6 @@ import { SMSTemplateModule } from "./sms-template/sms-template.module";
     AiotClientModule,
     SMSTemplateModule,
     ProviderModule,
-    ChannelModule,
     RecipientModule,
     MessageModule,
     DeliveryRecordModule,
@@ -95,7 +92,6 @@ export class AppModule implements NestModule {
     consumer.apply(RouteLoggerMiddleware).exclude("/hello").forRoutes("*");
     consumer.apply(LoadProjectMiddleware).exclude("/hello").forRoutes("*");
     consumer.apply(LoadProviderMiddleware).exclude("/hello").forRoutes("*");
-    consumer.apply(LoadChannelMiddleware).exclude("/hello").forRoutes("*");
     consumer.apply(LoadMessageMiddleware).exclude("/hello").forRoutes("*");
     consumer.apply(LoadRecipientMiddleware).exclude("/hello").forRoutes("*");
     consumer.apply(LoadSMSTemplateMiddleware).exclude("/hello").forRoutes("*");

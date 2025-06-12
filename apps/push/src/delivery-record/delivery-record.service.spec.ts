@@ -8,13 +8,6 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
-import { ChannelService } from "src/channel/channel.service";
-// import { CreateChannelDto } from "src/channel/dto/create-channel.dto";
-import {
-  Channel,
-  ChannelSchema,
-  // ChannelStatus,
-} from "src/channel/entities/channel.entity";
 import { settings } from "src/config";
 import { JOB_SEND_MESSAGE } from "src/config/constants";
 // import { CreateMessageDto } from "src/message/dto/create-message.dto";
@@ -176,7 +169,6 @@ describe("DeliveryRecordService", () => {
   let projectModel: Model<Project>;
   let providerModel: Model<Provider>;
   let messageModel: Model<Message>;
-  let channelModel: Model<Channel>;
   let recipientModel: Model<Recipient>;
   let smsTemplateModel: Model<SMSTemplate>;
 
@@ -196,7 +188,6 @@ describe("DeliveryRecordService", () => {
       ProviderSchema,
     );
     messageModel = mongoConnection.model<Message>(Message.name, MessageSchema);
-    channelModel = mongoConnection.model<Channel>(Channel.name, ChannelSchema);
     recipientModel = mongoConnection.model<Recipient>(
       Recipient.name,
       RecipientSchema,
@@ -228,11 +219,6 @@ describe("DeliveryRecordService", () => {
         {
           provide: getModelToken(Message.name),
           useValue: messageModel,
-        },
-        ChannelService,
-        {
-          provide: getModelToken(Channel.name),
-          useValue: channelModel,
         },
         RecipientService,
         {
