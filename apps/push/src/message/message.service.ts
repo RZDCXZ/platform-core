@@ -413,6 +413,7 @@ export class MessageService {
     return newMessage;
   }
 
+  // 计算消息状态
   async collectMessageStatus(messageId: string): Promise<MessageDocument> {
     const message = await this.MessageModel.findById(messageId);
     if (!message) {
