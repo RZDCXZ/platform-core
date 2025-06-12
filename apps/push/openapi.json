@@ -3220,6 +3220,7 @@
         ]
       }
     },
+<<<<<<< HEAD
     "/push/v1/message/{messageId}/@collectStatus": {
       "post": {
         "operationId": "collectMessageStatus",
@@ -3270,7 +3271,63 @@
         ]
       }
     },
+=======
+<<<<<<< HEAD
+>>>>>>> 1ccec2a5 (feat: 消息统计接口开发)
     "/push/v1/delivery-record": {
+=======
+    "/push/v1/message/{messageId}/@collectStatus": {
+      "post": {
+        "operationId": "collectMessageStatus",
+        "summary": "",
+        "description": "Collect message status statistics",
+        "parameters": [
+          {
+            "name": "messageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Collect message status statistics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Message not found."
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/delivery-records": {
+>>>>>>> 8396802c (feat: 消息统计接口开发)
       "post": {
         "operationId": "createDeliveryRecord",
         "summary": "",
