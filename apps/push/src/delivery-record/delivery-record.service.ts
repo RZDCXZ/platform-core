@@ -14,7 +14,6 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { MessageService } from "src/message/message.service";
 import { ProviderService } from "src/provider/provider.service";
@@ -217,17 +216,12 @@ export class DeliveryRecordService {
   }
 
   count(query: ListDeliveryRecordQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeProjectDto(query));
+    const { filter } = buildMongooseQuery(query);
     return this.DeliveryRecordModel.countDocuments(filter).exec();
   }
 
   list(query: ListDeliveryRecordQuery): Promise<DeliveryRecordDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeProjectDto(query));
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.DeliveryRecordModel.find(filter)
       .sort(sort)
       .skip(offset)

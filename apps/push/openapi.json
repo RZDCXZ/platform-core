@@ -1,5 +1,5 @@
 {
-  "hash": "80b5c3e7c55c93f7c1e66d2b682e8be9515e42199647cbd9338e645767ace066",
+  "hash": "d823454fd58c83e043785924493b32f83712404e96ff7381ffa73bcae3e7505c",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3359,6 +3359,20 @@
             }
           },
           {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
             "name": "userId",
             "required": false,
             "in": "query",
@@ -3534,15 +3548,6 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
-            }
-          },
-          {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序字段",
-            "schema": {
-              "type": "string"
             }
           },
           {

@@ -1,4 +1,4 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { ApiProperty, OmitType } from "@nestjs/swagger";
 import { Expose, Type } from "class-transformer";
 import {
   IsArray,
@@ -10,10 +10,16 @@ import {
 } from "class-validator";
 
 import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
 
-import { DeliveryRecordStatus } from "../entities/delivery-record.entity";
+import {
+  DeliveryRecordDoc,
+  DeliveryRecordStatus,
+} from "../entities/delivery-record.entity";
 
-export class ListDeliveryRecordQuery extends QueryDto {
+const sortParams = getSortParams(DeliveryRecordDoc);
+
+export class ListDeliveryRecordQuery extends OmitType(QueryDto, ["_sort"]) {
   /**
    * Project ID (mapped to 'project' in API)
    */
@@ -135,4 +141,9 @@ export class ListDeliveryRecordQuery extends QueryDto {
   @IsDate()
   @Type(() => Date)
   "readAt_lte"?: Date;
+
+  @IsOptional()
+  @IsString()
+  @ApiProperty({ enum: sortParams })
+  "_sort"?: (typeof sortParams)[number];
 }
