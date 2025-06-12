@@ -1,5 +1,5 @@
 {
-  "hash": "c6fbabb65b057b429c07974a1aa2a41d9b7c8579684395403abe597d7a802ac5",
+  "hash": "3f2dd0cc1e33351872d8a9a376c1f4b74da9ea920a0a1780448408a0d7845ed7",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3220,7 +3220,7 @@
         ]
       }
     },
-    "/push/v1/delivery-records": {
+    "/push/v1/delivery-record": {
       "post": {
         "operationId": "createDeliveryRecord",
         "summary": "",
@@ -3258,45 +3258,83 @@
         ]
       },
       "get": {
-        "operationId": "listDeliveryRecords",
+        "operationId": "listDeliveryRecord",
         "summary": "",
         "description": "List deliveryRecords",
         "parameters": [
           {
-            "name": "status",
+            "name": "project",
             "required": false,
             "in": "query",
-            "description": "状态",
+            "description": "Project ID (mapped to 'project' in API)",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/DeliveryRecordStatus"
-              }
-            }
-          },
-          {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt"
-              ],
               "type": "string"
             }
           },
           {
-            "name": "id",
+            "name": "message",
             "required": false,
             "in": "query",
-            "description": "按id筛选",
+            "description": "Message ID (mapped to 'message' in API)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "recipient",
+            "required": false,
+            "in": "query",
+            "description": "Recipient ID (mapped to 'recipient' in API)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "provider",
+            "required": false,
+            "in": "query",
+            "description": "Provider ID (mapped to 'provider' in API)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "User ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "providerMsgId",
+            "required": false,
+            "in": "query",
+            "description": "Provider message ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Delivery record status array",
             "schema": {
               "type": "array",
               "items": {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "PENDING",
+                  "SENDING",
+                  "SENT",
+                  "DELIVERED",
+                  "READ",
+                  "FAILED",
+                  "REVOKED",
+                  "EXPIRED"
+                ]
               }
             }
           },
@@ -3304,7 +3342,6 @@
             "name": "sendAt_gt",
             "required": false,
             "in": "query",
-            "description": "发送时间大于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -3314,7 +3351,6 @@
             "name": "sendAt_gte",
             "required": false,
             "in": "query",
-            "description": "发送时间大于等于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -3324,7 +3360,6 @@
             "name": "sendAt_lt",
             "required": false,
             "in": "query",
-            "description": "发送时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -3334,7 +3369,6 @@
             "name": "sendAt_lte",
             "required": false,
             "in": "query",
-            "description": "发送时间小于等于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -3344,7 +3378,6 @@
             "name": "deliveredAt_gt",
             "required": false,
             "in": "query",
-            "description": "送达时间大于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -3354,7 +3387,6 @@
             "name": "deliveredAt_gte",
             "required": false,
             "in": "query",
-            "description": "送达时间大于等于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -3364,7 +3396,6 @@
             "name": "deliveredAt_lt",
             "required": false,
             "in": "query",
-            "description": "送达时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -3374,7 +3405,6 @@
             "name": "deliveredAt_lte",
             "required": false,
             "in": "query",
-            "description": "送达时间小于等于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -3384,7 +3414,6 @@
             "name": "readAt_gt",
             "required": false,
             "in": "query",
-            "description": "阅读时间大于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -3394,7 +3423,6 @@
             "name": "readAt_gte",
             "required": false,
             "in": "query",
-            "description": "阅读时间大于等于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -3404,7 +3432,6 @@
             "name": "readAt_lt",
             "required": false,
             "in": "query",
-            "description": "阅读时间小于",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -3414,144 +3441,21 @@
             "name": "readAt_lte",
             "required": false,
             "in": "query",
-            "description": "阅读时间小于等于",
             "schema": {
               "format": "date-time",
               "type": "string"
             }
           },
           {
-            "name": "retryAt_gt",
+            "name": "id",
             "required": false,
             "in": "query",
-            "description": "重试时间大于",
+            "description": "ID",
             "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "retryAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "重试时间大于等于",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "retryAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "重试时间小于",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "retryAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "重试时间小于等于",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "projectId",
-            "required": false,
-            "in": "query",
-            "description": "项目ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "messageId",
-            "required": false,
-            "in": "query",
-            "description": "消息ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userId",
-            "required": false,
-            "in": "query",
-            "description": "自定义用户Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "recipientId",
-            "required": false,
-            "in": "query",
-            "description": "收件人ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "providerId",
-            "required": false,
-            "in": "query",
-            "description": "提供商ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "retryCount",
-            "required": false,
-            "in": "query",
-            "description": "重试次数",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "sendAt",
-            "required": false,
-            "in": "query",
-            "description": "发送时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "deliveredAt",
-            "required": false,
-            "in": "query",
-            "description": "送达时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "readAt",
-            "required": false,
-            "in": "query",
-            "description": "阅读时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "retryAt",
-            "required": false,
-            "in": "query",
-            "description": "重试时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -3570,6 +3474,15 @@
             "description": "分页偏移",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序字段",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -3746,7 +3659,7 @@
         ]
       }
     },
-    "/push/v1/delivery-records/{deliveryRecordId}": {
+    "/push/v1/delivery-record/{deliveryRecordId}": {
       "get": {
         "operationId": "getDeliveryRecord",
         "summary": "",
@@ -3866,7 +3779,7 @@
         ]
       }
     },
-    "/push/v1/delivery-records/{deliveryRecordId}/@restore": {
+    "/push/v1/delivery-record/{deliveryRecordId}/@restore": {
       "post": {
         "operationId": "restoreDeliveryRecord",
         "summary": "",
@@ -3913,7 +3826,7 @@
         ]
       }
     },
-    "/push/v1/delivery-records/{deliveryRecordId}/@recall": {
+    "/push/v1/delivery-record/{deliveryRecordId}/@recall": {
       "post": {
         "operationId": "recallDeliveryRecord",
         "summary": "",

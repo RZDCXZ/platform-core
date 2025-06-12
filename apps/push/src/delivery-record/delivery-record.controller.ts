@@ -33,7 +33,7 @@ import { DeliveryRecord } from "./entities/delivery-record.entity";
 
 @ApiTags("delivery-record")
 @ApiBearerAuth()
-@Controller("delivery-records")
+@Controller("delivery-record")
 export class DeliveryRecordController {
   constructor(private readonly deliveryRecordService: DeliveryRecordService) {}
 
@@ -54,7 +54,7 @@ export class DeliveryRecordController {
   /**
    * List deliveryRecords
    */
-  @ApiOperation({ operationId: "listDeliveryRecords" })
+  @ApiOperation({ operationId: "listDeliveryRecord" })
   @ApiOkResponse({
     description: "List deliveryRecords.",
     type: [DeliveryRecord],
