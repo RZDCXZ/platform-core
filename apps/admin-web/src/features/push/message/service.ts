@@ -14,7 +14,7 @@ import { CreateMessageDto, ListMessageQuery, Message, UpdateMessageDto } from '.
 export async function listMessages(query: ListMessageQuery = {}): Promise<IResponsePaginated<Message>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await pushClient.get<BaseMessage[]>({
-    url: '/messages',
+    url: '/message',
     query: {
       _limit: limit,
       _offset: offset,
@@ -37,7 +37,7 @@ export async function listMessages(query: ListMessageQuery = {}): Promise<IRespo
 export async function createMessage(dto: CreateMessageDto): Promise<Message> {
   try {
     const res = await pushClient.post<BaseMessage>({
-      url: `/messages`,
+      url: `/message`,
       body: dto as unknown as Record<string, unknown>,
     });
     return toMessage(res.data);
@@ -54,7 +54,7 @@ export async function createMessage(dto: CreateMessageDto): Promise<Message> {
 export async function deleteMessage(id: string): Promise<void> {
   try {
     await pushClient.delete({
-      url: `/messages/${id}`,
+      url: `/message/${id}`,
       path: {
         messageId: id,
       },
@@ -72,7 +72,7 @@ export async function deleteMessage(id: string): Promise<void> {
 export async function restoreMessage(id: string): Promise<void> {
   try {
     await pushClient.post({
-      url: `/messages/${id}/@restore`,
+      url: `/message/${id}/@restore`,
       path: {
         messageId: id,
       },
@@ -91,7 +91,7 @@ export async function restoreMessage(id: string): Promise<void> {
 export async function recallMessage(id: string): Promise<void> {
   try {
     await pushClient.post({
-      url: `/messages/${id}/@recall`,
+      url: `/message/${id}/@recall`,
       path: {
         messageId: id,
       },
@@ -111,7 +111,7 @@ export async function recallMessage(id: string): Promise<void> {
 export async function updateMessage(id: string, dto: UpdateMessageDto): Promise<Message> {
   try {
     const res = await pushClient.patch<BaseMessage>({
-      url: `/messages/${id}`,
+      url: `/message/${id}`,
       path: {
         messageId: id,
       },
@@ -131,7 +131,7 @@ export async function updateMessage(id: string, dto: UpdateMessageDto): Promise<
  */
 export async function getMessage(id: string): Promise<Message | undefined> {
   const res = await pushClient.get<BaseMessage>({
-    url: `/messages/${id}`,
+    url: `/message/${id}`,
     path: {
       messageId: id,
     },
@@ -151,5 +151,13 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   },
   USER_NOT_FOUND: {
     recipients: '用户未找到',
+  },
+  VALIDATE_FAILED: {
+    'publish': '是否发布必须填写',
+    'expiresAt': '过期时间必须大于当前时间和计划发布时间',
+    'scheduledAt': '计划发布时间需要大于当前时间',
+    'channelConfig.*.channelConfig.signature': '签名不在服务提供商的签名列表中',
+    'recipient': '收件人需要在所选的项目下',
+    'projectId': '所属项目已被删除',
   },
 };

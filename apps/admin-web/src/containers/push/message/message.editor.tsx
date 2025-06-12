@@ -1,23 +1,16 @@
 import { Button, DatePicker, Form, Input, message, Space, Spin } from 'antd';
+import { isMongoId } from 'class-validator';
 import dayjs from 'dayjs';
 import { isArray } from 'lodash';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
-import {
-  apiErrorMap,
-  createMessage,
-  getMessage,
-  Message,
-  MessageContent,
-  RecipientInput,
-  toMessageChannelFields,
-  updateMessage,
-} from 'src/features/push/message';
+import { apiErrorMap, createMessage, getMessage, Message, updateMessage } from 'src/features/push/message';
 import { ProjectSelect } from 'src/features/push/project';
 import { ApiError, passPushApiErrors } from 'src/services';
 
+import MessageChannelsForm from './message.channels.form';
 import MessageSendModal from './message.sendModal';
 
 const MessageEditor: React.FC = () => {
@@ -29,6 +22,7 @@ const MessageEditor: React.FC = () => {
 
   const [loading, setLoading] = useState<boolean>(false);
   const isEdit = !location.pathname.endsWith('new');
+  const [channelConfigError, setChannelConfigError] = useState(false);
 
   const getMessagesDetail = async () => {
     setLoading(true);
@@ -66,53 +60,71 @@ const MessageEditor: React.FC = () => {
   const onFailure = (err: ApiError) => {
     const ne = passPushApiErrors(err, apiErrorMap);
     if (ne.keys) {
-      ne.keys.forEach((key) =>
-        form.setFields([{ name: key.includes('.') ? key.split('.') : key, errors: [ne.message[key]] }])
-      );
+      ne.keys.forEach((key) => {
+        // debugger;
+        if (key.startsWith('channelConfig')) {
+          // 处理channelConfig相关的错误
+          setChannelConfigError(true);
+          message.error(err.message);
+          setChannelConfigError(false);
+        } else {
+          // 处理其他错误
+          const fieldName = key.includes('.') ? key.split('.') : key;
+          form.setFields([{ name: fieldName, errors: [ne.message[key]] }]);
+        }
+      });
     } else {
       message.error(ne.message as string);
     }
   };
 
   const handleFinished = async (values: any, publish?: boolean) => {
-    let contents: MessageContent = {};
-    const { contents: originalContents, recipients, ...rest } = values;
+    let channelConfig: any[] = [];
+    const { channelConfig: originalContents, recipient, ...rest } = values;
 
     if (originalContents) {
-      originalContents.forEach((content) => {
-        if (!content || !content.channelType) return;
-        const { channelType, channel, ...rest } = content;
-        const c = { ...rest };
-        contents = {
-          ...contents,
-          ...{ [toMessageChannelFields(channelType)]: c },
-        };
-      });
+      channelConfig = originalContents
+        .map((content) => {
+          if (!content || !content.channelType) return null;
+          const { channelType, channelConfig: config, ...rest } = content;
+          return {
+            channelType,
+            ...config,
+          };
+        })
+        .filter(Boolean);
     }
 
     const processedValues = {
       ...rest,
+      publish: publish,
       tags: isArray(values.tags) ? values.tags : values.tags ? values.tags.split(',') : [],
-      ...(contents && { contents }),
-      ...(recipients &&
-        recipients.userIds && {
-          recipients: { userIds: isArray(recipients.userIds) ? recipients.userIds : recipients.userIds.split(',') },
-        }),
+      recipient: isArray(values.recipient) ? values.recipient : values.recipient ? values.recipient.split(',') : [],
+      channelConfig,
     };
+
+    if (!channelConfig || channelConfig.length === 0) {
+      setChannelConfigError(true);
+      message.error('请至少添加一个渠道类型');
+      return;
+    }
+    setChannelConfigError(false);
     if (isEdit) {
       try {
         await updateMessage(params.id, { ...processedValues, publish });
         onSuccess(publish);
       } catch (error) {
-        console.log('onFailure', error);
         onFailure(error as ApiError);
       }
     } else {
+      setLoading(true);
       try {
         await createMessage({ ...processedValues, publish, status: 'DRAFT' });
         onSuccess(publish);
       } catch (error) {
         onFailure(error as ApiError);
+      } finally {
+        setLoading(false);
       }
     }
   };
@@ -124,16 +136,18 @@ const MessageEditor: React.FC = () => {
   const initialValue = isEdit
     ? {
         ...data,
-        tags: data.tags.join(','),
+        tags: data.tags ? data.tags.join(',') : undefined,
         scheduledAt: dayjs(data.scheduledAt),
         expiresAt: dayjs(data.expiresAt),
-        // contents: Object.entries(data.contents ?? {})?.map(([key, values]) => ({
-        //   ...values,
-        //   channelType: toMessageChannel(key),
-        //   channelId: values.channel.id,
-        // })),
-        // projectId: data.project.id,
-        recipients: data.recipient ? { userIds: data.recipient } : undefined,
+        channelConfig: data.channelConfig?.map((item) => ({
+          channelType: item.channelType,
+          channelConfig: {
+            signature: item.signature,
+            smsTemplateId: item.smsTemplateId,
+          },
+        })),
+        projectId: data.project.id,
+        recipient: data.recipient ? data.recipient.join(',') : undefined,
       }
     : {};
 
@@ -149,11 +163,14 @@ const MessageEditor: React.FC = () => {
           labelCol={{ span: 5 }}
           wrapperCol={{ span: 19 }}
           autoComplete="off"
-          onFinish={(values) => handleFinished(values)}
+          onFinish={(values) => handleFinished(values, false)}
           initialValues={initialValue}
         >
           <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: '请选择所属项目' }]}>
             <ProjectSelect placeholder="请选择" allowClear />
+          </Form.Item>
+          <Form.Item label="标题" name="title" rules={[{ required: true, message: '请输入标题' }]}>
+            <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="消息标签" name="tags">
             <Input
@@ -162,26 +179,55 @@ const MessageEditor: React.FC = () => {
               allowClear
             />
           </Form.Item>
-          <Form.Item label="标题" name="title" rules={[{ required: true, message: '请输入标题' }]}>
-            <Input placeholder="请输入" allowClear />
-          </Form.Item>
           <Form.Item label="计划发送时间" name="scheduledAt">
             <DatePicker showTime placeholder="请选择" style={{ width: '100%' }} />
           </Form.Item>
           <Form.Item label="过期时间" name="expiresAt" rules={[{ required: true, message: '请选择过期时间' }]}>
             <DatePicker showTime placeholder="请选择" style={{ width: '100%' }} />
           </Form.Item>
-          <Form.Item label="收件人" name="recipients">
-            <RecipientInput form={form} />
+          <Form.Item
+            label="收件人"
+            name="recipient"
+            rules={[
+              {
+                validator: (_, value) => {
+                  if (!value || value.trim() === '') {
+                    return Promise.resolve();
+                  }
+                  // 处理输入值
+                  const ids = value
+                    .split(',')
+                    .map((id) => id.trim())
+                    .filter((id) => id !== ''); // 过滤掉空值
+
+                  // 检查每个ID是否符合MongoId格式
+                  const invalidIds = ids.filter((id) => !isMongoId(id));
+
+                  if (invalidIds.length > 0) {
+                    return Promise.reject(`以下ID格式无效: ${invalidIds.join(', ')}`);
+                  }
+
+                  return Promise.resolve();
+                },
+              },
+            ]}
+          >
+            <Input.TextArea
+              placeholder="请输入收件人ID,允许输入多个,以英文逗号分割。若不填写，视为发给所有人。"
+              onChange={() => form.setFields([{ name: ['recipient'], errors: null }])}
+              allowClear
+              rows={4}
+            />
           </Form.Item>
+          <MessageChannelsForm form={form} />
 
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space size="middle">
-              <Button type="default" loading={loading} onClick={showSendModal}>
-                发布
+              <Button type="primary" loading={loading} onClick={showSendModal}>
+                保存并发布
               </Button>
               <Button type="default" htmlType="submit" loading={loading}>
-                保存
+                保存草稿
               </Button>
             </Space>
             <div>

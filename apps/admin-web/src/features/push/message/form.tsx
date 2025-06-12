@@ -4,12 +4,24 @@ import { FormInstance } from 'antd/lib';
 import { isMongoId } from 'class-validator';
 import React, { useEffect, useState } from 'react';
 
-import { appPushActionUiList, isPinnedUiList, messageStatusUiList } from './dto';
+import { appPushActionUiList, channelTypeUiList, isPinnedUiList, messageStatusUiList } from './dto';
 
 export function MessageStatusSelect({ ...props }) {
   return (
     <Select placeholder="请选择" showSearch optionFilterProp="children" {...props}>
       {messageStatusUiList.map((item) => (
+        <Select.Option key={item.value} value={item.value}>
+          {item.text}
+        </Select.Option>
+      ))}
+    </Select>
+  );
+}
+
+export function ChannelTypeSelect({ ...props }) {
+  return (
+    <Select placeholder="请选择" showSearch optionFilterProp="children" {...props}>
+      {channelTypeUiList.map((item) => (
         <Select.Option key={item.value} value={item.value}>
           {item.text}
         </Select.Option>
@@ -75,7 +87,7 @@ export function MessageChannelTypeSelect({ items, onClick }: MenuProps) {
     <Dropdown menu={{ items, onClick }}>
       <Button type="link" onClick={(e) => e.preventDefault()}>
         <Space>
-          +添加
+          +渠道类型
           <DownOutlined />
         </Space>
       </Button>

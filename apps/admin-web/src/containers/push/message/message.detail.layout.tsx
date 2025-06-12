@@ -82,6 +82,7 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
       <DetailLayout
         menuItems={menuItems}
         title={{
+          label: '消息',
           content: data.title,
         }}
         time={{
