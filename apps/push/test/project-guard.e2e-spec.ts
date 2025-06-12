@@ -19,8 +19,6 @@ import { Connection, Types } from "mongoose";
 import request from "supertest";
 
 import { ByWhoInterceptor, JwtPayload } from "src/auth";
-import { CreateChannelDto } from "src/channel/dto/create-channel.dto";
-import { Channel, ChannelStatus } from "src/channel/entities/channel.entity";
 import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery-record.dto";
 import { DeliveryRecordStatus } from "src/delivery-record/entities/delivery-record.entity";
 import { CreateDeviceDto } from "src/device/dto/create-device.dto";
@@ -84,19 +82,6 @@ const mockSMSTemplate = (projectId: string, providerId: string) => ({
   providerTemplateId: faker.string.alphanumeric(),
   name: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
-  createBy: new ObjectId().toString(),
-});
-
-export const mockChannel = (
-  projectId: string,
-  type: ChannelType,
-  providerIds: string[],
-): CreateChannelDto => ({
-  projectId,
-  providerIds,
-  status: ChannelStatus.ACTIVE,
-  type,
-  name: faker.string.uuid(),
   createBy: new ObjectId().toString(),
 });
 
@@ -334,37 +319,6 @@ describe.skip("Guard project (e2e)", () => {
       .set("Accept", "application/json")
       .expect(201);
     const provider3 = resp.body as Provider;
-
-    // 测试channel接口
-
-    // Create channel 400
-    await request(app.getHttpServer())
-      .post("/channels")
-      .send(mockChannel(project2.id, ChannelType.EMAIL, [provider1.id]))
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept", "application/json")
-      .expect(400);
-
-    // Create channel1
-    resp = await request(app.getHttpServer())
-      .post("/channels")
-      .send(mockChannel(project1.id, ChannelType.EMAIL, [provider1.id]))
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept", "application/json")
-      .expect(201);
-
-    const channel1 = resp.body as Channel;
-
-    // Update channel 400
-    await request(app.getHttpServer())
-      .patch(`/channels/${channel1.id}`)
-      .send({ projectId: project2.id })
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept", "application/json")
-      .expect(400);
 
     // 测试recipient接口
 

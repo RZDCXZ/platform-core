@@ -1,4 +1,3 @@
-import { Channel } from '../channel';
 import { SMSTemplate } from '../sms-template';
 
 export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'REVOKED' | 'EXPIRED' | 'DELETED';
@@ -22,7 +21,6 @@ export type AppPushContentLanguageItem = {
   extras?: string;
 };
 export type AppPushContent = {
-  channel: Channel;
   languageItems: Array<AppPushContentLanguageItem>;
 };
 export type InboxContentLanguageItem = {
@@ -37,7 +35,6 @@ export type InboxContentLanguageItem = {
   extras?: string;
 };
 export type InboxContent = {
-  channel: Channel;
   languageItems: Array<InboxContentLanguageItem>;
 };
 export type EmailAttachment = {
@@ -65,11 +62,9 @@ export type SMSContentLanguageItem = {
   variables?: string;
 };
 export type SMSContent = {
-  channel: Channel;
   languageItems: Array<SMSContentLanguageItem>;
 };
 export type EmailContent = {
-  channel: Channel;
   languageItems: Array<EmailContentLanguageItem>;
 };
 export type MessageContent = {

@@ -1,8 +1,9 @@
 import { Card, Col, Descriptions, Row } from 'antd';
 import { Link, useOutletContext } from 'react-router-dom';
 
-import { toProviderStatusText, toProviderTypeText, toResetText } from 'src/features/push/provider';
+import { toProviderStatusText, toProviderTypeText } from 'src/features/push/provider';
 
+import ChannelConfigCard from './provider.card';
 import { OutletContextData } from './type';
 
 function ProviderInfoPage() {
@@ -53,121 +54,20 @@ function ProviderInfoPage() {
       </Row>
       {(provider?.type === 'HUOSHANYUN' || provider?.type === 'ALIYUN') && (
         <Row gutter={24} style={{ marginBottom: 24 }} align="stretch">
-          {provider?.channelConfig?.sms?.enabled && (
-            <Col span={12}>
-              <Card title="渠道: 短信">
-                <Descriptions column={1}>
-                  {provider?.type === 'HUOSHANYUN' && (
-                    <>
-                      <Descriptions.Item label="smsAccount">
-                        {(provider?.extras && JSON.parse(provider?.extras).sms?.SMS_ACCOUNT) ?? '--'}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="accessKeyId">
-                        {(provider?.extras && JSON.parse(provider?.extras).sms?.ACCESS_KEY_ID) ?? '--'}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="secretKey">
-                        {(provider?.extras && JSON.parse(provider?.extras).sms?.SECRET_KEY) ?? '--'}
-                      </Descriptions.Item>
-                    </>
-                  )}
-                  {provider?.type === 'ALIYUN' && (
-                    <>
-                      <Descriptions.Item label="访问密钥 ID">
-                        {(provider?.extras && JSON.parse(provider?.extras).sms?.ACCESS_KEY_ID) ?? '--'}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="访问密钥 Secret">
-                        {(provider?.extras && JSON.parse(provider?.extras).sms?.SECRET_KEY) ?? '--'}
-                      </Descriptions.Item>
-                    </>
-                  )}
+          <ChannelConfigCard title="短信" provider={provider} channelKey="sms" providerType={provider.type} />
+          <ChannelConfigCard title="营销短信" provider={provider} channelKey="marketSms" providerType={provider.type} />
+        </Row>
+      )}
 
-                  <Descriptions.Item label="签名">
-                    {provider?.channelConfig?.sms?.signatures.join(',') ?? '--'}
-                  </Descriptions.Item>
-                  {provider?.type === 'HUOSHANYUN' && (
-                    <>
-                      <Descriptions.Item label="加密名称配置">
-                        {(provider?.extras && JSON.parse(provider?.extras).sms?.ENCRYPTION_CONFIG_NAME) ?? '--'}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="加密方式">
-                        {(provider?.extras && JSON.parse(provider?.extras).sms?.ENCRYPTION_METHOD) ?? '--'}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="加密密钥">
-                        {(provider?.extras && JSON.parse(provider?.extras).sms?.ENCRYPTION_KEY) ?? '--'}
-                      </Descriptions.Item>
-                      <Descriptions.Item label='加密"盐"'>
-                        {(provider?.extras && JSON.parse(provider?.extras).sms?.ENCRYPTION_SALT) ?? '--'}
-                      </Descriptions.Item>
-                    </>
-                  )}
-                  <Descriptions.Item label="限额">{provider?.channelConfig?.sms?.limit ?? '--'}</Descriptions.Item>
-                  <Descriptions.Item label="已使用">{provider?.channelConfig?.sms?.used ?? '--'}</Descriptions.Item>
-                  <Descriptions.Item label="重置周期">
-                    {toResetText(provider?.channelConfig?.sms?.reset) ?? '--'}
-                  </Descriptions.Item>
-                </Descriptions>
-              </Card>
-            </Col>
-          )}
-          {provider?.channelConfig?.marketSms?.enabled && (
-            <Col span={12}>
-              <Card title="渠道: 营销短信">
-                <Descriptions column={1}>
-                  {provider?.type === 'HUOSHANYUN' && (
-                    <>
-                      <Descriptions.Item label="smsAccount">
-                        {(provider?.extras && JSON.parse(provider?.extras).marketSms?.SMS_ACCOUNT) ?? '--'}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="accessKeyId">
-                        {(provider?.extras && JSON.parse(provider?.extras).marketSms?.ACCESS_KEY_ID) ?? '--'}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="secretKey">
-                        {(provider?.extras && JSON.parse(provider?.extras).marketSms?.SECRET_KEY) ?? '--'}
-                      </Descriptions.Item>
-                    </>
-                  )}
-                  {provider?.type === 'ALIYUN' && (
-                    <>
-                      <Descriptions.Item label="访问密钥 ID">
-                        {(provider?.extras && JSON.parse(provider?.extras).marketSms?.ACCESS_KEY_ID) ?? '--'}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="访问密钥 Secret">
-                        {(provider?.extras && JSON.parse(provider?.extras).marketSms?.SECRET_KEY) ?? '--'}
-                      </Descriptions.Item>
-                    </>
-                  )}
-                  <Descriptions.Item label="签名">
-                    {provider?.channelConfig?.marketSms?.signatures ?? '--'}
-                  </Descriptions.Item>
-                  {provider?.type === 'HUOSHANYUN' && (
-                    <>
-                      <Descriptions.Item label="加密名称配置">
-                        {(provider?.extras && JSON.parse(provider?.extras).marketSms?.ENCRYPTION_CONFIG_NAME) ?? '--'}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="加密方式">
-                        {(provider?.extras && JSON.parse(provider?.extras).marketSms?.ENCRYPTION_METHOD) ?? '--'}
-                      </Descriptions.Item>
-                      <Descriptions.Item label="加密密钥">
-                        {(provider?.extras && JSON.parse(provider?.extras).marketSms?.ENCRYPTION_KEY) ?? '--'}
-                      </Descriptions.Item>
-                      <Descriptions.Item label='加密"盐"'>
-                        {(provider?.extras && JSON.parse(provider?.extras).marketSms?.ENCRYPTION_SALT) ?? '--'}
-                      </Descriptions.Item>
-                    </>
-                  )}
-                  <Descriptions.Item label="限额">
-                    {provider?.channelConfig?.marketSms?.limit ?? '--'}
-                  </Descriptions.Item>
-                  <Descriptions.Item label="已使用">
-                    {provider?.channelConfig?.marketSms?.used ?? '--'}
-                  </Descriptions.Item>
-                  <Descriptions.Item label="重置周期">
-                    {toResetText(provider?.channelConfig?.marketSms?.reset) ?? '--'}
-                  </Descriptions.Item>
-                </Descriptions>
-              </Card>
-            </Col>
-          )}
+      {(provider?.type === 'NODEMAILER' || provider?.type === 'POSTMARK') && (
+        <Row gutter={24} style={{ marginBottom: 24 }} align="stretch">
+          <ChannelConfigCard title="电子邮件" provider={provider} channelKey="email" providerType={provider.type} />
+          <ChannelConfigCard
+            title="营销邮件"
+            provider={provider}
+            channelKey="marketEmail"
+            providerType={provider.type}
+          />
         </Row>
       )}
     </>

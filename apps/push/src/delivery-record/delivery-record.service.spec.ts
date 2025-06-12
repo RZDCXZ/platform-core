@@ -8,13 +8,13 @@ import dayjs from "@repo/ts-utils/dayjs";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
-import { ChannelService } from "src/channel/channel.service";
-import { CreateChannelDto } from "src/channel/dto/create-channel.dto";
-import {
-  Channel,
-  ChannelSchema,
-  ChannelStatus,
-} from "src/channel/entities/channel.entity";
+// import { ChannelService } from "src/channel/channel.service";
+// import { CreateChannelDto } from "src/channel/dto/create-channel.dto";
+// import {
+//   Channel,
+//   ChannelSchema,
+//   ChannelStatus,
+// } from "src/channel/entities/channel.entity";
 import { settings } from "src/config";
 import { JOB_SEND_MESSAGE } from "src/config/constants";
 import { CreateMessageDto } from "src/message/dto/create-message.dto";
@@ -96,18 +96,18 @@ const mockRecipient = (
   createBy: new ObjectId().toString(),
 });
 
-const mockChannel = (
-  projectId: string,
-  type: ChannelType,
-  providerIds: string[],
-): CreateChannelDto => ({
-  projectId,
-  providerIds,
-  status: ChannelStatus.ACTIVE,
-  type,
-  name: faker.string.uuid(),
-  createBy: new ObjectId().toString(),
-});
+// const mockChannel = (
+//   projectId: string,
+//   type: ChannelType,
+//   providerIds: string[],
+// ): CreateChannelDto => ({
+//   projectId,
+//   providerIds,
+//   status: ChannelStatus.ACTIVE,
+//   type,
+//   name: faker.string.uuid(),
+//   createBy: new ObjectId().toString(),
+// });
 
 const mockMessage = (project: string): CreateMessageDto => ({
   project,
@@ -158,14 +158,13 @@ describe("DeliveryRecordService", () => {
   let projectService: ProjectService;
   let providerService: ProviderService;
   let messageService: MessageService;
-  let channelService: ChannelService;
+  // let channelService: ChannelService;
   let recipientService: RecipientService;
   let mongoConnection: Connection;
   let deliveryRecordModel: Model<DeliveryRecord>;
   let projectModel: Model<Project>;
   let providerModel: Model<Provider>;
   let messageModel: Model<Message>;
-  let channelModel: Model<Channel>;
   let recipientModel: Model<Recipient>;
   let smsTemplateModel: Model<SMSTemplate>;
 
@@ -183,7 +182,6 @@ describe("DeliveryRecordService", () => {
       ProviderSchema,
     );
     messageModel = mongoConnection.model<Message>(Message.name, MessageSchema);
-    channelModel = mongoConnection.model<Channel>(Channel.name, ChannelSchema);
     recipientModel = mongoConnection.model<Recipient>(
       Recipient.name,
       RecipientSchema,
@@ -215,11 +213,6 @@ describe("DeliveryRecordService", () => {
           provide: getModelToken(Message.name),
           useValue: messageModel,
         },
-        ChannelService,
-        {
-          provide: getModelToken(Channel.name),
-          useValue: channelModel,
-        },
         RecipientService,
         {
           provide: getModelToken(Recipient.name),
@@ -245,7 +238,7 @@ describe("DeliveryRecordService", () => {
     projectService = module.get<ProjectService>(ProjectService);
     providerService = module.get<ProviderService>(ProviderService);
     messageService = module.get<MessageService>(MessageService);
-    channelService = module.get<ChannelService>(ChannelService);
+    // channelService = module.get<ChannelService>(ChannelService);
     recipientService = module.get<RecipientService>(RecipientService);
     (getUser as jest.Mock).mockResolvedValue({
       data: {},
@@ -307,9 +300,9 @@ describe("DeliveryRecordService", () => {
         mockProject(`test-key-${timestamp}`),
       );
       provider = await providerService.create(mockProvider(project.id));
-      await channelService.create(
-        mockChannel(project.id, ChannelType.SMS, [provider.id]),
-      );
+      // await channelService.create(
+      //   mockChannel(project.id, ChannelType.SMS, [provider.id]),
+      // );
       message = await messageService.create(mockMessage(project.id));
       recipient1 = await recipientService.create(
         mockRecipient(project.id, `${user1.id}-${timestamp}`),
@@ -364,9 +357,9 @@ describe("DeliveryRecordService", () => {
         mockProject(`test-key-2-${Date.now()}`),
       );
       const provider2 = await providerService.create(mockProvider(project2.id));
-      await channelService.create(
-        mockChannel(project2.id, ChannelType.SMS, [provider2.id]),
-      );
+      // await channelService.create(
+      //   mockChannel(project2.id, ChannelType.SMS, [provider2.id]),
+      // );
       const message2 = await messageService.create(mockMessage(project2.id));
       const recipient2_1 = await recipientService.create(
         mockRecipient(project2.id, user1.id),

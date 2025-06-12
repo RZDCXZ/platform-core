@@ -6,9 +6,7 @@ import { isArray } from 'lodash';
 import { MultiSourceUploader } from 'src/components/uploader';
 import { EmailAttachment } from 'src/features/push/message';
 
-import { SubFormProps } from './message.channels.form';
-
-const EmailForm: React.FC = ({ parentField }: SubFormProps) => {
+const EmailForm: React.FC = ({ parentField }: any) => {
   return (
     <Form.List name={[parentField, 'languageItems']}>
       {(fields, { add, remove }) => {
