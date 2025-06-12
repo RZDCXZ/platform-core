@@ -102,7 +102,6 @@ export class VirtualDeviceService {
       body.child = child;
     }
     const res = await createVirtualDevice({
-      headers: { "x-service-run-as": uid },
       body,
     });
     return PalAppVirtualDevice.transToInstance(res.data);
@@ -167,7 +166,6 @@ export class VirtualDeviceService {
   }
 
   async update(
-    uid: string,
     id: string,
     updateDto: PalAppUpdateVirtualDeviceDto,
   ): Promise<PalAppVirtualDevice> {
@@ -177,7 +175,6 @@ export class VirtualDeviceService {
       body.child = child;
     }
     const res = await updateVirtualDevice({
-      headers: { "x-service-run-as": uid },
       path: {
         virtualDeviceId: id,
       },
@@ -186,9 +183,8 @@ export class VirtualDeviceService {
     return PalAppVirtualDevice.transToInstance(res.data);
   }
 
-  async delete(uid: string, id: string) {
+  async delete(id: string) {
     return await deleteVirtualDevice({
-      headers: { "x-service-run-as": uid },
       path: {
         virtualDeviceId: id,
       },
@@ -223,13 +219,8 @@ export class VirtualDeviceService {
    * @param virtualDeviceId virtual device id
    * @param familyMemberId family member id
    */
-  async deleteFamilyMember(
-    uid: string,
-    virtualDeviceId: string,
-    familyMemberId: string,
-  ) {
+  async deleteFamilyMember(virtualDeviceId: string, familyMemberId: string) {
     await deleteVdFamilyMember({
-      headers: { "x-service-run-as": uid },
       path: {
         virtualDeviceId,
         familyMemberId,
@@ -244,14 +235,12 @@ export class VirtualDeviceService {
    * @param familyMemberId family member id
    */
   async updateFamilyMember(
-    uid: string,
     virtualDeviceId: string,
     familyMemberId: string,
     updateDto: PalAppUpdateVdFamilyMemberDto,
   ): Promise<PalAppVdFamilyMember> {
     const { relationship, ...rest } = updateDto;
     const res = await updateVdFamilyMember({
-      headers: { "x-service-run-as": uid },
       path: {
         virtualDeviceId,
         familyMemberId,
@@ -275,7 +264,6 @@ export class VirtualDeviceService {
     virtualDeviceId: string,
   ): Promise<PalAppVdInvitationResult> {
     const res = await createInvitation({
-      headers: { "x-service-run-as": userId },
       body: {
         virtualDeviceId,
         createBy: userId,
@@ -301,7 +289,6 @@ export class VirtualDeviceService {
   ): Promise<PalAppVdFamilyMember> {
     const { invitationId, relationship, ...rest } = acceptlInviteDto;
     await acceptInvitation({
-      headers: { "x-service-run-as": userId },
       path: { invitationId },
       body: {
         uid: userId,
@@ -320,13 +307,10 @@ export class VirtualDeviceService {
    * @param arejectInviteDto PalAppRejectInviteVdFamilyMemberDto
    */
   async rejectInviteFamilyMember(
-    userId: string,
-    virtualDeviceId: string,
     arejectInviteDto: PalAppRejectInviteVdFamilyMemberDto,
   ) {
     const { invitationId, ...rest } = arejectInviteDto;
     await rejectInvitation({
-      headers: { "x-service-run-as": userId },
       path: { invitationId },
       body: rest,
     });
@@ -366,7 +350,7 @@ export class VirtualDeviceService {
     const res = await listConversations({
       query: {
         virtualDeviceIds: [virtualDeviceId],
-        userId: uid,
+        userIds: [uid],
         ...(_sort && { _sort: _sort }),
         ...rest,
       },
@@ -509,9 +493,8 @@ export class VirtualDeviceService {
    * @param dto
    * @returns
    */
-  async unbind(uid: string, id: string) {
+  async unbind(id: string) {
     return await unbindDevice({
-      headers: { "x-service-run-as": uid },
       path: {
         virtualDeviceId: id,
       },
@@ -762,7 +745,7 @@ export class VirtualDeviceService {
     const res = await listDeviceLogsByTimeline({
       query: {
         virtualDeviceIds: [virtualDeviceId],
-        userId: uid,
+        userIds: [uid],
         ...(_sort && { _sort: _sort }),
         ...(_chatTopicIds && { chatTopicIds: _chatTopicIds }),
         ...rest,

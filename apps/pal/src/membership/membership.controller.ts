@@ -34,9 +34,10 @@ import { DeviceGiftCardService } from "src/device-gift-card";
 import { UpdateDgcByRedeemDto } from "src/device-gift-card/dto/update-dgc-by-redeem.dto";
 import { DeviceLogType } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { CreateDeviceLogUserPointUpdatedDto } from "src/device-log/dto/create-device-log-user-point-updated.dto";
 import { UserPointUpdateType } from "src/device-log/entities/payload-user-point-updated.entity";
 import { GearCheckInRecordService } from "src/gear-check-in-record/gear-check-in-record.service";
-import { LogRecord, LogRecordAction } from "src/lib/log";
+import { LogRecord, setDeviceLogContext } from "src/lib/log";
 import { OrderService } from "src/order";
 import { PlanChannel, PlanService, PlanType } from "src/plan";
 import { SubscriptionService } from "src/subscription";
@@ -445,7 +446,6 @@ export class MembershipController {
   @Post(":membershipId/@addPoint")
   @LogRecord({
     type: DeviceLogType.USER_POINT_ADDED,
-    action: LogRecordAction.ADJUST,
   })
   async addPoint(
     @Param("membershipId") membershipId: string,
@@ -454,12 +454,36 @@ export class MembershipController {
   ) {
     const { virtualDeviceId, gearId } = await this.validatePointUpdateDto(dto);
     const data = await this.membershipService.addPoint(membershipId, dto);
-    res
-      .set({
-        "gear-id": gearId,
-        "virtual-device-id": virtualDeviceId,
-      })
-      .json(data);
+
+    const virtualDevice = virtualDeviceId
+      ? await this.virtualDeviceService.get(virtualDeviceId)
+      : null;
+    const deviceLogContext: Omit<
+      CreateDeviceLogUserPointUpdatedDto,
+      "userId" | "source"
+    > = {
+      userIds: [data.uid, virtualDevice?.uid],
+      virtualDeviceIds: [virtualDevice?.id],
+      gearIds: [virtualDevice?.gearId, gearId],
+      characterIds: [virtualDevice?.characterId],
+      chatTopicIds: [virtualDevice?.chatTopicId],
+      payload: {
+        userId: data.uid,
+        type: dto.type,
+        ...(dto.userCheckInRecordId && {
+          userCheckInRecordId: dto.userCheckInRecordId,
+        }),
+        ...(dto.gearCheckInRecordId && {
+          gearCheckInRecordId: dto.gearCheckInRecordId,
+        }),
+        ...(gearId && { gearId }),
+        ...(virtualDeviceId && { virtualDeviceId }),
+        amount: dto.amount,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(data);
+
     return data;
   }
 
@@ -475,7 +499,6 @@ export class MembershipController {
   @Post(":membershipId/@subtractPoint")
   @LogRecord({
     type: DeviceLogType.USER_POINT_SUBTRACTED,
-    action: LogRecordAction.ADJUST,
   })
   async subtractPoint(
     @Param("membershipId") membershipId: string,
@@ -484,12 +507,36 @@ export class MembershipController {
   ) {
     const { virtualDeviceId, gearId } = await this.validatePointUpdateDto(dto);
     const data = await this.membershipService.subtractPoint(membershipId, dto);
-    res
-      .set({
-        "gear-id": gearId,
-        "virtual-device-id": virtualDeviceId,
-      })
-      .json(data);
+
+    const virtualDevice = virtualDeviceId
+      ? await this.virtualDeviceService.get(virtualDeviceId)
+      : null;
+    const deviceLogContext: Omit<
+      CreateDeviceLogUserPointUpdatedDto,
+      "userId" | "source"
+    > = {
+      userIds: [data.uid, virtualDevice?.uid],
+      virtualDeviceIds: [virtualDevice?.id],
+      gearIds: [virtualDevice?.gearId, gearId],
+      characterIds: [virtualDevice?.characterId],
+      chatTopicIds: [virtualDevice?.chatTopicId],
+      payload: {
+        userId: data.uid,
+        type: dto.type,
+        ...(dto.userCheckInRecordId && {
+          userCheckInRecordId: dto.userCheckInRecordId,
+        }),
+        ...(dto.gearCheckInRecordId && {
+          gearCheckInRecordId: dto.gearCheckInRecordId,
+        }),
+        ...(gearId && { gearId }),
+        ...(virtualDeviceId && { virtualDeviceId }),
+        amount: dto.amount,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(data);
+
     return data;
   }
 }

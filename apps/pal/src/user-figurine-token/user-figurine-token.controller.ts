@@ -27,7 +27,9 @@ import { ByWhoInterceptor } from "src/auth/by-who.interceptor";
 import { errCodes } from "src/common";
 import { DeviceLogType } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
-import { LogRecord, LogRecordAction } from "src/lib/log";
+import { CreateDeviceLogUftChanedDto } from "src/device-log/dto/create-device-log-uft-chaned.dto";
+import { UftOwnershipChangedType } from "src/device-log/entities/payload-uft-chaned.entity";
+import { LogRecord, setDeviceLogContext } from "src/lib/log";
 import { MembershipService } from "src/membership";
 
 import { CreateUserFigurineTokenDto } from "./dto/create-user-figurine-token.dto";
@@ -57,7 +59,6 @@ export class UserFigurineTokenController {
   })
   @LogRecord({
     type: DeviceLogType.UFT_OWNERSHIP_CHANED,
-    action: LogRecordAction.UFT_MINT,
   })
   @Post()
   async create(
@@ -66,13 +67,23 @@ export class UserFigurineTokenController {
   ) {
     const uft = await this.userFigurineTokenService.create(createDto);
     const owner = await this.membershipService.getByUId(uft.owner);
-    res
-      .set({
-        "owner-pal-id": owner?.palId || "",
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogUftChanedDto,
+      "userId" | "source"
+    > = {
+      userIds: [uft.owner],
+      userFigurineTokenIds: [uft.id],
+      characterIds: [uft.figurine?.character?.id],
+      payload: {
+        type: UftOwnershipChangedType.MINT,
         owner: uft.owner,
-        "uft-id": uft.id,
-      })
-      .json(uft);
+        ownerPalId: owner?.palId || "",
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(uft);
+
     return uft;
   }
 
@@ -163,7 +174,6 @@ export class UserFigurineTokenController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @LogRecord({
     type: DeviceLogType.UFT_OWNERSHIP_CHANED,
-    action: LogRecordAction.UFT_DESTROYED,
   })
   @Delete(":userFigurineTokenId")
   async delete(
@@ -190,13 +200,28 @@ export class UserFigurineTokenController {
     const recipientMembership = userFigurineToken.transferringTo
       ? await this.membershipService.getByUId(userFigurineToken.transferringTo)
       : null;
-    res
-      .set({
-        "owner-pal-id": ownerMembership?.palId || "",
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogUftChanedDto,
+      "userId" | "source"
+    > = {
+      userIds: [
+        userFigurineToken.transferringTo || "",
+        userFigurineToken.owner,
+      ],
+      userFigurineTokenIds: [userFigurineToken.id],
+      characterIds: [userFigurineToken.figurine?.character?.id],
+      payload: {
+        type: UftOwnershipChangedType.DESTROYED,
+        owner: userFigurineToken.owner,
+        ownerPalId: ownerMembership?.palId || "",
         recipient: userFigurineToken.transferringTo || "",
-        "recipient-pal-id": recipientMembership?.palId || "",
-      })
-      .json();
+        recipientPalId: recipientMembership?.palId || "",
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(userFigurineToken);
+
     return userFigurineToken;
   }
 
@@ -211,7 +236,6 @@ export class UserFigurineTokenController {
   })
   @LogRecord({
     type: DeviceLogType.UFT_OWNERSHIP_CHANED,
-    action: LogRecordAction.UFT_TRANSFERRING,
   })
   @Post(":userFigurineTokenId/@transfer")
   async transfer(
@@ -224,7 +248,25 @@ export class UserFigurineTokenController {
       dto,
     );
     const owner = await this.membershipService.getByUId(uft.owner);
-    res.set({ "owner-pal-id": owner?.palId || "" }).json(uft);
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogUftChanedDto,
+      "userId" | "source"
+    > = {
+      userIds: [uft.transferringTo || "", uft.owner],
+      userFigurineTokenIds: [uft.id],
+      characterIds: [uft.figurine?.character?.id],
+      payload: {
+        type: UftOwnershipChangedType.TRANSFERRING,
+        owner: uft.owner,
+        ownerPalId: owner?.palId || "",
+        recipient: uft.transferringTo || "",
+        recipientPalId: dto.palId,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(uft);
+
     return uft;
   }
 
@@ -239,7 +281,6 @@ export class UserFigurineTokenController {
   })
   @LogRecord({
     type: DeviceLogType.UFT_OWNERSHIP_CHANED,
-    action: LogRecordAction.UFT_TRANSFER_WITHDRAWN,
   })
   @Post(":userFigurineTokenId/@withdraw")
   async withdraw(
@@ -253,13 +294,24 @@ export class UserFigurineTokenController {
     );
     const recipientMembership =
       await this.membershipService.getByUId(transferringTo);
-    res
-      .set({
-        "owner-pal-id": owner?.palId || "",
-        recipient: transferringTo,
-        "recipient-pal-id": recipientMembership?.palId || "",
-      })
-      .json(updatedUserFigurineToken);
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogUftChanedDto,
+      "userId" | "source"
+    > = {
+      userIds: [transferringTo || "", updatedUserFigurineToken.owner],
+      userFigurineTokenIds: [updatedUserFigurineToken.id],
+      characterIds: [updatedUserFigurineToken.figurine?.character?.id],
+      payload: {
+        type: UftOwnershipChangedType.TRANSFER_WITHDRAWN,
+        owner: updatedUserFigurineToken.owner,
+        ownerPalId: owner?.palId || "",
+        recipient: transferringTo || "",
+        recipientPalId: recipientMembership?.palId || "",
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(updatedUserFigurineToken);
 
     return updatedUserFigurineToken;
   }
@@ -274,7 +326,6 @@ export class UserFigurineTokenController {
   })
   @LogRecord({
     type: DeviceLogType.UFT_OWNERSHIP_CHANED,
-    action: LogRecordAction.UFT_TRANSFERED,
   })
   @Post(":userFigurineTokenId/@accept")
   async accept(
@@ -288,14 +339,25 @@ export class UserFigurineTokenController {
     const recipientMembership = await this.membershipService.getByUId(
       updatedUserFigurineToken.owner,
     );
-    res
-      .set({
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogUftChanedDto,
+      "userId" | "source"
+    > = {
+      userIds: [originalOwner, updatedUserFigurineToken.owner],
+      userFigurineTokenIds: [updatedUserFigurineToken.id],
+      characterIds: [updatedUserFigurineToken.figurine?.character?.id],
+      payload: {
+        type: UftOwnershipChangedType.TRANSFERED,
         owner: originalOwner,
-        "owner-pal-id": originalOwnerMembership?.palId || "",
+        ownerPalId: originalOwnerMembership?.palId || "",
         recipient: updatedUserFigurineToken.owner,
-        "recipient-pal-id": recipientMembership?.palId || "",
-      })
-      .json(updatedUserFigurineToken);
+        recipientPalId: recipientMembership?.palId || "",
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(updatedUserFigurineToken);
+
     return updatedUserFigurineToken;
   }
 
@@ -311,7 +373,6 @@ export class UserFigurineTokenController {
   })
   @LogRecord({
     type: DeviceLogType.UFT_OWNERSHIP_CHANED,
-    action: LogRecordAction.UFT_TRANSFER_REJECT,
   })
   @Post(":userFigurineTokenId/@reject")
   async reject(
@@ -325,13 +386,25 @@ export class UserFigurineTokenController {
     );
     const recipientMembership =
       await this.membershipService.getByUId(transferringTo);
-    res
-      .set({
-        "owner-pal-id": owner?.palId || "",
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogUftChanedDto,
+      "userId" | "source"
+    > = {
+      userIds: [transferringTo, updatedUserFigurineToken.owner],
+      userFigurineTokenIds: [updatedUserFigurineToken.id],
+      characterIds: [updatedUserFigurineToken.figurine?.character?.id],
+      payload: {
+        type: UftOwnershipChangedType.TRANSFER_REJECT,
+        owner: updatedUserFigurineToken.owner,
+        ownerPalId: owner?.palId || "",
         recipient: transferringTo,
-        "recipient-pal-id": recipientMembership?.palId || "",
-      })
-      .json(updatedUserFigurineToken);
+        recipientPalId: recipientMembership?.palId || "",
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(updatedUserFigurineToken);
+
     return updatedUserFigurineToken;
   }
 }

@@ -14,7 +14,6 @@ import { settings } from "src/config";
 import {
   DeviceLogModule,
   DeviceLogService,
-  DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
@@ -259,7 +258,6 @@ describe("create-report (e2e)", () => {
     await delay(1000);
     // 校验Log
     const logs = await deviceLogService.list({
-      source: DeviceLogSource.SYSTEM,
       type: [DeviceLogType.VD_REPORT_CREATED],
       userId: user.id,
       _sort: "createAt",
@@ -268,7 +266,6 @@ describe("create-report (e2e)", () => {
     expect(logs[0]).toMatchObject({
       userIds: [user.id],
       virtualDeviceIds: [virtualDevice.id],
-      reportIds: [report.id],
     });
     expect(logs[0].payload).toBe(
       JSON.stringify({

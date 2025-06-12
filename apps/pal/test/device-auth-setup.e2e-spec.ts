@@ -28,7 +28,6 @@ import { DeviceAuth, DeviceAuthModule } from "src/device-auth";
 import {
   DeviceLogModule,
   DeviceLogService,
-  DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
@@ -233,7 +232,6 @@ describe("device-auth-setup (e2e)", () => {
     await delay(1000);
     // 校验初次绑定Log
     let logs = await deviceLogService.list({
-      source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_BINDING_CHANGED],
       userId: user.id,
       _sort: "createAt",
@@ -292,7 +290,6 @@ describe("device-auth-setup (e2e)", () => {
     await delay(1000);
     // 校验解绑Log
     logs = await deviceLogService.list({
-      source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_BINDING_CHANGED],
       userId: user.id,
       _sort: "-createAt",
@@ -341,7 +338,6 @@ describe("device-auth-setup (e2e)", () => {
     await delay(1000);
     // 校验重新绑定Log
     logs = await deviceLogService.list({
-      source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_BINDING_CHANGED],
       userId: user.id,
       _sort: "createAt",

@@ -268,11 +268,12 @@ export class VirtualDeviceService {
   }
 
   async delete(id: string) {
-    await this.virtualDeviceModel.findByIdAndDelete(id).exec();
+    const vd = await this.virtualDeviceModel.findByIdAndDelete(id).exec();
     this.eventEmitter.emit(
       EVENT_VIRTUAL_DEVICE_DELETED,
       new VirtualDeviceDeletedEvent(id),
     );
+    return vd;
   }
 
   /**

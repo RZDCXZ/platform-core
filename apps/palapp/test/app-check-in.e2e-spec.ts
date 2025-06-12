@@ -120,7 +120,6 @@ describe("AppCheckIn (e2e)", () => {
     const pointBalanceChanges = pointBalanceChangesResp.body;
     expect(pointBalanceChanges).toBeDefined();
     expect(pointBalanceChanges[0]).toMatchObject({
-      source: "system",
       type: "USER_POINT_ADDED",
       payload: JSON.stringify({
         userId: user.id,

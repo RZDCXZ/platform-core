@@ -525,10 +525,6 @@ export type PalAppConversation = {
      */
     chatTopicIds?: Array<(string)>;
     /**
-     * 报告 ID 数组
-     */
-    reportIds?: Array<(string)>;
-    /**
      * 成就 ID 数组
      */
     achievementIds?: Array<(string)>;
@@ -569,7 +565,7 @@ export type PalAppConversation = {
 /**
  * 来源
  */
-export type PalAppConversationSource = 'User' | 'AIOT' | 'system';
+export type PalAppConversationSource = 'USER' | 'AIOT' | 'SYSTEM';
 
 /**
  * 类别
@@ -657,7 +653,7 @@ export type PalAppCreateVirtualDeviceDto = {
 /**
  * 来源
  */
-export type PalAppDeviceLogSource = 'User' | 'AIOT' | 'system';
+export type PalAppDeviceLogSource = 'USER' | 'AIOT' | 'SYSTEM';
 
 /**
  * 类别
@@ -1320,10 +1316,6 @@ export type PalAppPointBalanceChange = {
      */
     characterId?: string;
     /**
-     * 报告 ID
-     */
-    reportId?: string;
-    /**
      * 成就 ID
      */
     achievementId?: string;
@@ -1614,10 +1606,6 @@ export type PalAppUFTLog = {
      */
     chatTopicId?: string;
     /**
-     * 报告 ID
-     */
-    reportId?: string;
-    /**
      * 成就 ID
      */
     achievementId?: string;
@@ -1654,7 +1642,7 @@ export type PalAppUFTLog = {
 /**
  * 来源
  */
-export type PalAppUFTLogSource = 'User' | 'AIOT' | 'system';
+export type PalAppUFTLogSource = 'User' | 'AIOT' | 'SYSTEM';
 
 export type PalAppUpdateVdFamilyMemberDto = {
     relationship?: FamilyMemberRelationship;
@@ -2091,10 +2079,6 @@ export type PalAppVirtualDeviceLog = {
      */
     chatTopicId?: string;
     /**
-     * 报告 ID
-     */
-    reportId?: string;
-    /**
      * 成就 ID
      */
     achievementId?: string;
@@ -2127,7 +2111,7 @@ export type PalAppVirtualDeviceLog = {
 /**
  * 来源
  */
-export type PalAppVirtualDeviceLogSource = 'User' | 'AIOT' | 'system';
+export type PalAppVirtualDeviceLogSource = 'USER' | 'AIOT' | 'SYSTEM';
 
 /**
  * 类别
@@ -2713,9 +2697,6 @@ export type AcceptInviteVdFamilyMemberError = unknown;
 
 export type RejectInviteVdFamilyMemberData = {
     body: PalAppRejectInviteVdFamilyMemberDto;
-    path: {
-        virtualDeviceId: string;
-    };
 };
 
 export type RejectInviteVdFamilyMemberResponse = (void);

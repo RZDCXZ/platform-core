@@ -31,7 +31,6 @@ export class ListDeviceLogQuery extends IntersectionType(
     "gearIds",
     "characterIds",
     "chatTopicIds",
-    "reportIds",
     "achievementIds",
     "achievementTypeIds",
     "achievementProgressIds",

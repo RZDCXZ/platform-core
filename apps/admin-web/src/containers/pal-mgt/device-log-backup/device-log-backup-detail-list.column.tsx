@@ -14,7 +14,6 @@ const getLogDetail = (log: DeviceLog) => {
     virtualDeviceIds,
     gearIds,
     characterIds,
-    reportIds,
     achievementIds,
     achievementTypeIds,
     achievementProgressIds,
@@ -46,8 +45,6 @@ const getLogDetail = (log: DeviceLog) => {
       res: 'characterIds',
       resId: characterIds[0],
     });
-  if (reportIds && reportIds.length > 0)
-    detailArr.push({ label: '报告', value: reportIds[0], res: 'reportIds', resId: reportIds[0] });
   if (achievementIds && achievementIds.length > 0)
     detailArr.push({ label: '成就', value: achievementIds[0], res: 'achievementIds', resId: achievementIds[0] });
   if (achievementTypeIds && achievementTypeIds.length > 0)

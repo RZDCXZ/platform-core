@@ -13,26 +13,19 @@ export const cookProjects = async (count: number = 11) => {
   await Promise.all(
     range(count).map(async () => {
       const user = faker.helpers.arrayElement(users);
-      const res = await aiot.createProject(
-        {
-          body: {
-            name: faker.commerce.productName(),
-            key: faker.string.uuid(),
-            desc: faker.lorem.sentence(),
-            collaborators: faker.helpers
-              .arrayElements(
-                users.filter((u) => u.id !== user.id),
-                { min: 0, max: 3 }
-              )
-              .map((user) => user.id),
-          },
+      const res = await aiot.createProject({
+        body: {
+          name: faker.commerce.productName(),
+          key: faker.string.uuid(),
+          desc: faker.lorem.sentence(),
+          collaborators: faker.helpers
+            .arrayElements(
+              users.filter((u) => u.id !== user.id),
+              { min: 0, max: 3 }
+            )
+            .map((user) => user.id),
         },
-        {
-          headers: {
-            'x-service-run-as': user.id,
-          },
-        }
-      );
+      });
 
       const project = res.data;
 

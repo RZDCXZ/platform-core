@@ -15,7 +15,6 @@ import { settings } from "src/config";
 import {
   DeviceLogModule,
   DeviceLogService,
-  DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
@@ -156,7 +155,6 @@ describe("Virtual device share (e2e)", () => {
     await delay(1000);
     //校验日志
     let logs = await deviceLogService.list({
-      source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_INVITATION],
       userId: user.id,
       _sort: "-createAt",
@@ -207,13 +205,12 @@ describe("Virtual device share (e2e)", () => {
     await delay(1000);
     //校验日志
     logs = await deviceLogService.list({
-      source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_INVITATION],
       userId: memberUser.id,
       _sort: "-createAt",
     });
     expect(logs[0]).toMatchObject({
-      userIds: [memberUser.id],
+      userIds: [virtualDevice.uid, memberUser.id],
       virtualDeviceIds: [virtualDevice.id],
     });
     expect(logs[0].payload).toBe(
@@ -276,9 +273,8 @@ describe("Virtual device share (e2e)", () => {
     await delay(1000);
     //校验日志
     let logs = await deviceLogService.list({
-      source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_INVITATION],
-      userId: user.id,
+      userIds: [user.id],
       _sort: "-createAt",
     });
     expect(lodash.toPlainObject(logs[0])).toMatchObject({
@@ -303,7 +299,6 @@ describe("Virtual device share (e2e)", () => {
     await delay(1000);
     //校验日志, 有取消的日志
     logs = await deviceLogService.list({
-      source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_INVITATION],
       userId: user.id,
       _sort: "-createAt",
@@ -369,7 +364,6 @@ describe("Virtual device share (e2e)", () => {
     await delay(1000);
     //校验日志
     let logs = await deviceLogService.list({
-      source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_INVITATION],
       userId: user.id,
       _sort: "-createAt",
@@ -402,13 +396,11 @@ describe("Virtual device share (e2e)", () => {
     await delay(1000);
     //校验日志, 有拒绝的日志
     logs = await deviceLogService.list({
-      source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_INVITATION],
-      userId: memberUser.id,
       _sort: "-createAt",
     });
     expect(lodash.toPlainObject(logs[0])).toMatchObject({
-      userIds: [memberUser.id],
+      userIds: [virtualDevice.uid],
       virtualDeviceIds: [virtualDevice.id],
     });
     expect(logs[0].payload).toBe(

@@ -124,11 +124,7 @@ export class VirtualDeviceController {
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canUpdate(req.user.subject, virtualDevice);
-    return await this.virtualDeviceService.update(
-      req.user.subject,
-      virtualDeviceId,
-      updateDto,
-    );
+    return await this.virtualDeviceService.update(virtualDeviceId, updateDto);
   }
 
   /**
@@ -144,7 +140,7 @@ export class VirtualDeviceController {
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canDelete(req.user.subject, virtualDevice);
-    await this.virtualDeviceService.delete(req.user.subject, virtualDeviceId);
+    await this.virtualDeviceService.delete(virtualDeviceId);
   }
 
   /**
@@ -186,7 +182,6 @@ export class VirtualDeviceController {
       virtualDevice,
     );
     return await this.virtualDeviceService.updateFamilyMember(
-      req.user.subject,
       virtualDeviceId,
       familyMemberId,
       updateDto,
@@ -211,7 +206,6 @@ export class VirtualDeviceController {
       virtualDevice,
     );
     await this.virtualDeviceService.deleteFamilyMember(
-      req.user.subject,
       virtualDeviceId,
       familyMemberId,
     );
@@ -271,15 +265,9 @@ export class VirtualDeviceController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @Post(":virtualDeviceId/family-members/@reject")
   async rejectInviteFamilyMember(
-    @Request() req: RequestWithPassport,
-    @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() rejectDto: PalAppRejectInviteVdFamilyMemberDto,
   ) {
-    await this.virtualDeviceService.rejectInviteFamilyMember(
-      req.user.subject,
-      virtualDeviceId,
-      rejectDto,
-    );
+    await this.virtualDeviceService.rejectInviteFamilyMember(rejectDto);
   }
 
   /**
@@ -563,7 +551,7 @@ export class VirtualDeviceController {
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canUnbind(req.user.subject, virtualDevice);
-    await this.virtualDeviceService.unbind(req.user.subject, virtualDeviceId);
+    await this.virtualDeviceService.unbind(virtualDeviceId);
   }
 
   /**

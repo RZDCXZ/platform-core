@@ -15,7 +15,7 @@ export enum PalAppConversationSource {
   /**
    * 用户
    */
-  USER = "User",
+  USER = "USER",
   /**
    * AIOT
    */
@@ -23,7 +23,7 @@ export enum PalAppConversationSource {
   /**
    * 系统
    */
-  SYSTEM = "system",
+  SYSTEM = "SYSTEM",
 }
 
 export enum PalAppConversationType {
@@ -111,13 +111,6 @@ export class PalAppConversationDoc {
   chatTopicIds?: string[];
 
   /**
-   * 报告 ID 数组
-   */
-  @IsOptional()
-  @IsMongoId({ each: true })
-  reportIds?: string[];
-
-  /**
    * 成就 ID 数组
    */
   @IsOptional()
@@ -164,7 +157,6 @@ export class PalAppConversation extends IntersectionType(
     palAppConversation.gearIds = deviceLog.gearIds;
     palAppConversation.id = deviceLog.id;
     palAppConversation.payload = deviceLog.payload;
-    palAppConversation.reportIds = deviceLog.reportIds;
     palAppConversation.source = PalAppConversationSource[deviceLog.source];
     palAppConversation.type = PalAppConversationType[deviceLog.type];
     palAppConversation.updateAt = deviceLog.updateAt;

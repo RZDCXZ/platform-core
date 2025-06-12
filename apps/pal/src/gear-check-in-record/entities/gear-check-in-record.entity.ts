@@ -49,7 +49,7 @@ export class GearCheckInRecordDoc {
   checkInAt: Date;
 
   /**
-   * 用户id
+   * 虚拟设备 id
    */
   @IsNotEmpty()
   @IsMongoId()

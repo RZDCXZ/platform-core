@@ -15,7 +15,6 @@ import { settings } from "src/config";
 import {
   DeviceLogModule,
   DeviceLogService,
-  DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
@@ -185,7 +184,6 @@ describe("virtual device jung theory (e2e)", () => {
     await delay(1000);
     // 校验Log
     const logs = await deviceLogService.list({
-      source: DeviceLogSource.SYSTEM,
       type: [DeviceLogType.VD_JT_UPDATED],
       userId: user.id,
       _sort: "-createAt",

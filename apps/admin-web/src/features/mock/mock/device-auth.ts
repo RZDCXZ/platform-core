@@ -35,16 +35,9 @@ export const cookDeviceAuth = async (count: number = 30) => {
       );
 
       if (index % 2 === 0) {
-        await pal.unbindDevice(
-          {
-            virtualDeviceId: vd.id,
-          },
-          {
-            headers: {
-              'x-service-run-as': user.id,
-            },
-          }
-        );
+        await pal.unbindDevice({
+          virtualDeviceId: vd.id,
+        });
       }
     })
   );
