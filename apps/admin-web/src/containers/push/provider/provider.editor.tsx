@@ -118,41 +118,24 @@ const ProviderEditor: React.FC = () => {
         return value;
       }
     };
-    let processedValues = {
-      ...values,
-      channelConfig: {},
-      extras: null,
+
+    const processedValues = { ...values, channelConfig: {}, extras: null };
+
+    const processChannel = (channelKey: string, enabledKey: string) => {
+      if (values?.channelConfig?.[enabledKey]?.enabled) {
+        processedValues.channelConfig[channelKey] = {
+          ...values.channelConfig[enabledKey],
+          signatures: processSignatures(values.channelConfig?.[enabledKey]?.signatures),
+        };
+        processedValues.extras = JSON.stringify(values.extras);
+      }
     };
-    const smsEnabled = values?.channelConfig?.sms?.enabled;
-    const marketSmsEnabled = values?.channelConfig?.marketSms?.enabled;
-    const emailEnabled = values?.channelConfig?.email?.enabled;
-    const marketEmailEnabled = values?.channelConfig?.marketEmail?.enabled;
-    if (smsEnabled) {
-      processedValues.channelConfig.sms = {
-        ...values.channelConfig.sms,
-        signatures: processSignatures(values.channelConfig?.sms?.signatures),
-      };
-      processedValues.extras = JSON.stringify(values.extras);
-    }
-    if (marketSmsEnabled) {
-      processedValues.channelConfig.marketSms = {
-        ...values.channelConfig.marketSms,
-        signatures: processSignatures(values.channelConfig?.marketSms?.signatures),
-      };
-      processedValues.extras = JSON.stringify(values.extras);
-    }
-    if (emailEnabled) {
-      processedValues.channelConfig.email = {
-        ...values.channelConfig.email,
-      };
-      processedValues.extras = JSON.stringify(values.extras);
-    }
-    if (marketEmailEnabled) {
-      processedValues.channelConfig.marketEmail = {
-        ...values.channelConfig.marketEmail,
-      };
-      processedValues.extras = JSON.stringify(values.extras);
-    }
+
+    processChannel('sms', 'sms');
+    processChannel('marketSms', 'marketSms');
+    processChannel('email', 'email');
+    processChannel('marketEmail', 'marketEmail');
+
     if (isEdit) {
       try {
         await updateProvider(params.id, processedValues);
