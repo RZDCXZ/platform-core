@@ -1,5 +1,5 @@
 {
-  "hash": "3f2dd0cc1e33351872d8a9a376c1f4b74da9ea920a0a1780448408a0d7845ed7",
+  "hash": "24fa383242e50ec245cf5459d5c9c0f0dd7ffa2a0359900717e75dfb823db107",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3220,9 +3220,6 @@
         ]
       }
     },
-<<<<<<< HEAD
-    "/push/v1/delivery-record": {
-=======
     "/push/v1/message/{messageId}/@collectStatus": {
       "post": {
         "operationId": "collectMessageStatus",
@@ -3273,8 +3270,7 @@
         ]
       }
     },
-    "/push/v1/delivery-records": {
->>>>>>> 8396802c (feat: 消息统计接口开发)
+    "/push/v1/delivery-record": {
       "post": {
         "operationId": "createDeliveryRecord",
         "summary": "",
