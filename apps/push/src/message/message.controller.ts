@@ -24,6 +24,7 @@ import {
 } from "@nestjs/swagger";
 
 import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
 
 import { ProjectGuardModule, WithProjectGuard } from "../project/project.guard";
 import { CreateMessageDto } from "./dto/create-message.dto";
@@ -126,9 +127,11 @@ export class MessageController {
     description: "Message status invalid for deletion.",
   })
   @Delete(":messageId")
-  async delete(@Param("messageId") messageId: string) {
-    await this.messageService.delete(messageId);
-    // 返回 204 No Content（无内容响应）
+  async delete(
+    @Param("messageId") messageId: string,
+    @Body() deleteDto: BaseDeleteDto,
+  ) {
+    await this.messageService.delete(messageId, deleteDto);
   }
 
   /**

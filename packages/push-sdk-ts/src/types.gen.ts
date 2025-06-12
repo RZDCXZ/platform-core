@@ -2383,6 +2383,7 @@ export type GetMessageResponse = (Message);
 export type GetMessageError = (unknown);
 
 export type DeleteMessageData = {
+    body: BaseDeleteDto;
     path: {
         messageId: string;
     };
