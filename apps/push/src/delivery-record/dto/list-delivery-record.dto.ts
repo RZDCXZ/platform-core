@@ -1,11 +1,7 @@
+import { ApiProperty, OmitType } from "@nestjs/swagger";
+import { Expose, Type } from "class-transformer";
 import {
-  ApiProperty,
-  IntersectionType,
-  OmitType,
-  PickType,
-} from "@nestjs/swagger";
-import { Type } from "class-transformer";
-import {
+  IsArray,
   IsDate,
   IsEnum,
   IsMongoId,
@@ -16,172 +12,135 @@ import {
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { UpdateDeliveryRecordDto } from "./update-delivery-record.dto";
-import { DeliveryRecordStatus } from "../entities/delivery-record.entity";
+import {
+  DeliveryRecordDoc,
+  DeliveryRecordStatus,
+} from "../entities/delivery-record.entity";
 
-const sortParams = getSortParams({});
+const sortParams = getSortParams(DeliveryRecordDoc);
 
-export class ListDeliveryRecordQuery extends IntersectionType(
-  PickType(UpdateDeliveryRecordDto, [
-    "projectId",
-    "messageId",
-    "userId",
-    "recipientId",
-    "providerId",
-    "retryCount",
-    "sendAt",
-    "deliveredAt",
-    "readAt",
-    "retryAt",
-  ]),
-  OmitType(QueryDto, ["_sort"]),
-) {
+export class ListDeliveryRecordQuery extends OmitType(QueryDto, ["_sort"]) {
   /**
-   * 按id筛选
+   * Project ID (mapped to 'project' in API)
    */
   @IsOptional()
-  @IsMongoId({ each: true })
-  id?: string[];
+  @IsMongoId()
+  @Expose({ name: "projectId" })
+  @ApiProperty({ name: "projectId" })
+  project?: string;
 
   /**
-   * 状态
+   * Message ID (mapped to 'message' in API)
    */
   @IsOptional()
+  @IsMongoId()
+  @Expose({ name: "messageId" })
+  @ApiProperty({ name: "messageId" })
+  message?: string;
+
+  /**
+   * Recipient ID (mapped to 'recipient' in API)
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Expose({ name: "recipientId" })
+  @ApiProperty({ name: "recipientId" })
+  recipient?: string;
+
+  /**
+   * Provider ID (mapped to 'provider' in API)
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Expose({ name: "providerId" })
+  @ApiProperty({ name: "providerId" })
+  provider?: string;
+
+  /**
+   * User ID
+   */
+  @IsOptional()
+  @IsString()
+  userId?: string;
+
+  /**
+   * Provider message ID
+   */
+  @IsOptional()
+  @IsString()
+  providerMsgId?: string;
+
+  /**
+   * Delivery record status array
+   */
+  @IsOptional()
+  @IsArray()
   @IsEnum(DeliveryRecordStatus, { each: true })
-  @ApiProperty({
-    enum: DeliveryRecordStatus,
-    enumName: "DeliveryRecordStatus",
-    isArray: true,
-  })
+  @Type(() => String)
   status?: DeliveryRecordStatus[];
 
-  /**
-   * 发送时间大于
-   */
+  // Send time range queries
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   "sendAt_gt"?: Date;
 
-  /**
-   * 发送时间大于等于
-   */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   "sendAt_gte"?: Date;
 
-  /**
-   * 发送时间小于
-   */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   "sendAt_lt"?: Date;
 
-  /**
-   * 发送时间小于等于
-   */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   "sendAt_lte"?: Date;
 
-  /**
-   * 送达时间大于
-   */
+  // Delivered time range queries
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   "deliveredAt_gt"?: Date;
 
-  /**
-   * 送达时间大于等于
-   */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   "deliveredAt_gte"?: Date;
 
-  /**
-   * 送达时间小于
-   */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   "deliveredAt_lt"?: Date;
 
-  /**
-   * 送达时间小于等于
-   */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   "deliveredAt_lte"?: Date;
 
-  /**
-   * 阅读时间大于
-   */
+  // Read time range queries
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   "readAt_gt"?: Date;
 
-  /**
-   * 阅读时间大于等于
-   */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   "readAt_gte"?: Date;
 
-  /**
-   * 阅读时间小于
-   */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   "readAt_lt"?: Date;
 
-  /**
-   * 阅读时间小于等于
-   */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   "readAt_lte"?: Date;
-
-  /**
-   * 重试时间大于
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  "retryAt_gt"?: Date;
-
-  /**
-   * 重试时间大于等于
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  "retryAt_gte"?: Date;
-
-  /**
-   * 重试时间小于
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  "retryAt_lt"?: Date;
-
-  /**
-   * 重试时间小于等于
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  "retryAt_lte"?: Date;
 
   @IsOptional()
   @IsString()

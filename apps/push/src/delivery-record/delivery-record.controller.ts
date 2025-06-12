@@ -33,7 +33,7 @@ import { DeliveryRecord } from "./entities/delivery-record.entity";
 
 @ApiTags("delivery-record")
 @ApiBearerAuth()
-@Controller("delivery-records")
+@Controller("delivery-record")
 export class DeliveryRecordController {
   constructor(private readonly deliveryRecordService: DeliveryRecordService) {}
 
@@ -54,7 +54,7 @@ export class DeliveryRecordController {
   /**
    * List deliveryRecords
    */
-  @ApiOperation({ operationId: "listDeliveryRecords" })
+  @ApiOperation({ operationId: "listDeliveryRecord" })
   @ApiOkResponse({
     description: "List deliveryRecords.",
     type: [DeliveryRecord],
@@ -87,7 +87,7 @@ export class DeliveryRecordController {
       await this.deliveryRecordService.get(deliveryRecordId);
     if (!deliveryRecord)
       throw new NotFoundException({
-        code: errCodes.DELIVERY_RECORD_NOT_FOUND,
+        code: errCodes.DELIVERYRECORD_NOT_FOUND,
         message: `deliveryRecord ${deliveryRecordId} not found.`,
         details: [
           {
@@ -118,7 +118,7 @@ export class DeliveryRecordController {
     );
     if (!deliveryRecord)
       throw new NotFoundException({
-        code: errCodes.DELIVERY_RECORD_NOT_FOUND,
+        code: errCodes.DELIVERYRECORD_NOT_FOUND,
         message: `deliveryRecord ${deliveryRecordId} not found.`,
         details: [
           {
@@ -168,5 +168,18 @@ export class DeliveryRecordController {
   @Post(":deliveryRecordId/@recall")
   async recall(@Param("deliveryRecordId") deliveryRecordId: string) {
     return this.deliveryRecordService.recall(deliveryRecordId);
+  }
+
+  /**
+   * Retry delivery record
+   */
+  @ApiOperation({ operationId: "retryDeliveryRecord" })
+  @ApiOkResponse({
+    description: "Retry delivery record.",
+    type: DeliveryRecord,
+  })
+  @Post(":deliveryRecordId/@retry")
+  async retry(@Param("deliveryRecordId") deliveryRecordId: string) {
+    return this.deliveryRecordService.retry(deliveryRecordId);
   }
 }

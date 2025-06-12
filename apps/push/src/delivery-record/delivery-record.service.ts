@@ -1,6 +1,7 @@
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
+  ConflictException,
   forwardRef,
   HttpStatus,
   Inject,
@@ -13,7 +14,6 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { MessageService } from "src/message/message.service";
 import { ProviderService } from "src/provider/provider.service";
@@ -216,17 +216,12 @@ export class DeliveryRecordService {
   }
 
   count(query: ListDeliveryRecordQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeProjectDto(query));
+    const { filter } = buildMongooseQuery(query);
     return this.DeliveryRecordModel.countDocuments(filter).exec();
   }
 
   list(query: ListDeliveryRecordQuery): Promise<DeliveryRecordDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeProjectDto(query));
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.DeliveryRecordModel.find(filter)
       .sort(sort)
       .skip(offset)
@@ -300,7 +295,7 @@ export class DeliveryRecordService {
       await this.DeliveryRecordModel.findById(deliveryRecordId);
     if (!deliveryRecord) {
       throw new NotFoundException({
-        code: errCodes.DELIVERY_RECORD_NOT_FOUND,
+        code: errCodes.DELIVERYRECORD_NOT_FOUND,
         message: `DeliveryRecord ${deliveryRecordId} not found.`,
         details: [
           {
@@ -311,6 +306,20 @@ export class DeliveryRecordService {
       });
     }
 
+    if (deliveryRecord.status !== DeliveryRecordStatus.SENDING) {
+      throw new ConflictException({
+        code: errCodes.DELIVERYRECORD_STATUS_INVALID,
+        message: `DeliveryRecord ${deliveryRecordId} status is ${deliveryRecord.status}, only SENDING status can be recalled.`,
+        details: [
+          {
+            field: "status",
+            message: `DeliveryRecord status must be SENDING to recall, current status is ${deliveryRecord.status}.`,
+          },
+        ],
+      });
+    }
+
+    // TODO: Implement actual recall logic
     // 更新投递记录状态为已撤回
     return this.DeliveryRecordModel.findByIdAndUpdate(
       deliveryRecordId,
@@ -346,6 +355,49 @@ export class DeliveryRecordService {
       deliveryRecordId,
       {
         status: DeliveryRecordStatus.SENDING,
+      },
+      { new: true },
+    ).exec();
+  }
+
+  async retry(deliveryRecordId: string) {
+    const deliveryRecord =
+      await this.DeliveryRecordModel.findById(deliveryRecordId);
+
+    if (!deliveryRecord) {
+      throw new NotFoundException({
+        code: errCodes.DELIVERYRECORD_NOT_FOUND,
+        message: `DeliveryRecord ${deliveryRecordId} not found.`,
+        details: [
+          {
+            field: "deliveryRecordId",
+            message: `DeliveryRecord ${deliveryRecordId} not found.`,
+          },
+        ],
+      });
+    }
+
+    if (deliveryRecord.status !== DeliveryRecordStatus.FAILED) {
+      throw new ConflictException({
+        code: errCodes.DELIVERYRECORD_STATUS_INVALID,
+        message: `DeliveryRecord ${deliveryRecordId} status is ${deliveryRecord.status}, only FAILED status can be retried.`,
+        details: [
+          {
+            field: "status",
+            message: `DeliveryRecord status must be FAILED to retry, current status is ${deliveryRecord.status}.`,
+          },
+        ],
+      });
+    }
+
+    // TODO: Implement actual retry sending logic
+    // Reset retry count and update status to PENDING
+    return this.DeliveryRecordModel.findByIdAndUpdate(
+      deliveryRecordId,
+      {
+        status: DeliveryRecordStatus.PENDING,
+        retryCount: (deliveryRecord.retryCount || 0) + 1,
+        retryAt: new Date(),
       },
       { new: true },
     ).exec();
