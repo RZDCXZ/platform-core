@@ -54,6 +54,7 @@ import { cookFigurineCards } from 'src/features/mock/mock/figurine-card';
 import { cookFigurineCardGenRecords } from 'src/features/mock/mock/figurine-card-gen-record';
 import { cookPartner } from 'src/features/mock/mock/partner';
 import { cookPortalWebsiteConfig } from 'src/features/mock/mock/portal';
+import { cookPushChannels } from 'src/features/mock/mock/push/channels';
 import { cookDeliveryRecords } from 'src/features/mock/mock/push/delivery-record';
 import { cookPushDevices } from 'src/features/mock/mock/push/device';
 import { cookPushMessages } from 'src/features/mock/mock/push/message';
@@ -63,7 +64,6 @@ import { cookRecipients } from 'src/features/mock/mock/push/recipient';
 import { cookSMSTemplates } from 'src/features/mock/mock/push/sms-template';
 import { cookResource } from 'src/features/mock/mock/resource';
 import { cookResourceLabel } from 'src/features/mock/mock/resourceLabel';
-import { cookUserFigurineTokens } from 'src/features/mock/mock/user-figurine-token';
 import { useSlice } from 'src/lib/react-slice';
 
 type Step = {
@@ -220,6 +220,18 @@ const initState: State = {
       handle: cookPushProviders,
     },
     {
+      id: 'init-push-channels',
+      name: '初始化 PUSH 渠道',
+      status: 'waiting',
+      handle: cookPushChannels,
+    },
+    {
+      id: 'init-push-recipients',
+      name: '初始化 PUSH 收件人',
+      status: 'waiting',
+      handle: cookRecipients,
+    },
+    {
       id: 'init-push-messages',
       name: '初始化 PUSH 消息',
       status: 'waiting',
@@ -230,12 +242,6 @@ const initState: State = {
       name: '初始化 PUSH 短信模版',
       status: 'waiting',
       handle: cookSMSTemplates,
-    },
-    {
-      id: 'init-push-recipients',
-      name: '初始化 PUSH 收件人',
-      status: 'waiting',
-      handle: cookRecipients,
     },
     {
       id: 'init-push-devices',
