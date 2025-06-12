@@ -109,8 +109,8 @@ const mockChannel = (
   createBy: new ObjectId().toString(),
 });
 
-const mockMessage = (projectId: string): CreateMessageDto => ({
-  projectId,
+const mockMessage = (project: string): CreateMessageDto => ({
+  project,
   title: faker.string.alphanumeric(),
   tags: [faker.string.alphanumeric()],
   recipient: [], // 空数组表示给项目下所有收件人发送

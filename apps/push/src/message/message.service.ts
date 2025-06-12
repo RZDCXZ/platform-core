@@ -11,6 +11,7 @@ import { Queue } from "bull";
 import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { ACTION_SEND_MESSAGE, JOB_SEND_MESSAGE } from "src/config/constants";
 import { DeliveryRecordService } from "src/delivery-record/delivery-record.service";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
@@ -186,9 +187,9 @@ export class MessageService {
     //1.消息时间检查
     this.checkMessageDate(createDto.expiresAt, createDto.scheduledAt);
     //2.channelConfig参数验证
-    await this.checkChannelConfig(createDto.projectId, createDto.channelConfig);
+    await this.checkChannelConfig(createDto.project, createDto.channelConfig);
     //3.收件人检查
-    await this.checkRecipient(createDto.projectId, createDto.recipient);
+    await this.checkRecipient(createDto.project, createDto.recipient);
     const createdMessage = new this.MessageModel({
       ...createDto,
       messageStatus: createDto.publish
@@ -263,9 +264,9 @@ export class MessageService {
       .exec();
   }
 
-  async delete(messageId: string): Promise<void> {
+  async delete(messageId: string, deleteDto: BaseDeleteDto) {
     // 首先查找消息
-    const message = await this.MessageModel.findById(messageId).exec();
+    const message = await this.MessageModel.findById(messageId).lean();
 
     if (!message) {
       throw new NotFoundException({
@@ -291,7 +292,7 @@ export class MessageService {
       });
     }
     // 删除消息
-    await this.MessageModel.findByIdAndDelete(messageId).exec();
+    return this.MessageModel.findByIdAndUpdate(messageId, deleteDto).exec();
   }
   async send(messageId: string): Promise<MessageDocument> {
     const message = await this.MessageModel.findById(messageId).exec();
@@ -379,12 +380,12 @@ export class MessageService {
     this.checkMessageDate(updateDto.expiresAt, updateDto.scheduledAt);
     //2.channelConfig参数验证
     await this.checkChannelConfig(
-      updateDto.projectId ?? message.project.id,
+      updateDto.project ?? message.project.id,
       updateDto.channelConfig,
     );
     //3.收件人检查
     await this.checkRecipient(
-      updateDto.projectId ?? message.project.id,
+      updateDto.project ?? message.project.id,
       updateDto.recipient,
     );
 

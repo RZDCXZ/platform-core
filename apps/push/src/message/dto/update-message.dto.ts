@@ -1,4 +1,5 @@
 import { ApiProperty, PickType } from "@nestjs/swagger";
+import { Expose } from "class-transformer";
 import {
   IsArray,
   IsBoolean,
@@ -19,15 +20,13 @@ export class UpdateMessageDto extends PickType(MessageDoc, [
   "updateBy",
 ]) {
   /**
-   * 项目ID（可选，如果要更换项目）
+   * 项目ID
    */
   @IsOptional()
   @IsMongoId()
-  @ApiProperty({
-    description: "项目ID",
-    required: false,
-  })
-  projectId?: string;
+  @Expose({ name: "projectId" })
+  @ApiProperty({ name: "projectId" })
+  project?: string;
 
   /**
    * 渠道信息配置

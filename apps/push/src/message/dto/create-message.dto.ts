@@ -1,5 +1,5 @@
 import { ApiProperty, OmitType, getSchemaPath } from "@nestjs/swagger";
-import { Type } from "class-transformer";
+import { Expose, Type } from "class-transformer";
 import {
   IsArray,
   IsBoolean,
@@ -34,8 +34,9 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
    */
   @IsNotEmpty()
   @IsMongoId()
-  @ApiProperty({ description: "项目ID" })
-  projectId!: string;
+  @Expose({ name: "projectId" })
+  @ApiProperty({ name: "projectId" })
+  project!: string;
 
   /**
    * 消息标题
