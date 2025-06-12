@@ -1,5 +1,5 @@
 {
-  "hash": "c6fbabb65b057b429c07974a1aa2a41d9b7c8579684395403abe597d7a802ac5",
+  "hash": "5a7818a39e3337f56eb7e8aff7ef85785ab99dff84e029e92a176f55675e97a1",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3208,6 +3208,56 @@
           },
           "409": {
             "description": "Message status invalid for recall."
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/message/{messageId}/@collectStatus": {
+      "post": {
+        "operationId": "collectMessageStatus",
+        "summary": "",
+        "description": "Collect message status statistics",
+        "parameters": [
+          {
+            "name": "messageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Collect message status statistics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Message not found."
           }
         },
         "tags": [

@@ -57,7 +57,7 @@ import { DeliveryRecordService } from "./delivery-record.service";
 import {
   DeliveryRecord,
   DeliveryRecordSchema,
-  // DeliveryRecordStatus,
+  DeliveryRecordStatus,
 } from "./entities/delivery-record.entity";
 
 // const mockProject = (projectKey: string): CreateProjectDto => ({
@@ -784,4 +784,80 @@ describe("DeliveryRecordService", () => {
   //     expect(result.modifiedCount).toBe(0);
   //   });
   // });
+
+  describe("collectMessageStatusByMessageId", () => {
+    it("should return all zero when no records", async () => {
+      const result =
+        await deliveryRecordService.collectMessageStatusByMessageId(
+          new ObjectId().toString(),
+        );
+      expect(result).toEqual({
+        recipientCount: 0,
+        sentCount: 0,
+        deliveredCount: 0,
+        readCount: 0,
+        failedCount: 0,
+      });
+    });
+
+    it("should correctly count sent/delivered/read/failed", async () => {
+      // 构造一条消息和3个收件人
+      const messageId = new ObjectId().toString();
+      const recipientIds = [
+        new ObjectId().toString(),
+        new ObjectId().toString(),
+        new ObjectId().toString(),
+      ];
+      // recipient1: SENT
+      await deliveryRecordModel.create({
+        message: messageId,
+        recipient: recipientIds[0],
+        status: DeliveryRecordStatus.SENT,
+      });
+      // recipient2: DELIVERED + FAILED
+      await deliveryRecordModel.create({
+        message: messageId,
+        recipient: recipientIds[1],
+        status: DeliveryRecordStatus.DELIVERED,
+      });
+      await deliveryRecordModel.create({
+        message: messageId,
+        recipient: recipientIds[1],
+        status: DeliveryRecordStatus.FAILED,
+      });
+      // recipient3: 全部FAILED/EXPIRED/REVOKED
+      await deliveryRecordModel.create({
+        message: messageId,
+        recipient: recipientIds[2],
+        status: DeliveryRecordStatus.FAILED,
+      });
+      await deliveryRecordModel.create({
+        message: messageId,
+        recipient: recipientIds[2],
+        status: DeliveryRecordStatus.EXPIRED,
+      });
+      // recipient4: READ
+      const recipient4 = new ObjectId().toString();
+      await deliveryRecordModel.create({
+        message: messageId,
+        recipient: recipient4,
+        status: DeliveryRecordStatus.READ,
+      });
+      // recipient5: DELIVERED
+      const recipient5 = new ObjectId().toString();
+      await deliveryRecordModel.create({
+        message: messageId,
+        recipient: recipient5,
+        status: DeliveryRecordStatus.DELIVERED,
+      });
+
+      const result =
+        await deliveryRecordService.collectMessageStatusByMessageId(messageId);
+      expect(result.recipientCount).toBe(5);
+      expect(result.sentCount).toBe(4); // recipient1, recipient2, recipient4, recipient5
+      expect(result.deliveredCount).toBe(3); // recipient2, recipient4, recipient5
+      expect(result.readCount).toBe(1); // recipient4
+      expect(result.failedCount).toBe(1); // recipient3
+    });
+  });
 });
