@@ -89,12 +89,12 @@ export async function recallDeliveryRecord(id: string): Promise<void> {
 }
 
 // 定义 channel 类型到 content key 的映射
-const channelMapping = {
-  APP_PUSH: 'appPush',
-  INBOX: 'inbox',
-  SMS: 'sms',
-  EMAIL: 'email',
-};
+// const channelMapping = {
+//   APP_PUSH: 'appPush',
+//   INBOX: 'inbox',
+//   SMS: 'sms',
+//   EMAIL: 'email',
+// };
 
 /**
  * 获取项目详情
@@ -109,13 +109,13 @@ export async function getDeliveryRecord(id: string): Promise<PushDeliveryRecord 
     },
   });
   // 返回对应 channel 的 ID
-  const contentKey = channelMapping[res?.data.channel];
+  //const contentKey = channelMapping[res?.data.channel];
 
-  const channelId = res?.data.contents?.[contentKey]?.channel?.id || '';
+  //const channelId = res?.data.contents?.[contentKey]?.channel?.id || '';
   // return toDeliveryRecord(res.data);
   return {
     ...toDeliveryRecord(res.data),
-    channelId,
+    channelId: '',
   };
 }
 
