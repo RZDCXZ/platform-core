@@ -1,6 +1,13 @@
-import { Select } from 'antd';
+import { Radio, Select } from 'antd';
 
-import { booleanUiList, encryptionMethodUiList, providerStatusUiList, providerTypeUiList, resetUiList } from './dto';
+import {
+  booleanUiList,
+  channelTypeUiList,
+  encryptionMethodUiList,
+  providerStatusUiList,
+  providerTypeUiList,
+  resetUiList,
+} from './dto';
 
 export function ProviderStatusSelect({ ...props }) {
   return (
@@ -53,6 +60,30 @@ export function EncryptionMethodSelect({ ...props }) {
     <Select placeholder="请选择" optionFilterProp="children" {...props}>
       {encryptionMethodUiList.map((item) => (
         <Select.Option key={item.text} value={item.value}>
+          {item.text}
+        </Select.Option>
+      ))}
+    </Select>
+  );
+}
+
+export function EmailActionRadio(props) {
+  return (
+    <Radio.Group {...props}>
+      {booleanUiList.map((item) => (
+        <Radio key={item.text} value={item.value}>
+          {item.text}
+        </Radio>
+      ))}
+    </Radio.Group>
+  );
+}
+
+export function ChannelTypeSelect({ ...props }) {
+  return (
+    <Select placeholder="请选择" showSearch optionFilterProp="children" {...props}>
+      {channelTypeUiList.map((item) => (
+        <Select.Option key={item.value} value={item.value}>
           {item.text}
         </Select.Option>
       ))}

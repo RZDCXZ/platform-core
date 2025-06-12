@@ -1,10 +1,9 @@
 import { DatePicker, Input } from 'antd';
 
 import { SearchFormItem } from 'src/components/antd/search-form';
-import { ChannelTypeSelect } from 'src/features/push/channel';
 import { DeleteStatusSelect } from 'src/features/push/common';
 import { ProjectSelect } from 'src/features/push/project';
-import { ProviderStatusSelect, ProviderTypeSelect } from 'src/features/push/provider';
+import { ChannelTypeSelect, ProviderStatusSelect, ProviderTypeSelect } from 'src/features/push/provider';
 import { validateMongoId } from 'src/lib/validate';
 
 export const providerSearchItems: SearchFormItem[] = [

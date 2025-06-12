@@ -1,4 +1,4 @@
-import { Button, Form, Input, InputNumber, message, Space, Spin, Switch } from 'antd';
+import { Button, Form, Input, message, Space, Spin, Switch } from 'antd';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
@@ -7,14 +7,14 @@ import { ProjectSelect } from 'src/features/push/project';
 import {
   apiErrorMap,
   createProvider,
-  EncryptionMethodSelect,
   getProvider,
   Provider,
   ProviderTypeSelect,
-  ResetSelect,
   updateProvider,
 } from 'src/features/push/provider';
 import { ApiError, passPushApiErrors } from 'src/services';
+
+import { AliyunSmsGroup, HuoshanyunSmsGroup, NodemailerEmailGroup, PostmarkEmailGroup } from './provider.form';
 
 const ProviderEditor: React.FC = () => {
   const navigate = useNavigate();
@@ -40,6 +40,8 @@ const ProviderEditor: React.FC = () => {
   const providerType = Form.useWatch('type', form);
   const smsEnabled = Form.useWatch(['channelConfig', 'sms', 'enabled'], form);
   const marketSmsEnabled = Form.useWatch(['channelConfig', 'marketSms', 'enabled'], form);
+  const emailEnabled = Form.useWatch(['channelConfig', 'email', 'enabled'], form);
+  const marketEmailEnabled = Form.useWatch(['channelConfig', 'marketEmail', 'enabled'], form);
   useEffect(() => {
     if (isEdit) {
       getProvidersDetail();
@@ -57,8 +59,12 @@ const ProviderEditor: React.FC = () => {
       const smsFields = form.getFieldsValue([
         ['channelConfig', 'sms'],
         ['channelConfig', 'marketSms'],
+        ['channelConfig', 'email'],
+        ['channelConfig', 'marketEmail'],
         ['extras', 'sms'],
         ['extras', 'marketSms'],
+        ['extras', 'email'],
+        ['extras', 'marketEmail'],
       ]);
       setTypeFormCache((prev) => ({
         ...prev,
@@ -73,6 +79,8 @@ const ProviderEditor: React.FC = () => {
           channelConfig: {
             sms: undefined,
             marketSms: undefined,
+            email: undefined,
+            marketEmail: undefined,
           },
           extras: undefined,
         });
@@ -117,6 +125,8 @@ const ProviderEditor: React.FC = () => {
     };
     const smsEnabled = values?.channelConfig?.sms?.enabled;
     const marketSmsEnabled = values?.channelConfig?.marketSms?.enabled;
+    const emailEnabled = values?.channelConfig?.email?.enabled;
+    const marketEmailEnabled = values?.channelConfig?.marketEmail?.enabled;
     if (smsEnabled) {
       processedValues.channelConfig.sms = {
         ...values.channelConfig.sms,
@@ -128,6 +138,18 @@ const ProviderEditor: React.FC = () => {
       processedValues.channelConfig.marketSms = {
         ...values.channelConfig.marketSms,
         signatures: processSignatures(values.channelConfig?.marketSms?.signatures),
+      };
+      processedValues.extras = JSON.stringify(values.extras);
+    }
+    if (emailEnabled) {
+      processedValues.channelConfig.email = {
+        ...values.channelConfig.email,
+      };
+      processedValues.extras = JSON.stringify(values.extras);
+    }
+    if (marketEmailEnabled) {
+      processedValues.channelConfig.marketEmail = {
+        ...values.channelConfig.marketEmail,
       };
       processedValues.extras = JSON.stringify(values.extras);
     }
@@ -240,247 +262,27 @@ const ProviderEditor: React.FC = () => {
               <Form.Item label="是否启用短信" name={['channelConfig', 'sms', 'enabled']}>
                 <Switch defaultValue={null} />
               </Form.Item>
-              {smsEnabled && providerType === 'HUOSHANYUN' && (
-                <>
-                  <Form.Item
-                    label="smsAccount"
-                    name={['extras', 'sms', 'SMS_ACCOUNT']}
-                    rules={[{ required: true, message: '请输入smsAccount' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="accessKeyId"
-                    name={['extras', 'sms', 'ACCESS_KEY_ID']}
-                    rules={[{ required: true, message: '请输入accessKeyId' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="secretKey"
-                    name={['extras', 'sms', 'SECRET_KEY']}
-                    rules={[{ required: true, message: '请输入secretKey' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="签名"
-                    name={['channelConfig', 'sms', 'signatures']}
-                    rules={[{ required: true, message: '请输入签名' }]}
-                  >
-                    <Input placeholder="请输入,以英文逗号分割" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="加密名称配置"
-                    name={['extras', 'sms', 'ENCRYPTION_CONFIG_NAME']}
-                    rules={[{ required: true, message: '请输入加密名称配置' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="加密方式"
-                    name={['extras', 'sms', 'ENCRYPTION_METHOD']}
-                    rules={[{ required: true, message: '请输入加密方式' }]}
-                  >
-                    <EncryptionMethodSelect placeholder="请选择" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="加密密钥"
-                    name={['extras', 'sms', 'ENCRYPTION_KEY']}
-                    rules={[{ required: true, message: '请输入加密密钥' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label='加密"盐"'
-                    name={['extras', 'sms', 'ENCRYPTION_SALT']}
-                    rules={[{ required: true, message: '请输入加密"盐"' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="限额"
-                    name={['channelConfig', 'sms', 'limit']}
-                    rules={[{ required: true, message: '请输入限额' }]}
-                  >
-                    <InputNumber placeholder="请输入" min={0} />
-                  </Form.Item>
-                  <Form.Item label="已使用" name={['channelConfig', 'sms', 'used']}>
-                    <InputNumber placeholder="请输入" min={0} />
-                  </Form.Item>
-                  <Form.Item
-                    label="重置周期"
-                    name={['channelConfig', 'sms', 'reset']}
-                    rules={[{ required: true, message: '请输入重置周期' }]}
-                  >
-                    <ResetSelect placeholder="请选择" allowClear />
-                  </Form.Item>
-                </>
-              )}
-              {smsEnabled && providerType === 'ALIYUN' && (
-                <>
-                  <Form.Item
-                    label="访问密钥 ID"
-                    name={['extras', 'sms', 'ACCESS_KEY_ID']}
-                    rules={[{ required: true, message: '请输入访问密钥 ID' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="访问密钥 Secret"
-                    name={['extras', 'sms', 'SECRET_KEY']}
-                    rules={[{ required: true, message: '请输入访问密钥 Secret' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="签名"
-                    name={['channelConfig', 'sms', 'signatures']}
-                    rules={[{ required: true, message: '请输入签名' }]}
-                  >
-                    <Input placeholder="请输入,以英文逗号分割" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="限额"
-                    name={['channelConfig', 'sms', 'limit']}
-                    rules={[{ required: true, message: '请输入限额' }]}
-                  >
-                    <InputNumber placeholder="请输入" min={0} />
-                  </Form.Item>
-                  <Form.Item label="已使用" name={['channelConfig', 'sms', 'used']}>
-                    <InputNumber placeholder="请输入" min={0} />
-                  </Form.Item>
-                  <Form.Item
-                    label="重置周期"
-                    name={['channelConfig', 'sms', 'reset']}
-                    rules={[{ required: true, message: '请选择重置周期' }]}
-                  >
-                    <ResetSelect placeholder="请选择" allowClear />
-                  </Form.Item>
-                </>
-              )}
+              {smsEnabled && providerType === 'HUOSHANYUN' && <HuoshanyunSmsGroup prefix="sms" />}
+              {smsEnabled && providerType === 'ALIYUN' && <AliyunSmsGroup prefix="sms" />}
               <Form.Item label="是否启用营销短信" name={['channelConfig', 'marketSms', 'enabled']}>
                 <Switch defaultValue={null} />
               </Form.Item>
-              {marketSmsEnabled && providerType === 'HUOSHANYUN' && (
-                <>
-                  <Form.Item
-                    label="smsAccount"
-                    name={['extras', 'marketSms', 'SMS_ACCOUNT']}
-                    rules={[{ required: true, message: '请输入smsAccount' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="accessKeyId"
-                    name={['extras', 'marketSms', 'ACCESS_KEY_ID']}
-                    rules={[{ required: true, message: '请输入accessKeyId' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="secretKey"
-                    name={['extras', 'marketSms', 'SECRET_KEY']}
-                    rules={[{ required: true, message: '请输入secretKey' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="签名"
-                    name={['channelConfig', 'marketSms', 'signatures']}
-                    rules={[{ required: true, message: '请输入签名' }]}
-                  >
-                    <Input placeholder="请输入,以英文逗号分割" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="加密名称配置"
-                    name={['extras', 'marketSms', 'ENCRYPTION_CONFIG_NAME']}
-                    rules={[{ required: true, message: '请输入加密名称配置' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="加密方式"
-                    name={['extras', 'marketSms', 'ENCRYPTION_METHOD']}
-                    rules={[{ required: true, message: '请输入加密方式' }]}
-                  >
-                    <EncryptionMethodSelect placeholder="请选择" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="加密密钥"
-                    name={['extras', 'marketSms', 'ENCRYPTION_KEY']}
-                    rules={[{ required: true, message: '请输入加密密钥' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label='加密"盐"'
-                    name={['extras', 'marketSms', 'ENCRYPTION_SALT']}
-                    rules={[{ required: true, message: '请输入加密"盐"' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="限额"
-                    name={['channelConfig', 'marketSms', 'limit']}
-                    rules={[{ required: true, message: '请输入限额' }]}
-                  >
-                    <InputNumber placeholder="请输入" min={0} />
-                  </Form.Item>
-                  <Form.Item label="已使用" name={['channelConfig', 'marketSms', 'used']}>
-                    <InputNumber placeholder="请输入" min={0} />
-                  </Form.Item>
-                  <Form.Item
-                    label="重置周期"
-                    name={['channelConfig', 'marketSms', 'reset']}
-                    rules={[{ required: true, message: '请选择重置周期' }]}
-                  >
-                    <ResetSelect placeholder="请选择" allowClear />
-                  </Form.Item>
-                </>
-              )}
-              {marketSmsEnabled && providerType === 'ALIYUN' && (
-                <>
-                  <Form.Item
-                    label="访问密钥 ID"
-                    name={['extras', 'marketSms', 'ACCESS_KEY_ID']}
-                    rules={[{ required: true, message: '请输入访问密钥 ID' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="访问密钥 Secret"
-                    name={['extras', 'marketSms', 'SECRET_KEY']}
-                    rules={[{ required: true, message: '请输入访问密钥 Secret' }]}
-                  >
-                    <Input placeholder="请输入" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="签名"
-                    name={['channelConfig', 'marketSms', 'signatures']}
-                    rules={[{ required: true, message: '请输入签名' }]}
-                  >
-                    <Input placeholder="请输入,以英文逗号分割" allowClear />
-                  </Form.Item>
-                  <Form.Item
-                    label="限额"
-                    name={['channelConfig', 'marketSms', 'limit']}
-                    rules={[{ required: true, message: '请输入限额' }]}
-                  >
-                    <InputNumber placeholder="请输入" min={0} />
-                  </Form.Item>
-                  <Form.Item label="已使用" name={['channelConfig', 'marketSms', 'used']}>
-                    <InputNumber placeholder="请输入" min={0} />
-                  </Form.Item>
-                  <Form.Item
-                    label="重置周期"
-                    name={['channelConfig', 'marketSms', 'reset']}
-                    rules={[{ required: true, message: '请选择重置周期' }]}
-                  >
-                    <ResetSelect placeholder="请选择" allowClear />
-                  </Form.Item>
-                </>
-              )}
+              {marketSmsEnabled && providerType === 'HUOSHANYUN' && <HuoshanyunSmsGroup prefix="marketSms" />}
+              {marketSmsEnabled && providerType === 'ALIYUN' && <AliyunSmsGroup prefix="marketSms" />}
+            </>
+          )}
+          {['NODEMAILER', 'POSTMARK'].includes(providerType) && (
+            <>
+              <Form.Item label="是否启用电子邮件" name={['channelConfig', 'email', 'enabled']}>
+                <Switch defaultValue={null} />
+              </Form.Item>
+              {emailEnabled && providerType === 'NODEMAILER' && <NodemailerEmailGroup prefix="email" />}
+              {emailEnabled && providerType === 'POSTMARK' && <PostmarkEmailGroup prefix="email" />}
+              <Form.Item label="是否启用营销邮件" name={['channelConfig', 'marketEmail', 'enabled']}>
+                <Switch defaultValue={null} />
+              </Form.Item>
+              {marketEmailEnabled && providerType === 'NODEMAILER' && <NodemailerEmailGroup prefix="marketEmail" />}
+              {marketEmailEnabled && providerType === 'POSTMARK' && <PostmarkEmailGroup prefix="marketEmail" />}
             </>
           )}
           <Form.Item wrapperCol={{ offset: 5 }}>

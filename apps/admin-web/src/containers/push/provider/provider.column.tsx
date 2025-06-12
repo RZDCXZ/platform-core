@@ -53,6 +53,8 @@ export const getProviderColumns = (props: ProviderColumnsProps): AdColumnsType<P
         const transformedKeys = keys.map((key) => {
           if (key === 'sms') return 'SMS';
           if (key === 'marketSms') return 'MKTSMS';
+          if (key === 'email') return 'EMAIL';
+          if (key === 'marketEmail') return 'MKTEMAIL';
           return key;
         });
         return toChannelTypeText(transformedKeys);
