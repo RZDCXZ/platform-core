@@ -1,9 +1,7 @@
 import { CloseOutlined } from '@ant-design/icons';
 import { Button, Divider, Flex, Form, Input } from 'antd';
 
-import { SubFormProps } from './message.channels.form';
-
-const SMSForm: React.FC = ({ parentField }: SubFormProps) => {
+const SMSForm: React.FC = ({ parentField }: any) => {
   return (
     <Form.List name={[parentField, 'languageItems']}>
       {(fields, { add, remove }) => {

@@ -54,7 +54,6 @@ import { cookFigurineCards } from 'src/features/mock/mock/figurine-card';
 import { cookFigurineCardGenRecords } from 'src/features/mock/mock/figurine-card-gen-record';
 import { cookPartner } from 'src/features/mock/mock/partner';
 import { cookPortalWebsiteConfig } from 'src/features/mock/mock/portal';
-import { cookPushChannels } from 'src/features/mock/mock/push/channels';
 import { cookDeliveryRecords } from 'src/features/mock/mock/push/delivery-record';
 import { cookPushDevices } from 'src/features/mock/mock/push/device';
 import { cookPushMessages } from 'src/features/mock/mock/push/message';
@@ -219,12 +218,6 @@ const initState: State = {
       name: '初始化 PUSH 提供商',
       status: 'waiting',
       handle: cookPushProviders,
-    },
-    {
-      id: 'init-push-channels',
-      name: '初始化 PUSH 渠道',
-      status: 'waiting',
-      handle: cookPushChannels,
     },
     {
       id: 'init-push-messages',

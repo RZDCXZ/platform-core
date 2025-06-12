@@ -5,9 +5,7 @@ import TextArea from 'antd/lib/input/TextArea';
 import { CommonUploader } from 'src/components/uploader';
 import { AppPushActionRadio } from 'src/features/push/message';
 
-import { SubFormProps } from './message.channels.form';
-
-const AppPushForm: React.FC = ({ parentField }: SubFormProps) => {
+const AppPushForm: React.FC = ({ parentField }: any) => {
   return (
     <Form.List name={[parentField, 'languageItems']}>
       {(fields, { add, remove }) => {

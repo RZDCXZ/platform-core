@@ -18,7 +18,6 @@ import {
 import { ProjectSelect } from 'src/features/push/project';
 import { ApiError, passPushApiErrors } from 'src/services';
 
-import MessageChannelsForm from './message.channels.form';
 import MessageSendModal from './message.sendModal';
 
 const MessageEditor: React.FC = () => {
@@ -175,7 +174,6 @@ const MessageEditor: React.FC = () => {
           <Form.Item label="收件人" name="recipients">
             <RecipientInput form={form} />
           </Form.Item>
-          <MessageChannelsForm form={form} />
 
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space size="middle">
