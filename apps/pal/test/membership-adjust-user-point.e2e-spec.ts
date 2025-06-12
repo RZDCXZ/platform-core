@@ -12,7 +12,6 @@ import { settings } from "src/config";
 import {
   DeviceLogModule,
   DeviceLogService,
-  DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
@@ -116,7 +115,6 @@ describe("membership adjust user point (e2e)", () => {
     await delay(1000);
     // 校验Log
     let logs = await deviceLogService.list({
-      source: DeviceLogSource.SYSTEM,
       type: [DeviceLogType.USER_POINT_ADDED],
       userId: user.id,
       _sort: "-createAt",
@@ -146,7 +144,6 @@ describe("membership adjust user point (e2e)", () => {
     await delay(1000);
     // 校验Log
     logs = await deviceLogService.list({
-      source: DeviceLogSource.SYSTEM,
       type: [DeviceLogType.USER_POINT_SUBTRACTED],
       userId: user.id,
       _sort: "-createAt",

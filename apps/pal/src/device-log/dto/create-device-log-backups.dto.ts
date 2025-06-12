@@ -85,13 +85,6 @@ export class CreateDeviceLogBackupDto {
   chatTopicIds?: string;
 
   /**
-   * 报告 ID
-   */
-  @IsOptional()
-  @IsMongoId()
-  reportIds?: string;
-
-  /**
    * 成就 ID
    */
   @IsOptional()

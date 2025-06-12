@@ -19,7 +19,7 @@ export enum PalAppDeviceLogSource {
   /**
    * 用户
    */
-  USER = "User",
+  USER = "USER",
   /**
    * AIOT
    */
@@ -27,7 +27,7 @@ export enum PalAppDeviceLogSource {
   /**
    * 系统
    */
-  SYSTEM = "system",
+  SYSTEM = "SYSTEM",
 }
 
 export const PalAppDeviceLogType: { [K in DeviceLogType]: K } = {
@@ -95,13 +95,6 @@ export class PalAppPointBalanceChangeDoc {
   characterId?: string;
 
   /**
-   * 报告 ID
-   */
-  @IsOptional()
-  @IsMongoId()
-  reportId?: string;
-
-  /**
    * 成就 ID
    */
   @IsOptional()
@@ -134,9 +127,6 @@ export class PalAppPointBalanceChange extends IntersectionType(
     }
     if (deviceLog.characterIds?.length) {
       palAppVirtualDeviceLog.characterId = deviceLog.characterIds[0];
-    }
-    if (deviceLog.reportIds?.length) {
-      palAppVirtualDeviceLog.reportId = deviceLog.reportIds[0];
     }
     if (deviceLog.achievementIds?.length) {
       palAppVirtualDeviceLog.achievementId = deviceLog.achievementIds[0];

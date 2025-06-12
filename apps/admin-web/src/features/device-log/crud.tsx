@@ -59,6 +59,7 @@ export const deviceLogTypeUiList = [
   { value: DeviceLogType.USER_POINT_ADDED, text: '积分增加' },
   { value: DeviceLogType.USER_POINT_SUBTRACTED, text: '积分减少' },
   { value: DeviceLogType.UFT_OWNERSHIP_CHANED, text: '小塑像所有权变更' },
+  { value: DeviceLogType.VD_EPITHET_UPDATED, text: '称号' },
 ];
 export const toDeviceLogTypeText = (type: DeviceLogType) =>
   deviceLogTypeUiList.find((item) => item.value === type)?.text;
@@ -114,11 +115,11 @@ export const toDeviceLogTopic = (log: DeviceLog) => {
   const payload = JSON.parse(log.payload || '{}');
   switch (log.type) {
     case DeviceLogType.VD_BINDING_CHANGED:
-      if (payload?.prevDeviceId && payload?.afterDeviceId) {
+      if (payload?.prevGearId && payload?.afterGearId) {
         topic = '换绑设备';
-      } else if (payload?.prevDeviceId && !payload?.afterDeviceId) {
+      } else if (payload?.prevGearId && !payload?.afterGearId) {
         topic = '解绑设备';
-      } else if (!payload?.prevDeviceId && payload?.afterDeviceId) {
+      } else if (!payload?.prevGearId && payload?.afterGearId) {
         topic = '绑定设备';
       } else {
         topic = '其他';
@@ -166,6 +167,9 @@ export const toDeviceLogTopic = (log: DeviceLog) => {
       break;
     case DeviceLogType.VD_JT_UPDATED:
       topic = '更新了荣格评分';
+      break;
+    case DeviceLogType.VD_EPITHET_UPDATED:
+      topic = '更新了称号';
       break;
     case DeviceLogType.VD_REPORT_CREATED:
       topic = '创建了一份报告';

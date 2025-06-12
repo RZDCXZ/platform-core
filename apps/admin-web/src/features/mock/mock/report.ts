@@ -65,16 +65,9 @@ export const cookReports = async (count: number = 10) => {
 
   await Promise.all(
     randomReports.map(async ({ dto, userId }) =>
-      pal.createReport(
-        {
-          body: dto,
-        },
-        {
-          headers: {
-            'x-service-run-as': userId,
-          },
-        }
-      )
+      pal.createReport({
+        body: dto,
+      })
     )
   );
 };

@@ -2,7 +2,7 @@ import { fakerZH_CN as faker } from '@faker-js/faker';
 import { DeviceLog, DeviceLogSource, DeviceLogType } from '@haivivi/pal-sdk-ts';
 import { range } from 'lodash';
 
-import { pal } from 'src/services';
+import { getSession, pal } from 'src/services';
 
 export const cookDeviceLogs = async (count: number = 1000) => {
   const virtualDevicesResp = await pal.listVirtualDevices({
@@ -10,6 +10,8 @@ export const cookDeviceLogs = async (count: number = 1000) => {
   });
 
   const virtualDevices = virtualDevicesResp.data.filter((item) => item.gearId);
+
+  const session = getSession();
 
   await Promise.all(
     range(count).map(async () => {
@@ -22,7 +24,7 @@ export const cookDeviceLogs = async (count: number = 1000) => {
           body: {
             source: DeviceLogSource.AIOT,
             type: DeviceLogType.AIOT_INPUT_MESSAGE,
-            userId: vd.uid,
+            userId: session.user.id,
             userIds: [vd.uid],
             virtualDeviceIds: [vd.id],
             gearIds: [vd.gearId],
@@ -46,7 +48,7 @@ export const cookDeviceLogs = async (count: number = 1000) => {
           body: {
             source: DeviceLogSource.AIOT,
             type: DeviceLogType.AITO_OUTPUT_MESSAGE,
-            userId: vd.uid,
+            userId: session.user.id,
             userIds: [vd.uid],
             virtualDeviceIds: [vd.id],
             gearIds: [vd.gearId],
@@ -72,7 +74,7 @@ export const cookDeviceLogs = async (count: number = 1000) => {
           body: {
             source: DeviceLogSource.AIOT,
             type: DeviceLogType.AITO_INPUT_COMMAND,
-            userId: vd.uid,
+            userId: session.user.id,
             userIds: [vd.uid],
             virtualDeviceIds: [vd.id],
             gearIds: [vd.gearId],
@@ -94,7 +96,7 @@ export const cookDeviceLogs = async (count: number = 1000) => {
           body: {
             source: DeviceLogSource.AIOT,
             type: DeviceLogType.AITO_OUTPUT_COMMAND,
-            userId: vd.uid,
+            userId: session.user.id,
             userIds: [vd.uid],
             virtualDeviceIds: [vd.id],
             gearIds: [vd.gearId],

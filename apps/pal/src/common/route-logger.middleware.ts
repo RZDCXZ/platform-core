@@ -12,7 +12,6 @@ export class RouteLoggerMiddleware implements NestMiddleware {
     const startAt = process.hrtime();
     const { ip, method, originalUrl } = request;
     const userAgent = request.get("user-agent") || "";
-    const runAs = request.headers["x-service-run-as"];
 
     debug(`request header: ${JSON.stringify(request.headers)}`);
 
@@ -23,7 +22,7 @@ export class RouteLoggerMiddleware implements NestMiddleware {
       const diff = process.hrtime(startAt);
       const responseTime = (diff[0] * 1e3 + diff[1] * 1e-6).toFixed();
       this.logger.log(
-        `${method} ${originalUrl} ${statusCode} ${responseTime}ms ${contentLength} - ${userAgent} ${ip} ${userId} x-service-run-as:${runAs}`,
+        `${method} ${originalUrl} ${statusCode} ${responseTime}ms ${contentLength} - ${userAgent} ${ip} ${userId}`,
       );
     });
 

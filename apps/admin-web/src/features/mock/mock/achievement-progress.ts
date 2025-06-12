@@ -49,16 +49,9 @@ export const cookAchievementProgress = async () => {
     progress.map(async ({ dto, userId }) =>
       setTimeout(
         () => {
-          pal.createAchievementProgress(
-            {
-              body: dto,
-            },
-            {
-              headers: {
-                'x-service-run-as': userId,
-              },
-            }
-          );
+          pal.createAchievementProgress({
+            body: dto,
+          });
         },
         faker.number.int({ min: 1000, max: 5000 })
       )

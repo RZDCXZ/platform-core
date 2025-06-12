@@ -134,14 +134,6 @@ export class DeviceLogBackupDoc {
   chatTopicIds?: string[];
 
   /**
-   * 报告 ID 数组
-   */
-  @IsOptional()
-  @IsMongoId({ each: true })
-  @Prop()
-  reportIds?: string[];
-
-  /**
    * 成就 ID 数组
    */
   @IsOptional()

@@ -5,9 +5,6 @@ import { DeviceGenRecordStatus, StockTxnOutboundType } from '@haivivi/pms-sdk-ts
 import { PAL_PROJECT_KEY } from 'src/config';
 import { aiot, pms } from 'src/services';
 
-// eslint-disable-next-line import/order
-import { getEmployeeWithToken } from '..';
-
 async function createMultipleDeviceGenRecords(count: number = 10) {
   const deviceMfrsResp = await pms.listDeviceMfrs({ _limit: 1000 });
   const deviceMfrs = deviceMfrsResp.data;
@@ -58,7 +55,6 @@ async function createMultipleDeviceGenRecords(count: number = 10) {
 export const cookDevices = async (count: number = 30) => {
   await createMultipleDeviceGenRecords(15);
 
-  const users = await getEmployeeWithToken();
   const deviceDevicesResp = await pms.listDevices({ _limit: 1000 });
   const tempDevices = deviceDevicesResp.data;
   await Promise.all(
@@ -70,7 +66,6 @@ export const cookDevices = async (count: number = 30) => {
           sn: item.sn,
         },
       });
-      const user = faker.helpers.arrayElement(users);
       if (faker.datatype.boolean()) {
         pms.outboundDevice(
           {
@@ -79,11 +74,6 @@ export const cookDevices = async (count: number = 30) => {
               outboundType: faker.helpers.arrayElement(Object.values(StockTxnOutboundType)),
             },
           },
-          {
-            headers: {
-              'x-service-run-as': user.id,
-            },
-          }
         );
       } else {
         pms.inboundDevice(
@@ -91,11 +81,6 @@ export const cookDevices = async (count: number = 30) => {
             deviceIdOrSN: item.id,
             body: {},
           },
-          {
-            headers: {
-              'x-service-run-as': user.id,
-            },
-          }
         );
       }
     })

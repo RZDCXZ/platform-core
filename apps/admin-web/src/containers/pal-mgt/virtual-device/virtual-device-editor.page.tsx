@@ -131,9 +131,12 @@ const VirtualDeviceEditorPage: React.FC = () => {
           <Form.Item label="角色" name="characterId">
             <CharacterSelect placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="聊天主题" name="chatTopicId">
-            <ChatTopicSelect placeholder="请选择" />
-          </Form.Item>
+          {isEdit ? (
+            <Form.Item label="聊天主题" name="chatTopicId">
+              <ChatTopicSelect placeholder="请选择" />
+            </Form.Item>
+          ) : null}
+
           <Form.Item label="角色性别" name="gender">
             <GenderRadio />
           </Form.Item>

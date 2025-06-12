@@ -27,7 +27,7 @@ export enum PalAppUFTLogSource {
   /**
    * 系统
    */
-  SYSTEM = "system",
+  SYSTEM = "SYSTEM",
 }
 
 export const PalAppUFTLogType: { [K in DeviceLogType]: K } = {
@@ -102,13 +102,6 @@ export class PalAppUFTLogDoc {
   chatTopicId?: string;
 
   /**
-   * 报告 ID
-   */
-  @IsOptional()
-  @IsMongoId()
-  reportId?: string;
-
-  /**
    * 成就 ID
    */
   @IsOptional()
@@ -149,9 +142,6 @@ export class PalAppUFTLog extends IntersectionType(
     }
     if (deviceLog.characterIds?.length) {
       palAppUFTLog.characterId = deviceLog.characterIds[0];
-    }
-    if (deviceLog.reportIds?.length) {
-      palAppUFTLog.reportId = deviceLog.reportIds[0];
     }
     if (deviceLog.achievementIds?.length) {
       palAppUFTLog.achievementId = deviceLog.achievementIds[0];

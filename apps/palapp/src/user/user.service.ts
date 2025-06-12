@@ -263,7 +263,7 @@ export class UserService {
           PalAppDeviceLogType.USER_POINT_ADDED,
           PalAppDeviceLogType.USER_POINT_SUBTRACTED,
         ],
-        userId: uid,
+        userIds: [uid],
         ...query,
       } as ListDeviceLogsData,
     });

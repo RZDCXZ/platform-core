@@ -41,16 +41,9 @@ export const cookFeedbacks = async () => {
     feedbacks.map(async ({ dto, userId }) =>
       setTimeout(
         () => {
-          pal.createFeedback(
-            {
-              body: dto,
-            },
-            {
-              headers: {
-                'x-service-run-as': userId,
-              },
-            }
-          );
+          pal.createFeedback({
+            body: dto,
+          });
         },
         faker.number.int({ min: 1000, max: 5000 })
       )

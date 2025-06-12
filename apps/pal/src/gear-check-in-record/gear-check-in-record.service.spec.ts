@@ -221,7 +221,7 @@ describe("GearCheckInRecordService", () => {
         gearId,
         checkInAt: new Date("2025-01-01T00:00:00.000Z"),
       };
-      const gearCheckInRecord =
+      const { created: gearCheckInRecord } =
         await gearCheckInRecordService.create(toBeCreated);
       expect(gearCheckInRecord).toBeDefined();
       expect(gearCheckInRecord).toMatchObject(toBeCreated);
@@ -319,7 +319,7 @@ describe("GearCheckInRecordService", () => {
         gearId,
         checkInAt: new Date("2025-01-01T00:00:00.000Z"),
       };
-      const gearCheckInRecord =
+      const { created: gearCheckInRecord } =
         await gearCheckInRecordService.create(toBeCreated);
       const found = await gearCheckInRecordService.get(gearCheckInRecord.id);
       expect(found).toBeDefined();
@@ -342,11 +342,10 @@ describe("GearCheckInRecordService", () => {
         gearId,
         checkInAt: new Date("2025-01-01T00:00:00.000Z"),
       };
-      const gearCheckInRecord =
+      const { created: gearCheckInRecord } =
         await gearCheckInRecordService.create(toBeCreated);
-      const deleted = await gearCheckInRecordService.delete(
-        gearCheckInRecord.id,
-      );
+      const { gearCheckInRecord: deleted } =
+        await gearCheckInRecordService.delete(gearCheckInRecord.id);
       expect(deleted).toBeDefined();
       const membership = await membershipService.getByUId(
         gearCheckInRecord.userId,

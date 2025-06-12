@@ -27,7 +27,8 @@ import { Response } from "express";
 import { errCodes } from "src/common";
 import { DeviceLogType } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
-import { LogRecord } from "src/lib/log";
+import { CreateDeviceLogVdAchievementUpdatedDto } from "src/device-log/dto/create-device-log-vd-achievement-updated.dto";
+import { LogRecord, setDeviceLogContext } from "src/lib/log";
 
 import { AchievementProgressService } from "./achievement-progress.service";
 import { CreateAchievementProgressDto } from "./dto/create-achievement-progress.dto";
@@ -57,8 +58,32 @@ export class AchievementProgressController {
   })
   @Post()
   @LogRecord({ type: DeviceLogType.VD_ACHIEVEMENT_UPDATED })
-  create(@Body() createDto: CreateAchievementProgressDto) {
-    return this.achievementProgressService.create(createDto);
+  async create(
+    @Body() createDto: CreateAchievementProgressDto,
+    @Res() res: Response,
+  ) {
+    const achievementProgress =
+      await this.achievementProgressService.create(createDto);
+    const deviceLogContext: Omit<
+      CreateDeviceLogVdAchievementUpdatedDto,
+      "userId" | "source"
+    > = {
+      userIds: [achievementProgress.virtualDevice?.uid, createDto.uid],
+      virtualDeviceIds: [achievementProgress.virtualDevice?.id],
+      gearIds: [achievementProgress.virtualDevice?.gearId],
+      characterIds: [achievementProgress.virtualDevice?.characterId],
+      chatTopicIds: [achievementProgress.virtualDevice?.chatTopicId],
+      achievementIds: [achievementProgress.achievement?.id],
+      achievementTypeIds: [achievementProgress.achievementType?.id],
+      achievementProgressIds: [achievementProgress.id],
+      payload: {
+        virtualDeviceId: achievementProgress.virtualDevice?.id,
+        progressValue: createDto.progress,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(achievementProgress);
+    return achievementProgress;
   }
 
   /**

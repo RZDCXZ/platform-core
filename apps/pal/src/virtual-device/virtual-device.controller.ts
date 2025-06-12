@@ -22,6 +22,7 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { lodash } from "@repo/ts-utils/lodash";
 
 import { CharacterService } from "src/character";
 import { ChatTopicService } from "src/chat-topic";
@@ -30,7 +31,14 @@ import { settings } from "src/config";
 import { DeviceAuth } from "src/device-auth/entities/device-auth.entity";
 import { DeviceLogType } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
-import { LogRecord, LogRecordAction } from "src/lib/log";
+import { CreateDeviceLogVdBindingChangedDto } from "src/device-log/dto/create-device-log-vd-binding-changed.dto";
+import { CreateDeviceLogVdCreatedDto } from "src/device-log/dto/create-device-log-vd-created.dto";
+import { CreateDeviceLogVdDeletedDto } from "src/device-log/dto/create-device-log-vd-deleted.dto";
+import { CreateDeviceLogVdEpithetUpdatedDto } from "src/device-log/dto/create-device-log-vd-epithet-updated.dto";
+import { CreateDeviceLogVdJungTheoryUpdatedDto } from "src/device-log/dto/create-device-log-vd-jung-theory-updated.dto";
+import { CreateDeviceLogVdMitUpdatedDto } from "src/device-log/dto/create-device-log-vd-mit-updated.dto";
+import { CreateDeviceLogVdUpdatedDto } from "src/device-log/dto/create-device-log-vd-updated.dto";
+import { LogRecord, setDeviceLogContext } from "src/lib/log";
 
 import { BindDeviceDto } from "./dto/bind-virtual-device.dto";
 import { CountVirtualDevicesDto } from "./dto/count-virtual-devices.dto";
@@ -72,8 +80,43 @@ export class VirtualDeviceController {
   })
   @Post()
   @LogRecord({ type: DeviceLogType.VD_CREATED })
-  create(@Body() createDto: CreateVirtualDeviceDto) {
-    return this.virtualDeviceService.create(createDto);
+  async create(
+    @Body() createDto: CreateVirtualDeviceDto,
+    @Res() res: Response,
+  ) {
+    const data = await this.virtualDeviceService.create(createDto);
+    const deviceLogContext: Omit<
+      CreateDeviceLogVdCreatedDto,
+      "userId" | "source"
+    > = {
+      userIds: [data.uid],
+      virtualDeviceIds: [data.id],
+      gearIds: [data.gearId],
+      characterIds: [data.characterId],
+      chatTopicIds: [data.chatTopicId],
+      payload: {
+        virtualDeviceId: data.id,
+        virtualDevice: {
+          ...lodash.pick(data, [
+            "characterId",
+            "child",
+            "avatar",
+            "gender",
+            "name",
+            "prompt",
+            "story",
+            "voidId",
+            "chatSettings",
+            "privacySettings",
+          ]),
+          presetPromptIds: lodash.map(data.presetPrompts || [], "id"),
+        },
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(data);
+
+    return data;
   }
 
   /**
@@ -175,6 +218,7 @@ export class VirtualDeviceController {
   async update(
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() updateDto: UpdateVirtualDeviceDto,
+    @Res() res: Response,
   ) {
     const vdOrigin = await this.virtualDeviceService.get(virtualDeviceId);
     if (!vdOrigin)
@@ -236,6 +280,38 @@ export class VirtualDeviceController {
       );
     }
 
+    const deviceLogContext: Omit<
+      CreateDeviceLogVdUpdatedDto,
+      "userId" | "source"
+    > = {
+      userIds: [vdUpdated.uid],
+      virtualDeviceIds: [vdUpdated.id],
+      gearIds: [vdUpdated.gearId],
+      characterIds: [vdUpdated.characterId, vdOrigin.characterId],
+      chatTopicIds: [vdUpdated.chatTopicId, vdOrigin.chatTopicId],
+      payload: {
+        virtualDeviceId: vdUpdated.id,
+        updateReq: updateDto,
+        virtualDevice: {
+          ...lodash.pick(vdUpdated, [
+            "characterId",
+            "child",
+            "avatar",
+            "gender",
+            "name",
+            "prompt",
+            "story",
+            "voidId",
+            "chatSettings",
+            "privacySettings",
+          ]),
+          presetPromptIds: lodash.map(vdUpdated.presetPrompts || [], "id"),
+        },
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(vdUpdated);
+
     return vdUpdated;
   }
 
@@ -252,6 +328,7 @@ export class VirtualDeviceController {
   async updateMiTheory(
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() updateDto: UpdateVirtualDeviceMiTheoryDto,
+    @Res() res: Response,
   ) {
     const virtualDevice = await this.virtualDeviceService.updateMiTheory(
       virtualDeviceId,
@@ -268,6 +345,23 @@ export class VirtualDeviceController {
           },
         ],
       });
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogVdMitUpdatedDto,
+      "userId" | "source"
+    > = {
+      userIds: [virtualDevice.uid],
+      virtualDeviceIds: [virtualDevice.id],
+      gearIds: [virtualDevice.gearId],
+      characterIds: [virtualDevice.characterId],
+      chatTopicIds: [virtualDevice.chatTopicId],
+      payload: {
+        virtualDeviceId: virtualDevice.id,
+        mitScore: updateDto,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(virtualDevice);
     return virtualDevice;
   }
 
@@ -284,6 +378,7 @@ export class VirtualDeviceController {
   async updateJungTheory(
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() updateDto: UpdateVirtualDeviceJungTheoryDto,
+    @Res() res: Response,
   ) {
     const virtualDevice = await this.virtualDeviceService.updateJungTheory(
       virtualDeviceId,
@@ -300,6 +395,22 @@ export class VirtualDeviceController {
           },
         ],
       });
+    const deviceLogContext: Omit<
+      CreateDeviceLogVdJungTheoryUpdatedDto,
+      "userId" | "source"
+    > = {
+      userIds: [virtualDevice.uid],
+      virtualDeviceIds: [virtualDevice.id],
+      gearIds: [virtualDevice.gearId],
+      characterIds: [virtualDevice.characterId],
+      chatTopicIds: [virtualDevice.chatTopicId],
+      payload: {
+        virtualDeviceId: virtualDevice.id,
+        jungTheoryScore: updateDto,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(virtualDevice);
     return virtualDevice;
   }
 
@@ -316,6 +427,7 @@ export class VirtualDeviceController {
   async updateEpithet(
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() updateDto: UpdateVirtualDeviceEpithetDto,
+    @Res() res: Response,
   ) {
     const virtualDevice = await this.virtualDeviceService.updateEpithet(
       virtualDeviceId,
@@ -332,6 +444,23 @@ export class VirtualDeviceController {
           },
         ],
       });
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogVdEpithetUpdatedDto,
+      "userId" | "source"
+    > = {
+      userIds: [virtualDevice.uid],
+      virtualDeviceIds: [virtualDevice.id],
+      gearIds: [virtualDevice.gearId],
+      characterIds: [virtualDevice.characterId],
+      chatTopicIds: [virtualDevice.chatTopicId],
+      payload: {
+        virtualDeviceId: virtualDevice.id,
+        epithet: updateDto,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(virtualDevice);
     return virtualDevice;
   }
 
@@ -343,8 +472,27 @@ export class VirtualDeviceController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(":virtualDeviceId")
   @LogRecord({ type: DeviceLogType.VD_DELETED })
-  async delete(@Param("virtualDeviceId") virtualDeviceId: string) {
-    await this.virtualDeviceService.delete(virtualDeviceId);
+  async delete(
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Res() res: Response,
+  ) {
+    const vd = await this.virtualDeviceService.delete(virtualDeviceId);
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogVdDeletedDto,
+      "userId" | "source"
+    > = {
+      userIds: [vd.uid],
+      virtualDeviceIds: [vd.id],
+      gearIds: [vd.gearId],
+      characterIds: [vd.characterId],
+      chatTopicIds: [vd.chatTopicId],
+      payload: {
+        virtualDeviceId: vd.id,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json();
   }
 
   /**
@@ -464,7 +612,6 @@ export class VirtualDeviceController {
   @Post(":virtualDeviceId/@bind")
   @LogRecord({
     type: DeviceLogType.VD_BINDING_CHANGED,
-    action: LogRecordAction.BIND,
   })
   async bind(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -486,8 +633,23 @@ export class VirtualDeviceController {
       virtualDeviceId,
       bindDto.eid,
     );
-    res.set({ "after-gear-id": data.keyId }).json(data);
-
+    const deviceLogContext: Omit<
+      CreateDeviceLogVdBindingChangedDto,
+      "userId" | "source"
+    > = {
+      userIds: [virtualDevice.uid],
+      virtualDeviceIds: [virtualDevice.id],
+      gearIds: [virtualDevice.gearId, data.keyId],
+      characterIds: [virtualDevice.characterId],
+      chatTopicIds: [virtualDevice.chatTopicId],
+      payload: {
+        virtualDeviceId: virtualDevice.id,
+        prevGearId: null,
+        afterGearId: data.keyId,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(data);
     return data;
   }
 
@@ -504,7 +666,6 @@ export class VirtualDeviceController {
   @Post(":virtualDeviceId/@unbind")
   @LogRecord({
     type: DeviceLogType.VD_BINDING_CHANGED,
-    action: LogRecordAction.UNBIND,
   })
   async unbind(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -558,7 +719,27 @@ export class VirtualDeviceController {
     // 在虚拟设备中移除设备信息
     await this.virtualDeviceService.unbind(virtualDevice.id);
 
-    res.set({ "pre-gear-id": gear.id }).json();
+    const deviceLogContext: Omit<
+      CreateDeviceLogVdBindingChangedDto,
+      "userId" | "source"
+    > = {
+      userIds: [virtualDevice.uid],
+      virtualDeviceIds: [virtualDevice.id],
+      gearIds: [virtualDevice.gearId],
+      characterIds: virtualDevice.characterId
+        ? [virtualDevice.characterId]
+        : [],
+      chatTopicIds: virtualDevice.chatTopicId
+        ? [virtualDevice.chatTopicId]
+        : [],
+      payload: {
+        virtualDeviceId: virtualDevice.id,
+        prevGearId: gear.id,
+        afterGearId: null,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json();
   }
 
   /**

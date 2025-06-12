@@ -27,8 +27,10 @@ import { RequestWithPassport } from "src/auth";
 import { ByWhoInterceptor } from "src/auth/by-who.interceptor";
 import { errCodes } from "src/common";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
+import { CreateDeviceLogUftChanedDto } from "src/device-log/dto/create-device-log-uft-chaned.dto";
 import { DeviceLogType } from "src/device-log/entities/device-log.entity";
-import { LogRecord, LogRecordAction } from "src/lib/log";
+import { UftOwnershipChangedType } from "src/device-log/entities/payload-uft-chaned.entity";
+import { LogRecord, setDeviceLogContext } from "src/lib/log";
 
 import { CreateFigurineCardDto } from "./dto/create-figurine-card.dto";
 import { ListFigurineCardQuery } from "./dto/list-figurine-card.dto";
@@ -116,7 +118,6 @@ export class FigurineCardController {
   @Post(":searchCriteria/@redeem")
   @LogRecord({
     type: DeviceLogType.UFT_OWNERSHIP_CHANED,
-    action: LogRecordAction.UFT_MINT,
   })
   async redeemByCode(
     @Param("searchCriteria") searchCriteria: string,
@@ -130,13 +131,22 @@ export class FigurineCardController {
         req.user.subject,
         body,
       );
-    res
-      .set({
-        "owner-pal-id": palId,
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogUftChanedDto,
+      "userId" | "source"
+    > = {
+      userIds: [figurineCard.useBy],
+      userFigurineTokenIds: [figurineCard.uftId],
+      characterIds: [figurineCard.figurine?.character?.id],
+      payload: {
+        type: UftOwnershipChangedType.MINT,
         owner: figurineCard.useBy,
-        "uft-id": figurineCard.uftId,
-      })
-      .json(figurineCard);
+        ownerPalId: palId,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(figurineCard);
     return figurineCard;
   }
 

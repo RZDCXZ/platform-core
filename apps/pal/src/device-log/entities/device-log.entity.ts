@@ -22,7 +22,7 @@ export enum DeviceLogSource {
   /**
    * 用户
    */
-  USER = "User",
+  USER = "USER",
   /**
    * AIOT
    */
@@ -30,7 +30,7 @@ export enum DeviceLogSource {
   /**
    * 系统
    */
-  SYSTEM = "system",
+  SYSTEM = "SYSTEM",
 }
 
 export enum DeviceLogType {
@@ -200,14 +200,6 @@ export class DeviceLogDoc {
   @IsMongoId({ each: true })
   @Prop()
   chatTopicIds?: string[];
-
-  /**
-   * 报告 ID 数组
-   */
-  @IsOptional()
-  @IsMongoId({ each: true })
-  @Prop()
-  reportIds?: string[];
 
   /**
    * 成就 ID 数组

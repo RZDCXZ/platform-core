@@ -21,9 +21,12 @@ import {
 import { Request, Response } from "express";
 
 import { errCodes } from "src/common";
+import { settings } from "src/config";
 import { DeviceLogType } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
-import { LogRecord, LogRecordAction } from "src/lib/log";
+import { CreateDeviceLogUserPointUpdatedDto } from "src/device-log/dto/create-device-log-user-point-updated.dto";
+import { UserPointUpdateType } from "src/device-log/entities/payload-user-point-updated.entity";
+import { LogRecord, setDeviceLogContext } from "src/lib/log";
 
 import { CreateUserCheckInRecordDto } from "./dto/create-user-check-in-record.dto";
 import { ListUserCheckInRecordQuery } from "./dto/list-user-check-in-record.dto";
@@ -50,14 +53,33 @@ export class UserCheckInRecordController {
   @Post()
   @LogRecord({
     type: DeviceLogType.USER_POINT_ADDED,
-    action: LogRecordAction.USER_CHECK_IN,
   })
-  create(@Body() createDto: CreateUserCheckInRecordDto, @Req() req: Request) {
+  async create(
+    @Body() createDto: CreateUserCheckInRecordDto,
+    @Req() req: Request,
+    @Res() res: Response,
+  ) {
     const { ip } = req;
     const userAgent = req.get("user-agent");
     createDto.checkInIp = createDto.checkInIp || ip;
     createDto.userAgent = createDto.userAgent || userAgent;
-    return this.userCheckInRecordService.create(createDto);
+    const record = await this.userCheckInRecordService.create(createDto);
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogUserPointUpdatedDto,
+      "userId" | "source"
+    > = {
+      userIds: [record.userId],
+      payload: {
+        userId: record.userId,
+        type: UserPointUpdateType.USER_CHECK_IN,
+        userCheckInRecordId: record.id,
+        amount: settings.checkInPoint,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(record);
+    return record;
   }
 
   /**
@@ -119,11 +141,29 @@ export class UserCheckInRecordController {
   @Delete(":userCheckInRecordId")
   @LogRecord({
     type: DeviceLogType.USER_POINT_SUBTRACTED,
-    action: LogRecordAction.USER_CHECK_IN,
   })
-  async delete(@Param("userCheckInRecordId") userCheckInRecordId: string) {
+  async delete(
+    @Param("userCheckInRecordId") userCheckInRecordId: string,
+    @Res() res: Response,
+  ) {
     const userCheckInRecord =
-      this.userCheckInRecordService.delete(userCheckInRecordId);
+      await this.userCheckInRecordService.delete(userCheckInRecordId);
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogUserPointUpdatedDto,
+      "userId" | "source"
+    > = {
+      userIds: [userCheckInRecord.userId],
+      payload: {
+        userId: userCheckInRecord.userId,
+        type: UserPointUpdateType.USER_CHECK_IN,
+        userCheckInRecordId: userCheckInRecord.id,
+        amount: settings.checkInPoint,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(userCheckInRecord);
+
     return userCheckInRecord;
   }
 }

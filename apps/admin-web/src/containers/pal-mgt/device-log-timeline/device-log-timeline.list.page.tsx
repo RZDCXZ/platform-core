@@ -261,7 +261,6 @@ const DeviceLogTimelineListPage: React.FC = () => {
           'virtualDeviceIds',
           'gearIds',
           'characterIds',
-          'reportIds',
           'achievementIds',
           'achievementTypeIds',
           'achievementProgressIds',

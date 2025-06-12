@@ -51,12 +51,6 @@ export const deviceLogSearchItems: SearchFormItem[] = [
     rules: [{ validator: validateMongoId, message: '请输入有效的角色ID' }],
   },
   {
-    label: '报告',
-    name: 'reportIds',
-    element: <Input placeholder="请输入报告ID" allowClear />,
-    rules: [{ validator: validateMongoId, message: '请输入有效的报告ID' }],
-  },
-  {
     label: '成就',
     name: 'achievementIds',
     element: <Input placeholder="请输入成就ID" allowClear />,

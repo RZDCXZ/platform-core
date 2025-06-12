@@ -28,7 +28,8 @@ import { Public, RequestWithPassport } from "src/auth";
 import { errCodes } from "src/common";
 import { DeviceLogType } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
-import { LogRecord, LogRecordAction } from "src/lib/log";
+import { CreateDeviceLogVdBindingChangedDto } from "src/device-log/dto/create-device-log-vd-binding-changed.dto";
+import { LogRecord, setDeviceLogContext } from "src/lib/log";
 import { VirtualDeviceService } from "src/virtual-device";
 
 import { DeviceAuthService } from "./device-auth.service";
@@ -62,7 +63,6 @@ export class DeviceAuthController {
   @HttpCode(200)
   @LogRecord({
     type: DeviceLogType.VD_BINDING_CHANGED,
-    action: LogRecordAction.BIND,
   })
   async setup(
     @Request() req: RequestWithPassport,
@@ -101,7 +101,24 @@ export class DeviceAuthController {
     }
 
     const data = await this.virtualDeviceService.bindDevice(vid, eid);
-    res.set({ "after-gear-id": data.keyId }).json(data);
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogVdBindingChangedDto,
+      "userId" | "source"
+    > = {
+      userIds: [uid],
+      virtualDeviceIds: [vid],
+      gearIds: [virtualDevice.gearId, data.keyId],
+      characterIds: [virtualDevice.characterId],
+      chatTopicIds: [virtualDevice.chatTopicId],
+      payload: {
+        virtualDeviceId: vid,
+        prevGearId: null,
+        afterGearId: data.keyId,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(data);
     return data;
   }
 
