@@ -6,7 +6,17 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
-import { apiErrorMap, createMessage, getMessage, Message, updateMessage } from 'src/features/push/message';
+import {
+  apiErrorMap,
+  createMessage,
+  EmailMsgChannelConfig,
+  getMessage,
+  Message,
+  MktEmailMsgChannelConfig,
+  MktSmsMsgChannelConfig,
+  SmsMsgChannelConfig,
+  updateMessage,
+} from 'src/features/push/message';
 import { ProjectSelect } from 'src/features/push/project';
 import { ApiError, passPushApiErrors } from 'src/services';
 
@@ -139,13 +149,35 @@ const MessageEditor: React.FC = () => {
         tags: data.tags ? data.tags.join(',') : undefined,
         scheduledAt: dayjs(data.scheduledAt),
         expiresAt: dayjs(data.expiresAt),
-        channelConfig: data.channelConfig?.map((item) => ({
-          channelType: item.channelType,
-          channelConfig: {
-            signature: item.signature,
-            smsTemplateId: item.smsTemplateId,
-          },
-        })),
+        channelConfig: data.channelConfig?.map((item) => {
+          // 根据渠道类型返回不同的配置结构
+          const baseConfig = {
+            channelType: item.channelType,
+          };
+
+          switch (item.channelType) {
+            case 'SMS':
+            case 'MKTSMS':
+              return {
+                ...baseConfig,
+                channelConfig: {
+                  signature: (item as SmsMsgChannelConfig | MktSmsMsgChannelConfig).signature,
+                  smsTemplateId: (item as SmsMsgChannelConfig | MktSmsMsgChannelConfig).smsTemplateId,
+                },
+              };
+            case 'EMAIL':
+            case 'MKTEMAIL':
+              return {
+                ...baseConfig,
+                channelConfig: {
+                  emailType: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).emailType,
+                  content: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).content,
+                },
+              };
+            default:
+              return baseConfig;
+          }
+        }),
         projectId: data.project.id,
         recipient: data.recipient ? data.recipient.join(',') : undefined,
       }

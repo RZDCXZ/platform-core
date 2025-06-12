@@ -2,7 +2,14 @@ import { Card, Descriptions, Flex } from 'antd';
 import { isArray } from 'lodash';
 import { Link, useOutletContext } from 'react-router-dom';
 
-import { toMessageChannelLable, toMessageStatusText } from 'src/features/push/message';
+import {
+  EmailMsgChannelConfig,
+  MktEmailMsgChannelConfig,
+  MktSmsMsgChannelConfig,
+  SmsMsgChannelConfig,
+  toMessageChannelLable,
+  toMessageStatusText,
+} from 'src/features/push/message';
 import { ymdhms } from 'src/lib/lang/time';
 
 import { OutletContextData } from './type';
@@ -60,6 +67,8 @@ function MessageInfoPage() {
             switch (channel.channelType) {
               case 'SMS':
               case 'MKTSMS':
+                // 类型断言确保属性存在
+                const smsChannel = channel as SmsMsgChannelConfig | MktSmsMsgChannelConfig;
                 return (
                   <Card
                     key={idx}
@@ -69,12 +78,12 @@ function MessageInfoPage() {
                     bodyStyle={{ paddingBottom: 16 }}
                   >
                     <Descriptions column={1}>
-                      <Descriptions.Item label="渠道类型">{String(channel.channelType)}</Descriptions.Item>
+                      <Descriptions.Item label="渠道类型">{smsChannel.channelType}</Descriptions.Item>
                       <Descriptions.Item label="短信模板ID">
-                        {channel.smsTemplateId ? String(channel.smsTemplateId) : '--'}
+                        {smsChannel.smsTemplateId ? smsChannel.smsTemplateId : '--'}
                       </Descriptions.Item>
                       <Descriptions.Item label="签名">
-                        {channel.signature ? String(channel.signature) : '--'}
+                        {smsChannel.signature ? smsChannel.signature : '--'}
                       </Descriptions.Item>
                     </Descriptions>
                   </Card>
@@ -82,6 +91,8 @@ function MessageInfoPage() {
 
               case 'EMAIL':
               case 'MKTEMAIL':
+                // 类型断言确保属性存在
+                const emailChannel = channel as EmailMsgChannelConfig | MktEmailMsgChannelConfig;
                 return (
                   <Card
                     key={idx}
@@ -91,12 +102,12 @@ function MessageInfoPage() {
                     bodyStyle={{ paddingBottom: 16 }}
                   >
                     <Descriptions column={1}>
-                      <Descriptions.Item label="渠道类型">{String(channel.channelType)}</Descriptions.Item>
+                      <Descriptions.Item label="渠道类型">{emailChannel.channelType}</Descriptions.Item>
                       <Descriptions.Item label="邮件类型">
-                        {channel.emailType ? String(channel.emailType) : '--'}
+                        {emailChannel.emailType ? emailChannel.emailType : '--'}
                       </Descriptions.Item>
                       <Descriptions.Item label="内容">
-                        {channel.content ? String(channel.content) : '--'}
+                        {emailChannel.content ? emailChannel.content : '--'}
                       </Descriptions.Item>
                     </Descriptions>
                   </Card>

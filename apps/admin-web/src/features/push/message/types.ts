@@ -5,9 +5,6 @@ import { SMSTemplate } from '../sms-template';
 export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'REVOKED' | 'EXPIRED' | 'DELETED';
 export type MessagePushActionEnum = 'URL' | 'INTERNAL_ACTION';
 export type EmailType = 'NODEMAILER' | 'POSTMARK';
-export type SchemaMixed = {
-  [key: string]: unknown;
-};
 
 export type AppPushContentAction = {
   type: MessagePushActionEnum;
@@ -27,9 +24,6 @@ export type AppPushContentLanguageItem = {
   displayStyle?: string;
   extras?: string;
 };
-export type AppPushContent = {
-  languageItems: Array<AppPushContentLanguageItem>;
-};
 export type InboxContentLanguageItem = {
   languageCode: string;
   title: string;
@@ -40,9 +34,6 @@ export type InboxContentLanguageItem = {
   isPinned?: boolean;
   expireAfter?: number;
   extras?: string;
-};
-export type InboxContent = {
-  languageItems: Array<InboxContentLanguageItem>;
 };
 export type EmailAttachment = {
   name: string;
@@ -69,38 +60,13 @@ export type SMSContentLanguageItem = {
   smsTemplateId?: string;
   variables?: string;
 };
-export type SMSContent = {
-  languageItems: Array<SMSContentLanguageItem>;
-};
-export type EmailContent = {
-  languageItems: Array<EmailContentLanguageItem>;
-};
-export type MessageContent = {
-  appPush?: AppPushContent;
-  inbox?: InboxContent;
-  sms?: SMSContent;
-  email?: EmailContent;
-};
+
 export type MessageStatusSummary = {
   recipientCount: number;
   sentCount: number;
   deliveredCount: number;
   readCount: number;
   failedCount: number;
-};
-export type LastActiveTime = {
-  start?: Date;
-  end?: Date;
-};
-export type RecipientFilter = {
-  lastActiveTime?: LastActiveTime;
-  platform?: Array<string>;
-};
-export type MessageRecipients = {
-  userIds?: Array<string>;
-  groupIds?: Array<string>;
-  tags?: Array<string>;
-  filter?: RecipientFilter;
 };
 
 export type SmsMsgChannelConfig = {
@@ -136,7 +102,7 @@ export interface Message {
   scheduledAt?: Date;
   expiresAt?: Date;
   recipient?: Array<string>;
-  channelConfig?: Array<{ [key: string]: unknown }>;
+  channelConfig: Array<SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig>;
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -200,7 +166,7 @@ export type CreateMessageDto = {
 
 export type UpdateMessageDto = {
   projectId?: string;
-  channelConfig: Array<SchemaMixed>;
+  channelConfig: Array<SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig>;
   publish: boolean;
   tags?: Array<string>;
   recipient?: Array<string>;
