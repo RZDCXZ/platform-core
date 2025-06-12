@@ -132,7 +132,7 @@ export const mockRecipient = (
   }) as unknown as CreateRecipientDto;
 
 const mockMessage = (projectId: string): CreateMessageDto => ({
-  projectId,
+  project: projectId,
   title: faker.string.alphanumeric(),
   tags: [faker.string.alphanumeric()],
   recipient: [], // 空数组表示给项目下所有收件人发送

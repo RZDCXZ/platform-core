@@ -1,5 +1,5 @@
 {
-  "hash": "5a7818a39e3337f56eb7e8aff7ef85785ab99dff84e029e92a176f55675e97a1",
+  "hash": "82c6bdb8d0afee5a1f00dd65a20d3f4dba785edcc56ec63d69123d07cf727ab5",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3056,6 +3056,16 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseDeleteDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
