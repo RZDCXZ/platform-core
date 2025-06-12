@@ -152,7 +152,7 @@ export class DeviceScheduleService {
     const sn = originRow["SN码"];
     const warehouseName = originRow["仓库"];
     const businessType = originRow["业务类型"];
-    const salesOrderNo = originRow["原始单号"]?.split(/[,，]/)[0];
+    const salesOrderNo = String(originRow["原始单号"] ?? "").split(/[,，]/)[0];
     const storeName = originRow["店铺"];
 
     let error = "";
@@ -246,30 +246,35 @@ export class DeviceScheduleService {
         const batch: (OutboundData | InBoundData)[] = [];
         for (const row of rows) {
           const sn = row["SN码"];
-          const validSnRowNumber = validSnRowNumberMap.get(sn);
-          // 不是有效的sn数据，跳过
-          if (validSnRowNumber !== row.rowNumber) {
-            logs.push(
-              `line ${row.rowNumber}: 跳过：${sn} 存在更新数据，跳过此行`,
-            );
+          if (!sn) {
+            logs.push(`line ${row.rowNumber}: 跳过：SN为空，跳过此行`);
             skipCount++;
           } else {
-            const { isValid, error, data } = this.validateErpSyncRow(
-              row,
-              warehouse,
-              store,
-            );
-            if (isValid) {
-              batch.push(data);
+            const validSnRowNumber = validSnRowNumberMap.get(sn);
+            // 不是有效的sn数据，跳过
+            if (validSnRowNumber !== row.rowNumber) {
               logs.push(
-                `line ${row.rowNumber}: ${"outboundType" in data ? "销售状态一致，库存状态一致，零售单号一致" : `销售状态修改为 ${data.status}, 库存状态修改为 IN_STOCK`}`,
+                `line ${row.rowNumber}: 跳过：${sn} 存在更新数据，跳过此行`,
               );
-              successCount++;
+              skipCount++;
             } else {
-              logs.push(`line ${row.rowNumber}: ${error}`);
-              failCount++;
+              const { isValid, error, data } = this.validateErpSyncRow(
+                row,
+                warehouse,
+                store,
+              );
+              if (isValid) {
+                batch.push(data);
+                logs.push(
+                  `line ${row.rowNumber}: ${"outboundType" in data ? "销售状态一致，库存状态一致，零售单号一致" : `销售状态修改为 ${data.status}, 库存状态修改为 IN_STOCK`}`,
+                );
+                successCount++;
+              } else {
+                logs.push(`line ${row.rowNumber}: ${error}`);
+                failCount++;
+              }
+              processCount++;
             }
-            processCount++;
           }
         }
         await this.deviceService.bulkCreate(batch);
