@@ -1,5 +1,5 @@
 {
-  "hash": "8553d877e27e07a948f25f4be5d1d360a291ae9b0e3e117c7439279a0b50b1d9",
+  "hash": "9be36a30209b72663ce24b5b288adf3940c9ab1ef15aa006d93fe9d581fe804e",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3894,6 +3894,53 @@
         "responses": {
           "200": {
             "description": "Recall deliveryRecord.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryRecord"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "delivery-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/delivery-record/{deliveryRecordId}/@retry": {
+      "post": {
+        "operationId": "retryDeliveryRecord",
+        "summary": "",
+        "description": "Retry delivery record",
+        "parameters": [
+          {
+            "name": "deliveryRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retry delivery record.",
             "content": {
               "application/json": {
                 "schema": {

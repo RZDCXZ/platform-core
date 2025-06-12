@@ -1,6 +1,7 @@
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
+  ConflictException,
   forwardRef,
   HttpStatus,
   Inject,
@@ -346,6 +347,49 @@ export class DeliveryRecordService {
       deliveryRecordId,
       {
         status: DeliveryRecordStatus.SENDING,
+      },
+      { new: true },
+    ).exec();
+  }
+
+  async retry(deliveryRecordId: string) {
+    const deliveryRecord =
+      await this.DeliveryRecordModel.findById(deliveryRecordId);
+
+    if (!deliveryRecord) {
+      throw new NotFoundException({
+        code: errCodes.DELIVERYRECORD_NOT_FOUND,
+        message: `DeliveryRecord ${deliveryRecordId} not found.`,
+        details: [
+          {
+            field: "deliveryRecordId",
+            message: `DeliveryRecord ${deliveryRecordId} not found.`,
+          },
+        ],
+      });
+    }
+
+    if (deliveryRecord.status !== DeliveryRecordStatus.FAILED) {
+      throw new ConflictException({
+        code: errCodes.DELIVERYRECORD_STATUS_INVALID,
+        message: `DeliveryRecord ${deliveryRecordId} status is ${deliveryRecord.status}, only FAILED status can be retried.`,
+        details: [
+          {
+            field: "status",
+            message: `DeliveryRecord status must be FAILED to retry, current status is ${deliveryRecord.status}.`,
+          },
+        ],
+      });
+    }
+
+    // TODO: Implement actual retry sending logic
+    // Reset retry count and update status to PENDING
+    return this.DeliveryRecordModel.findByIdAndUpdate(
+      deliveryRecordId,
+      {
+        status: DeliveryRecordStatus.PENDING,
+        retryCount: (deliveryRecord.retryCount || 0) + 1,
+        retryAt: new Date(),
       },
       { new: true },
     ).exec();

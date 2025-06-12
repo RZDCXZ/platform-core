@@ -169,4 +169,17 @@ export class DeliveryRecordController {
   async recall(@Param("deliveryRecordId") deliveryRecordId: string) {
     return this.deliveryRecordService.recall(deliveryRecordId);
   }
+
+  /**
+   * Retry delivery record
+   */
+  @ApiOperation({ operationId: "retryDeliveryRecord" })
+  @ApiOkResponse({
+    description: "Retry delivery record.",
+    type: DeliveryRecord,
+  })
+  @Post(":deliveryRecordId/@retry")
+  async retry(@Param("deliveryRecordId") deliveryRecordId: string) {
+    return this.deliveryRecordService.retry(deliveryRecordId);
+  }
 }
