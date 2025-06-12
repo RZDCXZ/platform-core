@@ -1,21 +1,34 @@
 import {
+  ApiProperty,
   ApiPropertyOptional,
   IntersectionType,
   OmitType,
-  PickType,
 } from "@nestjs/swagger";
-import { Type, Transform } from "class-transformer";
-import { IsArray, IsDate, IsEnum, IsOptional, IsString } from "class-validator";
+import { Type, Transform, Expose } from "class-transformer";
+import {
+  IsArray,
+  IsDate,
+  IsEnum,
+  IsMongoId,
+  IsOptional,
+  IsString,
+} from "class-validator";
 
 import { QueryDto } from "src/common";
 
-import { UpdateMessageDto } from "./update-message.dto";
 import { ChannelType, MessageStatus } from "../entities/message.entity";
 
 export class ListMessageDto extends IntersectionType(
-  PickType(UpdateMessageDto, ["projectId"]),
   OmitType(QueryDto, ["_sort"]),
 ) {
+  /**
+   * 项目ID
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Expose({ name: "projectId" })
+  @ApiProperty({ name: "projectId" })
+  project?: string;
   /**
    * 消息标题
    */
