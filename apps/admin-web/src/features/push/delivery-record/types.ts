@@ -44,7 +44,7 @@ export interface PushDeliveryRecord {
   language: string;
   // contents?: DeliveryRecordContent;
   providerId: string;
-  status: DeliveryStatus;
+  status: 'PENDING';
   deviceId?: string;
   platform?: string;
   providerMsgId?: string;
