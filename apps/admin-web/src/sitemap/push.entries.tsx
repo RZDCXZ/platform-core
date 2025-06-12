@@ -1,12 +1,6 @@
 import { FolderOpenOutlined } from '@ant-design/icons';
 import { Navigate } from 'react-router-dom';
 
-import ChannelDebugPage from 'src/containers/push/channel/channel-debug.page';
-import ChannelInfoPage from 'src/containers/push/channel/channel-info.page';
-import ChannelListPage from 'src/containers/push/channel/channel-list.page';
-import ChannelStatus from 'src/containers/push/channel/channel-status.page';
-import ChannelDetailLayout from 'src/containers/push/channel/channel.detail.layout';
-import ChannelEditor from 'src/containers/push/channel/channel.editor';
 import DeliveryRecordDebugPage from 'src/containers/push/delivery-record/delivery-record-debug.page';
 import DeliveryRecordInfoPage from 'src/containers/push/delivery-record/delivery-record-info.page';
 import DeliveryRecordListPage from 'src/containers/push/delivery-record/delivery-record-list.page';
@@ -49,11 +43,6 @@ const pushProjectEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <PushProjectInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <PushProjectDebugPage /> },
-];
-const channelEntries: Entry[] = [
-  { index: true, element: <Navigate to="info" replace /> },
-  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <ChannelInfoPage /> },
-  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <ChannelDebugPage /> },
 ];
 const deliveryRecordEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
@@ -238,69 +227,6 @@ export const pushEntries: Entry[] = [
             ],
             element: <DeliveryRecordDetailLayout entities={deliveryRecordEntries} />,
             children: deliveryRecordEntries,
-          },
-        ],
-      },
-      {
-        title: '渠道管理',
-        path: 'channels',
-        isLeaf: true,
-        children: [
-          { index: true, element: <ChannelListPage /> },
-          {
-            path: 'new',
-            title: '新建',
-            element: <ChannelEditor />,
-          },
-          {
-            path: 'edit',
-            children: [
-              {
-                path: ':id',
-                crumbRender: (params) => [
-                  {
-                    title: `${params.id.slice(-6)}`,
-                    path: `${params.id}`,
-                  },
-                  {
-                    title: `编辑`,
-                  },
-                ],
-                element: <ChannelEditor />,
-              },
-            ],
-          },
-          {
-            path: 'channel-status',
-            children: [
-              {
-                path: ':id',
-                crumbRender: (params) => [
-                  {
-                    title: `${params.id.slice(-6)}`,
-                    path: `${params.id}`,
-                  },
-                  {
-                    title: `修改状态`,
-                  },
-                ],
-                element: <ChannelStatus />,
-              },
-            ],
-          },
-          {
-            path: ':id',
-            crumbRender: (params) => [
-              {
-                title: `${params.id.slice(-6)}`,
-                path: `${params.id}`,
-              },
-              {
-                title: `详情`,
-              },
-            ],
-            element: <ChannelDetailLayout entities={channelEntries} />,
-            children: channelEntries,
           },
         ],
       },

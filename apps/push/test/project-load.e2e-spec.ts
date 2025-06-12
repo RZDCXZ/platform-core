@@ -19,8 +19,6 @@ import { Connection, Types } from "mongoose";
 import request from "supertest";
 
 import { ByWhoInterceptor, JwtPayload } from "src/auth";
-import { CreateChannelDto } from "src/channel/dto/create-channel.dto";
-import { Channel, ChannelStatus } from "src/channel/entities/channel.entity";
 import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery-record.dto";
 import {
   DeliveryRecord,
@@ -87,19 +85,6 @@ const mockSMSTemplate = (projectId: string, providerId: string) => ({
   providerTemplateId: faker.string.alphanumeric(),
   name: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
-  createBy: new ObjectId().toString(),
-});
-
-export const mockChannel = (
-  projectId: string,
-  type: ChannelType,
-  providerIds: string[],
-): CreateChannelDto => ({
-  projectId,
-  providerIds,
-  status: ChannelStatus.ACTIVE,
-  type,
-  name: faker.string.uuid(),
   createBy: new ObjectId().toString(),
 });
 
@@ -328,59 +313,6 @@ describe.skip("Load project middleware (e2e)", () => {
     // Update provider 400
     await request(app.getHttpServer())
       .patch(`/providers/${provider1.id}`)
-      .send({ projectId: project2.id })
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept", "application/json")
-      .expect(400);
-
-    // 测试channel接口
-
-    // Create channel 404
-    await request(app.getHttpServer())
-      .post("/channels")
-      .send(
-        mockChannel(new ObjectId().toString(), ChannelType.EMAIL, [
-          provider1.id,
-        ]),
-      )
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept", "application/json")
-      .expect(404);
-
-    // Create channel 400
-    await request(app.getHttpServer())
-      .post("/channels")
-      .send(mockChannel(project2.id, ChannelType.EMAIL, [provider1.id]))
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept", "application/json")
-      .expect(400);
-
-    // Create channel1
-    resp = await request(app.getHttpServer())
-      .post("/channels")
-      .send(mockChannel(project1.id, ChannelType.EMAIL, [provider1.id]))
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept", "application/json")
-      .expect(201);
-
-    const channel1 = resp.body as Channel;
-
-    // Update channel 404
-    await request(app.getHttpServer())
-      .patch(`/channels/${channel1.id}`)
-      .send({ projectId: new ObjectId().toString() })
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept", "application/json")
-      .expect(404);
-
-    // Update channel 400
-    await request(app.getHttpServer())
-      .patch(`/channels/${channel1.id}`)
       .send({ projectId: project2.id })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")

@@ -1,4 +1,3 @@
-import { Channel } from '../channel';
 import {
   AppPushContentLanguageItem,
   EmailContentLanguageItem,
@@ -10,21 +9,13 @@ import { PushProject } from '../project';
 export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX' | 'MKTSMS' | 'MKTEMAIL';
 export type DeliveryStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'RECALLED' | 'EXPIRED';
 
-export type DeliveryRecordAppPushContent = {
-  channel: Channel;
-} & AppPushContentLanguageItem;
+export type DeliveryRecordAppPushContent = {} & AppPushContentLanguageItem;
 
-export type DeliveryRecordInboxContent = {
-  channel: Channel;
-} & InboxContentLanguageItem;
+export type DeliveryRecordInboxContent = {} & InboxContentLanguageItem;
 
-export type DeliveryRecordSMSContent = {
-  channel: Channel;
-} & SMSContentLanguageItem;
+export type DeliveryRecordSMSContent = {} & SMSContentLanguageItem;
 
-export type DeliveryRecordEmailContent = {
-  channel: Channel;
-} & EmailContentLanguageItem;
+export type DeliveryRecordEmailContent = {} & EmailContentLanguageItem;
 
 export type DeliveryRecordContent = {
   appPush?: DeliveryRecordAppPushContent;

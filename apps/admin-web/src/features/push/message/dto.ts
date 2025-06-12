@@ -1,7 +1,5 @@
 import type { Message as BaseMessage } from '@haivivi/push-sdk-ts-fetch';
 
-import { MessageChannel } from 'src/features/push/channel';
-
 import { Message, MessagePushActionEnum, MessageStatus } from './types';
 
 export function toMessage(message: BaseMessage): Message {
@@ -37,21 +35,21 @@ export const messageStatusUiList = [
 export const toMessageStatusText = (status: MessageStatus) =>
   messageStatusUiList.find((item) => item.value === status)?.text;
 
-export const messageChannelFields: { channel: MessageChannel; field: string }[] = [
+export const messageChannelFields: { channel: string; field: string }[] = [
   { channel: 'APP_PUSH', field: 'appPush' },
   { channel: 'EMAIL', field: 'email' },
   { channel: 'INBOX', field: 'inbox' },
   { channel: 'SMS', field: 'sms' },
 ];
 
-export const messageChannelUiList: { label: string; key: MessageChannel }[] = [
+export const messageChannelUiList: { label: string; key: string }[] = [
   { label: '推送通知', key: 'APP_PUSH' },
   { label: '电子邮件', key: 'EMAIL' },
   { label: '短信', key: 'SMS' },
   { label: '应用内消息', key: 'INBOX' },
 ];
 
-export const toMessageChannelFields = (channel: MessageChannel) =>
+export const toMessageChannelFields = (channel: string) =>
   messageChannelFields.find((item) => item.channel === channel)?.field;
 
 export const toMessageChannel = (field: string) => messageChannelFields.find((item) => item.field === field)?.channel;
