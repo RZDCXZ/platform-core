@@ -1999,7 +1999,7 @@ export type ListMessageData = {
         /**
          * 排序
          */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'scheduledAt' | '-scheduledAt' | 'expiresAt' | '-expiresAt';
         /**
          * 渠道类型筛选，支持多个值。格式: channelTypes[]=EMAIL&channelTypes[]=SMS 或 channelTypes=EMAIL
          */

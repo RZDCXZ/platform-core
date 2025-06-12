@@ -14,13 +14,14 @@ import { CreateDeliveryRecordDto, ListDeliveryRecordQuery, PushDeliveryRecord } 
 export async function listDeliveryRecords(
   query: ListDeliveryRecordQuery = {}
 ): Promise<IResponsePaginated<PushDeliveryRecord>> {
-  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const { limit = 10, offset = 0, sort, count, ...filter } = query;
   const res = await pushClient.get<BaseDeliveryRecord[]>({
     url: '/delivery-records',
     query: {
       _limit: limit,
       _offset: offset,
       _sort: sort,
+      _count: count,
       ...filter,
     },
   });
@@ -115,7 +116,6 @@ export async function getDeliveryRecord(id: string): Promise<PushDeliveryRecord 
   // return toDeliveryRecord(res.data);
   return {
     ...toDeliveryRecord(res.data),
-    channelId: '',
   };
 }
 

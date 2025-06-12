@@ -12,13 +12,14 @@ import { CreateMessageDto, ListMessageQuery, Message, UpdateMessageDto } from '.
  * @returns 消息列表
  */
 export async function listMessages(query: ListMessageQuery = {}): Promise<IResponsePaginated<Message>> {
-  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const { limit = 10, offset = 0, sort, count, ...filter } = query;
   const res = await pushClient.get<BaseMessage[]>({
     url: '/message',
     query: {
       _limit: limit,
       _offset: offset,
       _sort: sort,
+      _count: count,
       ...filter,
     },
   });

@@ -87,7 +87,7 @@ type EmailMsgChannelConfig = MessageChannelConfigBase & {
 
 type MktEmailMsgChannelConfig = EmailMsgChannelConfig;
 
-type MessageChannelConfig =
+export type MessageChannelConfig =
   | SmsMsgChannelConfig
   | MktSmsMsgChannelConfig
   | EmailMsgChannelConfig
@@ -117,34 +117,42 @@ export interface ListMessageQuery {
   count?: boolean;
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?:
+    | 'createAt'
+    | '-createAt'
+    | 'updateAt'
+    | '-updateAt'
+    | 'scheduledAt'
+    | '-scheduledAt'
+    | 'expiresAt'
+    | '-expiresAt';
   channelTypes?: ChannelType[];
-  createAt_gt?: Date;
-  createAt_gte?: Date;
-  createAt_lt?: Date;
-  createAt_lte?: Date;
-  deleteAt_gt?: Date;
-  deleteAt_gte?: Date;
-  deleteAt_lt?: Date;
-  deleteAt_lte?: Date;
-  expiresAt_gt?: Date;
-  expiresAt_gte?: Date;
-  expiresAt_lt?: Date;
-  expiresAt_lte?: Date;
+  createAt_gt?: string;
+  createAt_gte?: string;
+  createAt_lt?: string;
+  createAt_lte?: string;
+  deleteAt_gt?: string;
+  deleteAt_gte?: string;
+  deleteAt_lt?: string;
+  deleteAt_lte?: string;
+  expiresAt_gt?: string;
+  expiresAt_gte?: string;
+  expiresAt_lt?: string;
+  expiresAt_lte?: string;
   id?: string[];
   messageStatus?: MessageStatus[];
   onlyDeleted?: boolean;
   projectId?: string;
-  scheduledAt_gt?: Date;
-  scheduledAt_gte?: Date;
-  scheduledAt_lt?: Date;
-  scheduledAt_lte?: Date;
+  scheduledAt_gt?: string;
+  scheduledAt_gte?: string;
+  scheduledAt_lt?: string;
+  scheduledAt_lte?: string;
   tags?: string[];
   title?: string;
-  updateAt_gt?: Date;
-  updateAt_gte?: Date;
-  updateAt_lt?: Date;
-  updateAt_lte?: Date;
+  updateAt_gt?: string;
+  updateAt_gte?: string;
+  updateAt_lt?: string;
+  updateAt_lte?: string;
   withDeleted?: boolean;
 }
 
