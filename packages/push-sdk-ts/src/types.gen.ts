@@ -2504,7 +2504,7 @@ export type ListDeliveryRecordData = {
         /**
          * Message ID (mapped to 'message' in API)
          */
-        message?: string;
+        messageId?: string;
         /**
          * 是否只包含已删除的数据
          */
@@ -2512,11 +2512,11 @@ export type ListDeliveryRecordData = {
         /**
          * Project ID (mapped to 'project' in API)
          */
-        project?: string;
+        projectId?: string;
         /**
          * Provider ID (mapped to 'provider' in API)
          */
-        provider?: string;
+        providerId?: string;
         /**
          * Provider message ID
          */
@@ -2528,7 +2528,7 @@ export type ListDeliveryRecordData = {
         /**
          * Recipient ID (mapped to 'recipient' in API)
          */
-        recipient?: string;
+        recipientId?: string;
         sendAt_gt?: Date;
         sendAt_gte?: Date;
         sendAt_lt?: Date;

@@ -87,7 +87,7 @@ export class DeliveryRecordController {
       await this.deliveryRecordService.get(deliveryRecordId);
     if (!deliveryRecord)
       throw new NotFoundException({
-        code: errCodes.DELIVERY_RECORD_NOT_FOUND,
+        code: errCodes.DELIVERYRECORD_NOT_FOUND,
         message: `deliveryRecord ${deliveryRecordId} not found.`,
         details: [
           {
@@ -118,7 +118,7 @@ export class DeliveryRecordController {
     );
     if (!deliveryRecord)
       throw new NotFoundException({
-        code: errCodes.DELIVERY_RECORD_NOT_FOUND,
+        code: errCodes.DELIVERYRECORD_NOT_FOUND,
         message: `deliveryRecord ${deliveryRecordId} not found.`,
         details: [
           {
