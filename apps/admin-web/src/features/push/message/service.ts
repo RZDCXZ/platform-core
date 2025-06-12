@@ -162,3 +162,18 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
     'projectId': '所属项目已被删除',
   },
 };
+
+/**
+ * 统计消息状态
+ * @param id - ID
+ * @returns 消息详情
+ */
+export async function collectMessageStatus(id: string): Promise<Message> {
+  try {
+    const res = await pushClient.post<BaseMessage>({ url: `/message/${id}/@collectStatus` });
+    return toMessage(res.data);
+  } catch (error) {
+    console.error('Failed to statistic message status:', error);
+    throw error;
+  }
+}

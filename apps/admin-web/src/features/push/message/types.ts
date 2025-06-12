@@ -70,22 +70,23 @@ export type MessageStatusSummary = {
 
 export type EmailType = 'NODEMAILER' | 'POSTMARK';
 
-type MessageChannelConfigBase = {
+export type MessageChannelConfigBase = {
   channelType: ChannelType;
 };
 
-type SmsMsgChannelConfig = MessageChannelConfigBase & {
+export type SmsMsgChannelConfig = MessageChannelConfigBase & {
   smsTemplateId: string;
   signature: string;
 };
 
-type MktSmsMsgChannelConfig = SmsMsgChannelConfig;
+export type MktSmsMsgChannelConfig = SmsMsgChannelConfig;
 
-type EmailMsgChannelConfig = MessageChannelConfigBase & {
+export type EmailMsgChannelConfig = MessageChannelConfigBase & {
   emailType: EmailType;
+  content: string;
 };
 
-type MktEmailMsgChannelConfig = EmailMsgChannelConfig;
+export type MktEmailMsgChannelConfig = EmailMsgChannelConfig;
 
 export type MessageChannelConfig =
   | SmsMsgChannelConfig

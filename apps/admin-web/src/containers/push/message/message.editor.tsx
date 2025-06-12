@@ -96,7 +96,7 @@ const MessageEditor: React.FC = () => {
       channelConfig = originalContents
         .map((content) => {
           if (!content || !content.channelType) return null;
-          const { channelType, channelConfig: config, ...rest } = content;
+          const { channelType, channelConfig: config } = content;
           return {
             channelType,
             ...config,

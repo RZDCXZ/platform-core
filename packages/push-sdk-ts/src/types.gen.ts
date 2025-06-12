@@ -599,10 +599,6 @@ export type Message = {
     channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
     messageStatus: MessageStatus;
     /**
-     * 渠道信息配置
-     */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
-    /**
      * 项目
      */
     project: (Project);
@@ -1995,7 +1991,6 @@ export type ListMessageData = {
          * 分页偏移
          */
         _offset?: number;
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'scheduledAt' | '-scheduledAt' | 'expiresAt' | '-expiresAt';
         /**
          * 排序
          */

@@ -16,7 +16,7 @@ export async function listDeliveryRecords(
 ): Promise<IResponsePaginated<PushDeliveryRecord>> {
   const { limit = 10, offset = 0, sort, count, ...filter } = query;
   const res = await pushClient.get<BaseDeliveryRecord[]>({
-    url: '/delivery-records',
+    url: '/delivery-record',
     query: {
       _limit: limit,
       _offset: offset,
@@ -41,7 +41,7 @@ export async function listDeliveryRecords(
 export async function createPushDeliveryRecord(dto: CreateDeliveryRecordDto): Promise<PushDeliveryRecord> {
   try {
     const res = await pushClient.post<BaseDeliveryRecord>({
-      url: `/delivery-records`,
+      url: `/delivery-record`,
       body: dto as unknown as Record<string, unknown>,
     });
     return toDeliveryRecord(res.data);
@@ -58,7 +58,7 @@ export async function createPushDeliveryRecord(dto: CreateDeliveryRecordDto): Pr
 export async function deleteDeliveryRecord(id: string): Promise<void> {
   try {
     await pushClient.delete({
-      url: `/delivery-records/${id}`,
+      url: `/delivery-record/${id}`,
       path: {
         deliveryRecordId: id,
       },
@@ -77,7 +77,7 @@ export async function deleteDeliveryRecord(id: string): Promise<void> {
 export async function recallDeliveryRecord(id: string): Promise<void> {
   try {
     await pushClient.post({
-      url: `/delivery-records/${id}/@recall`,
+      url: `/delivery-record/${id}/@recall`,
       path: {
         deliveryRecordId: id,
       },
@@ -104,7 +104,7 @@ export async function recallDeliveryRecord(id: string): Promise<void> {
  */
 export async function getDeliveryRecord(id: string): Promise<PushDeliveryRecord | undefined> {
   const res = await pushClient.get<BaseDeliveryRecord>({
-    url: `/delivery-records/${id}`,
+    url: `/delivery-record/${id}`,
     path: {
       searchCriteria: id,
     },
