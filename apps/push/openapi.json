@@ -1,5 +1,5 @@
 {
-  "hash": "24fa383242e50ec245cf5459d5c9c0f0dd7ffa2a0359900717e75dfb823db107",
+  "hash": "8553d877e27e07a948f25f4be5d1d360a291ae9b0e3e117c7439279a0b50b1d9",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3220,65 +3220,6 @@
         ]
       }
     },
-<<<<<<< HEAD
-<<<<<<< HEAD
-    "/push/v1/message/{messageId}/@collectStatus": {
-      "post": {
-        "operationId": "collectMessageStatus",
-        "summary": "",
-        "description": "Collect message status statistics",
-        "parameters": [
-          {
-            "name": "messageId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Collect message status statistics.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Message"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Message not found."
-          }
-        },
-        "tags": [
-          "message"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-=======
-<<<<<<< HEAD
->>>>>>> 1ccec2a5 (feat: 消息统计接口开发)
-    "/push/v1/delivery-record": {
-=======
-=======
->>>>>>> b94dd87c (refactor(push): delivery list)
     "/push/v1/message/{messageId}/@collectStatus": {
       "post": {
         "operationId": "collectMessageStatus",
@@ -3372,7 +3313,7 @@
         "description": "List deliveryRecords",
         "parameters": [
           {
-            "name": "project",
+            "name": "projectId",
             "required": false,
             "in": "query",
             "description": "Project ID (mapped to 'project' in API)",
@@ -3381,7 +3322,7 @@
             }
           },
           {
-            "name": "message",
+            "name": "messageId",
             "required": false,
             "in": "query",
             "description": "Message ID (mapped to 'message' in API)",
@@ -3390,7 +3331,7 @@
             }
           },
           {
-            "name": "recipient",
+            "name": "recipientId",
             "required": false,
             "in": "query",
             "description": "Recipient ID (mapped to 'recipient' in API)",
@@ -3399,7 +3340,7 @@
             }
           },
           {
-            "name": "provider",
+            "name": "providerId",
             "required": false,
             "in": "query",
             "description": "Provider ID (mapped to 'provider' in API)",

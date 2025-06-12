@@ -19,36 +19,36 @@ export class ListDeliveryRecordQuery extends QueryDto {
    */
   @IsOptional()
   @IsMongoId()
-  @Expose({ name: "project" })
-  @ApiProperty({ name: "project" })
-  projectId?: string;
+  @Expose({ name: "projectId" })
+  @ApiProperty({ name: "projectId" })
+  project?: string;
 
   /**
    * Message ID (mapped to 'message' in API)
    */
   @IsOptional()
   @IsMongoId()
-  @Expose({ name: "message" })
-  @ApiProperty({ name: "message" })
-  messageId?: string;
+  @Expose({ name: "messageId" })
+  @ApiProperty({ name: "messageId" })
+  message?: string;
 
   /**
    * Recipient ID (mapped to 'recipient' in API)
    */
   @IsOptional()
   @IsMongoId()
-  @Expose({ name: "recipient" })
-  @ApiProperty({ name: "recipient" })
-  recipientId?: string;
+  @Expose({ name: "recipientId" })
+  @ApiProperty({ name: "recipientId" })
+  recipient?: string;
 
   /**
    * Provider ID (mapped to 'provider' in API)
    */
   @IsOptional()
   @IsMongoId()
-  @Expose({ name: "provider" })
-  @ApiProperty({ name: "provider" })
-  providerId?: string;
+  @Expose({ name: "providerId" })
+  @ApiProperty({ name: "providerId" })
+  provider?: string;
 
   /**
    * User ID

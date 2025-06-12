@@ -390,7 +390,7 @@ describe("DeliveryRecordService", () => {
       ]);
 
       const deliveryRecords = await deliveryRecordService.list({
-        projectId: project.id,
+        project: project.id,
       });
       expect(deliveryRecords).toHaveLength(1);
       expect(deliveryRecords[0]!.project.id).toBe(project.id);
@@ -463,6 +463,14 @@ describe("DeliveryRecordService", () => {
           user2.id,
         ),
       ]);
+
+      const deliveryRecords = await deliveryRecordService.list({
+        userId: user1.id,
+      });
+      expect(deliveryRecords).toHaveLength(1);
+      expect(deliveryRecords[0]!.userId).toBe(user1.id);
+    });
+  });
 
   //     await deliveryRecordService.delete(deliveryRecord1.id, {
   //       deleteAt: new Date(),

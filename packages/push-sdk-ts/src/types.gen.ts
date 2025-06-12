@@ -2443,7 +2443,7 @@ export type CreateDeliveryRecordResponse = (DeliveryRecord);
 
 export type CreateDeliveryRecordError = unknown;
 
-export type ListDeliveryRecordsData = {
+export type ListDeliveryRecordData = {
     query?: {
         /**
          * 是否查询总数
@@ -2457,7 +2457,10 @@ export type ListDeliveryRecordsData = {
          * 分页偏移
          */
         _offset?: number;
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 排序字段
+         */
+        _sort?: string;
         /**
          * 创建时间大于该时间
          */
@@ -2490,118 +2493,50 @@ export type ListDeliveryRecordsData = {
          * 删除时间小于等于该时间
          */
         deleteAt_lte?: Date;
-        /**
-         * 送达时间
-         */
-        deliveredAt?: Date;
-        /**
-         * 送达时间大于
-         */
         deliveredAt_gt?: Date;
-        /**
-         * 送达时间大于等于
-         */
         deliveredAt_gte?: Date;
-        /**
-         * 送达时间小于
-         */
         deliveredAt_lt?: Date;
-        /**
-         * 送达时间小于等于
-         */
         deliveredAt_lte?: Date;
         /**
-         * 按id筛选
+         * ID
          */
         id?: Array<(string)>;
         /**
-         * 消息ID
+         * Message ID (mapped to 'message' in API)
          */
-        messageId?: string;
+        message?: string;
         /**
          * 是否只包含已删除的数据
          */
         onlyDeleted?: boolean;
         /**
-         * 项目ID
+         * Project ID (mapped to 'project' in API)
          */
-        projectId?: string;
+        project?: string;
         /**
-         * 提供商ID
+         * Provider ID (mapped to 'provider' in API)
          */
-        providerId?: string;
+        provider?: string;
         /**
-         * 阅读时间
+         * Provider message ID
          */
-        readAt?: Date;
-        /**
-         * 阅读时间大于
-         */
+        providerMsgId?: string;
         readAt_gt?: Date;
-        /**
-         * 阅读时间大于等于
-         */
         readAt_gte?: Date;
-        /**
-         * 阅读时间小于
-         */
         readAt_lt?: Date;
-        /**
-         * 阅读时间小于等于
-         */
         readAt_lte?: Date;
         /**
-         * 收件人ID
+         * Recipient ID (mapped to 'recipient' in API)
          */
-        recipientId?: string;
-        /**
-         * 重试时间
-         */
-        retryAt?: Date;
-        /**
-         * 重试时间大于
-         */
-        retryAt_gt?: Date;
-        /**
-         * 重试时间大于等于
-         */
-        retryAt_gte?: Date;
-        /**
-         * 重试时间小于
-         */
-        retryAt_lt?: Date;
-        /**
-         * 重试时间小于等于
-         */
-        retryAt_lte?: Date;
-        /**
-         * 重试次数
-         */
-        retryCount?: number;
-        /**
-         * 发送时间
-         */
-        sendAt?: Date;
-        /**
-         * 发送时间大于
-         */
+        recipient?: string;
         sendAt_gt?: Date;
-        /**
-         * 发送时间大于等于
-         */
         sendAt_gte?: Date;
-        /**
-         * 发送时间小于
-         */
         sendAt_lt?: Date;
-        /**
-         * 发送时间小于等于
-         */
         sendAt_lte?: Date;
         /**
-         * 状态
+         * Delivery record status array
          */
-        status?: Array<DeliveryRecordStatus>;
+        status?: Array<('PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'REVOKED' | 'EXPIRED')>;
         /**
          * 更新时间大于该时间
          */
@@ -2619,7 +2554,7 @@ export type ListDeliveryRecordsData = {
          */
         updateAt_lte?: Date;
         /**
-         * 自定义用户Id
+         * User ID
          */
         userId?: string;
         /**
@@ -2629,9 +2564,9 @@ export type ListDeliveryRecordsData = {
     };
 };
 
-export type ListDeliveryRecordsResponse = (Array<DeliveryRecord>);
+export type ListDeliveryRecordResponse = (Array<DeliveryRecord>);
 
-export type ListDeliveryRecordsError = unknown;
+export type ListDeliveryRecordError = unknown;
 
 export type GetDeliveryRecordData = {
     path: {
@@ -3169,9 +3104,9 @@ export const CreateDeliveryRecordResponseTransformer: CreateDeliveryRecordRespon
     return data;
 };
 
-export type ListDeliveryRecordsResponseTransformer = (data: any) => Promise<ListDeliveryRecordsResponse>;
+export type ListDeliveryRecordResponseTransformer = (data: any) => Promise<ListDeliveryRecordResponse>;
 
-export const ListDeliveryRecordsResponseTransformer: ListDeliveryRecordsResponseTransformer = async (data) => {
+export const ListDeliveryRecordResponseTransformer: ListDeliveryRecordResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
         data.forEach(DeliveryRecordModelResponseTransformer);
     }
