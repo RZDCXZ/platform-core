@@ -301,7 +301,7 @@ export class DeliveryRecordService {
       await this.DeliveryRecordModel.findById(deliveryRecordId);
     if (!deliveryRecord) {
       throw new NotFoundException({
-        code: errCodes.DELIVERY_RECORD_NOT_FOUND,
+        code: errCodes.DELIVERYRECORD_NOT_FOUND,
         message: `DeliveryRecord ${deliveryRecordId} not found.`,
         details: [
           {
@@ -312,6 +312,20 @@ export class DeliveryRecordService {
       });
     }
 
+    if (deliveryRecord.status !== DeliveryRecordStatus.SENDING) {
+      throw new ConflictException({
+        code: errCodes.DELIVERYRECORD_STATUS_INVALID,
+        message: `DeliveryRecord ${deliveryRecordId} status is ${deliveryRecord.status}, only SENDING status can be recalled.`,
+        details: [
+          {
+            field: "status",
+            message: `DeliveryRecord status must be SENDING to recall, current status is ${deliveryRecord.status}.`,
+          },
+        ],
+      });
+    }
+
+    // TODO: Implement actual recall logic
     // 更新投递记录状态为已撤回
     return this.DeliveryRecordModel.findByIdAndUpdate(
       deliveryRecordId,

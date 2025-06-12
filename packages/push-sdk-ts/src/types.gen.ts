@@ -2624,6 +2624,18 @@ export type RecallDeliveryRecordResponse = (DeliveryRecord | {
 
 export type RecallDeliveryRecordError = unknown;
 
+export type RetryDeliveryRecordData = {
+    path: {
+        deliveryRecordId: string;
+    };
+};
+
+export type RetryDeliveryRecordResponse = (DeliveryRecord | {
+    [key: string]: unknown;
+});
+
+export type RetryDeliveryRecordError = unknown;
+
 export type CreateDeviceData = {
     body: CreateDeviceDto;
 };
