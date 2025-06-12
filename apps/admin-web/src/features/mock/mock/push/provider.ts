@@ -4,70 +4,116 @@ import { listPushProjects } from 'src/features/push/project';
 import { createProvider, CreateProviderDto, ProviderType, ResetPeriod } from 'src/features/push/provider';
 
 const generateChannelConfigAndExtras = (type: string) => {
-  if (type === 'NODEMAILER' || type === 'POSTMARK') {
-    return {
-      channelConfig: {},
-      extras: '{}',
+  const smsEnabled = faker.datatype.boolean();
+  const marketSmsEnabled = faker.datatype.boolean();
+  const emailEnabled = faker.datatype.boolean();
+  const marketEmailEnabled = faker.datatype.boolean();
+
+  const channelConfig: any = {};
+  const extras: any = {};
+
+  // 公共基础配置生成
+  const baseChannelConfig = (enabled: boolean) => ({
+    reset: faker.helpers.arrayElement(['DAY', 'MONTH', 'NEVER']) as ResetPeriod,
+    enabled,
+    limit: faker.number.int({ min: 1, max: 10000 }),
+    used: faker.number.int({ min: 1, max: 10000 }),
+  });
+
+  // SMS 类型签名数量
+  const smsSignatures = (length: number) => Array.from({ length }, () => faker.string.sample());
+
+  // ALIYUN SMS 配置
+  const aliSmsExtras = () => ({
+    ACCESS_KEY_ID: faker.string.uuid(),
+    SECRET_KEY: faker.lorem.words(5),
+  });
+
+  // HUOSHANYUN SMS 配置
+  const huoShanSmsExtras = () => ({
+    SMS_ACCOUNT: faker.lorem.word(),
+    ACCESS_KEY_ID: faker.string.uuid(),
+    SECRET_KEY: faker.lorem.words(5),
+    ENCRYPTION_CONFIG_NAME: `ENC_CFG_${faker.string.alphanumeric(8).toUpperCase()}`,
+    ENCRYPTION_METHOD: faker.helpers.arrayElement(['AES256', 'RSA2048']),
+    ENCRYPTION_KEY: faker.lorem.words(5),
+    ENCRYPTION_SALT: faker.string.alphanumeric({ length: 16 }),
+  });
+
+  // Email  配置
+  const nodeMailerExtras = () => ({
+    SERVER_HOST: faker.internet.ipv4(),
+    SERVER_PORT: faker.number.int({ min: 1000, max: 65535 }).toString(),
+    ENABLE_ENCRYPTION: faker.datatype.boolean(),
+    ENABLE_AUTH: faker.datatype.boolean(),
+    USERNAME: faker.internet.userName(),
+    PASSWORD: faker.internet.password(),
+  });
+
+  // Postmark 配置
+  const postmarkExtras = () => ({
+    API_TOKEN: faker.string.alphanumeric({ length: 32, casing: 'mixed' }),
+  });
+
+  // 定义映射关系
+  const channelMapping: Record<string, { config: () => any; extra: () => any; supportedProviders?: ProviderType[] }> = {
+    sms: {
+      config: () => ({ ...baseChannelConfig(smsEnabled), signatures: smsSignatures(2) }),
+      extra: type === 'ALIYUN' ? aliSmsExtras : huoShanSmsExtras,
+      supportedProviders: ['ALIYUN', 'HUOSHANYUN'],
+    },
+    marketSms: {
+      config: () => ({ ...baseChannelConfig(marketSmsEnabled), signatures: smsSignatures(3) }),
+      extra: type === 'ALIYUN' ? aliSmsExtras : huoShanSmsExtras,
+      supportedProviders: ['ALIYUN', 'HUOSHANYUN'],
+    },
+    email: {
+      config: () => ({
+        ...baseChannelConfig(emailEnabled),
+        outbox: faker.internet.email(),
+      }),
+      extra: type === 'NODEMAILER' ? nodeMailerExtras : postmarkExtras,
+      supportedProviders: ['NODEMAILER', 'POSTMARK'],
+    },
+    marketEmail: {
+      config: () => ({
+        ...baseChannelConfig(marketEmailEnabled),
+        outbox: faker.internet.email(),
+      }),
+      extra: type === 'NODEMAILER' ? nodeMailerExtras : postmarkExtras,
+      supportedProviders: ['NODEMAILER', 'POSTMARK'],
+    },
+  };
+
+  // 动态构建配置
+  ['sms', 'marketSms', 'email', 'marketEmail'].forEach((channel) => {
+    const flagMap = {
+      sms: smsEnabled,
+      marketSms: marketSmsEnabled,
+      email: emailEnabled,
+      marketEmail: marketEmailEnabled,
     };
-  } else {
-    const smsEnabled = faker.datatype.boolean();
-    const smarketSmsEnabled = faker.datatype.boolean();
 
-    const channelConfig: any = {};
-    const extras: any = {};
+    const isActive = flagMap[channel];
+    const { supportedProviders } = channelMapping[channel];
 
-    if (smsEnabled) {
-      channelConfig.sms = {
-        reset: faker.helpers.arrayElement(['DAY', 'MONTH', 'NEVER']) as ResetPeriod,
-        signatures: Array.from({ length: 2 }, () => faker.string.sample()),
-        enabled: smsEnabled,
-        limit: faker.number.int({ min: 1, max: 10000 }),
-        used: faker.number.int({ min: 1, max: 10000 }),
-      };
-
-      extras.sms = {
-        SMS_ACCOUNT: faker.lorem.word(),
-        ACCESS_KEY_ID: faker.string.uuid(),
-        SECRET_KEY: faker.lorem.words(5),
-        ENCRYPTION_CONFIG_NAME: `ENC_CFG_${faker.string.alphanumeric(8).toUpperCase()}`,
-        ENCRYPTION_METHOD: faker.helpers.arrayElement(['AES256', 'RSA2048']),
-        ENCRYPTION_KEY: faker.lorem.words(5),
-        ENCRYPTION_SALT: faker.string.alphanumeric({ length: 16 }),
-      };
+    if (isActive && (!supportedProviders || supportedProviders.includes(type as ProviderType))) {
+      channelConfig[channel] = channelMapping[channel].config();
+      extras[channel] = channelMapping[channel].extra();
     }
+  });
 
-    if (smarketSmsEnabled) {
-      channelConfig.marketSms = {
-        reset: faker.helpers.arrayElement(['DAY', 'MONTH', 'NEVER']) as ResetPeriod,
-        signatures: Array.from({ length: 3 }, () => faker.string.sample()),
-        enabled: smarketSmsEnabled,
-        limit: faker.number.int({ min: 1, max: 10000 }),
-        used: faker.number.int({ min: 1, max: 10000 }),
-      };
-
-      extras.marketSms = {
-        SMS_ACCOUNT: faker.lorem.word(),
-        ACCESS_KEY_ID: faker.string.uuid(),
-        SECRET_KEY: faker.lorem.words(5),
-        ENCRYPTION_CONFIG_NAME: `ENC_CFG_${faker.string.alphanumeric(8).toUpperCase()}`,
-        ENCRYPTION_METHOD: faker.helpers.arrayElement(['AES256', 'RSA2048']),
-        ENCRYPTION_KEY: faker.lorem.words(5),
-        ENCRYPTION_SALT: faker.string.alphanumeric({ length: 16 }),
-      };
-    }
-
-    return {
-      channelConfig,
-      extras: JSON.stringify(extras),
-    };
-  }
+  return {
+    channelConfig,
+    extras: JSON.stringify(extras),
+  };
 };
 export const cookPushProviders = async (count: number = 20) => {
   const { result: projects } = await listPushProjects({ limit: 1000 });
   const projectIds = projects.map((project) => project.id);
   await Promise.all(
     Array.from({ length: count }).map(async () => {
-      const type = faker.helpers.arrayElement(['HUOSHANYUN', 'ALIYUN']) as ProviderType;
+      const type = faker.helpers.arrayElement(['HUOSHANYUN', 'ALIYUN', 'NODEMAILER', 'POSTMARK']) as ProviderType;
       const dto: CreateProviderDto = {
         type,
         status: faker.helpers.arrayElement(['ENABLED', 'DISABLED', 'ERROR']),
