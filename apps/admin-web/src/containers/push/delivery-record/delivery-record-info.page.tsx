@@ -2,6 +2,7 @@ import { Card, Descriptions } from 'antd';
 import { Link, useOutletContext } from 'react-router-dom';
 
 import { toDeliverfyRecordsStatusText } from 'src/features/push/delivery-record';
+import { ymdhms } from 'src/lib/lang/time';
 
 import { OutletContextData } from './type';
 
@@ -31,11 +32,11 @@ function DeliveryRecordInfoPage() {
           <Descriptions.Item label="提供商消息 ID">{deliveryRecord.providerMsgId ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="错误代码">{deliveryRecord.errorCode ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="错误信息">{deliveryRecord.description ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="发送时间">{deliveryRecord.sendAt ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="送达时间">{deliveryRecord.deliveredAt ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="阅读时间">{deliveryRecord.readAt ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="发送时间">{ymdhms(deliveryRecord.sendAt) ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="送达时间">{ymdhms(deliveryRecord.deliveredAt) ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="阅读时间">{ymdhms(deliveryRecord.readAt) ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="重试次数">{deliveryRecord.retryCount ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="下次重试时间">{deliveryRecord.retryAt ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="下次重试时间">{ymdhms(deliveryRecord.retryAt) ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="创建人">
             <Link to={`/organization/user/${deliveryRecord.createBy}/info`}>{deliveryRecord.createBy}</Link>
           </Descriptions.Item>
