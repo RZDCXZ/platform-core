@@ -25,11 +25,7 @@ import { UpdateProviderQuotasDto } from "./dto/update-provider-quotas.dto";
 import { UpdateProviderStatusDto } from "./dto/update-provider-status.dto";
 import { UpdateProviderDto } from "./dto/update-provider.dto";
 import { ChannelType } from "./entities/channel-config/channel-config.entity";
-import {
-  Provider,
-  ProviderDocument,
-  ProviderType,
-} from "./entities/provider.entity";
+import { Provider, ProviderDocument } from "./entities/provider.entity";
 import { Quotas } from "./entities/quotas.entity";
 
 const buildQueryFilter = (query: ListProviderQuery) => {
@@ -511,44 +507,6 @@ export class ProviderService {
     provider.channelConfig = channelConfig;
     await provider.save();
     return provider;
-  }
-  /**
-   * 检查签名是否在指定项目的供应商配置中存在
-   * @param projectId
-   * @param signature
-   * @returns
-   */
-  async checkSignatureByProjectId(
-    projectId: string,
-    signature: string,
-    channelType: ChannelType,
-  ): Promise<boolean> {
-    const providers = await this.ProviderModel.find(
-      {
-        project: projectId,
-        type: { $in: [ProviderType.HUOSHANYUN, ProviderType.ALIYUN] },
-        deleteBy: { $exists: false },
-      },
-      {
-        channelConfig: 1,
-        _id: 0,
-      },
-    ).lean();
-    switch (channelType) {
-      case ChannelType.SMS:
-        return providers.some(
-          (provider) =>
-            Array.isArray(provider.channelConfig?.sms?.signatures) &&
-            provider.channelConfig.sms.signatures.includes(signature),
-        );
-      case ChannelType.MKTSMS:
-        return providers.some(
-          (provider) =>
-            Array.isArray(provider.channelConfig?.marketSms?.signatures) &&
-            provider.channelConfig.marketSms.signatures.includes(signature),
-        );
-    }
-    return false;
   }
   /**
    * 通过模板ID和签名获取供应商
