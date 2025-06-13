@@ -110,14 +110,10 @@ export const getDeliveryRecordsColumns = (props: DeliveryRecordColumnsProps): Ad
     },
     {
       title: '创建时间',
-      dataIndex: 'createdAt',
+      dataIndex: 'createAt',
       compute: ymdhms,
       sorter: true,
-      defaultSortOrder: search?.sort?.includes('createdAt')
-        ? search.sort === 'createAt'
-          ? 'ascend'
-          : 'descend'
-        : null,
+      defaultSortOrder: search?.sort?.includes('createAt') ? (search.sort === 'createAt' ? 'ascend' : 'descend') : null,
     },
     {
       title: '更新时间',
