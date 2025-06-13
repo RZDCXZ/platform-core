@@ -19,17 +19,15 @@ function DeliveryRecordInfoPage() {
             <Link to={`/organization/user/${deliveryRecord.userId}/info`}>{deliveryRecord.userId}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="收件人 ID">
-            <Link to={`/push/recipients/${deliveryRecord.recipientId}/info`}>{deliveryRecord.recipientId}</Link>
+            <Link to={`/push/recipients/${deliveryRecord.recipient.id}/info`}>{deliveryRecord.recipient.id}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="消息 ID">
-            <Link to={`/push/messages/${deliveryRecord.messageId}/info`}>{deliveryRecord.messageId}</Link>
+            <Link to={`/push/messages/${deliveryRecord.message.id}/info`}>{deliveryRecord.message.id}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="提供商 ID">
-            <Link to={`/push/providers/${deliveryRecord.providerId}/info`}>{deliveryRecord.providerId}</Link>
+            <Link to={`/push/providers/${deliveryRecord.provider.id}/info`}>{deliveryRecord.provider.id}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="投递状态">{toDeliverfyRecordsStatusText(deliveryRecord.status)}</Descriptions.Item>
-          <Descriptions.Item label="设备 ID">{deliveryRecord.deviceId ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="平台">{deliveryRecord.platform ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="提供商消息 ID">{deliveryRecord.providerMsgId ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="错误代码">{deliveryRecord.errorCode ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="错误信息">{deliveryRecord.description ?? '--'}</Descriptions.Item>
@@ -39,7 +37,7 @@ function DeliveryRecordInfoPage() {
           <Descriptions.Item label="重试次数">{deliveryRecord.retryCount ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="下次重试时间">{deliveryRecord.retryAt ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="创建人">
-            <Link to={`/organization/user/${deliveryRecord.createby}/info`}>{deliveryRecord.createby}</Link>
+            <Link to={`/organization/user/${deliveryRecord.createBy}/info`}>{deliveryRecord.createBy}</Link>
           </Descriptions.Item>
           {deliveryRecord.updateBy && (
             <Descriptions.Item label="更新人">

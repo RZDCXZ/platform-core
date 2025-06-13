@@ -44,7 +44,19 @@ export interface ListDeliveryRecordQuery {
   count?: boolean;
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?:
+    | 'createAt'
+    | '-createAt'
+    | 'updateAt'
+    | '-updateAt'
+    | 'sendAt'
+    | '-sendAt'
+    | 'deliveredAt'
+    | '-deliveredAt'
+    | 'readAt'
+    | '-readAt'
+    | 'retryAt'
+    | '-retryAt';
   createAt_gt?: string;
   createAt_gte?: string;
   createAt_lt?: string;

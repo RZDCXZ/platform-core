@@ -22,7 +22,7 @@ const defaultQuery: ListRequest = {
 };
 
 const toQuery = (props: SearchValues): ListDeliveryRecordQuery => {
-  const { createdAt, updatedAt, sendAt, deliveredAt, readAt, ...rest } = props;
+  const { createdAt, retryAt, sendAt, deliveredAt, readAt, ...rest } = props;
 
   if (createdAt && isArray(createdAt) && createdAt[0] && createdAt[1]) {
     rest.createAt_gt = dayjs(props.createdAt[0].toISOString()).startOf('minute').toISOString();
@@ -31,10 +31,10 @@ const toQuery = (props: SearchValues): ListDeliveryRecordQuery => {
     rest.createAt_gte = undefined;
     rest.createAt_lte = undefined;
   }
-  if (updatedAt && isArray(updatedAt) && updatedAt[0] && updatedAt[1]) {
-    rest.updateAt_gte = dayjs(props.updatedAt[0].toISOString()).startOf('minute').toISOString();
-    rest.updateAt_lte = dayjs(props.updatedAt[1].toISOString()).endOf('minute').toISOString();
-  } else if (props.updatedAt === null) {
+  if (retryAt && isArray(retryAt) && retryAt[0] && retryAt[1]) {
+    rest.updateAt_gte = dayjs(props.retryAt[0]).startOf('minute').toISOString();
+    rest.updateAt_lte = dayjs(props.retryAt[1]).endOf('minute').toISOString();
+  } else if (props.retryAt === null) {
     rest.updateAt_gte = undefined;
     rest.updateAt_lte = undefined;
   }
@@ -67,12 +67,10 @@ const toQuery = (props: SearchValues): ListDeliveryRecordQuery => {
 };
 
 const DeliveryRecordListPage: React.FC = () => {
-  // const nav = useNavigate();
-
   const [search, setSearch] = useSearch<ListRequest>({
     sort: '-createAt',
-    // offset: 0,
-    // limit: 10,
+    offset: 0,
+    limit: 10,
   });
   const [data, setData] = React.useState<PushDeliveryRecord[]>([]);
   const [total, setTotal] = React.useState<number>(0);
@@ -83,20 +81,7 @@ const DeliveryRecordListPage: React.FC = () => {
     if (!shouldFetch) return;
     setLoading(true);
     const res = await listDeliveryRecords(toQuery(search));
-    // 并行处理每条记录的 projectName
-    const reswithProject = await Promise.all(
-      res?.result.map(async (record) => {
-        // const channelType = record.channel;
-        // const channelKey = camelCase(toLower(channelType));
-        // const channelId = get(record, `contents.${channelKey}.channel.id`) as string;
-        return {
-          ...record,
-          // channelId, //将channelId添加到每条记录中
-        };
-      })
-    );
-
-    setData(reswithProject);
+    setData(res.result);
     setTotal(res.total);
     setLoading(false);
     setShouldFetch(false);
