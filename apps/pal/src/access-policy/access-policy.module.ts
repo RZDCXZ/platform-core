@@ -6,7 +6,11 @@ import { AuthClientModule } from "src/auth-client";
 import { CharacterModule } from "src/character";
 import { ChatTopicModule } from "src/chat-topic";
 import { CRON_ACCESS_POLICY_SYNC } from "src/config/constants";
-import { UserFigurineTokenModule } from "src/user-figurine-token";
+import {
+  UserFigurineToken,
+  UserFigurineTokenModule,
+  UserFigurineTokenSchema,
+} from "src/user-figurine-token";
 import { VirtualDeviceModule } from "src/virtual-device";
 import { VoiceModule } from "src/voice";
 
@@ -25,6 +29,10 @@ import {
       {
         name: AccessPolicy.name,
         schema: AccessPolicySchema,
+      },
+      {
+        name: UserFigurineToken.name,
+        schema: UserFigurineTokenSchema,
       },
     ]),
     VoiceModule,

@@ -171,18 +171,18 @@ export const routes = {
     dcpam: {
       index: {
         path: "/dcpam/partners",
-        permission: [permissions.dsppm.view],
+        permission: [permissions.dcpam.view],
       },
       partner: {
         show: {
           path: "/dcpam/partners",
-          permission: [permissions.dsppm.view],
+          permission: [permissions.dcpam.view],
         },
         character: {
           view: {
             path: (partrner: string): string =>
               `/dcpam/partners/${partrner}/characters`,
-            permission: [permissions.dsppm.view],
+            permission: [permissions.dcpam.view],
           },
         },
       },

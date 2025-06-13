@@ -33,8 +33,8 @@ export function ChatTopicTableToolbar({
           <Plus size={16} />
           新增聊天主题
         </Button>
-        <div className="ml-auto">{pagination}</div>
       </PermissionGuard>
+      <div className="ml-auto">{pagination}</div>
     </div>
   );
 }

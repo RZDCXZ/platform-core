@@ -37,14 +37,12 @@ export enum ResourceType {
   CHARACTER = "CHARACTER",
   VOICE = "VOICE",
   CHAT_TOPIC = "CHAT_TOPIC",
-  CHARACTER_FIGURINE = "CHARACTER_FIGURINE",
 }
 
 export const ResourceTypeText = {
   [ResourceType.CHARACTER]: "角色",
   [ResourceType.VOICE]: "声音",
   [ResourceType.CHAT_TOPIC]: "聊天主题",
-  [ResourceType.CHARACTER_FIGURINE]: "小塑像角色",
 };
 
 @Schema()
@@ -145,3 +143,15 @@ export class AccessPolicy extends IntersectionType(
   MongoEntity,
 ) {}
 export type AccessPolicyDocument = AccessPolicyDoc & Document;
+
+AccessPolicySchema.index(
+  {
+    scopeLevel: 1,
+    scope: 1,
+    resourceType: 1,
+    resource: 1,
+  },
+  {
+    unique: true,
+  },
+);

@@ -33,8 +33,8 @@ export function ProductTopicTableToolbar({
           <Plus size={16} />
           新增产品
         </Button>
-        <div className="ml-auto">{pagination}</div>
       </PermissionGuard>
+      <div className="ml-auto">{pagination}</div>
     </div>
   );
 }

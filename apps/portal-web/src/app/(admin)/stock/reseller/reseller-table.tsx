@@ -2,7 +2,7 @@
 
 import { Check, X } from "lucide-react";
 
-import { ResellerTopicTableToolbar } from "@/app/(admin)/stock/reseller/reseller-table-toolbar";
+import { ResellerTableToolbar } from "@/app/(admin)/stock/reseller/reseller-table-toolbar";
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import {
@@ -52,7 +52,7 @@ function ResellerTable() {
             sorting={sorting ? stringToSortingState(sorting) : []}
             total={total}
             showPagination={false}
-            toolbarComponent={ResellerTopicTableToolbar}
+            toolbarComponent={ResellerTableToolbar}
           />
         </div>
       </NakedCard>

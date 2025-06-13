@@ -22,7 +22,10 @@ import { Plan, PlanSchema, PlanService } from "src/plan";
 import { TagService, Tag, TagSchema } from "src/tag";
 import { TunedLLMService, TunedLLM, TunedLLMSchema } from "src/tuned-llm";
 import { UserService } from "src/user";
-import { UserFigurineTokenService } from "src/user-figurine-token";
+import {
+  UserFigurineToken,
+  UserFigurineTokenSchema,
+} from "src/user-figurine-token/entities/user-figurine-token.entity";
 import {
   VirtualDevice,
   VirtualDeviceSchema,
@@ -83,6 +86,7 @@ describe("AccessPolicyScheduleService", () => {
   let orderModel: Model<OrderDocument>;
   let planModel: Model<Plan>;
   let chatTopicModel: Model<ChatTopic>;
+  let userFigurineTokenModel: Model<UserFigurineToken>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -110,6 +114,10 @@ describe("AccessPolicyScheduleService", () => {
       ChatTopic.name,
       ChatTopicSchema,
     );
+    userFigurineTokenModel = mongoConnection.model<UserFigurineToken>(
+      UserFigurineToken.name,
+      UserFigurineTokenSchema,
+    );
 
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
@@ -126,6 +134,10 @@ describe("AccessPolicyScheduleService", () => {
           },
         },
         AccessPolicyService,
+        {
+          provide: getModelToken(UserFigurineToken.name),
+          useValue: userFigurineTokenModel,
+        },
         CharacterService,
         {
           provide: getModelToken(Character.name),
@@ -166,10 +178,6 @@ describe("AccessPolicyScheduleService", () => {
         {
           provide: getModelToken(ChatTopic.name),
           useValue: chatTopicModel,
-        },
-        {
-          provide: UserFigurineTokenService,
-          useValue: {},
         },
       ],
     }).compile();

@@ -2,7 +2,7 @@
 
 import { Check, X } from "lucide-react";
 
-import { ResourceTopicTableToolbar } from "@/app/(admin)/resources/resource-table-toolbar";
+import { ResourceTableToolbar } from "@/app/(admin)/resources/resource-table-toolbar";
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import {
@@ -52,7 +52,7 @@ function ResourceTable() {
             sorting={sorting ? stringToSortingState(sorting) : []}
             total={total}
             showPagination={false}
-            toolbarComponent={ResourceTopicTableToolbar}
+            toolbarComponent={ResourceTableToolbar}
           />
         </div>
       </NakedCard>
