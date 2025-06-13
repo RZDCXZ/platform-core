@@ -27,7 +27,7 @@ type ListAccessPolicyQuery = Partial<
   filters?: string;
 };
 
-type ResourceType = "CHARACTER" | "VOICE" | "CHAT_TOPIC";
+type ResourceType = "CHARACTER" | "VOICE" | "CHAT_TOPIC" | "CHARACTER_FIGURINE";
 
 type ScopeLevel =
   | "USER_SCOPE"

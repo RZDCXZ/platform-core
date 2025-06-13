@@ -1,5 +1,5 @@
 {
-  "hash": "5880217fc5dbba545f9f6b97e7d28c62092bbb6bbe859f2e9303b9c65df9a4c0",
+  "hash": "bc8e6a369cb68b39c34563f6d404d7de7f9c698ef6207826b8a3a909b153f455",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -24648,7 +24648,8 @@
         "enum": [
           "CHARACTER",
           "VOICE",
-          "CHAT_TOPIC"
+          "CHAT_TOPIC",
+          "CHARACTER_FIGURINE"
         ]
       },
       "CreateAccessPolicyDto": {
