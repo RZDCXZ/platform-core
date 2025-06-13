@@ -67,7 +67,7 @@ export class ProviderDoc extends MongoBaseDoc {
   @IsNotEmpty()
   @IsString()
   @MinLength(8, { message: "code 字符串长度不能少于 8 位" })
-  @Prop()
+  @Prop({ unique: true })
   code!: string;
 
   /**
