@@ -12,7 +12,6 @@ export type ListRequest = ListDeliveryRecordQuery;
 
 export type SearchValues = {
   createdAt?: any;
-  updatedAt?: any;
 } & ListRequest;
 
 type DeliveryRecordColumnsProps = {
@@ -26,45 +25,41 @@ export const getDeliveryRecordsColumns = (props: DeliveryRecordColumnsProps): Ad
       dataIndex: 'id',
       render: (id, record) => <Link to={`/push/delivery-records/${record.id}/info`}>{id.slice(-6)}</Link>,
     },
-    // {
-    //   title: '所属项目',
-    //   dataIndex: 'projectId',
-    //   render: (id, record) => <Link to={`/push/projects/${record?.project?.id}/info`}>{record?.project?.name}</Link>,
-    // },
+    {
+      title: '所属项目',
+      dataIndex: 'project',
+      render: (_, record) => <Link to={`/push/projects/${record?.project?.id}/info`}>{record?.project.name}</Link>,
+    },
     {
       title: '接收用户 ID',
       dataIndex: 'userId',
-      render: (id, record) => <Link to={`/pal/users/${record.userId}/info`}>{id?.slice(-6)}</Link>,
+      render: (id, record) => <Link to={`/pal/users/${record.userId}/info`}>{id}</Link>,
     },
     {
       title: '收件人 ID',
-      dataIndex: 'recipientId',
-      render: (id, record) => <Link to={`/push/recipients/${record.recipient.id}/info`}>{id?.slice(-6)}</Link>,
+      dataIndex: 'recipient',
+      render: (_, record) => (
+        <Link to={`/push/recipients/${record.recipient.id}/info`}>{record.recipient.id?.slice(-6)}</Link>
+      ),
     },
     {
       title: '消息 ID',
-      dataIndex: 'messageId',
-      render: (id, record) => <Link to={`/push/messages/${record.message.id}/info`}>{id?.slice(-6)}</Link>,
+      dataIndex: 'message',
+      render: (_, record) => (
+        <Link to={`/push/messages/${record.message.id}/info`}>{record.message.id?.slice(-6)}</Link>
+      ),
     },
     {
       title: '提供商 ID',
-      dataIndex: 'providerId',
-      render: (id, record) => <Link to={`/push/providers/${record.provider.id}/info`}>{id?.slice(-6)}</Link>,
+      dataIndex: 'provider',
+      render: (_, record) => (
+        <Link to={`/push/providers/${record.provider.id}/info`}>{record.provider.id?.slice(-6)}</Link>
+      ),
     },
     {
       title: '投递状态',
       dataIndex: 'status',
       compute: (value) => toDeliverfyRecordsStatusText(value),
-    },
-    {
-      title: '设备 ID',
-      dataIndex: 'deviceId',
-      render: (val) => val || '--',
-    },
-    {
-      title: '平台',
-      dataIndex: 'platform',
-      render: (val) => val || '--',
     },
     {
       title: '提供商消息 ID',
@@ -76,53 +71,49 @@ export const getDeliveryRecordsColumns = (props: DeliveryRecordColumnsProps): Ad
       dataIndex: 'errorCode',
       render: (val) => val || '--',
     },
-    // {
-    //   title: '发送时间',
-    //   dataIndex: 'sendAt',
-    //   compute: ymdhms,
-    //   sorter: true,
-    //   defaultSortOrder: search?.sort?.includes('sendAt') ? (search.sort === 'sendAt' ? 'ascend' : 'descend') : null,
-    // },
-    // {
-    //   title: '送达时间',
-    //   dataIndex: 'deliveredAt',
-    //   compute: ymdhms,
-    //   sorter: true,
-    //   defaultSortOrder: search?.sort?.includes('deliveredAt')
-    //     ? search.sort === 'deliveredAt'
-    //       ? 'ascend'
-    //       : 'descend'
-    //     : null,
-    // },
-    // {
-    //   title: '阅读时间',
-    //   dataIndex: 'readAt',
-    //   compute: ymdhms,
-    //   sorter: true,
-    //   defaultSortOrder: search?.sort?.includes('readAt') ? (search.sort === 'readAt' ? 'ascend' : 'descend') : null,
-    // },
-    // {
-    //   title: '重试次数',
-    //   dataIndex: 'retryCount',
-    //   render: (val) => val || '--',
-    // },
-    // {
-    //   title: '下次重试时间',
-    //   dataIndex: 'retryAt',
-    //   compute: ymdhms,
-    //   sorter: true,
-    //   defaultSortOrder: search?.sort?.includes('retryAt') ? (search.sort === 'retryAt' ? 'ascend' : 'descend') : null,
-    // },
     {
-      title: '创建时间',
-      dataIndex: 'createdAt',
+      title: '发送时间',
+      dataIndex: 'sendAt',
       compute: ymdhms,
       sorter: true,
-      defaultSortOrder: search?.sort?.includes('createdAt')
-        ? search.sort === 'createAt'
+      defaultSortOrder: search?.sort?.includes('sendAt') ? (search.sort === 'sendAt' ? 'ascend' : 'descend') : null,
+    },
+    {
+      title: '送达时间',
+      dataIndex: 'deliveredAt',
+      compute: ymdhms,
+      sorter: true,
+      defaultSortOrder: search?.sort?.includes('deliveredAt')
+        ? search.sort === 'deliveredAt'
           ? 'ascend'
           : 'descend'
         : null,
+    },
+    {
+      title: '阅读时间',
+      dataIndex: 'readAt',
+      compute: ymdhms,
+      sorter: true,
+      defaultSortOrder: search?.sort?.includes('readAt') ? (search.sort === 'readAt' ? 'ascend' : 'descend') : null,
+    },
+    {
+      title: '重试次数',
+      dataIndex: 'retryCount',
+      render: (val) => val || '--',
+    },
+    {
+      title: '下次重试时间',
+      dataIndex: 'retryAt',
+      compute: ymdhms,
+      sorter: true,
+      defaultSortOrder: search?.sort?.includes('retryAt') ? (search.sort === 'retryAt' ? 'ascend' : 'descend') : null,
+    },
+    {
+      title: '创建时间',
+      dataIndex: 'createAt',
+      compute: ymdhms,
+      sorter: true,
+      defaultSortOrder: search?.sort?.includes('createAt') ? (search.sort === 'createAt' ? 'ascend' : 'descend') : null,
     },
     {
       title: '更新时间',
