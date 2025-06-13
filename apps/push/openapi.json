@@ -1,5 +1,5 @@
 {
-  "hash": "f4a0af7f97fc7c8ca11cd6a245acc7afb645987b0a53394b0f959bee1f001c52",
+  "hash": "bab24aeebfef8d319e2d53b2cf38a0ed7b6cf6c822a5c65cbf515c62b4cb1fca",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2894,6 +2894,32 @@
             }
           },
           {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Delivery record status filter, supports multiple values. Format: status[]=PENDING&status[]=DELIVERED or status=PENDING",
+            "example": [
+              "PENDING",
+              "DELIVERED"
+            ],
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PENDING",
+                  "SENDING",
+                  "SENT",
+                  "DELIVERED",
+                  "READ",
+                  "FAILED",
+                  "REVOKED",
+                  "EXPIRED"
+                ]
+              }
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -2933,28 +2959,6 @@
             "description": "Provider message ID",
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "status",
-            "required": false,
-            "in": "query",
-            "description": "Delivery record status array",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "enum": [
-                  "PENDING",
-                  "SENDING",
-                  "SENT",
-                  "DELIVERED",
-                  "READ",
-                  "FAILED",
-                  "REVOKED",
-                  "EXPIRED"
-                ]
-              }
             }
           },
           {
