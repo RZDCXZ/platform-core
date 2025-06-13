@@ -4,7 +4,6 @@ import { SMSTemplate } from '../sms-template';
 
 export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'REVOKED' | 'EXPIRED' | 'DELETED';
 export type MessagePushActionEnum = 'URL' | 'INTERNAL_ACTION';
-export type EmailType = 'NODEMAILER' | 'POSTMARK';
 
 export type AppPushContentAction = {
   type: MessagePushActionEnum;
@@ -69,40 +68,43 @@ export type MessageStatusSummary = {
   failedCount: number;
 };
 
-export type SmsMsgChannelConfig = {
+export type EmailType = 'NODEMAILER' | 'POSTMARK';
+
+export type MessageChannelConfigBase = {
   channelType: ChannelType;
+};
+
+export type SmsMsgChannelConfig = MessageChannelConfigBase & {
   smsTemplateId: string;
   signature: string;
 };
 
-export type MktSmsMsgChannelConfig = {
-  channelType: ChannelType;
-  smsTemplateId: string;
-  signature: string;
-};
+export type MktSmsMsgChannelConfig = SmsMsgChannelConfig;
 
-export type EmailMsgChannelConfig = {
-  channelType: ChannelType;
+export type EmailMsgChannelConfig = MessageChannelConfigBase & {
   emailType: EmailType;
   content: string;
 };
 
-export type MktEmailMsgChannelConfig = {
-  channelType: ChannelType;
-  emailType: EmailType;
-  content: string;
-};
+export type MktEmailMsgChannelConfig = EmailMsgChannelConfig;
+
+export type MessageChannelConfig =
+  | SmsMsgChannelConfig
+  | MktSmsMsgChannelConfig
+  | EmailMsgChannelConfig
+  | MktEmailMsgChannelConfig;
 
 export interface Message {
   messageStatus: MessageStatus;
   project: PushProject;
   title: string;
-  tags?: Array<string>;
+  channelConfig: MessageChannelConfig[];
+  tags?: string[];
   statusSummary?: MessageStatusSummary;
   scheduledAt?: Date;
   expiresAt?: Date;
-  recipient?: Array<string>;
-  channelConfig: Array<SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig>;
+  recipient?: string[];
+  jobId?: string;
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -113,13 +115,7 @@ export interface Message {
 }
 
 export interface ListMessageQuery {
-  id?: Array<string>;
-  onlyDeleted?: boolean;
-  projectId?: string;
-  status?: Array<MessageStatus>;
-  title?: string;
-  withDeleted?: boolean;
-  tags?: Array<string>;
+  count?: boolean;
   limit?: number;
   offset?: number;
   sort?:
@@ -131,14 +127,11 @@ export interface ListMessageQuery {
     | '-scheduledAt'
     | 'expiresAt'
     | '-expiresAt';
+  channelTypes?: ChannelType[];
   createAt_gt?: string;
   createAt_gte?: string;
   createAt_lt?: string;
   createAt_lte?: string;
-  updateAt_gt?: string;
-  updateAt_gte?: string;
-  updateAt_lt?: string;
-  updateAt_lte?: string;
   deleteAt_gt?: string;
   deleteAt_gte?: string;
   deleteAt_lt?: string;
@@ -147,30 +140,32 @@ export interface ListMessageQuery {
   expiresAt_gte?: string;
   expiresAt_lt?: string;
   expiresAt_lte?: string;
+  id?: string[];
+  messageStatus?: MessageStatus[];
+  onlyDeleted?: boolean;
+  projectId?: string;
   scheduledAt_gt?: string;
   scheduledAt_gte?: string;
   scheduledAt_lt?: string;
   scheduledAt_lte?: string;
+  tags?: string[];
+  title?: string;
+  updateAt_gt?: string;
+  updateAt_gte?: string;
+  updateAt_lt?: string;
+  updateAt_lte?: string;
+  withDeleted?: boolean;
 }
 
 export type CreateMessageDto = {
   projectId: string;
   title: string;
-  tags?: Array<string>;
-  recipient?: Array<string>;
-  channelConfig: Array<SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig>;
+  tags?: string[];
+  recipient?: string[];
+  channelConfig: MessageChannelConfig[];
   expiresAt: Date;
   scheduledAt?: Date;
   publish: boolean;
 };
 
-export type UpdateMessageDto = {
-  projectId?: string;
-  channelConfig: Array<SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig>;
-  publish: boolean;
-  tags?: Array<string>;
-  recipient?: Array<string>;
-  expiresAt: Date;
-  scheduledAt?: Date;
-  title: string;
-};
+export type UpdateMessageDto = Partial<CreateMessageDto>;

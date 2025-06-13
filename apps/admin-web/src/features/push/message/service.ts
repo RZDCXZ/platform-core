@@ -12,13 +12,14 @@ import { CreateMessageDto, ListMessageQuery, Message, UpdateMessageDto } from '.
  * @returns 消息列表
  */
 export async function listMessages(query: ListMessageQuery = {}): Promise<IResponsePaginated<Message>> {
-  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const { limit = 10, offset = 0, sort, count, ...filter } = query;
   const res = await pushClient.get<BaseMessage[]>({
     url: '/message',
     query: {
       _limit: limit,
       _offset: offset,
       _sort: sort,
+      _count: count,
       ...filter,
     },
   });
@@ -161,3 +162,18 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
     'projectId': '所属项目已被删除',
   },
 };
+
+/**
+ * 统计消息状态
+ * @param id - ID
+ * @returns 消息详情
+ */
+export async function collectMessageStatus(id: string): Promise<Message> {
+  try {
+    const res = await pushClient.post<BaseMessage>({ url: `/message/${id}/@collectStatus` });
+    return toMessage(res.data);
+  } catch (error) {
+    console.error('Failed to statistic message status:', error);
+    throw error;
+  }
+}

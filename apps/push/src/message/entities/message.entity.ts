@@ -200,6 +200,22 @@ export class MessageDoc extends MongoBaseDoc {
   recipient?: string[];
 
   /**
+   * 渠道信息配置
+   */
+  @IsNotEmpty()
+  @ApiProperty({
+    type: "array",
+    oneOf: [
+      { $ref: getSchemaPath(SmsMsgChannelConfig) },
+      { $ref: getSchemaPath(MktSmsMsgChannelConfig) },
+      { $ref: getSchemaPath(EmailMsgChannelConfig) },
+      { $ref: getSchemaPath(MktEmailMsgChannelConfig) },
+    ],
+  })
+  @Prop({ type: [SchemaTypes.Mixed] })
+  channelConfig!: MessageChannelConfig[];
+
+  /**
    * 消息统计信息
    */
   @IsOptional()
@@ -245,22 +261,6 @@ export class MessageDoc extends MongoBaseDoc {
   @IsString()
   @Prop()
   jobId?: string;
-
-  /**
-   * 渠道信息配置
-   */
-  @IsNotEmpty()
-  @Prop({ type: [SchemaTypes.Mixed] })
-  @ApiProperty({
-    type: "array",
-    oneOf: [
-      { $ref: getSchemaPath(SmsMsgChannelConfig) },
-      { $ref: getSchemaPath(MktSmsMsgChannelConfig) },
-      { $ref: getSchemaPath(EmailMsgChannelConfig) },
-      { $ref: getSchemaPath(MktEmailMsgChannelConfig) },
-    ],
-  })
-  channelConfig!: MessageChannelConfig[];
 }
 
 export const MessageSchema = helper(SchemaFactory.createForClass(MessageDoc));

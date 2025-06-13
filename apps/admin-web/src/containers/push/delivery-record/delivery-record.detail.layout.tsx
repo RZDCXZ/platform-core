@@ -67,8 +67,8 @@ const DeliveryRecordDetailLayout: React.FC<PushDeliveryRecordDetailLayoutProps> 
           content: '投递记录 ' + data.id.toString(),
         }}
         time={{
-          createAt: data.createdAt && ymdhms(data.createdAt),
-          updateAt: data.updatedAt && ymdhms(data.updatedAt),
+          createAt: data.createAt && ymdhms(data.createAt),
+          updateAt: data.updateAt && ymdhms(data.updateAt),
         }}
         operators={operators}
       />

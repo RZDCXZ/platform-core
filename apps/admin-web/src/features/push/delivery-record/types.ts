@@ -1,43 +1,27 @@
-import {
-  AppPushContentLanguageItem,
-  EmailContentLanguageItem,
-  InboxContentLanguageItem,
-  SMSContentLanguageItem,
-} from '../message/types';
-import { PushProject } from '../project';
+import { Project } from '@haivivi/push-sdk-ts-fetch';
+
+import { Message } from '../message/types';
+import { Provider } from '../provider';
+import { Recipient } from '../recipient';
 
 export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX' | 'MKTSMS' | 'MKTEMAIL';
-export type DeliveryStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'RECALLED' | 'EXPIRED';
-
-export type DeliveryRecordAppPushContent = {} & AppPushContentLanguageItem;
-
-export type DeliveryRecordInboxContent = {} & InboxContentLanguageItem;
-
-export type DeliveryRecordSMSContent = {} & SMSContentLanguageItem;
-
-export type DeliveryRecordEmailContent = {} & EmailContentLanguageItem;
-
-export type DeliveryRecordContent = {
-  appPush?: DeliveryRecordAppPushContent;
-  inbox?: DeliveryRecordInboxContent;
-  sms?: DeliveryRecordSMSContent;
-  email?: EmailContentLanguageItem;
-};
+export type DeliveryRecordStatus =
+  | 'PENDING'
+  | 'SENDING'
+  | 'SENT'
+  | 'DELIVERED'
+  | 'READ'
+  | 'FAILED'
+  | 'REVOKED'
+  | 'EXPIRED';
 
 export interface PushDeliveryRecord {
-  id?: string;
-  messageId: string;
-  // project: PushProject;
+  status: DeliveryRecordStatus;
+  project: Project;
+  message: Message;
+  recipient: Recipient;
+  provider: Provider;
   userId: string;
-  recipientId: string;
-  channel?: MessageChannel;
-  channelId?: string;
-  language: string;
-  // contents?: DeliveryRecordContent;
-  providerId: string;
-  status: 'PENDING';
-  deviceId?: string;
-  platform?: string;
   providerMsgId?: string;
   errorCode?: string;
   errorMessage?: string;
@@ -46,89 +30,79 @@ export interface PushDeliveryRecord {
   readAt?: Date;
   retryCount?: number;
   retryAt?: Date;
-  extras?: string;
-  createdAt: Date;
-  updatedAt: Date;
-  createby: string;
-  updateBy: string;
+  jobId?: string;
+  id: string;
+  createAt?: Date;
+  updateAt?: Date;
+  createBy?: string;
+  updateBy?: string;
+  deleteAt?: Date;
+  deleteBy?: string;
 }
 
 export interface ListDeliveryRecordQuery {
-  id?: string;
-  messageId?: string;
-  projectId?: string;
-  project?: PushProject;
-  userId?: string;
-  recipientId?: string;
-  channelId?: MessageChannel;
-  contents?: DeliveryRecordContent;
-  providerId?: string;
-  status?: DeliveryStatus;
-  deviceId?: string;
-  // platform?: string;
-  providerMsgId?: string;
-  sendAt?: Date;
-  deliveredAt?: Date;
-  readAt?: Date;
-  // retryCount?: number;
-  // retryAt?: Date;
-  // extras?: string;
-  createdAt?: Date;
-  updatedAt?: Date;
-  createAt_gt?: string;
-  createAt_gte?: string;
-  createAt_lte?: string;
-  createAt_lt?: string;
-  sendAt_gte?: string;
-  sendAt_lte?: string;
-  deliveredAt_gte?: string;
-  deliveredAt_lte?: string;
-  deliveredAt_gt?: string;
-  deliveredAt_lt?: string;
-  readAt_gte?: string;
-  readAt_lte?: string;
-  updateAt_gte?: string;
-  updateAt_lte?: string;
+  count?: boolean;
   limit?: number;
   offset?: number;
-  sort?:
-    | 'createdAt'
-    | '-createdAt'
-    | 'updatedAt'
-    | '-updatedAt'
-    | 'sendAt'
-    | '-sendAt'
-    | 'readAt'
-    | '-readAt'
-    | 'deliveredAt'
-    | '-deliveredAt'
-    | 'retryAt'
-    | '-retryAt';
+  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  createAt_gt?: string;
+  createAt_gte?: string;
+  createAt_lt?: string;
+  createAt_lte?: string;
+  deleteAt_gt?: string;
+  deleteAt_gte?: string;
+  deleteAt_lt?: string;
+  deleteAt_lte?: string;
+  deliveredAt?: string;
+  deliveredAt_gt?: string;
+  deliveredAt_gte?: string;
+  deliveredAt_lt?: string;
+  deliveredAt_lte?: string;
+  id?: Array<string>;
+  messageId?: string;
+  onlyDeleted?: boolean;
+  projectId?: string;
+  providerId?: string;
+  readAt?: string;
+  readAt_gt?: string;
+  readAt_gte?: string;
+  readAt_lt?: string;
+  readAt_lte?: string;
+  recipientId?: string;
+  retryAt?: string;
+  retryAt_gt?: string;
+  retryAt_gte?: string;
+  retryAt_lt?: string;
+  retryAt_lte?: string;
+  retryCount?: number;
+  sendAt?: string;
+  sendAt_gt?: string;
+  sendAt_gte?: string;
+  sendAt_lt?: string;
+  sendAt_lte?: string;
+  status?: Array<DeliveryRecordStatus>;
+  updateAt_gt?: string;
+  updateAt_gte?: string;
+  updateAt_lt?: string;
+  updateAt_lte?: string;
+  userId?: string;
+  withDeleted?: boolean;
 }
 
 export interface CreateDeliveryRecordDto {
-  messageId?: string;
-  projectId?: string;
-  userId?: string;
-  recipientId?: string;
-  channel?: MessageChannel;
-  language: string;
-  contents?: DeliveryRecordContent;
-  providerId?: string;
-  status?: DeliveryStatus;
-  deviceId?: string;
-  platform?: string;
+  status: DeliveryRecordStatus;
+  projectId: string;
+  messageId: string;
+  recipientId: string;
+  providerId: string;
+  userId: string;
   providerMsgId?: string;
+  errorCode?: string;
+  errorMessage?: string;
   sendAt?: Date;
   deliveredAt?: Date;
   readAt?: Date;
   retryCount?: number;
-  errorCode?: string;
   retryAt?: Date;
-  extras?: string;
-  createdAt?: Date;
-  updatedAt?: Date;
-  createdBy?: string;
-  updatedBy?: string;
-  channelId?: string;
+  jobId?: string;
 }
