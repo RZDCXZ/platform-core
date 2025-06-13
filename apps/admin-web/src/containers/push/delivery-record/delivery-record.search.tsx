@@ -21,13 +21,13 @@ export const pushDeliveryRecordSearchItems: SearchFormItem[] = [
     label: '接收用户 ID',
     name: 'userId',
     element: <Input placeholder="请输入接收用户 ID" allowClear />,
-    rules: [{ validator: validateMongoId, message: '请输入有效的用户 ID' }],
+    rules: [{ validator: validateMongoId, message: '请输入有效的接收用户 ID' }],
   },
   {
     label: '收件人 ID',
     name: 'recipientId',
-    element: <Input placeholder="请输入消息 ID" allowClear />,
-    rules: [{ validator: validateMongoId, message: '请输入有效的消息 ID' }],
+    element: <Input placeholder="请输入收件人 ID" allowClear />,
+    rules: [{ validator: validateMongoId, message: '请输入有效的收件人 ID' }],
   },
   {
     label: '消息 ID',
