@@ -2278,7 +2278,7 @@ export type ListDeliveryRecordData = {
         sendAt_lt?: Date;
         sendAt_lte?: Date;
         /**
-         * Delivery record status array
+         * Delivery record status filter, supports multiple values. Format: status[]=PENDING&status[]=DELIVERED or status=PENDING
          */
         status?: Array<('PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'REVOKED' | 'EXPIRED')>;
         /**
