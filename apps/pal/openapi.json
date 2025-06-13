@@ -24570,6 +24570,8 @@
           "VOICE",
           "CHAT_TOPIC",
           "CHARACTER_FIGURINE"
+          "CHAT_TOPIC",
+          "CHARACTER_FIGURINE"
         ]
       },
       "CreateAccessPolicyDto": {
