@@ -267,7 +267,10 @@ export class AccessPolicyService {
     resourceType: ResourceType,
     resourceId: string,
   ): Promise<{ resourceName: string; filters?: string[] }> {
-    if (resourceType === ResourceType.CHARACTER) {
+    if (
+      resourceType === ResourceType.CHARACTER ||
+      resourceType === ResourceType.CHARACTER_FIGURINE
+    ) {
       const character = await this.characterService.get(resourceId);
       if (!character) {
         throw new NotFoundException({
@@ -381,7 +384,10 @@ export class AccessPolicyService {
       result.forEach((v) => {
         if (v.resourceType === ResourceType.VOICE) {
           voiceIds.push(v.resource);
-        } else if (v.resourceType === ResourceType.CHARACTER) {
+        } else if (
+          v.resourceType === ResourceType.CHARACTER ||
+          v.resourceType === ResourceType.CHARACTER_FIGURINE
+        ) {
           characterIds.push(v.resource);
         } else if (v.resourceType === ResourceType.CHAT_TOPIC) {
           chatTopicIds.push(v.resource);
@@ -406,7 +412,10 @@ export class AccessPolicyService {
         const res: AccessPolicyListResult = v.toObject();
         if (v.resourceType === ResourceType.VOICE) {
           res.voice = voices.find((voice) => String(voice.id) === v.resource);
-        } else if (v.resourceType === ResourceType.CHARACTER) {
+        } else if (
+          v.resourceType === ResourceType.CHARACTER ||
+          v.resourceType === ResourceType.CHARACTER_FIGURINE
+        ) {
           const character = characters.find(
             (character) => character.id === v.resource,
           );
@@ -601,28 +610,39 @@ export class AccessPolicyService {
     }
 
     // 4. 构造并批量插入 access policies
-    const docs = characters.map((item, index) => ({
-      scope: uid,
-      scopeLevel: ScopeLevel.USER,
-      resourceType: ResourceType.CHARACTER,
-      resource: item.character._id,
-      displayOrder: index,
-      displayName: this.generateDisplayName(
-        ScopeLevel.USER,
-        uid,
-        ResourceType.CHARACTER,
-        item.character._id,
-      ),
-      filters: [`type:${item.character.type}`].concat(
-        item.character.tags?.map((v) => `tagId:${v}`) || [],
-      ),
-      title: item.character.name,
+
+    const ops = characters.map((item, index) => ({
+      updateOne: {
+        filter: {
+          scope: uid,
+          scopeLevel: ScopeLevel.USER,
+          resourceType: ResourceType.CHARACTER,
+          resource: item.character._id,
+        },
+        update: {
+          $setOnInsert: {
+            scope: uid,
+            scopeLevel: ScopeLevel.USER,
+            resourceType: ResourceType.CHARACTER,
+            resource: item.character._id,
+            displayOrder: index,
+            displayName: this.generateDisplayName(
+              ScopeLevel.USER,
+              uid,
+              ResourceType.CHARACTER,
+              item.character._id,
+            ),
+            filters: [`type:${item.character.type}`].concat(
+              item.character.tags?.map((v) => `tagId:${v}`) || [],
+            ),
+            title: item.character.name,
+          },
+        },
+        upsert: true,
+      },
     }));
 
-    const result = await this.accessPolicyModel.insertMany(docs, {
-      ordered: false,
-    });
-
-    return { count: result.length };
+    await this.accessPolicyModel.bulkWrite(ops, { ordered: false });
+    return { count: ops.length };
   }
 }
