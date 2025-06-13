@@ -4,7 +4,7 @@ import {
   IntersectionType,
   OmitType,
 } from "@nestjs/swagger";
-import { Type, Transform, Expose } from "class-transformer";
+import { Expose, Transform, Type } from "class-transformer";
 import {
   IsArray,
   IsDate,
@@ -22,15 +22,12 @@ import {
   MessageDoc,
   MessageStatus,
 } from "../entities/message.entity";
+
 const sortParams = getSortParams(MessageDoc);
+
 export class ListMessageDto extends IntersectionType(
   OmitType(QueryDto, ["_sort"]),
 ) {
-  @IsOptional()
-  @IsString()
-  @ApiProperty({ enum: sortParams })
-  "_sort"?: (typeof sortParams)[number];
-
   /**
    * 项目ID
    */
@@ -39,6 +36,13 @@ export class ListMessageDto extends IntersectionType(
   @Expose({ name: "projectId" })
   @ApiProperty({ name: "projectId" })
   project?: string;
+  /**
+   * 排序
+   */
+  @IsOptional()
+  @IsString()
+  @ApiProperty({ enum: sortParams })
+  "_sort"?: (typeof sortParams)[number];
   /**
    * 消息标题
    */

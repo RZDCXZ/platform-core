@@ -1,5 +1,5 @@
 {
-  "hash": "4dba5c47918063c5c37b59c53f0d5fa25acbec6e40be7c04bd566612b76a10e4",
+  "hash": "f4a0af7f97fc7c8ca11cd6a245acc7afb645987b0a53394b0f959bee1f001c52",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2158,9 +2158,19 @@
         "description": "List messages",
         "parameters": [
           {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
+            "description": "排序",
             "schema": {
               "enum": [
                 "createAt",
@@ -2172,15 +2182,6 @@
                 "expiresAt",
                 "-expiresAt"
               ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "projectId",
-            "required": false,
-            "in": "query",
-            "description": "项目ID",
-            "schema": {
               "type": "string"
             }
           },
@@ -5368,9 +5369,6 @@
       "Message": {
         "type": "object",
         "properties": {
-          "messageStatus": {
-            "$ref": "#/components/schemas/MessageStatus"
-          },
           "channelConfig": {
             "type": "array",
             "description": "渠道信息配置",
@@ -5390,6 +5388,9 @@
                 }
               ]
             }
+          },
+          "messageStatus": {
+            "$ref": "#/components/schemas/MessageStatus"
           },
           "project": {
             "description": "项目",
@@ -5472,8 +5473,8 @@
           }
         },
         "required": [
-          "messageStatus",
           "channelConfig",
+          "messageStatus",
           "project",
           "title",
           "expiresAt",

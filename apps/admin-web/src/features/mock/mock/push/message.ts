@@ -1,76 +1,70 @@
 import { fakerZH_CN as faker } from '@faker-js/faker';
 
-import {
-  createMessage,
-  CreateMessageDto,
-  EmailMsgChannelConfig,
-  MktEmailMsgChannelConfig,
-  MktSmsMsgChannelConfig,
-  SmsMsgChannelConfig,
-} from 'src/features/push/message';
-import { listPushProjects } from 'src/features/push/project';
+import { createMessage, CreateMessageDto, MessageChannelConfig } from 'src/features/push/message';
 import { listProviders } from 'src/features/push/provider';
 import { listRecipients } from 'src/features/push/recipient';
-import { listSMSTemplates } from 'src/features/push/sms-template';
 
-export const cookPushMessages = async (count: number = 10) => {
-  const { result: projects } = await listPushProjects({ limit: 1000 });
-
-  const { result: providers } = await listProviders({ limit: 1000 });
-  const { result: smsTemplates } = await listSMSTemplates({ limit: 1000 });
-  const { result: recipients } = await listRecipients({ limit: 1000 });
-
+export const cookPushMessages = async (count: number = 50) => {
+  const { total: totalProviders } = await listProviders({ limit: 1000 });
   await Promise.all(
-    Array.from({ length: count }).map(async () => {
-      const project = faker.helpers.arrayElement(projects);
-      const projectProviders = providers.filter((p) => p.project.id === project.id);
-      const projectRecipients = recipients.filter((r) => r.project.id === project.id);
-      const projectTemplates = smsTemplates.filter((t) => t.project.id === project.id);
-
-      if (projectProviders.length === 0 || projectRecipients.length === 0 || projectTemplates.length === 0) {
-        return;
+    Array.from({ length: count }).map(async (_, index) => {
+      const { result: providers } = await listProviders({ limit: 1, offset: index % totalProviders });
+      const provider = providers[0];
+      const projectId = provider.project.id;
+      const { result: recipients } = await listRecipients({ limit: 1000, projectId });
+      const recipientIds = recipients.map((recipient) => recipient.id);
+      const scheduledAt = faker.date.soon();
+      const baseChannelConfig = [];
+      if (!provider.channelConfig || Object.keys(provider.channelConfig).length === 0) {
+        baseChannelConfig.push({
+          channelType: 'MKTEMAIL',
+          emailType: 'POSTMARK',
+          content: faker.lorem.paragraph(),
+        } as MessageChannelConfig);
+      } else {
+        switch (Object.keys(provider.channelConfig)[0]) {
+          case 'sms':
+            baseChannelConfig.push({
+              channelType: 'SMS',
+              signature: faker.helpers.arrayElement(provider.channelConfig.sms.signatures),
+              smsTemplateId: faker.string.uuid(),
+            } as MessageChannelConfig);
+            break;
+          case 'marketSms':
+            baseChannelConfig.push({
+              channelType: 'MKTSMS',
+              signature: faker.helpers.arrayElement(provider.channelConfig.marketSms.signatures),
+              smsTemplateId: faker.string.uuid(),
+            } as MessageChannelConfig);
+            break;
+          case 'email':
+            baseChannelConfig.push({
+              channelType: 'EMAIL',
+              emailType: 'NODEMAILER',
+              content: faker.lorem.paragraph(),
+            } as MessageChannelConfig);
+            break;
+          case 'marketEmail':
+            baseChannelConfig.push({
+              channelType: 'MKTEMAIL',
+              emailType: 'POSTMARK',
+              content: faker.lorem.paragraph(),
+            } as MessageChannelConfig);
+            break;
+          default:
+            break;
+        }
       }
-
-      const provider = faker.helpers.arrayElement(projectProviders);
-      const template = faker.helpers.arrayElement(projectTemplates);
-      const selectedRecipients = faker.helpers.arrayElements(
-        projectRecipients,
-        faker.number.int({ min: 1, max: Math.min(5, projectRecipients.length) })
-      );
-
-      const now = new Date();
-      const scheduledAt = faker.date.future({ refDate: now });
-      const expiresAt = faker.date.future({ refDate: scheduledAt });
-
-      const channelConfigs: Array<
-        SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig
-      > = [];
-
-      // 添加 SMS 或 MKTSMS 配置
-      if (provider.channelConfig?.sms?.signatures?.length > 0) {
-        channelConfigs.push({
-          channelType: faker.helpers.arrayElement(['SMS', 'MKTSMS']),
-          smsTemplateId: template.id,
-          signature: faker.helpers.arrayElement(provider.channelConfig.sms.signatures),
-        });
-      }
-
-      // 添加 EMAIL 或 MKTEMAIL 配置
-      channelConfigs.push({
-        channelType: faker.helpers.arrayElement(['EMAIL', 'MKTEMAIL']),
-        emailType: faker.helpers.arrayElement(['NODEMAILER', 'POSTMARK']),
-        content: faker.lorem.paragraph(),
-      });
 
       const dto: CreateMessageDto = {
-        projectId: project.id,
+        projectId,
         title: faker.commerce.productName(),
         tags: faker.helpers.arrayElements(['tag1', 'tag2', 'tag3']),
-        recipient: selectedRecipients.map((r) => r.userId),
-        channelConfig: channelConfigs,
-        expiresAt,
+        channelConfig: faker.helpers.arrayElements(baseChannelConfig),
         scheduledAt,
-        publish: false,
+        expiresAt: faker.date.soon({ days: 10, refDate: scheduledAt }),
+        publish: faker.datatype.boolean(),
+        recipient: faker.helpers.arrayElements(recipientIds, { min: 0, max: recipientIds.length }),
       };
 
       await createMessage(dto);
