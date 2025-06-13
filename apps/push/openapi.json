@@ -1,5 +1,5 @@
 {
-  "hash": "6c5fbdaa17548da3dfa4c862089bb439fb1d1d2e6c49ca18ec4609243e280acc",
+  "hash": "4dba5c47918063c5c37b59c53f0d5fa25acbec6e40be7c04bd566612b76a10e4",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2901,7 +2901,17 @@
                 "createAt",
                 "-createAt",
                 "updateAt",
-                "-updateAt"
+                "-updateAt",
+                "sendAt",
+                "-sendAt",
+                "deliveredAt",
+                "-deliveredAt",
+                "readAt",
+                "-readAt",
+                "retryAt",
+                "-retryAt",
+                "status",
+                "-status"
               ],
               "type": "string"
             }
@@ -3047,6 +3057,42 @@
           },
           {
             "name": "readAt_lte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_gt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_gte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_lt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_lte",
             "required": false,
             "in": "query",
             "schema": {

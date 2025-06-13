@@ -143,6 +143,26 @@ export class ListDeliveryRecordQuery extends OmitType(QueryDto, ["_sort"]) {
   "readAt_lte"?: Date;
 
   @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "retryAt_gt"?: Date;
+
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "retryAt_gte"?: Date;
+
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "retryAt_lt"?: Date;
+
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "retryAt_lte"?: Date;
+
+  @IsOptional()
   @IsString()
   @ApiProperty({ enum: sortParams })
   "_sort"?: (typeof sortParams)[number];

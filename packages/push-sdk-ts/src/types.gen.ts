@@ -2197,7 +2197,7 @@ export type ListDeliveryRecordData = {
          * 分页偏移
          */
         _offset?: number;
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'sendAt' | '-sendAt' | 'deliveredAt' | '-deliveredAt' | 'readAt' | '-readAt' | 'retryAt' | '-retryAt' | 'status' | '-status';
         /**
          * 创建时间大于该时间
          */
@@ -2266,6 +2266,10 @@ export type ListDeliveryRecordData = {
          * Recipient ID (mapped to 'recipient' in API)
          */
         recipientId?: string;
+        retryAt_gt?: Date;
+        retryAt_gte?: Date;
+        retryAt_lt?: Date;
+        retryAt_lte?: Date;
         sendAt_gt?: Date;
         sendAt_gte?: Date;
         sendAt_lt?: Date;
