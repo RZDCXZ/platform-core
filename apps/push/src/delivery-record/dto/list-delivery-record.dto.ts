@@ -1,5 +1,5 @@
-import { ApiProperty, OmitType } from "@nestjs/swagger";
-import { Expose, Type } from "class-transformer";
+import { ApiProperty, ApiPropertyOptional, OmitType } from "@nestjs/swagger";
+import { Expose, Transform, Type } from "class-transformer";
 import {
   IsArray,
   IsDate,
@@ -71,12 +71,19 @@ export class ListDeliveryRecordQuery extends OmitType(QueryDto, ["_sort"]) {
   providerMsgId?: string;
 
   /**
-   * Delivery record status array
+   * Delivery record status
    */
   @IsOptional()
   @IsArray()
   @IsEnum(DeliveryRecordStatus, { each: true })
-  @Type(() => String)
+  @ApiPropertyOptional({
+    description:
+      "Delivery record status filter, supports multiple values. Format: status[]=PENDING&status[]=DELIVERED or status=PENDING",
+    enum: DeliveryRecordStatus,
+    isArray: true,
+    example: ["PENDING", "DELIVERED"],
+  })
+  @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
   status?: DeliveryRecordStatus[];
 
   // Send time range queries
@@ -141,6 +148,26 @@ export class ListDeliveryRecordQuery extends OmitType(QueryDto, ["_sort"]) {
   @IsDate()
   @Type(() => Date)
   "readAt_lte"?: Date;
+
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "retryAt_gt"?: Date;
+
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "retryAt_gte"?: Date;
+
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "retryAt_lt"?: Date;
+
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "retryAt_lte"?: Date;
 
   @IsOptional()
   @IsString()

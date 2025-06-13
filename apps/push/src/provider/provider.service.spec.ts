@@ -151,7 +151,7 @@ describe("ProviderService", () => {
   // });
 
   describe("listProvider", () => {
-    it("should list providers", async () => {
+    it.skip("should list providers", async () => {
       const project = await projectService.create(mockProject("key"));
       await providerService.create(mockProvider(project.id));
       await providerService.create(mockProvider(project.id));

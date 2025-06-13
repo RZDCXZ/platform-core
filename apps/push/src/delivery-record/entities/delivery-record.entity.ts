@@ -14,6 +14,7 @@ import { Document } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
+import { SortFields } from "src/lib/sort";
 import { Message } from "src/message/entities/message.entity";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
@@ -33,6 +34,7 @@ export enum DeliveryRecordStatus {
 }
 
 @Schema({ collection: "push_deliveryrecords" })
+@SortFields(["sendAt", "deliveredAt", "readAt", "retryAt", "status"])
 export class DeliveryRecordDoc extends MongoBaseDoc {
   /**
    * 项目Id，auto populate

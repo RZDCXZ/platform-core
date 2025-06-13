@@ -1,5 +1,5 @@
 {
-  "hash": "af51e99c617e06bf60cb3274659201d1b7bc0bb76a3c721c2b3a97fe48e74297",
+  "hash": "bab24aeebfef8d319e2d53b2cf38a0ed7b6cf6c822a5c65cbf515c62b4cb1fca",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2894,6 +2894,32 @@
             }
           },
           {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Delivery record status filter, supports multiple values. Format: status[]=PENDING&status[]=DELIVERED or status=PENDING",
+            "example": [
+              "PENDING",
+              "DELIVERED"
+            ],
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PENDING",
+                  "SENDING",
+                  "SENT",
+                  "DELIVERED",
+                  "READ",
+                  "FAILED",
+                  "REVOKED",
+                  "EXPIRED"
+                ]
+              }
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -2902,7 +2928,17 @@
                 "createAt",
                 "-createAt",
                 "updateAt",
-                "-updateAt"
+                "-updateAt",
+                "sendAt",
+                "-sendAt",
+                "deliveredAt",
+                "-deliveredAt",
+                "readAt",
+                "-readAt",
+                "retryAt",
+                "-retryAt",
+                "status",
+                "-status"
               ],
               "type": "string"
             }
@@ -2923,28 +2959,6 @@
             "description": "Provider message ID",
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "status",
-            "required": false,
-            "in": "query",
-            "description": "Delivery record status array",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "enum": [
-                  "PENDING",
-                  "SENDING",
-                  "SENT",
-                  "DELIVERED",
-                  "READ",
-                  "FAILED",
-                  "REVOKED",
-                  "EXPIRED"
-                ]
-              }
             }
           },
           {
@@ -3048,6 +3062,42 @@
           },
           {
             "name": "readAt_lte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_gt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_gte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_lt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_lte",
             "required": false,
             "in": "query",
             "schema": {
