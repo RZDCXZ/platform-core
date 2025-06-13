@@ -14,13 +14,13 @@ interface ResellerTopicTableToolbarProps {
   pagination?: React.ReactNode;
 }
 
-export function ResellerTopicTableToolbar({
+export function ResellerTableToolbar({
   pagination,
 }: ResellerTopicTableToolbarProps) {
   return (
     <div className="bg-card border-border-table flex flex-none justify-start border-b-[0.5px] p-4">
       <PermissionGuard
-        requiredPermissions={routes.apps.resource.create.permissions}
+        requiredPermissions={routes.apps.stock.reseller.create.permissions}
       >
         <div className="inline-flex items-center gap-3">
           <Link
@@ -33,8 +33,8 @@ export function ResellerTopicTableToolbar({
             </Button>
           </Link>
         </div>
-        <div className="ml-auto">{pagination}</div>
       </PermissionGuard>
+      <div className="ml-auto">{pagination}</div>
     </div>
   );
 }

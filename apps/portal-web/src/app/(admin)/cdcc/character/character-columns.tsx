@@ -101,7 +101,7 @@ function CharacterTableAction({ id }: { id: string }) {
       <PermissionGuard requiredPermissions={[permissions.cdcc.view]}>
         <Link aria-label="Show partner link" href={`#/${id}`}>
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button aria-label="Show role" variant="ghost" size="sm">
                 <Music4 className="aspect-square shrink-0" size={16} />
               </Button>

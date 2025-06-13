@@ -52,7 +52,7 @@ function PartnerTableAction({ id }: { id: string }) {
           href={routes.apps.dcpam.partner.character.view.path(id)}
         >
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button aria-label="Show role" variant="ghost" size="sm">
                 <Bird className="aspect-square shrink-0" size={16} />
               </Button>

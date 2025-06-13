@@ -33,8 +33,8 @@ export function ErpSyncTableToolbar({ pagination }: ErpSyncTableToolbarProps) {
             新增 ERP 数据
           </Button>
         </div>
-        <div className="ml-auto">{pagination}</div>
       </PermissionGuard>
+      <div className="ml-auto">{pagination}</div>
     </div>
   );
 }

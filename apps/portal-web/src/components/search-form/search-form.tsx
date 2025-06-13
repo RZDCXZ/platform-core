@@ -1,10 +1,11 @@
 "use client";
 
 import { RotateCcw, Search } from "lucide-react";
-import { type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Form, FormLabel } from "@/components/ui/form";
+
+import type * as React from "react";
 
 export interface SearchFormColumn {
   /** 表单项标签 */
@@ -12,7 +13,7 @@ export interface SearchFormColumn {
   /** 表单项字段名 */
   name: string;
   /** 表单项组件 */
-  renderComponent: ReactNode;
+  renderComponent: React.ReactNode;
 }
 
 export interface SearchFormProps {

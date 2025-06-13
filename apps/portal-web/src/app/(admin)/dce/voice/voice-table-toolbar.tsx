@@ -32,8 +32,8 @@ export function VoiceTableToolbar({ pagination }: VoiceTableToolbarProps) {
           <Plus size={16} />
           新增声音
         </Button>
-        <div className="ml-auto">{pagination}</div>
       </PermissionGuard>
+      <div className="ml-auto">{pagination}</div>
     </div>
   );
 }

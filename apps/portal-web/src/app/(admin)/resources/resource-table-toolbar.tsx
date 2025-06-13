@@ -14,7 +14,7 @@ interface ResourceTopicTableToolbarProps {
   pagination?: React.ReactNode;
 }
 
-export function ResourceTopicTableToolbar({
+export function ResourceTableToolbar({
   pagination,
 }: ResourceTopicTableToolbarProps) {
   return (
@@ -33,8 +33,8 @@ export function ResourceTopicTableToolbar({
             </Button>
           </Link>
         </div>
-        <div className="ml-auto">{pagination}</div>
       </PermissionGuard>
+      <div className="ml-auto">{pagination}</div>
     </div>
   );
 }

@@ -22,11 +22,11 @@ export const getSeriesColumns = () => [
   columnHelper.display({
     id: "actions",
     header: "操作",
-    cell: ({ row }) => <SeriesTableTaction id={row.original.id} />,
+    cell: ({ row }) => <SeriesTableAction id={row.original.id} />,
   }),
 ];
 
-function SeriesTableTaction({ id }: { id: string }) {
+function SeriesTableAction({ id }: { id: string }) {
   return (
     <div className="inline-flex w-fit">
       <PermissionGuard

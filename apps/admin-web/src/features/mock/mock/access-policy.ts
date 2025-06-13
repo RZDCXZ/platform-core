@@ -1,6 +1,5 @@
 import { fakerZH_CN as faker } from '@faker-js/faker';
 import { CreateAccessPolicyDto, ResourceType, ScopeLevel } from '@haivivi/pal-sdk-ts';
-import { range } from 'lodash';
 
 import { PAL_PROJECT_KEY } from 'src/config';
 import { toAccessPolicyResourceTypeText, toAccessPolicyScopeLevelText } from 'src/features/access-policy/crud';
@@ -8,7 +7,7 @@ import { aiot, auth, pal, pms } from 'src/services';
 
 import { getUsersWithToken } from '..';
 
-export const cookAccessPolicy = async (count: number = 100) => {
+export const cookAccessPolicy = async (count: number = 30) => {
   const users = await getUsersWithToken();
   const charactors = (await pal.listCharacters({ _limit: 100 })).data;
   const voices = (await pal.listVoices({ _limit: 100 })).data;
@@ -17,12 +16,20 @@ export const cookAccessPolicy = async (count: number = 100) => {
   const deviceSeries = (await pms.listDeviceSeries({ _limit: 100 })).data;
   const gears = (await aiot.listProjectGears({ _limit: 100, projectKeyOrId: PAL_PROJECT_KEY })).data;
   const chatTopics = (await pal.listChatTopics({ _limit: 100 })).data;
-  const accessPolicyDtos: CreateAccessPolicyDto[] = range(count).map((i) => {
+
+  const uniqueKeys = new Set<string>();
+  const accessPolicyDtos: CreateAccessPolicyDto[] = [];
+  const MAX_ATTEMPTS = count * 10;
+  let attempts = 0;
+
+  while (accessPolicyDtos.length < count && attempts < MAX_ATTEMPTS) {
+    attempts++;
+
     const user = faker.helpers.arrayElement(users);
 
-    let resource: string;
+    let resource: string | undefined;
     const resourceType = faker.helpers.arrayElement(Object.values(ResourceType));
-    if (resourceType === ResourceType.CHARACTER || resourceType === ResourceType.CHARACTER_FIGURINE) {
+    if (resourceType === ResourceType.CHARACTER) {
       resource = faker.helpers.arrayElement(charactors).id;
     } else if (resourceType === ResourceType.VOICE) {
       resource = faker.helpers.arrayElement(voices).id;
@@ -30,10 +37,11 @@ export const cookAccessPolicy = async (count: number = 100) => {
       resource = faker.helpers.arrayElement(chatTopics).id;
     }
 
-    let scope: string;
+    let scope: string | undefined;
     const scopeLevel = faker.helpers.arrayElement(Object.values(ScopeLevel));
     if (scopeLevel === ScopeLevel.USER_SCOPE) {
       const filteredNamespaces = namespaces.filter((item) => item.isScope === true);
+      if (filteredNamespaces.length === 0) continue;
       scope = faker.helpers.arrayElement(filteredNamespaces).key;
     } else if (scopeLevel === ScopeLevel.VIRTUAL_DEVICE) {
       scope = faker.helpers.arrayElement(virtualDevices).id;
@@ -47,18 +55,29 @@ export const cookAccessPolicy = async (count: number = 100) => {
       scope = faker.helpers.arrayElement(charactors).id;
     }
 
-    const scopeLevelText = toAccessPolicyScopeLevelText(scopeLevel!);
-    const resourceTypeText = toAccessPolicyResourceTypeText(resourceType!);
+    if (!resource || !scope) continue;
 
-    return {
+    const key = `${resource}-${resourceType}-${scopeLevel}-${scope}`;
+    if (uniqueKeys.has(key)) continue;
+
+    uniqueKeys.add(key);
+
+    const scopeLevelText = toAccessPolicyScopeLevelText(scopeLevel);
+    const resourceTypeText = toAccessPolicyResourceTypeText(resourceType);
+
+    accessPolicyDtos.push({
       displayName: `${scopeLevelText}${scope}的${resourceTypeText}${resource}的访问策略`,
-      resource: resource!,
-      resourceType: resourceType!,
-      scopeLevel: scopeLevel,
-      scope: scope!,
-      displayOrder: i,
-    };
-  });
+      resource,
+      resourceType,
+      scopeLevel,
+      scope,
+      displayOrder: accessPolicyDtos.length,
+    });
+  }
+
+  if (accessPolicyDtos.length < count) {
+    console.warn(`⚠️ 仅生成了 ${accessPolicyDtos.length} 个唯一访问策略，目标是 ${count}`);
+  }
 
   await Promise.all(
     accessPolicyDtos.map((item) =>

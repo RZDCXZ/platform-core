@@ -2,9 +2,7 @@ import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { getNamespace, getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
-  forwardRef,
   HttpStatus,
-  Inject,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
@@ -16,7 +14,10 @@ import { ChatTopicService } from "src/chat-topic";
 import { errCodes } from "src/common";
 import { settings } from "src/config";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { UserFigurineTokenService } from "src/user-figurine-token";
+import {
+  UserFigurineToken,
+  UserFigurineTokenDocument,
+} from "src/user-figurine-token/entities/user-figurine-token.entity";
 import { VirtualDeviceService } from "src/virtual-device";
 import { VoiceService } from "src/voice";
 
@@ -93,12 +94,12 @@ export class AccessPolicyService {
   constructor(
     @InjectModel(AccessPolicy.name)
     private readonly accessPolicyModel: Model<AccessPolicyDocument>,
+    @InjectModel(UserFigurineToken.name)
+    private readonly userFigurineTokenModel: Model<UserFigurineTokenDocument>,
     private readonly voiceService: VoiceService,
     private readonly characterService: CharacterService,
     private readonly virtualDeviceService: VirtualDeviceService,
     private readonly chatTopicService: ChatTopicService,
-    @Inject(forwardRef(() => UserFigurineTokenService))
-    private readonly userFigurineTokenService: UserFigurineTokenService,
   ) {}
 
   async checkScope(scope: string, scopeLevel: ScopeLevel) {
@@ -266,10 +267,7 @@ export class AccessPolicyService {
     resourceType: ResourceType,
     resourceId: string,
   ): Promise<{ resourceName: string; filters?: string[] }> {
-    if (
-      resourceType === ResourceType.CHARACTER ||
-      resourceType === ResourceType.CHARACTER_FIGURINE
-    ) {
+    if (resourceType === ResourceType.CHARACTER) {
       const character = await this.characterService.get(resourceId);
       if (!character) {
         throw new NotFoundException({
@@ -383,10 +381,7 @@ export class AccessPolicyService {
       result.forEach((v) => {
         if (v.resourceType === ResourceType.VOICE) {
           voiceIds.push(v.resource);
-        } else if (
-          v.resourceType === ResourceType.CHARACTER ||
-          v.resourceType === ResourceType.CHARACTER_FIGURINE
-        ) {
+        } else if (v.resourceType === ResourceType.CHARACTER) {
           characterIds.push(v.resource);
         } else if (v.resourceType === ResourceType.CHAT_TOPIC) {
           chatTopicIds.push(v.resource);
@@ -411,10 +406,7 @@ export class AccessPolicyService {
         const res: AccessPolicyListResult = v.toObject();
         if (v.resourceType === ResourceType.VOICE) {
           res.voice = voices.find((voice) => String(voice.id) === v.resource);
-        } else if (
-          v.resourceType === ResourceType.CHARACTER ||
-          v.resourceType === ResourceType.CHARACTER_FIGURINE
-        ) {
+        } else if (v.resourceType === ResourceType.CHARACTER) {
           const character = characters.find(
             (character) => character.id === v.resource,
           );
@@ -546,7 +538,7 @@ export class AccessPolicyService {
   }
 
   async rebuildFromUFT(uid: string): Promise<RebuildAccessPoliciesResult> {
-    // 检查 uid 是否有效
+    // 1. 校验用户是否存在
     try {
       await getUser({ path: { userId: uid } });
     } catch {
@@ -562,38 +554,75 @@ export class AccessPolicyService {
       });
     }
 
-    // 删除符合条件的数据
-    await this.accessPolicyModel
-      .deleteMany({
-        scope: uid,
-        scopeLevel: ScopeLevel.USER,
-        resourceType: ResourceType.CHARACTER_FIGURINE,
-      })
+    // 2. 删除原有 access policies
+    await this.accessPolicyModel.deleteMany({
+      scope: uid,
+      scopeLevel: ScopeLevel.USER,
+      resourceType: ResourceType.CHARACTER,
+    });
+
+    // 3. 聚合出角色列表（UFT → Figurine → Character）
+    const characters = await this.userFigurineTokenModel
+      .aggregate([
+        {
+          $match: {
+            owner: uid,
+          },
+        },
+        {
+          $lookup: {
+            from: "figurines",
+            localField: "figurine",
+            foreignField: "_id",
+            as: "figurineData",
+          },
+        },
+        { $unwind: "$figurineData" },
+        {
+          $lookup: {
+            from: "characters",
+            localField: "figurineData.character",
+            foreignField: "_id",
+            as: "characterData",
+          },
+        },
+        { $unwind: "$characterData" },
+        {
+          $group: {
+            _id: "$characterData._id",
+            character: { $first: "$characterData" }, // 聚合角色数据（完整信息）
+          },
+        },
+      ])
       .exec();
 
-    // 根据 uid 查询该用户拥有 uft 的列表
-    const uftList = await this.userFigurineTokenService.list({
-      owner: uid,
-      _limit: 1000, // 假设最多1000个
-    });
-    // 根据 uft.figurine.character 创建 accessPolicy
-    const accessPolicies: AccessPolicyDocument[] = [];
-    for (let index = 0; index < uftList.length; index++) {
-      const uft = uftList[index];
-      if (!uft.figurine || !uft.figurine.character) {
-        continue; // 如果没有 figurine 或 character，跳过
-      }
-      try {
-        const ccessPolicy = await this.create({
-          scope: uid,
-          scopeLevel: ScopeLevel.USER,
-          resourceType: ResourceType.CHARACTER_FIGURINE,
-          resource: uft.figurine.character.id,
-          displayOrder: index,
-        });
-        accessPolicies.push(ccessPolicy);
-      } catch {}
+    if (characters.length === 0) {
+      return { count: 0 };
     }
-    return { count: accessPolicies.length };
+
+    // 4. 构造并批量插入 access policies
+    const docs = characters.map((item, index) => ({
+      scope: uid,
+      scopeLevel: ScopeLevel.USER,
+      resourceType: ResourceType.CHARACTER,
+      resource: item.character._id,
+      displayOrder: index,
+      displayName: this.generateDisplayName(
+        ScopeLevel.USER,
+        uid,
+        ResourceType.CHARACTER,
+        item.character._id,
+      ),
+      filters: [`type:${item.character.type}`].concat(
+        item.character.tags?.map((v) => `tagId:${v}`) || [],
+      ),
+      title: item.character.name,
+    }));
+
+    const result = await this.accessPolicyModel.insertMany(docs, {
+      ordered: false,
+    });
+
+    return { count: result.length };
   }
 }

@@ -31,7 +31,7 @@ export const getResourceColumns = ({
   columnHelper.accessor("name", {
     header: "资源",
     cell: ({ row }) => (
-      <div className="flex items-center items-stretch gap-3 pl-4">
+      <div className="flex items-center gap-3 pl-4">
         {row.original.url ? (
           <FilePreview
             className="border-1 h-[44px] w-[44px] rounded"
