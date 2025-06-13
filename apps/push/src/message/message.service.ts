@@ -76,14 +76,25 @@ export class MessageService {
               ],
             });
           }
-          //签名是否在在项目提供商中存在
-          if (
-            !(await this.providerService.checkSignatureByProjectId(
-              projectId,
-              smsConifg.signature,
-              config.channelType,
-            ))
-          ) {
+          //模版id是否属于项目
+          const smsTemplate = await this.smstemplateService.get(
+            smsConifg.smsTemplateId,
+          );
+          if (!smsTemplate || projectId !== smsTemplate.project.id) {
+            throw new ConflictException({
+              code: errCodes.VALIDATE_FAILED,
+              message: `TemplateId ${smsConifg.smsTemplateId} is not in the project's templateId list`,
+            });
+          }
+          //签名是否在提供商中存在
+          const signatureList =
+            config.channelType === ChannelType.SMS
+              ? smsTemplate?.provider.channelConfig?.sms?.signatures
+              : config.channelType === ChannelType.MKTSMS
+                ? smsTemplate?.provider.channelConfig?.marketSms?.signatures
+                : null;
+
+          if (!signatureList?.includes(smsConifg.signature)) {
             throw new ConflictException({
               code: errCodes.VALIDATE_FAILED,
               message: `Signature ${smsConifg.signature} is not in the provider's signature list`,
@@ -95,18 +106,7 @@ export class MessageService {
               ],
             });
           }
-          //模版id是否在项目中存在
-          if (
-            !(await this.smstemplateService.checkTemplateIdByProjectId(
-              projectId,
-              smsConifg.smsTemplateId,
-            ))
-          ) {
-            throw new ConflictException({
-              code: errCodes.VALIDATE_FAILED,
-              message: `TemplateId ${smsConifg.smsTemplateId} is not in the project's templateId list`,
-            });
-          }
+
           break;
         }
         //使用邮件时需要传递邮件类型和邮件内容
