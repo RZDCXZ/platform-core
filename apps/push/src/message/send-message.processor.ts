@@ -13,6 +13,7 @@ import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery
 import {
   DeliveryRecord,
   DeliveryRecordDocument,
+  DeliveryRecordStatus,
 } from "src/delivery-record/entities/delivery-record.entity";
 
 import { Message, MessageStatus } from "./entities/message.entity";
@@ -37,11 +38,11 @@ export class SendMessageProcessor {
     const messageId = job.data;
     try {
       //0.检查发送条件
-
       job.log("checkMessage started");
       const message = await this.checkMessage(messageId);
       job.log("checkMessage finished");
       //1.构建投递记录并推送消息到mq
+      this.messageService.updateStatus(messageId, MessageStatus.SENDING);
       job.log("createDeliveryRecords started");
       await this.createDeliveryRecords(job, message);
       job.log("createDeliveryRecords finished");
@@ -49,16 +50,68 @@ export class SendMessageProcessor {
       //如果一条投递记录都没有生成，则更新消息状态为失败,否则更新状态为发送中
       if (
         !(await this.DeliveryRecordModel.exists({
-          messageId: messageId,
+          message: messageId,
         }))
       ) {
         this.messageService.updateStatus(messageId, MessageStatus.FAILED);
-      } else {
-        this.messageService.updateStatus(messageId, MessageStatus.SENDING);
       }
       job.log("sendMessage finished");
     } catch (error) {
       job.log(`send message error: ${error}`);
+      result.success = false;
+      result.message = (error as any).message;
+    }
+    return result;
+  }
+  @Process(ACTION_PUSH_MESSAGE)
+  async pushMessage(job: Job): Promise<JobResult> {
+    const result = {
+      success: true,
+      message: "ok",
+    };
+    const deliveryRecordId = job.data;
+    try {
+      //模拟发送消息，给投递记录随机一个状态
+      const deliveryRecor = await this.DeliveryRecordModel.findOne({
+        _id: deliveryRecordId,
+        deleteBy: { $exists: false },
+      });
+      if (!deliveryRecor) {
+        result.success = false;
+        result.message = "投递记录不存在";
+      } else {
+        const allowedStatuses: DeliveryRecordStatus[] = [
+          DeliveryRecordStatus.SENT,
+          DeliveryRecordStatus.DELIVERED,
+          DeliveryRecordStatus.READ,
+          DeliveryRecordStatus.FAILED,
+          DeliveryRecordStatus.EXPIRED,
+        ];
+        const randomStatus =
+          allowedStatuses[Math.floor(Math.random() * allowedStatuses.length)]!;
+
+        deliveryRecor.status = randomStatus;
+        deliveryRecor.save();
+        //更新消息状态和统计数据
+        //如果消息里面没有待发送的投递记录，则更新消息状态为已发送
+        if (
+          !(await this.DeliveryRecordModel.exists({
+            messageId: deliveryRecor.message.id,
+            deleteBy: { $exists: false },
+            status: DeliveryRecordStatus.PENDING,
+          }))
+        ) {
+          this.messageService.updateStatus(
+            deliveryRecor.message.id,
+            MessageStatus.SENT,
+          );
+        }
+        await this.messageService.collectMessageStatus(
+          deliveryRecor.message.id,
+        );
+      }
+    } catch (error) {
+      job.log(`push message error: ${error}`);
       result.success = false;
       result.message = (error as any).message;
     }
@@ -85,7 +138,10 @@ export class SendMessageProcessor {
   async createDeliveryRecords(job: Job, message: Message) {
     const { id: messageId, recipient: recipientIds, channelConfig } = message;
     //0.选择合适的服务商
-    const providerMap = await this.messageService.matchProvider(channelConfig);
+    const providerMap = await this.messageService.matchProvider(
+      message.project.id,
+      channelConfig,
+    );
     //如果提供商全部为空，则抛出错误
     if (
       !providerMap.size ||
@@ -119,8 +175,15 @@ export class SendMessageProcessor {
     //TODO:大数量下分批处理
     for (const deliveryRecord of deliveryRecords) {
       try {
-        const deliveryRecordDoc =
-          await this.DeliveryRecordModel.create(deliveryRecord);
+        const deliveryRecordDoc = await this.DeliveryRecordModel.create({
+          status: DeliveryRecordStatus.PENDING,
+          project: deliveryRecord.projectId,
+          message: message.id,
+          userId: deliveryRecord.userId,
+          recipient: deliveryRecord.recipientId,
+          provider: deliveryRecord.providerId,
+          retryCount: 0,
+        });
         //发送MQ消息
         const pushJob = await this.sendMessageQueue.add(
           ACTION_PUSH_MESSAGE,

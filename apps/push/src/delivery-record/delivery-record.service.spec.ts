@@ -20,6 +20,7 @@ import { JOB_SEND_MESSAGE } from "src/config/constants";
 import { CreateMessageDto } from "src/message/dto/create-message.dto";
 import {
   ChannelType,
+  EmailType,
   Message,
   MessageSchema,
 } from "src/message/entities/message.entity";
@@ -67,19 +68,17 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
   status: ProjectStatus.ENABLED,
   createBy: new ObjectId().toString(),
 });
-
-const signature = "12345678";
 const mockProvider = (project: string): CreateProviderDto => ({
   project,
   name: faker.string.alphanumeric(),
   type: ProviderType.ALIYUN,
   code: faker.string.alphanumeric(),
   channelConfig: {
-    sms: {
+    email: {
       enabled: true,
       limit: 100,
       reset: ResetPeriod.NEVER,
-      signatures: [signature],
+      outbox: faker.string.alphanumeric(),
     },
   },
   createBy: new ObjectId().toString(),
@@ -96,19 +95,6 @@ const mockRecipient = (
   createBy: new ObjectId().toString(),
 });
 
-// const mockChannel = (
-//   projectId: string,
-//   type: ChannelType,
-//   providerIds: string[],
-// ): CreateChannelDto => ({
-//   projectId,
-//   providerIds,
-//   status: ChannelStatus.ACTIVE,
-//   type,
-//   name: faker.string.uuid(),
-//   createBy: new ObjectId().toString(),
-// });
-
 const mockMessage = (project: string): CreateMessageDto => ({
   project,
   title: faker.string.alphanumeric(),
@@ -116,9 +102,9 @@ const mockMessage = (project: string): CreateMessageDto => ({
   recipient: [], // 空数组表示给项目下所有收件人发送
   channelConfig: [
     {
-      channelType: ChannelType.SMS,
-      smsTemplateId: new ObjectId().toString(),
-      signature: signature,
+      channelType: ChannelType.EMAIL,
+      content: faker.string.alphanumeric(),
+      emailType: EmailType.NODEMAILER,
     },
   ],
   publish: false, // false表示创建为DRAFT状态
@@ -300,9 +286,6 @@ describe("DeliveryRecordService", () => {
         mockProject(`test-key-${timestamp}`),
       );
       provider = await providerService.create(mockProvider(project.id));
-      // await channelService.create(
-      //   mockChannel(project.id, ChannelType.SMS, [provider.id]),
-      // );
       message = await messageService.create(mockMessage(project.id));
       recipient1 = await recipientService.create(
         mockRecipient(project.id, `${user1.id}-${timestamp}`),

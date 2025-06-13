@@ -168,6 +168,46 @@ export class MessageService {
     }
   }
 
+  async cheeckSendData(message: Message) {
+    //1.检查是否有匹配的供应商
+    const providerMap = await this.matchProvider(
+      message.project.id,
+      message.channelConfig,
+    );
+    //如果提供商全部为空，则抛出错误
+    if (
+      !providerMap.size ||
+      [...providerMap.values()].every((v) => v === null)
+    ) {
+      await this.updateStatus(message.id, MessageStatus.DRAFT);
+      throw new BadRequestException({
+        code: errCodes.VALIDATE_FAILED,
+        message: `No provider found for message ${message.id}`,
+      });
+    }
+    //2.检查是否有匹配的接收人
+    const recipients = await this.matchRecipients(
+      message.project.id,
+      message.recipient,
+    );
+    if (!recipients || recipients.length === 0) {
+      await this.updateStatus(message.id, MessageStatus.DRAFT);
+      throw new BadRequestException({
+        code: errCodes.VALIDATE_FAILED,
+        message: `No recipient found for message ${message.id}`,
+      });
+    }
+    //3.检查是否能创建发送记录
+    const deliveryRecords: CreateDeliveryRecordDto[] =
+      await this.createDeliveryRecords(message, providerMap, recipients);
+    if (!deliveryRecords || deliveryRecords.length === 0) {
+      await this.updateStatus(message.id, MessageStatus.DRAFT);
+      throw new BadRequestException({
+        code: errCodes.VALIDATE_FAILED,
+        message: `No delivery record created for message ${message.id}`,
+      });
+    }
+  }
   /**
    * 检查消息日期
    * @param expiresAt
@@ -222,6 +262,7 @@ export class MessageService {
    * @param messageChannelConfigs
    */
   async matchProvider(
+    projectId: string,
     messageChannelConfigs: MessageChannelConfig[],
   ): Promise<Map<ChannelType, Provider | null>> {
     const providerMap: Map<ChannelType, Provider | null> = new Map();
@@ -237,14 +278,17 @@ export class MessageService {
               smsConifg.signature,
             );
           providerMap.set(config.channelType, provider);
+          break;
         }
         case ChannelType.EMAIL:
         case ChannelType.MKTEMAIL: {
           const emailConifg = config as EmailMsgChannelConfigBase;
           const provider = await this.providerService.getByEmailType(
             emailConifg.emailType,
+            projectId,
           );
           providerMap.set(config.channelType, provider);
+          break;
         }
       }
     }
@@ -336,6 +380,8 @@ export class MessageService {
     });
     const message = await createdMessage.save();
     if (createDto.publish) {
+      //发送前检查
+      await this.cheeckSendData(message);
       return this.public(message);
     }
     return message;
@@ -539,6 +585,8 @@ export class MessageService {
       });
     }
     if (updateDto.publish) {
+      //发送前检查
+      await this.cheeckSendData(newMessage);
       return this.public(newMessage);
     }
     return newMessage;
@@ -550,6 +598,7 @@ export class MessageService {
     await this.MessageModel.findByIdAndUpdate(messageId, {
       messageStatus: messageStatus,
     });
+    return;
   }
 
   // 计算消息状态

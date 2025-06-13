@@ -560,7 +560,7 @@ export class ProviderService {
     channelType: ChannelType,
     templateId: string,
     signature: string,
-  ): Promise<ProviderDocument | null> {
+  ): Promise<Provider | null> {
     const template = await this.SMSTemplateModel.findOne(
       {
         _id: templateId,
@@ -570,39 +570,38 @@ export class ProviderService {
         provider: 1,
         _id: 0,
       },
-    ).lean();
+    ).exec();
     if (!template) {
-      return null;
-    }
-    const provider = await this.ProviderModel.findOne({
-      _id: template.provider.id,
-      deleteBy: { $exists: false },
-    }).lean();
-    if (!provider) {
       return null;
     }
     if (
       (channelType == ChannelType.SMS &&
-        provider.channelConfig?.sms?.signatures.includes(signature)) ||
-      (channelType == ChannelType.MKTEMAIL &&
-        provider.channelConfig?.marketSms?.signatures.includes(signature))
+        template.provider.channelConfig?.sms?.signatures.includes(signature)) ||
+      (channelType == ChannelType.MKTSMS &&
+        template.provider.channelConfig?.marketSms?.signatures.includes(
+          signature,
+        ))
     ) {
-      return provider;
+      return template.provider;
     }
 
     return null;
   }
   /**
-   * 通过邮件类型获取提供商
+   * 通过邮件类型和项目id获取提供商
    * @param  emailType
    * @returns
    */
-  async getByEmailType(emailType: EmailType): Promise<ProviderDocument | null> {
+  async getByEmailType(
+    emailType: EmailType,
+    projectId: string,
+  ): Promise<ProviderDocument | null> {
     //随机获取一个符合条件的提供商
     const [provider] = await this.ProviderModel.aggregate([
       {
         $match: {
           type: emailType,
+          project: projectId,
           deleteBy: { $exists: false },
         },
       },

@@ -187,7 +187,7 @@ export class RecipientService {
     return this.RecipientModel.find({
       project: projectId,
       deleteBy: { $exists: false },
-    }).lean();
+    }).exec();
   }
   /**
    * 根据Id集合获取收件人
@@ -196,8 +196,8 @@ export class RecipientService {
    */
   async getByIds(ids: string[]): Promise<RecipientDocument[]> {
     return this.RecipientModel.find({
-      _id: { $in: ids },
       deleteBy: { $exists: false },
-    }).lean();
+      _id: { $in: ids },
+    }).exec();
   }
 }

@@ -107,7 +107,7 @@ export class SMSTemplateService {
   async checkTemplateIdByProjectId(projectId: string, templateId: string) {
     const exists = await this.SMSTemplateModel.exists({
       _id: templateId,
-      projectId: projectId,
+      project: projectId,
       deleteBy: { $exists: false },
     });
     return !!exists;
