@@ -98,4 +98,18 @@ export class SMSTemplateService {
       { new: true },
     ).exec();
   }
+  /**
+   * 检查短信模板ID是否属于项目
+   * @param projectId
+   * @param templateId
+   * @returns
+   */
+  async checkTemplateIdByProjectId(projectId: string, templateId: string) {
+    const exists = await this.SMSTemplateModel.exists({
+      _id: templateId,
+      project: projectId,
+      deleteBy: { $exists: false },
+    });
+    return !!exists;
+  }
 }

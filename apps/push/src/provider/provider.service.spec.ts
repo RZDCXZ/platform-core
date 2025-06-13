@@ -12,6 +12,10 @@ import {
   ProjectStatus,
 } from "src/project/entities/project.entity";
 import { ProjectService } from "src/project/project.service";
+import {
+  SMSTemplate,
+  SMSTemplateSchema,
+} from "src/sms-template/entities/sms-template.entity";
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
 import { ResetPeriod } from "./entities/channel-config/base-channel-config.entity";
@@ -52,6 +56,7 @@ describe("ProviderService", () => {
   let mongoConnection: Connection;
   let providerModel: Model<Provider>;
   let projectModel: Model<Project>;
+  let smsTemplateModel: Model<SMSTemplate>;
 
   const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-push-provider-test`;
 
@@ -64,10 +69,18 @@ describe("ProviderService", () => {
       ProviderSchema,
     );
     projectModel = mongoConnection.model<Project>(Project.name, ProjectSchema);
+    smsTemplateModel = mongoConnection.model<SMSTemplate>(
+      SMSTemplate.name,
+      SMSTemplateSchema,
+    );
 
     // 创建测试模块
     const module: TestingModule = await Test.createTestingModule({
       providers: [
+        {
+          provide: getModelToken(SMSTemplate.name),
+          useValue: smsTemplateModel,
+        },
         ProviderService,
         {
           provide: getModelToken(Provider.name),

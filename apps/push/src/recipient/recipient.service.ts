@@ -178,4 +178,26 @@ export class RecipientService {
       { new: true },
     ).exec();
   }
+  /**
+   * 根据项目Id获取所有收件人
+   * @param projectId
+   * @returns
+   */
+  async getAllByProjectId(projectId: string): Promise<RecipientDocument[]> {
+    return this.RecipientModel.find({
+      project: projectId,
+      deleteBy: { $exists: false },
+    }).exec();
+  }
+  /**
+   * 根据Id集合获取收件人
+   * @param ids
+   * @returns
+   */
+  async getByIds(ids: string[]): Promise<RecipientDocument[]> {
+    return this.RecipientModel.find({
+      deleteBy: { $exists: false },
+      _id: { $in: ids },
+    }).exec();
+  }
 }
