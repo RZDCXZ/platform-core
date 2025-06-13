@@ -479,6 +479,16 @@ export class DeliveryRecordService {
           failedCount: { $sum: { $cond: ["$failed", 1, 0] } },
         },
       },
+      {
+        $project: {
+          _id: 0,
+          recipientCount: 1,
+          sentCount: 1,
+          deliveredCount: 1,
+          readCount: 1,
+          failedCount: 1,
+        },
+      },
     ];
     const [result] = await this.DeliveryRecordModel.aggregate(pipeline).exec();
     return (

@@ -14,9 +14,14 @@ import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { ACTION_SEND_MESSAGE, JOB_SEND_MESSAGE } from "src/config/constants";
 import { DeliveryRecordService } from "src/delivery-record/delivery-record.service";
+import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery-record.dto";
+import { DeliveryRecordStatus } from "src/delivery-record/entities/delivery-record.entity";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { Provider } from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
+import { Recipient } from "src/recipient/entities/recipient.entity";
 import { RecipientService } from "src/recipient/recipient.service";
+import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageDto } from "./dto/list-message.dto";
@@ -39,10 +44,16 @@ export class MessageService {
     private readonly providerService: ProviderService,
     private readonly recipientService: RecipientService,
     private readonly deliveryRecordService: DeliveryRecordService,
+    private readonly smstemplateService: SMSTemplateService,
     @InjectQueue(JOB_SEND_MESSAGE)
     private readonly sendMessageQueue: Queue,
   ) {}
 
+  /**
+   * 检查渠道配置
+   * @param projectId
+   * @param messageChannelConfigs
+   */
   async checkChannelConfig(
     projectId: string,
     messageChannelConfigs: MessageChannelConfig[],
@@ -65,8 +76,9 @@ export class MessageService {
               ],
             });
           }
+          //签名是否在在项目提供商中存在
           if (
-            !(await this.providerService.checkVendorSignatureByProjectId(
+            !(await this.providerService.checkSignatureByProjectId(
               projectId,
               smsConifg.signature,
               config.channelType,
@@ -81,6 +93,18 @@ export class MessageService {
                   message: `Signature ${smsConifg.signature} is not in the provider's signature list`,
                 },
               ],
+            });
+          }
+          //模版id是否在项目中存在
+          if (
+            !(await this.smstemplateService.checkTemplateIdByProjectId(
+              projectId,
+              smsConifg.smsTemplateId,
+            ))
+          ) {
+            throw new ConflictException({
+              code: errCodes.VALIDATE_FAILED,
+              message: `TemplateId ${smsConifg.smsTemplateId} is not in the project's templateId list`,
             });
           }
           break;
@@ -106,6 +130,11 @@ export class MessageService {
       }
     }
   }
+  /**
+   * 检查接收者
+   * @param projectId
+   * @param recipient
+   */
   async checkRecipient(projectId: string, recipient?: string[]) {
     if (recipient && Array.isArray(recipient) && recipient.length > 0) {
       const invalidRecipients: string[] = [];
@@ -139,6 +168,11 @@ export class MessageService {
     }
   }
 
+  /**
+   * 检查消息日期
+   * @param expiresAt
+   * @param scheduledAt
+   */
   checkMessageDate(expiresAt: Date, scheduledAt?: Date) {
     const now = dayjs();
     // 1. scheduledAt 如果存在， 必须大于当前时间
@@ -181,6 +215,103 @@ export class MessageService {
         ],
       });
     }
+  }
+
+  /**
+   * 匹配供应商
+   * @param messageChannelConfigs
+   */
+  async matchProvider(
+    messageChannelConfigs: MessageChannelConfig[],
+  ): Promise<Map<ChannelType, Provider | null>> {
+    const providerMap: Map<ChannelType, Provider | null> = new Map();
+    for (const config of messageChannelConfigs) {
+      switch (config.channelType) {
+        case ChannelType.SMS:
+        case ChannelType.MKTSMS: {
+          const smsConifg = config as SmsMsgChannelConfigBase;
+          const provider =
+            await this.providerService.getByTemplateIdAndSignature(
+              smsConifg.channelType,
+              smsConifg.smsTemplateId,
+              smsConifg.signature,
+            );
+          providerMap.set(config.channelType, provider);
+        }
+        case ChannelType.EMAIL:
+        case ChannelType.MKTEMAIL: {
+          const emailConifg = config as EmailMsgChannelConfigBase;
+          const provider = await this.providerService.getByEmailType(
+            emailConifg.emailType,
+          );
+          providerMap.set(config.channelType, provider);
+        }
+      }
+    }
+    return providerMap;
+  }
+
+  /**
+   * 匹配收件人
+   * TODO:大量收件人情况下需要分批获取
+   * @param projectId
+   * @param recipientIds
+   */
+  async matchRecipients(
+    projectId: string,
+    recipientIds?: string[],
+  ): Promise<Recipient[]> {
+    //如果收件人为空则匹配项目下所有收件人
+    if (!recipientIds || recipientIds.length === 0) {
+      return this.recipientService.getAllByProjectId(projectId);
+    } else {
+      return this.recipientService.getByIds(recipientIds);
+    }
+  }
+
+  /**
+   * 生成投递记录
+   */
+  async createDeliveryRecords(
+    message: Message,
+    providerMap: Map<ChannelType, Provider | null>,
+    recipients: Recipient[],
+  ): Promise<CreateDeliveryRecordDto[]> {
+    const deliveryRecords: CreateDeliveryRecordDto[] = [];
+    for (const [channel, provider] of providerMap.entries()) {
+      if (!provider) continue; //没有服务商则跳过
+      for (const recipient of recipients) {
+        try {
+          if (
+            (channel === ChannelType.EMAIL ||
+              channel === ChannelType.MKTEMAIL) &&
+            !recipient.email
+          )
+            continue; //邮件收件人不存在则跳过
+          if (
+            (channel === ChannelType.SMS || channel === ChannelType.MKTSMS) &&
+            !recipient.phone
+          )
+            continue; //短信收件人不存在则跳过
+
+          //创建投递记录
+          deliveryRecords.push({
+            status: DeliveryRecordStatus.PENDING,
+            projectId: message.project.id,
+            messageId: message.id,
+            userId: recipient.userId,
+            recipientId: recipient.id,
+            providerId: provider.id,
+          });
+        } catch (error) {
+          console.error(
+            `create delivery record error: ${error} for recipient ${recipient.id} and channel ${channel}`,
+          );
+          continue;
+        }
+      }
+    }
+    return deliveryRecords;
   }
 
   async create(createDto: CreateMessageDto): Promise<MessageDocument> {
@@ -411,6 +542,14 @@ export class MessageService {
       return this.public(newMessage);
     }
     return newMessage;
+  }
+  async updateStatus(
+    messageId: string,
+    messageStatus: MessageStatus,
+  ): Promise<void> {
+    await this.MessageModel.findByIdAndUpdate(messageId, {
+      messageStatus: messageStatus,
+    });
   }
 
   // 计算消息状态

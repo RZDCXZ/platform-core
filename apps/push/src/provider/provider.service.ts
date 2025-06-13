@@ -12,6 +12,11 @@ import { isValidObjectId, Model } from "mongoose";
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { EmailType } from "src/message/entities/message.entity";
+import {
+  SMSTemplate,
+  SMSTemplateDocument,
+} from "src/sms-template/entities/sms-template.entity";
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
 import { ListProviderQuery } from "./dto/list-provider.dto";
@@ -80,6 +85,8 @@ export class ProviderService {
   constructor(
     @InjectModel(Provider.name)
     private readonly ProviderModel: Model<ProviderDocument>,
+    @InjectModel(SMSTemplate.name)
+    private readonly SMSTemplateModel: Model<SMSTemplateDocument>,
   ) {}
 
   async create(createDto: CreateProviderDto): Promise<ProviderDocument> {
@@ -511,7 +518,7 @@ export class ProviderService {
    * @param signature
    * @returns
    */
-  async checkVendorSignatureByProjectId(
+  async checkSignatureByProjectId(
     projectId: string,
     signature: string,
     channelType: ChannelType,
@@ -542,5 +549,65 @@ export class ProviderService {
         );
     }
     return false;
+  }
+  /**
+   * 通过模板ID和签名获取供应商
+   * @param templateId
+   * @param signature
+   * @returns
+   */
+  async getByTemplateIdAndSignature(
+    channelType: ChannelType,
+    templateId: string,
+    signature: string,
+  ): Promise<ProviderDocument | null> {
+    const template = await this.SMSTemplateModel.findOne(
+      {
+        _id: templateId,
+        deleteBy: { $exists: false },
+      },
+      {
+        provider: 1,
+        _id: 0,
+      },
+    ).lean();
+    if (!template) {
+      return null;
+    }
+    const provider = await this.ProviderModel.findOne({
+      _id: template.provider.id,
+      deleteBy: { $exists: false },
+    }).lean();
+    if (!provider) {
+      return null;
+    }
+    if (
+      (channelType == ChannelType.SMS &&
+        provider.channelConfig?.sms?.signatures.includes(signature)) ||
+      (channelType == ChannelType.MKTEMAIL &&
+        provider.channelConfig?.marketSms?.signatures.includes(signature))
+    ) {
+      return provider;
+    }
+
+    return null;
+  }
+  /**
+   * 通过邮件类型获取提供商
+   * @param  emailType
+   * @returns
+   */
+  async getByEmailType(emailType: EmailType): Promise<ProviderDocument | null> {
+    //随机获取一个符合条件的提供商
+    const [provider] = await this.ProviderModel.aggregate([
+      {
+        $match: {
+          type: emailType,
+          deleteBy: { $exists: false },
+        },
+      },
+      { $sample: { size: 1 } },
+    ]);
+    return provider;
   }
 }

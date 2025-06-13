@@ -26,6 +26,10 @@ import {
   RecipientSchema,
 } from "src/recipient/entities/recipient.entity";
 import { RecipientService } from "src/recipient/recipient.service";
+import {
+  SMSTemplate,
+  SMSTemplateSchema,
+} from "src/sms-template/entities/sms-template.entity";
 
 import { DeviceService } from "./device.service";
 import { CreateDeviceDto } from "./dto/create-device.dto";
@@ -92,6 +96,7 @@ describe("DeviceService", () => {
   let projectModel: Model<Project>;
   let providerModel: Model<Provider>;
   let recipientModel: Model<Recipient>;
+  let smsTemplateModel: Model<SMSTemplate>;
 
   const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-push-device-test`;
 
@@ -109,6 +114,10 @@ describe("DeviceService", () => {
       Recipient.name,
       RecipientSchema,
     );
+    smsTemplateModel = mongoConnection.model<SMSTemplate>(
+      SMSTemplate.name,
+      SMSTemplateSchema,
+    );
 
     // 创建测试模块
     const module: TestingModule = await Test.createTestingModule({
@@ -117,6 +126,10 @@ describe("DeviceService", () => {
         {
           provide: getModelToken(Device.name),
           useValue: deviceModel,
+        },
+        {
+          provide: getModelToken(SMSTemplate.name),
+          useValue: smsTemplateModel,
         },
         ProjectService,
         {
