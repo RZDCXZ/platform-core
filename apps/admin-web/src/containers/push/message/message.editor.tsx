@@ -147,7 +147,7 @@ const MessageEditor: React.FC = () => {
     ? {
         ...data,
         tags: data.tags ? data.tags.join(',') : undefined,
-        scheduledAt: dayjs(data.scheduledAt),
+        scheduledAt: data.scheduledAt ? dayjs(data.scheduledAt) : undefined,
         expiresAt: dayjs(data.expiresAt),
         channelConfig: data.channelConfig?.map((item) => {
           // 根据渠道类型返回不同的配置结构
