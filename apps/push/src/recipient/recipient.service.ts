@@ -1,5 +1,4 @@
 import {
-  ConflictException,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
@@ -25,11 +24,8 @@ export class RecipientService {
     private readonly projectService: ProjectService,
   ) {}
 
-  async checkParams(
-    dto: CreateRecipientDto | UpdateRecipientDto,
-    updateId?: string,
-  ) {
-    const { project: projectId, userId } = dto;
+  async checkParams(dto: CreateRecipientDto | UpdateRecipientDto) {
+    const { project: projectId } = dto;
     if (projectId) {
       const project = await this.projectService.getByIdOrProjectKey(projectId);
       if (!project) {
@@ -40,29 +36,6 @@ export class RecipientService {
             {
               field: "project",
               message: `Project ${projectId} not found.`,
-            },
-          ],
-        });
-      }
-    }
-    if (projectId && userId) {
-      const exist = await this.RecipientModel.findOne({
-        project: projectId,
-        userId,
-      });
-      if (exist) {
-        if (exist.id === updateId) return;
-        throw new ConflictException({
-          code: errCodes.PROJECT_USER_ID_DUPLICATE,
-          message: `Project ${projectId} with User ${userId} already exist`,
-          details: [
-            {
-              field: "project",
-              message: `Project ${projectId} with User ${userId} already exist`,
-            },
-            {
-              field: "userId",
-              message: `Project ${projectId} with User ${userId} already exist`,
             },
           ],
         });
@@ -111,7 +84,7 @@ export class RecipientService {
     id: string,
     updateDto: UpdateRecipientDto,
   ): Promise<RecipientDocument | null> {
-    await this.checkParams(updateDto, id);
+    await this.checkParams(updateDto);
     const recipient = await this.RecipientModel.findByIdAndUpdate(
       id,
       updateDto,
