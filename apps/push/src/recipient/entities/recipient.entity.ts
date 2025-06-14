@@ -21,7 +21,8 @@ export class RecipientDoc extends MongoBaseDoc {
    * 用户ID
    */
   @IsNotEmpty()
-  @Prop({ unique: true })
+  @IsString()
+  @Prop()
   userId!: string;
 
   /**
