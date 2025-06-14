@@ -53,8 +53,22 @@ const MessageEditor: React.FC = () => {
   };
 
   // show modal
-  const showSendModal = () => {
-    setIsModalVisible(true);
+  const showSendModal = async () => {
+    try {
+      // Validate all fields before showing the modal
+      await form.validateFields();
+      // Additional validation for channelConfig
+      const values = form.getFieldsValue();
+      if (!values.channelConfig || values.channelConfig.length === 0) {
+        setChannelConfigError(true);
+        message.error('请至少添加一个渠道类型');
+        return;
+      }
+      setChannelConfigError(false);
+      setIsModalVisible(true);
+    } catch (error) {
+      // Errors will be shown in the form fields automatically
+    }
   };
 
   const handleOk = async () => {
@@ -71,7 +85,6 @@ const MessageEditor: React.FC = () => {
     const ne = passPushApiErrors(err, apiErrorMap);
     if (ne.keys) {
       ne.keys.forEach((key) => {
-        // debugger;
         if (key.startsWith('channelConfig')) {
           // 处理channelConfig相关的错误
           setChannelConfigError(true);
