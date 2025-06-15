@@ -69,14 +69,6 @@ export class ResourceDoc {
   @IsString()
   @Prop()
   key?: string;
-
-  /**
-   * 配置
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  settings?: string;
 }
 
 export const ResourceSchema = helper(SchemaFactory.createForClass(ResourceDoc));

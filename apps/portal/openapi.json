@@ -1,5 +1,5 @@
 {
-  "hash": "51f2f887549a65e442d0c5093cc63e528a577d1e3894d63d53a97af8aec680f2",
+  "hash": "449973dcaf5c4338fc5fe88625037e09ac9c0b634c96255528921cc467b441f7",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -2428,10 +2428,6 @@
           "key": {
             "type": "string",
             "description": "key"
-          },
-          "settings": {
-            "type": "string",
-            "description": "配置"
           }
         },
         "required": [
@@ -2473,10 +2469,6 @@
           "key": {
             "type": "string",
             "description": "key"
-          },
-          "settings": {
-            "type": "string",
-            "description": "配置"
           },
           "id": {
             "type": "string",
@@ -2526,10 +2518,6 @@
           "key": {
             "type": "string",
             "description": "key"
-          },
-          "settings": {
-            "type": "string",
-            "description": "配置"
           },
           "labelIds": {
             "description": "标签",

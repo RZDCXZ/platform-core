@@ -96,10 +96,6 @@ export type CreateResourceDto = {
      * key
      */
     key?: string;
-    /**
-     * 配置
-     */
-    settings?: string;
 };
 
 export type CreateResourceLabelDto = {
@@ -385,10 +381,6 @@ export type Resource = {
      */
     key?: string;
     /**
-     * 配置
-     */
-    settings?: string;
-    /**
      * Entity id
      */
     id: string;
@@ -581,10 +573,6 @@ export type UpdateResourceDto = {
      * key
      */
     key?: string;
-    /**
-     * 配置
-     */
-    settings?: string;
     /**
      * 标签
      */
