@@ -4,6 +4,7 @@ import {
   ConflictException,
   Injectable,
   NotFoundException,
+  PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import dayjs from "@repo/ts-utils/dayjs";
@@ -624,5 +625,43 @@ export class MessageService {
     message.statusSummary = statusSummary;
     await message.save();
     return message;
+  }
+
+  async restore(messageId: string) {
+    const message = await this.MessageModel.findById(messageId);
+    if (!message) {
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `Message ${messageId} not found.`,
+        details: [
+          {
+            field: "messageId",
+            message: `Message ${messageId} not found.`,
+          },
+        ],
+      });
+    }
+    if (!message?.deleteBy || !message?.deleteAt) {
+      throw new PreconditionFailedException({
+        code: errCodes.MESSAGE_CANNOT_RESTORE,
+        message: `Message ${messageId} is not deleted and cannot be restored.`,
+        details: [
+          {
+            field: "messageId",
+            message: `Message ${messageId} is not in a deleted state.`,
+          },
+        ],
+      });
+    }
+    return this.MessageModel.findByIdAndUpdate(
+      messageId,
+      {
+        $unset: {
+          deleteBy: 1,
+          deleteAt: 1,
+        },
+      },
+      { new: true },
+    ).exec();
   }
 }

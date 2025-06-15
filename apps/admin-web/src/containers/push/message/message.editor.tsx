@@ -32,7 +32,6 @@ const MessageEditor: React.FC = () => {
 
   const [loading, setLoading] = useState<boolean>(false);
   const isEdit = !location.pathname.endsWith('new');
-  const [channelConfigError, setChannelConfigError] = useState(false);
 
   const getMessagesDetail = async () => {
     setLoading(true);
@@ -60,11 +59,9 @@ const MessageEditor: React.FC = () => {
       // Additional validation for channelConfig
       const values = form.getFieldsValue();
       if (!values.channelConfig || values.channelConfig.length === 0) {
-        setChannelConfigError(true);
         message.error('请至少添加一个渠道类型');
         return;
       }
-      setChannelConfigError(false);
       setIsModalVisible(true);
     } catch (error) {
       // Errors will be shown in the form fields automatically
@@ -87,9 +84,7 @@ const MessageEditor: React.FC = () => {
       ne.keys.forEach((key) => {
         if (key.startsWith('channelConfig')) {
           // 处理channelConfig相关的错误
-          setChannelConfigError(true);
           message.error(err.message);
-          setChannelConfigError(false);
         } else {
           // 处理其他错误
           const fieldName = key.includes('.') ? key.split('.') : key;
@@ -127,11 +122,9 @@ const MessageEditor: React.FC = () => {
     };
 
     if (!channelConfig || channelConfig.length === 0) {
-      setChannelConfigError(true);
       message.error('请至少添加一个渠道类型');
       return;
     }
-    setChannelConfigError(false);
     if (isEdit) {
       try {
         await updateMessage(params.id, { ...processedValues, publish });
