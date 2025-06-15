@@ -18,7 +18,7 @@ export function EditPortalBaseInfo() {
   return (
     <Form {...form}>
       <form onSubmit={onSubmit}>
-        <Card className="h-[350px] w-[360px] rounded border-[0.5px] p-5">
+        <Card className="w-[360px] rounded border-[0.5px] p-5">
           <CardContent className="flex flex-col gap-6 p-0">
             <FormUpload
               label="Logo (建议尺寸240x80像素)"
