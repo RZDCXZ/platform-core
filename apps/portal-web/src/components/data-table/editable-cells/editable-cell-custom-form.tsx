@@ -55,7 +55,7 @@ export function EditableCellCustomForm({
           </DialogTrigger>
           <DialogContent
             className={cn(
-              "w-[800px]! max-w-[800px]! px-0 pb-3 pt-4",
+              "w-[800px]! max-w-[800px]! max-h-[90vh] overflow-y-auto px-0 pb-3 pt-4",
               classNames?.viewContent,
             )}
           >
@@ -95,7 +95,7 @@ export function EditableCellCustomForm({
       >
         <DialogContent
           className={cn(
-            "w-[800px]! max-w-[800px]! px-0 pb-3 pt-4",
+            "w-[800px]! max-w-[800px]! max-h-[90vh] overflow-y-auto px-0 pb-3 pt-4",
             classNames?.editContent,
           )}
         >
