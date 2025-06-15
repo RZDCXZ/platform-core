@@ -55,9 +55,9 @@ function EditPartner() {
               }}
             />
             <FormInput
-              label="Login Email Domain"
+              label="登录邮箱域"
               name="loginEmailDomain"
-              placeholder="Login Email Domain"
+              placeholder="登录邮箱域"
               control={form.control}
             />
             <div />

@@ -2,10 +2,8 @@ import { z } from "zod";
 
 const basePartnerSchemaObject = {
   name: z.string().trim().min(1, { message: "名称不能为空" }),
-  loginNsKey: z.string().min(1, { message: "Login Ns Key 不能为空" }),
-  loginEmailDomain: z
-    .string()
-    .min(1, { message: "Login Email Domain 不能为空" }),
+  loginNsKey: z.string().min(1, { message: "登录命名空间 不能为空" }),
+  loginEmailDomain: z.string().min(1, { message: "登录邮箱域 不能为空" }),
 };
 
 const configPartnerSchemaObject = {

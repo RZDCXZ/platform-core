@@ -19,10 +19,10 @@ export const getPartnerColumns = ({
     header: "名称",
   }),
   columnHelper.accessor("loginNsKey", {
-    header: "Login Ns Key",
+    header: "登录命名空间",
   }),
   columnHelper.accessor("loginEmailDomain", {
-    header: "Login Email Domain",
+    header: "登录邮箱域",
   }),
   columnHelper.display({
     id: "actions",

@@ -6,9 +6,9 @@ export const errCodes: Record<string, string> = {
 };
 
 export const partnerErrCodes: Record<string, string> = {
-  LOGIN_NS_KEY_NOT_FOUND_LOGIN_NS_KEY: "Login Ns Key 不存在",
-  DUPLICATE_LOGIN_NS_KEY: "Login Ns Key 重复",
-  DUPLICATE_LOGIN_EMAIL_DOMAIN: "Login Email Domain 重复",
+  LOGIN_NS_KEY_NOT_FOUND_LOGIN_NS_KEY: "登录命名空间 不存在",
+  DUPLICATE_LOGIN_NS_KEY: "登录命名空间 重复",
+  DUPLICATE_LOGIN_EMAIL_DOMAIN: "登录邮箱域 重复",
   "PRODUCTS_NOT_MATCH_ACL.PRODUCTS": "产品范围不匹配",
   "ROLES_NOT_MATCH_ACL.ROLES": "角色范围不匹配",
   "DEVICESERIES_NOT_MATCH_ACL.DEVICESERIES": "设备系列不匹配",
