@@ -1,5 +1,7 @@
 import { Form, Input } from 'antd';
 
+import { validateMongoId } from 'src/lib/validate';
+
 const SMSForm: React.FC = ({ parentField }: any) => {
   return (
     <Form.List name={[parentField, 'channelConfig']}>
@@ -9,7 +11,10 @@ const SMSForm: React.FC = ({ parentField }: any) => {
             <Form.Item
               label="短信模版ID"
               name="smsTemplateId"
-              rules={[{ required: true, message: '请输入短信模版ID' }]}
+              rules={[
+                { required: true, message: '请输入短信模版ID' },
+                { validator: validateMongoId, message: '请输入有效的短信模版ID' },
+              ]}
             >
               <Input placeholder="请输入" allowClear />
             </Form.Item>
