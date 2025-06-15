@@ -1,9 +1,11 @@
 "use client";
 
-import { Eye } from "lucide-react";
+import { copyToClipboard } from "@repo/ts-utils/helpers";
+import { Eye, LinkIcon } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+import TextTruncate from "@/components/text-truncate/text-truncate";
 import {
   Dialog,
   DialogContent,
@@ -11,6 +13,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog.tsx";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils.ts";
 
 import FileThumbnail from "./file-thumbnail"; // 之前的 FileThumbnail 组件
@@ -35,12 +43,12 @@ const getFilePreview = (
   switch (normalizedFileType) {
     case FileTypes.IMAGE:
       return (
-        <div className="flex size-full items-center justify-center">
+        <div className="relative flex size-full flex-1 items-center justify-center">
           <Image
             alt="file preview"
             fill
             src={getThumbnailUrl(file)}
-            className={cn("", filePreviewClassName)}
+            className={cn("object-contain", filePreviewClassName)}
           />
         </div>
       );
@@ -80,6 +88,7 @@ function FilePreview({
   ...props
 }: FilePreviewProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const toaster = useToast();
 
   const handleClickThumbnail = () => {
     setIsModalOpen(true);
@@ -131,14 +140,36 @@ function FilePreview({
       {/* 弹窗显示文件预览 */}
       <Dialog open={isModalOpen} onOpenChange={handleCloseModal}>
         <DialogContent
-          className={cn("min-h-[512px] min-w-[512px]", {
+          className={cn("flex min-h-[512px] min-w-[512px] flex-col", {
             "overflow-visible":
               (fileType || getFileTypeFromFile(file)) === FileTypes.AUDIO,
           })}
         >
-          <DialogHeader className="hidden">
-            <DialogTitle />
-            <DialogDescription />
+          <DialogHeader>
+            {typeof file === "string" ? (
+              <DialogTitle className="flex items-center gap-2">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <LinkIcon
+                      className="size-4 cursor-pointer"
+                      onClick={() => {
+                        copyToClipboard(file);
+                        toaster.success("复制成功");
+                      }}
+                    />
+                  </TooltipTrigger>
+                  <TooltipContent>复制链接</TooltipContent>
+                </Tooltip>
+                <TextTruncate
+                  className="text-nowrap"
+                  maxLength={35}
+                  text={file}
+                />
+              </DialogTitle>
+            ) : (
+              <DialogTitle className="hidden" />
+            )}
+            <DialogDescription className="hidden" />
           </DialogHeader>
           {isModalOpen
             ? getFilePreview(file, fileType, filePreviewClassName)
