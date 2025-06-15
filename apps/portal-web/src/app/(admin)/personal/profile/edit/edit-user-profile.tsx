@@ -18,7 +18,7 @@ export function EditUserProfile() {
   return (
     <Form {...form}>
       <form onSubmit={onSubmit}>
-        <Card className="h-[300px] w-[360px] rounded py-5">
+        <Card className="w-[360px] rounded py-5">
           <CardContent className="px-5">
             <FormUpload
               className="mb-6"
