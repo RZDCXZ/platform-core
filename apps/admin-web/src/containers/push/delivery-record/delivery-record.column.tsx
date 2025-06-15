@@ -33,7 +33,6 @@ export const getDeliveryRecordsColumns = (props: DeliveryRecordColumnsProps): Ad
     {
       title: '接收用户 ID',
       dataIndex: 'userId',
-      render: (id, record) => <Link to={`/pal/users/${record.userId}/info`}>{id}</Link>,
     },
     {
       title: '收件人 ID',
