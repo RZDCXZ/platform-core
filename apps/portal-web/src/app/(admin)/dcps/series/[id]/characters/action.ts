@@ -14,9 +14,11 @@ import {
 import type {
   CharacterWithAccessPolicy,
   ListCharacterByPolicyQuery,
+  ListTagsQuery,
 } from "@/features/character";
 import {
   listCharacterByPolicy,
+  listTags,
   ResourceTypeEnum,
   ScopeLevelEnum,
 } from "@/features/character";
@@ -182,4 +184,14 @@ export const listAccessPoliciesWithCharacter = makeAction(
 
     return policies;
   },
+);
+export const listAllTags = makeAction(
+  async (query: ListTagsQuery) => {
+    const res = await listTags({
+      limit: 1000,
+      ...query,
+    });
+    return res.result;
+  },
+  { permission: { requiredPermissions: [permissions.dcps.view] } },
 );

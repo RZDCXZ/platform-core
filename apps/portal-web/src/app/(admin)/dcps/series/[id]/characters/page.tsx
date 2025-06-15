@@ -1,7 +1,6 @@
 import { lodash } from "@repo/ts-utils/lodash";
 import { notFound } from "next/navigation";
 
-import { listAllTags } from "@/app/(admin)/dcpam/partners/[id]/characters/action";
 import { PageTitle } from "@/components/page-title";
 import {
   ScopeLevelEnum,
@@ -15,6 +14,7 @@ import {
   getDeviceSeriesDetail,
   listAccessPoliciesWithCharacter,
   listAllCharacterInSeries,
+  listAllTags,
 } from "./action";
 import { CharacterTableInSeries } from "./character-table";
 import CharactersSearchBarInSeries from "./characters.search";
