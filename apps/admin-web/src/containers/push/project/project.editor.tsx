@@ -97,7 +97,7 @@ const PushProjectEditor: React.FC = () => {
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="项目描述" name="description">
-            <Input placeholder="请输入" allowClear />
+            <Input.TextArea placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="项目图标" name="icon">
             <CommonUploader dir="push/project" maxFiles={1} />

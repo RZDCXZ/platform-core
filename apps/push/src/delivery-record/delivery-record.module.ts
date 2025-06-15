@@ -1,8 +1,6 @@
 import { forwardRef, Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
-import { AiotClientModule } from "src/aiot-client";
-import { AuthClientModule } from "src/auth-client";
 import { MessageModule } from "src/message/message.module";
 import { ProjectModule } from "src/project/project.module";
 import { ProviderModule } from "src/provider/provider.module";
@@ -27,8 +25,6 @@ import {
     ProjectModule,
     ProviderModule,
     RecipientModule,
-    AuthClientModule,
-    AiotClientModule,
   ],
   controllers: [DeliveryRecordController],
   providers: [DeliveryRecordService],

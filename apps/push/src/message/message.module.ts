@@ -2,7 +2,6 @@ import { BullModule } from "@nestjs/bull";
 import { forwardRef, Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
-import { AuthClientModule } from "src/auth-client";
 import { JOB_SEND_MESSAGE } from "src/config/constants";
 import { DeliveryRecordModule } from "src/delivery-record/delivery-record.module";
 import {
@@ -33,7 +32,6 @@ import { SendMessageProcessor } from "./send-message.processor";
     ]),
     ProjectModule,
     ProviderModule,
-    AuthClientModule,
     SMSTemplateModule,
     RecipientModule,
     forwardRef(() => DeliveryRecordModule),

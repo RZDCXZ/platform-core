@@ -1,14 +1,4 @@
 import { faker } from "@faker-js/faker";
-import {
-  client,
-  createNamespace,
-  createUser,
-  CreateUserDto,
-  getNamespace,
-  login,
-  Namespace,
-  User,
-} from "@haivivi/auth-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
@@ -43,8 +33,6 @@ import {
 
 import { AppModule } from "../src/app.module";
 import { settings } from "../src/config/settings";
-
-const ns = "push-project-guard";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
@@ -152,8 +140,6 @@ const defaultJwtpayload: JwtPayload = {
 describe.skip("Guard project (e2e)", () => {
   let app: INestApplication;
   let token: string;
-  let user: User;
-  let namespace: Namespace;
   let jwtService: JwtService;
   let superUser: string;
 
@@ -188,47 +174,6 @@ describe.skip("Guard project (e2e)", () => {
         subject: superUser,
       },
     );
-
-    client.setConfig({
-      baseUrl: settings.auth.endpoint,
-      headers: { Authorization: `Bearer ${token}` },
-    });
-
-    try {
-      namespace = (
-        await getNamespace({
-          path: { namespaceIdOrNs: ns },
-        })
-      )?.data;
-    } catch (error) {}
-
-    if (!namespace) {
-      namespace = (
-        await createNamespace({
-          body: {
-            name: "push",
-            key: ns,
-          },
-        })
-      )?.data;
-    }
-
-    const mockUser: CreateUserDto = {
-      username: faker.internet.userName(),
-      password: "Hai12345",
-      roles: ["sys:root"],
-      ns,
-    };
-    const userResp = await createUser({ body: mockUser });
-    user = userResp.data;
-    const loginResp = await login({
-      body: {
-        login: mockUser.username!,
-        password: mockUser.password!,
-        scope: ns,
-      },
-    });
-    token = loginResp.data.token;
   });
 
   afterEach(async () => {
@@ -325,7 +270,7 @@ describe.skip("Guard project (e2e)", () => {
     // Create recipient 400
     await request(app.getHttpServer())
       .post("/recipients")
-      .send(mockRecipient(project2.id, user.id))
+      .send(mockRecipient(project2.id, superUser))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -334,7 +279,7 @@ describe.skip("Guard project (e2e)", () => {
     // Create recipient1
     resp = await request(app.getHttpServer())
       .post("/recipients")
-      .send(mockRecipient(project1.id, user.id))
+      .send(mockRecipient(project1.id, superUser))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -424,7 +369,7 @@ describe.skip("Guard project (e2e)", () => {
           message1.id,
           provider1.id,
           recipient1.id,
-          user.id,
+          superUser,
         ),
       )
       .set("Authorization", `Bearer ${token}`)
@@ -437,7 +382,7 @@ describe.skip("Guard project (e2e)", () => {
     // Create device 400
     await request(app.getHttpServer())
       .post("/devices")
-      .send(mockDevice(project2.id, provider1.id, user.id))
+      .send(mockDevice(project2.id, provider1.id, superUser))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -446,7 +391,7 @@ describe.skip("Guard project (e2e)", () => {
     // Create device1
     resp = await request(app.getHttpServer())
       .post("/devices")
-      .send(mockDevice(project1.id, provider1.id, user.id))
+      .send(mockDevice(project1.id, provider1.id, superUser))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

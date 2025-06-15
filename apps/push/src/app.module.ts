@@ -12,9 +12,7 @@ import memcachedStore from "cache-manager-memcached-store";
 import MemCache from "memcache-pp";
 
 import { AccessControlModule, PushAccessControlGuard } from "./access-control";
-import { AiotClientModule } from "./aiot-client";
 import { AuthModule, JwtAuthGuard } from "./auth";
-import { AuthClientModule } from "./auth-client";
 import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
 import { settings } from "./config";
 import { DeliveryRecordModule } from "./delivery-record/delivery-record.module";
@@ -23,7 +21,6 @@ import { DeviceModule } from "./device/device.module";
 import { HelloController } from "./hello.controller";
 import { LoadMessageMiddleware } from "./message/message-load.middleware";
 import { MessageModule } from "./message/message.module";
-import { PortalClientModule } from "./portal-client";
 import { LoadProjectMiddleware } from "./project/project-load.middleware";
 import { ProjectModule } from "./project/project.module";
 import { LoadProviderMiddleware } from "./provider/provider-load.middleware";
@@ -58,17 +55,14 @@ import { SMSTemplateModule } from "./sms-template/sms-template.module";
       },
     }),
     AccessControlModule,
-    AuthClientModule,
     AuthModule,
     ScheduleModule.forRoot(),
     ProjectModule,
-    AiotClientModule,
     SMSTemplateModule,
     ProviderModule,
     RecipientModule,
     MessageModule,
     DeliveryRecordModule,
-    PortalClientModule,
     DeviceModule,
   ],
   controllers: [HelloController],

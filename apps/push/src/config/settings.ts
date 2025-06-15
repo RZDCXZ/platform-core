@@ -17,30 +17,6 @@ export const settings = env({
     username: "admin",
     password: "Hai12345",
   },
-  init: {
-    bu: "bubblepal",
-  },
-  auth: {
-    endpoint: "http://localhost:9527",
-  },
-  pal: {
-    endpoint: "http://localhost:9529",
-  },
-  pms: {
-    endpoint: "http://localhost:9530",
-  },
-  aiot: {
-    endpoint: "http://localhost:9528",
-    project: {
-      key: "bubblepal.haivivi.cn",
-    },
-  },
-  portal: {
-    endpoint: "http://localhost:9531",
-  },
-  authentication: {
-    key: "root-session-key",
-  },
   access: {
     control: {
       file: "access.yaml",

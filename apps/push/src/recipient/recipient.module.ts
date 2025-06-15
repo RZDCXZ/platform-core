@@ -2,7 +2,6 @@ import { BullModule } from "@nestjs/bull";
 import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
-import { AuthClientModule } from "src/auth-client";
 import { CRON_RECIPIENT_USER_SYNC } from "src/config/constants";
 import { ProjectModule } from "src/project/project.module";
 
@@ -19,7 +18,6 @@ import { RecipientService } from "./recipient.service";
       },
     ]),
     ProjectModule,
-    AuthClientModule,
     BullModule.registerQueue({
       name: CRON_RECIPIENT_USER_SYNC,
     }),
