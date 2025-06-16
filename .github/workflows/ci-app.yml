@@ -40,7 +40,7 @@ env:
 jobs:
   check-sdk:
     if: ${{ github.event_name == 'pull_request' && inputs.axios_sdk }}
-    runs-on: contabo-hosted
+    runs-on: unbuntu-latest
     outputs:
       new_fetch_sdk: ${{ steps.check-new-sdk.outputs.new_fetch_sdk }}
       new_axios_sdk: ${{ steps.check-new-sdk.outputs.new_axios_sdk }}
@@ -106,7 +106,7 @@ jobs:
           path: ./apps/${{ inputs.app_name }}/openapi.json
 
   build:
-    runs-on: contabo-hosted
+    runs-on: unbuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -151,7 +151,7 @@ jobs:
   gen-axios-sdk-ts:
     needs: [check-sdk]
     if: needs.check-sdk.outputs.new_axios_sdk == 'true' && github.event_name == 'pull_request'
-    runs-on: contabo-hosted
+    runs-on: unbuntu-latest
     outputs:
       sdk_name: ${{ steps.sdk-name.outputs.sdk_name }}
     steps:

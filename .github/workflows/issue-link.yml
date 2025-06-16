@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   pr-verify:
-    runs-on: contabo-hosted
+    runs-on: unbuntu-latest
     steps:
       - uses: actions/checkout@v4
 
