@@ -178,6 +178,7 @@ export function EditPortalAppList() {
                   control={form.control}
                 />
                 <FormSelect
+                  className="text-sm"
                   control={form.control}
                   id="showInList"
                   instanceId="showInList"
@@ -188,6 +189,7 @@ export function EditPortalAppList() {
                   ]}
                   placeholder="请选择"
                   label="是否上线"
+                  isSearchable={false}
                 />
               </div>
 

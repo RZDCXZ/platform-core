@@ -153,7 +153,7 @@ export function ResourceSelectModal({
 
   return (
     <Dialog open onOpenChange={onClose}>
-      <DialogContent>
+      <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>请选择资源</DialogTitle>
         </DialogHeader>
@@ -225,6 +225,9 @@ export function ResourceSelectModal({
                 </div>
                 <div>
                   <ControlledInput
+                    classNames={{
+                      input: "text-sm",
+                    }}
                     onChange={(e) => {
                       setKeywords(e.target.value);
                     }}
