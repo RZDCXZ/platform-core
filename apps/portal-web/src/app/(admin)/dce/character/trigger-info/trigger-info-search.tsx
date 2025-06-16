@@ -11,12 +11,12 @@ function TriggerInfoSearchBar() {
   const triggerColumns = [
     {
       label: "角色名称",
-      name: "name",
+      name: "name_like",
       renderComponent: (
         <FormInput
           control={filterForm.control}
-          id="name"
-          name="name"
+          id="name_like"
+          name="name_like"
           placeholder="请输入"
           allowClear
           classNames={searchFormInputClassName}

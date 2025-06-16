@@ -12,7 +12,7 @@ function ChatTopicTechInfoSearchBar() {
   const safeTunedLlmOptions = tunedLlmOptions ?? [];
   const techColumns = [
     {
-      label: "标题",
+      label: "聊天主题标题",
       name: "title_like",
       renderComponent: (
         <FormInput

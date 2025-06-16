@@ -27,7 +27,7 @@ export const getBaseInfoColumns = ({
   canDelete: boolean;
 }) => [
   columnHelper.accessor("title", {
-    header: "标题",
+    header: "聊天主题标题",
     size: 200,
     cell: ({ cell, row, table }) => (
       <EditableCellInput

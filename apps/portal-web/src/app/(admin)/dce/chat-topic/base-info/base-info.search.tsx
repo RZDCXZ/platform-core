@@ -9,7 +9,7 @@ function ChatTopicBaseInfoSearchBar() {
   const { filterForm, reset, handleSearch } = useChatTopic();
   const baseColumns = [
     {
-      label: "标题",
+      label: "聊天主题标题",
       name: "title_like",
       renderComponent: (
         <FormInput

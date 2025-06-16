@@ -1,14 +1,18 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import type { SortingState, UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import type { TtsModel, Voice } from "@/features/voice";
-import { generateQueryString, sortingStateToString } from "@/helpers/search";
+import {
+  generateQueryString,
+  parseAndSetFormValues,
+  sortingStateToString,
+} from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 import { checkPermission, permissions } from "@/lib/route";
@@ -18,9 +22,9 @@ import {
   deleteVoiceById,
   updateVoiceAction,
 } from "./action";
-import { createVoiceSchema } from "./schema";
+import { createVoiceSchema, searchDceVoiceSchema } from "./schema";
 
-import type { VoiceCreateSchemaType } from "./schema";
+import type { SearchDceVoiceSchemaType, VoiceCreateSchemaType } from "./schema";
 
 interface HookProp {
   voices: Voice[];
@@ -46,6 +50,7 @@ const useHook = ({
   const [toBeDelete, setToBeDelete] = useState<Voice>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
+  const searchParams = useSearchParams();
   const ttsModelOptions = useMemo(
     () =>
       ttsModels.map((item) => ({
@@ -71,6 +76,36 @@ const useHook = ({
     });
     setCanEdit(editPermission);
   }, [user?.permissions]);
+  const filterForm = useForm<SearchDceVoiceSchemaType>({
+    resolver: zodResolver(searchDceVoiceSchema),
+    defaultValues: {
+      name_like: "",
+    },
+  });
+
+  const {
+    handleSubmit: handleSubmitSearch,
+    reset: resetSearch,
+    setValue,
+    getValues,
+  } = filterForm;
+  useEffect(() => {
+    parseAndSetFormValues<SearchDceVoiceSchemaType>(
+      searchParams,
+      setValue,
+      getValues,
+    );
+  }, [searchParams, setValue, getValues]);
+
+  const handleSearch = handleSubmitSearch((data) => {
+    const queryString = generateQueryString({
+      ...data,
+      pageIndex: 0,
+      pageSize,
+      sort: sorting,
+    });
+    router.push(`?${queryString}`);
+  });
 
   const handlePageChange = (index: number, size: number) => {
     const queryString = generateQueryString({
@@ -160,6 +195,7 @@ const useHook = ({
     if (response.success) {
       toaster.success("声音创建成功");
       reset();
+      resetSearch();
       setShowCreateModal(false);
     } else if (response.errors) {
       setErrors(response.errors);
@@ -189,6 +225,9 @@ const useHook = ({
     toBeDelete,
     handleCreateVoice,
     form,
+    handleSearch,
+    resetSearch,
+    filterForm,
   };
 };
 

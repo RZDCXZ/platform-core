@@ -30,7 +30,7 @@ export const getTechInfoColumns = ({
   tunedLlmOptions: { label: string; value: string }[];
 }) => [
   columnHelper.accessor("title", {
-    header: "标题",
+    header: "聊天主题标题",
     size: 300,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
