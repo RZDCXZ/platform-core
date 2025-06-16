@@ -99,12 +99,13 @@ export function PdfPreview({ file }: PDFPreviewProps) {
     <div className="flex size-full flex-col gap-4 overflow-y-auto p-4">
       {pages.map((pageUrl, index) => (
         <div
-          className="flex w-full justify-center bg-white shadow-md"
+          className="relative flex w-full justify-center bg-white shadow-md"
           key={`pdf-page-${index + 1}`}
+          style={{ aspectRatio: "8.5 / 11" }} // 标准A4比例
         >
           <Image
             alt={`Page ${index + 1}`}
-            className="w-full object-contain"
+            className="object-contain"
             fill
             src={pageUrl}
           />

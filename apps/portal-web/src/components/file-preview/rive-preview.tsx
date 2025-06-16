@@ -15,22 +15,20 @@ export function RivePreview({ file }: RivePreviewProps) {
   const src = typeof file === "string" ? file : URL.createObjectURL(file);
 
   return (
-    <div className="flex size-full items-center justify-center">
-      <div className="aspect-video size-full max-h-[80vh] max-w-3xl">
-        <RiveCanvas
-          className="size-full"
-          onLoad={() => {
-            // 如果是Blob类型，加载完成后释放URL
-            if (typeof file !== "string") {
-              return () => {
-                URL.revokeObjectURL(src);
-              };
-            }
-            return undefined;
-          }}
-          src={src}
-        />
-      </div>
+    <div className="flex size-full flex-1 items-center justify-center">
+      <RiveCanvas
+        className="size-full object-contain"
+        onLoad={() => {
+          // 如果是Blob类型，加载完成后释放URL
+          if (typeof file !== "string") {
+            return () => {
+              URL.revokeObjectURL(src);
+            };
+          }
+          return undefined;
+        }}
+        src={src}
+      />
     </div>
   );
 }
