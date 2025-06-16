@@ -21,7 +21,7 @@ import { type Trigger, type TriggerWebsiteSettings } from "@/features/trigger";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 
-const useHook = () => {
+const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
   const { chatTopic } = useChatTopic();
   const [triggers, setTriggers] = useState<Trigger[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -223,6 +223,7 @@ const useHook = () => {
     filterForm,
     handleSearch,
     resetSearch,
+    wwwEndpoint,
   };
 };
 

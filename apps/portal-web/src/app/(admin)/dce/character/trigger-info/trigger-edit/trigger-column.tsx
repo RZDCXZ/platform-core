@@ -10,7 +10,6 @@ import {
 } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import {
-  toTriggerTypeText,
   type TriggerWebsiteSettings,
   type Trigger,
   type TriggerType,
@@ -133,83 +132,12 @@ export const getTriggerEditColumns = ({
     : []),
 ];
 
-export const triggerExportColumns = [
-  columnHelper.accessor("description", {
-    header: "触发器描述",
+export const getTriggerExportColumns = (wwwEndpoint: string) => [
+  columnHelper.accessor("name", {
+    header: "触发器名称",
   }),
-  columnHelper.accessor("key", {
-    header: "唯一 KEY",
-  }),
-  columnHelper.accessor((row) => toTriggerTypeText(row.type), {
-    id: "type",
-    header: "触发器类型",
-  }),
-  columnHelper.accessor(
-    (row) => row.websiteSettings?.h201?.character?.image?.url,
-    {
-      id: "characterImage",
-      header: "角色图片",
-    },
-  ),
-  columnHelper.accessor(
-    (row) => row.websiteSettings?.h201?.character?.gif?.url,
-    {
-      id: "characterGif",
-      header: "角色GIF",
-    },
-  ),
-  columnHelper.accessor(
-    (row) => row.websiteSettings?.h201?.character?.riv?.url,
-    {
-      id: "characterRiv",
-      header: "角色RIV",
-    },
-  ),
-  columnHelper.accessor(
-    (row) => row.websiteSettings?.h201?.character?.mp4?.url,
-    {
-      id: "characterMp4",
-      header: "角色视频",
-    },
-  ),
-  columnHelper.accessor(
-    (row) => row.websiteSettings?.h201?.signature?.image?.url,
-    {
-      id: "signatureImage",
-      header: "签名图片",
-    },
-  ),
-  columnHelper.accessor(
-    (row) => row.websiteSettings?.h201?.signature?.gif?.url,
-    {
-      id: "signatureGif",
-      header: "签名GIF",
-    },
-  ),
-  columnHelper.accessor(
-    (row) => row.websiteSettings?.h201?.signature?.riv?.url,
-    {
-      id: "signatureRiv",
-      header: "签名RIV",
-    },
-  ),
-  columnHelper.accessor(
-    (row) => row.websiteSettings?.h201?.signature?.mp4?.url,
-    {
-      id: "signatureMp4",
-      header: "签名视频",
-    },
-  ),
-  columnHelper.accessor((row) => row.websiteSettings?.h201?.audioUrl, {
-    id: "audioUrl",
-    header: "展示音频",
-  }),
-  columnHelper.accessor((row) => row.websiteSettings?.h201?.buyLink, {
-    id: "buyLink",
-    header: "购买链接",
-  }),
-  columnHelper.accessor((row) => row.websiteSettings?.redirectTo, {
-    id: "redirectTo",
-    header: "跳转链接",
+  columnHelper.accessor((row) => `${wwwEndpoint}/nfc/${row.key}`, {
+    id: "triggerUrl",
+    header: "触发器网址",
   }),
 ];

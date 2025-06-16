@@ -4,6 +4,7 @@ import { listAllChatTopics } from "@/app/(admin)/dce/chat-topic/action";
 import ChatTopicTab from "@/app/(admin)/dce/chat-topic/chat-topic-tab";
 import { ChatTopicProvider } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { PageTitle } from "@/components/page-title";
+import { settings } from "@/config";
 import { type ListChatTopicQuery } from "@/features/chat-topics";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
@@ -62,7 +63,7 @@ export default async function InfoPage(props: {
         }
         total={chatTopicRes.data?.total || 0}
       >
-        <TriggerProvider>
+        <TriggerProvider wwwEndpoint={settings.www.endpoint}>
           <div className="flex grow flex-col gap-y-6 overflow-hidden">
             <ChatTopicTab />
             <TriggerInfoSearchBar />
