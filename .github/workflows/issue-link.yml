@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   pr-verify:
-    runs-on: unbuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 

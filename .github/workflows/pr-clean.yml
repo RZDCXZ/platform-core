@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   clean:
-    runs-on: unbuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Clean PR deployments
         uses: appleboy/ssh-action@v1.0.0
