@@ -175,12 +175,13 @@ msgstr "在线商店"
 msgid "地址"
 msgstr "地址"
 
-#: apps/www-web/src/components/contact-us-banner/contact-us-labels/index.tsx:47
-#: apps/www-web/src/components/contact-us-banner/contact-us-labels/index.tsx:62
-msgid "地址：中国深圳·前海深港合作区南山街道前海鸿荣源中心A座12F \\n时间：(GMT+8) 周一至周五， 10:00-18:30"
+#: apps/www-web/src/components/contact-us-banner/contact-us-labels/index.tsx:43
+#: apps/www-web/src/components/contact-us-banner/contact-us-labels/index.tsx:56
+msgid "地址：中国深圳·前海深港合作区南山街道前海鸿荣源中心A座12F \\n时间：(GMT+8) 周一至周五， 10:00-18:30 \\n电话：400-081-7878"
 msgstr ""
 "地址：中国深圳·前海深港合作区南山街道前海鸿荣源中心A座12F \n"
-"时间：(GMT+8) 周一至周五， 10:00-18:30"
+"时间：(GMT+8) 周一至周五， 10:00-18:30 \n"
+"电话：400-081-7878"
 
 #: apps/www-com/src/components/application-banner/cards/index.tsx:15
 #: apps/www-web/src/components/application-banner/cards/index.tsx:15
