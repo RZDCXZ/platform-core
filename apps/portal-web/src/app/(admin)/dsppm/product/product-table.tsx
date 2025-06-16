@@ -22,6 +22,7 @@ export function ProductTable() {
     total,
     canDelete,
     showDeleteConfirm,
+    canEdit,
   } = useProduct();
 
   const columns = getProductColumns({
@@ -44,6 +45,7 @@ export function ProductTable() {
             sorting={sorting ? stringToSortingState(sorting) : []}
             tableScroll={false}
             total={total}
+            context={{ disableEdit: !canEdit }}
             showPagination={false}
             toolbarComponent={ProductTopicTableToolbar}
           />

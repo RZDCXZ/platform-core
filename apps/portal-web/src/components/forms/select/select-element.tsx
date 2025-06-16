@@ -41,6 +41,7 @@ export type SelectElementProps<
   onlyNumbers?: boolean;
   canCreate?: boolean;
   maxTagCount?: number;
+  getLabelByValue?: (value: ValueType) => string;
 };
 
 export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
@@ -54,6 +55,7 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
     onlyNumbers = false,
     canCreate = false,
     maxTagCount,
+    getLabelByValue,
     classNames,
     ...props
   } = bProps;
@@ -118,7 +120,7 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
         // 创建一个新的选项对象，使用类型断言确保类型兼容
         const customOption = {
           value: val,
-          label: String(val),
+          label: getLabelByValue ? getLabelByValue(val) : String(val),
         } as unknown as SelectElementOption<T>;
         customOptions.push(customOption);
       }
@@ -127,7 +129,7 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
     // 合并匹配的选项和自定义选项
     return [...matchedOptions, ...customOptions];
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 模板遗留问题，暂时忽略
-  }, [value]);
+  }, [value, getLabelByValue]);
 
   const MultiValueComponent = useCallback(
     (multiValueProps: MultiValueProps<SelectElementOption<T>, IsMulti>) => (

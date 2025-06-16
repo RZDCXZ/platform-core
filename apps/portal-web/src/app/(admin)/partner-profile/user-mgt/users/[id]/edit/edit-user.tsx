@@ -8,6 +8,7 @@ import { FormSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
+import { getRoleText } from "@/features/role/dto";
 
 import { useEditUser } from "./use-edit-user";
 
@@ -42,6 +43,7 @@ export function EditUser() {
                 options={roleOptions}
                 placeholder="角色"
                 label="角色"
+                getLabelByValue={(value) => getRoleText(String(value))}
               />
             </CardContent>
           </Card>

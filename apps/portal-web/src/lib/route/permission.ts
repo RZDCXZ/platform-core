@@ -113,7 +113,7 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.cdcc:viewer",
   ],
   [permissions.cdcc.sort]: ["pt:hvv.cdcc:admin", "pt:hvv.cdcc:editor"],
-  [permissions.cdcc.publish]: ["pt:hvv.cdcc:admin"],
+  [permissions.cdcc.publish]: ["pt:hvv.cdcc:admin", "pt:hvv.cdcc:editor"],
   [permissions.dce.view]: [
     "pt:hvv.dce:admin",
     "pt:hvv.dce:editor",

@@ -16,7 +16,17 @@ function SalesOrderNoSearch() {
   return (
     <NakedCard className="py-10! flex items-center justify-start gap-8">
       <Image src="/sn-frame.svg" alt="frame" width={260} height={193} />
-      <div className="flex h-8 flex-col items-center justify-start gap-2">
+      <form
+        className="flex h-8 flex-col items-center justify-start gap-2"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          try {
+            await handleHistoricalSearchSalesOrderNo(salesOrderNo);
+          } catch {
+            setIsError(true);
+          }
+        }}
+      >
         <div className="flex items-center justify-center gap-3">
           <ControlledInput
             onChange={(e) => {
@@ -34,13 +44,7 @@ function SalesOrderNoSearch() {
           <Button
             className="rounded-lg text-xs"
             disabled={!salesOrderNo}
-            onClick={async () => {
-              try {
-                await handleHistoricalSearchSalesOrderNo(salesOrderNo);
-              } catch {
-                setIsError(true);
-              }
-            }}
+            type="submit"
           >
             <Search size={16} />
             检索
@@ -49,7 +53,7 @@ function SalesOrderNoSearch() {
         {isError ? (
           <span className="text-error text-sm">该订单号不存在</span>
         ) : null}
-      </div>
+      </form>
     </NakedCard>
   );
 }
