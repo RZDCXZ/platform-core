@@ -43,12 +43,17 @@ const getFilePreview = (
   switch (normalizedFileType) {
     case FileTypes.IMAGE:
       return (
-        <div className="relative flex size-full flex-1 items-center justify-center">
+        <div className="relative flex w-full items-center justify-center">
           <Image
             alt="file preview"
-            fill
+            width={0}
+            height={0}
+            sizes="90vw"
             src={getThumbnailUrl(file)}
-            className={cn("object-contain", filePreviewClassName)}
+            className={cn(
+              "h-auto max-h-[80vh] w-auto max-w-full object-contain",
+              filePreviewClassName,
+            )}
           />
         </div>
       );
@@ -140,9 +145,14 @@ function FilePreview({
       {/* 弹窗显示文件预览 */}
       <Dialog open={isModalOpen} onOpenChange={handleCloseModal}>
         <DialogContent
-          className={cn("flex min-h-[512px] min-w-[512px] flex-col", {
+          className={cn("max-h-[90vh] max-w-[90vw]", {
             "overflow-visible":
               (fileType || getFileTypeFromFile(file)) === FileTypes.AUDIO,
+            "min-h-[512px] min-w-[512px]": ![
+              FileTypes.IMAGE,
+              FileTypes.VIDEO,
+              FileTypes.AUDIO,
+            ].includes(fileType || getFileTypeFromFile(file)),
           })}
         >
           <DialogHeader>
