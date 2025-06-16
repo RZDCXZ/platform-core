@@ -29,6 +29,7 @@ import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { ProjectGuardModule, WithProjectGuard } from "../project/project.guard";
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageDto } from "./dto/list-message.dto";
+import { SendTestMessageDto } from "./dto/send-test-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
   EmailMsgChannelConfig,
@@ -215,6 +216,15 @@ export class MessageController {
   async collectMessageStatus(@Param("messageId") messageId: string) {
     const message = await this.messageService.collectMessageStatus(messageId);
     return message;
+  }
+
+  /**
+   * send a test message
+   */
+  @ApiOperation({ operationId: "sendTestMessage" })
+  @Post("@test-send")
+  async sendTestMessage(@Body() sendTestMessageDto: SendTestMessageDto) {
+    return await this.messageService.sendTestMessage(sendTestMessageDto);
   }
 
   /**

@@ -2135,6 +2135,9 @@ importers:
       '@repo/ts-utils':
         specifier: workspace:*
         version: link:../../packages/ts-utils
+      '@volcengine/openapi':
+        specifier: ^1.19.0
+        version: 1.29.0(buffer@6.0.3)
       axios:
         specifier: 1.6.7
         version: 1.6.7(debug@4.4.0)

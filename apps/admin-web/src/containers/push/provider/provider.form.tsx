@@ -1,26 +1,32 @@
 import { Form, Input, InputNumber } from 'antd';
 
 import { EmailActionRadio, EncryptionMethodSelect, ResetSelect } from 'src/features/push/provider';
+import {
+  aliyunSmsConfigKeys,
+  hsyunSmsConfigKeys,
+  nodeMailerEmailConfigKeys,
+  postMarkEmailConfigKeys,
+} from 'src/features/push/provider/constants';
 
 export const HuoshanyunSmsGroup = ({ prefix }) => (
   <>
     <Form.Item
       label="smsAccount"
-      name={['extras', prefix, 'SMS_ACCOUNT']}
+      name={['extras', prefix, hsyunSmsConfigKeys.SMS_ACCOUNT]}
       rules={[{ required: true, message: '请输入smsAccount' }]}
     >
       <Input placeholder="请输入" allowClear />
     </Form.Item>
     <Form.Item
       label="accessKeyId"
-      name={['extras', prefix, 'ACCESS_KEY_ID']}
+      name={['extras', prefix, hsyunSmsConfigKeys.ACCESS_KEY_ID]}
       rules={[{ required: true, message: '请输入accessKeyId' }]}
     >
       <Input placeholder="请输入" allowClear />
     </Form.Item>
     <Form.Item
       label="secretKey"
-      name={['extras', prefix, 'SECRET_KEY']}
+      name={['extras', prefix, hsyunSmsConfigKeys.SECRET_KEY]}
       rules={[{ required: true, message: '请输入secretKey' }]}
     >
       <Input placeholder="请输入" allowClear />
@@ -34,28 +40,28 @@ export const HuoshanyunSmsGroup = ({ prefix }) => (
     </Form.Item>
     <Form.Item
       label="加密名称配置"
-      name={['extras', prefix, 'ENCRYPTION_CONFIG_NAME']}
+      name={['extras', prefix, hsyunSmsConfigKeys.ENCRYPTION_CONFIG_NAME]}
       rules={[{ required: true, message: '请输入加密名称配置' }]}
     >
       <Input placeholder="请输入" allowClear />
     </Form.Item>
     <Form.Item
       label="加密方式"
-      name={['extras', prefix, 'ENCRYPTION_METHOD']}
+      name={['extras', prefix, hsyunSmsConfigKeys.ENCRYPTION_METHOD]}
       rules={[{ required: true, message: '请输入加密方式' }]}
     >
       <EncryptionMethodSelect placeholder="请选择" allowClear />
     </Form.Item>
     <Form.Item
       label="加密密钥"
-      name={['extras', prefix, 'ENCRYPTION_KEY']}
+      name={['extras', prefix, hsyunSmsConfigKeys.ENCRYPTION_KEY]}
       rules={[{ required: true, message: '请输入加密密钥' }]}
     >
       <Input placeholder="请输入" allowClear />
     </Form.Item>
     <Form.Item
       label='加密"盐"'
-      name={['extras', prefix, 'ENCRYPTION_SALT']}
+      name={['extras', prefix, hsyunSmsConfigKeys.ENCRYPTION_SALT]}
       rules={[{ required: true, message: '请输入加密"盐"' }]}
     >
       <Input placeholder="请输入" allowClear />
@@ -84,14 +90,14 @@ export const AliyunSmsGroup = ({ prefix }) => (
   <>
     <Form.Item
       label="访问密钥 ID"
-      name={['extras', prefix, 'ACCESS_KEY_ID']}
+      name={['extras', prefix, aliyunSmsConfigKeys.ACCESS_KEY_ID]}
       rules={[{ required: true, message: '请输入访问密钥 ID' }]}
     >
       <Input placeholder="请输入" allowClear />
     </Form.Item>
     <Form.Item
       label="访问密钥 Secret"
-      name={['extras', prefix, 'SECRET_KEY']}
+      name={['extras', prefix, aliyunSmsConfigKeys.SECRET_KEY]}
       rules={[{ required: true, message: '请输入访问密钥 Secret' }]}
     >
       <Input placeholder="请输入" allowClear />
@@ -127,14 +133,14 @@ export const NodemailerEmailGroup = ({ prefix }) => (
   <>
     <Form.Item
       label="服务器地址"
-      name={['extras', prefix, 'SERVER_HOST']}
+      name={['extras', prefix, nodeMailerEmailConfigKeys.SERVER_HOST]}
       rules={[{ required: true, message: '请输入服务器地址' }]}
     >
       <Input placeholder="请输入" allowClear />
     </Form.Item>
     <Form.Item
       label="端口号"
-      name={['extras', prefix, 'SERVER_PORT']}
+      name={['extras', prefix, nodeMailerEmailConfigKeys.SERVER_PORT]}
       rules={[{ required: true, message: '请输入端口号' }]}
     >
       <Input placeholder="请输入" allowClear />
@@ -148,26 +154,30 @@ export const NodemailerEmailGroup = ({ prefix }) => (
     </Form.Item>
     <Form.Item
       label="是否开启保护"
-      name={['extras', prefix, 'ENABLE_ENCRYPTION']}
+      name={['extras', prefix, nodeMailerEmailConfigKeys.ENABLE_ENCRYPTION]}
       rules={[{ required: true, message: '请选择是否开启保护' }]}
     >
       <EmailActionRadio />
     </Form.Item>
     <Form.Item
       label="是否开启认证保护"
-      name={['extras', prefix, 'ENABLE_AUTH']}
+      name={['extras', prefix, nodeMailerEmailConfigKeys.ENABLE_AUTH]}
       rules={[{ required: true, message: '请选择是否开启认证保护' }]}
     >
       <EmailActionRadio />
     </Form.Item>
     <Form.Item
       label="用户名"
-      name={['extras', prefix, 'USERNAME']}
+      name={['extras', prefix, nodeMailerEmailConfigKeys.USERNAME]}
       rules={[{ required: true, message: '请输入用户名' }]}
     >
       <Input placeholder="请输入" allowClear />
     </Form.Item>
-    <Form.Item label="密码" name={['extras', prefix, 'PASSWORD']} rules={[{ required: true, message: '请输入密码' }]}>
+    <Form.Item
+      label="密码"
+      name={['extras', prefix, nodeMailerEmailConfigKeys.PASSWORD]}
+      rules={[{ required: true, message: '请输入密码' }]}
+    >
       <Input placeholder="请输入" allowClear />
     </Form.Item>
     <Form.Item
@@ -194,7 +204,7 @@ export const PostmarkEmailGroup = ({ prefix }) => (
   <>
     <Form.Item
       label="API Token"
-      name={['extras', prefix, 'API_TOKEN']}
+      name={['extras', prefix, postMarkEmailConfigKeys.API_TOKEN]}
       rules={[{ required: true, message: '请输入API Token' }]}
     >
       <Input placeholder="请输入" allowClear />

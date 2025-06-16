@@ -18,7 +18,7 @@ import { DeliveryRecordService } from "src/delivery-record/delivery-record.servi
 import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery-record.dto";
 import { DeliveryRecordStatus } from "src/delivery-record/entities/delivery-record.entity";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { Provider } from "src/provider/entities/provider.entity";
+import { Provider, ProviderType } from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
 import { Recipient } from "src/recipient/entities/recipient.entity";
 import { RecipientService } from "src/recipient/recipient.service";
@@ -26,6 +26,7 @@ import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageDto } from "./dto/list-message.dto";
+import { SendTestMessageDto } from "./dto/send-test-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
   ChannelType,
@@ -36,6 +37,7 @@ import {
   MessageStatus,
   SmsMsgChannelConfigBase,
 } from "./entities/message.entity";
+import { HuoshanyunSmsSender } from "./integration/sms/sms-sender-huoshanyun";
 
 @Injectable()
 export class MessageService {
@@ -602,7 +604,11 @@ export class MessageService {
     return;
   }
 
-  // 计算消息状态
+  /**
+   * 统计消息的发送情况
+   * @param messageId
+   * @returns
+   */
   async collectMessageStatus(messageId: string): Promise<MessageDocument> {
     const message = await this.MessageModel.findById(messageId);
     if (!message) {
@@ -625,6 +631,22 @@ export class MessageService {
     message.statusSummary = statusSummary;
     await message.save();
     return message;
+  }
+  async sendTestMessage(sendTestMessageDto: SendTestMessageDto) {
+    const configs = sendTestMessageDto.configs ?? {};
+    switch (sendTestMessageDto.providerType) {
+      case ProviderType.HUOSHANYUN: {
+        const smsService = new HuoshanyunSmsSender(configs);
+        return await smsService.send(
+          configs["phone"],
+          configs["templateId"],
+          configs["signature"],
+          configs["templateParams"],
+        );
+      }
+      default:
+        throw new BadRequestException({});
+    }
   }
 
   async restore(messageId: string) {

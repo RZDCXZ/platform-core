@@ -1,5 +1,5 @@
 {
-  "hash": "a927256ab454c47c429195b3da0bca736b6b90f0f0e8bb9e2bb15af0541e2327",
+  "hash": "9a68a3753a4b91bf95d2b7271f209242636ce1475e08c74df99f89f6b3bd41ca",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2815,6 +2815,44 @@
         ]
       }
     },
+    "/push/v1/message/@test-send": {
+      "post": {
+        "operationId": "sendTestMessage",
+        "summary": "",
+        "description": "send a test message",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendTestMessageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/push/v1/message/{messageId}/@restore": {
       "post": {
         "operationId": "restoreMessage",
@@ -5597,6 +5635,26 @@
           "publish",
           "expiresAt",
           "title"
+        ]
+      },
+      "SendTestMessageDto": {
+        "type": "object",
+        "properties": {
+          "providerType": {
+            "type": "string",
+            "enum": [
+              "HUOSHANYUN",
+              "ALIYUN",
+              "NODEMAILER",
+              "POSTMARK"
+            ]
+          },
+          "configs": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "providerType"
         ]
       },
       "DeliveryRecordStatus": {
