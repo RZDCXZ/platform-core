@@ -91,6 +91,7 @@ export const POST = async (req: NextRequest) => {
         name,
         key: objName,
         url: res.url || "",
+        hash: md5Metadata || "",
       },
     });
   } catch (error) {

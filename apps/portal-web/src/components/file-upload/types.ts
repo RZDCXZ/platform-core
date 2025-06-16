@@ -7,6 +7,7 @@ export interface UploadResponse {
     name: string;
     key: string;
     url: string;
+    hash?: string;
   } | null;
   error?: {
     code: string;
@@ -21,6 +22,7 @@ export interface UploadFile {
   mimeType?: string;
   extension?: string;
   size?: number;
+  hash?: string;
 }
 export interface Upload {
   name: string;
@@ -33,6 +35,7 @@ export interface Upload {
   extension?: string;
   size?: number;
   nameWithoutExtension?: string;
+  hash?: string;
 }
 
 export type UploadsState = Record<string, Upload>;

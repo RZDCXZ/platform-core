@@ -46,15 +46,25 @@ function CreateResource() {
                     "contentType",
                     files[0].mimeType || files[0].extension,
                   );
+                  if (files[0].hash) {
+                    setValue("key", files[0].hash);
+                  }
+                  if (
+                    files[0].nameWithoutExtension &&
+                    !form.getValues("name")
+                  ) {
+                    setValue("name", files[0].nameWithoutExtension);
+                  }
                 }
               }}
               uploadInputClassName="w-[120px] h-[120px] rounded bg-[#1E23281A] border-[1px] radius-[4px]"
               uploadItemClassName="w-[120px] h-[120px] rounded border-[1px] radius-[4px]"
               uploadItemPreviewClassName="rounded"
+              hashFile
             />
             <FormSelect
               control={form.control}
-              className="overflow-hidden"
+              className="overflow-hidden text-sm"
               id="labelIds"
               instanceId="labelIds"
               isMulti
