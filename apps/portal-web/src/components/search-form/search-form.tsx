@@ -48,7 +48,12 @@ export function SearchForm({
 }: SearchFormProps) {
   return (
     <Form {...form}>
-      <form>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSearch();
+        }}
+      >
         <div className="bg-card border-border flex flex-wrap justify-between gap-2 rounded-lg border-[0.5px] p-5 shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
           {/* 表单项 */}
           <div className="grid flex-1 grid-cols-[repeat(auto-fill,280px)] items-start gap-3">
@@ -75,13 +80,8 @@ export function SearchForm({
               className="w-[70px] rounded-lg text-xs leading-[18px]"
               color="primary"
               disabled={isLoading}
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onSearch();
-              }}
               size="sm"
-              type="button"
+              type="submit"
             >
               <Search />
               {searchText}

@@ -16,7 +16,17 @@ function SnSearch() {
   return (
     <NakedCard className="py-10! flex items-center justify-start gap-8">
       <Image src="/sn-frame.svg" alt="frame" width={260} height={193} />
-      <div className="flex h-8 flex-col items-center justify-start gap-2">
+      <form
+        className="flex h-8 flex-col items-center justify-start gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          try {
+            handleHistoricalSearchSn(sn);
+          } catch {
+            setIsError(true);
+          }
+        }}
+      >
         <div className="flex items-center justify-center gap-3">
           <ControlledInput
             onChange={(e) => {
@@ -31,17 +41,7 @@ function SnSearch() {
             value={sn}
             prefix={<Search size={16} className="text-foreground" />}
           />
-          <Button
-            className="rounded-lg text-xs"
-            disabled={!sn}
-            onClick={() => {
-              try {
-                handleHistoricalSearchSn(sn);
-              } catch {
-                setIsError(true);
-              }
-            }}
-          >
+          <Button className="rounded-lg text-xs" disabled={!sn} type="submit">
             <Search size={16} />
             检索
           </Button>
@@ -49,7 +49,7 @@ function SnSearch() {
         {isError ? (
           <span className="text-error text-sm">设备 SN 格式错误</span>
         ) : null}
-      </div>
+      </form>
     </NakedCard>
   );
 }
