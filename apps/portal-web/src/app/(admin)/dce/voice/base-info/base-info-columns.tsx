@@ -26,7 +26,7 @@ export const getVoiceBaseInfoColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "声音名称",
-    size: 200,
+    size: 160,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -40,7 +40,7 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("voicer", {
     header: "声音作者",
-    size: 200,
+    size: 160,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="voicer"
@@ -54,6 +54,7 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("avatar", {
     header: "作者头像",
+    size: 100,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
@@ -77,7 +78,7 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("showcase", {
     header: "演示文本",
-    size: 250,
+    size: 200,
     cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="showcase"
@@ -93,6 +94,7 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("showcaseAudio", {
     header: "演示URL",
+    size: 100,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["audio/"]}
@@ -119,6 +121,7 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("originalVoice", {
     header: "原语音",
+    size: 100,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["audio/"]}
@@ -148,6 +151,7 @@ export const getVoiceBaseInfoColumns = ({
         columnHelper.display({
           id: "actions",
           header: "操作",
+          size: 50,
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Button

@@ -76,6 +76,11 @@ function DataTable({
   const table = useReactTable({
     data,
     columns,
+    defaultColumn: {
+      enableSorting: false,
+      sortUndefined: "last",
+      size: undefined, // 去掉默认的150px列宽
+    },
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     onSortingChange: setSorting,
@@ -188,17 +193,28 @@ function DataTable({
                     key={row.id}
                     data-state={row.getIsSelected() && "selected"}
                   >
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell
-                        className="whitespace-nowrap p-4"
-                        key={cell.id}
-                      >
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext(),
-                        )}
-                      </TableCell>
-                    ))}
+                    {row.getVisibleCells().map((cell) => {
+                      const cellWidth = cell.column.columnDef.size
+                        ? `${cell.column.columnDef.size}px`
+                        : undefined;
+
+                      return (
+                        <TableCell
+                          className="whitespace-nowrap p-4"
+                          key={cell.id}
+                          style={{
+                            width: cellWidth,
+                            maxWidth: cellWidth,
+                            minWidth: cellWidth,
+                          }}
+                        >
+                          {flexRender(
+                            cell.column.columnDef.cell,
+                            cell.getContext(),
+                          )}
+                        </TableCell>
+                      );
+                    })}
                   </TableRow>
                 ))
               ) : (

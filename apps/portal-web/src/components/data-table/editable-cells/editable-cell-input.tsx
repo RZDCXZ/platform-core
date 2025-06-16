@@ -138,7 +138,7 @@ export function EditableCellInput({
             setIsEditing(true);
           }}
         >
-          <span>{String(value)}</span>
+          <span className="truncate">{String(value)}</span>
         </div>
       )}
       {error ? (

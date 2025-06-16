@@ -27,7 +27,7 @@ export const getVoiceTechInfoColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "声音名称",
-    size: 200,
+    size: 160,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -42,14 +42,14 @@ export const getVoiceTechInfoColumns = ({
 
   columnHelper.accessor("ttsModel.name", {
     header: "声音模型",
-    size: 400,
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="ttsModelId"
         dataFieldName="ttsModel"
         editorProps={{
           options: ttsModelOptions,
-          className: "w-full w-[400px]!",
+          className: "w-full",
         }}
         rowIndex={row.index}
         schema={editVoiceTechInfoSchema.shape.ttsModelId}
@@ -62,6 +62,7 @@ export const getVoiceTechInfoColumns = ({
   }),
   columnHelper.accessor("parameter", {
     header: "参数配置",
+    size: 100,
     cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="parameter"
@@ -79,6 +80,7 @@ export const getVoiceTechInfoColumns = ({
         columnHelper.display({
           id: "actions",
           header: "操作",
+          size: 50,
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Button

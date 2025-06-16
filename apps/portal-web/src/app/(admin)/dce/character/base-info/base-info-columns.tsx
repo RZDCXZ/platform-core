@@ -40,7 +40,7 @@ export const getBaseInfoColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "角色名称",
-    size: 200,
+    size: 160,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -54,7 +54,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("type", {
     header: "角色类型",
-    size: 170,
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="type"
@@ -69,6 +69,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("avatar", {
     header: "角色头像",
+    size: 100,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
@@ -93,6 +94,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("portraitPhotoUrl", {
     header: "肖像图",
+    size: 100,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
@@ -119,7 +121,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("series", {
     header: "系列",
-    size: 220,
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="series"
@@ -143,7 +145,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("gender", {
     header: "角色性别",
-    size: 170,
+    size: 120,
     cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="gender"
@@ -162,7 +164,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("age", {
     header: "角色年龄",
-    size: 100,
+    size: 120,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="age"
@@ -177,6 +179,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("genderString", {
     header: "自定义性别",
+    size: 120,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="genderString"
@@ -190,6 +193,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("ageString", {
     header: "自定义年龄",
+    size: 120,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="ageString"
@@ -203,6 +207,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("keywords", {
     header: "搜索关键字",
+    size: 160,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="keywords"
@@ -216,7 +221,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("tags", {
     header: "角色标签",
-    size: 220,
+    size: 360,
     cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="tagIds"
@@ -244,6 +249,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("bgColor", {
     header: "背景色",
+    size: 160,
     cell: ({ row, getValue, table }) => (
       <EditableCellColorPicker
         columnId="bgColor"
@@ -257,6 +263,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("intro", {
     header: "角色介绍",
+    size: 100,
     cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="intro"
@@ -271,6 +278,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("story", {
     header: "角色故事",
+    size: 100,
     cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="story"
@@ -285,6 +293,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("animator", {
     header: "作者信息",
+    size: 100,
     cell: ({ row, table }) => (
       <AuthorInfoEditCell
         animator={row.original.animator}
@@ -297,6 +306,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("mediaAssets", {
     header: "多媒体资源",
+    size: 100,
     cell: ({ row, table }) => {
       const mediaAssets = [
         {
@@ -343,6 +353,7 @@ export const getBaseInfoColumns = ({
     ? [
         columnHelper.display({
           id: "actions",
+          size: 50,
           header: "操作",
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">

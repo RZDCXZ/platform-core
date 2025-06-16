@@ -31,7 +31,7 @@ export const getTechInfoColumns = ({
 }) => [
   columnHelper.accessor("title", {
     header: "聊天主题标题",
-    size: 300,
+    size: 480,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="title"
@@ -43,8 +43,30 @@ export const getTechInfoColumns = ({
       />
     ),
   }),
+  columnHelper.accessor("tunedLLM", {
+    header: "预训练大模型",
+    size: 480,
+    cell: ({ row, table }) => (
+      <EditableCellSelect
+        columnId="tunedLLMId"
+        dataFieldName="tunedLLM"
+        editorProps={{
+          options: tunedLlmOptions,
+          className: "w-full",
+          placeholder: "请选择预训练大模型",
+        }}
+        rowIndex={row.index}
+        schema={editChatTopicTechInfoSchema.shape.tunedLLMId}
+        table={table}
+        updateField={handleUpdate}
+        valueTransformForTable={(value) => (value ? { id: value } : null)}
+        value={row.original.tunedLLM?.id || "--"}
+      />
+    ),
+  }),
   columnHelper.accessor("prompt", {
     header: "提示词",
+    size: 100,
     cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="prompt"
@@ -57,31 +79,11 @@ export const getTechInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor("tunedLLM", {
-    header: "预训练大模型",
-    size: 400,
-    cell: ({ row, table }) => (
-      <EditableCellSelect
-        columnId="tunedLLMId"
-        dataFieldName="tunedLLM"
-        editorProps={{
-          options: tunedLlmOptions,
-          className: "w-full w-[400px]!",
-          placeholder: "请选择预训练大模型",
-        }}
-        rowIndex={row.index}
-        schema={editChatTopicTechInfoSchema.shape.tunedLLMId}
-        table={table}
-        updateField={handleUpdate}
-        valueTransformForTable={(value) => (value ? { id: value } : null)}
-        value={row.original.tunedLLM?.id || "--"}
-      />
-    ),
-  }),
   ...(canDelete
     ? [
         columnHelper.display({
           id: "actions",
+          size: 50,
           header: "操作",
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">

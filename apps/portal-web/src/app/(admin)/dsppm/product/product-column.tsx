@@ -33,6 +33,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("name", {
     header: "产品名",
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -46,6 +47,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("model", {
     header: "产品代号",
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellInput
         columnId="model"
@@ -59,6 +61,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("sku", {
     header: "SKU",
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellInput
         columnId="sku"
@@ -72,6 +75,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("barcode", {
     header: "条码",
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellInput
         columnId="barcode"
@@ -85,6 +89,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("picture", {
     header: "缩略图",
+    size: 120,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
@@ -105,6 +110,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("themeCssColor", {
     header: "主题颜色",
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellColorPicker
         columnId="themeCssColor"
@@ -118,7 +124,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("capatibilities", {
     header: "功能列表",
-    size: 180,
+    size: 420,
     cell: ({ row, table }) => (
       <EditableCellSelect
         columnId="capatibilities"
@@ -140,6 +146,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("media", {
     header: "多媒体资源",
+    size: 100,
     cell: ({ row, table }) => {
       const mediaAssets = [
         {
@@ -198,6 +205,7 @@ export const getProductColumns = ({
         columnHelper.display({
           id: "actions",
           header: "操作",
+          size: 50,
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Button
