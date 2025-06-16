@@ -64,6 +64,7 @@ function EditResource() {
 
             <FormSelect
               control={form.control}
+              className="overflow-hidden"
               id="labelIds"
               instanceId="labelIds"
               isMulti
@@ -93,6 +94,7 @@ function EditResource() {
               classNames={{
                 valueContainer: () => "p-2!",
               }}
+              menuPosition="fixed"
             />
             <FormInput
               label="文件类型"

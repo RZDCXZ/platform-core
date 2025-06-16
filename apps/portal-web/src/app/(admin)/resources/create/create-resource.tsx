@@ -54,6 +54,7 @@ function CreateResource() {
             />
             <FormSelect
               control={form.control}
+              className="overflow-hidden"
               id="labelIds"
               instanceId="labelIds"
               isMulti
@@ -61,6 +62,7 @@ function CreateResource() {
               options={labelOptions}
               placeholder="请选择"
               label="标签"
+              menuPosition="fixed"
             />
             <FormInput
               control={form.control}

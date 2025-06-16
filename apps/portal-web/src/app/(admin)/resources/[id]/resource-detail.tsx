@@ -8,6 +8,7 @@ import {
   DescriptionItem,
 } from "@/components/description";
 import { FilePreview } from "@/components/file-preview";
+import { TextTruncate } from "@/components/text-truncate";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Resource } from "@/features/resource";
@@ -44,7 +45,7 @@ function ResourceDetail({ resource }: { resource: Resource }) {
                       }}
                       key={`resource-${index + 1}`}
                     >
-                      {item.name}
+                      <TextTruncate maxLength={10} text={item.name} />
                     </Badge>
                   ))
                 : "--"}

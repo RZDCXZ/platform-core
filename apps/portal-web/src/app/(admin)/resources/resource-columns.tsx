@@ -32,7 +32,7 @@ export const getResourceColumns = ({
   columnHelper.accessor("name", {
     header: "资源",
     cell: ({ row }) => (
-      <div className="flex items-center gap-3 pl-4">
+      <div className="flex w-80 items-center gap-3 pl-4">
         {row.original.url ? (
           <FilePreview
             className="border-1 h-[44px] w-[44px] rounded"
@@ -41,7 +41,7 @@ export const getResourceColumns = ({
           />
         ) : null}
         <div className="flex items-center justify-center text-sm font-normal leading-5 text-[#1E2328]">
-          {row.original.name}
+          <TextTruncate maxLength={15} text={row.original.name} />
         </div>
       </div>
     ),
