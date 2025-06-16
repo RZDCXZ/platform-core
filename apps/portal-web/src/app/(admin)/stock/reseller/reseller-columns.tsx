@@ -22,6 +22,7 @@ export const getResellerColumns = ({
   }),
   columnHelper.accessor("name", {
     header: "经销商名",
+    cell: ({ row }) => <pre>{row.original.name}</pre>,
   }),
   columnHelper.accessor("lastOutboundQty", {
     header: "最近出库数量",
