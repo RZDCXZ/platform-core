@@ -2178,6 +2178,18 @@ export type CollectMessageStatusResponse = (Message | {
 
 export type CollectMessageStatusError = (unknown);
 
+export type RestoreMessageData = {
+    path: {
+        messageId: string;
+    };
+};
+
+export type RestoreMessageResponse = (Message | {
+    [key: string]: unknown;
+});
+
+export type RestoreMessageError = unknown;
+
 export type CreateDeliveryRecordData = {
     body: CreateDeliveryRecordDto;
 };

@@ -1,5 +1,5 @@
 {
-  "hash": "bab24aeebfef8d319e2d53b2cf38a0ed7b6cf6c822a5c65cbf515c62b4cb1fca",
+  "hash": "a927256ab454c47c429195b3da0bca736b6b90f0f0e8bb9e2bb15af0541e2327",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2803,6 +2803,53 @@
           },
           "404": {
             "description": "Message not found."
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/message/{messageId}/@restore": {
+      "post": {
+        "operationId": "restoreMessage",
+        "summary": "",
+        "description": "restore message",
+        "parameters": [
+          {
+            "name": "messageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restore message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [

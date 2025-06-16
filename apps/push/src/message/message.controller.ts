@@ -216,4 +216,17 @@ export class MessageController {
     const message = await this.messageService.collectMessageStatus(messageId);
     return message;
   }
+
+  /**
+   * restore message
+   */
+  @ApiOperation({ operationId: "restoreMessage" })
+  @ApiOkResponse({
+    description: "Restore message.",
+    type: Message,
+  })
+  @Post(":messageId/@restore")
+  async restore(@Param("messageId") messageId: string) {
+    return this.messageService.restore(messageId);
+  }
 }

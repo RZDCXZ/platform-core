@@ -3,7 +3,14 @@ import React, { useEffect, useState } from 'react';
 import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
 
 import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import { deleteMessage, getErrorMessage, getMessage, Message, recallMessage } from 'src/features/push/message';
+import {
+  deleteMessage,
+  getErrorMessage,
+  getMessage,
+  Message,
+  recallMessage,
+  restoreMessage,
+} from 'src/features/push/message';
 import { ymdhms } from 'src/lib/lang/time';
 import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
 
@@ -33,8 +40,13 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
   // 请求未结束
   if (loading) return <Spin />;
   const handleAction = async (id: string) => {
-    await deleteMessage(id);
-    message.success('删除成功');
+    if (data.deleteAt) {
+      await restoreMessage(id);
+      message.success('恢复删除成功');
+    } else {
+      await deleteMessage(id);
+      message.success('删除成功');
+    }
 
     navigate('/push/messages');
   };
@@ -72,8 +84,14 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
       disabled: !isStatusValidForRecall || !!data.deleteAt,
     },
     {
-      customOp: <DeleteOperator func={() => handleAction(id)} disabled={!isStatusValidForDelete || !!data.deleteAt} />,
-      disabled: !isStatusValidForDelete || !!data.deleteAt,
+      customOp: (
+        <DeleteOperator
+          func={() => handleAction(id)}
+          disabled={!isStatusValidForDelete}
+          isDeleted={data.deleteAt ? true : false}
+        />
+      ),
+      disabled: !isStatusValidForDelete,
     },
   ];
 
