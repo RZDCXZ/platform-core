@@ -51,6 +51,7 @@ const useHook = ({
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [toBeDelete, setToBeDelete] = useState<Product>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
+  const [canEdit, setCanEdit] = useState<boolean>(false);
 
   const filterForm = useForm<SearchProductSchemaType>({
     resolver: zodResolver(searchProductSchema),
@@ -169,6 +170,11 @@ const useHook = ({
       userPermissions: user?.permissions || [],
     });
     setCanDelete(deletePermission);
+    const editPermission = checkPermission({
+      requiredPermissions: [permissions.dsppm.edit],
+      userPermissions: user?.permissions || [],
+    });
+    setCanEdit(editPermission);
   }, [user?.permissions]);
 
   const showDeleteConfirm = (id?: Product["id"]) => {
@@ -218,6 +224,7 @@ const useHook = ({
     toBeDelete,
     showDeleteConfirm,
     handleDelete,
+    canEdit,
   };
 };
 
