@@ -131,7 +131,7 @@ const useHook = ({
       tunedLLMId: "",
       gender: "",
       tagIds: [],
-      name: "",
+      name_like: "",
     },
   });
 

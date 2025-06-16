@@ -5,7 +5,7 @@ export const searchDceCharacterSchema = z.object({
   tagIds: z.array(z.string()).optional(),
   tunedLLMId: z.string().optional(),
   voiceId: z.string().optional(),
-  name: z.string().optional(),
+  name_like: z.string().optional(),
 });
 
 export const createCharacterSchema = z.object({

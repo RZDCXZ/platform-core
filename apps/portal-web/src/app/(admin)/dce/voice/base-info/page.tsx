@@ -9,6 +9,7 @@ import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
 import { VoiceBaseInfoTable } from "./base-info-table";
+import VoiceBaseInfoSearchBar from "./base-info.search";
 
 import type { Metadata } from "next";
 
@@ -60,6 +61,7 @@ export default async function VoiceBaseInfoPage(props: {
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <VoiceTab />
+          <VoiceBaseInfoSearchBar />
           <VoiceBaseInfoTable />
         </div>
       </VoiceProvider>
