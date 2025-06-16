@@ -1,6 +1,12 @@
 import { Card, Col, Descriptions } from 'antd';
 
 import { toResetText } from 'src/features/push/provider';
+import {
+  aliyunSmsConfigKeys,
+  hsyunSmsConfigKeys,
+  nodeMailerEmailConfigKeys,
+  postMarkEmailConfigKeys,
+} from 'src/features/push/provider/constants';
 
 const ChannelConfigCard = ({ title, provider, channelKey, providerType }) => {
   const config = provider?.channelConfig?.[channelKey];
@@ -17,14 +23,34 @@ const ChannelConfigCard = ({ title, provider, channelKey, providerType }) => {
     // SMS 类型：HUOSHANYUN / ALIYUN
     if (providerType === 'HUOSHANYUN') {
       fields.push(
-        <Descriptions.Item label="smsAccount">{channelExtras.SMS_ACCOUNT ?? '--'}</Descriptions.Item>,
-        <Descriptions.Item label="accessKeyId">{channelExtras.ACCESS_KEY_ID ?? '--'}</Descriptions.Item>,
-        <Descriptions.Item label="secretKey">{channelExtras.SECRET_KEY ?? '--'}</Descriptions.Item>
+        <Descriptions.Item label="smsAccount">
+          {channelExtras[hsyunSmsConfigKeys.SMS_ACCOUNT] ?? '--'}
+        </Descriptions.Item>,
+        <Descriptions.Item label="accessKeyId">
+          {channelExtras[hsyunSmsConfigKeys.ACCESS_KEY_ID] ?? '--'}
+        </Descriptions.Item>,
+        <Descriptions.Item label="secretKey">{channelExtras[hsyunSmsConfigKeys.SECRET_KEY] ?? '--'}</Descriptions.Item>,
+        <Descriptions.Item label="加密名称配置">
+          {channelExtras[hsyunSmsConfigKeys.ENCRYPTION_CONFIG_NAME] ?? '--'}
+        </Descriptions.Item>,
+        <Descriptions.Item label="加密方式">
+          {channelExtras[hsyunSmsConfigKeys.ENCRYPTION_METHOD] ?? '--'}
+        </Descriptions.Item>,
+        <Descriptions.Item label="加密密钥">
+          {channelExtras[hsyunSmsConfigKeys.ENCRYPTION_KEY] ?? '--'}
+        </Descriptions.Item>,
+        <Descriptions.Item label='加密"盐"'>
+          {channelExtras[hsyunSmsConfigKeys.ENCRYPTION_SALT] ?? '--'}
+        </Descriptions.Item>
       );
     } else if (providerType === 'ALIYUN') {
       fields.push(
-        <Descriptions.Item label="访问密钥 ID">{channelExtras.ACCESS_KEY_ID ?? '--'}</Descriptions.Item>,
-        <Descriptions.Item label="访问密钥 Secret">{channelExtras.SECRET_KEY ?? '--'}</Descriptions.Item>
+        <Descriptions.Item label="访问密钥 ID">
+          {channelExtras[aliyunSmsConfigKeys.ACCESS_KEY_ID] ?? '--'}
+        </Descriptions.Item>,
+        <Descriptions.Item label="访问密钥 Secret">
+          {channelExtras[aliyunSmsConfigKeys.SECRET_KEY] ?? '--'}
+        </Descriptions.Item>
       );
     }
 
@@ -35,29 +61,34 @@ const ChannelConfigCard = ({ title, provider, channelKey, providerType }) => {
           {Array.isArray(config.signatures) ? config.signatures.join(',') : (config.signatures ?? '--')}
         </Descriptions.Item>
       );
-
-      if (providerType === 'HUOSHANYUN') {
-        fields.push(
-          <Descriptions.Item label="加密名称配置">{channelExtras.ENCRYPTION_CONFIG_NAME ?? '--'}</Descriptions.Item>,
-          <Descriptions.Item label="加密方式">{channelExtras.ENCRYPTION_METHOD ?? '--'}</Descriptions.Item>,
-          <Descriptions.Item label="加密密钥">{channelExtras.ENCRYPTION_KEY ?? '--'}</Descriptions.Item>,
-          <Descriptions.Item label='加密"盐"'>{channelExtras.ENCRYPTION_SALT ?? '--'}</Descriptions.Item>
-        );
-      }
     }
 
     // Email 类型：NODEMAILER / POSTMARK
     if (providerType === 'NODEMAILER') {
       fields.push(
-        <Descriptions.Item label="服务器地址">{channelExtras.SERVER_HOST ?? '--'}</Descriptions.Item>,
-        <Descriptions.Item label="端口号">{channelExtras.SERVER_PORT ?? '--'}</Descriptions.Item>,
-        <Descriptions.Item label="是否开启保护">{channelExtras.ENABLE_ENCRYPTION ? '是' : '否'}</Descriptions.Item>,
-        <Descriptions.Item label="是否开启认证保护">{channelExtras.ENABLE_AUTH ? '是' : '否'}</Descriptions.Item>,
-        <Descriptions.Item label="用户名">{channelExtras.USERNAME ?? '--'}</Descriptions.Item>,
-        <Descriptions.Item label="密码">{channelExtras.PASSWORD ?? '--'}</Descriptions.Item>
+        <Descriptions.Item label="服务器地址">
+          {channelExtras[nodeMailerEmailConfigKeys.SERVER_HOST] ?? '--'}
+        </Descriptions.Item>,
+        <Descriptions.Item label="端口号">
+          {channelExtras[nodeMailerEmailConfigKeys.SERVER_PORT] ?? '--'}
+        </Descriptions.Item>,
+        <Descriptions.Item label="是否开启保护">
+          {channelExtras[nodeMailerEmailConfigKeys.ENABLE_ENCRYPTION] ? '是' : '否'}
+        </Descriptions.Item>,
+        <Descriptions.Item label="是否开启认证保护">
+          {channelExtras[nodeMailerEmailConfigKeys.ENABLE_AUTH] ? '是' : '否'}
+        </Descriptions.Item>,
+        <Descriptions.Item label="用户名">
+          {channelExtras[nodeMailerEmailConfigKeys.USERNAME] ?? '--'}
+        </Descriptions.Item>,
+        <Descriptions.Item label="密码">{channelExtras[nodeMailerEmailConfigKeys.PASSWORD] ?? '--'}</Descriptions.Item>
       );
     } else if (providerType === 'POSTMARK') {
-      fields.push(<Descriptions.Item label="API Token">{channelExtras.API_TOKEN ?? '--'}</Descriptions.Item>);
+      fields.push(
+        <Descriptions.Item label="API Token">
+          {channelExtras[postMarkEmailConfigKeys.API_TOKEN] ?? '--'}
+        </Descriptions.Item>
+      );
     }
 
     // 所有 EMAIL 渠道通用字段

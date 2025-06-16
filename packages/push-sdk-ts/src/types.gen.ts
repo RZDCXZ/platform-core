@@ -902,6 +902,15 @@ export type Recipient = {
  */
 export type ResetPeriod = 'DAY' | 'MONTH' | 'NEVER';
 
+export type SendTestMessageDto = {
+    providerType: 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK';
+    configs?: {
+        [key: string]: unknown;
+    };
+};
+
+export type providerType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK';
+
 export type SMSChannelConfig = {
     reset: ResetPeriod;
     /**
@@ -2177,6 +2186,14 @@ export type CollectMessageStatusResponse = (Message | {
 });
 
 export type CollectMessageStatusError = (unknown);
+
+export type SendTestMessageData = {
+    body: SendTestMessageDto;
+};
+
+export type SendTestMessageResponse = (boolean);
+
+export type SendTestMessageError = unknown;
 
 export type RestoreMessageData = {
     path: {

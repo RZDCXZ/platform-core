@@ -60,7 +60,8 @@
     "reflect-metadata": "^0.1.12",
     "rxjs": "^7.2.0",
     "schedule@^4.0.2": "link:nestjs/schedule@^4.0.2",
-    "source-map-support": "^0.5.20"
+    "source-map-support": "^0.5.20",
+    "@volcengine/openapi": "^1.19.0"
   },
   "devDependencies": {
     "@36node/openapi-ts-gen": "^0.2.9",
