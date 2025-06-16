@@ -31,7 +31,7 @@ export function AppListCard({ className, apps }: AppListCardProps) {
             key={app.appId}
           >
             <div className="bg-primary flex size-[72px] items-center justify-center overflow-hidden rounded-[20px]">
-              <div className="relative size-10">
+              <div className="relative size-full">
                 <Image alt={app.name} src={app.icon} fill objectFit="cover" />
               </div>
             </div>
