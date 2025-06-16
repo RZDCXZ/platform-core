@@ -4,6 +4,7 @@ import { listAllCharacters } from "@/app/(admin)/dce/character/action";
 import CharacterTab from "@/app/(admin)/dce/character/character-tab";
 import { CharacterProvider } from "@/app/(admin)/dce/character/use-character";
 import { PageTitle } from "@/components/page-title";
+import { settings } from "@/config";
 import {
   CharacterTypeEnum,
   type ListCharactersQuery,
@@ -66,7 +67,7 @@ export default async function InfoPage(props: {
         }
         total={characterRes.data?.total || 0}
       >
-        <TriggerProvider>
+        <TriggerProvider wwwEndpoint={settings.www.endpoint}>
           <div className="flex grow flex-col gap-y-6 overflow-hidden">
             <CharacterTab />
             <TriggerInfoSearchBar />

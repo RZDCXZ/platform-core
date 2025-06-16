@@ -18,14 +18,19 @@ import { permissions } from "@/lib/route";
 
 import { CreateTriggerModal } from "./create-trigger";
 import { DeleteTriggerModal } from "./delete-trigger";
-import { triggerExportColumns } from "./trigger-column";
+import { getTriggerExportColumns } from "./trigger-column";
 import { TriggerEditTable } from "./trigger-edit-table";
 import TriggerSearchBar from "./trigger-search";
 
 export default function TriggerInfoDrawer() {
   const { openDrawer, setOpenDrawer, character } = useCharacter();
-  const { setShowCreateModal, exportVisible, setExportVisible, handleExport } =
-    useTrigger();
+  const {
+    setShowCreateModal,
+    exportVisible,
+    setExportVisible,
+    handleExport,
+    wwwEndpoint,
+  } = useTrigger();
 
   return (
     <>
@@ -77,7 +82,7 @@ export default function TriggerInfoDrawer() {
       {exportVisible ? (
         <ExportModal
           api={handleExport}
-          columns={triggerExportColumns}
+          columns={getTriggerExportColumns(wwwEndpoint)}
           filename={`角色${character?.name}下的触发器${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={() => {
             setExportVisible(false);

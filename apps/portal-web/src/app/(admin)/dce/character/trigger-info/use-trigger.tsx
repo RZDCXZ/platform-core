@@ -25,7 +25,7 @@ import {
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 
-const useHook = () => {
+const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
   const { character } = useCharacter();
   const [triggers, setTriggers] = useState<Trigger[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -247,6 +247,7 @@ const useHook = () => {
     filterForm,
     handleSearch,
     resetSearch,
+    wwwEndpoint,
   };
 };
 

@@ -19,8 +19,11 @@ export const settings = env({
       key: "bubblepal.haivivi.cn",
     },
   },
+  www: {
+    endpoint: "https://www.uat.haivivi.com",
+  },
   adminWeb: {
-    endpoint: "https://admin-web.v18.uat.haivivi.com",
+    endpoint: "https://admin-web.uat.haivivi.com",
   },
   redis: {
     host: "redis://localhost:6379",
