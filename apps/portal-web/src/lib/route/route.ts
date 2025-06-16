@@ -421,38 +421,50 @@ export const routes = {
 
 // 用来查找页面权限的函数
 export const findPermissionForPath = (pathName: string): string[] | null => {
+  // 收集所有匹配的路由，然后按优先级排序
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里的类型不固定
+  const matches: { route: any; specificity: number }[] = [];
+
   // 递归查找路径并返回权限
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里的类型不固定
-  const findInRoutes = (routeObject: any): string[] | null => {
+  const findInRoutes = (routeObject: any): void => {
     for (const key in routeObject) {
       const route = routeObject[key];
 
       // 路径是一个字符串
       if (typeof route === "object" && route.path) {
-        // 如果是直接的路径匹配
+        // 如果是直接的路径匹配（精确匹配，优先级最高）
         if (route.path === pathName) {
-          return route.permissions ? route.permissions : null;
+          matches.push({ route, specificity: 1000 });
         }
-
         // 如果路径是函数，尝试用正则匹配
-        if (typeof route.path === "function") {
+        else if (typeof route.path === "function") {
           const dynamicPath = route.path(":id");
           // 使用 path-to-regexp 将路径模板转为正则表达式
           const pathRegex = pathToRegexp(dynamicPath);
           if (pathRegex.test(pathName)) {
-            return route.permissions ? route.permissions : null;
+            // 计算特异性：路径段数越多，特异性越高
+            const specificity = dynamicPath.split("/").length;
+            matches.push({ route, specificity });
           }
         }
       }
 
       // 如果有子路由，递归查找
       if (typeof route === "object") {
-        const result = findInRoutes(route);
-        if (result) return result;
+        findInRoutes(route);
       }
     }
-    return null; // 没有找到权限
   };
 
-  return findInRoutes(routes);
+  findInRoutes(routes);
+
+  // 按特异性排序，返回最具体的匹配
+  if (matches.length > 0) {
+    matches.sort((a, b) => b.specificity - a.specificity);
+    const bestMatch = matches[0];
+    return bestMatch.route.permissions ? bestMatch.route.permissions : null;
+  }
+
+  return null; // 没有找到权限
 };
