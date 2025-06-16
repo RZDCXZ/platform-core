@@ -40,7 +40,7 @@ export function ContactUsLabels({ lang }: ComponentProps) {
                     fontFamily: "Noto Sans S Chinese",
                   }}
                 >
-                  {t`地址：中国深圳·前海深港合作区南山街道前海鸿荣源中心A座12F \n时间：(GMT+8) 周一至周五， 10:00-18:30`}
+                  {t`地址：中国深圳·前海深港合作区南山街道前海鸿荣源中心A座12F \n时间：(GMT+8) 周一至周五， 10:00-18:30 \n电话：400-081-7878`}
                 </pre>
               </>
             ) : (
@@ -53,7 +53,7 @@ export function ContactUsLabels({ lang }: ComponentProps) {
                     fontFamily: "Noto Sans S Chinese",
                   }}
                 >
-                  {t`地址：中国深圳·前海深港合作区南山街道前海鸿荣源中心A座12F \n时间：(GMT+8) 周一至周五， 10:00-18:30`}
+                  {t`地址：中国深圳·前海深港合作区南山街道前海鸿荣源中心A座12F \n时间：(GMT+8) 周一至周五， 10:00-18:30 \n电话：400-081-7878`}
                 </pre>
               </>
             )}

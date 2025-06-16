@@ -126,6 +126,11 @@ export default function ContactUsMobile({ lang }: ComponentProps) {
                 <p className="text-[14px] leading-[20px]">
                   (GMT+8) Monday to Friday, 10:00-18:30
                 </p>
+                <div className="h-2" />
+                <p className="text-[14px] font-bold leading-[20px] text-[#2CADE4]">
+                  Phone
+                </p>
+                <p className="text-[14px] leading-[20px]">400-081-7878</p>
                 <div className="h-6" />
               </>
             ) : (
@@ -145,6 +150,11 @@ export default function ContactUsMobile({ lang }: ComponentProps) {
                 <p className="text-[16px] leading-[24px]">
                   (GMT+8) 周一至周五， 10:00-18:30
                 </p>
+                <div className="h-2" />
+                <p className="text-[16px] font-bold leading-[24px] text-[#2CADE4]">
+                  联系电话
+                </p>
+                <p className="text-[16px] leading-[24px]">400-081-7878</p>
                 <div className="h-6" />
               </>
             )}
