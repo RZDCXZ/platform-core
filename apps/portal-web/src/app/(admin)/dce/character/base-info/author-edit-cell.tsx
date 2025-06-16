@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import Image from "next/image";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -17,6 +16,7 @@ import {
   DescriptionContent,
   DescriptionItem,
 } from "@/components/description";
+import { FilePreview } from "@/components/file-preview";
 import { FormInput } from "@/components/forms/input";
 import { Form } from "@/components/ui/form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
@@ -38,11 +38,10 @@ export function AuthorInfoView({
         </DescriptionItem>
         <DescriptionItem key="2" label="创作者头像">
           {designer?.avatar ? (
-            <Image
-              alt="design-avatar"
-              height={64}
-              src={designer.avatar}
-              width={64}
+            <FilePreview
+              file={designer.avatar}
+              className="h-[64px] w-[64px]"
+              fileThumbnailClassName="![width:auto] ![height:auto] object-contain！"
             />
           ) : (
             "--"
@@ -53,11 +52,10 @@ export function AuthorInfoView({
         </DescriptionItem>
         <DescriptionItem key="4" label="动画作者头像">
           {animator?.avatar ? (
-            <Image
-              alt="animator-avatar"
-              height={64}
-              src={animator.avatar}
-              width={64}
+            <FilePreview
+              file={animator.avatar}
+              className="h-[64px] w-[64px]"
+              fileThumbnailClassName="![width:auto] ![height:auto] object-contain！"
             />
           ) : (
             "--"
