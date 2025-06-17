@@ -14,16 +14,15 @@ import { getApplicationData } from "./action";
 import type { Metadata } from "next";
 
 interface ComponentProps {
-  params: {
+  params: Promise<{
     lang: string;
-  };
+  }>;
 }
 
-export function generateMetadata({
-  params,
-}: {
-  params: { lang: string };
-}): Metadata {
+export async function generateMetadata(props: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const params = await props.params;
   const { lang } = params;
   switchLang(lang);
 
@@ -33,9 +32,11 @@ export function generateMetadata({
   };
 }
 
-export default async function ApplicationPage({
-  params: { lang },
-}: ComponentProps) {
+export default async function ApplicationPage(props: ComponentProps) {
+  const params = await props.params;
+
+  const { lang } = params;
+
   const applicationPrimary = await getApplicationData(lang);
   const applicationSecondary = await getApplicationData(
     lang === "zh" ? "en" : "zh",

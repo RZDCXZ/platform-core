@@ -10,16 +10,15 @@ import { Header } from "src/components/header";
 import type { Metadata } from "next";
 
 interface ComponentProps {
-  params: {
+  params: Promise<{
     lang: string;
-  };
+  }>;
 }
 
-export function generateMetadata({
-  params,
-}: {
-  params: { lang: string };
-}): Metadata {
+export async function generateMetadata(props: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const params = await props.params;
   const { lang } = params;
   switchLang(lang);
   return {
@@ -28,7 +27,11 @@ export function generateMetadata({
   };
 }
 
-export default function Page({ params: { lang } }: ComponentProps) {
+export default async function Page(props: ComponentProps) {
+  const params = await props.params;
+
+  const { lang } = params;
+
   return (
     <div id="contact-us-page">
       <Header initTextWhite={false} lang={lang} />

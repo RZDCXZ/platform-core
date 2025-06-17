@@ -16,15 +16,14 @@ import { getShopQrCodeUrl } from "./action";
 import type { Metadata, Viewport } from "next";
 
 import "animate.css";
-import "./globals.css";
+import "../../globals.css";
 
 // get metadata from dynamic
 // 子页面可以复写这个函数实现不同页面不同的meta信息
-export function generateMetadata({
-  params,
-}: {
-  params: { lang: string };
-}): Metadata {
+export async function generateMetadata(props: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const params = await props.params;
   const { lang } = params;
   switchLang(lang);
 
@@ -42,14 +41,13 @@ export const viewport: Viewport = {
   userScalable: false,
 };
 
-export default async function RootLayout({
-  children,
-  params,
-}: Readonly<{
+export default async function RootLayout(props: {
   children: React.ReactNode;
-  params: { lang: string };
-}>) {
-  const { lang } = params;
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await props.params;
+
+  const { children } = props;
 
   // 获取当前语言和其他语言的shop数据
   const shopPrimary = await getShopQrCodeUrl(lang);

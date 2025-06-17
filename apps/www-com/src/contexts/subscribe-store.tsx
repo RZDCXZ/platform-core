@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import React, { useContext, useState, type ReactNode } from "react";
 
 export interface SubscribeState {
   isPrompt: boolean;
@@ -12,7 +12,7 @@ export interface SubscribeActions {
 
 export type SubscribeStore = SubscribeState & SubscribeActions;
 
-export const SubscribeStoreContext = createContext<SubscribeStore>({
+export const SubscribeStoreContext = React.createContext<SubscribeStore>({
   isPrompt: false,
 });
 

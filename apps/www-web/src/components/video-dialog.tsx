@@ -4,11 +4,9 @@ import { Dialog, Transition } from "@headlessui/react";
 import Image from "next/image";
 import { Fragment, useState } from "react";
 
-import type { ReactElement } from "react";
-
 interface ComponentProps {
   url: string;
-  children: ReactElement;
+  children: React.ReactNode;
 }
 
 export function VideoDialog({ url, children }: ComponentProps) {
@@ -29,10 +27,10 @@ export function VideoDialog({ url, children }: ComponentProps) {
         {children}
       </button>
 
-      <Transition appear as={Fragment} show={isOpen}>
+      <Transition appear as={Fragment as any} show={isOpen}>
         <Dialog as="div" className="relative z-10" onClose={closeModal}>
           <Transition.Child
-            as={Fragment}
+            as={Fragment as any}
             enter="ease-out duration-300"
             enterFrom="opacity-0"
             enterTo="opacity-100"
@@ -46,7 +44,7 @@ export function VideoDialog({ url, children }: ComponentProps) {
           <div className="fixed inset-0 overflow-y-auto">
             <div className="flex min-h-full items-center justify-center p-4 text-center">
               <Transition.Child
-                as={Fragment}
+                as={Fragment as any}
                 enter="ease-out duration-300"
                 enterFrom="opacity-0 scale-95"
                 enterTo="opacity-100 scale-100"

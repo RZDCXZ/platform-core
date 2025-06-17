@@ -44,7 +44,7 @@ export function ApplicationDownload({
           width={qrSize}
         />
         {qrCodeUrl ? (
-          <div className="screenMobile:left-0 cancelDownload absolute -left-[38px] -top-[146px] hidden size-[136px] rounded-md bg-white p-4 shadow group-hover:block">
+          <div className="screenMobile:left-0 cancelDownload absolute -left-[38px] -top-[146px] hidden size-[136px] rounded-md bg-white p-4 shadow-sm group-hover:block">
             <Image
               alt="qrcode-download"
               className="fill-[#2CADE4]"

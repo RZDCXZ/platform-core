@@ -12,10 +12,10 @@ import {
 } from "src/features/palapp";
 
 interface ComponentProps {
-  params: {
+  params: Promise<{
     lang: string;
     id: string;
-  };
+  }>;
 }
 
 const getInvitation = async (id: string): Promise<PalAppInvitation | null> => {
@@ -26,9 +26,11 @@ const getInvitation = async (id: string): Promise<PalAppInvitation | null> => {
   }
 };
 
-export default async function InvitationPage({
-  params: { lang, id },
-}: ComponentProps) {
+export default async function InvitationPage(props: ComponentProps) {
+  const params = await props.params;
+
+  const { lang, id } = params;
+
   const dict = await getDictionary(lang);
   const invitation = await getInvitation(id);
 

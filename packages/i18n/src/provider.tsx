@@ -3,7 +3,7 @@
 import { I18nProvider as LinguiProvider } from "@lingui/react";
 import React from "react";
 
-import { i18n, DEFAULT_LANG, switchLang } from "./utils";
+import { DEFAULT_LANG, i18n, switchLang } from "./utils";
 
 interface I18nProviderProps {
   lang: string;
