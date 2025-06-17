@@ -63,11 +63,5 @@
     "postcss": "^8.4.35",
     "tailwindcss": "^4.1.10",
     "typescript": "5.5.4"
-  },
-  "pnpm": {
-    "overrides": {
-      "@types/react": "19.1.4",
-      "@types/react-dom": "19.1.5"
-    }
   }
 }

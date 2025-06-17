@@ -536,7 +536,7 @@ export function MultiSourceUploader({
   };
 
   const itemRender = (
-    originNode: React.ReactElement,
+    originNode: React.ReactElement<any>,
     file: UploadFile,
     currFileList: UploadFile[],
     actions: {

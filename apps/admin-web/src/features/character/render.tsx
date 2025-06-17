@@ -1,4 +1,5 @@
 import { Character, GetCharacterRequest } from '@haivivi/pal-sdk-ts';
+import { type JSX } from 'react';
 
 import { ApiState } from 'src/lib/react-api';
 

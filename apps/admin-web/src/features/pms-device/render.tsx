@@ -1,5 +1,6 @@
 import { Device, DeviceAbnormalState, GetDeviceBySnRequest } from '@haivivi/pms-sdk-ts';
 import { Flex, Tag } from 'antd';
+import { type JSX } from 'react';
 
 import { ApiState } from 'src/lib/react-api';
 

@@ -10,7 +10,7 @@ const { useBreakpoint } = Grid;
 export interface SearchFormItem<T = any> {
   label: string;
   name: keyof T;
-  element: React.ReactElement;
+  element: React.ReactElement<any>;
   required?: boolean;
   rules?: Rule[];
   hidden?: boolean;
