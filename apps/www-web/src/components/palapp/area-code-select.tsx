@@ -63,7 +63,7 @@ export function AreaCodeSelect({
       <Listbox>
         <div className="relative h-full">
           <Listbox.Button
-            className="relative flex h-full w-24 items-center justify-between gap-3 rounded-[8px] pr-3 shadow-none focus:outline-none"
+            className="focus:outline-hidden relative flex h-full w-24 items-center justify-between gap-3 rounded-[8px] pr-3 shadow-none"
             onClick={() => {
               setShowAreaSelector(true);
             }}

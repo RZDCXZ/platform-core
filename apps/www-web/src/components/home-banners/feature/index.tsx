@@ -89,12 +89,12 @@ function EinCard({ lang }: { lang: string }) {
         className={`absolute z-10 text-[#007FBF] ${lang === "zh" ? "leaing-[18px] -right-[4%] top-1/2 w-[56.25%] -translate-y-12 text-[14px]" : "right-[8%] top-1/2 w-[56.25%] -translate-y-16"} `}
       >
         <Context
-          context={t`黑洞呀，就像一\n个超级吸尘器，\n能够吸入其附近\n的任何东西！`}
+          context={t`黑洞呀，就像一\\n个超级吸尘器，\\n能够吸入其附近\\n的任何东西！`}
           hover={isHover}
           lang={lang}
         />
       </div>
-      <div className="absolute -left-[22%] bottom-0 z-10 aspect-[5/4] h-[90%] overflow-hidden">
+      <div className="aspect-5/4 absolute -left-[22%] bottom-0 z-10 h-[90%] overflow-hidden">
         <div className="absolute left-0 top-0 h-[140%] w-full">
           <Image
             alt="einstein"
@@ -126,12 +126,12 @@ function PeppaCard({ lang }: { lang: string }) {
       <div className="absolute inset-0 z-0 rounded-[20px] bg-[#FCF0B9]" />
       <div className="absolute left-[12%] top-1/2 z-10 w-[56.25%] -translate-y-[72px] text-[#AC5F3B]">
         <Context
-          context={t`嗨，伙伴！\n好久不见你啦，\n让我们\n一起跳进泥坑\n玩游戏吧！`}
+          context={t`嗨，伙伴！\\n好久不见你啦，\\n让我们\\n一起跳进泥坑\\n玩游戏吧！`}
           hover={isHover}
           lang={lang}
         />
       </div>
-      <div className="absolute -right-[20%] bottom-0 z-10 aspect-[5/4] h-[90%] overflow-hidden">
+      <div className="aspect-5/4 absolute -right-[20%] bottom-0 z-10 h-[90%] overflow-hidden">
         <div className="absolute left-0 top-0 h-[140%] w-full -scale-x-100">
           <Image
             alt="monkey"

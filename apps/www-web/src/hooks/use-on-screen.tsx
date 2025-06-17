@@ -4,7 +4,9 @@ import type { RefObject } from "react";
 
 export type ScrollDirection = "up" | "down";
 
-const useOnScreen = (ref: RefObject<Element>): [boolean, "up" | "down"] => {
+const useOnScreen = (
+  ref: RefObject<Element | null>,
+): [boolean, "up" | "down"] => {
   const [isIntersecting, setIsIntersecting] = useState(false);
   const [scrollDirection, setScrollDirection] =
     useState<ScrollDirection>("down");

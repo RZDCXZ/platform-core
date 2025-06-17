@@ -3,7 +3,7 @@
 "use client";
 
 import { Dialog, Transition } from "@headlessui/react";
-import { Fragment, useState } from "react";
+import { Fragment, useState, type JSX } from "react";
 import { useCopyToClipboard } from "react-use";
 
 import { Return as ReturnFonts } from "../art-fonts";
@@ -60,10 +60,10 @@ export function ShopDialog({
 
   return (
     <>
-      <Transition appear as={Fragment} show={isShow}>
+      <Transition appear as={Fragment as any} show={isShow}>
         <Dialog as="div" className="relative z-50" onClose={onClose}>
           <Transition.Child
-            as={Fragment}
+            as={Fragment as any}
             enter="ease-out duration-300"
             enterFrom="opacity-0"
             enterTo="opacity-100"
@@ -79,7 +79,7 @@ export function ShopDialog({
               <div className="fixed inset-0 overflow-y-auto">
                 <div className="flex min-h-full items-center justify-center p-4 text-center">
                   <Transition.Child
-                    as={Fragment}
+                    as={Fragment as any}
                     enter="ease-out duration-300"
                     enterFrom="opacity-0 scale-95"
                     enterTo="opacity-100 scale-100"
@@ -115,7 +115,7 @@ export function ShopDialog({
           {showMobile ? (
             <div className={mobileClassName}>
               <Transition.Child
-                as={Fragment}
+                as={Fragment as any}
                 enter="ease-out duration-300"
                 enterFrom="opacity-0 translate-y-full"
                 enterTo="opacity-100 translate-y-0"
@@ -224,10 +224,10 @@ function TikTokLinkDialog({
   token,
 }: TikTokLinkDialogProps): JSX.Element {
   return (
-    <Transition appear as={Fragment} show={isShow}>
+    <Transition appear as={Fragment as any} show={isShow}>
       <Dialog as="div" className="relative z-50" onClose={onClose}>
         <Transition.Child
-          as={Fragment}
+          as={Fragment as any}
           enter="ease-out duration-300"
           enterFrom="opacity-0"
           enterTo="opacity-100"
@@ -240,7 +240,7 @@ function TikTokLinkDialog({
 
         <div className="fixed bottom-0 h-[228px] w-full rounded-t-2xl bg-[#f1f1f1] p-4">
           <Transition.Child
-            as={Fragment}
+            as={Fragment as any}
             enter="ease-out duration-300"
             enterFrom="opacity-0 scale-95"
             enterTo="opacity-100 scale-100"

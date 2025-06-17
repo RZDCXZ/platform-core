@@ -51,7 +51,7 @@ export function Footer({ lang }: { lang: string }) {
         style={{ height: bgHeight }}
       />
       <div
-        className="wide:px-[160px] max-w-screen-desktop z-10 flex size-full flex-col items-center justify-between px-[80px] py-10"
+        className="wide:px-[160px] max-w-(--breakpoint-desktop) z-10 flex size-full flex-col items-center justify-between px-[80px] py-10"
         id="content"
         style={{ opacity }}
       >
@@ -382,10 +382,10 @@ export function FooterMobile({ lang }: { lang: string }) {
           </div>
         </div>
       </footer>
-      <Transition appear as={Fragment} show={isOpen}>
+      <Transition appear as={Fragment as any} show={isOpen}>
         <Dialog as="div" className="relative z-50" onClose={closeModal}>
           <Transition.Child
-            as={Fragment}
+            as={Fragment as any}
             enter="ease-out duration-300"
             enterFrom="opacity-0"
             enterTo="opacity-100"
@@ -399,7 +399,7 @@ export function FooterMobile({ lang }: { lang: string }) {
           <div className="fixed inset-0 overflow-y-auto">
             <div className="flex min-h-full items-center justify-center p-4 text-center">
               <Transition.Child
-                as={Fragment}
+                as={Fragment as any}
                 enter="ease-out duration-300"
                 enterFrom="opacity-0 scale-95"
                 enterTo="opacity-100 scale-100"
@@ -408,7 +408,7 @@ export function FooterMobile({ lang }: { lang: string }) {
                 leaveTo="opacity-0 scale-95"
               >
                 <Dialog.Panel className="h-[284px] w-[220px] -translate-y-8">
-                  <div className="[16px] h-[244px] max-w-md overflow-hidden rounded-2xl bg-white p-2 pt-4 text-center align-middle font-[700] text-[#2D2B31] shadow-xl transition-all">
+                  <div className="[16px] h-[244px] max-w-md overflow-hidden rounded-2xl bg-white p-2 pt-4 text-center align-middle font-bold text-[#2D2B31] shadow-xl transition-all">
                     <div className="font-[16px]">{t`扫码关注`}</div>
                     <div
                       className={lang === "zh" ? "mt-1" : ""}

@@ -226,7 +226,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
             }}
           >
             <ContextGrid
-              className={`absolute left-16 top-[62px] text-[24px] leading-[32px] ${lang === "en" ? "font-loveYa" : "font-kaisei left-12"}`}
+              className={`absolute left-16 top-[62px] text-[24px] leading-[32px] ${lang === "en" ? "font-loveya" : "font-kaisei left-12"}`}
               context={dict["Product Stories Dialog 1"]}
               isMoving={moving1}
             />
@@ -240,7 +240,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
             }}
           >
             <ContextGrid
-              className={`absolute ${lang === "zh" ? "left-[120px] top-[42px]" : "left-[120px] top-[34px]"} text-[24px] leading-[32px] ${lang === "en" ? "font-loveYa" : "font-kaisei"}`}
+              className={`absolute ${lang === "zh" ? "left-[120px] top-[42px]" : "left-[120px] top-[34px]"} text-[24px] leading-[32px] ${lang === "en" ? "font-loveya" : "font-kaisei"}`}
               context={dict["Product Stories Dialog 2"]}
               isMoving={moving2}
             />
@@ -254,7 +254,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
             }}
           >
             <ContextGrid
-              className={`absolute left-10 ${lang === "zh" ? "left-14 top-[40px]" : "top-8"} text-[24px] leading-[32px] ${lang === "en" ? "font-loveYa" : "font-kaisei"}`}
+              className={`absolute left-10 ${lang === "zh" ? "left-14 top-[40px]" : "top-8"} text-[24px] leading-[32px] ${lang === "en" ? "font-loveya" : "font-kaisei"}`}
               context={dict["Product Stories Dialog 3"]}
               isMoving={moving3}
             />
@@ -460,7 +460,7 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
             className={`absolute left-1/2 top-[55px] -translate-x-1/2 ${moving1 ? "opacity-100" : "opacity-0"}`}
           >
             <ContextGrid
-              className={`${lang === "en" ? "font-loveYa" : "font-kaisei"} text-base leading-5 text-white`}
+              className={`${lang === "en" ? "font-loveya" : "font-kaisei"} text-base leading-5 text-white`}
               context={
                 lang === "en"
                   ? "Can we tell a story\nabout space exploration\ntonight?"
@@ -473,7 +473,7 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
             className={`absolute left-1/2 top-9 -translate-x-1/2 ${moving2 ? "opacity-100" : "opacity-0"}`}
           >
             <ContextGrid
-              className={`${lang === "en" ? "font-loveYa" : "font-kaisei"} text-base leading-5 text-white`}
+              className={`${lang === "en" ? "font-loveya" : "font-kaisei"} text-base leading-5 text-white`}
               context={
                 lang === "en"
                   ? 'Of course!\nIn the far outer space,\nthere is a mysterious planet\ncalled the "Valley of Stars".'
@@ -486,7 +486,7 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
             className={`absolute left-1/2 top-9 -translate-x-1/2 ${moving3 ? "opacity-100" : "opacity-0"}`}
           >
             <ContextGrid
-              className={`${lang === "en" ? "font-loveYa" : "font-kaisei"} text-base leading-5 text-white`}
+              className={`${lang === "en" ? "font-loveya" : "font-kaisei"} text-base leading-5 text-white`}
               context={
                 lang === "en"
                   ? "On this planet,\nthere is a special kind of\nstarlight flower that glows at night,\nilluminating the entire planet."

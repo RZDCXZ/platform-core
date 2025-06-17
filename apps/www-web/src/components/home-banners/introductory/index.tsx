@@ -258,7 +258,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
               {lang === "en" ? (
                 <>
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={54}
                     fromColor="black"
@@ -267,7 +267,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                     text="Utilizing advanced"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={54}
                     fromColor="black"
@@ -277,7 +277,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                     totalDelay={0.38}
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={54}
                     fromColor="black"
@@ -287,7 +287,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                     totalDelay={0.68}
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={54}
                     fromColor="black"
@@ -297,7 +297,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                     totalDelay={1.2}
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={54}
                     fromColor="black"
@@ -307,7 +307,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                     totalDelay={1.74}
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={54}
                     fromColor="black"
@@ -317,7 +317,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                     totalDelay={2.34}
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={54}
                     fromColor="black"
@@ -327,7 +327,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                     totalDelay={2.7}
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={54}
                     fromColor="black"
@@ -340,7 +340,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
               ) : (
                 <>
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={48}
                     fromColor="black"
@@ -349,7 +349,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                     text="BubblePal 不仅是一个玩具挂件,"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={48}
                     fromColor="black"
@@ -359,7 +359,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                     totalDelay={0.4}
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={48}
                     fromColor="black"
@@ -369,7 +369,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                     totalDelay={0.78}
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={48}
                     fromColor="black"
@@ -379,7 +379,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                     totalDelay={1.04}
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={48}
                     fromColor="black"
@@ -389,7 +389,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                     totalDelay={1.44}
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={48}
                     fromColor="black"
@@ -485,7 +485,7 @@ export function HomeIntroductoryWithMobile({
               {lang === "en" ? (
                 <>
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"
@@ -495,7 +495,7 @@ export function HomeIntroductoryWithMobile({
                     unit="em"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"
@@ -506,7 +506,7 @@ export function HomeIntroductoryWithMobile({
                     unit="em"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"
@@ -517,7 +517,7 @@ export function HomeIntroductoryWithMobile({
                     unit="em"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"
@@ -528,7 +528,7 @@ export function HomeIntroductoryWithMobile({
                     unit="em"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"
@@ -539,7 +539,7 @@ export function HomeIntroductoryWithMobile({
                     unit="em"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"
@@ -550,7 +550,7 @@ export function HomeIntroductoryWithMobile({
                     unit="em"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"
@@ -561,7 +561,7 @@ export function HomeIntroductoryWithMobile({
                     unit="em"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"
@@ -575,7 +575,7 @@ export function HomeIntroductoryWithMobile({
               ) : (
                 <>
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"
@@ -585,7 +585,7 @@ export function HomeIntroductoryWithMobile({
                     unit="em"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"
@@ -596,7 +596,7 @@ export function HomeIntroductoryWithMobile({
                     unit="em"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"
@@ -607,7 +607,7 @@ export function HomeIntroductoryWithMobile({
                     unit="em"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"
@@ -618,7 +618,7 @@ export function HomeIntroductoryWithMobile({
                     unit="em"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"
@@ -629,7 +629,7 @@ export function HomeIntroductoryWithMobile({
                     unit="em"
                   />
                   <MagicWords
-                    className="flex items-center justify-center font-[500]"
+                    className="flex items-center justify-center font-medium"
                     delay={0.02}
                     fontSize={1}
                     fromColor="black"

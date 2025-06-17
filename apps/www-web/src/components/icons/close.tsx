@@ -1,5 +1,4 @@
-import type { SVGProps } from "react";
-function SvgClose(props: SVGProps<SVGSVGElement>) {
+function SvgClose(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

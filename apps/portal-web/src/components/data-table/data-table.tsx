@@ -49,6 +49,7 @@ export interface DataTableProps<TData, TValue> {
     table?: TableType<TData>;
     pagination?: React.ReactNode;
   }>;
+  fixedHeader?: boolean;
 }
 
 export interface TableInstaceProps<TData> {
@@ -63,6 +64,7 @@ function DataTable({
   className,
   showPagination = true,
   toolbarComponent: DataTableToolbar,
+  fixedHeader = true,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The DataTable component is generic and can accept any type of data.
 }: DataTableProps<any, any> & {
   ref?: React.RefObject<unknown>;
@@ -116,15 +118,22 @@ function DataTable({
       {DataTableToolbar ? (
         <DataTableToolbar table={table} pagination={paginationComponent} />
       ) : null}
-      <div className="flex-1 overflow-auto">
+      <div className="flex min-h-0 flex-1 flex-col overflow-x-auto">
         <LoadingOverlay
-          className="h-full w-full"
+          className="min-h-0 flex-1 overflow-y-auto"
           isLoading={loading}
           overlayClassName="bg-white/50!"
           overlayText="加载中..."
         >
-          <Table className="rounded-box">
-            <TableHeader className="[&_tr]:border-separator h-[52px] [&_tr]:border-b-[0.5px]">
+          <Table className="rounded-box min-w-full">
+            <TableHeader
+              className={cn(
+                "[&_tr]:border-separator bg-background sticky top-0 z-10 h-[52px] [&_tr]:border-b-[0.5px]",
+                {
+                  "bg-background sticky top-0 z-10": fixedHeader,
+                },
+              )}
+            >
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (

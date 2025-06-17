@@ -65,7 +65,7 @@ export function EmailLoginForm({ dict, onLogin }: EmailLoginFormProps) {
       <div className="w-full">
         <div className="flex h-[60px] w-full items-center justify-between rounded-[8px] border border-[#D4D4D4] px-3">
           <input
-            className="h-full w-3 grow border-0 pl-0 outline-none placeholder:text-[#D0D0D1] focus:outline-none focus:ring-0"
+            className="outline-hidden focus:outline-hidden h-full w-3 grow border-0 pl-0 placeholder:text-[#D0D0D1] focus:ring-0"
             placeholder={dict["enter email"]}
             {...register("login", {
               required: { value: true, message: dict["enter email"] },
@@ -94,7 +94,7 @@ export function EmailLoginForm({ dict, onLogin }: EmailLoginFormProps) {
       <div className="w-full">
         <div className="mt-[8px] flex h-[60px] w-full items-center justify-between rounded-[8px] border border-[#D4D4D4] px-3">
           <input
-            className="h-full w-3 grow border-0 pl-0 outline-none placeholder:text-[#D0D0D1] focus:outline-none focus:ring-0"
+            className="outline-hidden focus:outline-hidden h-full w-3 grow border-0 pl-0 placeholder:text-[#D0D0D1] focus:ring-0"
             placeholder={dict["enter password"]}
             type={showPassword ? "text" : "password"}
             {...register("password", {

@@ -94,7 +94,7 @@ export function PhoneLoginForm({
       <div className="w-full">
         <div className="flex h-[60px] w-full items-center rounded-[8px] border border-[#D4D4D4] px-3">
           <AreaCodeSelect
-            className="grow-0 outline-none focus:outline-none focus:ring-0"
+            className="outline-hidden focus:outline-hidden grow-0 focus:ring-0"
             dict={dict}
             onChange={(code) => {
               if (code) {
@@ -108,7 +108,7 @@ export function PhoneLoginForm({
           <div className="h-full grow-0 border border-r-0 border-[#D4D4D4]" />
           <div className="flex grow items-center justify-between">
             <input
-              className="w-3 grow border-0 outline-none placeholder:text-[#D0D0D1] focus:outline-none focus:ring-0"
+              className="outline-hidden focus:outline-hidden w-3 grow border-0 placeholder:text-[#D0D0D1] focus:ring-0"
               placeholder={dict["enter phone"]}
               {...register("phone", {
                 required: { value: true, message: dict["enter phone"] },
@@ -135,7 +135,7 @@ export function PhoneLoginForm({
       <div className="w-full">
         <div className="mt-[8px] flex h-[60px] w-full items-center justify-between rounded-[8px] border border-[#D4D4D4] px-3">
           <input
-            className="h-full w-3 grow border-0 pl-0 outline-none placeholder:text-[#D0D0D1] focus:outline-none focus:ring-0"
+            className="outline-hidden focus:outline-hidden h-full w-3 grow border-0 pl-0 placeholder:text-[#D0D0D1] focus:ring-0"
             placeholder={dict["enter captcha"]}
             {...register("code", {
               required: { value: true, message: dict["enter captcha"] },

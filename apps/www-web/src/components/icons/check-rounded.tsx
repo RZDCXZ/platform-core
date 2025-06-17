@@ -1,5 +1,4 @@
-import type { SVGProps } from "react";
-function SvgCheckRounded(props: SVGProps<SVGSVGElement>) {
+function SvgCheckRounded(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
