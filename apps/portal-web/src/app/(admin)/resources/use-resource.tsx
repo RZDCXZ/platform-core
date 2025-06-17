@@ -60,7 +60,6 @@ const useHook = ({
   const filterForm = useForm<SearchResourceSchemaType>({
     resolver: zodResolver(searchResourceSchema),
     defaultValues: {
-      id: "",
       name: "",
       labelIds: [],
       contentTypeStart: "",
