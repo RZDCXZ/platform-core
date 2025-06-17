@@ -15,7 +15,7 @@ import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
-import { Message } from "src/message/entities/message.entity";
+import { ChannelType, Message } from "src/message/entities/message.entity";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
 import { Provider } from "src/provider/entities/provider.entity";
@@ -83,6 +83,18 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
     autopopulate: true,
   })
   provider!: Provider;
+
+  /**
+   * 渠道类型
+   */
+  @IsNotEmpty()
+  @IsEnum(ChannelType)
+  @ApiProperty({
+    enum: ChannelType,
+    enumName: "ChannelType",
+  })
+  @Prop()
+  channelType!: ChannelType;
 
   /**
    * 自定义用户Id
