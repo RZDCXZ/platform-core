@@ -31,4 +31,21 @@ export const settings = env({
     secret: "EncryptSecretAES",
     salt: "EncryptSalt",
   },
+  email: {
+    transporter: "nodemailer",
+    fallback: true,
+    nodemailer: {
+      host: "smtp.gmail.com",
+      port: 587,
+      secure: false,
+      authorize: true,
+      username: "your-email@gmail.com",
+      password: "your-app-password",
+      from: "your-email@gmail.com",
+    },
+    postmark: {
+      token: "POSTMARK_API_TOKEN",
+      from: "haivivi@qq.com",
+    },
+  },
 });

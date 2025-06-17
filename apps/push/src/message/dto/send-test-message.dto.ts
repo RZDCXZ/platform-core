@@ -4,13 +4,27 @@ import { ProviderType } from "src/provider/entities/provider.entity";
 
 export class SendTestMessageDto {
   /*
-   *提供商类型
+   * Provider type
    */
   @IsNotEmpty()
   @IsEnum(ProviderType)
   providerType!: ProviderType;
+
   /*
-   * 可以将短信用到的参数，或者手机号、模版id都放到这个字段，调用send方法前单独提出来作为参数
+   * Configuration for different providers
+   *
+   * For SMS (HUOSHANYUN):
+   * - phone: recipient phone number
+   * - templateId: SMS template ID
+   * - signature: SMS signature
+   * - templateParams: SMS template parameters
+   *
+   * For Email (NODEMAILER):
+   * SMTP config is hardcoded in settings (same as auth service)
+   * Only need to specify:
+   * - to: recipient email address
+   * - subject: email subject (optional)
+   * - htmlContent: email HTML content (optional)
    */
   @IsOptional()
   @IsObject()

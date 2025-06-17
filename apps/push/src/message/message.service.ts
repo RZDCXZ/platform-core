@@ -37,6 +37,7 @@ import {
   MessageStatus,
   SmsMsgChannelConfigBase,
 } from "./entities/message.entity";
+import { NodeMailerEmailSender } from "./integration/email/email-sender-nodemailer";
 import { HuoshanyunSmsSender } from "./integration/sms/sms-sender-huoshanyun";
 
 @Injectable()
@@ -642,6 +643,15 @@ export class MessageService {
           configs["templateId"],
           configs["signature"],
           configs["templateParams"],
+        );
+      }
+      case ProviderType.NODEMAILER: {
+        const emailService = new NodeMailerEmailSender();
+        return await emailService.send(
+          configs["to"] || "test@example.com",
+          configs["subject"] || "Test Email",
+          configs["htmlContent"] ||
+            "<h1>Hello World</h1><p>This is a test email.</p>",
         );
       }
       default:
