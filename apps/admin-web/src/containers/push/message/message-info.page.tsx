@@ -1,8 +1,8 @@
 import { Card, Descriptions, Flex } from 'antd';
 import { isArray } from 'lodash';
-import ReactMarkdown from 'react-markdown';
 import { Link, useOutletContext } from 'react-router-dom';
 
+import { MarkdownPreview } from 'src/components/markdown-editor/preview';
 import {
   EmailMsgChannelConfig,
   MktEmailMsgChannelConfig,
@@ -106,13 +106,7 @@ function MessageInfoPage() {
                         {emailChannel.emailType ? emailChannel.emailType : '--'}
                       </Descriptions.Item>
                       <Descriptions.Item label="内容">
-                        <ReactMarkdown
-                          components={{
-                            p: ({ children }) => <p style={{ margin: 0, padding: 0 }}>{children}</p>,
-                          }}
-                        >
-                          {emailChannel.content ?? '--'}
-                        </ReactMarkdown>
+                        {emailChannel.content ? <MarkdownPreview value={emailChannel.content} /> : <>--</>}
                       </Descriptions.Item>
                     </Descriptions>
                   </Card>
