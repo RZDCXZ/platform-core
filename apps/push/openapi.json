@@ -1,5 +1,5 @@
 {
-  "hash": "9a68a3753a4b91bf95d2b7271f209242636ce1475e08c74df99f89f6b3bd41ca",
+  "hash": "6970f29e069f7db4c5996ba1b33c786a4b5b81c260e6dbc4c38f9211d849ea8f",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -5674,6 +5674,9 @@
       "CreateDeliveryRecordDto": {
         "type": "object",
         "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
           "status": {
             "$ref": "#/components/schemas/DeliveryRecordStatus"
           },
@@ -5739,6 +5742,7 @@
           }
         },
         "required": [
+          "channelType",
           "status",
           "projectId",
           "messageId",
@@ -5750,6 +5754,9 @@
       "DeliveryRecord": {
         "type": "object",
         "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
           "status": {
             "$ref": "#/components/schemas/DeliveryRecordStatus"
           },
@@ -5862,6 +5869,7 @@
           }
         },
         "required": [
+          "channelType",
           "status",
           "project",
           "message",
@@ -5874,6 +5882,9 @@
       "UpdateDeliveryRecordDto": {
         "type": "object",
         "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
           "status": {
             "$ref": "#/components/schemas/DeliveryRecordStatus"
           },

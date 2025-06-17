@@ -349,6 +349,7 @@ export class MessageService {
             userId: recipient.userId,
             recipientId: recipient.id,
             providerId: provider.id,
+            channelType: channel,
           });
         } catch (error) {
           console.error(

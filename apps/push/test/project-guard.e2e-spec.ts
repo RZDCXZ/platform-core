@@ -86,6 +86,7 @@ const mockDeliveryRecord = (
   status: DeliveryRecordStatus.PENDING,
   userId,
   recipientId,
+  channelType: ChannelType.EMAIL,
   createBy: new ObjectId().toString(),
 });
 

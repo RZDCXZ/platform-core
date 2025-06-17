@@ -117,6 +117,7 @@ export type ChannelConfig = {
 export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
 
 export type CreateDeliveryRecordDto = {
+    channelType: ChannelType;
     status: DeliveryRecordStatus;
     /**
      * 项目ID
@@ -331,6 +332,7 @@ export type CreateSMSTemplateDto = {
 };
 
 export type DeliveryRecord = {
+    channelType: ChannelType;
     status: DeliveryRecordStatus;
     /**
      * 项目Id，auto populate
@@ -1024,6 +1026,7 @@ export type StatusSummary = {
 };
 
 export type UpdateDeliveryRecordDto = {
+    channelType?: ChannelType;
     status?: DeliveryRecordStatus;
     /**
      * 自定义用户Id
