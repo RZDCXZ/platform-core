@@ -1,5 +1,6 @@
 import { Card, Descriptions, Flex } from 'antd';
 import { isArray } from 'lodash';
+import ReactMarkdown from 'react-markdown';
 import { Link, useOutletContext } from 'react-router-dom';
 
 import {
@@ -78,7 +79,6 @@ function MessageInfoPage() {
                     bodyStyle={{ paddingBottom: 16 }}
                   >
                     <Descriptions column={1}>
-                      <Descriptions.Item label="渠道类型">{smsChannel.channelType}</Descriptions.Item>
                       <Descriptions.Item label="短信模板ID">
                         {smsChannel.smsTemplateId ? smsChannel.smsTemplateId : '--'}
                       </Descriptions.Item>
@@ -102,12 +102,17 @@ function MessageInfoPage() {
                     bodyStyle={{ paddingBottom: 16 }}
                   >
                     <Descriptions column={1}>
-                      <Descriptions.Item label="渠道类型">{emailChannel.channelType}</Descriptions.Item>
                       <Descriptions.Item label="邮件类型">
                         {emailChannel.emailType ? emailChannel.emailType : '--'}
                       </Descriptions.Item>
                       <Descriptions.Item label="内容">
-                        {emailChannel.content ? emailChannel.content : '--'}
+                        <ReactMarkdown
+                          components={{
+                            p: ({ children }) => <p style={{ margin: 0, padding: 0 }}>{children}</p>,
+                          }}
+                        >
+                          {emailChannel.content ?? '--'}
+                        </ReactMarkdown>
                       </Descriptions.Item>
                     </Descriptions>
                   </Card>

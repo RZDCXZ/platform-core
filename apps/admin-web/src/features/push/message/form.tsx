@@ -4,7 +4,7 @@ import { FormInstance } from 'antd/lib';
 import { isMongoId } from 'class-validator';
 import React, { useEffect, useState } from 'react';
 
-import { appPushActionUiList, channelTypeUiList, isPinnedUiList, messageStatusUiList } from './dto';
+import { appPushActionUiList, channelTypeUiList, emailTypeUiList, isPinnedUiList, messageStatusUiList } from './dto';
 
 export function MessageStatusSelect({ ...props }) {
   return (
@@ -194,5 +194,16 @@ export function RecipientInput({ form }: RecipientInputProps) {
         formData={formData}
       />
     </div>
+  );
+}
+export function EmailTypeSelect({ ...props }) {
+  return (
+    <Select placeholder="请选择" showSearch optionFilterProp="children" {...props}>
+      {emailTypeUiList.map((item) => (
+        <Select.Option key={item.value} value={item.value}>
+          {item.text}
+        </Select.Option>
+      ))}
+    </Select>
   );
 }
