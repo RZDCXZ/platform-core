@@ -2,6 +2,7 @@ import { Card, Descriptions, Flex } from 'antd';
 import { isArray } from 'lodash';
 import { Link, useOutletContext } from 'react-router-dom';
 
+import { MarkdownPreview } from 'src/components/markdown-editor/preview';
 import {
   EmailMsgChannelConfig,
   MktEmailMsgChannelConfig,
@@ -80,7 +81,6 @@ function MessageInfoPage() {
                     bodyStyle={{ paddingBottom: 16 }}
                   >
                     <Descriptions column={1}>
-                      <Descriptions.Item label="渠道类型">{smsChannel.channelType}</Descriptions.Item>
                       <Descriptions.Item label="短信模板ID">
                         {smsChannel.smsTemplateId ? smsChannel.smsTemplateId : '--'}
                       </Descriptions.Item>
@@ -104,12 +104,11 @@ function MessageInfoPage() {
                     bodyStyle={{ paddingBottom: 16 }}
                   >
                     <Descriptions column={1}>
-                      <Descriptions.Item label="渠道类型">{emailChannel.channelType}</Descriptions.Item>
                       <Descriptions.Item label="邮件类型">
                         {emailChannel.emailType ? emailChannel.emailType : '--'}
                       </Descriptions.Item>
                       <Descriptions.Item label="内容">
-                        {emailChannel.content ? emailChannel.content : '--'}
+                        {emailChannel.content ? <MarkdownPreview value={emailChannel.content} /> : <>--</>}
                       </Descriptions.Item>
                     </Descriptions>
                   </Card>
