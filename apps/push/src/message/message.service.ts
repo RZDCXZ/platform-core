@@ -37,6 +37,7 @@ import {
   MessageStatus,
   SmsMsgChannelConfigBase,
 } from "./entities/message.entity";
+import { AliyunSmsSender } from "./integration/sms/sms-sender-aliyun";
 import { HuoshanyunSmsSender } from "./integration/sms/sms-sender-huoshanyun";
 
 @Injectable()
@@ -645,8 +646,20 @@ export class MessageService {
           configs["templateParams"],
         );
       }
+      case ProviderType.ALIYUN: {
+        const smsService = new AliyunSmsSender(configs);
+        return await smsService.send(
+          configs["phone"],
+          configs["templateId"],
+          configs["signature"],
+          configs["templateParams"],
+        );
+      }
       default:
-        throw new BadRequestException({});
+        throw new BadRequestException({
+          code: errCodes.VALIDATE_FAILED,
+          message: `Unsupported provider type: ${sendTestMessageDto.providerType}`,
+        });
     }
   }
 

@@ -22,9 +22,10 @@
     "test:e2e": "NODE_ENV=test jest --testTimeout=30000 --passWithNoTests --config ./test/jest-e2e.json"
   },
   "dependencies": {
+    "@alicloud/sms-sdk": "^1.1.6",
     "@faker-js/faker": "^8.3.1",
-    "@haivivi/auth-sdk-ts-fetch": "workspace:*",
     "@haivivi/aiot-sdk-ts-fetch": "workspace:*",
+    "@haivivi/auth-sdk-ts-fetch": "workspace:*",
     "@haivivi/portal-sdk-ts-fetch": "workspace:*",
     "@jest/globals": "^29.7.0",
     "@nestjs/bull": "^10.0.1",
@@ -39,6 +40,7 @@
     "@nestjs/swagger": "7.3.0",
     "@repo/shared-module": "workspace:*",
     "@repo/ts-utils": "workspace:*",
+    "@volcengine/openapi": "^1.19.0",
     "axios": "^1.6.7",
     "body-parser": "^1.20.2",
     "bull": "^4.12.0",
@@ -60,8 +62,7 @@
     "reflect-metadata": "^0.1.12",
     "rxjs": "^7.2.0",
     "schedule@^4.0.2": "link:nestjs/schedule@^4.0.2",
-    "source-map-support": "^0.5.20",
-    "@volcengine/openapi": "^1.19.0"
+    "source-map-support": "^0.5.20"
   },
   "devDependencies": {
     "@36node/openapi-ts-gen": "^0.2.9",
