@@ -67,7 +67,7 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
             <pre
               className={`${lang === "en" ? "font-poppins font-light" : "font-sans font-normal"} w-full text-start text-[24px] leading-[36px]`}
             >
-              {t`通过聊天分析用户的对话记录，\n智能输出报告，帮助用户全面了解他们的沟通情况，\n用户可以更清晰地跟踪和评估他们的对话及互动，\n同时留下珍贵的回忆记录。`}
+              {t`通过聊天分析用户的对话记录，\\n智能输出报告，帮助用户全面了解他们的沟通情况，\\n用户可以更清晰地跟踪和评估他们的对话及互动，\\n同时留下珍贵的回忆记录。`}
             </pre>
           </div>
           <div className="w-[128px] shrink-0" />
@@ -146,7 +146,7 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
             <pre
               className={`${lang === "en" ? "font-poppins font-light" : "font-sans font-normal"} w-full text-start text-[24px] leading-[36px]`}
             >
-              {t`同步用户当前的情绪状态，\n可以更好的捕捉用户对于不同话题的喜爱或者厌恶程度。\n了解自己的情绪及对话体验。`}
+              {t`同步用户当前的情绪状态，\\n可以更好的捕捉用户对于不同话题的喜爱或者厌恶程度。\\n了解自己的情绪及对话体验。`}
             </pre>
           </div>
         </div>

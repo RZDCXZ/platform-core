@@ -145,7 +145,7 @@ export default function ApplicationDownload({
             <pre
               className={`${lang === "en" ? "font-poppins leading-9" : "font-sans leading-[42px]"} text-[24px] font-light`}
             >
-              {t`通过 Haivivi Pal 应用程序，\n用户可以通过切换角色，赋予玩偶百变性格；\n支持个性化自定义角色，输入对话预期，让体验更有趣；\n查看对话日志，随时了解对话主题及情绪变化。`}
+              {t`通过 Haivivi Pal 应用程序，\\n用户可以通过切换角色，赋予玩偶百变性格；\\n支持个性化自定义角色，输入对话预期，让体验更有趣；\\n查看对话日志，随时了解对话主题及情绪变化。`}
             </pre>
             <div className="h-8" />
             <div className="flex items-center justify-start space-x-[12px]">
@@ -157,7 +157,7 @@ export default function ApplicationDownload({
                   src="/assets/mobile/qrcode-new.svg"
                   width={90}
                 />
-                <div className="cancelDownload absolute -left-[38px] -top-[146px] hidden size-[136px] rounded-md bg-white p-[16px] shadow group-hover:block">
+                <div className="cancelDownload absolute -left-[38px] -top-[146px] hidden size-[136px] rounded-md bg-white p-[16px] shadow-sm group-hover:block">
                   <Image
                     alt="comment"
                     className="fill-[#2CADE4]"
@@ -327,7 +327,7 @@ export function ApplicationDownloadMobile({
               fill
               src="/assets/mobile/qrcode-new.svg"
             />
-            <div className="cancelDownload absolute -left-[38px] -top-[146px] hidden size-[136px] rounded-md bg-white p-[16px] shadow group-hover:block">
+            <div className="cancelDownload absolute -left-[38px] -top-[146px] hidden size-[136px] rounded-md bg-white p-[16px] shadow-sm group-hover:block">
               <Image
                 alt="comment"
                 className="fill-[#2CADE4]"

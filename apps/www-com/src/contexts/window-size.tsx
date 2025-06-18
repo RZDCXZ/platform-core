@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import React, { useContext, useEffect, useState, type ReactNode } from "react";
 import { useWindowSize } from "react-use";
 import { DESKTOP_MAX_WIDTH, MOBILE_MAX_WIDTH } from "src/config";
 
@@ -20,7 +14,7 @@ interface WindowSizeProviderStore {
 }
 
 // 创建一个 Context 来存储窗口大小信息
-const WindowSizeContext = createContext<WindowSizeProviderStore>({});
+const WindowSizeContext = React.createContext<WindowSizeProviderStore>({});
 
 export const useWindowSizeContext = () => {
   const context = useContext(WindowSizeContext);

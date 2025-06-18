@@ -5,7 +5,7 @@ import { FilterValue, SorterResult, TablePaginationConfig } from 'antd/es/table/
 import type { DataNode } from 'antd/es/tree';
 import { Rule } from 'async-validator';
 import { get, isArray, isEmpty, min } from 'lodash';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState, type JSX } from 'react';
 import styled from 'styled-components';
 
 import { Format } from 'src/components/format';
@@ -15,7 +15,7 @@ import { Omits } from 'src/lib/lang/tsHelpers';
 import { EditableCell, EditableCellProps } from './ad-editable-cell';
 
 export declare type ExtraTool = {
-  icon?: React.ReactElement;
+  icon?: React.ReactElement<any>;
   tooltip?: string;
   handler?: () => void;
   render?: () => JSX.Element;
@@ -56,7 +56,7 @@ interface AdTableProps<RecordType> extends Omits<TableProps<RecordType>, ['colum
   columns?: AdColumnsType<RecordType>;
   columnFilterTooltip?: string; // 列筛选按钮tip
   exportTooltip?: string; // 导出按钮tip
-  extraTools?: React.ReactElement; // 扩展栏，在工具栏左侧，可自定义
+  extraTools?: React.ReactElement<any>; // 扩展栏，在工具栏左侧，可自定义
   refreshTooltip?: string; // 刷新按钮tip
   addNewTooltip?: string; // 新建按钮tip
   uploadTooltip?: string; // 上传按钮tip

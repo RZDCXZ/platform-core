@@ -32,6 +32,10 @@ export const messageStatusUiList = [
   { value: 'EXPIRED', text: '已过期' },
   { value: 'DELETED', text: '已删除' },
 ];
+export const emailTypeUiList = [
+  { value: 'NODEMAILER', text: 'NODEMAILER' },
+  { value: 'POSTMARK', text: 'POSTMARK' },
+];
 export const toMessageStatusText = (status: MessageStatus) =>
   messageStatusUiList.find((item) => item.value === status)?.text;
 

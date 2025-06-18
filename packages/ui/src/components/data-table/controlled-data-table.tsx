@@ -92,6 +92,7 @@ export type ControlledDataTableProps<TData, TValue> = TableProps & {
   context?: TableContext;
   canDrag?: boolean;
   onRowDragEnd?: (data: TData[]) => void;
+  fixedHeader?: boolean;
 };
 
 export interface TableInstaceProps<TData> {
@@ -116,6 +117,7 @@ const ControlledDataTable = forwardRef(
       context,
       canDrag = false,
       onRowDragEnd,
+      fixedHeader = true,
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
     }: ControlledDataTableProps<any, any>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
@@ -209,130 +211,137 @@ const ControlledDataTable = forwardRef(
         className={cn("ui-flex ui-flex-col ui-h-full", className)}
         data-cy="data-table"
       >
-        <LoadingOverlay
-          className="ui-w-full ui-flex-1 ui-overflow-auto"
-          isLoading={loading}
-          overlayClassName="!ui-bg-white/50"
-          overlayText="加载中..."
+        {/* Outer horizontal scroll container - scrollbar will appear at viewport bottom */}
+        <div
+          className={cn("ui-flex-1 ui-min-h-0 ui-flex ui-flex-col", {
+            "ui-overflow-x-scroll": tableScroll, // Force horizontal scrollbar to always show
+          })}
         >
-          <div
-            className={cn("", {
-              "ui-h-full": table.getRowCount() > 0,
-              "ui-overflow-x-auto": tableScroll,
-            })}
+          <LoadingOverlay
+            className="ui-w-full ui-flex-1 ui-min-h-0 ui-flex ui-flex-col"
+            isLoading={loading}
+            overlayClassName="!ui-bg-white/50"
+            overlayText="加载中..."
           >
-            <DndContext
-              collisionDetection={closestCenter}
-              modifiers={[restrictToVerticalAxis]}
-              onDragEnd={handleDragEnd}
-              sensors={sensors}
-            >
-              <Table className="ui-rounded-box">
-                <TableHeader className="ui-bg-black/5">
-                  {table.getHeaderGroups().map((headerGroup) => (
-                    <TableHead key={headerGroup.id}>
-                      {headerGroup.headers.map((header) => (
-                        <span
-                          className="ui-text-sm ui-font-medium ui-text-base-content/80 cursor-pointer"
-                          key={header.id}
-                          onClick={
-                            header.column.getCanSort()
-                              ? header.column.getToggleSortingHandler()
-                              : undefined
-                          }
-                        >
-                          {header.isPlaceholder
-                            ? null
-                            : flexRender(
-                                header.column.columnDef.header,
-                                header.getContext(),
-                              )}
-                          {header.column.getCanSort() &&
-                            (() => {
-                              switch (header.column.getIsSorted()) {
-                                case "asc":
-                                  return (
-                                    <Tooltip
-                                      message="点击降序"
-                                      position="bottom"
-                                    >
-                                      <ChevronUpIcon className="ui-inline-block ui-w-7 ui-pl-2" />
-                                    </Tooltip>
-                                  );
-                                case "desc":
-                                  return (
-                                    <Tooltip
-                                      message="取消排序"
-                                      position="bottom"
-                                    >
-                                      <ChevronDownIcon className="ui-inline-block ui-w-7 ui-pl-2" />
-                                    </Tooltip>
-                                  );
-                                default:
-                                  return (
-                                    <Tooltip
-                                      message="点击排序"
-                                      position="bottom"
-                                    >
-                                      <ChevronsUpDownIcon className="ui-inline-block ui-w-6 ui-pl-2" />
-                                    </Tooltip>
-                                  );
-                              }
-                            })()}
-                        </span>
-                      ))}
-                    </TableHead>
-                  ))}
-                </TableHeader>
-                <TableBody
-                  className="ui-min-h-20 ui-w-full"
-                  data-cy="table-body"
-                >
-                  <SortableContext
-                    items={dataIds}
-                    strategy={verticalListSortingStrategy}
+            {/* Inner vertical scroll container - only for table content */}
+            <div className="ui-flex-1 ui-overflow-y-auto ui-min-h-0">
+              <DndContext
+                collisionDetection={closestCenter}
+                modifiers={[restrictToVerticalAxis]}
+                onDragEnd={handleDragEnd}
+                sensors={sensors}
+              >
+                <Table className="ui-rounded-box ui-min-w-full">
+                  <TableHeader
+                    className={cn("ui-bg-black/5", {
+                      "ui-sticky ui-top-0 ui-z-10": fixedHeader,
+                    })}
                   >
-                    {table.getRowModel().rows.map((row, index) => (
-                      <RowComponent
-                        className="ui-cursor-pointer hover:ui-bg-base-200/40"
-                        key={row.id}
-                        id={index.toString()}
-                      >
-                        {row.getVisibleCells().map((cell) => {
-                          const cellWidth = cell.column.columnDef.size
-                            ? `${cell.column.columnDef.size}px`
-                            : undefined;
-
-                          return (
-                            <div
-                              className="ui-whitespace-nowrap"
-                              key={cell.id}
-                              style={{
-                                width: cellWidth,
-                                maxWidth: cellWidth,
-                                minWidth: cellWidth,
-                              }}
-                            >
-                              {flexRender(
-                                cell.column.columnDef.cell,
-                                cell.getContext(),
-                              )}
-                            </div>
-                          );
-                        })}
-                      </RowComponent>
+                    {table.getHeaderGroups().map((headerGroup) => (
+                      <TableHead key={headerGroup.id}>
+                        {headerGroup.headers.map((header) => (
+                          <span
+                            className="ui-text-sm ui-font-medium ui-text-base-content/80 cursor-pointer"
+                            key={header.id}
+                            onClick={
+                              header.column.getCanSort()
+                                ? header.column.getToggleSortingHandler()
+                                : undefined
+                            }
+                          >
+                            {header.isPlaceholder
+                              ? null
+                              : flexRender(
+                                  header.column.columnDef.header,
+                                  header.getContext(),
+                                )}
+                            {header.column.getCanSort() &&
+                              (() => {
+                                switch (header.column.getIsSorted()) {
+                                  case "asc":
+                                    return (
+                                      <Tooltip
+                                        message="点击降序"
+                                        position="bottom"
+                                      >
+                                        <ChevronUpIcon className="ui-inline-block ui-w-7 ui-pl-2" />
+                                      </Tooltip>
+                                    );
+                                  case "desc":
+                                    return (
+                                      <Tooltip
+                                        message="取消排序"
+                                        position="bottom"
+                                      >
+                                        <ChevronDownIcon className="ui-inline-block ui-w-7 ui-pl-2" />
+                                      </Tooltip>
+                                    );
+                                  default:
+                                    return (
+                                      <Tooltip
+                                        message="点击排序"
+                                        position="bottom"
+                                      >
+                                        <ChevronsUpDownIcon className="ui-inline-block ui-w-6 ui-pl-2" />
+                                      </Tooltip>
+                                    );
+                                }
+                              })()}
+                          </span>
+                        ))}
+                      </TableHead>
                     ))}
-                  </SortableContext>
-                </TableBody>
-              </Table>
-            </DndContext>
-          </div>
-          {table.getRowCount() === 0 && (
-            <div className="ui-h-20 ui-flex ui-justify-center ui-items-center">
-              暂无数据
+                  </TableHeader>
+                  <TableBody
+                    className="ui-min-h-20 ui-w-full"
+                    data-cy="table-body"
+                  >
+                    <SortableContext
+                      items={dataIds}
+                      strategy={verticalListSortingStrategy}
+                    >
+                      {table.getRowModel().rows.map((row, index) => (
+                        <RowComponent
+                          className="ui-cursor-pointer hover:ui-bg-base-200/40"
+                          key={row.id}
+                          id={index.toString()}
+                        >
+                          {row.getVisibleCells().map((cell) => {
+                            const cellWidth = cell.column.columnDef.size
+                              ? `${cell.column.columnDef.size}px`
+                              : undefined;
+
+                            return (
+                              <div
+                                className="ui-whitespace-nowrap"
+                                key={cell.id}
+                                style={{
+                                  width: cellWidth,
+                                  maxWidth: cellWidth,
+                                  minWidth: cellWidth,
+                                }}
+                              >
+                                {flexRender(
+                                  cell.column.columnDef.cell,
+                                  cell.getContext(),
+                                )}
+                              </div>
+                            );
+                          })}
+                        </RowComponent>
+                      ))}
+                    </SortableContext>
+                  </TableBody>
+                </Table>
+              </DndContext>
             </div>
-          )}
-        </LoadingOverlay>
+            {table.getRowCount() === 0 && (
+              <div className="ui-h-20 ui-flex ui-justify-center ui-items-center">
+                暂无数据
+              </div>
+            )}
+          </LoadingOverlay>
+        </div>
         {showPagination ? (
           <Pagination
             current={pageIndex}

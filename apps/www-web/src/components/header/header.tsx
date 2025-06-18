@@ -43,7 +43,7 @@ export function Header({ lang, initTextWhite = true }: HeaderProps) {
     >
       <div className="slim:flex slim:flex-col slim:justify-center slim:items-center hidden w-full">
         <div className="flex w-full items-center justify-center">
-          <div className="wide:px-[160px] max-w-screen-desktop flex h-[60px] w-full shrink-0 items-center justify-center px-[80px]">
+          <div className="wide:px-[160px] max-w-(--breakpoint-desktop) flex h-[60px] w-full shrink-0 items-center justify-center px-[80px]">
             <div className="flex size-full items-center justify-between">
               <div className="flex h-full items-center justify-center">
                 <div className="text-center">

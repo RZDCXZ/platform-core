@@ -7,6 +7,7 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
 import { isObjectIdOrHexString, Model } from "mongoose";
 
 import { CharacterService } from "src/character";
@@ -625,7 +626,7 @@ export class AccessPolicyService {
             scopeLevel: ScopeLevel.USER,
             resourceType: ResourceType.CHARACTER,
             resource: item.character._id,
-            displayOrder: index,
+            displayOrder: dayjs().unix() + index,
             displayName: this.generateDisplayName(
               ScopeLevel.USER,
               uid,

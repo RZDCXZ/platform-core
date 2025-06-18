@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   clean:
-    runs-on: ubuntu-latest
+    runs-on: contabo-hosted
     steps:
       - name: Clean PR deployments
         uses: appleboy/ssh-action@v1.0.0

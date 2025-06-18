@@ -1,4 +1,5 @@
 import { GetUserRequest, User } from '@haivivi/auth-sdk-ts';
+import { type JSX } from 'react';
 
 import { ApiState } from 'src/lib/react-api';
 

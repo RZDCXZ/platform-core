@@ -4,12 +4,12 @@ import { Dialog } from "@headlessui/react";
 import Image from "next/image";
 import { useState } from "react";
 
-import type { MouseEvent, ReactNode } from "react";
+import type { MouseEvent } from "react";
 
 interface ExternalLinkProps {
   href: string;
   className?: string;
-  children: ReactNode;
+  children: React.ReactNode;
 }
 
 const isWeChatBrowser = (): boolean => {

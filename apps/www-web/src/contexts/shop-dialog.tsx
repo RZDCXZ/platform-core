@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import React, { useContext, useState, type ReactNode } from "react";
 
 export interface ShopDialogStore {
   isShow?: boolean;
@@ -11,7 +11,7 @@ export interface ShopDialogProviderProps {
   children: ReactNode;
 }
 
-export const ShopDialogContext = createContext<ShopDialogStore>({
+export const ShopDialogContext = React.createContext<ShopDialogStore>({
   isShow: false,
 });
 

@@ -40,7 +40,7 @@ export function Footer({ lang }: { lang: string }) {
         style={{ height: bgHeight }}
       />
       <div
-        className="wide:px-[160px] max-w-screen-desktop z-10 flex size-full flex-col items-center justify-between px-[80px] py-10"
+        className="wide:px-[160px] max-w-(--breakpoint-desktop) z-10 flex size-full flex-col items-center justify-between px-[80px] py-10"
         id="content"
         style={{ opacity }}
       >

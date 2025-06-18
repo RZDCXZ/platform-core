@@ -29,16 +29,15 @@ import { getProductData } from "./action";
 import type { Metadata } from "next";
 
 interface ComponentProps {
-  params: {
+  params: Promise<{
     lang: string;
-  };
+  }>;
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { lang: string };
+export async function generateMetadata(props: {
+  params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
+  const params = await props.params;
   const { lang } = params;
   const dict = await getDictionary(lang);
 
@@ -48,9 +47,11 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductPage({
-  params: { lang },
-}: ComponentProps) {
+export default async function ProductPage(props: ComponentProps) {
+  const params = await props.params;
+
+  const { lang } = params;
+
   const dict = await getDictionary(lang);
   const productPrimary = await getProductData(lang);
   const productSecondary = await getProductData(lang === "zh" ? "en" : "zh");

@@ -2,7 +2,7 @@
 
 import { ArrowLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 import lodash from "lodash";
-import { Fragment, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import type { Region } from "src/features/auth";
 
@@ -81,7 +81,7 @@ export function AreaSelector({
           const groupRegions = regionGroups[group];
 
           return (
-            <Fragment key={group}>
+            <React.Fragment key={group}>
               {search ? null : (
                 <div className="sticky top-0 flex h-[52px] border-b bg-white p-4 text-[15px] text-[#2D2B31] opacity-90">
                   <div className="grow">{group}</div>
@@ -101,7 +101,7 @@ export function AreaSelector({
                   <div>{region.dialingPrefix}</div>
                 </div>
               ))}
-            </Fragment>
+            </React.Fragment>
           );
         })}
       </div>

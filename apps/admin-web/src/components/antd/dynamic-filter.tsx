@@ -42,7 +42,7 @@ export interface FilterItem {
   label: string;
   name: string;
   operators: Operator[];
-  element: React.ReactElement;
+  element: React.ReactElement<any>;
   rules?: Rule[];
 }
 

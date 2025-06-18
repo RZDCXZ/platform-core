@@ -16,20 +16,6 @@ function ResourceSearchBar() {
 
   const searchColumns = [
     {
-      label: "资源 ID",
-      name: "id",
-      renderComponent: (
-        <FormInput
-          control={filterForm.control}
-          id="id"
-          name="id"
-          placeholder="资源 ID"
-          allowClear
-          classNames={searchFormInputClassName}
-        />
-      ),
-    },
-    {
       label: "资源名",
       name: "name",
       renderComponent: (

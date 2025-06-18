@@ -28,7 +28,7 @@ export const getDeliveryRecordsColumns = (props: DeliveryRecordColumnsProps): Ad
     {
       title: '所属项目',
       dataIndex: 'project',
-      render: (_, record) => <Link to={`/push/projects/${record?.project?.id}/info`}>{record?.project.name}</Link>,
+      render: (_, record) => <Link to={`/push/projects/${record?.project?.id}/info`}>{record?.project?.name}</Link>,
     },
     {
       title: '接收用户 ID',
@@ -38,21 +38,21 @@ export const getDeliveryRecordsColumns = (props: DeliveryRecordColumnsProps): Ad
       title: '收件人 ID',
       dataIndex: 'recipient',
       render: (_, record) => (
-        <Link to={`/push/recipients/${record.recipient.id}/info`}>{record.recipient.id?.slice(-6)}</Link>
+        <Link to={`/push/recipients/${record.recipient?.id}/info`}>{record.recipient?.id?.slice(-6)}</Link>
       ),
     },
     {
       title: '消息 ID',
       dataIndex: 'message',
       render: (_, record) => (
-        <Link to={`/push/messages/${record.message.id}/info`}>{record.message.id?.slice(-6)}</Link>
+        <Link to={`/push/messages/${record.message?.id}/info`}>{record.message?.id?.slice(-6)}</Link>
       ),
     },
     {
       title: '提供商 ID',
       dataIndex: 'provider',
       render: (_, record) => (
-        <Link to={`/push/providers/${record.provider.id}/info`}>{record.provider.id?.slice(-6)}</Link>
+        <Link to={`/push/providers/${record.provider?.id}/info`}>{record.provider?.id?.slice(-6)}</Link>
       ),
     },
     {

@@ -25,14 +25,18 @@ export const getResourceColumns = ({
 }: {
   onDelete: (id: string) => void;
 }) => [
-  columnHelper.accessor("id", {
-    header: "资源 ID",
-  }),
-
   columnHelper.accessor("name", {
+    header: "资源名",
+    cell: ({ row }) => (
+      <div className="flex items-center text-sm font-normal leading-5">
+        <TextTruncate maxLength={15} text={row.original.name} />
+      </div>
+    ),
+  }),
+  columnHelper.accessor("url", {
     header: "资源",
     cell: ({ row }) => (
-      <div className="flex w-80 items-center gap-3 pl-4">
+      <div className="flex items-center">
         {row.original.url ? (
           <FilePreview
             className="border-1 h-[44px] w-[44px] rounded"
@@ -40,9 +44,6 @@ export const getResourceColumns = ({
             file={row.original.url}
           />
         ) : null}
-        <div className="flex items-center justify-center text-sm font-normal leading-5 text-[#1E2328]">
-          <TextTruncate maxLength={15} text={row.original.name} />
-        </div>
       </div>
     ),
   }),

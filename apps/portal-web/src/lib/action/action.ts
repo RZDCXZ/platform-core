@@ -27,6 +27,7 @@ export interface ActionState<DataType = void> {
   message?: string;
   errors?: Record<string, string>;
   data?: DataType;
+  errorCode?: string;
 }
 
 export function makeAction<DataType = void, Args extends unknown[] = any[]>(
@@ -67,6 +68,7 @@ export function makeAction<DataType = void, Args extends unknown[] = any[]>(
       };
 
       if (err.code) {
+        result.errorCode = err.code;
         result.message =
           (options?.customErrorCodes ?? {})[err.code] ||
           errCodes[err.code] ||
@@ -93,6 +95,7 @@ export function makeAction<DataType = void, Args extends unknown[] = any[]>(
               }
              */
             const fields = detail.field.split(",");
+            result.errorCode = `${err.code}_${toUpperSnakeCase(detail.field)}`;
             fields.forEach((field: string | number) => {
               result.errors![field] =
                 (options?.customErrorCodes ?? {})[

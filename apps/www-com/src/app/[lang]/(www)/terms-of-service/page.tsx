@@ -7,9 +7,9 @@ import MdPage from "src/components/md-page";
 import { replaceLink } from "src/lib/md";
 
 interface ComponentProps {
-  params: {
+  params: Promise<{
     lang: string;
-  };
+  }>;
 }
 
 function getMarkdownContent(lang: string) {
@@ -22,7 +22,11 @@ function getMarkdownContent(lang: string) {
   return md.render(fileContent);
 }
 
-export default function Page({ params: { lang } }: ComponentProps) {
+export default async function Page(props: ComponentProps) {
+  const params = await props.params;
+
+  const { lang } = params;
+
   let htmlContent = getMarkdownContent(lang);
   htmlContent = replaceLink(
     htmlContent,

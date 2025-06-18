@@ -8,16 +8,15 @@ import type { Metadata } from "next";
 import type { FaqSection } from "src/features/pms";
 
 interface ComponentProps {
-  params: {
+  params: Promise<{
     lang: string;
-  };
+  }>;
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { lang: string };
+export async function generateMetadata(props: {
+  params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
+  const params = await props.params;
   const { lang } = params;
   const dict = await getDictionary(lang);
 
@@ -27,7 +26,11 @@ export async function generateMetadata({
   };
 }
 
-export default async function Page({ params: { lang } }: ComponentProps) {
+export default async function Page(props: ComponentProps) {
+  const params = await props.params;
+
+  const { lang } = params;
+
   const dict = await getDictionary(lang);
   const supportPrimary = await getSupportData(lang);
   const supportSecondary = await getSupportData(lang === "zh" ? "en" : "zh");

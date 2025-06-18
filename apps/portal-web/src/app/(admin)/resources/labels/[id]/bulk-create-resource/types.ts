@@ -5,6 +5,7 @@ export enum ResourceCreationState {
   PROCESSING = "PROCESSING",
   SUCCESS = "SUCCESS",
   FAILED = "FAILED",
+  EXISTS = "EXISTS",
 }
 
 export type BulkCreateResourceStage = "file-picker" | "creating" | "done";

@@ -10,12 +10,14 @@ interface PartnerTableProps {
 
 function PortalAppListTable({ appList }: PartnerTableProps) {
   return (
-    <NakedCard className="max-h-full max-w-full overflow-auto">
-      <DataTable
-        columns={portalAppListColumns}
-        data={appList}
-        showPagination={false}
-      />
+    <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+      <div className="bg-card grow overflow-auto">
+        <DataTable
+          columns={portalAppListColumns}
+          data={appList}
+          showPagination={false}
+        />
+      </div>
     </NakedCard>
   );
 }

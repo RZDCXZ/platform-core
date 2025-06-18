@@ -9,15 +9,17 @@ export abstract class EmailSender {
   }
 
   /**
-   * Send email
-   * @param {string} to - recipient email address
-   * @param {string} subject - email subject
-   * @param {string} htmlContent - email HTML content
-   * @return {boolean} - send result
+   * @description: 发送邮件
+   * @param {string} from 发件人邮箱
+   * @param {string} to 收件人邮箱
+   * @param {string} subject 主题
+   * @param {string} content 邮件内容
+   * @return {boolean}
    */
   abstract send(
+    from: string,
     to: string,
     subject: string,
-    htmlContent: string,
+    content: string,
   ): Promise<boolean>;
 }

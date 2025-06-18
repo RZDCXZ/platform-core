@@ -38,6 +38,8 @@ import {
   SmsMsgChannelConfigBase,
 } from "./entities/message.entity";
 import { NodeMailerEmailSender } from "./integration/email/email-sender-nodemailer";
+import { PostmarkEmailSender } from "./integration/email/email-sender-postmark";
+import { AliyunSmsSender } from "./integration/sms/sms-sender-aliyun";
 import { HuoshanyunSmsSender } from "./integration/sms/sms-sender-huoshanyun";
 
 @Injectable()
@@ -350,6 +352,7 @@ export class MessageService {
             userId: recipient.userId,
             recipientId: recipient.id,
             providerId: provider.id,
+            channelType: channel,
           });
         } catch (error) {
           console.error(
@@ -654,8 +657,29 @@ export class MessageService {
             "<h1>Hello World</h1><p>This is a test email.</p>",
         );
       }
+      case ProviderType.POSTMARK: {
+        const emailService = new PostmarkEmailSender(configs);
+        return await emailService.send(
+          configs["from"],
+          configs["to"],
+          configs["subject"],
+          configs["content"],
+        );
+      }
+      case ProviderType.ALIYUN: {
+        const smsService = new AliyunSmsSender(configs);
+        return await smsService.send(
+          configs["phone"],
+          configs["templateId"],
+          configs["signature"],
+          configs["templateParams"],
+        );
+      }
       default:
-        throw new BadRequestException({});
+        throw new BadRequestException({
+          code: errCodes.VALIDATE_FAILED,
+          message: `Unsupported provider type: ${sendTestMessageDto.providerType}`,
+        });
     }
   }
 
