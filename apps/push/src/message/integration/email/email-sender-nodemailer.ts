@@ -15,9 +15,10 @@ export class NodeMailerEmailSender extends EmailSender {
 
     const host = configs[nodeMailerEmailConfigKeys.SERVER_HOST];
     const port = Number(configs[nodeMailerEmailConfigKeys.SERVER_PORT]);
-    const enableEncryption =
-      configs[nodeMailerEmailConfigKeys.ENABLE_ENCRYPTION] === "true";
-    const authorize = configs[nodeMailerEmailConfigKeys.ENABLE_AUTH] === "true";
+    const enableEncryption = configs[
+      nodeMailerEmailConfigKeys.ENABLE_ENCRYPTION
+    ] as boolean;
+    const authorize = configs[nodeMailerEmailConfigKeys.ENABLE_AUTH] as boolean;
     const username = configs[nodeMailerEmailConfigKeys.USERNAME];
     const password = configs[nodeMailerEmailConfigKeys.PASSWORD];
 

@@ -1,6 +1,7 @@
 import { ProviderType } from "src/provider/entities/provider.entity";
 
 import { EmailSender } from "./email/email-sender";
+import { NodeMailerEmailSender } from "./email/email-sender-nodemailer";
 import { PostmarkEmailSender } from "./email/email-sender-postmark";
 import { SmsSender } from "./sms/sms-sender";
 import { AliyunSmsSender } from "./sms/sms-sender-aliyun";
@@ -27,6 +28,8 @@ export const getEmailSender = (
   switch (providerType) {
     case ProviderType.POSTMARK:
       return new PostmarkEmailSender(configs);
+    case ProviderType.NODEMAILER:
+      return new NodeMailerEmailSender(configs);
     default:
       return null;
   }
