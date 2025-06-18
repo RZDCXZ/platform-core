@@ -25,16 +25,9 @@ export const getResourceColumns = ({
 }: {
   onDelete: (id: string) => void;
 }) => [
-  columnHelper.accessor("name", {
-    header: "资源名",
-    cell: ({ row }) => (
-      <div className="flex items-center text-sm font-normal leading-5">
-        <TextTruncate maxLength={15} text={row.original.name} />
-      </div>
-    ),
-  }),
   columnHelper.accessor("url", {
     header: "资源",
+    size: 160,
     cell: ({ row }) => (
       <div className="flex items-center">
         {row.original.url ? (
@@ -47,11 +40,27 @@ export const getResourceColumns = ({
       </div>
     ),
   }),
-
+  columnHelper.accessor("name", {
+    header: "资源名",
+    size: 160,
+    cell: ({ row }) => (
+      <div className="flex items-center text-sm font-normal leading-5">
+        <Tooltip>
+          <TooltipTrigger>
+            <div className="max-w-[160px] truncate">{row.original.name}</div>
+          </TooltipTrigger>
+          <TooltipContent className="max-w-50 whitespace-normal">
+            <p>{row.original.name || ""}</p>
+          </TooltipContent>
+        </Tooltip>
+      </div>
+    ),
+  }),
   columnHelper.accessor("labels", {
     header: "标签",
+    size: 160,
     cell: ({ row }) => (
-      <div className="flex w-80 flex-wrap gap-3">
+      <div className="flex w-40 flex-wrap gap-3">
         {row.original.labels?.map((label, index) => (
           <Badge
             className="truncate"

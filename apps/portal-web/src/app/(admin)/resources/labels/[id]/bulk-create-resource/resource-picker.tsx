@@ -20,7 +20,7 @@ function ResourcePicker() {
                 .filter((item) => item instanceof File)
                 .map((file) => ({
                   file,
-                  name: file.name,
+                  name: file.name.split(".").slice(0, -1).join("."),
                   contentType: file.type,
                   key: "",
                   state: ResourceCreationState.WAITING,
