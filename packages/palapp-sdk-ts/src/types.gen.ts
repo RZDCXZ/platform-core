@@ -704,6 +704,14 @@ export type PalAppFigurine = {
      */
     figure?: (MediaAssets);
     /**
+     * 封面
+     */
+    cover?: (MediaAssets);
+    /**
+     * 头像
+     */
+    avatar?: (MediaAssets);
+    /**
      * Entity id
      */
     id: string;
@@ -1824,6 +1832,14 @@ export type PalAppUserCheckInRecord = {
 };
 
 export type PalAppUserFigurineToken = {
+    /**
+     * 昵称
+     */
+    nickname?: string;
+    /**
+     * 状态
+     */
+    state: string;
     /**
      * 小塑像资源
      */
@@ -3907,6 +3923,16 @@ export type GetUserFigurineTokenData = {
 export type GetUserFigurineTokenResponse = (PalAppUserFigurineToken);
 
 export type GetUserFigurineTokenError = unknown;
+
+export type OpenUserFigurineTokenData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type OpenUserFigurineTokenResponse = (PalAppUserFigurineToken);
+
+export type OpenUserFigurineTokenError = unknown;
 
 export type TransferUserFigurineTokenData = {
     body: PalAppTransferUserFigurineTokenDto;

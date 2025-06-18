@@ -28,6 +28,12 @@ const FigurineCardInfoPage: React.FC = () => {
           <Descriptions.Item label="小塑像形象">
             <MediaAssetsDisplay assets={figurineCard?.figurine?.figure} />
           </Descriptions.Item>
+          <Descriptions.Item label="小塑像封面">
+            <MediaAssetsDisplay assets={figurineCard?.figurine?.cover} />
+          </Descriptions.Item>
+          <Descriptions.Item label="小塑像头像">
+            <MediaAssetsDisplay assets={figurineCard?.figurine?.avatar} />
+          </Descriptions.Item>
 
           <Descriptions.Item label="角色名称">
             {figurineCard?.figurine?.character ? (

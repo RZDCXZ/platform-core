@@ -1147,9 +1147,17 @@ export type CreateFigurineDto = {
      */
     characterId: string;
     /**
-     * 媒体资源
+     * 形象
      */
     figure?: (MediaAssets);
+    /**
+     * 头像
+     */
+    avatar?: (MediaAssets);
+    /**
+     * 封面
+     */
+    cover?: (MediaAssets);
 };
 
 export type CreateGearCheckInRecordDto = {
@@ -1642,6 +1650,10 @@ export type CreateUserFigurineTokenDto = {
      * 小塑像资源 ID
      */
     figurineId: string;
+    /**
+     * 昵称
+     */
+    nickname?: string;
     /**
      * 拥有者userId
      */
@@ -2261,9 +2273,17 @@ export type Figurine = {
      */
     character: (Character);
     /**
-     * 媒体资源
+     * 形象
      */
     figure?: (MediaAssets);
+    /**
+     * 封面
+     */
+    cover?: (MediaAssets);
+    /**
+     * 头像
+     */
+    avatar?: (MediaAssets);
     /**
      * Entity id
      */
@@ -3983,9 +4003,17 @@ export type UpdateFeedbackDto = {
 
 export type UpdateFigurineDto = {
     /**
-     * 媒体资源
+     * 形象
      */
     figure?: (MediaAssets);
+    /**
+     * 封面
+     */
+    cover?: (MediaAssets);
+    /**
+     * 头像
+     */
+    avatar?: (MediaAssets);
 };
 
 export type UpdateInvitationDto = {
@@ -4413,6 +4441,14 @@ export type UpdateUserFigurineTokenDto = {
      * 在此时间后，拥有者可以取消转移
      */
     withdrawableAfter?: Date;
+    /**
+     * 状态
+     */
+    state?: string;
+    /**
+     * 昵称
+     */
+    nickname?: string;
 };
 
 export type UpdateVdFamilyMemberDto = {
@@ -4647,6 +4683,14 @@ export type UserCheckInRecord = {
 export type UserCheckInRecordType = 'DAILY_APP_CHECK_IN';
 
 export type UserFigurineToken = {
+    /**
+     * 昵称
+     */
+    nickname?: string;
+    /**
+     * 状态
+     */
+    state: string;
     /**
      * 小塑像资源ID
      */
@@ -10177,6 +10221,10 @@ export type ListUserFigurineTokensData = {
          */
         id?: Array<(string)>;
         /**
+         * 昵称
+         */
+        nickname?: string;
+        /**
          * 拥有者userId
          */
         owner?: string;
@@ -10277,6 +10325,18 @@ export type DeleteUserFigurineTokenData = {
 export type DeleteUserFigurineTokenResponse = (void);
 
 export type DeleteUserFigurineTokenError = unknown;
+
+export type OpenUserFigurineTokenData = {
+    path: {
+        userFigurineTokenId: string;
+    };
+};
+
+export type OpenUserFigurineTokenResponse = (UserFigurineToken | {
+    [key: string]: unknown;
+});
+
+export type OpenUserFigurineTokenError = unknown;
 
 export type TransferUserFigurineTokenData = {
     body: TransferUserFigurineTokenDto;

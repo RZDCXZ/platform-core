@@ -116,6 +116,12 @@ const UserFigurineTokenEditorPage = () => {
               <Form.Item label="此后可取消转移" name="withdrawableAfter">
                 <DatePicker showTime placeholder="此后可取消转移" style={{ width: '100%' }} />
               </Form.Item>
+              <Form.Item label="潮玩昵称" name="nickname">
+                <Input placeholder="请填写潮玩昵称" />
+              </Form.Item>
+              <Form.Item label="UFT 状态" name="state">
+                <Input placeholder="请填写UFT 状态" />
+              </Form.Item>
             </>
           ) : (
             <>

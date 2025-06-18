@@ -16,6 +16,12 @@ const FigurineInfoPage: React.FC = () => {
           <Descriptions.Item label="小塑像形象">
             <MediaAssetsDisplay assets={figurine?.figure} />
           </Descriptions.Item>
+          <Descriptions.Item label="小塑像封面">
+            <MediaAssetsDisplay assets={figurine?.cover} />
+          </Descriptions.Item>
+          <Descriptions.Item label="小塑像头像">
+            <MediaAssetsDisplay assets={figurine?.avatar} />
+          </Descriptions.Item>
           <Descriptions.Item label="角色名称">
             {figurine?.character ? (
               <Link to={`/pal/setting/characters/characters/${figurine?.character?.id}/info`}>

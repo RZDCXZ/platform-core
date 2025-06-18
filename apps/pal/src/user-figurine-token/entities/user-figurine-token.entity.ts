@@ -1,19 +1,62 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsDate, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
+import {
+  IsDate,
+  IsMongoId,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
+import { IsValidUftStateString } from "src/common/validate";
 import { Figurine } from "src/figurine/entities/figurine.entity";
 import { FigurineCard } from "src/figurine-card/entities/figurine-card.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 
+export enum UftState {
+  /**
+   * 通用
+   */
+  IDLE = "0.0.0",
+  /**
+   * 通用
+   */
+  PENDING = "0.0.10",
+  /**
+   * 转移中
+   */
+  TRANSFERRING = "0.0.20",
+  /**
+   * 开始转移
+   */
+  START_TRANSFERRING = "0.0.21",
+}
+
 @Schema()
 @SortFields(["obtainAt", "withdrawableAfter", "transferUnlockAt"])
 export class UserFigurineTokenDoc extends MongoBaseDoc {
+  /**
+   * 昵称
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  nickname?: string;
+
+  /**
+   * 状态
+   */
+  @IsNotEmpty()
+  @IsString()
+  @IsValidUftStateString()
+  @Prop({ default: UftState.PENDING })
+  state: string;
+
   /**
    * 小塑像资源ID
    */

@@ -7,5 +7,7 @@ export class UpdateUserFigurineTokenDto extends PartialType(
     "transferUnlockAt",
     "withdrawableAfter",
     "updateBy",
+    "state",
+    "nickname",
   ]),
 ) {}

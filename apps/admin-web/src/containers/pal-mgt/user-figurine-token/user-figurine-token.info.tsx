@@ -15,6 +15,8 @@ const UserFigurineTokenInfoPage: React.FC = () => {
     <PageBox>
       <Card title="基本信息">
         <Descriptions column={1}>
+          <Descriptions.Item label="潮玩昵称">{userFigurineToken?.nickname ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="UFT 状态">{userFigurineToken?.state ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="小塑像 ID">
             {userFigurineToken?.figurine ? (
               <Link to={`/pal/setting/characters/figurines/${userFigurineToken?.figurine?.id}/info`}>
@@ -26,6 +28,12 @@ const UserFigurineTokenInfoPage: React.FC = () => {
           </Descriptions.Item>
           <Descriptions.Item label="小塑像形象">
             <MediaAssetsDisplay assets={userFigurineToken?.figurine?.figure} />
+          </Descriptions.Item>
+          <Descriptions.Item label="小塑像封面">
+            <MediaAssetsDisplay assets={userFigurineToken?.figurine?.cover} />
+          </Descriptions.Item>
+          <Descriptions.Item label="小塑像头像">
+            <MediaAssetsDisplay assets={userFigurineToken?.figurine?.avatar} />
           </Descriptions.Item>
           <Descriptions.Item label="角色名称">
             {userFigurineToken?.figurine?.character ? (

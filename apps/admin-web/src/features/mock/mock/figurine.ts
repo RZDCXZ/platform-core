@@ -34,7 +34,43 @@ export const cookFigurines = async (count: number = 10) => {
             url: faker.helpers.arrayElement(mp4),
           },
           riv: {
-            mimeType: 'application/riv',
+            mimeType: 'application/rive',
+            url: faker.helpers.arrayElement(riv),
+          },
+          gif: {
+            mimeType: 'image/gif',
+            url: faker.helpers.arrayElement(gif),
+          },
+        },
+        cover: {
+          image: {
+            mimeType: 'image/png',
+            url: faker.image.avatar(),
+          },
+          mp4: {
+            mimeType: 'video/mp4',
+            url: faker.helpers.arrayElement(mp4),
+          },
+          riv: {
+            mimeType: 'application/rive',
+            url: faker.helpers.arrayElement(riv),
+          },
+          gif: {
+            mimeType: 'image/gif',
+            url: faker.helpers.arrayElement(gif),
+          },
+        },
+        avatar: {
+          image: {
+            mimeType: 'image/png',
+            url: faker.image.avatar(),
+          },
+          mp4: {
+            mimeType: 'video/mp4',
+            url: faker.helpers.arrayElement(mp4),
+          },
+          riv: {
+            mimeType: 'application/rive',
             url: faker.helpers.arrayElement(riv),
           },
           gif: {

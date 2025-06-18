@@ -21,6 +21,7 @@ import { ListUserFigurineTokenQuery } from "./dto/list-user-figurine-token.dto";
 import { TransferUserFigurineTokenDto } from "./dto/transfer-user-figurine-token.dto";
 import { UpdateUserFigurineTokenDto } from "./dto/update-user-figurine-token.dto copy";
 import {
+  UftState,
   UserFigurineToken,
   UserFigurineTokenDocument,
 } from "./entities/user-figurine-token.entity";
@@ -85,6 +86,7 @@ export class UserFigurineTokenService {
       ...changeDto(createDto),
       obtainAt: dayjs().toDate(),
       transferUnlockAt: dayjs().add(30, "day").toDate(),
+      state: UftState.PENDING,
     });
     const created = await createdUserFigurineToken.save();
     // 更新 access policy
@@ -197,6 +199,20 @@ export class UserFigurineTokenService {
     return deleted;
   }
 
+  async open(id: string): Promise<UserFigurineTokenDocument> {
+    return this.userFigurineTokenModel
+      .findByIdAndUpdate(
+        id,
+        {
+          state: UftState.IDLE,
+        },
+        {
+          new: true,
+        },
+      )
+      .exec();
+  }
+
   async transfer(
     userFigurineTokenId: string,
     dto: TransferUserFigurineTokenDto,
@@ -269,6 +285,7 @@ export class UserFigurineTokenService {
     }
     userFigurineToken.transferringTo = membership.uid;
     userFigurineToken.withdrawableAfter = dayjs().add(24, "hours").toDate();
+    userFigurineToken.state = UftState.TRANSFERRING;
     return userFigurineToken.save();
   }
 
@@ -317,6 +334,7 @@ export class UserFigurineTokenService {
             transferringTo: "",
             withdrawableAfter: "",
           },
+          state: UftState.IDLE,
         },
         { new: true },
       )
@@ -371,6 +389,7 @@ export class UserFigurineTokenService {
           },
           obtainAt: new Date(),
           owner: userFigurineToken.transferringTo,
+          state: UftState.PENDING, // 重置状态为 PENDING
         },
         {
           new: true,
@@ -430,6 +449,7 @@ export class UserFigurineTokenService {
             transferringTo: "",
             withdrawableAfter: "",
           },
+          state: UftState.IDLE, // 重置状态为 IDLE
         },
         { new: true },
       )
