@@ -58,7 +58,12 @@ export const getMessageColumns = (props: MessageColumnsProps): AdColumnsType<Mes
     {
       title: '状态',
       dataIndex: 'messageStatus',
-      compute: (value) => toMessageStatusText(value),
+      compute: (value, record) => {
+        if (record.deleteAt) {
+          return '已删除';
+        }
+        return toMessageStatusText(value);
+      },
     },
     {
       title: '是否删除',
