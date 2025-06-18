@@ -13,4 +13,5 @@ export const searchFormSelectClassNames = {
   clearIndicator: () =>
     "bg-muted! p-0! rounded-full mr-1 shrink-0 text-foreground/60!",
   input: () => "p-0! m-0! text-xs! leading-[18px]! shrink-1! h-[18px]! flex!",
+  menu: () => "z-[20]!",
 };
