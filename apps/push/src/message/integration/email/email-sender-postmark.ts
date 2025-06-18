@@ -1,9 +1,6 @@
-import { BadRequestException } from "@nestjs/common";
-
-import { errCodes } from "src/common";
 import { postMarkEmailConfigKeys } from "src/provider/constants";
 
-import { EmailSender } from "./email-sender";
+import { EmailSendResult, EmailSender } from "./email-sender";
 
 /**
  * @description: Postmark邮件发送服务
@@ -21,7 +18,7 @@ export class PostmarkEmailSender extends EmailSender {
     to: string,
     subject: string,
     content: string,
-  ): Promise<boolean> {
+  ): Promise<EmailSendResult> {
     try {
       const response = await fetch("https://api.postmarkapp.com/email", {
         method: "POST",
@@ -36,38 +33,19 @@ export class PostmarkEmailSender extends EmailSender {
           HtmlBody: content,
         }),
       });
-
       const result = await response.json();
-
-      if (!response.ok) {
-        throw new BadRequestException({
-          code: errCodes.EMAIL_SEND_FAILED,
-          message: `Postmark API error: ${result.Message || response.statusText}`,
-          details: [
-            {
-              message: JSON.stringify(result),
-              field: "email",
-            },
-          ],
-        });
-      }
-
-      return true;
+      return {
+        success: result != undefined && result.ErrorCode == 0,
+        providerMsgId: result.MessageID,
+        message: result.Message,
+        code: result.ErrorCode,
+      };
     } catch (error) {
-      if (error instanceof BadRequestException) {
-        throw error;
-      }
-
-      throw new BadRequestException({
-        code: errCodes.EMAIL_SEND_FAILED,
-        message: `Postmark send email failed: ${(error as any).message}`,
-        details: [
-          {
-            message: (error as any).message,
-            field: "email",
-          },
-        ],
-      });
+      return {
+        success: false,
+        code: "HTTP_ERROR",
+        message: JSON.stringify(error),
+      };
     }
   }
 }

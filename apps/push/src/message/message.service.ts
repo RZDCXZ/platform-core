@@ -291,6 +291,7 @@ export class MessageService {
           const emailConifg = config as EmailMsgChannelConfigBase;
           const provider = await this.providerService.getByEmailType(
             emailConifg.emailType,
+            config.channelType == ChannelType.EMAIL ? "email" : "marketEmail",
             projectId,
           );
           providerMap.set(config.channelType, provider);

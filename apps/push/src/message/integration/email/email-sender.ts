@@ -1,3 +1,9 @@
+export interface EmailSendResult {
+  success: boolean;
+  code?: string;
+  message?: string;
+  providerMsgId?: string;
+}
 /**
  * Email sender abstract class
  */
@@ -14,12 +20,12 @@ export abstract class EmailSender {
    * @param {string} to 收件人邮箱
    * @param {string} subject 主题
    * @param {string} content 邮件内容
-   * @return {boolean}
+   * @return {EmailSendResult}
    */
   abstract send(
     from: string,
     to: string,
     subject: string,
     content: string,
-  ): Promise<boolean>;
+  ): Promise<EmailSendResult>;
 }

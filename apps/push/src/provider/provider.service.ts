@@ -552,19 +552,31 @@ export class ProviderService {
    */
   async getByEmailType(
     emailType: EmailType,
+    channelType: "email" | "marketEmail",
     projectId: string,
   ): Promise<ProviderDocument | null> {
     //随机获取一个符合条件的提供商
-    const [provider] = await this.ProviderModel.aggregate([
+    const channelKey = `channelConfig.${channelType}`; // 为 "email" 或 "marketEmail"
+    const [providerRaw] = await this.ProviderModel.aggregate([
       {
         $match: {
           type: emailType,
           project: projectId,
           deleteBy: { $exists: false },
+          [channelKey]: {
+            $exists: true,
+            $ne: null,
+          }, // 动态字段筛选
         },
       },
       { $sample: { size: 1 } },
-    ]);
+    ]).exec();
+    const provider = providerRaw
+      ? {
+          ...providerRaw,
+          id: providerRaw._id.toString(),
+        }
+      : null;
     return provider;
   }
 }

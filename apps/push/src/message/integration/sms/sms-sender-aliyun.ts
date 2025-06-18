@@ -1,10 +1,8 @@
 import SMSClient from "@alicloud/sms-sdk";
-import { BadRequestException } from "@nestjs/common";
 
-import { errCodes } from "src/common";
 import { aliyunSmsConfigKeys } from "src/provider/constants";
 
-import { SmsSender } from "./sms-sender";
+import { SmsSendResult, SmsSender } from "./sms-sender";
 
 /**
  * @description: 阿里云短信发送服务
@@ -25,27 +23,18 @@ export class AliyunSmsSender extends SmsSender {
     templateId: string,
     signature: string,
     templateParams: string,
-  ): Promise<boolean> {
+  ): Promise<SmsSendResult> {
     const result = await this.smsClient.sendSMS({
       PhoneNumbers: phone,
       SignName: signature,
       TemplateCode: templateId,
       TemplateParam: templateParams || undefined,
     });
-
-    if (result.Code !== "OK") {
-      throw new BadRequestException({
-        code: errCodes.SMS_SEND_FAILED,
-        message: JSON.stringify(result),
-        details: [
-          {
-            message: JSON.stringify(result),
-            field: "sms",
-          },
-        ],
-      });
-    }
-
-    return true;
+    return {
+      success: result !== undefined && result.Code === "OK",
+      code: result?.Code,
+      message: result?.Message,
+      providerMsgId: result?.BizId,
+    };
   }
 }
