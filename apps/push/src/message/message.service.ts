@@ -649,12 +649,12 @@ export class MessageService {
         );
       }
       case ProviderType.NODEMAILER: {
-        const emailService = new NodeMailerEmailSender();
+        const emailService = new NodeMailerEmailSender(configs);
         return await emailService.send(
-          configs["to"] || "test@example.com",
-          configs["subject"] || "Test Email",
-          configs["htmlContent"] ||
-            "<h1>Hello World</h1><p>This is a test email.</p>",
+          configs["from"],
+          configs["to"],
+          configs["subject"],
+          configs["content"],
         );
       }
       case ProviderType.POSTMARK: {
