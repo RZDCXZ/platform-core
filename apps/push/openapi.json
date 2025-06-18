@@ -1,5 +1,5 @@
 {
-  "hash": "6970f29e069f7db4c5996ba1b33c786a4b5b81c260e6dbc4c38f9211d849ea8f",
+  "hash": "0a95e8e6aae7f25fd0f37f1e54c5c2f703e31761e09d257daf218628e73eb307",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2837,7 +2837,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "boolean"
+                  "type": "object"
                 }
               }
             }

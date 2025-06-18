@@ -15,8 +15,20 @@ import {
   DeliveryRecordDocument,
   DeliveryRecordStatus,
 } from "src/delivery-record/entities/delivery-record.entity";
+import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
-import { Message, MessageStatus } from "./entities/message.entity";
+import {
+  ChannelType,
+  EmailMsgChannelConfig,
+  EmailMsgChannelConfigBase,
+  Message,
+  MessageStatus,
+  MktEmailMsgChannelConfig,
+  MktSmsMsgChannelConfig,
+  SmsMsgChannelConfig,
+  SmsMsgChannelConfigBase,
+} from "./entities/message.entity";
+import { getEmailSender, getSmsSender } from "./integration/sender-factory";
 import { MessageService } from "./message.service";
 
 @Processor(JOB_SEND_MESSAGE)
@@ -27,6 +39,7 @@ export class SendMessageProcessor {
     private readonly DeliveryRecordModel: Model<DeliveryRecordDocument>,
     @InjectQueue(JOB_SEND_MESSAGE)
     private readonly sendMessageQueue: Queue,
+    private readonly smsTemplateService: SMSTemplateService,
   ) {}
 
   @Process(ACTION_SEND_MESSAGE)
@@ -39,7 +52,7 @@ export class SendMessageProcessor {
     try {
       //0.检查发送条件
       job.log("checkMessage started");
-      const message = await this.checkMessage(messageId);
+      const message = await this.checkSendMessage(messageId);
       job.log("checkMessage finished");
       //1.构建投递记录并推送消息到mq
       this.messageService.updateStatus(messageId, MessageStatus.SENDING);
@@ -70,54 +83,62 @@ export class SendMessageProcessor {
       message: "ok",
     };
     const deliveryRecordId = job.data;
+    let messageId: string | undefined;
     try {
-      //模拟发送消息，给投递记录随机一个状态
-      const deliveryRecor = await this.DeliveryRecordModel.findOne({
+      //1.检查投递条件
+      const deliveryRecord = await this.DeliveryRecordModel.findOne({
         _id: deliveryRecordId,
         deleteBy: { $exists: false },
-      });
-      if (!deliveryRecor) {
-        result.success = false;
-        result.message = "投递记录不存在";
-      } else {
-        const allowedStatuses: DeliveryRecordStatus[] = [
-          DeliveryRecordStatus.SENT,
-          DeliveryRecordStatus.DELIVERED,
-          DeliveryRecordStatus.READ,
-          DeliveryRecordStatus.FAILED,
-          DeliveryRecordStatus.EXPIRED,
-        ];
-        const randomStatus =
-          allowedStatuses[Math.floor(Math.random() * allowedStatuses.length)]!;
-
-        deliveryRecor.status = randomStatus;
-        deliveryRecor.save();
-        //更新消息状态和统计数据
-        //如果消息里面没有待发送的投递记录，则更新消息状态为已发送
-        if (
-          !(await this.DeliveryRecordModel.exists({
-            messageId: deliveryRecor.message.id,
-            deleteBy: { $exists: false },
-            status: DeliveryRecordStatus.PENDING,
-          }))
-        ) {
-          this.messageService.updateStatus(
-            deliveryRecor.message.id,
-            MessageStatus.SENT,
-          );
-        }
-        await this.messageService.collectMessageStatus(
-          deliveryRecor.message.id,
+      }).exec();
+      //投递记录是否存在
+      if (!deliveryRecord) {
+        throw new Error(
+          `DeliveryRecord ${deliveryRecordId} not found or deleted`,
         );
       }
+      messageId = deliveryRecord.message.id;
+      await this.checkPushMessage(deliveryRecord);
+      //2.选择服务继续投递
+      await this.pushByProvider(deliveryRecord);
     } catch (error) {
       job.log(`push message error: ${error}`);
       result.success = false;
       result.message = (error as any).message;
+    } finally {
+      //3.更新消息
+      if (messageId) {
+        //统计投递数量
+        await this.messageService.collectMessageStatus(messageId);
+        //更新消息状态
+        if (
+          !(await this.DeliveryRecordModel.exists({
+            message: messageId,
+            deleteBy: { $exists: false },
+            status: DeliveryRecordStatus.PENDING,
+          }))
+        ) {
+          //如果所有投递消息都失败，则更新消息状态为失败,否则为已发送
+          const hasNonFailed = await this.DeliveryRecordModel.exists({
+            message: messageId,
+            deleteBy: { $exists: false },
+            status: {
+              $nin: [
+                DeliveryRecordStatus.FAILED,
+                DeliveryRecordStatus.EXPIRED,
+                DeliveryRecordStatus.REVOKED,
+              ],
+            },
+          });
+          this.messageService.updateStatus(
+            messageId,
+            hasNonFailed ? MessageStatus.SENT : MessageStatus.FAILED,
+          );
+        }
+      }
     }
     return result;
   }
-  async checkMessage(messageId: string): Promise<Message> {
+  async checkSendMessage(messageId: string): Promise<Message> {
     //0.消息是否存在
     const message = await this.messageService.get(messageId);
     if (!message || message.deleteBy) {
@@ -134,6 +155,67 @@ export class SendMessageProcessor {
       throw new Error(`Message ${messageId} has expired`);
     }
     return message;
+  }
+  async checkPushMessage(deliveryRecord: DeliveryRecordDocument) {
+    const deliveryRecordId = deliveryRecord.id;
+    if (!deliveryRecord.project) {
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      const error = `Project not found or deleted form Message ${deliveryRecordId}`;
+      deliveryRecord.errorMessage = error;
+      deliveryRecord.sendAt = new Date();
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    if (!deliveryRecord.provider) {
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      const error = `Provider not found or deleted form Message ${deliveryRecordId}`;
+      deliveryRecord.errorMessage = error;
+      deliveryRecord.sendAt = new Date();
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    if (!deliveryRecord.message) {
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      const error = `Message not found or deleted form Message ${deliveryRecordId}`;
+      deliveryRecord.errorMessage = error;
+      deliveryRecord.sendAt = new Date();
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    if (!deliveryRecord.recipient) {
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      const error = `Recipient not found or deleted form Message ${deliveryRecordId}`;
+      deliveryRecord.errorMessage = error;
+      deliveryRecord.sendAt = new Date();
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    //1.状态检查
+    if (deliveryRecord.status !== DeliveryRecordStatus.PENDING) {
+      const error = `DeliveryRecord ${deliveryRecordId} is not in pending status`;
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      deliveryRecord.sendAt = new Date();
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    if (deliveryRecord.message.messageStatus !== MessageStatus.SENDING) {
+      const error = `Message ${deliveryRecord.message.id} is not in sending status`;
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      deliveryRecord.sendAt = new Date();
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    //2.当前时间是否大于过期时间
+    if (Date.now() > deliveryRecord.message.expiresAt.getTime()) {
+      const error = `Message ${deliveryRecord.message.id} has expired`;
+      deliveryRecord.status = DeliveryRecordStatus.EXPIRED;
+      deliveryRecord.errorMessage = error;
+      deliveryRecord.sendAt = new Date();
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
   }
   async createDeliveryRecords(job: Job, message: Message) {
     const { id: messageId, recipient: recipientIds, channelConfig } = message;
@@ -183,6 +265,7 @@ export class SendMessageProcessor {
           recipient: deliveryRecord.recipientId,
           provider: deliveryRecord.providerId,
           retryCount: 0,
+          channelType: deliveryRecord.channelType,
         });
         //发送MQ消息
         const pushJob = await this.sendMessageQueue.add(
@@ -198,5 +281,194 @@ export class SendMessageProcessor {
         continue;
       }
     }
+  }
+  async pushByProvider(deliveryRecord: DeliveryRecordDocument) {
+    try {
+      const provider = deliveryRecord.provider;
+      const message = deliveryRecord.message;
+      const extras = JSON.parse(provider.extras ?? "{}");
+      switch (deliveryRecord.channelType) {
+        case ChannelType.SMS: {
+          const channelConfig = message.channelConfig.find(
+            (c) => c.channelType == ChannelType.SMS,
+          ) as SmsMsgChannelConfig;
+          await this.pushSmsMessage(
+            deliveryRecord,
+            channelConfig,
+            extras["sms"],
+          );
+          break;
+        }
+        case ChannelType.MKTSMS: {
+          const channelConfig = message.channelConfig.find(
+            (c) => c.channelType == ChannelType.MKTSMS,
+          ) as MktSmsMsgChannelConfig;
+          await this.pushSmsMessage(
+            deliveryRecord,
+            channelConfig,
+            extras["marketSms"],
+          );
+          break;
+        }
+        case ChannelType.EMAIL: {
+          const channelConfig = message.channelConfig.find(
+            (c) => c.channelType == ChannelType.EMAIL,
+          ) as EmailMsgChannelConfig;
+          await this.pushEmailMessage(
+            deliveryRecord,
+            channelConfig,
+            extras["email"],
+            provider.channelConfig?.email?.outbox,
+          );
+          break;
+        }
+        case ChannelType.MKTEMAIL: {
+          const channelConfig = message.channelConfig.find(
+            (c) => c.channelType == ChannelType.MKTEMAIL,
+          ) as MktEmailMsgChannelConfig;
+          await this.pushEmailMessage(
+            deliveryRecord,
+            channelConfig,
+            extras["marketEmail"],
+            provider.channelConfig?.marketEmail?.outbox,
+          );
+          break;
+        }
+        default:
+          throw new Error(
+            `Channel type ${deliveryRecord.channelType} not supported`,
+          );
+      }
+    } catch (error) {
+      throw error;
+    }
+  }
+  async pushSmsMessage(
+    deliveryRecord: DeliveryRecordDocument,
+    channelConfig: SmsMsgChannelConfigBase,
+    configs: Record<string, any>,
+  ): Promise<void> {
+    if (!configs) {
+      const error = "缺少短信服务配置";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    if (!channelConfig) {
+      const error = "缺少短信渠道配置";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    const smsSender = getSmsSender(deliveryRecord.provider.type, configs);
+    if (!smsSender) {
+      const error = "短信服务未发现";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    if (!deliveryRecord.recipient.phone) {
+      const error = "收件人手机号不存在";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    const template = await this.smsTemplateService.get(
+      channelConfig.smsTemplateId,
+    );
+    if (!template) {
+      const error = "短信模板不存在";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    try {
+      //目前都是无参数短信，后面可能会拓展短信参数
+      const sendResult = await smsSender.send(
+        deliveryRecord.recipient.phone,
+        template.providerTemplateId,
+        channelConfig.signature,
+        JSON.stringify({}),
+      );
+      deliveryRecord.status = sendResult.success
+        ? DeliveryRecordStatus.SENT
+        : DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorCode = sendResult.code;
+      deliveryRecord.errorMessage = sendResult.message;
+      deliveryRecord.providerMsgId = sendResult.providerMsgId;
+      deliveryRecord.sendAt = new Date();
+      deliveryRecord.deliveredAt = new Date();
+      deliveryRecord.readAt = new Date();
+      await deliveryRecord.save();
+    } catch (error) {
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = JSON.stringify(error);
+      await deliveryRecord.save();
+    }
+  }
+  async pushEmailMessage(
+    deliveryRecord: DeliveryRecordDocument,
+    channelConfig: EmailMsgChannelConfigBase,
+    configs: Record<string, any>,
+    outbox?: string,
+  ): Promise<void> {
+    if (!configs) {
+      const error = "缺少邮件服务配置";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    if (!channelConfig) {
+      const error = "缺少邮件渠道配置";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    if (!outbox) {
+      const error = "缺少邮件发送者";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+
+    const sender = getEmailSender(deliveryRecord.provider.type, configs);
+    if (!sender) {
+      const error = "邮件服务未发现";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    if (!deliveryRecord.recipient.email) {
+      const error = "收件人邮箱不存在";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    const sendResult = await sender.send(
+      outbox,
+      deliveryRecord.recipient.email,
+      deliveryRecord.message.title,
+      channelConfig.content,
+    );
+    deliveryRecord.status = sendResult.success
+      ? DeliveryRecordStatus.SENT
+      : DeliveryRecordStatus.FAILED;
+    deliveryRecord.errorCode = sendResult.code;
+    deliveryRecord.errorMessage = sendResult.message;
+    deliveryRecord.providerMsgId = sendResult.providerMsgId;
+    deliveryRecord.sendAt = new Date();
+    deliveryRecord.deliveredAt = new Date();
+    deliveryRecord.readAt = new Date();
+    await deliveryRecord.save();
   }
 }

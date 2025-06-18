@@ -1,4 +1,3 @@
-import { BadRequestException } from "@nestjs/common";
 import { SmsService } from "@volcengine/openapi/lib/services/sms";
 import {
   SendSmsParams,
@@ -6,10 +5,9 @@ import {
 } from "@volcengine/openapi/lib/services/sms/types";
 import CryptoJS from "crypto-js";
 
-import { errCodes } from "src/common";
 import { hsyunSmsConfigKeys } from "src/provider/constants";
 
-import { SmsSender } from "./sms-sender";
+import { SmsSendResult, SmsSender } from "./sms-sender";
 
 interface SendSmsParamsWithEncryptPhone
   extends Omit<SendSmsParams, "UserExtCode"> {
@@ -42,7 +40,7 @@ export class HuoshanyunSmsSender extends SmsSender {
     tempalteId: string,
     signature: string,
     templateParams: string,
-  ): Promise<boolean> {
+  ): Promise<SmsSendResult> {
     const ret = await this.smsservice.sendWithEncryptPhone({
       SmsAccount: this.configs[hsyunSmsConfigKeys.SMS_ACCOUNT],
       Sign: signature,
@@ -52,19 +50,13 @@ export class HuoshanyunSmsSender extends SmsSender {
       Tag: "push-sms",
       encryptName: this.configs[hsyunSmsConfigKeys.ENCRYPTION_CONFIG_NAME],
     });
-    if (ret.ResponseMetadata.Error) {
-      throw new BadRequestException({
-        code: errCodes.SMS_SEND_FAILED,
-        message: JSON.stringify(ret),
-        details: [
-          {
-            message: JSON.stringify(ret),
-            field: "sms",
-          },
-        ],
-      });
-    }
-    return true;
+    return {
+      success:
+        ret?.Result !== undefined && ret.ResponseMetadata.Error == undefined,
+      code: ret.ResponseMetadata.Error?.Code,
+      message: ret.ResponseMetadata.Error?.Message,
+      providerMsgId: ret?.Result?.Result?.MessageID[0],
+    };
   }
 
   encryptPhoneNumber(phoneNumber: string) {
