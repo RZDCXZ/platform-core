@@ -1,10 +1,8 @@
-import { BadRequestException } from "@nestjs/common";
 import { createTransport, Transporter } from "nodemailer";
 
-import { errCodes } from "src/common";
 import { nodeMailerEmailConfigKeys } from "src/provider/constants";
 
-import { EmailSender } from "./email-sender";
+import { EmailSender, EmailSendResult } from "./email-sender";
 
 /**
  * NodeMailer email sender service
@@ -52,7 +50,7 @@ export class NodeMailerEmailSender extends EmailSender {
     to: string,
     subject: string,
     content: string,
-  ): Promise<boolean> {
+  ): Promise<EmailSendResult> {
     try {
       await this.transporter.sendMail({
         from,
@@ -60,7 +58,9 @@ export class NodeMailerEmailSender extends EmailSender {
         subject,
         html: content,
       });
-      return true;
+      return {
+        success: true,
+      };
     } catch (error: any) {
       if (error?.message) {
         console.error("Error message:", error.message);
@@ -68,17 +68,11 @@ export class NodeMailerEmailSender extends EmailSender {
       if (error?.code) {
         console.error("Error code:", error.code);
       }
-
-      throw new BadRequestException({
-        code: errCodes.EMAIL_SEND_FAILED,
+      return {
+        success: false,
+        code: error?.code,
         message: JSON.stringify(error),
-        details: [
-          {
-            message: JSON.stringify(error),
-            field: "email",
-          },
-        ],
-      });
+      };
     }
   }
 }
