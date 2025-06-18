@@ -8,7 +8,7 @@ export function LabelSelect({ ...props }) {
 
   useEffect(() => {
     const fetchResourceLabel = async () => {
-      const { result } = await listResourceLabel({ sort: '-createAt' });
+      const { result } = await listResourceLabel({ sort: '-createAt', limit: 1000 });
       setOptions(result);
     };
     fetchResourceLabel();
