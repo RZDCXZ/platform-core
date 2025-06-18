@@ -65,7 +65,7 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
     }
   };
 
-  const isStatusValidForDelete = ['DRAFT', 'EXPIRED', 'PENDING'].includes(data?.messageStatus ?? '');
+  const isStatusValidForDelete = ['DRAFT', 'EXPIRED', 'FAILED'].includes(data?.messageStatus ?? '');
   const isStatusValidForRecall = ['SENDING', 'PENDING'].includes(data?.messageStatus ?? '');
 
   const operators: OperatorProps[] = [
