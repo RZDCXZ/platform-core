@@ -2194,7 +2194,9 @@ export type SendTestMessageData = {
     body: SendTestMessageDto;
 };
 
-export type SendTestMessageResponse = (boolean);
+export type SendTestMessageResponse = ({
+    [key: string]: unknown;
+});
 
 export type SendTestMessageError = unknown;
 
