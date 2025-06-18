@@ -1,5 +1,4 @@
 import { Figurine } from "@haivivi/pal-sdk-ts-fetch";
-import { Prop } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
 import { IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
@@ -20,8 +19,19 @@ export class PalAppFigurineDoc {
    * 媒体资源
    */
   @IsOptional()
-  @Prop({ type: MediaAssets })
   figure?: MediaAssets;
+
+  /**
+   * 封面
+   */
+  @IsOptional()
+  cover?: MediaAssets;
+
+  /**
+   * 头像
+   */
+  @IsOptional()
+  avatar?: MediaAssets;
 }
 
 export class PalAppFigurine extends IntersectionType(
@@ -35,6 +45,8 @@ export class PalAppFigurine extends IntersectionType(
       figurine.character,
     );
     palappFigurine.figure = figurine.figure;
+    palappFigurine.cover = figurine.cover;
+    palappFigurine.avatar = figurine.avatar;
     palappFigurine.createAt = figurine.createAt;
     palappFigurine.createBy = figurine.createBy;
     palappFigurine.updateAt = figurine.updateAt;

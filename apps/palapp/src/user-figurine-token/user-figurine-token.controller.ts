@@ -93,6 +93,25 @@ export class UserFigurineTokenController {
   }
 
   /**
+   * Open User Figurine Token (UFT) to use it.
+   */
+  @ApiOperation({ operationId: "openUserFigurineToken" })
+  @ApiOkResponse({
+    description: "The user figurine token with expected id.",
+    type: PalAppUserFigurineToken,
+  })
+  @Post(":userFigurineTokenId/@open")
+  async open(
+    @Request() req: RequestWithPassport,
+    @Param("userFigurineTokenId") userFigurineTokenId: string,
+  ) {
+    return await this.userFigurineTokenService.open(
+      req.user.subject,
+      userFigurineTokenId,
+    );
+  }
+
+  /**
    * Transfer User Figurine Token (UFT) to another user.
    */
   @ApiOperation({ operationId: "transferUserFigurineToken" })

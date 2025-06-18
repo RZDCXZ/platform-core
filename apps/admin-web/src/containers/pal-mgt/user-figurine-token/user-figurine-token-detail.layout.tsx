@@ -81,10 +81,37 @@ const UserFigurineTokenDetailLayout: React.FC<UserFigurineTokenDetailLayoutProps
       });
   };
 
+  const handleOpen = (id: string) => {
+    pal
+      .openUserFigurineToken({ userFigurineTokenId: id })
+      .then(() => {
+        message.success('开盒成功');
+        getUserFigurineToken({ userFigurineTokenId: id });
+      })
+      .catch((error) => {
+        console.log(error);
+        message.error(`开盒失败: ${error.response?.data?.message || error.message}`);
+      });
+  };
+
   const operators: OperatorProps[] = [
     {
       url: `/pal/toys/user-figurine-tokens/edit/${id}`,
       label: '编辑',
+    },
+    {
+      customOp: (
+        // eslint-disable-next-line jsx-a11y/anchor-is-valid
+        <a
+          rel="noopener noreferrer"
+          onClick={(e) => {
+            e.stopPropagation();
+            handleOpen(id);
+          }}
+        >
+          开盒
+        </a>
+      ),
     },
     {
       url: `/pal/toys/user-figurine-tokens/transfer/${id}`,

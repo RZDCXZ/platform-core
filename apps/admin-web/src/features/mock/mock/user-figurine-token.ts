@@ -15,6 +15,7 @@ export const cookUserFigurineTokens = async (count: number = 10) => {
       const dto: CreateUserFigurineTokenDto = {
         figurineId: faker.helpers.arrayElement(figurines),
         owner: faker.helpers.arrayElement(users),
+        nickname: faker.person.firstName(),
       };
       await pal.createUserFigurineToken({ body: dto });
     })

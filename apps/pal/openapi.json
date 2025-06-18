@@ -1,5 +1,5 @@
 {
-  "hash": "bc8e6a369cb68b39c34563f6d404d7de7f9c698ef6207826b8a3a909b153f455",
+  "hash": "fd03bba59908bd5c13d9135f48041b7bdba40a78066d0ca07efd056e45cf6420",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -15893,6 +15893,15 @@
             }
           },
           {
+            "name": "nickname",
+            "required": false,
+            "in": "query",
+            "description": "昵称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "owner",
             "required": false,
             "in": "query",
@@ -16163,6 +16172,53 @@
         "responses": {
           "204": {
             "description": "No content."
+          }
+        },
+        "tags": [
+          "user-figurine-tokens"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/user-figurine-tokens/{userFigurineTokenId}/@open": {
+      "post": {
+        "operationId": "openUserFigurineToken",
+        "summary": "",
+        "description": "Open userFigurineToken\nThis endpoint allows opening a user figurine token, which means it will be revealed and its properties will be accessible.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The userFigurineToken has been transferred successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -24915,6 +24971,10 @@
             "type": "string",
             "description": "小塑像资源 ID"
           },
+          "nickname": {
+            "type": "string",
+            "description": "昵称"
+          },
           "owner": {
             "type": "string",
             "description": "拥有者userId"
@@ -24937,7 +24997,23 @@
             ]
           },
           "figure": {
-            "description": "媒体资源",
+            "description": "形象",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "cover": {
+            "description": "封面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "avatar": {
+            "description": "头像",
             "allOf": [
               {
                 "$ref": "#/components/schemas/MediaAssets"
@@ -25036,6 +25112,14 @@
       "UserFigurineToken": {
         "type": "object",
         "properties": {
+          "nickname": {
+            "type": "string",
+            "description": "昵称"
+          },
+          "state": {
+            "type": "string",
+            "description": "状态"
+          },
           "figurine": {
             "description": "小塑像资源ID",
             "allOf": [
@@ -25099,6 +25183,7 @@
           }
         },
         "required": [
+          "state",
           "figurine",
           "owner",
           "obtainAt",
@@ -25118,6 +25203,14 @@
             "format": "date-time",
             "type": "string",
             "description": "在此时间后，拥有者可以取消转移"
+          },
+          "state": {
+            "type": "string",
+            "description": "状态"
+          },
+          "nickname": {
+            "type": "string",
+            "description": "昵称"
           }
         }
       },
@@ -25140,7 +25233,23 @@
             "description": "角色ID"
           },
           "figure": {
-            "description": "媒体资源",
+            "description": "形象",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "cover": {
+            "description": "封面",
             "allOf": [
               {
                 "$ref": "#/components/schemas/MediaAssets"
@@ -25156,7 +25265,23 @@
         "type": "object",
         "properties": {
           "figure": {
-            "description": "媒体资源",
+            "description": "形象",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "cover": {
+            "description": "封面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "avatar": {
+            "description": "头像",
             "allOf": [
               {
                 "$ref": "#/components/schemas/MediaAssets"

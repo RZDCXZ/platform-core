@@ -117,6 +117,8 @@ const FigurineEditorPage = () => {
             </Form.Item>
           )}
           <MediaAssetsUploader label="小塑像形象" fieldName={['figure']} form={form} />
+          <MediaAssetsUploader label="小塑像封面" fieldName={['cover']} form={form} />
+          <MediaAssetsUploader label="小塑像头像" fieldName={['avatar']} form={form} />
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>

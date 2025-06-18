@@ -70,6 +70,7 @@ export const getFileType = ({
     if (file.type.startsWith('audio/')) return 'audio';
     if (file.type.startsWith('image/')) return 'image';
     if (file.type.startsWith('video/')) return 'video';
+    if (file.type.endsWith('rive')) return 'rive';
   }
 
   // 如果 type 不存在或无法识别，通过 url 后缀判断

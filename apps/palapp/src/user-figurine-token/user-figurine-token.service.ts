@@ -7,6 +7,7 @@ import {
   ListDeviceLogsByTimelineData,
   ListUserCheckInRecordsData,
   listUserFigurineTokens,
+  openUserFigurineToken,
   redeemFigurineCard,
   rejectUserFigurineToken,
   transferUserFigurineToken,
@@ -88,6 +89,37 @@ export class UserFigurineTokenService {
       },
     });
     return PalAppUserFigurineToken.transToInstance(res.data);
+  }
+
+  async open(
+    uid: string,
+    uftId: string,
+  ): Promise<PalAppUserFigurineToken | null> {
+    const uftRes = await getUserFigurineToken({
+      path: {
+        userFigurineTokenId: uftId,
+      },
+    });
+    const uft = uftRes.data;
+    if (uft.owner !== uid) {
+      throw new ForbiddenException({
+        code: errCodes.USER_FIGURINE_TOKEN_TRANSFER_FORBIDDEN,
+        message: `User figurine token ${uftId} is not owned by user ${uid}.`,
+        details: [
+          {
+            field: "userFigurineTokenId",
+            message: `User figurine token ${uftId} is not owned by user ${uid}.`,
+          },
+        ],
+      });
+    }
+
+    const openRes = await openUserFigurineToken({
+      path: { userFigurineTokenId: uftId },
+    });
+    return PalAppUserFigurineToken.transToInstance(
+      openRes.data as UserFigurineToken,
+    );
   }
 
   async transfer(

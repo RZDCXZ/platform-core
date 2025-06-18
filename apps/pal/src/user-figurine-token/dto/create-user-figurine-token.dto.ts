@@ -10,6 +10,7 @@ export class CreateUserFigurineTokenDto extends OmitType(UserFigurineTokenDoc, [
   "transferringTo",
   "withdrawableAfter",
   "transferUnlockAt",
+  "state",
 ] as const) {
   /**
    * 小塑像资源 ID

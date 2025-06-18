@@ -1,5 +1,5 @@
 {
-  "hash": "c6ea1f26277fb84306a71d4a3a2d2e1c89c5dabd5135df9e185f5130a0cc7801",
+  "hash": "786b551199af1915eba55dc092b49b894e6b23714a1c97ecdfdbacbfbb7d76dc",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -4916,6 +4916,53 @@
         ]
       }
     },
+    "/palapp/v1/user-figurine-tokens/{userFigurineTokenId}/@open": {
+      "post": {
+        "operationId": "openUserFigurineToken",
+        "summary": "",
+        "description": "Open User Figurine Token (UFT) to use it.",
+        "parameters": [
+          {
+            "name": "userFigurineTokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user figurine token with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserFigurineToken"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "UserFigurineToken"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/palapp/v1/user-figurine-tokens/{userFigurineTokenId}/@transfer": {
       "post": {
         "operationId": "transferUserFigurineToken",
@@ -8504,6 +8551,22 @@
               }
             ]
           },
+          "cover": {
+            "description": "封面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -8596,6 +8659,14 @@
       "PalAppUserFigurineToken": {
         "type": "object",
         "properties": {
+          "nickname": {
+            "type": "string",
+            "description": "昵称"
+          },
+          "state": {
+            "type": "string",
+            "description": "状态"
+          },
           "figurine": {
             "description": "小塑像资源",
             "allOf": [
@@ -8659,6 +8730,7 @@
           }
         },
         "required": [
+          "state",
           "figurine",
           "owner",
           "id"

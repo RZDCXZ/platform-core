@@ -24,6 +24,16 @@ export const getFigurineColumns = ({
     render: (_, record) => <MediaAssetsDisplay assets={record?.figure} showFirstOnly={true} />,
   },
   {
+    title: '小塑像封面',
+    dataIndex: 'cover',
+    render: (_, record) => <MediaAssetsDisplay assets={record?.cover} showFirstOnly={true} />,
+  },
+  {
+    title: '小塑像头像',
+    dataIndex: 'avatar',
+    render: (_, record) => <MediaAssetsDisplay assets={record?.avatar} showFirstOnly={true} />,
+  },
+  {
     title: '角色名称',
     dataIndex: ['character', 'name'],
     render: (value, record) =>

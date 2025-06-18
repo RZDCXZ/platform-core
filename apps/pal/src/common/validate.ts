@@ -103,3 +103,29 @@ export function IsValidDateString(
     });
   };
 }
+
+export function IsValidUftStateString(validationOptions?: ValidationOptions) {
+  return (object: any, propertyName: string) => {
+    registerDecorator({
+      name: "IsValidUftStateString",
+      target: object.constructor,
+      propertyName,
+      options: validationOptions,
+      validator: {
+        validate(value: any) {
+          if (typeof value !== "string") return false;
+          // 匹配 3 个整数，用点分隔，例如 0.0.10
+          const parts = value.split(".");
+          if (parts.length !== 3) return false;
+          return parts.every((part) =>
+            // 验证是否为非负整数字符串
+            /^\d+$/.test(part),
+          );
+        },
+        defaultMessage(): string {
+          return `${propertyName} must be a string in the format "x.y.z" where x, y, z are integers`;
+        },
+      },
+    });
+  };
+}

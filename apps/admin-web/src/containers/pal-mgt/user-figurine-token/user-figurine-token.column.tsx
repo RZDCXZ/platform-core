@@ -23,6 +23,14 @@ export const getUserFigurineTokenColumns = ({
     render: (value) => <Link to={`/pal/toys/user-figurine-tokens/${value}/info`}>{value.slice(-6)}</Link>,
   },
   {
+    title: '潮玩昵称',
+    dataIndex: 'nickname',
+  },
+  {
+    title: 'UFT 状态',
+    dataIndex: 'state',
+  },
+  {
     title: '小塑像 ID',
     dataIndex: ['figurine', 'id'],
     render: (value, record) => {

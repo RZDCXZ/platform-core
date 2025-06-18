@@ -18,6 +18,7 @@ import { Figurine, FigurineDocument, FigurineService } from "src/figurine";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { MembershipService } from "src/membership";
 import {
+  UftState,
   UserFigurineToken,
   UserFigurineTokenDocument,
 } from "src/user-figurine-token/entities/user-figurine-token.entity";
@@ -243,6 +244,7 @@ export class FigurineCardService {
       owner: redeemFigurineCardDto.uId,
       createBy: uid,
       obtainAt: dayjs().toDate(),
+      state: UftState.PENDING,
     });
     await userFigurineToken.save();
 

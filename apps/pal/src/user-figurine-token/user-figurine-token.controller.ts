@@ -201,6 +201,32 @@ export class UserFigurineTokenController {
   }
 
   /**
+   * Open userFigurineToken
+   * This endpoint allows opening a user figurine token, which means it will be revealed and its properties will be accessible.
+   */
+  @ApiOperation({ operationId: "openUserFigurineToken" })
+  @ApiOkResponse({
+    description: "The userFigurineToken has been transferred successfully.",
+    type: UserFigurineToken,
+  })
+  @Post(":userFigurineTokenId/@open")
+  async open(@Param("userFigurineTokenId") userFigurineTokenId: string) {
+    const uft = await this.userFigurineTokenService.open(userFigurineTokenId);
+    if (!uft)
+      throw new NotFoundException({
+        code: errCodes.USER_FIGURINE_TOKEN_NOT_FOUND,
+        message: `UserFigurineToken ${userFigurineTokenId} not found.`,
+        details: [
+          {
+            field: "userFigurineTokenId",
+            message: `UserFigurineToken ${userFigurineTokenId} not found.`,
+          },
+        ],
+      });
+    return uft;
+  }
+
+  /**
    * Transfer userFigurineToken
    * This endpoint allows transferring a user figurine token to another user.
    */

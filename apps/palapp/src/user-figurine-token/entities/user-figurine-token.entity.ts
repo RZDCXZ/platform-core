@@ -2,7 +2,13 @@ import { UserFigurineToken } from "@haivivi/pal-sdk-ts-fetch";
 import { IntersectionType } from "@nestjs/swagger";
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
 import { Type } from "class-transformer";
-import { IsDate, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
+import {
+  IsDate,
+  IsMongoId,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from "class-validator";
 
 import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
@@ -12,6 +18,20 @@ import { PalAppFigurine } from "./figurine.entity";
 
 @SortFields(["obtainAt", "withdrawableAfter", "transferUnlockAt"])
 export class PalAppUserFigurineTokenDoc {
+  /**
+   * 昵称
+   */
+  @IsOptional()
+  @IsString()
+  nickname?: string;
+
+  /**
+   * 状态
+   */
+  @IsNotEmpty()
+  @IsString()
+  state: string;
+
   /**
    * 小塑像资源
    */
@@ -83,6 +103,8 @@ export class PalAppUserFigurineToken extends IntersectionType(
     palAppUFT.transferringTo = uft.transferringTo;
     palAppUFT.withdrawableAfter = uft.withdrawableAfter;
     palAppUFT.transferUnlockAt = uft.transferUnlockAt;
+    palAppUFT.nickname = uft.nickname;
+    palAppUFT.state = uft.state;
     palAppUFT.id = uft.id;
     palAppUFT.createAt = uft.createAt;
     palAppUFT.createBy = uft.createBy;

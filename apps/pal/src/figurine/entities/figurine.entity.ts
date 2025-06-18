@@ -22,12 +22,27 @@ export class FigurineDoc extends MongoBaseDoc {
     autopopulate: true,
   })
   character: Character;
+
   /**
-   * 媒体资源
+   * 形象
    */
   @IsOptional()
   @Prop({ type: MediaAssets })
   figure?: MediaAssets;
+
+  /**
+   * 封面
+   */
+  @IsOptional()
+  @Prop({ type: MediaAssets })
+  cover?: MediaAssets;
+
+  /**
+   * 头像
+   */
+  @IsOptional()
+  @Prop({ type: MediaAssets })
+  avatar?: MediaAssets;
 }
 
 export const FigurineSchema = helper(SchemaFactory.createForClass(FigurineDoc));
