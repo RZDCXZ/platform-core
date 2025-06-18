@@ -475,7 +475,10 @@ export class MessageService {
       });
     }
     // 删除消息
-    return this.MessageModel.findByIdAndUpdate(messageId, deleteDto).exec();
+    return this.MessageModel.findByIdAndUpdate(messageId, {
+      ...deleteDto,
+      messageStatus: MessageStatus.DELETED,
+    }).exec();
   }
   async send(messageId: string): Promise<MessageDocument> {
     const message = await this.MessageModel.findById(messageId).exec();

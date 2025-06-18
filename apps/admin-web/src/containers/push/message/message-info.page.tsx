@@ -29,9 +29,7 @@ function MessageInfoPage() {
           <Descriptions.Item label="消息标签">
             {isArray(message.tags) ? message.tags.join(', ') : '--'}
           </Descriptions.Item>
-          <Descriptions.Item label="状态">
-            {message.deleteBy ? '已删除' : toMessageStatusText(message.messageStatus)}
-          </Descriptions.Item>
+          <Descriptions.Item label="状态">{toMessageStatusText(message.messageStatus)}</Descriptions.Item>
           <Descriptions.Item label="计划发送时间">{ymdhms(message.scheduledAt) ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="过期时间">{ymdhms(message.expiresAt) ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="收件人 ID">
