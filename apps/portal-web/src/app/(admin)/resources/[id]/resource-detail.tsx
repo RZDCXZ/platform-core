@@ -19,12 +19,6 @@ function ResourceDetail({ resource }: { resource: Resource }) {
       <CardContent className="gap-6! !grid lg:grid-cols-1">
         <Description>
           <DescriptionContent className="lg:grid-cols-1">
-            <DescriptionItem key="1" label="资源 ID">
-              {resource.id || "--"}
-            </DescriptionItem>
-            <DescriptionItem key="key" label="资源 KEY">
-              {resource.key || "--"}
-            </DescriptionItem>
             <DescriptionItem key="2" label="内容">
               {resource.url ? (
                 <FilePreview

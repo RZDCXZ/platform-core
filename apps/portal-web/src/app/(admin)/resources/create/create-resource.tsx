@@ -3,6 +3,7 @@
 import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
+import { DuplicateConfirmDialog } from "@/app/(admin)/resources/resource-duplicate-confirm-dialog";
 import { FormInput } from "@/components/forms/input";
 import { FormSelect } from "@/components/forms/select";
 import { FormUpload } from "@/components/forms/upload";
@@ -13,26 +14,23 @@ import { Form } from "@/components/ui/form";
 import { useCreateResource } from "./use-create-resource";
 
 function CreateResource() {
-  const { form, onSubmit, isLoading, labelOptions, setValue, handleCancel } =
-    useCreateResource();
+  const {
+    form,
+    onSubmit,
+    isLoading,
+    labelOptions,
+    setValue,
+    handleCancel,
+    showDuplicateConfirm,
+    handleOverwrite,
+    handleCancelOverwrite,
+  } = useCreateResource();
 
   return (
     <Form {...form}>
       <form onSubmit={onSubmit}>
         <Card className="border-border w-[360px] rounded border-[0.5px] py-5 shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
           <CardContent className="flex flex-col gap-4 px-5">
-            <FormInput
-              control={form.control}
-              name="name"
-              label="资源名"
-              placeholder="请输入"
-            />
-            <FormInput
-              control={form.control}
-              name="key"
-              label="资源 KEY"
-              placeholder="请输入"
-            />
             <FormUpload
               label="内容"
               control={form.control}
@@ -62,6 +60,12 @@ function CreateResource() {
               uploadItemPreviewClassName="rounded"
               hashFile
             />
+            <FormInput
+              control={form.control}
+              name="name"
+              label="资源名"
+              placeholder="文件名"
+            />
             <FormSelect
               control={form.control}
               className="overflow-hidden text-sm"
@@ -72,13 +76,35 @@ function CreateResource() {
               options={labelOptions}
               placeholder="请选择"
               label="标签"
+              styles={{
+                multiValue: (base, state) => {
+                  const data = state.data as {
+                    label: string;
+                    value: string;
+                    color: string | undefined;
+                  };
+                  const color = data.color || "";
+                  return {
+                    ...base,
+                    color: color,
+                    backgroundColor: `${color}70`,
+                  };
+                },
+                input: (base) => ({
+                  ...base,
+                  caretColor: "transparent",
+                }),
+              }}
+              classNames={{
+                valueContainer: () => "p-2!",
+              }}
               menuPosition="fixed"
             />
             <FormInput
               control={form.control}
               name="contentType"
               label="文件类型"
-              placeholder="请输入"
+              placeholder="文件类型"
             />
           </CardContent>
         </Card>
@@ -110,6 +136,13 @@ function CreateResource() {
           </Button>
         </div>
       </form>
+
+      <DuplicateConfirmDialog
+        open={showDuplicateConfirm}
+        isLoading={isLoading}
+        onConfirm={handleOverwrite}
+        onCancel={handleCancelOverwrite}
+      />
     </Form>
   );
 }
