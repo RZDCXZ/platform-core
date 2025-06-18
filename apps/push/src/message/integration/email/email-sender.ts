@@ -1,8 +1,9 @@
 /**
- * @description: 邮件发送
+ * Email sender abstract class
  */
 export abstract class EmailSender {
   protected configs: Record<string, any>;
+
   constructor(configs: Record<string, any>) {
     this.configs = configs;
   }

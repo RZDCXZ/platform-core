@@ -37,6 +37,7 @@ import {
   MessageStatus,
   SmsMsgChannelConfigBase,
 } from "./entities/message.entity";
+import { NodeMailerEmailSender } from "./integration/email/email-sender-nodemailer";
 import { PostmarkEmailSender } from "./integration/email/email-sender-postmark";
 import { AliyunSmsSender } from "./integration/sms/sms-sender-aliyun";
 import { HuoshanyunSmsSender } from "./integration/sms/sms-sender-huoshanyun";
@@ -645,6 +646,15 @@ export class MessageService {
           configs["templateId"],
           configs["signature"],
           configs["templateParams"],
+        );
+      }
+      case ProviderType.NODEMAILER: {
+        const emailService = new NodeMailerEmailSender(configs);
+        return await emailService.send(
+          configs["from"],
+          configs["to"],
+          configs["subject"],
+          configs["content"],
         );
       }
       case ProviderType.POSTMARK: {
