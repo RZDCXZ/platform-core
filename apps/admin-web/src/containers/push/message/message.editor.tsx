@@ -1,4 +1,4 @@
-import { Button, DatePicker, Form, Input, message, Space, Spin } from 'antd';
+import { App, Button, DatePicker, Form, Input, Space, Spin } from 'antd';
 import { isMongoId } from 'class-validator';
 import dayjs from 'dayjs';
 import { isArray } from 'lodash';
@@ -24,6 +24,7 @@ import MessageChannelsForm from './message.channels.form';
 import MessageSendModal from './message.sendModal';
 
 const MessageEditor: React.FC = () => {
+  const { message } = App.useApp();
   const navigate = useNavigate();
   const location = useLocation();
   const params = useParams();
@@ -176,7 +177,6 @@ const MessageEditor: React.FC = () => {
               return {
                 ...baseConfig,
                 channelConfig: {
-                  emailType: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).emailType,
                   content: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).content,
                 },
               };

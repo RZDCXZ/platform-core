@@ -12,7 +12,6 @@ import { isValidObjectId, Model } from "mongoose";
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { EmailType } from "src/message/entities/message.entity";
 import {
   SMSTemplate,
   SMSTemplateDocument,
@@ -551,7 +550,6 @@ export class ProviderService {
    * @returns
    */
   async getByEmailType(
-    emailType: EmailType,
     channelType: "email" | "marketEmail",
     projectId: string,
   ): Promise<ProviderDocument | null> {
@@ -560,7 +558,6 @@ export class ProviderService {
     const [providerRaw] = await this.ProviderModel.aggregate([
       {
         $match: {
-          type: emailType,
           project: projectId,
           deleteBy: { $exists: false },
           [channelKey]: {

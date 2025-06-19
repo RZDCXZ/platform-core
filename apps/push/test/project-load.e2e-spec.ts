@@ -17,11 +17,7 @@ import {
 import { CreateDeviceDto } from "src/device/dto/create-device.dto";
 import { Device } from "src/device/entities/device.entity";
 import { CreateMessageDto } from "src/message/dto/create-message.dto";
-import {
-  Message,
-  ChannelType,
-  EmailType,
-} from "src/message/entities/message.entity";
+import { Message, ChannelType } from "src/message/entities/message.entity";
 import { MongoErrorsInterceptor } from "src/mongo";
 import { CreateProjectDto } from "src/project/dto/create-project.dto";
 import { Project, ProjectStatus } from "src/project/entities/project.entity";
@@ -114,7 +110,6 @@ const mockMessage = (projectId: string): CreateMessageDto => ({
     {
       channelType: ChannelType.EMAIL,
       content: faker.string.alphanumeric(),
-      emailType: EmailType.NODEMAILER,
     },
   ],
   publish: false, // false表示创建为DRAFT状态

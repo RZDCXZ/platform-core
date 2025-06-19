@@ -1,5 +1,5 @@
 {
-  "hash": "0a95e8e6aae7f25fd0f37f1e54c5c2f703e31761e09d257daf218628e73eb307",
+  "hash": "5726ff877f6a0e9288a7f7acdd6244b259c624782fa14a95ced5c8044a9cf533",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -5293,22 +5293,11 @@
           "signature"
         ]
       },
-      "EmailType": {
-        "type": "string",
-        "description": "邮件类型",
-        "enum": [
-          "NODEMAILER",
-          "POSTMARK"
-        ]
-      },
       "EmailMsgChannelConfig": {
         "type": "object",
         "properties": {
           "channelType": {
             "$ref": "#/components/schemas/ChannelType"
-          },
-          "emailType": {
-            "$ref": "#/components/schemas/EmailType"
           },
           "content": {
             "type": "string",
@@ -5317,7 +5306,6 @@
         },
         "required": [
           "channelType",
-          "emailType",
           "content"
         ]
       },
@@ -5327,9 +5315,6 @@
           "channelType": {
             "$ref": "#/components/schemas/ChannelType"
           },
-          "emailType": {
-            "$ref": "#/components/schemas/EmailType"
-          },
           "content": {
             "type": "string",
             "description": "邮件内容"
@@ -5337,7 +5322,6 @@
         },
         "required": [
           "channelType",
-          "emailType",
           "content"
         ]
       },

@@ -20,7 +20,6 @@ import { JOB_SEND_MESSAGE } from "src/config/constants";
 import { CreateMessageDto } from "src/message/dto/create-message.dto";
 import {
   ChannelType,
-  EmailType,
   Message,
   MessageSchema,
 } from "src/message/entities/message.entity";
@@ -104,7 +103,6 @@ const mockMessage = (project: string): CreateMessageDto => ({
     {
       channelType: ChannelType.EMAIL,
       content: faker.string.alphanumeric(),
-      emailType: EmailType.NODEMAILER,
     },
   ],
   publish: false, // false表示创建为DRAFT状态

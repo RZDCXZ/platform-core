@@ -506,17 +506,11 @@ export type EmailChannelConfig = {
 
 export type EmailMsgChannelConfig = {
     channelType: ChannelType;
-    emailType: EmailType;
     /**
      * 邮件内容
      */
     content: string;
 };
-
-/**
- * 邮件类型
- */
-export type EmailType = 'NODEMAILER' | 'POSTMARK';
 
 export type FCMConfig = {
     /**
@@ -669,7 +663,6 @@ export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' 
 
 export type MktEmailMsgChannelConfig = {
     channelType: ChannelType;
-    emailType: EmailType;
     /**
      * 邮件内容
      */

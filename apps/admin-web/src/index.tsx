@@ -1,6 +1,6 @@
 import 'animate.css';
 
-import { ConfigProvider, Spin } from 'antd';
+import { App as AntApp, ConfigProvider, Spin } from 'antd';
 import zhCN from 'antd/locale/zh_CN';
 import React, { Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
@@ -28,7 +28,9 @@ root.render(
   <React.StrictMode>
     <Suspense fallback={<Spin />}>
       <ConfigProvider locale={zhCN} theme={theme}>
-        <App />
+        <AntApp>
+          <App />
+        </AntApp>
       </ConfigProvider>
     </Suspense>
   </React.StrictMode>

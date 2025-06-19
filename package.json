@@ -17,7 +17,7 @@
     "build:docker:admin-web": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-admin-web:main -f apps/admin-web/Dockerfile .",
     "build:docker:portal-web": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-portal-web:main -f apps/portal-web/Dockerfile .",
     "build:docker:storybook": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-storybook:main -f packages/ui/.storybook/Dockerfile .",
-    "test": "turbo test --ui tui --concurrency=3",
+    "test": "turbo test --ui tui --concurrency=1",
     "test:e2e": "turbo test:e2e --ui tui --concurrency=3",
     "lint": "turbo lint --ui tui --concurrency=3",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
