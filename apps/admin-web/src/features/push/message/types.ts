@@ -68,8 +68,6 @@ export type MessageStatusSummary = {
   failedCount: number;
 };
 
-export type EmailType = 'NODEMAILER' | 'POSTMARK';
-
 export type MessageChannelConfigBase = {
   channelType: ChannelType;
 };
@@ -82,7 +80,6 @@ export type SmsMsgChannelConfig = MessageChannelConfigBase & {
 export type MktSmsMsgChannelConfig = SmsMsgChannelConfig;
 
 export type EmailMsgChannelConfig = MessageChannelConfigBase & {
-  emailType: EmailType;
   content: string;
 };
 

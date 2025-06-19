@@ -43,11 +43,6 @@ export enum ChannelType {
   MKTEMAIL = "MKTEMAIL",
 }
 
-// 邮件类型枚举
-export enum EmailType {
-  NODEMAILER = "NODEMAILER",
-  POSTMARK = "POSTMARK",
-}
 export type MessageChannelConfig =
   | SmsMsgChannelConfig
   | MktSmsMsgChannelConfig
@@ -91,18 +86,6 @@ export class SmsMsgChannelConfig extends SmsMsgChannelConfigBase {}
 export class MktSmsMsgChannelConfig extends SmsMsgChannelConfigBase {}
 
 export class EmailMsgChannelConfigBase extends MessageChannelConfigBase {
-  /**
-   * 邮件类型
-   */
-  @IsNotEmpty()
-  @IsEnum(EmailType)
-  @ApiProperty({
-    enum: EmailType,
-    enumName: "EmailType",
-  })
-  @Prop()
-  emailType!: EmailType;
-
   /**
    * 邮件内容
    */

@@ -115,11 +115,11 @@ export class MessageService {
 
           break;
         }
-        //使用邮件时需要传递邮件类型和邮件内容
+        //使用邮件时需要传递邮件内容
         case ChannelType.EMAIL:
         case ChannelType.MKTEMAIL: {
           const emailConifg = config as EmailMsgChannelConfigBase;
-          if (!emailConifg || !emailConifg.emailType || !emailConifg.content) {
+          if (!emailConifg || !emailConifg.content) {
             throw new BadRequestException({
               code: errCodes.VALIDATE_FAILED,
               message: `Invalid channel config ${config.channelType}`,
@@ -288,9 +288,7 @@ export class MessageService {
         }
         case ChannelType.EMAIL:
         case ChannelType.MKTEMAIL: {
-          const emailConifg = config as EmailMsgChannelConfigBase;
           const provider = await this.providerService.getByEmailType(
-            emailConifg.emailType,
             config.channelType == ChannelType.EMAIL ? "email" : "marketEmail",
             projectId,
           );
