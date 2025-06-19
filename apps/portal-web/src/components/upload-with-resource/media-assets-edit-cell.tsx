@@ -16,6 +16,7 @@ import {
 } from "@/components/data-table";
 import { FilePreview } from "@/components/file-preview";
 import type { Asset, MediaAssets } from "@/features/character/types";
+import { type PresetLabelKey } from "@/features/resource-label";
 
 import { FormUploadWithResource } from "./form-upload-with-resource";
 import { type ResourceSelectType } from "./resource-select-modal";
@@ -38,6 +39,7 @@ export interface MediaAssetData {
   label: string;
   field: string;
   mediaAssets: MediaAssets;
+  presetLabelKeys?: PresetLabelKey[];
 }
 
 export type MediaAssetsFormData = Partial<
@@ -158,6 +160,8 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
         uploadItemClassName="size-24"
         name={`${field}.${assetType}` as Path<T>}
         hashFile
+        syncResource
+        presetLabelKeys={item.presetLabelKeys}
         onUploadResult={(files) => {
           if (files.length > 0) {
             const uploadedFile = files[0];

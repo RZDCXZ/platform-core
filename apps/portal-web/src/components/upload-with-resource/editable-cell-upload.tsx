@@ -20,6 +20,7 @@ interface EditableCellUploadWithResourceProps extends EditableCellUploadProps {
   uploadInputClassName?: string;
   uploadItemClassName?: string;
   uploadItemPreviewClassName?: string;
+  syncResource?: boolean;
 }
 
 export function EditableCellUploadWithResource({
@@ -28,6 +29,7 @@ export function EditableCellUploadWithResource({
   uploadInputClassName,
   uploadItemClassName,
   uploadItemPreviewClassName,
+  syncResource = false,
   ...rest
 }: EditableCellUploadWithResourceProps) {
   const onSelectedRef = useRef<((url: string) => void) | undefined>(undefined);
@@ -60,6 +62,8 @@ export function EditableCellUploadWithResource({
           uploadMediaCustomActions: customActions,
           hashFile: true,
           dir: rest.editorProps?.dir ?? `portal/${rest.columnId}`,
+          syncResource,
+          labelKeys: presetLabelKeys,
         }}
         uploadInputClassName={uploadInputClassName}
         uploadItemClassName={uploadItemClassName}

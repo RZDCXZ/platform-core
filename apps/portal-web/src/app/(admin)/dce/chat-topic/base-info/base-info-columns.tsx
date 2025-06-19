@@ -61,6 +61,7 @@ export const getBaseInfoColumns = ({
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         presetLabelKeys={[PresetLabelKey.CHAT_TOPIC_AVATAR]}
+        syncResource
         columnId="avatarUrl"
         editorProps={{
           accept: "image/*",
@@ -86,6 +87,7 @@ export const getBaseInfoColumns = ({
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         presetLabelKeys={[PresetLabelKey.CHAT_TOPIC_COVER]}
+        syncResource
         columnId="coverImageUrl"
         editorProps={{
           accept: "image/*",

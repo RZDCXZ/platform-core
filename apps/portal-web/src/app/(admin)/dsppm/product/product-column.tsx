@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import { capabilitiesOptions, type Product } from "@/features/product";
+import { PresetLabelKey } from "@/features/resource-label";
 
 import { editProductSchema } from "./schema";
 
@@ -153,31 +154,37 @@ export const getProductColumns = ({
           label: "聚焦图标",
           field: "focusIcon",
           mediaAssets: row.original.media?.focusIcon || {},
+          presetLabelKeys: [PresetLabelKey.PRODUCT_FOCUS_ICON],
         },
         {
           label: "图标",
           field: "icon",
           mediaAssets: row.original.media?.icon || {},
+          presetLabelKeys: [PresetLabelKey.PRODUCT_ICON],
         },
         {
           label: "灰色图标",
           field: "greyIcon",
           mediaAssets: row.original.media?.greyIcon || {},
+          presetLabelKeys: [PresetLabelKey.PRODUCT_GRAY_ICON],
         },
         {
           label: "正面",
           field: "portrait",
           mediaAssets: row.original.media?.portrait || {},
+          presetLabelKeys: [PresetLabelKey.PRODUCT_FRONT_VIEW],
         },
         {
           label: "45°角",
           field: "portraitAlt",
           mediaAssets: row.original.media?.portraitAlt || {},
+          presetLabelKeys: [PresetLabelKey.PRODUCT_ANGLE_VIEW],
         },
         {
           label: "配对",
           field: "pairing",
           mediaAssets: row.original.media?.pairing || {},
+          presetLabelKeys: [PresetLabelKey.PRODUCT_PAIRING_VIDEO],
         },
       ];
 

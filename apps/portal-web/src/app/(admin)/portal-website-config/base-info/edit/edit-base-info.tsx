@@ -8,6 +8,7 @@ import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
+import { PresetLabelKey } from "@/features/resource-label";
 
 import { useEditPortalBaseInfo } from "./use-edit-base-info";
 
@@ -29,6 +30,8 @@ export function EditPortalBaseInfo() {
               listType="media"
               mode="media"
               name="logo"
+              syncResource
+              labelKeys={[PresetLabelKey.PORTAL_LOGO]}
               className="mb-[-20px]"
               uploadInputClassName="w-[320px] h-[106px] rounded bg-[#1E23281A] border-0"
               uploadItemClassName="w-[320px] h-[106px] rounded border-0"

@@ -41,6 +41,8 @@ export type FileUploadProps = HTMLAttributes<HTMLDivElement> &
     hashFile?: boolean;
     errorInfo?: { name: string; message: string } | null;
     onClearError?: () => void;
+    syncResource?: boolean; // Whether to sync to resource library, default false
+    labelKeys?: string | string[]; // Label keys for resource sync
   };
 
 function FileUpload({
@@ -68,6 +70,8 @@ function FileUpload({
   hashFile,
   errorInfo,
   onClearError,
+  syncResource,
+  labelKeys,
   ...props
 }: FileUploadProps) {
   const [uploads, setUploads] = useState<UploadsState>({});
@@ -141,6 +145,10 @@ function FileUpload({
           params={{
             dir,
             hashFile,
+            syncResource,
+            labelKeys: Array.isArray(labelKeys)
+              ? labelKeys.join(",")
+              : labelKeys,
           }}
           sendWithFormData
           // 这里应该是uploady的bug，传入参数为false的时候并不会改变它的行为，必须是用undefined或者非undefined的来判断

@@ -2,16 +2,17 @@
 
 import { Trash2 } from "lucide-react";
 
-import type { UpdateFieldDto } from "@/components/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
   EditableCellSelect,
+  type UpdateFieldDto,
 } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import type { PortalApp } from "@/features/portal-website-config";
+import { PresetLabelKey } from "@/features/resource-label";
 import { permissions } from "@/lib/route";
 
 import { portalAppEditSchema } from "./schema";
@@ -29,6 +30,8 @@ export const getPortalAppEditColumns = ({
     cell: ({ row, getValue, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
+        presetLabelKeys={[PresetLabelKey.PORTAL_APP_ICON]}
+        syncResource
         columnId="icon"
         editorProps={{
           defaultFiles: getValue() ? [getValue()] : [],

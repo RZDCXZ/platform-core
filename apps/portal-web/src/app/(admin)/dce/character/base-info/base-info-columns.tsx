@@ -74,6 +74,7 @@ export const getBaseInfoColumns = ({
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         presetLabelKeys={[PresetLabelKey.CHARACTER_AVATAR]}
+        syncResource
         columnId="avatar"
         editorProps={{
           accept: "image/*",
@@ -99,6 +100,7 @@ export const getBaseInfoColumns = ({
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         presetLabelKeys={[PresetLabelKey.CHARACTER_PORTRAIT_PHOTO]}
+        syncResource
         columnId="portraitPhotoUrl"
         editorProps={{
           accept: "image/*",
@@ -313,21 +315,25 @@ export const getBaseInfoColumns = ({
           label: "头像",
           field: "avatar",
           mediaAssets: row.original.mediaAssets?.avatar || {},
+          presetLabelKeys: [PresetLabelKey.CHARACTER_AVATAR],
         },
         {
           label: "广告头像",
           field: "advertiseAvatar",
           mediaAssets: row.original.mediaAssets?.advertiseAvatar || {},
+          presetLabelKeys: [PresetLabelKey.CHARACTER_AD_AVATAR],
         },
         {
           label: "肖像图",
           field: "portrait",
           mediaAssets: row.original.mediaAssets?.portrait || {},
+          presetLabelKeys: [PresetLabelKey.CHARACTER_PORTRAIT_PHOTO],
         },
         {
           label: "背景",
           field: "background",
           mediaAssets: row.original.mediaAssets?.background || {},
+          presetLabelKeys: [PresetLabelKey.CHARACTER_BACKGROUND],
         },
       ];
 

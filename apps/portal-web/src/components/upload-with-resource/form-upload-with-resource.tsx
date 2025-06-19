@@ -89,6 +89,8 @@ export function FormUploadWithResource<T extends FieldValues>({
     <>
       <FormUpload
         {...rest}
+        syncResource
+        labelKeys={presetLabelKeys}
         onUploadResult={(files) => {
           rest.onUploadResult?.(files);
           if (files.length) {
