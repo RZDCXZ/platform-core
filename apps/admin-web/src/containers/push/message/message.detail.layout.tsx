@@ -40,13 +40,8 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
   // 请求未结束
   if (loading) return <Spin />;
   const handleAction = async (id: string) => {
-    if (data.deleteAt) {
-      await restoreMessage(id);
-      message.success('恢复删除成功');
-    } else {
-      await deleteMessage(id);
-      message.success('删除成功');
-    }
+    await deleteMessage(id);
+    message.success('删除成功');
 
     navigate('/push/messages');
   };
@@ -65,7 +60,7 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
     }
   };
 
-  const isStatusValidForDelete = ['DRAFT', 'EXPIRED', 'PENDING'].includes(data?.messageStatus ?? '');
+  const isStatusValidForDelete = ['DRAFT', 'EXPIRED', 'FAILED'].includes(data?.messageStatus ?? '');
   const isStatusValidForRecall = ['SENDING', 'PENDING'].includes(data?.messageStatus ?? '');
 
   const operators: OperatorProps[] = [
@@ -84,14 +79,8 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
       disabled: !isStatusValidForRecall || !!data.deleteAt,
     },
     {
-      customOp: (
-        <DeleteOperator
-          func={() => handleAction(id)}
-          disabled={!isStatusValidForDelete}
-          isDeleted={data.deleteAt ? true : false}
-        />
-      ),
-      disabled: !isStatusValidForDelete,
+      customOp: <DeleteOperator func={() => handleAction(id)} disabled={!isStatusValidForDelete || !!data.deleteAt} />,
+      disabled: !isStatusValidForDelete || !!data.deleteAt,
     },
   ];
 
