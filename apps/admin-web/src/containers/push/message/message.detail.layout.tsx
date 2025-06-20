@@ -3,14 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
 
 import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import {
-  deleteMessage,
-  getErrorMessage,
-  getMessage,
-  Message,
-  recallMessage,
-  restoreMessage,
-} from 'src/features/push/message';
+import { deleteMessage, getErrorMessage, getMessage, Message, recallMessage } from 'src/features/push/message';
 import { ymdhms } from 'src/lib/lang/time';
 import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
 

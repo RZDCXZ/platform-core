@@ -5,6 +5,8 @@ import zhCN from 'antd/locale/zh_CN';
 import React, { Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 
+import '@ant-design/v5-patch-for-react-19';
+
 import App from './app';
 
 import './app.css';

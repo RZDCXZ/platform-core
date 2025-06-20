@@ -55,7 +55,7 @@ const TunedLLMEditorPage: React.FC = () => {
   const onFailure = (err: ApiError) => {
     const ne = passPalApiErrors(err, tunedLLMApiErrorMap);
     if (ne.keys) {
-      ne.keys.forEach((key) => form.setFields([{ name: key, errors: [ne.message[key]] }]));
+      ne.keys.forEach((key) => form.setFields([{ name: key as any, errors: [ne.message[key]] }]));
     } else {
       message.error(ne.message as string);
     }

@@ -1,7 +1,7 @@
 import { DownOutlined } from '@ant-design/icons';
 import type { MenuProps } from 'antd';
 import { Avatar, Button, Descriptions, Dropdown, Popconfirm, Space, Typography } from 'antd';
-import { ItemType } from 'antd/es/menu/hooks/useItems';
+import { ItemType } from 'antd/es/menu/interface';
 import { isEmpty } from 'lodash';
 import React, { ReactNode, type JSX } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';

@@ -7,6 +7,7 @@ export type DistrictSelectProps = CascaderProps & {};
 
 export function DistrictSelect(props: DistrictSelectProps) {
   const data = useCascaderAreaData();
+  // @ts-ignore
   return <Cascader placeholder="所在地区" changeOnSelect expandTrigger="hover" options={data} {...props} />;
 }
 

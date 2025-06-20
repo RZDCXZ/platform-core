@@ -36,6 +36,7 @@ export function NamespaceCascaderSelect(props: NamespaceSelectProps) {
   const treeData = cascadeList(ns);
 
   return (
+    // @ts-ignore
     <Cascader
       placeholder="所属部门"
       changeOnSelect
