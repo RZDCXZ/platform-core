@@ -4,6 +4,56 @@ import { concat } from 'lodash';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import {
+  clearCollections,
+  cookAccessPolicy,
+  cookAchievementProgress,
+  cookAchievements,
+  cookAchievementTypes,
+  cookAdminUsers,
+  cookCampaigns,
+  cookDeviceAuth,
+  cookDeviceGiftCards,
+  cookDeviceLogs,
+  cookDeviceMfrs,
+  cookDevices,
+  cookDeviceSellers,
+  cookDeviceSeries,
+  cookDingGuaGua,
+  cookEinstein,
+  cookElsa,
+  cookEmployee,
+  cookFeedbacks,
+  cookHourlyCharAgg,
+  cookHourlyCharAggLegacy,
+  cookJudyHopps,
+  cookLeads,
+  cookMaterials,
+  cookNamespaces,
+  cookOrders,
+  cookPartnerUsers,
+  cookPayments,
+  cookPeppaPig,
+  cookPlans,
+  cookPresetPrompts,
+  cookProducts,
+  cookProjects,
+  cookPublishMessages,
+  cookReports,
+  cookResellers,
+  cookStockExpert,
+  cookSubscriptions,
+  cookUsers,
+  cookVirtualDevices,
+} from 'src/features/mock';
+import { cookChatTopics } from 'src/features/mock/mock/chat-topics';
+import { cookDeviceLogBackups } from 'src/features/mock/mock/device-log-backup';
+import { cookDiscountOrderTickets } from 'src/features/mock/mock/discount-order-ticket';
+import { cookFigurines } from 'src/features/mock/mock/figurine';
+import { cookFigurineCards } from 'src/features/mock/mock/figurine-card';
+import { cookFigurineCardGenRecords } from 'src/features/mock/mock/figurine-card-gen-record';
+import { cookPartner } from 'src/features/mock/mock/partner';
+import { cookPortalWebsiteConfig } from 'src/features/mock/mock/portal';
 import { cookDeliveryRecords } from 'src/features/mock/mock/push/delivery-record';
 import { cookPushDevices } from 'src/features/mock/mock/push/device';
 import { cookPushMessages } from 'src/features/mock/mock/push/message';
@@ -11,6 +61,9 @@ import { cookPushProjects } from 'src/features/mock/mock/push/project';
 import { cookPushProviders } from 'src/features/mock/mock/push/provider';
 import { cookRecipients } from 'src/features/mock/mock/push/recipient';
 import { cookSMSTemplates } from 'src/features/mock/mock/push/sms-template';
+import { cookResource } from 'src/features/mock/mock/resource';
+import { cookResourceLabel } from 'src/features/mock/mock/resourceLabel';
+import { cookUserFigurineTokens } from 'src/features/mock/mock/user-figurine-token';
 import { useSlice } from 'src/lib/react-slice';
 
 type Step = {
@@ -34,126 +87,126 @@ type StepFailedPayload = {
 
 const initState: State = {
   steps: [
-    // { id: 'clear-collections', name: '清理数据库', status: 'waiting', handle: clearCollections },
-    // { id: 'init-namespaces', name: '初始化组织架构', status: 'waiting', handle: cookNamespaces },
-    // { id: 'init-users', name: '初始化 C 端用户', status: 'waiting', handle: cookUsers },
-    // { id: 'init-admins', name: '初始化管理员', status: 'waiting', handle: cookAdminUsers },
-    // { id: 'init-employee', name: '初始化内部员工', status: 'waiting', handle: cookEmployee },
-    // { id: 'init-partner-user', name: '初始化合作伙伴用户', status: 'waiting', handle: cookPartnerUsers },
-    // { id: 'init-device-series', name: '初始化设备系列模型', status: 'waiting', handle: cookDeviceSeries },
-    // { id: 'init-device-sellers', name: '初始化设备销售渠道', status: 'waiting', handle: cookDeviceSellers },
-    // { id: 'init-device-mfrs', name: '初始化设备生产商', status: 'waiting', handle: cookDeviceMfrs },
-    // { id: 'init-achievement-types', name: '初始化成就分类', status: 'waiting', handle: cookAchievementTypes },
-    // { id: 'init-achievements', name: '初始化成就', status: 'waiting', handle: cookAchievements },
-    // { id: 'init-preset-prompts', name: '初始化预设提示词', status: 'waiting', handle: cookPresetPrompts },
-    // {
-    //   id: 'init-characters',
-    //   name: '初始化角色',
-    //   status: 'waiting',
-    //   handle: async () => {
-    //     await Promise.all([
-    //       cookPeppaPig(),
-    //       cookEinstein(),
-    //       cookElsa(),
-    //       cookJudyHopps(),
-    //       cookStockExpert(),
-    //       cookDingGuaGua(),
-    //     ]);
-    //   },
-    // },
-    // { id: 'init-chat-topics', name: '初始化聊天主题', status: 'waiting', handle: cookChatTopics },
-    // { id: 'init-figurine', name: '初始化小塑像', status: 'waiting', handle: cookFigurines },
-    // { id: 'init-figurineCard', name: '初始化F卡', status: 'waiting', handle: cookFigurineCards },
-    // { id: 'init-user-figurine-token', name: '初始化UFT', status: 'waiting', handle: cookUserFigurineTokens },
-    // {
-    //   id: 'init-figurineCardGenRecord',
-    //   name: '初始化F卡生成记录',
-    //   status: 'waiting',
-    //   handle: cookFigurineCardGenRecords,
-    // },
-    // { id: 'init-virtual-devices', name: '初始化虚拟设备', status: 'waiting', handle: cookVirtualDevices },
-    // { id: 'init-achievement-progress', name: '初始化成就进度', status: 'waiting', handle: cookAchievementProgress },
-    // { id: 'init-devices', name: '初始化物理设备', status: 'waiting', handle: cookDevices },
-    // { id: 'init-device-auth', name: '初始化设备绑定', status: 'waiting', handle: cookDeviceAuth },
-    // { id: 'init-device-logs', name: '初始化日志', status: 'waiting', handle: cookDeviceLogs },
-    // { id: 'init-reports', name: '初始化报告', status: 'waiting', handle: cookReports },
-    // { id: 'init-plans', name: '初始化套餐', status: 'waiting', handle: cookPlans },
-    // { id: 'init-subscriptions', name: '初始化订阅记录', status: 'waiting', handle: cookSubscriptions },
-    // { id: 'init-orders', name: '初始化订单', status: 'waiting', handle: cookOrders },
-    // { id: 'init-payments', name: '初始化支付记录', status: 'waiting', handle: cookPayments },
-    // { id: 'init-products', name: '初始化产品', status: 'waiting', handle: cookProducts },
-    // { id: 'init-materials', name: '初始化物料', status: 'waiting', handle: cookMaterials },
-    // { id: 'init-resellers', name: '初始化经销商', status: 'waiting', handle: cookResellers },
-    // { id: 'init-leads', name: '初始化订阅邮箱', status: 'waiting', handle: cookLeads },
-    // { id: 'init-publish-message', name: '初始化通知', status: 'waiting', handle: cookPublishMessages },
-    // { id: 'init-project', name: '初始化项目', status: 'waiting', handle: cookProjects },
-    // {
-    //   id: 'init-DiscountOrderTickets',
-    //   name: '初始化赠送订单申请',
-    //   status: 'waiting',
-    //   handle: cookDiscountOrderTickets,
-    // },
-    // {
-    //   id: 'init-feedbacks',
-    //   name: '初始化反馈',
-    //   status: 'waiting',
-    //   handle: cookFeedbacks,
-    // },
-    // {
-    //   id: 'init-campaigns',
-    //   name: '初始化促销',
-    //   status: 'waiting',
-    //   handle: cookCampaigns,
-    // },
-    // { id: 'init-dgcs', name: '初始化设备礼品卡', status: 'waiting', handle: cookDeviceGiftCards },
-    // {
-    //   id: 'init-hourly-character-aggregations-legacy',
-    //   name: '初始化日活数据',
-    //   status: 'waiting',
-    //   handle: cookHourlyCharAggLegacy,
-    // },
-    // {
-    //   id: 'init-hourly-character-aggregations',
-    //   name: '初始化日活数据看板',
-    //   status: 'waiting',
-    //   handle: cookHourlyCharAgg,
-    // },
-    // {
-    //   id: 'init-access-policy',
-    //   name: '初始化访问策略',
-    //   status: 'waiting',
-    //   handle: cookAccessPolicy,
-    // },
-    // {
-    //   id: 'init-device-log-backup',
-    //   name: '初始化日志存档',
-    //   status: 'waiting',
-    //   handle: cookDeviceLogBackups,
-    // },
-    // {
-    //   id: 'init-partner',
-    //   name: '初始化合作伙伴',
-    //   status: 'waiting',
-    //   handle: cookPartner,
-    // },
-    // {
-    //   id: 'init-resource-label',
-    //   name: '初始化标签',
-    //   status: 'waiting',
-    //   handle: cookResourceLabel,
-    // },
-    // {
-    //   id: 'init-resource',
-    //   name: '初始化资源',
-    //   status: 'waiting',
-    //   handle: cookResource,
-    // },
-    // {
-    //   id: 'init-portal-website-config',
-    //   name: '初始化 Portal 设置',
-    //   status: 'waiting',
-    //   handle: cookPortalWebsiteConfig,
-    // },
+    { id: 'clear-collections', name: '清理数据库', status: 'waiting', handle: clearCollections },
+    { id: 'init-namespaces', name: '初始化组织架构', status: 'waiting', handle: cookNamespaces },
+    { id: 'init-users', name: '初始化 C 端用户', status: 'waiting', handle: cookUsers },
+    { id: 'init-admins', name: '初始化管理员', status: 'waiting', handle: cookAdminUsers },
+    { id: 'init-employee', name: '初始化内部员工', status: 'waiting', handle: cookEmployee },
+    { id: 'init-partner-user', name: '初始化合作伙伴用户', status: 'waiting', handle: cookPartnerUsers },
+    { id: 'init-device-series', name: '初始化设备系列模型', status: 'waiting', handle: cookDeviceSeries },
+    { id: 'init-device-sellers', name: '初始化设备销售渠道', status: 'waiting', handle: cookDeviceSellers },
+    { id: 'init-device-mfrs', name: '初始化设备生产商', status: 'waiting', handle: cookDeviceMfrs },
+    { id: 'init-achievement-types', name: '初始化成就分类', status: 'waiting', handle: cookAchievementTypes },
+    { id: 'init-achievements', name: '初始化成就', status: 'waiting', handle: cookAchievements },
+    { id: 'init-preset-prompts', name: '初始化预设提示词', status: 'waiting', handle: cookPresetPrompts },
+    {
+      id: 'init-characters',
+      name: '初始化角色',
+      status: 'waiting',
+      handle: async () => {
+        await Promise.all([
+          cookPeppaPig(),
+          cookEinstein(),
+          cookElsa(),
+          cookJudyHopps(),
+          cookStockExpert(),
+          cookDingGuaGua(),
+        ]);
+      },
+    },
+    { id: 'init-chat-topics', name: '初始化聊天主题', status: 'waiting', handle: cookChatTopics },
+    { id: 'init-figurine', name: '初始化小塑像', status: 'waiting', handle: cookFigurines },
+    { id: 'init-figurineCard', name: '初始化F卡', status: 'waiting', handle: cookFigurineCards },
+    { id: 'init-user-figurine-token', name: '初始化UFT', status: 'waiting', handle: cookUserFigurineTokens },
+    {
+      id: 'init-figurineCardGenRecord',
+      name: '初始化F卡生成记录',
+      status: 'waiting',
+      handle: cookFigurineCardGenRecords,
+    },
+    { id: 'init-virtual-devices', name: '初始化虚拟设备', status: 'waiting', handle: cookVirtualDevices },
+    { id: 'init-achievement-progress', name: '初始化成就进度', status: 'waiting', handle: cookAchievementProgress },
+    { id: 'init-devices', name: '初始化物理设备', status: 'waiting', handle: cookDevices },
+    { id: 'init-device-auth', name: '初始化设备绑定', status: 'waiting', handle: cookDeviceAuth },
+    { id: 'init-device-logs', name: '初始化日志', status: 'waiting', handle: cookDeviceLogs },
+    { id: 'init-reports', name: '初始化报告', status: 'waiting', handle: cookReports },
+    { id: 'init-plans', name: '初始化套餐', status: 'waiting', handle: cookPlans },
+    { id: 'init-subscriptions', name: '初始化订阅记录', status: 'waiting', handle: cookSubscriptions },
+    { id: 'init-orders', name: '初始化订单', status: 'waiting', handle: cookOrders },
+    { id: 'init-payments', name: '初始化支付记录', status: 'waiting', handle: cookPayments },
+    { id: 'init-products', name: '初始化产品', status: 'waiting', handle: cookProducts },
+    { id: 'init-materials', name: '初始化物料', status: 'waiting', handle: cookMaterials },
+    { id: 'init-resellers', name: '初始化经销商', status: 'waiting', handle: cookResellers },
+    { id: 'init-leads', name: '初始化订阅邮箱', status: 'waiting', handle: cookLeads },
+    { id: 'init-publish-message', name: '初始化通知', status: 'waiting', handle: cookPublishMessages },
+    { id: 'init-project', name: '初始化项目', status: 'waiting', handle: cookProjects },
+    {
+      id: 'init-DiscountOrderTickets',
+      name: '初始化赠送订单申请',
+      status: 'waiting',
+      handle: cookDiscountOrderTickets,
+    },
+    {
+      id: 'init-feedbacks',
+      name: '初始化反馈',
+      status: 'waiting',
+      handle: cookFeedbacks,
+    },
+    {
+      id: 'init-campaigns',
+      name: '初始化促销',
+      status: 'waiting',
+      handle: cookCampaigns,
+    },
+    { id: 'init-dgcs', name: '初始化设备礼品卡', status: 'waiting', handle: cookDeviceGiftCards },
+    {
+      id: 'init-hourly-character-aggregations-legacy',
+      name: '初始化日活数据',
+      status: 'waiting',
+      handle: cookHourlyCharAggLegacy,
+    },
+    {
+      id: 'init-hourly-character-aggregations',
+      name: '初始化日活数据看板',
+      status: 'waiting',
+      handle: cookHourlyCharAgg,
+    },
+    {
+      id: 'init-access-policy',
+      name: '初始化访问策略',
+      status: 'waiting',
+      handle: cookAccessPolicy,
+    },
+    {
+      id: 'init-device-log-backup',
+      name: '初始化日志存档',
+      status: 'waiting',
+      handle: cookDeviceLogBackups,
+    },
+    {
+      id: 'init-partner',
+      name: '初始化合作伙伴',
+      status: 'waiting',
+      handle: cookPartner,
+    },
+    {
+      id: 'init-resource-label',
+      name: '初始化标签',
+      status: 'waiting',
+      handle: cookResourceLabel,
+    },
+    {
+      id: 'init-resource',
+      name: '初始化资源',
+      status: 'waiting',
+      handle: cookResource,
+    },
+    {
+      id: 'init-portal-website-config',
+      name: '初始化 Portal 设置',
+      status: 'waiting',
+      handle: cookPortalWebsiteConfig,
+    },
     {
       id: 'init-push-projects',
       name: '初始化 PUSH 项目',
