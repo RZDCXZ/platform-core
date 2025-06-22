@@ -87,6 +87,14 @@ export class MktSmsMsgChannelConfig extends SmsMsgChannelConfigBase {}
 
 export class EmailMsgChannelConfigBase extends MessageChannelConfigBase {
   /**
+   * 邮件标题
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  title!: string;
+
+  /**
    * 邮件内容
    */
   @IsNotEmpty()

@@ -80,6 +80,7 @@ export type SmsMsgChannelConfig = MessageChannelConfigBase & {
 export type MktSmsMsgChannelConfig = SmsMsgChannelConfig;
 
 export type EmailMsgChannelConfig = MessageChannelConfigBase & {
+  title: string;
   content: string;
 };
 

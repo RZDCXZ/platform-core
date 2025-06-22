@@ -177,6 +177,7 @@ const MessageEditor: React.FC = () => {
               return {
                 ...baseConfig,
                 channelConfig: {
+                  title: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).title,
                   content: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).content,
                 },
               };
