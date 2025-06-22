@@ -2,7 +2,7 @@ import { fakerZH_CN as faker } from '@faker-js/faker';
 
 import { createPushProject, CreatePushProjectDto } from 'src/features/push/project';
 
-export const cookPushProjects = async (count: number = 30) => {
+export const cookPushProjects = async (count: number = 10) => {
   await Promise.all(
     Array.from({ length: count }).map(async () => {
       const dto: CreatePushProjectDto = {

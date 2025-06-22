@@ -17,6 +17,9 @@ export const settings = env({
     username: "admin",
     password: "Hai12345",
   },
+  auth: {
+    endpoint: "http://localhost:9527",
+  },
   access: {
     control: {
       file: "access.yaml",
@@ -30,5 +33,8 @@ export const settings = env({
     // encryptSecret 必须是16位、24位或32位字符,否则不能正确解密
     secret: "EncryptSecretAES",
     salt: "EncryptSalt",
+  },
+  authentication: {
+    key: "root-session-key",
   },
 });

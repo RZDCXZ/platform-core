@@ -58,6 +58,7 @@ export const cookDeliveryRecords = async (count: number = 50) => {
             retryCount: faker.number.int({ min: 0, max: 5 }),
             retryAt: faker.date.soon(),
             jobId: faker.string.uuid(),
+            channelType: message.channelConfig[0].channelType,
           };
           await createPushDeliveryRecord(dto);
         })

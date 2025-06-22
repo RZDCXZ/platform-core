@@ -38,7 +38,6 @@ export class DeviceService {
       const device = await this.get(id);
       projectId = device?.project.id;
     }
-
     if (dto.userId) {
       const user = await getUser({ path: { userId: dto.userId } });
       if (user.response.status !== HttpStatus.OK) {
