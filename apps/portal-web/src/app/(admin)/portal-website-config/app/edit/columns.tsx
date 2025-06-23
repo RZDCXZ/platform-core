@@ -43,6 +43,8 @@ export const getPortalAppEditColumns = ({
         schema={portalAppEditSchema.shape.icon}
         table={table}
         updateField={handleUpdate}
+        uploadInputClassName="w-19 h-19 bg-[#1E23281A] border-0"
+        uploadItemClassName="w-19 h-19 border-0"
       />
     ),
   }),
