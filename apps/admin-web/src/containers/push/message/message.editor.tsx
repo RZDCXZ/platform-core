@@ -84,16 +84,30 @@ const MessageEditor: React.FC = () => {
     if (ne.keys) {
       ne.keys.forEach((key) => {
         if (key.startsWith('channelConfig')) {
-          // 处理channelConfig相关的错误
-          message.error(err.message);
+          // 处理channelConfig相关的错误，显示具体的错误信息
+          const errorMessage = ne.message[key] || err.message;
+
+          // 如果是渠道配置数组的错误，尝试定位到具体的表单字段
+          if (key.includes('[') && key.includes(']')) {
+            const fieldPath = key.split('.');
+            form.setFields([{ name: fieldPath, errors: [errorMessage] }]);
+          } else {
+            message.error(`渠道配置错误: ${errorMessage}`);
+          }
+        } else if (key === 'general') {
+          // 全局错误直接显示
+          message.error(ne.message[key]);
         } else {
-          // 处理其他错误
+          // 处理其他字段错误
           const fieldName = key.includes('.') ? key.split('.') : key;
-          form.setFields([{ name: fieldName, errors: [ne.message[key]] }]);
+          const errorMessage = ne.message[key] || '验证失败';
+          form.setFields([{ name: fieldName, errors: [errorMessage] }]);
         }
       });
     } else {
-      message.error(ne.message as string);
+      // 如果没有具体的字段错误，显示通用错误消息
+      const errorMessage = (ne.message as string) || err.message || '操作失败，请重试';
+      message.error(errorMessage);
     }
   };
 

@@ -73,11 +73,11 @@ export class MessageService {
           if (!smsConifg || !smsConifg.signature || !smsConifg.smsTemplateId) {
             throw new BadRequestException({
               code: errCodes.VALIDATE_FAILED,
-              message: `Invalid channel config ${config.channelType}`,
+              message: `${config.channelType} channel requires signature and SMS template ID to be configured.`,
               details: [
                 {
                   field: "channelConfig",
-                  message: `Invalid channel config ${config.channelType}`,
+                  message: `${config.channelType} channel requires signature and SMS template ID to be configured.`,
                 },
               ],
             });
@@ -88,8 +88,8 @@ export class MessageService {
           );
           if (!smsTemplate || projectId !== smsTemplate.project.id) {
             throw new ConflictException({
-              code: errCodes.VALIDATE_FAILED,
-              message: `TemplateId ${smsConifg.smsTemplateId} is not in the project's templateId list`,
+              code: errCodes.SMS_TEMPLATE_NOT_BELONG_PROJECT,
+              message: `SMS template "${smsConifg.smsTemplateId}" does not belong to the selected project or does not exist.`,
             });
           }
           //签名是否在提供商中存在
@@ -102,12 +102,13 @@ export class MessageService {
 
           if (!signatureList?.includes(smsConifg.signature)) {
             throw new ConflictException({
-              code: errCodes.VALIDATE_FAILED,
-              message: `Signature ${smsConifg.signature} is not in the provider's signature list`,
+              code: errCodes.SMS_SIGNATURE_NOT_IN_PROVIDER,
+              message: `Signature "${smsConifg.signature}" is not available in provider "${smsTemplate.provider.name}". Available signatures: ${signatureList?.join(", ") || "none"}.`,
               details: [
                 {
                   field: "channelConfig",
-                  message: `Signature ${smsConifg.signature} is not in the provider's signature list`,
+                  message:
+                    "Please select a valid signature from the provider's signature list.",
                 },
               ],
             });
@@ -122,11 +123,11 @@ export class MessageService {
           if (!emailConifg || !emailConifg.content) {
             throw new BadRequestException({
               code: errCodes.VALIDATE_FAILED,
-              message: `Invalid channel config ${config.channelType}`,
+              message: `${config.channelType} channel configuration is incomplete. Email content is required.`,
               details: [
                 {
                   field: "channelConfig",
-                  message: `Invalid channel config ${config.channelType}`,
+                  message: `${config.channelType} channel configuration is incomplete. Email content is required.`,
                 },
               ],
             });
@@ -161,13 +162,13 @@ export class MessageService {
 
       if (invalidRecipients.length > 0) {
         throw new BadRequestException({
-          code: errCodes.VALIDATE_FAILED,
-          message: `Recipients ${invalidRecipients.join(
+          code: errCodes.RECIPIENT_NOT_BELONG_PROJECT,
+          message: `Invalid recipients found: ${invalidRecipients.join(
             ", ",
-          )} do not belong to project ${projectId}`,
+          )}. Please ensure all recipients belong to the selected project.`,
           details: invalidRecipients.map((recipientId) => ({
             field: "recipient",
-            message: `Recipient ${recipientId} does not belong to project ${projectId}`,
+            message: `Recipient ${recipientId} does not belong to the selected project or does not exist.`,
           })),
         });
       }
