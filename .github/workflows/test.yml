@@ -141,7 +141,7 @@ jobs:
               echo "----------------------------------------"
               echo "文件名: $file"
               echo "变动内容:"
-              git diff -- "$file"
+              git --no-pager diff -- "$file"
               echo "----------------------------------------"
             done
 
@@ -149,7 +149,7 @@ jobs:
           else
             echo "✅ 所有 openapi.json 文件均未发生变化。"
           fi
-          
+
           for SERVICE in "${SERVICES[@]}"; do
             echo "🔍 Checking $SERVICE..."
       
