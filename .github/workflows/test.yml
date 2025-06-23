@@ -136,11 +136,12 @@ jobs:
       
             APP_PATH="apps/$SERVICE"
             SDK_PATH="packages/${SERVICE}-sdk-ts"
+            OPEN_API_FILE="$APP_PATH/openapi.json"
             FILTER="@haivivi/$SERVICE"
       
             echo "👉 Checking openapi.json"
             cd "$APP_PATH"
-            if git diff --name-only | grep openapi.json; then
+            if git diff --name-only | grep "$OPEN_API_FILE"; then
               echo "❌ openapi.json for $SERVICE does not match the code."
               exit 1
             else
