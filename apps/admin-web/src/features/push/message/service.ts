@@ -171,7 +171,11 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
     recipient: '未找到有效的收件人，请检查收件人配置或项目设置',
   },
   NO_DELIVERY_RECORD_CREATED: {
-    general: '无法创建投递记录，请检查渠道配置和收件人信息是否匹配',
+    general: '无法创建投递记录，请检查渠道配置和收件人联系方式',
+  },
+  RECIPIENT_MISSING_CONTACT_INFO: {
+    recipient: '部分收件人缺少必要的联系方式（手机号或邮箱），请补充完整后重试',
+    general: '收件人信息不完整：部分收件人缺少与所选渠道对应的联系方式',
   },
   VALIDATE_FAILED: {
     'publish': '是否发布必须填写',
