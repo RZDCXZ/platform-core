@@ -196,7 +196,6 @@ export class PlanDoc {
    */
   @IsOptional()
   @IsBoolean()
-  @ApiProperty({ description: "启用首购优惠" })
   @Prop({ default: false })
   enableFirsttimePrice?: boolean;
 }

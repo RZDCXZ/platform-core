@@ -130,26 +130,7 @@ jobs:
       - name: Check openapi.json & SDK
         run: |
           SERVICES=('pal' 'auth' 'aiot' 'pms' 'palapp' 'portal' 'push')
-          # 获取所有有变化的 openapi.json 文件
-          files=$(git diff --name-only | grep openapi.json)
-
-          # 检查是否有变化的文件
-          if [ -n "$files" ]; then
-            echo "❌ 以下 openapi.json 文件有变动："
-            # 遍历每个文件
-            for file in $files; do
-              echo "----------------------------------------"
-              echo "文件名: $file"
-              echo "变动内容:"
-              git --no-pager diff -- "$file"
-              echo "----------------------------------------"
-            done
-
-            exit 1
-          else
-            echo "✅ 所有 openapi.json 文件均未发生变化。"
-          fi
-
+      
           for SERVICE in "${SERVICES[@]}"; do
             echo "🔍 Checking $SERVICE..."
       
@@ -161,12 +142,6 @@ jobs:
             cd "$APP_PATH"
             if git diff --name-only | grep openapi.json; then
               echo "❌ openapi.json for $SERVICE does not match the code."
-              echo "Changed file(s):"
-              git diff --name-only | grep openapi.json
-
-              echo "Diff content:"
-              git diff openapi.json
-  
               exit 1
             else
               echo "✅ openapi.json for $SERVICE matches the code."
