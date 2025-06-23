@@ -30,6 +30,7 @@ import {
 } from "./entities/message.entity";
 import { getEmailSender, getSmsSender } from "./integration/sender-factory";
 import { MessageService } from "./message.service";
+import { ProviderType } from "../provider/entities/provider.entity";
 
 @Processor(JOB_SEND_MESSAGE)
 export class SendMessageProcessor {
@@ -402,8 +403,6 @@ export class SendMessageProcessor {
       deliveryRecord.errorMessage = sendResult.message;
       deliveryRecord.providerMsgId = sendResult.providerMsgId;
       deliveryRecord.sendAt = new Date();
-      deliveryRecord.deliveredAt = new Date();
-      deliveryRecord.readAt = new Date();
       await deliveryRecord.save();
     } catch (error) {
       deliveryRecord.status = DeliveryRecordStatus.FAILED;
@@ -467,8 +466,10 @@ export class SendMessageProcessor {
     deliveryRecord.errorMessage = sendResult.message;
     deliveryRecord.providerMsgId = sendResult.providerMsgId;
     deliveryRecord.sendAt = new Date();
-    deliveryRecord.deliveredAt = new Date();
-    deliveryRecord.readAt = new Date();
+    if (deliveryRecord.provider.type === ProviderType.POSTMARK) {
+      deliveryRecord.deliveredAt = new Date();
+      deliveryRecord.readAt = new Date();
+    }
     await deliveryRecord.save();
   }
 }
