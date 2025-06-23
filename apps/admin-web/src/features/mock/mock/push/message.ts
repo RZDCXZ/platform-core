@@ -3,6 +3,7 @@ import { fakerZH_CN as faker } from '@faker-js/faker';
 import { createMessage, CreateMessageDto, MessageChannelConfig } from 'src/features/push/message';
 import { listProviders } from 'src/features/push/provider';
 import { listRecipients } from 'src/features/push/recipient';
+import { listSMSTemplates } from 'src/features/push/sms-template';
 
 export const cookPushMessages = async (count: number = 50) => {
   const { total: totalProviders } = await listProviders({ limit: 1000 });
@@ -10,52 +11,41 @@ export const cookPushMessages = async (count: number = 50) => {
     Array.from({ length: count }).map(async (_, index) => {
       const { result: providers } = await listProviders({ limit: 1, offset: index % totalProviders });
       const provider = providers[0];
+      if (!provider.channelConfig || Object.keys(provider.channelConfig).length === 0) return;
       const projectId = provider.project.id;
+      const { result: templates } = await listSMSTemplates({ providerId: provider.id });
       const { result: recipients } = await listRecipients({ limit: 1000, projectId });
       const recipientIds = recipients.map((recipient) => recipient.id);
       const scheduledAt = faker.date.soon();
       const baseChannelConfig = [];
-      if (!provider.channelConfig || Object.keys(provider.channelConfig).length === 0) {
-        baseChannelConfig.push({
-          channelType: 'MKTEMAIL',
-          emailType: 'POSTMARK',
-          title: faker.lorem.sentence(),
-          content: faker.lorem.paragraph(),
-        } as MessageChannelConfig);
-      } else {
-        switch (Object.keys(provider.channelConfig)[0]) {
-          case 'sms':
-            baseChannelConfig.push({
-              channelType: 'SMS',
-              signature: faker.helpers.arrayElement(provider.channelConfig.sms.signatures),
-              smsTemplateId: faker.string.uuid(),
-            } as MessageChannelConfig);
-            break;
-          case 'marketSms':
-            baseChannelConfig.push({
-              channelType: 'MKTSMS',
-              signature: faker.helpers.arrayElement(provider.channelConfig.marketSms.signatures),
-              smsTemplateId: faker.string.uuid(),
-            } as MessageChannelConfig);
-            break;
-          case 'email':
-            baseChannelConfig.push({
-              channelType: 'EMAIL',
-              emailType: 'NODEMAILER',
-              title: faker.lorem.sentence(),
-              content: faker.lorem.paragraph(),
-            } as MessageChannelConfig);
-            break;
-          case 'marketEmail':
-            baseChannelConfig.push({
-              channelType: 'MKTEMAIL',
-              emailType: 'POSTMARK',
-              title: faker.lorem.sentence(),
-              content: faker.lorem.paragraph(),
-            } as MessageChannelConfig);
-            break;
-          default:
-            break;
+
+      for (const key of Object.keys(provider.channelConfig)) {
+        if (key === 'sms' && templates.length) {
+          baseChannelConfig.push({
+            channelType: 'SMS',
+            signature: provider.channelConfig.sms.signatures[0],
+            smsTemplateId: templates[0].id,
+          } as MessageChannelConfig);
+        } else if (key === 'marketSms' && templates.length) {
+          baseChannelConfig.push({
+            channelType: 'MKTSMS',
+            signature: provider.channelConfig.marketSms.signatures[0],
+            smsTemplateId: templates[0].id,
+          } as MessageChannelConfig);
+        } else if (key === 'email') {
+          baseChannelConfig.push({
+            title: faker.lorem.sentence(),
+            channelType: 'EMAIL',
+            emailType: 'NODEMAILER',
+            content: faker.lorem.paragraph(),
+          } as MessageChannelConfig);
+        } else if (key === 'marketEmail') {
+          baseChannelConfig.push({
+            title: faker.lorem.sentence(),
+            channelType: 'MKTEMAIL',
+            emailType: 'POSTMARK',
+            content: faker.lorem.paragraph(),
+          } as MessageChannelConfig);
         }
       }
 

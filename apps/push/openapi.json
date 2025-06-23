@@ -1,5 +1,5 @@
 {
-  "hash": "6b6533a9e4bd31c152c30f7a9e5d423208e15f7297b408d757564c9530b4d284",
+  "hash": "25bd350c390913900d941dcd08a158db637b0cb0d0b03bffbd8f162f15949426",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3698,6 +3698,15 @@
         "description": "List devices",
         "parameters": [
           {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "用户 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -3728,15 +3737,6 @@
             "required": false,
             "in": "query",
             "description": "项目ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userId",
-            "required": false,
-            "in": "query",
-            "description": "用户ID",
             "schema": {
               "type": "string"
             }
@@ -5947,13 +5947,13 @@
       "CreateDeviceDto": {
         "type": "object",
         "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户 ID"
+          },
           "projectId": {
             "type": "string",
             "description": "项目ID"
-          },
-          "userId": {
-            "type": "string",
-            "description": "用户ID"
           },
           "providerId": {
             "type": "string",
@@ -5973,8 +5973,8 @@
           }
         },
         "required": [
-          "projectId",
           "userId",
+          "projectId",
           "providerId",
           "deviceToken",
           "platform",
@@ -5984,6 +5984,10 @@
       "Device": {
         "type": "object",
         "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户 ID"
+          },
           "project": {
             "description": "项目",
             "allOf": [
@@ -5991,10 +5995,6 @@
                 "$ref": "#/components/schemas/Project"
               }
             ]
-          },
-          "userId": {
-            "type": "string",
-            "description": "用户ID"
           },
           "providerId": {
             "type": "string",
@@ -6050,8 +6050,8 @@
           }
         },
         "required": [
-          "project",
           "userId",
+          "project",
           "providerId",
           "deviceToken",
           "platform",
@@ -6064,7 +6064,7 @@
         "properties": {
           "userId": {
             "type": "string",
-            "description": "用户ID"
+            "description": "用户 ID"
           },
           "providerId": {
             "type": "string",

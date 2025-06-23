@@ -1,14 +1,14 @@
 import { fakerZH_CN as faker } from '@faker-js/faker';
 
-import { listPushProjects } from 'src/features/push/project';
+import { listProviders } from 'src/features/push/provider';
 import { createRecipient } from 'src/features/push/recipient';
 
 import { getUsersWithToken } from '../..';
 
 export const cookRecipients = async (count: number = 30) => {
-  const { result: projects } = await listPushProjects({ limit: 1000 });
+  const { result: providers } = await listProviders({ limit: 1000 });
 
-  const projectIds = projects.map((project) => project.id);
+  const projectIds = providers.map((provider) => provider.project.id);
 
   const users = await getUsersWithToken();
 

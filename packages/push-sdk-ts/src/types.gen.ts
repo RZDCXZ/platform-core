@@ -179,13 +179,13 @@ export type CreateDeliveryRecordDto = {
 
 export type CreateDeviceDto = {
     /**
+     * 用户 ID
+     */
+    userId: string;
+    /**
      * 项目ID
      */
     projectId: string;
-    /**
-     * 用户ID
-     */
-    userId: string;
     /**
      * 提供商ID
      */
@@ -427,13 +427,13 @@ export type DeliveryRecordStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' 
 
 export type Device = {
     /**
+     * 用户 ID
+     */
+    userId: string;
+    /**
      * 项目
      */
     project: (Project);
-    /**
-     * 用户ID
-     */
-    userId: string;
     /**
      * 提供商ID
      */
@@ -1089,7 +1089,7 @@ export type UpdateDeliveryRecordDto = {
 
 export type UpdateDeviceDto = {
     /**
-     * 用户ID
+     * 用户 ID
      */
     userId?: string;
     /**
@@ -2503,7 +2503,7 @@ export type ListDevicesData = {
          */
         updateAt_lte?: Date;
         /**
-         * 用户ID
+         * 用户 ID
          */
         userId?: string;
         /**

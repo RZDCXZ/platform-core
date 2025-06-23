@@ -1,7 +1,7 @@
 import { Project } from '@haivivi/push-sdk-ts-fetch';
 
 import { Message } from '../message/types';
-import { Provider } from '../provider';
+import { ChannelType, Provider } from '../provider';
 import { Recipient } from '../recipient';
 
 export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX' | 'MKTSMS' | 'MKTEMAIL';
@@ -117,4 +117,5 @@ export interface CreateDeliveryRecordDto {
   retryCount?: number;
   retryAt?: Date;
   jobId?: string;
+  channelType: ChannelType;
 }
