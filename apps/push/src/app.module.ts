@@ -13,7 +13,6 @@ import MemCache from "memcache-pp";
 
 import { AccessControlModule, PushAccessControlGuard } from "./access-control";
 import { AuthModule, JwtAuthGuard } from "./auth";
-import { AuthClientModule } from "./auth-client";
 import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
 import { settings } from "./config";
 import { DeliveryRecordModule } from "./delivery-record/delivery-record.module";
@@ -57,7 +56,6 @@ import { SMSTemplateModule } from "./sms-template/sms-template.module";
     }),
     AccessControlModule,
     AuthModule,
-    AuthClientModule,
     ScheduleModule.forRoot(),
     ProjectModule,
     SMSTemplateModule,

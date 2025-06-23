@@ -11,7 +11,7 @@ export const cookPushDevices = async (count: number = 30) => {
     if (!provider.length) return;
     const projectId = provider[0].project.id;
     const { result: recipients } = await listRecipients({ projectId });
-    console.log(recipients);
+
     if (!recipients.length) {
       return;
     }

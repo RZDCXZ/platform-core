@@ -1,7 +1,4 @@
-import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
-  BadRequestException,
-  HttpStatus,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
@@ -37,48 +34,6 @@ export class DeviceService {
     if (id && !projectId) {
       const device = await this.get(id);
       projectId = device?.project.id;
-    }
-    if (dto.userId) {
-      const user = await getUser({ path: { userId: dto.userId } });
-      if (user.response.status !== HttpStatus.OK) {
-        throw new BadRequestException({
-          code: errCodes.USER_NOT_FOUND,
-          message: `User ${dto.userId} not found.`,
-          details: [
-            {
-              field: "userId",
-              message: `User ${dto.userId} not found.`,
-            },
-          ],
-        });
-      }
-
-      const recipient = await this.recipientService.get(`userId:${dto.userId}`);
-      if (!recipient) {
-        throw new BadRequestException({
-          code: errCodes.RECIPIENT_NOT_FOUND,
-          message: `Recipient with userId:${dto.userId} not found.`,
-          details: [
-            {
-              field: "userId",
-              message: `Recipient with userId:${dto.userId} not found.`,
-            },
-          ],
-        });
-      }
-
-      if (recipient.project.id !== projectId) {
-        throw new BadRequestException({
-          code: errCodes.PROJECT_NOT_MATCH,
-          message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.project.id} not match with device's projectId ${projectId}`,
-          details: [
-            {
-              field: "userId",
-              message: `Recipient(recipientId: ${recipient.id}, userId: ${dto.userId})'s projectId ${recipient.project.id} not match with device's projectId ${projectId}`,
-            },
-          ],
-        });
-      }
     }
   }
 
