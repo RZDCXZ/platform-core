@@ -226,6 +226,13 @@ const MessageEditor: React.FC = () => {
           <Form.Item
             label="收件人"
             name="recipient"
+            normalize={
+              (value) =>
+                value
+                  ?.split(',') // 按逗号分割
+                  .map((id) => id.trim()) // 对每个ID去除两端空格
+                  .join(',') || '' // 重新拼接为字符串
+            }
             rules={[
               {
                 validator: (_, value) => {
