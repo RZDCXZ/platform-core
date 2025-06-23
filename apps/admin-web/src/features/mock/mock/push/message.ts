@@ -34,12 +34,14 @@ export const cookPushMessages = async (count: number = 50) => {
           } as MessageChannelConfig);
         } else if (key === 'email') {
           baseChannelConfig.push({
+            title: faker.lorem.sentence(),
             channelType: 'EMAIL',
             emailType: 'NODEMAILER',
             content: faker.lorem.paragraph(),
           } as MessageChannelConfig);
         } else if (key === 'marketEmail') {
           baseChannelConfig.push({
+            title: faker.lorem.sentence(),
             channelType: 'MKTEMAIL',
             emailType: 'POSTMARK',
             content: faker.lorem.paragraph(),
