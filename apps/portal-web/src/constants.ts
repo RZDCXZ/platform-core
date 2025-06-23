@@ -25,6 +25,7 @@ export const resourceLabelErrCodes: Record<string, string> = {
 export const userErrCodes: Record<string, string> = {
   WEAK_PASSWORD_PASSWORD: "密码不符合规则",
   WEAK_PASSWORD_NEW_PASSWORD: "密码不符合规则",
+  DUPLICATE_SCOPE_EMAIL: "邮箱已存在,请重新输入",
 };
 export const namespaceErrCodes: Record<string, string> = {
   DUPLICATE_KEY_PARENT: "ID 重复",
