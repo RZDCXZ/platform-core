@@ -433,17 +433,77 @@ export class MessageService {
     return message;
   }
   async public(message: MessageDocument): Promise<MessageDocument> {
-    const job = await this.sendMessageQueue.add(
-      ACTION_SEND_MESSAGE,
-      message.id,
-      {
-        delay: dayjs(message?.scheduledAt).diff(dayjs(), "ms"),
-      },
-    );
-    message.jobId = job.id.toString();
-    message.messageStatus = MessageStatus.PENDING;
-    await message.save();
-    return message;
+    let job;
+
+    try {
+      // 计算延迟时间，处理scheduledAt为空或无效的情况
+      let delay = 0;
+      if (message.scheduledAt) {
+        delay = dayjs(message.scheduledAt).diff(dayjs(), "ms");
+        if (delay < 0) {
+          throw new BadRequestException({
+            code: errCodes.MESSAGE_SCHEDULE_INVALID,
+            message: `Scheduled time cannot be in the past. Current time: ${dayjs().format("YYYY-MM-DD HH:mm:ss")}, scheduled: ${dayjs(message.scheduledAt).format("YYYY-MM-DD HH:mm:ss")}`,
+            details: [
+              {
+                field: "scheduledAt",
+                message: "Scheduled time must be in the future",
+              },
+            ],
+          });
+        }
+      }
+
+      // 添加队列任务，处理队列操作可能的失败
+      job = await this.sendMessageQueue.add(ACTION_SEND_MESSAGE, message.id, {
+        delay,
+      });
+    } catch (error) {
+      if (error instanceof BadRequestException) {
+        throw error; // 重新抛出业务错误
+      }
+      // 队列操作失败
+      throw new BadRequestException({
+        code: errCodes.QUEUE_OPERATION_FAILED,
+        message: `Failed to schedule message for sending: ${(error as Error).message}`,
+        details: [
+          {
+            field: "messageQueue",
+            message:
+              "Message queue service is unavailable or failed to accept the task",
+          },
+        ],
+      });
+    }
+
+    try {
+      // 更新消息状态和jobId
+      message.jobId = job.id.toString();
+      message.messageStatus = MessageStatus.PENDING;
+      await message.save();
+      return message;
+    } catch (saveError) {
+      // 如果消息保存失败，清理已创建的队列任务
+      try {
+        await job.remove();
+      } catch (removeError) {
+        console.error(
+          `Failed to remove job ${job.id} after save error:`,
+          removeError,
+        );
+      }
+
+      throw new BadRequestException({
+        code: errCodes.VALIDATE_FAILED,
+        message: `Failed to update message status after scheduling: ${(saveError as Error).message}`,
+        details: [
+          {
+            field: "messageStatus",
+            message: "Failed to update message status to PENDING",
+          },
+        ],
+      });
+    }
   }
 
   async get(messageId: string): Promise<MessageDocument | null> {

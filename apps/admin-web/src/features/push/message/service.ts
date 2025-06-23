@@ -177,6 +177,14 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
     recipient: '部分收件人缺少必要的联系方式（手机号或邮箱），请补充完整后重试',
     general: '收件人信息不完整：部分收件人缺少与所选渠道对应的联系方式',
   },
+  QUEUE_OPERATION_FAILED: {
+    messageQueue: '消息队列服务异常，请稍后重试或联系管理员',
+    general: '消息调度失败：队列服务不可用',
+  },
+  MESSAGE_SCHEDULE_INVALID: {
+    scheduledAt: '消息计划发送时间不能早于当前时间，请重新选择时间',
+    general: '消息计划发送时间设置错误',
+  },
   VALIDATE_FAILED: {
     'publish': '是否发布必须填写',
     'expiresAt': '过期时间必须大于当前时间和计划发布时间',
