@@ -19,7 +19,7 @@ const useLogin = () => {
   const loginSchema = z.object({
     email: z.string().min(1, "请输入邮箱地址").email("邮箱地址格式不正确"),
     password: z.string().min(1, "请输入密码"),
-    scope: z.string().min(1, "请输入 scope"),
+    scope: z.string().min(1, "请输入正确的企业组织 ID"),
   });
 
   type LoginSchemaType = z.infer<typeof loginSchema>;
