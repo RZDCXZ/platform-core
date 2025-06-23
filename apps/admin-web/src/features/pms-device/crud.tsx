@@ -119,6 +119,13 @@ export type DeviceStatusUiItem = {
 };
 export const deviceStatusUiList: DeviceStatusUiItem[] = [
   {
+    value: DeviceStatus.UNSPECIFIED,
+    text: '未指定',
+    actionText: '',
+    actions: [],
+    icon: <img src={DeviceWaitingIcon} alt="unspecified" />,
+  },
+  {
     value: DeviceStatus.WAITING,
     text: '可销售',
     actionText: '',

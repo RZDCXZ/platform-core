@@ -43,6 +43,11 @@ export enum DeviceStatus {
    * 已销毁
    */
   DESTROYED = "DESTROYED",
+
+  /**
+   * 未指定
+   */
+  UNSPECIFIED = "UNSPECIFIED",
 }
 
 export enum DeviceStockStatus {

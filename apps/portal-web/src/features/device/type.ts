@@ -1,7 +1,12 @@
 import type { Reseller } from "@/features/reseller";
 import type { StockTxn, StockTxnOutboundType } from "@/features/stock";
 
-export type DeviceStatus = "WAITING" | "SHIPPED" | "RETURNED" | "DESTROYED";
+export type DeviceStatus =
+  | "WAITING"
+  | "SHIPPED"
+  | "RETURNED"
+  | "DESTROYED"
+  | "UNSPECIFIED";
 export type DeviceAbnormalState =
   | "NO_ABNORMAL"
   | "REFUNDED_NO_RECEIVED"

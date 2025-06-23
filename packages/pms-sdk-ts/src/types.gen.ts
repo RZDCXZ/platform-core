@@ -706,7 +706,7 @@ export type DeviceSeriesCountResult = {
 /**
  * 设备状态
  */
-export type DeviceStatus = 'WAITING' | 'SHIPPED' | 'RETURNED' | 'DESTROYED';
+export type DeviceStatus = 'WAITING' | 'SHIPPED' | 'RETURNED' | 'DESTROYED' | 'UNSPECIFIED';
 
 /**
  * PMS状态

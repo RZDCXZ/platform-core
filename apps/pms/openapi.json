@@ -1,5 +1,5 @@
 {
-  "hash": "6e087d05a6fbdf0c137e2b782039513fdbbffa03c9cdb9abaa2cfe7ed9fffc02",
+  "hash": "a024bc9831f9169e2efaa56311c6a662fd6d3badb238c0799f7a3931a3dd6971",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -8073,7 +8073,8 @@
           "WAITING",
           "SHIPPED",
           "RETURNED",
-          "DESTROYED"
+          "DESTROYED",
+          "UNSPECIFIED"
         ]
       },
       "DeviceAbnormalState": {

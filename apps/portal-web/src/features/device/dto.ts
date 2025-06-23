@@ -1,6 +1,7 @@
 import deviceDestroyedIcon from "@/assets/images/apps/stock/device-destroyed.svg";
 import deviceReturnedIcon from "@/assets/images/apps/stock/device-returned.svg";
 import deviceShippedIcon from "@/assets/images/apps/stock/device-shipped.svg";
+import deviceUnspecified from "@/assets/images/apps/stock/device-unspecified.svg";
 import deviceWaitingIcon from "@/assets/images/apps/stock/device-waiting.svg";
 import inStockIcon from "@/assets/images/apps/stock/in-stock.svg";
 import stockOutIcon from "@/assets/images/apps/stock/stock-out.svg";
@@ -104,6 +105,14 @@ export const deviceAbnormalStatsUiList: DeviceAbnormalStateItem[] = [
  * 设备状态选项
  */
 export const deviceStatusUiList: DeviceStatusUiItem[] = [
+  {
+    value: "UNSPECIFIED",
+    text: "未指定",
+    actionText: "",
+    actions: [],
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
+    icon: deviceUnspecified.src,
+  },
   {
     value: "WAITING",
     text: "可销售",

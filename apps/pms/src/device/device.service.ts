@@ -60,7 +60,7 @@ export class DeviceService {
   async create(createDto: CreateDeviceDto): Promise<DeviceDocument> {
     const createdDevice = new this.deviceModel({
       ...changeDto(createDto),
-      status: DeviceStatus.WAITING,
+      status: DeviceStatus.UNSPECIFIED,
     });
     return createdDevice.save();
   }
