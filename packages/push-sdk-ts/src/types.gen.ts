@@ -507,6 +507,10 @@ export type EmailChannelConfig = {
 export type EmailMsgChannelConfig = {
     channelType: ChannelType;
     /**
+     * 邮件标题
+     */
+    title: string;
+    /**
      * 邮件内容
      */
     content: string;
@@ -663,6 +667,10 @@ export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' 
 
 export type MktEmailMsgChannelConfig = {
     channelType: ChannelType;
+    /**
+     * 邮件标题
+     */
+    title: string;
     /**
      * 邮件内容
      */

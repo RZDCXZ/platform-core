@@ -102,6 +102,9 @@ function MessageInfoPage() {
                     bodyStyle={{ paddingBottom: 16 }}
                   >
                     <Descriptions column={1}>
+                      <Descriptions.Item label="标题">
+                        {emailChannel.title ? emailChannel.title : '--'}
+                      </Descriptions.Item>
                       <Descriptions.Item label="内容">
                         {emailChannel.content ? <MarkdownPreview value={emailChannel.content} /> : <>--</>}
                       </Descriptions.Item>

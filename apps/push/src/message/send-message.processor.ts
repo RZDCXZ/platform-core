@@ -457,7 +457,7 @@ export class SendMessageProcessor {
     const sendResult = await sender.send(
       outbox,
       deliveryRecord.recipient.email,
-      deliveryRecord.message.title,
+      channelConfig.title,
       channelConfig.content,
     );
     deliveryRecord.status = sendResult.success

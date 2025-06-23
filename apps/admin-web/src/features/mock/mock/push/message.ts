@@ -19,6 +19,7 @@ export const cookPushMessages = async (count: number = 50) => {
         baseChannelConfig.push({
           channelType: 'MKTEMAIL',
           emailType: 'POSTMARK',
+          title: faker.lorem.sentence(),
           content: faker.lorem.paragraph(),
         } as MessageChannelConfig);
       } else {
@@ -41,6 +42,7 @@ export const cookPushMessages = async (count: number = 50) => {
             baseChannelConfig.push({
               channelType: 'EMAIL',
               emailType: 'NODEMAILER',
+              title: faker.lorem.sentence(),
               content: faker.lorem.paragraph(),
             } as MessageChannelConfig);
             break;
@@ -48,6 +50,7 @@ export const cookPushMessages = async (count: number = 50) => {
             baseChannelConfig.push({
               channelType: 'MKTEMAIL',
               emailType: 'POSTMARK',
+              title: faker.lorem.sentence(),
               content: faker.lorem.paragraph(),
             } as MessageChannelConfig);
             break;
