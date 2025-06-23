@@ -1386,6 +1386,10 @@ export type CreatePlanDto = {
     type: PlanType;
     period: PlanPeriod;
     /**
+     * 启用首购优惠
+     */
+    enableFirsttimePrice?: boolean;
+    /**
      * 套餐名
      */
     name: string;
@@ -1405,10 +1409,6 @@ export type CreatePlanDto = {
      * 首购优惠价
      */
     firsttimePrice?: string;
-    /**
-     * 启用首购优惠
-     */
-    enableFirsttimePrice?: boolean;
 };
 
 export type CreatePresetPromptDto = {
@@ -3091,6 +3091,10 @@ export type Plan = {
     type: PlanType;
     period: PlanPeriod;
     /**
+     * 启用首购优惠
+     */
+    enableFirsttimePrice?: boolean;
+    /**
      * 套餐名
      */
     name: string;
@@ -3110,10 +3114,6 @@ export type Plan = {
      * 首购优惠价
      */
     firsttimePrice?: string;
-    /**
-     * 启用首购优惠
-     */
-    enableFirsttimePrice?: boolean;
     /**
      * Entity id
      */
@@ -4209,6 +4209,10 @@ export type UpdatePlanDto = {
     type?: PlanType;
     period?: PlanPeriod;
     /**
+     * 启用首购优惠
+     */
+    enableFirsttimePrice?: boolean;
+    /**
      * 套餐名
      */
     name?: string;
@@ -4228,10 +4232,6 @@ export type UpdatePlanDto = {
      * 首购优惠价
      */
     firsttimePrice?: string;
-    /**
-     * 启用首购优惠
-     */
-    enableFirsttimePrice?: boolean;
 };
 
 export type UpdatePointDto = {

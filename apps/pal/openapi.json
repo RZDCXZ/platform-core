@@ -1,5 +1,5 @@
 {
-  "hash": "91691a0db1c1dfa5f8e7bae1c87833d6755c98d3c0ad2834a784fdb0e7b86d47",
+  "hash": "fcd39b92ea77e1dfe1b9ac04358ed9ee53ff66e4fd88174abbd6b33f59d1cf6b",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -20994,6 +20994,10 @@
           "period": {
             "$ref": "#/components/schemas/PlanPeriod"
           },
+          "enableFirsttimePrice": {
+            "type": "boolean",
+            "description": "启用首购优惠"
+          },
           "name": {
             "type": "string",
             "description": "套餐名"
@@ -21016,10 +21020,6 @@
           "firsttimePrice": {
             "type": "string",
             "description": "首购优惠价"
-          },
-          "enableFirsttimePrice": {
-            "type": "boolean",
-            "description": "启用首购优惠"
           },
           "id": {
             "type": "string",
@@ -21176,6 +21176,10 @@
           "period": {
             "$ref": "#/components/schemas/PlanPeriod"
           },
+          "enableFirsttimePrice": {
+            "type": "boolean",
+            "description": "启用首购优惠"
+          },
           "name": {
             "type": "string",
             "description": "套餐名"
@@ -21198,10 +21202,6 @@
           "firsttimePrice": {
             "type": "string",
             "description": "首购优惠价"
-          },
-          "enableFirsttimePrice": {
-            "type": "boolean",
-            "description": "启用首购优惠"
           }
         },
         "required": [
@@ -21221,6 +21221,10 @@
           "period": {
             "$ref": "#/components/schemas/PlanPeriod"
           },
+          "enableFirsttimePrice": {
+            "type": "boolean",
+            "description": "启用首购优惠"
+          },
           "name": {
             "type": "string",
             "description": "套餐名"
@@ -21243,10 +21247,6 @@
           "firsttimePrice": {
             "type": "string",
             "description": "首购优惠价"
-          },
-          "enableFirsttimePrice": {
-            "type": "boolean",
-            "description": "启用首购优惠"
           }
         }
       },
