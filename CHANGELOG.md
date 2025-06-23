@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.52.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.52.0...platform-core-v1.52.1) (2025-06-23)
+
+
+### Bug Fixes
+
+* palapp cache ([cd5836f](https://github.com/haivivi/platform-core/commit/cd5836f8c8450352f1e1bdb35a56beb59ad7a88b))
+
 ## [1.52.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.51.4...platform-core-v1.52.0) (2025-06-18)
 
 
