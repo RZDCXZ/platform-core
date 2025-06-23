@@ -19,37 +19,32 @@ export const cookPushMessages = async (count: number = 50) => {
       const scheduledAt = faker.date.soon();
       const baseChannelConfig = [];
 
-      switch (Object.keys(provider.channelConfig)[0]) {
-        case 'sms':
+      for (const key of Object.keys(provider.channelConfig)) {
+        if (key === 'sms' && templates.length) {
           baseChannelConfig.push({
             channelType: 'SMS',
             signature: provider.channelConfig.sms.signatures[0],
             smsTemplateId: templates[0].id,
           } as MessageChannelConfig);
-          break;
-        case 'marketSms':
+        } else if (key === 'marketSms' && templates.length) {
           baseChannelConfig.push({
             channelType: 'MKTSMS',
             signature: provider.channelConfig.marketSms.signatures[0],
             smsTemplateId: templates[0].id,
           } as MessageChannelConfig);
-          break;
-        case 'email':
+        } else if (key === 'email') {
           baseChannelConfig.push({
             channelType: 'EMAIL',
             emailType: 'NODEMAILER',
             content: faker.lorem.paragraph(),
           } as MessageChannelConfig);
-          break;
-        case 'marketEmail':
+        } else if (key === 'marketEmail') {
           baseChannelConfig.push({
             channelType: 'MKTEMAIL',
             emailType: 'POSTMARK',
             content: faker.lorem.paragraph(),
           } as MessageChannelConfig);
-          break;
-        default:
-          break;
+        }
       }
 
       const dto: CreateMessageDto = {
