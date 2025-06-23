@@ -1,5 +1,5 @@
 {
-  "hash": "d14c540077233962e4d3208c4206357bb6ad3bd56083b179413b61dfa55c3f63",
+  "hash": "25bd350c390913900d941dcd08a158db637b0cb0d0b03bffbd8f162f15949426",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -5299,6 +5299,10 @@
           "channelType": {
             "$ref": "#/components/schemas/ChannelType"
           },
+          "title": {
+            "type": "string",
+            "description": "邮件标题"
+          },
           "content": {
             "type": "string",
             "description": "邮件内容"
@@ -5306,6 +5310,7 @@
         },
         "required": [
           "channelType",
+          "title",
           "content"
         ]
       },
@@ -5315,6 +5320,10 @@
           "channelType": {
             "$ref": "#/components/schemas/ChannelType"
           },
+          "title": {
+            "type": "string",
+            "description": "邮件标题"
+          },
           "content": {
             "type": "string",
             "description": "邮件内容"
@@ -5322,6 +5331,7 @@
         },
         "required": [
           "channelType",
+          "title",
           "content"
         ]
       },
