@@ -141,8 +141,13 @@ jobs:
             echo "👉 Checking openapi.json"
             cd "$APP_PATH"
             if git diff --name-only | grep openapi.json; then
-              git diff openapi.json
               echo "❌ openapi.json for $SERVICE does not match the code."
+              echo "Changed file(s):"
+              git diff --name-only | grep openapi.json
+
+              echo "Diff content:"
+              git diff -- openapi.json
+  
               exit 1
             else
               echo "✅ openapi.json for $SERVICE matches the code."
