@@ -402,8 +402,6 @@ export class SendMessageProcessor {
       deliveryRecord.errorMessage = sendResult.message;
       deliveryRecord.providerMsgId = sendResult.providerMsgId;
       deliveryRecord.sendAt = new Date();
-      deliveryRecord.deliveredAt = new Date();
-      deliveryRecord.readAt = new Date();
       await deliveryRecord.save();
     } catch (error) {
       deliveryRecord.status = DeliveryRecordStatus.FAILED;
@@ -467,8 +465,6 @@ export class SendMessageProcessor {
     deliveryRecord.errorMessage = sendResult.message;
     deliveryRecord.providerMsgId = sendResult.providerMsgId;
     deliveryRecord.sendAt = new Date();
-    deliveryRecord.deliveredAt = new Date();
-    deliveryRecord.readAt = new Date();
     await deliveryRecord.save();
   }
 }
