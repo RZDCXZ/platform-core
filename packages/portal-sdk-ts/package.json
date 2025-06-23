@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/portal-sdk-ts-fetch",
-  "version": "1.51.4",
+  "version": "1.52.1",
   "description": "haivivi portal sdk ts",
   "source": "src/index.ts",
   "main": "dist/index.js",
