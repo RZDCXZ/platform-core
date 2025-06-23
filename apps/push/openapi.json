@@ -1,5 +1,5 @@
 {
-  "hash": "0b38eaf73d64a1342b2ebfcd4bc7ef7a58f458ee5c0fb812a8854b064df07911",
+  "hash": "d14c540077233962e4d3208c4206357bb6ad3bd56083b179413b61dfa55c3f63",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -20,7 +20,9 @@
             }
           }
         },
-        "tags": ["health"]
+        "tags": [
+          "health"
+        ]
       }
     },
     "/push/v1/project": {
@@ -51,7 +53,9 @@
             }
           }
         },
-        "tags": ["project"],
+        "tags": [
+          "project"
+        ],
         "security": [
           {
             "bearer": []
@@ -80,7 +84,12 @@
             "required": false,
             "in": "query",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -296,7 +305,9 @@
             }
           }
         },
-        "tags": ["project"],
+        "tags": [
+          "project"
+        ],
         "security": [
           {
             "bearer": []
@@ -331,7 +342,9 @@
             }
           }
         },
-        "tags": ["project"],
+        "tags": [
+          "project"
+        ],
         "security": [
           {
             "bearer": []
@@ -374,7 +387,9 @@
             }
           }
         },
-        "tags": ["project"],
+        "tags": [
+          "project"
+        ],
         "security": [
           {
             "bearer": []
@@ -410,7 +425,9 @@
             "description": "No content."
           }
         },
-        "tags": ["project"],
+        "tags": [
+          "project"
+        ],
         "security": [
           {
             "bearer": []
@@ -455,7 +472,9 @@
             }
           }
         },
-        "tags": ["project"],
+        "tags": [
+          "project"
+        ],
         "security": [
           {
             "bearer": []
@@ -491,7 +510,9 @@
             }
           }
         },
-        "tags": ["sms-template"],
+        "tags": [
+          "sms-template"
+        ],
         "security": [
           {
             "bearer": []
@@ -538,7 +559,12 @@
             "required": false,
             "in": "query",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -754,7 +780,9 @@
             }
           }
         },
-        "tags": ["sms-template"],
+        "tags": [
+          "sms-template"
+        ],
         "security": [
           {
             "bearer": []
@@ -789,7 +817,9 @@
             }
           }
         },
-        "tags": ["sms-template"],
+        "tags": [
+          "sms-template"
+        ],
         "security": [
           {
             "bearer": []
@@ -832,7 +862,9 @@
             }
           }
         },
-        "tags": ["sms-template"],
+        "tags": [
+          "sms-template"
+        ],
         "security": [
           {
             "bearer": []
@@ -868,7 +900,9 @@
             "description": "No content."
           }
         },
-        "tags": ["sms-template"],
+        "tags": [
+          "sms-template"
+        ],
         "security": [
           {
             "bearer": []
@@ -913,7 +947,9 @@
             }
           }
         },
-        "tags": ["sms-template"],
+        "tags": [
+          "sms-template"
+        ],
         "security": [
           {
             "bearer": []
@@ -949,7 +985,9 @@
             }
           }
         },
-        "tags": ["provider"],
+        "tags": [
+          "provider"
+        ],
         "security": [
           {
             "bearer": []
@@ -993,7 +1031,12 @@
             "required": false,
             "in": "query",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -1221,7 +1264,9 @@
             }
           }
         },
-        "tags": ["provider"],
+        "tags": [
+          "provider"
+        ],
         "security": [
           {
             "bearer": []
@@ -1256,7 +1301,9 @@
             }
           }
         },
-        "tags": ["provider"],
+        "tags": [
+          "provider"
+        ],
         "security": [
           {
             "bearer": []
@@ -1299,7 +1346,9 @@
             }
           }
         },
-        "tags": ["provider"],
+        "tags": [
+          "provider"
+        ],
         "security": [
           {
             "bearer": []
@@ -1335,7 +1384,9 @@
             "description": "No content."
           }
         },
-        "tags": ["provider"],
+        "tags": [
+          "provider"
+        ],
         "security": [
           {
             "bearer": []
@@ -1380,7 +1431,9 @@
             }
           }
         },
-        "tags": ["provider"],
+        "tags": [
+          "provider"
+        ],
         "security": [
           {
             "bearer": []
@@ -1425,7 +1478,9 @@
             }
           }
         },
-        "tags": ["provider"],
+        "tags": [
+          "provider"
+        ],
         "security": [
           {
             "bearer": []
@@ -1463,7 +1518,9 @@
             }
           }
         },
-        "tags": ["provider"],
+        "tags": [
+          "provider"
+        ],
         "security": [
           {
             "bearer": []
@@ -1518,7 +1575,9 @@
             }
           }
         },
-        "tags": ["provider"],
+        "tags": [
+          "provider"
+        ],
         "security": [
           {
             "bearer": []
@@ -1581,7 +1640,9 @@
             }
           }
         },
-        "tags": ["provider"],
+        "tags": [
+          "provider"
+        ],
         "security": [
           {
             "bearer": []
@@ -1617,7 +1678,9 @@
             }
           }
         },
-        "tags": ["recipient"],
+        "tags": [
+          "recipient"
+        ],
         "security": [
           {
             "bearer": []
@@ -1652,7 +1715,12 @@
             "required": false,
             "in": "query",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -1868,7 +1936,9 @@
             }
           }
         },
-        "tags": ["recipient"],
+        "tags": [
+          "recipient"
+        ],
         "security": [
           {
             "bearer": []
@@ -1903,7 +1973,9 @@
             }
           }
         },
-        "tags": ["recipient"],
+        "tags": [
+          "recipient"
+        ],
         "security": [
           {
             "bearer": []
@@ -1948,7 +2020,9 @@
             }
           }
         },
-        "tags": ["recipient"],
+        "tags": [
+          "recipient"
+        ],
         "security": [
           {
             "bearer": []
@@ -1984,7 +2058,9 @@
             "description": "No content."
           }
         },
-        "tags": ["recipient"],
+        "tags": [
+          "recipient"
+        ],
         "security": [
           {
             "bearer": []
@@ -2029,7 +2105,9 @@
             }
           }
         },
-        "tags": ["recipient"],
+        "tags": [
+          "recipient"
+        ],
         "security": [
           {
             "bearer": []
@@ -2065,7 +2143,9 @@
             }
           }
         },
-        "tags": ["message"],
+        "tags": [
+          "message"
+        ],
         "security": [
           {
             "bearer": []
@@ -2110,12 +2190,20 @@
             "required": false,
             "in": "query",
             "description": "渠道类型筛选，支持多个值。格式: channelTypes[]=EMAIL&channelTypes[]=SMS 或 channelTypes=EMAIL",
-            "example": ["EMAIL", "SMS"],
+            "example": [
+              "EMAIL",
+              "SMS"
+            ],
             "schema": {
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["SMS", "MKTSMS", "EMAIL", "MKTEMAIL"]
+                "enum": [
+                  "SMS",
+                  "MKTSMS",
+                  "EMAIL",
+                  "MKTEMAIL"
+                ]
               }
             }
           },
@@ -2124,7 +2212,10 @@
             "required": false,
             "in": "query",
             "description": "消息状态筛选，支持多个值。格式: messageStatus[]=DRAFT&messageStatus[]=PENDING 或 messageStatus=DRAFT",
-            "example": ["DRAFT", "PENDING"],
+            "example": [
+              "DRAFT",
+              "PENDING"
+            ],
             "schema": {
               "type": "array",
               "items": {
@@ -2437,7 +2528,9 @@
             }
           }
         },
-        "tags": ["message"],
+        "tags": [
+          "message"
+        ],
         "security": [
           {
             "bearer": []
@@ -2475,7 +2568,9 @@
             "description": "Message not found."
           }
         },
-        "tags": ["message"],
+        "tags": [
+          "message"
+        ],
         "security": [
           {
             "bearer": []
@@ -2520,7 +2615,9 @@
             "description": "Message status invalid for deletion."
           }
         },
-        "tags": ["message"],
+        "tags": [
+          "message"
+        ],
         "security": [
           {
             "bearer": []
@@ -2572,7 +2669,9 @@
             "description": "Message status invalid for update."
           }
         },
-        "tags": ["message"],
+        "tags": [
+          "message"
+        ],
         "security": [
           {
             "bearer": []
@@ -2613,7 +2712,9 @@
             "description": "Message status invalid for sending."
           }
         },
-        "tags": ["message"],
+        "tags": [
+          "message"
+        ],
         "security": [
           {
             "bearer": []
@@ -2654,7 +2755,9 @@
             "description": "Message status invalid for recall."
           }
         },
-        "tags": ["message"],
+        "tags": [
+          "message"
+        ],
         "security": [
           {
             "bearer": []
@@ -2702,7 +2805,9 @@
             "description": "Message not found."
           }
         },
-        "tags": ["message"],
+        "tags": [
+          "message"
+        ],
         "security": [
           {
             "bearer": []
@@ -2732,13 +2837,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "boolean"
+                  "type": "object"
                 }
               }
             }
           }
         },
-        "tags": ["message"],
+        "tags": [
+          "message"
+        ],
         "security": [
           {
             "bearer": []
@@ -2783,7 +2890,9 @@
             }
           }
         },
-        "tags": ["message"],
+        "tags": [
+          "message"
+        ],
         "security": [
           {
             "bearer": []
@@ -2819,7 +2928,9 @@
             }
           }
         },
-        "tags": ["delivery-record"],
+        "tags": [
+          "delivery-record"
+        ],
         "security": [
           {
             "bearer": []
@@ -2872,7 +2983,10 @@
             "required": false,
             "in": "query",
             "description": "Delivery record status filter, supports multiple values. Format: status[]=PENDING&status[]=DELIVERED or status=PENDING",
-            "example": ["PENDING", "DELIVERED"],
+            "example": [
+              "PENDING",
+              "DELIVERED"
+            ],
             "schema": {
               "type": "array",
               "items": {
@@ -3270,7 +3384,9 @@
             }
           }
         },
-        "tags": ["delivery-record"],
+        "tags": [
+          "delivery-record"
+        ],
         "security": [
           {
             "bearer": []
@@ -3305,7 +3421,9 @@
             }
           }
         },
-        "tags": ["delivery-record"],
+        "tags": [
+          "delivery-record"
+        ],
         "security": [
           {
             "bearer": []
@@ -3348,7 +3466,9 @@
             }
           }
         },
-        "tags": ["delivery-record"],
+        "tags": [
+          "delivery-record"
+        ],
         "security": [
           {
             "bearer": []
@@ -3384,7 +3504,9 @@
             "description": "No content."
           }
         },
-        "tags": ["delivery-record"],
+        "tags": [
+          "delivery-record"
+        ],
         "security": [
           {
             "bearer": []
@@ -3429,7 +3551,9 @@
             }
           }
         },
-        "tags": ["delivery-record"],
+        "tags": [
+          "delivery-record"
+        ],
         "security": [
           {
             "bearer": []
@@ -3474,7 +3598,9 @@
             }
           }
         },
-        "tags": ["delivery-record"],
+        "tags": [
+          "delivery-record"
+        ],
         "security": [
           {
             "bearer": []
@@ -3519,7 +3645,9 @@
             }
           }
         },
-        "tags": ["delivery-record"],
+        "tags": [
+          "delivery-record"
+        ],
         "security": [
           {
             "bearer": []
@@ -3555,7 +3683,9 @@
             }
           }
         },
-        "tags": ["device"],
+        "tags": [
+          "device"
+        ],
         "security": [
           {
             "bearer": []
@@ -3581,7 +3711,12 @@
             "required": false,
             "in": "query",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -3797,7 +3932,9 @@
             }
           }
         },
-        "tags": ["device"],
+        "tags": [
+          "device"
+        ],
         "security": [
           {
             "bearer": []
@@ -3832,7 +3969,9 @@
             }
           }
         },
-        "tags": ["device"],
+        "tags": [
+          "device"
+        ],
         "security": [
           {
             "bearer": []
@@ -3875,7 +4014,9 @@
             }
           }
         },
-        "tags": ["device"],
+        "tags": [
+          "device"
+        ],
         "security": [
           {
             "bearer": []
@@ -3911,7 +4052,9 @@
             "description": "No content."
           }
         },
-        "tags": ["device"],
+        "tags": [
+          "device"
+        ],
         "security": [
           {
             "bearer": []
@@ -3956,7 +4099,9 @@
             }
           }
         },
-        "tags": ["device"],
+        "tags": [
+          "device"
+        ],
         "security": [
           {
             "bearer": []
@@ -3989,12 +4134,17 @@
             "type": "string"
           }
         },
-        "required": ["message"]
+        "required": [
+          "message"
+        ]
       },
       "ProjectStatus": {
         "type": "string",
         "description": "项目状态",
-        "enum": ["ENABLED", "DISABLED"]
+        "enum": [
+          "ENABLED",
+          "DISABLED"
+        ]
       },
       "CreateProjectDto": {
         "type": "object",
@@ -4019,7 +4169,11 @@
             "description": "项目图标"
           }
         },
-        "required": ["status", "projectKey", "name"]
+        "required": [
+          "status",
+          "projectKey",
+          "name"
+        ]
       },
       "Project": {
         "type": "object",
@@ -4075,7 +4229,12 @@
             "description": "Entity deleted by who"
           }
         },
-        "required": ["status", "projectKey", "name", "id"]
+        "required": [
+          "status",
+          "projectKey",
+          "name",
+          "id"
+        ]
       },
       "UpdateProjectDto": {
         "type": "object",
@@ -4108,7 +4267,11 @@
       "SMSTemplateType": {
         "type": "string",
         "description": "提供商类型，枚举值",
-        "enum": ["VERIFICATION", "NOTIFICATION", "MARKETING"]
+        "enum": [
+          "VERIFICATION",
+          "NOTIFICATION",
+          "MARKETING"
+        ]
       },
       "CreateSMSTemplateDto": {
         "type": "object",
@@ -4149,12 +4312,21 @@
       "ProviderType": {
         "type": "string",
         "description": "提供商类型",
-        "enum": ["HUOSHANYUN", "ALIYUN", "NODEMAILER", "POSTMARK"]
+        "enum": [
+          "HUOSHANYUN",
+          "ALIYUN",
+          "NODEMAILER",
+          "POSTMARK"
+        ]
       },
       "ProviderStatus": {
         "type": "string",
         "description": "状态",
-        "enum": ["ENABLED", "DISABLED", "ERROR"]
+        "enum": [
+          "ENABLED",
+          "DISABLED",
+          "ERROR"
+        ]
       },
       "IOSPushConfig": {
         "type": "object",
@@ -4180,7 +4352,11 @@
       "VendorChannelConfigStatus": {
         "type": "string",
         "description": "通道状态",
-        "enum": ["ACTIVE", "INACTIVE", "ERROR"]
+        "enum": [
+          "ACTIVE",
+          "INACTIVE",
+          "ERROR"
+        ]
       },
       "VendorChannelConfig": {
         "type": "object",
@@ -4399,7 +4575,11 @@
       "ResetPeriod": {
         "type": "string",
         "description": "重置周期",
-        "enum": ["DAY", "MONTH", "NEVER"]
+        "enum": [
+          "DAY",
+          "MONTH",
+          "NEVER"
+        ]
       },
       "SMSChannelConfig": {
         "type": "object",
@@ -4427,7 +4607,12 @@
             "description": "已使用数量"
           }
         },
-        "required": ["reset", "signatures", "enabled", "limit"]
+        "required": [
+          "reset",
+          "signatures",
+          "enabled",
+          "limit"
+        ]
       },
       "EmailChannelConfig": {
         "type": "object",
@@ -4452,7 +4637,12 @@
             "description": "已使用数量"
           }
         },
-        "required": ["reset", "outbox", "enabled", "limit"]
+        "required": [
+          "reset",
+          "outbox",
+          "enabled",
+          "limit"
+        ]
       },
       "InboxChannelConfig": {
         "type": "object",
@@ -4634,7 +4824,13 @@
             "description": "Entity deleted by who"
           }
         },
-        "required": ["type", "project", "name", "code", "id"]
+        "required": [
+          "type",
+          "project",
+          "name",
+          "code",
+          "id"
+        ]
       },
       "SMSTemplate": {
         "type": "object",
@@ -4782,12 +4978,22 @@
             ]
           }
         },
-        "required": ["type", "projectId", "name", "code"]
+        "required": [
+          "type",
+          "projectId",
+          "name",
+          "code"
+        ]
       },
       "ChannelType": {
         "type": "string",
         "description": "渠道类型",
-        "enum": ["SMS", "MKTSMS", "EMAIL", "MKTEMAIL"]
+        "enum": [
+          "SMS",
+          "MKTSMS",
+          "EMAIL",
+          "MKTEMAIL"
+        ]
       },
       "UpdateProviderDto": {
         "type": "object",
@@ -4845,7 +5051,12 @@
           },
           "type": {
             "description": "渠道类型",
-            "enum": ["SMS", "MKTSMS", "EMAIL", "MKTEMAIL"],
+            "enum": [
+              "SMS",
+              "MKTSMS",
+              "EMAIL",
+              "MKTEMAIL"
+            ],
             "type": "string"
           },
           "limit": {
@@ -4857,7 +5068,12 @@
             "description": "已使用数量"
           }
         },
-        "required": ["reset", "type", "limit", "used"]
+        "required": [
+          "reset",
+          "type",
+          "limit",
+          "used"
+        ]
       },
       "UpdateProviderQuotasDto": {
         "type": "object",
@@ -4867,7 +5083,12 @@
           },
           "type": {
             "description": "渠道类型",
-            "enum": ["SMS", "MKTSMS", "EMAIL", "MKTEMAIL"],
+            "enum": [
+              "SMS",
+              "MKTSMS",
+              "EMAIL",
+              "MKTEMAIL"
+            ],
             "type": "string"
           },
           "limit": {
@@ -4879,7 +5100,12 @@
             "description": "已使用数量"
           }
         },
-        "required": ["reset", "type", "limit", "used"]
+        "required": [
+          "reset",
+          "type",
+          "limit",
+          "used"
+        ]
       },
       "UpdateProviderChannelDto": {
         "type": "object",
@@ -4938,7 +5164,10 @@
             "description": "电子邮箱"
           }
         },
-        "required": ["projectId", "userId"]
+        "required": [
+          "projectId",
+          "userId"
+        ]
       },
       "Recipient": {
         "type": "object",
@@ -4995,7 +5224,11 @@
             "description": "Entity deleted by who"
           }
         },
-        "required": ["userId", "project", "id"]
+        "required": [
+          "userId",
+          "project",
+          "id"
+        ]
       },
       "UpdateRecipientDto": {
         "type": "object",
@@ -5033,7 +5266,11 @@
             "description": "签名"
           }
         },
-        "required": ["channelType", "smsTemplateId", "signature"]
+        "required": [
+          "channelType",
+          "smsTemplateId",
+          "signature"
+        ]
       },
       "MktSmsMsgChannelConfig": {
         "type": "object",
@@ -5050,7 +5287,11 @@
             "description": "签名"
           }
         },
-        "required": ["channelType", "smsTemplateId", "signature"]
+        "required": [
+          "channelType",
+          "smsTemplateId",
+          "signature"
+        ]
       },
       "EmailMsgChannelConfig": {
         "type": "object",
@@ -5063,7 +5304,10 @@
             "description": "邮件内容"
           }
         },
-        "required": ["channelType", "content"]
+        "required": [
+          "channelType",
+          "content"
+        ]
       },
       "MktEmailMsgChannelConfig": {
         "type": "object",
@@ -5076,7 +5320,10 @@
             "description": "邮件内容"
           }
         },
-        "required": ["channelType", "content"]
+        "required": [
+          "channelType",
+          "content"
+        ]
       },
       "CreateMessageDto": {
         "type": "object",
@@ -5367,20 +5614,32 @@
             "description": "消息标题"
           }
         },
-        "required": ["channelConfig", "publish", "expiresAt", "title"]
+        "required": [
+          "channelConfig",
+          "publish",
+          "expiresAt",
+          "title"
+        ]
       },
       "SendTestMessageDto": {
         "type": "object",
         "properties": {
           "providerType": {
             "type": "string",
-            "enum": ["HUOSHANYUN", "ALIYUN", "NODEMAILER", "POSTMARK"]
+            "enum": [
+              "HUOSHANYUN",
+              "ALIYUN",
+              "NODEMAILER",
+              "POSTMARK"
+            ]
           },
           "configs": {
             "type": "object"
           }
         },
-        "required": ["providerType"]
+        "required": [
+          "providerType"
+        ]
       },
       "DeliveryRecordStatus": {
         "type": "string",
