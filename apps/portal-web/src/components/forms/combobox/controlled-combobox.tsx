@@ -1,9 +1,8 @@
 "use client";
 
-import { Check, ChevronsUpDown } from "lucide-react";
+import { Check, ChevronsUpDown, X } from "lucide-react";
 import { useState, useMemo } from "react";
 
-import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -32,11 +31,17 @@ export interface ControlledComboboxOption {
 
 export interface ControlledComboboxProps {
   options: ControlledComboboxOption[];
-  onChange?: (value: string | number, option: ControlledComboboxOption) => void;
-  value?: string | number;
+  onChange?: (
+    value: string | number | (string | number)[],
+    option: ControlledComboboxOption | ControlledComboboxOption[] | null,
+  ) => void;
+  value?: string | number | (string | number)[];
   classNames?: string;
   searchAble?: boolean; // 是否支持搜索
   placeholder?: string;
+  allowClear?: boolean; // 是否允许清除
+  multiple?: boolean; // 是否多选
+  maxTagCount?: number; // 多选时最多显示多少个 tag
 }
 
 export function ControlledCombobox({
@@ -46,39 +51,142 @@ export function ControlledCombobox({
   classNames,
   searchAble = false,
   placeholder = "请选择...",
+  allowClear = false,
+  multiple = false,
+  maxTagCount = 3,
 }: ControlledComboboxProps) {
   const [open, setOpen] = useState(false);
 
-  // 获取选中的选项
-  const selectedOption = useMemo(
-    () => options.find((option) => option.value === value),
-    [options, value],
-  );
+  // 获取当前选中项（多选/单选）
+  const selectedOptions = useMemo(() => {
+    if (multiple) {
+      return Array.isArray(value)
+        ? options.filter((opt) => value.includes(opt.value))
+        : [];
+    }
+    return options.find((opt) => opt.value === value) || null;
+  }, [options, value, multiple]);
 
   // 处理选项选择
   const handleSelect = (optionLabel: string) => {
     const option = options.find((opt) => opt.label === optionLabel);
     if (!option || option.disabled) return;
+    if (multiple) {
+      let newValue = Array.isArray(value) ? [...value] : [];
+      if (newValue.includes(option.value)) {
+        newValue = newValue.filter((v) => v !== option.value);
+      } else {
+        newValue.push(option.value);
+      }
+      onChange?.(
+        newValue,
+        options.filter((opt) => newValue.includes(opt.value)),
+      );
+    } else {
+      onChange?.(option.value, option);
+      setOpen(false);
+    }
+  };
 
-    onChange?.(option.value, option);
+  // 清除所有选中项
+  const handleClearAll = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (multiple) {
+      onChange?.([], []);
+    } else {
+      onChange?.("", null);
+    }
     setOpen(false);
+  };
+
+  // 单个 tag 移除
+  const handleRemoveTag = (e: React.MouseEvent, tagValue: string | number) => {
+    e.stopPropagation();
+    if (!Array.isArray(value)) return;
+
+    const newValue = value.filter((v) => v !== tagValue);
+    onChange?.(
+      newValue,
+      options.filter((opt) => newValue.includes(opt.value)),
+    );
+  };
+
+  // 渲染 tag 列表
+  const renderTags = () => {
+    if (
+      !multiple ||
+      !Array.isArray(selectedOptions) ||
+      selectedOptions.length === 0
+    ) {
+      return null;
+    }
+    const visibleTags = selectedOptions.slice(0, maxTagCount);
+    const hiddenCount = selectedOptions.length - visibleTags.length;
+    return (
+      <div className="flex flex-1 flex-wrap items-center gap-1">
+        {visibleTags.map((opt) => (
+          <div
+            key={opt.value}
+            className="bg-muted group flex items-center rounded px-1.5 py-0.5 text-xs"
+            title={opt.label}
+          >
+            {opt.label}
+            <X
+              className="text-muted-foreground hover:text-destructive ml-1 h-3 w-3 cursor-pointer opacity-60 group-hover:opacity-100"
+              onClick={(e) => {
+                handleRemoveTag(e, opt.value);
+              }}
+              aria-label="移除"
+            />
+          </div>
+        ))}
+        {hiddenCount > 0 && (
+          <span className="text-muted-foreground text-xs">+{hiddenCount}</span>
+        )}
+      </div>
+    );
   };
 
   return (
     <Popover open={open} onOpenChange={setOpen} modal>
       <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          role="combobox"
+        <div
           aria-expanded={open}
-          className={cn("w-full justify-between text-xs", classNames)}
-          size="sm"
+          className={cn(
+            "pl-0! flex w-full cursor-pointer items-center justify-between gap-1 border-none text-xs",
+            classNames,
+          )}
         >
-          <span className="truncate">
-            {selectedOption ? selectedOption.label : placeholder}
-          </span>
-          <ChevronsUpDown className="opacity-50" />
-        </Button>
+          <div className="flex min-h-[24px] flex-1 flex-wrap items-center gap-1">
+            {multiple &&
+            Array.isArray(selectedOptions) &&
+            selectedOptions.length > 0 ? (
+              renderTags()
+            ) : (
+              <span className="text-foreground/80 flex-start flex w-full truncate text-xs">
+                {!multiple && selectedOptions
+                  ? (selectedOptions as ControlledComboboxOption).label
+                  : placeholder}
+              </span>
+            )}
+          </div>
+          {allowClear &&
+          ((multiple &&
+            Array.isArray(selectedOptions) &&
+            selectedOptions.length > 0) ||
+            (!multiple && selectedOptions)) ? (
+            <X
+              className="text-muted-foreground hover:text-destructive h-4 w-4 cursor-pointer rounded-full bg-white"
+              onClick={handleClearAll}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+              }}
+              aria-label="清除"
+            />
+          ) : (
+            <ChevronsUpDown className="h-4 w-4 opacity-50" />
+          )}
+        </div>
       </PopoverTrigger>
       <PopoverContent
         className="w-[var(--radix-popover-trigger-width)] p-0"
@@ -95,7 +203,9 @@ export function ControlledCombobox({
             <CommandEmpty>未找到选项。</CommandEmpty>
             <CommandGroup>
               {options.map((option) => {
-                const isSelected = value === option.value;
+                const isSelected = multiple
+                  ? Array.isArray(value) && value.includes(option.value)
+                  : value === option.value;
                 return (
                   <CommandItem
                     key={option.value}

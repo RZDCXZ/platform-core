@@ -10,8 +10,7 @@ import {
 
 import { useLog } from "@/app/(admin)/sn-lookup/use-log";
 import { DatePicker } from "@/components/date-picker";
-import { ControlledSelect } from "@/components/forms/select";
-import { searchFormSelectClassNames } from "@/components/forms/select/class";
+import { ControlledCombobox } from "@/components/forms/combobox";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -39,9 +38,9 @@ export function LogFilter() {
   const toaster = useToast();
 
   return (
-    <Card className="h-18 flex justify-center rounded-lg px-5">
+    <Card className="min-h-18 flex justify-center rounded-lg px-5">
       <CardContent className="flex-row! p-0! flex items-center justify-between">
-        <div className="border-border flex w-full max-w-[320px] items-start gap-2 rounded-lg border-[0.5px] px-3 py-[7px]">
+        <div className="border-border flex min-h-8 w-full max-w-[320px] items-center gap-2 rounded-lg border-[0.5px] px-3 py-[3px]">
           <label
             className="text-foreground/60 shrink-0 truncate text-xs leading-[18px]"
             htmlFor="type"
@@ -50,13 +49,9 @@ export function LogFilter() {
           </label>
           <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
           <div className="w-full">
-            <ControlledSelect
-              className="border-0 text-base"
-              classNames={searchFormSelectClassNames}
-              id="type"
-              instanceId="type"
-              isMulti
-              name="type"
+            <ControlledCombobox
+              classNames="border-0 text-base bg-transparent hover:bg-transparent shadow-none"
+              multiple
               onChange={(selectedValues) => {
                 onTypeChange(selectedValues as DeviceLogType[]);
               }}
@@ -65,6 +60,7 @@ export function LogFilter() {
               allowClear
               value={selectedTypes}
               maxTagCount={2}
+              searchAble
             />
           </div>
         </div>
