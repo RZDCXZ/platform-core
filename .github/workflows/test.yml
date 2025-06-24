@@ -10,7 +10,8 @@ env:
 
 jobs:
   test:
-    runs-on: mock-env
+    # runs-on: mock-env
+    runs-on: ubuntu-latest
     services:
       mongodb:
         image: mongo
