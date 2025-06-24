@@ -38,18 +38,18 @@ export class CharacterController {
     description: "A paged array of characters.",
     type: [PalAppCharacter],
   })
-  // @UseInterceptors(SetCacheInterceptor)
-  // @CacheTTL(settings.response.cache.ttl)
+  @UseInterceptors(SetCacheInterceptor)
+  @CacheTTL(settings.response.cache.ttl)
   @Get()
   async list(
     @Query() query: PalAppListCharacterQuery,
     @Request() req: RequestWithPassport,
-    @Res() res: Response,
+    @Res({ passthrough: true }) res: Response,
   ) {
     const ns = req.user.ns;
     const uid = req.user.subject;
     const { count, list } = await this.characterService.list(query, ns, uid);
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() });
     return list;
   }
 
