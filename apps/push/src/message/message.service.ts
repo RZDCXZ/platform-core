@@ -210,48 +210,18 @@ export class MessageService {
     if (!deliveryRecords || deliveryRecords.length === 0) {
       await this.updateStatus(message.id, MessageStatus.DRAFT);
 
-      // 详细分析为什么无法创建投递记录
-      const channelTypes = message.channelConfig.map((c) => c.channelType);
-      const missingContactInfo: string[] = [];
-
-      for (const recipient of recipients) {
-        for (const channelType of channelTypes) {
-          if (
-            (channelType === ChannelType.SMS ||
-              channelType === ChannelType.MKTSMS) &&
-            !recipient.phone
-          ) {
-            missingContactInfo.push(
-              `Recipient ${recipient.userId} missing phone number for ${channelType} channel`,
-            );
-          }
-          if (
-            (channelType === ChannelType.EMAIL ||
-              channelType === ChannelType.MKTEMAIL) &&
-            !recipient.email
-          ) {
-            missingContactInfo.push(
-              `Recipient ${recipient.userId} missing email address for ${channelType} channel`,
-            );
-          }
-        }
-      }
-
-      if (missingContactInfo.length > 0) {
-        throw new BadRequestException({
-          code: errCodes.RECIPIENT_MISSING_CONTACT_INFO,
-          message: `Cannot create delivery records: Recipients are missing required contact information. ${missingContactInfo.join("; ")}`,
-          details: missingContactInfo.map((info) => ({
+      throw new BadRequestException({
+        code: errCodes.RECIPIENT_MISSING_CONTACT_INFO,
+        message:
+          "Recipients contact information is incomplete, cannot create message.",
+        details: [
+          {
             field: "recipient",
-            message: info,
-          })),
-        });
-      } else {
-        throw new BadRequestException({
-          code: errCodes.NO_DELIVERY_RECORD_CREATED,
-          message: `No delivery record created for message ${message.id}. Please check channel configuration and recipient contact information.`,
-        });
-      }
+            message:
+              "Some recipients are missing required contact information for the selected channels",
+          },
+        ],
+      });
     }
   }
   /**

@@ -79,36 +79,57 @@ const MessageEditor: React.FC = () => {
     setIsModalVisible(false); // 关闭弹窗
   };
 
+  // Extract error handling helpers
+  const setFieldError = (fieldPath: string | string[], errorMessage: string) => {
+    const fieldName = Array.isArray(fieldPath) ? fieldPath : fieldPath.includes('.') ? fieldPath.split('.') : fieldPath;
+    form.setFields([{ name: fieldName, errors: [errorMessage] }]);
+  };
+
+  const showGlobalError = (errorMessage: string) => {
+    message.error(errorMessage);
+  };
+
+  const parseFieldPath = (key: string): string[] => {
+    // Handle array notation like channelConfig[0].signature
+    return key.replace(/\[(\d+)\]/g, '.$1').split('.');
+  };
+
+  const handleChannelConfigError = (key: string, errorMessage: string) => {
+    if (key.includes('[') && key.includes(']')) {
+      const fieldPath = parseFieldPath(key);
+      setFieldError(fieldPath, errorMessage);
+    } else {
+      showGlobalError(`Channel configuration error: ${errorMessage}`);
+    }
+  };
+
+  const handleFieldError = (key: string, errorMessage: string) => {
+    const fieldPath = parseFieldPath(key);
+    setFieldError(fieldPath, errorMessage || 'Validation failed');
+  };
+
   const onFailure = (err: ApiError) => {
     const ne = passPushApiErrors(err, apiErrorMap);
-    if (ne.keys) {
-      ne.keys.forEach((key) => {
-        if (key.startsWith('channelConfig')) {
-          // 处理channelConfig相关的错误，显示具体的错误信息
-          const errorMessage = ne.message[key] || err.message;
 
-          // 如果是渠道配置数组的错误，尝试定位到具体的表单字段
-          if (key.includes('[') && key.includes(']')) {
-            const fieldPath = key.split('.');
-            form.setFields([{ name: fieldPath, errors: [errorMessage] }]);
-          } else {
-            message.error(`渠道配置错误: ${errorMessage}`);
-          }
-        } else if (key === 'general') {
-          // 全局错误直接显示
-          message.error(ne.message[key]);
-        } else {
-          // 处理其他字段错误
-          const fieldName = key.includes('.') ? key.split('.') : key;
-          const errorMessage = ne.message[key] || '验证失败';
-          form.setFields([{ name: fieldName, errors: [errorMessage] }]);
-        }
-      });
-    } else {
-      // 如果没有具体的字段错误，显示通用错误消息
-      const errorMessage = (ne.message as string) || err.message || '操作失败，请重试';
-      message.error(errorMessage);
+    if (!ne.keys) {
+      // No specific field errors, show general error
+      const errorMessage = (ne.message as string) || err.message || 'Operation failed, please try again';
+      showGlobalError(errorMessage);
+      return;
     }
+
+    // Process specific field errors
+    ne.keys.forEach((key) => {
+      const errorMessage = ne.message[key] || err.message;
+
+      if (key.startsWith('channelConfig')) {
+        handleChannelConfigError(key, errorMessage);
+      } else if (key === 'general') {
+        showGlobalError(ne.message[key]);
+      } else {
+        handleFieldError(key, errorMessage);
+      }
+    });
   };
 
   const handleFinished = async (values: any, publish?: boolean) => {
