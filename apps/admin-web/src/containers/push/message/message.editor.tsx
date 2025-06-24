@@ -79,22 +79,57 @@ const MessageEditor: React.FC = () => {
     setIsModalVisible(false); // 关闭弹窗
   };
 
+  // Extract error handling helpers
+  const setFieldError = (fieldPath: string | string[], errorMessage: string) => {
+    const fieldName = Array.isArray(fieldPath) ? fieldPath : fieldPath.includes('.') ? fieldPath.split('.') : fieldPath;
+    form.setFields([{ name: fieldName, errors: [errorMessage] }]);
+  };
+
+  const showGlobalError = (errorMessage: string) => {
+    message.error(errorMessage);
+  };
+
+  const parseFieldPath = (key: string): string[] => {
+    // Handle array notation like channelConfig[0].signature
+    return key.replace(/\[(\d+)\]/g, '.$1').split('.');
+  };
+
+  const handleChannelConfigError = (key: string, errorMessage: string) => {
+    if (key.includes('[') && key.includes(']')) {
+      const fieldPath = parseFieldPath(key);
+      setFieldError(fieldPath, errorMessage);
+    } else {
+      showGlobalError(`Channel configuration error: ${errorMessage}`);
+    }
+  };
+
+  const handleFieldError = (key: string, errorMessage: string) => {
+    const fieldPath = parseFieldPath(key);
+    setFieldError(fieldPath, errorMessage || 'Validation failed');
+  };
+
   const onFailure = (err: ApiError) => {
     const ne = passPushApiErrors(err, apiErrorMap);
-    if (ne.keys) {
-      ne.keys.forEach((key) => {
-        if (key.startsWith('channelConfig')) {
-          // 处理channelConfig相关的错误
-          message.error(err.message);
-        } else {
-          // 处理其他错误
-          const fieldName = key.includes('.') ? key.split('.') : key;
-          form.setFields([{ name: fieldName, errors: [ne.message[key]] }]);
-        }
-      });
-    } else {
-      message.error(ne.message as string);
+
+    if (!ne.keys) {
+      // No specific field errors, show general error
+      const errorMessage = (ne.message as string) || err.message || 'Operation failed, please try again';
+      showGlobalError(errorMessage);
+      return;
     }
+
+    // Process specific field errors
+    ne.keys.forEach((key) => {
+      const errorMessage = ne.message[key] || err.message;
+
+      if (key.startsWith('channelConfig')) {
+        handleChannelConfigError(key, errorMessage);
+      } else if (key === 'general') {
+        showGlobalError(ne.message[key]);
+      } else {
+        handleFieldError(key, errorMessage);
+      }
+    });
   };
 
   const handleFinished = async (values: any, publish?: boolean) => {
