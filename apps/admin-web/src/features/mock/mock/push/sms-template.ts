@@ -3,10 +3,9 @@ import { fakerZH_CN as faker } from '@faker-js/faker';
 import { listProviders } from 'src/features/push/provider';
 import { createSMSTemplate, CreateSMSTemplateDto } from 'src/features/push/sms-template';
 
-export const cookSMSTemplates = async (count: number = 20) => {
+export const cookSMSTemplates = async () => {
   const { result: providers } = await listProviders({ limit: 1000, channelType: ['SMS', 'MKTSMS'] });
-  const createTemplate = async () => {
-    const provider = faker.helpers.arrayElement(providers);
+  const createTemplate = async (provider) => {
     const dto: CreateSMSTemplateDto = {
       type: faker.helpers.arrayElement(['VERIFICATION', 'NOTIFICATION', 'MARKETING']),
       projectId: provider.project.id,
@@ -18,5 +17,5 @@ export const cookSMSTemplates = async (count: number = 20) => {
     await createSMSTemplate(dto);
   };
 
-  await Promise.all(Array.from({ length: count }).map(createTemplate));
+  await Promise.all(providers.map(createTemplate));
 };

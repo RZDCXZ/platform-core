@@ -11,7 +11,9 @@ export const cookPushMessages = async (count: number = 50) => {
     Array.from({ length: count }).map(async (_, index) => {
       const { result: providers } = await listProviders({ limit: 1, offset: index % totalProviders });
       const provider = providers[0];
-      if (!provider.channelConfig || Object.keys(provider.channelConfig).length === 0) return;
+      if (!provider.channelConfig || Object.keys(provider.channelConfig).length === 0) {
+        return;
+      }
       const projectId = provider.project.id;
       const { result: templates } = await listSMSTemplates({ providerId: provider.id });
       const { result: recipients } = await listRecipients({ limit: 1000, projectId });
@@ -48,12 +50,12 @@ export const cookPushMessages = async (count: number = 50) => {
           } as MessageChannelConfig);
         }
       }
-
+      const channelConfig = faker.helpers.arrayElements(baseChannelConfig, { min: 1, max: baseChannelConfig.length });
       const dto: CreateMessageDto = {
         projectId,
         title: faker.commerce.productName(),
         tags: faker.helpers.arrayElements(['tag1', 'tag2', 'tag3']),
-        channelConfig: faker.helpers.arrayElements(baseChannelConfig),
+        channelConfig,
         scheduledAt,
         expiresAt: faker.date.soon({ days: 10, refDate: scheduledAt }),
         publish: faker.datatype.boolean(),
