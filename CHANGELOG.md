@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.52.2](https://github.com/haivivi/platform-core/compare/platform-core-v1.52.1...platform-core-v1.52.2) (2025-06-24)
+
+
+### Bug Fixes
+
+* Palapp 角色查询接口缓存失败 ([#608](https://github.com/haivivi/platform-core/issues/608)) ([c537034](https://github.com/haivivi/platform-core/commit/c537034a7264f9afc69757bc5f1d07cbb6f7ea55))
+
 ## [1.52.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.52.0...platform-core-v1.52.1) (2025-06-23)
 
 
