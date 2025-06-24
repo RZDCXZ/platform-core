@@ -71,7 +71,7 @@ const mockProvider = (project: string): CreateProviderDto => ({
   project,
   name: faker.string.alphanumeric(),
   type: ProviderType.ALIYUN,
-  code: faker.string.alphanumeric(),
+  code: faker.string.alphanumeric(8),
   channelConfig: {
     email: {
       enabled: true,
