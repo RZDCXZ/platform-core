@@ -12,6 +12,7 @@ jobs:
   test:
     # runs-on: mock-env
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     services:
       mongodb:
         image: mongo
