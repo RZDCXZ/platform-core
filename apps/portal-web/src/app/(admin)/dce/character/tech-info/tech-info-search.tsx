@@ -1,10 +1,9 @@
 "use client";
 
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
-import { FormSelect } from "@/components/forms/select";
-import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 function TechInfoSearchBar() {
@@ -30,14 +29,14 @@ function TechInfoSearchBar() {
       label: "声音资源",
       name: "voiceId",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="voiceId"
           name="voiceId"
           options={voiceOptions}
           placeholder="请选择"
           allowClear
-          classNames={searchFormSelectClassNames}
+          searchAble
+          classNames="border-0 p-0"
         />
       ),
     },
@@ -45,14 +44,14 @@ function TechInfoSearchBar() {
       label: "预训练大模型",
       name: "tunedLLMId",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="tunedLLMId"
           name="tunedLLMId"
           options={tunedLlmOptions}
           placeholder="请选择"
           allowClear
-          classNames={searchFormSelectClassNames}
+          searchAble
+          classNames="border-0 p-0"
         />
       ),
     },

@@ -1,8 +1,8 @@
 import { Check, Loader2, X } from "lucide-react";
 
 import { useTrigger } from "@/app/(admin)/dce/character/trigger-info/use-trigger";
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { FormSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -52,14 +52,14 @@ export function CreateTriggerModal() {
                 control={createForm.control}
                 placeholder="请输入"
               />
-              <FormSelect
+              <FormCombobox
                 label="触发器类型"
                 control={createForm.control}
-                id="type"
+                allowClear
                 name="type"
-                instanceId="type"
                 options={triggerOptions}
                 placeholder="请输入"
+                placeholderClassName="text-sm"
               />
             </div>
             <DialogFooter className="gap-3 px-5 py-3">

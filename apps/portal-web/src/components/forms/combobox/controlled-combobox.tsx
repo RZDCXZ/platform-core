@@ -37,11 +37,13 @@ export interface ControlledComboboxProps {
   ) => void;
   value?: string | number | (string | number)[];
   classNames?: string;
+  placeholderClassName?: string; // placeholder样式
   searchAble?: boolean; // 是否支持搜索
   placeholder?: string;
   allowClear?: boolean; // 是否允许清除
   multiple?: boolean; // 是否多选
   maxTagCount?: number; // 多选时最多显示多少个 tag
+  getLabelByValue?: (value: string) => string; // 通过 value 获取 label
 }
 
 export function ControlledCombobox({
@@ -49,23 +51,33 @@ export function ControlledCombobox({
   onChange,
   value,
   classNames,
+  placeholderClassName,
   searchAble = false,
   placeholder = "请选择...",
   allowClear = false,
   multiple = false,
   maxTagCount = 3,
+  getLabelByValue,
 }: ControlledComboboxProps) {
   const [open, setOpen] = useState(false);
 
   // 获取当前选中项（多选/单选）
   const selectedOptions = useMemo(() => {
     if (multiple) {
-      return Array.isArray(value)
-        ? options.filter((opt) => value.includes(opt.value))
-        : [];
+      const valueArr = Array.isArray(value) ? value : [];
+      // 先找出已存在的 options
+      const matched = options.filter((opt) => valueArr.includes(opt.value));
+      // 找出 value 里没有在 options 里的项
+      const unmatched = valueArr
+        .filter((v) => !options.some((opt) => opt.value === v))
+        .map((v) => ({
+          value: v,
+          label: getLabelByValue ? getLabelByValue(String(v)) : String(v),
+        }));
+      return [...matched, ...unmatched];
     }
     return options.find((opt) => opt.value === value) || null;
-  }, [options, value, multiple]);
+  }, [options, value, multiple, getLabelByValue]);
 
   // 处理选项选择
   const handleSelect = (optionLabel: string) => {
@@ -153,20 +165,27 @@ export function ControlledCombobox({
         <div
           aria-expanded={open}
           className={cn(
-            "pl-0! flex w-full cursor-pointer items-center justify-between gap-1 border-none text-xs",
+            "border-foreground/20 flex w-full cursor-pointer items-center justify-between gap-1 rounded-lg border-[1px] px-3 py-[7px] text-xs",
             classNames,
           )}
         >
-          <div className="flex min-h-[24px] flex-1 flex-wrap items-center gap-1">
+          <div className="flex flex-1 flex-wrap items-center gap-1">
             {multiple &&
             Array.isArray(selectedOptions) &&
             selectedOptions.length > 0 ? (
               renderTags()
             ) : (
-              <span className="text-foreground/80 flex-start flex w-full truncate text-xs">
-                {!multiple && selectedOptions
-                  ? (selectedOptions as ControlledComboboxOption).label
-                  : placeholder}
+              <span
+                className={cn(
+                  "flex-start flex w-full truncate text-xs",
+                  placeholderClassName,
+                )}
+              >
+                {!multiple && selectedOptions ? (
+                  (selectedOptions as ControlledComboboxOption).label
+                ) : (
+                  <span className="text-foreground/40">{placeholder}</span>
+                )}
               </span>
             )}
           </div>

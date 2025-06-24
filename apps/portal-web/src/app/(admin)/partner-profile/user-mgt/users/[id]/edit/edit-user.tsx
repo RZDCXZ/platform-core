@@ -3,12 +3,12 @@
 import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { FormSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
-import { getRoleText } from "@/features/role/dto";
+import { getRoleText } from "@/features/role";
 
 import { useEditUser } from "./use-edit-user";
 
@@ -34,15 +34,17 @@ export function EditUser() {
                 placeholder="请输入邮箱"
                 name="email"
               />
-              <FormSelect
+              <FormCombobox
                 control={form.control}
-                id="roles"
-                instanceId="roles"
-                isMulti
+                multiple
+                maxTagCount={1}
                 name="roles"
                 options={roleOptions}
                 placeholder="角色"
                 label="角色"
+                searchAble
+                allowClear
+                placeholderClassName="text-sm"
                 getLabelByValue={(value) => getRoleText(String(value))}
               />
             </CardContent>

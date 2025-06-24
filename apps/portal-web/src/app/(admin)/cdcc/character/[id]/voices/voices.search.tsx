@@ -1,9 +1,8 @@
 "use client";
 
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
-import { FormSelect } from "@/components/forms/select";
-import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 import { useVoice } from "./use-voices";
@@ -30,14 +29,14 @@ function VoiceSearchBar() {
       label: "声音模型",
       name: "ttsModelId",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="ttsModelId"
           name="ttsModelId"
           options={ttsModelsOptions}
           placeholder="大模型"
+          searchAble
           allowClear
-          classNames={searchFormSelectClassNames}
+          classNames="border-0 p-0"
         />
       ),
     },
@@ -45,14 +44,13 @@ function VoiceSearchBar() {
       label: "上下架状态",
       name: "status",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="status"
           name="status"
           options={statusOptions}
           placeholder="上下架状态"
           allowClear
-          classNames={searchFormSelectClassNames}
+          classNames="border-0 p-0"
         />
       ),
     },

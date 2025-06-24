@@ -3,9 +3,9 @@
 import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { FormPasswordInput } from "@/components/forms/password-input";
-import { FormSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
@@ -41,15 +41,17 @@ export function CreateUser() {
                 placeholder="请输入邮箱"
                 name="email"
               />
-              <FormSelect
+              <FormCombobox
                 control={form.control}
-                id="roles"
-                instanceId="roles"
-                isMulti
+                multiple
+                maxTagCount={1}
+                allowClear
                 name="roles"
                 options={roleOptions}
                 placeholder="角色"
                 label="角色"
+                searchAble
+                placeholderClassName="text-sm"
               />
             </CardContent>
           </Card>

@@ -50,7 +50,7 @@ export function LogFilter() {
           <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
           <div className="w-full">
             <ControlledCombobox
-              classNames="border-0 text-base bg-transparent hover:bg-transparent shadow-none"
+              classNames="border-0 p-0"
               multiple
               onChange={(selectedValues) => {
                 onTypeChange(selectedValues as DeviceLogType[]);

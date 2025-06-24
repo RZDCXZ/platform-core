@@ -4,8 +4,8 @@ import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
 import { DuplicateConfirmDialog } from "@/app/(admin)/resources/resource-duplicate-confirm-dialog";
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { FormSelect } from "@/components/forms/select";
 import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -66,39 +66,17 @@ function CreateResource() {
               label="资源名"
               placeholder="文件名"
             />
-            <FormSelect
+            <FormCombobox
               control={form.control}
-              className="overflow-hidden text-sm"
-              id="labelIds"
-              instanceId="labelIds"
-              isMulti
+              multiple
+              maxTagCount={1}
+              allowClear
               name="labelIds"
               options={labelOptions}
               placeholder="请选择"
               label="标签"
-              styles={{
-                multiValue: (base, state) => {
-                  const data = state.data as {
-                    label: string;
-                    value: string;
-                    color: string | undefined;
-                  };
-                  const color = data.color || "";
-                  return {
-                    ...base,
-                    color: color,
-                    backgroundColor: `${color}70`,
-                  };
-                },
-                input: (base) => ({
-                  ...base,
-                  caretColor: "transparent",
-                }),
-              }}
-              classNames={{
-                valueContainer: () => "p-2!",
-              }}
-              menuPosition="fixed"
+              searchAble
+              placeholderClassName="text-sm"
             />
             <FormInput
               control={form.control}

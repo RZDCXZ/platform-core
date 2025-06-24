@@ -59,7 +59,7 @@ export function SearchForm({
           <div className="grid flex-1 grid-cols-[repeat(auto-fill,280px)] items-start gap-3">
             {columns.map((column) => (
               <div
-                className="border-border flex w-full items-start gap-2 rounded-lg border-[0.5px] px-3 py-[7px]"
+                className="border-border flex w-full items-center gap-2 rounded-lg border-[0.5px] px-3 py-[7px]"
                 key={column.name}
               >
                 <FormLabel

@@ -3,8 +3,8 @@
 import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { FormSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
@@ -33,15 +33,17 @@ export function CreateNamespace() {
                 placeholder="请输入部门 ID"
                 control={form.control}
               />
-              <FormSelect
+              <FormCombobox
                 control={form.control}
-                id="registerDefaultRoles"
-                instanceId="registerDefaultRoles"
-                isMulti
+                multiple
+                maxTagCount={1}
                 name="registerDefaultRoles"
                 options={roleOptions}
                 placeholder="默认角色"
                 label="默认角色"
+                allowClear
+                searchAble
+                placeholderClassName="text-sm"
               />
             </CardContent>
           </Card>

@@ -2,10 +2,9 @@
 
 import React from "react";
 
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class.ts";
-import { FormSelect } from "@/components/forms/select";
-import { searchFormSelectClassNames } from "@/components/forms/select/class.ts";
 import { SearchForm } from "@/components/search-form";
 
 import { useResource } from "./use-resource";
@@ -33,18 +32,16 @@ function ResourceSearchBar() {
       label: "标签",
       name: "labelIds",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          // className="overflow-hidden"
-          id="labelIds"
-          instanceId="labelIds"
-          isMulti
+          classNames="border-0 p-0"
+          multiple
+          maxTagCount={1}
+          searchAble
           name="labelIds"
           options={resourceLabelOptions}
           placeholder="标签"
           allowClear
-          classNames={searchFormSelectClassNames}
-          // menuPosition="fixed"
         />
       ),
     },

@@ -4,8 +4,8 @@ import { Check, Loader2, Plus, X } from "lucide-react";
 
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { FormSelect } from "@/components/forms/select";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
@@ -177,11 +177,8 @@ export function EditPortalAppList() {
                   label="APP Permission ID"
                   control={form.control}
                 />
-                <FormSelect
-                  className="text-sm"
+                <FormCombobox
                   control={form.control}
-                  id="showInList"
-                  instanceId="showInList"
                   name="showInList"
                   options={[
                     { label: "是", value: "true" },
@@ -189,7 +186,8 @@ export function EditPortalAppList() {
                   ]}
                   placeholder="请选择"
                   label="是否上线"
-                  isSearchable={false}
+                  allowClear
+                  placeholderClassName="text-sm"
                 />
               </div>
 
