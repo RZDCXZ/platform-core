@@ -16,8 +16,8 @@ concurrency:
 
 env:
   DEPLOY: platform-core-${{ github.event.pull_request.number }}
-  PLAYBOOK: site-haivivi-platform.yaml
-  CLUSTER_DIR: ~/Workspace/z-ctyun-stage
+  PLAYBOOK: playbooks/sites/haivivi/deploy.yaml
+  CLUSTER_DIR: ~/Workspace/36node-cluster
 
 jobs:
   test:
