@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.52.3](https://github.com/haivivi/platform-core/compare/platform-core-v1.52.2...platform-core-v1.52.3) (2025-06-25)
+
+
+### Bug Fixes
+
+* **pal:** device log backup ([713a130](https://github.com/haivivi/platform-core/commit/713a130e00c70a2cfb9fac7bf3bb31ca74c22e88))
+
 ## [1.52.2](https://github.com/haivivi/platform-core/compare/platform-core-v1.52.1...platform-core-v1.52.2) (2025-06-24)
 
 

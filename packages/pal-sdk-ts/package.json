@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/pal-sdk-ts-fetch",
-  "version": "1.52.2",
+  "version": "1.52.3",
   "description": "haivivi pal sdk ts",
   "source": "src/index.ts",
   "main": "dist/index.js",
