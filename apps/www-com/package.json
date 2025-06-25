@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/www-com",
-  "version": "1.52.1",
+  "version": "1.52.3",
   "private": true,
   "scripts": {
     "dev": "next dev",

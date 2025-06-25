@@ -5,8 +5,8 @@ on:
 
 env:
   DEPLOY: platform-core-${{ github.event.pull_request.number }}
-  PR_CLEAN_PLAYBOOK: site-haivivi-pr-clean.yaml
-  CLUSTER_DIR: ~/Workspace/z-ctyun-stage
+  PR_CLEAN_PLAYBOOK: playbooks/sites/haivivi/uninstall.yaml
+  CLUSTER_DIR: ~/Workspace/36node-cluster
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
