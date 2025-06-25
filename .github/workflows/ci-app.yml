@@ -41,7 +41,7 @@ jobs:
   check-sdk:
     if: ${{ github.event_name == 'pull_request' && inputs.axios_sdk }}
     runs-on: contabo-hosted
-    timeout-minutes: 30
+    timeout-minutes: 60
     outputs:
       new_fetch_sdk: ${{ steps.check-new-sdk.outputs.new_fetch_sdk }}
       new_axios_sdk: ${{ steps.check-new-sdk.outputs.new_axios_sdk }}
@@ -108,7 +108,7 @@ jobs:
 
   build:
     runs-on: contabo-hosted
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -154,7 +154,7 @@ jobs:
     needs: [check-sdk]
     if: needs.check-sdk.outputs.new_axios_sdk == 'true' && github.event_name == 'pull_request'
     runs-on: contabo-hosted
-    timeout-minutes: 30
+    timeout-minutes: 60
     outputs:
       sdk_name: ${{ steps.sdk-name.outputs.sdk_name }}
     steps:

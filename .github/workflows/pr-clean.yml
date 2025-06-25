@@ -15,7 +15,7 @@ concurrency:
 jobs:
   clean:
     runs-on: contabo-hosted
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Clean PR deployments
         uses: appleboy/ssh-action@v1.0.0
