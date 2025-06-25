@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   check:
-    runs-on: contabo-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: amannn/action-semantic-pull-request@v5
