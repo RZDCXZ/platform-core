@@ -317,7 +317,7 @@ jobs:
           ENDPOINT="${ENDPOINT}<br>🌐 Bull Board: http://bull-board.haivivi-${{ env.DEPLOY }}.36node.com"
 
           ENDPOINT="${ENDPOINT}<br><br>Frontend Services:"
-          ENDPOINT="${ENDPOINT}<br>🌐 Admin Web: http://admin-web.haivivi-${{ env.DEPLOY }}.36node.com"
+          ENDPOINT="${ENDPOINT}<br>🌐 Admin Web: http://admin.haivivi-${{ env.DEPLOY }}.36node.com"
           ENDPOINT="${ENDPOINT}<br>🌐 WWW Web: http://www.haivivi-${{ env.DEPLOY }}.36node.com"
           ENDPOINT="${ENDPOINT}<br>🌐 WWW Com: http://www-com.haivivi-${{ env.DEPLOY }}.36node.com"
           ENDPOINT="${ENDPOINT}<br>🌐 Portal Web: http://portal.haivivi-${{ env.DEPLOY }}.36node.com"
