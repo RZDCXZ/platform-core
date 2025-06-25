@@ -6,13 +6,13 @@ import type { UploadFile, UploadListType } from 'antd/es/upload/interface';
 import { isArray, isEqual } from 'lodash';
 import { ReactNode, useEffect, useId, useRef, useState } from 'react';
 
-import { palUploadFile } from 'src/services/pal';
+import { tusUploadFile } from 'src/services/tus-upload';
 
 type AcceptableFileType = 'image' | 'video' | 'file';
 type FileOption = {
   type: AcceptableFileType;
   accept: string[];
-  maxSize: number; //单位：M
+  maxSize?: number; //单位：M
   button: ReactNode;
   listType: UploadListType;
 };
@@ -21,7 +21,6 @@ const fileOptions: FileOption[] = [
   {
     type: 'image',
     accept: ['.png', '.jpg', '.jpeg', '.gif', '.webp'],
-    maxSize: 20,
     button: (
       <div>
         <PlusOutlined />
@@ -33,14 +32,12 @@ const fileOptions: FileOption[] = [
   {
     type: 'video',
     accept: ['.mp4'],
-    maxSize: 20,
     button: <Button icon={<UploadOutlined />}>上传文件</Button>,
     listType: 'text',
   },
   {
     type: 'file',
     accept: [],
-    maxSize: 20,
     button: <Button icon={<UploadOutlined />}>上传文件</Button>,
     listType: 'text',
   },
@@ -66,6 +63,7 @@ interface UploaderProp {
   style?: React.CSSProperties;
   listType?: UploadListType;
   multiple?: boolean;
+  maxSize?: number; // 单位：M，可选的文件大小限制
 }
 
 export function CommonUploader({
@@ -80,6 +78,7 @@ export function CommonUploader({
   style,
   listType,
   multiple = false,
+  maxSize,
 }: UploaderProp) {
   if (value && ((maxFiles === 1 && isArray(value)) || (maxFiles > 1 && !isArray(value)))) {
     throw new Error('请传递正确的maxFiles和value！');
@@ -177,24 +176,34 @@ export function CommonUploader({
   const beforeUpload = (file: RcFile) => {
     let isAcceptable = true;
 
-    const isAcceptableSize = file.size / 1024 / 1024 < fileOption.maxSize;
-    if (!isAcceptableSize) {
-      isAcceptable = false;
-      message.error(`文件大小不能超过${fileOption.maxSize}MB！`);
+    // 只有当传入了 maxSize 参数时才进行大小限制检查
+    if (maxSize !== undefined) {
+      const isAcceptableSize = file.size / 1024 / 1024 < maxSize;
+      if (!isAcceptableSize) {
+        isAcceptable = false;
+        message.error(`文件大小不能超过${maxSize}MB！`);
+      }
     }
     return isAcceptable ? true : Upload.LIST_IGNORE; // 文件不符合要求时，不需要在文件列表中展示
   };
 
   const customRequest = async (options: any) => {
-    const { file, onSuccess, onError } = options;
+    const { file, onSuccess, onError, onProgress } = options;
 
     try {
-      const res: any = await palUploadFile(file, dir);
-      if (res?.data?.url) {
-        file.url = res.data.url;
-        onSuccess(res, file);
+      const result = await tusUploadFile({
+        file,
+        dir,
+        onProgress: (bytesUploaded, bytesTotal) => {
+          onProgress({ percent: Math.round((bytesUploaded / bytesTotal) * 100) });
+        },
+      });
+
+      if (result?.url) {
+        file.url = result.url;
+        onSuccess(result, file);
       } else {
-        onError(res.error);
+        onError('上传失败');
       }
     } catch (e) {
       onError('上传失败');

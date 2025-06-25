@@ -9,7 +9,8 @@ import { MAX_TABLE_RECORDS } from 'src/config';
 import { useSlice } from 'src/lib/react-slice';
 import { ImportValidateError, XlsxImportFile } from 'src/lib/react-xlsx';
 import { readXlsx } from 'src/lib/xlsx';
-import { palUploadFile, pms } from 'src/services';
+import { pms } from 'src/services';
+import { tusUploadFile } from 'src/services/tus-upload';
 
 import { boundColumns } from './stock.column';
 
@@ -201,9 +202,9 @@ const StockImporter: React.FC<StockImporterProps> = (props) => {
       return;
     }
 
-    palUploadFile(file)
-      .then((res) => dispatch.ready(res.data.url))
-      .catch((e) => {
+    tusUploadFile({ file })
+      .then((result) => dispatch.ready(result.url))
+      .catch(() => {
         dispatch.uploadfailed('上传失败,请重新上传');
       });
   };

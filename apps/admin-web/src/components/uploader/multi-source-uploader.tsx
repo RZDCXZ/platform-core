@@ -19,13 +19,13 @@ import { styled } from 'styled-components';
 
 import { AudioPlayerModal } from 'src/components/audio-player-modal';
 import { getFileThumbUrl, parseFileTypeFromUrl } from 'src/lib/file/file-thumb';
-import { palUploadFile } from 'src/services/pal';
+import { tusUploadFile } from 'src/services/tus-upload';
 
 type AcceptableFileType = 'image' | 'video' | 'file' | 'audio';
 type FileOption = {
   type: AcceptableFileType;
   accept: string[];
-  maxSize: number; //单位：M
+  maxSize?: number; //单位：M
 };
 
 const UploadButtonContainer = styled.div`
@@ -157,6 +157,7 @@ export interface MultiSourceUploaderProp<T = any> {
   uploadButtonText?: string;
   accept?: string[];
   showInfoMenu?: boolean;
+  maxSize?: number; // 单位：M，可选的文件大小限制
 }
 
 const isImageFile = (file: UploadFile) => {
@@ -194,6 +195,7 @@ export function MultiSourceUploader({
   uploadButtonText = '上传',
   accept,
   showInfoMenu = true,
+  maxSize,
 }: MultiSourceUploaderProp) {
   if (value && ((maxFiles === 1 && isArray(value)) || (maxFiles > 1 && !isArray(value)))) {
     throw new Error('请传递正确的maxFiles和value！');
@@ -226,22 +228,18 @@ export function MultiSourceUploader({
     {
       type: 'image',
       accept: ['.png', '.jpg', '.jpeg', '.gif', '.webp'],
-      maxSize: 20,
     },
     {
       type: 'video',
       accept: ['.mp4'],
-      maxSize: 20,
     },
     {
       type: 'file',
       accept: [],
-      maxSize: 20,
     },
     {
       type: 'audio',
       accept: ['.mp3', '.wav', '.aac', '.ogg', '.wma', '.flac', '.m4a'],
-      maxSize: 20,
     },
   ];
 
@@ -341,24 +339,34 @@ export function MultiSourceUploader({
   const beforeUpload = (file: RcFile) => {
     let isAcceptable = true;
 
-    const isAcceptableSize = file.size / 1024 / 1024 < fileOption.maxSize;
-    if (!isAcceptableSize) {
-      isAcceptable = false;
-      message.error(`文件大小不能超过${fileOption.maxSize}MB！`);
+    // 只有当传入了 maxSize 参数时才进行大小限制检查
+    if (maxSize !== undefined) {
+      const isAcceptableSize = file.size / 1024 / 1024 < maxSize;
+      if (!isAcceptableSize) {
+        isAcceptable = false;
+        message.error(`文件大小不能超过${maxSize}MB！`);
+      }
     }
     return isAcceptable ? true : Upload.LIST_IGNORE; // 文件不符合要求时，不需要在文件列表中展示
   };
 
   const customRequest = async (options: any) => {
-    const { file, onSuccess, onError } = options;
+    const { file, onSuccess, onError, onProgress } = options;
 
     try {
-      const res: any = await palUploadFile(file, dir);
-      if (res?.data?.url) {
-        file.url = res.data.url;
-        onSuccess(res, file);
+      const result = await tusUploadFile({
+        file,
+        dir,
+        onProgress: (bytesUploaded, bytesTotal) => {
+          onProgress({ percent: Math.round((bytesUploaded / bytesTotal) * 100) });
+        },
+      });
+
+      if (result?.url) {
+        file.url = result.url;
+        onSuccess(result, file);
       } else {
-        onError(res.error);
+        onError('上传失败');
       }
     } catch (e) {
       onError('上传失败');
@@ -802,13 +810,37 @@ export function MultiSourceUploader({
             });
 
             try {
-              const res: any = await palUploadFile(newFile, dir);
-              if (res?.data?.url) {
+              const result = await tusUploadFile({
+                file: newFile,
+                dir,
+                onProgress: (bytesUploaded, bytesTotal) => {
+                  const percent = Math.round((bytesUploaded / bytesTotal) * 100);
+                  const progressFile: UploadFile = {
+                    uid: editingFile.uid,
+                    name: newFile.name,
+                    status: 'uploading',
+                    percent,
+                    lastModified: newFile.lastModified,
+                    size: newFile.size,
+                    type: newFile.type,
+                  };
+                  const progressFileList = internalFileList.map((item) =>
+                    item.uid === editingFile.uid ? progressFile : item
+                  );
+                  setInternalFileList(progressFileList);
+                  handleChange({
+                    fileList: progressFileList,
+                    file: progressFile,
+                  });
+                },
+              });
+
+              if (result?.url) {
                 const updatedFile: UploadFile = {
                   uid: editingFile.uid,
                   name: newFile.name,
                   status: 'done',
-                  url: res.data.url,
+                  url: result.url,
                   type: newFile.type,
                 };
                 const newFileList = internalFileList.map((item) => (item.uid === editingFile.uid ? updatedFile : item));

@@ -102,6 +102,13 @@ export class TusService {
           }),
         };
       },
+
+      onIncomingRequest: async (req, res, uploadId) => {
+        if (req.method === "HEAD" && uploadId) {
+          const url = `${settings.oss.domain}/${uploadId}`;
+          res.setHeader("X-File-URL", url);
+        }
+      },
     });
   }
 
