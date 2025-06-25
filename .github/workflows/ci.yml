@@ -154,16 +154,16 @@ jobs:
       dockerfile_path: ./apps/portal-web/Dockerfile
     secrets: inherit
 
-  storybook:
-    needs: [changes-detection, test]
-    if: ${{ needs.changes-detection.outputs.ui == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
-    with:
-      app_name: ui
-      tag_name: storybook_tag
-      docker_image: haivivi-storybook
-      dockerfile_path: packages/ui/.storybook/Dockerfile
-    secrets: inherit
+  # storybook:
+  #   needs: [changes-detection, test]
+  #   if: ${{ needs.changes-detection.outputs.ui == 'true' && needs.test.result != 'failure' }}
+  #   uses: ./.github/workflows/ci-app.yml
+  #   with:
+  #     app_name: ui
+  #     tag_name: storybook_tag
+  #     docker_image: haivivi-storybook
+  #     dockerfile_path: packages/ui/.storybook/Dockerfile
+  #   secrets: inherit
 
   deploy:
     needs:
@@ -179,7 +179,7 @@ jobs:
         www-com,
         admin-web,
         portal-web,
-        storybook,
+        # storybook,
         test,
       ]
     if: |
@@ -275,12 +275,12 @@ jobs:
             fi
           fi
 
-          # Storybook Service
-          if [[ "${{ needs.storybook.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.storybook.outputs.docker_image_tag }}" != "" && "${{ needs.storybook.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG storybook_tag=${{ needs.storybook.outputs.docker_image_tag }}"
-            fi
-          fi
+          # # Storybook Service
+          # if [[ "${{ needs.storybook.result }}" != "skipped" ]]; then
+          #   if [[ "${{ needs.storybook.outputs.docker_image_tag }}" != "" && "${{ needs.storybook.outputs.docker_image_tag }}" != "null" ]]; then
+          #     TAG="$TAG storybook_tag=${{ needs.storybook.outputs.docker_image_tag }}"
+          #   fi
+          # fi
 
           echo "tag=$TAG" >> $GITHUB_OUTPUT
 
@@ -306,21 +306,21 @@ jobs:
         if: always()
         run: |
           ENDPOINT="Backend Services:"
-          ENDPOINT="${ENDPOINT}<br>🌐 AIoT service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/aiot/v1/openapi"
-          ENDPOINT="${ENDPOINT}<br>🌐 Auth service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/auth/v1/openapi"
-          ENDPOINT="${ENDPOINT}<br>🌐 Pal service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/pal/v1/openapi"
-          ENDPOINT="${ENDPOINT}<br>🌐 Palapp service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/palapp/v1/openapi"
-          ENDPOINT="${ENDPOINT}<br>🌐 Pms service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/pms/v1/openapi"
-          ENDPOINT="${ENDPOINT}<br>🌐 Portal service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/portal/v1/openapi"
-          ENDPOINT="${ENDPOINT}<br>🌐 Push service: https://api.${{ env.DEPLOY }}.uat.haivivi.com/push/v1/openapi"
-          ENDPOINT="${ENDPOINT}<br>🌐 Bull Board: https://bull-board.${{ env.DEPLOY }}.uat.haivivi.com"
+          ENDPOINT="${ENDPOINT}<br>🌐 AIoT service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/aiot/v1/openapi"
+          ENDPOINT="${ENDPOINT}<br>🌐 Auth service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/auth/v1/openapi"
+          ENDPOINT="${ENDPOINT}<br>🌐 Pal service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/pal/v1/openapi"
+          ENDPOINT="${ENDPOINT}<br>🌐 Palapp service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/palapp/v1/openapi"
+          ENDPOINT="${ENDPOINT}<br>🌐 Pms service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/pms/v1/openapi"
+          ENDPOINT="${ENDPOINT}<br>🌐 Portal service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/portal/v1/openapi"
+          ENDPOINT="${ENDPOINT}<br>🌐 Push service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/push/v1/openapi"
+          ENDPOINT="${ENDPOINT}<br>🌐 Bull Board: http://bull-board.haivivi-${{ env.DEPLOY }}.36node.com"
 
           ENDPOINT="${ENDPOINT}<br><br>Frontend Services:"
-          ENDPOINT="${ENDPOINT}<br>🌐 Admin Web: https://admin-web.${{ env.DEPLOY }}.uat.haivivi.com"
-          ENDPOINT="${ENDPOINT}<br>🌐 WWW Web: https://www.${{ env.DEPLOY }}.uat.haivivi.com"
-          ENDPOINT="${ENDPOINT}<br>🌐 WWW Com: https://www-com.${{ env.DEPLOY }}.uat.haivivi.com"
-          ENDPOINT="${ENDPOINT}<br>🌐 Portal Web: https://portal.${{ env.DEPLOY }}.uat.haivivi.com"
-          ENDPOINT="${ENDPOINT}<br>🌐 Storybook: https://storybook.${{ env.DEPLOY }}.uat.haivivi.com"
+          ENDPOINT="${ENDPOINT}<br>🌐 Admin Web: http://admin-web.haivivi-${{ env.DEPLOY }}.36node.com"
+          ENDPOINT="${ENDPOINT}<br>🌐 WWW Web: http://www.haivivi-${{ env.DEPLOY }}.36node.com"
+          ENDPOINT="${ENDPOINT}<br>🌐 WWW Com: http://www-com.haivivi-${{ env.DEPLOY }}.36node.com"
+          ENDPOINT="${ENDPOINT}<br>🌐 Portal Web: http://portal.haivivi-${{ env.DEPLOY }}.36node.com"
+          # ENDPOINT="${ENDPOINT}<br>🌐 Storybook: http://storybook.haivivi-${{ env.DEPLOY }}.36node.com"
 
           echo "endpoint=$ENDPOINT" >> $GITHUB_OUTPUT
 
