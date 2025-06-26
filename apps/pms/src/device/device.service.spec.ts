@@ -408,7 +408,7 @@ describe("DeviceService", () => {
       expect(lastStockTxn.id).toBe(stockTxn.id);
       expect(updateAt).toBeDefined();
       expect(outboundDevice.abnormalStates).toContain(
-        DeviceAbnormalState.NO_ABNORMAL,
+        DeviceAbnormalState.ABNORMAL_SHIPPING,
       );
     });
   });

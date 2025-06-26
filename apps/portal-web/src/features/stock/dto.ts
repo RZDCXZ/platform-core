@@ -15,6 +15,7 @@ export const toStockTimeline = (trend: StockTrend): StockTimeline => ({
   toBeShipped: trend.toBeShipped,
   refundOnly: trend.refundOnly,
   usedAfterDestroyed: trend.usedAfterDestroyed,
+  unAvailableStock: trend.unAvailableStock,
 });
 
 export const stockTxnOutboundTypeUiList: StockTxnUiItem[] = [

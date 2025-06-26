@@ -20,6 +20,7 @@ export interface StockTimeline {
   toBeShipped: number;
   refundOnly: number;
   usedAfterDestroyed: number;
+  unAvailableStock: number;
 }
 
 export type StockTxnOutboundType = "RETAIL" | "WHOLESALE";

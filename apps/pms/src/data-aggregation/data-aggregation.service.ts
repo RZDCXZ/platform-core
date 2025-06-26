@@ -136,6 +136,18 @@ export class DataAggregationService {
             sku: "$_id.sku",
             reseller: "$_id.reseller",
           },
+          // 未出厂数量：数值取自销售状态中的未指定（UNSPECIFIED）
+          unAvailableStock: {
+            $sum: {
+              $cond: [
+                {
+                  $and: [{ $eq: ["$_id.status", DeviceStatus.UNSPECIFIED] }],
+                },
+                "$count",
+                0,
+              ],
+            },
+          },
           // 可销售数量：数值取自销售状态中的可销售（WAITING）+IN_STOCK
           availableStock: {
             $sum: {
@@ -191,13 +203,19 @@ export class DataAggregationService {
               ],
             },
           },
-          // 异常出货数量：数值取自有"异常类型"的物理设备（WAITING）+STOCK_OUT
+          // 异常出货数量：数值取自有"异常类型"的物理设备（WAITING || UNSPECIFIED）+STOCK_OUT
           abnormalShipped: {
             $sum: {
               $cond: [
                 {
                   $and: [
-                    { $eq: ["$_id.status", DeviceStatus.WAITING] },
+                    {
+                      $or: [
+                        // 新增：status 可以是 WAITING 或 UNSPECIFIED
+                        { $eq: ["$_id.status", DeviceStatus.WAITING] },
+                        { $eq: ["$_id.status", DeviceStatus.UNSPECIFIED] },
+                      ],
+                    },
                     { $eq: ["$_id.stockStatus", DeviceStockStatus.STOCK_OUT] },
                   ],
                 },
@@ -257,6 +275,7 @@ export class DataAggregationService {
           toBeShipped: 1,
           refundOnly: 1,
           usedAfterDestroyed: 1,
+          unAvailableStock: 1, // 添加未出厂数量
         },
       },
     ]);
@@ -420,6 +439,7 @@ export class DataAggregationService {
           toBeShipped: { $sum: "$records.toBeShipped" },
           refundOnly: { $sum: "$records.refundOnly" },
           usedAfterDestroyed: { $sum: "$records.usedAfterDestroyed" },
+          unAvailableStock: { $sum: "$records.unAvailableStock" },
         },
       },
     ]);
@@ -481,6 +501,7 @@ export class DataAggregationService {
               toBeShipped: { $sum: "$toBeShipped" },
               refundOnly: { $sum: "$refundOnly" },
               usedAfterDestroyed: { $sum: "$usedAfterDestroyed" },
+              unAvailableStock: { $sum: "$unAvailableStock" },
             },
           },
         ]);

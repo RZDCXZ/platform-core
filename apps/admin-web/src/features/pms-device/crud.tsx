@@ -5,6 +5,7 @@ import DeviceDestroyedIcon from 'src/assets/device-destroyed.svg';
 import DeviceReturnedIcon from 'src/assets/device-returned.svg';
 import DeviceShippedIcon from 'src/assets/device-shipped.svg';
 import DeviceWaitingIcon from 'src/assets/device-waiting.svg';
+import DeviceUnspecified from 'src/assets/device-waiting.svg';
 import InStockIcon from 'src/assets/in-stock.svg';
 import RetailSyncIcon from 'src/assets/retail-sync.svg';
 import StockOutIcon from 'src/assets/stock-out.svg';
@@ -127,7 +128,7 @@ export const deviceStatusUiList: DeviceStatusUiItem[] = [
     text: '未指定',
     actionText: '',
     actions: [],
-    icon: <img src={DeviceWaitingIcon} alt="unspecified" />,
+    icon: <img src={DeviceUnspecified} alt="unspecified" />,
   },
   {
     value: DeviceStatus.WAITING,

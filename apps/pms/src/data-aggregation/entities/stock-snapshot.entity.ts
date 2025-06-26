@@ -110,6 +110,12 @@ export class StockSnapshotDoc {
   @IsNumber()
   @Prop()
   usedAfterDestroyed: number;
+
+  // 未出场数量
+  @IsNotEmpty()
+  @IsNumber()
+  @Prop()
+  unAvailableStock: number;
 }
 
 export const StockSnapshotSchema = helper(

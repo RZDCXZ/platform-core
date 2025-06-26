@@ -1,5 +1,5 @@
 {
-  "hash": "1728ddef85b842258dc28cb55b5a8613df722e14c0a0b19870ee71f5b36cbd56",
+  "hash": "f38c7076ad267deabd19eda310b07808fdb54cd9ba2f7e3300302dcb0b5376f2",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -10420,6 +10420,9 @@
           },
           "usedAfterDestroyed": {
             "type": "number"
+          },
+          "unAvailableStock": {
+            "type": "number"
           }
         },
         "required": [
@@ -10431,7 +10434,8 @@
           "abnormalShipped",
           "toBeShipped",
           "refundOnly",
-          "usedAfterDestroyed"
+          "usedAfterDestroyed",
+          "unAvailableStock"
         ]
       },
       "CreateStockSnapshotDto": {
@@ -10482,6 +10486,9 @@
           },
           "usedAfterDestroyed": {
             "type": "number"
+          },
+          "unAvailableStock": {
+            "type": "number"
           }
         },
         "required": [
@@ -10497,7 +10504,8 @@
           "abnormalShipped",
           "toBeShipped",
           "refundOnly",
-          "usedAfterDestroyed"
+          "usedAfterDestroyed",
+          "unAvailableStock"
         ]
       },
       "StockSnapshot": {
@@ -10549,6 +10557,9 @@
           "usedAfterDestroyed": {
             "type": "number"
           },
+          "unAvailableStock": {
+            "type": "number"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -10586,6 +10597,7 @@
           "toBeShipped",
           "refundOnly",
           "usedAfterDestroyed",
+          "unAvailableStock",
           "id"
         ]
       },
@@ -10614,6 +10626,9 @@
             "type": "number"
           },
           "usedAfterDestroyed": {
+            "type": "number"
+          },
+          "unAvailableStock": {
             "type": "number"
           }
         }

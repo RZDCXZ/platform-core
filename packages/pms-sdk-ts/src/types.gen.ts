@@ -411,6 +411,7 @@ export type CreateStockSnapshotDto = {
     toBeShipped: number;
     refundOnly: number;
     usedAfterDestroyed: number;
+    unAvailableStock: number;
 };
 
 export type Device = {
@@ -1323,6 +1324,7 @@ export type StockSnapshot = {
     toBeShipped: number;
     refundOnly: number;
     usedAfterDestroyed: number;
+    unAvailableStock: number;
     /**
      * Entity id
      */
@@ -1377,6 +1379,7 @@ export type StockTrend = {
     toBeShipped: number;
     refundOnly: number;
     usedAfterDestroyed: number;
+    unAvailableStock: number;
 };
 
 export type StockTxn = {
@@ -1770,6 +1773,7 @@ export type UpdateStockSnapshotDto = {
     toBeShipped?: number;
     refundOnly?: number;
     usedAfterDestroyed?: number;
+    unAvailableStock?: number;
 };
 
 export type UpsertAboutUsPageDto = {

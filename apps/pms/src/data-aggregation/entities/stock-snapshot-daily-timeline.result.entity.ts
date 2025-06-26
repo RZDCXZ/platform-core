@@ -8,4 +8,5 @@ export class StockTrend {
   toBeShipped: number; // 待发货数量
   refundOnly: number; // 仅退款数量
   usedAfterDestroyed: number; // 销毁后仍在使用数量
+  unAvailableStock: number; // 未出场数量
 }

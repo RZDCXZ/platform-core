@@ -420,9 +420,20 @@ export class DeviceService {
                   case: {
                     $and: [
                       {
-                        $eq: [
-                          statusFromDto || { $ifNull: ["$status", null] },
-                          DeviceStatus.WAITING,
+                        $or: [
+                          // status 为 WAITING 或 UNSPECIFIED
+                          {
+                            $eq: [
+                              statusFromDto || { $ifNull: ["$status", null] },
+                              DeviceStatus.WAITING,
+                            ],
+                          },
+                          {
+                            $eq: [
+                              statusFromDto || { $ifNull: ["$status", null] },
+                              DeviceStatus.UNSPECIFIED,
+                            ],
+                          },
                         ],
                       },
                       {

@@ -50,7 +50,7 @@ const linkParams: Record<string, Record<string, string[]>> = {
     stockStatus: ["STOCK_OUT"],
   },
   abnormalShipped: {
-    status: ["WAITING"],
+    status: ["WAITING", "UNSPECIFIED"],
     stockStatus: ["STOCK_OUT"],
   },
   toBeShipped: {
@@ -59,6 +59,9 @@ const linkParams: Record<string, Record<string, string[]>> = {
   },
   refundOnly: { status: ["DESTROYED"], stockStatus: ["STOCK_OUT"] },
   usedAfterDestroyed: { abnormalStates: ["IN_USE_AFTER_DESTRUCTION"] },
+  unAvailableStock: {
+    status: ["UNSPECIFIED"],
+  },
 };
 
 // 千分位格式化数字
