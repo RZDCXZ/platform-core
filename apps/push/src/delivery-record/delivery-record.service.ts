@@ -529,7 +529,7 @@ export class DeliveryRecordService {
         `[delivery record]: Postmark's webhook return wrong MessageID. Delivery record with providerMsgId=${MessageID} not found.`,
       );
     } else {
-      await this.collectMessageStatusByMessageId(record.message.id);
+      await this.messageService.collectMessageStatus(record.message.id);
     }
   }
 }

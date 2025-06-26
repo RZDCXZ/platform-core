@@ -694,7 +694,6 @@ export type PostmarkWebhookDto = {
     FirstOpen?: boolean;
     MessageID: string;
     ReceivedAt: string;
-    Tag: string;
     Recipient: string;
 };
 

@@ -85,8 +85,6 @@ export class DeliveryRecordController {
     @Body(new ValidationPipe({ skipMissingProperties: true }))
     dto: PostmarkWebhookDto,
   ) {
-    // eslint-disable-next-line no-console -- for test
-    console.log("postmark webhook:", dto);
     await this.deliveryRecordService.webhookPostmark(dto);
   }
 

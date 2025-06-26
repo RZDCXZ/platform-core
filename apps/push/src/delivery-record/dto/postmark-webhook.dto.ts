@@ -18,9 +18,5 @@ export class PostmarkWebhookDto {
 
   @IsString()
   @IsNotEmpty()
-  Tag!: string;
-
-  @IsString()
-  @IsNotEmpty()
   Recipient!: string;
 }
