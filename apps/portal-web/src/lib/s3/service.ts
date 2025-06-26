@@ -108,7 +108,7 @@ export const mutiload = async ({
     const res = await parallelUploads3.done();
     return {
       ...res,
-      url: `${settings.oss.domain}/${fullObjName}`,
+      url: `${settings.oss.domain}/${settings.oss.bucket}/${fullObjName}`,
       name: originalname,
       errCode: 0,
     };

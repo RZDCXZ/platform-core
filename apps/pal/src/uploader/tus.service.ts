@@ -89,7 +89,7 @@ export class TusService {
       },
 
       onUploadFinish: async (_req, res, upload) => {
-        const url = `${settings.oss.domain}/${upload.id}`;
+        const url = `${settings.oss.domain}/${settings.oss.bucket}/${upload.id}`;
         return {
           res,
           status_code: 200,
@@ -105,8 +105,23 @@ export class TusService {
 
       onIncomingRequest: async (req, res, uploadId) => {
         if (req.method === "HEAD" && uploadId) {
-          const url = `${settings.oss.domain}/${uploadId}`;
+          const url = `${settings.oss.domain}/${settings.oss.bucket}/${uploadId}`;
           res.setHeader("X-File-URL", url);
+
+          const prev = res.getHeader("Access-Control-Expose-Headers");
+          let exposeHeaders = "X-File-URL";
+          if (prev) {
+            const prevList = prev
+              .toString()
+              .split(",")
+              .map((h) => h.trim());
+            if (!prevList.includes("X-File-URL")) {
+              exposeHeaders = prevList.concat("X-File-URL").join(", ");
+            } else {
+              exposeHeaders = prevList.join(", ");
+            }
+          }
+          res.setHeader("Access-Control-Expose-Headers", exposeHeaders);
         }
       },
     });

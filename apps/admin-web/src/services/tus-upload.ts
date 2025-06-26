@@ -8,85 +8,94 @@ export interface TusUploadOptions {
   file: File;
   dir?: string;
   onProgress?: (bytesUploaded: number, bytesTotal: number) => void;
+  autoResume?: boolean;
 }
 
 export const tusUploadFile = (options: TusUploadOptions): Promise<{ name: string; url: string }> => {
-  const { file, dir, onProgress } = options;
+  const { autoResume = true, ...rest } = options;
 
-  return new Promise((resolve, reject) => {
-    const token = getToken();
-    if (!token) {
-      reject(new Error('Authentication token not found'));
-      return;
-    }
+  const doUpload = (resume: boolean) => {
+    const { file, dir, onProgress } = rest;
+    return new Promise<{ name: string; url: string }>((resolve, reject) => {
+      const token = getToken();
+      if (!token) {
+        reject(new Error('Authentication token not found'));
+        return;
+      }
 
-    const metadata: Record<string, string> = {
-      filename: file.name,
-      filetype: file.type,
-    };
+      const metadata: Record<string, string> = {
+        filename: file.name,
+        filetype: file.type,
+      };
 
-    if (dir) {
-      metadata.dir = dir;
-    }
+      if (dir) {
+        metadata.dir = dir;
+      }
 
-    const endpoint = `${PAL_ENDPOINT.replace(/\/$/, '')}/pal/v1/upload-file`;
+      const endpoint = `${PAL_ENDPOINT.replace(/\/$/, '')}/pal/v1/upload-file`;
 
-    const uploadOptions: tus.UploadOptions = {
-      endpoint,
-      retryDelays: [0, 1000, 3000, 5000],
-      metadata,
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-      onError: (error: Error) => {
-        reject(error);
-      },
-      onProgress: (bytesUploaded: number, bytesTotal: number) => {
-        onProgress?.(bytesUploaded, bytesTotal);
-      },
-      onSuccess: (payload?: any) => {
-        try {
-          let responseData: { name: string; url: string };
+      const uploadOptions: tus.UploadOptions = {
+        endpoint,
+        retryDelays: [0, 1000, 3000, 5000],
+        metadata,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        onError: (error: Error) => {
+          reject(error);
+        },
+        onProgress: (bytesUploaded: number, bytesTotal: number) => {
+          onProgress?.(bytesUploaded, bytesTotal);
+        },
+        onSuccess: (payload?: any) => {
+          try {
+            let responseData: { name: string; url: string };
 
-          if (payload?.lastResponse) {
-            const fileUrl = payload.lastResponse.getHeader('X-File-URL');
-            if (fileUrl) {
-              responseData = { name: file.name, url: fileUrl };
-            } else {
-              const responseBody = payload.lastResponse.getBody();
-              if (!responseBody) {
-                throw new Error('empty response body');
+            if (payload?.lastResponse) {
+              const fileUrl = payload.lastResponse.getHeader('X-File-URL');
+              if (fileUrl) {
+                responseData = { name: file.name, url: fileUrl };
+              } else {
+                const responseBody = payload.lastResponse.getBody();
+                if (!responseBody) {
+                  throw new Error('empty response body');
+                }
+                responseData = JSON.parse(responseBody);
               }
-              responseData = JSON.parse(responseBody);
+            } else {
+              throw new Error('empty response');
             }
-          } else {
-            throw new Error('empty response');
+
+            resolve(responseData);
+          } catch (parseError) {
+            reject(new Error('Failed to parse upload response'));
           }
+        },
+      };
 
-          resolve(responseData);
-        } catch (parseError) {
-          reject(new Error('Failed to parse upload response'));
-        }
-      },
-    };
+      const upload = new tus.Upload(file, uploadOptions);
 
-    const upload = new tus.Upload(file, uploadOptions);
-
-    // Check if there are any previous uploads to continue
-    upload
-      .findPreviousUploads()
-      .then((previousUploads) => {
-        // Found previous uploads so we select the first one
-        if (previousUploads.length) {
-          upload.resumeFromPreviousUpload(previousUploads[0]);
-        }
-
-        // Start the upload
+      if (resume) {
+        upload
+          .findPreviousUploads()
+          .then((previousUploads) => {
+            if (previousUploads.length) {
+              upload.resumeFromPreviousUpload(previousUploads[0]);
+            }
+            upload.start();
+          })
+          .catch(() => {
+            upload.start();
+          });
+      } else {
         upload.start();
-      })
-      .catch((error) => {
-        // If finding previous uploads fails, just start the upload normally
-        upload.start();
-      });
-  });
+      }
+    });
+  };
+
+  if (autoResume) {
+    return doUpload(true).catch(() => doUpload(false));
+  } else {
+    return doUpload(false);
+  }
 };
