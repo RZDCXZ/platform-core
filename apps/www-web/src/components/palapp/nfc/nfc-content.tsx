@@ -17,7 +17,7 @@ export default function NFCContent({
   lang,
 }: NFCContentProps) {
   return (
-    <div className="relative flex h-full flex-col items-center justify-center">
+    <div className="relative flex h-full flex-col items-center justify-center text-black">
       {character ? (
         <div className="relative h-[160px] w-[220px]">
           <MediaDisplay assets={character} />
