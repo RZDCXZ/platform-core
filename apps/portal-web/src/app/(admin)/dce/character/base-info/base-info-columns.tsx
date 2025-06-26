@@ -7,7 +7,7 @@ import {
   createColumnHelper,
   EditableCellColorPicker,
   EditableCellInput,
-  EditableCellSelect,
+  EditableCellCombobox,
   EditableCellTextarea,
   type UpdateFieldDto,
 } from "@/components/data-table";
@@ -56,9 +56,12 @@ export const getBaseInfoColumns = ({
     header: "角色类型",
     size: 160,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="type"
-        editorProps={{ options: typeOptions }}
+        editorProps={{
+          options: typeOptions,
+          searchAble: false,
+        }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.type}
         table={table}
@@ -125,16 +128,14 @@ export const getBaseInfoColumns = ({
     header: "系列",
     size: 160,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="series"
         editorProps={{
           options: seriesOptions,
-          canCreate: true,
-          className: "w-full",
-          isMulti: true,
-          menuPosition: "fixed",
-          onlyNumbers: true,
+          classNames: "w-full",
+          multiple: true,
           placeholder: "请选择系列",
+          searchAble: true,
         }}
         renderType="text"
         rowIndex={row.index}
@@ -149,12 +150,13 @@ export const getBaseInfoColumns = ({
     header: "角色性别",
     size: 120,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="gender"
         editorProps={{
           options: genderOptions,
-          className: "w-full",
+          classNames: "w-full",
           placeholder: "请选择角色性别",
+          searchAble: false,
         }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.gender}
@@ -225,13 +227,14 @@ export const getBaseInfoColumns = ({
     header: "角色标签",
     size: 360,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="tagIds"
         editorProps={{
           options: tagOptions,
-          className: "w-full",
-          isMulti: true,
+          classNames: "w-full",
+          multiple: true,
           placeholder: "请选择标签",
+          searchAble: true,
         }}
         dataFieldName="tags"
         rowIndex={row.index}
@@ -239,10 +242,10 @@ export const getBaseInfoColumns = ({
         table={table}
         updateField={handleUpdate}
         value={row.original.tags?.map((tag) => tag.id) || []}
-        valueTransformForTable={(value) => {
+        valueTransformForTable={(value: unknown) => {
           if (Array.isArray(value)) {
             // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 历史遗留问题
-            return value.map((id) => ({ id }));
+            return value.map((id: unknown) => ({ id }));
           }
           return value;
         }}

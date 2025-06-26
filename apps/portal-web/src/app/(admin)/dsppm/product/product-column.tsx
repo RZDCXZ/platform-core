@@ -6,7 +6,7 @@ import {
   createColumnHelper,
   EditableCellColorPicker,
   EditableCellInput,
-  EditableCellSelect,
+  EditableCellCombobox,
   type UpdateFieldDto,
 } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
@@ -129,15 +129,15 @@ export const getProductColumns = ({
     header: "功能列表",
     size: 420,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="capatibilities"
         editorProps={{
           options: capabilitiesOptions,
-          className: "w-full min-w-24!",
+          classNames: "w-full min-w-24!",
           placeholder: "请选择功能列表",
-          menuPosition: "fixed",
-          isMulti: true,
-          canCreate: true,
+          multiple: true,
+          createAble: true,
+          searchAble: true,
         }}
         rowIndex={row.index}
         schema={editProductSchema.shape.capabilities}

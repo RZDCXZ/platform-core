@@ -9,7 +9,7 @@ import {
 import {
   createColumnHelper,
   EditableCellInput,
-  EditableCellSelect,
+  EditableCellCombobox,
   EditableCellTextarea,
   type UpdateFieldDto,
 } from "@/components/data-table";
@@ -47,19 +47,22 @@ export const getTechInfoColumns = ({
     header: "预训练大模型",
     size: 480,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="tunedLLMId"
         dataFieldName="tunedLLM"
         editorProps={{
           options: tunedLlmOptions,
-          className: "w-full",
+          classNames: "w-full",
           placeholder: "请选择预训练大模型",
+          searchAble: true,
         }}
         rowIndex={row.index}
         schema={editChatTopicTechInfoSchema.shape.tunedLLMId}
         table={table}
         updateField={handleUpdate}
-        valueTransformForTable={(value) => (value ? { id: value } : null)}
+        valueTransformForTable={(value: unknown) =>
+          value ? { id: value } : null
+        }
         value={row.original.tunedLLM?.id || "--"}
       />
     ),

@@ -6,7 +6,7 @@ import React from "react";
 import {
   createColumnHelper,
   EditableCellInput,
-  EditableCellSelect,
+  EditableCellCombobox,
   type UpdateFieldDto,
 } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
@@ -44,14 +44,15 @@ export const getEditWarehouseColumns = ({
     header: "仓库属性",
     size: 500,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="type"
         editorProps={{
           options: [
             { label: "普通仓", value: "NORMAL" },
             { label: "售后仓", value: "AFTER_SALE" },
           ],
-          className: "w-full w-[500px]!",
+          classNames: "w-full w-[500px]!",
+          searchAble: false,
         }}
         rowIndex={row.index}
         schema={wdtWarehouseEditSchema.shape.type}

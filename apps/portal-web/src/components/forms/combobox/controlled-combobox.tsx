@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronsUpDown, X } from "lucide-react";
+import { Check, ChevronsUpDown, Plus, X } from "lucide-react";
 import { useState, useMemo, useRef, useEffect } from "react";
 
 import {
@@ -27,6 +27,7 @@ export interface ControlledComboboxOption {
   value: string | number;
   label: string;
   disabled?: boolean;
+  color?: string; // Add color support
 }
 
 export interface ControlledComboboxProps {
@@ -43,6 +44,10 @@ export interface ControlledComboboxProps {
   allowClear?: boolean; // 是否允许清除
   multiple?: boolean; // 是否多选
   maxTagCount?: number | "responsive"; // 支持固定值或响应式
+  createAble?: boolean; // 是否可创建
+  onCreateOption?: (
+    inputValue: string,
+  ) => ControlledComboboxOption | Promise<ControlledComboboxOption>; // 创建选项回调
   getLabelByValue?: (value: string) => string; // 通过 value 获取 label
 }
 
@@ -58,8 +63,11 @@ export function ControlledCombobox({
   multiple = false,
   maxTagCount = "responsive",
   getLabelByValue,
+  createAble = false,
+  onCreateOption,
 }: ControlledComboboxProps) {
   const [open, setOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
   const [containerWidth, setContainerWidth] = useState<number>(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const [tagWidths, setTagWidths] = useState<number[]>([]);
@@ -82,12 +90,13 @@ export function ControlledCombobox({
       const valueArr = Array.isArray(value) ? value : [];
       // 先找出已存在的 options
       const matched = options.filter((opt) => valueArr.includes(opt.value));
-      // 找出 value 里没有在 options 里的项
+      // 找出 value 里没有在 options 里的项（创建的新选项）
       const unmatched = valueArr
         .filter((v) => !options.some((opt) => opt.value === v))
         .map((v) => ({
           value: v,
           label: getLabelByValue ? getLabelByValue(String(v)) : String(v),
+          color: String(v), // 如果是创建的选项，可以用 value 作为 color
         }));
       return [...matched, ...unmatched];
     }
@@ -102,9 +111,34 @@ export function ControlledCombobox({
     setTagWidths(widths);
   }, [selectedOptions, containerWidth, multiple]);
   // 处理选项选择
-  const handleSelect = (optionLabel: string) => {
-    const option = options.find((opt) => opt.label === optionLabel);
-    if (!option || option.disabled) return;
+  const handleSelect = async (
+    optionValue: string | number,
+    isCreate = false,
+  ) => {
+    let option: ControlledComboboxOption;
+
+    if (isCreate) {
+      // 创建新选项
+      if (onCreateOption) {
+        const newOption = await onCreateOption(String(optionValue));
+        option = newOption;
+      } else {
+        option = {
+          value: optionValue,
+          label: String(optionValue),
+          color: String(optionValue),
+        };
+      }
+    } else {
+      const foundOption = options.find((opt) => opt.value === optionValue);
+      if (!foundOption || foundOption.disabled) return;
+      option = foundOption;
+    }
+
+    handleSelectOption(option);
+  };
+
+  const handleSelectOption = (option: ControlledComboboxOption) => {
     if (multiple) {
       let newValue = Array.isArray(value) ? [...value] : [];
       if (newValue.includes(option.value)) {
@@ -112,14 +146,26 @@ export function ControlledCombobox({
       } else {
         newValue.push(option.value);
       }
-      onChange?.(
-        newValue,
-        options.filter((opt) => newValue.includes(opt.value)),
-      );
+
+      // 收集所有选中的选项（包括新创建的）
+      const allSelectedOptions = [
+        ...options.filter((opt) => newValue.includes(opt.value)),
+        ...newValue
+          .filter((v) => !options.some((opt) => opt.value === v))
+          .map((v) => ({
+            value: v,
+            label: getLabelByValue ? getLabelByValue(String(v)) : String(v),
+            color: String(v),
+          })),
+      ];
+
+      onChange?.(newValue, allSelectedOptions);
     } else {
       onChange?.(option.value, option);
       setOpen(false);
     }
+
+    setSearchValue(""); // 清空搜索
   };
 
   // 清除所有选中项
@@ -139,10 +185,20 @@ export function ControlledCombobox({
     if (!Array.isArray(value)) return;
 
     const newValue = value.filter((v) => v !== tagValue);
-    onChange?.(
-      newValue,
-      options.filter((opt) => newValue.includes(opt.value)),
-    );
+
+    // 收集剩余的选项
+    const remainingOptions = [
+      ...options.filter((opt) => newValue.includes(opt.value)),
+      ...newValue
+        .filter((v) => !options.some((opt) => opt.value === v))
+        .map((v) => ({
+          value: v,
+          label: getLabelByValue ? getLabelByValue(String(v)) : String(v),
+          color: String(v),
+        })),
+    ];
+
+    onChange?.(newValue, remainingOptions);
   };
 
   // 渲染 tag 列表
@@ -200,7 +256,11 @@ export function ControlledCombobox({
         {visibleTags.map((opt) => (
           <div
             key={opt.value}
-            className="bg-muted group flex items-center rounded px-1.5 py-0.5 text-xs"
+            className="group flex items-center rounded px-1.5 py-0.5 text-xs"
+            style={{
+              backgroundColor: opt.color ? `${opt.color}1A` : "#f1f5f9",
+              color: opt.color || undefined,
+            }}
             title={opt.label}
           >
             {opt.label}
@@ -219,6 +279,14 @@ export function ControlledCombobox({
       </div>
     );
   };
+
+  // 检查是否可以创建新选项
+  const canCreateNew =
+    createAble &&
+    searchValue &&
+    !options.some((opt) =>
+      opt.label.toLowerCase().includes(searchValue.toLowerCase()),
+    );
 
   return (
     <Popover open={open} onOpenChange={setOpen} modal>
@@ -280,11 +348,28 @@ export function ControlledCombobox({
             <CommandInput
               placeholder="搜索选项..."
               className="placeholder:text-muted-foreground!"
+              value={searchValue}
+              onValueChange={setSearchValue}
             />
           ) : null}
           <CommandList>
-            <CommandEmpty>未找到选项。</CommandEmpty>
+            <CommandEmpty>
+              {canCreateNew ? "按回车创建新选项" : "未找到选项"}
+            </CommandEmpty>
             <CommandGroup>
+              {/* 创建新选项 */}
+              {canCreateNew ? (
+                <CommandItem
+                  value={`create-${searchValue}`}
+                  onSelect={() => void handleSelect(searchValue, true)}
+                  className="cursor-pointer text-blue-600"
+                >
+                  <Plus className="mr-2 h-4 w-4" />
+                  创建 &ldquo;{searchValue}&rdquo;
+                </CommandItem>
+              ) : null}
+
+              {/* 现有选项 */}
               {options.map((option) => {
                 const isSelected = multiple
                   ? Array.isArray(value) && value.includes(option.value)
@@ -295,7 +380,7 @@ export function ControlledCombobox({
                     value={option.label}
                     disabled={option.disabled}
                     onSelect={() => {
-                      handleSelect(option.label);
+                      void handleSelect(option.value);
                     }}
                     className={cn(
                       option.disabled && "cursor-not-allowed opacity-50",
@@ -303,7 +388,10 @@ export function ControlledCombobox({
                   >
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <span className="flex-1 truncate text-left">
+                        <span
+                          className="flex-1 truncate text-left"
+                          style={{ color: option.color || undefined }}
+                        >
                           {option.label}
                         </span>
                       </TooltipTrigger>

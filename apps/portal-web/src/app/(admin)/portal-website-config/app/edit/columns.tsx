@@ -5,7 +5,7 @@ import { Trash2 } from "lucide-react";
 import {
   createColumnHelper,
   EditableCellInput,
-  EditableCellSelect,
+  EditableCellCombobox,
   type UpdateFieldDto,
 } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
@@ -122,22 +122,21 @@ export const getPortalAppEditColumns = ({
     header: "是否上线",
     size: 100,
     cell: ({ cell, row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="showInList"
         editorProps={{
           options: [
             { label: "是", value: "true" },
             { label: "否", value: "false" },
           ],
-          className: "w-full w-[100px]!",
         }}
         rowIndex={row.index}
         schema={portalAppEditSchema.shape.showInList}
         table={table}
         updateField={handleUpdate}
         value={cell.getValue() ? "true" : "false"}
-        valueTransForm={(v) => v === "true"}
-        valueTransformForTable={(v) => v === "true"}
+        valueTransForm={(v: unknown) => (v as string) === "true"}
+        valueTransformForTable={(v: unknown) => v as boolean}
       />
     ),
   }),

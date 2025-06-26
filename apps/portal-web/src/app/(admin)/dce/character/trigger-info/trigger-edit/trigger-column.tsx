@@ -5,7 +5,7 @@ import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trig
 import {
   createColumnHelper,
   EditableCellInput,
-  EditableCellSelect,
+  EditableCellCombobox,
   type UpdateFieldDto,
 } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
@@ -82,13 +82,13 @@ export const getTriggerEditColumns = ({
     header: "*触发器类型",
     size: 160,
     cell: ({ row, cell, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="type"
         editorProps={{
           options: triggerOptions,
-          className: "w-full min-w-24!",
+          classNames: "w-full min-w-24!",
           placeholder: "请选择触发器类型",
-          menuPosition: "absolute",
+          searchAble: true,
         }}
         rowIndex={row.index}
         schema={editTriggerInfoSchema.shape.type}

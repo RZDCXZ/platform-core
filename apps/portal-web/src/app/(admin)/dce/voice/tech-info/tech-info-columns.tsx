@@ -6,7 +6,7 @@ import { editVoiceTechInfoSchema } from "@/app/(admin)/dce/voice/schema";
 import {
   createColumnHelper,
   EditableCellInput,
-  EditableCellSelect,
+  EditableCellCombobox,
   EditableCellTextarea,
 } from "@/components/data-table";
 import type { UpdateFieldDto } from "@/components/data-table";
@@ -44,18 +44,21 @@ export const getVoiceTechInfoColumns = ({
     header: "声音模型",
     size: 160,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="ttsModelId"
         dataFieldName="ttsModel"
         editorProps={{
           options: ttsModelOptions,
-          className: "w-full",
+          classNames: "w-full",
+          searchAble: true,
         }}
         rowIndex={row.index}
         schema={editVoiceTechInfoSchema.shape.ttsModelId}
         table={table}
         updateField={handleUpdate}
-        valueTransformForTable={(value) => (value ? { id: value } : null)}
+        valueTransformForTable={(value: unknown) =>
+          value ? { id: value } : null
+        }
         value={row.original.ttsModel?.id}
       />
     ),
