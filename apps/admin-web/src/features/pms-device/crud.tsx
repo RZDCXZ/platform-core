@@ -17,9 +17,13 @@ import { pms } from 'src/services';
 export const deviceApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DEVICE_NOT_FOUND: {
     deviceId: '设备不存在，请重新输入设备ID',
+    deviceGenRecordId: '没有符合条件的数据',
   },
   CASTERROR: {
     _id: '请输入正确的设备ID',
+  },
+  FORBIDDEN: {
+    deviceGenRecordId: '您没有查询权限，需要角色sys:manufacturer-bot',
   },
 };
 

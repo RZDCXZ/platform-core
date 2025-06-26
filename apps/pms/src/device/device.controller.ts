@@ -58,6 +58,7 @@ import { ListDeviceQuery } from "./dto/list-device.dto";
 import { OutboundDeviceDto } from "./dto/outbound-device.dto";
 import { SyncErpDto } from "./dto/sync-erp.dto";
 import { UpdateActivationStatusDto } from "./dto/update-activation-status.dto";
+import { DeviceProvistionResult } from "./dto/update-device-provision.dto";
 import { UpdateDeviceDto } from "./dto/update-device.dto";
 import { UpdateLastSeenDto } from "./dto/update-last-seen.dto";
 import { UpdateSalesOrderNoDto } from "./dto/update-sales-order-no.dto";
@@ -638,5 +639,34 @@ export class DeviceController {
   async syncErpRecord(@Body() syncErpDto: SyncErpDto) {
     const { erpSyncRecordId } = syncErpDto;
     await this.erpSyncQueue.add(ACTION_ERP_SYNC, erpSyncRecordId);
+  }
+
+  /**
+   * Update device provision
+   */
+  @ApiOperation({ operationId: "updateDeviceProvistion" })
+  @ApiOkResponse({
+    description: "The device has been successfully provisioned.",
+    type: DeviceProvistionResult,
+  })
+  @Post("device-gen-records/:deviceGenRecordId/@provistion")
+  async updateDeviceProvistion(
+    @Param("deviceGenRecordId") deviceGenRecordId: string,
+  ) {
+    const result =
+      await this.deviceService.updateDeviceProvistion(deviceGenRecordId);
+    if (!result) {
+      throw new NotFoundException({
+        code: errCodes.DEVICE_NOT_FOUND,
+        message: `No device with genRecordId ${deviceGenRecordId} matches the criteria.`,
+        details: [
+          {
+            message: `No device with genRecordId ${deviceGenRecordId} matches the criteria.`,
+            field: "deviceGenRecordId",
+          },
+        ],
+      });
+    }
+    return result;
   }
 }

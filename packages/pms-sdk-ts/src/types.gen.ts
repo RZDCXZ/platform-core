@@ -625,6 +625,17 @@ export type DeviceMfr = {
     updateBy?: string;
 };
 
+export type DeviceProvistionResult = {
+    /**
+     * 设备SN
+     */
+    sn: string;
+    /**
+     * 设备EID
+     */
+    eid: string;
+};
+
 export type DeviceSeller = {
     /**
      * 销售渠道名称
@@ -2920,6 +2931,16 @@ export type SyncErpRecordData = {
 export type SyncErpRecordResponse = (void);
 
 export type SyncErpRecordError = unknown;
+
+export type UpdateDeviceProvistionData = {
+    path: {
+        deviceGenRecordId: string;
+    };
+};
+
+export type UpdateDeviceProvistionResponse = (DeviceProvistionResult);
+
+export type UpdateDeviceProvistionError = unknown;
 
 export type ListStockTxnData = {
     query?: {

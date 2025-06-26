@@ -1,5 +1,5 @@
 {
-  "hash": "a024bc9831f9169e2efaa56311c6a662fd6d3badb238c0799f7a3931a3dd6971",
+  "hash": "1728ddef85b842258dc28cb55b5a8613df722e14c0a0b19870ee71f5b36cbd56",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -3233,6 +3233,53 @@
         "responses": {
           "204": {
             "description": "The erpSync job has been successfully add to queue."
+          }
+        },
+        "tags": [
+          "device"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/devices/device-gen-records/{deviceGenRecordId}/@provistion": {
+      "post": {
+        "operationId": "updateDeviceProvistion",
+        "summary": "",
+        "description": "Update device provision",
+        "parameters": [
+          {
+            "name": "deviceGenRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The device has been successfully provisioned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceProvistionResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceProvistionResult"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -8744,6 +8791,23 @@
         },
         "required": [
           "erpSyncRecordId"
+        ]
+      },
+      "DeviceProvistionResult": {
+        "type": "object",
+        "properties": {
+          "sn": {
+            "type": "string",
+            "description": "设备SN"
+          },
+          "eid": {
+            "type": "string",
+            "description": "设备EID"
+          }
+        },
+        "required": [
+          "sn",
+          "eid"
         ]
       },
       "CreateResellerDto": {

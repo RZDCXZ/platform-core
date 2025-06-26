@@ -17,7 +17,7 @@
     "@haivivi/aiot-sdk-ts": "^1.42.0",
     "@haivivi/auth-sdk-ts": "1.50.0-pr-215-52e2533941",
     "@haivivi/pal-sdk-ts": "1.51.4-pr-487-91691a0db1",
-    "@haivivi/pms-sdk-ts": "1.51.4-pr-605-a024bc9831",
+    "@haivivi/pms-sdk-ts": "1.52.3-pr-614-1728ddef85",
     "@haivivi/portal-sdk-ts-fetch": "workspace:*",
     "@haivivi/push-sdk-ts-fetch": "workspace:*",
     "@hey-api/client-fetch": "^0.8.1",

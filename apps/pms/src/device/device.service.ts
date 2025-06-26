@@ -16,6 +16,7 @@ import { CreateDeviceDto } from "./dto/create-device.dto";
 import { ListDeviceQuery } from "./dto/list-device.dto";
 import { OutboundData, InBoundData } from "./dto/sync-erp.dto";
 import { UpdateActivationStatusDto } from "./dto/update-activation-status.dto";
+import { DeviceProvistionResult } from "./dto/update-device-provision.dto";
 import { UpdateDeviceDto } from "./dto/update-device.dto";
 import { UpdateLastSeenDto } from "./dto/update-last-seen.dto";
 import { UpdateSalesOrderNoDto } from "./dto/update-sales-order-no.dto";
@@ -589,6 +590,33 @@ export class DeviceService {
     const result = await this.deviceModel.bulkWrite(ops, { ordered: false });
     return {
       modifiedCount: result.modifiedCount,
+    };
+  }
+
+  async updateDeviceProvistion(
+    genRecordId: string,
+  ): Promise<DeviceProvistionResult> {
+    const device = await this.deviceModel
+      .findOneAndUpdate(
+        {
+          genRecordId,
+          status: DeviceStatus.UNSPECIFIED,
+        },
+        {
+          status: DeviceStatus.WAITING,
+          statusUpdateAt: new Date(),
+        },
+        { new: true },
+      )
+      .exec();
+
+    if (!device) {
+      return null;
+    }
+
+    return {
+      sn: device.sn,
+      eid: device.eid,
     };
   }
 }

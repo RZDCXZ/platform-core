@@ -21,6 +21,10 @@ export const downloadColoumns = [
 export const getDeviceGenRecordsColumns = (props): AdColumnsType<DeviceGenRecord> => {
   return [
     {
+      title: '批量生成记录 ID',
+      dataIndex: 'id',
+    },
+    {
       title: '制造商',
       dataIndex: 'mfr',
       compute: (mfr) => mfr.mfrName,
