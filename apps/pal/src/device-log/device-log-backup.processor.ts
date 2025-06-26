@@ -37,8 +37,17 @@ export class DeviceLogBackupProcessor implements OnModuleInit {
     };
     try {
       job.log("job started");
-      await this.deviceLogBackupScheduleService.generateAndSaveToDisk();
+      const failedBackups =
+        await this.deviceLogBackupScheduleService.generateAndSaveToDisk();
       job.log("generateAndSaveToDisk executed");
+      if (failedBackups.length > 0) {
+        result.success = false;
+        result.message = `部分备份失败，共 ${failedBackups.length} 个`;
+        result.data = failedBackups;
+        job.log(`Failed backups: ${JSON.stringify(failedBackups)}`);
+      } else {
+        job.log("All backups succeeded");
+      }
       job.log("job finished");
     } catch (e) {
       result.success = false;
