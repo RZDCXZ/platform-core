@@ -11,6 +11,7 @@ import {
   PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
 import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
@@ -508,7 +509,7 @@ export class DeliveryRecordService {
    * 接收postmark webhook后更新投递记录状态
    */
   async webhookPostmark(dto: PostmarkWebhookDto) {
-    const { MessageID, RecordType, FirstOpen } = dto;
+    const { MessageID, RecordType, FirstOpen, ReceivedAt } = dto;
     // 不满足条件直接返回
     if (RecordType !== "Open" || FirstOpen === false) {
       return;
@@ -517,7 +518,11 @@ export class DeliveryRecordService {
     // 根据 MessageID 找到对应记录并更新状态
     const record = await this.DeliveryRecordModel.findOneAndUpdate(
       { providerMsgId: MessageID },
-      { status: DeliveryRecordStatus.READ },
+      {
+        status: DeliveryRecordStatus.READ,
+        readAt: new Date(),
+        deliveredAt: dayjs(ReceivedAt).toDate(),
+      },
     );
 
     if (!record) {
