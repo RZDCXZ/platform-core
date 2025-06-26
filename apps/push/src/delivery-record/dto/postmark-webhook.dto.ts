@@ -5,10 +5,6 @@ export class PostmarkWebhookDto {
   @IsNotEmpty()
   RecordType!: string;
 
-  @IsString()
-  @IsNotEmpty()
-  MessageStream!: string;
-
   @IsOptional()
   @IsBoolean()
   FirstOpen?: boolean;

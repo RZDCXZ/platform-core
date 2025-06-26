@@ -691,7 +691,6 @@ export type MktSmsMsgChannelConfig = {
 
 export type PostmarkWebhookDto = {
     RecordType: string;
-    MessageStream: string;
     FirstOpen?: boolean;
     MessageID: string;
     ReceivedAt: string;
