@@ -52,7 +52,6 @@ function CharactersSearchBar() {
         <FormCombobox
           control={filterForm.control}
           multiple
-          maxTagCount={1}
           searchAble
           name="tagIds"
           options={tagsOptions}

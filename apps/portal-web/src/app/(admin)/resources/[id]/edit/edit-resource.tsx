@@ -72,7 +72,6 @@ function EditResource() {
               control={form.control}
               classNames="overflow-hidden text-sm"
               multiple
-              maxTagCount={1}
               allowClear
               name="labelIds"
               options={labelOptions}

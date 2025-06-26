@@ -44,7 +44,6 @@ export function CreateUser() {
               <FormCombobox
                 control={form.control}
                 multiple
-                maxTagCount={1}
                 allowClear
                 name="roles"
                 options={roleOptions}

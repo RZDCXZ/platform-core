@@ -59,7 +59,6 @@ export function LogFilter() {
               placeholder="请选择"
               allowClear
               value={selectedTypes}
-              maxTagCount={2}
               searchAble
             />
           </div>

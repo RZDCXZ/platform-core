@@ -94,7 +94,6 @@ function CharacterSearchBar() {
         <FormCombobox
           control={filterForm.control}
           multiple
-          maxTagCount={1}
           searchAble
           name="tagIds"
           options={tagsOptions}
@@ -137,7 +136,6 @@ function CharacterSearchBar() {
         <FormCombobox
           control={filterForm.control}
           multiple
-          maxTagCount={1}
           searchAble
           name="chatTopicIds"
           options={chatTopicOptions}
@@ -154,7 +152,6 @@ function CharacterSearchBar() {
         <FormCombobox
           control={filterForm.control}
           multiple
-          maxTagCount={1}
           name="voiceIds"
           searchAble
           options={voiceOptions}

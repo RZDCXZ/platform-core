@@ -69,7 +69,6 @@ function CreateResource() {
             <FormCombobox
               control={form.control}
               multiple
-              maxTagCount={1}
               allowClear
               name="labelIds"
               options={labelOptions}

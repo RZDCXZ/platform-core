@@ -36,7 +36,6 @@ function ResourceSearchBar() {
           control={filterForm.control}
           classNames="border-0 p-0"
           multiple
-          maxTagCount={1}
           searchAble
           name="labelIds"
           options={resourceLabelOptions}

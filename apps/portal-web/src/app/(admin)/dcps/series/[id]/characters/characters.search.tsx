@@ -46,7 +46,6 @@ function CharactersSearchBarInSeries() {
         <FormCombobox
           control={filterForm.control}
           multiple
-          maxTagCount={1}
           name="tagIds"
           options={tagsOptions}
           placeholder="角色标签"

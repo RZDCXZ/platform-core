@@ -62,7 +62,6 @@ function EditPartner() {
                 control={form.control}
                 data-cy="partner-acl-roles"
                 multiple
-                maxTagCount={3}
                 allowClear
                 searchAble
                 name="acl.roles"
@@ -77,7 +76,6 @@ function EditPartner() {
                 control={form.control}
                 data-cy="partner-acl-namespaces"
                 multiple
-                maxTagCount={3}
                 allowClear
                 searchAble
                 name="acl.namespaces"
@@ -92,7 +90,6 @@ function EditPartner() {
                 control={form.control}
                 data-cy="partner-acl-products"
                 multiple
-                maxTagCount={3}
                 allowClear
                 searchAble
                 name="acl.products"

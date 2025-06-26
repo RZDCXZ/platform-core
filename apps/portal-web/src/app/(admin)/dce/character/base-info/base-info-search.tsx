@@ -45,7 +45,6 @@ function BaseInfoSearchBar() {
         <FormCombobox
           control={filterForm.control}
           multiple
-          maxTagCount={1}
           name="tagIds"
           options={tagOptions}
           searchAble

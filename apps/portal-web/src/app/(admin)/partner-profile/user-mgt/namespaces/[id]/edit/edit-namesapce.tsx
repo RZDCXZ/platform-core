@@ -30,7 +30,6 @@ export function EditNamespace() {
               <FormCombobox
                 control={form.control}
                 multiple
-                maxTagCount={1}
                 name="registerDefaultRoles"
                 options={roleOptions}
                 placeholder="默认角色"

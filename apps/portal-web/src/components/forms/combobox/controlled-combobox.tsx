@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronsUpDown, X } from "lucide-react";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 
 import {
   Command,
@@ -42,7 +42,7 @@ export interface ControlledComboboxProps {
   placeholder?: string;
   allowClear?: boolean; // 是否允许清除
   multiple?: boolean; // 是否多选
-  maxTagCount?: number; // 多选时最多显示多少个 tag
+  maxTagCount?: number | "responsive"; // 支持固定值或响应式
   getLabelByValue?: (value: string) => string; // 通过 value 获取 label
 }
 
@@ -56,11 +56,26 @@ export function ControlledCombobox({
   placeholder = "请选择...",
   allowClear = false,
   multiple = false,
-  maxTagCount = 3,
+  maxTagCount = "responsive",
   getLabelByValue,
 }: ControlledComboboxProps) {
   const [open, setOpen] = useState(false);
-
+  const [containerWidth, setContainerWidth] = useState<number>(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [tagWidths, setTagWidths] = useState<number[]>([]);
+  const tagRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        setContainerWidth(entry.contentRect.width);
+      }
+    });
+    resizeObserver.observe(containerRef.current);
+    return () => {
+      resizeObserver.disconnect();
+    };
+  }, []);
   // 获取当前选中项（多选/单选）
   const selectedOptions = useMemo(() => {
     if (multiple) {
@@ -78,7 +93,14 @@ export function ControlledCombobox({
     }
     return options.find((opt) => opt.value === value) || null;
   }, [options, value, multiple, getLabelByValue]);
-
+  useEffect(() => {
+    if (!multiple || !Array.isArray(selectedOptions)) return;
+    // 保证 tagRefs.current 长度和 selectedOptions 一致
+    tagRefs.current = tagRefs.current.slice(0, selectedOptions.length);
+    // 获取每个 tag 的实际宽度
+    const widths = tagRefs.current.map((el) => el?.offsetWidth || 0);
+    setTagWidths(widths);
+  }, [selectedOptions, containerWidth, multiple]);
   // 处理选项选择
   const handleSelect = (optionLabel: string) => {
     const option = options.find((opt) => opt.label === optionLabel);
@@ -132,10 +154,49 @@ export function ControlledCombobox({
     ) {
       return null;
     }
-    const visibleTags = selectedOptions.slice(0, maxTagCount);
-    const hiddenCount = selectedOptions.length - visibleTags.length;
+    const isResponsive = maxTagCount === "responsive";
+    let visibleTags = selectedOptions;
+    let hiddenCount = 0;
+
+    if (
+      isResponsive &&
+      containerWidth > 0 &&
+      tagWidths.length === selectedOptions.length
+    ) {
+      const availableSpace = containerWidth - 30; //+n宽度
+      const paddedTagWidths = tagWidths.map((w) => w + 30); // tag+清除按钮
+      let totalWidth = 0;
+      let count = 0;
+      for (const width of paddedTagWidths) {
+        const nextWidth = totalWidth + width;
+        if (nextWidth <= availableSpace) {
+          totalWidth = nextWidth;
+          count++;
+        } else {
+          break;
+        }
+      }
+      visibleTags = selectedOptions.slice(0, count);
+      hiddenCount = selectedOptions.length - count;
+    } else if (typeof maxTagCount === "number") {
+      visibleTags = selectedOptions.slice(0, maxTagCount);
+      hiddenCount = selectedOptions.length - visibleTags.length;
+    }
     return (
       <div className="flex flex-1 flex-wrap items-center gap-1">
+        {/* 用于测量宽度的隐藏 span */}
+        <span className="pointer-events-none invisible absolute h-0 overflow-hidden">
+          {selectedOptions.map((opt, idx) => (
+            <span
+              key={opt.value}
+              ref={(el) => {
+                tagRefs.current[idx] = el;
+              }}
+            >
+              {opt.label}
+            </span>
+          ))}
+        </span>
         {visibleTags.map((opt) => (
           <div
             key={opt.value}
@@ -144,7 +205,7 @@ export function ControlledCombobox({
           >
             {opt.label}
             <X
-              className="text-muted-foreground hover:text-destructive ml-1 h-3 w-3 cursor-pointer opacity-60 group-hover:opacity-100"
+              className="text-muted-foreground hover:text-destructive ml-1 h-3 w-3 flex-shrink-0 cursor-pointer opacity-60 group-hover:opacity-100"
               onClick={(e) => {
                 handleRemoveTag(e, opt.value);
               }}
@@ -169,7 +230,10 @@ export function ControlledCombobox({
             classNames,
           )}
         >
-          <div className="flex flex-1 flex-wrap items-center gap-1">
+          <div
+            className="flex flex-1 flex-wrap items-center gap-1"
+            ref={containerRef}
+          >
             {multiple &&
             Array.isArray(selectedOptions) &&
             selectedOptions.length > 0 ? (

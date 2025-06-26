@@ -37,7 +37,6 @@ export function EditUser() {
               <FormCombobox
                 control={form.control}
                 multiple
-                maxTagCount={1}
                 name="roles"
                 options={roleOptions}
                 placeholder="角色"
