@@ -10,8 +10,8 @@ env:
 
 jobs:
   test:
-    # runs-on: mock-env
-    runs-on: ubuntu-latest
+    runs-on: mock-env
+    # runs-on: ubuntu-latest
     timeout-minutes: 60
     services:
       mongodb:
