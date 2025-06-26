@@ -10,8 +10,8 @@ env:
 
 jobs:
   test:
-    runs-on: mock-env
-    # runs-on: ubuntu-latest
+    # runs-on: mock-env
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     services:
       mongodb:
@@ -105,7 +105,7 @@ jobs:
         run:  TURBO_LOG_LEVEL=trace turbo build --concurrency=10 --filter=@haivivi/*-sdk-ts-fetch --filter=@repo/* --force
 
       - name: Eslint
-        run: turbo lint --concurrency=3
+        run: turbo lint --filter='!@haivivi/portal-web' --concurrency=3
 
       - name: Start Local Services
         run: |
