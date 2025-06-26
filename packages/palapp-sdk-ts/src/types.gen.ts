@@ -2530,6 +2530,7 @@ export type ListCharactersData = {
          * 分页偏移
          */
         _offset?: number;
+        _sort?: 'displayOrder' | '-displayOrder';
         /**
          * 创建时间大于该时间
          */
@@ -3098,6 +3099,7 @@ export type GetChatTopicsData = {
          * 分页偏移
          */
         _offset?: number;
+        _sort?: 'displayOrder' | '-displayOrder';
         /**
          * 角色ID
          */
@@ -3447,6 +3449,7 @@ export type ListVoicesData = {
          * 分页偏移
          */
         _offset?: number;
+        _sort?: 'displayOrder' | '-displayOrder';
         /**
          * 角色ID
          */

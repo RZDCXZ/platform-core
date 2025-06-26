@@ -30,7 +30,7 @@ export const settings = env({
     password: "Hai12345",
   },
   oss: {
-    domain: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat",
+    domain: "https://minio-api.z-ctyun-stage.36node.com",
     endpoint: "https://minio-api.z-ctyun-stage.36node.com",
     accessKeyId: "X5stX43sF6CcCofpv0oa",
     accessKeySecret: "CjX0w2gXZP5TL2gbWpz97zwtZqLJjIm2Yl65NNnH",
