@@ -11,10 +11,8 @@ import {
   IsString,
 } from "class-validator";
 
-import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
 
-@SortFields(["displayOrder"])
 export class PalAppVoiceDoc {
   /**
    * 头像

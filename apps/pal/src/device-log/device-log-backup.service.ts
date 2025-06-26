@@ -262,7 +262,7 @@ export class DeviceLogBackupService {
 
     const jsonlData = await toJsonlines(deviceLogs);
 
-    const md5 = createHash("md5").update(jsonlData).digest("base64");
+    // const md5 = createHash("md5").update(jsonlData).digest("base64");
     try {
       const fileName = `${key}.jsonl`;
       const objName = `device_logs/v1/${fileName}`;
@@ -271,7 +271,7 @@ export class DeviceLogBackupService {
         objName,
         file: jsonlData,
         originalname: fileName,
-        md5,
+        // md5,
       });
 
       if (!res.errCode) {

@@ -15,7 +15,6 @@ import {
 
 import { MediaAssets } from "src/common/media-assets.entity";
 import { Person } from "src/common/person";
-import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
 import { PalAppVoice } from "src/voice";
 
@@ -62,7 +61,6 @@ export class CharacterMediaAssets {
   background?: MediaAssets;
 }
 
-@SortFields(["deviceNum", "displayOrder"])
 export class PalAppCharacterDoc {
   /**
    * 类型

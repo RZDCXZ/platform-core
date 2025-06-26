@@ -1,10 +1,16 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { ApiProperty, OmitType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import { IsNumber, IsOptional, IsString } from "class-validator";
 
+import { toSortParams } from "src/lib/sort";
+
 import { QueryDto } from "./query.dto";
 
-export class DigitalContentsQuery extends QueryDto {
+const sortParams = toSortParams(["displayOrder"]);
+
+export class DigitalContentsQuery extends OmitType(QueryDto, [
+  "_sort",
+] as const) {
   /**
    * 标题 模糊查询
    */
@@ -27,4 +33,12 @@ export class DigitalContentsQuery extends QueryDto {
     required: false,
   })
   displayOrder_gt?: number;
+
+  /**
+   * 排序参数
+   */
+  @IsOptional()
+  @IsString()
+  @ApiProperty({ enum: sortParams })
+  _sort?: (typeof sortParams)[number];
 }

@@ -21,9 +21,17 @@ export class DeviceLogBackupScheduleService {
       _offset: offset,
       status: DeviceLogBackupStatus.OPEN,
     });
+    const failedBackups: { id: string; error: any }[] = [];
     while (backups.length) {
       for (const backup of backups) {
-        await this.deviceLogBackupService.saveToDisk(backup.id);
+        try {
+          await this.deviceLogBackupService.saveToDisk(backup.id);
+        } catch (error) {
+          failedBackups.push({
+            id: backup.id,
+            error,
+          });
+        }
       }
       offset += limit;
       backups = await this.deviceLogBackupService.list({
@@ -32,5 +40,6 @@ export class DeviceLogBackupScheduleService {
         status: DeviceLogBackupStatus.OPEN,
       });
     }
+    return failedBackups;
   }
 }

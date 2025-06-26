@@ -1,11 +1,9 @@
-import { IntersectionType, OmitType } from "@nestjs/swagger";
+import { PartialType } from "@nestjs/swagger";
 import { IsMongoId, IsOptional } from "class-validator";
 
 import { DigitalContentsQuery } from "src/common/digital-contents-query";
 
-export class PalAppListVoiceQuery extends IntersectionType(
-  OmitType(DigitalContentsQuery, ["_sort"]),
-) {
+export class PalAppListVoiceQuery extends PartialType(DigitalContentsQuery) {
   /**
    * 角色ID
    */

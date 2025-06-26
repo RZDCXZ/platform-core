@@ -1,5 +1,5 @@
 {
-  "hash": "30ef65920b0cd4c860b5c4ed7ee018409e37b86e26578c416f231f943792ac59",
+  "hash": "7be6efa815706f28933ca6d289c81b1bab7b51881988682ea05d8b1460685fb5",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -576,6 +576,18 @@
             "in": "query",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
             }
           },
           {
@@ -2364,6 +2376,18 @@
             }
           },
           {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
             "name": "characterId",
             "required": true,
             "in": "query",
@@ -3377,6 +3401,18 @@
             "in": "query",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
             }
           },
           {
