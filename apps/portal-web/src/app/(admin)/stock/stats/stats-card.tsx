@@ -36,6 +36,7 @@ interface StatsCardProps {
 const linkParams: Record<string, Record<string, string[]>> = {
   availableStock: {
     status: ["WAITING"],
+    stockStatus: ["IN_STOCK"],
   },
   toBeDestroyed: {
     status: ["RETURNED"],
@@ -48,11 +49,15 @@ const linkParams: Record<string, Record<string, string[]>> = {
     status: ["RETURNED"],
     stockStatus: ["STOCK_OUT"],
   },
-  abnormalShipped: { abnormalStates: ["ABNORMAL_SHIPPING"] },
-  toBeShipped: {
-    abnormalStates: ["PENDING_SHIPMENT"],
+  abnormalShipped: {
+    status: ["WAITING"],
+    stockStatus: ["STOCK_OUT"],
   },
-  refundOnly: { abnormalStates: ["REFUND_ONLY"] },
+  toBeShipped: {
+    status: ["SHIPPED"],
+    stockStatus: ["IN_STOCK"],
+  },
+  refundOnly: { status: ["DESTROYED"], stockStatus: ["STOCK_OUT"] },
   usedAfterDestroyed: { abnormalStates: ["IN_USE_AFTER_DESTRUCTION"] },
 };
 
