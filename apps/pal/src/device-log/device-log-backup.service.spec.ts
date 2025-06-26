@@ -291,6 +291,39 @@ describe("DeviceLogBackupService", () => {
       expect(backup.logIds.length).toBe(0);
       expect(deviceLogsCount).toBe(0);
     });
+
+    // it("should handle saving large amount of device log backups to disk", async () => {
+    //   // 批量插入 1000 条 device log
+    //   const logs: any[] = [];
+    //   for (let i = 0; i < 12400; i++) {
+    //     logs.push({
+    //       ...mockDeviceLog(),
+    //       payload: `payload-${i}`,
+    //     });
+    //   }
+    //   await deviceLogModel.insertMany(logs);
+
+    //   // 生成备份
+    //   await deviceLogBackupService.generate(
+    //     dayjs().startOf("day").toDate(),
+    //     dayjs().endOf("day").toDate(),
+    //   );
+
+    //   const backups = await deviceLogBackupService.list({});
+    //   const deviceLogsCountBefore = await deviceLogModel.countDocuments({});
+    //   expect(backups.length).toBe(1);
+    //   expect(backups[0].logIds.length).toBe(12400);
+    //   expect(deviceLogsCountBefore).toBe(12400);
+
+    //   let backup = backups[0];
+    //   await deviceLogBackupService.saveToDisk(backup.id);
+
+    //   const deviceLogsCount = await deviceLogModel.countDocuments({});
+    //   backup = await deviceLogBackupModel.findById(backup.id);
+    //   expect(backup.status).toBe(DeviceLogBackupStatus.CLOSE);
+    //   expect(backup.logIds.length).toBe(0);
+    //   expect(deviceLogsCount).toBe(0);
+    // });
   });
 
   describe("createDeviceLogBackup", () => {
