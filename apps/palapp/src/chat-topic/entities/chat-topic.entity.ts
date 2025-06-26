@@ -5,7 +5,6 @@ import { Type } from "class-transformer";
 import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 
 import { MediaAssets } from "src/common/media-assets.entity";
-import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
 
 export class ChatTopicMediaAssets {
@@ -31,7 +30,6 @@ export class ChatTopicMediaAssets {
   cover?: MediaAssets;
 }
 
-@SortFields(["deviceNum", "displayOrder"])
 export class PalAppChatTopicDoc {
   /**
    * 聊天主题头像
