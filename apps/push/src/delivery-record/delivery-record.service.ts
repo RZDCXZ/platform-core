@@ -55,7 +55,7 @@ export class DeliveryRecordService {
     private readonly messageService: MessageService,
     private readonly recipientService: RecipientService,
   ) {}
-  private readonly logger: Logger;
+  private readonly logger = new Logger(DeliveryRecordService.name);
   async checkParams(
     dto: CreateDeliveryRecordDto | UpdateDeliveryRecordDto,
     id?: string,
