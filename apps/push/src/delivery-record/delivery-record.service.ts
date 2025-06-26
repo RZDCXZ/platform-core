@@ -6,6 +6,7 @@ import {
   // HttpStatus,
   Inject,
   Injectable,
+  Logger,
   NotFoundException,
   PreconditionFailedException,
 } from "@nestjs/common";
@@ -54,7 +55,7 @@ export class DeliveryRecordService {
     private readonly messageService: MessageService,
     private readonly recipientService: RecipientService,
   ) {}
-
+  private readonly logger: Logger;
   async checkParams(
     dto: CreateDeliveryRecordDto | UpdateDeliveryRecordDto,
     id?: string,
@@ -520,11 +521,15 @@ export class DeliveryRecordService {
     );
 
     if (!record) {
-      throw new NotFoundException({
-        code: errCodes.MESSAGE_NOT_FOUND,
-        message: `Delivery record with providerMsgId=${MessageID} not found.`,
-      });
+      // throw new NotFoundException({
+      //   code: errCodes.MESSAGE_NOT_FOUND,
+      //   message: `Delivery record with providerMsgId=${MessageID} not found.`,
+      // });
+      this.logger.error(
+        `[delivery record]: Postmark's webhook return wrong MessageID. Delivery record with providerMsgId=${MessageID} not found.`,
+      );
+    } else {
+      await this.collectMessageStatusByMessageId(record.message.id);
     }
-    await this.collectMessageStatusByMessageId(record.message.id);
   }
 }
