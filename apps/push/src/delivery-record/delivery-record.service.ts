@@ -25,6 +25,7 @@ import {
 } from "./dto/batch-update-delivery-record.dto";
 import { CreateDeliveryRecordDto } from "./dto/create-delivery-record.dto";
 import { ListDeliveryRecordQuery } from "./dto/list-delivery-record.dto";
+import { PostmarkWebhookDto } from "./dto/postmark-webhook.dto";
 import { UpdateDeliveryRecordDto } from "./dto/update-delivery-record.dto";
 import {
   DeliveryRecord,
@@ -500,5 +501,30 @@ export class DeliveryRecordService {
         failedCount: 0,
       }
     );
+  }
+
+  /**
+   * 接收postmark webhook后更新投递记录状态
+   */
+  async webhookPostmark(dto: PostmarkWebhookDto) {
+    const { MessageID, RecordType, FirstOpen } = dto;
+    // 不满足条件直接返回
+    if (RecordType !== "Open" || FirstOpen === false) {
+      return;
+    }
+
+    // 根据 MessageID 找到对应记录并更新状态
+    const record = await this.DeliveryRecordModel.findOneAndUpdate(
+      { providerMsgId: MessageID },
+      { status: DeliveryRecordStatus.READ },
+    );
+
+    if (!record) {
+      throw new NotFoundException({
+        code: errCodes.MESSAGE_NOT_FOUND,
+        message: `Delivery record with providerMsgId=${MessageID} not found.`,
+      });
+    }
+    await this.collectMessageStatusByMessageId(record.message.id);
   }
 }
