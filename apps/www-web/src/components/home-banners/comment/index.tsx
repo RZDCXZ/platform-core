@@ -300,10 +300,13 @@ export function HomeCommentWithWeb({
           )}
         </div>
 
-        <section className="embla w-full">
-          <div className="embla__viewport" ref={emblaRef}>
+        <section className="embla flex w-full flex-col items-center">
+          <div
+            className="embla__viewport max-w-[2000px] overflow-hidden"
+            ref={emblaRef}
+          >
             <div
-              className={`embla__container flex w-full ${lang === "en" ? "font-poppins" : "font-noto"}`}
+              className={`embla__container flex ${lang === "en" ? "font-poppins" : "font-noto"}`}
             >
               {comments
                 ? comments.map((item, index) =>
@@ -322,10 +325,8 @@ export function HomeCommentWithWeb({
             </div>
           </div>
 
-          <div className="embla__controls">
+          <div className="embla__controls mt-4">
             <div className="embla__buttons flex w-full justify-center">
-              <div className="mx-[15px] flex w-[429px] justify-center" />
-              <div className="mx-[15px] flex w-[429px] justify-center" />
               <div className="mx-[15px] flex w-[429px] justify-center">
                 <PrevButton
                   disabled={prevBtnDisabled}
