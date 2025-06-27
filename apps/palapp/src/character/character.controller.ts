@@ -38,8 +38,8 @@ export class CharacterController {
     description: "A paged array of characters.",
     type: [PalAppCharacter],
   })
-  @UseInterceptors(SetCacheInterceptor)
-  @CacheTTL(settings.response.cache.ttl)
+  // @UseInterceptors(SetCacheInterceptor)
+  // @CacheTTL(settings.response.cache.ttl)
   @Get()
   async list(
     @Query() query: PalAppListCharacterQuery,
