@@ -214,6 +214,10 @@ export type CreateMessageDto = {
      */
     projectId: string;
     /**
+     * 是否发送状态
+     */
+    publish: boolean;
+    /**
      * 消息标题
      */
     title: string;
@@ -233,10 +237,6 @@ export type CreateMessageDto = {
      * 计划发送时间，为空则立即发送
      */
     scheduledAt?: Date;
-    /**
-     * 是否发送状态
-     */
-    publish: boolean;
 };
 
 export type CreateProjectDto = {
@@ -1120,13 +1120,21 @@ export type UpdateMessageDto = {
      */
     channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
     /**
+     * 是否发送状态
+     */
+    publish: boolean;
+    /**
      * 项目ID
      */
     projectId?: string;
     /**
-     * 是否发送状态，为true时发送消息，修改消息状态为PENDING；为false时修改消息状态为DRAFT，不发送消息
+     * 消息过期时间
      */
-    publish: boolean;
+    expiresAt: Date;
+    /**
+     * 消息标题
+     */
+    title?: string;
     /**
      * 标签
      */
@@ -1136,17 +1144,9 @@ export type UpdateMessageDto = {
      */
     recipient?: Array<(string)>;
     /**
-     * 消息过期时间
-     */
-    expiresAt: Date;
-    /**
      * 计划发送时间，为空则立即发送
      */
     scheduledAt?: Date;
-    /**
-     * 消息标题
-     */
-    title: string;
 };
 
 export type UpdateProjectDto = {

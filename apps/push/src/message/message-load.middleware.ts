@@ -10,8 +10,15 @@ import { MessageService } from "./message.service";
 export class LoadMessageMiddleware implements NestMiddleware {
   constructor(private readonly messageService: MessageService) {}
 
-  async use(req: Request, res: Response, next: NextFunction) {
-    const messageId = req.params.messageId;
+  getMessageId(req: Request): string | undefined {
+    const match = req.originalUrl.match(/message\/([^\/@]+)/);
+    if (match) {
+      return match[1];
+    }
+  }
+
+  async use(req: Request, _res: Response, next: NextFunction) {
+    const messageId = req.body.messageId || this.getMessageId(req);
     let message: Message | undefined;
 
     if (messageId) {

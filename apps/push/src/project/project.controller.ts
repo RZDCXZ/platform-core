@@ -5,7 +5,6 @@ import {
   Get,
   HttpCode,
   HttpStatus,
-  NotFoundException,
   Param,
   Patch,
   Post,
@@ -22,7 +21,6 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 
 import { CreateProjectDto } from "./dto/create-project.dto";
@@ -47,8 +45,7 @@ export class ProjectController {
   })
   @Post()
   async create(@Body() createDto: CreateProjectDto) {
-    const project = await this.projectService.create(createDto);
-    return project;
+    return await this.projectService.create(createDto);
   }
 
   /**
@@ -69,8 +66,6 @@ export class ProjectController {
     } else {
       res.json(data);
     }
-
-    return data;
   }
 
   /**
@@ -83,20 +78,7 @@ export class ProjectController {
   })
   @Get(":searchCriteria")
   async get(@Param("searchCriteria") searchCriteria: string) {
-    const project =
-      await this.projectService.getByIdOrProjectKey(searchCriteria);
-    if (!project)
-      throw new NotFoundException({
-        code: errCodes.PROJECT_NOT_FOUND,
-        message: `project ${searchCriteria} not found.`,
-        details: [
-          {
-            field: "searchCriteria",
-            message: `project ${searchCriteria} not found.`,
-          },
-        ],
-      });
-    return project;
+    return await this.projectService.getByIdOrProjectKey(searchCriteria);
   }
 
   /**
@@ -112,22 +94,10 @@ export class ProjectController {
     @Param("searchCriteria") searchCriteria: string,
     @Body() updateDto: UpdateProjectDto,
   ) {
-    const project = await this.projectService.updateByIdOrProjectKey(
+    return await this.projectService.updateByIdOrProjectKey(
       searchCriteria,
       updateDto,
     );
-    if (!project)
-      throw new NotFoundException({
-        code: errCodes.PROJECT_NOT_FOUND,
-        message: `project ${searchCriteria} not found.`,
-        details: [
-          {
-            field: "searchCriteria",
-            message: `project ${searchCriteria} not found.`,
-          },
-        ],
-      });
-    return project;
   }
 
   /**
@@ -141,12 +111,7 @@ export class ProjectController {
     @Param("searchCriteria") searchCriteria: string,
     @Body() deleteDto: BaseDeleteDto,
   ) {
-    {
-      await this.projectService.deleteByIdOrProjectKey(
-        searchCriteria,
-        deleteDto,
-      );
-    }
+    await this.projectService.deleteByIdOrProjectKey(searchCriteria, deleteDto);
   }
 
   /**

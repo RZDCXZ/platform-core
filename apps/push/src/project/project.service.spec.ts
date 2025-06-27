@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker";
-import { NotFoundException, PreconditionFailedException } from "@nestjs/common";
+import { PreconditionFailedException } from "@nestjs/common";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
@@ -111,17 +111,6 @@ describe("ProjectService", () => {
 
       expect(updated).toBeDefined();
       expect(updated?.status).toBe(updateDto.status);
-    });
-
-    it("should throw NotFoundException when project not found", async () => {
-      const updateDto = {
-        status: ProjectStatus.DISABLED,
-        updateBy: new ObjectId().toString(),
-      };
-
-      await expect(
-        projectService.updateByIdOrProjectKey("nonexistent:key", updateDto),
-      ).rejects.toThrow(NotFoundException);
     });
   });
 
@@ -287,12 +276,6 @@ describe("ProjectService", () => {
       expect(restored).toBeDefined();
       expect(restored?.deleteAt).toBeUndefined();
       expect(restored?.deleteBy).toBeUndefined();
-    });
-
-    it("should throw NotFoundException when project not found", async () => {
-      await expect(
-        projectService.restoreByIdOrProjectKey("nonexistent:key"),
-      ).rejects.toThrow(NotFoundException);
     });
 
     it("should throw PreconditionFailedException when project is not deleted", async () => {

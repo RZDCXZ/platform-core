@@ -1,5 +1,5 @@
 {
-  "hash": "25bd350c390913900d941dcd08a158db637b0cb0d0b03bffbd8f162f15949426",
+  "hash": "fdab55f3836949228231fa9987f8a5a96d27c5e64026702406873058f8733603",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -5362,6 +5362,10 @@
             "type": "string",
             "description": "项目ID"
           },
+          "publish": {
+            "type": "boolean",
+            "description": "是否发送状态"
+          },
           "title": {
             "type": "string",
             "description": "消息标题"
@@ -5389,18 +5393,14 @@
             "format": "date-time",
             "type": "string",
             "description": "计划发送时间，为空则立即发送"
-          },
-          "publish": {
-            "type": "boolean",
-            "description": "是否发送状态"
           }
         },
         "required": [
           "channelConfig",
           "projectId",
+          "publish",
           "title",
-          "expiresAt",
-          "publish"
+          "expiresAt"
         ]
       },
       "MessageStatus": {
@@ -5587,13 +5587,22 @@
               ]
             }
           },
+          "publish": {
+            "type": "boolean",
+            "description": "是否发送状态"
+          },
           "projectId": {
             "type": "string",
             "description": "项目ID"
           },
-          "publish": {
-            "type": "boolean",
-            "description": "是否发送状态，为true时发送消息，修改消息状态为PENDING；为false时修改消息状态为DRAFT，不发送消息"
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "消息过期时间"
+          },
+          "title": {
+            "type": "string",
+            "description": "消息标题"
           },
           "tags": {
             "description": "标签",
@@ -5609,26 +5618,16 @@
               "type": "string"
             }
           },
-          "expiresAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "消息过期时间"
-          },
           "scheduledAt": {
             "format": "date-time",
             "type": "string",
             "description": "计划发送时间，为空则立即发送"
-          },
-          "title": {
-            "type": "string",
-            "description": "消息标题"
           }
         },
         "required": [
           "channelConfig",
           "publish",
-          "expiresAt",
-          "title"
+          "expiresAt"
         ]
       },
       "SendTestMessageDto": {

@@ -5,7 +5,6 @@ import {
   Get,
   HttpCode,
   HttpStatus,
-  NotFoundException,
   Param,
   Patch,
   Post,
@@ -23,12 +22,15 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import {
   ProjectGuardModule,
   WithProjectGuard,
 } from "src/project/project.guard";
+import {
+  ProviderGuardModule,
+  WithProviderGuard,
+} from "src/provider/provider.guard";
 
 import { CreateSMSTemplateDto } from "./dto/create-sms-template.dto";
 import { ListSMSTemplateQuery } from "./dto/list-sms-template.dto";
@@ -50,11 +52,17 @@ export class SMSTemplateController {
     description: "Create smsTemplate.",
     type: SMSTemplate,
   })
-  @WithProjectGuard({ module: ProjectGuardModule.SMS_TEMPLATE })
+  @WithProjectGuard({
+    module: ProjectGuardModule.SMS_TEMPLATE,
+    checkDeleted: true,
+  })
+  @WithProviderGuard({
+    module: ProviderGuardModule.SMS_TEMPLATE,
+    checkDeleted: true,
+  })
   @Post()
-  async create(@Req() req: Request, @Body() createDto: CreateSMSTemplateDto) {
-    const smsTemplate = await this.smsTemplateService.create(createDto);
-    return smsTemplate;
+  async create(@Req() _req: Request, @Body() createDto: CreateSMSTemplateDto) {
+    return await this.smsTemplateService.create(createDto);
   }
 
   /**
@@ -75,8 +83,6 @@ export class SMSTemplateController {
     } else {
       res.json(data);
     }
-
-    return data;
   }
 
   /**
@@ -89,19 +95,7 @@ export class SMSTemplateController {
   })
   @Get(":smsTemplateId")
   async get(@Param("smsTemplateId") smsTemplateId: string) {
-    const smsTemplate = await this.smsTemplateService.get(smsTemplateId);
-    if (!smsTemplate)
-      throw new NotFoundException({
-        code: errCodes.SMS_TEMPLATE_NOT_FOUND,
-        message: `smsTemplate ${smsTemplateId} not found.`,
-        details: [
-          {
-            field: "smsTemplateId",
-            message: `smsTemplate ${smsTemplateId} not found.`,
-          },
-        ],
-      });
-    return smsTemplate;
+    return await this.smsTemplateService.get(smsTemplateId);
   }
 
   /**
@@ -112,28 +106,20 @@ export class SMSTemplateController {
     description: "Update smsTemplate.",
     type: SMSTemplate,
   })
-  @WithProjectGuard({ module: ProjectGuardModule.SMS_TEMPLATE })
+  @WithProjectGuard({
+    module: ProjectGuardModule.SMS_TEMPLATE,
+    checkDeleted: true,
+  })
+  @WithProviderGuard({
+    module: ProviderGuardModule.SMS_TEMPLATE,
+    checkDeleted: true,
+  })
   @Patch(":smsTemplateId")
   async update(
     @Param("smsTemplateId") smsTemplateId: string,
     @Body() updateDto: UpdateSMSTemplateDto,
   ) {
-    const smsTemplate = await this.smsTemplateService.update(
-      smsTemplateId,
-      updateDto,
-    );
-    if (!smsTemplate)
-      throw new NotFoundException({
-        code: errCodes.SMS_TEMPLATE_NOT_FOUND,
-        message: `smsTemplate ${smsTemplateId} not found.`,
-        details: [
-          {
-            field: "smsTemplateId",
-            message: `smsTemplate ${smsTemplateId} not found.`,
-          },
-        ],
-      });
-    return smsTemplate;
+    return await this.smsTemplateService.update(smsTemplateId, updateDto);
   }
 
   /**

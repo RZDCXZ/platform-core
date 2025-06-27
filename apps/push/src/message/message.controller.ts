@@ -66,8 +66,7 @@ export class MessageController {
   })
   @Post()
   async create(@Body() createDto: CreateMessageDto) {
-    const message = await this.messageService.create(createDto);
-    return message;
+    return await this.messageService.create(createDto);
   }
 
   /**
