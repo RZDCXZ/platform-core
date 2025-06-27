@@ -48,6 +48,7 @@ interface EditableCellComboboxProps
     | "searchAble"
     | "onCreateOption"
     | "maxTagCount"
+    | "validateCreateValue"
   >;
   renderType?: "tag" | "text";
   // 数据表中对应的字段名（用于 columnId 和字段名不一致的情况）
@@ -72,7 +73,7 @@ export function EditableCellCombobox({
   // cva 变体 props
   state: _state = "default",
 }: EditableCellComboboxProps) {
-  const [isEditing, setIsEditing] = useState(true);
+  const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
   const disableEdit = table.options.meta?.context.disableEdit;
 
@@ -123,7 +124,6 @@ export function EditableCellCombobox({
     multiple: false,
     allowClear: false,
     searchAble: false,
-    createAble: false,
     placeholder: "",
     maxTagCount: undefined,
     ...editorProps,
@@ -181,6 +181,7 @@ export function EditableCellCombobox({
       {!disableEdit && isEditing ? (
         <ControlledCombobox
           {...comboboxProps}
+          validateCreateValue={editorProps?.validateCreateValue}
           classNames={cn(
             // 应用 cva 样式变体
             editableCellComboboxVariants({
@@ -193,6 +194,12 @@ export function EditableCellCombobox({
             // 在多选模式下立即验证，单选模式下等待手动关闭
             if (!comboboxProps.multiple) {
               validateAndUpdate(v);
+            }
+          }}
+          onOpenChange={(open) => {
+            // 当下拉框关闭时，触发验证更新
+            if (!open) {
+              validateAndUpdate(value);
             }
           }}
           value={value as ControlledComboboxProps["value"]}

@@ -136,6 +136,9 @@ export const getBaseInfoColumns = ({
           multiple: true,
           placeholder: "请选择系列",
           searchAble: true,
+          createAble: true,
+          validateCreateValue: (inputValue: string): boolean =>
+            !isNaN(Number(inputValue)) && inputValue.trim() !== "",
         }}
         renderType="text"
         rowIndex={row.index}
