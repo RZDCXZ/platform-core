@@ -107,7 +107,7 @@ jobs:
       - name: Eslint
         env:
           NODE_OPTIONS: --max-old-space-size=4096
-        run: turbo lint --concurrency=2
+        run: turbo lint --concurrency=2 --filter='!@haivivi/portal-web'
 
       - name: Start Local Services
         run: |

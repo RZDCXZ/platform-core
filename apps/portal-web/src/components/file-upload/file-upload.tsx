@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
+import { send } from "./sender";
 import { UploadInput } from "./upload-input";
 import { UploadProgress } from "./upload-progress";
 import { FileUploadProvider } from "./use-file-upload";
@@ -150,6 +151,7 @@ function FileUpload({
               ? labelKeys.join(",")
               : labelKeys,
           }}
+          send={send}
           sendWithFormData
           // 这里应该是uploady的bug，传入参数为false的时候并不会改变它的行为，必须是用undefined或者非undefined的来判断
           webkitdirectory={directory}

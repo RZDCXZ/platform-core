@@ -3,6 +3,7 @@
 import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
+import { fileTypeMap } from "@/app/(admin)/resources/constant";
 import { DuplicateConfirmDialog } from "@/app/(admin)/resources/resource-duplicate-confirm-dialog";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
@@ -44,7 +45,8 @@ function EditResource() {
                 if (files[0]) {
                   setValue(
                     "contentType",
-                    files[0].mimeType || files[0].extension,
+                    files[0].mimeType ||
+                      fileTypeMap[files[0].extension || "default"],
                   );
                   if (files[0].hash) {
                     setValue("key", files[0].hash);

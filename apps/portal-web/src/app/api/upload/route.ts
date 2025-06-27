@@ -4,6 +4,7 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { NextResponse } from "next/server";
 
 import { listPresetResourceLabelByPartner } from "@/app/(admin)/action";
+import { fileTypeMap } from "@/app/(admin)/resources/constant";
 import { getMyInfo } from "@/features/auth";
 import { getPartner } from "@/features/partner";
 import { listResource, createResource } from "@/features/resource";
@@ -16,22 +17,26 @@ export const POST = async (req: NextRequest) => {
   const body = Object.fromEntries(formData);
 
   const rawFile = body.file;
+  const isUrl = typeof rawFile === "string" && rawFile.startsWith("http");
   const dir = (body.dir as string) || "";
-  const hashFile = Boolean(body.hashFile || true);
+  const hashFile = body.hashFile === "true";
   const shouldDownload = body.download === "true";
-  const syncResource = Boolean(body.syncResource) || false;
+  const syncResource = body.syncResource === "true";
   const labelKeys = (body.labelKeys as string) || "";
+  let md5Metadata = (body.md5Metadata as string) || undefined;
 
   try {
     let fileData: Blob | null = null;
     let name = "";
+    let contentType = "";
 
     if (rawFile instanceof File) {
       // Traditional upload
       fileData = rawFile;
       name = rawFile.name;
-    } else if (typeof rawFile === "string" && rawFile.startsWith("http")) {
-      if (!shouldDownload) {
+      contentType = rawFile.type;
+    } else if (isUrl) {
+      if (!shouldDownload && !syncResource) {
         // Not downloading, just return link info
         return NextResponse.json({
           success: true,
@@ -48,14 +53,13 @@ export const POST = async (req: NextRequest) => {
       if (!response.ok) throw new Error("URL_FETCH_FAILED");
 
       const arrayBuffer = await response.arrayBuffer();
-      const contentType =
-        response.headers.get("content-type") || "application/octet-stream";
+      contentType = response.headers.get("content-type") || "";
 
       fileData = new Blob([arrayBuffer], { type: contentType });
       name = rawFile.split("/").pop() || getFileNameUUID();
     }
 
-    if (!fileData) {
+    if (!fileData && !md5Metadata) {
       return NextResponse.json(
         {
           success: false,
@@ -67,30 +71,35 @@ export const POST = async (req: NextRequest) => {
 
     const fileName = getFileNameUUID() + getFileSuffix(name);
     const objName = dir ? `${lodash.trim(dir, "/")}/${fileName}` : fileName;
-    let md5Metadata: string | undefined;
 
     // Calculate MD5 if hashFile is true OR syncResource is true
-    if (hashFile || syncResource) {
+    if (!md5Metadata && (hashFile || syncResource)) {
       const arrayBuffer = await (rawFile as File).arrayBuffer();
       const buffer = Buffer.from(arrayBuffer);
       md5Metadata = crypto.createHash("md5").update(buffer).digest("hex");
     }
 
-    const res = await mutiload({
-      objName,
-      file: fileData,
-      md5Metadata,
-    });
-
-    if (res.errCode === 1) {
-      return NextResponse.json({
-        success: false,
-        data: null,
-        error: {
-          code: "UPLOAD_FAILED",
-          message: "upload failed",
-        },
+    let fileUrl = "";
+    if (!isUrl) {
+      const res = await mutiload({
+        objName,
+        file: fileData,
+        md5Metadata,
       });
+
+      if (res.errCode === 1) {
+        return NextResponse.json({
+          success: false,
+          data: null,
+          error: {
+            code: "UPLOAD_FAILED",
+            message: "upload failed",
+          },
+        });
+      }
+      fileUrl = res.url || "";
+    } else {
+      fileUrl = rawFile;
     }
 
     // Handle resource sync if enabled
@@ -130,17 +139,17 @@ export const POST = async (req: NextRequest) => {
               name.split(".").slice(0, -1).join(".") || name;
 
             // Determine content type with proper file extension handling
-            let contentType = fileData.type;
-            contentType = name.toLowerCase().endsWith(".riv")
-              ? "application/rive"
-              : "application/octet-stream";
+            if (!contentType || contentType === "application/octet-stream") {
+              const extension = name.split(".").pop()?.toLowerCase();
+              contentType = fileTypeMap[extension || "default"];
+            }
 
             // Create new resource
             await createResource({
               partnerId: partner.id,
               key: md5Metadata,
               name: nameWithoutExtension,
-              url: res.url || "",
+              url: fileUrl || "",
               contentType,
               labelIds: labelIds.length > 0 ? labelIds : undefined,
             });
@@ -157,7 +166,7 @@ export const POST = async (req: NextRequest) => {
       data: {
         name,
         key: objName,
-        url: res.url || "",
+        url: fileUrl,
         hash: md5Metadata || "",
       },
     });

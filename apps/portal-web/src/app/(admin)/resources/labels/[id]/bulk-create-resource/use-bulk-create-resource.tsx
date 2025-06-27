@@ -10,6 +10,7 @@ import type { ResourceLabel } from "@/features/resource-label";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
+import { uploadFileWithTus } from "@/lib/upload/tus-upload";
 
 import { ResourceCreationState } from "./types";
 
@@ -56,26 +57,15 @@ const useHook = ({ label, id }: HookProp) => {
   const handleCreateReource = async (index: number) => {
     const dto = resourcesTobeCreate[index];
     updateState(index, ResourceCreationState.PROCESSING);
-    const formData = new FormData();
-    formData.append("file", dto.file);
-    formData.append("dir", "portal/resources");
     try {
-      const uploadResp = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
+      // 使用 tus 上传
+      const uploadResult = await uploadFileWithTus({
+        file: dto.file,
+        dir: "portal/resources",
+        hashFile: true,
       });
-
-      if (!uploadResp.ok) {
-        updateState(index, ResourceCreationState.FAILED);
-        return await Promise.reject(new Error("文件上传失败"));
-      }
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- The response is parsed from JSON and assigned to a variable
-      const uploadData = await uploadResp.json();
-
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- 忽略
-      const fileUrl = uploadData.data.url as string;
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- 忽略
-      const hash = uploadData.data.hash as string;
+      const fileUrl = uploadResult.url;
+      const hash = uploadResult.hash;
       const createResp = await createResourceWithBaseInfo({
         name: dto.name,
         url: fileUrl,
