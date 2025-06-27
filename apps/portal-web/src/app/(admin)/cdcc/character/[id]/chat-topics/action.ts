@@ -149,7 +149,7 @@ export const setDisplayOrder = makeAction(
   async (ids: string[], chatTopicsId: string) => {
     await Promise.all(
       ids.map(async (id, index) =>
-        updateAccessPolicy(id, { displayOrder: index }),
+        updateAccessPolicy(id, { displayOrder: dayjs().unix() + index }),
       ),
     );
     revalidatePath(
