@@ -97,7 +97,7 @@ export const setAccessPolicyInCharacters = makeAction(
         resourceType: ResourceTypeEnum.CHAT_TOPIC,
         scope: chatTopicsId,
         resource: chatTopic.id,
-        displayOrder: (dayjs().unix() + (index || 0)) / 1000, // 确保 displayOrder 在本次操作中不重复
+        displayOrder: dayjs().unix() + (index || 0) / 1000, // 确保 displayOrder 在本次操作中不重复
       });
     }
     revalidatePath(

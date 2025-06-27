@@ -110,7 +110,7 @@ export const setAccessPolicyInSeries = makeAction(
         resourceType: ResourceTypeEnum.CHARACTER,
         scope: seriesNo,
         resource: character.id,
-        displayOrder: (dayjs().unix() + (index || 0)) / 1000, // 确保 displayOrder 在本次操作中不重复
+        displayOrder: dayjs().unix() + (index || 0) / 1000, // 确保 displayOrder 在本次操作中不重复,
       });
     }
     revalidatePath(routes.apps.dcps.series.character.view.path(seriesId));
