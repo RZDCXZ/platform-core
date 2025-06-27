@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.52.4](https://github.com/haivivi/platform-core/compare/platform-core-v1.52.3...platform-core-v1.52.4) (2025-06-27)
+
+
+### Bug Fixes
+
+* device log backup ([17453f5](https://github.com/haivivi/platform-core/commit/17453f5bc87dd650ecbaa136f8b30f8997f6d087))
+* **pal:** log and return failed backup results in scheduled job ([4bb3c25](https://github.com/haivivi/platform-core/commit/4bb3c25d78916b8bfe67bb5822f220ab1f49f6a9))
+* **portal-web:** access policy sort ([bb619f0](https://github.com/haivivi/platform-core/commit/bb619f04a43142ed765945f7761e5a8d0c589568))
+* **portal-web:** access policy sort ([cee5c68](https://github.com/haivivi/platform-core/commit/cee5c68552ea1aee5721c4584ab3eeef22eb146d))
+* **portal-web:** access policy sort ([581f1ee](https://github.com/haivivi/platform-core/commit/581f1eedd15e85c932b99e238b4056b08005a7af))
+
 ## [1.52.3](https://github.com/haivivi/platform-core/compare/platform-core-v1.52.2...platform-core-v1.52.3) (2025-06-25)
 
 
