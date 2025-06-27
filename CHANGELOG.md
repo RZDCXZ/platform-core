@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.52.5](https://github.com/haivivi/platform-core/compare/platform-core-v1.52.4...platform-core-v1.52.5) (2025-06-27)
+
+
+### Bug Fixes
+
+* **palapp:** remove character cache ([86ccedd](https://github.com/haivivi/platform-core/commit/86ccedd0f3887f82d48f5b13e29962d75d9c1161))
+
 ## [1.52.4](https://github.com/haivivi/platform-core/compare/platform-core-v1.52.3...platform-core-v1.52.4) (2025-06-27)
 
 
