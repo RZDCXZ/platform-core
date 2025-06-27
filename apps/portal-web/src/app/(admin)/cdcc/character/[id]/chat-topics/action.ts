@@ -84,7 +84,11 @@ export const listAllChatTopicWithPolicy = makeAction(
   },
 );
 export const setAccessPolicyInCharacters = makeAction(
-  async (chatTopic: ChatTopicWithAccessPolicy, chatTopicsId: string) => {
+  async (
+    chatTopic: ChatTopicWithAccessPolicy,
+    chatTopicsId: string,
+    index?: number,
+  ) => {
     if (chatTopic.accessPolicy) {
       await deleteAccessPolicy(chatTopic.accessPolicy.id);
     } else {
@@ -93,7 +97,7 @@ export const setAccessPolicyInCharacters = makeAction(
         resourceType: ResourceTypeEnum.CHAT_TOPIC,
         scope: chatTopicsId,
         resource: chatTopic.id,
-        displayOrder: dayjs().unix(),
+        displayOrder: (dayjs().unix() + (index || 0)) / 1000, // 确保 displayOrder 在本次操作中不重复
       });
     }
     revalidatePath(

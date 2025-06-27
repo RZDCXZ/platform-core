@@ -168,9 +168,9 @@ const useHook = ({
 
     return {
       items: chatTopicsToProcess,
-      processItem: async (item: unknown) => {
+      processItem: async (item: unknown, index: number) => {
         const chatTopic = item as ChatTopicWithAccessPolicy;
-        await setAccessPolicyInCharacters(chatTopic, chatTopicsId);
+        await setAccessPolicyInCharacters(chatTopic, chatTopicsId, index);
       },
     };
   };

@@ -169,9 +169,9 @@ const useHook = ({
 
     return {
       items: charactersToProcess,
-      processItem: async (item: unknown) => {
+      processItem: async (item: unknown, index: number) => {
         const character = item as CharacterWithAccessPolicy;
-        await setAccessPolicyInSeries(character, seriesId, seriesNo);
+        await setAccessPolicyInSeries(character, seriesId, seriesNo, index);
       },
     };
   };
