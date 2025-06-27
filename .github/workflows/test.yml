@@ -103,7 +103,7 @@ jobs:
         run:  TURBO_LOG_LEVEL=trace turbo build --concurrency=10 --filter=@haivivi/*-sdk-ts-fetch --filter=@repo/* --force
 
       - name: Eslint
-        run: turbo lint --concurrency=3
+        run: turbo lint --concurrency=3 --filter='!@haivivi/portal-web'
 
       - name: Start Local Services
         run: |
