@@ -1,8 +1,4 @@
-import {
-  Injectable,
-  NotFoundException,
-  PreconditionFailedException,
-} from "@nestjs/common";
+import { Injectable, PreconditionFailedException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
@@ -63,18 +59,6 @@ export class SMSTemplateService {
 
   async restore(smsTemplateId: string) {
     const smsTemplate = await this.SMSTemplateModel.findById(smsTemplateId);
-    if (!smsTemplate) {
-      throw new NotFoundException({
-        code: errCodes.SMS_TEMPLATE_NOT_FOUND,
-        message: `SMSTemplate ${smsTemplateId} not found.`,
-        details: [
-          {
-            field: "smsTemplateId",
-            message: `SMSTemplate ${smsTemplateId} not found.`,
-          },
-        ],
-      });
-    }
     if (!smsTemplate?.deleteBy || !smsTemplate?.deleteAt) {
       throw new PreconditionFailedException({
         code: errCodes.SMS_TEMPLATE_CANNOT_RESTORE,

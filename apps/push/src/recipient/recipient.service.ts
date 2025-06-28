@@ -1,15 +1,10 @@
-import {
-  Injectable,
-  NotFoundException,
-  PreconditionFailedException,
-} from "@nestjs/common";
+import { Injectable, PreconditionFailedException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { isValidObjectId, Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { ProjectService } from "src/project/project.service";
 
 import { CreateRecipientDto } from "./dto/create-recipient.dto";
 import { ListRecipientQuery } from "./dto/list-recipient.dto";
@@ -21,30 +16,9 @@ export class RecipientService {
   constructor(
     @InjectModel(Recipient.name)
     private readonly RecipientModel: Model<RecipientDocument>,
-    private readonly projectService: ProjectService,
   ) {}
 
-  async checkParams(dto: CreateRecipientDto | UpdateRecipientDto) {
-    const { project: projectId } = dto;
-    if (projectId) {
-      const project = await this.projectService.getByIdOrProjectKey(projectId);
-      if (!project) {
-        throw new NotFoundException({
-          code: errCodes.PROJECT_NOT_FOUND,
-          message: `Project ${projectId} not found.`,
-          details: [
-            {
-              field: "project",
-              message: `Project ${projectId} not found.`,
-            },
-          ],
-        });
-      }
-    }
-  }
-
   async create(createDto: CreateRecipientDto): Promise<RecipientDocument> {
-    await this.checkParams(createDto);
     const created = new this.RecipientModel(createDto);
     return created.save();
   }
@@ -63,7 +37,7 @@ export class RecipientService {
       .exec();
   }
 
-  get(searchCriteria: string): Promise<RecipientDocument | null> {
+  async get(searchCriteria: string): Promise<RecipientDocument | null> {
     // 检查是否是有效的 MongoDB ObjectId
     if (isValidObjectId(searchCriteria)) {
       return this.RecipientModel.findById(searchCriteria).exec();
@@ -77,14 +51,13 @@ export class RecipientService {
       }
     }
     // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
-    return Promise.resolve(null);
+    return null;
   }
 
   async update(
     id: string,
     updateDto: UpdateRecipientDto,
   ): Promise<RecipientDocument | null> {
-    await this.checkParams(updateDto);
     const recipient = await this.RecipientModel.findByIdAndUpdate(
       id,
       updateDto,
@@ -92,20 +65,9 @@ export class RecipientService {
         new: true,
       },
     );
-    if (!recipient)
-      throw new NotFoundException({
-        code: errCodes.RECIPIENT_NOT_FOUND,
-        message: `recipient ${id} not found.`,
-        details: [
-          {
-            field: "recipientId",
-            message: `recipient ${id} not found.`,
-          },
-        ],
-      });
-    if (updateDto.phone) {
+    if (recipient && updateDto.phone) {
       recipient.phone = updateDto.phone;
-      await recipient.save();
+      return recipient.save();
     }
     return recipient;
   }
@@ -116,18 +78,6 @@ export class RecipientService {
 
   async restore(recipientId: string) {
     const recipient = await this.RecipientModel.findById(recipientId);
-    if (!recipient) {
-      throw new NotFoundException({
-        code: errCodes.RECIPIENT_NOT_FOUND,
-        message: `Recipient ${recipientId} not found.`,
-        details: [
-          {
-            field: "recipientId",
-            message: `Recipient ${recipientId} not found.`,
-          },
-        ],
-      });
-    }
     if (!recipient?.deleteBy || !recipient?.deleteAt) {
       throw new PreconditionFailedException({
         code: errCodes.RECIPIENT_CANNOT_RESTORE,
@@ -151,6 +101,7 @@ export class RecipientService {
       { new: true },
     ).exec();
   }
+
   /**
    * 根据项目Id获取所有收件人
    * @param projectId
@@ -162,6 +113,7 @@ export class RecipientService {
       deleteBy: { $exists: false },
     }).exec();
   }
+
   /**
    * 根据Id集合获取收件人
    * @param ids

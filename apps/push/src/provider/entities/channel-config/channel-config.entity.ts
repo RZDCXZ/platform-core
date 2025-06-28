@@ -26,6 +26,13 @@ export enum ChannelType {
   MKTEMAIL = "MKTEMAIL",
 }
 
+export const channelTypeToField = {
+  [ChannelType.SMS]: "sms",
+  [ChannelType.MKTSMS]: "marketSms",
+  [ChannelType.EMAIL]: "email",
+  [ChannelType.MKTEMAIL]: "marketEmail",
+};
+
 /**
  * 渠道配置信息
  */

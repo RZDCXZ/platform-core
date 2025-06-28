@@ -164,7 +164,7 @@ describe("ProviderService", () => {
   // });
 
   describe("listProvider", () => {
-    it.skip("should list providers", async () => {
+    it("should list providers", async () => {
       const project = await projectService.create(mockProject("key"));
       await providerService.create(mockProvider(project.id));
       await providerService.create(mockProvider(project.id));
@@ -368,7 +368,7 @@ describe("ProviderService", () => {
         ChannelType.SMS,
         updateDto,
       );
-      expect(updated.channelConfig?.sms).toMatchObject(updateDto.sms);
+      expect(updated?.channelConfig?.sms).toMatchObject(updateDto.sms);
     });
 
     it("should throw BadRequestException if sms is missing", async () => {

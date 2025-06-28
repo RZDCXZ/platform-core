@@ -1,8 +1,4 @@
-import {
-  Injectable,
-  NotFoundException,
-  PreconditionFailedException,
-} from "@nestjs/common";
+import { Injectable, PreconditionFailedException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { isMongoId } from "class-validator";
 import { Model } from "mongoose";
@@ -56,28 +52,13 @@ export class ProjectService {
       }
     }
     // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
-    return Promise.resolve(null);
+    return null;
   }
 
   async updateByIdOrProjectKey(
     searchCriteria: string,
     updateDto: UpdateProjectDto,
   ): Promise<ProjectDocument | null> {
-    // 首先检查项目是否存在
-    const project = await this.getByIdOrProjectKey(searchCriteria);
-    if (!project) {
-      throw new NotFoundException({
-        code: errCodes.PROJECT_NOT_FOUND,
-        message: `Project ${searchCriteria} not found.`,
-        details: [
-          {
-            field: "searchCriteria",
-            message: `Project ${searchCriteria} not found.`,
-          },
-        ],
-      });
-    }
-
     // 根据查询条件类型执行更新
     if (isMongoId(searchCriteria)) {
       return this.ProjectModel.findByIdAndUpdate(searchCriteria, updateDto, {
@@ -94,26 +75,13 @@ export class ProjectService {
       }
     }
     // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
-    return Promise.resolve(null);
+    return null;
   }
 
   async deleteByIdOrProjectKey(
     searchCriteria: string,
     deleteDto: BaseDeleteDto,
   ) {
-    const project = await this.getByIdOrProjectKey(searchCriteria);
-    if (!project) {
-      throw new NotFoundException({
-        code: errCodes.PROJECT_NOT_FOUND,
-        message: `Project ${searchCriteria} not found.`,
-        details: [
-          {
-            field: "searchCriteria",
-            message: `Project ${searchCriteria} not found.`,
-          },
-        ],
-      });
-    }
     // 检查是否是有效的 MongoDB ObjectId
     if (isMongoId(searchCriteria)) {
       return this.ProjectModel.findByIdAndUpdate(
@@ -130,24 +98,12 @@ export class ProjectService {
       }
     }
     // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
-    return Promise.resolve(null);
+    return null;
   }
 
   async restoreByIdOrProjectKey(searchCriteria: string) {
     const project = await this.getByIdOrProjectKey(searchCriteria);
-    if (!project) {
-      throw new NotFoundException({
-        code: errCodes.PROJECT_NOT_FOUND,
-        message: `Project ${searchCriteria} not found.`,
-        details: [
-          {
-            field: "searchCriteria",
-            message: `Project ${searchCriteria} not found.`,
-          },
-        ],
-      });
-    }
-    if (!project?.deleteBy || !project?.deleteAt) {
+    if (project && (!project.deleteBy || !project.deleteAt)) {
       throw new PreconditionFailedException({
         code: errCodes.PROJECT_CANNOT_RESTORE,
         message: `Project ${searchCriteria} is not deleted and cannot be restored.`,
@@ -180,6 +136,6 @@ export class ProjectService {
       }
     }
     // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
-    return Promise.resolve(null);
+    return null;
   }
 }

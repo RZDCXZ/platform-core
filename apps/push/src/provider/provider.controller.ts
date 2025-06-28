@@ -5,7 +5,6 @@ import {
   Get,
   HttpCode,
   HttpStatus,
-  NotFoundException,
   Param,
   Patch,
   Post,
@@ -22,7 +21,6 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import {
   ProjectGuardModule,
@@ -53,11 +51,13 @@ export class ProviderController {
     description: "Create provider.",
     type: Provider,
   })
-  @WithProjectGuard({ module: ProjectGuardModule.PROVIDER })
+  @WithProjectGuard({
+    module: ProjectGuardModule.PROVIDER,
+    checkDeleted: true,
+  })
   @Post()
   async create(@Body() createDto: CreateProviderDto) {
-    const provider = await this.providerService.create(createDto);
-    return provider;
+    return await this.providerService.create(createDto);
   }
 
   /**
@@ -78,8 +78,6 @@ export class ProviderController {
     } else {
       res.json(data);
     }
-
-    return data;
   }
 
   /**
@@ -92,19 +90,7 @@ export class ProviderController {
   })
   @Get(":searchCriteria")
   async get(@Param("searchCriteria") searchCriteria: string) {
-    const provider = await this.providerService.get(searchCriteria);
-    if (!provider)
-      throw new NotFoundException({
-        code: errCodes.PROVIDER_NOT_FOUND,
-        message: `provider ${searchCriteria} not found.`,
-        details: [
-          {
-            field: "providerId",
-            message: `provider ${searchCriteria} not found.`,
-          },
-        ],
-      });
-    return provider;
+    return await this.providerService.get(searchCriteria);
   }
 
   /**
@@ -115,18 +101,16 @@ export class ProviderController {
     description: "Update provider.",
     type: Provider,
   })
-  @WithProjectGuard({ module: ProjectGuardModule.PROVIDER })
+  @WithProjectGuard({
+    module: ProjectGuardModule.PROVIDER,
+    checkDeleted: true,
+  })
   @Patch(":searchCriteria")
   async update(
     @Param("searchCriteria") searchCriteria: string,
     @Body() updateDto: UpdateProviderDto,
   ) {
-    const provider = await this.providerService.update(
-      searchCriteria,
-      updateDto,
-    );
-
-    return provider;
+    return await this.providerService.update(searchCriteria, updateDto);
   }
 
   /**
@@ -142,11 +126,10 @@ export class ProviderController {
     @Param("searchCriteria") searchCriteria: string,
     @Body() updateStatusDto: UpdateProviderStatusDto,
   ) {
-    const provider = await this.providerService.updateStatus(
+    return await this.providerService.updateStatus(
       searchCriteria,
       updateStatusDto,
     );
-    return provider;
   }
 
   /**

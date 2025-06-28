@@ -14,6 +14,7 @@ import {
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
+import { IsAfterDate } from "src/common/validate";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
@@ -62,6 +63,7 @@ export class MessageChannelConfigBase {
   @Prop()
   channelType!: ChannelType;
 }
+
 export class SmsMsgChannelConfigBase extends MessageChannelConfigBase {
   /**
    * 短信模版Id
@@ -79,6 +81,7 @@ export class SmsMsgChannelConfigBase extends MessageChannelConfigBase {
   @Prop()
   signature!: string;
 }
+
 // 普通短信渠道配置
 export class SmsMsgChannelConfig extends SmsMsgChannelConfigBase {}
 
@@ -102,8 +105,10 @@ export class EmailMsgChannelConfigBase extends MessageChannelConfigBase {
   @Prop()
   content!: string;
 }
+
 // 邮件渠道配置
 export class EmailMsgChannelConfig extends EmailMsgChannelConfigBase {}
+
 // 营销邮件渠道配置
 export class MktEmailMsgChannelConfig extends EmailMsgChannelConfigBase {}
 
@@ -203,7 +208,32 @@ export class MessageDoc extends MongoBaseDoc {
       { $ref: getSchemaPath(MktEmailMsgChannelConfig) },
     ],
   })
+  @Type(() => MessageChannelConfigBase, {
+    discriminator: {
+      property: "channelType",
+      subTypes: [
+        {
+          value: SmsMsgChannelConfig,
+          name: ChannelType.SMS,
+        },
+        {
+          value: MktSmsMsgChannelConfig,
+          name: ChannelType.MKTSMS,
+        },
+        {
+          value: EmailMsgChannelConfig,
+          name: ChannelType.EMAIL,
+        },
+        {
+          value: MktEmailMsgChannelConfig,
+          name: ChannelType.MKTEMAIL,
+        },
+      ],
+    },
+    keepDiscriminatorProperty: true,
+  })
   @Prop({ type: [SchemaTypes.Mixed] })
+  @ValidateNested()
   channelConfig!: MessageChannelConfig[];
 
   /**
@@ -233,6 +263,8 @@ export class MessageDoc extends MongoBaseDoc {
   @IsNotEmpty()
   @IsDate()
   @Type(() => Date)
+  @IsAfterDate()
+  @IsAfterDate("scheduledAt")
   @Prop()
   expiresAt!: Date;
 
@@ -242,6 +274,7 @@ export class MessageDoc extends MongoBaseDoc {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
+  @IsAfterDate()
   @Prop()
   scheduledAt?: Date;
 

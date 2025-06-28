@@ -30,7 +30,6 @@ import { SendTestMessageDto } from "./dto/send-test-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
   ChannelType,
-  EmailMsgChannelConfigBase,
   Message,
   MessageChannelConfig,
   MessageDocument,
@@ -70,18 +69,6 @@ export class MessageService {
         case ChannelType.SMS:
         case ChannelType.MKTSMS: {
           const smsConifg = config as SmsMsgChannelConfigBase;
-          if (!smsConifg || !smsConifg.signature || !smsConifg.smsTemplateId) {
-            throw new BadRequestException({
-              code: errCodes.VALIDATE_FAILED,
-              message: `${config.channelType} channel requires signature and SMS template ID to be configured.`,
-              details: [
-                {
-                  field: "channelConfig",
-                  message: `${config.channelType} channel requires signature and SMS template ID to be configured.`,
-                },
-              ],
-            });
-          }
           //模版id是否属于项目
           const smsTemplate = await this.smstemplateService.get(
             smsConifg.smsTemplateId,
@@ -114,24 +101,6 @@ export class MessageService {
             });
           }
 
-          break;
-        }
-        //使用邮件时需要传递邮件内容
-        case ChannelType.EMAIL:
-        case ChannelType.MKTEMAIL: {
-          const emailConifg = config as EmailMsgChannelConfigBase;
-          if (!emailConifg || !emailConifg.content) {
-            throw new BadRequestException({
-              code: errCodes.VALIDATE_FAILED,
-              message: `${config.channelType} channel configuration is incomplete. Email content is required.`,
-              details: [
-                {
-                  field: "channelConfig",
-                  message: `${config.channelType} channel configuration is incomplete. Email content is required.`,
-                },
-              ],
-            });
-          }
           break;
         }
       }
@@ -219,54 +188,6 @@ export class MessageService {
             field: "recipient",
             message:
               "Some recipients are missing required contact information for the selected channels",
-          },
-        ],
-      });
-    }
-  }
-  /**
-   * 检查消息日期
-   * @param expiresAt
-   * @param scheduledAt
-   */
-  checkMessageDate(expiresAt: Date, scheduledAt?: Date) {
-    const now = dayjs();
-    // 1. scheduledAt 如果存在， 必须大于当前时间
-    if (scheduledAt && scheduledAt <= now.toDate()) {
-      throw new BadRequestException({
-        code: errCodes.VALIDATE_FAILED,
-        message: "scheduledAt must be greater than current time",
-        details: [
-          {
-            field: "scheduledAt",
-            message: "scheduledAt must be greater than current time",
-          },
-        ],
-      });
-    }
-
-    // 2. expiresAt 必须大于 scheduledAt
-    if (scheduledAt && expiresAt <= scheduledAt) {
-      throw new BadRequestException({
-        code: errCodes.VALIDATE_FAILED,
-        message: "expiresAt must be greater than scheduledAt",
-        details: [
-          {
-            field: "expiresAt",
-            message: "expiresAt must be greater than scheduledAt",
-          },
-        ],
-      });
-    }
-    // 3. expiresAt 必须大于当前时间
-    if (expiresAt <= now.toDate()) {
-      throw new BadRequestException({
-        code: errCodes.VALIDATE_FAILED,
-        message: "expiresAt must be greater than current time",
-        details: [
-          {
-            field: "expiresAt",
-            message: "expiresAt must be greater than current time",
           },
         ],
       });
@@ -375,11 +296,9 @@ export class MessageService {
   }
 
   async create(createDto: CreateMessageDto): Promise<MessageDocument> {
-    //1.消息时间检查
-    this.checkMessageDate(createDto.expiresAt, createDto.scheduledAt);
-    //2.channelConfig参数验证
+    // channelConfig参数验证
     await this.checkChannelConfig(createDto.project, createDto.channelConfig);
-    //3.收件人检查
+    // 收件人检查
     await this.checkRecipient(createDto.project, createDto.recipient);
     const createdMessage = new this.MessageModel({
       ...createDto,
@@ -402,6 +321,7 @@ export class MessageService {
     }
     return message;
   }
+
   async public(message: MessageDocument): Promise<MessageDocument> {
     let job;
 
@@ -479,6 +399,7 @@ export class MessageService {
   async get(messageId: string): Promise<MessageDocument | null> {
     return this.MessageModel.findById(messageId).exec();
   }
+
   count(queryDto: ListMessageDto): Promise<number> {
     const { filter } = buildMongooseQuery(queryDto);
     const finalFilter: Record<string, any> = { ...filter };
@@ -493,6 +414,7 @@ export class MessageService {
     }
     return this.MessageModel.countDocuments(finalFilter).exec();
   }
+
   async list(queryDto: ListMessageDto): Promise<MessageDocument[]> {
     const {
       limit = 10,
@@ -550,6 +472,7 @@ export class MessageService {
       messageStatus: MessageStatus.DELETED,
     }).exec();
   }
+
   async send(messageId: string): Promise<MessageDocument> {
     const message = await this.MessageModel.findById(messageId).exec();
     if (!message) {
@@ -632,14 +555,12 @@ export class MessageService {
         },
       });
     }
-    //1.消息时间检查
-    this.checkMessageDate(updateDto.expiresAt, updateDto.scheduledAt);
-    //2.channelConfig参数验证
+    // channelConfig参数验证
     await this.checkChannelConfig(
       updateDto.project ?? message.project.id,
-      updateDto.channelConfig,
+      updateDto.channelConfig ?? message.channelConfig,
     );
-    //3.收件人检查
+    // 收件人检查
     await this.checkRecipient(
       updateDto.project ?? message.project.id,
       updateDto.recipient,
@@ -670,6 +591,7 @@ export class MessageService {
     }
     return newMessage;
   }
+
   async updateStatus(
     messageId: string,
     messageStatus: MessageStatus,
@@ -700,11 +622,10 @@ export class MessageService {
       });
     }
 
-    const statusSummary =
+    message.statusSummary =
       await this.deliveryRecordService.collectMessageStatusByMessageId(
         messageId,
       );
-    message.statusSummary = statusSummary;
     await message.save();
     return message;
   }
@@ -757,18 +678,6 @@ export class MessageService {
 
   async restore(messageId: string) {
     const message = await this.MessageModel.findById(messageId);
-    if (!message) {
-      throw new NotFoundException({
-        code: errCodes.MESSAGE_NOT_FOUND,
-        message: `Message ${messageId} not found.`,
-        details: [
-          {
-            field: "messageId",
-            message: `Message ${messageId} not found.`,
-          },
-        ],
-      });
-    }
     if (!message?.deleteBy || !message?.deleteAt) {
       throw new PreconditionFailedException({
         code: errCodes.MESSAGE_CANNOT_RESTORE,

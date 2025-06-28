@@ -13,7 +13,6 @@ import { errCodes } from "src/common";
 import { Project } from "./entities/project.entity";
 
 export enum ProjectGuardModule {
-  CHANNEL = "CHANNEL",
   DELIVERY_RECORD = "DELIVERY_RECORD",
   DEVICE = "DEVICE",
   MESSAGE = "MESSAGE",
@@ -54,18 +53,6 @@ export class ProjectGuard implements CanActivate {
     let projectId: string | undefined;
     const errorFields: string[] = [];
     switch (this.options.module) {
-      case ProjectGuardModule.MESSAGE: {
-        projectId = request.body.projectId;
-        if (!projectId) {
-          const message = lodash.get(request, "state.message");
-          projectId = message?.project?.id;
-          if (message.project.id !== projectId) {
-            errorFields.push("messageId");
-          }
-        }
-
-        break;
-      }
       case ProjectGuardModule.DEVICE: {
         projectId = request.body.projectId;
         if (!projectId) {
@@ -95,6 +82,7 @@ export class ProjectGuard implements CanActivate {
             errorFields.push("providerId");
           }
         }
+
         break;
       }
       default:

@@ -10,13 +10,18 @@ import { ProjectService } from "./project.service";
 export class LoadProjectMiddleware implements NestMiddleware {
   constructor(private readonly projectService: ProjectService) {}
 
-  async use(req: Request, res: Response, next: NextFunction) {
-    const projectId = req.body.projectId;
+  getSearchCriteria(req: Request): string | undefined {
+    const match = req.originalUrl.match(/project\/([^\/]+)/);
+    return match && match[1] ? decodeURIComponent(match[1]) : undefined;
+  }
+
+  async use(req: Request, _res: Response, next: NextFunction) {
+    const searchCriteria = req.body.projectId || this.getSearchCriteria(req);
     let project: Project | undefined;
-    if (projectId) {
+    if (searchCriteria) {
       try {
         project = (await this.projectService.getByIdOrProjectKey(
-          projectId,
+          searchCriteria,
         )) as Project;
         lodash.set(req, "state.project", project);
       } catch (error) {
@@ -27,11 +32,11 @@ export class LoadProjectMiddleware implements NestMiddleware {
       if (!project) {
         throw new NotFoundException({
           code: errCodes.PROJECT_NOT_FOUND,
-          message: `Project ${projectId} not found.`,
+          message: `Project ${searchCriteria} not found.`,
           details: [
             {
               field: "projectId",
-              message: `Project ${projectId} not found.`,
+              message: `Project ${searchCriteria} not found.`,
             },
           ],
         });
