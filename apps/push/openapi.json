@@ -1,0 +1,6149 @@
+{
+  "hash": "5a6ceeac18ba9ff32f8ba98451bd63fcd478f31b19f5fa2043ff79c9f43b7364",
+  "openapi": "3.0.0",
+  "paths": {
+    "/push/v1/hello": {
+      "get": {
+        "operationId": "hello",
+        "summary": "Retrieve a hello message for health check.",
+        "description": "health check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Returns a health check result with a greeting message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthCheckResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/push/v1/project": {
+      "post": {
+        "operationId": "createProject",
+        "summary": "",
+        "description": "Create project",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProjectDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create project.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "project"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listProject",
+        "summary": "",
+        "description": "List projects",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "项目状态",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ProjectStatus"
+              }
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "项目名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectKey",
+            "required": false,
+            "in": "query",
+            "description": "对外的项目唯一标识 (唯一)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "ID",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List projects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Project"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "project"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/project/{searchCriteria}": {
+      "get": {
+        "operationId": "getProject",
+        "summary": "",
+        "description": "Find project by id",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get project by id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "project"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateProject",
+        "summary": "",
+        "description": "Update project",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProjectDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update project.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "project"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteProject",
+        "summary": "",
+        "description": "Delete project",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseDeleteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "project"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/project/{searchCriteria}/@restore": {
+      "post": {
+        "operationId": "restoreProject",
+        "summary": "",
+        "description": "restore project",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restore project.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "project"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/sms-templates": {
+      "post": {
+        "operationId": "createSMSTemplate",
+        "summary": "",
+        "description": "Create smsTemplate",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSMSTemplateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create smsTemplate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SMSTemplate"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sms-template"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listSMSTemplates",
+        "summary": "",
+        "description": "List smsTemplates",
+        "parameters": [
+          {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "providerId",
+            "required": false,
+            "in": "query",
+            "description": "提供商ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "类型",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/SMSTemplateType"
+              }
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "短信模板名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "providerTemplateId",
+            "required": false,
+            "in": "query",
+            "description": "提供商模板 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "ID",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List smsTemplates.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SMSTemplate"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sms-template"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/sms-templates/{smsTemplateId}": {
+      "get": {
+        "operationId": "getSMSTemplate",
+        "summary": "",
+        "description": "Find smsTemplate by id",
+        "parameters": [
+          {
+            "name": "smsTemplateId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get smsTemplate by id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SMSTemplate"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sms-template"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateSMSTemplate",
+        "summary": "",
+        "description": "Update smsTemplate",
+        "parameters": [
+          {
+            "name": "smsTemplateId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSMSTemplateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update smsTemplate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SMSTemplate"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sms-template"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteSMSTemplate",
+        "summary": "",
+        "description": "Delete smsTemplate",
+        "parameters": [
+          {
+            "name": "smsTemplateId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseDeleteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "sms-template"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/sms-templates/{smsTemplateId}/@restore": {
+      "post": {
+        "operationId": "restoreSMSTemplate",
+        "summary": "",
+        "description": "restore smsTemplate",
+        "parameters": [
+          {
+            "name": "smsTemplateId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restore smsTemplate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SMSTemplate"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sms-template"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers": {
+      "post": {
+        "operationId": "createProvider",
+        "summary": "",
+        "description": "Create provider",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProviderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create provider.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Provider"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listProviders",
+        "summary": "",
+        "description": "List providers",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "提供商类型",
+            "schema": {
+              "$ref": "#/components/schemas/ProviderType"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "状态",
+            "schema": {
+              "$ref": "#/components/schemas/ProviderStatus"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "channelType",
+            "required": false,
+            "in": "query",
+            "description": "渠道类型",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ChannelType"
+              }
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "模板名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "required": false,
+            "in": "query",
+            "description": "提供商代码(用于URL和标识,不少于8位)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "ID",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List providers.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Provider"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers/{searchCriteria}": {
+      "get": {
+        "operationId": "getProvider",
+        "summary": "",
+        "description": "Find provider by id",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get provider by provider.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Provider"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateProvider",
+        "summary": "",
+        "description": "Update provider",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProviderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update provider.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Provider"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteProvider",
+        "summary": "",
+        "description": "Delete provider",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseDeleteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers/{searchCriteria}/@status": {
+      "patch": {
+        "operationId": "updateProviderStatus",
+        "summary": "",
+        "description": "Update provider status",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProviderStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update provider status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Provider"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers/{searchCriteria}/@restore": {
+      "post": {
+        "operationId": "restoreProvider",
+        "summary": "",
+        "description": "restore provider",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restore provider.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Provider"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers/{searchCriteria}/quotas": {
+      "get": {
+        "operationId": "getProviderQuotas",
+        "summary": "",
+        "description": "Get provider quotas",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get provider quotas.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Quotas"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers/{searchCriteria}/@quotas": {
+      "post": {
+        "operationId": "updateProviderQuotas",
+        "summary": "",
+        "description": "Update provider quotas",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProviderQuotasDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update provider quotas.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quotas"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quotas"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/providers/{searchCriteria}/{channelType}/@update": {
+      "post": {
+        "operationId": "updateProviderChannel",
+        "summary": "",
+        "description": "Update provider channel config",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "channelType",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProviderChannelDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update provider channel config.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Provider"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "provider"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/recipients": {
+      "post": {
+        "operationId": "createRecipient",
+        "summary": "",
+        "description": "Create recipient",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRecipientDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create recipient.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recipient"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "recipient"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listRecipients",
+        "summary": "",
+        "description": "List recipients",
+        "parameters": [
+          {
+            "name": "phone",
+            "required": false,
+            "in": "query",
+            "description": "手机号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "email",
+            "required": false,
+            "in": "query",
+            "description": "电子邮箱",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "用户ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "ID",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List recipients.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Recipient"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "recipient"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/recipients/{searchCriteria}": {
+      "get": {
+        "operationId": "getRecipient",
+        "summary": "",
+        "description": "Find recipient by searchCriteria",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get recipient by searchCriteria.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recipient"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "recipient"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/recipients/{recipientId}": {
+      "patch": {
+        "operationId": "updateRecipient",
+        "summary": "",
+        "description": "Update recipient",
+        "parameters": [
+          {
+            "name": "recipientId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRecipientDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update recipient.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recipient"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "recipient"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteRecipient",
+        "summary": "",
+        "description": "Delete recipient",
+        "parameters": [
+          {
+            "name": "recipientId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseDeleteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "recipient"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/recipients/{recipientId}/@restore": {
+      "post": {
+        "operationId": "restoreRecipient",
+        "summary": "",
+        "description": "restore recipient",
+        "parameters": [
+          {
+            "name": "recipientId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restore recipient.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recipient"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "recipient"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/message": {
+      "post": {
+        "operationId": "createMessage",
+        "summary": "",
+        "description": "Create message",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMessageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listMessage",
+        "summary": "",
+        "description": "List messages",
+        "parameters": [
+          {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "scheduledAt",
+                "-scheduledAt",
+                "expiresAt",
+                "-expiresAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "channelTypes",
+            "required": false,
+            "in": "query",
+            "description": "渠道类型筛选，支持多个值。格式: channelTypes[]=EMAIL&channelTypes[]=SMS 或 channelTypes=EMAIL",
+            "example": [
+              "EMAIL",
+              "SMS"
+            ],
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SMS",
+                  "MKTSMS",
+                  "EMAIL",
+                  "MKTEMAIL"
+                ]
+              }
+            }
+          },
+          {
+            "name": "messageStatus",
+            "required": false,
+            "in": "query",
+            "description": "消息状态筛选，支持多个值。格式: messageStatus[]=DRAFT&messageStatus[]=PENDING 或 messageStatus=DRAFT",
+            "example": [
+              "DRAFT",
+              "PENDING"
+            ],
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "DRAFT",
+                  "PENDING",
+                  "SENDING",
+                  "SENT",
+                  "FAILED",
+                  "REVOKED",
+                  "EXPIRED",
+                  "DELETED"
+                ]
+              }
+            }
+          },
+          {
+            "name": "expiresAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "过期时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "expiresAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "过期时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "expiresAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "过期时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "expiresAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "过期时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scheduledAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "计划发送时间大于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scheduledAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "计划发送时间大于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scheduledAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "计划发送时间小于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scheduledAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "计划发送时间小于等于",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "消息标题",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags",
+            "required": false,
+            "in": "query",
+            "description": "标签",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "ID",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List messages.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Message"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/message/{messageId}": {
+      "get": {
+        "operationId": "getMessage",
+        "summary": "",
+        "description": "Get message by ID",
+        "parameters": [
+          {
+            "name": "messageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get message details.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Message not found."
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteMessage",
+        "summary": "",
+        "description": "Delete message by ID",
+        "parameters": [
+          {
+            "name": "messageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseDeleteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "204": {
+            "description": "Message deleted successfully."
+          },
+          "404": {
+            "description": "Message not found."
+          },
+          "409": {
+            "description": "Message status invalid for deletion."
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateMessage",
+        "summary": "",
+        "description": "Update message by ID",
+        "parameters": [
+          {
+            "name": "messageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMessageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Message updated successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed."
+          },
+          "404": {
+            "description": "Message not found or project not found."
+          },
+          "409": {
+            "description": "Message status invalid for update."
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/message/{messageId}/@send": {
+      "post": {
+        "operationId": "sendMessage",
+        "summary": "",
+        "description": "Send message by ID",
+        "parameters": [
+          {
+            "name": "messageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Message sent successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Message not found."
+          },
+          "409": {
+            "description": "Message status invalid for sending."
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/message/{messageId}/@recall": {
+      "post": {
+        "operationId": "recallMessage",
+        "summary": "",
+        "description": "Recall message by ID",
+        "parameters": [
+          {
+            "name": "messageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Message recalled successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Message not found."
+          },
+          "409": {
+            "description": "Message status invalid for recall."
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/message/{messageId}/@collectStatus": {
+      "post": {
+        "operationId": "collectMessageStatus",
+        "summary": "",
+        "description": "Collect message status statistics",
+        "parameters": [
+          {
+            "name": "messageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Collect message status statistics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Message not found."
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/message/@test-send": {
+      "post": {
+        "operationId": "sendTestMessage",
+        "summary": "",
+        "description": "send a test message",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendTestMessageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/message/{messageId}/@restore": {
+      "post": {
+        "operationId": "restoreMessage",
+        "summary": "",
+        "description": "restore message",
+        "parameters": [
+          {
+            "name": "messageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restore message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/delivery-record": {
+      "post": {
+        "operationId": "createDeliveryRecord",
+        "summary": "",
+        "description": "Create deliveryRecord",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDeliveryRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create deliveryRecord.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "delivery-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listDeliveryRecord",
+        "summary": "",
+        "description": "List deliveryRecords",
+        "parameters": [
+          {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "Project ID (mapped to 'project' in API)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "messageId",
+            "required": false,
+            "in": "query",
+            "description": "Message ID (mapped to 'message' in API)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "recipientId",
+            "required": false,
+            "in": "query",
+            "description": "Recipient ID (mapped to 'recipient' in API)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "providerId",
+            "required": false,
+            "in": "query",
+            "description": "Provider ID (mapped to 'provider' in API)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Delivery record status filter, supports multiple values. Format: status[]=PENDING&status[]=DELIVERED or status=PENDING",
+            "example": [
+              "PENDING",
+              "DELIVERED"
+            ],
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PENDING",
+                  "SENDING",
+                  "SENT",
+                  "DELIVERED",
+                  "READ",
+                  "FAILED",
+                  "REVOKED",
+                  "EXPIRED"
+                ]
+              }
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "sendAt",
+                "-sendAt",
+                "deliveredAt",
+                "-deliveredAt",
+                "readAt",
+                "-readAt",
+                "retryAt",
+                "-retryAt",
+                "status",
+                "-status"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "User ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "providerMsgId",
+            "required": false,
+            "in": "query",
+            "description": "Provider message ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sendAt_gt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sendAt_gte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sendAt_lt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sendAt_lte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deliveredAt_gt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deliveredAt_gte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deliveredAt_lt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deliveredAt_lte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "readAt_gt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "readAt_gte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "readAt_lt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "readAt_lte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_gt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_gte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_lt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "retryAt_lte",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "ID",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List deliveryRecords.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DeliveryRecord"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "delivery-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/delivery-record/@webhook/postmark": {
+      "post": {
+        "operationId": "DeliveryRecordController_webhookPostmark",
+        "summary": "",
+        "description": "Postmark webhook",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostmarkWebhookDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "delivery-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/delivery-record/{deliveryRecordId}": {
+      "get": {
+        "operationId": "getDeliveryRecord",
+        "summary": "",
+        "description": "Find deliveryRecord by id",
+        "parameters": [
+          {
+            "name": "deliveryRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get deliveryRecord by id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "delivery-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateDeliveryRecord",
+        "summary": "",
+        "description": "Update deliveryRecord",
+        "parameters": [
+          {
+            "name": "deliveryRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDeliveryRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update deliveryRecord.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "delivery-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteDeliveryRecord",
+        "summary": "",
+        "description": "Delete deliveryRecord",
+        "parameters": [
+          {
+            "name": "deliveryRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseDeleteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "delivery-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/delivery-record/{deliveryRecordId}/@restore": {
+      "post": {
+        "operationId": "restoreDeliveryRecord",
+        "summary": "",
+        "description": "restore deliveryRecord",
+        "parameters": [
+          {
+            "name": "deliveryRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restore deliveryRecord.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryRecord"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "delivery-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/delivery-record/{deliveryRecordId}/@recall": {
+      "post": {
+        "operationId": "recallDeliveryRecord",
+        "summary": "",
+        "description": "撤回投递记录",
+        "parameters": [
+          {
+            "name": "deliveryRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recall deliveryRecord.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryRecord"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "delivery-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/delivery-record/{deliveryRecordId}/@retry": {
+      "post": {
+        "operationId": "retryDeliveryRecord",
+        "summary": "",
+        "description": "Retry delivery record",
+        "parameters": [
+          {
+            "name": "deliveryRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retry delivery record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryRecord"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "delivery-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/devices": {
+      "post": {
+        "operationId": "createDevice",
+        "summary": "",
+        "description": "Create device",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create device.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Device"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listDevices",
+        "summary": "",
+        "description": "List devices",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "用户 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "providerId",
+            "required": false,
+            "in": "query",
+            "description": "提供商ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List devices.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Device"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/devices/{deviceId}": {
+      "get": {
+        "operationId": "getDevice",
+        "summary": "",
+        "description": "Find device by id",
+        "parameters": [
+          {
+            "name": "deviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get device by device.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Device"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateDevice",
+        "summary": "",
+        "description": "Update device",
+        "parameters": [
+          {
+            "name": "deviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update device.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Device"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteDevice",
+        "summary": "",
+        "description": "Delete device",
+        "parameters": [
+          {
+            "name": "deviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseDeleteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "device"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/devices/{deviceId}/@restore": {
+      "post": {
+        "operationId": "restoreDevice",
+        "summary": "",
+        "description": "restore device",
+        "parameters": [
+          {
+            "name": "deviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restore device.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Device"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Haivivi API Server",
+    "description": "Haivivi API for push service",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "HealthCheckResult": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "ProjectStatus": {
+        "type": "string",
+        "description": "项目状态",
+        "enum": [
+          "ENABLED",
+          "DISABLED"
+        ]
+      },
+      "CreateProjectDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ProjectStatus"
+          },
+          "projectKey": {
+            "type": "string",
+            "description": "对外的项目唯一标识 (唯一)"
+          },
+          "name": {
+            "type": "string",
+            "description": "项目名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "项目描述"
+          },
+          "icon": {
+            "type": "string",
+            "description": "项目图标"
+          }
+        },
+        "required": [
+          "status",
+          "projectKey",
+          "name"
+        ]
+      },
+      "Project": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ProjectStatus"
+          },
+          "projectKey": {
+            "type": "string",
+            "description": "对外的项目唯一标识 (唯一)"
+          },
+          "name": {
+            "type": "string",
+            "description": "项目名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "项目描述"
+          },
+          "icon": {
+            "type": "string",
+            "description": "项目图标"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          }
+        },
+        "required": [
+          "status",
+          "projectKey",
+          "name",
+          "id"
+        ]
+      },
+      "UpdateProjectDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ProjectStatus"
+          },
+          "projectKey": {
+            "type": "string",
+            "description": "对外的项目唯一标识 (唯一)"
+          },
+          "name": {
+            "type": "string",
+            "description": "项目名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "项目描述"
+          },
+          "icon": {
+            "type": "string",
+            "description": "项目图标"
+          }
+        }
+      },
+      "BaseDeleteDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "SMSTemplateType": {
+        "type": "string",
+        "description": "提供商类型，枚举值",
+        "enum": [
+          "VERIFICATION",
+          "NOTIFICATION",
+          "MARKETING"
+        ]
+      },
+      "CreateSMSTemplateDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SMSTemplateType"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "providerId": {
+            "type": "string",
+            "description": "提供商ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "短信模板名称"
+          },
+          "providerTemplateId": {
+            "type": "string",
+            "description": "提供商模板 ID"
+          },
+          "description": {
+            "type": "string",
+            "description": "模板描述"
+          }
+        },
+        "required": [
+          "type",
+          "projectId",
+          "providerId",
+          "name",
+          "providerTemplateId",
+          "description"
+        ]
+      },
+      "ProviderType": {
+        "type": "string",
+        "description": "提供商类型",
+        "enum": [
+          "HUOSHANYUN",
+          "ALIYUN",
+          "NODEMAILER",
+          "POSTMARK"
+        ]
+      },
+      "ProviderStatus": {
+        "type": "string",
+        "description": "状态",
+        "enum": [
+          "ENABLED",
+          "DISABLED",
+          "ERROR"
+        ]
+      },
+      "IOSPushConfig": {
+        "type": "object",
+        "properties": {
+          "bundleId": {
+            "type": "string",
+            "description": "应用包名"
+          },
+          "apnsCertificate": {
+            "type": "string",
+            "description": "APNs 推送证书"
+          },
+          "certificatePassword": {
+            "type": "string",
+            "description": "证书密码"
+          },
+          "environment": {
+            "type": "string",
+            "description": "推送环境"
+          }
+        }
+      },
+      "VendorChannelConfigStatus": {
+        "type": "string",
+        "description": "通道状态",
+        "enum": [
+          "ACTIVE",
+          "INACTIVE",
+          "ERROR"
+        ]
+      },
+      "VendorChannelConfig": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/VendorChannelConfigStatus"
+          },
+          "appName": {
+            "type": "string",
+            "description": "应用名"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "是否启用"
+          },
+          "priority": {
+            "type": "number",
+            "description": "通道优先级"
+          },
+          "appId": {
+            "type": "string",
+            "description": "应用ID (华为、小米、VIVO等)"
+          },
+          "appKey": {
+            "type": "string",
+            "description": "应用Key (小米、OPPO、VIVO等)"
+          },
+          "appSecret": {
+            "type": "string",
+            "description": "应用Secret (华为、小米、OPPO、VIVO等)"
+          },
+          "masterSecret": {
+            "type": "string",
+            "description": "主密钥 (OPPO等)"
+          },
+          "settings": {
+            "type": "string",
+            "description": "厂商特定的通道设置"
+          },
+          "statusMessage": {
+            "type": "string",
+            "description": "状态信息(如错误原因)"
+          }
+        }
+      },
+      "FCMConfig": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "是否启用"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "Firebase 项目ID"
+          },
+          "applicationId": {
+            "type": "string",
+            "description": "应用ID"
+          },
+          "apiKey": {
+            "type": "string",
+            "description": "API密钥"
+          },
+          "messagingSenderId": {
+            "type": "string",
+            "description": "消息发送者ID"
+          }
+        }
+      },
+      "AndroidPushConfigVendor": {
+        "type": "object",
+        "properties": {
+          "xiaomi": {
+            "description": "小米推送",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VendorChannelConfig"
+              }
+            ]
+          },
+          "huawei": {
+            "description": "华为推送",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VendorChannelConfig"
+              }
+            ]
+          },
+          "oppo": {
+            "description": "OPPO推送",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VendorChannelConfig"
+              }
+            ]
+          },
+          "vivo": {
+            "description": "VIVO推送",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VendorChannelConfig"
+              }
+            ]
+          },
+          "meizu": {
+            "description": "魅族推送",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VendorChannelConfig"
+              }
+            ]
+          },
+          "honor": {
+            "description": "荣耀推送",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VendorChannelConfig"
+              }
+            ]
+          },
+          "fcm": {
+            "description": "Firebase推送",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FCMConfig"
+              }
+            ]
+          }
+        }
+      },
+      "AndroidPushConfig": {
+        "type": "object",
+        "properties": {
+          "packageName": {
+            "type": "string",
+            "description": "应用包名"
+          },
+          "vendors": {
+            "description": "各厂商通道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AndroidPushConfigVendor"
+              }
+            ]
+          }
+        }
+      },
+      "HarmonyPushConfig": {
+        "type": "object",
+        "properties": {
+          "packageName": {
+            "type": "string",
+            "description": "应用标识"
+          }
+        }
+      },
+      "AppPushChannelStrategy": {
+        "type": "object",
+        "properties": {
+          "defaultPriority": {
+            "type": "number",
+            "description": "默认优先级"
+          },
+          "timeToLive": {
+            "type": "number",
+            "description": "消息生存时间（推送当前用户不在线时，为该用户保留多长时间的离线消息，以便其上线时再次推送。）"
+          },
+          "maxCacheSize": {
+            "type": "number",
+            "description": "最大缓存消息数（对离线设备，系统最多缓存多少条待发送消息）"
+          }
+        }
+      },
+      "AppPushChannelConfig": {
+        "type": "object",
+        "properties": {
+          "enable": {
+            "type": "boolean",
+            "description": "是否启用推送"
+          },
+          "ios": {
+            "description": "iOS 推送配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IOSPushConfig"
+              }
+            ]
+          },
+          "android": {
+            "description": "Android 推送配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AndroidPushConfig"
+              }
+            ]
+          },
+          "harmony": {
+            "description": "鸿蒙推送配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HarmonyPushConfig"
+              }
+            ]
+          },
+          "strategy": {
+            "description": "推送策略",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AppPushChannelStrategy"
+              }
+            ]
+          }
+        }
+      },
+      "ResetPeriod": {
+        "type": "string",
+        "description": "重置周期",
+        "enum": [
+          "DAY",
+          "MONTH",
+          "NEVER"
+        ]
+      },
+      "SMSChannelConfig": {
+        "type": "object",
+        "properties": {
+          "reset": {
+            "$ref": "#/components/schemas/ResetPeriod"
+          },
+          "signatures": {
+            "description": "签名配置",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "是否启用"
+          },
+          "limit": {
+            "type": "number",
+            "description": "限制配置"
+          },
+          "used": {
+            "type": "number",
+            "description": "已使用数量"
+          }
+        },
+        "required": [
+          "reset",
+          "signatures",
+          "enabled",
+          "limit"
+        ]
+      },
+      "EmailChannelConfig": {
+        "type": "object",
+        "properties": {
+          "reset": {
+            "$ref": "#/components/schemas/ResetPeriod"
+          },
+          "outbox": {
+            "type": "string",
+            "description": "发件箱"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "是否启用"
+          },
+          "limit": {
+            "type": "number",
+            "description": "限制配置"
+          },
+          "used": {
+            "type": "number",
+            "description": "已使用数量"
+          }
+        },
+        "required": [
+          "reset",
+          "outbox",
+          "enabled",
+          "limit"
+        ]
+      },
+      "InboxChannelConfig": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "是否启用"
+          },
+          "defaultIcon": {
+            "type": "string",
+            "description": "默认图标"
+          },
+          "defaultAction": {
+            "type": "string",
+            "description": "默认操作"
+          },
+          "maxRetention": {
+            "type": "number",
+            "description": "最大保留天数"
+          },
+          "badgeEnabled": {
+            "type": "boolean",
+            "description": "是否显示角标"
+          }
+        }
+      },
+      "ChannelConfig": {
+        "type": "object",
+        "properties": {
+          "appPush": {
+            "description": "APP_PUSH 推送通道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AppPushChannelConfig"
+              }
+            ]
+          },
+          "sms": {
+            "description": "SMS 短信发送通道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SMSChannelConfig"
+              }
+            ]
+          },
+          "marketSms": {
+            "description": "MARKET SMS MARKET短信发送通道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SMSChannelConfig"
+              }
+            ]
+          },
+          "email": {
+            "description": "EMAIL 邮件发送通道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailChannelConfig"
+              }
+            ]
+          },
+          "marketEmail": {
+            "description": "MARKET EMAIL MARKET邮件发送通道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailChannelConfig"
+              }
+            ]
+          },
+          "inbox": {
+            "description": "INBOX 收件箱通道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InboxChannelConfig"
+              }
+            ]
+          }
+        }
+      },
+      "ProviderContact": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "联系人"
+          },
+          "phone": {
+            "type": "string",
+            "description": "电话"
+          },
+          "email": {
+            "type": "string",
+            "description": "邮箱"
+          },
+          "website": {
+            "type": "string",
+            "description": "网站"
+          },
+          "notes": {
+            "type": "string",
+            "description": "备注"
+          }
+        }
+      },
+      "Provider": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ProviderType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProviderStatus"
+          },
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "提供商名称"
+          },
+          "code": {
+            "type": "string",
+            "description": "提供商代码(用于URL和标识,不少于8位)"
+          },
+          "channelConfig": {
+            "description": "渠道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChannelConfig"
+              }
+            ]
+          },
+          "extras": {
+            "type": "string",
+            "description": "提供商特定配置"
+          },
+          "contact": {
+            "description": "联系信息",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProviderContact"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          }
+        },
+        "required": [
+          "type",
+          "project",
+          "name",
+          "code",
+          "id"
+        ]
+      },
+      "SMSTemplate": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SMSTemplateType"
+          },
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
+          },
+          "provider": {
+            "description": "提供商",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Provider"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "短信模板名称"
+          },
+          "providerTemplateId": {
+            "type": "string",
+            "description": "提供商模板 ID"
+          },
+          "description": {
+            "type": "string",
+            "description": "模板描述"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          }
+        },
+        "required": [
+          "type",
+          "project",
+          "provider",
+          "name",
+          "providerTemplateId",
+          "description",
+          "id"
+        ]
+      },
+      "UpdateSMSTemplateDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SMSTemplateType"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "providerId": {
+            "type": "string",
+            "description": "提供商ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "短信模板名称"
+          },
+          "providerTemplateId": {
+            "type": "string",
+            "description": "提供商模板 ID"
+          },
+          "description": {
+            "type": "string",
+            "description": "模板描述"
+          }
+        }
+      },
+      "CreateProviderDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ProviderType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProviderStatus"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "提供商名称"
+          },
+          "code": {
+            "type": "string",
+            "description": "提供商代码(用于URL和标识,不少于8位)"
+          },
+          "channelConfig": {
+            "description": "渠道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChannelConfig"
+              }
+            ]
+          },
+          "extras": {
+            "type": "string",
+            "description": "提供商特定配置"
+          },
+          "contact": {
+            "description": "联系信息",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProviderContact"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "projectId",
+          "name",
+          "code"
+        ]
+      },
+      "ChannelType": {
+        "type": "string",
+        "description": "渠道类型",
+        "enum": [
+          "SMS",
+          "MKTSMS",
+          "EMAIL",
+          "MKTEMAIL"
+        ]
+      },
+      "UpdateProviderDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ProviderType"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "提供商名称"
+          },
+          "code": {
+            "type": "string",
+            "description": "提供商代码(用于URL和标识,不少于8位)"
+          },
+          "channelConfig": {
+            "description": "渠道配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChannelConfig"
+              }
+            ]
+          },
+          "extras": {
+            "type": "string",
+            "description": "提供商特定配置"
+          },
+          "contact": {
+            "description": "联系信息",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProviderContact"
+              }
+            ]
+          }
+        }
+      },
+      "UpdateProviderStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ProviderStatus"
+          }
+        }
+      },
+      "Quotas": {
+        "type": "object",
+        "properties": {
+          "reset": {
+            "$ref": "#/components/schemas/ResetPeriod"
+          },
+          "type": {
+            "description": "渠道类型",
+            "enum": [
+              "SMS",
+              "MKTSMS",
+              "EMAIL",
+              "MKTEMAIL"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "type": "number",
+            "description": "限制配置"
+          },
+          "used": {
+            "type": "number",
+            "description": "已使用数量"
+          }
+        },
+        "required": [
+          "reset",
+          "type",
+          "limit",
+          "used"
+        ]
+      },
+      "UpdateProviderQuotasDto": {
+        "type": "object",
+        "properties": {
+          "reset": {
+            "$ref": "#/components/schemas/ResetPeriod"
+          },
+          "type": {
+            "description": "渠道类型",
+            "enum": [
+              "SMS",
+              "MKTSMS",
+              "EMAIL",
+              "MKTEMAIL"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "type": "number",
+            "description": "限制配置"
+          },
+          "used": {
+            "type": "number",
+            "description": "已使用数量"
+          }
+        },
+        "required": [
+          "reset",
+          "type",
+          "limit",
+          "used"
+        ]
+      },
+      "UpdateProviderChannelDto": {
+        "type": "object",
+        "properties": {
+          "sms": {
+            "description": "普通短信配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SMSChannelConfig"
+              }
+            ]
+          },
+          "marketSms": {
+            "description": "营销短信配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SMSChannelConfig"
+              }
+            ]
+          },
+          "email": {
+            "description": "普通邮件配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailChannelConfig"
+              }
+            ]
+          },
+          "marketEmail": {
+            "description": "营销邮件配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailChannelConfig"
+              }
+            ]
+          }
+        }
+      },
+      "CreateRecipientDto": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "email": {
+            "type": "string",
+            "description": "电子邮箱"
+          }
+        },
+        "required": [
+          "projectId",
+          "userId"
+        ]
+      },
+      "Recipient": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
+          },
+          "email": {
+            "type": "string",
+            "description": "电子邮箱"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          }
+        },
+        "required": [
+          "userId",
+          "project",
+          "id"
+        ]
+      },
+      "UpdateRecipientDto": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "email": {
+            "type": "string",
+            "description": "电子邮箱"
+          }
+        }
+      },
+      "SmsMsgChannelConfig": {
+        "type": "object",
+        "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
+          "smsTemplateId": {
+            "type": "string",
+            "description": "短信模版Id"
+          },
+          "signature": {
+            "type": "string",
+            "description": "签名"
+          }
+        },
+        "required": [
+          "channelType",
+          "smsTemplateId",
+          "signature"
+        ]
+      },
+      "MktSmsMsgChannelConfig": {
+        "type": "object",
+        "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
+          "smsTemplateId": {
+            "type": "string",
+            "description": "短信模版Id"
+          },
+          "signature": {
+            "type": "string",
+            "description": "签名"
+          }
+        },
+        "required": [
+          "channelType",
+          "smsTemplateId",
+          "signature"
+        ]
+      },
+      "EmailMsgChannelConfig": {
+        "type": "object",
+        "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
+          "title": {
+            "type": "string",
+            "description": "邮件标题"
+          },
+          "content": {
+            "type": "string",
+            "description": "邮件内容"
+          }
+        },
+        "required": [
+          "channelType",
+          "title",
+          "content"
+        ]
+      },
+      "MktEmailMsgChannelConfig": {
+        "type": "object",
+        "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
+          "title": {
+            "type": "string",
+            "description": "邮件标题"
+          },
+          "content": {
+            "type": "string",
+            "description": "邮件内容"
+          }
+        },
+        "required": [
+          "channelType",
+          "title",
+          "content"
+        ]
+      },
+      "CreateMessageDto": {
+        "type": "object",
+        "properties": {
+          "channelConfig": {
+            "type": "array",
+            "description": "渠道信息配置",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktSmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/EmailMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktEmailMsgChannelConfig"
+                }
+              ]
+            }
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "publish": {
+            "type": "boolean",
+            "description": "是否发送状态"
+          },
+          "title": {
+            "type": "string",
+            "description": "消息标题"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "recipient": {
+            "description": "收件人id集合，为空时给项目下所有的收件人发送消息",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "消息过期时间"
+          },
+          "scheduledAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "计划发送时间，为空则立即发送"
+          }
+        },
+        "required": [
+          "channelConfig",
+          "projectId",
+          "publish",
+          "title",
+          "expiresAt"
+        ]
+      },
+      "MessageStatus": {
+        "type": "string",
+        "description": "消息状态",
+        "enum": [
+          "DRAFT",
+          "PENDING",
+          "SENDING",
+          "SENT",
+          "FAILED",
+          "REVOKED",
+          "EXPIRED",
+          "DELETED"
+        ]
+      },
+      "StatusSummary": {
+        "type": "object",
+        "properties": {
+          "recipientCount": {
+            "type": "number",
+            "description": "收件人总数"
+          },
+          "sentCount": {
+            "type": "number",
+            "description": "发送成功数"
+          },
+          "deliveredCount": {
+            "type": "number",
+            "description": "送达数"
+          },
+          "readCount": {
+            "type": "number",
+            "description": "已读数"
+          },
+          "failedCount": {
+            "type": "number",
+            "description": "发送失败数量"
+          }
+        },
+        "required": [
+          "recipientCount",
+          "sentCount",
+          "deliveredCount",
+          "readCount",
+          "failedCount"
+        ]
+      },
+      "Message": {
+        "type": "object",
+        "properties": {
+          "channelConfig": {
+            "type": "array",
+            "description": "渠道信息配置",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktSmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/EmailMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktEmailMsgChannelConfig"
+                }
+              ]
+            }
+          },
+          "messageStatus": {
+            "$ref": "#/components/schemas/MessageStatus"
+          },
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "消息标题"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "recipient": {
+            "description": "收件人id集合，为空时给项目下所有的收件人发送消息",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "statusSummary": {
+            "description": "消息统计信息",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StatusSummary"
+              }
+            ]
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "消息过期时间"
+          },
+          "scheduledAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "计划发送时间，为空则立即发送"
+          },
+          "jobId": {
+            "type": "string",
+            "description": "消息队列Id"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          }
+        },
+        "required": [
+          "channelConfig",
+          "messageStatus",
+          "project",
+          "title",
+          "expiresAt",
+          "id"
+        ]
+      },
+      "UpdateMessageDto": {
+        "type": "object",
+        "properties": {
+          "channelConfig": {
+            "type": "array",
+            "description": "渠道信息配置",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktSmsMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/EmailMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/MktEmailMsgChannelConfig"
+                }
+              ]
+            }
+          },
+          "publish": {
+            "type": "boolean",
+            "description": "是否发送状态"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "消息过期时间"
+          },
+          "title": {
+            "type": "string",
+            "description": "消息标题"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "recipient": {
+            "description": "收件人id集合，为空时给项目下所有的收件人发送消息",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scheduledAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "计划发送时间，为空则立即发送"
+          }
+        },
+        "required": [
+          "channelConfig",
+          "publish",
+          "expiresAt"
+        ]
+      },
+      "SendTestMessageDto": {
+        "type": "object",
+        "properties": {
+          "providerType": {
+            "type": "string",
+            "enum": [
+              "HUOSHANYUN",
+              "ALIYUN",
+              "NODEMAILER",
+              "POSTMARK"
+            ]
+          },
+          "configs": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "providerType"
+        ]
+      },
+      "DeliveryRecordStatus": {
+        "type": "string",
+        "description": "投递记录状态",
+        "enum": [
+          "PENDING",
+          "SENDING",
+          "SENT",
+          "DELIVERED",
+          "READ",
+          "FAILED",
+          "REVOKED",
+          "EXPIRED"
+        ]
+      },
+      "CreateDeliveryRecordDto": {
+        "type": "object",
+        "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DeliveryRecordStatus"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "messageId": {
+            "type": "string",
+            "description": "消息ID"
+          },
+          "recipientId": {
+            "type": "string",
+            "description": "收件人ID"
+          },
+          "providerId": {
+            "type": "string",
+            "description": "提供商ID"
+          },
+          "userId": {
+            "type": "string",
+            "description": "自定义用户Id"
+          },
+          "providerMsgId": {
+            "type": "string",
+            "description": "服务商消息Id"
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "错误代码"
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "错误信息"
+          },
+          "sendAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "发送时间"
+          },
+          "deliveredAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "送达时间"
+          },
+          "readAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "阅读时间"
+          },
+          "retryCount": {
+            "type": "number",
+            "description": "重试次数"
+          },
+          "retryAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "重试时间"
+          },
+          "jobId": {
+            "type": "string",
+            "description": "消息队列的jobId"
+          }
+        },
+        "required": [
+          "channelType",
+          "status",
+          "projectId",
+          "messageId",
+          "recipientId",
+          "providerId",
+          "userId"
+        ]
+      },
+      "DeliveryRecord": {
+        "type": "object",
+        "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DeliveryRecordStatus"
+          },
+          "project": {
+            "description": "项目Id，auto populate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
+          },
+          "message": {
+            "description": "消息Id，auto populate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Message"
+              }
+            ]
+          },
+          "recipient": {
+            "description": "收件人Id，auto populate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Recipient"
+              }
+            ]
+          },
+          "provider": {
+            "description": "提供商Id，auto populate",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Provider"
+              }
+            ]
+          },
+          "userId": {
+            "type": "string",
+            "description": "自定义用户Id"
+          },
+          "providerMsgId": {
+            "type": "string",
+            "description": "服务商消息Id"
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "错误代码"
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "错误信息"
+          },
+          "sendAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "发送时间"
+          },
+          "deliveredAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "送达时间"
+          },
+          "readAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "阅读时间"
+          },
+          "retryCount": {
+            "type": "number",
+            "description": "重试次数"
+          },
+          "retryAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "重试时间"
+          },
+          "jobId": {
+            "type": "string",
+            "description": "消息队列的jobId"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          }
+        },
+        "required": [
+          "channelType",
+          "status",
+          "project",
+          "message",
+          "recipient",
+          "provider",
+          "userId",
+          "id"
+        ]
+      },
+      "PostmarkWebhookDto": {
+        "type": "object",
+        "properties": {
+          "RecordType": {
+            "type": "string"
+          },
+          "FirstOpen": {
+            "type": "boolean"
+          },
+          "MessageID": {
+            "type": "string"
+          },
+          "ReceivedAt": {
+            "type": "string"
+          },
+          "Recipient": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "RecordType",
+          "MessageID",
+          "ReceivedAt",
+          "Recipient"
+        ]
+      },
+      "UpdateDeliveryRecordDto": {
+        "type": "object",
+        "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DeliveryRecordStatus"
+          },
+          "userId": {
+            "type": "string",
+            "description": "自定义用户Id"
+          },
+          "providerMsgId": {
+            "type": "string",
+            "description": "服务商消息Id"
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "错误代码"
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "错误信息"
+          },
+          "sendAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "发送时间"
+          },
+          "deliveredAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "送达时间"
+          },
+          "readAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "阅读时间"
+          },
+          "retryCount": {
+            "type": "number",
+            "description": "重试次数"
+          },
+          "retryAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "重试时间"
+          },
+          "jobId": {
+            "type": "string",
+            "description": "消息队列的jobId"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "messageId": {
+            "type": "string",
+            "description": "消息ID"
+          },
+          "recipientId": {
+            "type": "string",
+            "description": "收件人ID"
+          },
+          "providerId": {
+            "type": "string",
+            "description": "提供商ID"
+          }
+        }
+      },
+      "CreateDeviceDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "providerId": {
+            "type": "string",
+            "description": "提供商ID"
+          },
+          "deviceToken": {
+            "type": "string",
+            "description": "推送令牌 如极光RID"
+          },
+          "platform": {
+            "type": "string",
+            "description": "设备平台，如\"iOS\"、\"Android\"、\"HarmonyOS\""
+          },
+          "deviceModel": {
+            "type": "string",
+            "description": "设备型号信息"
+          }
+        },
+        "required": [
+          "userId",
+          "projectId",
+          "providerId",
+          "deviceToken",
+          "platform",
+          "deviceModel"
+        ]
+      },
+      "Device": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
+          },
+          "providerId": {
+            "type": "string",
+            "description": "提供商ID"
+          },
+          "deviceToken": {
+            "type": "string",
+            "description": "推送令牌 如极光RID"
+          },
+          "platform": {
+            "type": "string",
+            "description": "设备平台，如\"iOS\"、\"Android\"、\"HarmonyOS\""
+          },
+          "deviceModel": {
+            "type": "string",
+            "description": "设备型号信息"
+          },
+          "lastActiveTime": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          }
+        },
+        "required": [
+          "userId",
+          "project",
+          "providerId",
+          "deviceToken",
+          "platform",
+          "deviceModel",
+          "id"
+        ]
+      },
+      "UpdateDeviceDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "providerId": {
+            "type": "string",
+            "description": "提供商ID"
+          },
+          "deviceToken": {
+            "type": "string",
+            "description": "推送令牌 如极光RID"
+          },
+          "platform": {
+            "type": "string",
+            "description": "设备平台，如\"iOS\"、\"Android\"、\"HarmonyOS\""
+          },
+          "deviceModel": {
+            "type": "string",
+            "description": "设备型号信息"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          }
+        }
+      }
+    }
+  }
+}
