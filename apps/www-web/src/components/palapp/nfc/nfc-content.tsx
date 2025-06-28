@@ -17,7 +17,7 @@ export default function NFCContent({
   lang,
 }: NFCContentProps) {
   return (
-    <div className="relative flex h-full flex-col items-center justify-center text-black">
+    <div className="relative mt-4 flex h-full flex-col items-center justify-center text-black">
       {character ? (
         <div className="relative h-[160px] w-[220px]">
           <MediaDisplay assets={character} />
@@ -75,7 +75,9 @@ export default function NFCContent({
           </div>
         </div>
       ) : null}
-      {audioUrl ? <AudioPlayer className="mt-4" audioUrl={audioUrl} /> : null}
+      {audioUrl ? (
+        <AudioPlayer className="mb-14 mt-4" audioUrl={audioUrl} />
+      ) : null}
     </div>
   );
 }

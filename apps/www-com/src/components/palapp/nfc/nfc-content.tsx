@@ -16,7 +16,7 @@ export default function NFCContent({
   lang,
 }: NFCContentProps) {
   return (
-    <div className="relative flex h-full flex-col items-center justify-center text-black">
+    <div className="relative mt-4 flex h-full flex-col items-center justify-center text-black">
       {character ? (
         <div className="relative h-[160px] w-[220px]">
           <MediaDisplay assets={character} />
@@ -31,7 +31,7 @@ export default function NFCContent({
           <div className="absolute bottom-[16%] left-[4.8%] aspect-[4.83] w-[70%] text-[clamp(12.65px,3.9vw,17px)] leading-[141%]">
             {lang === "zh" ? (
               <div className="flex h-full w-full flex-col items-center justify-center">
-                <div className="flex w-full flex-nowrap items-center justify-center">
+                <div className="flex w-full items-center justify-center">
                   <span className="whitespace-nowrap">搭配</span>
                   <div className="relative mx-1 -mt-[2px] aspect-[5.88] w-[40%]">
                     <Image
@@ -46,7 +46,7 @@ export default function NFCContent({
               </div>
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center">
-                <div className="flex w-full flex-nowrap items-center justify-center">
+                <div className="flex w-full items-center justify-center">
                   <span className="whitespace-nowrap">Pair with</span>
                   <div className="relative mx-1 -mt-[2px] aspect-[5.88] w-[40%]">
                     <Image
@@ -74,7 +74,9 @@ export default function NFCContent({
           </div>
         </div>
       ) : null}
-      {audioUrl ? <AudioPlayer className="mt-4" audioUrl={audioUrl} /> : null}
+      {audioUrl ? (
+        <AudioPlayer className="mb-14 mt-4" audioUrl={audioUrl} />
+      ) : null}
     </div>
   );
 }
