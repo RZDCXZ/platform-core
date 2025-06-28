@@ -13,6 +13,7 @@ import { AccessControlModule, PmsAccessControlGuard } from "src/access-control";
 import { AuthModule, JwtAuthGuard } from "src/auth";
 import { settings } from "src/config";
 import { DeviceModule } from "src/device";
+import { DeviceGenRecordModule } from "src/device-gen-record";
 import { HelloController } from "src/hello.controller";
 import { MaterialModule } from "src/material";
 import { ProductModule, ProductService } from "src/product";
@@ -34,6 +35,7 @@ describe("Access control (e2e)", () => {
         ProductModule,
         MaterialModule,
         DeviceModule,
+        DeviceGenRecordModule,
         ResellerModule,
         JwtModule.register({
           global: true,
@@ -71,7 +73,7 @@ describe("Access control (e2e)", () => {
               "GET, /products/*": "pms:user",
               "GET, /devices": "pms:device_manager",
               "GET, /resellers": "!pms:user",
-              "POST, /devices/device-gen-records/*/\\@provistion":
+              "POST, /device-gen-records/*/\\@provistion":
                 "sys:manufacturer-bot",
             });
           return accessControlService;
@@ -208,7 +210,7 @@ describe("Access control (e2e)", () => {
 
     // 无权限 - 没有 sys:manufacturer-bot 角色
     await request(app.getHttpServer())
-      .post(`/devices/device-gen-records/${genRecordId}/@provistion`)
+      .post(`/device-gen-records/${genRecordId}/@provistion`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .set(
@@ -225,7 +227,7 @@ describe("Access control (e2e)", () => {
 
     // 有权限 - sys:manufacturer-bot 角色
     await request(app.getHttpServer())
-      .post(`/devices/device-gen-records/${genRecordId}/@provistion`)
+      .post(`/device-gen-records/${genRecordId}/@provistion`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .set(
@@ -242,7 +244,7 @@ describe("Access control (e2e)", () => {
 
     // super 用户应该也有权限
     await request(app.getHttpServer())
-      .post(`/devices/device-gen-records/${genRecordId}/@provistion`)
+      .post(`/device-gen-records/${genRecordId}/@provistion`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .set(

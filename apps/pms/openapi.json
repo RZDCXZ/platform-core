@@ -1,5 +1,5 @@
 {
-  "hash": "f38c7076ad267deabd19eda310b07808fdb54cd9ba2f7e3300302dcb0b5376f2",
+  "hash": "f741fdb60aeb871cfdb2aa8b547cfe8ebefd2eb227d9dbde01fe6d5a5b49eec2",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -356,6 +356,53 @@
         "responses": {
           "204": {
             "description": "The device generation record has been successfully deleted."
+          }
+        },
+        "tags": [
+          "device"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/device-gen-records/{deviceGenRecordId}/@provistion": {
+      "post": {
+        "operationId": "updateDeviceProvistion",
+        "summary": "",
+        "description": "Update device provision",
+        "parameters": [
+          {
+            "name": "deviceGenRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The device has been successfully provisioned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceProvistionResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceProvistionResult"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3233,53 +3280,6 @@
         "responses": {
           "204": {
             "description": "The erpSync job has been successfully add to queue."
-          }
-        },
-        "tags": [
-          "device"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pms/v1/devices/device-gen-records/{deviceGenRecordId}/@provistion": {
-      "post": {
-        "operationId": "updateDeviceProvistion",
-        "summary": "",
-        "description": "Update device provision",
-        "parameters": [
-          {
-            "name": "deviceGenRecordId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The device has been successfully provisioned.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DeviceProvistionResult"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DeviceProvistionResult"
-                }
-              }
-            }
           }
         },
         "tags": [
@@ -7960,6 +7960,23 @@
           }
         }
       },
+      "DeviceProvistionResult": {
+        "type": "object",
+        "properties": {
+          "sn": {
+            "type": "string",
+            "description": "设备SN"
+          },
+          "eid": {
+            "type": "string",
+            "description": "设备EID"
+          }
+        },
+        "required": [
+          "sn",
+          "eid"
+        ]
+      },
       "CreateDeviceSeriesDto": {
         "type": "object",
         "properties": {
@@ -8791,23 +8808,6 @@
         },
         "required": [
           "erpSyncRecordId"
-        ]
-      },
-      "DeviceProvistionResult": {
-        "type": "object",
-        "properties": {
-          "sn": {
-            "type": "string",
-            "description": "设备SN"
-          },
-          "eid": {
-            "type": "string",
-            "description": "设备EID"
-          }
-        },
-        "required": [
-          "sn",
-          "eid"
         ]
       },
       "CreateResellerDto": {

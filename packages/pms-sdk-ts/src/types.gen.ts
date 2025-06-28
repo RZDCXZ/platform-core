@@ -2015,6 +2015,16 @@ export type DeleteDeviceGenRecordResponse = (void);
 
 export type DeleteDeviceGenRecordError = unknown;
 
+export type UpdateDeviceProvistionData = {
+    path: {
+        deviceGenRecordId: string;
+    };
+};
+
+export type UpdateDeviceProvistionResponse = (DeviceProvistionResult);
+
+export type UpdateDeviceProvistionError = unknown;
+
 export type CreateDeviceSeriesData = {
     body: CreateDeviceSeriesDto;
 };
@@ -2935,16 +2945,6 @@ export type SyncErpRecordData = {
 export type SyncErpRecordResponse = (void);
 
 export type SyncErpRecordError = unknown;
-
-export type UpdateDeviceProvistionData = {
-    path: {
-        deviceGenRecordId: string;
-    };
-};
-
-export type UpdateDeviceProvistionResponse = (DeviceProvistionResult);
-
-export type UpdateDeviceProvistionError = unknown;
 
 export type ListStockTxnData = {
     query?: {

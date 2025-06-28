@@ -33,6 +33,7 @@ import { DeviceGenRecordService } from "./device-gen-record.service";
 import { CreateDeviceGenRecordDto } from "./dto/create-device-gen-record.dto";
 import { ListDeviceGenRecordQuery } from "./dto/list-device-gen-record.dto";
 import { UpdateDeviceGenRecordDto } from "./dto/update-device-gen-record.dto";
+import { DeviceProvistionResult } from "./dto/update-device-provision.dto";
 import { DeviceGenRecord } from "./entities/device-gen-record.entity";
 
 @ApiTags("device")
@@ -155,5 +156,36 @@ export class DeviceGenRecordController {
   @HttpCode(204)
   async delete(@Param("deviceGenRecordId") deviceGenRecordId: string) {
     await this.deviceGenRecordService.delete(deviceGenRecordId);
+  }
+
+  /**
+   * Update device provision
+   */
+  @ApiOperation({ operationId: "updateDeviceProvistion" })
+  @ApiOkResponse({
+    description: "The device has been successfully provisioned.",
+    type: DeviceProvistionResult,
+  })
+  @Post(":deviceGenRecordId/@provistion")
+  async updateDeviceProvistion(
+    @Param("deviceGenRecordId") deviceGenRecordId: string,
+  ) {
+    const result =
+      await this.deviceGenRecordService.updateDeviceProvistion(
+        deviceGenRecordId,
+      );
+    if (!result) {
+      throw new NotFoundException({
+        code: errCodes.DEVICE_NOT_FOUND,
+        message: `No device with genRecordId ${deviceGenRecordId} matches the criteria.`,
+        details: [
+          {
+            message: `No device with genRecordId ${deviceGenRecordId} matches the criteria.`,
+            field: "deviceGenRecordId",
+          },
+        ],
+      });
+    }
+    return result;
   }
 }

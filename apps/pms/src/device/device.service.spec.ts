@@ -709,49 +709,4 @@ describe("DeviceService", () => {
       expect(result[0].salesOrderNo).toBe(salesOrderNo);
     });
   });
-
-  describe("updateDeviceProvistion", () => {
-    it("should update device status from UNSPECIFIED to WAITING", async () => {
-      const genRecordId = "gen-record-123";
-      const device = await deviceService.create({
-        ...mockDevice("eid-provision-1"),
-        genRecordId,
-      });
-      // 设置设备状态为 UNSPECIFIED
-      device.status = DeviceStatus.UNSPECIFIED;
-      await device.save();
-
-      const result = await deviceService.updateDeviceProvistion(genRecordId);
-
-      expect(result).toBeDefined();
-      expect(result.sn).toBe(device.sn);
-      expect(result.eid).toBe(device.eid);
-
-      // 验证设备状态已更新
-      const updatedDevice = await deviceService.get(device.id);
-      expect(updatedDevice.status).toBe(DeviceStatus.WAITING);
-      expect(updatedDevice.statusUpdateAt).toBeDefined();
-    });
-
-    it("should return null when device not found", async () => {
-      const result = await deviceService.updateDeviceProvistion(
-        "non-existent-gen-record",
-      );
-      expect(result).toBeNull();
-    });
-
-    it("should return null when device status is not UNSPECIFIED", async () => {
-      const genRecordId = "gen-record-456";
-      const device = await deviceService.create({
-        ...mockDevice("eid-provision-2"),
-        genRecordId,
-      });
-      // 设置设备状态为 WAITING (不是 UNSPECIFIED)
-      device.status = DeviceStatus.WAITING;
-      await device.save();
-
-      const result = await deviceService.updateDeviceProvistion(genRecordId);
-      expect(result).toBeNull();
-    });
-  });
 });
