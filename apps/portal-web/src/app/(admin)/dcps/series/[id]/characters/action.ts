@@ -100,6 +100,7 @@ export const setAccessPolicyInSeries = makeAction(
     character: CharacterWithAccessPolicy,
     seriesId: string,
     seriesNo: string,
+    index?: number,
   ) => {
     if (character.accessPolicy) {
       await deleteAccessPolicy(character.accessPolicy.id);
@@ -109,48 +110,8 @@ export const setAccessPolicyInSeries = makeAction(
         resourceType: ResourceTypeEnum.CHARACTER,
         scope: seriesNo,
         resource: character.id,
-        displayOrder: dayjs().unix(),
+        displayOrder: dayjs().unix() + (index || 0) / 1000, // 确保 displayOrder 在本次操作中不重复,
       });
-    }
-    revalidatePath(routes.apps.dcps.series.character.view.path(seriesId));
-  },
-);
-
-export const setAllAccessPoliciesInSeries = makeAction(
-  async (
-    {
-      characters: input,
-      seriesNo,
-      seriesId,
-    }: {
-      characters: CharacterWithAccessPolicy[];
-      seriesNo: string;
-      seriesId: string;
-    },
-    operation: "put" | "remove",
-  ) => {
-    if (operation === "put") {
-      const characters = input.filter((character) => !character.accessPolicy);
-      await Promise.all(
-        characters.map(async (character) =>
-          createAccessPolicy({
-            scopeLevel: ScopeLevelEnum.DEVICE_SERIES_CODE,
-            resourceType: ResourceTypeEnum.CHARACTER,
-            scope: seriesNo,
-            resource: character.id,
-            displayOrder: dayjs().unix(),
-          }),
-        ),
-      );
-    } else {
-      const characters = input.filter((character) => character.accessPolicy);
-      await Promise.all(
-        characters.map(
-          async (character) =>
-            character.accessPolicy &&
-            deleteAccessPolicy(character.accessPolicy.id),
-        ),
-      );
     }
     revalidatePath(routes.apps.dcps.series.character.view.path(seriesId));
   },
