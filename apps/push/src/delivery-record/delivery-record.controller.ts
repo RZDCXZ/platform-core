@@ -11,6 +11,7 @@ import {
   Post,
   Query,
   Res,
+  ValidationPipe,
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
@@ -22,12 +23,13 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { errCodes } from "src/common";
+import { errCodes, Public } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 
 import { DeliveryRecordService } from "./delivery-record.service";
 import { CreateDeliveryRecordDto } from "./dto/create-delivery-record.dto";
 import { ListDeliveryRecordQuery } from "./dto/list-delivery-record.dto";
+import { PostmarkWebhookDto } from "./dto/postmark-webhook.dto";
 import { UpdateDeliveryRecordDto } from "./dto/update-delivery-record.dto";
 import { DeliveryRecord } from "./entities/delivery-record.entity";
 
@@ -71,6 +73,19 @@ export class DeliveryRecordController {
     }
 
     return data;
+  }
+
+  /**
+   * Postmark webhook
+   */
+  @Public()
+  @HttpCode(200)
+  @Post("@webhook/postmark")
+  async webhookPostmark(
+    @Body(new ValidationPipe({ skipMissingProperties: true }))
+    dto: PostmarkWebhookDto,
+  ) {
+    await this.deliveryRecordService.webhookPostmark(dto);
   }
 
   /**

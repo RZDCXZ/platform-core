@@ -689,6 +689,14 @@ export type MktSmsMsgChannelConfig = {
     signature: string;
 };
 
+export type PostmarkWebhookDto = {
+    RecordType: string;
+    FirstOpen?: boolean;
+    MessageID: string;
+    ReceivedAt: string;
+    Recipient: string;
+};
+
 export type Project = {
     status: ProjectStatus;
     /**
@@ -2346,6 +2354,14 @@ export type ListDeliveryRecordData = {
 export type ListDeliveryRecordResponse = (Array<DeliveryRecord>);
 
 export type ListDeliveryRecordError = unknown;
+
+export type DeliveryRecordControllerWebhookPostmarkData = {
+    body: PostmarkWebhookDto;
+};
+
+export type DeliveryRecordControllerWebhookPostmarkResponse = (unknown);
+
+export type DeliveryRecordControllerWebhookPostmarkError = unknown;
 
 export type GetDeliveryRecordData = {
     path: {

@@ -1,5 +1,5 @@
 {
-  "hash": "fdab55f3836949228231fa9987f8a5a96d27c5e64026702406873058f8733603",
+  "hash": "5a6ceeac18ba9ff32f8ba98451bd63fcd478f31b19f5fa2043ff79c9f43b7364",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3394,6 +3394,37 @@
         ]
       }
     },
+    "/push/v1/delivery-record/@webhook/postmark": {
+      "post": {
+        "operationId": "DeliveryRecordController_webhookPostmark",
+        "summary": "",
+        "description": "Postmark webhook",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostmarkWebhookDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "delivery-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/push/v1/delivery-record/{deliveryRecordId}": {
       "get": {
         "operationId": "getDeliveryRecord",
@@ -5870,6 +5901,32 @@
           "provider",
           "userId",
           "id"
+        ]
+      },
+      "PostmarkWebhookDto": {
+        "type": "object",
+        "properties": {
+          "RecordType": {
+            "type": "string"
+          },
+          "FirstOpen": {
+            "type": "boolean"
+          },
+          "MessageID": {
+            "type": "string"
+          },
+          "ReceivedAt": {
+            "type": "string"
+          },
+          "Recipient": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "RecordType",
+          "MessageID",
+          "ReceivedAt",
+          "Recipient"
         ]
       },
       "UpdateDeliveryRecordDto": {

@@ -6,10 +6,12 @@ import {
   // HttpStatus,
   Inject,
   Injectable,
+  Logger,
   NotFoundException,
   PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
 import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
@@ -25,6 +27,7 @@ import {
 } from "./dto/batch-update-delivery-record.dto";
 import { CreateDeliveryRecordDto } from "./dto/create-delivery-record.dto";
 import { ListDeliveryRecordQuery } from "./dto/list-delivery-record.dto";
+import { PostmarkWebhookDto } from "./dto/postmark-webhook.dto";
 import { UpdateDeliveryRecordDto } from "./dto/update-delivery-record.dto";
 import {
   DeliveryRecord,
@@ -53,7 +56,7 @@ export class DeliveryRecordService {
     private readonly messageService: MessageService,
     private readonly recipientService: RecipientService,
   ) {}
-
+  private readonly logger = new Logger(DeliveryRecordService.name);
   async checkParams(
     dto: CreateDeliveryRecordDto | UpdateDeliveryRecordDto,
     id?: string,
@@ -500,5 +503,38 @@ export class DeliveryRecordService {
         failedCount: 0,
       }
     );
+  }
+
+  /**
+   * 接收postmark webhook后更新投递记录状态
+   */
+  async webhookPostmark(dto: PostmarkWebhookDto) {
+    const { MessageID, RecordType, FirstOpen, ReceivedAt } = dto;
+    // 不满足条件直接返回
+    if (RecordType !== "Open" || FirstOpen === false) {
+      return;
+    }
+
+    // 根据 MessageID 找到对应记录并更新状态
+    const record = await this.DeliveryRecordModel.findOneAndUpdate(
+      { providerMsgId: MessageID },
+      {
+        status: DeliveryRecordStatus.READ,
+        readAt: new Date(),
+        deliveredAt: dayjs(ReceivedAt).toDate(),
+      },
+    );
+
+    if (!record) {
+      // throw new NotFoundException({
+      //   code: errCodes.MESSAGE_NOT_FOUND,
+      //   message: `Delivery record with providerMsgId=${MessageID} not found.`,
+      // });
+      this.logger.error(
+        `[delivery record]: Postmark's webhook return wrong MessageID. Delivery record with providerMsgId=${MessageID} not found.`,
+      );
+    } else {
+      await this.messageService.collectMessageStatus(record.message.id);
+    }
   }
 }
