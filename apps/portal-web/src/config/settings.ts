@@ -2,19 +2,19 @@ import { env } from "./env";
 
 export const settings = env({
   auth: {
-    endpoint: "http://localhost:9527",
+    endpoint: "http://api.haivivi-v22.36node.com/",
   },
   pms: {
-    endpoint: "http://localhost:9530",
+    endpoint: "http://api.haivivi-v22.36node.com/",
   },
   portal: {
-    endpoint: "http://localhost:9531",
+    endpoint: "http://api.haivivi-v22.36node.com/",
   },
   pal: {
-    endpoint: "http://localhost:9529",
+    endpoint: "http://api.haivivi-v22.36node.com/",
   },
   aiot: {
-    endpoint: "http://localhost:9528",
+    endpoint: "http://api.haivivi-v22.36node.com/",
     project: {
       key: "bubblepal.haivivi.cn",
     },
@@ -35,7 +35,7 @@ export const settings = env({
     redisStoreKey: "haivivi:portal-web:root-token",
   },
   oss: {
-    domain: "https://minio-api.z-ctyun-stage.36node.com",
+    domain: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat",
     endpoint: "https://minio-api.z-ctyun-stage.36node.com",
     accessKeyId: "X5stX43sF6CcCofpv0oa",
     accessKeySecret: "CjX0w2gXZP5TL2gbWpz97zwtZqLJjIm2Yl65NNnH",

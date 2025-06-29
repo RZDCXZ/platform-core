@@ -109,7 +109,7 @@ function buildFiltersQuery(tagIds?: string[]): string | undefined {
 
 export async function listCharacterByPolicy(query: ListCharacterByPolicyQuery) {
   const {
-    limit = 10,
+    limit = 20,
     offset = 0,
     sort,
     name: title,

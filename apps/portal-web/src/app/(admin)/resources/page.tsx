@@ -70,7 +70,7 @@ async function ResourceListPage(props: {
       <ResourceProvider
         labels={labels}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
-        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         partnerId={resultData.id || ""}
         resource={resourceResp.data?.result || []}
         sorting={

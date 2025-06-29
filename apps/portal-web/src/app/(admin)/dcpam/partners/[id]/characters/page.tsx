@@ -67,7 +67,7 @@ async function CharacterListPage(props: {
       <CharactersProvider
         characters={charactersResp.data?.result || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
-        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         partnerId={params.id}
         scope={scope}
         sorting={

@@ -21,7 +21,7 @@ import type {
 export async function listProducts(
   query: ListProductQuery = {},
 ): Promise<IResponsePaginated<Product>> {
-  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const { limit = 20, offset = 0, sort, ...filter } = query;
   const res = await pms.listProducts({
     query: {
       _limit: limit,

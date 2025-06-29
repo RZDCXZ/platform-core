@@ -59,7 +59,7 @@ export default async function InfoPage(props: {
       <CharacterProvider
         characters={characterRes.data?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
-        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
           lodash.isArray(searchParams.sort)
             ? searchParams.sort[0]

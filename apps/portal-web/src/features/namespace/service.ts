@@ -22,7 +22,7 @@ import type {
 export async function listNamespaces(
   query: ListNamespacesQuery = {},
 ): Promise<IResponsePaginated<Namespace>> {
-  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const { limit = 20, offset = 0, sort, ...filter } = query;
   const res = await auth.listNamespaces({
     query: {
       _limit: limit,
@@ -46,7 +46,7 @@ export async function listNamespaces(
 export async function listScopes(
   query: ListNamespacesQuery = {},
 ): Promise<IResponsePaginated<Namespace>> {
-  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const { limit = 20, offset = 0, sort, ...filter } = query;
   const res = await auth.listScopes({
     query: {
       _limit: limit,

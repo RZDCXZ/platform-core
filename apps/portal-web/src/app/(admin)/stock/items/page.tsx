@@ -63,7 +63,7 @@ async function StockItemListPage(props: {
         devices={devices}
         mfrs={mfrs}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
-        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         resellers={resellers}
         sellers={sellers}
         series={series}

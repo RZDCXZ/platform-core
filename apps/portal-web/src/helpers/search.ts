@@ -136,7 +136,7 @@ export function parsePaginationParams(searchParams: SearchParamsType): {
   offset: number;
 } {
   const pageIndex = Number(searchParams.pageIndex) || 0;
-  const pageSize = Number(searchParams.pageSize) || 10;
+  const pageSize = Number(searchParams.pageSize) || 20;
 
   return getLimitAndOffset(pageIndex, pageSize);
 }

@@ -16,7 +16,7 @@ import type { ListDeviceSellerQuery, DeviceSeller } from "./types";
 export async function listDeviceSellers(
   query: ListDeviceSellerQuery = {},
 ): Promise<IResponsePaginated<DeviceSeller>> {
-  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const { limit = 20, offset = 0, sort, ...filter } = query;
   const res = await pms.listDeviceSellers({
     query: {
       _limit: limit,
