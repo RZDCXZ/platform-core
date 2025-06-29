@@ -24,10 +24,10 @@ export const POST = async (req: NextRequest) => {
   const syncResource = body.syncResource === "true";
   const labelKeys = (body.labelKeys as string) || "";
   let md5Metadata = (body.md5Metadata as string) || undefined;
+  let name = (body.name as string) || "";
 
   try {
     let fileData: Blob | null = null;
-    let name = "";
     let contentType = "";
 
     if (rawFile instanceof File) {
@@ -48,15 +48,17 @@ export const POST = async (req: NextRequest) => {
         });
       }
 
-      // Remote resource fetch
-      const response = await fetch(rawFile);
-      if (!response.ok) throw new Error("URL_FETCH_FAILED");
+      if (shouldDownload) {
+        // Remote resource fetch
+        const response = await fetch(rawFile);
+        if (!response.ok) throw new Error("URL_FETCH_FAILED");
 
-      const arrayBuffer = await response.arrayBuffer();
-      contentType = response.headers.get("content-type") || "";
+        const arrayBuffer = await response.arrayBuffer();
+        contentType = response.headers.get("content-type") || "";
 
-      fileData = new Blob([arrayBuffer], { type: contentType });
-      name = rawFile.split("/").pop() || getFileNameUUID();
+        fileData = new Blob([arrayBuffer], { type: contentType });
+        name = rawFile.split("/").pop() || getFileNameUUID();
+      }
     }
 
     if (!fileData && !md5Metadata) {
@@ -139,7 +141,7 @@ export const POST = async (req: NextRequest) => {
               name.split(".").slice(0, -1).join(".") || name;
 
             // Determine content type with proper file extension handling
-            if (!contentType || contentType === "application/octet-stream") {
+            if (!contentType || contentType.includes("octet-stream")) {
               const extension = name.split(".").pop()?.toLowerCase();
               contentType = fileTypeMap[extension || "default"];
             }
