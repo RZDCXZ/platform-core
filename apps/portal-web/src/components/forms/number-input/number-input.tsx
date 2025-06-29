@@ -100,7 +100,8 @@ export function NumberInput({
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     onBlur?.(e);
 
-    const val = e.target.value;
+    // 自动去除前后空格
+    const val = e.target.value.trim();
 
     const numberVal = Number(val);
     if (isNaN(numberVal)) {
@@ -129,7 +130,8 @@ export function NumberInput({
         min={min}
         onBlur={handleBlur}
         onChange={(e) => {
-          handleChange(e.target.value);
+          // 自动去除前后空格
+          handleChange(e.target.value.trim());
         }}
         step={step}
         value={internalValue === null ? "" : String(internalValue)}

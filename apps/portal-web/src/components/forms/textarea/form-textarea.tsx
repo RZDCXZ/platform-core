@@ -39,7 +39,17 @@ export function FormTextarea<T extends FieldValues>({
         <FormItem>
           {label ? <FormLabel>{label}</FormLabel> : null}
           <FormControl>
-            <Textarea {...textareaProps} {...field} />
+            <Textarea
+              {...textareaProps}
+              {...field}
+              onChange={(e) => {
+                // 自动去除前后空格，但保留换行符
+                e.target.value = e.target.value
+                  .replace(/^[ \t]+/, "")
+                  .replace(/[ \t]+$/, "");
+                field.onChange(e);
+              }}
+            />
           </FormControl>
           {description ? (
             <FormDescription>{description}</FormDescription>
