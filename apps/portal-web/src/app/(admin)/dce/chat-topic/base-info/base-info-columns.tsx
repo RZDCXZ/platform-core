@@ -5,6 +5,7 @@ import { Trash2 } from "lucide-react";
 import { editChatTopicBaseInfoSchema } from "@/app/(admin)/dce/chat-topic/schema";
 import {
   createColumnHelper,
+  EditableCellColorPicker,
   EditableCellInput,
   EditableCellTextarea,
   type UpdateFieldDto,
@@ -105,6 +106,20 @@ export const getBaseInfoColumns = ({
         uploadInputClassName="w-[111px] h-19 rounded bg-[#1E23281A] border-0"
         uploadItemClassName="w-[111px] h-19 rounded border-0"
         uploadItemPreviewClassName="rounded"
+      />
+    ),
+  }),
+  columnHelper.accessor("themeColor", {
+    header: "主题颜色",
+    size: 160,
+    cell: ({ row, getValue, table }) => (
+      <EditableCellColorPicker
+        columnId="themeColor"
+        rowIndex={row.index}
+        schema={editChatTopicBaseInfoSchema.shape.themeColor}
+        table={table}
+        updateField={handleUpdate}
+        value={getValue() || ""}
       />
     ),
   }),

@@ -14,6 +14,7 @@ export const editChatTopicBaseInfoSchema = z.object({
   subtitle: z.string().optional(),
   avatarUrl: z.string().optional(),
   coverImageUrl: z.string().optional(),
+  themeColor: z.string().optional(),
   description: z.string().optional(),
 });
 
