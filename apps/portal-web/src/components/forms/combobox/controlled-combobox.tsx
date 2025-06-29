@@ -380,7 +380,10 @@ export function ControlledCombobox({
               placeholder="搜索选项..."
               className="placeholder:text-muted-foreground!"
               value={searchValue}
-              onValueChange={setSearchValue}
+              onValueChange={(inputValue) => {
+                // 自动去除前后空格
+                setSearchValue(inputValue.trim());
+              }}
             />
           ) : null}
           <CommandList>

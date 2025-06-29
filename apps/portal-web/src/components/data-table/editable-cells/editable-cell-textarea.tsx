@@ -139,7 +139,11 @@ export function EditableCellTextarea({
               className,
             )}
             onChange={(e) => {
-              setValue(e.target.value);
+              // 自动去除前后空格，但保留换行符
+              const trimmedValue = e.target.value
+                .replace(/^[ \t]+/, "")
+                .replace(/[ \t]+$/, "");
+              setValue(trimmedValue);
             }}
             rows={10}
             value={value as TextareaProps["value"]}
