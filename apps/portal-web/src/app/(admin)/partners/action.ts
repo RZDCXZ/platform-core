@@ -25,7 +25,7 @@ import { listProducts } from "@/features/product";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
-export const listAllPartners = makeAction(
+export const listPartnerAction = makeAction(
   async (query: ListPartnerQuery) => {
     const res = await listPartners(query);
     return res;
