@@ -26,7 +26,8 @@ import { Response } from "express";
 import { errCodes } from "src/common";
 import { DeviceLogType } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
-import { LogRecord } from "src/lib/log";
+import { CreateDeviceLogVdReportCreatedDto } from "src/device-log/dto/create-device-log-vd-report-created.dto";
+import { LogRecord, setDeviceLogContext } from "src/lib/log";
 
 import { CreateReportDto } from "./dto/create-report.dto";
 import { ListReportQuery } from "./dto/list-report.dto";
@@ -153,6 +154,21 @@ export class ReportController {
   @LogRecord({ type: DeviceLogType.VD_REPORT_CREATED })
   async release(@Param("reportId") reportId: string, @Res() res: Response) {
     const report = await this.reportService.release(reportId);
+    const deviceLogContext: Omit<
+      CreateDeviceLogVdReportCreatedDto,
+      "userId" | "source"
+    > = {
+      userIds: [report.virtualDevice?.uid],
+      virtualDeviceIds: [report.virtualDevice?.id],
+      gearIds: [report.virtualDevice?.gearId],
+      characterIds: [report.virtualDevice?.characterId],
+      chatTopicIds: [report.virtualDevice?.chatTopicId],
+      payload: {
+        virtualDeviceId: report.virtualDevice?.id,
+        reportId: report.id,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
     res.json(report);
     return report;
   }

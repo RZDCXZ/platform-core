@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 
-import { MessageChannel } from "src/message/entities/message.entity";
+import { ChannelType } from "src/message/entities/message.entity";
 import { ProviderType } from "src/provider/entities/provider.entity";
 
 import {
@@ -10,8 +10,8 @@ import {
 
 @Injectable()
 export class SmsHuoshanyunAdapter implements MessageAdapter {
-  readonly channel = MessageChannel.SMS;
-  readonly provider = ProviderType.HUOSHAN;
+  readonly channel = ChannelType.SMS;
+  readonly provider = ProviderType.HUOSHANYUN;
 
   async send(payload: MessagePayload): Promise<void> {
     // eslint-disable-next-line no-console -- debug

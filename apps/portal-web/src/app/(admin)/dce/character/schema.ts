@@ -10,10 +10,14 @@ export const searchDceCharacterSchema = z.object({
 
 export const createCharacterSchema = z.object({
   name: z.string().min(1, "角色名称不能为空"),
+  type: z.enum(["IP", "PRESET"], {
+    errorMap: () => ({ message: "请选择角色类型" }),
+  }),
 });
 
 export const editCharacterBaseInfoSchema = z.object({
   name: z.string().min(1, "名称不能为空"),
+  type: z.enum(["IP", "PRESET"]),
   avatar: z.string(),
   portraitPhotoUrl: z.string().optional(),
   series: z.array(z.union([z.number(), z.string()])).optional(),

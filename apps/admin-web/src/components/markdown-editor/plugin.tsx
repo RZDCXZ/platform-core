@@ -109,6 +109,7 @@ const CenterButton = () => {
 
   return (
     <button
+      type="button"
       className="_toolbarToggleItem_13kqw_187"
       style={{
         padding: '6px 8px',

@@ -138,6 +138,7 @@ export function UploadProgress({
           success: uploadResponse?.success,
           url: uploadResponse?.data?.url,
           error: uploadResponse?.error,
+          hash: uploadResponse?.data?.hash,
         },
       };
 
@@ -170,6 +171,8 @@ export function UploadProgress({
               size: _item.size,
               // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
               nameWithoutExtension: _item.nameWithoutExtension,
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
+              hash: _item.hash,
             };
           });
         onUploadDone?.(successFiles);

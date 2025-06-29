@@ -5,7 +5,6 @@ import {
   Get,
   HttpCode,
   HttpStatus,
-  NotFoundException,
   Param,
   Patch,
   Post,
@@ -22,7 +21,6 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import {
   ProjectGuardModule,
@@ -52,8 +50,7 @@ export class DeviceController {
   @WithProjectGuard({ module: ProjectGuardModule.DEVICE })
   @Post()
   async create(@Body() createDto: CreateDeviceDto) {
-    const device = await this.deviceService.create(createDto);
-    return device;
+    return await this.deviceService.create(createDto);
   }
 
   /**
@@ -74,8 +71,6 @@ export class DeviceController {
     } else {
       res.json(data);
     }
-
-    return data;
   }
 
   /**
@@ -88,19 +83,7 @@ export class DeviceController {
   })
   @Get(":deviceId")
   async get(@Param("deviceId") deviceId: string) {
-    const device = await this.deviceService.get(deviceId);
-    if (!device)
-      throw new NotFoundException({
-        code: errCodes.DEVICE_NOT_FOUND,
-        message: `device ${deviceId} not found.`,
-        details: [
-          {
-            field: "deviceId",
-            message: `device ${deviceId} not found.`,
-          },
-        ],
-      });
-    return device;
+    return await this.deviceService.get(deviceId);
   }
 
   /**
@@ -117,19 +100,7 @@ export class DeviceController {
     @Param("deviceId") deviceId: string,
     @Body() updateDto: UpdateDeviceDto,
   ) {
-    const device = await this.deviceService.update(deviceId, updateDto);
-    if (!device)
-      throw new NotFoundException({
-        code: errCodes.DEVICE_NOT_FOUND,
-        message: `device ${deviceId} not found.`,
-        details: [
-          {
-            field: "deviceId",
-            message: `device ${deviceId} not found.`,
-          },
-        ],
-      });
-    return device;
+    return await this.deviceService.update(deviceId, updateDto);
   }
 
   /**

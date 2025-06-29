@@ -8,9 +8,9 @@ import {
 import ControlledDataTable from "./controlled-data-table";
 import DataTable from "./data-table";
 import { EditableCellColorPicker } from "./editable-cells/editable-cell-color-picker";
+import { EditableCellCombobox } from "./editable-cells/editable-cell-combobox";
 import { EditableCellCustomForm } from "./editable-cells/editable-cell-custom-form";
 import { EditableCellInput } from "./editable-cells/editable-cell-input";
-import { EditableCellSelect } from "./editable-cells/editable-cell-select";
 import { EditableCellTextarea } from "./editable-cells/editable-cell-textarea";
 import { EditableCellUpload } from "./editable-cells/editable-cell-upload";
 import { useFieldValidator } from "./editable-cells/use-field-validator";
@@ -25,7 +25,7 @@ export {
   createColumnHelper,
   ControlledDataTable,
   EditableCellInput,
-  EditableCellSelect,
+  EditableCellCombobox,
   useFieldValidator,
   EditableCellUpload,
   EditableCellTextarea,

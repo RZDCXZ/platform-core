@@ -92,18 +92,13 @@ const UserDetailLayout: React.FC<UserDetailLayoutProps> = ({ entries }) => {
       label: '虚拟设备',
       disabled: !Boolean(id),
     },
-    // {
-    //   url: `/platform/pms/devices/devices?uid=${id}`,
-    //   label: '物理设备', // 现在 device 里不保存 user 信息，无法跳转查询
-    //   disabled: !Boolean(id),
-    // },
     {
-      url: `/pal/logs/device-log-timeline?_offset=0&types=${DeviceLogType.AIOT_INPUT_MESSAGE}&types=${DeviceLogType.AITO_OUTPUT_MESSAGE}&userId=${id}`,
+      url: `/pal/logs/device-log-timeline?_offset=0&types=${DeviceLogType.AIOT_INPUT_MESSAGE}&types=${DeviceLogType.AITO_OUTPUT_MESSAGE}&userIds=${id}`,
       label: '对话日志',
       disabled: !Boolean(id),
     },
     {
-      url: `/pal/logs/device-log-timeline?_offset=0&userId=${id}`,
+      url: `/pal/logs/device-log-timeline?_offset=0&userIds=${id}`,
       label: '全部日志',
       disabled: !Boolean(id),
     },

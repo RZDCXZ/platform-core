@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { IsEnum, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { Document } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
@@ -13,7 +14,7 @@ export enum ProjectStatus {
 @Schema({ collection: "push_projects" })
 export class ProjectDoc extends MongoBaseDoc {
   /**
-   * 对外的项目唯一标识
+   * 对外的项目唯一标识 (唯一)
    */
   @IsNotEmpty()
   @IsString()
@@ -27,14 +28,6 @@ export class ProjectDoc extends MongoBaseDoc {
   @IsString()
   @Prop()
   name!: string;
-
-  /**
-   * 合作伙伴 loginNsKey
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  partner!: string;
 
   /**
    * 项目描述
@@ -55,14 +48,14 @@ export class ProjectDoc extends MongoBaseDoc {
   /**
    * 项目状态
    */
-  @IsOptional()
+  @IsNotEmpty()
   @IsEnum(ProjectStatus)
   @ApiProperty({
     enum: ProjectStatus,
     enumName: "ProjectStatus",
   })
   @Prop()
-  status?: ProjectStatus;
+  status!: ProjectStatus;
 }
 
 export const ProjectSchema = helper(SchemaFactory.createForClass(ProjectDoc));
@@ -73,7 +66,6 @@ export type ProjectDocument = Project & Document;
 ProjectSchema.index(
   {
     projectKey: 1,
-    partner: 1,
   },
   { unique: true },
 );

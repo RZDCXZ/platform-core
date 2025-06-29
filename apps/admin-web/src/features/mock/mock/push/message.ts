@@ -1,34 +1,67 @@
 import { fakerZH_CN as faker } from '@faker-js/faker';
 
-import { createMessage, CreateMessageDto } from 'src/features/push/message';
-import { listPushProjects } from 'src/features/push/project';
+import { createMessage, CreateMessageDto, MessageChannelConfig } from 'src/features/push/message';
+import { listProviders } from 'src/features/push/provider';
+import { listRecipients } from 'src/features/push/recipient';
+import { listSMSTemplates } from 'src/features/push/sms-template';
 
-export const cookPushMessages = async (count: number = 10) => {
-  const { result: projects } = await listPushProjects({ limit: 1000 });
-  const projectIds = projects.map((project) => project.id);
+export const cookPushMessages = async (count: number = 50) => {
+  const { total: totalProviders } = await listProviders({ limit: 1000 });
   await Promise.all(
-    Array.from({ length: count }).map(async () => {
-      const total = faker.number.int({ min: 0, max: 100 });
-      const sent = faker.number.int({ min: 0, max: total });
-      const failed = faker.number.int({ min: 0, max: total - sent });
-      const delivered = faker.number.int({ min: 0, max: sent });
-      const read = faker.number.int({ min: 0, max: delivered });
+    Array.from({ length: count }).map(async (_, index) => {
+      const { result: providers } = await listProviders({ limit: 1, offset: index % totalProviders });
+      const provider = providers[0];
+      if (!provider.channelConfig || Object.keys(provider.channelConfig).length === 0) {
+        return;
+      }
+      const projectId = provider.project.id;
+      const { result: templates } = await listSMSTemplates({ providerId: provider.id });
+      const { result: recipients } = await listRecipients({ limit: 1000, projectId });
+      const recipientIds = recipients.map((recipient) => recipient.id);
+      const scheduledAt = faker.date.soon();
+      const baseChannelConfig = [];
+
+      for (const key of Object.keys(provider.channelConfig)) {
+        if (key === 'sms' && templates.length) {
+          baseChannelConfig.push({
+            channelType: 'SMS',
+            signature: provider.channelConfig.sms.signatures[0],
+            smsTemplateId: templates[0].id,
+          } as MessageChannelConfig);
+        } else if (key === 'marketSms' && templates.length) {
+          baseChannelConfig.push({
+            channelType: 'MKTSMS',
+            signature: provider.channelConfig.marketSms.signatures[0],
+            smsTemplateId: templates[0].id,
+          } as MessageChannelConfig);
+        } else if (key === 'email') {
+          baseChannelConfig.push({
+            title: faker.lorem.sentence(),
+            channelType: 'EMAIL',
+            emailType: 'NODEMAILER',
+            content: faker.lorem.paragraph(),
+          } as MessageChannelConfig);
+        } else if (key === 'marketEmail') {
+          baseChannelConfig.push({
+            title: faker.lorem.sentence(),
+            channelType: 'MKTEMAIL',
+            emailType: 'POSTMARK',
+            content: faker.lorem.paragraph(),
+          } as MessageChannelConfig);
+        }
+      }
+      const channelConfig = faker.helpers.arrayElements(baseChannelConfig, { min: 1, max: baseChannelConfig.length });
       const dto: CreateMessageDto = {
-        status: faker.helpers.arrayElement(['DRAFT', 'PENDING', 'SENDING', 'SENT', 'FAILED', 'RECALLED', 'EXPIRED']),
-        projectId: faker.helpers.arrayElement(projectIds),
+        projectId,
         title: faker.commerce.productName(),
         tags: faker.helpers.arrayElements(['tag1', 'tag2', 'tag3']),
-        statusSummary: {
-          total: total, // 总接收者数
-          sent: sent, // 发送成功数
-          delivered: delivered, // 送达数
-          read: read, // 已读数
-          failed: failed, // 发送失败数
-        },
-        scheduledAt: faker.date.future(),
-        expiresAt: faker.date.soon(),
-        recipients: {},
+        channelConfig,
+        scheduledAt,
+        expiresAt: faker.date.soon({ days: 10, refDate: scheduledAt }),
+        publish: faker.datatype.boolean(),
+        recipient: faker.helpers.arrayElements(recipientIds, { min: 0, max: recipientIds.length }),
       };
+
       await createMessage(dto);
     })
   );

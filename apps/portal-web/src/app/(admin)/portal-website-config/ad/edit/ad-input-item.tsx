@@ -16,6 +16,7 @@ import invariant from "tiny-invariant";
 
 import { FormUpload } from "@/components/forms/upload";
 import { PermissionGuard } from "@/components/permission-guard";
+import { PresetLabelKey } from "@/features/resource-label";
 import { permissions } from "@/lib/route";
 
 import { DropIndicator } from "./drop-indicator";
@@ -181,6 +182,8 @@ export function AdInputItem({
             listType="media"
             mode="media"
             name={`items.${index}.image`}
+            syncResource
+            labelKeys={[PresetLabelKey.PORTAL_AD_IMAGE]}
             uploadInputClassName="w-[480px] h-[150px] rounded bg-[#1E23281A] border-0 "
             uploadItemClassName="w-[480px] h-[150px] rounded border-0"
             uploadItemPreviewClassName="rounded"

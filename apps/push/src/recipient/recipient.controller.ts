@@ -5,7 +5,6 @@ import {
   Get,
   HttpCode,
   HttpStatus,
-  NotFoundException,
   Param,
   Patch,
   Post,
@@ -22,7 +21,6 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 import {
   ProjectGuardModule,
@@ -49,11 +47,13 @@ export class RecipientController {
     description: "Create recipient.",
     type: Recipient,
   })
-  @WithProjectGuard({ module: ProjectGuardModule.RECIPIENT })
+  @WithProjectGuard({
+    module: ProjectGuardModule.RECIPIENT,
+    checkDeleted: true,
+  })
   @Post()
   async create(@Body() createDto: CreateRecipientDto) {
-    const recipient = await this.recipientService.create(createDto);
-    return recipient;
+    return await this.recipientService.create(createDto);
   }
 
   /**
@@ -74,8 +74,6 @@ export class RecipientController {
     } else {
       res.json(data);
     }
-
-    return data;
   }
 
   /**
@@ -88,20 +86,9 @@ export class RecipientController {
   })
   @Get(":searchCriteria")
   async get(@Param("searchCriteria") searchCriteria: string) {
-    const recipient = await this.recipientService.get(searchCriteria);
-    if (!recipient)
-      throw new NotFoundException({
-        code: errCodes.RECIPIENT_NOT_FOUND,
-        message: `recipient ${searchCriteria} not found.`,
-        details: [
-          {
-            field: "searchCriteria",
-            message: `recipient ${searchCriteria} not found.`,
-          },
-        ],
-      });
-    return recipient;
+    return await this.recipientService.get(searchCriteria);
   }
+
   /**
    * Update recipient
    */
@@ -110,28 +97,16 @@ export class RecipientController {
     description: "Update recipient.",
     type: Recipient,
   })
-  @WithProjectGuard({ module: ProjectGuardModule.RECIPIENT })
+  @WithProjectGuard({
+    module: ProjectGuardModule.RECIPIENT,
+    checkDeleted: true,
+  })
   @Patch(":recipientId")
   async update(
     @Param("recipientId") recipientId: string,
     @Body() updateDto: UpdateRecipientDto,
   ) {
-    const recipient = await this.recipientService.update(
-      recipientId,
-      updateDto,
-    );
-    if (!recipient)
-      throw new NotFoundException({
-        code: errCodes.RECIPIENT_NOT_FOUND,
-        message: `recipient ${recipientId} not found.`,
-        details: [
-          {
-            field: "recipientId",
-            message: `recipient ${recipientId} not found.`,
-          },
-        ],
-      });
-    return recipient;
+    return await this.recipientService.update(recipientId, updateDto);
   }
 
   /**
@@ -146,31 +121,6 @@ export class RecipientController {
     @Body() deleteDto: BaseDeleteDto,
   ) {
     await this.recipientService.delete(recipientId, deleteDto);
-  }
-
-  /**
-   * Sync recipient
-   */
-  @ApiOperation({ operationId: "syncRecipient" })
-  @ApiOkResponse({
-    description: "Sync recipient.",
-    type: Recipient,
-  })
-  @Post("users/:userId/sync")
-  async syncUser(@Param("userId") userId: string) {
-    const recipient = await this.recipientService.syncUser(userId);
-    if (!recipient)
-      throw new NotFoundException({
-        code: errCodes.RECIPIENT_NOT_FOUND,
-        message: `recipient with userId ${userId} not found.`,
-        details: [
-          {
-            field: "userId",
-            message: `recipient with userId ${userId} not found.`,
-          },
-        ],
-      });
-    return recipient;
   }
 
   /**

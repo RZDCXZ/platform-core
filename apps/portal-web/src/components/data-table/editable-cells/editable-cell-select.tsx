@@ -159,6 +159,12 @@ export function EditableCellSelect({
             e.preventDefault();
             validateAndUpdate(value);
           }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              validateAndUpdate(value);
+            }
+          }}
           onChange={(v) => {
             setValue(v);
           }}

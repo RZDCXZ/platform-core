@@ -77,17 +77,8 @@ export class ResourceService {
     id: string,
     updateDto: UpdateResourceDto,
   ): Promise<ResourceDocument> {
-    // 如果更新包含标签变更
-    if (updateDto.labelIds) {
-      // 获取原有资源
-      const oldResource = await this.get(id);
-      // 更新标签计数
-      await this.resourceLabelService.updateResourceCount(
-        oldResource.labels?.map((v) => v.id),
-        updateDto.labelIds,
-      );
-    }
-
+    // 获取原有资源
+    const oldResource = await this.get(id);
     const updated = await this.ResourceModel.findByIdAndUpdate(
       id,
       changeDto(updateDto),
@@ -99,20 +90,31 @@ export class ResourceService {
     if (!updated) {
       throw new NotFoundException(`Resource ${id} not found`);
     }
+    // 如果更新包含标签变更
+    if (updateDto.labelIds) {
+      // 更新标签计数
+      await this.resourceLabelService.updateResourceCount(
+        oldResource.labels?.map((v) => v.id),
+        updateDto.labelIds,
+      );
+    }
     return updated;
   }
 
   async delete(id: string) {
     // 获取要删除的资源
-    const resource = await this.ResourceModel.findById(id);
-    if (resource?.labels?.length) {
+    const deleted = await this.ResourceModel.findByIdAndDelete(id).exec();
+    if (!deleted) {
+      throw new NotFoundException(`Resource ${id} not found`);
+    }
+    if (deleted.labels?.length) {
       // 更新标签数量
       await this.resourceLabelService.decrementResourceCount(
-        resource.labels.map((v) => v.id),
+        deleted.labels.map((v) => v.id),
       );
     }
 
-    return this.ResourceModel.findByIdAndDelete(id).exec();
+    return deleted;
   }
 
   /**

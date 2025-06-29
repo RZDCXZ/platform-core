@@ -18,6 +18,5 @@ export function toResource(resource: BaseResource): Resource {
     key: resource.key,
     createAt: resource.createAt,
     updateAt: resource.updateAt,
-    settings: resource.settings,
   };
 }

@@ -41,6 +41,14 @@ import { ErpSyncProcessor } from "./erp-sync.processor";
     DeviceScheduleService,
     ErpSyncProcessor,
   ],
-  exports: [DeviceService],
+  exports: [
+    DeviceService,
+    MongooseModule.forFeature([
+      {
+        name: Device.name,
+        schema: DeviceSchema,
+      },
+    ]),
+  ],
 })
 export class DeviceModule {}

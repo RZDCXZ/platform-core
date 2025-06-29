@@ -37,8 +37,22 @@ export const createResourceWithBaseInfo = makeAction(
     dto: Pick<
       CreateResourceDto,
       "key" | "name" | "url" | "partnerId" | "contentType" | "labelIds"
-    >,
+    > & { overwrite?: boolean },
   ) => {
+    // 如果指定覆盖，先查找并删除已存在的同key资源
+    if (dto.overwrite && dto.key) {
+      const existingResources = await listResource({
+        key: [dto.key],
+        partnerId: dto.partnerId,
+        limit: 1,
+      });
+
+      if (existingResources.result.length > 0) {
+        const existingResource = existingResources.result[0];
+        await deleteResource(existingResource.id);
+      }
+    }
+
     const created = await createResource(dto);
     revalidatePath(routes.apps.resource.index.path);
     return created;
@@ -70,8 +84,25 @@ export const updqateResourceById = makeAction(
     dto: Pick<
       UpdateResourceDto,
       "key" | "name" | "url" | "partnerId" | "contentType" | "labelIds"
-    >,
+    > & { overwrite?: boolean },
   ) => {
+    // 如果指定覆盖，先查找并删除已存在的同key资源（排除当前编辑的资源）
+    if (dto.overwrite && dto.key && dto.partnerId) {
+      const existingResources = await listResource({
+        key: [dto.key],
+        partnerId: dto.partnerId,
+        limit: 1,
+      });
+
+      // 如果找到的资源不是当前正在编辑的资源，则删除它
+      if (existingResources.result.length > 0) {
+        const existingResource = existingResources.result[0];
+        if (existingResource.id !== id) {
+          await deleteResource(existingResource.id);
+        }
+      }
+    }
+
     const updated = await updateResource(id, dto);
     revalidatePath(routes.apps.resource.index.path);
     return updated;

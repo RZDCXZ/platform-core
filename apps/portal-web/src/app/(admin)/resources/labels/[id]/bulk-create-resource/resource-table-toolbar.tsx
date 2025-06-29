@@ -2,6 +2,7 @@
 
 import { Upload, X } from "lucide-react";
 
+import { TextTruncate } from "@/components/text-truncate";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -17,7 +18,7 @@ export function ResourceTableToolbar() {
         <Badge
           style={{ color: label.color, backgroundColor: `${label.color}1A` }}
         >
-          {label.name}
+          <TextTruncate maxLength={10} text={label.name} />
         </Badge>
         <div>批量插入资源</div>
       </div>

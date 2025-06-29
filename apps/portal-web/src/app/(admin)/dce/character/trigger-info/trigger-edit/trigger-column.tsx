@@ -5,7 +5,7 @@ import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trig
 import {
   createColumnHelper,
   EditableCellInput,
-  EditableCellSelect,
+  EditableCellCombobox,
   type UpdateFieldDto,
 } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
@@ -38,6 +38,7 @@ export const getTriggerEditColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "触发器名称",
+    size: 160,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -51,6 +52,7 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("description", {
     header: "触发器描述",
+    size: 160,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="description"
@@ -64,6 +66,7 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("key", {
     header: "*唯一 KEY",
+    size: 160,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="key"
@@ -77,14 +80,15 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("type", {
     header: "*触发器类型",
+    size: 160,
     cell: ({ row, cell, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="type"
         editorProps={{
           options: triggerOptions,
-          className: "w-full min-w-24!",
+          classNames: "w-full min-w-24!",
           placeholder: "请选择触发器类型",
-          menuPosition: "absolute",
+          searchAble: true,
         }}
         rowIndex={row.index}
         schema={editTriggerInfoSchema.shape.type}
@@ -96,6 +100,7 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("websiteSettings", {
     header: "触发弹出页内容",
+    size: 100,
     cell: ({ row, table }) => (
       <TriggerWebsiteSettingEditCell
         setting={row.original.websiteSettings}
@@ -110,6 +115,7 @@ export const getTriggerEditColumns = ({
         columnHelper.display({
           id: "actions",
           header: "操作",
+          size: 50,
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Button

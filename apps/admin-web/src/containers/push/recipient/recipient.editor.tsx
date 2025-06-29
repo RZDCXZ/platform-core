@@ -1,5 +1,4 @@
-import { Button, DatePicker, Form, Input, message, Space, Spin } from 'antd';
-import dayjs from 'dayjs';
+import { Button, Form, Input, message, Space, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
@@ -74,17 +73,6 @@ const RecipientEditor: React.FC = () => {
     ? {
         ...data,
         projectId: data?.project?.id,
-        preferences: {
-          notification: {
-            doNotDisturbStart: data.preferences.notification.doNotDisturbStart
-              ? dayjs(data.preferences.notification.doNotDisturbStart)
-              : undefined,
-            doNotDisturbEnd: data.preferences.notification.doNotDisturbEnd
-              ? dayjs(data.preferences.notification.doNotDisturbEnd)
-              : undefined,
-            doNotDisturbTimeZone: data.preferences.notification.doNotDisturbTimeZone,
-          },
-        },
       }
     : {};
 
@@ -130,18 +118,6 @@ const RecipientEditor: React.FC = () => {
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="手机号码" name="phone">
-            <Input placeholder="请输入" allowClear />
-          </Form.Item>
-          <Form.Item label="主要语言" name="language">
-            <Input placeholder="请输入" allowClear />
-          </Form.Item>
-          <Form.Item label="勿扰开始时间" name={['preferences', 'notification', 'doNotDisturbStart']}>
-            <DatePicker showTime placeholder="请选择" style={{ width: '100%' }} />
-          </Form.Item>
-          <Form.Item label="勿扰结束时间" name={['preferences', 'notification', 'doNotDisturbEnd']}>
-            <DatePicker showTime placeholder="请选择" style={{ width: '100%' }} />
-          </Form.Item>
-          <Form.Item label="勿扰时区" name={['preferences', 'notification', 'doNotDisturbTimeZone']}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>

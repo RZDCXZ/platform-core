@@ -73,14 +73,14 @@ export function HomeSubstriptionDialog({
   };
 
   return (
-    <Transition appear as={Fragment} show={isShow}>
+    <Transition appear as={Fragment as any} show={isShow}>
       <Dialog
         as="div"
-        className="max-w-screen-mobile relative z-50 min-w-[320px]"
+        className="max-w-(--breakpoint-mobile) relative z-50 min-w-[320px]"
         onClose={handleClose}
       >
         <Transition.Child
-          as={Fragment}
+          as={Fragment as any}
           enter="ease-out duration-300"
           enterFrom="opacity-0"
           enterTo="opacity-100"
@@ -244,7 +244,7 @@ export function HomeSubstriptionDialogItemWithMobile({
   return (
     <Dialog.Panel
       // eslint-disable-next-line no-nested-ternary -- 历史遗留问题，暂不处理
-      className={`block w-[360px] overflow-hidden rounded-2xl bg-white text-black shadow-xl transition-all${isRegister ? "h-[400px]" : lang === "en" ? "h-[505px]" : "h-[492px]"} relative`}
+      className={`block w-[360px] overflow-hidden rounded-2xl bg-white text-black shadow-xl transition-all ${isRegister ? "h-[400px]" : lang === "en" ? "h-[505px]" : "h-[492px]"} relative`}
       style={{ scale, transformOrigin: "center" }}
     >
       <div className="absolute left-1/2 top-1/2 z-10 flex size-full -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-start p-6">

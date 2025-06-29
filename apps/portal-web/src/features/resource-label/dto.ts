@@ -30,6 +30,26 @@ export enum PresetLabelKey {
   ORIGINAL_VOICE = "OriginalVoice",
   CHAT_TOPIC_AVATAR = "ChatTopicAvatar",
   CHAT_TOPIC_COVER = "ChatTopicCover",
+  // Product related labels
+  PRODUCT_FOCUS_ICON = "ProductFocusIcon",
+  PRODUCT_ICON = "ProductIcon",
+  PRODUCT_GRAY_ICON = "ProductGrayIcon",
+  PRODUCT_FRONT_VIEW = "ProductFrontView",
+  PRODUCT_ANGLE_VIEW = "ProductAngleView",
+  PRODUCT_PAIRING_VIDEO = "ProductPairingVideo",
+  // Character related labels
+  CHARACTER_AD_AVATAR = "CharacterAdAvatar",
+  CHARACTER_BACKGROUND = "CharacterBackground",
+  AUTHOR_AVATAR = "AuthorAvatar",
+  // Chat topic related labels
+  CHAT_TOPIC_AD_ICON = "ChatTopicAdIcon",
+  TRIGGER_H201_CHARACTER = "TriggerH201Character",
+  TRIGGER_H201_SIGNATURE = "TriggerH201Signature",
+  TRIGGER_H201_AUDIO = "TriggerH201Audio",
+  // Portal settings labels
+  PORTAL_LOGO = "PortalLogo",
+  PORTAL_AD_IMAGE = "PortalAdImage",
+  PORTAL_APP_ICON = "PortalAppIcon",
 }
 
 export const presetLabels: {
@@ -90,6 +110,106 @@ export const presetLabels: {
     name: "聊天主题封面图",
     key: PresetLabelKey.CHAT_TOPIC_COVER,
     description: "聊天主题封面图",
+    color: "00BCFF",
+  },
+  // Product related labels
+  {
+    name: "产品聚焦图",
+    key: PresetLabelKey.PRODUCT_FOCUS_ICON,
+    description: "产品聚焦图",
+    color: "00BCFF",
+  },
+  {
+    name: "产品图",
+    key: PresetLabelKey.PRODUCT_ICON,
+    description: "产品图",
+    color: "00BCFF",
+  },
+  {
+    name: "产品灰色图",
+    key: PresetLabelKey.PRODUCT_GRAY_ICON,
+    description: "产品灰色图",
+    color: "00BCFF",
+  },
+  {
+    name: "产品正面图",
+    key: PresetLabelKey.PRODUCT_FRONT_VIEW,
+    description: "产品正面图",
+    color: "00BCFF",
+  },
+  {
+    name: "产品斜视图",
+    key: PresetLabelKey.PRODUCT_ANGLE_VIEW,
+    description: "产品斜视图",
+    color: "00BCFF",
+  },
+  {
+    name: "产品配对视频",
+    key: PresetLabelKey.PRODUCT_PAIRING_VIDEO,
+    description: "产品配对视频",
+    color: "00BCFF",
+  },
+  // Character related labels
+  {
+    name: "角色广告头像",
+    key: PresetLabelKey.CHARACTER_AD_AVATAR,
+    description: "角色广告头像",
+    color: "00BCFF",
+  },
+  {
+    name: "角色背景",
+    key: PresetLabelKey.CHARACTER_BACKGROUND,
+    description: "角色背景",
+    color: "00BCFF",
+  },
+  {
+    name: "作者头像",
+    key: PresetLabelKey.AUTHOR_AVATAR,
+    description: "作者头像",
+    color: "00BCFF",
+  },
+  // Chat topic related labels
+  {
+    name: "聊天主题广告图标",
+    key: PresetLabelKey.CHAT_TOPIC_AD_ICON,
+    description: "聊天主题广告图标",
+    color: "00BCFF",
+  },
+  {
+    name: "触发器H201页面角色图",
+    key: PresetLabelKey.TRIGGER_H201_CHARACTER,
+    description: "触发器H201页面角色图",
+    color: "00BCFF",
+  },
+  {
+    name: "触发器H201页面角色签名",
+    key: PresetLabelKey.TRIGGER_H201_SIGNATURE,
+    description: "触发器H201页面角色签名",
+    color: "00BCFF",
+  },
+  {
+    name: "触发器H201页面角色音频",
+    key: PresetLabelKey.TRIGGER_H201_AUDIO,
+    description: "触发器H201页面角色音频",
+    color: "00BCFF",
+  },
+  // Portal settings labels
+  {
+    name: "Portal图标",
+    key: PresetLabelKey.PORTAL_LOGO,
+    description: "Portal图标",
+    color: "00BCFF",
+  },
+  {
+    name: "Portal广告图",
+    key: PresetLabelKey.PORTAL_AD_IMAGE,
+    description: "Portal广告图",
+    color: "00BCFF",
+  },
+  {
+    name: "Portal应用图标",
+    key: PresetLabelKey.PORTAL_APP_ICON,
+    description: "Portal应用图标",
     color: "00BCFF",
   },
 ];

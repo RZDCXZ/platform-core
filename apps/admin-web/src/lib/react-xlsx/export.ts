@@ -100,9 +100,9 @@ export const useExport = <K = any, T extends Object = any>(
           const record = { ...row };
           for (const col of exportColumns) {
             if (typeof col.compute === 'function') {
-              const val = get(row, col.dataIndex!);
+              const val = get(row, col.dataIndex! as any);
               const result = col.compute(val, row);
-              set(record, col.dataIndex!, result);
+              set(record, col.dataIndex! as any, result);
             }
           }
 

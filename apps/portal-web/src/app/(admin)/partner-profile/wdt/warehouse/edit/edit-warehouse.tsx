@@ -4,8 +4,8 @@ import { Loader2, Plus, Check, X } from "lucide-react";
 
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { FormSelect } from "@/components/forms/select";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
@@ -138,10 +138,8 @@ export function EditPortalWarehouseList() {
                   placeholder="仓库名"
                   label="仓库名"
                 />
-                <FormSelect
+                <FormCombobox
                   control={form.control}
-                  id="type"
-                  instanceId="type"
                   name="type"
                   options={[
                     { label: "普通仓", value: "NORMAL" },
@@ -149,7 +147,8 @@ export function EditPortalWarehouseList() {
                   ]}
                   placeholder="仓库属性"
                   label="仓库属性"
-                  className="text-sm"
+                  allowClear
+                  placeholderClassName="text-sm"
                 />
               </div>
               <DialogFooter className="gap-3 px-5 py-3">

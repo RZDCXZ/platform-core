@@ -14,4 +14,5 @@ export interface IMenuItem {
   badge?: string | number;
   disabled?: boolean;
   matchRegex?: string;
+  scrollable?: boolean;
 }

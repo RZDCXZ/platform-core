@@ -1,5 +1,5 @@
 {
-  "hash": "fd03bba59908bd5c13d9135f48041b7bdba40a78066d0ca07efd056e45cf6420",
+  "hash": "91691a0db1c1dfa5f8e7bae1c87833d6755c98d3c0ad2834a784fdb0e7b86d47",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -1733,18 +1733,6 @@
             }
           },
           {
-            "name": "reportIds",
-            "required": false,
-            "in": "query",
-            "description": "报告 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
             "name": "achievementIds",
             "required": false,
             "in": "query",
@@ -2058,18 +2046,6 @@
             "required": false,
             "in": "query",
             "description": "聊天主题 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "reportIds",
-            "required": false,
-            "in": "query",
-            "description": "报告 ID 数组",
             "schema": {
               "type": "array",
               "items": {
@@ -2514,18 +2490,6 @@
             "required": false,
             "in": "query",
             "description": "聊天主题 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "reportIds",
-            "required": false,
-            "in": "query",
-            "description": "报告 ID 数组",
             "schema": {
               "type": "array",
               "items": {
@@ -4291,18 +4255,6 @@
             "required": false,
             "in": "query",
             "description": "聊天主题 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "reportIds",
-            "required": false,
-            "in": "query",
-            "description": "报告 ID 数组",
             "schema": {
               "type": "array",
               "items": {
@@ -18718,9 +18670,9 @@
         "type": "string",
         "description": "来源",
         "enum": [
-          "User",
+          "USER",
           "AIOT",
-          "system"
+          "SYSTEM"
         ]
       },
       "DeviceLogType": {
@@ -18789,13 +18741,6 @@
           },
           "chatTopicIds": {
             "description": "聊天主题 ID 数组",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "reportIds": {
-            "description": "报告 ID 数组",
             "type": "array",
             "items": {
               "type": "string"
@@ -18905,13 +18850,6 @@
           },
           "chatTopicIds": {
             "description": "聊天主题 ID 数组",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "reportIds": {
-            "description": "报告 ID 数组",
             "type": "array",
             "items": {
               "type": "string"
@@ -19038,10 +18976,6 @@
             "type": "string",
             "description": "聊天主题 ID"
           },
-          "reportIds": {
-            "type": "string",
-            "description": "报告 ID"
-          },
           "achievementIds": {
             "type": "string",
             "description": "成就 ID"
@@ -19157,13 +19091,6 @@
           },
           "chatTopicIds": {
             "description": "聊天主题 ID 数组",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "reportIds": {
-            "description": "报告 ID 数组",
             "type": "array",
             "items": {
               "type": "string"
@@ -20421,13 +20348,6 @@
           },
           "chatTopicIds": {
             "description": "聊天主题 ID 数组",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "reportIds": {
-            "description": "报告 ID 数组",
             "type": "array",
             "items": {
               "type": "string"
@@ -22730,7 +22650,7 @@
           },
           "virtualDeviceId": {
             "type": "string",
-            "description": "用户id"
+            "description": "虚拟设备 id"
           },
           "userId": {
             "type": "string",

@@ -3,11 +3,17 @@ import { InjectModel } from "@nestjs/mongoose";
 import Debug from "debug";
 import { Model } from "mongoose";
 
+import {
+  Device,
+  DeviceDocument,
+  DeviceStatus,
+} from "src/device/entities/device.entity";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateDeviceGenRecordDto } from "./dto/create-device-gen-record.dto";
 import { ListDeviceGenRecordQuery } from "./dto/list-device-gen-record.dto";
 import { UpdateDeviceGenRecordDto } from "./dto/update-device-gen-record.dto";
+import { DeviceProvistionResult } from "./dto/update-device-provision.dto";
 import {
   DeviceGenRecord,
   DeviceGenRecordDocument,
@@ -35,6 +41,8 @@ export class DeviceGenRecordService {
   constructor(
     @InjectModel(DeviceGenRecord.name)
     private readonly deviceGenRecordModel: Model<DeviceGenRecordDocument>,
+    @InjectModel(Device.name)
+    private readonly deviceModel: Model<DeviceDocument>,
   ) {}
 
   async create(
@@ -85,5 +93,32 @@ export class DeviceGenRecordService {
 
   delete(id: string) {
     return this.deviceGenRecordModel.findByIdAndDelete(id).exec();
+  }
+
+  async updateDeviceProvistion(
+    genRecordId: string,
+  ): Promise<DeviceProvistionResult> {
+    const device = await this.deviceModel
+      .findOneAndUpdate(
+        {
+          genRecordId,
+          status: DeviceStatus.UNSPECIFIED,
+        },
+        {
+          status: DeviceStatus.WAITING,
+          statusUpdateAt: new Date(),
+        },
+        { new: true },
+      )
+      .exec();
+
+    if (!device) {
+      return null;
+    }
+
+    return {
+      sn: device.sn,
+      eid: device.eid,
+    };
   }
 }

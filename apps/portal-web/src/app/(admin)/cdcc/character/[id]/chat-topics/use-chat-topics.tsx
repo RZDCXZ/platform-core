@@ -26,7 +26,7 @@ import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
 interface HookProp {
   chatTopics: ChatTopicWithAccessPolicy[];
   accessPolicies: AccessPolicyListResult[];
-  chatTopicsId: string;
+  characterId: string;
   characterName: string;
   total: number;
   pageSize: number;
@@ -36,7 +36,7 @@ interface HookProp {
 
 const useHook = ({
   chatTopics,
-  chatTopicsId,
+  characterId,
   characterName,
   pageSize,
   pageIndex,
@@ -135,13 +135,13 @@ const useHook = ({
     if (!chatTopicInfo) {
       return;
     }
-    await setAccessPolicyInCharacters(chatTopicInfo, chatTopicsId);
+    await setAccessPolicyInCharacters(chatTopicInfo, characterId);
     showAccessPolicyOperation();
   };
 
   const handleSetDisplayOrder = async () => {
     const ids = sortList.map((item) => item.id ?? "");
-    await setDisplayOrder(ids, chatTopicsId);
+    await setDisplayOrder(ids, characterId);
     setShowSortChatTopicModal(false);
   };
 
@@ -170,7 +170,7 @@ const useHook = ({
       items: chatTopicsToProcess,
       processItem: async (item: unknown, index: number) => {
         const chatTopic = item as ChatTopicWithAccessPolicy;
-        await setAccessPolicyInCharacters(chatTopic, chatTopicsId, index);
+        await setAccessPolicyInCharacters(chatTopic, characterId, index);
       },
     };
   };

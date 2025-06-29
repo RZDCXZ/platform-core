@@ -1,7 +1,6 @@
 import { DatePicker, Input } from 'antd';
 
 import { SearchFormItem } from 'src/components/antd/search-form';
-import { PartnerSelect } from 'src/features/partner';
 import { DeleteStatusSelect } from 'src/features/push/common';
 import { PushProjectStatusSelect } from 'src/features/push/project';
 import { validateMongoId } from 'src/lib/validate';
@@ -15,7 +14,7 @@ export const pushProjectSearchItems: SearchFormItem[] = [
   },
   {
     label: '项目名',
-    name: 'name_like',
+    name: 'name',
     element: <Input placeholder="请输入项目名" allowClear />,
   },
   {
@@ -23,12 +22,6 @@ export const pushProjectSearchItems: SearchFormItem[] = [
     name: 'projectKey',
     element: <Input placeholder="请输入项目 KEY" allowClear />,
   },
-  {
-    label: '合作伙伴',
-    name: 'partner',
-    element: <PartnerSelect valueField="loginNsKey" placeholder="请选择合作伙伴" allowClear />,
-  },
-
   {
     label: '状态',
     name: 'status',

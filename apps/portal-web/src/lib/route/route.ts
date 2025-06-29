@@ -94,17 +94,14 @@ export const routes = {
         permissions: [permissions.cdcc.view],
       },
       chatTopics: {
-        show: {
-          path: "/cdcc/character",
-          permissions: [permissions.cdcc.view],
-        },
-        character: {
-          view: {
-            path: (chatTopics: string): string =>
-              `/cdcc/character/${chatTopics}/chat-topics`,
-            permissions: [permissions.cdcc.view],
-          },
-        },
+        path: (characterId: string): string =>
+          `/cdcc/character/${characterId}/chat-topics`,
+        permissions: [permissions.cdcc.view],
+      },
+      voices: {
+        path: (characterId: string): string =>
+          `/cdcc/character/${characterId}/voices`,
+        permissions: [permissions.cdcc.view],
       },
     },
     dce: {

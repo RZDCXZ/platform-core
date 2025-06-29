@@ -21,9 +21,9 @@ import { createLeads, type CreateLeadsDto } from "src/features/pms";
 import { getHomePageData } from "./action";
 
 interface IndexPageProps {
-  params: {
+  params: Promise<{
     lang: string;
-  };
+  }>;
 }
 
 async function submitForm(body: CreateLeadsDto) {
@@ -38,7 +38,11 @@ async function submitForm(body: CreateLeadsDto) {
   return true;
 }
 
-export default async function IndexPage({ params: { lang } }: IndexPageProps) {
+export default async function IndexPage(props: IndexPageProps) {
+  const params = await props.params;
+
+  const { lang } = params;
+
   const domain = settings.static.endpoint;
   const homePagePrimary = await getHomePageData(lang);
   const homePageSecondary = await getHomePageData(lang === "zh" ? "en" : "zh");

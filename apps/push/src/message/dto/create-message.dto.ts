@@ -1,105 +1,14 @@
-import { OmitType } from "@nestjs/swagger";
-import { Type } from "class-transformer";
-import {
-  IsBoolean,
-  IsMongoId,
-  IsNotEmpty,
-  IsOptional,
-  ValidateNested,
-} from "class-validator";
+import { ApiProperty, OmitType } from "@nestjs/swagger";
+import { Expose } from "class-transformer";
+import { IsBoolean, IsMongoId, IsNotEmpty } from "class-validator";
 
-import {
-  AppPushContentDoc,
-  EmailContentDoc,
-  InboxContentDoc,
-  MessageDoc,
-  SMSContentLanguageItemDoc,
-} from "../entities/message.entity";
-
-export class CreateAppPushContentDto extends OmitType(AppPushContentDoc, [
-  "channel",
-]) {
-  /**
-   * 渠道 ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  channelId!: string;
-}
-
-export class CreateInboxContentDto extends OmitType(InboxContentDoc, [
-  "channel",
-]) {
-  /**
-   * 渠道 ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  channelId!: string;
-}
-
-export class CreateSMSContentLanguageItem extends OmitType(
-  SMSContentLanguageItemDoc,
-  ["template"],
-) {
-  /**
-   * 短信模板ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  templateId!: string;
-}
-
-export class CreateSMSContentDto {
-  /**
-   * 渠道 ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  channelId!: string;
-
-  @IsNotEmpty()
-  @Type(() => CreateSMSContentLanguageItem)
-  @ValidateNested({ each: true })
-  languageItems!: CreateSMSContentLanguageItem[];
-}
-
-export class CreateEmailContentDto extends OmitType(EmailContentDoc, [
-  "channel",
-]) {
-  /**
-   * 渠道 ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  channelId!: string;
-}
-
-export class CreateMessageContentDto {
-  @IsOptional()
-  @Type(() => CreateAppPushContentDto)
-  @ValidateNested()
-  appPush?: CreateAppPushContentDto;
-
-  @IsOptional()
-  @Type(() => CreateInboxContentDto)
-  @ValidateNested()
-  inbox?: CreateInboxContentDto;
-
-  @IsOptional()
-  @Type(() => CreateSMSContentDto)
-  @ValidateNested()
-  sms?: CreateSMSContentDto;
-
-  @IsOptional()
-  @Type(() => CreateEmailContentDto)
-  @ValidateNested()
-  email?: CreateEmailContentDto;
-}
+import { MessageDoc } from "../entities/message.entity";
 
 export class CreateMessageDto extends OmitType(MessageDoc, [
   "project",
-  "contents",
+  "statusSummary",
+  "messageStatus",
+  "jobId",
   "updateBy",
   "deleteAt",
   "deleteBy",
@@ -109,20 +18,15 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
    */
   @IsNotEmpty()
   @IsMongoId()
-  projectId!: string;
+  @Expose({ name: "projectId" })
+  @ApiProperty({ name: "projectId" })
+  project!: string;
 
   /**
-   * 发布消息
+   * 是否发送状态，为 true 时发送消息，修改消息状态为 PENDING，为false时修改消息状态为 DRAFT，不发送消息
    */
-  @IsOptional()
+  @IsNotEmpty()
   @IsBoolean()
-  publish?: boolean;
-
-  /**
-   * 渠道特定内容
-   */
-  @IsOptional()
-  @Type(() => CreateMessageContentDto)
-  @ValidateNested()
-  contents?: CreateMessageContentDto;
+  @ApiProperty({ description: "是否发送状态" })
+  publish!: boolean;
 }

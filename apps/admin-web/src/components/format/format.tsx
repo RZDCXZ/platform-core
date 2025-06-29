@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type JSX } from 'react';
 
 import { toFixed } from 'src/lib/lang/number';
 import { ymd, ymdhms } from 'src/lib/lang/time';

@@ -135,7 +135,6 @@ const DeviceLogListPage: React.FC = () => {
           'virtualDeviceIds',
           'gearIds',
           'characterIds',
-          'reportIds',
           'achievementIds',
           'achievementTypeIds',
           'achievementProgressIds',

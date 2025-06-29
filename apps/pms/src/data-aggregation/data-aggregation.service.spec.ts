@@ -306,6 +306,37 @@ describe("DataAggregationService", () => {
           reseller: reseller[1],
         },
       },
+      // 异常出货数量：数值取自有"异常类型"的物理设备（UNSPECIFIED）+STOCK_OUT
+      {
+        name: "9",
+        eid: "eid-9",
+        sn: "sn-9",
+        sku: "sku-9",
+        mfr: deviceMfr[1],
+        series: deviceSeries[1],
+        seller: deviceSeller[1],
+        mfrWeek: "mfr-week-2",
+        status: DeviceStatus.UNSPECIFIED, // 关键点
+        stockState: {
+          status: DeviceStockStatus.STOCK_OUT,
+          reseller: reseller[1],
+        },
+      },
+      // 未指定数量：数值取自销售状态中的未指定（UNSPECIFIED）
+      {
+        name: "10",
+        eid: "eid-10",
+        sn: "sn-10",
+        sku: "sku-10",
+        mfr: deviceMfr[0],
+        series: deviceSeries[0],
+        seller: deviceSeller[0],
+        mfrWeek: "mfr-week-1",
+        status: DeviceStatus.UNSPECIFIED,
+        stockState: {
+          reseller: reseller[0],
+        },
+      },
     ];
 
     await deviceModel.insertMany(devicesDocs);
@@ -326,10 +357,11 @@ describe("DataAggregationService", () => {
         toBeDestroyed: 1,
         destroyed: 3,
         toBeReceived: 1,
-        abnormalShipped: 1,
+        abnormalShipped: 2,
         toBeShipped: 1,
         refundOnly: 2,
         usedAfterDestroyed: 1,
+        unAvailableStock: 2,
       },
     ]);
   });
@@ -354,6 +386,7 @@ describe("DataAggregationService", () => {
         toBeShipped: 5,
         refundOnly: 1,
         usedAfterDestroyed: 0,
+        unAvailableStock: 10,
       },
       {
         cutoffTime: dayjs.tz("2025-03-01 00:00", timezone).toDate(),
@@ -371,6 +404,7 @@ describe("DataAggregationService", () => {
         toBeShipped: 4,
         refundOnly: 0,
         usedAfterDestroyed: 0,
+        unAvailableStock: 8,
       },
       {
         cutoffTime: dayjs.tz("2025-02-28 15:00", timezone).toDate(),
@@ -388,6 +422,7 @@ describe("DataAggregationService", () => {
         toBeShipped: 3,
         refundOnly: 0,
         usedAfterDestroyed: 0,
+        unAvailableStock: 6,
       },
       {
         cutoffTime: dayjs.tz("2025-02-22 22:00", timezone).toDate(),
@@ -405,6 +440,7 @@ describe("DataAggregationService", () => {
         toBeShipped: 2,
         refundOnly: 0,
         usedAfterDestroyed: 0,
+        unAvailableStock: 4,
       },
     ];
 
@@ -460,6 +496,7 @@ describe("DataAggregationService", () => {
       toBeShipped: 5,
       refundOnly: 1,
       usedAfterDestroyed: 0,
+      unAvailableStock: 10,
     };
 
     const snapshot =
@@ -489,6 +526,7 @@ describe("DataAggregationService", () => {
         toBeShipped: 5,
         refundOnly: 1,
         usedAfterDestroyed: 0,
+        unAvailableStock: 10,
       },
       {
         cutoffTime: new Date(),
@@ -506,6 +544,7 @@ describe("DataAggregationService", () => {
         toBeShipped: 3,
         refundOnly: 0,
         usedAfterDestroyed: 0,
+        unAvailableStock: 5,
       },
     ];
 
@@ -535,6 +574,7 @@ describe("DataAggregationService", () => {
       toBeShipped: 5,
       refundOnly: 1,
       usedAfterDestroyed: 0,
+      unAvailableStock: 10,
     });
 
     const result = await dataAggregationService.getStockSnapshot(snapshot.id);
@@ -561,6 +601,7 @@ describe("DataAggregationService", () => {
       toBeShipped: 5,
       refundOnly: 1,
       usedAfterDestroyed: 0,
+      unAvailableStock: 10,
     });
 
     const updateDto = {
@@ -596,6 +637,7 @@ describe("DataAggregationService", () => {
       toBeShipped: 5,
       refundOnly: 1,
       usedAfterDestroyed: 0,
+      unAvailableStock: 10,
     });
 
     await dataAggregationService.deleteStockSnapshot(snapshot.id);
@@ -632,6 +674,7 @@ describe("DataAggregationService", () => {
                 toBeShipped: Math.floor(Math.random() * 40),
                 refundOnly: Math.floor(Math.random() * 10),
                 usedAfterDestroyed: Math.floor(Math.random() * 5),
+                unAvailableStock: Math.floor(Math.random() * 100),
               });
             }
           }

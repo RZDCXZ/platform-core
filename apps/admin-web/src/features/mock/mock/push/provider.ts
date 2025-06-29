@@ -1,236 +1,132 @@
 import { fakerZH_CN as faker } from '@faker-js/faker';
 
 import { listPushProjects } from 'src/features/push/project';
-import { createProvider, CreateProviderDto } from 'src/features/push/provider';
+import { createProvider, CreateProviderDto, ProviderType, ResetPeriod } from 'src/features/push/provider';
 
+const generateChannelConfigAndExtras = (type: string) => {
+  const smsEnabled = faker.datatype.boolean();
+  const marketSmsEnabled = faker.datatype.boolean();
+  const emailEnabled = faker.datatype.boolean();
+  const marketEmailEnabled = faker.datatype.boolean();
+
+  const channelConfig: any = {};
+  const extras: any = {};
+
+  // 公共基础配置生成
+  const baseChannelConfig = (enabled: boolean) => ({
+    reset: faker.helpers.arrayElement(['DAY', 'MONTH', 'NEVER']) as ResetPeriod,
+    enabled,
+    limit: faker.number.int({ min: 1, max: 10000 }),
+    used: faker.number.int({ min: 1, max: 10000 }),
+  });
+
+  // SMS 类型签名数量
+  const smsSignatures = (length: number) => Array.from({ length }, () => faker.string.sample());
+
+  // ALIYUN SMS 配置
+  const aliSmsExtras = () => ({
+    ACCESS_KEY_ID: faker.string.uuid(),
+    SECRET_KEY: faker.lorem.words(5),
+  });
+
+  // HUOSHANYUN SMS 配置
+  const huoShanSmsExtras = () => ({
+    SMS_ACCOUNT: faker.lorem.word(),
+    ACCESS_KEY_ID: faker.string.uuid(),
+    SECRET_KEY: faker.lorem.words(5),
+    ENCRYPTION_CONFIG_NAME: `ENC_CFG_${faker.string.alphanumeric(8).toUpperCase()}`,
+    ENCRYPTION_METHOD: faker.helpers.arrayElement(['AES256', 'RSA2048']),
+    ENCRYPTION_KEY: faker.lorem.words(5),
+    ENCRYPTION_SALT: faker.string.alphanumeric({ length: 16 }),
+  });
+
+  // Email  配置
+  const nodeMailerExtras = () => ({
+    SERVER_HOST: faker.internet.ipv4(),
+    SERVER_PORT: faker.number.int({ min: 1000, max: 65535 }).toString(),
+    ENABLE_ENCRYPTION: faker.datatype.boolean(),
+    ENABLE_AUTH: faker.datatype.boolean(),
+    USERNAME: faker.internet.userName(),
+    PASSWORD: faker.internet.password(),
+  });
+
+  // Postmark 配置
+  const postmarkExtras = () => ({
+    API_TOKEN: faker.string.alphanumeric({ length: 32, casing: 'mixed' }),
+  });
+
+  // 定义映射关系
+  const channelMapping: Record<string, { config: () => any; extra: () => any; supportedProviders?: ProviderType[] }> = {
+    sms: {
+      config: () => ({ ...baseChannelConfig(smsEnabled), signatures: smsSignatures(2) }),
+      extra: type === 'ALIYUN' ? aliSmsExtras : huoShanSmsExtras,
+      supportedProviders: ['ALIYUN', 'HUOSHANYUN'],
+    },
+    marketSms: {
+      config: () => ({ ...baseChannelConfig(marketSmsEnabled), signatures: smsSignatures(3) }),
+      extra: type === 'ALIYUN' ? aliSmsExtras : huoShanSmsExtras,
+      supportedProviders: ['ALIYUN', 'HUOSHANYUN'],
+    },
+    email: {
+      config: () => ({
+        ...baseChannelConfig(emailEnabled),
+        outbox: faker.internet.email(),
+      }),
+      extra: type === 'NODEMAILER' ? nodeMailerExtras : postmarkExtras,
+      supportedProviders: ['NODEMAILER', 'POSTMARK'],
+    },
+    marketEmail: {
+      config: () => ({
+        ...baseChannelConfig(marketEmailEnabled),
+        outbox: faker.internet.email(),
+      }),
+      extra: type === 'NODEMAILER' ? nodeMailerExtras : postmarkExtras,
+      supportedProviders: ['NODEMAILER', 'POSTMARK'],
+    },
+  };
+
+  // 动态构建配置
+  ['sms', 'marketSms', 'email', 'marketEmail'].forEach((channel) => {
+    const flagMap = {
+      sms: smsEnabled,
+      marketSms: marketSmsEnabled,
+      email: emailEnabled,
+      marketEmail: marketEmailEnabled,
+    };
+
+    const isActive = flagMap[channel];
+    const { supportedProviders } = channelMapping[channel];
+
+    if (isActive && (!supportedProviders || supportedProviders.includes(type as ProviderType))) {
+      channelConfig[channel] = channelMapping[channel].config();
+      extras[channel] = channelMapping[channel].extra();
+    }
+  });
+
+  return {
+    channelConfig,
+    extras: JSON.stringify(extras),
+  };
+};
 export const cookPushProviders = async (count: number = 20) => {
   const { result: projects } = await listPushProjects({ limit: 1000 });
   const projectIds = projects.map((project) => project.id);
   await Promise.all(
     Array.from({ length: count }).map(async () => {
+      const type = faker.helpers.arrayElement(['HUOSHANYUN', 'ALIYUN', 'NODEMAILER', 'POSTMARK']) as ProviderType;
       const dto: CreateProviderDto = {
-        type: faker.helpers.arrayElement(['JIGUANG', 'UMENG', 'HUOSHAN', 'ALI_YUN', 'NODE_MAILER', 'POSTMARK']),
+        type,
+        status: faker.helpers.arrayElement(['ENABLED', 'DISABLED', 'ERROR']),
         projectId: faker.helpers.arrayElement(projectIds),
         name: faker.company.name(),
         code: faker.string.uuid(),
-        auth: {
-          appKey: faker.string.uuid(),
-          appSecret: faker.string.uuid(),
-          masterSecret: faker.string.uuid(),
-          appId: faker.string.uuid(),
-          accessKeyId: faker.string.uuid(),
-          accessKeySecret: faker.string.uuid(),
-          serverKey: faker.string.uuid(),
-          certificates: [
-            {
-              environment: faker.helpers.arrayElement(['DEVELOPMENT', 'PRODUCTION']),
-              type: faker.helpers.arrayElement(['APNS', 'FCM']),
-              content: faker.string.uuid(),
-              password: faker.string.uuid(),
-            },
-          ],
-          extra: JSON.stringify({
-            key1: faker.string.uuid(),
-            key2: faker.string.numeric(5),
-            key3: faker.date.recent().toISOString(),
-          }),
-        },
-        channelConfig: {
-          appPush: {
-            enable: faker.datatype.boolean(),
-            ios: {
-              environment: faker.helpers.arrayElement(['DEVELOPMENT', 'PRODUCTION']),
-              bundleId: faker.internet.domainName(),
-              apnsCertificate: faker.string.uuid(),
-              certificatePassword: faker.internet.password(),
-            },
-            android: {
-              packageName: faker.internet.domainWord(),
-              vendors: {
-                xiaomi: {
-                  status: faker.helpers.arrayElement(['ACTIVE', 'INACTIVE', 'ERROR']),
-                  appName: faker.company.name(),
-                  enabled: faker.datatype.boolean(),
-                  priority: faker.number.int({ min: 1, max: 10 }),
-                  appId: faker.string.uuid(),
-                  appKey: faker.string.uuid(),
-                  appSecret: faker.string.uuid(),
-                  masterSecret: faker.string.uuid(),
-                  settings: JSON.stringify({
-                    key1: faker.string.uuid(),
-                    key2: faker.string.numeric(5),
-                  }),
-                  statusMessage: faker.lorem.sentence(),
-                },
-                huawei: {
-                  status: faker.helpers.arrayElement(['ACTIVE', 'INACTIVE', 'ERROR']),
-                  appName: faker.company.name(),
-                  enabled: faker.datatype.boolean(),
-                  priority: faker.number.int({ min: 1, max: 10 }),
-                  appId: faker.string.uuid(),
-                  appKey: faker.string.uuid(),
-                  appSecret: faker.string.uuid(),
-                  masterSecret: faker.string.uuid(),
-                  settings: JSON.stringify({
-                    key1: faker.string.uuid(),
-                    key2: faker.string.numeric(5),
-                  }),
-                  statusMessage: faker.lorem.sentence(),
-                },
-                oppo: {
-                  status: faker.helpers.arrayElement(['ACTIVE', 'INACTIVE', 'ERROR']),
-                  appName: faker.company.name(),
-                  enabled: faker.datatype.boolean(),
-                  priority: faker.number.int({ min: 1, max: 10 }),
-                  appId: faker.string.uuid(),
-                  appKey: faker.string.uuid(),
-                  appSecret: faker.string.uuid(),
-                  masterSecret: faker.string.uuid(),
-                  settings: JSON.stringify({
-                    key1: faker.string.uuid(),
-                    key2: faker.string.numeric(5),
-                  }),
-                  statusMessage: faker.lorem.sentence(),
-                },
-                vivo: {
-                  status: faker.helpers.arrayElement(['ACTIVE', 'INACTIVE', 'ERROR']),
-                  appName: faker.company.name(),
-                  enabled: faker.datatype.boolean(),
-                  priority: faker.number.int({ min: 1, max: 10 }),
-                  appId: faker.string.uuid(),
-                  appKey: faker.string.uuid(),
-                  appSecret: faker.string.uuid(),
-                  masterSecret: faker.string.uuid(),
-                  settings: JSON.stringify({
-                    key1: faker.string.uuid(),
-                    key2: faker.string.numeric(5),
-                  }),
-                  statusMessage: faker.lorem.sentence(),
-                },
-                meizu: {
-                  status: faker.helpers.arrayElement(['ACTIVE', 'INACTIVE', 'ERROR']),
-                  appName: faker.company.name(),
-                  enabled: faker.datatype.boolean(),
-                  priority: faker.number.int({ min: 1, max: 10 }),
-                  appId: faker.string.uuid(),
-                  appKey: faker.string.uuid(),
-                  appSecret: faker.string.uuid(),
-                  masterSecret: faker.string.uuid(),
-                  settings: JSON.stringify({
-                    key1: faker.string.uuid(),
-                    key2: faker.string.numeric(5),
-                  }),
-                  statusMessage: faker.lorem.sentence(),
-                },
-                honor: {
-                  status: faker.helpers.arrayElement(['ACTIVE', 'INACTIVE', 'ERROR']),
-                  appName: faker.company.name(),
-                  enabled: faker.datatype.boolean(),
-                  priority: faker.number.int({ min: 1, max: 10 }),
-                  appId: faker.string.uuid(),
-                  appKey: faker.string.uuid(),
-                  appSecret: faker.string.uuid(),
-                  masterSecret: faker.string.uuid(),
-                  settings: JSON.stringify({
-                    key1: faker.string.uuid(),
-                    key2: faker.string.numeric(5),
-                  }),
-                  statusMessage: faker.lorem.sentence(),
-                },
-                fcm: {
-                  enabled: faker.datatype.boolean(),
-                  projectId: faker.string.uuid(),
-                  applicationId: faker.string.uuid(),
-                  apiKey: faker.string.uuid(),
-                  messagingSenderId: faker.string.uuid(),
-                },
-              },
-            },
-            harmony: {
-              packageName: faker.internet.domainWord(),
-            },
-            strategy: {
-              defaultPriority: faker.number.int({ min: 1, max: 10 }),
-              timeToLive: faker.number.int({ min: 1, max: 3600 }),
-              maxCacheSize: faker.number.int({ min: 1, max: 1000 }),
-            },
-          },
-          sms: {
-            enabled: faker.datatype.boolean(),
-            signatures: faker.lorem.sentence(),
-            limits: {
-              maxLength: faker.number.int({ min: 1, max: 160 }),
-              dailyLimit: faker.number.int({ min: 1, max: 1000 }),
-              rateLimitPerMinute: faker.number.int({ min: 1, max: 60 }),
-            },
-            region: faker.location.country(),
-          },
-          email: {
-            enabled: faker.datatype.boolean(),
-            smtp: {
-              host: faker.internet.domainName(),
-              port: faker.number.int({ min: 1, max: 65535 }),
-              secure: faker.datatype.boolean(),
-              username: faker.internet.userName(),
-              password: faker.internet.password(),
-            },
-            sender: {
-              email: faker.internet.email(),
-              name: faker.company.name(),
-            },
-            templates: JSON.stringify({
-              welcome: faker.lorem.sentence(),
-              confirmation: faker.lorem.sentence(),
-              resetPassword: faker.lorem.sentence(),
-              notification: faker.lorem.sentence(),
-            }),
-            limits: {
-              maxAttachmentSize: faker.number.int({ min: 1, max: 1024 }),
-              dailyLimit: faker.number.int({ min: 1, max: 1000 }),
-              maxRecipients: faker.number.int({ min: 1, max: 100 }),
-            },
-          },
-          inbox: {
-            enabled: faker.datatype.boolean(),
-            defaultIcon: faker.image.avatar(),
-            defaultAction: faker.internet.url(),
-            maxRetention: faker.number.int({ min: 1, max: 365 }),
-            badgeEnabled: faker.datatype.boolean(),
-          },
-        },
-        extras: JSON.stringify({
-          key1: faker.string.uuid(),
-          key2: faker.string.numeric(5),
-          key3: faker.date.recent().toISOString(),
-        }),
+        ...generateChannelConfigAndExtras(type),
         contact: {
-          name: faker.company.name(),
+          name: faker.person.fullName(),
           phone: faker.phone.number(),
           email: faker.internet.email(),
           website: faker.internet.url(),
-          notes: faker.lorem.paragraph(),
-        },
-        quotas: {
-          appPush: {
-            reset: faker.helpers.arrayElement(['DAILY', 'MONTHLY', 'NEVER']),
-            limit: faker.number.int({ min: 1, max: 10000 }),
-            used: faker.number.int({ min: 0, max: 10000 }),
-          },
-          sms: {
-            reset: faker.helpers.arrayElement(['DAILY', 'MONTHLY', 'NEVER']),
-            limit: faker.number.int({ min: 1, max: 10000 }),
-            used: faker.number.int({ min: 0, max: 10000 }),
-          },
-          email: {
-            reset: faker.helpers.arrayElement(['DAILY', 'MONTHLY', 'NEVER']),
-            limit: faker.number.int({ min: 1, max: 10000 }),
-            used: faker.number.int({ min: 0, max: 10000 }),
-          },
-          inbox: {
-            reset: faker.helpers.arrayElement(['DAILY', 'MONTHLY', 'NEVER']),
-            limit: faker.number.int({ min: 1, max: 10000 }),
-            used: faker.number.int({ min: 0, max: 10000 }),
-          },
+          notes: faker.lorem.sentence(),
         },
       };
       await createProvider(dto);

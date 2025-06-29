@@ -15,11 +15,13 @@ function SMSTemplateInfoPage() {
           <Descriptions.Item label="所属项目">
             <Link to={`/push/projects/${smsTemplate?.project?.id}/info`}>{smsTemplate?.project?.name}</Link>
           </Descriptions.Item>
-          <Descriptions.Item label="提供商 ID">{smsTemplate.providerId ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="提供商 ID">
+            <Link to={`/push/providers/${smsTemplate?.provider?.id}/info`}>{smsTemplate?.provider?.id ?? '--'}</Link>
+          </Descriptions.Item>
           <Descriptions.Item label="提供商模版 ID">{smsTemplate.providerTemplateId ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="模版名称">{smsTemplate.name ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="模版类型">{toSMSTemplateTypeText(smsTemplate.type) ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="模版描述">{smsTemplate.description ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="模版类型">{toSMSTemplateTypeText(smsTemplate.type)}</Descriptions.Item>
-          <Descriptions.Item label="短信内容">{smsTemplate.content ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="创建人">
             <Link to={`/organization/user/${smsTemplate.createBy}/info`}>{smsTemplate.createBy}</Link>
           </Descriptions.Item>

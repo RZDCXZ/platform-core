@@ -3,6 +3,11 @@ import crypto from "crypto";
 import { lodash } from "@repo/ts-utils/lodash";
 import { NextResponse } from "next/server";
 
+import { listPresetResourceLabelByPartner } from "@/app/(admin)/action";
+import { fileTypeMap } from "@/app/(admin)/resources/constant";
+import { getMyInfo } from "@/features/auth";
+import { getPartner } from "@/features/partner";
+import { listResource, createResource } from "@/features/resource";
 import { getFileNameUUID, getFileSuffix, mutiload } from "@/lib/s3";
 
 import type { NextRequest } from "next/server";
@@ -12,21 +17,27 @@ export const POST = async (req: NextRequest) => {
   const body = Object.fromEntries(formData);
 
   const rawFile = body.file;
+  const isUrl = typeof rawFile === "string" && rawFile.startsWith("http");
   const dir = (body.dir as string) || "";
-  const hashFile = Boolean(body.hashFile || true);
+  const hashFile = body.hashFile === "true";
   const shouldDownload = body.download === "true";
+  const syncResource = body.syncResource === "true";
+  const labelKeys = (body.labelKeys as string) || "";
+  let md5Metadata = (body.md5Metadata as string) || undefined;
 
   try {
     let fileData: Blob | null = null;
     let name = "";
+    let contentType = "";
 
     if (rawFile instanceof File) {
-      // 传统上传
+      // Traditional upload
       fileData = rawFile;
       name = rawFile.name;
-    } else if (typeof rawFile === "string" && rawFile.startsWith("http")) {
-      if (!shouldDownload) {
-        // 不下载，只返回链接信息
+      contentType = rawFile.type;
+    } else if (isUrl) {
+      if (!shouldDownload && !syncResource) {
+        // Not downloading, just return link info
         return NextResponse.json({
           success: true,
           data: {
@@ -37,19 +48,18 @@ export const POST = async (req: NextRequest) => {
         });
       }
 
-      // 远程拉取资源
+      // Remote resource fetch
       const response = await fetch(rawFile);
       if (!response.ok) throw new Error("URL_FETCH_FAILED");
 
       const arrayBuffer = await response.arrayBuffer();
-      const contentType =
-        response.headers.get("content-type") || "application/octet-stream";
+      contentType = response.headers.get("content-type") || "";
 
       fileData = new Blob([arrayBuffer], { type: contentType });
       name = rawFile.split("/").pop() || getFileNameUUID();
     }
 
-    if (!fileData) {
+    if (!fileData && !md5Metadata) {
       return NextResponse.json(
         {
           success: false,
@@ -61,28 +71,94 @@ export const POST = async (req: NextRequest) => {
 
     const fileName = getFileNameUUID() + getFileSuffix(name);
     const objName = dir ? `${lodash.trim(dir, "/")}/${fileName}` : fileName;
-    let md5Metadata: string | undefined;
-    if (hashFile) {
+
+    // Calculate MD5 if hashFile is true OR syncResource is true
+    if (!md5Metadata && (hashFile || syncResource)) {
       const arrayBuffer = await (rawFile as File).arrayBuffer();
       const buffer = Buffer.from(arrayBuffer);
       md5Metadata = crypto.createHash("md5").update(buffer).digest("hex");
     }
 
-    const res = await mutiload({
-      objName,
-      file: fileData,
-      md5Metadata,
-    });
-
-    if (res.errCode === 1) {
-      return NextResponse.json({
-        success: false,
-        data: null,
-        error: {
-          code: "UPLOAD_FAILED",
-          message: "upload failed",
-        },
+    let fileUrl = "";
+    if (!isUrl) {
+      const res = await mutiload({
+        objName,
+        file: fileData,
+        md5Metadata,
       });
+
+      if (res.errCode === 1) {
+        return NextResponse.json({
+          success: false,
+          data: null,
+          error: {
+            code: "UPLOAD_FAILED",
+            message: "upload failed",
+          },
+        });
+      }
+      fileUrl = res.url || "";
+    } else {
+      fileUrl = rawFile;
+    }
+
+    // Handle resource sync if enabled
+
+    if (syncResource && md5Metadata) {
+      try {
+        // Get user scope to determine partner
+        const currentUser = await getMyInfo();
+        const partner = await getPartner(`loginNsKey:${currentUser.scope}`);
+
+        if (partner) {
+          // Check if resource already exists with this MD5 hash
+          const existingResources = await listResource({
+            key: [md5Metadata],
+            partnerId: partner.id,
+            limit: 1,
+          });
+          // If resource doesn't exist, create it
+          if (existingResources.result.length === 0) {
+            let labelIds: string[] = [];
+            // Convert labelKeys to labelIds if provided
+            if (labelKeys) {
+              const keys = labelKeys
+                .split(",")
+                .map((key) => key.trim())
+                .filter(Boolean);
+              if (keys.length > 0) {
+                const labels = await listPresetResourceLabelByPartner(keys);
+                if (labels.success && labels.data) {
+                  labelIds = labels.data.map((label) => label.id);
+                }
+              }
+            }
+
+            // Remove file extension from name for resource sync
+            const nameWithoutExtension =
+              name.split(".").slice(0, -1).join(".") || name;
+
+            // Determine content type with proper file extension handling
+            if (!contentType || contentType === "application/octet-stream") {
+              const extension = name.split(".").pop()?.toLowerCase();
+              contentType = fileTypeMap[extension || "default"];
+            }
+
+            // Create new resource
+            await createResource({
+              partnerId: partner.id,
+              key: md5Metadata,
+              name: nameWithoutExtension,
+              url: fileUrl || "",
+              contentType,
+              labelIds: labelIds.length > 0 ? labelIds : undefined,
+            });
+          }
+        }
+      } catch (syncError) {
+        // Log sync error but don't fail the upload
+        console.error("Resource sync error:", syncError);
+      }
     }
 
     return NextResponse.json({
@@ -90,7 +166,8 @@ export const POST = async (req: NextRequest) => {
       data: {
         name,
         key: objName,
-        url: res.url || "",
+        url: fileUrl,
+        hash: md5Metadata || "",
       },
     });
   } catch (error) {

@@ -125,7 +125,7 @@ function LoginAuth() {
               label="企业"
               control={form.control}
               name="scope"
-              placeholder="请输入 scope"
+              placeholder="请输入正确的企业组织 ID"
             />
           ) : null}
         </div>

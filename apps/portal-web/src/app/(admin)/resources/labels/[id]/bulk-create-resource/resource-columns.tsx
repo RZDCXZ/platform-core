@@ -6,6 +6,11 @@ import { createColumnHelper, EditableCellInput } from "@/components/data-table";
 import type { UpdateFieldDto } from "@/components/data-table";
 import { FilePreview } from "@/components/file-preview";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 import { importResourceItemSchema } from "./schema";
 import { ResourceCreationState } from "./types";
@@ -28,6 +33,9 @@ export const ResourceCreationMap = {
   [ResourceCreationState.FAILED]: {
     // icon: <XCircle className="text-error/70!" size={16} />,
     text: "失败",
+  },
+  [ResourceCreationState.EXISTS]: {
+    text: "资源已存在",
   },
 };
 
@@ -74,20 +82,6 @@ export const getResourceCreationColumns = ({
       />
     ),
   }),
-  columnHelper.accessor("key", {
-    header: "资源 KEY",
-    cell: ({ cell, row, table }) => (
-      <EditableCellInput
-        columnId="key"
-        error={cell.row.original.errors?.key}
-        rowIndex={row.index}
-        schema={importResourceItemSchema.shape.key}
-        table={table}
-        updateField={handleUpdate}
-        value={cell.getValue()}
-      />
-    ),
-  }),
   columnHelper.accessor("contentType", {
     header: "文件类型",
     cell: ({ cell, row, table }) => (
@@ -107,7 +101,16 @@ export const getResourceCreationColumns = ({
     cell: ({ getValue }) => (
       <div className="flex items-center gap-1">
         {/* {ResourceCreationMap[value].icon} */}
-        <span>{ResourceCreationMap[getValue()].text}</span>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <span>{ResourceCreationMap[getValue()].text}</span>
+          </TooltipTrigger>
+          <TooltipContent>
+            {ResourceCreationMap[getValue()].text === "资源已存在"
+              ? "该资源已存在，如果需要重新上传，请先删除原有的文件资源"
+              : ResourceCreationMap[getValue()].text}
+          </TooltipContent>
+        </Tooltip>
       </div>
     ),
   }),

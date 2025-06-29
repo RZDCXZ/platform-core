@@ -1,10 +1,9 @@
-import { message, Spin } from 'antd';
+import { Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { Outlet, UIMatch, useMatches, useParams } from 'react-router-dom';
 
 import DetailLayout, { OperatorProps } from 'src/components/detail-layout';
-import { getDeliveryRecord, PushDeliveryRecord, recallDeliveryRecord } from 'src/features/push/delivery-record';
-import { getErrorMessage } from 'src/features/push/message/form';
+import { getDeliveryRecord, PushDeliveryRecord } from 'src/features/push/delivery-record';
 import { ymdhms } from 'src/lib/lang/time';
 import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
 
@@ -30,31 +29,31 @@ const DeliveryRecordDetailLayout: React.FC<PushDeliveryRecordDetailLayoutProps> 
   const findMatch = matches.find((match) => match.pathname.includes(id));
   const menuItems = getMenuItems(entities, findMatch.pathname + '/');
 
-  const isStatusValidForRecall = ['SENDING', 'PENDING', 'DELIVERED'].includes(data?.status ?? '');
+  // const isStatusValidForRecall = ['SENDING', 'PENDING', 'DELIVERED'].includes(data?.status ?? '');
   //撤回消息
-  const handleRecall = async (id: string) => {
-    try {
-      // 执行异步操作
-      await recallDeliveryRecord(id);
-      // 撤回成功后显示成功提示
-      message.success('撤回成功');
-      getDeliveryRecordsDetail();
-    } catch (error) {
-      // 捕获错误并显示错误提示
-      const translatedErrors = getErrorMessage(error.code || '');
-      message.error(translatedErrors || '发送失败，请重试');
-    }
-  };
+  // const handleRecall = async (id: string) => {
+  //   try {
+  //     // 执行异步操作
+  //     await recallDeliveryRecord(id);
+  //     // 撤回成功后显示成功提示
+  //     message.success('撤回成功');
+  //     getDeliveryRecordsDetail();
+  //   } catch (error) {
+  //     // 捕获错误并显示错误提示
+  //     const translatedErrors = getErrorMessage(error.code || '');
+  //     message.error(translatedErrors || '发送失败，请重试');
+  //   }
+  // };
   const operators: OperatorProps[] = [
-    {
-      customOp: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
-        <a rel="noopener noreferrer" onClick={(event) => handleRecall(data.id)}>
-          撤回
-        </a>
-      ),
-      disabled: !isStatusValidForRecall,
-    },
+    // {
+    //   customOp: (
+    //     // eslint-disable-next-line jsx-a11y/anchor-is-valid
+    //     <a rel="noopener noreferrer" onClick={(event) => handleRecall(data.id)}>
+    //       撤回
+    //     </a>
+    //   ),
+    //   disabled: !isStatusValidForRecall,
+    // },
   ];
   // 请求未结束
   if (loading) return <Spin />;
@@ -67,8 +66,8 @@ const DeliveryRecordDetailLayout: React.FC<PushDeliveryRecordDetailLayoutProps> 
           content: '投递记录 ' + data.id.toString(),
         }}
         time={{
-          createAt: data.createdAt && ymdhms(data.createdAt),
-          updateAt: data.updatedAt && ymdhms(data.updatedAt),
+          createAt: data.createAt && ymdhms(data.createAt),
+          updateAt: data.updateAt && ymdhms(data.updateAt),
         }}
         operators={operators}
       />

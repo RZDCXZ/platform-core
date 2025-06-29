@@ -7,7 +7,7 @@ import { FormProvider } from "react-hook-form";
 
 import { useStockItem } from "@/app/(admin)/stock/items/use-stock-item";
 import { BatchActionModal } from "@/components/batch-action-modal";
-import { FormSelect } from "@/components/forms/select";
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -101,10 +101,8 @@ export function UpdateStockStatus() {
               <div className="grow overflow-y-auto px-4 pt-5">
                 {statusToUpdate?.value === "STOCK_OUT" && (
                   <div className="border-border flex flex-col gap-6 border-b pb-6">
-                    <FormSelect
+                    <FormCombobox
                       control={control}
-                      id="outboundType"
-                      instanceId="outboundType"
                       name="outboundType"
                       options={stockTxnOutboundTypeUiList.map((item) => ({
                         label: item.text,
@@ -112,11 +110,11 @@ export function UpdateStockStatus() {
                       }))}
                       placeholder="请选择"
                       label="出库类型"
+                      allowClear
+                      placeholderClassName="text-sm"
                     />
-                    <FormSelect
+                    <FormCombobox
                       control={control}
-                      id="resellerId"
-                      instanceId="resellerId"
                       name="resellerId"
                       options={resellers.map((item) => ({
                         label: item.name,
@@ -124,6 +122,9 @@ export function UpdateStockStatus() {
                       }))}
                       placeholder="请选择"
                       label="经销商"
+                      searchAble
+                      allowClear
+                      placeholderClassName="text-sm"
                     />
                   </div>
                 )}

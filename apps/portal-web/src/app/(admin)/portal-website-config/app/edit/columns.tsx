@@ -2,16 +2,17 @@
 
 import { Trash2 } from "lucide-react";
 
-import type { UpdateFieldDto } from "@/components/data-table";
 import {
   createColumnHelper,
   EditableCellInput,
-  EditableCellSelect,
+  EditableCellCombobox,
+  type UpdateFieldDto,
 } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import type { PortalApp } from "@/features/portal-website-config";
+import { PresetLabelKey } from "@/features/resource-label";
 import { permissions } from "@/lib/route";
 
 import { portalAppEditSchema } from "./schema";
@@ -29,6 +30,8 @@ export const getPortalAppEditColumns = ({
     cell: ({ row, getValue, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
+        presetLabelKeys={[PresetLabelKey.PORTAL_APP_ICON]}
+        syncResource
         columnId="icon"
         editorProps={{
           defaultFiles: getValue() ? [getValue()] : [],
@@ -40,6 +43,8 @@ export const getPortalAppEditColumns = ({
         schema={portalAppEditSchema.shape.icon}
         table={table}
         updateField={handleUpdate}
+        uploadInputClassName="w-19 h-19 bg-[#1E23281A] border-0"
+        uploadItemClassName="w-19 h-19 border-0"
       />
     ),
   }),
@@ -117,22 +122,21 @@ export const getPortalAppEditColumns = ({
     header: "是否上线",
     size: 100,
     cell: ({ cell, row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="showInList"
         editorProps={{
           options: [
             { label: "是", value: "true" },
             { label: "否", value: "false" },
           ],
-          className: "w-full w-[100px]!",
         }}
         rowIndex={row.index}
         schema={portalAppEditSchema.shape.showInList}
         table={table}
         updateField={handleUpdate}
         value={cell.getValue() ? "true" : "false"}
-        valueTransForm={(v) => v === "true"}
-        valueTransformForTable={(v) => v === "true"}
+        valueTransForm={(v: unknown) => (v as string) === "true"}
+        valueTransformForTable={(v: unknown) => v as boolean}
       />
     ),
   }),

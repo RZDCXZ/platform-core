@@ -1,6 +1,5 @@
 import { faker } from "@faker-js/faker";
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
-import { getPartner } from "@haivivi/portal-sdk-ts-fetch";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
@@ -27,6 +26,10 @@ import {
   RecipientSchema,
 } from "src/recipient/entities/recipient.entity";
 import { RecipientService } from "src/recipient/recipient.service";
+import {
+  SMSTemplate,
+  SMSTemplateSchema,
+} from "src/sms-template/entities/sms-template.entity";
 
 import { DeviceService } from "./device.service";
 import { CreateDeviceDto } from "./dto/create-device.dto";
@@ -35,29 +38,21 @@ import { Device, DeviceSchema } from "./entities/device.entity";
 
 const userId = new ObjectId().toString();
 
-const mockProvider = (projectId: string): CreateProviderDto => ({
-  projectId,
+const mockProvider = (project: string): CreateProviderDto => ({
+  project,
   name: faker.string.alphanumeric(),
   type: faker.helpers.arrayElement([
-    ProviderType.JIGUANG,
-    ProviderType.UMENG,
-    ProviderType.HUOSHAN,
+    ProviderType.ALIYUN,
+    ProviderType.HUOSHANYUN,
+    ProviderType.NODEMAILER,
+    ProviderType.POSTMARK,
   ]),
   code: faker.string.alphanumeric(),
-  auth: {
-    appKey: faker.string.alphanumeric(),
-    appSecret: faker.string.alphanumeric(),
-    appId: faker.string.alphanumeric(),
-    masterSecret: faker.string.alphanumeric(),
-    accessKeyId: faker.string.alphanumeric(),
-    accessKeySecret: faker.string.alphanumeric(),
-  },
   createBy: new ObjectId().toString(),
 });
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   projectKey,
-  partner: "haivivi.cn",
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -65,22 +60,11 @@ const mockProject = (projectKey: string): CreateProjectDto => ({
   createBy: new ObjectId().toString(),
 });
 
-const mockRecipient = (projectId: string): CreateRecipientDto => ({
+const mockRecipient = (project: string): CreateRecipientDto => ({
   userId,
-  projectId,
+  project,
   email: faker.internet.email(),
   phone: faker.phone.number(),
-  language: [],
-  tags: [faker.string.alphanumeric()],
-  preferences: {
-    notification: {
-      allowedNotificationTags: ["a"],
-      blockedNotificationTags: ["b"],
-      doNotDisturbStart: faker.date.past(),
-      doNotDisturbEnd: faker.date.future(),
-      doNotDisturbTimeZone: "Asia/Shanghai",
-    },
-  },
   createBy: new ObjectId().toString(),
 });
 
@@ -97,10 +81,6 @@ const mockDevice = (
   createBy: new ObjectId().toString(),
 });
 
-jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
-  getPartner: jest.fn(),
-}));
-
 jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getNamespace: jest.fn(),
   getUser: jest.fn(),
@@ -116,6 +96,7 @@ describe("DeviceService", () => {
   let projectModel: Model<Project>;
   let providerModel: Model<Provider>;
   let recipientModel: Model<Recipient>;
+  let smsTemplateModel: Model<SMSTemplate>;
 
   const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-push-device-test`;
 
@@ -133,6 +114,10 @@ describe("DeviceService", () => {
       Recipient.name,
       RecipientSchema,
     );
+    smsTemplateModel = mongoConnection.model<SMSTemplate>(
+      SMSTemplate.name,
+      SMSTemplateSchema,
+    );
 
     // 创建测试模块
     const module: TestingModule = await Test.createTestingModule({
@@ -141,6 +126,10 @@ describe("DeviceService", () => {
         {
           provide: getModelToken(Device.name),
           useValue: deviceModel,
+        },
+        {
+          provide: getModelToken(SMSTemplate.name),
+          useValue: smsTemplateModel,
         },
         ProjectService,
         {
@@ -164,13 +153,6 @@ describe("DeviceService", () => {
     projectService = module.get<ProjectService>(ProjectService);
     providerService = module.get<ProviderService>(ProviderService);
     recipientService = module.get<RecipientService>(RecipientService);
-
-    (getPartner as jest.Mock).mockResolvedValue({
-      data: {},
-      response: {
-        status: 200,
-      },
-    });
 
     (getUser as jest.Mock).mockResolvedValue({
       data: {

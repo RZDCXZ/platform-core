@@ -12,12 +12,10 @@ export class LoadRecipientMiddleware implements NestMiddleware {
 
   getRecipientId(req: Request): string | undefined {
     const match = req.originalUrl.match(/recipients\/([^\/]+)/);
-    if (match) {
-      return match[1];
-    }
+    return match && match[1] ? decodeURIComponent(match[1]) : undefined;
   }
 
-  async use(req: Request, res: Response, next: NextFunction) {
+  async use(req: Request, _res: Response, next: NextFunction) {
     const recipientId = req.body.recipientId || this.getRecipientId(req);
     let recipient: Recipient | undefined;
     if (recipientId) {

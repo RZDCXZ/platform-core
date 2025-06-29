@@ -7,13 +7,8 @@ import { useForm } from "react-hook-form";
 
 import type { SortingState, UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
-import {
-  CharacterTypeEnum,
-  type Character,
-  type Tag,
-  type TunedLLM,
-} from "@/features/character";
-import { toGenderName } from "@/features/character/dto";
+import { type Character, type Tag, type TunedLLM } from "@/features/character";
+import { toGenderName, toTypeName } from "@/features/character/dto";
 import type { DeviceSeries } from "@/features/device-series";
 import type { Voice } from "@/features/voice";
 import {
@@ -70,6 +65,19 @@ const useHook = ({
   const [canEdit, setCanEdit] = useState<boolean>(false);
   const [character, setCharacter] = useState<Character | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<boolean>(false);
+  const typeOptions = useMemo(
+    () => [
+      {
+        label: toTypeName("IP"),
+        value: "IP",
+      },
+      {
+        label: toTypeName("PRESET"),
+        value: "PRESET",
+      },
+    ],
+    [],
+  );
   const genderOptions = useMemo(
     () => [
       {
@@ -229,6 +237,7 @@ const useHook = ({
     resolver: zodResolver(createCharacterSchema),
     defaultValues: {
       name: "",
+      type: undefined,
     },
   });
   const {
@@ -241,7 +250,6 @@ const useHook = ({
     setIsLoading(true);
     const response = await createCharacterAction({
       ...data,
-      type: CharacterTypeEnum.IP,
     });
     if (response.success) {
       toaster.success("角色创建成功");
@@ -315,6 +323,7 @@ const useHook = ({
     voiceOptions,
     tagOptions,
     genderOptions,
+    typeOptions,
     tunedLlmOptions,
     characters,
     handleSortChange,

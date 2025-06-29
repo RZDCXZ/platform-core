@@ -23,11 +23,14 @@ const useHook = ({ resource, labels, id }: HookProp) => {
   const toaster = useToast();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [showDuplicateConfirm, setShowDuplicateConfirm] = useState(false);
+  const [pendingData, setPendingData] = useState<EditResourceSchemaType | null>(
+    null,
+  );
   const labelOptions = useMemo(
     () =>
       labels
         .filter((item) => item.id)
-
         .map((label) => ({
           label: label.name,
           value: label.id,
@@ -63,6 +66,10 @@ const useHook = ({ resource, labels, id }: HookProp) => {
     if (response.success) {
       toaster.success("资源已更新");
       router.push(routes.apps.resource.index.path);
+    } else if (response.errorCode === "DUPLICATE_PARTNER_KEY") {
+      // 出现重复key错误时，显示确认对话框
+      setPendingData(data);
+      setShowDuplicateConfirm(true);
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
@@ -70,6 +77,32 @@ const useHook = ({ resource, labels, id }: HookProp) => {
     }
     setIsLoading(false);
   });
+
+  const handleOverwrite = async () => {
+    if (!pendingData) return;
+
+    setIsLoading(true);
+    setShowDuplicateConfirm(false);
+
+    const response = await updqateResourceById(resource.id, {
+      ...pendingData,
+      overwrite: true,
+    });
+    if (response.success) {
+      toaster.success("资源覆盖成功");
+      router.push(routes.apps.resource.index.path);
+    } else {
+      toaster.error(response.message || "资源覆盖失败");
+    }
+
+    setIsLoading(false);
+    setPendingData(null);
+  };
+
+  const handleCancelOverwrite = () => {
+    setShowDuplicateConfirm(false);
+    setPendingData(null);
+  };
 
   const handleCancel = () => {
     router.back();
@@ -83,6 +116,10 @@ const useHook = ({ resource, labels, id }: HookProp) => {
     resource,
     isLoading,
     labelOptions,
+    showDuplicateConfirm,
+    handleOverwrite,
+    handleCancelOverwrite,
+    pendingData,
   };
 };
 

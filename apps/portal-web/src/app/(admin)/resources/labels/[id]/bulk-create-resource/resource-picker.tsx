@@ -18,13 +18,21 @@ function ResourcePicker() {
             setResourcesTobeCreate(
               files
                 .filter((item) => item instanceof File)
-                .map((file) => ({
-                  file,
-                  name: file.name,
-                  contentType: file.type,
-                  key: "",
-                  state: ResourceCreationState.WAITING,
-                })),
+                .map((file) => {
+                  let fileType = file.type;
+                  if (!fileType) {
+                    fileType = file.name.toLowerCase().endsWith(".riv")
+                      ? "application/rive"
+                      : "application/octet-stream";
+                  }
+                  return {
+                    file,
+                    name: file.name.split(".").slice(0, -1).join("."),
+                    contentType: fileType,
+                    key: "",
+                    state: ResourceCreationState.WAITING,
+                  };
+                }),
             );
             return false;
           }}

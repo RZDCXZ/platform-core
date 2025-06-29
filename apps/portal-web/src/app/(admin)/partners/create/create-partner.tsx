@@ -3,8 +3,8 @@
 import { Loader2, Save, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { FormSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
@@ -26,21 +26,17 @@ function CreatePartner() {
               name="name"
               control={form.control}
             />
-            <FormSelect
-              className="w-full border-0 text-base"
+            <FormCombobox
+              classNames="w-full text-base"
               control={form.control}
               data-cy="partner-login-ns-key"
-              id="loginNsKey"
-              instanceId="loginNsKey"
               name="loginNsKey"
               options={scopeOptions}
               placeholder="请选择"
               label="登录命名空间"
-              classNames={{
-                placeholder: () => "text-sm! text-foreground/40!",
-                singleValue: () => "text-foreground! text-sm",
-                input: () => "[&>input]:h-0!",
-              }}
+              allowClear
+              searchAble
+              placeholderClassName="text-sm"
             />
             <FormInput
               label="登录邮箱域"

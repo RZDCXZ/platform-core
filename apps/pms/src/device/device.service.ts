@@ -60,7 +60,7 @@ export class DeviceService {
   async create(createDto: CreateDeviceDto): Promise<DeviceDocument> {
     const createdDevice = new this.deviceModel({
       ...changeDto(createDto),
-      status: DeviceStatus.WAITING,
+      status: DeviceStatus.UNSPECIFIED,
     });
     return createdDevice.save();
   }
@@ -419,9 +419,20 @@ export class DeviceService {
                   case: {
                     $and: [
                       {
-                        $eq: [
-                          statusFromDto || { $ifNull: ["$status", null] },
-                          DeviceStatus.WAITING,
+                        $or: [
+                          // status 为 WAITING 或 UNSPECIFIED
+                          {
+                            $eq: [
+                              statusFromDto || { $ifNull: ["$status", null] },
+                              DeviceStatus.WAITING,
+                            ],
+                          },
+                          {
+                            $eq: [
+                              statusFromDto || { $ifNull: ["$status", null] },
+                              DeviceStatus.UNSPECIFIED,
+                            ],
+                          },
                         ],
                       },
                       {

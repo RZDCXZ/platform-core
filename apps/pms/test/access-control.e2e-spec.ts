@@ -13,6 +13,7 @@ import { AccessControlModule, PmsAccessControlGuard } from "src/access-control";
 import { AuthModule, JwtAuthGuard } from "src/auth";
 import { settings } from "src/config";
 import { DeviceModule } from "src/device";
+import { DeviceGenRecordModule } from "src/device-gen-record";
 import { HelloController } from "src/hello.controller";
 import { MaterialModule } from "src/material";
 import { ProductModule, ProductService } from "src/product";
@@ -34,6 +35,7 @@ describe("Access control (e2e)", () => {
         ProductModule,
         MaterialModule,
         DeviceModule,
+        DeviceGenRecordModule,
         ResellerModule,
         JwtModule.register({
           global: true,
@@ -71,6 +73,8 @@ describe("Access control (e2e)", () => {
               "GET, /products/*": "pms:user",
               "GET, /devices": "pms:device_manager",
               "GET, /resellers": "!pms:user",
+              "POST, /device-gen-records/*/\\@provistion":
+                "sys:manufacturer-bot",
             });
           return accessControlService;
         },
@@ -199,5 +203,60 @@ describe("Access control (e2e)", () => {
         )}`,
       )
       .expect(403);
+  });
+
+  it("access control for device provision api", async () => {
+    const genRecordId = "test-gen-record-123";
+
+    // 无权限 - 没有 sys:manufacturer-bot 角色
+    await request(app.getHttpServer())
+      .post(`/device-gen-records/${genRecordId}/@provistion`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .set(
+        "Authorization",
+        `Bearer ${jwtService.sign(
+          { roles: ["pms:user"] },
+          {
+            expiresIn: "10s",
+            subject: "xxxx",
+          },
+        )}`,
+      )
+      .expect(403);
+
+    // 有权限 - sys:manufacturer-bot 角色
+    await request(app.getHttpServer())
+      .post(`/device-gen-records/${genRecordId}/@provistion`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .set(
+        "Authorization",
+        `Bearer ${jwtService.sign(
+          { roles: ["sys:manufacturer-bot"] },
+          {
+            expiresIn: "10s",
+            subject: new Types.ObjectId().toString(),
+          },
+        )}`,
+      )
+      .expect(404); // 期望 404 因为设备不存在，但权限检查通过了
+
+    // super 用户应该也有权限
+    await request(app.getHttpServer())
+      .post(`/device-gen-records/${genRecordId}/@provistion`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .set(
+        "Authorization",
+        `Bearer ${jwtService.sign(
+          { super: true },
+          {
+            expiresIn: "10s",
+            subject: new Types.ObjectId().toString(),
+          },
+        )}`,
+      )
+      .expect(404); // 期望 404 因为设备不存在，但权限检查通过了
   });
 });

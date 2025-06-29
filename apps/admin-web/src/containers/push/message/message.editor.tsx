@@ -1,4 +1,5 @@
-import { Button, DatePicker, Form, Input, message, Space, Spin } from 'antd';
+import { App, Button, DatePicker, Form, Input, Space, Spin } from 'antd';
+import { isMongoId } from 'class-validator';
 import dayjs from 'dayjs';
 import { isArray } from 'lodash';
 import { useEffect, useState } from 'react';
@@ -8,12 +9,12 @@ import { styled } from 'styled-components';
 import {
   apiErrorMap,
   createMessage,
+  EmailMsgChannelConfig,
   getMessage,
   Message,
-  MessageContent,
-  RecipientInput,
-  toMessageChannel,
-  toMessageChannelFields,
+  MktEmailMsgChannelConfig,
+  MktSmsMsgChannelConfig,
+  SmsMsgChannelConfig,
   updateMessage,
 } from 'src/features/push/message';
 import { ProjectSelect } from 'src/features/push/project';
@@ -23,6 +24,7 @@ import MessageChannelsForm from './message.channels.form';
 import MessageSendModal from './message.sendModal';
 
 const MessageEditor: React.FC = () => {
+  const { message } = App.useApp();
   const navigate = useNavigate();
   const location = useLocation();
   const params = useParams();
@@ -51,8 +53,20 @@ const MessageEditor: React.FC = () => {
   };
 
   // show modal
-  const showSendModal = () => {
-    setIsModalVisible(true);
+  const showSendModal = async () => {
+    try {
+      // Validate all fields before showing the modal
+      await form.validateFields();
+      // Additional validation for channelConfig
+      const values = form.getFieldsValue();
+      if (!values.channelConfig || values.channelConfig.length === 0) {
+        message.error('请至少添加一个渠道类型');
+        return;
+      }
+      setIsModalVisible(true);
+    } catch (error) {
+      // Errors will be shown in the form fields automatically
+    }
   };
 
   const handleOk = async () => {
@@ -65,56 +79,104 @@ const MessageEditor: React.FC = () => {
     setIsModalVisible(false); // 关闭弹窗
   };
 
-  const onFailure = (err: ApiError) => {
-    const ne = passPushApiErrors(err, apiErrorMap);
-    if (ne.keys) {
-      ne.keys.forEach((key) =>
-        form.setFields([{ name: key.includes('.') ? key.split('.') : key, errors: [ne.message[key]] }])
-      );
+  // Extract error handling helpers
+  const setFieldError = (fieldPath: string | string[], errorMessage: string) => {
+    const fieldName = Array.isArray(fieldPath) ? fieldPath : fieldPath.includes('.') ? fieldPath.split('.') : fieldPath;
+    form.setFields([{ name: fieldName, errors: [errorMessage] }]);
+  };
+
+  const showGlobalError = (errorMessage: string) => {
+    message.error(errorMessage);
+  };
+
+  const parseFieldPath = (key: string): string[] => {
+    // Handle array notation like channelConfig[0].signature
+    return key.replace(/\[(\d+)\]/g, '.$1').split('.');
+  };
+
+  const handleChannelConfigError = (key: string, errorMessage: string) => {
+    if (key.includes('[') && key.includes(']')) {
+      const fieldPath = parseFieldPath(key);
+      setFieldError(fieldPath, errorMessage);
     } else {
-      message.error(ne.message as string);
+      showGlobalError(`Channel configuration error: ${errorMessage}`);
     }
   };
 
+  const handleFieldError = (key: string, errorMessage: string) => {
+    const fieldPath = parseFieldPath(key);
+    setFieldError(fieldPath, errorMessage || 'Validation failed');
+  };
+
+  const onFailure = (err: ApiError) => {
+    const ne = passPushApiErrors(err, apiErrorMap);
+
+    if (!ne.keys) {
+      // No specific field errors, show general error
+      const errorMessage = (ne.message as string) || err.message || 'Operation failed, please try again';
+      showGlobalError(errorMessage);
+      return;
+    }
+
+    // Process specific field errors
+    ne.keys.forEach((key) => {
+      const errorMessage = ne.message[key] || err.message;
+
+      if (key.startsWith('channelConfig')) {
+        handleChannelConfigError(key, errorMessage);
+      } else if (key === 'general') {
+        showGlobalError(ne.message[key]);
+      } else {
+        handleFieldError(key, errorMessage);
+      }
+    });
+  };
+
   const handleFinished = async (values: any, publish?: boolean) => {
-    let contents: MessageContent = {};
-    const { contents: originalContents, recipients, ...rest } = values;
+    let channelConfig: any[] = [];
+    const { channelConfig: originalContents, recipient, ...rest } = values;
 
     if (originalContents) {
-      originalContents.forEach((content) => {
-        if (!content || !content.channelType) return;
-        const { channelType, channel, ...rest } = content;
-        const c = { ...rest };
-        contents = {
-          ...contents,
-          ...{ [toMessageChannelFields(channelType)]: c },
-        };
-      });
+      channelConfig = originalContents
+        .map((content) => {
+          if (!content || !content.channelType) return null;
+          const { channelType, channelConfig: config } = content;
+          return {
+            channelType,
+            ...config,
+          };
+        })
+        .filter(Boolean);
     }
 
     const processedValues = {
       ...rest,
+      publish: publish,
       tags: isArray(values.tags) ? values.tags : values.tags ? values.tags.split(',') : [],
-      ...(contents && { contents }),
-      ...(recipients &&
-        recipients.userIds && {
-          recipients: { userIds: isArray(recipients.userIds) ? recipients.userIds : recipients.userIds.split(',') },
-        }),
+      recipient: isArray(values.recipient) ? values.recipient : values.recipient ? values.recipient.split(',') : [],
+      channelConfig,
     };
+
+    if (!channelConfig || channelConfig.length === 0) {
+      message.error('请至少添加一个渠道类型');
+      return;
+    }
     if (isEdit) {
       try {
         await updateMessage(params.id, { ...processedValues, publish });
         onSuccess(publish);
       } catch (error) {
-        console.log('onFailure', error);
         onFailure(error as ApiError);
       }
     } else {
+      setLoading(true);
       try {
         await createMessage({ ...processedValues, publish, status: 'DRAFT' });
         onSuccess(publish);
       } catch (error) {
         onFailure(error as ApiError);
+      } finally {
+        setLoading(false);
       }
     }
   };
@@ -126,16 +188,40 @@ const MessageEditor: React.FC = () => {
   const initialValue = isEdit
     ? {
         ...data,
-        tags: data.tags.join(','),
-        scheduledAt: dayjs(data.scheduledAt),
+        tags: data.tags ? data.tags.join(',') : undefined,
+        scheduledAt: data.scheduledAt ? dayjs(data.scheduledAt) : undefined,
         expiresAt: dayjs(data.expiresAt),
-        contents: Object.entries(data.contents ?? {})?.map(([key, values]) => ({
-          ...values,
-          channelType: toMessageChannel(key),
-          channelId: values.channel.id,
-        })),
+        channelConfig: data.channelConfig?.map((item) => {
+          // 根据渠道类型返回不同的配置结构
+          const baseConfig = {
+            channelType: item.channelType,
+          };
+
+          switch (item.channelType) {
+            case 'SMS':
+            case 'MKTSMS':
+              return {
+                ...baseConfig,
+                channelConfig: {
+                  signature: (item as SmsMsgChannelConfig | MktSmsMsgChannelConfig).signature,
+                  smsTemplateId: (item as SmsMsgChannelConfig | MktSmsMsgChannelConfig).smsTemplateId,
+                },
+              };
+            case 'EMAIL':
+            case 'MKTEMAIL':
+              return {
+                ...baseConfig,
+                channelConfig: {
+                  title: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).title,
+                  content: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).content,
+                },
+              };
+            default:
+              return baseConfig;
+          }
+        }),
         projectId: data.project.id,
-        recipients: data.recipients,
+        recipient: data.recipient ? data.recipient.join(',') : undefined,
       }
     : {};
 
@@ -151,11 +237,14 @@ const MessageEditor: React.FC = () => {
           labelCol={{ span: 5 }}
           wrapperCol={{ span: 19 }}
           autoComplete="off"
-          onFinish={(values) => handleFinished(values)}
+          onFinish={(values) => handleFinished(values, false)}
           initialValues={initialValue}
         >
           <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: '请选择所属项目' }]}>
             <ProjectSelect placeholder="请选择" allowClear />
+          </Form.Item>
+          <Form.Item label="标题" name="title" rules={[{ required: true, message: '请输入标题' }]}>
+            <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="消息标签" name="tags">
             <Input
@@ -164,27 +253,62 @@ const MessageEditor: React.FC = () => {
               allowClear
             />
           </Form.Item>
-          <Form.Item label="标题" name="title" rules={[{ required: true, message: '请输入标题' }]}>
-            <Input placeholder="请输入" allowClear />
-          </Form.Item>
           <Form.Item label="计划发送时间" name="scheduledAt">
             <DatePicker showTime placeholder="请选择" style={{ width: '100%' }} />
           </Form.Item>
           <Form.Item label="过期时间" name="expiresAt" rules={[{ required: true, message: '请选择过期时间' }]}>
             <DatePicker showTime placeholder="请选择" style={{ width: '100%' }} />
           </Form.Item>
-          <Form.Item label="收件人" name="recipients">
-            <RecipientInput form={form} />
+          <Form.Item
+            label="收件人"
+            name="recipient"
+            normalize={
+              (value) =>
+                value
+                  ?.split(',') // 按逗号分割
+                  .map((id) => id.trim()) // 对每个ID去除两端空格
+                  .join(',') || '' // 重新拼接为字符串
+            }
+            rules={[
+              {
+                validator: (_, value) => {
+                  if (!value || value.trim() === '') {
+                    return Promise.resolve();
+                  }
+                  // 处理输入值
+                  const ids = value
+                    .split(',')
+                    .map((id) => id.trim())
+                    .filter((id) => id !== ''); // 过滤掉空值
+
+                  // 检查每个ID是否符合MongoId格式
+                  const invalidIds = ids.filter((id) => !isMongoId(id));
+
+                  if (invalidIds.length > 0) {
+                    return Promise.reject(`以下ID格式无效: ${invalidIds.join(', ')}`);
+                  }
+
+                  return Promise.resolve();
+                },
+              },
+            ]}
+          >
+            <Input.TextArea
+              placeholder="请输入收件人ID,允许输入多个,以英文逗号分割。若不填写，视为发给所有人。"
+              onChange={() => form.setFields([{ name: ['recipient'], errors: null }])}
+              allowClear
+              rows={4}
+            />
           </Form.Item>
           <MessageChannelsForm form={form} />
 
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space size="middle">
-              <Button type="default" loading={loading} onClick={showSendModal}>
-                发布
+              <Button type="primary" loading={loading} onClick={showSendModal}>
+                保存并发布
               </Button>
               <Button type="default" htmlType="submit" loading={loading}>
-                保存
+                保存草稿
               </Button>
             </Space>
             <div>

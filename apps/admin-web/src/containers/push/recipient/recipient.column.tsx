@@ -32,7 +32,7 @@ export const getRecipientsColumns = (props: RecipientColumnsProps): AdColumnsTyp
     {
       title: '用户 ID',
       dataIndex: 'userId',
-      render: (id, record) => <Link to={`/pal/users/${record.userId}/info`}>{id?.slice(-6)}</Link>,
+      render: (val) => val || '--',
     },
     {
       title: '电子邮箱',
@@ -42,11 +42,6 @@ export const getRecipientsColumns = (props: RecipientColumnsProps): AdColumnsTyp
     {
       title: '手机号码',
       dataIndex: 'phone',
-      render: (val) => val || '--',
-    },
-    {
-      title: '主要语言',
-      dataIndex: 'language',
       render: (val) => val || '--',
     },
     {

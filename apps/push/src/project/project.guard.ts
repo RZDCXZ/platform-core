@@ -13,7 +13,6 @@ import { errCodes } from "src/common";
 import { Project } from "./entities/project.entity";
 
 export enum ProjectGuardModule {
-  CHANNEL = "CHANNEL",
   DELIVERY_RECORD = "DELIVERY_RECORD",
   DEVICE = "DEVICE",
   MESSAGE = "MESSAGE",
@@ -83,6 +82,7 @@ export class ProjectGuard implements CanActivate {
             errorFields.push("providerId");
           }
         }
+
         break;
       }
       default:

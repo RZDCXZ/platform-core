@@ -27,7 +27,6 @@ import { DeviceAuthModule } from "src/device-auth";
 import {
   DeviceLogModule,
   DeviceLogService,
-  DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
@@ -244,7 +243,6 @@ describe("character-setup (e2e)", () => {
     await delay(1000);
     //校验日志
     let logs = await deviceLogService.list({
-      source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_CREATED],
       userId: user.id,
       _sort: "createAt",
@@ -289,7 +287,6 @@ describe("character-setup (e2e)", () => {
     await delay(1000);
     //校验日志
     logs = await deviceLogService.list({
-      source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_UPDATED],
       userId: user.id,
       _sort: "createAt",
@@ -392,7 +389,6 @@ describe("character-setup (e2e)", () => {
     await delay(1000);
     //校验日志
     logs = await deviceLogService.list({
-      source: DeviceLogSource.USER,
       type: [DeviceLogType.VD_DELETED],
       userId: user.id,
       _sort: "-createAt",

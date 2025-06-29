@@ -42,7 +42,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("subtitle", {
     header: "副标题",
-    size: 500,
+    size: 420,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="subtitle"
@@ -56,10 +56,12 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("avatarUrl", {
     header: "聊天主题头像",
+    size: 100,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         presetLabelKeys={[PresetLabelKey.CHAT_TOPIC_AVATAR]}
+        syncResource
         columnId="avatarUrl"
         editorProps={{
           accept: "image/*",
@@ -80,10 +82,12 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("coverImageUrl", {
     header: "聊天主题封面图",
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         presetLabelKeys={[PresetLabelKey.CHAT_TOPIC_COVER]}
+        syncResource
         columnId="coverImageUrl"
         editorProps={{
           accept: "image/*",
@@ -106,6 +110,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("description", {
     header: "聊天主题简介",
+    size: 100,
     cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="description"
@@ -120,6 +125,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("mediaAssets", {
     header: "多媒体资源",
+    size: 100,
     cell: ({ row, table }) => {
       const mediaAssets = [
         {
@@ -162,6 +168,7 @@ export const getBaseInfoColumns = ({
         columnHelper.display({
           id: "actions",
           header: "操作",
+          size: 50,
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Button

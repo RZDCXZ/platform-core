@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { camelCase, get, isArray, toLower } from 'lodash';
+import { isArray } from 'lodash';
 import React, { useEffect } from 'react';
 
 import { AdTable } from 'src/components/antd/ad-table';
@@ -18,11 +18,11 @@ type SearchFormProps = {
 const defaultQuery: ListRequest = {
   limit: 10,
   offset: 0,
-  sort: '-createdAt',
+  sort: '-createAt',
 };
 
 const toQuery = (props: SearchValues): ListDeliveryRecordQuery => {
-  const { createdAt, updatedAt, sendAt, deliveredAt, readAt, ...rest } = props;
+  const { createdAt, retryAt, sendAt, deliveredAt, readAt, ...rest } = props;
 
   if (createdAt && isArray(createdAt) && createdAt[0] && createdAt[1]) {
     rest.createAt_gt = dayjs(props.createdAt[0].toISOString()).startOf('minute').toISOString();
@@ -31,30 +31,30 @@ const toQuery = (props: SearchValues): ListDeliveryRecordQuery => {
     rest.createAt_gte = undefined;
     rest.createAt_lte = undefined;
   }
-  if (updatedAt && isArray(updatedAt) && updatedAt[0] && updatedAt[1]) {
-    rest.updateAt_gte = dayjs(props.updatedAt[0].toISOString()).startOf('minute').toISOString();
-    rest.updateAt_lte = dayjs(props.updatedAt[1].toISOString()).endOf('minute').toISOString();
-  } else if (props.updatedAt === null) {
+  if (retryAt && isArray(retryAt) && retryAt[0] && retryAt[1]) {
+    rest.updateAt_gte = dayjs(props.retryAt[0]).startOf('minute').toISOString();
+    rest.updateAt_lte = dayjs(props.retryAt[1]).endOf('minute').toISOString();
+  } else if (props.retryAt === null) {
     rest.updateAt_gte = undefined;
     rest.updateAt_lte = undefined;
   }
   if (sendAt && isArray(sendAt) && sendAt[0] && sendAt[1]) {
-    rest.sendAt_gte = dayjs(props.sendAt[0].toISOString()).startOf('minute').toISOString();
-    rest.sendAt_lte = dayjs(props.sendAt[1].toISOString()).endOf('minute').toISOString();
+    rest.sendAt_gte = dayjs(props.sendAt[0]).startOf('minute').toISOString();
+    rest.sendAt_lte = dayjs(props.sendAt[1]).endOf('minute').toISOString();
   } else if (props.sendAt === null) {
     rest.sendAt_gte = undefined;
     rest.sendAt_lte = undefined;
   }
   if (deliveredAt && isArray(deliveredAt) && deliveredAt[0] && deliveredAt[1]) {
-    rest.deliveredAt_gt = dayjs(props.deliveredAt[0].toISOString()).startOf('minute').toISOString();
-    rest.deliveredAt_lte = dayjs(props.deliveredAt[1].toISOString()).endOf('minute').toISOString();
+    rest.deliveredAt_gt = dayjs(props.deliveredAt[0]).startOf('minute').toISOString();
+    rest.deliveredAt_lte = dayjs(props.deliveredAt[1]).endOf('minute').toISOString();
   } else if (props.deliveredAt === null) {
     rest.deliveredAt_gt = undefined;
     rest.deliveredAt_lte = undefined;
   }
   if (readAt && isArray(readAt) && readAt[0] && readAt[1]) {
-    rest.readAt_gte = dayjs(props.readAt[0].toISOString()).startOf('minute').toISOString();
-    rest.readAt_lte = dayjs(props.readAt[1].toISOString()).endOf('minute').toISOString();
+    rest.readAt_gte = dayjs(props.readAt[0]).startOf('minute').toISOString();
+    rest.readAt_lte = dayjs(props.readAt[1]).endOf('minute').toISOString();
   } else if (props.readAt === null) {
     rest.readAt_gte = undefined;
     rest.readAt_lte = undefined;
@@ -67,12 +67,10 @@ const toQuery = (props: SearchValues): ListDeliveryRecordQuery => {
 };
 
 const DeliveryRecordListPage: React.FC = () => {
-  // const nav = useNavigate();
-
   const [search, setSearch] = useSearch<ListRequest>({
-    sort: '-createdAt',
-    // offset: 0,
-    // limit: 10,
+    sort: '-createAt',
+    offset: 0,
+    limit: 10,
   });
   const [data, setData] = React.useState<PushDeliveryRecord[]>([]);
   const [total, setTotal] = React.useState<number>(0);
@@ -83,20 +81,7 @@ const DeliveryRecordListPage: React.FC = () => {
     if (!shouldFetch) return;
     setLoading(true);
     const res = await listDeliveryRecords(toQuery(search));
-    // 并行处理每条记录的 projectName
-    const reswithProject = await Promise.all(
-      res?.result.map(async (record) => {
-        const channelType = record.channel;
-        const channelKey = camelCase(toLower(channelType));
-        const channelId = get(record, `contents.${channelKey}.channel.id`) as string;
-        return {
-          ...record,
-          channelId, //将channelId添加到每条记录中
-        };
-      })
-    );
-
-    setData(reswithProject);
+    setData(res.result);
     setTotal(res.total);
     setLoading(false);
     setShouldFetch(false);
@@ -133,7 +118,7 @@ const DeliveryRecordListPage: React.FC = () => {
             ...rest,
             limit: _limit,
             offset: _offset,
-            sort: _sort as '-createdAt' | 'createdAt' | 'updatedAt' | '-updatedAt',
+            sort: _sort as '-createAt' | 'createAt' | 'updateAt' | '-updateAt',
           });
         }}
         onRefresh={getDeliveryRecords}

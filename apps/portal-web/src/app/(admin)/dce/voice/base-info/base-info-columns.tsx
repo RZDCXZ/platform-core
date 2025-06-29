@@ -26,7 +26,7 @@ export const getVoiceBaseInfoColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "声音名称",
-    size: 200,
+    size: 160,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -40,7 +40,7 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("voicer", {
     header: "声音作者",
-    size: 200,
+    size: 160,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="voicer"
@@ -54,10 +54,12 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("avatar", {
     header: "作者头像",
+    size: 100,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
-        presetLabelKeys={[PresetLabelKey.VOICE_AVATAR]}
+        presetLabelKeys={[PresetLabelKey.AUTHOR_AVATAR]}
+        syncResource
         columnId="avatar"
         editorProps={{
           defaultFiles: row.original.avatar ? [row.original.avatar] : [],
@@ -77,7 +79,7 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("showcase", {
     header: "演示文本",
-    size: 250,
+    size: 200,
     cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="showcase"
@@ -93,6 +95,7 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("showcaseAudio", {
     header: "演示URL",
+    size: 100,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["audio/"]}
@@ -119,9 +122,12 @@ export const getVoiceBaseInfoColumns = ({
   }),
   columnHelper.accessor("originalVoice", {
     header: "原语音",
+    size: 100,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["audio/"]}
+        presetLabelKeys={[PresetLabelKey.ORIGINAL_VOICE]}
+        syncResource
         columnId="originalVoice"
         editorProps={{
           accept: "audio/*",
@@ -136,7 +142,6 @@ export const getVoiceBaseInfoColumns = ({
         schema={editVoiceBaseInfoSchema.shape.originalVoice}
         table={table}
         updateField={handleUpdate}
-        presetLabelKeys={[PresetLabelKey.ORIGINAL_VOICE]}
         uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
         uploadItemClassName="w-19 h-19 rounded-full border-0"
         uploadItemPreviewClassName="rounded-full"
@@ -148,6 +153,7 @@ export const getVoiceBaseInfoColumns = ({
         columnHelper.display({
           id: "actions",
           header: "操作",
+          size: 50,
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Button

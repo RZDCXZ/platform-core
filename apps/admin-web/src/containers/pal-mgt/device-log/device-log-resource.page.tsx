@@ -15,7 +15,6 @@ const DeviceLogResourcePage: React.FC = () => {
     virtualDeviceIds,
     gearIds,
     characterIds,
-    reportIds,
     achievementIds,
     achievementTypeIds,
     achievementProgressIds,
@@ -64,15 +63,6 @@ const DeviceLogResourcePage: React.FC = () => {
                   <Link key={index} to={`/pal/setting/characters/characters/${characterId}`}>
                     {characterId}
                   </Link>
-                ))}
-              </Space>
-            </Descriptions.Item>
-          )}
-          {reportIds.length > 0 && (
-            <Descriptions.Item label="所涉报告">
-              <Space split={<span>;</span>}>
-                {reportIds.map((reportId, index) => (
-                  <span key={index}>{reportId}</span>
                 ))}
               </Space>
             </Descriptions.Item>

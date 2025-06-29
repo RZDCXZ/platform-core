@@ -426,9 +426,7 @@ describe("DeviceService", () => {
       );
       expect(updated).toBeDefined();
       expect(updated).toMatchObject(updateDto);
-      expect(updated.abnormalStates).toContain(
-        DeviceAbnormalState.ACTIVED_BEFORE_SHIPPING,
-      );
+      expect(updated.abnormalStates).toContain(DeviceAbnormalState.NO_ABNORMAL);
     });
 
     it("should update device activation status and abnormal states", async () => {

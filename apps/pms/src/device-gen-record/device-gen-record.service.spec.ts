@@ -6,6 +6,11 @@ import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
 import { Counter, CounterSchema, CounterService } from "src/counter";
+import {
+  Device,
+  DeviceSchema,
+  DeviceStatus,
+} from "src/device/entities/device.entity";
 import { DeviceMfr, DeviceMfrSchema, DeviceMfrService } from "src/device-mfr";
 import {
   DeviceSeller,
@@ -37,6 +42,7 @@ describe("DeviceGenRecordService", () => {
   let deviceMfrModel: Model<DeviceMfr>;
   let deviceSellerModel: Model<DeviceSeller>;
   let deviceSeriesModel: Model<DeviceSeries>;
+  let deviceModel: Model<Device>;
   let counterModel: Model<Counter>;
 
   const mockDeviceGenRecord = (
@@ -63,6 +69,7 @@ describe("DeviceGenRecordService", () => {
       DeviceSeries.name,
       DeviceSeriesSchema,
     );
+    deviceModel = mongoConnection.model<Device>(Device.name, DeviceSchema);
     deviceMfrModel = mongoConnection.model<DeviceMfr>(
       DeviceMfr.name,
       DeviceMfrSchema,
@@ -99,6 +106,10 @@ describe("DeviceGenRecordService", () => {
         {
           provide: getModelToken(Counter.name),
           useValue: counterModel,
+        },
+        {
+          provide: getModelToken(Device.name),
+          useValue: deviceModel,
         },
       ],
     }).compile();
@@ -221,6 +232,61 @@ describe("DeviceGenRecordService", () => {
         seller: await deviceSellerService.get(sellerId),
         mfr: await deviceMfrService.get(mfrId),
       });
+    });
+  });
+
+  describe("updateDeviceProvistion", () => {
+    it("should update device status from UNSPECIFIED to WAITING", async () => {
+      const genRecordId = "gen-record-123";
+
+      // 创建一个设备
+      const device = new deviceModel({
+        name: "test-device",
+        eid: "eid-provision-1",
+        sn: "sn-provision-1",
+        sku: "sku-provision-1",
+        genRecordId,
+        status: DeviceStatus.UNSPECIFIED,
+      });
+      await device.save();
+
+      const result =
+        await deviceGenRecordService.updateDeviceProvistion(genRecordId);
+
+      expect(result).toBeDefined();
+      expect(result.sn).toBe(device.sn);
+      expect(result.eid).toBe(device.eid);
+
+      // 验证设备状态已更新
+      const updatedDevice = await deviceModel.findById(device.id);
+      expect(updatedDevice.status).toBe(DeviceStatus.WAITING);
+      expect(updatedDevice.statusUpdateAt).toBeDefined();
+    });
+
+    it("should return null when device not found", async () => {
+      const result = await deviceGenRecordService.updateDeviceProvistion(
+        "non-existent-gen-record",
+      );
+      expect(result).toBeNull();
+    });
+
+    it("should return null when device status is not UNSPECIFIED", async () => {
+      const genRecordId = "gen-record-456";
+
+      // 创建一个设备，状态为 WAITING (不是 UNSPECIFIED)
+      const device = new deviceModel({
+        name: "test-device-2",
+        eid: "eid-provision-2",
+        sn: "sn-provision-2",
+        sku: "sku-provision-2",
+        genRecordId,
+        status: DeviceStatus.WAITING,
+      });
+      await device.save();
+
+      const result =
+        await deviceGenRecordService.updateDeviceProvistion(genRecordId);
+      expect(result).toBeNull();
     });
   });
 });

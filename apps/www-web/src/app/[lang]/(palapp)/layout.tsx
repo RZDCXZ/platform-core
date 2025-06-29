@@ -4,14 +4,13 @@ import { getDictionary } from "src/dictionaries";
 
 import type { Metadata } from "next";
 
-import "./globals.css";
+import "../../globals.css";
 
 // 子页面可以复写这个函数实现不同页面不同的meta信息
-export async function generateMetadata({
-  params,
-}: {
-  params: { lang: string };
+export async function generateMetadata(props: {
+  params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
+  const params = await props.params;
   const { lang } = params;
   const dict = await getDictionary(lang);
 

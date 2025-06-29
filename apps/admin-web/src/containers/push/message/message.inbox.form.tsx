@@ -3,9 +3,7 @@ import { Button, Divider, Flex, Form, Input, InputNumber } from 'antd';
 
 import { AppPushActionRadio, IsPinnedRadio } from 'src/features/push/message';
 
-import { SubFormProps } from './message.channels.form';
-
-const InboxForm: React.FC = ({ parentField }: SubFormProps) => {
+const InboxForm: React.FC = ({ parentField }: any) => {
   // 自定义验证函数：三个内容字段至少填写一个
   const validateAtLeastOneContent = ({ getFieldValue }) => ({
     validator: (rule) => {

@@ -1,5 +1,6 @@
 import { Check, Loader2, X } from "lucide-react";
 
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,6 +22,7 @@ export function CreateCharacterModal() {
     createForm,
     handleCreateCharacter,
     isLoading,
+    typeOptions,
   } = useCharacter();
 
   return (
@@ -37,6 +39,15 @@ export function CreateCharacterModal() {
                 label="角色名"
                 control={createForm.control}
                 placeholder="请输入"
+              />
+              <FormCombobox
+                label="角色类型"
+                control={createForm.control}
+                name="type"
+                options={typeOptions}
+                placeholder="请选择"
+                allowClear
+                placeholderClassName="text-sm"
               />
             </div>
             <DialogFooter className="gap-3 px-5 py-3">

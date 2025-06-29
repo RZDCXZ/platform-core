@@ -92,5 +92,6 @@ export interface ChatTopicWithAccessPolicy extends ChatTopic {
 export interface ListCharacterWithAccessPolicyQuery
   extends ListCharactersQuery {
   scope?: string[];
-  chatTopicTitle?: string[]; // 已配置聊天主题
+  chatTopicIds?: string[]; // 已配置聊天主题
+  voiceIds?: string[]; // 已配置声音
 }

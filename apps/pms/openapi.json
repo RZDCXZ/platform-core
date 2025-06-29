@@ -1,5 +1,5 @@
 {
-  "hash": "6e087d05a6fbdf0c137e2b782039513fdbbffa03c9cdb9abaa2cfe7ed9fffc02",
+  "hash": "f741fdb60aeb871cfdb2aa8b547cfe8ebefd2eb227d9dbde01fe6d5a5b49eec2",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -356,6 +356,53 @@
         "responses": {
           "204": {
             "description": "The device generation record has been successfully deleted."
+          }
+        },
+        "tags": [
+          "device"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/device-gen-records/{deviceGenRecordId}/@provistion": {
+      "post": {
+        "operationId": "updateDeviceProvistion",
+        "summary": "",
+        "description": "Update device provision",
+        "parameters": [
+          {
+            "name": "deviceGenRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The device has been successfully provisioned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceProvistionResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceProvistionResult"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -7913,6 +7960,23 @@
           }
         }
       },
+      "DeviceProvistionResult": {
+        "type": "object",
+        "properties": {
+          "sn": {
+            "type": "string",
+            "description": "设备SN"
+          },
+          "eid": {
+            "type": "string",
+            "description": "设备EID"
+          }
+        },
+        "required": [
+          "sn",
+          "eid"
+        ]
+      },
       "CreateDeviceSeriesDto": {
         "type": "object",
         "properties": {
@@ -8073,7 +8137,8 @@
           "WAITING",
           "SHIPPED",
           "RETURNED",
-          "DESTROYED"
+          "DESTROYED",
+          "UNSPECIFIED"
         ]
       },
       "DeviceAbnormalState": {
@@ -10355,6 +10420,9 @@
           },
           "usedAfterDestroyed": {
             "type": "number"
+          },
+          "unAvailableStock": {
+            "type": "number"
           }
         },
         "required": [
@@ -10366,7 +10434,8 @@
           "abnormalShipped",
           "toBeShipped",
           "refundOnly",
-          "usedAfterDestroyed"
+          "usedAfterDestroyed",
+          "unAvailableStock"
         ]
       },
       "CreateStockSnapshotDto": {
@@ -10417,6 +10486,9 @@
           },
           "usedAfterDestroyed": {
             "type": "number"
+          },
+          "unAvailableStock": {
+            "type": "number"
           }
         },
         "required": [
@@ -10432,7 +10504,8 @@
           "abnormalShipped",
           "toBeShipped",
           "refundOnly",
-          "usedAfterDestroyed"
+          "usedAfterDestroyed",
+          "unAvailableStock"
         ]
       },
       "StockSnapshot": {
@@ -10484,6 +10557,9 @@
           "usedAfterDestroyed": {
             "type": "number"
           },
+          "unAvailableStock": {
+            "type": "number"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -10521,6 +10597,7 @@
           "toBeShipped",
           "refundOnly",
           "usedAfterDestroyed",
+          "unAvailableStock",
           "id"
         ]
       },
@@ -10549,6 +10626,9 @@
             "type": "number"
           },
           "usedAfterDestroyed": {
+            "type": "number"
+          },
+          "unAvailableStock": {
             "type": "number"
           }
         }

@@ -19,6 +19,20 @@ import {
   SMSChannelConfigSchema,
 } from "./sms-channel-config.entity";
 
+export enum ChannelType {
+  SMS = "SMS",
+  MKTSMS = "MKTSMS",
+  EMAIL = "EMAIL",
+  MKTEMAIL = "MKTEMAIL",
+}
+
+export const channelTypeToField = {
+  [ChannelType.SMS]: "sms",
+  [ChannelType.MKTSMS]: "marketSms",
+  [ChannelType.EMAIL]: "email",
+  [ChannelType.MKTEMAIL]: "marketEmail",
+};
+
 /**
  * 渠道配置信息
  */
@@ -43,6 +57,15 @@ export class ChannelConfigDoc {
   sms?: SMSChannelConfig;
 
   /**
+   * MARKET SMS MARKET短信发送通道配置
+   */
+  @IsOptional()
+  @Type(() => SMSChannelConfig)
+  @Prop({ type: SMSChannelConfigSchema })
+  @ValidateNested()
+  marketSms?: SMSChannelConfig;
+
+  /**
    * EMAIL 邮件发送通道配置
    */
   @IsOptional()
@@ -50,6 +73,15 @@ export class ChannelConfigDoc {
   @Prop({ type: EmailChannelConfigSchema })
   @ValidateNested()
   email?: EmailChannelConfig;
+
+  /**
+   * MARKET EMAIL MARKET邮件发送通道配置
+   */
+  @IsOptional()
+  @Type(() => EmailChannelConfig)
+  @Prop({ type: EmailChannelConfigSchema })
+  @ValidateNested()
+  marketEmail?: EmailChannelConfig;
 
   /**
    * INBOX 收件箱通道配置

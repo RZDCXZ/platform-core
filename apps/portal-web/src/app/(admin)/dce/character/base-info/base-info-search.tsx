@@ -1,10 +1,9 @@
 "use client";
 
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
-import { FormSelect } from "@/components/forms/select";
-import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 function BaseInfoSearchBar() {
@@ -29,14 +28,13 @@ function BaseInfoSearchBar() {
       label: "角色性别",
       name: "gender",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="gender"
           name="gender"
           options={genderOptions}
           placeholder="请选择"
           allowClear
-          classNames={searchFormSelectClassNames}
+          classNames="border-0 p-0"
         />
       ),
     },
@@ -44,15 +42,15 @@ function BaseInfoSearchBar() {
       label: "标签",
       name: "tagIds",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="tagIds"
-          isMulti
+          multiple
           name="tagIds"
           options={tagOptions}
+          searchAble
           placeholder="请选择"
           allowClear
-          classNames={searchFormSelectClassNames}
+          classNames="border-0 p-0"
         />
       ),
     },

@@ -4,8 +4,8 @@ import { Loader2, Plus, Check, X } from "lucide-react";
 
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { FormSelect } from "@/components/forms/select";
 import { PermissionGuard } from "@/components/permission-guard";
 import {
   AlertDialog,
@@ -140,20 +140,19 @@ export function EditPortalStoreList() {
                   control={form.control}
                   name="name"
                 />
-                <FormSelect
+                <FormCombobox
                   control={form.control}
-                  id="reseller"
-                  instanceId="reseller"
                   name="reseller"
                   options={resellers}
                   placeholder="经销商"
                   label="经销商"
-                  className="text-sm"
+                  allowClear
+                  searchAble
+                  classNames="text-sm"
+                  placeholderClassName="text-sm"
                 />
-                <FormSelect
+                <FormCombobox
                   control={form.control}
-                  id="outboundType"
-                  instanceId="outboundType"
                   name="outboundType"
                   options={[
                     { label: "零售", value: "RETAIL" },
@@ -161,7 +160,8 @@ export function EditPortalStoreList() {
                   ]}
                   placeholder="销售类型"
                   label="销售类型"
-                  className="text-sm"
+                  allowClear
+                  placeholderClassName="text-sm"
                 />
               </div>
               <DialogFooter className="gap-3 px-5 py-3">

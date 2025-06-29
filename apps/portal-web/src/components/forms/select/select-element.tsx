@@ -1,13 +1,14 @@
 "use client";
 
 import { ChevronDown, X } from "lucide-react";
-import { useMemo } from "react";
+import { useMemo, useCallback } from "react";
 import {
   type ClearIndicatorProps,
   components,
   type DropdownIndicatorProps,
   type GroupBase,
   type InputProps,
+  type MultiValueProps,
   type OnChangeValue,
   type OptionsOrGroups,
   type Props as ReactSelectProps,
@@ -39,6 +40,7 @@ export type SelectElementProps<
   allowClear?: boolean;
   onlyNumbers?: boolean;
   canCreate?: boolean;
+  maxTagCount?: number;
   getLabelByValue?: (value: ValueType) => string;
 };
 
@@ -52,6 +54,7 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
     allowClear,
     onlyNumbers = false,
     canCreate = false,
+    maxTagCount,
     getLabelByValue,
     classNames,
     ...props
@@ -128,6 +131,17 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 模板遗留问题，暂时忽略
   }, [value, getLabelByValue]);
 
+  const MultiValueComponent = useCallback(
+    (multiValueProps: MultiValueProps<SelectElementOption<T>, IsMulti>) => (
+      <MultiValue
+        {...multiValueProps}
+        maxTagCount={maxTagCount}
+        totalCount={valueObject.length}
+      />
+    ),
+    [maxTagCount, valueObject.length],
+  );
+
   return (
     <CreatableSelect<SelectElementOption<T>, IsMulti>
       {...props}
@@ -154,6 +168,7 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
         DropdownIndicator,
         ClearIndicator,
         Input,
+        MultiValue: MultiValueComponent,
       }}
       classNames={{
         control: () => "border-border! border-[0.5px]! bg-transparent!",
@@ -203,4 +218,36 @@ function Input<T, IsMulti extends boolean = boolean>(
     return <components.Input {...props} className="w-0! h-0!" />;
   }
   return <components.Input {...props} />;
+}
+
+function MultiValue<T, IsMulti extends boolean = boolean>(
+  props: MultiValueProps<SelectElementOption<T>, IsMulti> & {
+    maxTagCount?: number;
+    totalCount: number;
+  },
+) {
+  const { maxTagCount, totalCount, index = 0 } = props;
+
+  // 如果没有设置 maxTagCount，使用默认行为
+  if (maxTagCount === undefined) {
+    return <components.MultiValue {...props} />;
+  }
+
+  // 如果当前索引小于 maxTagCount，正常显示
+  if (index < maxTagCount) {
+    return <components.MultiValue {...props} />;
+  }
+
+  // 如果当前索引等于 maxTagCount，显示 +N 标签
+  if (index === maxTagCount) {
+    const remainingCount = totalCount - maxTagCount;
+    return (
+      <div className="text-foreground flex items-center rounded-sm bg-[hsl(0,0%,90%)] px-2 py-1 text-[10px] leading-[10px]">
+        +{remainingCount}
+      </div>
+    );
+  }
+
+  // 超出 maxTagCount 的项目不显示
+  return null;
 }

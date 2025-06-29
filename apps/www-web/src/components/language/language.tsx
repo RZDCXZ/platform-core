@@ -1,6 +1,9 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- disable rule for this file*/
 import { Menu } from "@headlessui/react";
 
 import { Global as GlobalIcon } from "../icons";
+
+import type { JSX } from "react";
 
 interface LanguageProps {
   lang?: string;
@@ -15,7 +18,7 @@ export function Language({
   className,
   footer = false,
 }: LanguageProps): JSX.Element {
-  const clsN = `relative w-[108px] h-8 flex-shrink-0 ${className}`;
+  const clsN = `relative w-[108px] h-8 shrink-0 ${className}`;
 
   return (
     <div className={clsN}>

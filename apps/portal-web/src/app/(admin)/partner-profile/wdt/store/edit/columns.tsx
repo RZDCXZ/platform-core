@@ -6,7 +6,7 @@ import React from "react";
 import {
   createColumnHelper,
   EditableCellInput,
-  EditableCellSelect,
+  EditableCellCombobox,
 } from "@/components/data-table";
 import type { UpdateFieldDto } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
@@ -45,11 +45,12 @@ export const getEditStoreColumns = ({
     header: "经销商",
     size: 500,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="reseller"
         editorProps={{
           options: resellers,
-          className: "w-full w-[500px]!",
+          classNames: "w-full w-[500px]!",
+          searchAble: true,
         }}
         rowIndex={row.index}
         schema={wdtStoreEditSchema.shape.reseller}
@@ -63,14 +64,15 @@ export const getEditStoreColumns = ({
     header: "销售类型",
     size: 500,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="outboundType"
         editorProps={{
           options: [
             { label: "零售", value: "RETAIL" },
             { label: "批发", value: "WHOLESALE" },
           ],
-          className: "w-full w-[500px]!",
+          classNames: "w-full w-[500px]!",
+          searchAble: false,
         }}
         rowIndex={row.index}
         schema={wdtStoreEditSchema.shape.outboundType}

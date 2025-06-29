@@ -14,7 +14,7 @@ export type OutboundData = {
 
 export type InBoundData = {
   sn: string;
-  status: DeviceStatus.RETURNED | DeviceStatus.WAITING;
+  status: DeviceStatus.RETURNED | DeviceStatus.WAITING | DeviceStatus.DESTROYED;
   stockStateStatus: DeviceStockStatus.IN_STOCK;
 };
 

@@ -6,9 +6,9 @@ export const errCodes: Record<string, string> = {
 };
 
 export const partnerErrCodes: Record<string, string> = {
-  LOGIN_NS_KEY_NOT_FOUND_LOGIN_NS_KEY: "Login Ns Key 不存在",
-  DUPLICATE_LOGIN_NS_KEY: "Login Ns Key 重复",
-  DUPLICATE_LOGIN_EMAIL_DOMAIN: "Login Email Domain 重复",
+  LOGIN_NS_KEY_NOT_FOUND_LOGIN_NS_KEY: "登录命名空间 不存在",
+  DUPLICATE_LOGIN_NS_KEY: "登录命名空间 重复",
+  DUPLICATE_LOGIN_EMAIL_DOMAIN: "登录邮箱域 重复",
   "PRODUCTS_NOT_MATCH_ACL.PRODUCTS": "产品范围不匹配",
   "ROLES_NOT_MATCH_ACL.ROLES": "角色范围不匹配",
   "DEVICESERIES_NOT_MATCH_ACL.DEVICESERIES": "设备系列不匹配",
@@ -16,7 +16,7 @@ export const partnerErrCodes: Record<string, string> = {
 };
 export const resourceErrCodes: Record<string, string> = {
   RESOURCE_LABEL_NOT_FOUND: "标签不存在",
-  DUPLICATE_PARTNER_KEY: "资源 KEY 已存在",
+  DUPLICATE_PARTNER_KEY: "资源 key 重复，无法保存",
 };
 export const resourceLabelErrCodes: Record<string, string> = {
   DUPLICATE_PARTNER_KEY: "标签 key 重复",
@@ -25,6 +25,7 @@ export const resourceLabelErrCodes: Record<string, string> = {
 export const userErrCodes: Record<string, string> = {
   WEAK_PASSWORD_PASSWORD: "密码不符合规则",
   WEAK_PASSWORD_NEW_PASSWORD: "密码不符合规则",
+  DUPLICATE_SCOPE_EMAIL: "邮箱已存在,请重新输入",
 };
 export const namespaceErrCodes: Record<string, string> = {
   DUPLICATE_KEY_PARENT: "ID 重复",

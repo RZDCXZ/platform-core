@@ -49,7 +49,6 @@ function CharacterTableInSeries() {
     batchOperationType,
     showAllAccessPolicyOptionModal,
     tableInstance,
-    amount,
     handlePageChange,
     handleSortChange,
     sorting,
@@ -147,8 +146,8 @@ function CharacterTableInSeries() {
             </AlertDialogTitle>
             <AlertDialogDescription className="px-5 py-3">
               {batchOperationType === "remove"
-                ? `确认将这 ${amount} 个角色从设备系列 ${seriesName} 下架吗?`
-                : `确认将这 ${amount} 个角色上架至设备系列 ${seriesName} 吗?`}
+                ? `确认将该页角色全部从设备系列 ${seriesName} 下架吗?`
+                : `确认将该页角色全部从设备系列 ${seriesName} 上架吗?`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">

@@ -2,10 +2,9 @@
 
 import React from "react";
 
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class.ts";
-import { FormSelect } from "@/components/forms/select";
-import { searchFormSelectClassNames } from "@/components/forms/select/class.ts";
 import { SearchForm } from "@/components/search-form";
 
 import { useResource } from "./use-resource";
@@ -15,20 +14,6 @@ function ResourceSearchBar() {
     useResource();
 
   const searchColumns = [
-    {
-      label: "资源 ID",
-      name: "id",
-      renderComponent: (
-        <FormInput
-          control={filterForm.control}
-          id="id"
-          name="id"
-          placeholder="资源 ID"
-          allowClear
-          classNames={searchFormInputClassName}
-        />
-      ),
-    },
     {
       label: "资源名",
       name: "name",
@@ -47,16 +32,15 @@ function ResourceSearchBar() {
       label: "标签",
       name: "labelIds",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="labelIds"
-          instanceId="labelIds"
-          isMulti
+          classNames="border-0 p-0"
+          multiple
+          searchAble
           name="labelIds"
           options={resourceLabelOptions}
           placeholder="标签"
           allowClear
-          classNames={searchFormSelectClassNames}
         />
       ),
     },

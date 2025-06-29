@@ -1,4 +1,5 @@
 import { SetMetadata } from "@nestjs/common";
+import { Response } from "express";
 
 import { DeviceLogType } from "src/device-log";
 
@@ -7,27 +8,8 @@ import { DeviceLogType } from "src/device-log";
  */
 export const METADATA_KEY_DEVICE_LOG_TYPE = "deviceLogType";
 
-export enum LogRecordAction {
-  BIND = "BIND",
-  UNBIND = "UNBIND",
-  INVITE = "INVITE",
-  ACCEPT = "ACCEPT",
-  REJECT = "REJECT",
-  CANCEL = "CANCEL",
-  USER_CHECK_IN = "USER_CHECK_IN",
-  GEAR_CHECK_IN = "GEAR_CHECK_IN",
-  ADJUST = "ADJUST",
-  UFT_MINT = "UFT_MINT",
-  UFT_DESTROYED = "UFT_DESTROYED",
-  UFT_TRANSFERRING = "UFT_TRANSFERRING",
-  UFT_TRANSFER_WITHDRAWN = "UFT_TRANSFER_WITHDRAWN",
-  UFT_TRANSFER_REJECT = "UFT_TRANSFER_REJECT",
-  UFT_TRANSFERED = "UFT_TRANSFERED",
-}
-
 export type LogRecordOptions = {
   type: DeviceLogType;
-  action?: LogRecordAction;
 };
 
 /**
@@ -35,3 +17,33 @@ export type LogRecordOptions = {
  */
 export const LogRecord = (options: LogRecordOptions) =>
   SetMetadata(METADATA_KEY_DEVICE_LOG_TYPE, options);
+
+export function setDeviceLogContext(
+  res: Response,
+  context: Record<string, any>,
+) {
+  const cleanedContext = { ...context };
+  const cleanKeys: string[] = [
+    "userIds",
+    "virtualDeviceIds",
+    "gearIds",
+    "characterIds",
+    "chatTopicIds",
+    "achievementIds",
+    "achievementTypeIds",
+    "achievementProgressIds",
+    "userFigurineTokenIds",
+  ];
+  for (const key of cleanKeys) {
+    const value = context[key];
+
+    if (Array.isArray(value)) {
+      cleanedContext[key] = Array.from(new Set(value.filter(Boolean)));
+    }
+  }
+
+  res.locals.deviceLogContext = {
+    ...(res.locals.deviceLogContext || {}),
+    ...cleanedContext,
+  };
+}

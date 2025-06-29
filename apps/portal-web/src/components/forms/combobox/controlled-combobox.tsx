@@ -1,0 +1,445 @@
+"use client";
+
+import { Check, ChevronsUpDown, Plus, X } from "lucide-react";
+import { useState, useMemo, useRef, useEffect } from "react";
+
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
+
+export interface ControlledComboboxOption {
+  value: string | number;
+  label: string;
+  disabled?: boolean;
+  color?: string; // Add color support
+}
+
+export interface ControlledComboboxProps {
+  options: ControlledComboboxOption[];
+  onChange?: (
+    value: string | number | (string | number)[],
+    option: ControlledComboboxOption | ControlledComboboxOption[] | null,
+  ) => void;
+  value?: string | number | (string | number)[];
+  classNames?: string;
+  placeholderClassName?: string; // placeholder样式
+  searchAble?: boolean; // 是否支持搜索
+  placeholder?: string;
+  allowClear?: boolean; // 是否允许清除
+  multiple?: boolean; // 是否多选
+  maxTagCount?: number | "responsive"; // 支持固定值或响应式
+  createAble?: boolean; // 是否可创建
+  onCreateOption?: (
+    inputValue: string,
+  ) => ControlledComboboxOption | Promise<ControlledComboboxOption>; // 创建选项回调
+  getLabelByValue?: (value: string) => string; // 通过 value 获取 label
+  validateCreateValue?: (inputValue: string) => boolean; // 验证创建的值是否有效
+  onOpenChange?: (open: boolean) => void; // 下拉框开关状态变化回调
+}
+
+export function ControlledCombobox({
+  options,
+  onChange,
+  value,
+  classNames,
+  placeholderClassName,
+  searchAble = false,
+  placeholder = "请选择...",
+  allowClear = false,
+  multiple = false,
+  maxTagCount = "responsive",
+  getLabelByValue,
+  createAble = false,
+  onCreateOption,
+  validateCreateValue,
+  onOpenChange,
+}: ControlledComboboxProps) {
+  const [open, setOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
+  const [containerWidth, setContainerWidth] = useState<number>(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [tagWidths, setTagWidths] = useState<number[]>([]);
+  const tagRefs = useRef<(HTMLSpanElement | null)[]>([]);
+
+  // 获取完整的选项列表（包括动态创建的选项）
+  const completeOptions = useMemo(() => {
+    if (!value) return options;
+
+    const valueArr = Array.isArray(value) ? value : [value];
+    const missingValues = valueArr.filter(
+      (v) => !options.some((opt) => opt.value === v),
+    );
+
+    if (missingValues.length === 0) return options;
+
+    const missingOptions: ControlledComboboxOption[] = missingValues.map(
+      (v) => ({
+        value: v,
+        label: getLabelByValue?.(String(v)) || String(v),
+        color: String(v),
+        disabled: false,
+      }),
+    );
+
+    return [...options, ...missingOptions];
+  }, [options, value, getLabelByValue]);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        setContainerWidth(entry.contentRect.width);
+      }
+    });
+    resizeObserver.observe(containerRef.current);
+    return () => {
+      resizeObserver.disconnect();
+    };
+  }, []);
+
+  // 获取当前选中项（多选/单选）
+  const selectedOptions = useMemo(() => {
+    if (multiple) {
+      const valueArr = Array.isArray(value) ? value : [];
+      return valueArr.map(
+        (v) =>
+          completeOptions.find((opt) => opt.value === v) || {
+            value: v,
+            label: getLabelByValue?.(String(v)) || String(v),
+            color: String(v),
+            disabled: false,
+          },
+      );
+    }
+    return completeOptions.find((opt) => opt.value === value) || null;
+  }, [completeOptions, value, multiple, getLabelByValue]);
+
+  useEffect(() => {
+    if (!multiple || !Array.isArray(selectedOptions)) return;
+    // 保证 tagRefs.current 长度和 selectedOptions 一致
+    tagRefs.current = tagRefs.current.slice(0, selectedOptions.length);
+    // 获取每个 tag 的实际宽度
+    const widths = tagRefs.current.map((el) => el?.offsetWidth || 0);
+    setTagWidths(widths);
+  }, [selectedOptions, containerWidth, multiple]);
+
+  // 处理选项选择
+  const handleSelect = async (
+    optionValue: string | number,
+    isCreate = false,
+  ) => {
+    let option: ControlledComboboxOption;
+
+    if (isCreate) {
+      // 创建新选项
+      if (onCreateOption) {
+        option = await onCreateOption(String(optionValue));
+      } else {
+        option = {
+          value: optionValue,
+          label: getLabelByValue?.(String(optionValue)) || String(optionValue),
+          color: String(optionValue),
+          disabled: false,
+        };
+      }
+    } else {
+      const foundOption = completeOptions.find(
+        (opt) => opt.value === optionValue,
+      );
+      if (!foundOption || foundOption.disabled) return;
+      option = foundOption;
+    }
+
+    if (multiple) {
+      let newValue = Array.isArray(value) ? [...value] : [];
+      if (newValue.includes(option.value)) {
+        newValue = newValue.filter((v) => v !== option.value);
+      } else {
+        newValue.push(option.value);
+      }
+
+      const allSelectedOptions = newValue.map(
+        (v) =>
+          completeOptions.find((opt) => opt.value === v) || {
+            value: v,
+            label: getLabelByValue?.(String(v)) || String(v),
+            color: String(v),
+            disabled: false,
+          },
+      );
+
+      onChange?.(newValue, allSelectedOptions);
+    } else {
+      onChange?.(option.value, option);
+      setOpen(false);
+    }
+
+    setSearchValue(""); // 清空搜索
+  };
+
+  // 清除所有选中项
+  const handleClearAll = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onChange?.(multiple ? [] : "", multiple ? [] : null);
+    setOpen(false);
+  };
+
+  // 单个 tag 移除
+  const handleRemoveTag = (e: React.MouseEvent, tagValue: string | number) => {
+    e.stopPropagation();
+    if (!Array.isArray(value)) return;
+
+    const newValue = value.filter((v) => v !== tagValue);
+    const remainingOptions = newValue.map(
+      (v) =>
+        completeOptions.find((opt) => opt.value === v) || {
+          value: v,
+          label: getLabelByValue?.(String(v)) || String(v),
+          color: String(v),
+          disabled: false,
+        },
+    );
+
+    onChange?.(newValue, remainingOptions);
+  };
+
+  // 检查是否可以创建新选项
+  const canCreateNew = useMemo(
+    () =>
+      createAble &&
+      searchValue &&
+      !completeOptions.some((opt) =>
+        opt.label.toLowerCase().includes(searchValue.toLowerCase()),
+      ) &&
+      (validateCreateValue ? validateCreateValue(searchValue) : true),
+    [createAble, searchValue, completeOptions, validateCreateValue],
+  );
+
+  // 渲染 tag 列表
+  const renderTags = () => {
+    if (
+      !multiple ||
+      !Array.isArray(selectedOptions) ||
+      selectedOptions.length === 0
+    ) {
+      return null;
+    }
+
+    const isResponsive = maxTagCount === "responsive";
+    let visibleTags = selectedOptions;
+    let hiddenCount = 0;
+
+    if (
+      isResponsive &&
+      containerWidth > 0 &&
+      tagWidths.length === selectedOptions.length
+    ) {
+      const availableSpace = containerWidth - 30; //+n宽度
+      const paddedTagWidths = tagWidths.map((w) => w + 30); // tag+清除按钮
+      let totalWidth = 0;
+      let count = 0;
+      for (const width of paddedTagWidths) {
+        const nextWidth = totalWidth + width;
+        if (nextWidth <= availableSpace) {
+          totalWidth = nextWidth;
+          count++;
+        } else {
+          break;
+        }
+      }
+      visibleTags = selectedOptions.slice(0, count);
+      hiddenCount = selectedOptions.length - count;
+    } else if (typeof maxTagCount === "number") {
+      visibleTags = selectedOptions.slice(0, maxTagCount);
+      hiddenCount = selectedOptions.length - visibleTags.length;
+    }
+
+    return (
+      <div className="flex flex-1 flex-wrap items-center gap-1">
+        {/* 用于测量宽度的隐藏 span */}
+        <span className="pointer-events-none invisible absolute h-0 overflow-hidden">
+          {selectedOptions.map((opt, idx) => (
+            <span
+              key={opt.value}
+              ref={(el) => {
+                tagRefs.current[idx] = el;
+              }}
+            >
+              {opt.label}
+            </span>
+          ))}
+        </span>
+        {visibleTags.map((opt) => (
+          <div
+            key={opt.value}
+            className="group flex items-center rounded bg-[#f1f5f9] px-1.5 py-0.5 text-xs"
+            style={{
+              backgroundColor: opt.color ? `${opt.color}1A` : "#f1f5f9",
+              color: opt.color || undefined,
+            }}
+            title={opt.label}
+          >
+            {opt.label}
+            <X
+              className="text-muted-foreground hover:text-destructive ml-1 h-3 w-3 flex-shrink-0 cursor-pointer opacity-60 group-hover:opacity-100"
+              onClick={(e) => {
+                handleRemoveTag(e, opt.value);
+              }}
+              aria-label="移除"
+            />
+          </div>
+        ))}
+        {hiddenCount > 0 && (
+          <span className="text-muted-foreground text-xs">+{hiddenCount}</span>
+        )}
+      </div>
+    );
+  };
+
+  const hasSelectedValue = multiple
+    ? Array.isArray(selectedOptions) && selectedOptions.length > 0
+    : !!selectedOptions;
+
+  return (
+    <Popover
+      open={open}
+      onOpenChange={(newOpen) => {
+        setOpen(newOpen);
+        onOpenChange?.(newOpen);
+      }}
+      modal
+    >
+      <PopoverTrigger asChild>
+        <div
+          aria-expanded={open}
+          className={cn(
+            "border-foreground/20 flex w-full cursor-pointer items-center justify-between gap-1 rounded-lg border-[1px] px-3 py-[7px] text-xs",
+            classNames,
+          )}
+        >
+          <div
+            className="flex flex-1 flex-wrap items-center gap-1"
+            ref={containerRef}
+          >
+            {multiple &&
+            Array.isArray(selectedOptions) &&
+            selectedOptions.length > 0 ? (
+              renderTags()
+            ) : (
+              <span
+                className={cn(
+                  "flex-start flex w-full truncate text-xs",
+                  placeholderClassName,
+                )}
+              >
+                {!multiple && selectedOptions ? (
+                  (selectedOptions as ControlledComboboxOption).label
+                ) : (
+                  <span className="text-foreground/40">{placeholder}</span>
+                )}
+              </span>
+            )}
+          </div>
+          {allowClear && hasSelectedValue ? (
+            <X
+              className="text-muted-foreground hover:text-destructive h-4 w-4 cursor-pointer rounded-full bg-white"
+              onClick={handleClearAll}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+              }}
+              aria-label="清除"
+            />
+          ) : (
+            <ChevronsUpDown className="h-4 w-4 opacity-50" />
+          )}
+        </div>
+      </PopoverTrigger>
+      <PopoverContent
+        className="w-[var(--radix-popover-trigger-width)] p-0"
+        align="start"
+      >
+        <Command>
+          {searchAble ? (
+            <CommandInput
+              placeholder="搜索选项..."
+              className="placeholder:text-muted-foreground!"
+              value={searchValue}
+              onValueChange={setSearchValue}
+            />
+          ) : null}
+          <CommandList>
+            <CommandEmpty>
+              {canCreateNew ? "按回车创建新选项" : "未找到选项"}
+            </CommandEmpty>
+            <CommandGroup>
+              {/* 创建新选项 */}
+              {canCreateNew ? (
+                <CommandItem
+                  value={`create-${searchValue}`}
+                  onSelect={() => void handleSelect(searchValue, true)}
+                  className="cursor-pointer text-blue-600"
+                >
+                  <Plus className="h-4 w-4" />
+                  <span className="truncate">
+                    创建 &ldquo;{searchValue}&rdquo;
+                  </span>
+                </CommandItem>
+              ) : null}
+
+              {/* 现有选项 */}
+              {completeOptions.map((option) => {
+                const isSelected = multiple
+                  ? Array.isArray(value) && value.includes(option.value)
+                  : value === option.value;
+                return (
+                  <CommandItem
+                    key={option.value}
+                    value={option.label}
+                    disabled={option.disabled}
+                    onSelect={() => {
+                      void handleSelect(option.value);
+                    }}
+                    className={cn(
+                      option.disabled && "cursor-not-allowed opacity-50",
+                    )}
+                  >
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <span
+                          className="flex-1 truncate text-left"
+                          style={{ color: option.color || undefined }}
+                        >
+                          {option.label}
+                        </span>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>{option.label}</p>
+                      </TooltipContent>
+                    </Tooltip>
+                    {isSelected ? <Check className="h-4 w-4" /> : null}
+                  </CommandItem>
+                );
+              })}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+}

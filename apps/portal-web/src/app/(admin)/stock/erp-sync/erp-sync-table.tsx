@@ -5,8 +5,7 @@ import { Check, X } from "lucide-react";
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { FileUpload } from "@/components/file-upload";
-import { ControlledSelect } from "@/components/forms/select";
-import { searchFormSelectClassNames } from "@/components/forms/select/class";
+import { ControlledCombobox } from "@/components/forms/combobox";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -94,7 +93,7 @@ export function ErpSyncTable() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="border-border mx-auto mt-2 flex w-full max-w-[342px] items-start gap-2 rounded-lg border px-3 py-[7px]">
+          <div className="border-border mx-auto mt-2 flex h-8 w-full max-w-[342px] items-center gap-2 rounded-lg border pl-3">
             <label
               className="text-foreground/60 shrink-0 truncate text-xs leading-[18px]"
               htmlFor="template"
@@ -102,13 +101,9 @@ export function ErpSyncTable() {
               表格模板
             </label>
             <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
-            <div className="w-full">
-              <ControlledSelect
-                className="text-foreground/80 border-0"
-                classNames={searchFormSelectClassNames}
-                id="template"
-                instanceId="template"
-                name="template"
+            <div className="h-full w-full overflow-hidden">
+              <ControlledCombobox
+                classNames="text-foreground/80 border-0 shadow-none hover:bg-transparent pr-3! pl-0.5!"
                 onChange={(value) => {
                   if (typeof value === "string" || typeof value === "number") {
                     const selectedValue = value as SyncSource;

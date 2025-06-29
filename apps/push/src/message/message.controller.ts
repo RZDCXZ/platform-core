@@ -1,11 +1,8 @@
-import { InjectQueue } from "@nestjs/bull";
 import {
   Body,
   Controller,
   Delete,
   Get,
-  HttpCode,
-  HttpStatus,
   NotFoundException,
   Param,
   Patch,
@@ -15,35 +12,45 @@ import {
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
+  ApiBadRequestResponse,
+  ApiConflictResponse,
   ApiCreatedResponse,
   ApiNoContentResponse,
+  ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
+  ApiExtraModels,
 } from "@nestjs/swagger";
-import dayjs from "@repo/ts-utils/dayjs";
-import { Queue } from "bull";
-import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { ACTION_SEND_MESSAGE, JOB_SEND_MESSAGE } from "src/config/constants";
 
+import { ProjectGuardModule, WithProjectGuard } from "../project/project.guard";
 import { CreateMessageDto } from "./dto/create-message.dto";
-import { ListMessageQuery } from "./dto/list-message.dto";
+import { ListMessageDto } from "./dto/list-message.dto";
+import { SendTestMessageDto } from "./dto/send-test-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
-import { Message, MessageDocument } from "./entities/message.entity";
+import {
+  EmailMsgChannelConfig,
+  Message,
+  MktEmailMsgChannelConfig,
+  MktSmsMsgChannelConfig,
+  SmsMsgChannelConfig,
+} from "./entities/message.entity";
 import { MessageService } from "./message.service";
 
 @ApiTags("message")
 @ApiBearerAuth()
-@Controller("messages")
+@Controller("message")
+@ApiExtraModels(
+  SmsMsgChannelConfig,
+  MktSmsMsgChannelConfig,
+  EmailMsgChannelConfig,
+  MktEmailMsgChannelConfig,
+)
 export class MessageController {
-  constructor(
-    private readonly messageService: MessageService,
-    @InjectQueue(JOB_SEND_MESSAGE)
-    private readonly sendMessageQueue: Queue,
-  ) {}
+  constructor(private readonly messageService: MessageService) {}
 
   /**
    * Create message
@@ -53,114 +60,170 @@ export class MessageController {
     description: "Create message.",
     type: Message,
   })
+  @WithProjectGuard({
+    module: ProjectGuardModule.MESSAGE,
+    checkDeleted: true,
+  })
   @Post()
   async create(@Body() createDto: CreateMessageDto) {
-    let message = await this.messageService.create(createDto);
-    if (createDto.publish) {
-      message = (await this.messageService.publish(message)) as MessageDocument;
-      await this.sendMessageQueue.add(ACTION_SEND_MESSAGE, message.id, {
-        delay: dayjs(message?.scheduledAt).diff(dayjs(), "ms"),
-      });
-    }
-    return message;
+    return await this.messageService.create(createDto);
   }
 
   /**
    * List messages
    */
-  @ApiOperation({ operationId: "listMessages" })
+  @ApiOperation({ operationId: "listMessage" })
   @ApiOkResponse({
     description: "List messages.",
     type: [Message],
   })
   @Get()
-  async list(@Query() query: ListMessageQuery, @Res() res: Response) {
-    const data = await this.messageService.list(query);
-
-    if (query._count) {
-      const count = await this.messageService.count(query);
-      res.set({ "X-Total-Count": count.toString() }).json(data);
+  async list(@Query() queryDto: ListMessageDto, @Res() res) {
+    const messages = await this.messageService.list(queryDto);
+    if (queryDto._count) {
+      const count = await this.messageService.count(queryDto);
+      res.set({ "X-Total-Count": count.toString() }).json(messages);
     } else {
-      res.json(data);
+      res.json(messages);
     }
 
-    return data;
+    return messages;
   }
 
   /**
-   * Find message by id
+   * Get message by ID
    */
   @ApiOperation({ operationId: "getMessage" })
   @ApiOkResponse({
-    description: "Get message by id.",
+    description: "Get message details.",
     type: Message,
+  })
+  @ApiNotFoundResponse({
+    description: "Message not found.",
   })
   @Get(":messageId")
   async get(@Param("messageId") messageId: string) {
     const message = await this.messageService.get(messageId);
-    if (!message)
-      throw new NotFoundException({
-        code: errCodes.MESSAGE_NOT_FOUND,
-        message: `message ${messageId} not found.`,
-        details: [
-          {
-            field: "messageId",
-            message: `message ${messageId} not found.`,
-          },
-        ],
-      });
-    return message;
-  }
-
-  /**
-   * Update message
-   */
-  @ApiOperation({ operationId: "updateMessage" })
-  @ApiOkResponse({
-    description: "Update message.",
-    type: Message,
-  })
-  @Patch(":messageId")
-  async update(
-    @Param("messageId") messageId: string,
-    @Body() updateDto: UpdateMessageDto,
-  ) {
-    let message = await this.messageService.update(messageId, updateDto);
     if (!message) {
       throw new NotFoundException({
         code: errCodes.MESSAGE_NOT_FOUND,
-        message: `message ${messageId} not found.`,
-        details: [
-          {
-            field: "messageId",
-            message: `message ${messageId} not found.`,
-          },
-        ],
+        message: `Message with ID ${messageId} not found`,
       });
     }
-
-    if (updateDto.publish) {
-      message = await this.messageService.publish(message);
-      await this.sendMessageQueue.add(ACTION_SEND_MESSAGE, messageId, {
-        delay: dayjs(message?.scheduledAt).diff(dayjs(), "ms"),
-      });
-    }
-
     return message;
   }
 
   /**
-   * Delete message
+   * Delete message by ID
    */
   @ApiOperation({ operationId: "deleteMessage" })
-  @ApiNoContentResponse({ description: "No content." })
-  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiNoContentResponse({
+    description: "Message deleted successfully.",
+  })
+  @ApiNotFoundResponse({
+    description: "Message not found.",
+  })
+  @ApiConflictResponse({
+    description: "Message status invalid for deletion.",
+  })
   @Delete(":messageId")
   async delete(
     @Param("messageId") messageId: string,
     @Body() deleteDto: BaseDeleteDto,
   ) {
     await this.messageService.delete(messageId, deleteDto);
+  }
+
+  /**
+   * Send message by ID
+   */
+  @ApiOperation({ operationId: "sendMessage" })
+  @ApiCreatedResponse({
+    description: "Message sent successfully.",
+    type: Message,
+  })
+  @ApiNotFoundResponse({
+    description: "Message not found.",
+  })
+  @ApiConflictResponse({
+    description: "Message status invalid for sending.",
+  })
+  @Post(":messageId/@send")
+  async send(@Param("messageId") messageId: string) {
+    const message = await this.messageService.send(messageId);
+    return message;
+  }
+
+  /**
+   * Recall message by ID
+   */
+  @ApiOperation({ operationId: "recallMessage" })
+  @ApiCreatedResponse({
+    description: "Message recalled successfully.",
+    type: Message,
+  })
+  @ApiNotFoundResponse({
+    description: "Message not found.",
+  })
+  @ApiConflictResponse({
+    description: "Message status invalid for recall.",
+  })
+  @Post(":messageId/@recall")
+  async recall(@Param("messageId") messageId: string) {
+    const message = await this.messageService.recall(messageId);
+    return message;
+  }
+
+  /**
+   * Update message by ID
+   */
+  @ApiOperation({ operationId: "updateMessage" })
+  @ApiOkResponse({
+    description: "Message updated successfully.",
+    type: Message,
+  })
+  @ApiNotFoundResponse({
+    description: "Message not found or project not found.",
+  })
+  @ApiConflictResponse({
+    description: "Message status invalid for update.",
+  })
+  @ApiBadRequestResponse({
+    description: "Validation failed.",
+  })
+  @Patch(":messageId")
+  async update(
+    @Param("messageId") messageId: string,
+    @Body() updateDto: UpdateMessageDto,
+  ) {
+    const message = await this.messageService.update(messageId, updateDto);
+    return message;
+  }
+
+  /**
+   * Collect message status statistics
+   */
+  @ApiOperation({ operationId: "collectMessageStatus" })
+  @ApiOkResponse({
+    description: "Collect message status statistics.",
+    type: Message,
+  })
+  @ApiNotFoundResponse({
+    description: "Message not found.",
+  })
+  @Post(":messageId/@collectStatus")
+  async collectMessageStatus(@Param("messageId") messageId: string) {
+    const message = await this.messageService.collectMessageStatus(messageId);
+    return message;
+  }
+
+  /**
+   * send a test message
+   */
+  @ApiOperation({ operationId: "sendTestMessage" })
+  @Post("@test-send")
+  async sendTestMessage(@Body() sendTestMessageDto: SendTestMessageDto) {
+    return await this.messageService.sendTestMessage(sendTestMessageDto);
   }
 
   /**
@@ -174,18 +237,5 @@ export class MessageController {
   @Post(":messageId/@restore")
   async restore(@Param("messageId") messageId: string) {
     return this.messageService.restore(messageId);
-  }
-
-  /**
-   * 撤回消息
-   */
-  @ApiOperation({ operationId: "recallMessage" })
-  @ApiOkResponse({
-    description: "Recall message.",
-    type: Message,
-  })
-  @Post(":messageId/@recall")
-  async recall(@Param("messageId") messageId: string) {
-    return this.messageService.recall(messageId);
   }
 }

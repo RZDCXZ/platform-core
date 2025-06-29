@@ -411,6 +411,7 @@ export type CreateStockSnapshotDto = {
     toBeShipped: number;
     refundOnly: number;
     usedAfterDestroyed: number;
+    unAvailableStock: number;
 };
 
 export type Device = {
@@ -625,6 +626,17 @@ export type DeviceMfr = {
     updateBy?: string;
 };
 
+export type DeviceProvistionResult = {
+    /**
+     * 设备SN
+     */
+    sn: string;
+    /**
+     * 设备EID
+     */
+    eid: string;
+};
+
 export type DeviceSeller = {
     /**
      * 销售渠道名称
@@ -706,7 +718,7 @@ export type DeviceSeriesCountResult = {
 /**
  * 设备状态
  */
-export type DeviceStatus = 'WAITING' | 'SHIPPED' | 'RETURNED' | 'DESTROYED';
+export type DeviceStatus = 'WAITING' | 'SHIPPED' | 'RETURNED' | 'DESTROYED' | 'UNSPECIFIED';
 
 /**
  * PMS状态
@@ -1312,6 +1324,7 @@ export type StockSnapshot = {
     toBeShipped: number;
     refundOnly: number;
     usedAfterDestroyed: number;
+    unAvailableStock: number;
     /**
      * Entity id
      */
@@ -1366,6 +1379,7 @@ export type StockTrend = {
     toBeShipped: number;
     refundOnly: number;
     usedAfterDestroyed: number;
+    unAvailableStock: number;
 };
 
 export type StockTxn = {
@@ -1759,6 +1773,7 @@ export type UpdateStockSnapshotDto = {
     toBeShipped?: number;
     refundOnly?: number;
     usedAfterDestroyed?: number;
+    unAvailableStock?: number;
 };
 
 export type UpsertAboutUsPageDto = {
@@ -1999,6 +2014,16 @@ export type DeleteDeviceGenRecordData = {
 export type DeleteDeviceGenRecordResponse = (void);
 
 export type DeleteDeviceGenRecordError = unknown;
+
+export type UpdateDeviceProvistionData = {
+    path: {
+        deviceGenRecordId: string;
+    };
+};
+
+export type UpdateDeviceProvistionResponse = (DeviceProvistionResult);
+
+export type UpdateDeviceProvistionError = unknown;
 
 export type CreateDeviceSeriesData = {
     body: CreateDeviceSeriesDto;

@@ -11,21 +11,21 @@ export class LoadMessageMiddleware implements NestMiddleware {
   constructor(private readonly messageService: MessageService) {}
 
   getMessageId(req: Request): string | undefined {
-    const match = req.originalUrl.match(/messages\/([^\/]+)/);
+    const match = req.originalUrl.match(/message\/([^\/@]+)/);
     if (match) {
       return match[1];
     }
   }
 
-  async use(req: Request, res: Response, next: NextFunction) {
+  async use(req: Request, _res: Response, next: NextFunction) {
     const messageId = req.body.messageId || this.getMessageId(req);
     let message: Message | undefined;
+
     if (messageId) {
       try {
         message = (await this.messageService.get(messageId)) as Message;
         lodash.set(req, "state.message", message);
       } catch (error) {
-        // 处理查询失败的情况
         console.error("Error loading message:", error);
       }
 

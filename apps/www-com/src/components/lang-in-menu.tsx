@@ -25,7 +25,7 @@ export default function LangInMenu({ lang }: { lang: string }) {
         </span>
       </button>
 
-      <Transition appear as={Fragment} show={isOpen}>
+      <Transition appear as={Fragment as any} show={isOpen}>
         <Dialog
           as="div"
           className="relative z-50"
@@ -34,7 +34,7 @@ export default function LangInMenu({ lang }: { lang: string }) {
           }}
         >
           <Transition.Child
-            as={Fragment}
+            as={Fragment as any}
             enter="ease-out duration-300"
             enterFrom="opacity-0"
             enterTo="opacity-100"
@@ -47,7 +47,7 @@ export default function LangInMenu({ lang }: { lang: string }) {
           <div className="fixed bottom-0 w-screen">
             <div className="flex w-full items-center justify-center text-center">
               <Transition.Child
-                as={Fragment}
+                as={Fragment as any}
                 enter="ease-out duration-300"
                 enterFrom="opacity-0 h-0"
                 enterTo="opacity-100 h-full"
@@ -56,12 +56,14 @@ export default function LangInMenu({ lang }: { lang: string }) {
                 leaveTo="opacity-0 h-0"
               >
                 <Dialog.Panel className="flex h-[152px] w-full flex-col items-center justify-start space-x-2 overflow-hidden rounded-t-[20px] bg-white px-[18px] py-4 text-sm leading-5 text-[#2D2B31] shadow-xl transition-all">
+                  {/*eslint-disable-next-line @next/next/no-html-link-for-pages -- disable rule for next line*/}
                   <a
                     className="flex h-14 w-full items-center justify-center rounded-[12px] text-center hover:bg-[#EFEFEF] hover:text-[#2D2B31]"
                     href="/en"
                   >
                     English
                   </a>
+                  {/*eslint-disable-next-line @next/next/no-html-link-for-pages -- disable rule for next line*/}
                   <a
                     className="flex h-14 w-full items-center justify-center rounded-[12px] text-center hover:bg-[#EFEFEF] hover:text-[#2D2B31]"
                     href="/zh"

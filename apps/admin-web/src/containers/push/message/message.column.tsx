@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import { AdColumnsType } from 'src/components/antd/ad-table';
-import { ListMessageQuery, Message, toMessageStatusText } from 'src/features/push/message';
+import { ListMessageQuery, Message, toChannelTypeText, toMessageStatusText } from 'src/features/push/message';
 import { ymdhms } from 'src/lib/lang/time';
 
 export type ListRequest = ListMessageQuery;
@@ -31,44 +31,39 @@ export const getMessageColumns = (props: MessageColumnsProps): AdColumnsType<Mes
       render: (id, record) => <Link to={`/push/projects/${record?.project?.id}/info`}>{record?.project?.name}</Link>,
     },
     {
-      title: '消息标签',
-      dataIndex: 'tags',
-      render: (val) => val.join(', ') || '--',
-    },
-    {
       title: '消息标题',
       dataIndex: 'title',
       render: (val) => val || '--',
     },
     {
+      title: '消息标签',
+      dataIndex: 'tags',
+      render: (val) => val.join(', ') || '--',
+    },
+    {
+      title: '渠道类型',
+      dataIndex: 'channelConfig',
+      compute: (value) => {
+        if (!value || !Array.isArray(value) || value.length === 0) {
+          return '--';
+        }
+        const transformedKeys = value.map((item) => {
+          if (item.channelType === 'sms') return 'SMS';
+          if (item.channelType === 'marketSms') return 'MKTSMS';
+          return item.channelType;
+        });
+        return toChannelTypeText(transformedKeys);
+      },
+    },
+    {
       title: '状态',
-      dataIndex: 'status',
+      dataIndex: 'messageStatus',
       compute: (value) => toMessageStatusText(value),
     },
     {
       title: '是否删除',
       dataIndex: 'deleteAt',
       render: (val) => (val ? '是' : '否'),
-    },
-    {
-      title: '总接收者数',
-      dataIndex: ['statusSummary', 'total'],
-    },
-    {
-      title: '发送成功数',
-      dataIndex: ['statusSummary', 'sent'],
-    },
-    {
-      title: '送达数',
-      dataIndex: ['statusSummary', 'delivered'],
-    },
-    {
-      title: '已读数',
-      dataIndex: ['statusSummary', 'read'],
-    },
-    {
-      title: '发送失败数',
-      dataIndex: ['statusSummary', 'failed'],
     },
     {
       title: '计划发送时间',

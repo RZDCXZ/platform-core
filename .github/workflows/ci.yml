@@ -186,6 +186,7 @@ jobs:
       always() &&
       needs.test.result == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Extract env from pr body
         if: ${{ github.event_name == 'pull_request' }}
@@ -385,6 +386,7 @@ jobs:
         (needs.push.outputs.new_axios_sdk == 'true')
       )
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Assemble Message
         id: assemble_message

@@ -1,8 +1,8 @@
 /* eslint-disable @next/next/no-img-element -- allow img*/
 "use client";
-
 import { useForm } from "react-hook-form";
 
+import type { JSX } from "react";
 import type { SubmitHandler } from "react-hook-form";
 
 interface FormInput {
@@ -87,11 +87,10 @@ export function SubscribeForm({
           </span>
         ) : null}
       </div>
-
       <button
         className={`w-full ${
           !dialog ? "customDesktop:h-[102px] h-[60px]" : "h-[54px]"
-        } rounded-[10px] !bg-[#2CADE4] text-center font-medium text-white`}
+        } bg-[#2CADE4]! rounded-[10px] text-center font-medium text-white`}
         disabled={!formState.isValid}
         style={{
           fontSize,

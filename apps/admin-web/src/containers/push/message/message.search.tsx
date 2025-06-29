@@ -2,7 +2,7 @@ import { DatePicker, Input } from 'antd';
 
 import { SearchFormItem } from 'src/components/antd/search-form';
 import { DeleteStatusSelect } from 'src/features/push/common';
-import { MessageStatusSelect } from 'src/features/push/message';
+import { ChannelTypeSelect, MessageStatusSelect } from 'src/features/push/message';
 import { ProjectSelect } from 'src/features/push/project';
 import { validateMongoId } from 'src/lib/validate';
 
@@ -19,18 +19,23 @@ export const messageSearchItems: SearchFormItem[] = [
     element: <ProjectSelect placeholder="请选择" allowClear defaultfirst={undefined} />,
   },
   {
+    label: '消息标题',
+    name: 'title',
+    element: <Input placeholder="请输入消息标题" allowClear />,
+  },
+  {
     label: '消息标签',
     name: 'tags',
     element: <Input placeholder="请输入消息标签" allowClear />,
   },
   {
-    label: '消息标题',
-    name: 'title_like',
-    element: <Input placeholder="请输入消息标题" allowClear />,
+    label: '渠道类型',
+    name: 'channelTypes',
+    element: <ChannelTypeSelect placeholder="请选择" allowClear defaultfirst={undefined} />,
   },
   {
     label: '状态',
-    name: 'status',
+    name: 'messageStatus',
     element: <MessageStatusSelect placeholder="请选择" allowClear defaultfirst={undefined} mode="multiple" />,
   },
   {

@@ -28,9 +28,9 @@ import {
 import { mockUser } from "./factory/user";
 
 export const DeviceLogSourceEnum: { [K in DeviceLogSource]: K } = {
-  User: "User",
+  USER: "USER",
   AIOT: "AIOT",
-  system: "system",
+  SYSTEM: "SYSTEM",
 };
 
 export const DeviceLogTypeEnum: { [K in DeviceLogType]: K } = {
@@ -122,6 +122,7 @@ describe("Conversation (e2e)", () => {
         source: DeviceLogSourceEnum.AIOT,
         type: DeviceLogTypeEnum.AIOT_INPUT_MESSAGE,
         userId: user.id,
+        userIds: [user.id],
         virtualDeviceIds: [virtualDevice.id],
       },
     });

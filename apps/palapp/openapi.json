@@ -1,5 +1,5 @@
 {
-  "hash": "ccec9ee59667db20f1843b5f0c1072f786b7369afad125824d3dd62cb94962a9",
+  "hash": "7be6efa815706f28933ca6d289c81b1bab7b51881988682ea05d8b1460685fb5",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -1271,16 +1271,7 @@
         "operationId": "rejectInviteVdFamilyMember",
         "summary": "",
         "description": "reject invite family member",
-        "parameters": [
-          {
-            "name": "virtualDeviceId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
+        "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
@@ -7052,9 +7043,9 @@
         "type": "string",
         "description": "来源",
         "enum": [
-          "User",
+          "USER",
           "AIOT",
-          "system"
+          "SYSTEM"
         ]
       },
       "PalAppConversationType": {
@@ -7110,13 +7101,6 @@
           },
           "chatTopicIds": {
             "description": "聊天主题 ID 数组",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "reportIds": {
-            "description": "报告 ID 数组",
             "type": "array",
             "items": {
               "type": "string"
@@ -7460,9 +7444,9 @@
         "type": "string",
         "description": "来源",
         "enum": [
-          "User",
+          "USER",
           "AIOT",
-          "system"
+          "SYSTEM"
         ]
       },
       "PalAppVirtualDeviceLogType": {
@@ -7512,10 +7496,6 @@
           "chatTopicId": {
             "type": "string",
             "description": "聊天主题 ID"
-          },
-          "reportId": {
-            "type": "string",
-            "description": "报告 ID"
           },
           "achievementId": {
             "type": "string",
@@ -8315,9 +8295,9 @@
         "type": "string",
         "description": "来源",
         "enum": [
-          "User",
+          "USER",
           "AIOT",
-          "system"
+          "SYSTEM"
         ]
       },
       "PalAppDeviceLogType": {
@@ -8363,10 +8343,6 @@
           "characterId": {
             "type": "string",
             "description": "角色 ID"
-          },
-          "reportId": {
-            "type": "string",
-            "description": "报告 ID"
           },
           "achievementId": {
             "type": "string",
@@ -8800,7 +8776,7 @@
         "enum": [
           "User",
           "AIOT",
-          "system"
+          "SYSTEM"
         ]
       },
       "PalAppUFTLog": {
@@ -8827,10 +8803,6 @@
           "chatTopicId": {
             "type": "string",
             "description": "聊天主题 ID"
-          },
-          "reportId": {
-            "type": "string",
-            "description": "报告 ID"
           },
           "achievementId": {
             "type": "string",

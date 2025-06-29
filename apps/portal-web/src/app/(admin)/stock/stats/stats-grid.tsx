@@ -7,14 +7,15 @@ import { useStockStats } from "./use-stock-stats";
 
 function StatsGrid() {
   const itemColors = {
-    availableStock: "#3393FF",
-    toBeDestroyed: "#FFBE71",
-    destroyed: "#8ED077",
-    toBeReceived: "#AF71FF",
-    abnormalShipped: "#68D0C4",
-    toBeShipped: "#FA5D6F",
-    refundOnly: "#6DB4E8",
-    usedAfterDestroyed: "#F292CC",
+    availableStock: "#F78E8E",
+    toBeDestroyed: "#40DED6",
+    destroyed: "#FFCE1D",
+    toBeReceived: "#81B7F9",
+    abnormalShipped: "#B01313",
+    toBeShipped: "#6DAE43",
+    refundOnly: "#FFADD4",
+    usedAfterDestroyed: "#CB81F9",
+    unAvailableStock: "#0D49ED",
   };
   const { stats: data, latestState } = useStockStats();
   const yesterday = dayjs().subtract(1, "day");
@@ -24,6 +25,18 @@ function StatsGrid() {
 
   return (
     <div className="flex flex-wrap gap-6">
+      <StatsCard
+        id="unAvailableStock"
+        latest={latestState?.unAvailableStock || 0}
+        primaryColor={itemColors.unAvailableStock}
+        title="未出厂数量"
+        trend={data.map((t) => ({
+          date: dayjs(t.cutoffTime).format("YYYY-MM-DD"),
+          total: t.unAvailableStock,
+        }))}
+        yesterdayTitle="未出厂数量"
+        yesterdayTotal={yesterdayData?.unAvailableStock || 0}
+      />
       <StatsCard
         id="availableStock"
         latest={latestState?.availableStock || 0}

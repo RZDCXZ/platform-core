@@ -1,17 +1,11 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Check, X } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 
-import {
-  getResourceByKey,
-  listPresetResourceLabelByPartner,
-  upsertResouce,
-} from "@/app/(admin)/action";
 import { FormInput } from "@/components/forms/input";
-import { FormSelect } from "@/components/forms/select";
-import { LoadingOverlay } from "@/components/loading";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -22,11 +16,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
-import {
-  type PresetLabelKey,
-  type ResourceLabel,
-} from "@/features/resource-label";
-import { getUploadMetadata } from "@/lib/metadata";
 
 import {
   resourceInfoEditSchema,
@@ -38,150 +27,47 @@ export function ResourceInfoEditModal({
   onClose,
   onSubmit,
   defaultValues,
-  presetLabelKeys = [],
-  onlySync = true,
 }: {
   open: boolean;
   onClose: () => void;
   onSubmit?: (data: Partial<ResourceInfoEditSchemaType>) => void;
   defaultValues?: Partial<ResourceInfoEditSchemaType>;
-  presetLabelKeys?: PresetLabelKey[];
-  onlySync?: boolean; // 是否只同步到资源库
 }) {
-  const [loading, setLoading] = useState<boolean>(true);
   const modalRef = useRef<HTMLDialogElement | null>(null);
-  const [labels, setLabels] = useState<ResourceLabel[]>([]);
-  const [labelOptions, setLabelOptions] = useState<
-    { label: string; value: string }[]
-  >([]);
   const form = useForm<ResourceInfoEditSchemaType>({
     resolver: zodResolver(resourceInfoEditSchema),
     defaultValues: {
       settings: defaultValues?.settings,
       mimeType: defaultValues?.mimeType,
-      name: defaultValues?.name,
     },
   });
 
-  const { control, setValue, handleSubmit } = form;
-
-  const setResourceInfo = useCallback(
-    async (url: string) => {
-      const metadataResponse = await getUploadMetadata(url);
-      const key = metadataResponse?.Metadata?.md5;
-      if (!key) {
-        setLoading(false);
-        return;
-      }
-      const resourceResponse = await getResourceByKey(key);
-      const resource = resourceResponse.data;
-      if (resource) {
-        setValue("name", resource.name);
-        setValue("key", resource.key);
-        setValue(
-          "labelIds",
-          resource.labels?.map((item) => item.id),
-        );
-        setValue("settings", resource.settings);
-        setValue("mimeType", resource.contentType);
-        setLoading(false);
-        return;
-      }
-
-      setValue("key", key);
-      setValue(
-        "labelIds",
-        labels
-          .filter((label) =>
-            (presetLabelKeys as string[]).includes(label.key ?? ""),
-          )
-          .map((item) => item.id),
-      );
-      setValue(
-        "mimeType",
-        defaultValues?.mimeType ??
-          (metadataResponse.ContentType as string | undefined),
-      );
-      setLoading(false);
-    },
-    [setValue, labels, defaultValues?.mimeType, presetLabelKeys],
-  );
+  const { control, handleSubmit } = form;
 
   useEffect(() => {
     if (open) {
       modalRef.current?.showModal();
-      if (defaultValues?.url) {
-        void setResourceInfo(defaultValues.url);
-      }
     } else {
       modalRef.current?.close();
     }
-  }, [open, defaultValues, setResourceInfo]);
+  }, [open]);
 
-  useEffect(() => {
-    const fetchLabels = async () => {
-      const res = await listPresetResourceLabelByPartner(presetLabelKeys);
-      const options = res.data?.map((label) => ({
-        label: label.name,
-        value: label.id,
-      }));
-      setLabelOptions(options || []);
-      setLabels(res.data ?? []);
-    };
-    void fetchLabels();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- 解决 presetLabelKeys 引用变化导致无限渲染的问题
-  }, [JSON.stringify(presetLabelKeys)]);
-
-  const handleClick = handleSubmit(async (data) => {
-    const { name, key = "", labelIds, allowSync, ...rest } = data;
-    if (allowSync) {
-      await upsertResouce(key, {
-        name,
-        labelIds,
-        url: defaultValues?.url,
-        contentType: rest.mimeType,
-        settings: rest.settings,
-      });
-    }
-    onSubmit?.(rest);
+  const handleClick = handleSubmit((data) => {
+    onSubmit?.(data);
     onClose();
   });
 
   return (
     <Dialog open onOpenChange={onClose}>
-      <DialogContent>
+      <DialogContent className="p-0">
         <Form {...form}>
           <form onSubmit={handleClick}>
-            <DialogHeader>
-              <DialogTitle>完善该文件信息</DialogTitle>
+            <DialogHeader className="">
+              <DialogTitle className="border-border border-b-[0.5px] px-5 py-4 text-sm font-medium leading-5">
+                完善该文件信息
+              </DialogTitle>
             </DialogHeader>
-            <LoadingOverlay
-              className="w-full"
-              isLoading={loading}
-              overlayClassName="bg-white/50!"
-            >
-              <FormInput
-                control={control}
-                name="name"
-                placeholder="请输入"
-                label="资源名"
-              />
-              <FormInput
-                control={control}
-                id="key"
-                name="key"
-                placeholder="请输入"
-                label="资源 Key"
-              />
-              <FormSelect
-                control={control}
-                id="labelIds"
-                name="labelIds"
-                placeholder="请选择"
-                isMulti
-                options={labelOptions}
-                label="标签"
-              />
+            <div className="space-y-5 p-5">
               <FormInput
                 control={control}
                 id="mimeType"
@@ -196,35 +82,24 @@ export function ResourceInfoEditModal({
                 placeholder="请输入"
                 label="settings"
               />
-            </LoadingOverlay>
-            <DialogFooter>
+            </div>
+            <DialogFooter className="border-border border-t px-5 py-3">
               <Button
                 color="primary"
                 size="sm"
                 type="button"
+                className="rounded-lg"
                 onClick={() => {
-                  setValue("allowSync", true);
                   void handleClick();
                 }}
               >
-                确定并同步到资源库
+                <Check size={16} />
+                确定
               </Button>
-              {onlySync ? null : (
-                <Button
-                  color="primary"
-                  size="sm"
-                  type="button"
-                  onClick={() => {
-                    setValue("allowSync", false);
-                    void handleClick();
-                  }}
-                >
-                  确定
-                </Button>
-              )}
 
               <DialogClose asChild>
-                <Button type="button" variant="secondary">
+                <Button className="rounded-lg" type="button" variant="outline">
+                  <X size={16} />
                   取消
                 </Button>
               </DialogClose>

@@ -13,7 +13,6 @@ function PushProjectInfoPage() {
         <Descriptions column={1}>
           <Descriptions.Item label="项目 ID">{project.id ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="项目 KEY">{project.projectKey ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="合作伙伴">{project.partner ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="项目描述">{project.description ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="项目图标">
             {project.icon ? (

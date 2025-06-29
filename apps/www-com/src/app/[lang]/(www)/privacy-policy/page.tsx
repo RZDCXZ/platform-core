@@ -13,16 +13,15 @@ import { getPrivacyPolicyData } from "./action";
 import type { Metadata } from "next";
 
 interface ComponentProps {
-  params: {
+  params: Promise<{
     lang: string;
-  };
+  }>;
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { lang: string };
+export async function generateMetadata(props: {
+  params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
+  const params = await props.params;
   const { lang } = params;
   const dict = await getDictionary(lang);
 
@@ -64,7 +63,11 @@ async function getMarkdownContent(lang: string) {
   return md.render(content);
 }
 
-export default async function Page({ params: { lang } }: ComponentProps) {
+export default async function Page(props: ComponentProps) {
+  const params = await props.params;
+
+  const { lang } = params;
+
   const dict = await getDictionary(lang);
   let htmlContent = await getMarkdownContent(lang);
   htmlContent = replaceLink(

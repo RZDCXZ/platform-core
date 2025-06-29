@@ -3,8 +3,10 @@
 import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
+import { fileTypeMap } from "@/app/(admin)/resources/constant";
+import { DuplicateConfirmDialog } from "@/app/(admin)/resources/resource-duplicate-confirm-dialog";
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { FormSelect } from "@/components/forms/select";
 import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -21,6 +23,9 @@ function EditResource() {
     labelOptions,
     resource,
     handleCancel,
+    showDuplicateConfirm,
+    handleOverwrite,
+    handleCancelOverwrite,
   } = useEditResource();
 
   return (
@@ -28,20 +33,7 @@ function EditResource() {
       <form onSubmit={onSubmit}>
         <Card className="border-border w-[360px] rounded border-[0.5px] py-5 shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
           <CardContent className="flex flex-col gap-4 px-5">
-            <FormInput
-              label="资源名"
-              placeholder="请输入"
-              name="name"
-              control={form.control}
-            />
-            <FormInput
-              label="资源 KEY"
-              placeholder="请输入"
-              name="key"
-              control={form.control}
-            />
             <FormUpload
-              className="mb-6"
               label="内容"
               control={form.control}
               defaultFiles={resource.url ? [resource.url] : []}
@@ -53,52 +45,48 @@ function EditResource() {
                 if (files[0]) {
                   setValue(
                     "contentType",
-                    files[0].mimeType || files[0].extension,
+                    files[0].mimeType ||
+                      fileTypeMap[files[0].extension || "default"],
                   );
+                  if (files[0].hash) {
+                    setValue("key", files[0].hash);
+                  }
+                  if (
+                    files[0].nameWithoutExtension &&
+                    !form.getValues("name")
+                  ) {
+                    setValue("name", files[0].nameWithoutExtension);
+                  }
                 }
               }}
               uploadInputClassName="w-[120px] h-[120px] rounded bg-[#1E23281A] border-[1px] radius-[4px]"
               uploadItemClassName="w-[120px] h-[120px] rounded border-[1px] radius-[4px]"
               uploadItemPreviewClassName="rounded"
-            />
-
-            <FormSelect
-              control={form.control}
-              id="labelIds"
-              instanceId="labelIds"
-              isMulti
-              name="labelIds"
-              options={labelOptions}
-              placeholder="请输入"
-              label="标签"
-              styles={{
-                multiValue: (base, state) => {
-                  const data = state.data as {
-                    label: string;
-                    value: string;
-                    color: string | undefined;
-                  };
-                  const color = data.color || "";
-                  return {
-                    ...base,
-                    color: color,
-                    backgroundColor: `${color}70`,
-                  };
-                },
-                input: (base) => ({
-                  ...base,
-                  caretColor: "transparent",
-                }),
-              }}
-              classNames={{
-                valueContainer: () => "p-2!",
-              }}
+              hashFile
             />
             <FormInput
-              label="文件类型"
-              placeholder="请输入"
-              name="contentType"
               control={form.control}
+              name="name"
+              label="资源名"
+              placeholder="文件名"
+            />
+            <FormCombobox
+              control={form.control}
+              classNames="overflow-hidden text-sm"
+              multiple
+              allowClear
+              name="labelIds"
+              options={labelOptions}
+              placeholder="请选择"
+              label="标签"
+              searchAble
+              placeholderClassName="text-sm"
+            />
+            <FormInput
+              control={form.control}
+              name="contentType"
+              label="文件类型"
+              placeholder="文件类型"
             />
           </CardContent>
         </Card>
@@ -131,6 +119,13 @@ function EditResource() {
           </Button>
         </div>
       </form>
+
+      <DuplicateConfirmDialog
+        open={showDuplicateConfirm}
+        isLoading={isLoading}
+        onConfirm={handleOverwrite}
+        onCancel={handleCancelOverwrite}
+      />
     </Form>
   );
 }

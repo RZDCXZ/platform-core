@@ -24,7 +24,7 @@ const ChangePasswordPage: React.FC = () => {
   const onFailure = (errorInfo: any) => {
     const ne = passPalApiErrors(errorInfo, UserApiErrorMap);
     if (ne.keys) {
-      ne.keys.forEach((key) => form.setFields([{ name: key, errors: [ne.message[key]] }]));
+      ne.keys.forEach((key) => form.setFields([{ name: key as any, errors: [ne.message[key]] }]));
     } else {
       message.error(ne.message as string);
     }

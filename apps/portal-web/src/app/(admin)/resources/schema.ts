@@ -1,4 +1,3 @@
-import { isMongoId } from "class-validator";
 import { z } from "zod";
 
 const baseResourceSchemaObject = {
@@ -20,12 +19,6 @@ export const editResourceSchema = z.object({
 
 export const searchResourceSchema = z.object({
   name: z.string().optional(),
-  id: z
-    .string()
-    .optional()
-    .refine((val) => !val || isMongoId(val), {
-      message: "请输入有效的 ID",
-    }),
   labelIds: z.array(z.string()).optional(),
   contentTypeStart: z.string().optional(),
   partnerId: z.string().optional(),

@@ -8,14 +8,16 @@ import GiztoyApplicationMobile from "./mobile";
 import GiztoyApplicationTablet from "./tablet";
 
 interface ComponentProps {
-  params: {
+  params: Promise<{
     lang: string;
-  };
+  }>;
 }
 
-export default async function GiztoyApplication({
-  params: { lang },
-}: ComponentProps) {
+export default async function GiztoyApplication(props: ComponentProps) {
+  const params = await props.params;
+
+  const { lang } = params;
+
   // 获取当前语言和其他语言的数据
   const giztoyPrimary = await getGiztoyApplicationData(lang);
   const giztoySecondary = await getGiztoyApplicationData(

@@ -106,11 +106,11 @@ export function HomeApplication({ lang, app }: HomeApplicationProps) {
                     : "w-full text-2xl font-light leading-9"
                 }
               >
-                {t`Haivivi Pal 应用中拥有许多用户创造出的经典角色，\n 每个被创建的角色都有着独特的个性，\n并伴随着有趣的故事待你探索。\n此外，你还可以自由的捏出属于你自己的角色哦。`}
+                {t`Haivivi Pal 应用中拥有许多用户创造出的经典角色，\\n 每个被创建的角色都有着独特的个性，\\n并伴随着有趣的故事待你探索。\\n此外，你还可以自由的捏出属于你自己的角色哦。`}
               </div>
             </div>
             <Link
-              className={`flex h-[78px] flex-nowrap items-center justify-center gap-[9px] rounded-full bg-black text-[24px] leading-[32px] text-white hover:bg-[#2CADE4] hover:text-white ${lang === "en" ? "px-[36px]" : "px-[40px]"}`}
+              className={`flex h-[78px] flex-nowrap items-center justify-center gap-[9px] rounded-full bg-black text-[24px] leading-[32px] !text-white hover:bg-[#2CADE4] ${lang === "en" ? "px-[36px]" : "px-[40px]"}`}
               href={lang === "en" ? "/en/application" : "/zh/application"}
             >
               <span className="text-nowrap">{t`前往下载`}</span>
@@ -159,7 +159,7 @@ export function HomeApplicationWithMobile({ lang, app }: HomeApplicationProps) {
   }
   return (
     <div className="custom-em customMobile:block hidden">
-      <div className="relative flex h-screen w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#F8E892] to-[#FFF] bg-contain bg-center bg-no-repeat">
+      <div className="bg-linear-to-b relative flex h-screen w-full flex-col items-center justify-center overflow-hidden from-[#F8E892] to-[#FFF] bg-contain bg-center bg-no-repeat">
         <div className="z-10 flex h-full w-[90%] flex-col items-center justify-between">
           <div className="mt-[5em] flex w-full flex-col justify-center">
             <div className="font-bold text-black">

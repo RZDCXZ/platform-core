@@ -922,10 +922,6 @@ export type CreateConversationDto = {
      */
     chatTopicIds?: Array<(string)>;
     /**
-     * 报告 ID 数组
-     */
-    reportIds?: Array<(string)>;
-    /**
      * 成就 ID 数组
      */
     achievementIds?: Array<(string)>;
@@ -998,10 +994,6 @@ export type CreateDeviceLogBackupDto = {
      */
     chatTopicIds?: string;
     /**
-     * 报告 ID
-     */
-    reportIds?: string;
-    /**
      * 成就 ID
      */
     achievementIds?: string;
@@ -1052,10 +1044,6 @@ export type CreateDeviceLogDto = {
      * 聊天主题 ID 数组
      */
     chatTopicIds?: Array<(string)>;
-    /**
-     * 报告 ID 数组
-     */
-    reportIds?: Array<(string)>;
     /**
      * 成就 ID 数组
      */
@@ -1937,10 +1925,6 @@ export type DeviceLog = {
      */
     chatTopicIds?: Array<(string)>;
     /**
-     * 报告 ID 数组
-     */
-    reportIds?: Array<(string)>;
-    /**
      * 成就 ID 数组
      */
     achievementIds?: Array<(string)>;
@@ -2023,10 +2007,6 @@ export type DeviceLogBackup = {
      */
     chatTopicIds?: Array<(string)>;
     /**
-     * 报告 ID 数组
-     */
-    reportIds?: Array<(string)>;
-    /**
      * 成就 ID 数组
      */
     achievementIds?: Array<(string)>;
@@ -2096,7 +2076,7 @@ export type DeviceLogBackupStatus = 'OPEN' | 'CLOSE';
 /**
  * 来源
  */
-export type DeviceLogSource = 'User' | 'AIOT' | 'system';
+export type DeviceLogSource = 'USER' | 'AIOT' | 'SYSTEM';
 
 /**
  * 类别
@@ -2433,7 +2413,7 @@ export type GearCheckInRecord = {
      */
     checkInAt: Date;
     /**
-     * 用户id
+     * 虚拟设备 id
      */
     virtualDeviceId: string;
     /**
@@ -5716,10 +5696,6 @@ export type ListDeviceLogsData = {
          */
         'moderation.flagged'?: boolean;
         /**
-         * 报告 ID 数组
-         */
-        reportIds?: Array<(string)>;
-        /**
          * 来源
          */
         source?: DeviceLogSource;
@@ -5861,10 +5837,6 @@ export type ListDeviceLogsByTimelineData = {
          */
         'moderation.flagged'?: boolean;
         /**
-         * 报告 ID 数组
-         */
-        reportIds?: Array<(string)>;
-        /**
          * 来源
          */
         source?: DeviceLogSource;
@@ -5989,10 +5961,6 @@ export type ListDeviceLogBackupsData = {
          * 按id筛选
          */
         id?: Array<(string)>;
-        /**
-         * 报告 ID 数组
-         */
-        reportIds?: Array<(string)>;
         /**
          * 来源
          */
@@ -6597,10 +6565,6 @@ export type ListConversationsData = {
          * 内容适度 标志查询
          */
         'moderation.flagged'?: boolean;
-        /**
-         * 报告 ID 数组
-         */
-        reportIds?: Array<(string)>;
         /**
          * 类别
          */

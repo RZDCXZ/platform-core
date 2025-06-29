@@ -1,111 +1,69 @@
 import { fakerZH_CN as faker } from '@faker-js/faker';
 
 import { CreateDeliveryRecordDto, createPushDeliveryRecord } from 'src/features/push/delivery-record';
-import { listMessages } from 'src/features/push/message';
-import { listPushProjects } from 'src/features/push/project';
-import { listProviders } from 'src/features/push/provider';
-import { getRecipient, Recipient } from 'src/features/push/recipient';
+import { collectMessageStatus, listMessages } from 'src/features/push/message';
+import { listProviders, Provider } from 'src/features/push/provider';
+import { getRecipient, listRecipients } from 'src/features/push/recipient';
 
-import { getUsersWithToken } from '../..';
+export const cookDeliveryRecords = async (count: number = 50) => {
+  const { total: totalMessages } = await listMessages({ limit: 1000 });
 
-export const cookDeliveryRecords = async (count: number = 30) => {
-  enum DeliveryStatus {
-    PENDING = 'PENDING',
-    SENT = 'SENT',
-    DELIVERED = 'DELIVERED',
-    READ = 'READ',
-    FAILED = 'FAILED',
-  }
+  (await Promise.all(Array.from({ length: count }))).map(async (_, index) => {
+    let projectId: string | undefined = undefined;
 
-  enum MessageChannel {
-    APP_PUSH = 'APP_PUSH',
-    SMS = 'SMS',
-    EMAIL = 'EMAIL',
-    INBOX = 'INBOX',
-  }
-
-  const { result: projects } = await listPushProjects({ limit: 1000 });
-  const { result: messages } = await listMessages({ limit: 1000 });
-  const { result: providers } = await listProviders({ limit: 1000 });
-
-  const users = await getUsersWithToken();
-  const userRecipientMap = new Map<string, Recipient>();
-
-  // 构建 project => messages 映射
-  const messagesByProjectId = new Map<string, typeof messages>();
-  for (const msg of messages) {
-    if (!messagesByProjectId.has(msg.project.id)) {
-      messagesByProjectId.set(msg.project.id, []);
+    const { result: messages } = await listMessages({ limit: 1, offset: index % totalMessages });
+    const message = messages[0];
+    if (!message.channelConfig.length) return;
+    if (message.project.id !== projectId) {
+      projectId = message.project.id;
     }
-    messagesByProjectId.get(msg.project.id)!.push(msg);
-  }
-
-  // 构建 project => providers 映射
-  const providersByProjectId = new Map<string, typeof providers>();
-  for (const provider of providers) {
-    if (!providersByProjectId.has(provider.project.id)) {
-      providersByProjectId.set(provider.project.id, []);
+    const channelTypes = message.channelConfig.map((config) => config.channelType);
+    for (const type of channelTypes) {
+      let provider: Provider | undefined = undefined;
+      const { result: providers } = await listProviders({ projectId, channelType: [type], limit: 1 });
+      if (providers.length) {
+        provider = providers[0];
+      } else break;
+      if (!provider) return;
+      let recipientIds = message.recipient;
+      if (!recipientIds || !recipientIds.length) {
+        const { result } = await listRecipients({ projectId, limit: 1000 });
+        recipientIds = result.map((recipient) => recipient.id);
+      }
+      await Promise.all(
+        Array.from({ length: recipientIds.length }).map(async (_, index) => {
+          const recipient = await getRecipient(recipientIds[index]);
+          const dto: CreateDeliveryRecordDto = {
+            status: faker.helpers.arrayElement([
+              'SENT',
+              'PENDING',
+              'SENDING',
+              'DELIVERED',
+              'READ',
+              'FAILED',
+              'REVOKED',
+              'EXPIRED',
+            ]),
+            projectId,
+            messageId: message.id,
+            recipientId: recipientIds[index],
+            providerId: provider.id,
+            userId: recipient.userId,
+            providerMsgId: faker.string.uuid(),
+            errorCode: faker.internet.httpStatusCode({ types: ['clientError', 'serverError'] }).toString(),
+            errorMessage: faker.lorem.sentence(),
+            sendAt: new Date(),
+            deliveredAt: faker.date.soon(),
+            readAt: faker.date.soon(),
+            retryCount: faker.number.int({ min: 0, max: 5 }),
+            retryAt: faker.date.soon(),
+            jobId: faker.string.uuid(),
+            channelType: message.channelConfig[0].channelType,
+          };
+          await createPushDeliveryRecord(dto);
+        })
+      );
     }
-    providersByProjectId.get(provider.project.id)!.push(provider);
-  }
-
-  for (const user of users) {
-    const projectId = faker.helpers.arrayElement(projects).id;
-    const userId = user.id;
-    const recipient = await getRecipient('userId:' + userId);
-
-    if (!recipient || recipient.project?.id !== projectId) {
-      return;
-    }
-    userRecipientMap.set(user.id, recipient);
-  }
-
-  const allCombos: Array<[string, MessageChannel]> = [];
-
-  for (const user of users) {
-    for (const channel of Object.values(MessageChannel)) {
-      allCombos.push([user.id, channel]);
-    }
-  }
-
-  faker.helpers.shuffle(allCombos); // 打乱顺序
-
-  await Promise.all(
-    allCombos.slice(0, count).map(async ([userId, channel]) => {
-      const recipient = userRecipientMap.get(userId);
-      if (!recipient) return;
-
-      const { project } = recipient;
-      const projectId = project.id;
-      const projectMessages = messagesByProjectId.get(projectId) || [];
-      const projectProviders = providersByProjectId.get(projectId) || [];
-
-      if (projectMessages.length === 0 || projectProviders.length === 0) return;
-
-      const messageId = faker.helpers.arrayElement(projectMessages).id;
-      const providerId = faker.helpers.arrayElement(projectProviders).id;
-
-      const dto: CreateDeliveryRecordDto = {
-        messageId,
-        userId,
-        recipientId: recipient.id,
-        projectId,
-        providerId,
-        channel,
-        language: 'zh-CN',
-        status: faker.helpers.arrayElement(Object.values(DeliveryStatus)),
-        platform: faker.helpers.arrayElement(['iOS', 'Android', 'Web']),
-        errorCode: faker.string.numeric(4),
-        sendAt: faker.date.past(),
-        deliveredAt: faker.date.past(),
-        readAt: faker.date.past(),
-        retryCount: faker.number.int({ min: 0, max: 5 }),
-        retryAt: faker.date.future(),
-        createdAt: faker.date.past(),
-        updatedAt: faker.date.past(),
-      };
-
-      await createPushDeliveryRecord(dto);
-    })
-  );
+    await collectMessageStatus(message.id);
+  });
 };

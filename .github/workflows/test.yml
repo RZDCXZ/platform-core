@@ -10,7 +10,9 @@ env:
 
 jobs:
   test:
+    # runs-on: mock-env
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     services:
       mongodb:
         image: mongo
@@ -28,12 +30,12 @@ jobs:
           - 1883:1883
           - 8083:8083
           - 18083:18083
-  
+
       redis:
         image: redis/redis-stack-server
         ports:
           - 6379:6379
-      
+
       turbo_cache:
         image: ducktors/turborepo-remote-cache
         env:
@@ -55,13 +57,13 @@ jobs:
         id: pr-env
         uses: 36node/action-pr-env@v1.0.0
         with:
-          text: '${{ github.event.pull_request.body }}'
+          text: "${{ github.event.pull_request.body }}"
 
       - name: Checkout
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: '0'
+          fetch-depth: "0"
 
       - name: Install Node.js
         uses: actions/setup-node@v4
@@ -80,7 +82,7 @@ jobs:
           echo "PNPM_STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      
+
       - name: Setup pnpm cache for github runner
         uses: actions/cache@v4
         with:
@@ -100,7 +102,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build Package
-        run:  TURBO_LOG_LEVEL=trace turbo build --concurrency=10 --filter=@haivivi/*-sdk-ts-fetch --filter=@repo/* --force
+        run: TURBO_LOG_LEVEL=trace turbo build --concurrency=10 --filter=@haivivi/*-sdk-ts-fetch --filter=@repo/* --force
 
       - name: Eslint
         run: turbo lint --concurrency=3 --filter='!@haivivi/portal-web'
@@ -130,24 +132,25 @@ jobs:
       - name: Check openapi.json & SDK
         run: |
           SERVICES=('pal' 'auth' 'aiot' 'pms' 'palapp' 'portal' 'push')
-      
+
           for SERVICE in "${SERVICES[@]}"; do
             echo "🔍 Checking $SERVICE..."
-      
+
             APP_PATH="apps/$SERVICE"
             SDK_PATH="packages/${SERVICE}-sdk-ts"
+            OPEN_API_FILE="$APP_PATH/openapi.json"
             FILTER="@haivivi/$SERVICE"
-      
+
             echo "👉 Checking openapi.json"
             cd "$APP_PATH"
-            if git diff --name-only | grep openapi.json; then
+            if git diff --name-only | grep "$OPEN_API_FILE"; then
               echo "❌ openapi.json for $SERVICE does not match the code."
               exit 1
             else
               echo "✅ openapi.json for $SERVICE matches the code."
             fi
             cd -
-      
+
             echo "👉 Checking SDK"
             pnpm gen:sdk --filter=$FILTER
             if git diff --name-only | grep "$SDK_PATH/"; then

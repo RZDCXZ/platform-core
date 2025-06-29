@@ -6,13 +6,14 @@ import {
   createColumnHelper,
   EditableCellColorPicker,
   EditableCellInput,
-  EditableCellSelect,
+  EditableCellCombobox,
   type UpdateFieldDto,
 } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import { capabilitiesOptions, type Product } from "@/features/product";
+import { PresetLabelKey } from "@/features/resource-label";
 
 import { editProductSchema } from "./schema";
 
@@ -33,6 +34,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("name", {
     header: "产品名",
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -46,6 +48,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("model", {
     header: "产品代号",
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellInput
         columnId="model"
@@ -59,6 +62,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("sku", {
     header: "SKU",
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellInput
         columnId="sku"
@@ -72,6 +76,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("barcode", {
     header: "条码",
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellInput
         columnId="barcode"
@@ -85,6 +90,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("picture", {
     header: "缩略图",
+    size: 120,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
@@ -100,11 +106,14 @@ export const getProductColumns = ({
         schema={editProductSchema.shape.picture}
         table={table}
         updateField={handleUpdate}
+        uploadInputClassName="w-19 h-19 bg-[#1E23281A] border-0"
+        uploadItemClassName="w-19 h-19 border-0"
       />
     ),
   }),
   columnHelper.accessor("themeCssColor", {
     header: "主题颜色",
+    size: 160,
     cell: ({ row, table }) => (
       <EditableCellColorPicker
         columnId="themeCssColor"
@@ -118,17 +127,17 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("capatibilities", {
     header: "功能列表",
-    size: 180,
+    size: 420,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="capatibilities"
         editorProps={{
           options: capabilitiesOptions,
-          className: "w-full min-w-24!",
+          classNames: "w-full min-w-24!",
           placeholder: "请选择功能列表",
-          menuPosition: "fixed",
-          isMulti: true,
-          canCreate: true,
+          multiple: true,
+          createAble: true,
+          searchAble: true,
         }}
         rowIndex={row.index}
         schema={editProductSchema.shape.capabilities}
@@ -140,37 +149,44 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("media", {
     header: "多媒体资源",
+    size: 100,
     cell: ({ row, table }) => {
       const mediaAssets = [
         {
           label: "聚焦图标",
           field: "focusIcon",
           mediaAssets: row.original.media?.focusIcon || {},
+          presetLabelKeys: [PresetLabelKey.PRODUCT_FOCUS_ICON],
         },
         {
           label: "图标",
           field: "icon",
           mediaAssets: row.original.media?.icon || {},
+          presetLabelKeys: [PresetLabelKey.PRODUCT_ICON],
         },
         {
           label: "灰色图标",
           field: "greyIcon",
           mediaAssets: row.original.media?.greyIcon || {},
+          presetLabelKeys: [PresetLabelKey.PRODUCT_GRAY_ICON],
         },
         {
           label: "正面",
           field: "portrait",
           mediaAssets: row.original.media?.portrait || {},
+          presetLabelKeys: [PresetLabelKey.PRODUCT_FRONT_VIEW],
         },
         {
           label: "45°角",
           field: "portraitAlt",
           mediaAssets: row.original.media?.portraitAlt || {},
+          presetLabelKeys: [PresetLabelKey.PRODUCT_ANGLE_VIEW],
         },
         {
           label: "配对",
           field: "pairing",
           mediaAssets: row.original.media?.pairing || {},
+          presetLabelKeys: [PresetLabelKey.PRODUCT_PAIRING_VIDEO],
         },
       ];
 
@@ -198,6 +214,7 @@ export const getProductColumns = ({
         columnHelper.display({
           id: "actions",
           header: "操作",
+          size: 50,
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Button

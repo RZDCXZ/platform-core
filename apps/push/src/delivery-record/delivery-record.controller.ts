@@ -11,6 +11,7 @@ import {
   Post,
   Query,
   Res,
+  ValidationPipe,
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
@@ -22,18 +23,19 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { errCodes } from "src/common";
+import { errCodes, Public } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 
 import { DeliveryRecordService } from "./delivery-record.service";
 import { CreateDeliveryRecordDto } from "./dto/create-delivery-record.dto";
 import { ListDeliveryRecordQuery } from "./dto/list-delivery-record.dto";
+import { PostmarkWebhookDto } from "./dto/postmark-webhook.dto";
 import { UpdateDeliveryRecordDto } from "./dto/update-delivery-record.dto";
 import { DeliveryRecord } from "./entities/delivery-record.entity";
 
 @ApiTags("delivery-record")
 @ApiBearerAuth()
-@Controller("delivery-records")
+@Controller("delivery-record")
 export class DeliveryRecordController {
   constructor(private readonly deliveryRecordService: DeliveryRecordService) {}
 
@@ -54,7 +56,7 @@ export class DeliveryRecordController {
   /**
    * List deliveryRecords
    */
-  @ApiOperation({ operationId: "listDeliveryRecords" })
+  @ApiOperation({ operationId: "listDeliveryRecord" })
   @ApiOkResponse({
     description: "List deliveryRecords.",
     type: [DeliveryRecord],
@@ -74,6 +76,19 @@ export class DeliveryRecordController {
   }
 
   /**
+   * Postmark webhook
+   */
+  @Public()
+  @HttpCode(200)
+  @Post("@webhook/postmark")
+  async webhookPostmark(
+    @Body(new ValidationPipe({ skipMissingProperties: true }))
+    dto: PostmarkWebhookDto,
+  ) {
+    await this.deliveryRecordService.webhookPostmark(dto);
+  }
+
+  /**
    * Find deliveryRecord by id
    */
   @ApiOperation({ operationId: "getDeliveryRecord" })
@@ -87,7 +102,7 @@ export class DeliveryRecordController {
       await this.deliveryRecordService.get(deliveryRecordId);
     if (!deliveryRecord)
       throw new NotFoundException({
-        code: errCodes.DELIVERY_RECORD_NOT_FOUND,
+        code: errCodes.DELIVERYRECORD_NOT_FOUND,
         message: `deliveryRecord ${deliveryRecordId} not found.`,
         details: [
           {
@@ -118,7 +133,7 @@ export class DeliveryRecordController {
     );
     if (!deliveryRecord)
       throw new NotFoundException({
-        code: errCodes.DELIVERY_RECORD_NOT_FOUND,
+        code: errCodes.DELIVERYRECORD_NOT_FOUND,
         message: `deliveryRecord ${deliveryRecordId} not found.`,
         details: [
           {
@@ -168,5 +183,18 @@ export class DeliveryRecordController {
   @Post(":deliveryRecordId/@recall")
   async recall(@Param("deliveryRecordId") deliveryRecordId: string) {
     return this.deliveryRecordService.recall(deliveryRecordId);
+  }
+
+  /**
+   * Retry delivery record
+   */
+  @ApiOperation({ operationId: "retryDeliveryRecord" })
+  @ApiOkResponse({
+    description: "Retry delivery record.",
+    type: DeliveryRecord,
+  })
+  @Post(":deliveryRecordId/@retry")
+  async retry(@Param("deliveryRecordId") deliveryRecordId: string) {
+    return this.deliveryRecordService.retry(deliveryRecordId);
   }
 }

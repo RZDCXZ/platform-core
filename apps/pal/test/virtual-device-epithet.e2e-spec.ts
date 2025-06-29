@@ -14,7 +14,6 @@ import { settings } from "src/config";
 import {
   DeviceLogModule,
   DeviceLogService,
-  DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
@@ -146,7 +145,6 @@ describe("virtual device epithet (e2e)", () => {
     await delay(1000);
     // 校验Log
     const logs = await deviceLogService.list({
-      source: DeviceLogSource.SYSTEM,
       type: [DeviceLogType.VD_EPITHET_UPDATED],
       userId: user.id,
       _sort: "-createAt",

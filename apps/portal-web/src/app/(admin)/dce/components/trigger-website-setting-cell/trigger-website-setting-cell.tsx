@@ -21,6 +21,7 @@ import {
   MediaAssetsEdit,
   MediaAssetsView,
 } from "@/components/upload-with-resource/media-assets-edit-cell";
+import { PresetLabelKey } from "@/features/resource-label";
 import {
   toTriggerWebsiteTypeLabel,
   type Trigger,
@@ -44,11 +45,13 @@ export function TriggerWebsiteSettingView({
       label: "头像",
       field: "character",
       mediaAssets: setting?.h201?.character || {},
+      presetLabelKeys: [PresetLabelKey.TRIGGER_H201_CHARACTER],
     },
     {
       label: "签名",
       field: "signature",
       mediaAssets: setting?.h201?.signature || {},
+      presetLabelKeys: [PresetLabelKey.TRIGGER_H201_SIGNATURE],
     },
   ];
   return !setting ? (
@@ -102,11 +105,13 @@ export function TriggerWebsiteSettingEditCell({
       label: "头像",
       field: "character",
       mediaAssets: setting?.h201?.character || {},
+      presetLabelKeys: [PresetLabelKey.TRIGGER_H201_CHARACTER],
     },
     {
       label: "签名",
       field: "signature",
       mediaAssets: setting?.h201?.signature || {},
+      presetLabelKeys: [PresetLabelKey.TRIGGER_H201_SIGNATURE],
     },
   ];
 
@@ -208,6 +213,8 @@ export function TriggerWebsiteSettingEditCell({
                   listType="media"
                   mode="media"
                   name="h201.audioUrl"
+                  presetLabelKeys={[PresetLabelKey.TRIGGER_H201_AUDIO]}
+                  syncResource
                   label="展示音频"
                 />
                 <FormInput

@@ -7,7 +7,7 @@ import {
   createColumnHelper,
   EditableCellColorPicker,
   EditableCellInput,
-  EditableCellSelect,
+  EditableCellCombobox,
   EditableCellTextarea,
   type UpdateFieldDto,
 } from "@/components/data-table";
@@ -28,6 +28,7 @@ export const getBaseInfoColumns = ({
   seriesOptions,
   tagOptions,
   genderOptions,
+  typeOptions,
 }: {
   handleUpdate: (props: UpdateFieldDto) => void;
   onDelete: (id: string) => void;
@@ -35,10 +36,11 @@ export const getBaseInfoColumns = ({
   seriesOptions: { label: string; value: number }[];
   tagOptions: { label: string; value: string; color: string }[];
   genderOptions: { label: string; value: string }[];
+  typeOptions: { label: string; value: string }[];
 }) => [
   columnHelper.accessor("name", {
     header: "角色名称",
-    size: 200,
+    size: 160,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -50,12 +52,32 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
+  columnHelper.accessor("type", {
+    header: "角色类型",
+    size: 160,
+    cell: ({ row, table }) => (
+      <EditableCellCombobox
+        columnId="type"
+        editorProps={{
+          options: typeOptions,
+          searchAble: false,
+        }}
+        rowIndex={row.index}
+        schema={editCharacterBaseInfoSchema.shape.type}
+        table={table}
+        updateField={handleUpdate}
+        value={row.original.type}
+      />
+    ),
+  }),
   columnHelper.accessor("avatar", {
     header: "角色头像",
+    size: 100,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         presetLabelKeys={[PresetLabelKey.CHARACTER_AVATAR]}
+        syncResource
         columnId="avatar"
         editorProps={{
           accept: "image/*",
@@ -76,10 +98,12 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("portraitPhotoUrl", {
     header: "肖像图",
+    size: 100,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
         allowedResourceTypes={["image/"]}
         presetLabelKeys={[PresetLabelKey.CHARACTER_PORTRAIT_PHOTO]}
+        syncResource
         columnId="portraitPhotoUrl"
         editorProps={{
           accept: "image/*",
@@ -102,18 +126,19 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("series", {
     header: "系列",
-    size: 220,
+    size: 160,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="series"
         editorProps={{
           options: seriesOptions,
-          canCreate: true,
-          className: "w-full",
-          isMulti: true,
-          menuPosition: "fixed",
-          onlyNumbers: true,
+          classNames: "w-full",
+          multiple: true,
           placeholder: "请选择系列",
+          searchAble: true,
+          createAble: true,
+          validateCreateValue: (inputValue: string): boolean =>
+            !isNaN(Number(inputValue)) && inputValue.trim() !== "",
         }}
         renderType="text"
         rowIndex={row.index}
@@ -126,14 +151,15 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("gender", {
     header: "角色性别",
-    size: 170,
+    size: 120,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="gender"
         editorProps={{
           options: genderOptions,
-          className: "w-full",
+          classNames: "w-full",
           placeholder: "请选择角色性别",
+          searchAble: false,
         }}
         rowIndex={row.index}
         schema={editCharacterBaseInfoSchema.shape.gender}
@@ -145,7 +171,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("age", {
     header: "角色年龄",
-    size: 100,
+    size: 120,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="age"
@@ -160,6 +186,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("genderString", {
     header: "自定义性别",
+    size: 120,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="genderString"
@@ -173,6 +200,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("ageString", {
     header: "自定义年龄",
+    size: 120,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="ageString"
@@ -186,6 +214,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("keywords", {
     header: "搜索关键字",
+    size: 160,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="keywords"
@@ -199,15 +228,16 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("tags", {
     header: "角色标签",
-    size: 220,
+    size: 360,
     cell: ({ row, table }) => (
-      <EditableCellSelect
+      <EditableCellCombobox
         columnId="tagIds"
         editorProps={{
           options: tagOptions,
-          className: "w-full",
-          isMulti: true,
+          classNames: "w-full",
+          multiple: true,
           placeholder: "请选择标签",
+          searchAble: true,
         }}
         dataFieldName="tags"
         rowIndex={row.index}
@@ -215,10 +245,10 @@ export const getBaseInfoColumns = ({
         table={table}
         updateField={handleUpdate}
         value={row.original.tags?.map((tag) => tag.id) || []}
-        valueTransformForTable={(value) => {
+        valueTransformForTable={(value: unknown) => {
           if (Array.isArray(value)) {
             // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 历史遗留问题
-            return value.map((id) => ({ id }));
+            return value.map((id: unknown) => ({ id }));
           }
           return value;
         }}
@@ -227,6 +257,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("bgColor", {
     header: "背景色",
+    size: 160,
     cell: ({ row, getValue, table }) => (
       <EditableCellColorPicker
         columnId="bgColor"
@@ -240,6 +271,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("intro", {
     header: "角色介绍",
+    size: 100,
     cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="intro"
@@ -254,6 +286,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("story", {
     header: "角色故事",
+    size: 100,
     cell: ({ row, getValue, table }) => (
       <EditableCellTextarea
         columnId="story"
@@ -268,6 +301,7 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("animator", {
     header: "作者信息",
+    size: 100,
     cell: ({ row, table }) => (
       <AuthorInfoEditCell
         animator={row.original.animator}
@@ -280,27 +314,32 @@ export const getBaseInfoColumns = ({
   }),
   columnHelper.accessor("mediaAssets", {
     header: "多媒体资源",
+    size: 100,
     cell: ({ row, table }) => {
       const mediaAssets = [
         {
           label: "头像",
           field: "avatar",
           mediaAssets: row.original.mediaAssets?.avatar || {},
+          presetLabelKeys: [PresetLabelKey.CHARACTER_AVATAR],
         },
         {
           label: "广告头像",
           field: "advertiseAvatar",
           mediaAssets: row.original.mediaAssets?.advertiseAvatar || {},
+          presetLabelKeys: [PresetLabelKey.CHARACTER_AD_AVATAR],
         },
         {
           label: "肖像图",
           field: "portrait",
           mediaAssets: row.original.mediaAssets?.portrait || {},
+          presetLabelKeys: [PresetLabelKey.CHARACTER_PORTRAIT_PHOTO],
         },
         {
           label: "背景",
           field: "background",
           mediaAssets: row.original.mediaAssets?.background || {},
+          presetLabelKeys: [PresetLabelKey.CHARACTER_BACKGROUND],
         },
       ];
 
@@ -326,6 +365,7 @@ export const getBaseInfoColumns = ({
     ? [
         columnHelper.display({
           id: "actions",
+          size: 50,
           header: "操作",
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">

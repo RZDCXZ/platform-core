@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { IntersectionType } from "@nestjs/swagger";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import {
   IsDate,
   IsMongoId,
@@ -7,6 +7,7 @@ import {
   IsOptional,
   IsString,
 } from "class-validator";
+import { Document } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
@@ -28,10 +29,11 @@ export class DeviceDoc extends MongoBaseDoc {
   project!: Project;
 
   /**
-   * 用户ID
+   * 用户 ID
    */
   @IsNotEmpty()
   @IsMongoId()
+  @ApiProperty({ description: "用户 ID" })
   @Prop()
   userId!: string;
 

@@ -10,19 +10,17 @@ import { ProviderService } from "./provider.service";
 export class LoadProviderMiddleware implements NestMiddleware {
   constructor(private readonly providerService: ProviderService) {}
 
-  getProviderId(req: Request): string | undefined {
+  getSearchCriteria(req: Request): string | undefined {
     const match = req.originalUrl.match(/providers\/([^\/]+)/);
-    if (match) {
-      return match[1];
-    }
+    return match && match[1] ? decodeURIComponent(match[1]) : undefined;
   }
 
-  async use(req: Request, res: Response, next: NextFunction) {
-    const providerId = req.body.providerId || this.getProviderId(req);
+  async use(req: Request, _res: Response, next: NextFunction) {
+    const searchCriteria = req.body.providerId || this.getSearchCriteria(req);
     let provider: Provider | undefined;
-    if (providerId) {
+    if (searchCriteria) {
       try {
-        provider = (await this.providerService.get(providerId)) as Provider;
+        provider = (await this.providerService.get(searchCriteria)) as Provider;
         lodash.set(req, "state.provider", provider);
       } catch (error) {
         // 处理查询失败的情况
@@ -32,11 +30,11 @@ export class LoadProviderMiddleware implements NestMiddleware {
       if (!provider) {
         throw new NotFoundException({
           code: errCodes.PROVIDER_NOT_FOUND,
-          message: `Provider ${providerId} not found.`,
+          message: `Provider ${searchCriteria} not found.`,
           details: [
             {
               field: "providerId",
-              message: `Provider ${providerId} not found.`,
+              message: `Provider ${searchCriteria} not found.`,
             },
           ],
         });

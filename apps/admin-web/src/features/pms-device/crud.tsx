@@ -5,6 +5,7 @@ import DeviceDestroyedIcon from 'src/assets/device-destroyed.svg';
 import DeviceReturnedIcon from 'src/assets/device-returned.svg';
 import DeviceShippedIcon from 'src/assets/device-shipped.svg';
 import DeviceWaitingIcon from 'src/assets/device-waiting.svg';
+import DeviceUnspecified from 'src/assets/device-waiting.svg';
 import InStockIcon from 'src/assets/in-stock.svg';
 import RetailSyncIcon from 'src/assets/retail-sync.svg';
 import StockOutIcon from 'src/assets/stock-out.svg';
@@ -17,9 +18,13 @@ import { pms } from 'src/services';
 export const deviceApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DEVICE_NOT_FOUND: {
     deviceId: '设备不存在，请重新输入设备ID',
+    deviceGenRecordId: '没有符合条件的数据',
   },
   CASTERROR: {
     _id: '请输入正确的设备ID',
+  },
+  FORBIDDEN: {
+    deviceGenRecordId: '您没有查询权限，需要角色sys:manufacturer-bot',
   },
 };
 
@@ -118,6 +123,13 @@ export type DeviceStatusUiItem = {
   actions: DeviceStatus[];
 };
 export const deviceStatusUiList: DeviceStatusUiItem[] = [
+  {
+    value: DeviceStatus.UNSPECIFIED,
+    text: '未指定',
+    actionText: '',
+    actions: [],
+    icon: <img src={DeviceUnspecified} alt="unspecified" />,
+  },
   {
     value: DeviceStatus.WAITING,
     text: '可销售',

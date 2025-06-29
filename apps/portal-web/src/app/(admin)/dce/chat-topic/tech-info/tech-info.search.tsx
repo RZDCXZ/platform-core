@@ -1,10 +1,9 @@
 "use client";
 
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
-import { FormSelect } from "@/components/forms/select";
-import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 function ChatTopicTechInfoSearchBar() {
@@ -29,14 +28,14 @@ function ChatTopicTechInfoSearchBar() {
       label: "预训练大模型",
       name: "tunedLLMId",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="tunedLLMId"
           name="tunedLLMId"
           options={safeTunedLlmOptions}
           placeholder="请选择"
           allowClear
-          classNames={searchFormSelectClassNames}
+          searchAble
+          classNames="border-0 p-0"
         />
       ),
     },

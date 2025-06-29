@@ -1,9 +1,11 @@
 "use client";
 
-import { Eye } from "lucide-react";
+import { copyToClipboard } from "@repo/ts-utils/helpers";
+import { Eye, LinkIcon } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+import TextTruncate from "@/components/text-truncate/text-truncate";
 import {
   Dialog,
   DialogContent,
@@ -11,6 +13,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog.tsx";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils.ts";
 
 import FileThumbnail from "./file-thumbnail"; // 之前的 FileThumbnail 组件
@@ -85,6 +93,7 @@ function FilePreview({
   ...props
 }: FilePreviewProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const toaster = useToast();
 
   const handleClickThumbnail = () => {
     setIsModalOpen(true);
@@ -146,9 +155,31 @@ function FilePreview({
             ].includes(fileType || getFileTypeFromFile(file)),
           })}
         >
-          <DialogHeader className="hidden">
-            <DialogTitle />
-            <DialogDescription />
+          <DialogHeader>
+            {typeof file === "string" ? (
+              <DialogTitle className="flex items-center gap-2">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <LinkIcon
+                      className="size-4 cursor-pointer"
+                      onClick={() => {
+                        copyToClipboard(file);
+                        toaster.success("复制成功");
+                      }}
+                    />
+                  </TooltipTrigger>
+                  <TooltipContent>复制链接</TooltipContent>
+                </Tooltip>
+                <TextTruncate
+                  className="text-nowrap"
+                  maxLength={35}
+                  text={file}
+                />
+              </DialogTitle>
+            ) : (
+              <DialogTitle className="hidden" />
+            )}
+            <DialogDescription className="hidden" />
           </DialogHeader>
           {isModalOpen
             ? getFilePreview(file, fileType, filePreviewClassName)

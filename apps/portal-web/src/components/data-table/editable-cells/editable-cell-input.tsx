@@ -89,11 +89,18 @@ export function EditableCellInput({
       onBlur={() => {
         validateAndUpdate(value);
       }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          validateAndUpdate(value);
+        }
+      }}
       onChange={(val) => {
         setValue(Number(val));
       }}
       ref={inputRef}
       value={Number(value) as NumberInputProps["value"]}
+      // eslint-disable-next-line jsx-a11y/no-autofocus -- 自动聚焦
+      autoFocus
     />
   ) : (
     <ControlledInput
@@ -105,10 +112,17 @@ export function EditableCellInput({
       onBlur={(e) => {
         validateAndUpdate(e.target.value);
       }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          validateAndUpdate((e.target as HTMLInputElement).value);
+        }
+      }}
       onChange={(e) => {
         setValue(e.target.value);
       }}
       value={value as ControlledInputProps["value"]}
+      // eslint-disable-next-line jsx-a11y/no-autofocus -- 自动聚焦
+      autoFocus
     />
   );
 
@@ -124,7 +138,7 @@ export function EditableCellInput({
             setIsEditing(true);
           }}
         >
-          <span>{String(value)}</span>
+          <span className="truncate">{String(value)}</span>
         </div>
       )}
       {error ? (

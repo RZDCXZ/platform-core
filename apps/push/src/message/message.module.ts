@@ -2,10 +2,12 @@ import { BullModule } from "@nestjs/bull";
 import { forwardRef, Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
-import { AuthClientModule } from "src/auth-client";
-import { ChannelModule } from "src/channel/channel.module";
 import { JOB_SEND_MESSAGE } from "src/config/constants";
 import { DeliveryRecordModule } from "src/delivery-record/delivery-record.module";
+import {
+  DeliveryRecord,
+  DeliveryRecordSchema,
+} from "src/delivery-record/entities/delivery-record.entity";
 import { ProjectModule } from "src/project/project.module";
 import { ProviderModule } from "src/provider/provider.module";
 import { RecipientModule } from "src/recipient/recipient.module";
@@ -15,7 +17,6 @@ import { Message, MessageSchema } from "./entities/message.entity";
 import { MessageController } from "./message.controller";
 import { MessageService } from "./message.service";
 import { SendMessageProcessor } from "./send-message.processor";
-import { SendMessageScheduleService } from "./send-message.schedule.service";
 
 @Module({
   imports: [
@@ -24,11 +25,13 @@ import { SendMessageScheduleService } from "./send-message.schedule.service";
         name: Message.name,
         schema: MessageSchema,
       },
+      {
+        name: DeliveryRecord.name,
+        schema: DeliveryRecordSchema,
+      },
     ]),
     ProjectModule,
     ProviderModule,
-    AuthClientModule,
-    ChannelModule,
     SMSTemplateModule,
     RecipientModule,
     forwardRef(() => DeliveryRecordModule),
@@ -37,7 +40,7 @@ import { SendMessageScheduleService } from "./send-message.schedule.service";
     }),
   ],
   controllers: [MessageController],
-  providers: [MessageService, SendMessageScheduleService, SendMessageProcessor],
+  providers: [MessageService, SendMessageProcessor],
   exports: [MessageService],
 })
 export class MessageModule {}

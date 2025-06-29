@@ -1,10 +1,9 @@
 "use client";
 
 import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
-import { FormSelect } from "@/components/forms/select";
-import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 function CharactersSearchBar() {
@@ -50,16 +49,15 @@ function CharactersSearchBar() {
       label: "标签",
       name: "tagIds",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="tagIds"
-          instanceId="tagIds"
-          isMulti
+          multiple
+          searchAble
           name="tagIds"
           options={tagsOptions}
           placeholder="标签"
           allowClear
-          classNames={searchFormSelectClassNames}
+          classNames="border-0 p-0"
         />
       ),
     },
@@ -67,14 +65,14 @@ function CharactersSearchBar() {
       label: "大模型",
       name: "tunedLLMId",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="tunedLLMId"
           name="tunedLLMId"
           options={tunedLlmOptions}
           placeholder="大模型"
           allowClear
-          classNames={searchFormSelectClassNames}
+          searchAble
+          classNames="border-0 p-0"
         />
       ),
     },
@@ -82,14 +80,13 @@ function CharactersSearchBar() {
       label: "上下架状态",
       name: "status",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="status"
           name="status"
           options={statusOptions}
           placeholder="上下架状态"
           allowClear
-          classNames={searchFormSelectClassNames}
+          classNames="border-0 p-0"
         />
       ),
     },

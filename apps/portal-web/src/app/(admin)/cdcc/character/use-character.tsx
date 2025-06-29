@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import type { SortingState } from "@/components/data-table";
 import type { Tag, Character } from "@/features/character";
 import type { ChatTopic } from "@/features/chat-topics";
+import { type Voice } from "@/features/voice";
 import {
   generateQueryString,
   parseAndSetFormValues,
@@ -23,6 +24,7 @@ interface HookProp {
   tags: Tag[];
   chatTopics: ChatTopic[];
   characters: Character[];
+  voices: Voice[];
   total: number;
   pageSize: number;
   pageIndex: number;
@@ -34,6 +36,7 @@ const useHook = ({
   tags,
   chatTopics,
   pageSize,
+  voices,
   pageIndex,
   sorting,
   total,
@@ -56,6 +59,14 @@ const useHook = ({
       })),
     [chatTopics],
   );
+  const voiceOptions = useMemo(
+    () =>
+      voices.map((voice) => ({
+        label: voice.name,
+        value: voice.id,
+      })),
+    [voices],
+  );
   const filterForm = useForm({
     resolver: zodResolver(searchCharacterSchema),
     defaultValues: {
@@ -68,7 +79,8 @@ const useHook = ({
       animatorName: "",
       albumIds: [],
       chatThemeIds: [],
-      chatTopicTitle: [],
+      chatTopicIds: [],
+      voiceIds: [],
     },
   });
   const { setValue, reset, handleSubmit, getValues } = filterForm;
@@ -113,6 +125,7 @@ const useHook = ({
     characters,
     tagsOptions,
     chatTopicOptions,
+    voiceOptions,
     handleSearch,
     handlePageChange,
     handleSortChange,

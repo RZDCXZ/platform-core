@@ -1,159 +1,13 @@
-import { Card, Col, Descriptions, Image, Row, Table } from 'antd';
-import { toUpper } from 'lodash';
+import { Card, Col, Descriptions, Row } from 'antd';
 import { Link, useOutletContext } from 'react-router-dom';
 
-import {
-  toBooleanText,
-  toChannelText,
-  toProviderStatusText,
-  toProviderTypeText,
-  toResetText,
-} from 'src/features/push/provider';
+import { toProviderStatusText, toProviderTypeText } from 'src/features/push/provider';
 
+import ChannelConfigCard from './provider.card';
 import { OutletContextData } from './type';
 
 function ProviderInfoPage() {
   const { provider } = useOutletContext<OutletContextData>();
-  // 定义表格列
-  const columns = [
-    {
-      title: '证书类型',
-      dataIndex: 'type',
-      key: 'type',
-      width: 100,
-    },
-    {
-      title: '证书内容',
-      dataIndex: 'content',
-      key: 'content',
-    },
-    {
-      title: '证书密码',
-      dataIndex: 'password',
-      key: 'password',
-    },
-    {
-      title: '环境',
-      dataIndex: 'environment',
-      key: 'environment',
-    },
-  ];
-  const smslimitColumns = [
-    {
-      title: '最大长度',
-      dataIndex: 'maxLength',
-      key: 'maxLength',
-    },
-    {
-      title: '每日限额',
-      dataIndex: 'dailyLimit',
-      key: 'dailyLimit',
-    },
-    {
-      title: '每分钟限制',
-      dataIndex: 'rateLimitPerMinute',
-      key: 'rateLimitPerMinute',
-    },
-  ];
-  const smtpColumns = [
-    {
-      title: '服务器地址',
-      dataIndex: 'host',
-      key: 'host',
-    },
-    {
-      title: '端口号',
-      dataIndex: 'port',
-      key: 'port',
-    },
-    {
-      title: '是否使用安全链接',
-      dataIndex: 'secure',
-      key: 'secure',
-      render: (value) => toBooleanText(value),
-    },
-    {
-      title: '用户名',
-      dataIndex: 'username',
-      key: 'username',
-    },
-    {
-      title: '密码',
-      dataIndex: 'password',
-      key: 'password',
-    },
-  ];
-  const senderColumns = [
-    {
-      title: '发件人邮箱',
-      dataIndex: 'email',
-      key: 'email',
-    },
-    {
-      title: '发件人名称',
-      dataIndex: 'name',
-      key: 'name',
-    },
-  ];
-  const emaillimitColumns = [
-    {
-      title: '最大附件大小',
-      dataIndex: 'maxAttachmentSize',
-      key: 'maxAttachmentSize',
-    },
-    {
-      title: '每日发送限制',
-      dataIndex: 'dailyLimit',
-      key: 'dailyLimit',
-    },
-    {
-      title: '最大收件人数',
-      dataIndex: 'maxRecipients',
-      key: 'maxRecipients',
-    },
-  ];
-  const quotaColumns = [
-    {
-      title: '渠道',
-      dataIndex: 'channel',
-      render: (value) => (
-        <Link to={`/push/channels?type=${value === 'appPush' ? 'APP_PUSH' : toUpper(value)}`}>
-          {toChannelText(value)}
-        </Link>
-      ),
-    },
-    {
-      title: '限额',
-      dataIndex: 'limit',
-      key: 'limit',
-    },
-    {
-      title: '已使用',
-      dataIndex: 'used',
-      key: 'used',
-    },
-    {
-      title: '重置周期',
-      dataIndex: 'reset',
-      render: (value) => toResetText(value),
-    },
-  ];
-  // 将 quotas 数据结构调整为表格可以使用的格式
-  const quotaData = Object.keys(provider?.quotas || {}).map((channel) => {
-    const quota = provider?.quotas[channel];
-    return {
-      channel,
-      limit: quota?.limit ?? '--',
-      used: quota?.used ?? '--',
-      reset: quota?.reset ?? '--',
-    };
-  });
-  // // 将数据结构调整为表格可以使用的格式
-  const getArrayData = <T,>(data: T | undefined): T[] => (data ? [data] : []);
-  const smslimitData = getArrayData(provider?.channelConfig?.sms?.limits);
-  const smtpData = getArrayData(provider?.channelConfig?.email?.smtp);
-  const senderData = getArrayData(provider?.channelConfig?.email?.sender);
-  const emaillimitData = getArrayData(provider?.channelConfig?.email?.limits);
 
   return (
     <>
@@ -165,170 +19,24 @@ function ProviderInfoPage() {
               <Descriptions.Item label="所属项目">
                 <Link to={`/push/projects/${provider?.project?.id}/info`}>{provider?.project?.name}</Link>
               </Descriptions.Item>
-              <Descriptions.Item label="提供商类型">{toProviderTypeText(provider.type)}</Descriptions.Item>
+              <Descriptions.Item label="提供商类型">{toProviderTypeText(provider?.type)}</Descriptions.Item>
               <Descriptions.Item label="提供商代码">{provider.code}</Descriptions.Item>
-              <Descriptions.Item label="通道状态">{toProviderStatusText(provider.status)}</Descriptions.Item>
+              <Descriptions.Item label="状态">{toProviderStatusText(provider?.status)}</Descriptions.Item>
               <Descriptions.Item label="创建人">
-                <Link to={`/organization/user/${provider.createBy}/info`}>{provider.createBy}</Link>
+                <Link to={`/organization/user/${provider?.createBy}/info`}>{provider?.createBy}</Link>
               </Descriptions.Item>
               <Descriptions.Item label="更新人">
-                <Link to={`/organization/user/${provider.updateBy}/info`}>{provider.updateBy ?? '--'}</Link>
+                {provider.updateBy ? (
+                  <Link to={`/organization/user/${provider.updateBy}/info`}>{provider.updateBy}</Link>
+                ) : (
+                  <div>--</div>
+                )}
               </Descriptions.Item>
               {provider.deleteBy && (
                 <Descriptions.Item label="删除人">
                   <Link to={`/organization/user/${provider.deleteBy}/info`}>{provider.deleteBy}</Link>
                 </Descriptions.Item>
               )}
-            </Descriptions>
-          </Card>
-        </Col>
-        <Col span={12}>
-          <Card title="认证信息">
-            <Descriptions column={1}>
-              <Descriptions.Item label="应用密钥 Key">{provider?.auth?.appKey ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="应用密钥 Secret">{provider?.auth?.appSecret ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="应用 ID">{provider?.auth?.appId ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="主密钥">{provider?.auth?.masterSecret ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="访问密钥 ID">{provider?.auth?.accessKeyId ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="访问密钥 Secret">{provider?.auth?.accessKeySecret ?? '--'}</Descriptions.Item>
-              <Descriptions.Item label="服务器密钥">{provider?.auth?.serverKey ?? '--'}</Descriptions.Item>
-              <Descriptions.Item>
-                <Table columns={columns} dataSource={provider?.auth?.certificates} pagination={false} size="small" />
-              </Descriptions.Item>
-            </Descriptions>
-          </Card>
-        </Col>
-      </Row>
-      <Row gutter={24} style={{ marginBottom: 24 }} align="stretch">
-        <Col span={12}>
-          <Card title="渠道: 推送通知">
-            <Descriptions column={1}>
-              <Descriptions.Item label="是否启用推送">
-                {toBooleanText(provider?.channelConfig?.appPush?.enable) ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="默认优先级">
-                {provider?.channelConfig?.appPush?.strategy?.defaultPriority ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="消息生存时间">
-                {provider?.channelConfig?.appPush?.strategy?.timeToLive ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="最大缓存消息数">
-                {provider?.channelConfig?.appPush?.strategy?.maxCacheSize ?? '--'}
-              </Descriptions.Item>
-            </Descriptions>
-          </Card>
-        </Col>
-        <Col span={12}>
-          <Card title="渠道: IOS推送配置">
-            <Descriptions column={1}>
-              <Descriptions.Item label="应用包名">
-                {provider?.channelConfig?.appPush?.ios?.bundleId ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="APNs推送证书">
-                {provider?.channelConfig?.appPush?.ios?.apnsCertificate ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="证书密码">
-                {provider?.channelConfig?.appPush?.ios?.certificatePassword ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="推送环境">
-                {provider?.channelConfig?.appPush?.ios?.environment ?? '--'}
-              </Descriptions.Item>
-            </Descriptions>
-          </Card>
-        </Col>
-      </Row>
-      <Row gutter={24} style={{ marginBottom: 24 }} align="stretch">
-        <Col span={12}>
-          <Card title="渠道: Android推送配置">
-            <Descriptions column={1}>
-              <Descriptions.Item label="应用包名">
-                {provider?.channelConfig?.appPush?.android?.packageName ?? '--'}
-              </Descriptions.Item>
-              <div>【FCM配置】</div>
-              <Descriptions.Item label="是否启用">
-                {toBooleanText(provider?.channelConfig?.appPush?.android?.vendors?.fcm?.enabled) ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="firebase项目 ID">
-                {provider?.channelConfig?.appPush?.android?.vendors?.fcm?.projectId ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="应用 ID">
-                {provider?.channelConfig?.appPush?.android?.vendors?.fcm?.applicationId ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="API 密钥">
-                {provider?.channelConfig?.appPush?.android?.vendors?.fcm?.apiKey ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="消息发送者 ID">
-                {provider?.channelConfig?.appPush?.android?.vendors?.fcm?.messagingSenderId ?? '--'}
-              </Descriptions.Item>
-            </Descriptions>
-          </Card>
-        </Col>
-        <Col span={12}>
-          <Card title="渠道: 鸿蒙推送配置">
-            <Descriptions column={1}>
-              <Descriptions.Item label="应用包名">
-                {provider?.channelConfig?.appPush?.harmony?.packageName ?? '--'}
-              </Descriptions.Item>
-            </Descriptions>
-          </Card>
-        </Col>
-      </Row>
-      <Row gutter={24} style={{ marginBottom: 24 }} align="stretch">
-        <Col span={12}>
-          <Card title="渠道: 短信">
-            <Descriptions column={1}>
-              <Descriptions.Item label="是否启用">
-                {toBooleanText(provider?.channelConfig?.sms?.enabled) ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="签名配置">{provider?.channelConfig?.sms?.signatures ?? '--'}</Descriptions.Item>
-              <Descriptions.Item>
-                <Table columns={smslimitColumns} dataSource={smslimitData} pagination={false} size="small" />
-              </Descriptions.Item>
-              <Descriptions.Item label="地区">{provider?.channelConfig?.sms?.region ?? '--'}</Descriptions.Item>
-            </Descriptions>
-          </Card>
-        </Col>
-        <Col span={12}>
-          <Card title="渠道: 电子邮件">
-            <Descriptions column={1}>
-              <Descriptions.Item label="是否启用">
-                {toBooleanText(provider?.channelConfig?.email?.enabled) ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item>
-                <Table columns={smtpColumns} dataSource={smtpData} pagination={false} size="small" />
-              </Descriptions.Item>
-              <Descriptions.Item>
-                <Table columns={senderColumns} dataSource={senderData} pagination={false} size="small" />
-              </Descriptions.Item>
-              <Descriptions.Item label="模版 ID 映射">
-                {provider?.channelConfig?.email?.templates ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item>
-                <Table columns={emaillimitColumns} dataSource={emaillimitData} pagination={false} size="small" />
-              </Descriptions.Item>
-            </Descriptions>
-          </Card>
-        </Col>
-      </Row>
-      <Row gutter={24} style={{ marginBottom: 24 }} align="stretch">
-        <Col span={12}>
-          <Card title="渠道: 应用内消息">
-            <Descriptions column={1}>
-              <Descriptions.Item label="是否启用">
-                {toBooleanText(provider?.channelConfig?.inbox?.enabled) ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="默认图标">
-                <Image height={100} src={provider?.channelConfig?.inbox?.defaultIcon} />
-              </Descriptions.Item>
-              <Descriptions.Item label="默认操作">
-                {provider?.channelConfig?.inbox?.defaultAction ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="最大保留天数">
-                {provider?.channelConfig?.inbox?.maxRetention ?? '--'}
-              </Descriptions.Item>
-              <Descriptions.Item label="是否显示角标">
-                {toBooleanText(provider?.channelConfig?.inbox?.badgeEnabled) ?? '--'}
-              </Descriptions.Item>
             </Descriptions>
           </Card>
         </Col>
@@ -344,17 +52,24 @@ function ProviderInfoPage() {
           </Card>
         </Col>
       </Row>
-      <Row gutter={24} style={{ marginBottom: 24 }} align="stretch">
-        <Col span={12}>
-          <Card title="配额信息">
-            <Descriptions column={1}>
-              <Descriptions.Item label="">
-                <Table columns={quotaColumns} dataSource={quotaData} pagination={false} size="small" />
-              </Descriptions.Item>
-            </Descriptions>
-          </Card>
-        </Col>
-      </Row>
+      {(provider?.type === 'HUOSHANYUN' || provider?.type === 'ALIYUN') && (
+        <Row gutter={24} style={{ marginBottom: 24 }} align="stretch">
+          <ChannelConfigCard title="短信" provider={provider} channelKey="sms" providerType={provider.type} />
+          <ChannelConfigCard title="营销短信" provider={provider} channelKey="marketSms" providerType={provider.type} />
+        </Row>
+      )}
+
+      {(provider?.type === 'NODEMAILER' || provider?.type === 'POSTMARK') && (
+        <Row gutter={24} style={{ marginBottom: 24 }} align="stretch">
+          <ChannelConfigCard title="电子邮件" provider={provider} channelKey="email" providerType={provider.type} />
+          <ChannelConfigCard
+            title="营销邮件"
+            provider={provider}
+            channelKey="marketEmail"
+            providerType={provider.type}
+          />
+        </Row>
+      )}
     </>
   );
 }

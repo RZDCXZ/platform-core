@@ -145,6 +145,7 @@ export function AuthorInfoEditCell({
               mode="media"
               name="designer.avatar"
               presetLabelKeys={[PresetLabelKey.CHARACTER_DESIGNER_AVATAR]}
+              syncResource
               label="创作者头像"
             />
             <FormInput
@@ -164,6 +165,7 @@ export function AuthorInfoEditCell({
               mode="media"
               name="animator.avatar"
               presetLabelKeys={[PresetLabelKey.CHARACTER_ANIMATOR_AVATAR]}
+              syncResource
               label="动画作者头像"
             />
           </Form>

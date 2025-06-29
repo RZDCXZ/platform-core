@@ -1,16 +1,21 @@
 "use client";
 
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
-import { FormSelect } from "@/components/forms/select";
-import { searchFormSelectClassNames } from "@/components/forms/select/class";
 import { SearchForm } from "@/components/search-form";
 
 import { useCharacters } from "./use-character";
 
 function CharacterSearchBar() {
-  const { reset, handleSearch, tagsOptions, chatTopicOptions, filterForm } =
-    useCharacters();
+  const {
+    reset,
+    handleSearch,
+    tagsOptions,
+    chatTopicOptions,
+    voiceOptions,
+    filterForm,
+  } = useCharacters();
 
   const searchColumns = [
     {
@@ -59,9 +64,8 @@ function CharacterSearchBar() {
       label: "角色性别",
       name: "gender",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="gender"
           name="gender"
           options={[
             {
@@ -79,7 +83,7 @@ function CharacterSearchBar() {
           ]}
           placeholder="角色性别"
           allowClear
-          classNames={searchFormSelectClassNames}
+          classNames="border-0 p-0"
         />
       ),
     },
@@ -87,16 +91,15 @@ function CharacterSearchBar() {
       label: "角色标签",
       name: "tags",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="tags"
-          instanceId="tags"
-          isMulti
+          multiple
+          searchAble
           name="tagIds"
           options={tagsOptions}
           placeholder="标签"
           allowClear
-          classNames={searchFormSelectClassNames}
+          classNames="border-0 p-0"
         />
       ),
     },
@@ -128,17 +131,33 @@ function CharacterSearchBar() {
     },
     {
       label: "已配置聊天主题",
-      name: "chatTopicTitle",
+      name: "chatTopicIds",
       renderComponent: (
-        <FormSelect
+        <FormCombobox
           control={filterForm.control}
-          id="chatTopicTitle"
-          isMulti
-          name="chatTopicTitle"
+          multiple
+          searchAble
+          name="chatTopicIds"
           options={chatTopicOptions}
           placeholder="已配置聊天主题"
           allowClear
-          classNames={searchFormSelectClassNames}
+          classNames="border-0 p-0"
+        />
+      ),
+    },
+    {
+      label: "已配置声音",
+      name: "voiceIds",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          multiple
+          name="voiceIds"
+          searchAble
+          options={voiceOptions}
+          placeholder="已配置声音"
+          allowClear
+          classNames="border-0 p-0"
         />
       ),
     },

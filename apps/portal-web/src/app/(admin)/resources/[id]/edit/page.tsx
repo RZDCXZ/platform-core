@@ -30,12 +30,11 @@ async function EditResourcePage(props: { params: Promise<{ id: string }> }) {
     notFound();
   }
   const { data: result } = await getPartnerByCurrentUser();
-  const { data: resultData } = await getPartnerByCurrentUser();
-  if (!resultData || !result) {
+  if (!result) {
     return notFound();
   }
   const { data: labels = [] } = await listAllResourceLabel({
-    partnerId: resultData.id,
+    partnerId: result.id,
   });
   const id = result.id || "";
   return (

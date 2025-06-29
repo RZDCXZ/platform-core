@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import pLimit from "p-limit";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { createResourceWithBaseInfo } from "@/app/(admin)/resources/action";
 import type { UpdateFieldDto } from "@/components/data-table";
@@ -10,6 +10,7 @@ import type { ResourceLabel } from "@/features/resource-label";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
+import { uploadFileWithTus } from "@/lib/upload/tus-upload";
 
 import { ResourceCreationState } from "./types";
 
@@ -33,12 +34,15 @@ const useHook = ({ label, id }: HookProp) => {
   const [resourcesTobeCreate, setResourcesTobeCreate] = useState<
     ResourceWithCreationState[]
   >([]);
-
+  const shouldRedirectRef = useRef(true);
   const updateState = (
     index: number,
     state: ResourceCreationState,
     errors?: Record<string, string>,
   ) => {
+    if (state === ResourceCreationState.EXISTS) {
+      shouldRedirectRef.current = false;
+    }
     setResourcesTobeCreate((prevList) => {
       const newList = [...prevList];
       newList[index] = {
@@ -53,31 +57,22 @@ const useHook = ({ label, id }: HookProp) => {
   const handleCreateReource = async (index: number) => {
     const dto = resourcesTobeCreate[index];
     updateState(index, ResourceCreationState.PROCESSING);
-    const formData = new FormData();
-    formData.append("file", dto.file);
-    formData.append("dir", "portal/resources");
     try {
-      const uploadResp = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
+      // 使用 tus 上传
+      const uploadResult = await uploadFileWithTus({
+        file: dto.file,
+        dir: "portal/resources",
+        hashFile: true,
       });
-
-      if (!uploadResp.ok) {
-        updateState(index, ResourceCreationState.FAILED);
-        return await Promise.reject(new Error("文件上传失败"));
-      }
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- The response is parsed from JSON and assigned to a variable
-      const uploadData = await uploadResp.json();
-
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- 忽略
-      const fileUrl = uploadData.data.url as string;
+      const fileUrl = uploadResult.url;
+      const hash = uploadResult.hash;
       const createResp = await createResourceWithBaseInfo({
         name: dto.name,
         url: fileUrl,
         contentType: dto.contentType,
         labelIds: [label.id],
         partnerId: id,
-        key: dto.key || undefined,
+        key: hash || undefined,
       });
 
       if (createResp.success) {
@@ -87,15 +82,32 @@ const useHook = ({ label, id }: HookProp) => {
         Object.entries(createResp.errors).forEach(([errorKey, errMessage]) => {
           errors[errorKey] = errMessage;
         });
-        updateState(index, ResourceCreationState.FAILED, errors);
-        return await Promise.reject(new Error("创建失败"));
+        if (createResp.errorCode === "DUPLICATE_PARTNER_KEY") {
+          updateState(index, ResourceCreationState.EXISTS, errors);
+          return Promise.resolve();
+        } else {
+          updateState(index, ResourceCreationState.FAILED, errors);
+        }
+        return await Promise.reject(
+          new Error(
+            createResp.errorCode === "DUPLICATE_PARTNER_KEY"
+              ? "资源已经存在"
+              : "创建失败",
+          ),
+        );
       } else {
         updateState(index, ResourceCreationState.FAILED);
         return await Promise.reject(new Error("创建失败"));
       }
-    } catch {
-      updateState(index, ResourceCreationState.FAILED);
-      return Promise.reject(new Error("创建失败"));
+    } catch (error: unknown) {
+      if (error instanceof Error && error.message === "资源已经存在") {
+        updateState(index, ResourceCreationState.EXISTS);
+        return Promise.resolve();
+      } else {
+        updateState(index, ResourceCreationState.FAILED);
+      }
+      const errorMessage = error instanceof Error ? error.message : "创建失败";
+      return Promise.reject(new Error(errorMessage));
     }
   };
 
@@ -105,6 +117,7 @@ const useHook = ({ label, id }: HookProp) => {
 
   const handleCreate = async () => {
     setIsLoading(true);
+    shouldRedirectRef.current = true;
     try {
       const creationPromises = resourcesTobeCreate.map((dto, index) =>
         limit(() => {
@@ -123,7 +136,12 @@ const useHook = ({ label, id }: HookProp) => {
         toaster.error("部分资源创建失败");
       } else {
         toaster.success("新建资源成功");
-        router.push(`${routes.apps.resource.index.path}?labelIds=${label.id}`);
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 忽略
+        if (shouldRedirectRef.current) {
+          router.push(
+            `${routes.apps.resource.index.path}?labelIds=${label.id}`,
+          );
+        }
       }
     } catch {
       toaster.error("新建资源失败");

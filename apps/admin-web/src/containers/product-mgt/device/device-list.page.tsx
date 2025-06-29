@@ -1,5 +1,5 @@
 import { Device, ListDevicesRequest } from '@haivivi/pms-sdk-ts';
-import { Button } from 'antd';
+import { Button, Space } from 'antd';
 import { AxiosError } from 'axios';
 import dayjs from 'dayjs';
 import { isArray, last } from 'lodash';
@@ -15,6 +15,7 @@ import { ApiError, passPmsApiErrors, pms } from 'src/services';
 
 import { getDevicesColumns } from './device.column';
 import { deviceSearchItems } from './device.search';
+import { UpdateDeviceProvistionModal } from './update-device-modal';
 
 type SearchValues = {
   activateAt?: any;
@@ -31,20 +32,28 @@ const defaultQuery: ListDevicesRequest = { _limit: 10, _offset: 0, _sort: ListDe
 type State = {
   importVisible: boolean;
   exportVisible: boolean;
+  updateDeviceProvistionVisible: boolean;
   editDevice?: Device;
 };
 
 const initState: State = {
   importVisible: false,
   exportVisible: false,
+  updateDeviceProvistionVisible: false,
 };
 
 const reducers = {
   openImport(state: State) {
     state.importVisible = true;
   },
+  openUpdateDeviceProvistion(state: State) {
+    state.updateDeviceProvistionVisible = true;
+  },
   closeImport(state: State) {
     state.importVisible = false;
+  },
+  closeUpdateDeviceProvistion(state: State) {
+    state.updateDeviceProvistionVisible = false;
   },
   openExport(state: State) {
     state.exportVisible = true;
@@ -78,7 +87,7 @@ const DeviceListPage: React.FC = () => {
   const [search, setSearch] = useSearch<SearchValues>();
   const [listDevicesState, listDevices] = useDevicesList(toQuery(search));
   const { _limit: limit = 10, _offset: offset = 0 } = listDevicesState.request || {};
-  const [{ exportVisible, importVisible }, dispatch] = useSlice(reducers, initState);
+  const [{ exportVisible, importVisible, updateDeviceProvistionVisible }, dispatch] = useSlice(reducers, initState);
 
   const handleSearch: SearchFormProps['onSearch'] = (values) => {
     setSearch({
@@ -113,11 +122,14 @@ const DeviceListPage: React.FC = () => {
         title="设备管理"
         loading={listDevicesState.loading}
         extraTools={
-          <>
+          <Space size={12}>
             <Button type="primary" onClick={() => dispatch.openImport()}>
               导入
             </Button>
-          </>
+            <Button type="primary" onClick={() => dispatch.openUpdateDeviceProvistion()}>
+              生产商获取设备
+            </Button>
+          </Space>
         }
         scroll={{ x: 'max-content' }}
         dataSource={listDevicesState.result}
@@ -151,6 +163,13 @@ const DeviceListPage: React.FC = () => {
           onClose={dispatch.closeImport}
           onFinish={handleRefresh}
           title="设备导入"
+        />
+      )}
+      {updateDeviceProvistionVisible && (
+        <UpdateDeviceProvistionModal
+          onClose={dispatch.closeUpdateDeviceProvistion}
+          onFinish={handleRefresh}
+          title="生产商获取设备"
         />
       )}
     </>

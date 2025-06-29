@@ -100,7 +100,10 @@ export class GearCheckInRecordService {
     await this.membershipService.addPoint(membership.id, {
       amount: settings.checkInPoint,
     });
-    return created;
+    return {
+      virtualDevice,
+      created,
+    };
   }
 
   count(query: ListGearCheckInRecordQuery): Promise<number> {
@@ -147,6 +150,13 @@ export class GearCheckInRecordService {
     await this.membershipService.subtractPoint(membership.id, {
       amount: settings.checkInPoint,
     });
-    return res;
+
+    const virtualDevice = await this.virtualDeviceService.get(
+      gearCheckInRecord.virtualDeviceId,
+    );
+    return {
+      gearCheckInRecord: res,
+      virtualDevice,
+    };
   }
 }

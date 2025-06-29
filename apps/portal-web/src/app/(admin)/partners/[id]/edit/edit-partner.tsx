@@ -3,8 +3,8 @@
 import { Loader2, Save, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { FormSelect } from "@/components/forms/select";
 import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
@@ -39,73 +39,64 @@ function EditPartner() {
               placeholder="名称"
               control={form.control}
             />
-            <FormSelect
+            <FormCombobox
               control={form.control}
               data-cy="partner-login-ns-key"
-              id="loginNsKey"
-              instanceId="loginNsKey"
               name="loginNsKey"
               options={scopeOptions}
               placeholder="登录命名空间"
               label="登录命名空间"
-              classNames={{
-                placeholder: () => "text-sm! text-foreground/40!",
-                singleValue: () => "text-foreground! text-sm",
-                input: () => "[&>input]:h-0!",
-              }}
+              searchAble
+              allowClear
+              placeholderClassName="text-sm"
             />
             <FormInput
-              label="Login Email Domain"
+              label="登录邮箱域"
               name="loginEmailDomain"
-              placeholder="Login Email Domain"
+              placeholder="登录邮箱域"
               control={form.control}
             />
             <div />
             <div className="col-span-2">
-              <FormSelect
+              <FormCombobox
                 control={form.control}
                 data-cy="partner-acl-roles"
-                id="acl.roles"
-                instanceId="acl.roles"
-                isMulti
+                multiple
+                allowClear
+                searchAble
                 name="acl.roles"
                 options={roleOptions}
                 placeholder="角色范围"
                 label="角色范围"
+                placeholderClassName="text-sm"
               />
             </div>
             <div className="col-span-2">
-              <FormSelect
+              <FormCombobox
                 control={form.control}
                 data-cy="partner-acl-namespaces"
-                id="acl.namespaces"
-                instanceId="acl.namespaces"
-                isMulti
+                multiple
+                allowClear
+                searchAble
                 name="acl.namespaces"
                 options={namespaceOptions}
                 placeholder="报告的用户范围"
                 label="报告的用户范围"
-                classNames={{
-                  placeholder: () => "text-sm! text-foreground/40!",
-                  input: () => "[&>input]:h-0!",
-                }}
+                placeholderClassName="text-sm"
               />
             </div>
             <div className="col-span-2">
-              <FormSelect
+              <FormCombobox
                 control={form.control}
                 data-cy="partner-acl-products"
-                id="roles"
-                instanceId="acl.products"
-                isMulti
+                multiple
+                allowClear
+                searchAble
                 name="acl.products"
                 options={skuOptions}
                 placeholder="产品数据范围"
                 label="产品数据范围"
-                classNames={{
-                  placeholder: () => "text-sm! text-foreground/40!",
-                  input: () => "[&>input]:h-0!",
-                }}
+                placeholderClassName="text-sm"
               />
             </div>
           </CardContent>

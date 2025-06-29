@@ -28,7 +28,7 @@ function TextTruncate({
           {truncated}
         </div>
       </TooltipTrigger>
-      <TooltipContent>{text}</TooltipContent>
+      <TooltipContent className="max-w-50">{text}</TooltipContent>
     </Tooltip>
   );
 }

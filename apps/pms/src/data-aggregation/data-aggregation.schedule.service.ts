@@ -64,6 +64,7 @@ export class DataAggregationScheduleService {
           toBeShipped: acc.toBeShipped + curr.toBeShipped,
           refundOnly: acc.refundOnly + curr.refundOnly,
           usedAfterDestroyed: acc.usedAfterDestroyed + curr.usedAfterDestroyed,
+          unAvailableStock: acc.unAvailableStock + curr.unAvailableStock,
         }),
         {
           cutoffTime: now,
@@ -75,6 +76,7 @@ export class DataAggregationScheduleService {
           toBeShipped: 0,
           refundOnly: 0,
           usedAfterDestroyed: 0,
+          unAvailableStock: 0,
         },
       );
 

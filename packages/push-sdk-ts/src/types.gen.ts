@@ -80,117 +80,8 @@ export type AppPushChannelStrategy = {
     maxCacheSize?: number;
 };
 
-export type AppPushContent = {
-    /**
-     * 渠道
-     */
-    channel: (Channel);
-    languageItems: Array<AppPushContentLanguageItem>;
-};
-
-export type AppPushContentAction = {
-    type: MessagePushActionEnum;
-    /**
-     * URL、深链接或内部动作
-     */
-    value: string;
-};
-
-export type AppPushContentLanguageItem = {
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 推送标题
-     */
-    title?: string;
-    /**
-     * 推送内容
-     */
-    body: string;
-    /**
-     * 图标URL
-     */
-    icon?: string;
-    /**
-     * 大图URL
-     */
-    imageUrl?: string;
-    /**
-     * 提示音
-     */
-    sound?: string;
-    /**
-     * 角标数
-     */
-    badge?: number;
-    action?: AppPushContentAction;
-    /**
-     * 展示样式类型
-     */
-    displayType?: string;
-    /**
-     * 展示样式
-     */
-    displayStyle?: string;
-    /**
-     * 额外数据
-     */
-    extras?: string;
-};
-
 export type BaseDeleteDto = {
     [key: string]: unknown;
-};
-
-export type Channel = {
-    type: MessageChannel;
-    status: ChannelStatus;
-    /**
-     * 项目
-     */
-    project: (Project);
-    /**
-     * 渠道名称
-     */
-    name: string;
-    /**
-     * 提供商ID，顺序即优先级
-     */
-    providers: Array<Provider>;
-    /**
-     * 渠道状态描述信息
-     */
-    statusMessage?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
-     * Entity deleted at when
-     */
-    deleteAt?: Date;
-    /**
-     * Entity deleted by who
-     */
-    deleteBy?: string;
 };
 
 export type ChannelConfig = {
@@ -203,9 +94,17 @@ export type ChannelConfig = {
      */
     sms?: (SMSChannelConfig);
     /**
+     * MARKET SMS MARKET短信发送通道配置
+     */
+    marketSms?: (SMSChannelConfig);
+    /**
      * EMAIL 邮件发送通道配置
      */
     email?: (EmailChannelConfig);
+    /**
+     * MARKET EMAIL MARKET邮件发送通道配置
+     */
+    marketEmail?: (EmailChannelConfig);
     /**
      * INBOX 收件箱通道配置
      */
@@ -213,135 +112,35 @@ export type ChannelConfig = {
 };
 
 /**
- * 渠道状态
+ * 渠道类型
  */
-export type ChannelStatus = 'ACTIVE' | 'INACTIVE';
-
-export type CreateAppPushContentDto = {
-    /**
-     * 渠道 ID
-     */
-    channelId: string;
-    languageItems: Array<AppPushContentLanguageItem>;
-};
-
-export type CreateChannelDto = {
-    type: MessageChannel;
-    status: ChannelStatus;
-    /**
-     * 项目ID
-     */
-    projectId: string;
-    /**
-     * 提供商ID数组
-     */
-    providerIds?: Array<(string)>;
-    /**
-     * 渠道名称
-     */
-    name: string;
-    /**
-     * 渠道状态描述信息
-     */
-    statusMessage?: string;
-};
-
-export type CreateDeliveryRecordAppPushContentDto = {
-    /**
-     * 渠道 ID
-     */
-    channelId: string;
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 推送标题
-     */
-    title?: string;
-    /**
-     * 推送内容
-     */
-    body: string;
-    /**
-     * 图标URL
-     */
-    icon?: string;
-    /**
-     * 大图URL
-     */
-    imageUrl?: string;
-    /**
-     * 提示音
-     */
-    sound?: string;
-    /**
-     * 角标数
-     */
-    badge?: number;
-    action?: AppPushContentAction;
-    /**
-     * 展示样式类型
-     */
-    displayType?: string;
-    /**
-     * 展示样式
-     */
-    displayStyle?: string;
-    /**
-     * 额外数据
-     */
-    extras?: string;
-};
-
-export type CreateDeliveryRecordContentDto = {
-    appPush?: CreateDeliveryRecordAppPushContentDto;
-    inbox?: CreateDeliveryRecordInboxContentDto;
-    sms?: CreateDeliveryRecordSMSContentDto;
-    email?: CreateDeliveryRecordEmailContentDto;
-};
+export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
 
 export type CreateDeliveryRecordDto = {
-    channel: MessageChannel;
-    status: DeliveryStatus;
+    channelType: ChannelType;
+    status: DeliveryRecordStatus;
     /**
      * 项目ID
      */
     projectId: string;
-    /**
-     * 渠道特定内容
-     */
-    contents?: (CreateDeliveryRecordContentDto);
     /**
      * 消息ID
      */
     messageId: string;
     /**
-     * 用户ID
-     */
-    userId: string;
-    /**
-     * 接收人ID
+     * 收件人ID
      */
     recipientId: string;
-    /**
-     * 支持的语言列表
-     */
-    language: string;
     /**
      * 提供商ID
      */
     providerId: string;
     /**
-     * 设备ID
+     * 自定义用户Id
      */
-    deviceId?: string;
+    userId: string;
     /**
-     * 平台
-     */
-    platform?: string;
-    /**
-     * 提供商消息ID
+     * 服务商消息Id
      */
     providerMsgId?: string;
     /**
@@ -369,122 +168,24 @@ export type CreateDeliveryRecordDto = {
      */
     retryCount?: number;
     /**
-     * 下次重试时间
+     * 重试时间
      */
     retryAt?: Date;
     /**
-     * 元数据
+     * 消息队列的jobId
      */
-    extras?: string;
-};
-
-export type CreateDeliveryRecordEmailContentDto = {
-    /**
-     * 渠道 ID
-     */
-    channelId: string;
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 邮件主题
-     */
-    subject: string;
-    /**
-     * 纯文本内容
-     */
-    textBody: string;
-    /**
-     * HTML内容
-     */
-    htmlBody: string;
-    /**
-     * 附件
-     */
-    attachments?: Array<EmailAttachment>;
-    /**
-     * 发件人
-     */
-    from?: (EmailFrom);
-    /**
-     * 回复地址
-     */
-    replyTo?: string;
-};
-
-export type CreateDeliveryRecordInboxContentDto = {
-    /**
-     * 渠道 ID
-     */
-    channelId: string;
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 标题
-     */
-    title: string;
-    /**
-     * 内容
-     */
-    content?: string;
-    /**
-     * HTML内容
-     */
-    html?: string;
-    /**
-     * Markdown内容
-     */
-    markdown?: string;
-    action?: AppPushContentAction;
-    /**
-     * 是否置顶
-     */
-    isPinned?: boolean;
-    /**
-     * 过期时间(秒)
-     */
-    expireAfter?: number;
-    /**
-     * 额外数据
-     */
-    extras?: string;
-};
-
-export type CreateDeliveryRecordSMSContentDto = {
-    /**
-     * 渠道 ID
-     */
-    channelId: string;
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 短信签名
-     */
-    signature: string;
-    /**
-     * 短信模板
-     */
-    template: (SMSTemplate);
-    /**
-     * 模板变量
-     */
-    variables?: string;
+    jobId?: string;
 };
 
 export type CreateDeviceDto = {
     /**
+     * 用户 ID
+     */
+    userId: string;
+    /**
      * 项目ID
      */
     projectId: string;
-    /**
-     * 用户ID
-     */
-    userId: string;
     /**
      * 提供商ID
      */
@@ -503,43 +204,19 @@ export type CreateDeviceDto = {
     deviceModel: string;
 };
 
-export type CreateEmailContentDto = {
-    /**
-     * 渠道 ID
-     */
-    channelId: string;
-    languageItems: Array<EmailContentLanguageItem>;
-};
-
-export type CreateInboxContentDto = {
-    /**
-     * 渠道 ID
-     */
-    channelId: string;
-    languageItems: Array<InboxContentLanguageItem>;
-};
-
-export type CreateMessageContentDto = {
-    appPush?: CreateAppPushContentDto;
-    inbox?: CreateInboxContentDto;
-    sms?: CreateSMSContentDto;
-    email?: CreateEmailContentDto;
-};
-
 export type CreateMessageDto = {
-    status: MessageStatus;
+    /**
+     * 渠道信息配置
+     */
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
     /**
      * 项目ID
      */
     projectId: string;
     /**
-     * 发布消息
+     * 是否发送状态
      */
-    publish?: boolean;
-    /**
-     * 渠道特定内容
-     */
-    contents?: (CreateMessageContentDto);
+    publish: boolean;
     /**
      * 消息标题
      */
@@ -548,38 +225,30 @@ export type CreateMessageDto = {
      * 标签
      */
     tags?: Array<(string)>;
-    statusSummary?: MessageStatusSummary;
     /**
-     * 计划发送时间
+     * 收件人id集合，为空时给项目下所有的收件人发送消息
      */
-    scheduledAt?: Date;
+    recipient?: Array<(string)>;
     /**
      * 消息过期时间
      */
-    expiresAt?: Date;
+    expiresAt: Date;
     /**
-     * 用户选择条件，默认所有人
-     * 如果不传recipients或者当recipients={}和null时为查询所有人
-     * 如果传了内部字段则按照筛选结果计算
+     * 计划发送时间，为空则立即发送
      */
-    recipients?: (MessageRecipients);
-    extras?: string;
+    scheduledAt?: Date;
 };
 
 export type CreateProjectDto = {
-    status?: ProjectStatus;
+    status: ProjectStatus;
     /**
-     * 对外的项目唯一标识
+     * 对外的项目唯一标识 (唯一)
      */
     projectKey: string;
     /**
      * 项目名称
      */
     name: string;
-    /**
-     * 合作伙伴 loginNsKey
-     */
-    partner: string;
     /**
      * 项目描述
      */
@@ -592,6 +261,7 @@ export type CreateProjectDto = {
 
 export type CreateProviderDto = {
     type: ProviderType;
+    status?: ProviderStatus;
     /**
      * 项目ID
      */
@@ -601,13 +271,9 @@ export type CreateProviderDto = {
      */
     name: string;
     /**
-     * 提供商代码(用于URL和标识)
+     * 提供商代码(用于URL和标识,不少于8位)
      */
     code: string;
-    /**
-     * 认证配置
-     */
-    auth?: (ProviderAuth);
     /**
      * 渠道配置
      */
@@ -620,13 +286,13 @@ export type CreateProviderDto = {
      * 联系信息
      */
     contact?: (ProviderContact);
-    /**
-     * 配额信息
-     */
-    quotas?: (ProviderQuotaConfig);
 };
 
 export type CreateRecipientDto = {
+    /**
+     * 手机号
+     */
+    phone?: string;
     /**
      * 项目ID
      */
@@ -639,49 +305,6 @@ export type CreateRecipientDto = {
      * 电子邮箱
      */
     email?: string;
-    /**
-     * 手机号码
-     */
-    phone?: string;
-    /**
-     * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
-     */
-    language: Array<(string)>;
-    /**
-     * 标签
-     */
-    tags?: Array<(string)>;
-    /**
-     * 偏好设置
-     */
-    preferences: (UserPreference);
-};
-
-export type CreateSMSContentDto = {
-    /**
-     * 渠道 ID
-     */
-    channelId: string;
-    languageItems: Array<CreateSMSContentLanguageItem>;
-};
-
-export type CreateSMSContentLanguageItem = {
-    /**
-     * 短信模板ID
-     */
-    templateId: string;
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 短信签名
-     */
-    signature: string;
-    /**
-     * 模板变量
-     */
-    variables?: string;
 };
 
 export type CreateSMSTemplateDto = {
@@ -695,61 +318,44 @@ export type CreateSMSTemplateDto = {
      */
     providerId: string;
     /**
-     * 提供商侧的模板ID
-     */
-    providerTemplateId: string;
-    /**
-     * 模板名称
+     * 短信模板名称
      */
     name: string;
+    /**
+     * 提供商模板 ID
+     */
+    providerTemplateId: string;
     /**
      * 模板描述
      */
     description: string;
-    /**
-     * 短信内容
-     */
-    content?: string;
 };
 
 export type DeliveryRecord = {
-    channel: MessageChannel;
-    status: DeliveryStatus;
+    channelType: ChannelType;
+    status: DeliveryRecordStatus;
     /**
-     * 项目
+     * 项目Id，auto populate
      */
     project: (Project);
     /**
-     * 消息ID
+     * 消息Id，auto populate
      */
-    messageId: string;
+    message: (Message);
     /**
-     * 用户ID
+     * 收件人Id，auto populate
+     */
+    recipient: (Recipient);
+    /**
+     * 提供商Id，auto populate
+     */
+    provider: (Provider);
+    /**
+     * 自定义用户Id
      */
     userId: string;
     /**
-     * 接收人ID
-     */
-    recipientId: string;
-    /**
-     * 支持的语言列表
-     */
-    language: string;
-    contents?: DeliveryRecordContent;
-    /**
-     * 提供商ID
-     */
-    providerId: string;
-    /**
-     * 设备ID
-     */
-    deviceId?: string;
-    /**
-     * 平台
-     */
-    platform?: string;
-    /**
-     * 提供商消息ID
+     * 服务商消息Id
      */
     providerMsgId?: string;
     /**
@@ -777,13 +383,13 @@ export type DeliveryRecord = {
      */
     retryCount?: number;
     /**
-     * 下次重试时间
+     * 重试时间
      */
     retryAt?: Date;
     /**
-     * 元数据
+     * 消息队列的jobId
      */
-    extras?: string;
+    jobId?: string;
     /**
      * Entity id
      */
@@ -814,170 +420,20 @@ export type DeliveryRecord = {
     deleteBy?: string;
 };
 
-export type DeliveryRecordAppPushContent = {
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 推送标题
-     */
-    title?: string;
-    /**
-     * 推送内容
-     */
-    body: string;
-    /**
-     * 图标URL
-     */
-    icon?: string;
-    /**
-     * 大图URL
-     */
-    imageUrl?: string;
-    /**
-     * 提示音
-     */
-    sound?: string;
-    /**
-     * 角标数
-     */
-    badge?: number;
-    action?: AppPushContentAction;
-    /**
-     * 展示样式类型
-     */
-    displayType?: string;
-    /**
-     * 展示样式
-     */
-    displayStyle?: string;
-    /**
-     * 额外数据
-     */
-    extras?: string;
-    /**
-     * 渠道
-     */
-    channel: (Channel);
-};
-
-export type DeliveryRecordContent = {
-    appPush?: DeliveryRecordAppPushContent;
-    inbox?: DeliveryRecordInboxContent;
-    sms?: DeliveryRecordSMSContent;
-    email?: DeliveryRecordEmailContent;
-};
-
-export type DeliveryRecordEmailContent = {
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 邮件主题
-     */
-    subject: string;
-    /**
-     * 纯文本内容
-     */
-    textBody: string;
-    /**
-     * HTML内容
-     */
-    htmlBody: string;
-    /**
-     * 附件
-     */
-    attachments?: Array<EmailAttachment>;
-    /**
-     * 发件人
-     */
-    from?: (EmailFrom);
-    /**
-     * 回复地址
-     */
-    replyTo?: string;
-    /**
-     * 渠道
-     */
-    channel: (Channel);
-};
-
-export type DeliveryRecordInboxContent = {
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 标题
-     */
-    title: string;
-    /**
-     * 内容
-     */
-    content?: string;
-    /**
-     * HTML内容
-     */
-    html?: string;
-    /**
-     * Markdown内容
-     */
-    markdown?: string;
-    action?: AppPushContentAction;
-    /**
-     * 是否置顶
-     */
-    isPinned?: boolean;
-    /**
-     * 过期时间(秒)
-     */
-    expireAfter?: number;
-    /**
-     * 额外数据
-     */
-    extras?: string;
-    /**
-     * 渠道
-     */
-    channel: (Channel);
-};
-
-export type DeliveryRecordSMSContent = {
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 短信签名
-     */
-    signature: string;
-    /**
-     * 短信模板
-     */
-    template: (SMSTemplate);
-    /**
-     * 模板变量
-     */
-    variables?: string;
-    /**
-     * 渠道
-     */
-    channel: (Channel);
-};
-
-export type DeliveryStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'RECALLED' | 'EXPIRED';
+/**
+ * 投递记录状态
+ */
+export type DeliveryRecordStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'REVOKED' | 'EXPIRED';
 
 export type Device = {
+    /**
+     * 用户 ID
+     */
+    userId: string;
     /**
      * 项目
      */
     project: (Project);
-    /**
-     * 用户ID
-     */
-    userId: string;
     /**
      * 提供商ID
      */
@@ -1028,141 +484,36 @@ export type Device = {
     deleteBy?: string;
 };
 
-export type EmailAttachment = {
-    /**
-     * 附件名称
-     */
-    name: string;
-    /**
-     * 内容类型
-     */
-    contentType: string;
-    /**
-     * 附件内容
-     */
-    content: string;
-};
-
 export type EmailChannelConfig = {
+    reset: ResetPeriod;
+    /**
+     * 发件箱
+     */
+    outbox: string;
     /**
      * 是否启用
      */
-    enabled?: boolean;
+    enabled: boolean;
     /**
-     * SMTP服务器配置
+     * 限制配置
      */
-    smtp?: (EmailChannelSmtp);
+    limit: number;
     /**
-     * 发件人配置
+     * 已使用数量
      */
-    sender?: (EmailChannelSender);
-    /**
-     * 模板ID映射
-     */
-    templates?: string;
-    /**
-     * 发送限制
-     */
-    limits?: (EmailChannelLimits);
+    used?: number;
 };
 
-export type EmailChannelLimits = {
+export type EmailMsgChannelConfig = {
+    channelType: ChannelType;
     /**
-     * 最大附件大小
+     * 邮件标题
      */
-    maxAttachmentSize?: number;
+    title: string;
     /**
-     * 每日发送限制
+     * 邮件内容
      */
-    dailyLimit?: number;
-    /**
-     * 最大收件人数
-     */
-    maxRecipients?: number;
-};
-
-export type EmailChannelSender = {
-    /**
-     * 发件人邮箱
-     */
-    email?: string;
-    /**
-     * 发件人名称
-     */
-    name?: string;
-};
-
-export type EmailChannelSmtp = {
-    /**
-     * 服务器地址
-     */
-    host?: string;
-    /**
-     * 端口号
-     */
-    port?: number;
-    /**
-     * 是否使用安全连接
-     */
-    secure?: boolean;
-    /**
-     * 用户名
-     */
-    username?: string;
-    /**
-     * 密码
-     */
-    password?: string;
-};
-
-export type EmailContent = {
-    /**
-     * 渠道
-     */
-    channel: (Channel);
-    languageItems: Array<EmailContentLanguageItem>;
-};
-
-export type EmailContentLanguageItem = {
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 邮件主题
-     */
-    subject: string;
-    /**
-     * 纯文本内容
-     */
-    textBody: string;
-    /**
-     * HTML内容
-     */
-    htmlBody: string;
-    /**
-     * 附件
-     */
-    attachments?: Array<EmailAttachment>;
-    /**
-     * 发件人
-     */
-    from?: (EmailFrom);
-    /**
-     * 回复地址
-     */
-    replyTo?: string;
-};
-
-export type EmailFrom = {
-    /**
-     * 发件人邮箱
-     */
-    email: string;
-    /**
-     * 发件人名称
-     */
-    name?: string;
+    content: string;
 };
 
 export type FCMConfig = {
@@ -1222,50 +573,6 @@ export type InboxChannelConfig = {
     badgeEnabled?: boolean;
 };
 
-export type InboxContent = {
-    /**
-     * 渠道
-     */
-    channel: (Channel);
-    languageItems: Array<InboxContentLanguageItem>;
-};
-
-export type InboxContentLanguageItem = {
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 标题
-     */
-    title: string;
-    /**
-     * 内容
-     */
-    content?: string;
-    /**
-     * HTML内容
-     */
-    html?: string;
-    /**
-     * Markdown内容
-     */
-    markdown?: string;
-    action?: AppPushContentAction;
-    /**
-     * 是否置顶
-     */
-    isPinned?: boolean;
-    /**
-     * 过期时间(秒)
-     */
-    expireAfter?: number;
-    /**
-     * 额外数据
-     */
-    extras?: string;
-};
-
 export type IOSPushConfig = {
     /**
      * 应用包名
@@ -1285,13 +592,12 @@ export type IOSPushConfig = {
     environment?: string;
 };
 
-export type LastActiveTime = {
-    start?: Date;
-    end?: Date;
-};
-
 export type Message = {
-    status: MessageStatus;
+    /**
+     * 渠道信息配置
+     */
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
+    messageStatus: MessageStatus;
     /**
      * 项目
      */
@@ -1301,29 +607,29 @@ export type Message = {
      */
     title: string;
     /**
-     * 渠道特定内容
-     */
-    contents?: (MessageContent);
-    /**
      * 标签
      */
     tags?: Array<(string)>;
-    statusSummary?: MessageStatusSummary;
     /**
-     * 计划发送时间
+     * 收件人id集合，为空时给项目下所有的收件人发送消息
      */
-    scheduledAt?: Date;
+    recipient?: Array<(string)>;
+    /**
+     * 消息统计信息
+     */
+    statusSummary?: (StatusSummary);
     /**
      * 消息过期时间
      */
-    expiresAt?: Date;
+    expiresAt: Date;
     /**
-     * 用户选择条件，默认所有人
-     * 如果不传recipients或者当recipients={}和null时为查询所有人
-     * 如果传了内部字段则按照筛选结果计算
+     * 计划发送时间，为空则立即发送
      */
-    recipients?: (MessageRecipients);
-    extras?: string;
+    scheduledAt?: Date;
+    /**
+     * 消息队列Id
+     */
+    jobId?: string;
     /**
      * Entity id
      */
@@ -1355,97 +661,52 @@ export type Message = {
 };
 
 /**
- * 渠道类型
+ * 消息状态
  */
-export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX';
+export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'REVOKED' | 'EXPIRED' | 'DELETED';
 
-export type MessageContent = {
-    appPush?: AppPushContent;
-    inbox?: InboxContent;
-    sms?: SMSContent;
-    email?: EmailContent;
+export type MktEmailMsgChannelConfig = {
+    channelType: ChannelType;
+    /**
+     * 邮件标题
+     */
+    title: string;
+    /**
+     * 邮件内容
+     */
+    content: string;
 };
 
-export type MessagePushActionEnum = 'URL' | 'INTERNAL_ACTION';
-
-export type MessageRecipients = {
+export type MktSmsMsgChannelConfig = {
+    channelType: ChannelType;
     /**
-     * 指定用户ID
+     * 短信模版Id
      */
-    userIds?: Array<(string)>;
+    smsTemplateId: string;
     /**
-     * 用户组ID
+     * 签名
      */
-    groupIds?: Array<(string)>;
-    /**
-     * 用户标签
-     */
-    tags?: Array<(string)>;
-    /**
-     * 筛选条件
-     */
-    filter?: (RecipientFilter);
+    signature: string;
 };
 
-/**
- * 发送状态
- */
-export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'RECALLED' | 'EXPIRED';
-
-export type MessageStatusSummary = {
-    /**
-     * 总接收者数
-     */
-    total: number;
-    /**
-     * 发送成功数
-     */
-    sent: number;
-    /**
-     * 送达数
-     */
-    delivered: number;
-    /**
-     * 已读数
-     */
-    read: number;
-    /**
-     * 发送失败数量
-     */
-    failed: number;
-};
-
-export type Notification = {
-    /**
-     * 勿扰开始时间
-     */
-    doNotDisturbStart?: Date;
-    /**
-     * 勿扰结束时间
-     */
-    doNotDisturbEnd?: Date;
-    doNotDisturbTimeZone?: string;
-    allowedNotificationTags?: Array<(string)>;
-    /**
-     * 屏蔽的通知tag
-     */
-    blockedNotificationTags?: Array<(string)>;
+export type PostmarkWebhookDto = {
+    RecordType: string;
+    FirstOpen?: boolean;
+    MessageID: string;
+    ReceivedAt: string;
+    Recipient: string;
 };
 
 export type Project = {
-    status?: ProjectStatus;
+    status: ProjectStatus;
     /**
-     * 对外的项目唯一标识
+     * 对外的项目唯一标识 (唯一)
      */
     projectKey: string;
     /**
      * 项目名称
      */
     name: string;
-    /**
-     * 合作伙伴 loginNsKey
-     */
-    partner: string;
     /**
      * 项目描述
      */
@@ -1501,13 +762,9 @@ export type Provider = {
      */
     name: string;
     /**
-     * 提供商代码(用于URL和标识)
+     * 提供商代码(用于URL和标识,不少于8位)
      */
     code: string;
-    /**
-     * 认证配置
-     */
-    auth?: (ProviderAuth);
     /**
      * 渠道配置
      */
@@ -1520,10 +777,6 @@ export type Provider = {
      * 联系信息
      */
     contact?: (ProviderContact);
-    /**
-     * 配额信息
-     */
-    quotas?: (ProviderQuotaConfig);
     /**
      * Entity id
      */
@@ -1552,61 +805,6 @@ export type Provider = {
      * Entity deleted by who
      */
     deleteBy?: string;
-};
-
-export type ProviderAuth = {
-    /**
-     * 应用密钥 (极光、友盟、阿里云等)
-     */
-    appKey?: string;
-    /**
-     * 应用密钥 (大多数服务商)
-     */
-    appSecret?: string;
-    /**
-     * 应用ID (华为、个推等)
-     */
-    appId?: string;
-    /**
-     * 主密钥 (极光、个推等)
-     */
-    masterSecret?: string;
-    /**
-     * 访问密钥ID (阿里云、腾讯云等)
-     */
-    accessKeyId?: string;
-    /**
-     * 访问密钥Secret
-     */
-    accessKeySecret?: string;
-    /**
-     * 服务器密钥 (FCM等)
-     */
-    serverKey?: string;
-    /**
-     * 证书
-     */
-    certificates?: Array<ProviderCertificate>;
-    /**
-     * 扩展字段
-     */
-    extra?: string;
-};
-
-export type ProviderCertificate = {
-    /**
-     * 证书类型 ('apns'/'p12'/'p8'/'fcm'等)
-     */
-    type?: string;
-    /**
-     * Base64编码的证书内容
-     */
-    content?: string;
-    /**
-     * 证书密码(如需)
-     */
-    password?: string;
-    environment?: string;
 };
 
 export type ProviderContact = {
@@ -1632,48 +830,42 @@ export type ProviderContact = {
     notes?: string;
 };
 
-export type ProviderQuota = {
-    reset?: ProviderQuotaResetPeriod;
-    /**
-     * 限额
-     */
-    limit?: number;
-    /**
-     * 已使用
-     */
-    used?: number;
-};
-
-export type ProviderQuotaConfig = {
-    appPush?: ProviderQuota;
-    sms?: ProviderQuota;
-    email?: ProviderQuota;
-    inbox?: ProviderQuota;
-};
-
-export type ProviderQuotaConfigDoc = {
-    appPush?: ProviderQuota;
-    sms?: ProviderQuota;
-    email?: ProviderQuota;
-    inbox?: ProviderQuota;
-};
-
-/**
- * 重置周期
- */
-export type ProviderQuotaResetPeriod = 'DAILY' | 'MONTHLY' | 'NEVER';
-
 /**
  * 状态
  */
-export type ProviderStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR';
+export type ProviderStatus = 'ENABLED' | 'DISABLED' | 'ERROR';
 
 /**
  * 提供商类型
  */
-export type ProviderType = 'JIGUANG' | 'UMENG' | 'HUOSHAN' | 'ALI_YUN' | 'NODE_MAILER' | 'POSTMARK';
+export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK';
+
+export type Quotas = {
+    reset: ResetPeriod;
+    /**
+     * 渠道类型
+     */
+    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
+    /**
+     * 限制配置
+     */
+    limit: number;
+    /**
+     * 已使用数量
+     */
+    used: number;
+};
+
+/**
+ * 渠道类型
+ */
+export type type = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
 
 export type Recipient = {
+    /**
+     * 手机号
+     */
+    phone?: string;
     /**
      * 用户ID
      */
@@ -1687,22 +879,6 @@ export type Recipient = {
      */
     email?: string;
     /**
-     * 手机号码
-     */
-    phone?: string;
-    /**
-     * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
-     */
-    language: Array<(string)>;
-    /**
-     * 标签
-     */
-    tags?: Array<(string)>;
-    /**
-     * 偏好设置
-     */
-    preferences: (UserPreference);
-    /**
      * Entity id
      */
     id: string;
@@ -1732,76 +908,50 @@ export type Recipient = {
     deleteBy?: string;
 };
 
-export type RecipientFilter = {
-    /**
-     * 最近活跃时间
-     */
-    lastActiveTime?: (LastActiveTime);
-    /**
-     * 平台
-     */
-    platform?: Array<(string)>;
+/**
+ * 重置周期
+ */
+export type ResetPeriod = 'DAY' | 'MONTH' | 'NEVER';
+
+export type SendTestMessageDto = {
+    providerType: 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK';
+    configs?: {
+        [key: string]: unknown;
+    };
 };
 
+export type providerType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK';
+
 export type SMSChannelConfig = {
-    /**
-     * 是否启用
-     */
-    enabled?: boolean;
+    reset: ResetPeriod;
     /**
      * 签名配置
      */
-    signatures?: string;
+    signatures: Array<(string)>;
+    /**
+     * 是否启用
+     */
+    enabled: boolean;
     /**
      * 限制配置
      */
-    limits?: (SMSChannelLimits);
+    limit: number;
     /**
-     * 地区
+     * 已使用数量
      */
-    region?: string;
+    used?: number;
 };
 
-export type SMSChannelLimits = {
+export type SmsMsgChannelConfig = {
+    channelType: ChannelType;
     /**
-     * 最大长度
+     * 短信模版Id
      */
-    maxLength?: number;
+    smsTemplateId: string;
     /**
-     * 每日限额
-     */
-    dailyLimit?: number;
-    /**
-     * 每分钟限制
-     */
-    rateLimitPerMinute?: number;
-};
-
-export type SMSContent = {
-    /**
-     * 渠道
-     */
-    channel: (Channel);
-    languageItems: Array<SMSContentLanguageItem>;
-};
-
-export type SMSContentLanguageItem = {
-    /**
-     * 语言
-     */
-    languageCode: string;
-    /**
-     * 短信签名
+     * 签名
      */
     signature: string;
-    /**
-     * 短信模板
-     */
-    template: (SMSTemplate);
-    /**
-     * 模板变量
-     */
-    variables?: string;
 };
 
 export type SMSTemplate = {
@@ -1811,25 +961,21 @@ export type SMSTemplate = {
      */
     project: (Project);
     /**
-     * 提供商ID
+     * 提供商
      */
-    providerId: string;
+    provider: (Provider);
     /**
-     * 提供商侧的模板ID
-     */
-    providerTemplateId: string;
-    /**
-     * 模板名称
+     * 短信模板名称
      */
     name: string;
+    /**
+     * 提供商模板 ID
+     */
+    providerTemplateId: string;
     /**
      * 模板描述
      */
     description: string;
-    /**
-     * 短信内容
-     */
-    content?: string;
     /**
      * Entity id
      */
@@ -1861,64 +1007,42 @@ export type SMSTemplate = {
 };
 
 /**
- * 模板类型
+ * 提供商类型，枚举值
  */
-export type SMSTemplateType = 'CAPTCHA' | 'NOTICE' | 'MARKETING';
+export type SMSTemplateType = 'VERIFICATION' | 'NOTIFICATION' | 'MARKETING';
 
-export type UpdateChannelDto = {
-    type?: MessageChannel;
-    status?: ChannelStatus;
+export type StatusSummary = {
     /**
-     * 渠道名称
+     * 收件人总数
      */
-    name?: string;
+    recipientCount: number;
     /**
-     * 渠道状态描述信息
+     * 发送成功数
      */
-    statusMessage?: string;
+    sentCount: number;
     /**
-     * 项目ID
+     * 送达数
      */
-    projectId?: string;
+    deliveredCount: number;
     /**
-     * 提供商ID数组
+     * 已读数
      */
-    providerIds?: Array<(string)>;
+    readCount: number;
+    /**
+     * 发送失败数量
+     */
+    failedCount: number;
 };
 
 export type UpdateDeliveryRecordDto = {
-    channel?: MessageChannel;
-    status?: DeliveryStatus;
+    channelType?: ChannelType;
+    status?: DeliveryRecordStatus;
     /**
-     * 消息ID
-     */
-    messageId?: string;
-    /**
-     * 用户ID
+     * 自定义用户Id
      */
     userId?: string;
     /**
-     * 接收人ID
-     */
-    recipientId?: string;
-    /**
-     * 支持的语言列表
-     */
-    language?: string;
-    /**
-     * 提供商ID
-     */
-    providerId?: string;
-    /**
-     * 设备ID
-     */
-    deviceId?: string;
-    /**
-     * 平台
-     */
-    platform?: string;
-    /**
-     * 提供商消息ID
+     * 服务商消息Id
      */
     providerMsgId?: string;
     /**
@@ -1946,26 +1070,34 @@ export type UpdateDeliveryRecordDto = {
      */
     retryCount?: number;
     /**
-     * 下次重试时间
+     * 重试时间
      */
     retryAt?: Date;
     /**
-     * 元数据
+     * 消息队列的jobId
      */
-    extras?: string;
+    jobId?: string;
     /**
      * 项目ID
      */
     projectId?: string;
     /**
-     * 渠道特定内容
+     * 消息ID
      */
-    contents?: (CreateDeliveryRecordContentDto);
+    messageId?: string;
+    /**
+     * 收件人ID
+     */
+    recipientId?: string;
+    /**
+     * 提供商ID
+     */
+    providerId?: string;
 };
 
 export type UpdateDeviceDto = {
     /**
-     * 用户ID
+     * 用户 ID
      */
     userId?: string;
     /**
@@ -1991,7 +1123,22 @@ export type UpdateDeviceDto = {
 };
 
 export type UpdateMessageDto = {
-    status?: MessageStatus;
+    /**
+     * 渠道信息配置
+     */
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
+    /**
+     * 是否发送状态
+     */
+    publish: boolean;
+    /**
+     * 项目ID
+     */
+    projectId?: string;
+    /**
+     * 消息过期时间
+     */
+    expiresAt: Date;
     /**
      * 消息标题
      */
@@ -2000,50 +1147,26 @@ export type UpdateMessageDto = {
      * 标签
      */
     tags?: Array<(string)>;
-    statusSummary?: MessageStatusSummary;
     /**
-     * 计划发送时间
+     * 收件人id集合，为空时给项目下所有的收件人发送消息
+     */
+    recipient?: Array<(string)>;
+    /**
+     * 计划发送时间，为空则立即发送
      */
     scheduledAt?: Date;
-    /**
-     * 消息过期时间
-     */
-    expiresAt?: Date;
-    /**
-     * 用户选择条件，默认所有人
-     * 如果不传recipients或者当recipients={}和null时为查询所有人
-     * 如果传了内部字段则按照筛选结果计算
-     */
-    recipients?: (MessageRecipients);
-    extras?: string;
-    /**
-     * 项目ID
-     */
-    projectId?: string;
-    /**
-     * 发布消息
-     */
-    publish?: boolean;
-    /**
-     * 渠道特定内容
-     */
-    contents?: (CreateMessageContentDto);
 };
 
 export type UpdateProjectDto = {
     status?: ProjectStatus;
     /**
-     * 对外的项目唯一标识
+     * 对外的项目唯一标识 (唯一)
      */
     projectKey?: string;
     /**
      * 项目名称
      */
     name?: string;
-    /**
-     * 合作伙伴 loginNsKey
-     */
-    partner?: string;
     /**
      * 项目描述
      */
@@ -2054,20 +1177,39 @@ export type UpdateProjectDto = {
     icon?: string;
 };
 
+export type UpdateProviderChannelDto = {
+    /**
+     * 普通短信配置
+     */
+    sms?: (SMSChannelConfig);
+    /**
+     * 营销短信配置
+     */
+    marketSms?: (SMSChannelConfig);
+    /**
+     * 普通邮件配置
+     */
+    email?: (EmailChannelConfig);
+    /**
+     * 营销邮件配置
+     */
+    marketEmail?: (EmailChannelConfig);
+};
+
 export type UpdateProviderDto = {
     type?: ProviderType;
+    /**
+     * 项目ID
+     */
+    projectId?: string;
     /**
      * 提供商名称
      */
     name?: string;
     /**
-     * 提供商代码(用于URL和标识)
+     * 提供商代码(用于URL和标识,不少于8位)
      */
     code?: string;
-    /**
-     * 认证配置
-     */
-    auth?: (ProviderAuth);
     /**
      * 渠道配置
      */
@@ -2080,21 +1222,22 @@ export type UpdateProviderDto = {
      * 联系信息
      */
     contact?: (ProviderContact);
-    /**
-     * 配额信息
-     */
-    quotas?: (ProviderQuotaConfig);
-    /**
-     * 项目ID
-     */
-    projectId?: string;
 };
 
 export type UpdateProviderQuotasDto = {
-    appPush?: ProviderQuota;
-    sms?: ProviderQuota;
-    email?: ProviderQuota;
-    inbox?: ProviderQuota;
+    reset: ResetPeriod;
+    /**
+     * 渠道类型
+     */
+    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
+    /**
+     * 限制配置
+     */
+    limit: number;
+    /**
+     * 已使用数量
+     */
+    used: number;
 };
 
 export type UpdateProviderStatusDto = {
@@ -2103,6 +1246,14 @@ export type UpdateProviderStatusDto = {
 
 export type UpdateRecipientDto = {
     /**
+     * 手机号
+     */
+    phone?: string;
+    /**
+     * 项目ID
+     */
+    projectId?: string;
+    /**
      * 用户ID
      */
     userId?: string;
@@ -2110,58 +1261,30 @@ export type UpdateRecipientDto = {
      * 电子邮箱
      */
     email?: string;
-    /**
-     * 手机号码
-     */
-    phone?: string;
-    /**
-     * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
-     */
-    language?: Array<(string)>;
-    /**
-     * 标签
-     */
-    tags?: Array<(string)>;
-    /**
-     * 偏好设置
-     */
-    preferences?: (UserPreference);
-    /**
-     * 项目ID
-     */
-    projectId?: string;
 };
 
 export type UpdateSMSTemplateDto = {
     type?: SMSTemplateType;
     /**
+     * 项目ID
+     */
+    projectId?: string;
+    /**
      * 提供商ID
      */
     providerId?: string;
     /**
-     * 提供商侧的模板ID
-     */
-    providerTemplateId?: string;
-    /**
-     * 模板名称
+     * 短信模板名称
      */
     name?: string;
+    /**
+     * 提供商模板 ID
+     */
+    providerTemplateId?: string;
     /**
      * 模板描述
      */
     description?: string;
-    /**
-     * 短信内容
-     */
-    content?: string;
-    /**
-     * 项目ID
-     */
-    projectId?: string;
-};
-
-export type UserPreference = {
-    notification: Notification;
 };
 
 export type VendorChannelConfig = {
@@ -2221,7 +1344,7 @@ export type CreateProjectResponse = (Project);
 
 export type CreateProjectError = unknown;
 
-export type ListProjectsData = {
+export type ListProjectData = {
     query?: {
         /**
          * 是否查询总数
@@ -2269,31 +1392,19 @@ export type ListProjectsData = {
          */
         deleteAt_lte?: Date;
         /**
-         * 项目描述
-         */
-        description?: string;
-        /**
-         * 项目图标
-         */
-        icon?: string;
-        /**
          * ID
          */
         id?: Array<(string)>;
         /**
-         * 项目名称 模糊查询
+         * 项目名称
          */
-        name_like?: string;
+        name?: string;
         /**
          * 是否只包含已删除的数据
          */
         onlyDeleted?: boolean;
         /**
-         * 合作伙伴 loginNsKey
-         */
-        partner?: string;
-        /**
-         * 对外的项目唯一标识
+         * 对外的项目唯一标识 (唯一)
          */
         projectKey?: string;
         /**
@@ -2323,13 +1434,13 @@ export type ListProjectsData = {
     };
 };
 
-export type ListProjectsResponse = (Array<Project>);
+export type ListProjectResponse = (Array<Project>);
 
-export type ListProjectsError = unknown;
+export type ListProjectError = unknown;
 
 export type GetProjectData = {
     path: {
-        projectId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2340,7 +1451,7 @@ export type GetProjectError = unknown;
 export type UpdateProjectData = {
     body: UpdateProjectDto;
     path: {
-        projectId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2351,7 +1462,7 @@ export type UpdateProjectError = unknown;
 export type DeleteProjectData = {
     body: BaseDeleteDto;
     path: {
-        projectId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2361,7 +1472,7 @@ export type DeleteProjectError = unknown;
 
 export type RestoreProjectData = {
     path: {
-        projectId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2427,17 +1538,13 @@ export type ListSmsTemplatesData = {
          */
         deleteAt_lte?: Date;
         /**
-         * 模板描述
-         */
-        description?: string;
-        /**
-         * 按id筛选
+         * ID
          */
         id?: Array<(string)>;
         /**
-         * 模板名称 模糊查询
+         * 短信模板名称
          */
-        name_like?: string;
+        name?: string;
         /**
          * 是否只包含已删除的数据
          */
@@ -2451,7 +1558,7 @@ export type ListSmsTemplatesData = {
          */
         providerId?: string;
         /**
-         * 提供商侧的模板ID
+         * 提供商模板 ID
          */
         providerTemplateId?: string;
         /**
@@ -2553,7 +1660,11 @@ export type ListProvidersData = {
         _offset?: number;
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
-         * 提供商代码(用于URL和标识)
+         * 渠道类型
+         */
+        channelType?: Array<ChannelType>;
+        /**
+         * 提供商代码(用于URL和标识,不少于8位)
          */
         code?: string;
         /**
@@ -2589,7 +1700,7 @@ export type ListProvidersData = {
          */
         deleteAt_lte?: Date;
         /**
-         * 按id筛选
+         * ID
          */
         id?: Array<(string)>;
         /**
@@ -2641,7 +1752,7 @@ export type ListProvidersError = unknown;
 
 export type GetProviderData = {
     path: {
-        providerId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2652,7 +1763,7 @@ export type GetProviderError = unknown;
 export type UpdateProviderData = {
     body: UpdateProviderDto;
     path: {
-        providerId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2663,7 +1774,7 @@ export type UpdateProviderError = unknown;
 export type DeleteProviderData = {
     body: BaseDeleteDto;
     path: {
-        providerId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2674,7 +1785,7 @@ export type DeleteProviderError = unknown;
 export type UpdateProviderStatusData = {
     body: UpdateProviderStatusDto;
     path: {
-        providerId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2682,30 +1793,9 @@ export type UpdateProviderStatusResponse = (Provider);
 
 export type UpdateProviderStatusError = unknown;
 
-export type GetProviderQuotasData = {
-    path: {
-        providerId: string;
-    };
-};
-
-export type GetProviderQuotasResponse = (ProviderQuotaConfigDoc);
-
-export type GetProviderQuotasError = unknown;
-
-export type UpdateProviderQuotasData = {
-    body: UpdateProviderQuotasDto;
-    path: {
-        providerId: string;
-    };
-};
-
-export type UpdateProviderQuotasResponse = (Provider);
-
-export type UpdateProviderQuotasError = unknown;
-
 export type RestoreProviderData = {
     path: {
-        providerId: string;
+        searchCriteria: string;
     };
 };
 
@@ -2715,163 +1805,40 @@ export type RestoreProviderResponse = (Provider | {
 
 export type RestoreProviderError = unknown;
 
-export type CreateChannelData = {
-    body: CreateChannelDto;
-};
-
-export type CreateChannelResponse = (Channel);
-
-export type CreateChannelError = unknown;
-
-export type ListChannelsData = {
-    query?: {
-        /**
-         * 是否查询总数
-         */
-        _count?: boolean;
-        /**
-         * 分页大小
-         */
-        _limit?: number;
-        /**
-         * 分页偏移
-         */
-        _offset?: number;
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
-        /**
-         * 创建时间大于该时间
-         */
-        createAt_gt?: Date;
-        /**
-         * 创建时间大于等于该时间
-         */
-        createAt_gte?: Date;
-        /**
-         * 创建时间小于该时间
-         */
-        createAt_lt?: Date;
-        /**
-         * 更新时间小于等于该时间
-         */
-        createAt_lte?: Date;
-        /**
-         * 删除时间大于该时间
-         */
-        deleteAt_gt?: Date;
-        /**
-         * 删除时间大于等于该时间
-         */
-        deleteAt_gte?: Date;
-        /**
-         * 删除时间小于该时间
-         */
-        deleteAt_lt?: Date;
-        /**
-         * 删除时间小于等于该时间
-         */
-        deleteAt_lte?: Date;
-        /**
-         * 按id筛选
-         */
-        id?: Array<(string)>;
-        /**
-         * 渠道名称 模糊查询
-         */
-        name_like?: string;
-        /**
-         * 是否只包含已删除的数据
-         */
-        onlyDeleted?: boolean;
-        /**
-         * 项目ID
-         */
-        projectId?: string;
-        /**
-         * 提供商ID数组
-         */
-        providerIds?: Array<(string)>;
-        /**
-         * 渠道状态
-         */
-        status?: ChannelStatus;
-        /**
-         * 渠道状态描述信息
-         */
-        statusMessage?: string;
-        /**
-         * 渠道类型
-         */
-        type?: MessageChannel;
-        /**
-         * 更新时间大于该时间
-         */
-        updateAt_gt?: Date;
-        /**
-         * 更新时间大于等于该时间
-         */
-        updateAt_gte?: Date;
-        /**
-         * 更新时间小于该时间
-         */
-        updateAt_lt?: Date;
-        /**
-         * 更新时间小于等于该时间
-         */
-        updateAt_lte?: Date;
-        /**
-         * 是否包含已删除的数据
-         */
-        withDeleted?: boolean;
-    };
-};
-
-export type ListChannelsResponse = (Array<Channel>);
-
-export type ListChannelsError = unknown;
-
-export type GetChannelData = {
+export type GetProviderQuotasData = {
     path: {
-        channelId: string;
+        searchCriteria: string;
     };
 };
 
-export type GetChannelResponse = (Channel);
+export type GetProviderQuotasResponse = (Array<Quotas>);
 
-export type GetChannelError = unknown;
+export type GetProviderQuotasError = unknown;
 
-export type UpdateChannelData = {
-    body: UpdateChannelDto;
+export type UpdateProviderQuotasData = {
+    body: UpdateProviderQuotasDto;
     path: {
-        channelId: string;
+        searchCriteria: string;
     };
 };
 
-export type UpdateChannelResponse = (Channel);
+export type UpdateProviderQuotasResponse = (Quotas);
 
-export type UpdateChannelError = unknown;
+export type UpdateProviderQuotasError = unknown;
 
-export type DeleteChannelData = {
-    body: BaseDeleteDto;
+export type UpdateProviderChannelData = {
+    body: UpdateProviderChannelDto;
     path: {
-        channelId: string;
+        channelType: string;
+        searchCriteria: string;
     };
 };
 
-export type DeleteChannelResponse = (void);
-
-export type DeleteChannelError = unknown;
-
-export type RestoreChannelData = {
-    path: {
-        channelId: string;
-    };
-};
-
-export type RestoreChannelResponse = (Channel | {
+export type UpdateProviderChannelResponse = (Provider | {
     [key: string]: unknown;
 });
 
-export type RestoreChannelError = unknown;
+export type UpdateProviderChannelError = unknown;
 
 export type CreateRecipientData = {
     body: CreateRecipientDto;
@@ -2933,29 +1900,21 @@ export type ListRecipientsData = {
          */
         email?: string;
         /**
-         * 按id筛选
+         * ID
          */
         id?: Array<(string)>;
-        /**
-         * 主要语言 ['zh-CN', 'en-US'] 按优先级排序
-         */
-        language?: Array<(string)>;
         /**
          * 是否只包含已删除的数据
          */
         onlyDeleted?: boolean;
         /**
-         * 手机号码
+         * 手机号
          */
         phone?: string;
         /**
          * 项目ID
          */
         projectId?: string;
-        /**
-         * 标签
-         */
-        tags?: Array<(string)>;
         /**
          * 更新时间大于该时间
          */
@@ -2973,9 +1932,9 @@ export type ListRecipientsData = {
          */
         updateAt_lte?: Date;
         /**
-         * 按userId筛选
+         * 用户ID
          */
-        userId?: Array<(string)>;
+        userId?: string;
         /**
          * 是否包含已删除的数据
          */
@@ -3019,18 +1978,6 @@ export type DeleteRecipientResponse = (void);
 
 export type DeleteRecipientError = unknown;
 
-export type SyncRecipientData = {
-    path: {
-        userId: string;
-    };
-};
-
-export type SyncRecipientResponse = (Recipient | {
-    [key: string]: unknown;
-});
-
-export type SyncRecipientError = unknown;
-
 export type RestoreRecipientData = {
     path: {
         recipientId: string;
@@ -3051,7 +1998,7 @@ export type CreateMessageResponse = (Message);
 
 export type CreateMessageError = unknown;
 
-export type ListMessagesData = {
+export type ListMessageData = {
     query?: {
         /**
          * 是否查询总数
@@ -3065,7 +2012,14 @@ export type ListMessagesData = {
          * 分页偏移
          */
         _offset?: number;
+        /**
+         * 排序
+         */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'scheduledAt' | '-scheduledAt' | 'expiresAt' | '-expiresAt';
+        /**
+         * 渠道类型筛选，支持多个值。格式: channelTypes[]=EMAIL&channelTypes[]=SMS 或 channelTypes=EMAIL
+         */
+        channelTypes?: Array<('SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL')>;
         /**
          * 创建时间大于该时间
          */
@@ -3099,25 +2053,29 @@ export type ListMessagesData = {
          */
         deleteAt_lte?: Date;
         /**
-         * 消息过期时间大于该时间
+         * 过期时间大于
          */
         expiresAt_gt?: Date;
         /**
-         * 消息过期时间大于等于该时间
+         * 过期时间大于等于
          */
         expiresAt_gte?: Date;
         /**
-         * 消息过期时间小于该时间
+         * 过期时间小于
          */
         expiresAt_lt?: Date;
         /**
-         * 消息过期时间小于等于该时间
+         * 过期时间小于等于
          */
         expiresAt_lte?: Date;
         /**
-         * 按id筛选
+         * ID
          */
         id?: Array<(string)>;
+        /**
+         * 消息状态筛选，支持多个值。格式: messageStatus[]=DRAFT&messageStatus[]=PENDING 或 messageStatus=DRAFT
+         */
+        messageStatus?: Array<('DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'REVOKED' | 'EXPIRED' | 'DELETED')>;
         /**
          * 是否只包含已删除的数据
          */
@@ -3127,33 +2085,29 @@ export type ListMessagesData = {
          */
         projectId?: string;
         /**
-         * 计划发送时间大于该时间
+         * 计划发送时间大于
          */
         scheduledAt_gt?: Date;
         /**
-         * 计划发送时间大于等于该时间
+         * 计划发送时间大于等于
          */
         scheduledAt_gte?: Date;
         /**
-         * 计划发送时间小于该时间
+         * 计划发送时间小于
          */
         scheduledAt_lt?: Date;
         /**
-         * 计划发送时间小于等于该时间
+         * 计划发送时间小于等于
          */
         scheduledAt_lte?: Date;
-        /**
-         * 消息状态
-         */
-        status?: Array<MessageStatus>;
         /**
          * 标签
          */
         tags?: Array<(string)>;
         /**
-         * 名称 模糊查询
+         * 消息标题
          */
-        title_like?: string;
+        title?: string;
         /**
          * 更新时间大于该时间
          */
@@ -3177,9 +2131,9 @@ export type ListMessagesData = {
     };
 };
 
-export type ListMessagesResponse = (Array<Message>);
+export type ListMessageResponse = (Array<Message>);
 
-export type ListMessagesError = unknown;
+export type ListMessageError = unknown;
 
 export type GetMessageData = {
     path: {
@@ -3189,7 +2143,18 @@ export type GetMessageData = {
 
 export type GetMessageResponse = (Message);
 
-export type GetMessageError = unknown;
+export type GetMessageError = (unknown);
+
+export type DeleteMessageData = {
+    body: BaseDeleteDto;
+    path: {
+        messageId: string;
+    };
+};
+
+export type DeleteMessageResponse = (unknown | void);
+
+export type DeleteMessageError = (unknown);
 
 export type UpdateMessageData = {
     body: UpdateMessageDto;
@@ -3200,18 +2165,49 @@ export type UpdateMessageData = {
 
 export type UpdateMessageResponse = (Message);
 
-export type UpdateMessageError = unknown;
+export type UpdateMessageError = (unknown);
 
-export type DeleteMessageData = {
-    body: BaseDeleteDto;
+export type SendMessageData = {
     path: {
         messageId: string;
     };
 };
 
-export type DeleteMessageResponse = (void);
+export type SendMessageResponse = (Message);
 
-export type DeleteMessageError = unknown;
+export type SendMessageError = (unknown);
+
+export type RecallMessageData = {
+    path: {
+        messageId: string;
+    };
+};
+
+export type RecallMessageResponse = (Message);
+
+export type RecallMessageError = (unknown);
+
+export type CollectMessageStatusData = {
+    path: {
+        messageId: string;
+    };
+};
+
+export type CollectMessageStatusResponse = (Message | {
+    [key: string]: unknown;
+});
+
+export type CollectMessageStatusError = (unknown);
+
+export type SendTestMessageData = {
+    body: SendTestMessageDto;
+};
+
+export type SendTestMessageResponse = ({
+    [key: string]: unknown;
+});
+
+export type SendTestMessageError = unknown;
 
 export type RestoreMessageData = {
     path: {
@@ -3225,18 +2221,6 @@ export type RestoreMessageResponse = (Message | {
 
 export type RestoreMessageError = unknown;
 
-export type RecallMessageData = {
-    path: {
-        messageId: string;
-    };
-};
-
-export type RecallMessageResponse = (Message | {
-    [key: string]: unknown;
-});
-
-export type RecallMessageError = unknown;
-
 export type CreateDeliveryRecordData = {
     body: CreateDeliveryRecordDto;
 };
@@ -3245,7 +2229,7 @@ export type CreateDeliveryRecordResponse = (DeliveryRecord);
 
 export type CreateDeliveryRecordError = unknown;
 
-export type ListDeliveryRecordsData = {
+export type ListDeliveryRecordData = {
     query?: {
         /**
          * 是否查询总数
@@ -3259,11 +2243,7 @@ export type ListDeliveryRecordsData = {
          * 分页偏移
          */
         _offset?: number;
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
-        /**
-         * 渠道类型
-         */
-        channel?: MessageChannel;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'sendAt' | '-sendAt' | 'deliveredAt' | '-deliveredAt' | 'readAt' | '-readAt' | 'retryAt' | '-retryAt' | 'status' | '-status';
         /**
          * 创建时间大于该时间
          */
@@ -3296,40 +2276,16 @@ export type ListDeliveryRecordsData = {
          * 删除时间小于等于该时间
          */
         deleteAt_lte?: Date;
-        /**
-         * 送达时间
-         */
-        deliveredAt?: Date;
-        /**
-         * 送达时间大于
-         */
         deliveredAt_gt?: Date;
-        /**
-         * 送达时间大于等于
-         */
         deliveredAt_gte?: Date;
-        /**
-         * 送达时间小于
-         */
         deliveredAt_lt?: Date;
-        /**
-         * 送达时间小于等于
-         */
         deliveredAt_lte?: Date;
         /**
-         * 设备ID
-         */
-        deviceId?: string;
-        /**
-         * 按id筛选
+         * ID
          */
         id?: Array<(string)>;
         /**
-         * 支持的语言列表
-         */
-        language?: string;
-        /**
-         * 消息ID
+         * Message ID (mapped to 'message' in API)
          */
         messageId?: string;
         /**
@@ -3337,89 +2293,37 @@ export type ListDeliveryRecordsData = {
          */
         onlyDeleted?: boolean;
         /**
-         * 平台
-         */
-        platform?: string;
-        /**
-         * 项目ID
+         * Project ID (mapped to 'project' in API)
          */
         projectId?: string;
         /**
-         * 提供商ID
+         * Provider ID (mapped to 'provider' in API)
          */
         providerId?: string;
         /**
-         * 阅读时间
+         * Provider message ID
          */
-        readAt?: Date;
-        /**
-         * 阅读时间大于
-         */
+        providerMsgId?: string;
         readAt_gt?: Date;
-        /**
-         * 阅读时间大于等于
-         */
         readAt_gte?: Date;
-        /**
-         * 阅读时间小于
-         */
         readAt_lt?: Date;
-        /**
-         * 阅读时间小于等于
-         */
         readAt_lte?: Date;
         /**
-         * 接收人ID
+         * Recipient ID (mapped to 'recipient' in API)
          */
         recipientId?: string;
-        /**
-         * 下次重试时间
-         */
-        retryAt?: Date;
-        /**
-         * 重试时间大于
-         */
         retryAt_gt?: Date;
-        /**
-         * 重试时间大于等于
-         */
         retryAt_gte?: Date;
-        /**
-         * 重试时间小于
-         */
         retryAt_lt?: Date;
-        /**
-         * 重试时间小于等于
-         */
         retryAt_lte?: Date;
-        /**
-         * 重试次数
-         */
-        retryCount?: number;
-        /**
-         * 发送时间
-         */
-        sendAt?: Date;
-        /**
-         * 发送时间大于
-         */
         sendAt_gt?: Date;
-        /**
-         * 发送时间大于等于
-         */
         sendAt_gte?: Date;
-        /**
-         * 发送时间小于
-         */
         sendAt_lt?: Date;
-        /**
-         * 发送时间小于等于
-         */
         sendAt_lte?: Date;
         /**
-         * 状态
+         * Delivery record status filter, supports multiple values. Format: status[]=PENDING&status[]=DELIVERED or status=PENDING
          */
-        status?: Array<DeliveryStatus>;
+        status?: Array<('PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'REVOKED' | 'EXPIRED')>;
         /**
          * 更新时间大于该时间
          */
@@ -3437,7 +2341,7 @@ export type ListDeliveryRecordsData = {
          */
         updateAt_lte?: Date;
         /**
-         * 用户ID
+         * User ID
          */
         userId?: string;
         /**
@@ -3447,9 +2351,17 @@ export type ListDeliveryRecordsData = {
     };
 };
 
-export type ListDeliveryRecordsResponse = (Array<DeliveryRecord>);
+export type ListDeliveryRecordResponse = (Array<DeliveryRecord>);
 
-export type ListDeliveryRecordsError = unknown;
+export type ListDeliveryRecordError = unknown;
+
+export type DeliveryRecordControllerWebhookPostmarkData = {
+    body: PostmarkWebhookDto;
+};
+
+export type DeliveryRecordControllerWebhookPostmarkResponse = (unknown);
+
+export type DeliveryRecordControllerWebhookPostmarkError = unknown;
 
 export type GetDeliveryRecordData = {
     path: {
@@ -3506,6 +2418,18 @@ export type RecallDeliveryRecordResponse = (DeliveryRecord | {
 });
 
 export type RecallDeliveryRecordError = unknown;
+
+export type RetryDeliveryRecordData = {
+    path: {
+        deliveryRecordId: string;
+    };
+};
+
+export type RetryDeliveryRecordResponse = (DeliveryRecord | {
+    [key: string]: unknown;
+});
+
+export type RetryDeliveryRecordError = unknown;
 
 export type CreateDeviceData = {
     body: CreateDeviceDto;
@@ -3595,7 +2519,7 @@ export type ListDevicesData = {
          */
         updateAt_lte?: Date;
         /**
-         * 用户ID
+         * 用户 ID
          */
         userId?: string;
         /**
@@ -3675,9 +2599,9 @@ export const CreateProjectResponseTransformer: CreateProjectResponseTransformer 
     return data;
 };
 
-export type ListProjectsResponseTransformer = (data: any) => Promise<ListProjectsResponse>;
+export type ListProjectResponseTransformer = (data: any) => Promise<ListProjectResponse>;
 
-export const ListProjectsResponseTransformer: ListProjectsResponseTransformer = async (data) => {
+export const ListProjectResponseTransformer: ListProjectResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
         data.forEach(ProjectModelResponseTransformer);
     }
@@ -3795,61 +2719,6 @@ export const UpdateProviderStatusResponseTransformer: UpdateProviderStatusRespon
     return data;
 };
 
-export type UpdateProviderQuotasResponseTransformer = (data: any) => Promise<UpdateProviderQuotasResponse>;
-
-export const UpdateProviderQuotasResponseTransformer: UpdateProviderQuotasResponseTransformer = async (data) => {
-    ProviderModelResponseTransformer(data);
-    return data;
-};
-
-export type CreateChannelResponseTransformer = (data: any) => Promise<CreateChannelResponse>;
-
-export type ChannelModelResponseTransformer = (data: any) => Channel;
-
-export const ChannelModelResponseTransformer: ChannelModelResponseTransformer = data => {
-    if (Array.isArray(data?.providers)) {
-        data.providers.forEach(ProviderModelResponseTransformer);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.deleteAt) {
-        data.deleteAt = new Date(data.deleteAt);
-    }
-    return data;
-};
-
-export const CreateChannelResponseTransformer: CreateChannelResponseTransformer = async (data) => {
-    ChannelModelResponseTransformer(data);
-    return data;
-};
-
-export type ListChannelsResponseTransformer = (data: any) => Promise<ListChannelsResponse>;
-
-export const ListChannelsResponseTransformer: ListChannelsResponseTransformer = async (data) => {
-    if (Array.isArray(data)) {
-        data.forEach(ChannelModelResponseTransformer);
-    }
-    return data;
-};
-
-export type GetChannelResponseTransformer = (data: any) => Promise<GetChannelResponse>;
-
-export const GetChannelResponseTransformer: GetChannelResponseTransformer = async (data) => {
-    ChannelModelResponseTransformer(data);
-    return data;
-};
-
-export type UpdateChannelResponseTransformer = (data: any) => Promise<UpdateChannelResponse>;
-
-export const UpdateChannelResponseTransformer: UpdateChannelResponseTransformer = async (data) => {
-    ChannelModelResponseTransformer(data);
-    return data;
-};
-
 export type CreateRecipientResponseTransformer = (data: any) => Promise<CreateRecipientResponse>;
 
 export type RecipientModelResponseTransformer = (data: any) => Recipient;
@@ -3900,11 +2769,11 @@ export type CreateMessageResponseTransformer = (data: any) => Promise<CreateMess
 export type MessageModelResponseTransformer = (data: any) => Message;
 
 export const MessageModelResponseTransformer: MessageModelResponseTransformer = data => {
-    if (data?.scheduledAt) {
-        data.scheduledAt = new Date(data.scheduledAt);
-    }
     if (data?.expiresAt) {
         data.expiresAt = new Date(data.expiresAt);
+    }
+    if (data?.scheduledAt) {
+        data.scheduledAt = new Date(data.scheduledAt);
     }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
@@ -3923,9 +2792,9 @@ export const CreateMessageResponseTransformer: CreateMessageResponseTransformer 
     return data;
 };
 
-export type ListMessagesResponseTransformer = (data: any) => Promise<ListMessagesResponse>;
+export type ListMessageResponseTransformer = (data: any) => Promise<ListMessageResponse>;
 
-export const ListMessagesResponseTransformer: ListMessagesResponseTransformer = async (data) => {
+export const ListMessageResponseTransformer: ListMessageResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
         data.forEach(MessageModelResponseTransformer);
     }
@@ -3942,6 +2811,20 @@ export const GetMessageResponseTransformer: GetMessageResponseTransformer = asyn
 export type UpdateMessageResponseTransformer = (data: any) => Promise<UpdateMessageResponse>;
 
 export const UpdateMessageResponseTransformer: UpdateMessageResponseTransformer = async (data) => {
+    MessageModelResponseTransformer(data);
+    return data;
+};
+
+export type SendMessageResponseTransformer = (data: any) => Promise<SendMessageResponse>;
+
+export const SendMessageResponseTransformer: SendMessageResponseTransformer = async (data) => {
+    MessageModelResponseTransformer(data);
+    return data;
+};
+
+export type RecallMessageResponseTransformer = (data: any) => Promise<RecallMessageResponse>;
+
+export const RecallMessageResponseTransformer: RecallMessageResponseTransformer = async (data) => {
     MessageModelResponseTransformer(data);
     return data;
 };
@@ -3980,9 +2863,9 @@ export const CreateDeliveryRecordResponseTransformer: CreateDeliveryRecordRespon
     return data;
 };
 
-export type ListDeliveryRecordsResponseTransformer = (data: any) => Promise<ListDeliveryRecordsResponse>;
+export type ListDeliveryRecordResponseTransformer = (data: any) => Promise<ListDeliveryRecordResponse>;
 
-export const ListDeliveryRecordsResponseTransformer: ListDeliveryRecordsResponseTransformer = async (data) => {
+export const ListDeliveryRecordResponseTransformer: ListDeliveryRecordResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
         data.forEach(DeliveryRecordModelResponseTransformer);
     }

@@ -77,3 +77,50 @@ export function IsValidDateString(
     });
   };
 }
+
+export function IsAfterDate(
+  compareFieldOrNow?: string | null,
+  validationOptions?: ValidationOptions,
+) {
+  return (object: any, propertyName: string) => {
+    registerDecorator({
+      name: "IsAfterDate",
+      target: object.constructor,
+      propertyName,
+      constraints: [compareFieldOrNow],
+      options: validationOptions,
+      validator: {
+        validate(value: any, args: ValidationArguments) {
+          if (!value) return true; // Let @IsOptional handle empty values
+          const [compareFieldOrNow] = args.constraints;
+          const dateValue = value instanceof Date ? value : new Date(value);
+
+          if (isNaN(dateValue.getTime())) return false;
+
+          if (!compareFieldOrNow) {
+            // Validate against current time
+            return dateValue > new Date();
+          } else {
+            // Validate against another field
+            const relatedValue = (args.object as any)[compareFieldOrNow];
+            if (!relatedValue) return true; // Skip if related field is empty
+            const relatedDate =
+              relatedValue instanceof Date
+                ? relatedValue
+                : new Date(relatedValue);
+            if (isNaN(relatedDate.getTime())) return false;
+            return dateValue > relatedDate;
+          }
+        },
+        defaultMessage(args: ValidationArguments) {
+          const [compareFieldOrNow] = args.constraints;
+          if (!compareFieldOrNow) {
+            return `${args.property} must be after the current time`;
+          } else {
+            return `${args.property} must be after ${compareFieldOrNow}`;
+          }
+        },
+      },
+    });
+  };
+}

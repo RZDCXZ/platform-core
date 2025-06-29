@@ -1,16 +1,9 @@
-import { getUser } from "@haivivi/auth-sdk-ts-fetch";
-import {
-  HttpStatus,
-  Injectable,
-  NotFoundException,
-  PreconditionFailedException,
-} from "@nestjs/common";
+import { Injectable, PreconditionFailedException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { isValidObjectId, Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
-import { changeProjectDto } from "src/common/change-project-dto";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateRecipientDto } from "./dto/create-recipient.dto";
@@ -25,42 +18,18 @@ export class RecipientService {
     private readonly RecipientModel: Model<RecipientDocument>,
   ) {}
 
-  async checkParams(dto: CreateRecipientDto | UpdateRecipientDto) {
-    if (dto.userId) {
-      const user = await getUser({ path: { userId: dto.userId } });
-      if (!user) {
-        throw new NotFoundException({
-          code: errCodes.USER_NOT_FOUND,
-          message: `User ${dto.userId} not found.`,
-          details: [
-            {
-              field: "userId",
-              message: `User ${dto.userId} not found.`,
-            },
-          ],
-        });
-      }
-    }
-  }
-
   async create(createDto: CreateRecipientDto): Promise<RecipientDocument> {
-    await this.checkParams(createDto);
-    const created = new this.RecipientModel(changeProjectDto(createDto));
+    const created = new this.RecipientModel(createDto);
     return created.save();
   }
 
   count(query: ListRecipientQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeProjectDto(query));
+    const { filter } = buildMongooseQuery(query);
     return this.RecipientModel.countDocuments(filter).exec();
   }
 
   list(query: ListRecipientQuery): Promise<RecipientDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeProjectDto(query));
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.RecipientModel.find(filter)
       .sort(sort)
       .skip(offset)
@@ -68,7 +37,7 @@ export class RecipientService {
       .exec();
   }
 
-  get(searchCriteria: string): Promise<RecipientDocument | null> {
+  async get(searchCriteria: string): Promise<RecipientDocument | null> {
     // 检查是否是有效的 MongoDB ObjectId
     if (isValidObjectId(searchCriteria)) {
       return this.RecipientModel.findById(searchCriteria).exec();
@@ -82,21 +51,25 @@ export class RecipientService {
       }
     }
     // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
-    return Promise.resolve(null);
+    return null;
   }
 
   async update(
     id: string,
     updateDto: UpdateRecipientDto,
   ): Promise<RecipientDocument | null> {
-    await this.checkParams(updateDto);
-    return this.RecipientModel.findByIdAndUpdate(
+    const recipient = await this.RecipientModel.findByIdAndUpdate(
       id,
-      changeProjectDto(updateDto),
+      updateDto,
       {
         new: true,
       },
-    ).exec();
+    );
+    if (recipient && updateDto.phone) {
+      recipient.phone = updateDto.phone;
+      return recipient.save();
+    }
+    return recipient;
   }
 
   delete(id: string, deleteDto: BaseDeleteDto) {
@@ -105,18 +78,6 @@ export class RecipientService {
 
   async restore(recipientId: string) {
     const recipient = await this.RecipientModel.findById(recipientId);
-    if (!recipient) {
-      throw new NotFoundException({
-        code: errCodes.RECIPIENT_NOT_FOUND,
-        message: `Recipient ${recipientId} not found.`,
-        details: [
-          {
-            field: "recipientId",
-            message: `Recipient ${recipientId} not found.`,
-          },
-        ],
-      });
-    }
     if (!recipient?.deleteBy || !recipient?.deleteAt) {
       throw new PreconditionFailedException({
         code: errCodes.RECIPIENT_CANNOT_RESTORE,
@@ -141,31 +102,27 @@ export class RecipientService {
     ).exec();
   }
 
-  async syncUser(userId: string) {
-    const user = await getUser({ path: { userId } });
-    if (user.response.status !== HttpStatus.OK) {
-      throw new NotFoundException({
-        code: errCodes.USER_NOT_FOUND,
-        message: `User ${userId} not found.`,
-        details: [
-          {
-            field: "userId",
-            message: `User ${userId} not found.`,
-          },
-        ],
-      });
-    }
-    const { email, phone, language } = user.data;
-    return this.RecipientModel.findOneAndUpdate(
-      { userId },
-      {
-        $set: {
-          email,
-          phone,
-          language: language ? [language] : [],
-        },
-      },
-      { new: true },
-    ).exec();
+  /**
+   * 根据项目Id获取所有收件人
+   * @param projectId
+   * @returns
+   */
+  async getAllByProjectId(projectId: string): Promise<RecipientDocument[]> {
+    return this.RecipientModel.find({
+      project: projectId,
+      deleteBy: { $exists: false },
+    }).exec();
+  }
+
+  /**
+   * 根据Id集合获取收件人
+   * @param ids
+   * @returns
+   */
+  async getByIds(ids: string[]): Promise<RecipientDocument[]> {
+    return this.RecipientModel.find({
+      deleteBy: { $exists: false },
+      _id: { $in: ids },
+    }).exec();
   }
 }

@@ -1,11 +1,15 @@
 "use client";
-import { createColumnHelper, type Table } from "@tanstack/react-table";
+
+import { type Table } from "@tanstack/react-table";
 import { Eye } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { NakedCard } from "@/components/card-container";
-import { ControlledDataTable } from "@/components/data-table";
+import {
+  createColumnHelper,
+  ControlledDataTable,
+} from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import { generateQueryString } from "@/helpers/search";
 import { routes } from "@/lib/route";

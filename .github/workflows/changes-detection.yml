@@ -43,6 +43,7 @@ on:
 jobs:
   changes:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     outputs:
       aiot: ${{ steps.changed-files-yaml.outputs.aiot_any_changed }}
       auth: ${{ steps.changed-files-yaml.outputs.auth_any_changed }}

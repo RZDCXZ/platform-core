@@ -75,7 +75,6 @@ const DeviceLogBackupListPage: React.FC = () => {
           'virtualDeviceIds',
           'gearIds',
           'characterIds',
-          'reportIds',
           'achievementIds',
           'achievementTypeIds',
           'achievementProgressIds',
