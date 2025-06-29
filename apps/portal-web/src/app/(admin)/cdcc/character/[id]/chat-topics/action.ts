@@ -25,7 +25,7 @@ import { permissions, routes } from "@/lib/route";
 //获取聊天主题
 export const listAllChatTopicWithPolicy = makeAction(
   async (query: ListChatTopicWithAccessPolicyQuery) => {
-    const { scope, status, limit = 10, offset = 0, ...rest } = query;
+    const { scope, status, limit = 20, offset = 0, ...rest } = query;
 
     // 获取所有角色和访问策略
     const [chatTopicRes, policiesRes] = await Promise.all([

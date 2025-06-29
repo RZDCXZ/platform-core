@@ -27,7 +27,7 @@ import { permissions, routes } from "@/lib/route";
 //获取声音
 export const listAllVoiceWithPolicy = makeAction(
   async (query: ListVoiceWithAccessPolicyQuery) => {
-    const { scope, status, limit = 10, offset = 0, ...rest } = query;
+    const { scope, status, limit = 20, offset = 0, ...rest } = query;
 
     // 获取所有声音和访问策略
     const [voiceRes, policiesRes] = await Promise.all([

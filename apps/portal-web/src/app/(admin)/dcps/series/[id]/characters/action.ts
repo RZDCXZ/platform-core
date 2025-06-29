@@ -31,7 +31,7 @@ export const listAllCharacterInSeries = makeAction(
     const { data: partner } = await getPartnerByCurrentUser();
     const ns = partner?.loginNsKey;
     if (ns) {
-      const { limit = 10, offset = 0, status, scope, ...rest } = query;
+      const { limit = 20, offset = 0, status, scope, ...rest } = query;
       const q = {
         ...rest,
         limit: 1000,

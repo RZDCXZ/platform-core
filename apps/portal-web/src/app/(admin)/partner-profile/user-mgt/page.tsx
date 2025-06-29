@@ -98,7 +98,7 @@ async function PartnerProfilePage(props: {
         myInfo={myInfo}
         namespaces={allNamespaces}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
-        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={sortParam}
         total={usersResp.data?.total || 0}
         users={usersResp.data?.result || []}

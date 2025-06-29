@@ -12,7 +12,7 @@ import type { Device as BaseDevice } from "@haivivi/pms-sdk-ts-fetch";
 export async function listDevice(
   query: ListDeviceQuery = {},
 ): Promise<IResponsePaginated<Device>> {
-  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const { limit = 20, offset = 0, sort, ...filter } = query;
   const res = await pms.listDevices({
     query: {
       _limit: limit,

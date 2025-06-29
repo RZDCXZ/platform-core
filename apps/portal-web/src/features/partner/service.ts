@@ -20,7 +20,7 @@ import type {
 export async function listPartners(
   query: ListPartnerQuery = {},
 ): Promise<IResponsePaginated<Partner>> {
-  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const { limit = 20, offset = 0, sort, ...filter } = query;
   const res = await portal.listPartner({
     query: {
       _limit: limit,

@@ -20,7 +20,7 @@ export const listCharactersWithDigitalContents = makeAction(
       scope,
       chatTopicIds,
       voiceIds,
-      limit = 10,
+      limit = 20,
       offset = 0,
       ...rest
     } = query;

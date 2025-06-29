@@ -21,7 +21,7 @@ export async function listResource(
   query: ListResourceQuery = {},
 ): Promise<IResponsePaginated<Resource>> {
   const {
-    limit = 10,
+    limit = 20,
     offset = 0,
     sort,
     contentTypeStart,

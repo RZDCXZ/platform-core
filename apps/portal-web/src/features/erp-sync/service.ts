@@ -14,7 +14,7 @@ import type {
 export async function listErpSyncRecord(
   query: ListErpSyncRecordQuery = {},
 ): Promise<IResponsePaginated<ERPSyncRecord>> {
-  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const { limit = 20, offset = 0, sort, ...filter } = query;
   const res = await portal.listErpSyncRecord({
     query: {
       _limit: limit,

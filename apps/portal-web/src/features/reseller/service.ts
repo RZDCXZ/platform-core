@@ -20,7 +20,7 @@ import type {
 export async function listReseller(
   query: ListResellerQuery = {},
 ): Promise<IResponsePaginated<Reseller>> {
-  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const { limit = 20, offset = 0, sort, ...filter } = query;
   const res = await pms.listReseller({
     query: {
       _limit: limit,

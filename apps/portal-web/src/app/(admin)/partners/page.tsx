@@ -44,7 +44,7 @@ async function PartnerListPage(props: {
       />
       <PartnersProvider
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
-        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         partners={partnersResp.data?.result || []}
         sorting={
           lodash.isArray(searchParams.sort)

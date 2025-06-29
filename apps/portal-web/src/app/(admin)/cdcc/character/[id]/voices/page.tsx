@@ -75,7 +75,7 @@ async function VoiceListPage(props: {
         characterId={params.id}
         ttsModels={ttsModels}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
-        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
           lodash.isArray(searchParams.sort)
             ? searchParams.sort[0]

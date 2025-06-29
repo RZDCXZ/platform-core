@@ -28,7 +28,7 @@ import { permissions, routes } from "@/lib/route";
 
 export const listAllCharactersWithPolicy = makeAction(
   async (query: ListCharacterWithAccessPolicyQuery) => {
-    const { scope, status, limit = 10, offset = 0, ...rest } = query;
+    const { scope, status, limit = 20, offset = 0, ...rest } = query;
 
     // 获取所有角色和访问策略
     const [charactersRes, policiesRes] = await Promise.all([
