@@ -53,6 +53,7 @@ export const send: UploadyProps["send"] = (
         if (syncResource) {
           const formData = new FormData();
           formData.append("file", uploadResult.url);
+          formData.append("name", uploadResult.name);
           formData.append("md5Metadata", uploadResult.hash || "");
           formData.append("dir", dir);
           formData.append("hashFile", String(hashFile));
