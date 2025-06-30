@@ -89,6 +89,9 @@ const UserFigurineTokenEditorPage = () => {
     ? {
         ...userFigurineToken,
         transferUnlockAt: userFigurineToken.transferUnlockAt ? dayjs(userFigurineToken.transferUnlockAt) : undefined,
+        startTransferAt: (userFigurineToken as any).startTransferAt
+          ? dayjs((userFigurineToken as any).startTransferAt)
+          : undefined,
         withdrawableAfter: userFigurineToken.withdrawableAfter ? dayjs(userFigurineToken.withdrawableAfter) : undefined,
       }
     : {};
@@ -112,6 +115,9 @@ const UserFigurineTokenEditorPage = () => {
             <>
               <Form.Item label="此后可转移" name="transferUnlockAt">
                 <DatePicker showTime placeholder="此后可转移" style={{ width: '100%' }} />
+              </Form.Item>
+              <Form.Item label="开始转移时间" name="startTransferAt">
+                <DatePicker showTime placeholder="开始转移时间" style={{ width: '100%' }} />
               </Form.Item>
               <Form.Item label="此后可取消转移" name="withdrawableAfter">
                 <DatePicker showTime placeholder="此后可取消转移" style={{ width: '100%' }} />

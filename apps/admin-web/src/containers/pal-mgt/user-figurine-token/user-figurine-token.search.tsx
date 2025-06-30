@@ -51,6 +51,13 @@ export const userFigurineTokenSearchItems: SearchFormItem[] = [
     element: <BooleanSelect placeholder="请选择是否在交易保护期中" allowClear />,
   },
   {
+    label: '开始转移时间',
+    name: 'startTransferAt',
+    element: (
+      <DatePicker.RangePicker allowClear showTime placeholder={['开始时间', '结束时间']} format="YYYY-MM-DD HH:mm" />
+    ),
+  },
+  {
     label: '创建时间',
     name: 'createAt',
     element: (

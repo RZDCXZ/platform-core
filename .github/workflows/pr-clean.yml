@@ -17,6 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - name: Extract env from pr body
+        if: ${{ github.event_name == 'pull_request' }}
+        id: pr-env
+        uses: 36node/action-pr-env@v1.0.0
+        with:
+          text: "${{ github.event.pull_request.body }}"
+
       - name: Clean PR deployments
         uses: appleboy/ssh-action@v1.0.0
         with:

@@ -5,10 +5,7 @@ import CharacterTab from "@/app/(admin)/dce/character/character-tab";
 import { CharacterProvider } from "@/app/(admin)/dce/character/use-character";
 import { PageTitle } from "@/components/page-title";
 import { settings } from "@/config";
-import {
-  CharacterTypeEnum,
-  type ListCharactersQuery,
-} from "@/features/character";
+import { type ListCharactersQuery } from "@/features/character";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
@@ -30,7 +27,6 @@ const toQuery = (searchParams: SearchParamsType): ListCharactersQuery => {
     offset,
     limit,
     sort: "-createAt",
-    type: CharacterTypeEnum.IP,
   };
 };
 

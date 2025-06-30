@@ -38,7 +38,12 @@ export enum UftState {
 }
 
 @Schema()
-@SortFields(["obtainAt", "withdrawableAfter", "transferUnlockAt"])
+@SortFields([
+  "obtainAt",
+  "withdrawableAfter",
+  "transferUnlockAt",
+  "startTransferAt",
+])
 export class UserFigurineTokenDoc extends MongoBaseDoc {
   /**
    * 昵称
@@ -105,6 +110,15 @@ export class UserFigurineTokenDoc extends MongoBaseDoc {
   @IsMongoId()
   @Prop()
   transferringTo?: string;
+
+  /**
+   * 开始转移时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  @Prop()
+  startTransferAt?: Date;
 
   /**
    * 在此时间后，拥有者可以取消转移
