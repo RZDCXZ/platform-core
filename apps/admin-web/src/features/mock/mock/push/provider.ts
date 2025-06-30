@@ -8,6 +8,7 @@ const generateChannelConfigAndExtras = (type: string) => {
   const marketSmsEnabled = faker.datatype.boolean();
   const emailEnabled = faker.datatype.boolean();
   const marketEmailEnabled = faker.datatype.boolean();
+  const appPushEnabled = faker.datatype.boolean();
 
   const channelConfig: any = {};
   const extras: any = {};
@@ -54,6 +55,12 @@ const generateChannelConfigAndExtras = (type: string) => {
   const postmarkExtras = () => ({
     API_TOKEN: faker.string.alphanumeric({ length: 32, casing: 'mixed' }),
   });
+  // 极光配置
+  const jiguangExtras = () => ({
+    APP_KEY: faker.lorem.words(5),
+    MASTER_SECRET: faker.lorem.words(5),
+    TIMETOLIVE: 86400,
+  });
 
   // 定义映射关系
   const channelMapping: Record<string, { config: () => any; extra: () => any; supportedProviders?: ProviderType[] }> = {
@@ -83,15 +90,23 @@ const generateChannelConfigAndExtras = (type: string) => {
       extra: type === 'NODEMAILER' ? nodeMailerExtras : postmarkExtras,
       supportedProviders: ['NODEMAILER', 'POSTMARK'],
     },
+    appPush: {
+      config: () => ({
+        ...baseChannelConfig(appPushEnabled),
+      }),
+      extra: type === 'JIGUANG' && jiguangExtras,
+      supportedProviders: ['JIGUANG'],
+    },
   };
 
   // 动态构建配置
-  ['sms', 'marketSms', 'email', 'marketEmail'].forEach((channel) => {
+  ['sms', 'marketSms', 'email', 'marketEmail', 'appPush'].forEach((channel) => {
     const flagMap = {
       sms: smsEnabled,
       marketSms: marketSmsEnabled,
       email: emailEnabled,
       marketEmail: marketEmailEnabled,
+      appPush: appPushEnabled,
     };
 
     const isActive = flagMap[channel];
@@ -113,7 +128,13 @@ export const cookPushProviders = async (count: number = 20) => {
   const projectIds = projects.map((project) => project.id);
   await Promise.all(
     Array.from({ length: count }).map(async () => {
-      const type = faker.helpers.arrayElement(['HUOSHANYUN', 'ALIYUN', 'NODEMAILER', 'POSTMARK']) as ProviderType;
+      const type = faker.helpers.arrayElement([
+        'HUOSHANYUN',
+        'ALIYUN',
+        'NODEMAILER',
+        'POSTMARK',
+        'JIGUANG',
+      ]) as ProviderType;
       const dto: CreateProviderDto = {
         type,
         status: faker.helpers.arrayElement(['ENABLED', 'DISABLED', 'ERROR']),

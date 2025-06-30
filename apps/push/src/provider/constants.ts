@@ -64,3 +64,11 @@ export const postMarkEmailConfigKeys = {
   /** API Token*/
   API_TOKEN: "API_TOKEN",
 };
+/**
+ * 极光推送通知配置键名常量
+ */
+export const jiguangAppPushConfigKeys = {
+  APP_KEY: "APP_KEY",
+  MASTER_SECRET: "MASTER_SECRET",
+  TIMETOLIVE: "TIMETOLIVE",
+};

@@ -1,5 +1,5 @@
 {
-  "hash": "a6dfc13c54c1d2c9c2174d6ec8e8098f99d48c62bf6029d81edb979115297d1f",
+  "hash": "8fa1031cd2ffe166c6fde9f1fd363abb0ad48e1e08564a683ba5ac62ad117125",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -4347,7 +4347,8 @@
           "HUOSHANYUN",
           "ALIYUN",
           "NODEMAILER",
-          "POSTMARK"
+          "POSTMARK",
+          "JIGUANG"
         ]
       },
       "ProviderStatus": {
@@ -4565,7 +4566,7 @@
       "AppPushChannelConfig": {
         "type": "object",
         "properties": {
-          "enable": {
+          "enabled": {
             "type": "boolean",
             "description": "是否启用推送"
           },
@@ -5086,7 +5087,8 @@
               "SMS",
               "MKTSMS",
               "EMAIL",
-              "MKTEMAIL"
+              "MKTEMAIL",
+              "APPPUSH"
             ],
             "type": "string"
           },
@@ -5118,7 +5120,8 @@
               "SMS",
               "MKTSMS",
               "EMAIL",
-              "MKTEMAIL"
+              "MKTEMAIL",
+              "APPPUSH"
             ],
             "type": "string"
           },
@@ -5691,7 +5694,8 @@
               "HUOSHANYUN",
               "ALIYUN",
               "NODEMAILER",
-              "POSTMARK"
+              "POSTMARK",
+              "JIGUANG"
             ]
           },
           "configs": {

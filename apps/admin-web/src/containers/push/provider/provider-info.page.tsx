@@ -70,6 +70,11 @@ function ProviderInfoPage() {
           />
         </Row>
       )}
+      {provider?.type === 'JIGUANG' && (
+        <Row gutter={24} style={{ marginBottom: 24 }} align="stretch">
+          <ChannelConfigCard title="推送通知" provider={provider} channelKey="appPush" providerType={provider.type} />
+        </Row>
+      )}
     </>
   );
 }

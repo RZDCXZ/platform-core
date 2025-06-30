@@ -52,6 +52,9 @@ const buildQueryFilter = (query: ListProviderQuery) => {
         case ChannelType.MKTEMAIL:
           orConditions.push({ "channelConfig.marketEmail": { $exists: true } });
           break;
+        case ChannelType.APPPUSH:
+          orConditions.push({ "channelConfig.appPush": { $exists: true } });
+          break;
         default:
           break;
       }

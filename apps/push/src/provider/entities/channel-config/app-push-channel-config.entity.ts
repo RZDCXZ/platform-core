@@ -363,7 +363,7 @@ export class AppPushChannelConfigDoc {
   @IsOptional()
   @IsBoolean()
   @Prop()
-  enable?: boolean;
+  enabled?: boolean;
 
   /**
    * iOS 推送配置
