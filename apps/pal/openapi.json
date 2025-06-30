@@ -1,5 +1,5 @@
 {
-  "hash": "91691a0db1c1dfa5f8e7bae1c87833d6755c98d3c0ad2834a784fdb0e7b86d47",
+  "hash": "f749ba28056e70a029d71e4ff5294fdddc81953e0a90bc99864136efc1efacac",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -15732,7 +15732,9 @@
                 "withdrawableAfter",
                 "-withdrawableAfter",
                 "transferUnlockAt",
-                "-transferUnlockAt"
+                "-transferUnlockAt",
+                "startTransferAt",
+                "-startTransferAt"
               ],
               "type": "string"
             }
@@ -15839,6 +15841,46 @@
             "required": false,
             "in": "query",
             "description": "可撤销转移时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startTransferAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "开始转移时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startTransferAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "开始转移时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startTransferAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "开始转移时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startTransferAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "开始转移时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -25069,6 +25111,11 @@
             "type": "string",
             "description": "转移目标用户 userId"
           },
+          "startTransferAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "开始转移时间"
+          },
           "withdrawableAfter": {
             "format": "date-time",
             "type": "string",
@@ -25123,6 +25170,11 @@
             "format": "date-time",
             "type": "string",
             "description": "在此时间后，拥有者可以取消转移"
+          },
+          "startTransferAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "开始转移时间"
           },
           "state": {
             "type": "string",

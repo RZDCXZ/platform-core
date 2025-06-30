@@ -26,6 +26,7 @@ import { PartnerModule } from "./partner";
 import { PortalSettingsModule } from "./portal-settings";
 import { ResourceModule } from "./resource";
 import { ResourceLabelModule } from "./resource-label";
+import { ResourcePolicyModule } from "./resource-policy";
 
 @Module({
   imports: [
@@ -60,6 +61,7 @@ import { ResourceLabelModule } from "./resource-label";
     PartnerModule,
     ResourceLabelModule,
     ResourceModule,
+    ResourcePolicyModule,
     ERPSyncRecordModule,
   ],
   controllers: [HelloController],

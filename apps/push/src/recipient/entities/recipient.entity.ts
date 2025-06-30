@@ -64,6 +64,13 @@ export class RecipientDoc extends MongoBaseDoc {
   @IsString()
   @Prop({ type: String })
   phoneEncrypted?: string;
+
+  /**
+   * 语言
+   */
+  @IsOptional()
+  @Prop()
+  lang?: string[];
 }
 
 export const RecipientSchema = helper(

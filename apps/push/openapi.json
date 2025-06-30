@@ -1,5 +1,5 @@
 {
-  "hash": "07c83804a500e88c142914205ef991ce8a30f240179f0070eae38550c2ccccc5",
+  "hash": "8fa1031cd2ffe166c6fde9f1fd363abb0ad48e1e08564a683ba5ac62ad117125",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -5196,6 +5196,13 @@
           "email": {
             "type": "string",
             "description": "电子邮箱"
+          },
+          "lang": {
+            "description": "语言",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -5225,6 +5232,13 @@
           "email": {
             "type": "string",
             "description": "电子邮箱"
+          },
+          "lang": {
+            "description": "语言",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "id": {
             "type": "string",
@@ -5282,6 +5296,13 @@
           "email": {
             "type": "string",
             "description": "电子邮箱"
+          },
+          "lang": {
+            "description": "语言",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },

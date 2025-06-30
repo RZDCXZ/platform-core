@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
+import { LanguageSelector } from 'src/features/push/common';
 import { ProjectSelect } from 'src/features/push/project';
 import { apiErrorMap, createRecipient, getRecipient, Recipient, updateRecipient } from 'src/features/push/recipient';
 import { ApiError, passPushApiErrors } from 'src/services';
@@ -49,6 +50,9 @@ const RecipientEditor: React.FC = () => {
       ...values,
     };
     if (isEdit) {
+      if (processedValues.email === '') {
+        processedValues.email = null;
+      }
       try {
         await updateRecipient(params.id, processedValues);
         onSuccess();
@@ -119,6 +123,9 @@ const RecipientEditor: React.FC = () => {
           </Form.Item>
           <Form.Item label="手机号码" name="phone">
             <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="语言" name="lang">
+            <LanguageSelector placeholder="请选择,可多选" mode="multiple" allowClear />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>

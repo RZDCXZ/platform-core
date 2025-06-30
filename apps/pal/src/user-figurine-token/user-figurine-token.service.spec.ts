@@ -26,7 +26,7 @@ import { UserService } from "src/user/user.service";
 import { Voice, VoiceSchema, VoiceService } from "src/voice";
 
 import { CreateUserFigurineTokenDto } from "./dto/create-user-figurine-token.dto";
-import { UpdateUserFigurineTokenDto } from "./dto/update-user-figurine-token.dto copy";
+import { UpdateUserFigurineTokenDto } from "./dto/update-user-figurine-token.dto";
 import {
   UserFigurineToken,
   UserFigurineTokenSchema,
