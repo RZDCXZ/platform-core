@@ -46,7 +46,7 @@ export type AppPushChannelConfig = {
     /**
      * 是否启用推送
      */
-    enable?: boolean;
+    enabled?: boolean;
     /**
      * iOS 推送配置
      */
@@ -838,7 +838,7 @@ export type ProviderStatus = 'ENABLED' | 'DISABLED' | 'ERROR';
 /**
  * 提供商类型
  */
-export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK';
+export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
 
 export type Quotas = {
     reset: ResetPeriod;
@@ -914,13 +914,13 @@ export type Recipient = {
 export type ResetPeriod = 'DAY' | 'MONTH' | 'NEVER';
 
 export type SendTestMessageDto = {
-    providerType: 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK';
+    providerType: 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
     configs?: {
         [key: string]: unknown;
     };
 };
 
-export type providerType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK';
+export type providerType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
 
 export type SMSChannelConfig = {
     reset: ResetPeriod;

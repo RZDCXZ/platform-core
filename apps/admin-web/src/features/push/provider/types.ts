@@ -1,7 +1,7 @@
 import { PushProject } from '../project';
 
 export type VendorChannelConfigStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR';
-export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK';
+export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
 export type ProviderStatus = 'ENABLED' | 'DISABLED' | 'ERROR';
 export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
 export type ResetPeriod = 'DAY' | 'MONTH' | 'NEVER';

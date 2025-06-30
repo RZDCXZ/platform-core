@@ -33,6 +33,7 @@ export const providerTypeUiList: { value: ProviderType; text: string }[] = [
   { value: 'ALIYUN', text: '阿里云' },
   { value: 'NODEMAILER', text: 'NODEMAILER' },
   { value: 'POSTMARK', text: 'POSTMARK' },
+  { value: 'JIGUANG', text: '极光' },
 ];
 export const toProviderTypeText = (type: ProviderType) => providerTypeUiList.find((item) => item.value === type)?.text;
 
@@ -57,6 +58,7 @@ export const channelTypeUiList = [
   { text: '营销短信', value: 'MKTSMS' },
   { text: '电子邮件', value: 'EMAIL' },
   { text: '营销邮件', value: 'MKTEMAIL' },
+  { text: '推送通知', value: 'APPPUSH' },
 ];
 
 export const toChannelTypeText = (types: string[]) => {

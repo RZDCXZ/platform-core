@@ -1,9 +1,11 @@
-import { Form, Input, InputNumber } from 'antd';
+import { InfoCircleOutlined } from '@ant-design/icons';
+import { Form, Input, InputNumber, Tooltip } from 'antd';
 
 import { EmailActionRadio, EncryptionMethodSelect, ResetSelect } from 'src/features/push/provider';
 import {
   aliyunSmsConfigKeys,
   hsyunSmsConfigKeys,
+  jiguangAppPushConfigKeys,
   nodeMailerEmailConfigKeys,
   postMarkEmailConfigKeys,
 } from 'src/features/push/provider/constants';
@@ -232,6 +234,37 @@ export const PostmarkEmailGroup = ({ prefix }) => (
       rules={[{ required: true, message: '请选择重置周期' }]}
     >
       <ResetSelect placeholder="请选择" allowClear />
+    </Form.Item>
+  </>
+);
+export const JiGuangAppPushGroup = ({ prefix }) => (
+  <>
+    <Form.Item
+      label="appKey"
+      name={['extras', prefix, jiguangAppPushConfigKeys.APP_KEY]}
+      rules={[{ required: true, message: '请输入appKey' }]}
+    >
+      <Input placeholder="请输入" allowClear />
+    </Form.Item>
+    <Form.Item
+      label="masterSecret"
+      name={['extras', prefix, jiguangAppPushConfigKeys.MASTER_SECRET]}
+      rules={[{ required: true, message: '请输入masterSecret' }]}
+    >
+      <Input placeholder="请输入" allowClear />
+    </Form.Item>
+    <Form.Item
+      label={
+        <>
+          消息生存时间 (秒)
+          <Tooltip title="推送当前用户不在线时,为该用户保留多长时间的离线消息,以便其上线时再次推送。">
+            <InfoCircleOutlined style={{ marginLeft: 8, color: '#9c9c9c' }} />
+          </Tooltip>
+        </>
+      }
+      name={['extras', prefix, jiguangAppPushConfigKeys.TIME]}
+    >
+      <InputNumber placeholder="请输入, 默认86400秒" min={0} style={{ width: '30%' }} />
     </Form.Item>
   </>
 );

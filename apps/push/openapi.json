@@ -1,5 +1,5 @@
 {
-  "hash": "5a6ceeac18ba9ff32f8ba98451bd63fcd478f31b19f5fa2043ff79c9f43b7364",
+  "hash": "c0082f040e15cf802e53b5ade85273447efa40020af9215250c7fb54481d1797",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -4347,7 +4347,8 @@
           "HUOSHANYUN",
           "ALIYUN",
           "NODEMAILER",
-          "POSTMARK"
+          "POSTMARK",
+          "JIGUANG"
         ]
       },
       "ProviderStatus": {
@@ -4565,7 +4566,7 @@
       "AppPushChannelConfig": {
         "type": "object",
         "properties": {
-          "enable": {
+          "enabled": {
             "type": "boolean",
             "description": "是否启用推送"
           },
@@ -5670,7 +5671,8 @@
               "HUOSHANYUN",
               "ALIYUN",
               "NODEMAILER",
-              "POSTMARK"
+              "POSTMARK",
+              "JIGUANG"
             ]
           },
           "configs": {
