@@ -8,6 +8,7 @@ export class CreateUserFigurineTokenDto extends OmitType(UserFigurineTokenDoc, [
   "figurineCard",
   "obtainAt",
   "transferringTo",
+  "startTransferAt",
   "withdrawableAfter",
   "transferUnlockAt",
   "state",

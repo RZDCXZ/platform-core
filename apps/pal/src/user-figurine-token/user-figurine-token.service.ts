@@ -19,7 +19,7 @@ import { MembershipService } from "src/membership";
 import { CreateUserFigurineTokenDto } from "./dto/create-user-figurine-token.dto";
 import { ListUserFigurineTokenQuery } from "./dto/list-user-figurine-token.dto";
 import { TransferUserFigurineTokenDto } from "./dto/transfer-user-figurine-token.dto";
-import { UpdateUserFigurineTokenDto } from "./dto/update-user-figurine-token.dto copy";
+import { UpdateUserFigurineTokenDto } from "./dto/update-user-figurine-token.dto";
 import {
   UftState,
   UserFigurineToken,
@@ -284,6 +284,7 @@ export class UserFigurineTokenService {
       });
     }
     userFigurineToken.transferringTo = membership.uid;
+    userFigurineToken.startTransferAt = dayjs().toDate();
     userFigurineToken.withdrawableAfter = dayjs().add(24, "hours").toDate();
     userFigurineToken.state = UftState.TRANSFERRING;
     return userFigurineToken.save();
