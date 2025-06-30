@@ -1,5 +1,5 @@
 {
-  "hash": "8fa1031cd2ffe166c6fde9f1fd363abb0ad48e1e08564a683ba5ac62ad117125",
+  "hash": "8eeea77f92d666161a8eab32d1b7629f3a41812c3ba0970c4917f0c50d8140f0",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2202,7 +2202,8 @@
                   "SMS",
                   "MKTSMS",
                   "EMAIL",
-                  "MKTEMAIL"
+                  "MKTEMAIL",
+                  "APPPUSH"
                 ]
               }
             }
@@ -5024,7 +5025,8 @@
           "SMS",
           "MKTSMS",
           "EMAIL",
-          "MKTEMAIL"
+          "MKTEMAIL",
+          "APPPUSH"
         ]
       },
       "UpdateProviderDto": {
@@ -5390,6 +5392,51 @@
           "content"
         ]
       },
+      "AppActionType": {
+        "type": "string",
+        "description": "动作类型",
+        "enum": [
+          "url",
+          "internal"
+        ]
+      },
+      "AppMsgChannelConfig": {
+        "type": "object",
+        "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
+          "action": {
+            "$ref": "#/components/schemas/AppActionType"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "收件人ID"
+          },
+          "title": {
+            "type": "string",
+            "description": "推送标题"
+          },
+          "content": {
+            "type": "string",
+            "description": "推送内容"
+          },
+          "badge": {
+            "type": "number",
+            "description": "角标数(正整数)"
+          },
+          "actionContent": {
+            "type": "string",
+            "description": "动作内容：URL地址或内部动作标识"
+          }
+        },
+        "required": [
+          "channelType",
+          "recipient",
+          "title",
+          "content"
+        ]
+      },
       "CreateMessageDto": {
         "type": "object",
         "properties": {
@@ -5409,6 +5456,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/MktEmailMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/AppMsgChannelConfig"
                 }
               ]
             }
@@ -5523,6 +5573,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/MktEmailMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/AppMsgChannelConfig"
                 }
               ]
             }
@@ -5638,6 +5691,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/MktEmailMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/AppMsgChannelConfig"
                 }
               ]
             }

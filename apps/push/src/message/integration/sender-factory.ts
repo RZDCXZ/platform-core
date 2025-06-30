@@ -1,5 +1,7 @@
 import { ProviderType } from "src/provider/entities/provider.entity";
 
+import { AppSender } from "./app/app-sender";
+import { JiguangAppSender } from "./app/app-sender-jiguang";
 import { EmailSender } from "./email/email-sender";
 import { NodeMailerEmailSender } from "./email/email-sender-nodemailer";
 import { PostmarkEmailSender } from "./email/email-sender-postmark";
@@ -30,6 +32,18 @@ export const getEmailSender = (
       return new PostmarkEmailSender(configs);
     case ProviderType.NODEMAILER:
       return new NodeMailerEmailSender(configs);
+    default:
+      return null;
+  }
+};
+
+export const getAppSender = (
+  providerType: ProviderType,
+  configs: Record<string, any>,
+): AppSender | null => {
+  switch (providerType) {
+    case ProviderType.JIGUANG:
+      return new JiguangAppSender(configs);
     default:
       return null;
   }
