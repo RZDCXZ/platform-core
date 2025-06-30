@@ -845,7 +845,7 @@ export type Quotas = {
     /**
      * 渠道类型
      */
-    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
+    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH';
     /**
      * 限制配置
      */
@@ -859,7 +859,7 @@ export type Quotas = {
 /**
  * 渠道类型
  */
-export type type = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
+export type type = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH';
 
 export type Recipient = {
     /**
@@ -1229,7 +1229,7 @@ export type UpdateProviderQuotasDto = {
     /**
      * 渠道类型
      */
-    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
+    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH';
     /**
      * 限制配置
      */

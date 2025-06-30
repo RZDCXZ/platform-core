@@ -1,5 +1,5 @@
 {
-  "hash": "c0082f040e15cf802e53b5ade85273447efa40020af9215250c7fb54481d1797",
+  "hash": "07c83804a500e88c142914205ef991ce8a30f240179f0070eae38550c2ccccc5",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -5087,7 +5087,8 @@
               "SMS",
               "MKTSMS",
               "EMAIL",
-              "MKTEMAIL"
+              "MKTEMAIL",
+              "APPPUSH"
             ],
             "type": "string"
           },
@@ -5119,7 +5120,8 @@
               "SMS",
               "MKTSMS",
               "EMAIL",
-              "MKTEMAIL"
+              "MKTEMAIL",
+              "APPPUSH"
             ],
             "type": "string"
           },

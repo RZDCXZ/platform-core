@@ -24,6 +24,7 @@ export enum ChannelType {
   MKTSMS = "MKTSMS",
   EMAIL = "EMAIL",
   MKTEMAIL = "MKTEMAIL",
+  APPPUSH = "APPPUSH",
 }
 
 export const channelTypeToField = {
@@ -31,6 +32,7 @@ export const channelTypeToField = {
   [ChannelType.MKTSMS]: "marketSms",
   [ChannelType.EMAIL]: "email",
   [ChannelType.MKTEMAIL]: "marketEmail",
+  [ChannelType.APPPUSH]: "appPush",
 };
 
 /**
