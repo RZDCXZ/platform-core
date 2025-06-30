@@ -65,7 +65,8 @@ export class RecipientService {
         new: true,
       },
     );
-    if (recipient && updateDto.phone) {
+    // 如果 updateDto 中包含 phone 字段，无论是否为空，都要更新
+    if (recipient && "phone" in updateDto) {
       recipient.phone = updateDto.phone;
       return recipient.save();
     }

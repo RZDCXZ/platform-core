@@ -49,6 +49,9 @@ const RecipientEditor: React.FC = () => {
       ...values,
     };
     if (isEdit) {
+      if (processedValues.email === '') {
+        processedValues.email = null;
+      }
       try {
         await updateRecipient(params.id, processedValues);
         onSuccess();
