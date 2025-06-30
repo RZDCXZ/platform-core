@@ -31,7 +31,6 @@ async function EditNamespacePage(props: { params: Promise<{ id: string }> }) {
   if (!myInfo) {
     return notFound();
   }
-  const { data: scope } = await getNamespaceByIdOrNs(myInfo.scope);
 
   return (
     <div>
@@ -57,10 +56,7 @@ async function EditNamespacePage(props: { params: Promise<{ id: string }> }) {
         title="编辑部门"
       />
       <div className="mt-5">
-        <EditNamespaceProvider
-          namespace={namespace}
-          roles={scope?.registerDefaultRoles || []}
-        >
+        <EditNamespaceProvider namespace={namespace}>
           <EditNamespace />
         </EditNamespaceProvider>
       </div>

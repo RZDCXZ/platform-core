@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 
-import { getNamespaceByIdOrNs } from "@/app/(admin)/partner-profile/user-mgt/action";
 import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title/page-title";
 import { routes } from "@/lib/route";
@@ -25,7 +24,6 @@ async function CreateNamespacePage(props: {
   if (!myInfo) {
     return notFound();
   }
-  const { data: scope } = await getNamespaceByIdOrNs(myInfo.scope);
 
   return (
     <div>
@@ -47,10 +45,7 @@ async function CreateNamespacePage(props: {
         title="创建部门"
       />
       <div className="mt-5">
-        <CreateNamespaceProvider
-          parent={searchParams.parent}
-          roles={scope?.registerDefaultRoles || []}
-        >
+        <CreateNamespaceProvider parent={searchParams.parent}>
           <CreateNamespace />
         </CreateNamespaceProvider>
       </div>

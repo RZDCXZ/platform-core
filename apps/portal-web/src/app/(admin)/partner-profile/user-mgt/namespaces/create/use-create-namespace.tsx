@@ -2,40 +2,29 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { crerateNamespaceWithParent } from "@/app/(admin)/partner-profile/user-mgt/action";
 import type { CreateNamespaceSchemaType } from "@/app/(admin)/partner-profile/user-mgt/schema";
 import { createNamespaceSchema } from "@/app/(admin)/partner-profile/user-mgt/schema";
-import { getRoleText } from "@/features/role";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
 
 interface HookProp {
   parent: string;
-  roles: string[];
 }
 
-const useHook = ({ parent, roles }: HookProp) => {
+const useHook = ({ parent }: HookProp) => {
   const toaster = useToast();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const roleOptions = useMemo(
-    () =>
-      roles.map((role) => ({
-        label: getRoleText(role),
-        value: role,
-      })),
-    [roles],
-  );
 
   const form = useForm<CreateNamespaceSchemaType>({
     resolver: zodResolver(createNamespaceSchema),
     defaultValues: {
       name: "",
-      registerDefaultRoles: [],
       key: "",
     },
   });
@@ -76,7 +65,6 @@ const useHook = ({ parent, roles }: HookProp) => {
     onSubmit,
     handleCancel,
     isLoading,
-    roleOptions,
     formState,
   };
 };

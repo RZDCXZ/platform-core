@@ -3,7 +3,6 @@
 import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
-import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,8 +11,7 @@ import { Form } from "@/components/ui/form";
 import { useEditNamespace } from "./use-edit-namespace";
 
 export function EditNamespace() {
-  const { form, onSubmit, isLoading, roleOptions, handleCancel } =
-    useEditNamespace();
+  const { form, onSubmit, isLoading, handleCancel } = useEditNamespace();
 
   return (
     <div>
@@ -26,17 +24,6 @@ export function EditNamespace() {
                 name="name"
                 placeholder="请输入部门名称"
                 control={form.control}
-              />
-              <FormCombobox
-                control={form.control}
-                multiple
-                name="registerDefaultRoles"
-                options={roleOptions}
-                placeholder="默认角色"
-                label="默认角色"
-                allowClear
-                searchAble
-                placeholderClassName="text-sm"
               />
             </CardContent>
           </Card>

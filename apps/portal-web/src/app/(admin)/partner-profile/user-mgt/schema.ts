@@ -2,7 +2,6 @@ import { z } from "zod";
 
 const baseNamespaceSchemaObject = {
   name: z.string().trim().min(1, { message: "名称不能为空" }),
-  registerDefaultRoles: z.array(z.string()),
 };
 
 export const createNamespaceSchema = z.object({
@@ -10,7 +9,7 @@ export const createNamespaceSchema = z.object({
   key: z
     .string()
     .trim()
-    .min(1, { message: "ID 不能为空" })
+    .min(1, { message: "简称不能为空" })
     .regex(/^[a-zA-Z][a-zA-Z0-9._-]{0,29}$/, {
       message: "1至30位, 必须以英文字母开头，可以包含数字和以下符号(.-_)",
     }),
