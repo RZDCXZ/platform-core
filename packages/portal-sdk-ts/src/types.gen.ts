@@ -118,6 +118,36 @@ export type CreateResourceLabelDto = {
     color?: string;
 };
 
+export type CreateResourcePolicyDto = {
+    scopeLevel: ResourcePolicyScopeLevel;
+    resourceType: ResourcePolicyResourceType;
+    /**
+     * 显示名称
+     */
+    displayName?: string;
+    /**
+     * 标题
+     */
+    title?: string;
+    /**
+     * 范围
+     */
+    scope: string;
+    /**
+     * 资源
+     */
+    resource: string;
+    displayOrder: number;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 缩略图
+     */
+    thumbnail?: string;
+};
+
 export type ERPSyncRecord = {
     source: SyncSource;
     status?: SyncStatus;
@@ -449,6 +479,119 @@ export type ResourceLabel = {
     updateBy?: string;
 };
 
+export type ResourcePolicy = {
+    scopeLevel: ResourcePolicyScopeLevel;
+    resourceType: ResourcePolicyResourceType;
+    /**
+     * 显示名称
+     */
+    displayName: string;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 范围
+     */
+    scope: string;
+    /**
+     * 资源
+     */
+    resource: string;
+    displayOrder: number;
+    /**
+     * 筛选参数
+     */
+    filters?: Array<(string)>;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 缩略图
+     */
+    thumbnail?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+export type ResourcePolicyListResult = {
+    scopeLevel: ResourcePolicyScopeLevel;
+    resourceType: ResourcePolicyResourceType;
+    character?: {
+        [key: string]: unknown;
+    };
+    deviceSeries?: {
+        [key: string]: unknown;
+    };
+    product?: {
+        [key: string]: unknown;
+    };
+    device?: {
+        [key: string]: unknown;
+    };
+    id?: string;
+    createAt?: Date;
+    updateAt?: Date;
+    /**
+     * 显示名称
+     */
+    displayName: string;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 范围
+     */
+    scope: string;
+    /**
+     * 资源
+     */
+    resource: string;
+    displayOrder: number;
+    /**
+     * 筛选参数
+     */
+    filters?: Array<(string)>;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 缩略图
+     */
+    thumbnail?: string;
+};
+
+/**
+ * 资源类型
+ */
+export type ResourcePolicyResourceType = 'DEVICE_SERIES' | 'PRODUCT' | 'DEVICE' | 'CHARACTER';
+
+/**
+ * 范围层级
+ */
+export type ResourcePolicyScopeLevel = 'PARTNER';
+
 export type Store = {
     outboundType: OutboundType;
     name: string;
@@ -598,6 +741,36 @@ export type UpdateResourceLabelDto = {
      */
     color?: string;
     partnerId?: string;
+};
+
+export type UpdateResourcePolicyDto = {
+    scopeLevel?: ResourcePolicyScopeLevel;
+    resourceType?: ResourcePolicyResourceType;
+    /**
+     * 范围
+     */
+    scope?: string;
+    /**
+     * 资源
+     */
+    resource?: string;
+    displayOrder?: number;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 缩略图
+     */
+    thumbnail?: string;
+    /**
+     * 显示名称
+     */
+    displayName?: string;
+    /**
+     * 标题
+     */
+    title?: string;
 };
 
 export type UpsertPortalAdDto = {
@@ -1049,6 +1222,152 @@ export type DeleteResourceResponse = (void);
 
 export type DeleteResourceError = unknown;
 
+export type CreateResourcePolicyData = {
+    body: CreateResourcePolicyDto;
+};
+
+export type CreateResourcePolicyResponse = (ResourcePolicy);
+
+export type CreateResourcePolicyError = unknown;
+
+export type ListResourcePolicyData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 排序值大于
+         */
+        displayOrder_gt?: number;
+        /**
+         * 排序值大于等于
+         */
+        displayOrder_gte?: number;
+        /**
+         * 排序值小于
+         */
+        displayOrder_lt?: number;
+        /**
+         * 排序值小于等于
+         */
+        displayOrder_lte?: number;
+        /**
+         * filters数组的过滤条件，mongodb查询语句的json字符串
+         */
+        filters?: string;
+        /**
+         * 是否对resource进行populate
+         */
+        populate?: boolean;
+        /**
+         * 资源
+         */
+        resource?: string;
+        /**
+         * 资源类型
+         */
+        resourceType?: ResourcePolicyResourceType;
+        /**
+         * scopes查询，每个元素格式为scopeLevel:scope
+         */
+        scopes?: Array<(string)>;
+        /**
+         * title 模糊查询
+         */
+        title_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListResourcePolicyResponse = (Array<ResourcePolicyListResult>);
+
+export type ListResourcePolicyError = unknown;
+
+export type GetResourcePolicyData = {
+    path: {
+        id: string;
+    };
+};
+
+export type GetResourcePolicyResponse = (ResourcePolicy);
+
+export type GetResourcePolicyError = unknown;
+
+export type UpdateResourcePolicyData = {
+    body: UpdateResourcePolicyDto;
+    path: {
+        id: string;
+    };
+};
+
+export type UpdateResourcePolicyResponse = (ResourcePolicy);
+
+export type UpdateResourcePolicyError = unknown;
+
+export type DeleteResourcePolicyData = {
+    path: {
+        id: string;
+    };
+};
+
+export type DeleteResourcePolicyResponse = (void);
+
+export type DeleteResourcePolicyError = unknown;
+
+export type SyncResourcePolicyData = {
+    path: {
+        resourcePolicyId: string;
+    };
+};
+
+export type SyncResourcePolicyResponse = (void);
+
+export type SyncResourcePolicyError = unknown;
+
 export type CreateErpSyncRecordData = {
     body: CreateERPSyncRecordDto;
 };
@@ -1388,6 +1707,60 @@ export type UpdateResourceResponseTransformer = (data: any) => Promise<UpdateRes
 
 export const UpdateResourceResponseTransformer: UpdateResourceResponseTransformer = async (data) => {
     ResourceModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateResourcePolicyResponseTransformer = (data: any) => Promise<CreateResourcePolicyResponse>;
+
+export type ResourcePolicyModelResponseTransformer = (data: any) => ResourcePolicy;
+
+export const ResourcePolicyModelResponseTransformer: ResourcePolicyModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateResourcePolicyResponseTransformer: CreateResourcePolicyResponseTransformer = async (data) => {
+    ResourcePolicyModelResponseTransformer(data);
+    return data;
+};
+
+export type ListResourcePolicyResponseTransformer = (data: any) => Promise<ListResourcePolicyResponse>;
+
+export type ResourcePolicyListResultModelResponseTransformer = (data: any) => ResourcePolicyListResult;
+
+export const ResourcePolicyListResultModelResponseTransformer: ResourcePolicyListResultModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListResourcePolicyResponseTransformer: ListResourcePolicyResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(ResourcePolicyListResultModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetResourcePolicyResponseTransformer = (data: any) => Promise<GetResourcePolicyResponse>;
+
+export const GetResourcePolicyResponseTransformer: GetResourcePolicyResponseTransformer = async (data) => {
+    ResourcePolicyModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateResourcePolicyResponseTransformer = (data: any) => Promise<UpdateResourcePolicyResponse>;
+
+export const UpdateResourcePolicyResponseTransformer: UpdateResourcePolicyResponseTransformer = async (data) => {
+    ResourcePolicyModelResponseTransformer(data);
     return data;
 };
 

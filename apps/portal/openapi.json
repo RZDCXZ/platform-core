@@ -1,5 +1,5 @@
 {
-  "hash": "449973dcaf5c4338fc5fe88625037e09ac9c0b634c96255528921cc467b441f7",
+  "hash": "4659afeeb57c87de1ed35a4292b5f83feecc6a94f0655a5df10ac335f20149bc",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -1391,6 +1391,432 @@
         ]
       }
     },
+    "/portal/v1/resource-policies": {
+      "post": {
+        "operationId": "createResourcePolicy",
+        "summary": "",
+        "description": "Create resourcePolicy",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateResourcePolicyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The resourcePolicy has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourcePolicy"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "resource-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listResourcePolicy",
+        "summary": "",
+        "description": "List resourcePolicys",
+        "parameters": [
+          {
+            "name": "resourceType",
+            "required": false,
+            "in": "query",
+            "description": "资源类型",
+            "schema": {
+              "$ref": "#/components/schemas/ResourcePolicyResourceType"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "description": "title 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filters",
+            "required": false,
+            "in": "query",
+            "description": "filters数组的过滤条件，mongodb查询语句的json字符串",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scopes",
+            "required": false,
+            "in": "query",
+            "description": "scopes查询，每个元素格式为scopeLevel:scope",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值大于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "displayOrder_gte",
+            "required": false,
+            "in": "query",
+            "description": "排序值大于等于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "displayOrder_lt",
+            "required": false,
+            "in": "query",
+            "description": "排序值小于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "displayOrder_lte",
+            "required": false,
+            "in": "query",
+            "description": "排序值小于等于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "populate",
+            "required": false,
+            "in": "query",
+            "description": "是否对resource进行populate",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "resource",
+            "required": false,
+            "in": "query",
+            "description": "资源",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of resourcePolicy.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ResourcePolicyListResult"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "resource-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/resource-policies/{id}": {
+      "get": {
+        "operationId": "getResourcePolicy",
+        "summary": "",
+        "description": "Find resourcePolicy by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The resourcePolicy with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourcePolicy"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "resource-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateResourcePolicy",
+        "summary": "",
+        "description": "Update resourcePolicy",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateResourcePolicyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The resourcePolicy updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourcePolicy"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "resource-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteResourcePolicy",
+        "summary": "",
+        "description": "Delete resourcePolicy",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "resource-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/resource-policies/{resourcePolicyId}/@sync": {
+      "post": {
+        "operationId": "syncResourcePolicy",
+        "summary": "",
+        "description": "Sync resourcePolicy",
+        "parameters": [
+          {
+            "name": "resourcePolicyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "resource-policies"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/portal/v1/erp-sync-records": {
       "post": {
         "operationId": "createERPSyncRecord",
@@ -2528,6 +2954,260 @@
           },
           "partnerId": {
             "type": "string"
+          }
+        }
+      },
+      "ResourcePolicyScopeLevel": {
+        "type": "string",
+        "description": "范围层级",
+        "enum": [
+          "PARTNER"
+        ]
+      },
+      "ResourcePolicyResourceType": {
+        "type": "string",
+        "description": "资源类型",
+        "enum": [
+          "DEVICE_SERIES",
+          "PRODUCT",
+          "DEVICE",
+          "CHARACTER"
+        ]
+      },
+      "CreateResourcePolicyDto": {
+        "type": "object",
+        "properties": {
+          "scopeLevel": {
+            "$ref": "#/components/schemas/ResourcePolicyScopeLevel"
+          },
+          "resourceType": {
+            "$ref": "#/components/schemas/ResourcePolicyResourceType"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "显示名称"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "scope": {
+            "type": "string",
+            "description": "范围"
+          },
+          "resource": {
+            "type": "string",
+            "description": "资源"
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "缩略图"
+          }
+        },
+        "required": [
+          "scopeLevel",
+          "resourceType",
+          "scope",
+          "resource",
+          "displayOrder"
+        ]
+      },
+      "ResourcePolicy": {
+        "type": "object",
+        "properties": {
+          "scopeLevel": {
+            "$ref": "#/components/schemas/ResourcePolicyScopeLevel"
+          },
+          "resourceType": {
+            "$ref": "#/components/schemas/ResourcePolicyResourceType"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "显示名称"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "scope": {
+            "type": "string",
+            "description": "范围"
+          },
+          "resource": {
+            "type": "string",
+            "description": "资源"
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "filters": {
+            "description": "筛选参数",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "缩略图"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "scopeLevel",
+          "resourceType",
+          "displayName",
+          "title",
+          "scope",
+          "resource",
+          "displayOrder",
+          "id"
+        ]
+      },
+      "ResourcePolicyListResult": {
+        "type": "object",
+        "properties": {
+          "scopeLevel": {
+            "$ref": "#/components/schemas/ResourcePolicyScopeLevel"
+          },
+          "resourceType": {
+            "$ref": "#/components/schemas/ResourcePolicyResourceType"
+          },
+          "character": {
+            "type": "object"
+          },
+          "deviceSeries": {
+            "type": "object"
+          },
+          "product": {
+            "type": "object"
+          },
+          "device": {
+            "type": "object"
+          },
+          "id": {
+            "type": "string"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "显示名称"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "scope": {
+            "type": "string",
+            "description": "范围"
+          },
+          "resource": {
+            "type": "string",
+            "description": "资源"
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "filters": {
+            "description": "筛选参数",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "缩略图"
+          }
+        },
+        "required": [
+          "scopeLevel",
+          "resourceType",
+          "displayName",
+          "title",
+          "scope",
+          "resource",
+          "displayOrder"
+        ]
+      },
+      "UpdateResourcePolicyDto": {
+        "type": "object",
+        "properties": {
+          "scopeLevel": {
+            "$ref": "#/components/schemas/ResourcePolicyScopeLevel"
+          },
+          "resourceType": {
+            "$ref": "#/components/schemas/ResourcePolicyResourceType"
+          },
+          "scope": {
+            "type": "string",
+            "description": "范围"
+          },
+          "resource": {
+            "type": "string",
+            "description": "资源"
+          },
+          "displayOrder": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "thumbnail": {
+            "type": "string",
+            "description": "缩略图"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "显示名称"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
           }
         }
       },
