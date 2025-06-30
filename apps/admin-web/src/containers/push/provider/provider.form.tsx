@@ -262,9 +262,9 @@ export const JiGuangAppPushGroup = ({ prefix }) => (
           </Tooltip>
         </>
       }
-      name={['extras', prefix, jiguangAppPushConfigKeys.TIME]}
+      name={['extras', prefix, jiguangAppPushConfigKeys.TIMETOLIVE]}
     >
-      <InputNumber placeholder="请输入, 默认86400秒" min={0} style={{ width: '30%' }} />
+      <InputNumber placeholder="请输入, 默认86400秒" min={0} max={864000} style={{ width: '30%' }} />
     </Form.Item>
   </>
 );

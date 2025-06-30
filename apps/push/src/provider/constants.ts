@@ -70,5 +70,5 @@ export const postMarkEmailConfigKeys = {
 export const jiguangAppPushConfigKeys = {
   APP_KEY: "APP_KEY",
   MASTER_SECRET: "MASTER_SECRET",
-  TIME: "TIME",
+  TIMETOLIVE: "TIMETOLIVE",
 };

@@ -136,12 +136,12 @@ const ProviderEditor: React.FC = () => {
           signatures: processSignatures(values.channelConfig?.[enabledKey]?.signatures),
         };
         if (values.type === 'JIGUANG') {
-          const timeValue = values.extras?.appPush?.TIME ?? 86400;
+          const timeValue = values.extras?.appPush?.TIMETOLIVE ?? 86400;
           processedValues.extras = JSON.stringify({
             ...values.extras,
             appPush: {
               ...values.extras?.appPush,
-              TIME: timeValue,
+              TIMETOLIVE: timeValue,
             },
           });
         } else {

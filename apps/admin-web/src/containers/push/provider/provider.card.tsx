@@ -117,7 +117,7 @@ const ChannelConfigCard = ({ title, provider, channelKey, providerType }) => {
             {channelExtras[jiguangAppPushConfigKeys.MASTER_SECRET] ?? '--'}
           </Descriptions.Item>
           <Descriptions.Item label="消息生存时间 (秒)">
-            {channelExtras[jiguangAppPushConfigKeys.TIME] ?? '--'}
+            {channelExtras[jiguangAppPushConfigKeys.TIMETOLIVE] ?? '--'}
           </Descriptions.Item>
         </>
       );

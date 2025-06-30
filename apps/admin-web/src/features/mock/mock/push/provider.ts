@@ -59,7 +59,7 @@ const generateChannelConfigAndExtras = (type: string) => {
   const jiguangExtras = () => ({
     APP_KEY: faker.lorem.words(5),
     MASTER_SECRET: faker.lorem.words(5),
-    TIME: 86400,
+    TIMETOLIVE: 86400,
   });
 
   // 定义映射关系
