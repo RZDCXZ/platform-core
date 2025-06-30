@@ -84,3 +84,8 @@ export type EditTriggerInfoSchemaType = z.infer<typeof editTriggerInfoSchema>;
 export type ListTriggersQuerySchemaType = z.infer<
   typeof listTriggersQuerySchema
 >;
+
+export const editCharacterFigurineInfoSchema = z.object({
+  name: z.string().min(1, "名称不能为空"),
+  figurineCount: z.number().optional(),
+});

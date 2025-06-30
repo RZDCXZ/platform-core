@@ -419,6 +419,10 @@ export type Character = {
      */
     triggerCount?: number;
     /**
+     * 小塑像总数
+     */
+    figurineCount?: number;
+    /**
      * Entity id
      */
     id: string;

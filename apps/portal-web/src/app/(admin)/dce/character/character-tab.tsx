@@ -23,6 +23,10 @@ const tabItems: TabItem[] = [
     label: "触发器信息",
     url: routes.apps.dce.character.triggerInfo.path,
   },
+  {
+    label: "小塑像信息",
+    url: routes.apps.dce.character.figurineInfo.path,
+  },
 ];
 
 export default function CharacterTab() {

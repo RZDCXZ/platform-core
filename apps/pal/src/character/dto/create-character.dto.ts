@@ -9,6 +9,7 @@ export class CreateCharacterDto extends OmitType(CharacterDoc, [
   "voice",
   "deviceNum",
   "triggerCount",
+  "figurineCount",
 ] as const) {
   /**
    * 标签

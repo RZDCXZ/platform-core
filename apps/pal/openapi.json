@@ -1,5 +1,5 @@
 {
-  "hash": "f749ba28056e70a029d71e4ff5294fdddc81953e0a90bc99864136efc1efacac",
+  "hash": "a2dc3c1f27d07d96877a5cf3dcb6bb6715973ba78bb33247c0e40de96bf23166",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -20137,6 +20137,10 @@
           "triggerCount": {
             "type": "number",
             "description": "触发器总数"
+          },
+          "figurineCount": {
+            "type": "number",
+            "description": "小塑像总数"
           },
           "id": {
             "type": "string",
