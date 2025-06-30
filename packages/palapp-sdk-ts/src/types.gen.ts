@@ -1704,89 +1704,6 @@ export type PalAppUpdateVirtualDeviceDto = {
     chatTopicId?: string;
 };
 
-export type PalAppUser = {
-    /**
-     * 头像
-     */
-    avatar?: string;
-    /**
-     * 简介
-     */
-    intro?: string;
-    /**
-     * 额外数据
-     */
-    data?: string;
-    /**
-     * 邮箱
-     */
-    email?: string;
-    /**
-     * 使用语言
-     */
-    language?: string;
-    /**
-     * 最后活跃时间
-     */
-    lastSeenAt?: Date;
-    /**
-     * 最后登录 IP
-     */
-    lastLoginIp?: string;
-    /**
-     * 昵称
-     */
-    nickname?: string;
-    /**
-     * 手机号
-     */
-    phone?: string;
-    /**
-     * 注册 IP
-     */
-    registerIp?: string;
-    /**
-     * 注册地区，存地区编号
-     */
-    registerRegion?: string;
-    /**
-     * 角色
-     */
-    roles?: Array<(string)>;
-    /**
-     * 是否超级管理员
-     */
-    super?: boolean;
-    /**
-     * 用户名
-     */
-    username?: string;
-    /**
-     * 姓名
-     */
-    name?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-};
-
 export type PalAppUserCheckInRecord = {
     type: UserCheckInRecordType;
     /**
@@ -2305,6 +2222,26 @@ export type UploadFileDto = {
  * 类型
  */
 export type UserCheckInRecordType = 'DAILY_APP_CHECK_IN';
+
+export type UserProfile = {
+    /**
+     * 头像
+     */
+    avatar?: string;
+    /**
+     * 昵称
+     */
+    nickname?: string;
+    palId?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * 姓名
+     */
+    name?: string;
+};
 
 export type HelloResponse = (HealthCheckResult);
 
@@ -3496,7 +3433,7 @@ export type GetUserProfileData = {
     };
 };
 
-export type GetUserProfileResponse = (PalAppUser);
+export type GetUserProfileResponse = (UserProfile);
 
 export type GetUserProfileError = unknown;
 
@@ -4563,28 +4500,6 @@ export const PalAppMembershipModelResponseTransformer: PalAppMembershipModelResp
 
 export const GetMyMembershipResponseTransformer: GetMyMembershipResponseTransformer = async (data) => {
     PalAppMembershipModelResponseTransformer(data);
-    return data;
-};
-
-export type GetUserProfileResponseTransformer = (data: any) => Promise<GetUserProfileResponse>;
-
-export type PalAppUserModelResponseTransformer = (data: any) => PalAppUser;
-
-export const PalAppUserModelResponseTransformer: PalAppUserModelResponseTransformer = data => {
-    if (data?.lastSeenAt) {
-        data.lastSeenAt = new Date(data.lastSeenAt);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    return data;
-};
-
-export const GetUserProfileResponseTransformer: GetUserProfileResponseTransformer = async (data) => {
-    PalAppUserModelResponseTransformer(data);
     return data;
 };
 

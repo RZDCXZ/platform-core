@@ -33,7 +33,7 @@ import {
 } from "./entities/point-balance-change.entity";
 import { PalAppRedeemByCodeResult } from "./entities/redeem-by-code.entity";
 import { PalAppUserCheckInRecord } from "./entities/user-check-in-record.entity";
-import { PalAppUser } from "./entities/user.entity";
+import { UserProfile } from "./entities/user-profile.entity";
 
 const MQTT_SCOPE = settings.mqtt.prefix;
 const KEY_EXPIRES_IN = "1h";
@@ -84,13 +84,30 @@ export type ListPointBalanceChangeResult = {
 
 @Injectable()
 export class UserService {
-  async getUserProfile(userId: string): Promise<PalAppUser> {
-    const res = await getUser({
-      path: {
-        userId,
-      },
+  async getUserProfile(userId: string): Promise<UserProfile> {
+    const [userRes, membershipRes] = await Promise.all([
+      getUser({
+        path: {
+          userId,
+        },
+      }),
+      getMembershipByUser({
+        body: {
+          uid: userId,
+        },
+      }).catch(() => null), // 如果没有 membership，返回 null
+    ]);
+
+    const user = userRes.data;
+    const membership = membershipRes?.data;
+
+    return UserProfile.transToInstance({
+      id: user.id,
+      nickname: user.nickname,
+      name: user.name,
+      avatar: user.avatar,
+      palId: membership?.palId,
     });
-    return PalAppUser.transToInstance(res.data);
   }
 
   async getUserMembership(userId: string): Promise<PalAppMembership> {
