@@ -8,6 +8,7 @@ export function toRecipient(recipient: BaseRecipient): Recipient {
     project: recipient.project,
     email: recipient.email,
     phone: recipient.phone,
+    lang: recipient.lang,
     id: recipient.id,
     createAt: recipient.createAt,
     updateAt: recipient.updateAt,

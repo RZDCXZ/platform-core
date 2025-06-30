@@ -305,6 +305,10 @@ export type CreateRecipientDto = {
      * 电子邮箱
      */
     email?: string;
+    /**
+     * 语言
+     */
+    lang?: Array<(string)>;
 };
 
 export type CreateSMSTemplateDto = {
@@ -879,6 +883,10 @@ export type Recipient = {
      */
     email?: string;
     /**
+     * 语言
+     */
+    lang?: Array<(string)>;
+    /**
      * Entity id
      */
     id: string;
@@ -1261,6 +1269,10 @@ export type UpdateRecipientDto = {
      * 电子邮箱
      */
     email?: string;
+    /**
+     * 语言
+     */
+    lang?: Array<(string)>;
 };
 
 export type UpdateSMSTemplateDto = {
