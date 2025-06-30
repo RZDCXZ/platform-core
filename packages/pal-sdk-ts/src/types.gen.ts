@@ -4442,6 +4442,10 @@ export type UpdateUserFigurineTokenDto = {
      */
     withdrawableAfter?: Date;
     /**
+     * 开始转移时间
+     */
+    startTransferAt?: Date;
+    /**
      * 状态
      */
     state?: string;
@@ -4711,6 +4715,10 @@ export type UserFigurineToken = {
      * 转移目标用户 userId
      */
     transferringTo?: string;
+    /**
+     * 开始转移时间
+     */
+    startTransferAt?: Date;
     /**
      * 在此时间后，拥有者可以取消转移
      */
@@ -10191,7 +10199,7 @@ export type ListUserFigurineTokensData = {
         /**
          * 排序参数
          */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'obtainAt' | '-obtainAt' | 'withdrawableAfter' | '-withdrawableAfter' | 'transferUnlockAt' | '-transferUnlockAt';
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'obtainAt' | '-obtainAt' | 'withdrawableAfter' | '-withdrawableAfter' | 'transferUnlockAt' | '-transferUnlockAt' | 'startTransferAt' | '-startTransferAt';
         /**
          * 角色ID
          */
@@ -10232,6 +10240,22 @@ export type ListUserFigurineTokensData = {
          * 用来查询与某个用户有关的数据， owner 或 transferringTo
          */
         relatedTo?: string;
+        /**
+         * 开始转移时间大于该时间
+         */
+        startTransferAt_gt?: Date;
+        /**
+         * 开始转移时间大于等于该时间
+         */
+        startTransferAt_gte?: Date;
+        /**
+         * 开始转移时间小于该时间
+         */
+        startTransferAt_lt?: Date;
+        /**
+         * 开始转移时间小于等于该时间
+         */
+        startTransferAt_lte?: Date;
         /**
          * 转移目标用户 userId
          */
@@ -12529,6 +12553,9 @@ export type UserFigurineTokenModelResponseTransformer = (data: any) => UserFigur
 export const UserFigurineTokenModelResponseTransformer: UserFigurineTokenModelResponseTransformer = data => {
     if (data?.obtainAt) {
         data.obtainAt = new Date(data.obtainAt);
+    }
+    if (data?.startTransferAt) {
+        data.startTransferAt = new Date(data.startTransferAt);
     }
     if (data?.withdrawableAfter) {
         data.withdrawableAfter = new Date(data.withdrawableAfter);

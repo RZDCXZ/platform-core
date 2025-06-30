@@ -12,6 +12,7 @@ export const getUserFigurineTokenColumns = ({
 }: {
   search: {
     createAt?: any;
+    startTransferAt?: any;
     id?: string;
     isTradable?: boolean;
     isInProtectionPeriod?: boolean;
@@ -118,6 +119,18 @@ export const getUserFigurineTokenColumns = ({
     sorter: true,
     defaultSortOrder: search._sort?.includes('transferUnlockAt')
       ? (search._sort as String) === 'transferUnlockAt'
+        ? 'ascend'
+        : 'descend'
+      : null,
+  },
+  {
+    title: '开始转移时间',
+    dataIndex: 'startTransferAt',
+    compute: (value) => ymdhms(value),
+    width: 240,
+    sorter: true,
+    defaultSortOrder: search._sort?.includes('startTransferAt')
+      ? (search._sort as String) === 'startTransferAt'
         ? 'ascend'
         : 'descend'
       : null,

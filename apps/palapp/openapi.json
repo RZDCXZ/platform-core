@@ -1,5 +1,5 @@
 {
-  "hash": "7be6efa815706f28933ca6d289c81b1bab7b51881988682ea05d8b1460685fb5",
+  "hash": "fb4b3da0da16934bdb1e40d32ee193b4337404b8d4336a4a44a6cd4d4049e9b8",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -3644,7 +3644,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PalAppUser"
+                  "$ref": "#/components/schemas/UserProfile"
                 }
               }
             }
@@ -7926,94 +7926,27 @@
           "id"
         ]
       },
-      "PalAppUser": {
+      "UserProfile": {
         "type": "object",
         "properties": {
           "avatar": {
             "type": "string",
             "description": "头像"
           },
-          "intro": {
-            "type": "string",
-            "description": "简介"
-          },
-          "data": {
-            "type": "string",
-            "description": "额外数据"
-          },
-          "email": {
-            "type": "string",
-            "description": "邮箱"
-          },
-          "language": {
-            "type": "string",
-            "description": "使用语言"
-          },
-          "lastSeenAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "最后活跃时间"
-          },
-          "lastLoginIp": {
-            "type": "string",
-            "description": "最后登录 IP"
-          },
           "nickname": {
             "type": "string",
             "description": "昵称"
           },
-          "phone": {
-            "type": "string",
-            "description": "手机号"
-          },
-          "registerIp": {
-            "type": "string",
-            "description": "注册 IP"
-          },
-          "registerRegion": {
-            "type": "string",
-            "description": "注册地区，存地区编号"
-          },
-          "roles": {
-            "description": "角色",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "super": {
-            "type": "boolean",
-            "description": "是否超级管理员"
-          },
-          "username": {
-            "type": "string",
-            "description": "用户名"
-          },
-          "name": {
-            "type": "string",
-            "description": "姓名"
+          "palId": {
+            "type": "string"
           },
           "id": {
             "type": "string",
             "description": "Entity id"
           },
-          "createAt": {
-            "format": "date-time",
+          "name": {
             "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
+            "description": "姓名"
           }
         },
         "required": [

@@ -34,7 +34,7 @@ import { PalAppPayment } from "./entities/payment.entity";
 import { PalAppPointBalanceChange } from "./entities/point-balance-change.entity";
 import { PalAppRedeemByCodeResult } from "./entities/redeem-by-code.entity";
 import { PalAppUserCheckInRecord } from "./entities/user-check-in-record.entity";
-import { PalAppUser } from "./entities/user.entity";
+import { UserProfile } from "./entities/user-profile.entity";
 import { UserService } from "./user.service";
 
 @ApiBearerAuth()
@@ -71,11 +71,11 @@ export class UserController {
   @ApiOperation({ operationId: "getUserProfile" })
   @ApiOkResponse({
     description: "User profile with expect user id",
-    type: PalAppUser,
+    type: UserProfile,
   })
   @Get("user-profiles/:userId")
   @HttpCode(200)
-  async profile(@Param("userId") userId: string): Promise<PalAppUser> {
+  async profile(@Param("userId") userId: string): Promise<UserProfile> {
     return this.userService.getUserProfile(userId);
   }
 

@@ -113,6 +113,38 @@ export class ListUserFigurineTokenQuery extends IntersectionType(
   "withdrawableAfter_lte"?: Date;
 
   /**
+   * 开始转移时间大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "startTransferAt_gte"?: Date;
+
+  /**
+   * 开始转移时间大于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "startTransferAt_gt"?: Date;
+
+  /**
+   * 开始转移时间小于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "startTransferAt_lt"?: Date;
+
+  /**
+   * 开始转移时间小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  "startTransferAt_lte"?: Date;
+
+  /**
    * 排序参数
    */
   @IsOptional()

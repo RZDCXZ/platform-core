@@ -35,7 +35,7 @@ import { MembershipService } from "src/membership";
 import { CreateUserFigurineTokenDto } from "./dto/create-user-figurine-token.dto";
 import { ListUserFigurineTokenQuery } from "./dto/list-user-figurine-token.dto";
 import { TransferUserFigurineTokenDto } from "./dto/transfer-user-figurine-token.dto";
-import { UpdateUserFigurineTokenDto } from "./dto/update-user-figurine-token.dto copy";
+import { UpdateUserFigurineTokenDto } from "./dto/update-user-figurine-token.dto";
 import { UserFigurineToken } from "./entities/user-figurine-token.entity";
 import { UserFigurineTokenService } from "./user-figurine-token.service";
 
