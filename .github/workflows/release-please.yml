@@ -85,6 +85,17 @@ jobs:
       should_publish_sdk: true
     secrets: inherit
 
+  palgear:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
+    uses: ./.github/workflows/release-app.yml
+    with:
+      tag_name: palgear_tag
+      docker_image: haivivi-palgear
+      app_name: palgear
+      should_publish_sdk: true
+    secrets: inherit
+
   pms:
     needs: release-please
     if: ${{ needs.release-please.outputs.releases_created == 'true' }}
@@ -164,7 +175,7 @@ jobs:
     secrets: inherit
 
   notify:
-    needs: [release-please, aiot, auth, pal, palapp, pms, portal, push, admin-web, www-web, www-com, portal-web]
+    needs: [release-please, aiot, auth, pal, palapp, palgear, pms, portal, push, admin-web, www-web, www-com, portal-web]
     if: ${{ always() && needs.release-please.outputs.releases_created == 'true' }}
     runs-on: ubuntu-latest
     steps:
@@ -175,6 +186,7 @@ jobs:
           AUTH_MESSAGE=""
           PAL_MESSAGE=""
           PALAPP_MESSAGE=""
+          PALGEAR_MESSAGE=""
           PMS_MESSAGE=""
           PORTAL_MESSAGE=""
           PUSH_MESSAGE=""
@@ -294,6 +306,17 @@ jobs:
             PORTAL_MESSAGE="⚠️ Portal release skipped"
           fi
 
+          # 组装 PALGEAR 消息
+          if [[ "${{ needs.palgear.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.palgear.outputs.docker_image_tag }}" != "" && "${{ needs.palgear.outputs.docker_image_tag }}" != "null" ]]; then
+              PALGEAR_MESSAGE="✅ Palgear has been released: ${{ needs.palgear.outputs.docker_image_tag }}"
+            else
+              PALGEAR_MESSAGE="❌ Palgear release failed"
+            fi
+          else
+            PALGEAR_MESSAGE="⚠️ Palgear release skipped"
+          fi
+
           # 组装 PUSH 消息
           if [[ "${{ needs.push.result }}" != "skipped" ]]; then
             if [[ "${{ needs.push.outputs.docker_image_tag }}" != "" && "${{ needs.push.outputs.docker_image_tag }}" != "null" ]]; then
@@ -355,6 +378,7 @@ jobs:
           echo "auth_message=$AUTH_MESSAGE" >> $GITHUB_OUTPUT
           echo "pal_message=$PAL_MESSAGE" >> $GITHUB_OUTPUT
           echo "palapp_message=$PALAPP_MESSAGE" >> $GITHUB_OUTPUT
+          echo "palgear_message=$PALGEAR_MESSAGE" >> $GITHUB_OUTPUT
           echo "pms_message=$PMS_MESSAGE" >> $GITHUB_OUTPUT
           echo "portal_message=$PORTAL_MESSAGE" >> $GITHUB_OUTPUT
           echo "push_message=$PUSH_MESSAGE" >> $GITHUB_OUTPUT
@@ -371,6 +395,7 @@ jobs:
           AUTH_MESSAGE=$(echo "${{ steps.assemble_message.outputs.auth_message }}" | sed 's|<br>|\\n|g')
           PAL_MESSAGE=$(echo "${{ steps.assemble_message.outputs.pal_message }}" | sed 's|<br>|\\n|g')
           PALAPP_MESSAGE=$(echo "${{ steps.assemble_message.outputs.palapp_message }}" | sed 's|<br>|\\n|g')
+          PALGEAR_MESSAGE=$(echo "${{ steps.assemble_message.outputs.palgear_message }}" | sed 's|<br>|\\n|g')
           PMS_MESSAGE=$(echo "${{ steps.assemble_message.outputs.pms_message }}" | sed 's|<br>|\\n|g')
           PORTAL_MESSAGE=$(echo "${{ steps.assemble_message.outputs.portal_message }}" | sed 's|<br>|\\n|g')
           PUSH_MESSAGE=$(echo "${{ steps.assemble_message.outputs.push_message }}" | sed 's|<br>|\\n|g')
@@ -390,7 +415,7 @@ jobs:
                     "content": [
                       [{
                         "tag": "text",
-                        "text": "'"$AIOT_MESSAGE\n\n$AUTH_MESSAGE\n\n$PAL_MESSAGE\n\n$PALAPP_MESSAGE\n\n$PMS_MESSAGE\n\n$PORTAL_MESSAGE\n\n$PUSH_MESSAGE\n\n$ADMIN_WEB_MESSAGE\n\n$WWW_WEB_MESSAGE\n\n$WWW_COM_MESSAGE\n\n$PORTAL_WEB_MESSAGE"'"
+                        "text": "'"$AIOT_MESSAGE\n\n$AUTH_MESSAGE\n\n$PAL_MESSAGE\n\n$PALAPP_MESSAGE\n\n$PALGEAR_MESSAGE\n\n$PMS_MESSAGE\n\n$PORTAL_MESSAGE\n\n$PUSH_MESSAGE\n\n$ADMIN_WEB_MESSAGE\n\n$WWW_WEB_MESSAGE\n\n$WWW_COM_MESSAGE\n\n$PORTAL_WEB_MESSAGE"'"
                       }]
                     ]
                   }

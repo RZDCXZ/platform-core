@@ -1,0 +1,99 @@
+import { env } from "./env";
+
+export const settings = env({
+  port: 9527,
+  prefix: "/palgear/v1",
+  mqtt: {
+    url: "mqtt://localhost:1883",
+    username: "admin",
+    password: "admin",
+    group: "haivivi",
+    prefix: "haivivi/",
+    clientId: "palgear_server_" + Math.random().toString(16).substring(2, 10),
+    keepalive: 20,
+    reconnectPeriod: 1000,
+    resubscribe: true,
+    virtualDeviceModified: {
+      topic: "svc-push/palgear/virtual-device",
+      enabled: false,
+    },
+    voiceModified: {
+      topic: "svc-push/palgear/voice",
+      enabled: false,
+    },
+    characterModified: {
+      topic: "svc-push/palgear/character",
+      enabled: false,
+    },
+    chatTopicModified: {
+      topic: "svc-push/palgear/chat-topic",
+      enabled: false,
+    },
+  },
+  mongo: {
+    url: "mongodb://localhost:27017/haivivi-local",
+    testBaseUrl: "mongodb://localhost:27017",
+  },
+  memcached: {
+    url: "localhost:11211",
+  },
+  redis: {
+    host: "localhost",
+  },
+  redisLru: {
+    host: "localhost",
+  },
+  swagger: {
+    username: "admin",
+    password: "Hai12345",
+  },
+  oss: {
+    domain: "https://minio-api.z-ctyun-stage.36node.com",
+    endpoint: "https://minio-api.z-ctyun-stage.36node.com",
+    accessKeyId: "X5stX43sF6CcCofpv0oa",
+    accessKeySecret: "CjX0w2gXZP5TL2gbWpz97zwtZqLJjIm2Yl65NNnH",
+    bucket: "haivivi-uat",
+    region: "cn",
+    forcePathStyle: true,
+    requestTimeout: 3000,
+    maxSockets: 3000,
+    prefix: "",
+  },
+  init: {
+    namespace: {
+      name: "bubblepal",
+      key: "bubblepal.haivivi.cn",
+    },
+    device: {
+      bu: "bubblepal",
+    },
+  },
+  subscription: {
+    triggerBufferTime: 3 * 24, // 订阅触发缓冲时间 单位：小时
+  },
+  auth: {
+    endpoint: "http://localhost:9527",
+  },
+  pms: {
+    endpoint: "http://localhost:9530",
+  },
+  aiot: {
+    endpoint: "http://localhost:9528",
+    project: {
+      key: "bubblepal.haivivi.cn",
+    },
+  },
+  authentication: {
+    key: "root-session-key",
+  },
+  access: {
+    control: {
+      file: "access.yaml",
+      watch: false,
+    },
+  },
+  json: {
+    limit: "200kb",
+  },
+  checkInPoint: 5,
+});

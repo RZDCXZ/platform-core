@@ -11,6 +11,7 @@
         "apps/auth/package.json",
         "apps/pal/package.json",
         "apps/palapp/package.json",
+        "apps/palgear/package.json",
         "apps/pms/package.json",
         "apps/portal/package.json",
         "apps/push/package.json",
@@ -22,6 +23,7 @@
         "packages/auth-sdk-ts/package.json",
         "packages/pal-sdk-ts/package.json",
         "packages/palapp-sdk-ts/package.json",
+        "packages/palgear-sdk-ts/package.json",
         "packages/pms-sdk-ts/package.json",
         "packages/portal-sdk-ts/package.json",
         "packages/push-sdk-ts/package.json"
