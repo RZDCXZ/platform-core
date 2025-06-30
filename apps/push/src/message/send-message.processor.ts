@@ -1,6 +1,7 @@
 import { InjectQueue, Process, Processor } from "@nestjs/bull";
 import { InjectModel } from "@nestjs/mongoose";
 import { Job, Queue } from "bull";
+import MarkdownIt from "markdown-it";
 import { Model } from "mongoose";
 
 import { JobResult } from "src/common";
@@ -30,6 +31,9 @@ import {
 } from "./entities/message.entity";
 import { getEmailSender, getSmsSender } from "./integration/sender-factory";
 import { MessageService } from "./message.service";
+
+// 初始化 markdown-it 实例
+const md = new MarkdownIt();
 
 @Processor(JOB_SEND_MESSAGE)
 export class SendMessageProcessor {
@@ -452,11 +456,15 @@ export class SendMessageProcessor {
       await deliveryRecord.save();
       throw new Error(error);
     }
+
+    // 在发送邮件前将 markdown 转换为 HTML
+    const htmlContent = md.render(channelConfig.content);
+
     const sendResult = await sender.send(
       outbox,
       deliveryRecord.recipient.email,
       channelConfig.title,
-      channelConfig.content,
+      htmlContent,
     );
     deliveryRecord.status = sendResult.success
       ? DeliveryRecordStatus.SENT
