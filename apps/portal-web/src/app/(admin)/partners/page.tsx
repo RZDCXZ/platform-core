@@ -1,7 +1,7 @@
 import { lodash } from "@repo/ts-utils/lodash";
 
 import { PageTitle } from "@/components/page-title";
-import { type ListPartnerQuery } from "@/features/partner";
+import type { ListPartnerQuery } from "@/features/partner";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 

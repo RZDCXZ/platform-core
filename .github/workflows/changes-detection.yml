@@ -48,40 +48,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs:
-      aiot: ${{ steps.changed-files-yaml.outputs.aiot_any_changed }}
-      auth: ${{ steps.changed-files-yaml.outputs.auth_any_changed }}
-      pal: ${{ steps.changed-files-yaml.outputs.pal_any_changed }}
-      palapp: ${{ steps.changed-files-yaml.outputs.palapp_any_changed }}
-      palgear: ${{ steps.changed-files-yaml.outputs.palgear_any_changed }}
-      pms: ${{ steps.changed-files-yaml.outputs.pms_any_changed }}
-      portal: ${{ steps.changed-files-yaml.outputs.portal_any_changed }}
-      push: ${{ steps.changed-files-yaml.outputs.push_any_changed }}
-      www_com: ${{ steps.changed-files-yaml.outputs.www_com_any_changed }}
-      www_web: ${{ steps.changed-files-yaml.outputs.www_web_any_changed }}
-      admin_web: ${{ steps.changed-files-yaml.outputs.admin_web_any_changed }}
-      portal_web: ${{ steps.changed-files-yaml.outputs.portal_web_any_changed }}
-      ui: ${{ steps.changed-files-yaml.outputs.ui_any_changed }}
+      aiot: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.aiot_any_changed }}
+      auth: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.auth_any_changed }}
+      pal: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.pal_any_changed }}
+      palapp: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.palapp_any_changed }}
+      palgear: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.palgear_any_changed }}
+      pms: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.pms_any_changed }}
+      portal: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.portal_any_changed }}
+      push: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.push_any_changed }}
+      www_com: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.www_com_any_changed }}
+      www_web: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.www_web_any_changed }}
+      admin_web: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.admin_web_any_changed }}
+      portal_web: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.portal_web_any_changed }}
+      ui: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.ui_any_changed }}
     steps:
+
+      - name: Extract env from pr body
+        if: ${{ github.event_name == 'pull_request' }}
+        id: pr-env
+        uses: 36node/action-pr-env@v1.0.0
+        with:
+          text: "${{ github.event.pull_request.body }}"
+
       - uses: actions/checkout@v4
+        if: ${{ env.BUILD_ALL != 'true' }}
         with:
           fetch-depth: 0
       
-      # - name: Determine comparison base
-      #   id: determine-base
-      #   run: |
-      #     if [ "${{ github.event_name == 'pull_request' && github.event.action == 'opened' }}" = "true" ]; then
-      #       echo "base_sha=${{ github.event.pull_request.base.sha }}" >> $GITHUB_OUTPUT
-      #     else
-      #       if [ -z "${{ github.event.before }}" ]; then
-      #         echo "base_sha=${{ github.event.pull_request.base.sha }}" >> $GITHUB_OUTPUT
-      #       elif git merge-base --is-ancestor "${{ github.event.before }}" "${{ github.event.after }}"; then
-      #         echo "base_sha=${{ github.event.before }}" >> $GITHUB_OUTPUT
-      #       else
-      #         echo "base_sha=${{ github.event.pull_request.base.sha }}" >> $GITHUB_OUTPUT
-      #       fi
-      #     fi
-      
       - name: Get changed files
+        if: ${{ env.BUILD_ALL != 'true' }}
         id: changed-files-yaml
         uses: tj-actions/changed-files@v46
         with:
