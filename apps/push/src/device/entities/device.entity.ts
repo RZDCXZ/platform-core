@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsDate,
   IsMongoId,
@@ -14,7 +15,6 @@ import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
 import { Provider } from "src/provider/entities/provider.entity";
-import { Type } from "class-transformer";
 
 @Schema({ collection: "push_devices" })
 export class DeviceDoc extends MongoBaseDoc {
