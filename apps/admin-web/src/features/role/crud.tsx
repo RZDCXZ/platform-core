@@ -42,7 +42,7 @@ export const routePermissions: Record<string, string[]> = {
   '/portal/resource-mgt/resources/create': ['sys:root', 'biz:portal:editor'],
   '/portal/resource-mgt/labels/edit/:id': ['sys:root', 'biz:portal:editor'],
   '/portal/resource-mgt/labels/create': ['sys:root', 'biz:portal:editor'],
-  '/push': [],
+  '/push': ['sys:root', 'sys:pal-admin'],
 };
 
 const normalizeRoute = (route: string): string => {
