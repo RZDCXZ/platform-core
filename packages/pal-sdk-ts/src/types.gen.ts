@@ -5918,6 +5918,10 @@ export type ListDeviceLogBackupsData = {
          */
         _limit?: number;
         /**
+         * 最大计数限制
+         */
+        _maxCountLimit?: number;
+        /**
          * 分页偏移
          */
         _offset?: number;

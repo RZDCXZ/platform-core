@@ -76,6 +76,17 @@ jobs:
       dockerfile_path: ./apps/palapp/Dockerfile
     secrets: inherit
 
+  palgear:
+    needs: [changes-detection, test]
+    if: ${{ needs.changes-detection.outputs.palgear == 'true' && needs.test.result != 'failure' }}
+    uses: ./.github/workflows/ci-app.yml
+    with:
+      tag_name: palgear_tag
+      docker_image: haivivi-palgear
+      app_name: palgear
+      dockerfile_path: ./apps/palgear/Dockerfile
+    secrets: inherit
+
   pms:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.pms == 'true' && needs.test.result != 'failure' }}
@@ -172,6 +183,7 @@ jobs:
         auth,
         pal,
         palapp,
+        palgear,
         pms,
         portal,
         push,
@@ -224,6 +236,13 @@ jobs:
           if [[ "${{ needs.palapp.result }}" != "skipped" ]]; then
             if [[ "${{ needs.palapp.outputs.docker_image_tag }}" != "" && "${{ needs.palapp.outputs.docker_image_tag }}" != "null" ]]; then
               TAG="$TAG palapp_tag=${{ needs.palapp.outputs.docker_image_tag }}"
+            fi
+          fi
+
+          # Palgear Service
+          if [[ "${{ needs.palgear.result }}" != "skipped" ]]; then
+            if [[ "${{ needs.palgear.outputs.docker_image_tag }}" != "" && "${{ needs.palgear.outputs.docker_image_tag }}" != "null" ]]; then
+              TAG="$TAG palgear_tag=${{ needs.palgear.outputs.docker_image_tag }}"
             fi
           fi
 
@@ -311,6 +330,7 @@ jobs:
           ENDPOINT="${ENDPOINT}<br>🌐 Auth service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/auth/v1/openapi"
           ENDPOINT="${ENDPOINT}<br>🌐 Pal service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/pal/v1/openapi"
           ENDPOINT="${ENDPOINT}<br>🌐 Palapp service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/palapp/v1/openapi"
+          ENDPOINT="${ENDPOINT}<br>🌐 Palgear service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/palgear/v1/openapi"
           ENDPOINT="${ENDPOINT}<br>🌐 Pms service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/pms/v1/openapi"
           ENDPOINT="${ENDPOINT}<br>🌐 Portal service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/portal/v1/openapi"
           ENDPOINT="${ENDPOINT}<br>🌐 Push service: http://api.haivivi-${{ env.DEPLOY }}.36node.com/push/v1/openapi"

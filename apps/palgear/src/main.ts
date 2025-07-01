@@ -1,0 +1,80 @@
+import fs from "fs";
+
+import { ValidationPipe } from "@nestjs/common";
+import { HttpAdapterHost, NestFactory } from "@nestjs/core";
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import { json } from "body-parser";
+import compression from "compression";
+import basicAuth from "express-basic-auth";
+import * as sourceMapSupport from "source-map-support";
+
+import { settings } from "src/config";
+import { MongoErrorsInterceptor } from "src/mongo";
+
+import { AppModule } from "./app.module";
+import { AllExceptionsFilter } from "./common/all-exceptions.filter";
+import { exceptionFactory } from "./common/exception-factory";
+
+const openapiPath = "openapi.json";
+
+async function bootstrap() {
+  sourceMapSupport.install();
+
+  // 添加未捕获的 Promise 异常处理
+  process.on("unhandledRejection", (reason, promise) => {
+    console.error("未处理的 Promise 异常:", promise, "原因:", reason);
+  });
+
+  // 添加未捕获的异常处理
+  process.on("uncaughtException", (error) => {
+    console.error("未捕获的异常:", error);
+  });
+
+  const app = await NestFactory.create(AppModule, {
+    cors: { exposedHeaders: ["Link", "X-Total-Count"] },
+    // 开启所有日志级别，保留原有日志配置
+    logger: ["error", "warn", "log", "debug", "verbose"],
+  });
+  app.setGlobalPrefix(settings.prefix);
+
+  app.use(
+    `${settings.prefix}/openapi*`,
+    basicAuth({
+      challenge: true,
+      users: {
+        [settings.swagger.username]: settings.swagger.password,
+      },
+    }),
+  );
+  const config = new DocumentBuilder()
+    .setTitle("Palgear API Server")
+    .setDescription("Haivivi API for palgear service")
+    .setVersion("1.0")
+    .addBearerAuth()
+    .build();
+  const document = SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup(`${settings.prefix}/openapi`, app, document);
+
+  app.use(compression());
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      exceptionFactory,
+    }),
+  );
+  app.use(json({ limit: settings.json.limit }));
+
+  const { httpAdapter } = app.get(HttpAdapterHost);
+  app.useGlobalFilters(new AllExceptionsFilter(httpAdapter));
+  app.useGlobalInterceptors(new MongoErrorsInterceptor());
+
+  await app.listen(settings.port);
+
+  // write openapi.json
+  if (process.env.NODE_ENV === "development") {
+    fs.writeFileSync(openapiPath, JSON.stringify(document, null, 2));
+  }
+}
+
+bootstrap();

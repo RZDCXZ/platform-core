@@ -1,0 +1,259 @@
+{
+  "hash": "f91156b871579b359e791ee239e99e78aa033c0eddbd414bc782009a1d10f324",
+  "openapi": "3.0.0",
+  "paths": {
+    "/palgear/v1/hello": {
+      "get": {
+        "operationId": "hello",
+        "summary": "Retrieve hello message for health check.",
+        "description": "health check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Returns a health check result with greeting message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthCheckResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/palgear/v1/device-auth/setup": {
+      "post": {
+        "operationId": "setupDeviceAuth",
+        "summary": "",
+        "description": "认证和配置设备",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetupDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceAuth"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "认证结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceAuth"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device-auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palgear/v1/device-auth/refresh-token": {
+      "post": {
+        "operationId": "refreshDeviceToken",
+        "summary": "",
+        "description": "刷新 token",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceAuth"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "刷新认证的结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceAuth"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device-auth"
+        ]
+      }
+    },
+    "/palgear/v1/device-auth/ping": {
+      "get": {
+        "operationId": "ping",
+        "summary": "",
+        "parameters": [
+          {
+            "name": "timestamp",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A ntp service.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PingResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device-auth"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Haivivi API Server",
+    "description": "Haivivi API for palgear service",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "HealthCheckResult": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "SetupDeviceDto": {
+        "type": "object",
+        "properties": {
+          "vid": {
+            "type": "string",
+            "description": "虚拟设备 id"
+          },
+          "eid": {
+            "type": "string",
+            "description": "设备 eid"
+          }
+        },
+        "required": [
+          "vid",
+          "eid"
+        ]
+      },
+      "DeviceAuth": {
+        "type": "object",
+        "properties": {
+          "keyId": {
+            "type": "string",
+            "description": "为 Token 的 sub 字段"
+          },
+          "key": {
+            "type": "string",
+            "description": "为设备获取 Token 用的 Key"
+          },
+          "token": {
+            "type": "string",
+            "description": "为设备连接 MQTT 服务器使用的 Token，格式为 JWT"
+          },
+          "expiryUnixSec": {
+            "type": "number",
+            "description": "token 过期时间\n\nunix 时间戳，单位秒"
+          }
+        },
+        "required": [
+          "keyId",
+          "key",
+          "token",
+          "expiryUnixSec"
+        ]
+      },
+      "RefreshTokenDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "授权 key"
+          }
+        },
+        "required": [
+          "key"
+        ]
+      },
+      "PingResult": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "number",
+            "format": "epoch-millis"
+          },
+          "recv_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          },
+          "send_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          }
+        },
+        "required": [
+          "timestamp",
+          "recv_at",
+          "send_at"
+        ]
+      }
+    }
+  }
+}

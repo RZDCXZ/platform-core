@@ -15,6 +15,9 @@ on:
       palapp:
         description: "Whether palapp files changed"
         value: ${{ jobs.changes.outputs.palapp }}
+      palgear:
+        description: "Whether palgear files changed"
+        value: ${{ jobs.changes.outputs.palgear }}
       pms:
         description: "Whether pms files changed"
         value: ${{ jobs.changes.outputs.pms }}
@@ -49,6 +52,7 @@ jobs:
       auth: ${{ steps.changed-files-yaml.outputs.auth_any_changed }}
       pal: ${{ steps.changed-files-yaml.outputs.pal_any_changed }}
       palapp: ${{ steps.changed-files-yaml.outputs.palapp_any_changed }}
+      palgear: ${{ steps.changed-files-yaml.outputs.palgear_any_changed }}
       pms: ${{ steps.changed-files-yaml.outputs.pms_any_changed }}
       portal: ${{ steps.changed-files-yaml.outputs.portal_any_changed }}
       push: ${{ steps.changed-files-yaml.outputs.push_any_changed }}
@@ -95,6 +99,9 @@ jobs:
             palapp:
               - 'apps/palapp/**'
               - 'packages/palapp-sdk-ts/**'
+            palgear:
+              - 'apps/palgear/**'
+              - 'packages/palgear-sdk-ts/**'
             pms:
               - 'apps/pms/**'
               - 'packages/pms-sdk-ts/**'

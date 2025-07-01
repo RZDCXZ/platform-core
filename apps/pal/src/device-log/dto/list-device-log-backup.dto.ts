@@ -10,6 +10,7 @@ import {
   IsDate,
   IsEnum,
   IsMongoId,
+  IsNumber,
   IsOptional,
   IsString,
 } from "class-validator";
@@ -96,4 +97,12 @@ export class ListDeviceLogBackupQuery extends IntersectionType(
   @IsOptional()
   @IsEnum(DeviceLogType, { each: true })
   "type"?: string[];
+
+  /**
+   * 最大计数限制
+   */
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  "_maxCountLimit"?: number;
 }
