@@ -36,6 +36,7 @@ import {
   MessageStatus,
   SmsMsgChannelConfigBase,
 } from "./entities/message.entity";
+import { JiguangAppSender } from "./integration/app/app-sender-jiguang";
 import { NodeMailerEmailSender } from "./integration/email/email-sender-nodemailer";
 import { PostmarkEmailSender } from "./integration/email/email-sender-postmark";
 import { AliyunSmsSender } from "./integration/sms/sms-sender-aliyun";
@@ -666,6 +667,17 @@ export class MessageService {
           configs["templateId"],
           configs["signature"],
           configs["templateParams"],
+        );
+      }
+      case ProviderType.JIGUANG: {
+        const appService = new JiguangAppSender(configs);
+        return await appService.send(
+          configs["recipient"],
+          configs["title"],
+          configs["content"],
+          configs["badge"],
+          configs["action"],
+          configs["actionContent"],
         );
       }
       default:

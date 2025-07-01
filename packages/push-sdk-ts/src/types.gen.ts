@@ -42,6 +42,36 @@ export type AndroidPushConfigVendor = {
     fcm?: (FCMConfig);
 };
 
+/**
+ * 动作类型
+ */
+export type AppActionType = 'url' | 'internal';
+
+export type AppMsgChannelConfig = {
+    channelType: ChannelType;
+    action?: AppActionType;
+    /**
+     * 收件人ID
+     */
+    recipient: string;
+    /**
+     * 推送标题
+     */
+    title: string;
+    /**
+     * 推送内容
+     */
+    content: string;
+    /**
+     * 角标数(正整数)
+     */
+    badge?: number;
+    /**
+     * 动作内容：URL地址或内部动作标识
+     */
+    actionContent?: string;
+};
+
 export type AppPushChannelConfig = {
     /**
      * 是否启用推送
@@ -114,7 +144,7 @@ export type ChannelConfig = {
 /**
  * 渠道类型
  */
-export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
+export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH';
 
 export type CreateDeliveryRecordDto = {
     channelType: ChannelType;
@@ -208,7 +238,7 @@ export type CreateMessageDto = {
     /**
      * 渠道信息配置
      */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig)>;
     /**
      * 项目ID
      */
@@ -600,7 +630,7 @@ export type Message = {
     /**
      * 渠道信息配置
      */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig)>;
     messageStatus: MessageStatus;
     /**
      * 项目
@@ -1134,7 +1164,7 @@ export type UpdateMessageDto = {
     /**
      * 渠道信息配置
      */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig)>;
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig)>;
     /**
      * 是否发送状态
      */
@@ -2031,7 +2061,7 @@ export type ListMessageData = {
         /**
          * 渠道类型筛选，支持多个值。格式: channelTypes[]=EMAIL&channelTypes[]=SMS 或 channelTypes=EMAIL
          */
-        channelTypes?: Array<('SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL')>;
+        channelTypes?: Array<('SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH')>;
         /**
          * 创建时间大于该时间
          */

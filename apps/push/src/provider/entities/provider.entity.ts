@@ -31,7 +31,7 @@ export enum ProviderType {
   ALIYUN = "ALIYUN", // 阿里云
   NODEMAILER = "NODEMAILER", // NODE_MAILER
   POSTMARK = "POSTMARK", // POSTMARK
-  JIGUANG = "JIGUANG", // 极光
+  JIGUANG = "JIGUANG", // 极光推送
 }
 
 export enum ProviderStatus {

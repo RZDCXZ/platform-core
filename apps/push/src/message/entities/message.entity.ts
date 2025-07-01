@@ -8,6 +8,7 @@ import {
   IsNotEmpty,
   IsNumber,
   IsOptional,
+  IsPositive,
   IsString,
   ValidateNested,
 } from "class-validator";
@@ -17,6 +18,7 @@ import autopopulate from "mongoose-autopopulate";
 import { IsAfterDate } from "src/common/validate";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
+import { AppActionType } from "src/message/integration/app/app-sender";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
 
@@ -42,13 +44,15 @@ export enum ChannelType {
   MKTSMS = "MKTSMS",
   EMAIL = "EMAIL",
   MKTEMAIL = "MKTEMAIL",
+  APPPUSH = "APPPUSH",
 }
 
 export type MessageChannelConfig =
   | SmsMsgChannelConfig
   | MktSmsMsgChannelConfig
   | EmailMsgChannelConfig
-  | MktEmailMsgChannelConfig;
+  | MktEmailMsgChannelConfig
+  | AppMsgChannelConfig;
 
 export class MessageChannelConfigBase {
   /**
@@ -111,6 +115,65 @@ export class EmailMsgChannelConfig extends EmailMsgChannelConfigBase {}
 
 // 营销邮件渠道配置
 export class MktEmailMsgChannelConfig extends EmailMsgChannelConfigBase {}
+
+export class AppMsgChannelConfigBase extends MessageChannelConfigBase {
+  /**
+   * 收件人ID
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  recipient!: string;
+
+  /**
+   * 推送标题
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  title!: string;
+
+  /**
+   * 推送内容
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  content!: string;
+
+  /**
+   * 角标数(正整数)
+   */
+  @IsOptional()
+  @IsNumber()
+  @IsPositive()
+  @Prop()
+  badge?: number;
+
+  /**
+   * 动作类型
+   */
+  @IsOptional()
+  @IsEnum(AppActionType)
+  @ApiProperty({
+    enum: AppActionType,
+    enumName: "AppActionType",
+    required: false,
+  })
+  @Prop()
+  action?: AppActionType;
+
+  /**
+   * 动作内容：URL地址或内部动作标识
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  actionContent?: string;
+}
+
+// App推送渠道配置
+export class AppMsgChannelConfig extends AppMsgChannelConfigBase {}
 
 // 消息发送统计信息
 export class StatusSummary {
@@ -206,6 +269,7 @@ export class MessageDoc extends MongoBaseDoc {
       { $ref: getSchemaPath(MktSmsMsgChannelConfig) },
       { $ref: getSchemaPath(EmailMsgChannelConfig) },
       { $ref: getSchemaPath(MktEmailMsgChannelConfig) },
+      { $ref: getSchemaPath(AppMsgChannelConfig) },
     ],
   })
   @Type(() => MessageChannelConfigBase, {
@@ -227,6 +291,10 @@ export class MessageDoc extends MongoBaseDoc {
         {
           value: MktEmailMsgChannelConfig,
           name: ChannelType.MKTEMAIL,
+        },
+        {
+          value: AppMsgChannelConfig,
+          name: ChannelType.APPPUSH,
         },
       ],
     },

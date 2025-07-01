@@ -19,6 +19,8 @@ import {
 import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import {
+  AppMsgChannelConfig,
+  AppMsgChannelConfigBase,
   ChannelType,
   EmailMsgChannelConfig,
   EmailMsgChannelConfigBase,
@@ -29,7 +31,11 @@ import {
   SmsMsgChannelConfig,
   SmsMsgChannelConfigBase,
 } from "./entities/message.entity";
-import { getEmailSender, getSmsSender } from "./integration/sender-factory";
+import {
+  getAppSender,
+  getEmailSender,
+  getSmsSender,
+} from "./integration/sender-factory";
 import { MessageService } from "./message.service";
 
 // 初始化 markdown-it 实例
@@ -338,6 +344,17 @@ export class SendMessageProcessor {
           );
           break;
         }
+        case ChannelType.APPPUSH: {
+          const channelConfig = message.channelConfig.find(
+            (c) => c.channelType == ChannelType.APPPUSH,
+          ) as AppMsgChannelConfig;
+          await this.pushAppMessage(
+            deliveryRecord,
+            channelConfig,
+            extras["app"],
+          );
+          break;
+        }
         default:
           throw new Error(
             `Channel type ${deliveryRecord.channelType} not supported`,
@@ -474,5 +491,60 @@ export class SendMessageProcessor {
     deliveryRecord.providerMsgId = sendResult.providerMsgId;
     deliveryRecord.sendAt = new Date();
     await deliveryRecord.save();
+  }
+
+  async pushAppMessage(
+    deliveryRecord: DeliveryRecordDocument,
+    channelConfig: AppMsgChannelConfigBase,
+    configs: Record<string, any>,
+  ): Promise<void> {
+    if (!configs) {
+      const error = "缺少App推送服务配置";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    if (!channelConfig) {
+      const error = "缺少App推送渠道配置";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+
+    const sender = getAppSender(deliveryRecord.provider.type, configs);
+    if (!sender) {
+      const error = "App推送服务未发现";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+
+    try {
+      // 发送App推送
+      const sendResult = await sender.send(
+        channelConfig.recipient,
+        channelConfig.title,
+        channelConfig.content,
+        channelConfig.badge,
+        channelConfig.action,
+        channelConfig.actionContent,
+      );
+
+      deliveryRecord.status = sendResult.success
+        ? DeliveryRecordStatus.SENT
+        : DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorCode = sendResult.code;
+      deliveryRecord.errorMessage = sendResult.message;
+      deliveryRecord.providerMsgId = sendResult.providerMsgId;
+      deliveryRecord.sendAt = new Date();
+      await deliveryRecord.save();
+    } catch (error) {
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = JSON.stringify(error);
+      await deliveryRecord.save();
+    }
   }
 }

@@ -53,6 +53,7 @@
     "dotenv": "^16.3.1",
     "express-basic-auth": "^1.2.1",
     "markdown-it": "^14.1.0",
+    "jpush-async": "^4.2.0",
     "memcache-pp": "^0.3.3",
     "mongodb": "6.2.0",
     "mongoose": "^8.0.3",
