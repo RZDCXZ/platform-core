@@ -74,14 +74,17 @@ export const settings = env({
   auth: {
     endpoint: "http://localhost:9527",
   },
-  pms: {
-    endpoint: "http://localhost:9530",
-  },
   aiot: {
     endpoint: "http://localhost:9528",
     project: {
       key: "bubblepal.haivivi.cn",
     },
+  },
+  pal: {
+    endpoint: "http://localhost:9529",
+  },
+  pms: {
+    endpoint: "http://localhost:9530",
   },
   authentication: {
     key: "root-session-key",
