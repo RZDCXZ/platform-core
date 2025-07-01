@@ -93,6 +93,9 @@ const UserFigurineTokenInfoPage: React.FC = () => {
           <Descriptions.Item label="此后可转移">
             {ymdhms(userFigurineToken?.transferUnlockAt) || '--'}
           </Descriptions.Item>
+          <Descriptions.Item label="开始转移时间">
+            {ymdhms(userFigurineToken?.startTransferAt) || '--'}
+          </Descriptions.Item>
           <Descriptions.Item label="此后可取消转移">
             {ymdhms(userFigurineToken?.withdrawableAfter) || '--'}
           </Descriptions.Item>
