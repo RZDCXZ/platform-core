@@ -92,6 +92,41 @@ export class SmsMsgChannelConfig extends SmsMsgChannelConfigBase {}
 // 营销短信渠道配置
 export class MktSmsMsgChannelConfig extends SmsMsgChannelConfigBase {}
 
+// 邮件附件
+export class EmailAttachment {
+  /**
+   * 附件文件名
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  filename!: string;
+
+  /**
+   * 附件URL
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  href!: string;
+
+  /**
+   * 附件文件类型
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  contentType?: string;
+
+  /**
+   * 附件大小
+   */
+  @IsOptional()
+  @IsNumber()
+  @Prop()
+  size?: number;
+}
+
 export class EmailMsgChannelConfigBase extends MessageChannelConfigBase {
   /**
    * 邮件标题
@@ -108,6 +143,31 @@ export class EmailMsgChannelConfigBase extends MessageChannelConfigBase {
   @IsString()
   @Prop()
   content!: string;
+
+  /**
+   * 附件
+   */
+  @IsOptional()
+  @ValidateNested({ each: true })
+  @Type(() => EmailAttachment)
+  @Prop({ type: [EmailAttachment] })
+  attachments?: EmailAttachment[];
+
+  /**
+   * 发件人名称
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  fromName?: string;
+
+  /**
+   * 回复地址
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  replyTo?: string;
 }
 
 // 邮件渠道配置

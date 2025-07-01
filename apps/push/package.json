@@ -23,6 +23,8 @@
   },
   "dependencies": {
     "@alicloud/sms-sdk": "^1.1.6",
+    "@aws-sdk/client-s3": "^3.537.0",
+    "@aws-sdk/lib-storage": "^3.537.0",
     "@faker-js/faker": "^8.3.1",
     "@haivivi/aiot-sdk-ts-fetch": "workspace:*",
     "@haivivi/auth-sdk-ts-fetch": "workspace:*",

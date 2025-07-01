@@ -214,6 +214,9 @@ const MessageEditor: React.FC = () => {
                 channelConfig: {
                   title: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).title,
                   content: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).content,
+                  attachments: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).attachments,
+                  fromName: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).fromName,
+                  replyTo: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).replyTo,
                 },
               };
             default:

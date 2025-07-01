@@ -649,6 +649,9 @@ export class MessageService {
           configs["to"],
           configs["subject"],
           configs["content"],
+          configs["attachments"],
+          configs["fromName"],
+          configs["replyTo"],
         );
       }
       case ProviderType.POSTMARK: {
@@ -658,6 +661,9 @@ export class MessageService {
           configs["to"],
           configs["subject"],
           configs["content"],
+          configs["attachments"],
+          configs["fromName"],
+          configs["replyTo"],
         );
       }
       case ProviderType.ALIYUN: {
