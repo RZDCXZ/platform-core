@@ -62,6 +62,7 @@ import { cookPushProviders } from 'src/features/mock/mock/push/provider';
 import { cookRecipients } from 'src/features/mock/mock/push/recipient';
 import { cookSMSTemplates } from 'src/features/mock/mock/push/sms-template';
 import { cookResource } from 'src/features/mock/mock/resource';
+import { cookResourcePolicy } from 'src/features/mock/mock/resource-policy';
 import { cookResourceLabel } from 'src/features/mock/mock/resourceLabel';
 import { cookUserFigurineTokens } from 'src/features/mock/mock/user-figurine-token';
 import { useSlice } from 'src/lib/react-slice';
@@ -200,6 +201,12 @@ const initState: State = {
       name: '初始化资源',
       status: 'waiting',
       handle: cookResource,
+    },
+    {
+      id: 'init-resource-policy',
+      name: '初始化资源访问策略',
+      status: 'waiting',
+      handle: cookResourcePolicy,
     },
     {
       id: 'init-portal-website-config',

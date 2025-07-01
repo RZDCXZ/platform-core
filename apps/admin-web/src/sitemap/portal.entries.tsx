@@ -12,6 +12,11 @@ import ResourceLabelInfoPage from 'src/containers/portal/resource-label/resource
 import ResourceLabelDetailLayout from 'src/containers/portal/resource-label/resource-label.detail.layout';
 import ResourceLabelEditor from 'src/containers/portal/resource-label/resource-label.editor';
 import ResourceLabelPage from 'src/containers/portal/resource-label/resource-label.page';
+import ResourcePolicyDebugPage from 'src/containers/portal/resource-policy/resource-policy.debug';
+import ResourcePolicyDetailLayout from 'src/containers/portal/resource-policy/resource-policy.detail.layout';
+import ResourcePolicyEditorPage from 'src/containers/portal/resource-policy/resource-policy.editor.page';
+import ResourcePolicyInfoPage from 'src/containers/portal/resource-policy/resource-policy.info';
+import ResourcePolicyListPage from 'src/containers/portal/resource-policy/resource-policy.list.page';
 import ResourceDebugPage from 'src/containers/portal/resource/resource-debug.page';
 import ResourceInfoPage from 'src/containers/portal/resource/resource-info.page';
 import ResourceDetailLayout from 'src/containers/portal/resource/resource.detail.layout';
@@ -46,6 +51,11 @@ const partnerEntries: Entry[] = [
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <PartnerDebugPage /> },
 ];
 
+const resourcePolicyEntires: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <ResourcePolicyInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <ResourcePolicyDebugPage /> },
+];
 export const portalEntries: Entry[] = [
   {
     title: 'Portal',
@@ -233,6 +243,43 @@ export const portalEntries: Entry[] = [
                 ],
                 element: <ResourceLabelDetailLayout entities={resourceLabelEntries} />,
                 children: resourceLabelEntries,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: '资源访问策略',
+        path: 'resource-policy',
+        isLeaf: true,
+        children: [
+          { index: true, element: <ResourcePolicyListPage /> },
+          {
+            path: ':id',
+            title: '访问策略详情',
+            element: <ResourcePolicyDetailLayout entities={resourcePolicyEntires} />,
+            children: resourcePolicyEntires,
+          },
+          {
+            path: 'new',
+            title: '新建',
+            element: <ResourcePolicyEditorPage />,
+          },
+          {
+            path: 'edit',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <ResourcePolicyEditorPage />,
               },
             ],
           },
