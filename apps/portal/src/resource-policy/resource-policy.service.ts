@@ -123,10 +123,13 @@ export class ResourcePolicyService {
   ): Promise<{ resourceName: string; filters?: string[] }> {
     switch (resourceType) {
       case ResourcePolicyResourceType.CHARACTER: {
-        const character = await getCharacter({
-          path: { characterId: resourceId },
-        });
-        if (character.response.status !== HttpStatus.OK) {
+        let character;
+        try {
+          const characterRes = await getCharacter({
+            path: { characterId: resourceId },
+          });
+          character = characterRes.data;
+        } catch (error) {
           throw new NotFoundException({
             code: errCodes.CHARACTER_NOT_FOUND,
             message: `Character ${resourceId} not found.`,
@@ -138,20 +141,22 @@ export class ResourcePolicyService {
             ],
           });
         }
-        const characterData = character.data;
-        const filters = [`type:${characterData.type}`].concat(
-          characterData.tags?.map((v) => `tagId:${v.id}`) || [],
+        const filters = [`type:${character.type}`].concat(
+          character.tags?.map((v) => `tagId:${v.id}`) || [],
         );
         return {
-          resourceName: characterData.name,
+          resourceName: character.name,
           filters,
         };
       }
       case ResourcePolicyResourceType.DEVICE_SERIES: {
-        const deviceSeries = await getDeviceSeries({
-          path: { searchCriteria: resourceId },
-        });
-        if (deviceSeries.response.status !== HttpStatus.OK) {
+        let deviceSeries;
+        try {
+          const deviceSeriesRes = await getDeviceSeries({
+            path: { searchCriteria: resourceId },
+          });
+          deviceSeries = deviceSeriesRes.data;
+        } catch (error) {
           throw new NotFoundException({
             code: errCodes.DEVICE_SERIES_NOT_FOUND,
             message: `DeviceSeries ${resourceId} not found.`,
@@ -164,14 +169,17 @@ export class ResourcePolicyService {
           });
         }
         return {
-          resourceName: deviceSeries.data.seriesName,
+          resourceName: deviceSeries.seriesName,
         };
       }
       case ResourcePolicyResourceType.PRODUCT: {
-        const product = await getProduct({
-          path: { productId: resourceId },
-        });
-        if (product.response.status !== HttpStatus.OK) {
+        let product;
+        try {
+          const productRes = await getProduct({
+            path: { productId: resourceId },
+          });
+          product = productRes.data;
+        } catch (error) {
           throw new NotFoundException({
             code: errCodes.PRODUCT_NOT_FOUND,
             message: `Product ${resourceId} not found.`,
@@ -184,14 +192,17 @@ export class ResourcePolicyService {
           });
         }
         return {
-          resourceName: product.data.name,
+          resourceName: product.name,
         };
       }
       case ResourcePolicyResourceType.DEVICE: {
-        const device = await getDevice({
-          path: { deviceIdOrSN: resourceId },
-        });
-        if (device.response.status !== HttpStatus.OK) {
+        let device;
+        try {
+          const deviceRes = await getDevice({
+            path: { deviceIdOrSN: resourceId },
+          });
+          device = deviceRes.data;
+        } catch (error) {
           throw new NotFoundException({
             code: errCodes.DEVICE_NOT_FOUND,
             message: `Device ${resourceId} not found.`,
@@ -204,7 +215,7 @@ export class ResourcePolicyService {
           });
         }
         return {
-          resourceName: device.data.name,
+          resourceName: device.name,
         };
       }
     }
@@ -440,22 +451,10 @@ export class ResourcePolicyService {
 
     const { resource } = resourcePolicy;
 
-    const character = await getCharacter({
+    const characterRes = await getCharacter({
       path: { characterId: resource },
     });
-    if (character.response.status !== HttpStatus.OK) {
-      throw new NotFoundException({
-        code: errCodes.CHARACTER_NOT_FOUND,
-        message: `Character ${resource} not found.`,
-        details: [
-          {
-            message: `Character ${resource} not found.`,
-          },
-        ],
-      });
-    }
-    const characterData = character.data;
-    const { type, tags, name } = characterData;
+    const { type, tags, name } = characterRes.data;
     const filters = [`type:${type}`].concat(
       tags?.map((v) => `tagId:${v.id}`) || [],
     );
