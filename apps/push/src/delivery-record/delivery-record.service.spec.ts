@@ -59,8 +59,8 @@ import {
   DeliveryRecordStatus,
 } from "./entities/delivery-record.entity";
 
-const mockProject = (projectKey: string): CreateProjectDto => ({
-  projectKey,
+const mockProject = (key: string): CreateProjectDto => ({
+  key,
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -71,7 +71,7 @@ const mockProvider = (project: string): CreateProviderDto => ({
   project,
   name: faker.string.alphanumeric(),
   type: ProviderType.ALIYUN,
-  code: faker.string.alphanumeric(8),
+  key: faker.string.alphanumeric(8),
   channelConfig: {
     email: {
       enabled: true,

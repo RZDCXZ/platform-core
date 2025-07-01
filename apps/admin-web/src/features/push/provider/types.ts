@@ -125,7 +125,7 @@ export type Provider = {
   status?: ProviderStatus;
   project: PushProject;
   name: string;
-  code: string;
+  key: string;
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;

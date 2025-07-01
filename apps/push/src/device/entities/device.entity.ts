@@ -13,6 +13,7 @@ import autopopulate from "mongoose-autopopulate";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
+import { Provider } from "src/provider/entities/provider.entity";
 
 @Schema({ collection: "push_devices" })
 export class DeviceDoc extends MongoBaseDoc {
@@ -32,18 +33,22 @@ export class DeviceDoc extends MongoBaseDoc {
    * 用户 ID
    */
   @IsNotEmpty()
-  @IsMongoId()
+  @IsString()
   @ApiProperty({ description: "用户 ID" })
   @Prop()
   userId!: string;
 
   /**
-   * 提供商ID
+   * 提供商
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
-  providerId!: string;
+  @Prop({
+    type: String,
+    ref: "Provider",
+    autopopulate: true,
+  })
+  provider!: Provider;
 
   /**
    * 推送令牌 如极光RID
@@ -56,18 +61,18 @@ export class DeviceDoc extends MongoBaseDoc {
   /**
    * 设备平台，如"iOS"、"Android"、"HarmonyOS"
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  platform!: string;
+  platform?: string;
 
   /**
    * 设备型号信息
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  deviceModel!: string;
+  deviceModel?: string;
 
   /**
    * 最后活跃时间

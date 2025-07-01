@@ -217,13 +217,13 @@ export type CreateDeviceDto = {
      */
     userId: string;
     /**
-     * 项目ID
+     * 项目Key
      */
-    projectId: string;
+    projectKey: string;
     /**
-     * 提供商ID
+     * 服务商key
      */
-    providerId: string;
+    providerKey: string;
     /**
      * 推送令牌 如极光RID
      */
@@ -231,11 +231,11 @@ export type CreateDeviceDto = {
     /**
      * 设备平台，如"iOS"、"Android"、"HarmonyOS"
      */
-    platform: string;
+    platform?: string;
     /**
      * 设备型号信息
      */
-    deviceModel: string;
+    deviceModel?: string;
 };
 
 export type CreateMessageDto = {
@@ -278,7 +278,7 @@ export type CreateProjectDto = {
     /**
      * 对外的项目唯一标识 (唯一)
      */
-    projectKey: string;
+    key: string;
     /**
      * 项目名称
      */
@@ -307,7 +307,7 @@ export type CreateProviderDto = {
     /**
      * 提供商代码(用于URL和标识,不少于8位)
      */
-    code: string;
+    key: string;
     /**
      * 渠道配置
      */
@@ -473,9 +473,9 @@ export type Device = {
      */
     project: (Project);
     /**
-     * 提供商ID
+     * 提供商
      */
-    providerId: string;
+    provider: (Provider);
     /**
      * 推送令牌 如极光RID
      */
@@ -483,11 +483,11 @@ export type Device = {
     /**
      * 设备平台，如"iOS"、"Android"、"HarmonyOS"
      */
-    platform: string;
+    platform?: string;
     /**
      * 设备型号信息
      */
-    deviceModel: string;
+    deviceModel?: string;
     /**
      * 最后活跃时间
      */
@@ -795,7 +795,7 @@ export type Project = {
     /**
      * 对外的项目唯一标识 (唯一)
      */
-    projectKey: string;
+    key: string;
     /**
      * 项目名称
      */
@@ -857,7 +857,7 @@ export type Provider = {
     /**
      * 提供商代码(用于URL和标识,不少于8位)
      */
-    code: string;
+    key: string;
     /**
      * 渠道配置
      */
@@ -1202,10 +1202,6 @@ export type UpdateDeviceDto = {
      */
     userId?: string;
     /**
-     * 提供商ID
-     */
-    providerId?: string;
-    /**
      * 推送令牌 如极光RID
      */
     deviceToken?: string;
@@ -1218,9 +1214,13 @@ export type UpdateDeviceDto = {
      */
     deviceModel?: string;
     /**
-     * 项目ID
+     * 项目Key
      */
-    projectId?: string;
+    projectKey?: string;
+    /**
+     * 服务商key
+     */
+    providerKey?: string;
 };
 
 export type UpdateMessageDto = {
@@ -1263,7 +1263,7 @@ export type UpdateProjectDto = {
     /**
      * 对外的项目唯一标识 (唯一)
      */
-    projectKey?: string;
+    key?: string;
     /**
      * 项目名称
      */
@@ -1310,7 +1310,7 @@ export type UpdateProviderDto = {
     /**
      * 提供商代码(用于URL和标识,不少于8位)
      */
-    code?: string;
+    key?: string;
     /**
      * 渠道配置
      */
@@ -1501,6 +1501,10 @@ export type ListProjectData = {
          */
         id?: Array<(string)>;
         /**
+         * 对外的项目唯一标识 (唯一)
+         */
+        key?: string;
+        /**
          * 项目名称
          */
         name?: string;
@@ -1508,10 +1512,6 @@ export type ListProjectData = {
          * 是否只包含已删除的数据
          */
         onlyDeleted?: boolean;
-        /**
-         * 对外的项目唯一标识 (唯一)
-         */
-        projectKey?: string;
         /**
          * 项目状态
          */
@@ -1769,10 +1769,6 @@ export type ListProvidersData = {
          */
         channelType?: Array<ChannelType>;
         /**
-         * 提供商代码(用于URL和标识,不少于8位)
-         */
-        code?: string;
-        /**
          * 创建时间大于该时间
          */
         createAt_gt?: Date;
@@ -1808,6 +1804,10 @@ export type ListProvidersData = {
          * ID
          */
         id?: Array<(string)>;
+        /**
+         * 提供商代码(用于URL和标识,不少于8位)
+         */
+        key?: string;
         /**
          * 模板名称 模糊查询
          */
@@ -2604,7 +2604,7 @@ export type ListDevicesData = {
          */
         projectId?: string;
         /**
-         * 提供商ID
+         * 服务商ID
          */
         providerId?: string;
         /**

@@ -19,7 +19,7 @@ export const pushProjectSearchItems: SearchFormItem[] = [
   },
   {
     label: '项目 KEY',
-    name: 'projectKey',
+    name: 'key',
     element: <Input placeholder="请输入项目 KEY" allowClear />,
   },
   {

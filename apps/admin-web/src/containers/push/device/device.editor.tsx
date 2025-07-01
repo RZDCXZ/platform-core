@@ -1,12 +1,17 @@
-import { Button, Form, Input, message, Space, Spin } from 'antd';
+import { Button, DatePicker, Form, Input, message, Space, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
-import { apiErrorMap, createPushDDevice, getDevice, PushDevice, updateDevice } from 'src/features/push/device';
+import {
+  apiErrorMap,
+  createPushDevice,
+  getDevice,
+  ProjectSelect,
+  PushDevice,
+  updateDevice,
+} from 'src/features/push/device';
 import { getErrorMessage } from 'src/features/push/message/form';
-import { ProjectSelect } from 'src/features/push/project';
-import { validateMongoId } from 'src/lib/validate';
 import { ApiError, passPushApiErrors } from 'src/services';
 
 const DeviceEditor: React.FC = () => {
@@ -64,7 +69,7 @@ const DeviceEditor: React.FC = () => {
       }
     } else {
       try {
-        await createPushDDevice({ ...processedValues });
+        await createPushDevice({ ...processedValues });
         onSuccess();
       } catch (error) {
         onFailure(error as ApiError);
@@ -79,7 +84,8 @@ const DeviceEditor: React.FC = () => {
   const initialValue = isEdit
     ? {
         ...data,
-        projectId: data?.project?.id,
+        projectKey: data?.project?.key,
+        providerKey: data?.provider?.key,
       }
     : {};
 
@@ -98,37 +104,36 @@ const DeviceEditor: React.FC = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: '请选择所属项目' }]}>
+          <Form.Item label="所属项目" name="projectKey" rules={[{ required: true, message: '请选择所属项目' }]}>
             <ProjectSelect placeholder="请选择" allowClear />
           </Form.Item>
           <Form.Item
             label="用户 ID"
             name="userId"
             normalize={(value) => (typeof value === 'string' ? value.trim() : value)} // 自动去除空格
-            rules={[{ required: true, validator: validateMongoId, message: '请输入有效的用户 ID' }]}
+            rules={[{ required: true, message: '请输入用户Id' }]}
           >
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item
-            label="提供商 ID"
-            name="providerId"
+            label="提供商 Key"
+            name="providerKey"
             normalize={(value) => (typeof value === 'string' ? value.trim() : value)} // 自动去除空格
-            rules={[{ required: true, validator: validateMongoId, message: '请输入有效的提供商 ID' }]}
+            rules={[{ required: true, message: '请输入提供商 Key' }]}
           >
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="推送令牌" name="deviceToken" rules={[{ required: true, message: '请输入推送令牌' }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="设备平台" name="platform" rules={[{ required: true, message: '请输入设备平台' }]}>
+          <Form.Item label="设备平台" name="platform">
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item
-            label="设备型号类型"
-            name="deviceModel"
-            rules={[{ required: true, message: '请输入设备型号类型' }]}
-          >
+          <Form.Item label="设备型号类型" name="deviceModel">
             <Input placeholder="请输入" allowClear />
+          </Form.Item>
+          <Form.Item label="更新时间" name="lastActiveTime">
+            <DatePicker showTime placeholder="请选择" style={{ width: '100%' }} />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>

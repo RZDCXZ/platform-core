@@ -8,7 +8,7 @@ export function toProvider(provider: BaseProvider): Provider {
     status: provider.status,
     project: provider.project,
     name: provider.name,
-    code: provider.code,
+    key: provider.key,
     channelConfig: provider.channelConfig,
     extras: provider.extras,
     contact: provider.contact,

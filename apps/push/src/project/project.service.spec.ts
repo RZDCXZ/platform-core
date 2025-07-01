@@ -15,8 +15,8 @@ import {
 } from "./entities/project.entity";
 import { ProjectService } from "./project.service";
 
-const mockProject = (projectKey: string): CreateProjectDto => ({
-  projectKey,
+const mockProject = (key: string): CreateProjectDto => ({
+  key,
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -105,7 +105,7 @@ describe("ProjectService", () => {
         updateBy: new ObjectId().toString(),
       };
       const updated = await projectService.updateByIdOrProjectKey(
-        `projectKey:${project.projectKey}`,
+        `key:${project.key}`,
         updateDto,
       );
 
@@ -190,11 +190,11 @@ describe("ProjectService", () => {
     it("should get a project by projectKey", async () => {
       const project = await projectService.create(mockProject("project1"));
       const found = await projectService.getByIdOrProjectKey(
-        `projectKey:${project.projectKey}`,
+        `key:${project.key}`,
       );
 
       expect(found).toBeDefined();
-      expect(found?.projectKey).toBe("project1");
+      expect(found?.key).toBe("project1");
     });
 
     it("should return null for non-existent project", async () => {
@@ -228,7 +228,7 @@ describe("ProjectService", () => {
     it("should delete a project by projectKey", async () => {
       const project = await projectService.create(mockProject("project1"));
       const deleted = await projectService.deleteByIdOrProjectKey(
-        `projectKey:${project.projectKey}`,
+        `key:${project.key}`,
         {
           deleteAt: new Date(),
           deleteBy: new ObjectId().toString(),
@@ -238,7 +238,7 @@ describe("ProjectService", () => {
       expect(deleted).toBeDefined();
 
       const found = await projectModel.findOne({
-        projectKey: project.projectKey,
+        key: project.key,
       });
       expect(found).toBeDefined();
       expect(found?.deleteAt).toBeDefined();
@@ -262,16 +262,12 @@ describe("ProjectService", () => {
     it("should restore a project by projectKey", async () => {
       const project = await projectService.create(mockProject("project1"));
 
-      await projectService.deleteByIdOrProjectKey(
-        `projectKey:${project.projectKey}`,
-        {
-          deleteAt: new Date(),
-          deleteBy: new ObjectId().toString(),
-        },
-      );
-      const restored = await projectService.restoreByIdOrProjectKey(
-        "projectKey:project1",
-      );
+      await projectService.deleteByIdOrProjectKey(`key:${project.key}`, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+      const restored =
+        await projectService.restoreByIdOrProjectKey("key:project1");
 
       expect(restored).toBeDefined();
       expect(restored?.deleteAt).toBeUndefined();

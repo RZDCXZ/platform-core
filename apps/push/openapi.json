@@ -1,5 +1,5 @@
 {
-  "hash": "285c4cc6a607e7285559084c56740e4be8a882837094118da5fad51705beaf60",
+  "hash": "a2594ab8bad7f46461f3f94b307899787b908741345355cf7e1439d0c3e542d7",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -103,7 +103,7 @@
             }
           },
           {
-            "name": "projectKey",
+            "name": "key",
             "required": false,
             "in": "query",
             "description": "对外的项目唯一标识 (唯一)",
@@ -1062,7 +1062,7 @@
             }
           },
           {
-            "name": "code",
+            "name": "key",
             "required": false,
             "in": "query",
             "description": "提供商代码(用于URL和标识,不少于8位)",
@@ -3753,18 +3753,6 @@
             }
           },
           {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
             "name": "projectId",
             "required": false,
             "in": "query",
@@ -3777,9 +3765,21 @@
             "name": "providerId",
             "required": false,
             "in": "query",
-            "description": "提供商ID",
+            "description": "服务商ID",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -4184,7 +4184,7 @@
           "status": {
             "$ref": "#/components/schemas/ProjectStatus"
           },
-          "projectKey": {
+          "key": {
             "type": "string",
             "description": "对外的项目唯一标识 (唯一)"
           },
@@ -4203,7 +4203,7 @@
         },
         "required": [
           "status",
-          "projectKey",
+          "key",
           "name"
         ]
       },
@@ -4213,7 +4213,7 @@
           "status": {
             "$ref": "#/components/schemas/ProjectStatus"
           },
-          "projectKey": {
+          "key": {
             "type": "string",
             "description": "对外的项目唯一标识 (唯一)"
           },
@@ -4263,7 +4263,7 @@
         },
         "required": [
           "status",
-          "projectKey",
+          "key",
           "name",
           "id"
         ]
@@ -4274,7 +4274,7 @@
           "status": {
             "$ref": "#/components/schemas/ProjectStatus"
           },
-          "projectKey": {
+          "key": {
             "type": "string",
             "description": "对外的项目唯一标识 (唯一)"
           },
@@ -4801,7 +4801,7 @@
             "type": "string",
             "description": "提供商名称"
           },
-          "code": {
+          "key": {
             "type": "string",
             "description": "提供商代码(用于URL和标识,不少于8位)"
           },
@@ -4861,7 +4861,7 @@
           "type",
           "project",
           "name",
-          "code",
+          "key",
           "id"
         ]
       },
@@ -4986,7 +4986,7 @@
             "type": "string",
             "description": "提供商名称"
           },
-          "code": {
+          "key": {
             "type": "string",
             "description": "提供商代码(用于URL和标识,不少于8位)"
           },
@@ -5015,7 +5015,7 @@
           "type",
           "projectId",
           "name",
-          "code"
+          "key"
         ]
       },
       "ChannelType": {
@@ -5043,7 +5043,7 @@
             "type": "string",
             "description": "提供商名称"
           },
-          "code": {
+          "key": {
             "type": "string",
             "description": "提供商代码(用于URL和标识,不少于8位)"
           },
@@ -6173,13 +6173,13 @@
             "type": "string",
             "description": "用户 ID"
           },
-          "projectId": {
+          "projectKey": {
             "type": "string",
-            "description": "项目ID"
+            "description": "项目Key"
           },
-          "providerId": {
+          "providerKey": {
             "type": "string",
-            "description": "提供商ID"
+            "description": "服务商key"
           },
           "deviceToken": {
             "type": "string",
@@ -6196,11 +6196,9 @@
         },
         "required": [
           "userId",
-          "projectId",
-          "providerId",
-          "deviceToken",
-          "platform",
-          "deviceModel"
+          "projectKey",
+          "providerKey",
+          "deviceToken"
         ]
       },
       "Device": {
@@ -6218,9 +6216,13 @@
               }
             ]
           },
-          "providerId": {
-            "type": "string",
-            "description": "提供商ID"
+          "provider": {
+            "description": "提供商",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Provider"
+              }
+            ]
           },
           "deviceToken": {
             "type": "string",
@@ -6274,10 +6276,8 @@
         "required": [
           "userId",
           "project",
-          "providerId",
+          "provider",
           "deviceToken",
-          "platform",
-          "deviceModel",
           "id"
         ]
       },
@@ -6287,10 +6287,6 @@
           "userId": {
             "type": "string",
             "description": "用户 ID"
-          },
-          "providerId": {
-            "type": "string",
-            "description": "提供商ID"
           },
           "deviceToken": {
             "type": "string",
@@ -6304,9 +6300,13 @@
             "type": "string",
             "description": "设备型号信息"
           },
-          "projectId": {
+          "projectKey": {
             "type": "string",
-            "description": "项目ID"
+            "description": "项目Key"
+          },
+          "providerKey": {
+            "type": "string",
+            "description": "服务商key"
           }
         }
       }

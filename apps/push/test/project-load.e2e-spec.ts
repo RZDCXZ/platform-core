@@ -33,8 +33,8 @@ import {
 import { AppModule } from "../src/app.module";
 import { settings } from "../src/config/settings";
 
-const mockProject = (projectKey: string): CreateProjectDto => ({
-  projectKey,
+const mockProject = (key: string): CreateProjectDto => ({
+  key,
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -120,13 +120,13 @@ const mockMessage = (projectId: string): CreateMessageDto => ({
 });
 
 const mockDevice = (
-  projectId: string,
-  providerId: string,
+  projectKey: string,
+  providerKey: string,
   userId: string,
 ): CreateDeviceDto => ({
-  projectId,
+  projectKey,
   userId,
-  providerId,
+  providerKey,
   deviceToken: faker.string.alphanumeric(),
   platform: faker.helpers.arrayElement(["iOS", "Android", "HarmonyOS"]),
   deviceModel: faker.string.alphanumeric(),
@@ -450,19 +450,19 @@ describe.skip("Load project middleware (e2e)", () => {
 
     // 测试device接口
 
-    // Create device 404
+    // Create device 404 - 项目不存在
     await request(app.getHttpServer())
       .post("/devices")
-      .send(mockDevice(new ObjectId().toString(), provider1.id, superUser))
+      .send(mockDevice(new ObjectId().toString(), provider1.key, superUser))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(404);
 
-    // Create device 400
+    // Create device 400 - 项目不存在
     await request(app.getHttpServer())
       .post("/devices")
-      .send(mockDevice(project2.id, provider1.id, superUser))
+      .send(mockDevice(project2.key, provider1.key, superUser))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -471,7 +471,7 @@ describe.skip("Load project middleware (e2e)", () => {
     // Create device1
     resp = await request(app.getHttpServer())
       .post("/devices")
-      .send(mockDevice(project1.id, provider1.id, superUser))
+      .send(mockDevice(project1.key, provider1.key, superUser))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -479,19 +479,19 @@ describe.skip("Load project middleware (e2e)", () => {
 
     const device1 = resp.body as Device;
 
-    // Update device 404
+    // Update device 404 - 项目不存在
     await request(app.getHttpServer())
       .patch(`/devices/${device1.id}`)
-      .send({ projectId: new ObjectId().toString() })
+      .send({ projectKey: new ObjectId().toString() })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(404);
 
-    // Update device 400
+    // Update device 400 - 项目不存在
     await request(app.getHttpServer())
       .patch(`/devices/${device1.id}`)
-      .send({ projectId: project2.id })
+      .send({ projectKey: project2.key })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

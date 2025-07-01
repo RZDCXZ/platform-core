@@ -31,12 +31,14 @@ export const getDevicesColumns = (props: DeviceColumnsProps): AdColumnsType<Push
     {
       title: '用户 ID',
       dataIndex: 'userId',
-      render: (id, record) => <Link to={`/pal/users/${record.userId}/info`}>{id?.slice(-6)}</Link>,
+      render: (val) => val || '--',
     },
     {
       title: '提供商 ID',
-      dataIndex: 'providerId',
-      render: (id, record) => <Link to={`/push/providers/${record.providerId}/info`}>{id?.slice(-6)}</Link>,
+      dataIndex: 'provider',
+      render: (_, record) => (
+        <Link to={`/push/providers/${record.provider?.id}/info`}>{record.provider?.id?.slice(-6)}</Link>
+      ),
     },
     {
       title: '推送令牌',

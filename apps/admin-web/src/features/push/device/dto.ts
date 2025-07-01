@@ -6,7 +6,8 @@ export function toDevice(device: BaseDevice): PushDevice {
   return {
     id: device.id,
     userId: device.userId,
-    providerId: device.providerId,
+    project: device.project,
+    provider: device.provider,
     platform: device.platform,
     deviceToken: device.deviceToken,
     deviceModel: device.deviceModel,
@@ -17,6 +18,5 @@ export function toDevice(device: BaseDevice): PushDevice {
     updateAt: device.updateAt,
     createby: device.createBy,
     updateBy: device.updateBy,
-    // project: device.project,
   };
 }

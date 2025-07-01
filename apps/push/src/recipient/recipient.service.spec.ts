@@ -19,8 +19,8 @@ import { UpdateRecipientDto } from "./dto/update-recipient.dto";
 import { Recipient, RecipientSchema } from "./entities/recipient.entity";
 import { RecipientService } from "./recipient.service";
 
-const mockProject = (projectKey: string): CreateProjectDto => ({
-  projectKey,
+const mockProject = (key: string): CreateProjectDto => ({
+  key,
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),

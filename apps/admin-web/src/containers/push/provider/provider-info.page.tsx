@@ -20,7 +20,7 @@ function ProviderInfoPage() {
                 <Link to={`/push/projects/${provider?.project?.id}/info`}>{provider?.project?.name}</Link>
               </Descriptions.Item>
               <Descriptions.Item label="提供商类型">{toProviderTypeText(provider?.type)}</Descriptions.Item>
-              <Descriptions.Item label="提供商代码">{provider.code}</Descriptions.Item>
+              <Descriptions.Item label="提供商key">{provider.key}</Descriptions.Item>
               <Descriptions.Item label="状态">{toProviderStatusText(provider?.status)}</Descriptions.Item>
               <Descriptions.Item label="创建人">
                 <Link to={`/organization/user/${provider?.createBy}/info`}>{provider?.createBy}</Link>

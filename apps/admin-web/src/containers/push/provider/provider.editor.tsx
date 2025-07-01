@@ -212,8 +212,8 @@ const ProviderEditor: React.FC = () => {
             <ProviderTypeSelect placeholder="请选择" allowClear />
           </Form.Item>
           <Form.Item
-            label="提供商代码"
-            name="code"
+            label="提供商key"
+            name="key"
             rules={[
               { required: true, message: '请输入提供商代码' },
               {
