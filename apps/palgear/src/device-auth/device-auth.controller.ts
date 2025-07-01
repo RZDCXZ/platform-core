@@ -24,6 +24,7 @@ import {
   ApiQuery,
   ApiTags,
 } from "@nestjs/swagger";
+import dayjs from "@repo/ts-utils/dayjs";
 
 import { Public, RequestWithPassport } from "src/auth";
 import { errCodes } from "src/common";
@@ -67,19 +68,16 @@ export class DeviceAuthController {
       });
       virtualDevice = virtualDeviceRes.data;
     } catch (error: any) {
-      if (error.status === 404) {
-        throw new NotFoundException({
-          code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
-          message: `Virtual device ${vid} not found`,
-          details: [
-            {
-              field: "vid",
-              message: `Virtual device ${vid} not found`,
-            },
-          ],
-        });
-      }
-      throw error;
+      throw new NotFoundException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
+        message: `Virtual device ${vid} not found`,
+        details: [
+          {
+            field: "vid",
+            message: `Virtual device ${vid} not found`,
+          },
+        ],
+      });
     }
 
     // VID 和 user 的关系
@@ -172,9 +170,7 @@ export class DeviceAuthController {
       keyId: session.client,
       key: session.key,
       token: session.token,
-      expiryUnixSec: Math.floor(
-        new Date(session.tokenExpireAt).getTime() / 1000,
-      ),
+      expiryUnixSec: dayjs(session.tokenExpireAt).unix(),
     };
   }
 
