@@ -39,25 +39,18 @@ const mockProject = (key: string): CreateProjectDto => ({
   createBy: new ObjectId().toString(),
 });
 
-export const mockProvider = (project: string): CreateProviderDto =>
-  ({
-    projectId: project,
-    name: faker.string.alphanumeric(),
-    type: faker.helpers.arrayElement([
-      ProviderType.ALIYUN,
-      ProviderType.HUOSHANYUN,
-      ProviderType.NODEMAILER,
-      ProviderType.POSTMARK,
-    ]),
-    code: faker.string.alphanumeric({
-      length: {
-        min: 8,
-        max: 12,
-      },
-    }),
-
-    createBy: new ObjectId().toString(),
-  }) as unknown as CreateProviderDto;
+export const mockProvider = (projectId: string): CreateProviderDto => ({
+  project: projectId,
+  name: faker.string.alphanumeric(),
+  key: faker.string.alphanumeric(10),
+  type: faker.helpers.arrayElement([
+    ProviderType.ALIYUN,
+    ProviderType.HUOSHANYUN,
+    ProviderType.NODEMAILER,
+    ProviderType.POSTMARK,
+  ]),
+  createBy: new ObjectId().toString(),
+});
 
 const mockSMSTemplate = (projectId: string, providerId: string) => ({
   type: SMSTemplateType.VERIFICATION,
@@ -87,16 +80,15 @@ const mockDeliveryRecord = (
 });
 
 export const mockRecipient = (
-  project: string,
+  projectId: string,
   userId: string,
-): CreateRecipientDto =>
-  ({
-    userId,
-    projectId: project,
-    email: faker.internet.email(),
-    phone: faker.phone.number(),
-    createBy: new ObjectId().toString(),
-  }) as unknown as CreateRecipientDto;
+): CreateRecipientDto => ({
+  userId,
+  project: projectId,
+  email: faker.internet.email(),
+  phone: faker.phone.number(),
+  createBy: new ObjectId().toString(),
+});
 
 const mockMessage = (projectId: string): CreateMessageDto => ({
   project: projectId,
