@@ -30,4 +30,11 @@ export class ListFigurineQuery extends OmitType(QueryDto, ["_sort"]) {
   @IsString()
   @ApiProperty({ enum: sortParams })
   _sort?: (typeof sortParams)[number];
+
+  /**
+   * 小塑像名称 模糊查询
+   */
+  @IsOptional()
+  @IsString()
+  "name_like"?: string;
 }

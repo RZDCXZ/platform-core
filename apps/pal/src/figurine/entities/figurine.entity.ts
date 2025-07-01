@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
-import { IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
+import { IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
@@ -43,6 +43,14 @@ export class FigurineDoc extends MongoBaseDoc {
   @IsOptional()
   @Prop({ type: MediaAssets })
   avatar?: MediaAssets;
+
+  /**
+   * 小塑像名称
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  name?: string;
 }
 
 export const FigurineSchema = helper(SchemaFactory.createForClass(FigurineDoc));

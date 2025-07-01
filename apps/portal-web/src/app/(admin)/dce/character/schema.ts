@@ -89,3 +89,17 @@ export const editCharacterFigurineInfoSchema = z.object({
   name: z.string().min(1, "名称不能为空"),
   figurineCount: z.number().optional(),
 });
+
+export const listFigurinesQuerySchema = z.object({
+  name_like: z.string().optional(),
+});
+
+export type ListFigurineQuerySchemaType = z.infer<
+  typeof listFigurinesQuerySchema
+>;
+
+export const editFigurineInfoSchema = z.object({
+  name: z.string().min(1, "名称不能为空"),
+});
+
+export type EditFigurineInfoSchemaType = z.infer<typeof editFigurineInfoSchema>;

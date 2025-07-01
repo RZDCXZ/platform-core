@@ -252,6 +252,7 @@ export function MediaAssetsEditCell({
   row,
   table,
   columnId = "mediaAssets",
+  tilte = "多媒体资源",
 }: {
   id: string;
   mediaAssets: MediaAssetData[];
@@ -260,6 +261,7 @@ export function MediaAssetsEditCell({
   row: { index: number };
   table: TableType;
   columnId?: string;
+  tilte?: string;
 }) {
   const initialValues: Record<
     string,
@@ -329,7 +331,7 @@ export function MediaAssetsEditCell({
           />
         )}
         renderView={() => <MediaAssetsView mediaAssets={mediaAssets} />}
-        title="多媒体资源"
+        title={tilte}
       />
     </FormProvider>
   );

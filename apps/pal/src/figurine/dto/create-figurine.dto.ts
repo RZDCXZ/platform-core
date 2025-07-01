@@ -8,6 +8,7 @@ export class CreateFigurineDto extends PickType(FigurineDoc, [
   "createBy",
   "avatar",
   "cover",
+  "name",
 ] as const) {
   /**
    * 角色ID

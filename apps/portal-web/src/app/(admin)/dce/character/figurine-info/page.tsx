@@ -8,6 +8,7 @@ import { type ListCharactersQuery } from "@/features/character";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
+import FigurineInfoDrawer from "./figurine-edit/figurine-edit-drawer";
 import FigurineInfoSearchBar from "./figurine-info-search";
 import { FigurineInfoTable } from "./figurine-info-table";
 import { FigurineProvider } from "./use-figurine";
@@ -65,6 +66,7 @@ export default async function InfoPage(props: {
             <CharacterTab />
             <FigurineInfoSearchBar />
             <FigurineInfoTable />
+            <FigurineInfoDrawer />
           </div>
         </FigurineProvider>
       </CharacterProvider>

@@ -1,0 +1,110 @@
+import { Trash2 } from "lucide-react";
+
+import { editFigurineInfoSchema } from "@/app/(admin)/dce/character/schema";
+import { createColumnHelper, EditableCellInput } from "@/components/data-table";
+import { Button } from "@/components/ui/button";
+import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
+import { type Figurine } from "@/features/figurine";
+
+const columnHelper = createColumnHelper<Figurine>();
+
+export const getFigurineEditColumns = ({
+  handleUpdate,
+  onDelete,
+  canDelete,
+}: {
+  handleUpdate: (props: {
+    rowIndex: number;
+    columnId?: string;
+    value?: unknown;
+    data?: Record<string, unknown>;
+  }) => void;
+  onDelete: (id: string) => void;
+  canDelete: boolean;
+}) => [
+  columnHelper.accessor("name", {
+    header: "小塑像名称",
+    size: 160,
+    cell: ({ cell, row, table }) => (
+      <EditableCellInput
+        columnId="name"
+        rowIndex={row.index}
+        schema={editFigurineInfoSchema.shape.name}
+        table={table}
+        updateField={handleUpdate}
+        value={cell.getValue()}
+      />
+    ),
+  }),
+  columnHelper.display({
+    id: "mediaAssets",
+    header: "小塑像内容",
+    size: 100,
+    cell: ({ row, table }) => {
+      const mediaAssets = [
+        {
+          label: "小塑像形像",
+          field: "figure",
+          mediaAssets: row.original.figure || {},
+        },
+        {
+          label: "封面",
+          field: "cover",
+          mediaAssets: row.original.cover || {},
+        },
+        {
+          label: "头像",
+          field: "avatar",
+          mediaAssets: row.original.avatar || {},
+        },
+      ];
+
+      return (
+        <MediaAssetsEditCell
+          dir="portal/figure"
+          id={row.original.id}
+          mediaAssets={mediaAssets}
+          tilte="小塑像内容"
+          onUpdate={(data) => {
+            handleUpdate({
+              rowIndex: row.index,
+              data: {
+                figure: data.mediaAssets?.figure,
+                cover: data.mediaAssets?.cover,
+                avatar: data.mediaAssets?.avatar,
+              },
+            });
+          }}
+          row={row}
+          table={table}
+        />
+      );
+    },
+  }),
+  ...(canDelete
+    ? [
+        columnHelper.display({
+          id: "actions",
+          header: "操作",
+          size: 50,
+          cell: ({ row }) => (
+            <div className="inline-flex w-fit space-x-2">
+              <Button
+                aria-label="Dummy delete partner"
+                className="text-error/70! hover:bg-error/20!"
+                variant="ghost"
+                data-cy="partner-delete-button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onDelete(row.original.id);
+                }}
+                size="sm"
+              >
+                <Trash2 size={20} className="size-5" />
+              </Button>
+            </div>
+          ),
+        }),
+      ]
+    : []),
+];

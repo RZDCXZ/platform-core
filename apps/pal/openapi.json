@@ -1,5 +1,5 @@
 {
-  "hash": "dca17117ab3be2b8f5070b17db15d0616d68a9b9aa63dc76df837c0e7e8a5379",
+  "hash": "8a996cbd48082702924284dae4d20aebbe840da77d6e3ee3b79663cdc509e8c9",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -16511,6 +16511,15 @@
             }
           },
           {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "小塑像名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -24995,6 +25004,10 @@
               }
             ]
           },
+          "name": {
+            "type": "string",
+            "description": "小塑像名称"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -25240,6 +25253,10 @@
                 "$ref": "#/components/schemas/MediaAssets"
               }
             ]
+          },
+          "name": {
+            "type": "string",
+            "description": "小塑像名称"
           }
         },
         "required": [
@@ -25272,6 +25289,10 @@
                 "$ref": "#/components/schemas/MediaAssets"
               }
             ]
+          },
+          "name": {
+            "type": "string",
+            "description": "小塑像名称"
           }
         }
       },

@@ -21,6 +21,15 @@ import {
 } from "@/features/character";
 import { listDeviceSeries } from "@/features/device-series";
 import {
+  listFigurines,
+  createFigurine,
+  updateFigurine,
+  deleteFigurine,
+  type ListFigurinesQuery,
+  type UpdateFigurineDto,
+  type CreateFigurineDto,
+} from "@/features/figurine";
+import {
   createTrigger,
   deleteTrigger,
   listTriggers,
@@ -171,5 +180,56 @@ export const createTriggerAction = makeAction(
       requiredPermissions: [permissions.dce.create],
     },
     customErrorCodes: triggerErrCodes,
+  },
+);
+
+export const listFigurinesAction = makeAction(
+  async (query?: ListFigurinesQuery) => {
+    const res = await listFigurines({
+      limit: 1000,
+      count: false,
+      ...query,
+    });
+
+    return res.result;
+  },
+  { permission: { requiredPermissions: [permissions.dce.view] } },
+);
+
+export const updateFigurineAction = makeAction(
+  async (id: string, dto: UpdateFigurineDto) => {
+    const updated = await updateFigurine(id, dto);
+    revalidatePath(routes.apps.dce.character.figurineInfo.path, "layout");
+    return updated;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.edit],
+    },
+  },
+);
+
+export const createFigurineAction = makeAction(
+  async (dto: CreateFigurineDto) => {
+    const created = await createFigurine(dto);
+    revalidatePath(routes.apps.dce.character.figurineInfo.path, "layout");
+    return created;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.create],
+    },
+  },
+);
+
+export const deleteFigurineAction = makeAction(
+  async (id: string) => {
+    await deleteFigurine(id);
+    revalidatePath(routes.apps.dce.character.figurineInfo.path, "layout");
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.delete],
+    },
   },
 );
