@@ -93,8 +93,8 @@ importers:
         specifier: 1.50.0-pr-215-52e2533941
         version: 1.50.0-pr-215-52e2533941
       '@haivivi/pal-sdk-ts':
-        specifier: 1.52.5-pr-646-f749ba2805
-        version: 1.52.5-pr-646-f749ba2805
+        specifier: 1.52.5-pr-655-725de4e2f7
+        version: 1.52.5-pr-655-725de4e2f7
       '@haivivi/pms-sdk-ts':
         specifier: 1.52.3-pr-633-f741fdb60a
         version: 1.52.3-pr-633-f741fdb60a
@@ -2148,7 +2148,7 @@ importers:
         version: 0.511.0(react@19.1.0)
       next:
         specifier: 15.3.2
-        version: 15.3.2(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+        version: 15.3.2(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       next-themes:
         specifier: ^0.4.6
         version: 0.4.6(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -5158,8 +5158,8 @@ packages:
   '@haivivi/auth-sdk-ts@1.50.0-pr-215-52e2533941':
     resolution: {integrity: sha512-Z10g6Ols4aHPcdgn5m6kmQWVxswUPmsFvRFInZH+VlbNRk5wHxd2D6zLmlwXdzzWsrPJAB57jLsm2LeM8ZW7AA==, tarball: https://npm.pkg.github.com/download/@haivivi/auth-sdk-ts/1.50.0-pr-215-52e2533941/704b6c89239ec964bed0eda477f135d0a26062f7}
 
-  '@haivivi/pal-sdk-ts@1.52.5-pr-646-f749ba2805':
-    resolution: {integrity: sha512-jpwUcsuWKkuwkKcbTOc6e1+N7Tpd+Gq8JLn8PvdAnvl4tB/g4FBc0FQVXZZZUb2wNRtD/Gv8fNUTMDdUCNCKZg==, tarball: https://npm.pkg.github.com/download/@haivivi/pal-sdk-ts/1.52.5-pr-646-f749ba2805/2bdf9b358793ae809af677d1a13b503c4119f8b5}
+  '@haivivi/pal-sdk-ts@1.52.5-pr-655-725de4e2f7':
+    resolution: {integrity: sha512-GtI44SLnFHMb4TgoZ4sOQckcaMe9dRceLwHfe/pLJ/PfA1Fws44+TcoP5nrST3/3Z1n/MYyHxDr5lJY7Qs1IZQ==, tarball: https://npm.pkg.github.com/download/@haivivi/pal-sdk-ts/1.52.5-pr-655-725de4e2f7/2e8c1ef0b9411999d88a1b1f669f754bb7b7eae7}
 
   '@haivivi/pms-sdk-ts@1.52.3-pr-633-f741fdb60a':
     resolution: {integrity: sha512-PQIax8PCxmPae1h64uKbUXSpIuwzjchWuTBe4cqZ63tFoIzCpqIS/AFz6yl+l2p7lBH4KhQbPlbHr8QMZ5DrDg==, tarball: https://npm.pkg.github.com/download/@haivivi/pms-sdk-ts/1.52.3-pr-633-f741fdb60a/caa190ce43daae5d3d21d3462d43cc150fb99f53}
@@ -21806,7 +21806,7 @@ snapshots:
     transitivePeerDependencies:
       - debug
 
-  '@haivivi/pal-sdk-ts@1.52.5-pr-646-f749ba2805':
+  '@haivivi/pal-sdk-ts@1.52.5-pr-655-725de4e2f7':
     dependencies:
       axios: 1.6.7(debug@4.4.0)
     transitivePeerDependencies:
@@ -34017,6 +34017,32 @@ snapshots:
       - '@babel/core'
       - babel-plugin-macros
 
+  next@15.3.2(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
+    dependencies:
+      '@next/env': 15.3.2
+      '@swc/counter': 0.1.3
+      '@swc/helpers': 0.5.15
+      busboy: 1.6.0
+      caniuse-lite: 1.0.30001713
+      postcss: 8.4.31
+      react: 19.1.0
+      react-dom: 19.1.0(react@19.1.0)
+      styled-jsx: 5.1.6(@babel/core@7.26.10)(react@19.1.0)
+    optionalDependencies:
+      '@next/swc-darwin-arm64': 15.3.2
+      '@next/swc-darwin-x64': 15.3.2
+      '@next/swc-linux-arm64-gnu': 15.3.2
+      '@next/swc-linux-arm64-musl': 15.3.2
+      '@next/swc-linux-x64-gnu': 15.3.2
+      '@next/swc-linux-x64-musl': 15.3.2
+      '@next/swc-win32-arm64-msvc': 15.3.2
+      '@next/swc-win32-x64-msvc': 15.3.2
+      '@opentelemetry/api': 1.9.0
+      sharp: 0.34.1
+    transitivePeerDependencies:
+      - '@babel/core'
+      - babel-plugin-macros
+
   next@15.3.3(@babel/core@7.26.10)(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
     dependencies:
       '@next/env': 15.3.3
@@ -34045,7 +34071,7 @@ snapshots:
 
   nextjs-toploader@1.6.12(next@15.3.2(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
     dependencies:
-      next: 15.3.2(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      next: 15.3.2(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       nprogress: 0.2.0
       prop-types: 15.8.1
       react: 19.1.0

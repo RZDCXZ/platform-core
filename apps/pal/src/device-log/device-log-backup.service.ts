@@ -2,6 +2,7 @@ import { createHash } from "crypto";
 
 import { BadRequestException, HttpStatus, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import dayjs from "@repo/ts-utils/dayjs";
 import { DeleteResult, Model } from "mongoose";
 
 import { toJsonlines } from "src/lib/jsonlines";
@@ -158,10 +159,19 @@ export class DeviceLogBackupService {
   }
 
   async count(query: ListDeviceLogBackupQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
-    return this.deviceLogBackupModel
-      .countDocuments(sortFilterByIndex(filter, DEVICE_LOG_INDEX))
-      .exec();
+    const { filter, maxCountLimit } = buildMongooseQuery(query);
+    const sortedFilter = sortFilterByIndex(filter, DEVICE_LOG_INDEX);
+
+    if (Object.keys(sortedFilter).length === 0) {
+      sortedFilter.createAt = { $lte: dayjs().endOf("day").toDate() };
+    }
+
+    const result = await this.deviceLogBackupModel.aggregate([
+      { $match: sortedFilter },
+      ...(maxCountLimit > 0 ? [{ $limit: maxCountLimit + 1 }] : []),
+      { $count: "count" },
+    ]);
+    return result[0]?.count || 0;
   }
 
   list(query: ListDeviceLogBackupQuery): Promise<DeviceLogBackupDocument[]> {

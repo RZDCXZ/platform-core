@@ -1,5 +1,5 @@
 {
-  "hash": "f749ba28056e70a029d71e4ff5294fdddc81953e0a90bc99864136efc1efacac",
+  "hash": "725de4e2f72500bcd2bfb86e446b17702318365d0bd60bf994b0f953f5a466cb",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -2426,6 +2426,15 @@
               "items": {
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "_maxCountLimit",
+            "required": false,
+            "in": "query",
+            "description": "最大计数限制",
+            "schema": {
+              "type": "number"
             }
           },
           {

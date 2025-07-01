@@ -6,6 +6,7 @@ import { useRef } from 'react';
 
 import { AdTable } from 'src/components/antd/ad-table';
 import { SearchForm } from 'src/components/antd/search-form';
+import { MAX_TABLE_RECORDS } from 'src/config';
 import { useDeviceLogBackupList } from 'src/features/device-log-backup';
 import { useSearch } from 'src/hook/search';
 import { hasKeysWithValues } from 'src/lib/lang/object';
@@ -22,7 +23,12 @@ type SearchFormProps = {
   onSearch: (values: SearchValues) => void;
   initialValues?: SearchValues;
 };
-const defaultQuery: SearchValues = { _limit: 10, _offset: 0, _sort: ListDeviceLogBackupsRequest.Sort.CREATE_AT_DESC };
+const defaultQuery: SearchValues = {
+  _limit: 10,
+  _offset: 0,
+  _sort: ListDeviceLogBackupsRequest.Sort.CREATE_AT_DESC,
+  _maxCountLimit: Number(MAX_TABLE_RECORDS),
+};
 const toQuery = (values: SearchValues): ListDeviceLogBackupsRequest => {
   const { createAt, types, ...rest } = values;
   if (createAt && isArray(createAt) && createAt[0] && createAt[1]) {

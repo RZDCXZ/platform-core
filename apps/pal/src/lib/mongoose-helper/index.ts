@@ -56,6 +56,7 @@ export function buildMongooseQuery(query) {
     _count: count,
     _embed: embed = [],
     _expand: expand = [],
+    _maxCountLimit: maxCountLimit = 0,
     ...raw
   } = query;
 
@@ -124,6 +125,7 @@ export function buildMongooseQuery(query) {
     group,
     count,
     filter,
+    maxCountLimit,
   };
 }
 
