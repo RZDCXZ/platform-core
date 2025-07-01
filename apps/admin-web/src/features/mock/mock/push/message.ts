@@ -50,6 +50,7 @@ export const cookPushMessages = async (count: number = 50) => {
           } as MessageChannelConfig);
         }
       }
+      if (baseChannelConfig.length === 0) return; //如果提供商没有配置则跳过
       const channelConfig = faker.helpers.arrayElements(baseChannelConfig, { min: 1, max: baseChannelConfig.length });
       const dto: CreateMessageDto = {
         projectId,
