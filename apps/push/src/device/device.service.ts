@@ -159,7 +159,7 @@ export class DeviceService {
       if (
         provider &&
         project &&
-        provider.project.toString() !== project._id.toString()
+        provider.project.key.toString() !== project.key.toString()
       ) {
         throw new PreconditionFailedException({
           code: errCodes.PROJECT_NOT_MATCH,

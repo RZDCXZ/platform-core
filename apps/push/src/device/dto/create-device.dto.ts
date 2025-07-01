@@ -6,7 +6,6 @@ import { DeviceDoc } from "../entities/device.entity";
 export class CreateDeviceDto extends OmitType(DeviceDoc, [
   "project",
   "provider",
-  "lastActiveTime",
   "updateBy",
   "deleteAt",
   "deleteBy",

@@ -1,4 +1,5 @@
 import { Button, DatePicker, Form, Input, message, Space, Spin } from 'antd';
+import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
@@ -86,6 +87,7 @@ const DeviceEditor: React.FC = () => {
         ...data,
         projectKey: data?.project?.key,
         providerKey: data?.provider?.key,
+        lastActiveTime: data.lastActiveTime ? dayjs(data.lastActiveTime) : undefined,
       }
     : {};
 

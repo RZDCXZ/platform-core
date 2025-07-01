@@ -236,6 +236,10 @@ export type CreateDeviceDto = {
      * 设备型号信息
      */
     deviceModel?: string;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
 };
 
 export type CreateMessageDto = {
@@ -1213,6 +1217,10 @@ export type UpdateDeviceDto = {
      * 设备型号信息
      */
     deviceModel?: string;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
     /**
      * 项目Key
      */

@@ -139,7 +139,7 @@ export type Provider = {
 };
 export interface ListProviderQuery {
   channelType?: Array<ChannelType>;
-  code?: string;
+  key?: string;
   id?: Array<string>;
   name_like?: string;
   onlyDeleted?: boolean;
@@ -168,7 +168,7 @@ export type CreateProviderDto = {
   status?: ProviderStatus;
   projectId: string;
   name: string;
-  code: string;
+  key: string;
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;
@@ -178,7 +178,7 @@ export type UpdateProviderDto = {
   type?: ProviderType;
   projectId?: string;
   name?: string;
-  code?: string;
+  key?: string;
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;

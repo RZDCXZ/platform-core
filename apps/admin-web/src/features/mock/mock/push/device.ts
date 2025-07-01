@@ -22,7 +22,7 @@ export const cookPushDevices = async (count: number = 30) => {
         deviceToken: faker.string.alpha(5),
         platform: faker.helpers.arrayElement(['iOS', 'Android', 'Web']),
         deviceModel: faker.string.alphanumeric(9).toUpperCase(),
-        lastActiveTime: faker.date.past(),
+        lastActiveTime: faker.date.soon(),
       };
       await createPushDevice(dto);
     });

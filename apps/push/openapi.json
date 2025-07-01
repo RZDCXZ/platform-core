@@ -1,5 +1,5 @@
 {
-  "hash": "a2594ab8bad7f46461f3f94b307899787b908741345355cf7e1439d0c3e542d7",
+  "hash": "f3bbcc8698024d5240cda44463c528e6e0c805b131d0d36d906011f6c6208f97",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -6192,6 +6192,11 @@
           "deviceModel": {
             "type": "string",
             "description": "设备型号信息"
+          },
+          "lastActiveTime": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间"
           }
         },
         "required": [
@@ -6299,6 +6304,11 @@
           "deviceModel": {
             "type": "string",
             "description": "设备型号信息"
+          },
+          "lastActiveTime": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间"
           },
           "projectKey": {
             "type": "string",

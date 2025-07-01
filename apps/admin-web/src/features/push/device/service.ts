@@ -123,6 +123,7 @@ export async function getDevice(id: string): Promise<PushDevice | undefined> {
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   PROJECT_NOT_MATCH: {
     providerKey: '提供商与项目不匹配',
+    projectKey: '提供商与项目不匹配',
     userId: '用户与项目不匹配',
   },
   PROVIDER_NOT_FOUND: {

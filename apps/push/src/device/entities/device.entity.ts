@@ -14,6 +14,7 @@ import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
 import { Provider } from "src/provider/entities/provider.entity";
+import { Type } from "class-transformer";
 
 @Schema({ collection: "push_devices" })
 export class DeviceDoc extends MongoBaseDoc {
@@ -79,6 +80,7 @@ export class DeviceDoc extends MongoBaseDoc {
    */
   @IsOptional()
   @IsDate()
+  @Type(() => Date)
   @Prop()
   lastActiveTime?: Date;
 }
