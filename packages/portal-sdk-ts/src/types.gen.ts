@@ -9,10 +9,6 @@ export type Acl = {
      * 报告的用户范围
      */
     namespaces?: Array<(string)>;
-    /**
-     * 产品数据范围
-     */
-    products?: Array<(string)>;
 };
 
 export type CreateERPSyncRecordDto = {

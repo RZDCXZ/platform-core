@@ -1,5 +1,5 @@
 {
-  "hash": "4659afeeb57c87de1ed35a4292b5f83feecc6a94f0655a5df10ac335f20149bc",
+  "hash": "546e345b96d5c5388fe92158b1e5af520ae8d5ce1cf59651bea2f5cb74e0ed09",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -2441,13 +2441,6 @@
           },
           "namespaces": {
             "description": "报告的用户范围",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "products": {
-            "description": "产品数据范围",
             "type": "array",
             "items": {
               "type": "string"

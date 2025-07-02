@@ -28,9 +28,6 @@ const mockPartner = (name?: string): CreatePartnerDto => ({
     namespaces: faker.helpers.arrayElements(
       lodash.range(10).map(() => faker.internet.domainWord()),
     ),
-    products: faker.helpers.arrayElements(
-      lodash.range(10).map(() => faker.database.mongodbObjectId()),
-    ),
   },
   fullName: faker.company.name(),
   usciCode: faker.finance.iban(),

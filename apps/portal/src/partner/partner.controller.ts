@@ -81,23 +81,6 @@ export class PartnerController {
       });
     }
 
-    // 检查产品
-    if (
-      createDto.acl?.products &&
-      !(await this.partnerService.checkProducts(createDto.acl.products))
-    ) {
-      throw new BadRequestException({
-        code: errCodes.PRODUCTS_NOT_MATCH,
-        message: "Acl products not match.",
-        details: [
-          {
-            field: "acl.products",
-            message: "Acl products not match.",
-          },
-        ],
-      });
-    }
-
     // 检查用户范围
     if (
       createDto.acl?.namespaces &&
@@ -211,22 +194,6 @@ export class PartnerController {
       });
     }
 
-    // 检查产品
-    if (
-      updateDto.acl?.products &&
-      !(await this.partnerService.checkProducts(updateDto.acl.products))
-    ) {
-      throw new BadRequestException({
-        code: errCodes.PRODUCTS_NOT_MATCH,
-        message: "Acl products not match.",
-        details: [
-          {
-            field: "acl.products",
-            message: "Acl products not match.",
-          },
-        ],
-      });
-    }
     // 检查用户范围
     if (
       updateDto.acl?.namespaces &&

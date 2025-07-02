@@ -16,7 +16,6 @@ export function toPartner(partner: BasePartner): Partner {
     acl: {
       roles: partner.acl?.roles,
       namespaces: partner.acl?.namespaces,
-      products: partner.acl?.products,
     },
     fullName: partner.fullName,
     usciCode: partner.usciCode,

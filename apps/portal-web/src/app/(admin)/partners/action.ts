@@ -33,6 +33,10 @@ import {
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
+interface UpdatePartnerWithProductsDto extends UpdatePartnerDto {
+  products?: string[];
+}
+
 export const listPartnerAction = makeAction(
   async (query: ListPartnerQuery) => {
     const res = await listPartners(query);
@@ -75,7 +79,7 @@ export const deletePartnerById = makeAction(
 );
 
 export const updqatePartnerById = makeAction(
-  async (id: string, dto: UpdatePartnerDto) => {
+  async (id: string, dto: UpdatePartnerWithProductsDto) => {
     const retainRoleRegexes: string[] = ["^biz:.*", "^sys:.*"];
     const updated = await updatePartner(id, dto);
 
@@ -98,7 +102,7 @@ export const updqatePartnerById = makeAction(
       policyProductsRes.result.map((item) => item.resource),
     );
     // 提取选中的产品数据范围ID
-    const targetProductIds = new Set(dto.acl?.products);
+    const targetProductIds = new Set(dto.products);
     // 需要删除的项：访问策略中有、产品数据范围中没有
     const toDelete = policyProductsRes.result.filter(
       (item) => !targetProductIds.has(item.resource),
@@ -108,7 +112,7 @@ export const updqatePartnerById = makeAction(
         item.id && (await deleteResourcePolicy(item.id));
       });
     // 需要新增的项：产品数据范围中有、访问策略中没有
-    const toAdd = dto.acl?.products?.filter(
+    const toAdd = dto.products?.filter(
       (productId) => !existingResources.has(productId),
     );
     toAdd &&
@@ -136,17 +140,6 @@ export const updqatePartnerById = makeAction(
 export const getPartnerById = makeAction(
   async (id: string) => {
     const partner = await getPartner(id);
-    if (partner?.acl?.products && partner.acl.products.length > 0) {
-      const policyProductsRes = await listResourcePolicy({
-        scopes: [`${PolicyScopeLevelEnum.PARTNER}:${id}`],
-        resourceType: PolicyResourceTypeEnum.PRODUCT,
-        limit: 1000,
-      });
-      // 过滤出有访问策略的产品ID
-      const policyProductIds = policyProductsRes.result.map((p) => p.resource);
-      // 替换原 acl.products 为经过策略过滤后的数组
-      partner.acl.products = policyProductIds;
-    }
     return partner;
   },
   {
@@ -188,6 +181,23 @@ export const listAllProducts = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.partner.edit],
+    },
+  },
+);
+
+export const getPartnerResourcePolicies = makeAction(
+  async (partnerId: string) => {
+    const res = await listResourcePolicy({
+      scopes: [`${PolicyScopeLevelEnum.PARTNER}:${partnerId}`],
+      resourceType: PolicyResourceTypeEnum.PRODUCT,
+      limit: 1000,
+    });
+    // 返回产品ID数组
+    return res.result.map((policy) => policy.resource);
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.partner.view],
     },
   },
 );

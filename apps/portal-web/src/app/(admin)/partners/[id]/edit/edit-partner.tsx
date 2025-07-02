@@ -92,7 +92,7 @@ function EditPartner() {
                 multiple
                 allowClear
                 searchAble
-                name="acl.products"
+                name="products"
                 options={productOptions}
                 placeholder="产品数据范围"
                 label="产品数据范围"

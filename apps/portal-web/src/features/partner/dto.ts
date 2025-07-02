@@ -15,7 +15,6 @@ export function toPartner(partner: BasePartner): Partner {
     acl: {
       roles: partner.acl?.roles?.filter((role) => role.startsWith("pt:")) || [], // filter all roles not starting with pt:
       namespaces: partner.acl?.namespaces,
-      products: partner.acl?.products,
     },
     fullName: partner.fullName,
     usciCode: partner.usciCode,

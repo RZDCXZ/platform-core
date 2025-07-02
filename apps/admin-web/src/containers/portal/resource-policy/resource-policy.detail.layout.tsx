@@ -58,7 +58,7 @@ const ResourcePolicyDetailLayout: React.FC<ResourcePolicyDetailLayoutProps> = ({
 
   const operators: OperatorProps[] = [
     {
-      customOp: data?.resourceType === 'CHARACTER' && (
+      customOp: ['CHARACTER', 'PRODUCT'].includes(data?.resourceType) && (
         <Popconfirm title="是否确认同步？" onConfirm={() => handleSync(id)} okText="确定" cancelText="取消">
           {/*eslint-disable-next-line jsx-a11y/anchor-is-valid*/}
           <a rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>

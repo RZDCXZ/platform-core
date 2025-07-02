@@ -23,6 +23,7 @@ interface HookProp {
   scopes: Namespace[];
   namespaces: Namespace[];
   products: Product[];
+  selectedProducts: string[];
 }
 
 const useHook = ({
@@ -31,6 +32,7 @@ const useHook = ({
   scopes,
   namespaces,
   products,
+  selectedProducts,
 }: HookProp) => {
   const toaster = useToast();
   const router = useRouter();
@@ -79,8 +81,8 @@ const useHook = ({
       acl: {
         roles: partner.acl?.roles || [],
         namespaces: partner.acl?.namespaces || [],
-        products: partner.acl?.products || [],
       },
+      products: selectedProducts,
       fullName: partner.fullName || "",
       usciCode: partner.usciCode || "",
       contactName: partner.contactName || "",

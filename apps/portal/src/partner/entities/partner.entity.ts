@@ -35,14 +35,6 @@ class AclDoc {
   @IsString({ each: true })
   @Prop()
   namespaces?: string[];
-
-  /**
-   * 产品数据范围
-   */
-  @IsOptional()
-  @IsString({ each: true })
-  @Prop()
-  products?: string[];
 }
 
 const AclSchema = SchemaFactory.createForClass(AclDoc);

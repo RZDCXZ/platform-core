@@ -191,8 +191,25 @@ export class ResourcePolicyService {
             ],
           });
         }
+
+        // 生成产品的过滤条件
+        const filters: string[] = [];
+        if (product.name) {
+          filters.push(`name:${product.name}`);
+        }
+        if (product.model) {
+          filters.push(`model:${product.model}`);
+        }
+        if (product.sku) {
+          filters.push(`sku:${product.sku}`);
+        }
+        if (product.barcode) {
+          filters.push(`barcode:${product.barcode}`);
+        }
+
         return {
           resourceName: product.name,
+          filters,
         };
       }
       case ResourcePolicyResourceType.DEVICE: {
@@ -449,22 +466,21 @@ export class ResourcePolicyService {
       });
     }
 
-    const { resource } = resourcePolicy;
+    const { resource, resourceType } = resourcePolicy;
 
-    const characterRes = await getCharacter({
-      path: { characterId: resource },
-    });
-    const { type, tags, name } = characterRes.data;
-    const filters = [`type:${type}`].concat(
-      tags?.map((v) => `tagId:${v.id}`) || [],
+    // 根据资源类型获取最新的资源信息和filters
+    const { resourceName, filters } = await this.checkResource(
+      resourceType,
+      resource,
     );
+
     return this.resourcePolicyModel
       .findByIdAndUpdate(
         id,
         {
           $set: {
             filters,
-            title: name,
+            title: resourceName,
           },
         },
         { new: true },
