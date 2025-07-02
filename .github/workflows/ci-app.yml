@@ -32,7 +32,7 @@ on:
         value: ${{ jobs.check-sdk.outputs.new_axios_sdk }}
       docker_image_tag:
         description: "Docker image tag"
-        value: $(echo sha-${{ github.sha }} | cut -c1-11)
+        value: ${{ jobs.build.outputs.docker_image_tag }}
 
 env:
   DOCKER_IMAGE: ${{ secrets.ALI_REGISTRY }}/36node/${{ inputs.docker_image }}
@@ -109,6 +109,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      docker_image_tag: ${{ steps.set-docker-tag.outputs.docker_image_tag }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -149,6 +151,11 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           secrets: |
             "github_token=${{ secrets.GITHUB_TOKEN }}"
+      
+      - name: Set docker image tag
+        id: set-docker-tag
+        run: |
+          echo "docker_image_tag=sha-$(echo $GITHUB_SHA | cut -c1-11)" >> $GITHUB_OUTPUT
 
   gen-axios-sdk-ts:
     needs: [check-sdk]
