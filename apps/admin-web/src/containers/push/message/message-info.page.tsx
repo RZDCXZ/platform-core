@@ -74,7 +74,7 @@ function MessageInfoPage() {
                   <Card
                     key={idx}
                     className="item"
-                    title={`渠道：${toMessageChannelLable(channel.channelType)}`}
+                    title={`渠道：${toMessageChannelLable(channel.channelType)}${channel.language ? `（语言：${channel.language}）` : ''}`}
                     style={{ width: 'calc((100% - 24px)/2)' }}
                     bodyStyle={{ paddingBottom: 16 }}
                   >
@@ -97,7 +97,7 @@ function MessageInfoPage() {
                   <Card
                     key={idx}
                     className="item"
-                    title={`渠道：${toMessageChannelLable(channel.channelType)}`}
+                    title={`渠道：${toMessageChannelLable(channel.channelType)}${channel.language ? `（语言：${channel.language}）` : ''}`}
                     style={{ width: 'calc((100% - 24px)/2)' }}
                     bodyStyle={{ paddingBottom: 16 }}
                   >

@@ -106,6 +106,7 @@ const mockMessage = (projectId: string): CreateMessageDto => ({
   channelConfig: [
     {
       channelType: ChannelType.EMAIL,
+      language: faker.helpers.arrayElement(["zh", "en", "ja", "ko", "es"]),
       title: faker.lorem.sentence(),
       content: faker.string.alphanumeric(),
     },

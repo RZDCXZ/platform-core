@@ -57,7 +57,9 @@ export class MessageController {
   /**
    * Create message
    */
-  @ApiOperation({ operationId: "createMessage" })
+  @ApiOperation({
+    operationId: "createMessage",
+  })
   @ApiCreatedResponse({
     description: "Create message.",
     type: Message,

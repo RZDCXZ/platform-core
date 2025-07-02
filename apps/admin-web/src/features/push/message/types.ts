@@ -71,6 +71,8 @@ export type MessageStatusSummary = {
 
 export type MessageChannelConfigBase = {
   channelType: ChannelType;
+
+  language: string;
 };
 
 export type SmsMsgChannelConfig = MessageChannelConfigBase & {
@@ -95,6 +97,11 @@ export type MessageChannelConfig =
   | MktSmsMsgChannelConfig
   | EmailMsgChannelConfig
   | MktEmailMsgChannelConfig;
+
+export type ChannelLanguageSelection = {
+  channelType: ChannelType;
+  language: string;
+};
 
 export interface Message {
   messageStatus: MessageStatus;

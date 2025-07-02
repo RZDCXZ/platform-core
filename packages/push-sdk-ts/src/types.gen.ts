@@ -49,6 +49,10 @@ export type AppActionType = 'url' | 'internal';
 
 export type AppMsgChannelConfig = {
     channelType: ChannelType;
+    /**
+     * 语言代码 (ISO 639-1 标准，如: zh, en, ja)
+     */
+    language: string;
     action?: AppActionType;
     /**
      * 收件人ID
@@ -560,6 +564,10 @@ export type EmailChannelConfig = {
 export type EmailMsgChannelConfig = {
     channelType: ChannelType;
     /**
+     * 语言代码 (ISO 639-1 标准，如: zh, en, ja)
+     */
+    language: string;
+    /**
      * 邮件标题
      */
     title: string;
@@ -733,6 +741,10 @@ export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' 
 export type MktEmailMsgChannelConfig = {
     channelType: ChannelType;
     /**
+     * 语言代码 (ISO 639-1 标准，如: zh, en, ja)
+     */
+    language: string;
+    /**
      * 邮件标题
      */
     title: string;
@@ -756,6 +768,10 @@ export type MktEmailMsgChannelConfig = {
 
 export type MktSmsMsgChannelConfig = {
     channelType: ChannelType;
+    /**
+     * 语言代码 (ISO 639-1 标准，如: zh, en, ja)
+     */
+    language: string;
     /**
      * 短信模版Id
      */
@@ -1025,6 +1041,10 @@ export type SMSChannelConfig = {
 
 export type SmsMsgChannelConfig = {
     channelType: ChannelType;
+    /**
+     * 语言代码 (ISO 639-1 标准，如: zh, en, ja)
+     */
+    language: string;
     /**
      * 短信模版Id
      */

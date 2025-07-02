@@ -66,6 +66,18 @@ export class MessageChannelConfigBase {
   })
   @Prop()
   channelType!: ChannelType;
+
+  /**
+   * 语言代码 (ISO 639-1 标准，如: zh, en, ja)
+   */
+  @IsNotEmpty()
+  @IsString()
+  @ApiProperty({
+    description: "语言代码 (ISO 639-1 标准，如: zh, en, ja)",
+    example: "zh",
+  })
+  @Prop()
+  language!: string;
 }
 
 export class SmsMsgChannelConfigBase extends MessageChannelConfigBase {
