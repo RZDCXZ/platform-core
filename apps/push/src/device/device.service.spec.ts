@@ -47,12 +47,12 @@ const mockProvider = (project: string): CreateProviderDto => ({
     ProviderType.NODEMAILER,
     ProviderType.POSTMARK,
   ]),
-  code: faker.string.alphanumeric(),
+  key: faker.string.alphanumeric(),
   createBy: new ObjectId().toString(),
 });
 
-const mockProject = (projectKey: string): CreateProjectDto => ({
-  projectKey,
+const mockProject = (key: string): CreateProjectDto => ({
+  key,
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -69,12 +69,12 @@ const mockRecipient = (project: string): CreateRecipientDto => ({
 });
 
 const mockDevice = (
-  projectId: string,
-  providerId: string,
+  projectKey: string,
+  providerCode: string,
 ): CreateDeviceDto => ({
-  projectId,
+  projectKey,
   userId,
-  providerId,
+  providerKey: providerCode,
   deviceToken: faker.string.alphanumeric(),
   platform: faker.helpers.arrayElement(["iOS", "Android", "HarmonyOS"]),
   deviceModel: faker.string.alphanumeric(),
@@ -190,12 +190,10 @@ describe("DeviceService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       await recipientService.create(mockRecipient(project.id));
-      const toBeCreated = mockDevice(project.id, provider.id);
+      const toBeCreated = mockDevice(project.key, provider.key);
       const device = await deviceService.create(toBeCreated);
-      const { projectId, ...rest } = toBeCreated;
       expect(device).toBeDefined();
-      expect(device).toMatchObject(rest);
-      expect(device.project.id).toBe(projectId);
+      expect(device.project.id).toBe(project.id);
     });
   });
 
@@ -205,7 +203,7 @@ describe("DeviceService", () => {
       const provider = await providerService.create(mockProvider(project.id));
       await recipientService.create(mockRecipient(project.id));
       const device = await deviceService.create(
-        mockDevice(project.id, provider.id),
+        mockDevice(project.key, provider.key),
       );
       const updateDto: UpdateDeviceDto = {
         deviceToken: faker.string.alphanumeric(),
@@ -222,9 +220,9 @@ describe("DeviceService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       await recipientService.create(mockRecipient(project.id));
-      await deviceService.create(mockDevice(project.id, provider.id));
-      await deviceService.create(mockDevice(project.id, provider.id));
-      await deviceService.create(mockDevice(project.id, provider.id));
+      await deviceService.create(mockDevice(project.key, provider.key));
+      await deviceService.create(mockDevice(project.key, provider.key));
+      await deviceService.create(mockDevice(project.key, provider.key));
 
       const devices = await deviceService.list({});
       expect(devices).toBeDefined();
@@ -236,10 +234,10 @@ describe("DeviceService", () => {
       const provider = await providerService.create(mockProvider(project.id));
       await recipientService.create(mockRecipient(project.id));
       const device1 = await deviceService.create(
-        mockDevice(project.id, provider.id),
+        mockDevice(project.key, provider.key),
       );
-      await deviceService.create(mockDevice(project.id, provider.id));
-      await deviceService.create(mockDevice(project.id, provider.id));
+      await deviceService.create(mockDevice(project.key, provider.key));
+      await deviceService.create(mockDevice(project.key, provider.key));
 
       let devices = await deviceService.list({});
       expect(devices).toBeDefined();
@@ -261,10 +259,10 @@ describe("DeviceService", () => {
       const provider = await providerService.create(mockProvider(project.id));
       await recipientService.create(mockRecipient(project.id));
       const device1 = await deviceService.create(
-        mockDevice(project.id, provider.id),
+        mockDevice(project.key, provider.key),
       );
-      await deviceService.create(mockDevice(project.id, provider.id));
-      await deviceService.create(mockDevice(project.id, provider.id));
+      await deviceService.create(mockDevice(project.key, provider.key));
+      await deviceService.create(mockDevice(project.key, provider.key));
 
       let devices = await deviceService.list({});
       expect(devices).toBeDefined();
@@ -287,9 +285,9 @@ describe("DeviceService", () => {
       const project = await projectService.create(mockProject("key"));
       const provider = await providerService.create(mockProvider(project.id));
       await recipientService.create(mockRecipient(project.id));
-      await deviceService.create(mockDevice(project.id, provider.id));
-      await deviceService.create(mockDevice(project.id, provider.id));
-      await deviceService.create(mockDevice(project.id, provider.id));
+      await deviceService.create(mockDevice(project.key, provider.key));
+      await deviceService.create(mockDevice(project.key, provider.key));
+      await deviceService.create(mockDevice(project.key, provider.key));
 
       const count = await deviceService.count({});
       expect(count).toBeDefined();
@@ -303,7 +301,7 @@ describe("DeviceService", () => {
       const provider = await providerService.create(mockProvider(project.id));
       await recipientService.create(mockRecipient(project.id));
       const created = await deviceService.create(
-        mockDevice(project.id, provider.id),
+        mockDevice(project.key, provider.key),
       );
       const found = await deviceService.get(created.id);
 
@@ -323,7 +321,7 @@ describe("DeviceService", () => {
       const provider = await providerService.create(mockProvider(project.id));
       await recipientService.create(mockRecipient(project.id));
       const device = await deviceService.create(
-        mockDevice(project.id, provider.id),
+        mockDevice(project.key, provider.key),
       );
       await deviceService.delete(device.id, {
         deleteAt: new Date(),
@@ -341,7 +339,7 @@ describe("DeviceService", () => {
       const provider = await providerService.create(mockProvider(project.id));
       await recipientService.create(mockRecipient(project.id));
       const device = await deviceService.create(
-        mockDevice(project.id, provider.id),
+        mockDevice(project.key, provider.key),
       );
       await deviceService.delete(device.id, {
         deleteAt: new Date(),

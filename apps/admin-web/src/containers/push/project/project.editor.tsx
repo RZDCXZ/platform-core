@@ -93,7 +93,7 @@ const PushProjectEditor: React.FC = () => {
           <Form.Item label="项目名" name="name" rules={[{ required: true, message: '请输入项目名' }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="项目 KEY" name="projectKey" rules={[{ required: true, message: '请输入项目 KEY' }]}>
+          <Form.Item label="项目 KEY" name="key" rules={[{ required: true, message: '请输入项目 KEY' }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="项目描述" name="description">

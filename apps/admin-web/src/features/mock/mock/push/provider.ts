@@ -140,7 +140,7 @@ export const cookPushProviders = async (count: number = 20) => {
         status: faker.helpers.arrayElement(['ENABLED', 'DISABLED', 'ERROR']),
         projectId: faker.helpers.arrayElement(projectIds),
         name: faker.company.name(),
-        code: faker.string.uuid(),
+        key: faker.string.uuid(),
         ...generateChannelConfigAndExtras(type),
         contact: {
           name: faker.person.fullName(),

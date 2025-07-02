@@ -31,7 +31,7 @@ import { AppModule } from "../src/app.module";
 import { settings } from "../src/config/settings";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
-  projectKey,
+  key: projectKey,
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -117,13 +117,13 @@ const mockMessage = (projectId: string): CreateMessageDto => ({
 });
 
 const mockDevice = (
-  projectId: string,
-  providerId: string,
+  projectKey: string,
+  providerKey: string,
   userId: string,
 ): CreateDeviceDto => ({
-  projectId,
+  projectKey,
   userId,
-  providerId,
+  providerKey,
   deviceToken: faker.string.alphanumeric(),
   platform: faker.helpers.arrayElement(["iOS", "Android", "HarmonyOS"]),
   deviceModel: faker.string.alphanumeric(),

@@ -1,7 +1,7 @@
 import { fakerZH_CN as faker } from '@faker-js/faker';
 import { times } from 'lodash';
 
-import { CreateDeviceDto, createPushDDevice } from 'src/features/push/device';
+import { CreateDeviceDto, createPushDevice } from 'src/features/push/device';
 import { listProviders } from 'src/features/push/provider';
 import { listRecipients } from 'src/features/push/recipient';
 
@@ -9,8 +9,7 @@ export const cookPushDevices = async (count: number = 30) => {
   times(count).map(async (num) => {
     const { result: provider } = await listProviders({ limit: 1, offset: num });
     if (!provider.length) return;
-    const projectId = provider[0].project.id;
-    const { result: recipients } = await listRecipients({ projectId });
+    const { result: recipients } = await listRecipients({ projectId: provider[0].project.id });
 
     if (!recipients.length) {
       return;
@@ -18,14 +17,14 @@ export const cookPushDevices = async (count: number = 30) => {
     times(recipients.length).map(async (num) => {
       const dto: CreateDeviceDto = {
         userId: recipients[num].userId,
-        projectId,
-        providerId: provider[0].id,
+        projectKey: provider[0].project.key,
+        providerKey: provider[0].key,
         deviceToken: faker.string.alpha(5),
         platform: faker.helpers.arrayElement(['iOS', 'Android', 'Web']),
         deviceModel: faker.string.alphanumeric(9).toUpperCase(),
-        lastActiveTime: faker.date.past(),
+        lastActiveTime: faker.date.soon(),
       };
-      await createPushDDevice(dto);
+      await createPushDevice(dto);
     });
   });
 };

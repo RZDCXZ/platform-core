@@ -36,7 +36,7 @@ export const getProjectColumns = (props: ProjectColumnsProps): AdColumnsType<Pus
     },
     {
       title: '项目 KEY',
-      dataIndex: 'projectKey',
+      dataIndex: 'key',
       render: (val) => val || '--',
     },
     {

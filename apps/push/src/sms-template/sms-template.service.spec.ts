@@ -28,8 +28,8 @@ import {
 } from "./entities/sms-template.entity";
 import { SMSTemplateService } from "./sms-template.service";
 
-const mockProject = (projectKey: string): CreateProjectDto => ({
-  projectKey,
+const mockProject = (key: string): CreateProjectDto => ({
+  key,
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -46,7 +46,7 @@ const mockProvider = (project: string): CreateProviderDto => ({
     ProviderType.NODEMAILER,
     ProviderType.POSTMARK,
   ]),
-  code: faker.string.alphanumeric(),
+  key: faker.string.alphanumeric(),
 
   createBy: new ObjectId().toString(),
 });

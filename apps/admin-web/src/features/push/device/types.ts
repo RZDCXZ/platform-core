@@ -3,8 +3,14 @@ import { PushProject } from '../project/types';
 export interface PushDevice {
   id?: string;
   userId: string;
-  providerId: string;
-  project?: PushProject;
+  project: PushProject;
+  provider: {
+    id: string;
+    name: string;
+    key: string;
+    type: string;
+    status?: string;
+  };
   platform?: string;
   deviceToken?: string;
   deviceModel?: string;
@@ -34,9 +40,9 @@ export interface ListDeviceQuery {
 }
 
 export interface CreateDeviceDto {
-  projectId?: string;
+  projectKey?: string;
   userId?: string;
-  providerId?: string;
+  providerKey?: string;
   platform?: string;
   createAt?: Date;
   updateAt?: Date;
@@ -49,9 +55,10 @@ export interface CreateDeviceDto {
 }
 export type UpdateDeviceDto = {
   userId?: string;
-  providerId?: string;
+  providerKey?: string;
   deviceToken?: string;
   platform?: string;
   deviceModel?: string;
-  projectId?: string;
+  projectKey?: string;
+  lastActiveTime?: Date;
 };

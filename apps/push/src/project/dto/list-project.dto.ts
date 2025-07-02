@@ -15,7 +15,7 @@ import { ProjectStatus } from "../entities/project.entity";
 const sortParams = getSortParams({});
 
 export class ListProjectQuery extends IntersectionType(
-  PickType(UpdateProjectDto, ["name", "projectKey"]),
+  PickType(UpdateProjectDto, ["name", "key"]),
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**

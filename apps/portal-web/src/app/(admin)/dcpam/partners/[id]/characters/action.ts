@@ -101,7 +101,11 @@ export const listAllTunedLlm = makeAction(
 );
 
 export const setResourcePolicy = makeAction(
-  async (character: CharacterWithResourcePolicy, partnerId: string, index?: number) => {
+  async (
+    character: CharacterWithResourcePolicy,
+    partnerId: string,
+    index?: number,
+  ) => {
     if (character.resourcePolicy) {
       await deleteResourcePolicy(character.resourcePolicy.id);
     } else {

@@ -35,7 +35,7 @@ export async function listDevices(query: ListDeviceQuery = {}): Promise<IRespons
  * 创建设备
  * @param dto - 设备属性
  */
-export async function createPushDDevice(dto: CreateDeviceDto): Promise<PushDevice> {
+export async function createPushDevice(dto: CreateDeviceDto): Promise<PushDevice> {
   try {
     const res = await pushClient.post<Device>({
       url: `/devices`,
@@ -122,17 +122,18 @@ export async function getDevice(id: string): Promise<PushDevice | undefined> {
 
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   PROJECT_NOT_MATCH: {
-    providerId: '提供商与项目不匹配',
+    providerKey: '提供商与项目不匹配',
+    projectKey: '提供商与项目不匹配',
     userId: '用户与项目不匹配',
   },
   PROVIDER_NOT_FOUND: {
-    providerId: '服务提供商未找到',
+    providerKey: '服务提供商未找到',
   },
   PROJECT_DELETED: {
-    projectId: '所属项目已被删除',
+    key: '所属项目已被删除',
   },
   VALIDATE_FAILED: {
     userId: '用户 ID 无效',
-    providerId: '提供商 ID 无效',
+    code: '提供商 ID 无效',
   },
 };

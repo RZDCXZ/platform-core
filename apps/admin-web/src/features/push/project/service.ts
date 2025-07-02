@@ -121,6 +121,6 @@ export async function getPushProject(id: string): Promise<PushProject | undefine
 }
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    projectKey: '项目 KEY 重复',
+    key: '项目 KEY 重复',
   },
 };

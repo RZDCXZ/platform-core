@@ -121,6 +121,6 @@ export async function getDeliveryRecord(id: string): Promise<PushDeliveryRecord 
 
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    projectKey: '投递记录 KEY 重复',
+    key: '投递记录 KEY 重复',
   },
 };

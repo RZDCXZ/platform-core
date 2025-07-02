@@ -16,7 +16,7 @@ import { ProviderStatus } from "../entities/provider.entity";
 const sortParams = getSortParams({});
 
 export class ListProviderQuery extends IntersectionType(
-  PickType(UpdateProviderDto, ["project", "type", "code"]),
+  PickType(UpdateProviderDto, ["project", "type", "key"]),
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**
