@@ -3,12 +3,15 @@ import Image from "next/image";
 import { createColumnHelper } from "@/components/data-table";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import type { CharacterWithAccessPolicy } from "@/features/character";
+import type {
+  Character,
+  CharacterWithResourcePolicy,
+} from "@/features/character";
 
-const columnHelper = createColumnHelper<CharacterWithAccessPolicy>();
+const columnHelper = createColumnHelper<CharacterWithResourcePolicy>();
 interface CharacterColumnsProps {
-  onShowDetail: (character: CharacterWithAccessPolicy) => void;
-  onSetPolicy?: (character: CharacterWithAccessPolicy) => void;
+  onShowDetail: (character: Character) => void;
+  onSetPolicy?: (character: CharacterWithResourcePolicy) => void;
   isDisabled?: boolean;
 }
 
@@ -74,11 +77,11 @@ export const getCharacterColumns = ({
   columnHelper.accessor("deviceNum", {
     header: "绑定虚拟设备数",
   }),
-  columnHelper.accessor("accessPolicy", {
+  columnHelper.accessor("resourcePolicy", {
     header: "已上架",
     cell: ({ row }) => (
       <Switch
-        checked={!!row.original.accessPolicy}
+        checked={!!row.original.resourcePolicy}
         onCheckedChange={() => {
           onSetPolicy?.(row.original);
         }}

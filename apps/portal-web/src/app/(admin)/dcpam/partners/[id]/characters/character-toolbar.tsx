@@ -14,7 +14,7 @@ interface CharacterToolbarProps {
 }
 
 export function CharacterToolbar({ pagination }: CharacterToolbarProps) {
-  const { isAllListed, isAllUnlisted, showAllAccessPolicyOperation } =
+  const { isAllListed, isAllUnlisted, showAllResourcePolicyOperation } =
     useCharacters();
 
   return (
@@ -26,7 +26,7 @@ export function CharacterToolbar({ pagination }: CharacterToolbarProps) {
             variant="outline"
             disabled={isAllListed}
             onClick={() => {
-              showAllAccessPolicyOperation("put");
+              showAllResourcePolicyOperation("put");
             }}
             size="sm"
           >
@@ -38,7 +38,7 @@ export function CharacterToolbar({ pagination }: CharacterToolbarProps) {
             variant="outline"
             disabled={isAllUnlisted}
             onClick={() => {
-              showAllAccessPolicyOperation("remove");
+              showAllResourcePolicyOperation("remove");
             }}
             size="sm"
           >

@@ -1,5 +1,6 @@
 import type { Gender, Person } from "@haivivi/pal-sdk-ts-fetch";
 import type { AccessPolicy } from "src/features/access-policy";
+import type { ResourcePolicy } from "src/features/resource-policy";
 import type { Voice } from "src/features/voice";
 
 type CharacterType = "IP" | "PRESET";
@@ -216,7 +217,16 @@ interface ListVoiceQuery {
 interface CharacterWithAccessPolicy extends Character {
   accessPolicy?: AccessPolicy;
 }
+
+interface CharacterWithResourcePolicy extends Character {
+  resourcePolicy?: ResourcePolicy;
+}
 interface ListCharacterWithAccessPolicyQuery extends ListCharactersQuery {
+  scope?: string[];
+  status?: string; // 上下架状态
+}
+
+interface ListCharacterWithResourcePolicyQuery extends ListCharactersQuery {
   scope?: string[];
   status?: string; // 上下架状态
 }
@@ -242,11 +252,13 @@ export type {
   Character,
   CharacterType,
   CharacterWithAccessPolicy,
+  CharacterWithResourcePolicy,
   CreateCharacterDto,
   Gender,
   ListCharacterByPolicyQuery,
   ListCharactersQuery,
   ListCharacterWithAccessPolicyQuery,
+  ListCharacterWithResourcePolicyQuery,
   ListTagsQuery,
   ListTunedLlmQuery,
   ListVoiceQuery,

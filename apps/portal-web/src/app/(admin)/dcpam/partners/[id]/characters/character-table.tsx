@@ -37,12 +37,12 @@ function CharacterTable() {
     setShowCharacterInfo,
     characterInfo,
     setCharacterInfo,
-    showAccessPolicyOperation,
-    showAccessPolicyOptionModal,
+    showResourcePolicyOperation,
+    showResourcePolicyOptionModal,
     handleSetPolicy,
     handleSetAllPolicies,
     batchOperationType,
-    showAllAccessPolicyOptionModal,
+    showAllResourcePolicyOptionModal,
     tableInstance,
     handlePageChange,
     handleSortChange,
@@ -63,7 +63,7 @@ function CharacterTable() {
       setShowCharacterInfo(true);
       setCharacterInfo(character);
     },
-    onSetPolicy: showAccessPolicyOperation,
+    onSetPolicy: showResourcePolicyOperation,
     isDisabled,
   });
 
@@ -100,14 +100,14 @@ function CharacterTable() {
         </DialogContent>
       </Dialog>
 
-      <AlertDialog open={showAccessPolicyOptionModal}>
+      <AlertDialog open={showResourcePolicyOptionModal}>
         <AlertDialogContent className="p-0">
           <AlertDialogHeader>
             <AlertDialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
-              {characterInfo?.accessPolicy ? "角色下架确认" : "角色上架确认"}
+              {characterInfo?.resourcePolicy ? "角色下架确认" : "角色上架确认"}
             </AlertDialogTitle>
             <AlertDialogDescription className="px-5 py-3">
-              {characterInfo?.accessPolicy
+              {characterInfo?.resourcePolicy
                 ? `确认将 ${characterInfo.name} 这个角色从企业 ${scope} 下架吗?`
                 : `确认将 ${characterInfo?.name} 这个角色上架至企业 ${scope} 吗?`}
             </AlertDialogDescription>
@@ -120,7 +120,7 @@ function CharacterTable() {
             <AlertDialogCancel
               className="rounded-lg"
               onClick={() => {
-                showAccessPolicyOperation();
+                showResourcePolicyOperation();
               }}
             >
               <X size={16} />
@@ -130,7 +130,7 @@ function CharacterTable() {
         </AlertDialogContent>
       </AlertDialog>
 
-      <AlertDialog open={showAllAccessPolicyOptionModal}>
+      <AlertDialog open={showAllResourcePolicyOptionModal}>
         <AlertDialogContent className="p-0">
           <AlertDialogHeader>
             <AlertDialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">

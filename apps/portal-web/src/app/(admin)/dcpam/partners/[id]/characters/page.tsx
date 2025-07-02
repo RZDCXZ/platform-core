@@ -10,7 +10,7 @@ import { CharacterTable } from "@/app/(admin)/dcpam/partners/[id]/characters/cha
 import CharactersSearchBar from "@/app/(admin)/dcpam/partners/[id]/characters/characters.search";
 import { CharactersProvider } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
 import { PageTitle } from "@/components/page-title";
-import type { ListCharacterWithAccessPolicyQuery } from "@/features/character";
+import type { ListCharacterWithResourcePolicyQuery } from "@/features/character";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const toQuery = (
   scope: string[],
   searchParams: SearchParamsType,
-): ListCharacterWithAccessPolicyQuery => {
+): ListCharacterWithResourcePolicyQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
   return {
     offset,
@@ -41,7 +41,7 @@ async function CharacterListPage(props: {
   const params = await props.params;
   const { data: scope = "" } = await getPartnerScope(params.id);
   const charactersResp = await listAllCharactersWithPolicy(
-    toQuery([scope], searchParams),
+    toQuery([params.id], searchParams),
   );
   const { data: tunedLlm = [] } = await listAllTunedLlm({});
   const { data: tags = [] } = await listAllTags({});

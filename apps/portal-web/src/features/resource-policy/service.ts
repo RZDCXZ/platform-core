@@ -4,10 +4,11 @@ import type { IResponsePaginated } from "@/types/actions";
 import { toResourcePolicy } from "./dto";
 
 import type {
-  CreateResourcePolicyDto,
-  ListResourcePolicyQuery,
   ResourcePolicy,
   ResourcePolicyListResult,
+  CreateResourcePolicyDto,
+  ListResourcePolicyQuery,
+  UpdateResourcePolicyDto,
 } from "./types";
 import type { ResourcePolicy as BaseResourcePolicy } from "@haivivi/portal-sdk-ts-fetch";
 
@@ -43,6 +44,40 @@ export async function createResourcePolicy(
   dto: CreateResourcePolicyDto,
 ): Promise<ResourcePolicy> {
   const res = await portal.createResourcePolicy({ body: dto });
+  return toResourcePolicy(res.data);
+}
+
+/**
+ * 更新资源访问策略
+ * @param id - ID
+ * @param dto - 资源访问策略属性
+ */
+export async function updateResourcePolicy(
+  id: string,
+  dto: UpdateResourcePolicyDto,
+): Promise<ResourcePolicy> {
+  const res = await portal.updateResourcePolicy({
+    path: {
+      id,
+    },
+    body: dto,
+  });
+  return toResourcePolicy(res.data);
+}
+
+/**
+ * 获取资源访问策略详情
+ * @param id - ID
+ * @returns 资源访问策略详情
+ */
+export async function getResourcePolicy(
+  id: string,
+): Promise<ResourcePolicy | undefined> {
+  const res = await portal.getResourcePolicy({
+    path: {
+      id,
+    },
+  });
   return toResourcePolicy(res.data);
 }
 
