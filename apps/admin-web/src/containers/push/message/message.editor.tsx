@@ -6,17 +6,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
-import {
-  apiErrorMap,
-  createMessage,
-  EmailMsgChannelConfig,
-  getMessage,
-  Message,
-  MktEmailMsgChannelConfig,
-  MktSmsMsgChannelConfig,
-  SmsMsgChannelConfig,
-  updateMessage,
-} from 'src/features/push/message';
+import { apiErrorMap, createMessage, getMessage, Message, updateMessage } from 'src/features/push/message';
 import { ProjectSelect } from 'src/features/push/project';
 import { ApiError, passPushApiErrors } from 'src/services';
 
@@ -139,10 +129,11 @@ const MessageEditor: React.FC = () => {
     if (originalContents) {
       channelConfig = originalContents
         .map((content) => {
-          if (!content || !content.channelType) return null;
-          const { channelType, channelConfig: config } = content;
+          if (!content || !content.channelType || !content.language) return null;
+          const { channelType, language, ...config } = content;
           return {
             channelType,
+            language,
             ...config,
           };
         })
@@ -191,10 +182,11 @@ const MessageEditor: React.FC = () => {
         tags: data.tags ? data.tags.join(',') : undefined,
         scheduledAt: data.scheduledAt ? dayjs(data.scheduledAt) : undefined,
         expiresAt: dayjs(data.expiresAt),
-        channelConfig: data.channelConfig?.map((item) => {
+        channelConfig: data.channelConfig?.map((item: any) => {
           // 根据渠道类型返回不同的配置结构
           const baseConfig = {
             channelType: item.channelType,
+            language: item.language || 'zh', // 默认语言为中文
           };
 
           switch (item.channelType) {
@@ -202,22 +194,18 @@ const MessageEditor: React.FC = () => {
             case 'MKTSMS':
               return {
                 ...baseConfig,
-                channelConfig: {
-                  signature: (item as SmsMsgChannelConfig | MktSmsMsgChannelConfig).signature,
-                  smsTemplateId: (item as SmsMsgChannelConfig | MktSmsMsgChannelConfig).smsTemplateId,
-                },
+                signature: item.signature,
+                smsTemplateId: item.smsTemplateId,
               };
             case 'EMAIL':
             case 'MKTEMAIL':
               return {
                 ...baseConfig,
-                channelConfig: {
-                  title: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).title,
-                  content: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).content,
-                  attachments: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).attachments,
-                  fromName: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).fromName,
-                  replyTo: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).replyTo,
-                },
+                title: item.title,
+                content: item.content,
+                attachments: item.attachments,
+                fromName: item.fromName,
+                replyTo: item.replyTo,
               };
             default:
               return baseConfig;

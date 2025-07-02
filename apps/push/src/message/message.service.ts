@@ -55,6 +55,39 @@ export class MessageService {
     private readonly sendMessageQueue: Queue,
   ) {}
 
+  //根据用户语言偏好选择最匹配的渠道配置 返回匹配的配置，如果没有匹配则返回第一个配置
+  selectChannelConfigByLanguage(
+    channelType: ChannelType, //渠道类型
+    userLanguages: string[] = [], //用户语言偏好列表，按优先级排序
+    channelConfigs: MessageChannelConfig[], //该渠道类型的所有配置
+  ): MessageChannelConfig | null {
+    const typeConfigs = channelConfigs.filter(
+      (config) => config.channelType === channelType,
+    );
+
+    if (typeConfigs.length === 0) {
+      return null;
+    }
+
+    // 如果用户没有语言偏好，返回第一个配置
+    if (userLanguages.length === 0) {
+      return typeConfigs[0] || null;
+    }
+
+    // 按用户语言偏好优先级查找匹配的配置
+    for (const lang of userLanguages) {
+      const matchedConfig = typeConfigs.find(
+        (config) => config.language === lang,
+      );
+      if (matchedConfig) {
+        return matchedConfig;
+      }
+    }
+
+    // 如果没有匹配的语言，返回该渠道类型的第一个配置
+    return typeConfigs[0] || null;
+  }
+
   /**
    * 检查渠道配置
    * @param projectId
@@ -64,7 +97,24 @@ export class MessageService {
     projectId: string,
     messageChannelConfigs: MessageChannelConfig[],
   ) {
+    // 验证每个渠道类型的每种语言配置不能重复
+    const configKeys = new Set<string>();
     for (const config of messageChannelConfigs) {
+      const configKey = `${config.channelType}-${config.language}`;
+      if (configKeys.has(configKey)) {
+        throw new ConflictException({
+          code: errCodes.VALIDATE_FAILED,
+          message: `Duplicate channel configuration found for ${config.channelType} with language ${config.language}. Each channel type can only have one configuration per language.`,
+          details: [
+            {
+              field: "channelConfig",
+              message: `Channel type ${config.channelType} with language ${config.language} already exists`,
+            },
+          ],
+        });
+      }
+      configKeys.add(configKey);
+
       switch (config.channelType) {
         //使用短信时需要传递签名和模板ID
         case ChannelType.SMS:
@@ -204,18 +254,36 @@ export class MessageService {
     messageChannelConfigs: MessageChannelConfig[],
   ): Promise<Map<ChannelType, Provider | null>> {
     const providerMap: Map<ChannelType, Provider | null> = new Map();
+
+    // 按渠道类型分组，每个渠道类型只匹配一个Provider
+    const channelTypeGroups = new Map<ChannelType, MessageChannelConfig[]>();
+
+    // 将配置按渠道类型分组
     for (const config of messageChannelConfigs) {
+      if (!channelTypeGroups.has(config.channelType)) {
+        channelTypeGroups.set(config.channelType, []);
+      }
+      channelTypeGroups.get(config.channelType)!.push(config);
+    }
+
+    // 为每个渠道类型匹配Provider
+    for (const [channelType, configs] of channelTypeGroups) {
+      // 选择第一个配置来匹配Provider（因为同一渠道类型的不同语言配置通常使用相同的Provider）
+      const config = configs[0];
+
+      if (!config) continue;
+
       switch (config.channelType) {
         case ChannelType.SMS:
         case ChannelType.MKTSMS: {
-          const smsConifg = config as SmsMsgChannelConfigBase;
+          const smsConfig = config as SmsMsgChannelConfigBase;
           const provider =
             await this.providerService.getByTemplateIdAndSignature(
-              smsConifg.channelType,
-              smsConifg.smsTemplateId,
-              smsConifg.signature,
+              smsConfig.channelType,
+              smsConfig.smsTemplateId,
+              smsConfig.signature,
             );
-          providerMap.set(config.channelType, provider);
+          providerMap.set(channelType, provider);
           break;
         }
         case ChannelType.EMAIL:
@@ -224,7 +292,12 @@ export class MessageService {
             config.channelType == ChannelType.EMAIL ? "email" : "marketEmail",
             projectId,
           );
-          providerMap.set(config.channelType, provider);
+          providerMap.set(channelType, provider);
+          break;
+        }
+        case ChannelType.APPPUSH: {
+          // App推送不需要特定的provider
+          providerMap.set(channelType, null);
           break;
         }
       }
@@ -259,21 +332,44 @@ export class MessageService {
     recipients: Recipient[],
   ): Promise<CreateDeliveryRecordDto[]> {
     const deliveryRecords: CreateDeliveryRecordDto[] = [];
-    for (const [channel, provider] of providerMap.entries()) {
-      if (!provider) continue; //没有服务商则跳过
+
+    // 获取所有可用的渠道类型
+    const availableChannelTypes = new Set<ChannelType>();
+    for (const channelType of providerMap.keys()) {
+      availableChannelTypes.add(channelType);
+    }
+
+    for (const channelType of availableChannelTypes) {
       for (const recipient of recipients) {
         try {
+          // 检查收件人是否有对应渠道的联系方式
           if (
-            (channel === ChannelType.EMAIL ||
-              channel === ChannelType.MKTEMAIL) &&
+            (channelType === ChannelType.EMAIL ||
+              channelType === ChannelType.MKTEMAIL) &&
             !recipient.email
           )
             continue; //邮件收件人不存在则跳过
           if (
-            (channel === ChannelType.SMS || channel === ChannelType.MKTSMS) &&
+            (channelType === ChannelType.SMS ||
+              channelType === ChannelType.MKTSMS) &&
             !recipient.phone
           )
             continue; //短信收件人不存在则跳过
+
+          // 根据用户语言偏好选择最匹配的配置
+          const selectedConfig = this.selectChannelConfigByLanguage(
+            channelType,
+            recipient.lang || [],
+            message.channelConfig,
+          );
+
+          if (!selectedConfig) continue;
+
+          // 获取对应的provider
+          const provider = providerMap.get(channelType);
+
+          // 如果没有provider则跳过
+          if (!provider) continue;
 
           //创建投递记录
           deliveryRecords.push({
@@ -283,11 +379,11 @@ export class MessageService {
             userId: recipient.userId,
             recipientId: recipient.id,
             providerId: provider.id,
-            channelType: channel,
+            channelType: channelType,
           });
         } catch (error) {
           console.error(
-            `create delivery record error: ${error} for recipient ${recipient.id} and channel ${channel}`,
+            `create delivery record error: ${error} for recipient ${recipient.id} and channel ${channelType}`,
           );
           continue;
         }
