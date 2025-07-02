@@ -108,6 +108,25 @@ function MessageInfoPage() {
                       <Descriptions.Item label="内容">
                         {emailChannel.content ? <MarkdownPreview value={emailChannel.content} /> : <>--</>}
                       </Descriptions.Item>
+                      {emailChannel.attachments && emailChannel.attachments.length > 0 && (
+                        <Descriptions.Item label="附件">
+                          <div>
+                            {emailChannel.attachments.map((attachment, index) => (
+                              <div key={index} style={{ marginBottom: 4 }}>
+                                <a href={attachment.href} target="_blank" rel="noopener noreferrer">
+                                  {attachment.filename}
+                                </a>
+                              </div>
+                            ))}
+                          </div>
+                        </Descriptions.Item>
+                      )}
+                      {emailChannel.fromName && (
+                        <Descriptions.Item label="发件人名称">{emailChannel.fromName}</Descriptions.Item>
+                      )}
+                      {emailChannel.replyTo && (
+                        <Descriptions.Item label="回复地址">{emailChannel.replyTo}</Descriptions.Item>
+                      )}
                     </Descriptions>
                   </Card>
                 );

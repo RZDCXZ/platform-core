@@ -1,3 +1,5 @@
+import { EmailAttachment } from "src/message/entities/message.entity";
+
 export interface EmailSendResult {
   success: boolean;
   code?: string;
@@ -27,5 +29,8 @@ export abstract class EmailSender {
     to: string,
     subject: string,
     content: string,
+    attachments?: EmailAttachment[],
+    fromName?: string,
+    replyTo?: string,
   ): Promise<EmailSendResult>;
 }

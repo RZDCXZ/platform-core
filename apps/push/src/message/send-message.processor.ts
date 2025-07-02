@@ -482,6 +482,9 @@ export class SendMessageProcessor {
       deliveryRecord.recipient.email,
       channelConfig.title,
       htmlContent,
+      channelConfig.attachments,
+      channelConfig.fromName,
+      channelConfig.replyTo,
     );
     deliveryRecord.status = sendResult.success
       ? DeliveryRecordStatus.SENT

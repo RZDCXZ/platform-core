@@ -1,5 +1,5 @@
 {
-  "hash": "8eeea77f92d666161a8eab32d1b7629f3a41812c3ba0970c4917f0c50d8140f0",
+  "hash": "de316a76e13be526326dd3ebf344504f160fa7168e79ef6ccd3e3ba0a104b66a",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -5350,6 +5350,31 @@
           "signature"
         ]
       },
+      "EmailAttachment": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string",
+            "description": "附件文件名"
+          },
+          "href": {
+            "type": "string",
+            "description": "附件URL"
+          },
+          "contentType": {
+            "type": "string",
+            "description": "附件文件类型"
+          },
+          "size": {
+            "type": "number",
+            "description": "附件大小"
+          }
+        },
+        "required": [
+          "filename",
+          "href"
+        ]
+      },
       "EmailMsgChannelConfig": {
         "type": "object",
         "properties": {
@@ -5363,6 +5388,21 @@
           "content": {
             "type": "string",
             "description": "邮件内容"
+          },
+          "attachments": {
+            "description": "附件",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailAttachment"
+            }
+          },
+          "fromName": {
+            "type": "string",
+            "description": "发件人名称"
+          },
+          "replyTo": {
+            "type": "string",
+            "description": "回复地址"
           }
         },
         "required": [
@@ -5384,6 +5424,21 @@
           "content": {
             "type": "string",
             "description": "邮件内容"
+          },
+          "attachments": {
+            "description": "附件",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailAttachment"
+            }
+          },
+          "fromName": {
+            "type": "string",
+            "description": "发件人名称"
+          },
+          "replyTo": {
+            "type": "string",
+            "description": "回复地址"
           }
         },
         "required": [

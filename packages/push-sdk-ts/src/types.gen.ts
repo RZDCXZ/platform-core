@@ -518,6 +518,25 @@ export type Device = {
     deleteBy?: string;
 };
 
+export type EmailAttachment = {
+    /**
+     * 附件文件名
+     */
+    filename: string;
+    /**
+     * 附件URL
+     */
+    href: string;
+    /**
+     * 附件文件类型
+     */
+    contentType?: string;
+    /**
+     * 附件大小
+     */
+    size?: number;
+};
+
 export type EmailChannelConfig = {
     reset: ResetPeriod;
     /**
@@ -548,6 +567,18 @@ export type EmailMsgChannelConfig = {
      * 邮件内容
      */
     content: string;
+    /**
+     * 附件
+     */
+    attachments?: Array<EmailAttachment>;
+    /**
+     * 发件人名称
+     */
+    fromName?: string;
+    /**
+     * 回复地址
+     */
+    replyTo?: string;
 };
 
 export type FCMConfig = {
@@ -709,6 +740,18 @@ export type MktEmailMsgChannelConfig = {
      * 邮件内容
      */
     content: string;
+    /**
+     * 附件
+     */
+    attachments?: Array<EmailAttachment>;
+    /**
+     * 发件人名称
+     */
+    fromName?: string;
+    /**
+     * 回复地址
+     */
+    replyTo?: string;
 };
 
 export type MktSmsMsgChannelConfig = {

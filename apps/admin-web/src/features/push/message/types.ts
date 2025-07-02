@@ -35,13 +35,14 @@ export type InboxContentLanguageItem = {
   extras?: string;
 };
 export type EmailAttachment = {
-  name: string;
-  contentType: string;
-  content: string;
+  filename: string;
+  href: string;
+  contentType?: string;
+  size?: number;
 };
 export type EmailFrom = {
-  email: string;
   name?: string;
+  address: string;
 };
 export type EmailContentLanguageItem = {
   languageCode: string;
@@ -82,6 +83,9 @@ export type MktSmsMsgChannelConfig = SmsMsgChannelConfig;
 export type EmailMsgChannelConfig = MessageChannelConfigBase & {
   title: string;
   content: string;
+  attachments?: EmailAttachment[];
+  fromName?: string;
+  replyTo?: string;
 };
 
 export type MktEmailMsgChannelConfig = EmailMsgChannelConfig;
