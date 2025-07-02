@@ -299,9 +299,12 @@ export class SendMessageProcessor {
       const extras = JSON.parse(provider.extras ?? "{}");
       switch (deliveryRecord.channelType) {
         case ChannelType.SMS: {
-          const channelConfig = message.channelConfig.find(
-            (c) => c.channelType == ChannelType.SMS,
-          ) as SmsMsgChannelConfig;
+          const channelConfig =
+            this.messageService.selectChannelConfigByLanguage(
+              ChannelType.SMS,
+              deliveryRecord.recipient.lang || [],
+              message.channelConfig,
+            ) as SmsMsgChannelConfig;
           await this.pushSmsMessage(
             deliveryRecord,
             channelConfig,
@@ -310,9 +313,12 @@ export class SendMessageProcessor {
           break;
         }
         case ChannelType.MKTSMS: {
-          const channelConfig = message.channelConfig.find(
-            (c) => c.channelType == ChannelType.MKTSMS,
-          ) as MktSmsMsgChannelConfig;
+          const channelConfig =
+            this.messageService.selectChannelConfigByLanguage(
+              ChannelType.MKTSMS,
+              deliveryRecord.recipient.lang || [],
+              message.channelConfig,
+            ) as MktSmsMsgChannelConfig;
           await this.pushSmsMessage(
             deliveryRecord,
             channelConfig,
@@ -321,9 +327,12 @@ export class SendMessageProcessor {
           break;
         }
         case ChannelType.EMAIL: {
-          const channelConfig = message.channelConfig.find(
-            (c) => c.channelType == ChannelType.EMAIL,
-          ) as EmailMsgChannelConfig;
+          const channelConfig =
+            this.messageService.selectChannelConfigByLanguage(
+              ChannelType.EMAIL,
+              deliveryRecord.recipient.lang || [],
+              message.channelConfig,
+            ) as EmailMsgChannelConfig;
           await this.pushEmailMessage(
             deliveryRecord,
             channelConfig,
@@ -333,9 +342,12 @@ export class SendMessageProcessor {
           break;
         }
         case ChannelType.MKTEMAIL: {
-          const channelConfig = message.channelConfig.find(
-            (c) => c.channelType == ChannelType.MKTEMAIL,
-          ) as MktEmailMsgChannelConfig;
+          const channelConfig =
+            this.messageService.selectChannelConfigByLanguage(
+              ChannelType.MKTEMAIL,
+              deliveryRecord.recipient.lang || [],
+              message.channelConfig,
+            ) as MktEmailMsgChannelConfig;
           await this.pushEmailMessage(
             deliveryRecord,
             channelConfig,
@@ -345,9 +357,12 @@ export class SendMessageProcessor {
           break;
         }
         case ChannelType.APPPUSH: {
-          const channelConfig = message.channelConfig.find(
-            (c) => c.channelType == ChannelType.APPPUSH,
-          ) as AppMsgChannelConfig;
+          const channelConfig =
+            this.messageService.selectChannelConfigByLanguage(
+              ChannelType.APPPUSH,
+              deliveryRecord.recipient.lang || [],
+              message.channelConfig,
+            ) as AppMsgChannelConfig;
           await this.pushAppMessage(
             deliveryRecord,
             channelConfig,
