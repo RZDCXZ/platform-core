@@ -155,7 +155,7 @@ jobs:
       - name: Set docker image tag
         id: set-docker-tag
         run: |
-          echo "docker_image_tag=sha-$(echo $GITHUB_SHA | cut -c1-11)" >> $GITHUB_OUTPUT
+          echo "docker_image_tag=sha-$(echo $GITHUB_SHA | cut -c1-7)" >> $GITHUB_OUTPUT
 
   gen-axios-sdk-ts:
     needs: [check-sdk]
