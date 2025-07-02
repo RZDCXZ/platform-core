@@ -59,11 +59,14 @@ const useHook = ({
       })),
     [namespaces],
   );
-  const skuOptions = useMemo(() => {
-    const skus = lodash.uniq(products.map((product) => product.sku));
-    return skus.map((sku) => ({
-      label: sku,
-      value: sku,
+  const productOptions = useMemo(() => {
+    const ids = lodash.uniqBy(products, "id").map((product) => ({
+      id: product.id,
+      name: product.name,
+    }));
+    return ids.map((item) => ({
+      label: item.name,
+      value: item.id,
     }));
   }, [products]);
 
@@ -123,7 +126,7 @@ const useHook = ({
     roleOptions,
     scopeOptions,
     namespaceOptions,
-    skuOptions,
+    productOptions,
     formState,
   };
 };

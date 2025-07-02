@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { partnerErrCodes } from "@/constants";
+import dayjs from "@/dayjs-config";
 import {
   getNamespace,
   listNamespaces,
@@ -22,6 +23,13 @@ import {
   deletePartner,
 } from "@/features/partner";
 import { listProducts } from "@/features/product";
+import {
+  createResourcePolicy,
+  deleteResourcePolicy,
+  listResourcePolicy,
+  PolicyResourceTypeEnum,
+  PolicyScopeLevelEnum,
+} from "@/features/resource-policy";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
@@ -80,6 +88,40 @@ export const updqatePartnerById = makeAction(
         });
       }
     }
+    const policyProductsRes = await listResourcePolicy({
+      scopes: [`${PolicyScopeLevelEnum.PARTNER}:${id}`],
+      resourceType: PolicyResourceTypeEnum.PRODUCT,
+      limit: 1000,
+    });
+    // 提取访问策略中所有resource字段
+    const existingResources = new Set(
+      policyProductsRes.result.map((item) => item.resource),
+    );
+    // 提取选中的产品数据范围ID
+    const targetProductIds = new Set(dto.acl?.products);
+    // 需要删除的项：访问策略中有、产品数据范围中没有
+    const toDelete = policyProductsRes.result.filter(
+      (item) => !targetProductIds.has(item.resource),
+    );
+    toDelete.length > 0 &&
+      toDelete.forEach(async (item) => {
+        item.id && (await deleteResourcePolicy(item.id));
+      });
+    // 需要新增的项：产品数据范围中有、访问策略中没有
+    const toAdd = dto.acl?.products?.filter(
+      (productId) => !existingResources.has(productId),
+    );
+    toAdd &&
+      toAdd.forEach(async (productId, index) => {
+        await createResourcePolicy({
+          scopeLevel: PolicyScopeLevelEnum.PARTNER,
+          resourceType: PolicyResourceTypeEnum.PRODUCT,
+          scope: id,
+          resource: productId,
+          displayOrder: dayjs().unix() + (index || 0), // 使用当前时间戳确保唯一性
+        });
+      });
+
     revalidatePath(routes.apps.partner.index.path);
     return updated;
   },
@@ -91,11 +133,28 @@ export const updqatePartnerById = makeAction(
   },
 );
 
-export const getPartnerById = makeAction(async (id: string) => getPartner(id), {
-  permission: {
-    requiredPermissions: [permissions.partner.view],
+export const getPartnerById = makeAction(
+  async (id: string) => {
+    const partner = await getPartner(id);
+    if (partner?.acl?.products && partner.acl.products.length > 0) {
+      const policyProductsRes = await listResourcePolicy({
+        scopes: [`${PolicyScopeLevelEnum.PARTNER}:${id}`],
+        resourceType: PolicyResourceTypeEnum.PRODUCT,
+        limit: 1000,
+      });
+      // 过滤出有访问策略的产品ID
+      const policyProductIds = policyProductsRes.result.map((p) => p.resource);
+      // 替换原 acl.products 为经过策略过滤后的数组
+      partner.acl.products = policyProductIds;
+    }
+    return partner;
   },
-});
+  {
+    permission: {
+      requiredPermissions: [permissions.partner.view],
+    },
+  },
+);
 
 export const listAllNamespaces = makeAction(
   async () => {

@@ -159,7 +159,7 @@ export class PartnerService {
 
   async checkProducts(products: string[]): Promise<boolean> {
     try {
-      const resp = await countProduct({ query: { sku: products } });
+      const resp = await countProduct({ query: { id: products } });
       if (resp.response.status !== HttpStatus.OK || !resp.data) {
         return false;
       }

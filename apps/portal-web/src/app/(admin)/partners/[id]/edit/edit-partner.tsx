@@ -21,7 +21,7 @@ function EditPartner() {
     roleOptions,
     scopeOptions,
     namespaceOptions,
-    skuOptions,
+    productOptions,
   } = useEditPartner();
   const router = useRouter();
 
@@ -93,7 +93,7 @@ function EditPartner() {
                 allowClear
                 searchAble
                 name="acl.products"
-                options={skuOptions}
+                options={productOptions}
                 placeholder="产品数据范围"
                 label="产品数据范围"
                 placeholderClassName="text-sm"
