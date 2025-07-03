@@ -288,9 +288,9 @@ export function ControlledCombobox({
         {visibleTags.map((opt) => (
           <div
             key={opt.value}
-            className="group flex items-center rounded bg-[#f1f5f9] px-1.5 py-0.5 text-xs"
+            className="bg-foreground/5 group flex items-center rounded px-1.5 py-0.5 text-xs"
             style={{
-              backgroundColor: opt.color ? `${opt.color}1A` : "#f1f5f9",
+              backgroundColor: opt.color ? `${opt.color}1A` : "",
               color: opt.color || undefined,
             }}
             title={opt.label}
@@ -358,7 +358,7 @@ export function ControlledCombobox({
           </div>
           {allowClear && hasSelectedValue ? (
             <X
-              className="text-muted-foreground hover:text-destructive h-4 w-4 cursor-pointer rounded-full bg-white"
+              className="text-muted-foreground hover:text-destructive bg-foreground/5 h-4 w-4 cursor-pointer rounded-full"
               onClick={handleClearAll}
               onPointerDown={(e) => {
                 e.stopPropagation();
