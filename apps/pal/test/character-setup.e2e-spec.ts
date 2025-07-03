@@ -318,7 +318,7 @@ describe("character-setup (e2e)", () => {
           ]),
           presetPromptIds: lodash.map(virtualDevice.presetPrompts || [], "id"),
         },
-        beforeUpdatedVirtualDevice: virtualDevice,
+        beforeUpdatedVirtualDevice: createResp.body,
       }),
     );
 
