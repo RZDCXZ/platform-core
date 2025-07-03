@@ -307,6 +307,7 @@ export class VirtualDeviceController {
           ]),
           presetPromptIds: lodash.map(vdUpdated.presetPrompts || [], "id"),
         },
+        beforeUpdatedVirtualDevice: vdOrigin,
       },
     };
     setDeviceLogContext(res, deviceLogContext);
