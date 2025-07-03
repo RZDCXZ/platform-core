@@ -4,7 +4,7 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { NextResponse } from "next/server";
 
 import { listPresetResourceLabelByPartner } from "@/app/(admin)/action";
-import { fileTypeMap } from "@/app/(admin)/resources/constant";
+import { fileTypeMap } from "@/components/upload-with-resource/constants";
 import { getMyInfo } from "@/features/auth";
 import { getPartner } from "@/features/partner";
 import { listResource, createResource } from "@/features/resource";

@@ -18,6 +18,7 @@ import { FilePreview } from "@/components/file-preview";
 import type { Asset, MediaAssets } from "@/features/character/types";
 import { type PresetLabelKey } from "@/features/resource-label";
 
+import { fileTypeMap } from "./constants";
 import { FormUploadWithResource } from "./form-upload-with-resource";
 import { type ResourceSelectType } from "./resource-select-modal";
 
@@ -59,6 +60,38 @@ export const hasAnyAsset = (mediaAssets?: MediaAssets): boolean => {
       mediaAssets.riv?.url ||
       mediaAssets.gif?.url,
   );
+};
+
+// 根据URL和资源类型推断mimeType
+const inferMimeType = (
+  url: string,
+  assetType: MediaAssetResourceType,
+  originalMimeType?: string,
+): string => {
+  // 如果已有有效的mimeType，直接使用
+  if (originalMimeType && originalMimeType !== "") {
+    return originalMimeType;
+  }
+
+  // 从URL扩展名推断
+  const extension = url.split(".").pop()?.toLowerCase();
+  if (extension && fileTypeMap[extension]) {
+    return fileTypeMap[extension];
+  }
+
+  // 根据资源类型返回默认值
+  switch (assetType) {
+    case "image":
+      return "image/jpeg";
+    case "gif":
+      return "image/gif";
+    case "mp4":
+      return "video/mp4";
+    case "riv":
+      return "application/rive";
+    default:
+      return fileTypeMap.default;
+  }
 };
 
 // 渲染资源预览的通用函数
@@ -165,7 +198,10 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
         onUploadResult={(files) => {
           if (files.length > 0) {
             const uploadedFile = files[0];
-            const { url, mimeType } = uploadedFile;
+            const { url, mimeType: originalMimeType } = uploadedFile;
+
+            // 推断正确的mimeType
+            const mimeType = inferMimeType(url, assetType, originalMimeType);
 
             // 获取当前字段的所有值
             const formValues = { ...control._formValues };
@@ -184,6 +220,27 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
                 mimeType,
               },
             });
+          } else {
+            // 当文件被删除时，移除对应的字段
+            const formValues = { ...control._formValues };
+            if (formValues[field]) {
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 历史遗留问题
+              const fieldValue = { ...formValues[field] } as Record<
+                string,
+                unknown
+              >;
+              // eslint-disable-next-line @typescript-eslint/no-dynamic-delete -- 需要动态删除属性
+              delete fieldValue[assetType];
+
+              // 如果字段下没有任何资源了，删除整个字段
+              if (Object.keys(fieldValue).length === 0) {
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- 历史遗留问题
+                setValue(field as Path<T>, {} as PathValue<T, Path<T>>);
+              } else {
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- 历史遗留问题
+                setValue(field as Path<T>, fieldValue as PathValue<T, Path<T>>);
+              }
+            }
           }
         }}
         onSyncResourceInfo={(data) => {
