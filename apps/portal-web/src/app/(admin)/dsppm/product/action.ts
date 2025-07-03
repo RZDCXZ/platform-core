@@ -62,6 +62,7 @@ export const listProductsInPartners = makeAction(
     const policiesRes = await listResourcePolicy({
       scopes: scope.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
       resourceType: PolicyResourceTypeEnum.PRODUCT,
+      resource: searchParams.id?.toString(),
       filters:
         searchFilters.length > 0
           ? JSON.stringify({ $all: searchFilters })
