@@ -28,6 +28,7 @@ import { HelloController } from "./hello.controller";
 import { LeadsModule } from "./leads";
 import { MarkdownContentModule } from "./markdown-content";
 import { MaterialModule } from "./material/material.module";
+import { MIITLicenseModule } from "./miit-license";
 import { PortalClientModule } from "./portal-client";
 import { ProductModule } from "./product/product.module";
 import { RedisModule } from "./redis";
@@ -70,6 +71,7 @@ import { WebsiteContentModule } from "./website-content";
     DeviceSeriesModule,
     EventEmitterModule.forRoot(),
     MaterialModule,
+    MIITLicenseModule,
     ProductModule,
     RedisModule,
     ResellerModule,

@@ -333,6 +333,21 @@ export type CreateMaterialDto = {
     description?: string;
 };
 
+export type CreateMIITLicenseDto = {
+    /**
+     * IMEI (International Mobile Equipment Identity) unique identifier for mobile communication device
+     */
+    imei: string;
+    /**
+     * MIIT license number
+     */
+    licenseNumber: string;
+    /**
+     * Device model
+     */
+    model: string;
+};
+
 export type CreateProductDto = {
     /**
      * 商品名
@@ -1045,6 +1060,41 @@ export type MediaAssets = {
     gif?: (Asset);
 };
 
+export type MIITLicense = {
+    /**
+     * IMEI (International Mobile Equipment Identity) unique identifier for mobile communication device
+     */
+    imei: string;
+    /**
+     * MIIT license number
+     */
+    licenseNumber: string;
+    /**
+     * Device model
+     */
+    model: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
 export type OutboundDeviceDto = {
     outboundType: StockTxnOutboundType;
     /**
@@ -1687,6 +1737,21 @@ export type UpdateMaterialResourceDto = {
     name?: string;
 };
 
+export type UpdateMIITLicenseDto = {
+    /**
+     * IMEI (International Mobile Equipment Identity) unique identifier for mobile communication device
+     */
+    imei?: string;
+    /**
+     * MIIT license number
+     */
+    licenseNumber?: string;
+    /**
+     * Device model
+     */
+    model?: string;
+};
+
 export type UpdateProductDto = {
     /**
      * 商品名
@@ -1954,6 +2019,10 @@ export type ListDeviceGenRecordsData = {
          * 保修天数
          */
         guaranteeDays?: number;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         mfrId?: string;
         sellerId?: string;
         seriesId?: string;
@@ -3001,9 +3070,9 @@ export type ListStockTxnData = {
          */
         createAt_lte?: Date;
         /**
-         * ID精确查询
+         * 按id筛选
          */
-        id?: string;
+        id?: Array<(string)>;
         /**
          * 方法
          */
@@ -3100,9 +3169,9 @@ export type ListResellerData = {
          */
         createAt_lte?: Date;
         /**
-         * ID精确查询
+         * 按id筛选
          */
-        id?: string;
+        id?: Array<(string)>;
         /**
          * 最近出库时间
          */
@@ -3412,6 +3481,139 @@ export type DeleteMaterialResourceData = {
 export type DeleteMaterialResourceResponse = (void);
 
 export type DeleteMaterialResourceError = unknown;
+
+export type CreateMiitLicenseData = {
+    body: CreateMIITLicenseDto;
+};
+
+export type CreateMiitLicenseResponse = (MIITLicense);
+
+export type CreateMiitLicenseError = (unknown);
+
+export type ListMiitLicensesData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * Sort parameters
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * IMEI (International Mobile Equipment Identity) unique identifier for mobile communication device
+         */
+        imei?: string;
+        /**
+         * IMEI fuzzy search
+         */
+        imei_like?: string;
+        /**
+         * MIIT license number
+         */
+        licenseNumber?: string;
+        /**
+         * License number fuzzy search
+         */
+        licenseNumber_like?: string;
+        /**
+         * Device model
+         */
+        model?: string;
+        /**
+         * Model fuzzy search
+         */
+        model_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListMiitLicensesResponse = (Array<MIITLicense>);
+
+export type ListMiitLicensesError = unknown;
+
+export type GetMiitLicenseData = {
+    path: {
+        /**
+         * Search criteria: MongoDB ObjectId or property:value format (e.g., imei:867322040001234)
+         */
+        searchCriteria: (string);
+    };
+};
+
+export type GetMiitLicenseResponse = (MIITLicense);
+
+export type GetMiitLicenseError = (unknown);
+
+export type UpdateMiitLicenseData = {
+    body: UpdateMIITLicenseDto;
+    path: {
+        /**
+         * Search criteria: MongoDB ObjectId or property:value format (e.g., imei:867322040001234)
+         */
+        searchCriteria: (string);
+    };
+};
+
+export type UpdateMiitLicenseResponse = (MIITLicense);
+
+export type UpdateMiitLicenseError = (unknown);
+
+export type DeleteMiitLicenseData = {
+    path: {
+        /**
+         * Search criteria: MongoDB ObjectId or property:value format (e.g., imei:867322040001234)
+         */
+        searchCriteria: (string);
+    };
+};
+
+export type DeleteMiitLicenseResponse = (void);
+
+export type DeleteMiitLicenseError = (unknown);
 
 export type CreateProductData = {
     body: CreateProductDto;
@@ -3894,6 +4096,10 @@ export type ListLeadsData = {
          */
         email_like?: string;
         /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
          * 更新时间大于该时间
          */
         updateAt_gt?: Date;
@@ -4134,6 +4340,10 @@ export type ListStockSnapshotData = {
          * 截止时间小于等于该时间
          */
         cutoffTime_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         /**
          * IoT编号
          */
@@ -4604,6 +4814,48 @@ export type UpdateMaterialResourceResponseTransformer = (data: any) => Promise<U
 
 export const UpdateMaterialResourceResponseTransformer: UpdateMaterialResourceResponseTransformer = async (data) => {
     MaterialResourceModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateMiitLicenseResponseTransformer = (data: any) => Promise<CreateMiitLicenseResponse>;
+
+export type MIITLicenseModelResponseTransformer = (data: any) => MIITLicense;
+
+export const MIITLicenseModelResponseTransformer: MIITLicenseModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateMiitLicenseResponseTransformer: CreateMiitLicenseResponseTransformer = async (data) => {
+    MIITLicenseModelResponseTransformer(data);
+    return data;
+};
+
+export type ListMiitLicensesResponseTransformer = (data: any) => Promise<ListMiitLicensesResponse>;
+
+export const ListMiitLicensesResponseTransformer: ListMiitLicensesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(MIITLicenseModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetMiitLicenseResponseTransformer = (data: any) => Promise<GetMiitLicenseResponse>;
+
+export const GetMiitLicenseResponseTransformer: GetMiitLicenseResponseTransformer = async (data) => {
+    MIITLicenseModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateMiitLicenseResponseTransformer = (data: any) => Promise<UpdateMiitLicenseResponse>;
+
+export const UpdateMiitLicenseResponseTransformer: UpdateMiitLicenseResponseTransformer = async (data) => {
+    MIITLicenseModelResponseTransformer(data);
     return data;
 };
 
