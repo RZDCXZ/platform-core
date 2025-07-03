@@ -6,7 +6,7 @@ import {
   PickType,
 } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
+import { IsDate, IsOptional, IsString } from "class-validator";
 
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
@@ -27,13 +27,6 @@ export class ListStockTxnQuery extends IntersectionType(
   ),
   OmitType(QueryDto, ["_sort"]),
 ) {
-  /**
-   * ID精确查询
-   */
-  @IsOptional()
-  @IsMongoId()
-  id?: string;
-
   /**
    * 完成时间大于等于该时间
    */

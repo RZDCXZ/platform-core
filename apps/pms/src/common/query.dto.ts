@@ -2,12 +2,20 @@ import { Transform, Type } from "class-transformer";
 import {
   IsBoolean,
   IsDate,
+  IsMongoId,
   IsNumber,
   IsOptional,
   IsString,
 } from "class-validator";
 
 export class QueryDto {
+  /**
+   * 按id筛选
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  id?: string[];
+
   /**
    * 分页大小
    */

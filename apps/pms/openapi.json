@@ -1,5 +1,5 @@
 {
-  "hash": "f741fdb60aeb871cfdb2aa8b547cfe8ebefd2eb227d9dbde01fe6d5a5b49eec2",
+  "hash": "5f6e2b7ef881fd21d22781cc9b28f3b7f3b0295debe5b955298c4d9a955e9a9d",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -122,6 +122,18 @@
             "description": "保修天数",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -682,6 +694,18 @@
             }
           },
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "_count",
             "required": false,
             "in": "query",
@@ -769,18 +793,6 @@
             "schema": {
               "format": "date-time",
               "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
             }
           },
           {
@@ -3343,15 +3355,6 @@
             }
           },
           {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "ID精确查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "completeAt_gte",
             "required": false,
             "in": "query",
@@ -3448,6 +3451,18 @@
             "description": "操作员的用户ID",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -3639,15 +3654,6 @@
             }
           },
           {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "ID精确查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "name_like",
             "required": false,
             "in": "query",
@@ -3722,6 +3728,18 @@
             "description": "业务单元",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -4799,6 +4817,546 @@
         ]
       }
     },
+    "/pms/v1/miit-licenses": {
+      "post": {
+        "operationId": "createMIITLicense",
+        "summary": "",
+        "description": "Create MIIT license",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMIITLicenseDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The MIIT license has been successfully created.",
+            "schema": {
+              "example": {
+                "_id": "507f1f77bcf86cd799439011",
+                "imei": "867322040001234",
+                "licenseNumber": "02-A123-201234",
+                "model": "HV-100A",
+                "createAt": "2023-01-01T00:00:00.000Z",
+                "updateAt": "2023-01-01T00:00:00.000Z",
+                "createBy": "507f1f77bcf86cd799439012",
+                "updateBy": "507f1f77bcf86cd799439012"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MIITLicense"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict - IMEI or license number already exists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "status": 409,
+                    "code": "DUPLICATE",
+                    "message": "E11000 duplicate key error collection: haivivi-local.miitlicenses index: imei_1 dup key: { imei: \"867322040001234\" }",
+                    "details": [
+                      {
+                        "message": "E11000 duplicate key error collection: haivivi-local.miitlicenses index: imei_1 dup key: { imei: \"867322040001234\" }",
+                        "field": "imei"
+                      }
+                    ],
+                    "timestamp": "2023-01-01T00:00:00.000Z",
+                    "path": "/pms/v1/miit-licenses"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "miit-license"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listMIITLicenses",
+        "summary": "",
+        "description": "List MIIT licenses",
+        "parameters": [
+          {
+            "name": "imei",
+            "required": false,
+            "in": "query",
+            "description": "IMEI (International Mobile Equipment Identity) unique identifier for mobile communication device",
+            "example": "867322040001234",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "licenseNumber",
+            "required": false,
+            "in": "query",
+            "description": "MIIT license number",
+            "example": "02-A123-201234",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "required": false,
+            "in": "query",
+            "description": "Device model",
+            "example": "HV-100A",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "Sort parameters",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "imei_like",
+            "required": false,
+            "in": "query",
+            "description": "IMEI fuzzy search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "licenseNumber_like",
+            "required": false,
+            "in": "query",
+            "description": "License number fuzzy search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model_like",
+            "required": false,
+            "in": "query",
+            "description": "Model fuzzy search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of MIIT licenses.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MIITLicense"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "miit-license"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/miit-licenses/{searchCriteria}": {
+      "get": {
+        "operationId": "getMIITLicense",
+        "summary": "",
+        "description": "Find MIIT license by search criteria",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "description": "Search criteria: MongoDB ObjectId or property:value format (e.g., imei:867322040001234)",
+            "example": "507f1f77bcf86cd799439011",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-fA-F]{24}$",
+                  "example": "507f1f77bcf86cd799439011"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\w+:.+$",
+                  "example": "imei:867322040001234"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The MIIT license with expected search criteria.",
+            "schema": {
+              "example": {
+                "_id": "507f1f77bcf86cd799439011",
+                "imei": "867322040001234",
+                "licenseNumber": "02-A123-201234",
+                "model": "HV-100A",
+                "createAt": "2023-01-01T00:00:00.000Z",
+                "updateAt": "2023-01-01T00:00:00.000Z",
+                "createBy": "507f1f77bcf86cd799439012",
+                "updateBy": "507f1f77bcf86cd799439012"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MIITLicense"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "MIIT license not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "status": 404,
+                    "code": "MIIT_LICENSE_NOT_FOUND",
+                    "message": "MIIT license 507f1f77bcf86cd799439011 not found.",
+                    "details": [
+                      {
+                        "message": "MIIT license 507f1f77bcf86cd799439011 not found.",
+                        "field": "searchCriteria"
+                      }
+                    ],
+                    "timestamp": "2023-01-01T00:00:00.000Z",
+                    "path": "/pms/v1/miit-licenses/507f1f77bcf86cd799439011"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "miit-license"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateMIITLicense",
+        "summary": "",
+        "description": "Update MIIT license",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "description": "Search criteria: MongoDB ObjectId or property:value format (e.g., imei:867322040001234)",
+            "example": "507f1f77bcf86cd799439011",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-fA-F]{24}$",
+                  "example": "507f1f77bcf86cd799439011"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\w+:.+$",
+                  "example": "imei:867322040001234"
+                }
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMIITLicenseDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The MIIT license updated.",
+            "schema": {
+              "example": {
+                "_id": "507f1f77bcf86cd799439011",
+                "imei": "867322040001234",
+                "licenseNumber": "02-A123-201234",
+                "model": "HV-100B",
+                "createAt": "2023-01-01T00:00:00.000Z",
+                "updateAt": "2023-01-01T01:00:00.000Z",
+                "createBy": "507f1f77bcf86cd799439012",
+                "updateBy": "507f1f77bcf86cd799439013"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MIITLicense"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "MIIT license not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "status": 404,
+                    "code": "MIIT_LICENSE_NOT_FOUND",
+                    "message": "MIIT license 507f1f77bcf86cd799439011 not found.",
+                    "details": [
+                      {
+                        "message": "MIIT license 507f1f77bcf86cd799439011 not found.",
+                        "field": "searchCriteria"
+                      }
+                    ],
+                    "timestamp": "2023-01-01T00:00:00.000Z",
+                    "path": "/pms/v1/miit-licenses/507f1f77bcf86cd799439011"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict - IMEI or license number already exists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "status": 409,
+                    "code": "DUPLICATE",
+                    "message": "E11000 duplicate key error collection: haivivi-local.miitlicenses index: imei_1 dup key: { imei: \"867322040001234\" }",
+                    "details": [
+                      {
+                        "message": "E11000 duplicate key error collection: haivivi-local.miitlicenses index: imei_1 dup key: { imei: \"867322040001234\" }",
+                        "field": "imei"
+                      }
+                    ],
+                    "timestamp": "2023-01-01T00:00:00.000Z",
+                    "path": "/pms/v1/miit-licenses/507f1f77bcf86cd799439011"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "miit-license"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteMIITLicense",
+        "summary": "",
+        "description": "Delete MIIT license",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "description": "Search criteria: MongoDB ObjectId or property:value format (e.g., imei:867322040001234)",
+            "example": "507f1f77bcf86cd799439011",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-fA-F]{24}$",
+                  "example": "507f1f77bcf86cd799439011"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\w+:.+$",
+                  "example": "imei:867322040001234"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "MIIT license successfully deleted. No content returned."
+          },
+          "404": {
+            "description": "MIIT license not found."
+          }
+        },
+        "tags": [
+          "miit-license"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pms/v1/products": {
       "post": {
         "operationId": "createProduct",
@@ -5120,6 +5678,18 @@
             }
           },
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "_count",
             "required": false,
             "in": "query",
@@ -5207,18 +5777,6 @@
             "schema": {
               "format": "date-time",
               "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
             }
           },
           {
@@ -6508,6 +7066,18 @@
             }
           },
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -7395,6 +7965,18 @@
             "schema": {
               "format": "date-time",
               "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -9200,6 +9782,99 @@
           "name": {
             "type": "string",
             "description": "资源文件名"
+          }
+        }
+      },
+      "CreateMIITLicenseDto": {
+        "type": "object",
+        "properties": {
+          "imei": {
+            "type": "string",
+            "description": "IMEI (International Mobile Equipment Identity) unique identifier for mobile communication device",
+            "example": "867322040001234"
+          },
+          "licenseNumber": {
+            "type": "string",
+            "description": "MIIT license number",
+            "example": "02-A123-201234"
+          },
+          "model": {
+            "type": "string",
+            "description": "Device model",
+            "example": "HV-100A"
+          }
+        },
+        "required": [
+          "imei",
+          "licenseNumber",
+          "model"
+        ]
+      },
+      "MIITLicense": {
+        "type": "object",
+        "properties": {
+          "imei": {
+            "type": "string",
+            "description": "IMEI (International Mobile Equipment Identity) unique identifier for mobile communication device",
+            "example": "867322040001234"
+          },
+          "licenseNumber": {
+            "type": "string",
+            "description": "MIIT license number",
+            "example": "02-A123-201234"
+          },
+          "model": {
+            "type": "string",
+            "description": "Device model",
+            "example": "HV-100A"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "imei",
+          "licenseNumber",
+          "model",
+          "id"
+        ]
+      },
+      "UpdateMIITLicenseDto": {
+        "type": "object",
+        "properties": {
+          "imei": {
+            "type": "string",
+            "description": "IMEI (International Mobile Equipment Identity) unique identifier for mobile communication device",
+            "example": "867322040001234"
+          },
+          "licenseNumber": {
+            "type": "string",
+            "description": "MIIT license number",
+            "example": "02-A123-201234"
+          },
+          "model": {
+            "type": "string",
+            "description": "Device model",
+            "example": "HV-100A"
           }
         }
       },
