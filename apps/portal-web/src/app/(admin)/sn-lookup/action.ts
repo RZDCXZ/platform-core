@@ -1,9 +1,10 @@
 "use server";
 
+import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PAGE_SIZE } from "@/app/(admin)/sn-lookup/constants";
 import { convertToLocalDateTime } from "@/app/(admin)/sn-lookup/helper";
 import type { DeviceLogWithContent } from "@/app/(admin)/sn-lookup/use-log";
-import { getLoginUserInfo } from "@/app/action";
+import { listDeviceSeriesByPolicy } from "@/app/(admin)/stock/action";
 import { settings } from "@/config/settings";
 import { getGearState } from "@/features/aiot";
 import { type Device, getDeviceBySn } from "@/features/device";
@@ -64,7 +65,8 @@ export interface CardsInfo {
 export const getAllCardInfo = makeAction(
   async (sn: string): Promise<CardsInfo> => {
     // 获取当前用户信息
-    const loginUser = await getLoginUserInfo();
+    const { data: partner } = await getPartnerByCurrentUser();
+
     // 获取 sn 信息
     let serialNumber = null;
     try {
@@ -76,7 +78,13 @@ export const getAllCardInfo = makeAction(
     // 获取设备信息
     const device = await getDeviceBySn(sn).catch(() => ({}) as Device);
 
-    if (!device.id || device.series?.bu !== loginUser.data?.scope) {
+    // 获取有效的设备系列
+    const policy = await listDeviceSeriesByPolicy(
+      [partner?.id || ""],
+      device.series?.id,
+    );
+
+    if (!device.id || policy.data?.length === 0) {
       return {
         deviceInfo: undefined,
         gearInfo: undefined,

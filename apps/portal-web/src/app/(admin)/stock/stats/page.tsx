@@ -6,7 +6,7 @@ import {
   listAllMfrs,
   listAllResellers,
   listAllSellers,
-  listAllSeries,
+  listDeviceSeriesByPolicy,
 } from "@/app/(admin)/stock/action";
 import { toStatsQuery } from "@/app/(admin)/stock/stats/helper";
 import { PageContainer } from "@/components/page-container";
@@ -36,7 +36,9 @@ export default async function StockStatsPage(props: {
 
   let stats: StockTimeline[] = [];
   let latestState: StockTimeline | undefined;
-  const { data: series = [] } = await listAllSeries(partner.loginNsKey);
+  const { data: series = [] } = await listDeviceSeriesByPolicy([
+    partner.id || "",
+  ]);
 
   if (series.length > 0) {
     const timeLineResp = await getStats(toStatsQuery(searchParams, series));

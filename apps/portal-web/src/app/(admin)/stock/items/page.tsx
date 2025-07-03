@@ -6,8 +6,8 @@ import {
   listAllMfrs,
   listAllResellers,
   listAllSellers,
-  listAllSeries,
   listStockItem,
+  listDeviceSeriesByPolicy,
 } from "@/app/(admin)/stock/action";
 import { PageTitle } from "@/components/page-title";
 import type { Device } from "@/features/device";
@@ -34,13 +34,16 @@ async function StockItemListPage(props: {
   }
   let devices: Device[] = [];
   let total = 0;
-  const { data: series = [] } = await listAllSeries(partner.loginNsKey);
+
+  const { data: series = [] } = await listDeviceSeriesByPolicy([
+    partner.id || "",
+  ]);
+
   if (series.length > 0) {
     const deviceResp = await listStockItem(toQuery(searchParams, series));
     devices = deviceResp.data?.result || [];
     total = deviceResp.data?.total || 0;
   }
-
   const { data: resellers = [] } = await listAllResellers();
   const { data: sellers = [] } = await listAllSellers();
   const { data: mfrs = [] } = await listAllMfrs();

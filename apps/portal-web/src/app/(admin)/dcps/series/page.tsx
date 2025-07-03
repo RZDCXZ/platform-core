@@ -1,9 +1,9 @@
 import { lodash } from "@repo/ts-utils/lodash";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
-import { listDeviceSeriesByPartner } from "@/app/(admin)/dcps/series/action";
+import { listDeviceSeriesByPolicy } from "@/app/(admin)/dcps/series/action";
 import { PageTitle } from "@/components/page-title";
-import type { ListDeviceSeriesQuery } from "@/features/device-series";
+import type { ListDeviceSeriesByPolicyQuery } from "@/features/device-series";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
@@ -19,14 +19,14 @@ export const metadata: Metadata = {
 
 const toQuery = (
   searchParams: SearchParamsType,
-  bu: string,
-): ListDeviceSeriesQuery => {
+  scope: string[],
+): ListDeviceSeriesByPolicyQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
   return {
     offset,
     limit,
     ...searchParams,
-    bu,
+    scope,
   };
 };
 
@@ -36,8 +36,8 @@ async function SeriesListPage(props: {
   const searchParams = await props.searchParams;
   const { data: partner } = await getPartnerByCurrentUser();
 
-  const deviceSeriesResp = await listDeviceSeriesByPartner(
-    toQuery(searchParams, partner?.loginNsKey || ""),
+  const deviceSeriesResp = await listDeviceSeriesByPolicy(
+    toQuery(searchParams, [partner?.id || ""]),
   );
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">

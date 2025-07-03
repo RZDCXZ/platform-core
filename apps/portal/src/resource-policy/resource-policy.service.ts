@@ -168,8 +168,16 @@ export class ResourcePolicyService {
             ],
           });
         }
+        const filters: string[] = [];
+        if (deviceSeries.seriesName) {
+          filters.push(`seriesName:${deviceSeries.seriesName}`);
+        }
+        if (deviceSeries.seriesNo) {
+          filters.push(`seriesNo:${deviceSeries.seriesNo}`);
+        }
         return {
           resourceName: deviceSeries.seriesName,
+          filters,
         };
       }
       case ResourcePolicyResourceType.PRODUCT: {
@@ -191,7 +199,6 @@ export class ResourcePolicyService {
             ],
           });
         }
-
         // 生成产品的过滤条件
         const filters: string[] = [];
         if (product.name) {
@@ -467,7 +474,6 @@ export class ResourcePolicyService {
     }
 
     const { resource, resourceType } = resourcePolicy;
-
     // 根据资源类型获取最新的资源信息和filters
     const { resourceName, filters } = await this.checkResource(
       resourceType,

@@ -1,5 +1,5 @@
 import { listCharacters } from "@haivivi/pal-sdk-ts-fetch";
-import { listProducts } from "@haivivi/pms-sdk-ts-fetch";
+import { listDeviceSeries, listProducts } from "@haivivi/pms-sdk-ts-fetch";
 import { HttpStatus, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
@@ -23,6 +23,9 @@ export class ResourcePolicyScheduleService {
 
     // 同步PRODUCT类型的ResourcePolicy
     await this.syncProductResourcePolicies();
+
+    // 同步DEVICE_SERIES类型的ResourcePolicy
+    await this.syncDeviceSeriesPolicies();
   }
 
   async syncCharacterResourcePolicies() {
@@ -62,6 +65,26 @@ export class ResourcePolicyScheduleService {
 
     if (batch.length > 0) {
       await this.batchUpdateProductFilterData(batch);
+    }
+  }
+
+  async syncDeviceSeriesPolicies() {
+    const batchSize = 1000;
+    const cursor = this.resourcePolicyModel
+      .find({ resourceType: ResourcePolicyResourceType.DEVICE_SERIES })
+      .cursor({ batchSize });
+
+    let batch: string[] = [];
+    for await (const { resource } of cursor) {
+      batch.push(resource);
+      if (batch.length >= batchSize) {
+        await this.batchDeviceSeriesFilterData(batch);
+        batch = [];
+      }
+    }
+
+    if (batch.length > 0) {
+      await this.batchDeviceSeriesFilterData(batch);
     }
   }
 
@@ -142,6 +165,48 @@ export class ResourcePolicyScheduleService {
             $set: {
               filters,
               title: product.name,
+            },
+          },
+        },
+      });
+    }
+    ops.length && (await this.resourcePolicyModel.bulkWrite(ops));
+  }
+
+  async batchDeviceSeriesFilterData(deviceSeriesIds: string[]) {
+    const deviceSeriesResponse = await listDeviceSeries({
+      query: {
+        id: deviceSeriesIds,
+        _limit: deviceSeriesIds.length,
+      },
+    });
+
+    if (deviceSeriesResponse.response.status !== HttpStatus.OK) {
+      return;
+    }
+
+    const deviceSeriesdata = deviceSeriesResponse.data;
+    const ops: any[] = [];
+    for (const deviceSeries of deviceSeriesdata) {
+      // 生成设备的的过滤条件
+      const filters: string[] = [];
+      if (deviceSeries.seriesName) {
+        filters.push(`seriesName:${deviceSeries.seriesName}`);
+      }
+      if (deviceSeries.seriesNo) {
+        filters.push(`seriesNo:${deviceSeries.seriesNo}`);
+      }
+
+      ops.push({
+        updateOne: {
+          filter: {
+            resource: deviceSeries.id,
+            resourceType: ResourcePolicyResourceType.DEVICE_SERIES,
+          },
+          update: {
+            $set: {
+              filters,
+              title: deviceSeries.seriesName,
             },
           },
         },
