@@ -1,7 +1,7 @@
 import { IntersectionType, PickType } from "@nestjs/swagger";
 import { IsMongoId, IsNotEmpty, IsObject } from "class-validator";
 
-import { VirtualDeviceDoc } from "src/virtual-device";
+import { VirtualDevice, VirtualDeviceDoc } from "src/virtual-device";
 import { CreateVirtualDeviceDto } from "src/virtual-device/dto/create-virtual-device.dto";
 import { UpdateVirtualDeviceDto } from "src/virtual-device/dto/update-virtual-device.dto";
 
@@ -40,4 +40,11 @@ export class DeviceLogPayloadVdUpdated {
   @IsNotEmpty()
   @IsObject()
   virtualDevice: DeviceLogPayloadVdThinSnapshot;
+
+  /**
+   * 更新前的快照
+   */
+  @IsNotEmpty()
+  @IsObject()
+  beforeUpdatedVirtualDevice: VirtualDevice;
 }
