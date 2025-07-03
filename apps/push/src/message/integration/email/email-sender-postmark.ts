@@ -63,8 +63,33 @@ export class PostmarkEmailSender extends EmailSender {
 
     const resolved = await Promise.all(
       attachments.map(async (att) => {
-        const buffer = await getObject(att.href);
-        if (!buffer) throw new Error(`无法获取附件内容: ${att.href}`);
+        let buffer: Buffer | undefined;
+        try {
+          buffer = await getObject(att.href);
+          if (!buffer) throw new Error(`无法获取附件内容: ${att.href}`);
+        } catch (error) {
+          try {
+            const abortController = new AbortController();
+            const timeoutId = setTimeout(() => abortController.abort(), 30000);
+
+            const response = await fetch(att.href, {
+              signal: abortController.signal,
+            });
+
+            clearTimeout(timeoutId);
+
+            if (!response.ok) {
+              throw new Error(
+                `HTTP请求失败: ${response.status} ${response.statusText}`,
+              );
+            }
+
+            const arrayBuffer = await response.arrayBuffer();
+            buffer = Buffer.from(arrayBuffer);
+          } catch (httpError) {
+            throw httpError;
+          }
+        }
         return {
           Name: att.filename,
           Content: buffer.toString("base64"),

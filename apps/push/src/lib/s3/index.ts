@@ -153,6 +153,12 @@ export const deleteObject = async (fileUrl: string) => {
   const bucket = settings.oss.bucket;
   const prefix = `/${bucket}/`;
   const idx = fileUrl.indexOf(prefix);
+  if (
+    idx === -1 &&
+    (fileUrl.startsWith("http://") || fileUrl.startsWith("https://"))
+  ) {
+    throw new Error("invalid fileUrl");
+  }
   const key = idx !== -1 ? fileUrl.substring(idx + prefix.length) : fileUrl;
   try {
     await client.send(
@@ -176,6 +182,12 @@ export const getObjectMetadata = async (
   const bucket = settings.oss.bucket;
   const prefix = `/${bucket}/`;
   const idx = fileUrl.indexOf(prefix);
+  if (
+    idx === -1 &&
+    (fileUrl.startsWith("http://") || fileUrl.startsWith("https://"))
+  ) {
+    throw new Error("invalid fileUrl");
+  }
   const key = idx !== -1 ? fileUrl.substring(idx + prefix.length) : fileUrl;
   try {
     return await client.send(
@@ -195,18 +207,31 @@ export const getObjectMetadata = async (
  */
 export const getObject = async (
   fileUrl: string,
+  timeout: number = 30000,
 ): Promise<Buffer | undefined> => {
   const bucket = settings.oss.bucket;
   const prefix = `/${bucket}/`;
   const idx = fileUrl.indexOf(prefix);
+  if (
+    idx === -1 &&
+    (fileUrl.startsWith("http://") || fileUrl.startsWith("https://"))
+  ) {
+    throw new Error("invalid fileUrl");
+  }
   const key = idx !== -1 ? fileUrl.substring(idx + prefix.length) : fileUrl;
+
+  const abortController = new AbortController();
+  const timeoutId = setTimeout(() => abortController.abort(), timeout);
+
   try {
     const command = new GetObjectCommand({
       Bucket: bucket,
       Key: lodash.trim(key, "/"),
     });
 
-    const response = await client.send(command);
+    const response = await client.send(command, {
+      abortSignal: abortController.signal,
+    });
     const stream = response.Body;
     if (!stream) {
       throw new Error("Response body is empty");
@@ -220,5 +245,7 @@ export const getObject = async (
     return Buffer.concat(chucks);
   } catch (err) {
     console.error("Error get file:", err);
+  } finally {
+    clearTimeout(timeoutId);
   }
 };
