@@ -3,7 +3,6 @@
 import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
-import { fileTypeMap } from "@/app/(admin)/resources/constant";
 import { DuplicateConfirmDialog } from "@/app/(admin)/resources/resource-duplicate-confirm-dialog";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
@@ -11,6 +10,7 @@ import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
+import { fileTypeMap } from "@/components/upload-with-resource/constants";
 
 import { useCreateResource } from "./use-create-resource";
 
