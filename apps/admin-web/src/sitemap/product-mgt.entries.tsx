@@ -31,6 +31,11 @@ import MaterialEditorPage from 'src/containers/product-mgt/material/material-edi
 import MaterialInfoPage from 'src/containers/product-mgt/material/material-info.page';
 import MaterialListPage from 'src/containers/product-mgt/material/material-list.page';
 import MaterialResourcePage from 'src/containers/product-mgt/material/material-resource.page';
+import MIITLicenseDebugPage from 'src/containers/product-mgt/miit-licenses/miit-license.debug.page';
+import MIITLicenseDetailLayout from 'src/containers/product-mgt/miit-licenses/miit-license.detail.layout';
+import MIITLicenseEditorPage from 'src/containers/product-mgt/miit-licenses/miit-license.editor';
+import MIITLicenseInfoPage from 'src/containers/product-mgt/miit-licenses/miit-license.info.page';
+import MIITLicenseListPage from 'src/containers/product-mgt/miit-licenses/miit-license.page';
 import ProductEditorPage from 'src/containers/product-mgt/product/product-editor.page';
 import ProductInfoPage from 'src/containers/product-mgt/product/product-info.page';
 import ProductListPage from 'src/containers/product-mgt/product/product-list.page';
@@ -46,6 +51,12 @@ const deviceEntires: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <DeviceInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <PlatformDeviceDebugPage /> },
+];
+
+const miitLicenseEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <MIITLicenseInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <MIITLicenseDebugPage /> },
 ];
 
 export const materialsEntires: Entry[] = [
@@ -385,6 +396,52 @@ export const productMgtEntries: Entry[] = [
                 path: 'new',
                 title: '新建',
                 element: <DeviceAddSnPage />,
+              },
+            ],
+          },
+          {
+            title: '工信部入网许可',
+            path: 'miit-licenses',
+            isLeaf: true,
+            children: [
+              { index: true, element: <MIITLicenseListPage /> },
+              {
+                path: ':id',
+                title: '入网许可详情',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `详情`,
+                  },
+                ],
+                element: <MIITLicenseDetailLayout entities={miitLicenseEntries} />,
+                children: miitLicenseEntries,
+              },
+              {
+                path: 'new',
+                title: '新建',
+                element: <MIITLicenseEditorPage />,
+              },
+              {
+                path: 'edit',
+                children: [
+                  {
+                    path: ':id',
+                    crumbRender: (params) => [
+                      {
+                        title: `${params.id.slice(-6)}`,
+                        path: `${params.id}`,
+                      },
+                      {
+                        title: `编辑`,
+                      },
+                    ],
+                    element: <MIITLicenseEditorPage />,
+                  },
+                ],
               },
             ],
           },

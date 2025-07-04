@@ -45,6 +45,7 @@ export * from './mock/website-content';
 export * from './mock/hourly-character-aggregations';
 export * from './mock/hourly-character-aggregations-legancy';
 export * from './mock/access-policy';
+export * from './mock/miit-license';
 type PalUserWithToken = PalUser & {
   token?: string;
 };
