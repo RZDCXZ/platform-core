@@ -1,6 +1,6 @@
 import type { Provider as BaseProvider } from '@haivivi/push-sdk-ts-fetch';
 
-import type { Provider, ProviderStatus, ProviderType, ResetPeriod } from './types';
+import type { Provider, ProviderStatus, ProviderType } from './types';
 
 export function toProvider(provider: BaseProvider): Provider {
   return {
@@ -42,12 +42,6 @@ export const booleanUiList = [
   { value: false, text: '否' },
 ];
 export const toBooleanText = (type: boolean) => booleanUiList.find((item) => item.value === type)?.text;
-export const resetUiList = [
-  { value: 'DAY', text: '每日' },
-  { value: 'MONTH', text: '每月' },
-  { value: 'NEVER', text: '从不' },
-];
-export const toResetText = (type: ResetPeriod) => resetUiList.find((item) => item.value === type)?.text;
 export const encryptionMethodUiList = [
   { value: 'AES256', text: 'AES256' },
   { value: 'RSA2048', text: 'RSA2048' },

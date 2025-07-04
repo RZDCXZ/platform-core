@@ -46,6 +46,14 @@ export class ProjectDoc extends MongoBaseDoc {
   icon?: string;
 
   /**
+   * bundle ID
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  bundleId?: string;
+
+  /**
    * 项目状态
    */
   @IsNotEmpty()

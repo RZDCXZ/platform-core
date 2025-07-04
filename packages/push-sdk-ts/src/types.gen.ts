@@ -291,6 +291,10 @@ export type CreateProjectDto = {
      * 项目图标
      */
     icon?: string;
+    /**
+     * bundle ID
+     */
+    bundleId?: string;
 };
 
 export type CreateProviderDto = {
@@ -542,7 +546,6 @@ export type EmailAttachment = {
 };
 
 export type EmailChannelConfig = {
-    reset: ResetPeriod;
     /**
      * 发件箱
      */
@@ -551,14 +554,6 @@ export type EmailChannelConfig = {
      * 是否启用
      */
     enabled: boolean;
-    /**
-     * 限制配置
-     */
-    limit: number;
-    /**
-     * 已使用数量
-     */
-    used?: number;
 };
 
 export type EmailMsgChannelConfig = {
@@ -809,6 +804,10 @@ export type Project = {
      */
     icon?: string;
     /**
+     * bundle ID
+     */
+    bundleId?: string;
+    /**
      * Entity id
      */
     id: string;
@@ -934,19 +933,10 @@ export type ProviderStatus = 'ENABLED' | 'DISABLED' | 'ERROR';
 export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
 
 export type Quotas = {
-    reset: ResetPeriod;
     /**
      * 渠道类型
      */
     type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH';
-    /**
-     * 限制配置
-     */
-    limit: number;
-    /**
-     * 已使用数量
-     */
-    used: number;
 };
 
 /**
@@ -1005,11 +995,6 @@ export type Recipient = {
     deleteBy?: string;
 };
 
-/**
- * 重置周期
- */
-export type ResetPeriod = 'DAY' | 'MONTH' | 'NEVER';
-
 export type SendTestMessageDto = {
     providerType: 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
     configs?: {
@@ -1020,7 +1005,6 @@ export type SendTestMessageDto = {
 export type providerType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
 
 export type SMSChannelConfig = {
-    reset: ResetPeriod;
     /**
      * 签名配置
      */
@@ -1029,14 +1013,6 @@ export type SMSChannelConfig = {
      * 是否启用
      */
     enabled: boolean;
-    /**
-     * 限制配置
-     */
-    limit: number;
-    /**
-     * 已使用数量
-     */
-    used?: number;
 };
 
 export type SmsMsgChannelConfig = {
@@ -1280,6 +1256,10 @@ export type UpdateProjectDto = {
      * 项目图标
      */
     icon?: string;
+    /**
+     * bundle ID
+     */
+    bundleId?: string;
 };
 
 export type UpdateProviderChannelDto = {
@@ -1330,19 +1310,10 @@ export type UpdateProviderDto = {
 };
 
 export type UpdateProviderQuotasDto = {
-    reset: ResetPeriod;
     /**
      * 渠道类型
      */
     type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH';
-    /**
-     * 限制配置
-     */
-    limit: number;
-    /**
-     * 已使用数量
-     */
-    used: number;
 };
 
 export type UpdateProviderStatusDto = {

@@ -5,6 +5,7 @@ export interface PushProject {
   name: string;
   description?: string;
   icon?: string;
+  bundleId?: string;
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -36,6 +37,7 @@ export interface CreatePushProjectDto {
   name: string;
   description?: string;
   icon?: string;
+  bundleId?: string;
 }
 
 export interface UpdatePushProjectDto {
@@ -44,4 +46,5 @@ export interface UpdatePushProjectDto {
   name?: string;
   description?: string;
   icon?: string;
+  bundleId?: string;
 }

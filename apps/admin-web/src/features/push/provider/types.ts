@@ -4,7 +4,6 @@ export type VendorChannelConfigStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR';
 export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
 export type ProviderStatus = 'ENABLED' | 'DISABLED' | 'ERROR';
 export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH';
-export type ResetPeriod = 'DAY' | 'MONTH' | 'NEVER';
 
 export type IOSPushConfig = {
   environment?: string;
@@ -68,11 +67,8 @@ export type SMSChannelLimits = {
   rateLimitPerMinute?: number;
 };
 export type SMSChannelConfig = {
-  reset: ResetPeriod;
   enabled?: boolean;
   signatures: Array<string>;
-  limit: number;
-  used?: number;
 };
 export type EmailChannelSmtp = {
   host?: string;
@@ -91,11 +87,8 @@ export type EmailChannelLimits = {
   maxRecipients?: number;
 };
 export type EmailChannelConfig = {
-  reset: ResetPeriod;
   outbox: string;
   enabled: boolean;
-  limit: number;
-  used?: number;
 };
 export type InboxChannelConfig = {
   enabled?: boolean;

@@ -1,6 +1,5 @@
 import { Card, Col, Descriptions } from 'antd';
 
-import { toResetText } from 'src/features/push/provider';
 import {
   aliyunSmsConfigKeys,
   hsyunSmsConfigKeys,
@@ -95,15 +94,6 @@ const ChannelConfigCard = ({ title, provider, channelKey, providerType }) => {
     // 所有 EMAIL 渠道通用字段
     if (['NODEMAILER', 'POSTMARK'].includes(providerType)) {
       fields.push(<Descriptions.Item label="发件箱">{config.outbox ?? '--'}</Descriptions.Item>);
-    }
-
-    // 所有渠道通用字段(不包含极光)
-    if (!['JIGUANG'].includes(providerType)) {
-      fields.push(
-        <Descriptions.Item label="限额">{config.limit ?? '--'}</Descriptions.Item>,
-        <Descriptions.Item label="已使用">{config.used ?? '--'}</Descriptions.Item>,
-        <Descriptions.Item label="重置周期">{toResetText(config.reset) ?? '--'}</Descriptions.Item>
-      );
     }
 
     // 所有 appPush 渠道通用字段

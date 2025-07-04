@@ -1,7 +1,7 @@
 import { fakerZH_CN as faker } from '@faker-js/faker';
 
 import { listPushProjects } from 'src/features/push/project';
-import { createProvider, CreateProviderDto, ProviderType, ResetPeriod } from 'src/features/push/provider';
+import { createProvider, CreateProviderDto, ProviderType } from 'src/features/push/provider';
 
 const generateChannelConfigAndExtras = (type: string) => {
   const smsEnabled = faker.datatype.boolean();
@@ -15,10 +15,7 @@ const generateChannelConfigAndExtras = (type: string) => {
 
   // 公共基础配置生成
   const baseChannelConfig = (enabled: boolean) => ({
-    reset: faker.helpers.arrayElement(['DAY', 'MONTH', 'NEVER']) as ResetPeriod,
     enabled,
-    limit: faker.number.int({ min: 1, max: 10000 }),
-    used: faker.number.int({ min: 1, max: 10000 }),
   });
 
   // SMS 类型签名数量

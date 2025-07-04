@@ -18,7 +18,6 @@ import {
 } from "src/sms-template/entities/sms-template.entity";
 
 import { CreateProviderDto } from "./dto/create-provider.dto";
-import { ResetPeriod } from "./entities/channel-config/base-channel-config.entity";
 import { ChannelType } from "./entities/channel-config/channel-config.entity";
 import {
   Provider,
@@ -290,9 +289,6 @@ describe("ProviderService", () => {
         sms: {
           enabled: true,
           signatures: ["test"],
-          limit: 100,
-          used: 10,
-          reset: ResetPeriod.DAY,
         },
       };
       await provider.save();
@@ -301,9 +297,6 @@ describe("ProviderService", () => {
       expect(Array.isArray(quotas)).toBe(true);
       expect(quotas[0]).toMatchObject({
         type: "SMS",
-        limit: 100,
-        used: 10,
-        reset: "DAY",
       });
     });
   });
@@ -317,17 +310,11 @@ describe("ProviderService", () => {
         sms: {
           enabled: true,
           signatures: ["test"],
-          limit: 100,
-          used: 10,
-          reset: ResetPeriod.DAY,
         },
       };
       await provider.save();
       const updateDto = {
         type: ChannelType.SMS,
-        limit: 200,
-        used: 20,
-        reset: ResetPeriod.MONTH,
       };
       const updated = await providerService.updateQuotas(
         provider.id,
@@ -348,9 +335,6 @@ describe("ProviderService", () => {
         sms: {
           enabled: true,
           signatures: ["test"],
-          limit: 100,
-          used: 10,
-          reset: ResetPeriod.DAY,
         },
       };
       await provider.save();
@@ -358,9 +342,6 @@ describe("ProviderService", () => {
         sms: {
           enabled: false,
           signatures: ["updated"],
-          limit: 200,
-          used: 20,
-          reset: ResetPeriod.MONTH,
         },
       };
       const updated = await providerService.updateChannel(

@@ -102,6 +102,9 @@ const PushProjectEditor: React.FC = () => {
           <Form.Item label="项目图标" name="icon">
             <CommonUploader dir="push/project" maxFiles={1} />
           </Form.Item>
+          <Form.Item label="bundle ID" name="bundleId">
+            <Input placeholder="请输入" allowClear />
+          </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>

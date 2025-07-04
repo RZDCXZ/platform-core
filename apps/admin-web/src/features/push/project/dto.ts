@@ -9,6 +9,7 @@ export function toProject(project: BaseProject): PushProject {
     name: project.name,
     description: project.description,
     icon: project.icon,
+    bundleId: project.bundleId,
     id: project.id,
     createAt: project.createAt,
     updateAt: project.updateAt,

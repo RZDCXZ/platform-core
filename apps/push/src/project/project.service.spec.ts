@@ -20,6 +20,7 @@ const mockProject = (key: string): CreateProjectDto => ({
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
+  bundleId: faker.string.alphanumeric(),
   status: ProjectStatus.ENABLED,
   createBy: new ObjectId().toString(),
 });

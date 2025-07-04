@@ -249,9 +249,6 @@ export class ProviderService {
       if (config) {
         quotas.push({
           type,
-          limit: config.limit,
-          used: config.used ?? 0,
-          reset: config.reset,
         });
       }
     }
@@ -263,13 +260,6 @@ export class ProviderService {
     updateQuotasDto: UpdateProviderQuotasDto,
   ): Promise<Quotas> {
     const provider = await this.get(searchCriteria);
-    const channelConfig = provider?.channelConfig || {};
-    const field = channelTypeToField[updateQuotasDto.type];
-    if (field && channelConfig[field]) {
-      channelConfig[field].limit = updateQuotasDto.limit;
-      channelConfig[field].used = updateQuotasDto.used;
-      channelConfig[field].reset = updateQuotasDto.reset;
-    }
     await provider?.save();
     return updateQuotasDto;
   }

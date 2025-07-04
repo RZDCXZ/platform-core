@@ -11,6 +11,7 @@ export const cookPushProjects = async (count: number = 10) => {
         name: faker.company.name(),
         description: faker.lorem.sentence(),
         icon: faker.image.avatar(),
+        bundleId: faker.string.uuid(),
       };
       await createPushProject(dto);
     })

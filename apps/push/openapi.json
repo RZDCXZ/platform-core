@@ -1,5 +1,5 @@
 {
-  "hash": "f0fc2fc58819d4bd871c5fe0ac31269240555f9c6f8db07e0df1a18ad6e00762",
+  "hash": "d1ad2ab8198927ca39f7b7eeffb0bfcf2fa7fbc1e265d3e1fedf1fa8c738de98",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -4199,6 +4199,10 @@
           "icon": {
             "type": "string",
             "description": "项目图标"
+          },
+          "bundleId": {
+            "type": "string",
+            "description": "bundle ID"
           }
         },
         "required": [
@@ -4228,6 +4232,10 @@
           "icon": {
             "type": "string",
             "description": "项目图标"
+          },
+          "bundleId": {
+            "type": "string",
+            "description": "bundle ID"
           },
           "id": {
             "type": "string",
@@ -4289,6 +4297,10 @@
           "icon": {
             "type": "string",
             "description": "项目图标"
+          },
+          "bundleId": {
+            "type": "string",
+            "description": "bundle ID"
           }
         }
       },
@@ -4605,21 +4617,9 @@
           }
         }
       },
-      "ResetPeriod": {
-        "type": "string",
-        "description": "重置周期",
-        "enum": [
-          "DAY",
-          "MONTH",
-          "NEVER"
-        ]
-      },
       "SMSChannelConfig": {
         "type": "object",
         "properties": {
-          "reset": {
-            "$ref": "#/components/schemas/ResetPeriod"
-          },
           "signatures": {
             "description": "签名配置",
             "type": "array",
@@ -4630,29 +4630,16 @@
           "enabled": {
             "type": "boolean",
             "description": "是否启用"
-          },
-          "limit": {
-            "type": "number",
-            "description": "限制配置"
-          },
-          "used": {
-            "type": "number",
-            "description": "已使用数量"
           }
         },
         "required": [
-          "reset",
           "signatures",
-          "enabled",
-          "limit"
+          "enabled"
         ]
       },
       "EmailChannelConfig": {
         "type": "object",
         "properties": {
-          "reset": {
-            "$ref": "#/components/schemas/ResetPeriod"
-          },
           "outbox": {
             "type": "string",
             "description": "发件箱"
@@ -4660,21 +4647,11 @@
           "enabled": {
             "type": "boolean",
             "description": "是否启用"
-          },
-          "limit": {
-            "type": "number",
-            "description": "限制配置"
-          },
-          "used": {
-            "type": "number",
-            "description": "已使用数量"
           }
         },
         "required": [
-          "reset",
           "outbox",
-          "enabled",
-          "limit"
+          "enabled"
         ]
       },
       "InboxChannelConfig": {
@@ -5080,9 +5057,6 @@
       "Quotas": {
         "type": "object",
         "properties": {
-          "reset": {
-            "$ref": "#/components/schemas/ResetPeriod"
-          },
           "type": {
             "description": "渠道类型",
             "enum": [
@@ -5093,29 +5067,15 @@
               "APPPUSH"
             ],
             "type": "string"
-          },
-          "limit": {
-            "type": "number",
-            "description": "限制配置"
-          },
-          "used": {
-            "type": "number",
-            "description": "已使用数量"
           }
         },
         "required": [
-          "reset",
-          "type",
-          "limit",
-          "used"
+          "type"
         ]
       },
       "UpdateProviderQuotasDto": {
         "type": "object",
         "properties": {
-          "reset": {
-            "$ref": "#/components/schemas/ResetPeriod"
-          },
           "type": {
             "description": "渠道类型",
             "enum": [
@@ -5126,21 +5086,10 @@
               "APPPUSH"
             ],
             "type": "string"
-          },
-          "limit": {
-            "type": "number",
-            "description": "限制配置"
-          },
-          "used": {
-            "type": "number",
-            "description": "已使用数量"
           }
         },
         "required": [
-          "reset",
-          "type",
-          "limit",
-          "used"
+          "type"
         ]
       },
       "UpdateProviderChannelDto": {

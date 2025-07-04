@@ -32,7 +32,6 @@ import {
 } from "src/project/entities/project.entity";
 import { ProjectService } from "src/project/project.service";
 import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
-import { ResetPeriod } from "src/provider/entities/channel-config/base-channel-config.entity";
 import {
   ProviderType,
   Provider,
@@ -75,8 +74,6 @@ const mockProvider = (project: string): CreateProviderDto => ({
   channelConfig: {
     email: {
       enabled: true,
-      limit: 100,
-      reset: ResetPeriod.NEVER,
       outbox: faker.string.alphanumeric(),
     },
   },

@@ -1,7 +1,7 @@
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Form, Input, InputNumber, Tooltip } from 'antd';
 
-import { EmailActionRadio, EncryptionMethodSelect, ResetSelect } from 'src/features/push/provider';
+import { EmailActionRadio, EncryptionMethodSelect } from 'src/features/push/provider';
 import {
   aliyunSmsConfigKeys,
   hsyunSmsConfigKeys,
@@ -68,23 +68,6 @@ export const HuoshanyunSmsGroup = ({ prefix }) => (
     >
       <Input placeholder="请输入" allowClear />
     </Form.Item>
-    <Form.Item
-      label="限额"
-      name={['channelConfig', prefix, 'limit']}
-      rules={[{ required: true, message: '请输入限额' }]}
-    >
-      <InputNumber placeholder="请输入" min={0} />
-    </Form.Item>
-    <Form.Item label="已使用" name={['channelConfig', prefix, 'used']}>
-      <InputNumber placeholder="请输入" min={0} />
-    </Form.Item>
-    <Form.Item
-      label="重置周期"
-      name={['channelConfig', prefix, 'reset']}
-      rules={[{ required: true, message: '请选择重置周期' }]}
-    >
-      <ResetSelect placeholder="请选择" allowClear />
-    </Form.Item>
   </>
 );
 
@@ -110,23 +93,6 @@ export const AliyunSmsGroup = ({ prefix }) => (
       rules={[{ required: true, message: '请输入签名' }]}
     >
       <Input placeholder="请输入,以英文逗号分割" allowClear />
-    </Form.Item>
-    <Form.Item
-      label="限额"
-      name={['channelConfig', prefix, 'limit']}
-      rules={[{ required: true, message: '请输入限额' }]}
-    >
-      <InputNumber placeholder="请输入" min={0} />
-    </Form.Item>
-    <Form.Item label="已使用" name={['channelConfig', prefix, 'used']}>
-      <InputNumber placeholder="请输入" min={0} />
-    </Form.Item>
-    <Form.Item
-      label="重置周期"
-      name={['channelConfig', prefix, 'reset']}
-      rules={[{ required: true, message: '请选择重置周期' }]}
-    >
-      <ResetSelect placeholder="请选择" allowClear />
     </Form.Item>
   </>
 );
@@ -182,23 +148,6 @@ export const NodemailerEmailGroup = ({ prefix }) => (
     >
       <Input placeholder="请输入" allowClear />
     </Form.Item>
-    <Form.Item
-      label="限额"
-      name={['channelConfig', prefix, 'limit']}
-      rules={[{ required: true, message: '请输入限额' }]}
-    >
-      <InputNumber placeholder="请输入" min={0} />
-    </Form.Item>
-    <Form.Item label="已使用" name={['channelConfig', prefix, 'used']}>
-      <InputNumber placeholder="请输入" min={0} />
-    </Form.Item>
-    <Form.Item
-      label="重置周期"
-      name={['channelConfig', prefix, 'reset']}
-      rules={[{ required: true, message: '请选择重置周期' }]}
-    >
-      <ResetSelect placeholder="请选择" allowClear />
-    </Form.Item>
   </>
 );
 
@@ -217,23 +166,6 @@ export const PostmarkEmailGroup = ({ prefix }) => (
       rules={[{ required: true, message: '请输入发件箱' }]}
     >
       <Input placeholder="请输入" allowClear />
-    </Form.Item>
-    <Form.Item
-      label="限额"
-      name={['channelConfig', prefix, 'limit']}
-      rules={[{ required: true, message: '请输入限额' }]}
-    >
-      <InputNumber placeholder="请输入" min={0} />
-    </Form.Item>
-    <Form.Item label="已使用" name={['channelConfig', prefix, 'used']}>
-      <InputNumber placeholder="请输入" min={0} />
-    </Form.Item>
-    <Form.Item
-      label="重置周期"
-      name={['channelConfig', prefix, 'reset']}
-      rules={[{ required: true, message: '请选择重置周期' }]}
-    >
-      <ResetSelect placeholder="请选择" allowClear />
     </Form.Item>
   </>
 );
