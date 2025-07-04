@@ -62,6 +62,9 @@ export const settings = env({
   pms: {
     endpoint: "http://localhost:9530",
   },
+  push: {
+    endpoint: "http://localhost:9532",
+  },
   www: {
     endpoint: "http://localhost:3000",
   },

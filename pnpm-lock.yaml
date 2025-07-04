@@ -1086,6 +1086,9 @@ importers:
       '@haivivi/pms-sdk-ts-fetch':
         specifier: workspace:*
         version: link:../../packages/pms-sdk-ts
+      '@haivivi/push-sdk-ts-fetch':
+        specifier: workspace:*
+        version: link:../../packages/push-sdk-ts
       '@hey-api/client-fetch':
         specifier: ^0.5.3
         version: 0.5.7

@@ -60,7 +60,7 @@ export class DeviceService {
     }
 
     // 验证提供商是否属于指定项目
-    if (provider.project.key.toString() !== project.key.toString()) {
+    if (provider.project.key?.toString() !== project.key?.toString()) {
       throw new PreconditionFailedException({
         code: errCodes.PROJECT_NOT_MATCH,
         message: `Provider ${createDto.projectKey} does not belong to project ${createDto.providerKey}.`,
