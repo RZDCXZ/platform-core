@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import dayjs from "@repo/ts-utils/dayjs";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -167,11 +168,20 @@ const useHook = ({
         ? currentPageData.filter((character) => !character.accessPolicy)
         : currentPageData.filter((character) => character.accessPolicy);
 
+    // 固定基准时间，确保批量操作中的时间戳稳定
+    const baseTime = dayjs().unix();
+
     return {
       items: charactersToProcess,
       processItem: async (item: unknown, index: number) => {
         const character = item as CharacterWithAccessPolicy;
-        await setAccessPolicyInSeries(character, seriesId, seriesNo, index);
+        // 传递计算好的 displayOrder，排序在前的更大
+        await setAccessPolicyInSeries(
+          character,
+          seriesId,
+          seriesNo,
+          baseTime - index / 1000,
+        );
       },
     };
   };

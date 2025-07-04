@@ -57,6 +57,7 @@ function ChatTopicTable() {
     showBatchProgressModal,
     closeBatchOperation,
     executeBatchOperation,
+    resetSortList,
   } = useChatTopic();
 
   const chatTopicColumns = getChatTopicColumns({
@@ -154,7 +155,12 @@ function ChatTopicTable() {
 
       <Dialog
         open={showSortChatTopicModal}
-        onOpenChange={setShowSortChatTopicModal}
+        onOpenChange={(open) => {
+          setShowSortChatTopicModal(open);
+          if (!open) {
+            resetSortList();
+          }
+        }}
       >
         <DialogContent className="p-0">
           <DialogHeader>

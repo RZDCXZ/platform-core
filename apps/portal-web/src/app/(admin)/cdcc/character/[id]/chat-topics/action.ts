@@ -87,7 +87,7 @@ export const setAccessPolicyInCharacters = makeAction(
   async (
     chatTopic: ChatTopicWithAccessPolicy,
     characterId: string,
-    index?: number,
+    displayOrder?: number,
   ) => {
     if (chatTopic.accessPolicy) {
       await deleteAccessPolicy(chatTopic.accessPolicy.id);
@@ -97,7 +97,7 @@ export const setAccessPolicyInCharacters = makeAction(
         resourceType: ResourceTypeEnum.CHAT_TOPIC,
         scope: characterId,
         resource: chatTopic.id,
-        displayOrder: dayjs().unix() + (index || 0) / 1000, // 确保 displayOrder 在本次操作中不重复
+        displayOrder: displayOrder ?? dayjs().unix(), // 使用外部传入的 displayOrder 或当前时间
       });
     }
     revalidatePath(routes.apps.cdcc.chatTopics.path(characterId));
@@ -116,14 +116,15 @@ export const setAllAccessPoliciesInCharacters = makeAction(
   ) => {
     if (operation === "put") {
       const chatTopics = input.filter((chatTopic) => !chatTopic.accessPolicy);
+      const baseTime = dayjs().unix();
       await Promise.all(
-        chatTopics.map(async (chatTopic) =>
+        chatTopics.map(async (chatTopic, index) =>
           createAccessPolicy({
             scopeLevel: ScopeLevelEnum.CHARACTER,
             resourceType: ResourceTypeEnum.CHAT_TOPIC,
             scope: characterId,
             resource: chatTopic.id,
-            displayOrder: dayjs().unix(),
+            displayOrder: baseTime - index / 1000,
           }),
         ),
       );
@@ -147,9 +148,10 @@ export const getCharacterName = makeAction(async (id: string) => {
 });
 export const setDisplayOrder = makeAction(
   async (ids: string[], characterId: string) => {
+    const baseTime = dayjs().unix();
     await Promise.all(
       ids.map(async (id, index) =>
-        updateAccessPolicy(id, { displayOrder: dayjs().unix() + index }),
+        updateAccessPolicy(id, { displayOrder: baseTime - index / 1000 }),
       ),
     );
     revalidatePath(routes.apps.cdcc.chatTopics.path(characterId));
@@ -162,7 +164,7 @@ export const listAccessPoliciesWithCharacter = makeAction(
       resourceType: ResourceTypeEnum.CHAT_TOPIC,
       limit: 1000,
       populate: true,
-      sort: "displayOrder",
+      sort: "-displayOrder",
     });
 
     return policies;

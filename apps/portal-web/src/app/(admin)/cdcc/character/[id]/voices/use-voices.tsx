@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import dayjs from "@repo/ts-utils/dayjs";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -120,6 +121,10 @@ const useHook = ({
     }
   };
 
+  const resetSortList = () => {
+    setSortList(accessPolicies);
+  };
+
   const showAllAccessPolicyOperation = (operation?: "put" | "remove") => {
     if (operation) {
       setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
@@ -167,11 +172,19 @@ const useHook = ({
         ? currentPageData.filter((voice) => !voice.accessPolicy)
         : currentPageData.filter((voice) => voice.accessPolicy);
 
+    // 固定基准时间，确保批量操作中的时间戳稳定
+    const baseTime = dayjs().unix();
+
     return {
       items: voicesToProcess,
-      processItem: async (item: unknown) => {
+      processItem: async (item: unknown, index: number) => {
         const voice = item as VoiceWithAccessPolicy;
-        await setAccessPolicyInVoices(voice, characterId);
+        // 传递计算好的 displayOrder，排序在前的更大
+        await setAccessPolicyInVoices(
+          voice,
+          characterId,
+          baseTime - index / 1000,
+        );
       },
     };
   };
@@ -285,6 +298,7 @@ const useHook = ({
     handleSetDisplayOrder,
     setShowSortVoiceModal,
     listedCount,
+    resetSortList,
   };
 };
 

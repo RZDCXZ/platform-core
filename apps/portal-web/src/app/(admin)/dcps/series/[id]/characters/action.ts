@@ -100,7 +100,7 @@ export const setAccessPolicyInSeries = makeAction(
     character: CharacterWithAccessPolicy,
     seriesId: string,
     seriesNo: string,
-    index?: number,
+    displayOrder?: number,
   ) => {
     if (character.accessPolicy) {
       await deleteAccessPolicy(character.accessPolicy.id);
@@ -110,7 +110,7 @@ export const setAccessPolicyInSeries = makeAction(
         resourceType: ResourceTypeEnum.CHARACTER,
         scope: seriesNo,
         resource: character.id,
-        displayOrder: dayjs().unix() + (index || 0) / 1000, // 确保 displayOrder 在本次操作中不重复,
+        displayOrder: displayOrder ?? dayjs().unix(), // 使用外部传入的 displayOrder 或当前时间
       });
     }
     revalidatePath(routes.apps.dcps.series.character.view.path(seriesId));
@@ -124,9 +124,10 @@ export const getDeviceSeriesDetail = makeAction(async (id: string) => {
 
 export const setDisplayOrder = makeAction(
   async (ids: string[], seriesId: string) => {
+    const baseTime = dayjs().unix();
     await Promise.all(
       ids.map(async (id, index) =>
-        updateAccessPolicy(id, { displayOrder: dayjs().unix() + index }),
+        updateAccessPolicy(id, { displayOrder: baseTime - index / 1000 }),
       ),
     );
     revalidatePath(routes.apps.dcps.series.character.view.path(seriesId));
@@ -140,7 +141,7 @@ export const listAccessPoliciesWithCharacter = makeAction(
       resourceType: ResourceTypeEnum.CHARACTER,
       limit: 1000,
       populate: true,
-      sort: "displayOrder",
+      sort: "-displayOrder",
     });
 
     return policies;
