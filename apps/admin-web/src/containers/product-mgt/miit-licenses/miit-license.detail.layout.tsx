@@ -66,7 +66,7 @@ const MIITLicenseDetailLayout: React.FC<MIITLicenseDetailLayoutProps> = ({ entit
     <>
       <DetailLayout
         title={{
-          content: `入网许可: ${miitLicense?.licenseNumber}`,
+          content: `入网许可: ${miitLicense?.id}`,
         }}
         menuItems={menuItems}
         operators={operators}
