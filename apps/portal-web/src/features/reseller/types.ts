@@ -19,7 +19,7 @@ export interface ListResellerQuery {
   limit?: number;
   offset?: number;
   sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
-  id?: string;
+  id?: string[];
   lastOutboundAt?: Date;
   lastOutboundAt_gt?: Date;
   lastOutboundAt_gte?: Date;

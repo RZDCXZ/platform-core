@@ -1,6 +1,5 @@
 "use client";
 
-import { lodash } from "@repo/ts-utils/lodash";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -26,6 +25,8 @@ import {
 } from "@/components/ui/tooltip";
 import type { Resource } from "@/features/resource";
 import type { PresetLabelKey, ResourceLabel } from "@/features/resource-label";
+
+import { type MediaAssetResourceType } from "./media-assets-edit-cell";
 
 export type ResourceSelectType =
   | "image/"
@@ -69,12 +70,14 @@ export function ResourceSelectModal({
   onClose,
   allowedTypes,
   presetLabelKeys = [],
+  currentType,
 }: {
   open: boolean;
   onClose?: () => void;
   onSelcted: ((url: string) => void) | undefined;
   allowedTypes?: ResourceSelectType[]; // ✅ 使用约束类型
   presetLabelKeys?: PresetLabelKey[];
+  currentType?: MediaAssetResourceType;
 }) {
   const modalRef = useRef<HTMLDialogElement | null>(null);
   const [labels, setLabels] = useState<ResourceLabel[]>([]);
@@ -121,24 +124,47 @@ export function ResourceSelectModal({
   useEffect(() => {
     if (!selectedLabelIds.length) return;
     setLoading(true);
-    const [contentNotStartTypes, contentStartTypes] = lodash.partition(
+    let typesToFilter =
       selectedTypes.length > 0
         ? selectedTypes
-        : availableTypes.map((item) => item.value),
-      (item) => item === "other",
-    );
+        : availableTypes.map((item) => item.value);
+    switch (currentType) {
+      case "gif":
+        typesToFilter = ["image/gif"];
+        break;
+      case "image":
+        typesToFilter = ["image/"];
+        break;
+      case "riv":
+        typesToFilter = ["application/rive"];
+        break;
+      case "mp4":
+        typesToFilter = ["video/"];
+        break;
+      default:
+        break;
+    }
+    let contentTypeStart: string[] | undefined;
+    let contentTypeNotStart: string[] | undefined;
+    if (typesToFilter[0] === "other") {
+      // 只查other类型
+      contentTypeStart = undefined;
+      contentTypeNotStart = availableTypes
+        .filter((item) => item.value !== "other")
+        .map((item) => item.value);
+    } else {
+      contentTypeStart = typesToFilter;
+      // image类型时排除gif,mp4,riv
+      if (currentType === "image") {
+        contentTypeNotStart = ["image/gif", "video/", "application/rive"];
+      }
+    }
     listResourceByPartner({
       limit: 1000,
       labelIds: selectedLabelIds,
-      contentTypeNotStart: contentNotStartTypes.length
-        ? availableTypes
-            .filter((item) => item.value !== "other")
-            .map((item) => item.value)
-        : undefined,
-      contentTypeStart: contentStartTypes.length
-        ? contentStartTypes
-        : undefined,
-      nameLike: keywords ? keywords : undefined,
+      contentTypeStart,
+      contentTypeNotStart,
+      nameLike: keywords || undefined,
     })
       .then((res) => {
         setResources(res.data ?? []);
@@ -150,7 +176,7 @@ export function ResourceSelectModal({
       .finally(() => {
         setLoading(false);
       });
-  }, [selectedLabelIds, selectedTypes, keywords, availableTypes]);
+  }, [selectedLabelIds, selectedTypes, keywords, availableTypes, currentType]);
 
   return (
     <Dialog open onOpenChange={onClose}>
