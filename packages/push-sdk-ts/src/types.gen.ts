@@ -55,10 +55,6 @@ export type AppMsgChannelConfig = {
     language: string;
     action?: AppActionType;
     /**
-     * 收件人ID
-     */
-    recipient: string;
-    /**
      * 推送标题
      */
     title: string;
@@ -2334,6 +2330,152 @@ export type RestoreMessageResponse = (Message | {
 
 export type RestoreMessageError = unknown;
 
+export type CreateDeviceData = {
+    body: CreateDeviceDto;
+};
+
+export type CreateDeviceResponse = (Device);
+
+export type CreateDeviceError = unknown;
+
+export type ListDevicesData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 是否只包含已删除的数据
+         */
+        onlyDeleted?: boolean;
+        /**
+         * 项目ID
+         */
+        projectId?: string;
+        /**
+         * 服务商ID
+         */
+        providerId?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 用户 ID
+         */
+        userId?: string;
+        /**
+         * 是否包含已删除的数据
+         */
+        withDeleted?: boolean;
+    };
+};
+
+export type ListDevicesResponse = (Array<Device>);
+
+export type ListDevicesError = unknown;
+
+export type GetDeviceData = {
+    path: {
+        deviceId: string;
+    };
+};
+
+export type GetDeviceResponse = (Device);
+
+export type GetDeviceError = unknown;
+
+export type UpdateDeviceData = {
+    body: UpdateDeviceDto;
+    path: {
+        deviceId: string;
+    };
+};
+
+export type UpdateDeviceResponse = (Device);
+
+export type UpdateDeviceError = unknown;
+
+export type DeleteDeviceData = {
+    body: BaseDeleteDto;
+    path: {
+        deviceId: string;
+    };
+};
+
+export type DeleteDeviceResponse = (void);
+
+export type DeleteDeviceError = unknown;
+
+export type RestoreDeviceData = {
+    path: {
+        deviceId: string;
+    };
+};
+
+export type RestoreDeviceResponse = (Device | {
+    [key: string]: unknown;
+});
+
+export type RestoreDeviceError = unknown;
+
 export type CreateDeliveryRecordData = {
     body: CreateDeliveryRecordDto;
 };
@@ -2543,152 +2685,6 @@ export type RetryDeliveryRecordResponse = (DeliveryRecord | {
 });
 
 export type RetryDeliveryRecordError = unknown;
-
-export type CreateDeviceData = {
-    body: CreateDeviceDto;
-};
-
-export type CreateDeviceResponse = (Device);
-
-export type CreateDeviceError = unknown;
-
-export type ListDevicesData = {
-    query?: {
-        /**
-         * 是否查询总数
-         */
-        _count?: boolean;
-        /**
-         * 分页大小
-         */
-        _limit?: number;
-        /**
-         * 分页偏移
-         */
-        _offset?: number;
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
-        /**
-         * 创建时间大于该时间
-         */
-        createAt_gt?: Date;
-        /**
-         * 创建时间大于等于该时间
-         */
-        createAt_gte?: Date;
-        /**
-         * 创建时间小于该时间
-         */
-        createAt_lt?: Date;
-        /**
-         * 更新时间小于等于该时间
-         */
-        createAt_lte?: Date;
-        /**
-         * 删除时间大于该时间
-         */
-        deleteAt_gt?: Date;
-        /**
-         * 删除时间大于等于该时间
-         */
-        deleteAt_gte?: Date;
-        /**
-         * 删除时间小于该时间
-         */
-        deleteAt_lt?: Date;
-        /**
-         * 删除时间小于等于该时间
-         */
-        deleteAt_lte?: Date;
-        /**
-         * 按id筛选
-         */
-        id?: Array<(string)>;
-        /**
-         * 是否只包含已删除的数据
-         */
-        onlyDeleted?: boolean;
-        /**
-         * 项目ID
-         */
-        projectId?: string;
-        /**
-         * 服务商ID
-         */
-        providerId?: string;
-        /**
-         * 更新时间大于该时间
-         */
-        updateAt_gt?: Date;
-        /**
-         * 更新时间大于等于该时间
-         */
-        updateAt_gte?: Date;
-        /**
-         * 更新时间小于该时间
-         */
-        updateAt_lt?: Date;
-        /**
-         * 更新时间小于等于该时间
-         */
-        updateAt_lte?: Date;
-        /**
-         * 用户 ID
-         */
-        userId?: string;
-        /**
-         * 是否包含已删除的数据
-         */
-        withDeleted?: boolean;
-    };
-};
-
-export type ListDevicesResponse = (Array<Device>);
-
-export type ListDevicesError = unknown;
-
-export type GetDeviceData = {
-    path: {
-        deviceId: string;
-    };
-};
-
-export type GetDeviceResponse = (Device);
-
-export type GetDeviceError = unknown;
-
-export type UpdateDeviceData = {
-    body: UpdateDeviceDto;
-    path: {
-        deviceId: string;
-    };
-};
-
-export type UpdateDeviceResponse = (Device);
-
-export type UpdateDeviceError = unknown;
-
-export type DeleteDeviceData = {
-    body: BaseDeleteDto;
-    path: {
-        deviceId: string;
-    };
-};
-
-export type DeleteDeviceResponse = (void);
-
-export type DeleteDeviceError = unknown;
-
-export type RestoreDeviceData = {
-    path: {
-        deviceId: string;
-    };
-};
-
-export type RestoreDeviceResponse = (Device | {
-    [key: string]: unknown;
-});
-
-export type RestoreDeviceError = unknown;
 
 export type CreateProjectResponseTransformer = (data: any) => Promise<CreateProjectResponse>;
 
@@ -2942,6 +2938,54 @@ export const RecallMessageResponseTransformer: RecallMessageResponseTransformer 
     return data;
 };
 
+export type CreateDeviceResponseTransformer = (data: any) => Promise<CreateDeviceResponse>;
+
+export type DeviceModelResponseTransformer = (data: any) => Device;
+
+export const DeviceModelResponseTransformer: DeviceModelResponseTransformer = data => {
+    if (data?.lastActiveTime) {
+        data.lastActiveTime = new Date(data.lastActiveTime);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.deleteAt) {
+        data.deleteAt = new Date(data.deleteAt);
+    }
+    return data;
+};
+
+export const CreateDeviceResponseTransformer: CreateDeviceResponseTransformer = async (data) => {
+    DeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type ListDevicesResponseTransformer = (data: any) => Promise<ListDevicesResponse>;
+
+export const ListDevicesResponseTransformer: ListDevicesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(DeviceModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetDeviceResponseTransformer = (data: any) => Promise<GetDeviceResponse>;
+
+export const GetDeviceResponseTransformer: GetDeviceResponseTransformer = async (data) => {
+    DeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateDeviceResponseTransformer = (data: any) => Promise<UpdateDeviceResponse>;
+
+export const UpdateDeviceResponseTransformer: UpdateDeviceResponseTransformer = async (data) => {
+    DeviceModelResponseTransformer(data);
+    return data;
+};
+
 export type CreateDeliveryRecordResponseTransformer = (data: any) => Promise<CreateDeliveryRecordResponse>;
 
 export type DeliveryRecordModelResponseTransformer = (data: any) => DeliveryRecord;
@@ -2996,53 +3040,5 @@ export type UpdateDeliveryRecordResponseTransformer = (data: any) => Promise<Upd
 
 export const UpdateDeliveryRecordResponseTransformer: UpdateDeliveryRecordResponseTransformer = async (data) => {
     DeliveryRecordModelResponseTransformer(data);
-    return data;
-};
-
-export type CreateDeviceResponseTransformer = (data: any) => Promise<CreateDeviceResponse>;
-
-export type DeviceModelResponseTransformer = (data: any) => Device;
-
-export const DeviceModelResponseTransformer: DeviceModelResponseTransformer = data => {
-    if (data?.lastActiveTime) {
-        data.lastActiveTime = new Date(data.lastActiveTime);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.deleteAt) {
-        data.deleteAt = new Date(data.deleteAt);
-    }
-    return data;
-};
-
-export const CreateDeviceResponseTransformer: CreateDeviceResponseTransformer = async (data) => {
-    DeviceModelResponseTransformer(data);
-    return data;
-};
-
-export type ListDevicesResponseTransformer = (data: any) => Promise<ListDevicesResponse>;
-
-export const ListDevicesResponseTransformer: ListDevicesResponseTransformer = async (data) => {
-    if (Array.isArray(data)) {
-        data.forEach(DeviceModelResponseTransformer);
-    }
-    return data;
-};
-
-export type GetDeviceResponseTransformer = (data: any) => Promise<GetDeviceResponse>;
-
-export const GetDeviceResponseTransformer: GetDeviceResponseTransformer = async (data) => {
-    DeviceModelResponseTransformer(data);
-    return data;
-};
-
-export type UpdateDeviceResponseTransformer = (data: any) => Promise<UpdateDeviceResponse>;
-
-export const UpdateDeviceResponseTransformer: UpdateDeviceResponseTransformer = async (data) => {
-    DeviceModelResponseTransformer(data);
     return data;
 };

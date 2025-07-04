@@ -208,4 +208,34 @@ export class DeviceService {
       { new: true },
     ).exec();
   }
+
+  /**
+   * 根据用户ID查询最近活跃的设备
+   */
+  async getMostActiveDeviceByUserId(
+    userId: string,
+    projectId?: string,
+    providerId?: string,
+  ): Promise<DeviceDocument | null> {
+    const filter: any = {
+      userId,
+      deleteAt: { $exists: false }, // 只查询未删除的设备
+    };
+
+    if (projectId) {
+      filter.project = projectId;
+    }
+
+    if (providerId) {
+      filter.provider = providerId;
+    }
+
+    // 按活跃时间倒序排序，没有活跃时间的放最后，然后取第一个
+    return this.DeviceModel.findOne(filter)
+      .sort({
+        lastActiveTime: -1, // 活跃时间倒序
+        _id: -1, // 如果活跃时间相同，按创建时间倒序
+      })
+      .exec();
+  }
 }

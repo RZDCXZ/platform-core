@@ -296,8 +296,14 @@ export class MessageService {
           break;
         }
         case ChannelType.APPPUSH: {
-          // App推送不需要特定的provider
-          providerMap.set(channelType, null);
+          // 查找支持App推送的provider
+          const providers = await this.providerService.list({
+            channelType: [ChannelType.APPPUSH],
+            project: projectId,
+            _limit: 1,
+          });
+          const provider = providers.length > 0 ? providers[0] : null;
+          providerMap.set(channelType, provider as Provider | null);
           break;
         }
       }

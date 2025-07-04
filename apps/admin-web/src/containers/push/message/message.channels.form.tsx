@@ -7,6 +7,7 @@ import { toMessageChannelLable } from 'src/features/push/message';
 import { ChannelType } from 'src/features/push/provider';
 
 import { AddContentModal, AddContentModalData } from './message.add-content-modal';
+import AppPushForm from './message.app-push.form';
 import EmailForm from './message.email.form';
 import SMSForm from './message.sms.form';
 
@@ -88,6 +89,7 @@ const subForm: Partial<Record<ChannelType, React.FC<SubFormProps>>> = {
   MKTSMS: SMSForm,
   EMAIL: EmailForm,
   MKTEMAIL: EmailForm,
+  APPPUSH: AppPushForm,
 };
 
 interface FormContentProps {

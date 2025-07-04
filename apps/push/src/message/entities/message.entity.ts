@@ -190,14 +190,6 @@ export class MktEmailMsgChannelConfig extends EmailMsgChannelConfigBase {}
 
 export class AppMsgChannelConfigBase extends MessageChannelConfigBase {
   /**
-   * 收件人ID
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  recipient!: string;
-
-  /**
    * 推送标题
    */
   @IsNotEmpty()

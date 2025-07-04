@@ -4,10 +4,12 @@ import { Link, useOutletContext } from 'react-router-dom';
 
 import { MarkdownPreview } from 'src/components/markdown-editor/preview';
 import {
+  AppMsgChannelConfig,
   EmailMsgChannelConfig,
   MktEmailMsgChannelConfig,
   MktSmsMsgChannelConfig,
   SmsMsgChannelConfig,
+  toAppPushActionText,
   toMessageChannelLable,
   toMessageStatusText,
 } from 'src/features/push/message';
@@ -127,6 +129,28 @@ function MessageInfoPage() {
                       {emailChannel.replyTo && (
                         <Descriptions.Item label="回复地址">{emailChannel.replyTo}</Descriptions.Item>
                       )}
+                    </Descriptions>
+                  </Card>
+                );
+
+              case 'APPPUSH':
+                const appChannel = channel as AppMsgChannelConfig;
+                return (
+                  <Card
+                    key={idx}
+                    className="item"
+                    title={`渠道：${toMessageChannelLable(channel.channelType)}${channel.language ? `（语言：${channel.language}）` : ''}`}
+                    style={{ width: 'calc((100% - 24px)/2)' }}
+                    bodyStyle={{ paddingBottom: 16 }}
+                  >
+                    <Descriptions column={1}>
+                      <Descriptions.Item label="推送标题">{appChannel.title || '--'}</Descriptions.Item>
+                      <Descriptions.Item label="推送内容">{appChannel.content || '--'}</Descriptions.Item>
+                      <Descriptions.Item label="角标数">{appChannel.badge || '--'}</Descriptions.Item>
+                      <Descriptions.Item label="动作">
+                        {toAppPushActionText(appChannel.action) || '--'}
+                      </Descriptions.Item>
+                      <Descriptions.Item label="动作内容">{appChannel.actionContent || '--'}</Descriptions.Item>
                     </Descriptions>
                   </Card>
                 );

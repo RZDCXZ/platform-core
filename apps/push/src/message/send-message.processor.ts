@@ -16,6 +16,7 @@ import {
   DeliveryRecordDocument,
   DeliveryRecordStatus,
 } from "src/delivery-record/entities/delivery-record.entity";
+import { DeviceService } from "src/device/device.service";
 import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import {
@@ -50,6 +51,7 @@ export class SendMessageProcessor {
     @InjectQueue(JOB_SEND_MESSAGE)
     private readonly sendMessageQueue: Queue,
     private readonly smsTemplateService: SMSTemplateService,
+    private readonly deviceService: DeviceService,
   ) {}
 
   @Process(ACTION_SEND_MESSAGE)
@@ -366,7 +368,7 @@ export class SendMessageProcessor {
           await this.pushAppMessage(
             deliveryRecord,
             channelConfig,
-            extras["app"],
+            extras["appPush"],
           );
           break;
         }
@@ -540,10 +542,24 @@ export class SendMessageProcessor {
       throw new Error(error);
     }
 
+    // 查找最近活跃的设备
+    const targetDevice = await this.deviceService.getMostActiveDeviceByUserId(
+      deliveryRecord.recipient.userId,
+      deliveryRecord.project.id,
+      deliveryRecord.provider.id,
+    );
+
+    if (!targetDevice) {
+      const error = "收件人没有注册的设备，无法发送App推送";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+
     try {
-      // 发送App推送
       const sendResult = await sender.send(
-        channelConfig.recipient,
+        targetDevice.deviceToken,
         channelConfig.title,
         channelConfig.content,
         channelConfig.badge,

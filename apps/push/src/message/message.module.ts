@@ -8,6 +8,7 @@ import {
   DeliveryRecord,
   DeliveryRecordSchema,
 } from "src/delivery-record/entities/delivery-record.entity";
+import { DeviceModule } from "src/device/device.module";
 import { ProjectModule } from "src/project/project.module";
 import { ProviderModule } from "src/provider/provider.module";
 import { RecipientModule } from "src/recipient/recipient.module";
@@ -30,6 +31,7 @@ import { SendMessageProcessor } from "./send-message.processor";
         schema: DeliveryRecordSchema,
       },
     ]),
+    DeviceModule,
     ProjectModule,
     ProviderModule,
     SMSTemplateModule,

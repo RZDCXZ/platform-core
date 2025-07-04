@@ -3,7 +3,7 @@ import { ChannelType } from '../provider';
 import { SMSTemplate } from '../sms-template';
 
 export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'REVOKED' | 'EXPIRED' | 'DELETED';
-export type MessagePushActionEnum = 'URL' | 'INTERNAL_ACTION';
+export type MessagePushActionEnum = 'url' | 'internal';
 
 export type AppPushContentAction = {
   type: MessagePushActionEnum;
@@ -92,11 +92,20 @@ export type EmailMsgChannelConfig = MessageChannelConfigBase & {
 
 export type MktEmailMsgChannelConfig = EmailMsgChannelConfig;
 
+export type AppMsgChannelConfig = MessageChannelConfigBase & {
+  title: string;
+  content: string;
+  badge?: number;
+  action?: MessagePushActionEnum;
+  actionContent?: string;
+};
+
 export type MessageChannelConfig =
   | SmsMsgChannelConfig
   | MktSmsMsgChannelConfig
   | EmailMsgChannelConfig
-  | MktEmailMsgChannelConfig;
+  | MktEmailMsgChannelConfig
+  | AppMsgChannelConfig;
 
 export type ChannelLanguageSelection = {
   channelType: ChannelType;

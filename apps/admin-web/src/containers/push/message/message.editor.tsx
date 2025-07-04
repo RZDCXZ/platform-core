@@ -207,6 +207,15 @@ const MessageEditor: React.FC = () => {
                 fromName: item.fromName,
                 replyTo: item.replyTo,
               };
+            case 'APPPUSH':
+              return {
+                ...baseConfig,
+                title: item.title,
+                content: item.content,
+                badge: item.badge,
+                action: item.action,
+                actionContent: item.actionContent,
+              };
             default:
               return baseConfig;
           }
