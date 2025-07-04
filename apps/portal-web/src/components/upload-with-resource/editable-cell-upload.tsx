@@ -77,6 +77,7 @@ export function EditableCellUploadWithResource({
             setShowResourceSelectModal(false);
           }}
           onSelcted={(url) => {
+            setShowResourceSelectModal(false);
             onSelectedRef.current?.(url);
           }}
           open={showResourceSelectModal}
