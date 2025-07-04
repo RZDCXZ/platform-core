@@ -60,6 +60,7 @@ import { cookPushMessages } from 'src/features/mock/mock/push/message';
 import { cookPushProjects } from 'src/features/mock/mock/push/project';
 import { cookPushProviders } from 'src/features/mock/mock/push/provider';
 import { cookRecipients } from 'src/features/mock/mock/push/recipient';
+import { cookSMSSignatures } from 'src/features/mock/mock/push/sms-signature';
 import { cookSMSTemplates } from 'src/features/mock/mock/push/sms-template';
 import { cookResource } from 'src/features/mock/mock/resource';
 import { cookResourcePolicy } from 'src/features/mock/mock/resource-policy';
@@ -243,6 +244,12 @@ const initState: State = {
       name: '初始化 PUSH 短信模版',
       status: 'waiting',
       handle: cookSMSTemplates,
+    },
+    {
+      id: 'init-push-sms-templates',
+      name: '初始化 PUSH 短信签名',
+      status: 'waiting',
+      handle: cookSMSSignatures,
     },
     {
       id: 'init-push-messages',

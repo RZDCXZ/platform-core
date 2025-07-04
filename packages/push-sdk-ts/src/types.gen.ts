@@ -349,6 +349,29 @@ export type CreateRecipientDto = {
     lang?: Array<(string)>;
 };
 
+export type CreateSMSSignatureDto = {
+    /**
+     * 项目ID
+     */
+    projectId: string;
+    /**
+     * 提供商ID
+     */
+    providerId: string;
+    /**
+     * 短信签名名称
+     */
+    name: string;
+    /**
+     * 提供商侧的签名ID
+     */
+    signatureId: string;
+    /**
+     * 短信签名描述
+     */
+    description: string;
+};
+
 export type CreateSMSTemplateDto = {
     type: SMSTemplateType;
     /**
@@ -1031,6 +1054,57 @@ export type SmsMsgChannelConfig = {
     signature: string;
 };
 
+export type SMSSignature = {
+    /**
+     * 项目
+     */
+    project: (Project);
+    /**
+     * 提供商
+     */
+    provider: (Provider);
+    /**
+     * 短信签名名称
+     */
+    name: string;
+    /**
+     * 提供商侧的签名ID
+     */
+    signatureId: string;
+    /**
+     * 短信签名描述
+     */
+    description: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+};
+
 export type SMSTemplate = {
     type: SMSTemplateType;
     /**
@@ -1341,6 +1415,29 @@ export type UpdateRecipientDto = {
      * 语言
      */
     lang?: Array<(string)>;
+};
+
+export type UpdateSMSSignatureDto = {
+    /**
+     * 项目ID
+     */
+    projectId?: string;
+    /**
+     * 提供商ID
+     */
+    providerId?: string;
+    /**
+     * 短信签名名称
+     */
+    name?: string;
+    /**
+     * 提供商侧的签名ID
+     */
+    signatureId?: string;
+    /**
+     * 短信签名描述
+     */
+    description?: string;
 };
 
 export type UpdateSMSTemplateDto = {
@@ -1919,6 +2016,156 @@ export type UpdateProviderChannelResponse = (Provider | {
 });
 
 export type UpdateProviderChannelError = unknown;
+
+export type CreateSmsSignatureData = {
+    body: CreateSMSSignatureDto;
+};
+
+export type CreateSmsSignatureResponse = (SMSSignature);
+
+export type CreateSmsSignatureError = unknown;
+
+export type ListSmsSignaturesData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
+         * ID
+         */
+        id?: Array<(string)>;
+        /**
+         * 短信签名名称
+         */
+        name?: string;
+        /**
+         * 签名名称 模糊查询
+         */
+        name_like?: string;
+        /**
+         * 是否只包含已删除的数据
+         */
+        onlyDeleted?: boolean;
+        /**
+         * 项目ID
+         */
+        projectId?: string;
+        /**
+         * 提供商ID
+         */
+        providerId?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 是否包含已删除的数据
+         */
+        withDeleted?: boolean;
+    };
+};
+
+export type ListSmsSignaturesResponse = (Array<SMSSignature>);
+
+export type ListSmsSignaturesError = unknown;
+
+export type GetSmsSignatureData = {
+    path: {
+        smsSignatureId: string;
+    };
+};
+
+export type GetSmsSignatureResponse = (SMSSignature);
+
+export type GetSmsSignatureError = unknown;
+
+export type UpdateSmsSignatureData = {
+    body: UpdateSMSSignatureDto;
+    path: {
+        smsSignatureId: string;
+    };
+};
+
+export type UpdateSmsSignatureResponse = (SMSSignature);
+
+export type UpdateSmsSignatureError = unknown;
+
+export type DeleteSmsSignatureData = {
+    body: BaseDeleteDto;
+    path: {
+        smsSignatureId: string;
+    };
+};
+
+export type DeleteSmsSignatureResponse = (void);
+
+export type DeleteSmsSignatureError = unknown;
+
+export type RestoreSmsSignatureData = {
+    path: {
+        smsSignatureId: string;
+    };
+};
+
+export type RestoreSmsSignatureResponse = (SMSSignature | {
+    [key: string]: unknown;
+});
+
+export type RestoreSmsSignatureError = unknown;
 
 export type CreateRecipientData = {
     body: CreateRecipientDto;
@@ -2796,6 +3043,51 @@ export type UpdateProviderStatusResponseTransformer = (data: any) => Promise<Upd
 
 export const UpdateProviderStatusResponseTransformer: UpdateProviderStatusResponseTransformer = async (data) => {
     ProviderModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateSmsSignatureResponseTransformer = (data: any) => Promise<CreateSmsSignatureResponse>;
+
+export type SMSSignatureModelResponseTransformer = (data: any) => SMSSignature;
+
+export const SMSSignatureModelResponseTransformer: SMSSignatureModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.deleteAt) {
+        data.deleteAt = new Date(data.deleteAt);
+    }
+    return data;
+};
+
+export const CreateSmsSignatureResponseTransformer: CreateSmsSignatureResponseTransformer = async (data) => {
+    SMSSignatureModelResponseTransformer(data);
+    return data;
+};
+
+export type ListSmsSignaturesResponseTransformer = (data: any) => Promise<ListSmsSignaturesResponse>;
+
+export const ListSmsSignaturesResponseTransformer: ListSmsSignaturesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(SMSSignatureModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetSmsSignatureResponseTransformer = (data: any) => Promise<GetSmsSignatureResponse>;
+
+export const GetSmsSignatureResponseTransformer: GetSmsSignatureResponseTransformer = async (data) => {
+    SMSSignatureModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateSmsSignatureResponseTransformer = (data: any) => Promise<UpdateSmsSignatureResponse>;
+
+export const UpdateSmsSignatureResponseTransformer: UpdateSmsSignatureResponseTransformer = async (data) => {
+    SMSSignatureModelResponseTransformer(data);
     return data;
 };
 

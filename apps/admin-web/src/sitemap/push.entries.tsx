@@ -32,6 +32,11 @@ import RecipientInfoPage from 'src/containers/push/recipient/recipient-info.page
 import RecipientListPage from 'src/containers/push/recipient/recipient-list.page';
 import RecipientDetailLayout from 'src/containers/push/recipient/recipient.detail.layout';
 import RecipientEditor from 'src/containers/push/recipient/recipient.editor';
+import SMSSignatureDebugPage from 'src/containers/push/sms-signature/sms-signature-debug.page';
+import SMSSignatureInfoPage from 'src/containers/push/sms-signature/sms-signature-info.page';
+import SMSSignatureListPage from 'src/containers/push/sms-signature/sms-signature-list.page';
+import SMSSignatureDetailLayout from 'src/containers/push/sms-signature/sms-signature.detail.layout';
+import SMSSignatureEditor from 'src/containers/push/sms-signature/sms-signature.editor';
 import SMSTemplateDebugPage from 'src/containers/push/sms-template/sms-template-debug.page';
 import SMSTemplateInfoPage from 'src/containers/push/sms-template/sms-template-info.page';
 import SMSTemplateListPage from 'src/containers/push/sms-template/sms-template-list.page';
@@ -74,7 +79,11 @@ const smsTemplateEntries: Entry[] = [
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <SMSTemplateInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <SMSTemplateDebugPage /> },
 ];
-
+const smsSignatureEntries: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <SMSSignatureInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <SMSSignatureDebugPage /> },
+];
 export const pushEntries: Entry[] = [
   {
     title: 'Push',
@@ -425,6 +434,52 @@ export const pushEntries: Entry[] = [
             ],
             element: <RecipientDetailLayout entities={recipientEntries} />,
             children: recipientEntries,
+          },
+        ],
+      },
+
+      {
+        title: '短信签名管理',
+        path: 'sms-signatures',
+        isLeaf: true,
+        children: [
+          { index: true, element: <SMSSignatureListPage /> },
+          {
+            path: 'new',
+            title: '新建',
+            element: <SMSSignatureEditor />,
+          },
+          {
+            path: 'edit',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <SMSSignatureEditor />,
+              },
+            ],
+          },
+          {
+            path: ':id',
+            crumbRender: (params) => [
+              {
+                title: `${params.id.slice(-6)}`,
+                path: `${params.id}`,
+              },
+              {
+                title: `详情`,
+              },
+            ],
+            element: <SMSSignatureDetailLayout entities={smsSignatureEntries} />,
+            children: smsSignatureEntries,
           },
         ],
       },

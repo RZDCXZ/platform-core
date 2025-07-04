@@ -19,6 +19,7 @@ export enum ProjectGuardModule {
   PROVIDER = "PROVIDER",
   RECIPIENT = "RECIPIENT",
   SMS_TEMPLATE = "SMS_TEMPLATE",
+  SMS_SIGNATURE = "SMS_SIGNATURE",
 }
 
 type ProjectGuardOptions = {
@@ -74,6 +75,22 @@ export class ProjectGuard implements CanActivate {
         if (!projectId) {
           const smsTemplate = lodash.get(request, "state.smsTemplate");
           projectId = smsTemplate?.project?.id;
+        }
+
+        if (request.body.providerId) {
+          const provider = lodash.get(request, "state.provider");
+          if (provider.project.id !== projectId) {
+            errorFields.push("providerId");
+          }
+        }
+
+        break;
+      }
+      case ProjectGuardModule.SMS_SIGNATURE: {
+        projectId = request.body.projectId;
+        if (!projectId) {
+          const smsSignature = lodash.get(request, "state.smsSignature");
+          projectId = smsSignature?.project?.id;
         }
 
         if (request.body.providerId) {
