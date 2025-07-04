@@ -115,6 +115,7 @@ export function FormUploadWithResource<T extends FieldValues>({
             onSelectedRef.current?.(url);
           }}
           open={showResourceSelectModal}
+          currentType={assetType}
         />
       ) : null}
       {showMediaAssetsInfoModal && showInfoEdit ? (
