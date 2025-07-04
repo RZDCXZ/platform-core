@@ -276,12 +276,14 @@ export const listDeviceLogsByTimelineAction = makeAction(
 export const listLogsAction = makeAction(
   async ({
     gearIds,
+    sn,
     sort = "-createAt",
     type,
     datetime,
     limit = PAGE_SIZE,
   }: {
     gearIds?: string[];
+    sn: string;
     sort?: ListDeviceLogsByTimelineQuery["sort"];
     type?: DeviceLogType[];
     datetime?: Date;
@@ -290,6 +292,26 @@ export const listLogsAction = makeAction(
     logsWithContent: DeviceLogWithContent[];
     localDateTime?: string;
   }> => {
+    // 获取当前用户信息
+    const { data: partner } = await getPartnerByCurrentUser();
+
+    // 通过 sn 检查权限
+    const device = await getDeviceBySn(sn).catch(() => undefined);
+    if (device?.series?.id) {
+      const policy = await listDeviceSeriesByPolicy(
+        [partner?.id || ""],
+        device.series.id,
+      );
+
+      // 如果没有权限，返回空数据
+      if (policy.data?.length === 0) {
+        return {
+          logsWithContent: [],
+          localDateTime: undefined,
+        };
+      }
+    }
+
     let timeQuery = {};
     if (datetime) {
       const isDesc = sort !== "createAt";
@@ -320,6 +342,11 @@ export const listLogsAction = makeAction(
       logsWithContent,
       localDateTime,
     };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.sn.view],
+    },
   },
 );
 
