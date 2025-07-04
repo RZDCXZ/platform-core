@@ -84,6 +84,7 @@ export function ResourceSelectModal({
   const [resources, setResources] = useState<Resource[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [previewingId, setPreviewingId] = useState<string | null>(null);
+  const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const availableTypes = useMemo(
     () =>
       allowedTypes
@@ -262,12 +263,27 @@ export function ResourceSelectModal({
                           controllPreview
                           file={item.url || ""}
                           onClick={() => {
-                            setPreviewingId(item.id);
+                            if (clickTimeoutRef.current) return;
+                            const timeout = setTimeout(() => {
+                              setPreviewingId(item.id);
+                              clickTimeoutRef.current = null;
+                            }, 200);
+                            clickTimeoutRef.current = timeout;
                           }}
                           onClosePreview={() => {
-                            setPreviewingId(null);
+                            setTimeout(() => {
+                              setPreviewingId(null);
+                              if (clickTimeoutRef.current) {
+                                clearTimeout(clickTimeoutRef.current);
+                                clickTimeoutRef.current = null;
+                              }
+                            }, 0);
                           }}
                           onDoubleClick={() => {
+                            if (clickTimeoutRef.current) {
+                              clearTimeout(clickTimeoutRef.current);
+                              clickTimeoutRef.current = null;
+                            }
                             modalRef.current?.close();
                             onSelcted?.(item.url || "");
                           }}

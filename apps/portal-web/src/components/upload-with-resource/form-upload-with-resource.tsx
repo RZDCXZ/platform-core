@@ -111,6 +111,7 @@ export function FormUploadWithResource<T extends FieldValues>({
             setShowResourceSelectModal(false);
           }}
           onSelcted={(url) => {
+            setShowResourceSelectModal(false);
             onSelectedRef.current?.(url);
           }}
           open={showResourceSelectModal}
