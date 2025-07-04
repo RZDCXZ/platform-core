@@ -30,7 +30,7 @@ export const toResourcePolicyScopeLevelText = (scopeLevel: ResourcePolicyScopeLe
 export const resourcePolicyResourceTypeUiList = [
   { value: 'DEVICE_SERIES', text: '设备系列' },
   { value: 'PRODUCT', text: '产品' },
-  { value: 'DEVICE', text: '设备' },
+  { value: 'RESELLER', text: '经销商' },
   { value: 'CHARACTER', text: '角色' },
 ];
 
@@ -57,8 +57,8 @@ export const toResourcePolicyResourceUrl = (resourceType: ResourcePolicyResource
   if (resourceType === 'PRODUCT') {
     return `/product-mgt/products/info/${id}`;
   }
-  if (resourceType === 'DEVICE') {
-    return `/product-mgt/devices/devices-list/${id}/info`;
+  if (resourceType === 'RESELLER') {
+    return `/product-mgt/settings/reseller/${id}/info`;
   }
 
   return null;

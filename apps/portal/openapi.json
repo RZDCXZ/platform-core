@@ -1,5 +1,5 @@
 {
-  "hash": "546e345b96d5c5388fe92158b1e5af520ae8d5ce1cf59651bea2f5cb74e0ed09",
+  "hash": "0f5a3301296163a23f00454bdf90d0140a3fcabc55bbac8544d221e9fb0ce839",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -2963,7 +2963,7 @@
         "enum": [
           "DEVICE_SERIES",
           "PRODUCT",
-          "DEVICE",
+          "RESELLER",
           "CHARACTER"
         ]
       },
@@ -3107,7 +3107,7 @@
           "product": {
             "type": "object"
           },
-          "device": {
+          "reseller": {
             "type": "object"
           },
           "id": {

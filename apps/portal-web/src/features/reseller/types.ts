@@ -19,7 +19,7 @@ export interface ListResellerQuery {
   limit?: number;
   offset?: number;
   sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
-  id?: string;
+  id?: string[];
   lastOutboundAt?: Date;
   lastOutboundAt_gt?: Date;
   lastOutboundAt_gte?: Date;
@@ -39,4 +39,7 @@ export interface UpdateResellerDto {
   name?: string;
   description?: string;
   bu?: string;
+}
+export interface ListResellerByPolicyQuery extends ListResellerQuery {
+  scope: string;
 }

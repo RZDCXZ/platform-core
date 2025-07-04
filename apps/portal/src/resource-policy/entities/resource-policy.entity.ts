@@ -22,7 +22,7 @@ export enum ResourcePolicyScopeLevel {
 export enum ResourcePolicyResourceType {
   DEVICE_SERIES = "DEVICE_SERIES",
   PRODUCT = "PRODUCT",
-  DEVICE = "DEVICE",
+  RESELLER = "RESELLER",
   CHARACTER = "CHARACTER",
 }
 
@@ -33,7 +33,7 @@ export const ResourcePolicyScopeLevelText = {
 export const ResourcePolicyResourceTypeText = {
   [ResourcePolicyResourceType.DEVICE_SERIES]: "设备系列",
   [ResourcePolicyResourceType.PRODUCT]: "产品",
-  [ResourcePolicyResourceType.DEVICE]: "设备",
+  [ResourcePolicyResourceType.RESELLER]: "经销商",
   [ResourcePolicyResourceType.CHARACTER]: "角色",
 };
 

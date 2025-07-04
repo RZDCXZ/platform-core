@@ -126,7 +126,7 @@ export async function syncResourcePolicy(id: string): Promise<void> {
 export const resourcePolicyApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DEVICE_SERIES_NOT_FOUND: { resource: '设备系列资源不存在' },
   PRODUCT_NOT_FOUND: { resource: '产品资源不存在' },
-  DEVICE_NOT_FOUND: { resource: '设备资源不存在' },
+  RESELLER_NOT_FOUND: { resource: '经销商资源不存在' },
   CHARACTER_NOT_FOUND: { resource: '角色资源不存在' },
   PARTNER_NOT_FOUND: { scope: '输入的合作伙伴不存在' },
   DUPLICATE: {

@@ -14,7 +14,7 @@ import { pal, pms } from 'src/services';
 export const cookResourcePolicy = async (count: number = 30) => {
   const charactors = (await pal.listCharacters({ _limit: 100 })).data;
   const deviceSeries = (await pms.listDeviceSeries({ _limit: 100 })).data;
-  const devices = (await pms.listDevices({ _limit: 100 })).data;
+  const resellers = (await pms.listReseller({ _limit: 100 })).data;
   const products = (await pms.listProducts({ _limit: 100 })).data;
   const { result: partners } = await listPartners({ limit: 100 });
 
@@ -30,7 +30,7 @@ export const cookResourcePolicy = async (count: number = 30) => {
     const resourceType: ResourcePolicyResourceType = faker.helpers.arrayElement([
       'DEVICE_SERIES',
       'PRODUCT',
-      'DEVICE',
+      'RESELLER',
       'CHARACTER',
     ]);
     if (resourceType === 'CHARACTER') {
@@ -39,8 +39,8 @@ export const cookResourcePolicy = async (count: number = 30) => {
       resource = faker.helpers.arrayElement(deviceSeries).id;
     } else if (resourceType === 'PRODUCT') {
       resource = faker.helpers.arrayElement(products).id;
-    } else if (resourceType === 'DEVICE') {
-      resource = faker.helpers.arrayElement(devices).id;
+    } else if (resourceType === 'RESELLER') {
+      resource = faker.helpers.arrayElement(resellers).id;
     }
 
     let scope: string | undefined;

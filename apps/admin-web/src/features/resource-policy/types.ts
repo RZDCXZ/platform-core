@@ -1,5 +1,5 @@
 export type ResourcePolicyScopeLevel = 'PARTNER';
-export type ResourcePolicyResourceType = 'DEVICE_SERIES' | 'PRODUCT' | 'DEVICE' | 'CHARACTER';
+export type ResourcePolicyResourceType = 'DEVICE_SERIES' | 'PRODUCT' | 'RESELLER' | 'CHARACTER';
 
 export interface ResourcePolicy {
   scopeLevel: ResourcePolicyScopeLevel;

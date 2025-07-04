@@ -1,5 +1,9 @@
 import { listCharacters } from "@haivivi/pal-sdk-ts-fetch";
-import { listDeviceSeries, listProducts } from "@haivivi/pms-sdk-ts-fetch";
+import {
+  listDeviceSeries,
+  listProducts,
+  listReseller,
+} from "@haivivi/pms-sdk-ts-fetch";
 import { HttpStatus, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
@@ -26,6 +30,9 @@ export class ResourcePolicyScheduleService {
 
     // 同步DEVICE_SERIES类型的ResourcePolicy
     await this.syncDeviceSeriesPolicies();
+
+    // 同步RESELLER类型的ResourcePolicy
+    await this.syncResellerPolicies();
   }
 
   async syncCharacterResourcePolicies() {
@@ -85,6 +92,24 @@ export class ResourcePolicyScheduleService {
 
     if (batch.length > 0) {
       await this.batchDeviceSeriesFilterData(batch);
+    }
+  }
+  async syncResellerPolicies() {
+    const batchSize = 1000;
+    const cursor = this.resourcePolicyModel
+      .find({ resourceType: ResourcePolicyResourceType.RESELLER })
+      .cursor({ batchSize });
+
+    let batch: string[] = [];
+    for await (const { resource } of cursor) {
+      batch.push(resource);
+      if (batch.length >= batchSize) {
+        await this.batchResellerFilterData(batch);
+        batch = [];
+      }
+    }
+    if (batch.length > 0) {
+      await this.batchResellerFilterData(batch);
     }
   }
 
@@ -207,6 +232,41 @@ export class ResourcePolicyScheduleService {
             $set: {
               filters,
               title: deviceSeries.seriesName,
+            },
+          },
+        },
+      });
+    }
+    ops.length && (await this.resourcePolicyModel.bulkWrite(ops));
+  }
+  async batchResellerFilterData(resellerIds: string[]) {
+    const resellerResponse = await listReseller({
+      query: {
+        id: resellerIds,
+        _limit: resellerIds.length,
+      },
+    });
+    if (resellerResponse.response.status !== HttpStatus.OK) {
+      return;
+    }
+    const resellerdata = resellerResponse.data;
+    const ops: any[] = [];
+    for (const resellers of resellerdata) {
+      // 生成经销商的的过滤条件
+      const filters: string[] = [];
+      if (resellers.name) {
+        filters.push(`name:${resellers.name}`);
+      }
+      ops.push({
+        updateOne: {
+          filter: {
+            resource: resellers.id,
+            resourceType: ResourcePolicyResourceType.RESELLER,
+          },
+          update: {
+            $set: {
+              filters,
+              title: resellers.name,
             },
           },
         },

@@ -1,11 +1,11 @@
 import { getCharacter, listCharacters } from "@haivivi/pal-sdk-ts-fetch";
 import {
-  getDevice,
   getDeviceSeries,
   getProduct,
-  listDevices,
+  getReseller,
   listDeviceSeries,
   listProducts,
+  listReseller,
 } from "@haivivi/pms-sdk-ts-fetch";
 import { HttpStatus, Injectable, NotFoundException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
@@ -219,27 +219,32 @@ export class ResourcePolicyService {
           filters,
         };
       }
-      case ResourcePolicyResourceType.DEVICE: {
-        let device;
+      case ResourcePolicyResourceType.RESELLER: {
+        let reseller;
         try {
-          const deviceRes = await getDevice({
-            path: { deviceIdOrSN: resourceId },
+          const resellerRes = await getReseller({
+            path: { resellerId: resourceId },
           });
-          device = deviceRes.data;
+          reseller = resellerRes.data;
         } catch (error) {
           throw new NotFoundException({
-            code: errCodes.DEVICE_NOT_FOUND,
-            message: `Device ${resourceId} not found.`,
+            code: errCodes.RESELLER_NOT_FOUND,
+            message: `Reseller ${resourceId} not found.`,
             details: [
               {
                 field: "resource",
-                message: `Device ${resourceId} not found.`,
+                message: `Reseller ${resourceId} not found.`,
               },
             ],
           });
         }
+        const filters: string[] = [];
+        if (reseller.name) {
+          filters.push(`name:${reseller.name}`);
+        }
         return {
-          resourceName: device.name,
+          resourceName: reseller.name,
+          filters,
         };
       }
     }
@@ -305,7 +310,7 @@ export class ResourcePolicyService {
       const characterIds: string[] = [];
       const deviceSeriesIds: string[] = [];
       const productIds: string[] = [];
-      const deviceIds: string[] = [];
+      const resellerIds: string[] = [];
 
       result.forEach((v) => {
         if (v.resourceType === ResourcePolicyResourceType.CHARACTER) {
@@ -316,53 +321,55 @@ export class ResourcePolicyService {
           deviceSeriesIds.push(v.resource);
         } else if (v.resourceType === ResourcePolicyResourceType.PRODUCT) {
           productIds.push(v.resource);
-        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE) {
-          deviceIds.push(v.resource);
+        } else if (v.resourceType === ResourcePolicyResourceType.RESELLER) {
+          resellerIds.push(v.resource);
         }
       });
 
-      const [characters, deviceSeries, products, devices] = await Promise.all([
-        characterIds.length > 0
-          ? listCharacters({
-              query: {
-                id: characterIds,
-                _limit: characterIds.length,
-              },
-            }).then((response) =>
-              response.response.status === HttpStatus.OK ? response.data : [],
-            )
-          : [],
-        deviceSeriesIds.length > 0
-          ? listDeviceSeries({
-              query: {
-                id: deviceSeriesIds,
-                _limit: deviceSeriesIds.length,
-              },
-            }).then((response) =>
-              response.response.status === HttpStatus.OK ? response.data : [],
-            )
-          : [],
-        productIds.length > 0
-          ? listProducts({
-              query: {
-                id: productIds,
-                _limit: productIds.length,
-              },
-            }).then((response) =>
-              response.response.status === HttpStatus.OK ? response.data : [],
-            )
-          : [],
-        deviceIds.length > 0
-          ? listDevices({
-              query: {
-                id: deviceIds,
-                _limit: deviceIds.length,
-              },
-            }).then((response) =>
-              response.response.status === HttpStatus.OK ? response.data : [],
-            )
-          : [],
-      ]);
+      const [characters, deviceSeries, products, resellers] = await Promise.all(
+        [
+          characterIds.length > 0
+            ? listCharacters({
+                query: {
+                  id: characterIds,
+                  _limit: characterIds.length,
+                },
+              }).then((response) =>
+                response.response.status === HttpStatus.OK ? response.data : [],
+              )
+            : [],
+          deviceSeriesIds.length > 0
+            ? listDeviceSeries({
+                query: {
+                  id: deviceSeriesIds,
+                  _limit: deviceSeriesIds.length,
+                },
+              }).then((response) =>
+                response.response.status === HttpStatus.OK ? response.data : [],
+              )
+            : [],
+          productIds.length > 0
+            ? listProducts({
+                query: {
+                  id: productIds,
+                  _limit: productIds.length,
+                },
+              }).then((response) =>
+                response.response.status === HttpStatus.OK ? response.data : [],
+              )
+            : [],
+          resellerIds.length > 0
+            ? listReseller({
+                query: {
+                  id: resellerIds,
+                  _limit: resellerIds.length,
+                },
+              }).then((response) =>
+                response.response.status === HttpStatus.OK ? response.data : [],
+              )
+            : [],
+        ],
+      );
 
       return result.map<ResourcePolicyListResult>((v) => {
         const res: ResourcePolicyListResult = v.toObject();
@@ -378,8 +385,10 @@ export class ResourcePolicyService {
           );
         } else if (v.resourceType === ResourcePolicyResourceType.PRODUCT) {
           res.product = products.find((product) => product.id === v.resource);
-        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE) {
-          res.device = devices.find((device) => device.id === v.resource);
+        } else if (v.resourceType === ResourcePolicyResourceType.RESELLER) {
+          res.reseller = resellers.find(
+            (reseller) => reseller.id === v.resource,
+          );
         }
         return res;
       });

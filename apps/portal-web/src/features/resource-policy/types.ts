@@ -30,7 +30,7 @@ type ListResourcePolicyQuery = Partial<
 type ResourcePolicyResourceType =
   | "DEVICE_SERIES"
   | "PRODUCT"
-  | "DEVICE"
+  | "RESELLER"
   | "CHARACTER";
 
 type ResourcePolicyScopeLevel = "PARTNER";
@@ -42,7 +42,7 @@ enum PolicyScopeLevelEnum {
 enum PolicyResourceTypeEnum {
   DEVICE_SERIES = "DEVICE_SERIES",
   PRODUCT = "PRODUCT",
-  DEVICE = "DEVICE",
+  RESELLER = "RESELLER",
   CHARACTER = "CHARACTER",
 }
 

@@ -3,11 +3,11 @@ import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PageTitle } from "@/components/page-title";
-import type { ListResellerQuery } from "@/features/reseller";
+import type { ListResellerByPolicyQuery } from "@/features/reseller";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
-import { listResellerByPartner } from "./action";
+import { listResellersInPartners } from "./action";
 import { ResellerTable } from "./reseller-table";
 import ResellerSearchBar from "./reseller.search";
 import { ResellerProvider } from "./use-reseller";
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
 
 const toQuery = (
   searchParams: SearchParamsType,
-  bu: string,
-): ListResellerQuery => {
+  scope: string,
+): ListResellerByPolicyQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
   return {
     offset,
     limit,
     ...searchParams,
-    bu,
+    scope,
   };
 };
 
@@ -40,8 +40,8 @@ async function ResellerListPage(props: {
     return notFound();
   }
 
-  const resellersResp = await listResellerByPartner(
-    toQuery(searchParams, partner.loginNsKey),
+  const resellersResp = await listResellersInPartners(
+    toQuery(searchParams, partner.id),
   );
   return (
     <div className="flex h-full flex-col gap-y-6 overflow-hidden">

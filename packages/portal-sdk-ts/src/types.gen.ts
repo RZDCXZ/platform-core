@@ -541,7 +541,7 @@ export type ResourcePolicyListResult = {
     product?: {
         [key: string]: unknown;
     };
-    device?: {
+    reseller?: {
         [key: string]: unknown;
     };
     id?: string;
@@ -581,7 +581,7 @@ export type ResourcePolicyListResult = {
 /**
  * 资源类型
  */
-export type ResourcePolicyResourceType = 'DEVICE_SERIES' | 'PRODUCT' | 'DEVICE' | 'CHARACTER';
+export type ResourcePolicyResourceType = 'DEVICE_SERIES' | 'PRODUCT' | 'RESELLER' | 'CHARACTER';
 
 /**
  * 范围层级
