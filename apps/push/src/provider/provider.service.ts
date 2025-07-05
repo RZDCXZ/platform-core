@@ -374,4 +374,67 @@ export class ProviderService {
       : null;
     return provider;
   }
+
+  /**
+   * 根据设备平台获取支持的AppPush提供商
+   * @param projectId 项目ID
+   * @param devicePlatform 设备平台 (ios, android, harmonyos)
+   * @returns 支持该平台的提供商
+   */
+  async getAppPushProviderByPlatform(
+    projectId: string,
+    devicePlatform: string,
+  ): Promise<ProviderDocument | null> {
+    // 根据设备平台构建查询条件
+    let platformQuery = {};
+    switch (devicePlatform?.toLowerCase()) {
+      case "ios":
+        platformQuery = { "channelConfig.appPush.ios.enabled": true };
+        break;
+      case "android":
+        platformQuery = { "channelConfig.appPush.android.enabled": true };
+        break;
+      case "harmonyos":
+        platformQuery = { "channelConfig.appPush.harmony.enabled": true };
+        break;
+      default:
+        return null;
+    }
+
+    const provider = await this.ProviderModel.findOne({
+      project: projectId,
+      deleteBy: { $exists: false },
+      "channelConfig.appPush": {
+        $exists: true,
+        $ne: null,
+      },
+      ...platformQuery,
+    }).exec();
+
+    return provider;
+  }
+
+  /**
+   * 检查提供商是否支持指定的设备平台
+   * @param provider 提供商对象
+   * @param devicePlatform 设备平台 (ios, android, harmonyos)
+   * @returns 是否支持该平台
+   */
+  isProviderSupportPlatform(
+    provider: Provider | ProviderDocument,
+    devicePlatform: string,
+  ): boolean {
+    const appPushConfig = provider.channelConfig?.appPush || {};
+
+    switch (devicePlatform?.toLowerCase()) {
+      case "ios":
+        return appPushConfig.ios?.enabled || false;
+      case "android":
+        return appPushConfig.android?.enabled || false;
+      case "harmonyos":
+        return appPushConfig.harmony?.enabled || false;
+      default:
+        return false;
+    }
+  }
 }

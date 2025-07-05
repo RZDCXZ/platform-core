@@ -2,44 +2,13 @@
 
 export type AndroidPushConfig = {
     /**
-     * 应用包名
+     * 是否启用Android推送
      */
-    packageName?: string;
+    enabled?: boolean;
     /**
-     * 各厂商通道配置
+     * 支持的厂商列表
      */
-    vendors?: (AndroidPushConfigVendor);
-};
-
-export type AndroidPushConfigVendor = {
-    /**
-     * 小米推送
-     */
-    xiaomi?: (VendorChannelConfig);
-    /**
-     * 华为推送
-     */
-    huawei?: (VendorChannelConfig);
-    /**
-     * OPPO推送
-     */
-    oppo?: (VendorChannelConfig);
-    /**
-     * VIVO推送
-     */
-    vivo?: (VendorChannelConfig);
-    /**
-     * 魅族推送
-     */
-    meizu?: (VendorChannelConfig);
-    /**
-     * 荣耀推送
-     */
-    honor?: (VendorChannelConfig);
-    /**
-     * Firebase推送
-     */
-    fcm?: (FCMConfig);
+    vendors?: Array<(string)>;
 };
 
 /**
@@ -89,25 +58,6 @@ export type AppPushChannelConfig = {
      * 鸿蒙推送配置
      */
     harmony?: (HarmonyPushConfig);
-    /**
-     * 推送策略
-     */
-    strategy?: (AppPushChannelStrategy);
-};
-
-export type AppPushChannelStrategy = {
-    /**
-     * 默认优先级
-     */
-    defaultPriority?: number;
-    /**
-     * 消息生存时间（推送当前用户不在线时，为该用户保留多长时间的离线消息，以便其上线时再次推送。）
-     */
-    timeToLive?: number;
-    /**
-     * 最大缓存消息数（对离线设备，系统最多缓存多少条待发送消息）
-     */
-    maxCacheSize?: number;
 };
 
 export type BaseDeleteDto = {
@@ -213,6 +163,10 @@ export type CreateDeviceDto = {
      */
     userId: string;
     /**
+     * 设备平台
+     */
+    platform?: 'iOS' | 'Android' | 'HarmonyOS';
+    /**
      * 项目Key
      */
     projectKey: string;
@@ -225,10 +179,6 @@ export type CreateDeviceDto = {
      */
     deviceToken: string;
     /**
-     * 设备平台，如"iOS"、"Android"、"HarmonyOS"
-     */
-    platform?: string;
-    /**
      * 设备型号信息
      */
     deviceModel?: string;
@@ -237,6 +187,11 @@ export type CreateDeviceDto = {
      */
     lastActiveTime?: Date;
 };
+
+/**
+ * 设备平台
+ */
+export type platform = 'iOS' | 'Android' | 'HarmonyOS';
 
 export type CreateMessageDto = {
     /**
@@ -500,6 +455,10 @@ export type Device = {
      */
     userId: string;
     /**
+     * 设备平台
+     */
+    platform?: 'iOS' | 'Android' | 'HarmonyOS';
+    /**
      * 项目
      */
     project: (Project);
@@ -511,10 +470,6 @@ export type Device = {
      * 推送令牌 如极光RID
      */
     deviceToken: string;
-    /**
-     * 设备平台，如"iOS"、"Android"、"HarmonyOS"
-     */
-    platform?: string;
     /**
      * 设备型号信息
      */
@@ -611,34 +566,11 @@ export type EmailMsgChannelConfig = {
     replyTo?: string;
 };
 
-export type FCMConfig = {
-    /**
-     * 是否启用
-     */
-    enabled?: boolean;
-    /**
-     * Firebase 项目ID
-     */
-    projectId?: string;
-    /**
-     * 应用ID
-     */
-    applicationId?: string;
-    /**
-     * API密钥
-     */
-    apiKey?: string;
-    /**
-     * 消息发送者ID
-     */
-    messagingSenderId?: string;
-};
-
 export type HarmonyPushConfig = {
     /**
-     * 应用标识
+     * 是否启用鸿蒙推送
      */
-    packageName?: string;
+    enabled?: boolean;
 };
 
 export type HealthCheckResult = {
@@ -699,21 +631,9 @@ export type InSiteMsgChannelConfig = {
 
 export type IOSPushConfig = {
     /**
-     * 应用包名
+     * 是否启用iOS推送
      */
-    bundleId?: string;
-    /**
-     * APNs 推送证书
-     */
-    apnsCertificate?: string;
-    /**
-     * 证书密码
-     */
-    certificatePassword?: string;
-    /**
-     * 推送环境
-     */
-    environment?: string;
+    enabled?: boolean;
 };
 
 export type Message = {
@@ -1289,13 +1209,13 @@ export type UpdateDeviceDto = {
      */
     userId?: string;
     /**
+     * 设备平台
+     */
+    platform?: 'iOS' | 'Android' | 'HarmonyOS';
+    /**
      * 推送令牌 如极光RID
      */
     deviceToken?: string;
-    /**
-     * 设备平台，如"iOS"、"Android"、"HarmonyOS"
-     */
-    platform?: string;
     /**
      * 设备型号信息
      */
@@ -1504,51 +1424,6 @@ export type UpdateSMSTemplateDto = {
      */
     description?: string;
 };
-
-export type VendorChannelConfig = {
-    status?: VendorChannelConfigStatus;
-    /**
-     * 应用名
-     */
-    appName?: string;
-    /**
-     * 是否启用
-     */
-    enabled?: boolean;
-    /**
-     * 通道优先级
-     */
-    priority?: number;
-    /**
-     * 应用ID (华为、小米、VIVO等)
-     */
-    appId?: string;
-    /**
-     * 应用Key (小米、OPPO、VIVO等)
-     */
-    appKey?: string;
-    /**
-     * 应用Secret (华为、小米、OPPO、VIVO等)
-     */
-    appSecret?: string;
-    /**
-     * 主密钥 (OPPO等)
-     */
-    masterSecret?: string;
-    /**
-     * 厂商特定的通道设置
-     */
-    settings?: string;
-    /**
-     * 状态信息(如错误原因)
-     */
-    statusMessage?: string;
-};
-
-/**
- * 通道状态
- */
-export type VendorChannelConfigStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR';
 
 export type HelloResponse = (HealthCheckResult);
 

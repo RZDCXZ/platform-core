@@ -17,6 +17,7 @@ import { ACTION_SEND_MESSAGE, JOB_SEND_MESSAGE } from "src/config/constants";
 import { DeliveryRecordService } from "src/delivery-record/delivery-record.service";
 import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery-record.dto";
 import { DeliveryRecordStatus } from "src/delivery-record/entities/delivery-record.entity";
+import { DeviceService } from "src/device/device.service";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { Provider, ProviderType } from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
@@ -51,6 +52,7 @@ export class MessageService {
     private readonly recipientService: RecipientService,
     private readonly deliveryRecordService: DeliveryRecordService,
     private readonly smstemplateService: SMSTemplateService,
+    private readonly deviceService: DeviceService,
     @InjectQueue(JOB_SEND_MESSAGE)
     private readonly sendMessageQueue: Queue,
   ) {}
@@ -233,6 +235,26 @@ export class MessageService {
     if (!deliveryRecords || deliveryRecords.length === 0) {
       await this.updateStatus(message.id, MessageStatus.DRAFT);
 
+      // 检查是否包含AppPush渠道
+      const hasAppPush = message.channelConfig.some(
+        (config) => config.channelType === ChannelType.APPPUSH,
+      );
+
+      if (hasAppPush) {
+        throw new BadRequestException({
+          code: errCodes.APPPUSH_RECIPIENT_INVALID,
+          message:
+            "Recipients cannot receive App push notifications. No provider found for user devices.",
+          details: [
+            {
+              field: "recipient",
+              message:
+                "Please ensure recipients have registered devices with platform information and corresponding service providers are available",
+            },
+          ],
+        });
+      }
+
       throw new BadRequestException({
         code: errCodes.RECIPIENT_MISSING_CONTACT_INFO,
         message:
@@ -392,9 +414,50 @@ export class MessageService {
           if (!selectedConfig) continue;
 
           // 获取对应的provider
-          const provider = providerMap.get(channelType);
+          let provider = providerMap.get(channelType);
+
+          // 如果没有provider则跳过
           if (!provider) continue;
 
+          // 对于AppPush，需要根据设备平台匹配提供商
+          if (channelType === ChannelType.APPPUSH) {
+            // 查找用户最近活跃的设备
+            const userDevice =
+              await this.deviceService.getMostActiveDeviceByUserId(
+                recipient.userId,
+                message.project.id,
+              );
+
+            // 如果用户没有设备或设备没有平台信息，跳过该投递记录
+            if (!userDevice || !userDevice.platform) {
+              continue;
+            }
+
+            // 先检查当前提供商是否支持用户的设备平台
+            const isCurrentProviderSupported =
+              this.providerService.isProviderSupportPlatform(
+                provider,
+                userDevice.platform,
+              );
+
+            // 如果当前提供商不支持该平台，重新匹配一个支持的提供商
+            if (!isCurrentProviderSupported) {
+              const platformSupportedProvider =
+                await this.providerService.getAppPushProviderByPlatform(
+                  message.project.id,
+                  userDevice.platform,
+                );
+
+              // 如果找不到支持该平台的提供商，跳过该投递记录
+              if (!platformSupportedProvider) {
+                continue;
+              }
+
+              provider = platformSupportedProvider;
+            }
+          }
+
+          //创建投递记录
           deliveryRecords.push({
             status: DeliveryRecordStatus.PENDING,
             projectId: message.project.id,

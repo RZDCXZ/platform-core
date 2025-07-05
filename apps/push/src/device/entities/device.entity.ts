@@ -3,6 +3,7 @@ import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
   IsDate,
+  IsEnum,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
@@ -15,6 +16,12 @@ import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
 import { Provider } from "src/provider/entities/provider.entity";
+
+export enum DevicePlatform {
+  IOS = "iOS",
+  ANDROID = "Android",
+  HARMONYOS = "HarmonyOS",
+}
 
 @Schema({ collection: "push_devices" })
 export class DeviceDoc extends MongoBaseDoc {
@@ -63,9 +70,17 @@ export class DeviceDoc extends MongoBaseDoc {
    * 设备平台，如"iOS"、"Android"、"HarmonyOS"
    */
   @IsOptional()
-  @IsString()
-  @Prop()
-  platform?: string;
+  @IsEnum(DevicePlatform)
+  @ApiProperty({
+    description: "设备平台",
+    enum: DevicePlatform,
+    example: DevicePlatform.ANDROID,
+  })
+  @Prop({
+    type: String,
+    enum: DevicePlatform,
+  })
+  platform?: DevicePlatform;
 
   /**
    * 设备型号信息

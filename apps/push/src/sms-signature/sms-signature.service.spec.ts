@@ -61,7 +61,7 @@ const mockSMSSignature = (
   project,
   provider,
   signatureId: faker.string.alphanumeric(),
-  name: faker.string.alphanumeric(),
+  name: `${Date.now()}-${faker.string.alphanumeric(16)}`,
   description: faker.string.alphanumeric(),
   createBy: new ObjectId().toString(),
 });

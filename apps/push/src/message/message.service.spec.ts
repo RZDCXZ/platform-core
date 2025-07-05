@@ -14,6 +14,7 @@ import { SMSTemplateService } from "src/sms-template/sms-template.service";
 import { Message } from "./entities/message.entity";
 import { MessageService } from "./message.service";
 import { DeliveryRecordService } from "../delivery-record/delivery-record.service";
+import { DeviceService } from "../device/device.service";
 import { ProviderService } from "../provider/provider.service";
 import { RecipientService } from "../recipient/recipient.service";
 
@@ -67,6 +68,12 @@ describe("MessageService", () => {
         {
           provide: getQueueToken(JOB_SEND_MESSAGE),
           useValue: {},
+        },
+        {
+          provide: DeviceService,
+          useValue: {
+            getMostActiveDeviceByUserId: jest.fn(),
+          },
         },
       ],
     }).compile();

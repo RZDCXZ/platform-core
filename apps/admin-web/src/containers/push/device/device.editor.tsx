@@ -8,6 +8,7 @@ import {
   apiErrorMap,
   createPushDevice,
   getDevice,
+  PlatformSelect,
   ProjectSelect,
   PushDevice,
   updateDevice,
@@ -129,7 +130,7 @@ const DeviceEditor: React.FC = () => {
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="设备平台" name="platform">
-            <Input placeholder="请输入" allowClear />
+            <PlatformSelect allowClear />
           </Form.Item>
           <Form.Item label="设备型号类型" name="deviceModel">
             <Input placeholder="请输入" allowClear />

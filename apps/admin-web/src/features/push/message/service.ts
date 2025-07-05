@@ -177,6 +177,10 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
     recipient: '部分收件人缺少必要的联系方式（手机号或邮箱），请补充完整后重试',
     general: '收件人信息不完整：部分收件人缺少与所选渠道对应的联系方式',
   },
+  APPPUSH_RECIPIENT_INVALID: {
+    recipient: '收件人无法接收App推送通知。可能原因：收件人没有注册设备、设备缺少平台信息或没有支持该平台的服务提供商',
+    general: '请确保收件人已注册设备并包含平台信息，且有对应的服务提供商支持',
+  },
   QUEUE_OPERATION_FAILED: {
     messageQueue: '消息队列服务异常，请稍后重试或联系管理员',
     general: '消息调度失败：队列服务不可用',

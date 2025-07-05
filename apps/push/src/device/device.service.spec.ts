@@ -34,7 +34,7 @@ import {
 import { DeviceService } from "./device.service";
 import { CreateDeviceDto } from "./dto/create-device.dto";
 import { UpdateDeviceDto } from "./dto/update-device.dto";
-import { Device, DeviceSchema } from "./entities/device.entity";
+import { Device, DeviceSchema, DevicePlatform } from "./entities/device.entity";
 
 const userId = new ObjectId().toString();
 
@@ -76,7 +76,11 @@ const mockDevice = (
   userId,
   providerKey: providerCode,
   deviceToken: faker.string.alphanumeric(),
-  platform: faker.helpers.arrayElement(["iOS", "Android", "HarmonyOS"]),
+  platform: faker.helpers.arrayElement([
+    DevicePlatform.IOS,
+    DevicePlatform.ANDROID,
+    DevicePlatform.HARMONYOS,
+  ]),
   deviceModel: faker.string.alphanumeric(),
   createBy: new ObjectId().toString(),
 });

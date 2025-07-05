@@ -558,7 +558,18 @@ export class SendMessageProcessor {
       throw new Error(error);
     }
 
-    const sender = getAppSender(deliveryRecord.provider!.type, configs);
+    let sender;
+    try {
+      sender = getAppSender(deliveryRecord.provider!.type, configs);
+    } catch (error: any) {
+      // 捕获构造函数的配置错误
+      const errorMessage = error.message || "App推送服务配置错误";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = errorMessage;
+      await deliveryRecord.save();
+      throw new Error(errorMessage);
+    }
+
     if (!sender) {
       const error = "App推送服务未发现";
       deliveryRecord.status = DeliveryRecordStatus.FAILED;

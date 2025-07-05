@@ -1,5 +1,5 @@
 {
-  "hash": "f80e997ab05e00070ca1dec0d170f70897438e16f437b6911a466c7d35587314",
+  "hash": "7ef623fc57e015d66dc9547ea39ff0c8d58e8ae1ee1e2b8d238efee11f38cd13",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -4853,203 +4853,34 @@
       "IOSPushConfig": {
         "type": "object",
         "properties": {
-          "bundleId": {
-            "type": "string",
-            "description": "应用包名"
-          },
-          "apnsCertificate": {
-            "type": "string",
-            "description": "APNs 推送证书"
-          },
-          "certificatePassword": {
-            "type": "string",
-            "description": "证书密码"
-          },
-          "environment": {
-            "type": "string",
-            "description": "推送环境"
-          }
-        }
-      },
-      "VendorChannelConfigStatus": {
-        "type": "string",
-        "description": "通道状态",
-        "enum": [
-          "ACTIVE",
-          "INACTIVE",
-          "ERROR"
-        ]
-      },
-      "VendorChannelConfig": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "$ref": "#/components/schemas/VendorChannelConfigStatus"
-          },
-          "appName": {
-            "type": "string",
-            "description": "应用名"
-          },
           "enabled": {
             "type": "boolean",
-            "description": "是否启用"
-          },
-          "priority": {
-            "type": "number",
-            "description": "通道优先级"
-          },
-          "appId": {
-            "type": "string",
-            "description": "应用ID (华为、小米、VIVO等)"
-          },
-          "appKey": {
-            "type": "string",
-            "description": "应用Key (小米、OPPO、VIVO等)"
-          },
-          "appSecret": {
-            "type": "string",
-            "description": "应用Secret (华为、小米、OPPO、VIVO等)"
-          },
-          "masterSecret": {
-            "type": "string",
-            "description": "主密钥 (OPPO等)"
-          },
-          "settings": {
-            "type": "string",
-            "description": "厂商特定的通道设置"
-          },
-          "statusMessage": {
-            "type": "string",
-            "description": "状态信息(如错误原因)"
-          }
-        }
-      },
-      "FCMConfig": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "type": "boolean",
-            "description": "是否启用"
-          },
-          "projectId": {
-            "type": "string",
-            "description": "Firebase 项目ID"
-          },
-          "applicationId": {
-            "type": "string",
-            "description": "应用ID"
-          },
-          "apiKey": {
-            "type": "string",
-            "description": "API密钥"
-          },
-          "messagingSenderId": {
-            "type": "string",
-            "description": "消息发送者ID"
-          }
-        }
-      },
-      "AndroidPushConfigVendor": {
-        "type": "object",
-        "properties": {
-          "xiaomi": {
-            "description": "小米推送",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/VendorChannelConfig"
-              }
-            ]
-          },
-          "huawei": {
-            "description": "华为推送",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/VendorChannelConfig"
-              }
-            ]
-          },
-          "oppo": {
-            "description": "OPPO推送",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/VendorChannelConfig"
-              }
-            ]
-          },
-          "vivo": {
-            "description": "VIVO推送",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/VendorChannelConfig"
-              }
-            ]
-          },
-          "meizu": {
-            "description": "魅族推送",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/VendorChannelConfig"
-              }
-            ]
-          },
-          "honor": {
-            "description": "荣耀推送",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/VendorChannelConfig"
-              }
-            ]
-          },
-          "fcm": {
-            "description": "Firebase推送",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FCMConfig"
-              }
-            ]
+            "description": "是否启用iOS推送"
           }
         }
       },
       "AndroidPushConfig": {
         "type": "object",
         "properties": {
-          "packageName": {
-            "type": "string",
-            "description": "应用包名"
+          "enabled": {
+            "type": "boolean",
+            "description": "是否启用Android推送"
           },
           "vendors": {
-            "description": "各厂商通道配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AndroidPushConfigVendor"
-              }
-            ]
+            "description": "支持的厂商列表",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
       "HarmonyPushConfig": {
         "type": "object",
         "properties": {
-          "packageName": {
-            "type": "string",
-            "description": "应用标识"
-          }
-        }
-      },
-      "AppPushChannelStrategy": {
-        "type": "object",
-        "properties": {
-          "defaultPriority": {
-            "type": "number",
-            "description": "默认优先级"
-          },
-          "timeToLive": {
-            "type": "number",
-            "description": "消息生存时间（推送当前用户不在线时，为该用户保留多长时间的离线消息，以便其上线时再次推送。）"
-          },
-          "maxCacheSize": {
-            "type": "number",
-            "description": "最大缓存消息数（对离线设备，系统最多缓存多少条待发送消息）"
+          "enabled": {
+            "type": "boolean",
+            "description": "是否启用鸿蒙推送"
           }
         }
       },
@@ -5081,14 +4912,6 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/HarmonyPushConfig"
-              }
-            ]
-          },
-          "strategy": {
-            "description": "推送策略",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AppPushChannelStrategy"
               }
             ]
           }
@@ -6470,6 +6293,16 @@
             "type": "string",
             "description": "用户 ID"
           },
+          "platform": {
+            "description": "设备平台",
+            "enum": [
+              "iOS",
+              "Android",
+              "HarmonyOS"
+            ],
+            "type": "string",
+            "example": "Android"
+          },
           "projectKey": {
             "type": "string",
             "description": "项目Key"
@@ -6481,10 +6314,6 @@
           "deviceToken": {
             "type": "string",
             "description": "推送令牌 如极光RID"
-          },
-          "platform": {
-            "type": "string",
-            "description": "设备平台，如\"iOS\"、\"Android\"、\"HarmonyOS\""
           },
           "deviceModel": {
             "type": "string",
@@ -6510,6 +6339,16 @@
             "type": "string",
             "description": "用户 ID"
           },
+          "platform": {
+            "description": "设备平台",
+            "enum": [
+              "iOS",
+              "Android",
+              "HarmonyOS"
+            ],
+            "type": "string",
+            "example": "Android"
+          },
           "project": {
             "description": "项目",
             "allOf": [
@@ -6529,10 +6368,6 @@
           "deviceToken": {
             "type": "string",
             "description": "推送令牌 如极光RID"
-          },
-          "platform": {
-            "type": "string",
-            "description": "设备平台，如\"iOS\"、\"Android\"、\"HarmonyOS\""
           },
           "deviceModel": {
             "type": "string",
@@ -6590,13 +6425,19 @@
             "type": "string",
             "description": "用户 ID"
           },
+          "platform": {
+            "description": "设备平台",
+            "enum": [
+              "iOS",
+              "Android",
+              "HarmonyOS"
+            ],
+            "type": "string",
+            "example": "Android"
+          },
           "deviceToken": {
             "type": "string",
             "description": "推送令牌 如极光RID"
-          },
-          "platform": {
-            "type": "string",
-            "description": "设备平台，如\"iOS\"、\"Android\"、\"HarmonyOS\""
           },
           "deviceModel": {
             "type": "string",

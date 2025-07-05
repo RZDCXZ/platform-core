@@ -1,5 +1,5 @@
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { Form, Input, InputNumber, Tooltip } from 'antd';
+import { Form, Input, InputNumber, Switch, Tooltip } from 'antd';
 
 import { EmailActionRadio, EncryptionMethodSelect } from 'src/features/push/provider';
 import {
@@ -197,6 +197,25 @@ export const JiGuangAppPushGroup = ({ prefix }) => (
       name={['extras', prefix, jiguangAppPushConfigKeys.TIMETOLIVE]}
     >
       <InputNumber placeholder="请输入, 默认86400秒" min={0} max={864000} style={{ width: '30%' }} />
+    </Form.Item>
+    <Form.Item label="是否支持iOS" name={['channelConfig', prefix, 'ios', 'enabled']} valuePropName="checked">
+      <Switch />
+    </Form.Item>
+    <Form.Item label="是否支持Android" name={['channelConfig', prefix, 'android', 'enabled']} valuePropName="checked">
+      <Switch />
+    </Form.Item>
+    <Form.Item dependencies={[['channelConfig', prefix, 'android', 'enabled']]} noStyle>
+      {({ getFieldValue }) => {
+        const androidEnabled = getFieldValue(['channelConfig', prefix, 'android', 'enabled']);
+        return androidEnabled ? (
+          <Form.Item label="vendors" name={['channelConfig', prefix, 'android', 'vendors']}>
+            <Input placeholder="请输入，以英文逗号分割" allowClear />
+          </Form.Item>
+        ) : null;
+      }}
+    </Form.Item>
+    <Form.Item label="是否支持鸿蒙" name={['channelConfig', prefix, 'harmony', 'enabled']} valuePropName="checked">
+      <Switch />
     </Form.Item>
   </>
 );

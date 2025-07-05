@@ -15,7 +15,7 @@ import {
   DeliveryRecordStatus,
 } from "src/delivery-record/entities/delivery-record.entity";
 import { CreateDeviceDto } from "src/device/dto/create-device.dto";
-import { Device } from "src/device/entities/device.entity";
+import { Device, DevicePlatform } from "src/device/entities/device.entity";
 import { CreateMessageDto } from "src/message/dto/create-message.dto";
 import { Message, ChannelType } from "src/message/entities/message.entity";
 import { MongoErrorsInterceptor } from "src/mongo";
@@ -129,7 +129,11 @@ const mockDevice = (
   userId,
   providerKey,
   deviceToken: faker.string.alphanumeric(),
-  platform: faker.helpers.arrayElement(["iOS", "Android", "HarmonyOS"]),
+  platform: faker.helpers.arrayElement([
+    DevicePlatform.IOS,
+    DevicePlatform.ANDROID,
+    DevicePlatform.HARMONYOS,
+  ]),
   deviceModel: faker.string.alphanumeric(),
   createBy: new ObjectId().toString(),
 });

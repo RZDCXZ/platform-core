@@ -1,64 +1,27 @@
 import { PushProject } from '../project';
 
-export type VendorChannelConfigStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR';
 export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
 export type ProviderStatus = 'ENABLED' | 'DISABLED' | 'ERROR';
 export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INSITE';
 
 export type IOSPushConfig = {
-  environment?: string;
-  bundleId?: string;
-  apnsCertificate?: string;
-  certificatePassword?: string;
-};
-export type VendorChannelConfig = {
-  status?: VendorChannelConfigStatus;
-  appName?: string;
   enabled?: boolean;
-  priority?: number;
-  appId?: string;
-  appKey?: string;
-  appSecret?: string;
-  masterSecret?: string;
-  settings?: string;
-  statusMessage?: string;
 };
 
-export type FCMConfig = {
-  enabled?: boolean;
-  projectId?: string;
-  applicationId?: string;
-  apiKey?: string;
-  messagingSenderId?: string;
-};
-
-export type AndroidPushConfigVendor = {
-  xiaomi?: VendorChannelConfig;
-  huawei?: VendorChannelConfig;
-  oppo?: VendorChannelConfig;
-  vivo?: VendorChannelConfig;
-  meizu?: VendorChannelConfig;
-  honor?: VendorChannelConfig;
-  fcm?: FCMConfig;
-};
 export type AndroidPushConfig = {
-  packageName?: string;
-  vendors?: AndroidPushConfigVendor;
+  enabled?: boolean;
+  vendors?: string[];
 };
+
 export type HarmonyPushConfig = {
-  packageName?: string;
+  enabled?: boolean;
 };
-export type AppPushChannelStrategy = {
-  defaultPriority?: number;
-  timeToLive?: number;
-  maxCacheSize?: number;
-};
+
 export type AppPushChannelConfig = {
-  enable?: boolean;
+  enabled?: boolean;
   ios?: IOSPushConfig;
   android?: AndroidPushConfig;
   harmony?: HarmonyPushConfig;
-  strategy?: AppPushChannelStrategy;
 };
 
 export type SMSChannelLimits = {

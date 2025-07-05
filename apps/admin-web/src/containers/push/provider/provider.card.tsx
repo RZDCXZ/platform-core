@@ -109,6 +109,12 @@ const ChannelConfigCard = ({ title, provider, channelKey, providerType }) => {
           <Descriptions.Item label="消息生存时间 (秒)">
             {channelExtras[jiguangAppPushConfigKeys.TIMETOLIVE] ?? '--'}
           </Descriptions.Item>
+          <Descriptions.Item label="是否支持iOS">{config.ios?.enabled ? '是' : '否'}</Descriptions.Item>
+          <Descriptions.Item label="是否支持Android">{config.android?.enabled ? '是' : '否'}</Descriptions.Item>
+          <Descriptions.Item label="vendors">
+            {config.android?.vendors?.filter(Boolean).join(',') || '--'}
+          </Descriptions.Item>
+          <Descriptions.Item label="是否支持鸿蒙">{config.harmony?.enabled ? '是' : '否'}</Descriptions.Item>
         </>
       );
     }

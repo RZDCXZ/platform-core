@@ -17,6 +17,7 @@ import { connect, Connection, Model } from "mongoose";
 // } from "src/channel/entities/channel.entity";
 import { settings } from "src/config";
 import { JOB_SEND_MESSAGE } from "src/config/constants";
+import { DeviceService } from "src/device/device.service";
 import { CreateMessageDto } from "src/message/dto/create-message.dto";
 import {
   ChannelType,
@@ -211,6 +212,12 @@ describe("DeliveryRecordService", () => {
           provide: getQueueToken(JOB_SEND_MESSAGE),
           useValue: {
             add: jest.fn(),
+          },
+        },
+        {
+          provide: DeviceService,
+          useValue: {
+            getMostActiveDeviceByUserId: jest.fn(),
           },
         },
       ],

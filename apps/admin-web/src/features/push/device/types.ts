@@ -1,5 +1,7 @@
 import { PushProject } from '../project/types';
 
+export type DevicePlatform = 'iOS' | 'Android' | 'HarmonyOS';
+
 export interface PushDevice {
   id?: string;
   userId: string;
@@ -11,7 +13,7 @@ export interface PushDevice {
     type: string;
     status?: string;
   };
-  platform?: string;
+  platform?: DevicePlatform;
   deviceToken?: string;
   deviceModel?: string;
   lastActiveTime?: Date;
