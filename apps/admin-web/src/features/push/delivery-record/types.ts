@@ -19,6 +19,7 @@ export interface PushDeliveryRecord {
   status: DeliveryRecordStatus;
   project: Project;
   message: Message;
+  channelType: ChannelType;
   recipient: Recipient;
   provider: Provider;
   userId: string;

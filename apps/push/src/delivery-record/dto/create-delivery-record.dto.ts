@@ -1,5 +1,5 @@
 import { OmitType } from "@nestjs/swagger";
-import { IsNotEmpty, IsMongoId } from "class-validator";
+import { IsNotEmpty, IsMongoId, IsOptional } from "class-validator";
 
 import { DeliveryRecordDoc } from "../entities/delivery-record.entity";
 
@@ -36,7 +36,7 @@ export class CreateDeliveryRecordDto extends OmitType(DeliveryRecordDoc, [
   /**
    * 提供商ID
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsMongoId()
-  providerId!: string;
+  providerId?: string;
 }

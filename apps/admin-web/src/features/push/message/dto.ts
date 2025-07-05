@@ -52,6 +52,7 @@ export const messageChannelUiList: { label: string; key: string }[] = [
   { label: '电子邮件', key: 'EMAIL' },
   { label: '营销邮件', key: 'MKTEMAIL' },
   { label: '推送通知', key: 'APPPUSH' },
+  { label: '应用内消息', key: 'INSITE' },
 ];
 
 export const toMessageChannelFields = (channel: string) =>
@@ -81,6 +82,7 @@ export const channelTypeUiList = [
   { text: '电子邮件', value: 'EMAIL' },
   { text: '营销邮件', value: 'MKTEMAIL' },
   { text: '推送通知', value: 'APPPUSH' },
+  { text: '应用内消息', value: 'INSITE' },
 ];
 
 export const toChannelTypeText = (types: string[]) => {

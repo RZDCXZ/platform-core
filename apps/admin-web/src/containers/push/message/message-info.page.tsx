@@ -6,6 +6,7 @@ import { MarkdownPreview } from 'src/components/markdown-editor/preview';
 import {
   AppMsgChannelConfig,
   EmailMsgChannelConfig,
+  InSiteMsgChannelConfig,
   MktEmailMsgChannelConfig,
   MktSmsMsgChannelConfig,
   SmsMsgChannelConfig,
@@ -151,6 +152,31 @@ function MessageInfoPage() {
                         {toAppPushActionText(appChannel.action) || '--'}
                       </Descriptions.Item>
                       <Descriptions.Item label="动作内容">{appChannel.actionContent || '--'}</Descriptions.Item>
+                    </Descriptions>
+                  </Card>
+                );
+
+              case 'INSITE':
+                const inSiteChannel = channel as InSiteMsgChannelConfig;
+                return (
+                  <Card
+                    key={idx}
+                    className="item"
+                    title={`渠道：${toMessageChannelLable(channel.channelType)}${channel.language ? `（语言：${channel.language}）` : ''}`}
+                    style={{ width: 'calc((100% - 24px)/2)' }}
+                    bodyStyle={{ paddingBottom: 16 }}
+                  >
+                    <Descriptions column={1}>
+                      <Descriptions.Item label="标题">{inSiteChannel.title || '--'}</Descriptions.Item>
+                      <Descriptions.Item label="内容">{inSiteChannel.content || '--'}</Descriptions.Item>
+                      <Descriptions.Item label="HTML内容">{inSiteChannel.html || '--'}</Descriptions.Item>
+                      <Descriptions.Item label="MARKDOWN内容">
+                        {inSiteChannel.markdown ? <MarkdownPreview value={inSiteChannel.markdown} /> : <>--</>}
+                      </Descriptions.Item>
+                      <Descriptions.Item label="动作">
+                        {toAppPushActionText(inSiteChannel.action) || '--'}
+                      </Descriptions.Item>
+                      <Descriptions.Item label="动作内容">{inSiteChannel.actionContent || '--'}</Descriptions.Item>
                     </Descriptions>
                   </Card>
                 );

@@ -144,7 +144,7 @@ export type ChannelConfig = {
 /**
  * 渠道类型
  */
-export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH';
+export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INSITE';
 
 export type CreateDeliveryRecordDto = {
     channelType: ChannelType;
@@ -164,7 +164,7 @@ export type CreateDeliveryRecordDto = {
     /**
      * 提供商ID
      */
-    providerId: string;
+    providerId?: string;
     /**
      * 自定义用户Id
      */
@@ -242,7 +242,7 @@ export type CreateMessageDto = {
     /**
      * 渠道信息配置
      */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig)>;
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
     /**
      * 项目ID
      */
@@ -418,7 +418,7 @@ export type DeliveryRecord = {
     /**
      * 提供商Id，auto populate
      */
-    provider: (Provider);
+    provider?: (Provider);
     /**
      * 自定义用户Id
      */
@@ -668,6 +668,35 @@ export type InboxChannelConfig = {
     badgeEnabled?: boolean;
 };
 
+export type InSiteMsgChannelConfig = {
+    channelType: ChannelType;
+    /**
+     * 语言代码 (ISO 639-1 标准，如: zh, en, ja)
+     */
+    language: string;
+    action?: AppActionType;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 内容
+     */
+    content?: string;
+    /**
+     * HTML内容
+     */
+    html?: string;
+    /**
+     * MD格式内容
+     */
+    markdown?: string;
+    /**
+     * 动作内容：URL地址或内部动作标识
+     */
+    actionContent?: string;
+};
+
 export type IOSPushConfig = {
     /**
      * 应用包名
@@ -691,7 +720,7 @@ export type Message = {
     /**
      * 渠道信息配置
      */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig)>;
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
     messageStatus: MessageStatus;
     /**
      * 项目
@@ -963,13 +992,13 @@ export type Quotas = {
     /**
      * 渠道类型
      */
-    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH';
+    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INSITE';
 };
 
 /**
  * 渠道类型
  */
-export type type = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH';
+export type type = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INSITE';
 
 export type Recipient = {
     /**
@@ -1289,7 +1318,7 @@ export type UpdateMessageDto = {
     /**
      * 渠道信息配置
      */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig)>;
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
     /**
      * 是否发送状态
      */
@@ -1395,7 +1424,7 @@ export type UpdateProviderQuotasDto = {
     /**
      * 渠道类型
      */
-    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH';
+    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INSITE';
 };
 
 export type UpdateProviderStatusDto = {
@@ -2362,7 +2391,7 @@ export type ListMessageData = {
         /**
          * 渠道类型筛选，支持多个值。格式: channelTypes[]=EMAIL&channelTypes[]=SMS 或 channelTypes=EMAIL
          */
-        channelTypes?: Array<('SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH')>;
+        channelTypes?: Array<('SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INSITE')>;
         /**
          * 创建时间大于该时间
          */

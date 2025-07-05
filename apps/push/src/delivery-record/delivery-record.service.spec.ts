@@ -330,7 +330,7 @@ describe("DeliveryRecordService", () => {
       expect(record.project.id).toBe(project.id);
       expect(record.message.id).toBe(message.id);
       expect(record.recipient.id).toBeDefined();
-      expect(record.provider.id).toBe(provider.id);
+      expect(record.provider?.id).toBe(provider.id);
     });
 
     it("should filter by project", async () => {

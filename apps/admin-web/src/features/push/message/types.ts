@@ -100,12 +100,22 @@ export type AppMsgChannelConfig = MessageChannelConfigBase & {
   actionContent?: string;
 };
 
+export type InSiteMsgChannelConfig = MessageChannelConfigBase & {
+  title: string;
+  content?: string;
+  html?: string;
+  markdown?: string;
+  action?: MessagePushActionEnum;
+  actionContent?: string;
+};
+
 export type MessageChannelConfig =
   | SmsMsgChannelConfig
   | MktSmsMsgChannelConfig
   | EmailMsgChannelConfig
   | MktEmailMsgChannelConfig
-  | AppMsgChannelConfig;
+  | AppMsgChannelConfig
+  | InSiteMsgChannelConfig;
 
 export type ChannelLanguageSelection = {
   channelType: ChannelType;

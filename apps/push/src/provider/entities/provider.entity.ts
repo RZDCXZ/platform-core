@@ -68,7 +68,7 @@ export class ProviderDoc extends MongoBaseDoc {
   @IsNotEmpty()
   @IsString()
   @MinLength(8, { message: "key 字符串长度不能少于 8 位" })
-  @Prop({ unique: true })
+  @Prop()
   key!: string;
 
   /**
@@ -126,3 +126,13 @@ export const ProviderSchema = helper(SchemaFactory.createForClass(ProviderDoc));
 export class Provider extends IntersectionType(ProviderDoc, MongoEntity) {}
 export type ProviderDocument = Provider & Document;
 ProviderSchema.plugin(autopopulate);
+
+ProviderSchema.index(
+  {
+    project: 1,
+    key: 1,
+  },
+  {
+    unique: true,
+  },
+);

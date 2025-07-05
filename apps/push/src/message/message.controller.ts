@@ -34,6 +34,7 @@ import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
   AppMsgChannelConfig,
   EmailMsgChannelConfig,
+  InSiteMsgChannelConfig,
   Message,
   MktEmailMsgChannelConfig,
   MktSmsMsgChannelConfig,
@@ -50,6 +51,7 @@ import { MessageService } from "./message.service";
   EmailMsgChannelConfig,
   MktEmailMsgChannelConfig,
   AppMsgChannelConfig,
+  InSiteMsgChannelConfig,
 )
 export class MessageController {
   constructor(private readonly messageService: MessageService) {}

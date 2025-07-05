@@ -1,5 +1,5 @@
 {
-  "hash": "c5c1c84951b4c8d6472511f471e4917eb84f3607a79c6e7f9ef8297c15035e4a",
+  "hash": "f80e997ab05e00070ca1dec0d170f70897438e16f437b6911a466c7d35587314",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2675,7 +2675,8 @@
                   "MKTSMS",
                   "EMAIL",
                   "MKTEMAIL",
-                  "APPPUSH"
+                  "APPPUSH",
+                  "INSITE"
                 ]
               }
             }
@@ -5564,7 +5565,8 @@
           "MKTSMS",
           "EMAIL",
           "MKTEMAIL",
-          "APPPUSH"
+          "APPPUSH",
+          "INSITE"
         ]
       },
       "UpdateProviderDto": {
@@ -5625,7 +5627,8 @@
               "MKTSMS",
               "EMAIL",
               "MKTEMAIL",
-              "APPPUSH"
+              "APPPUSH",
+              "INSITE"
             ],
             "type": "string"
           }
@@ -5644,7 +5647,8 @@
               "MKTSMS",
               "EMAIL",
               "MKTEMAIL",
-              "APPPUSH"
+              "APPPUSH",
+              "INSITE"
             ],
             "type": "string"
           }
@@ -6084,6 +6088,47 @@
           "content"
         ]
       },
+      "InSiteMsgChannelConfig": {
+        "type": "object",
+        "properties": {
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          },
+          "language": {
+            "type": "string",
+            "description": "语言代码 (ISO 639-1 标准，如: zh, en, ja)",
+            "example": "zh"
+          },
+          "action": {
+            "$ref": "#/components/schemas/AppActionType"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容"
+          },
+          "html": {
+            "type": "string",
+            "description": "HTML内容"
+          },
+          "markdown": {
+            "type": "string",
+            "description": "MD格式内容"
+          },
+          "actionContent": {
+            "type": "string",
+            "description": "动作内容：URL地址或内部动作标识"
+          }
+        },
+        "required": [
+          "channelType",
+          "language",
+          "title"
+        ]
+      },
       "CreateMessageDto": {
         "type": "object",
         "properties": {
@@ -6106,6 +6151,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/AppMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/InSiteMsgChannelConfig"
                 }
               ]
             }
@@ -6223,6 +6271,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/AppMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/InSiteMsgChannelConfig"
                 }
               ]
             }
@@ -6341,6 +6392,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/AppMsgChannelConfig"
+                },
+                {
+                  "$ref": "#/components/schemas/InSiteMsgChannelConfig"
                 }
               ]
             }
@@ -6653,7 +6707,6 @@
           "projectId",
           "messageId",
           "recipientId",
-          "providerId",
           "userId"
         ]
       },
@@ -6780,7 +6833,6 @@
           "project",
           "message",
           "recipient",
-          "provider",
           "userId",
           "id"
         ]

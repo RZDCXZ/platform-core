@@ -216,6 +216,16 @@ const MessageEditor: React.FC = () => {
                 action: item.action,
                 actionContent: item.actionContent,
               };
+            case 'INSITE':
+              return {
+                ...baseConfig,
+                title: item.title,
+                content: item.content,
+                html: item.html,
+                markdown: item.markdown,
+                action: item.action,
+                actionContent: item.actionContent,
+              };
             default:
               return baseConfig;
           }

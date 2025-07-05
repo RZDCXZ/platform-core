@@ -201,10 +201,13 @@ export class MessageService {
       message.project.id,
       message.channelConfig,
     );
-    //如果提供商全部为空，则抛出错误
+    // 只校验非INSITE类型的provider是否为null，INSITE类型允许为null
+    const needProviderTypes = message.channelConfig
+      .map((cfg) => cfg.channelType)
+      .filter((type) => type !== ChannelType.INSITE);
     if (
-      !providerMap.size ||
-      [...providerMap.values()].every((v) => v === null)
+      needProviderTypes.length > 0 &&
+      needProviderTypes.some((type) => !providerMap.get(type))
     ) {
       await this.updateStatus(message.id, MessageStatus.DRAFT);
       throw new BadRequestException({
@@ -306,6 +309,11 @@ export class MessageService {
           providerMap.set(channelType, provider as Provider | null);
           break;
         }
+        case ChannelType.INSITE: {
+          // 应用内消息不需要特定的provider
+          providerMap.set(channelType, null);
+          break;
+        }
       }
     }
     return providerMap;
@@ -348,19 +356,32 @@ export class MessageService {
     for (const channelType of availableChannelTypes) {
       for (const recipient of recipients) {
         try {
-          // 检查收件人是否有对应渠道的联系方式
+          if (channelType === ChannelType.INSITE) {
+            // INSITE类型不校验联系方式和provider
+            deliveryRecords.push({
+              status: DeliveryRecordStatus.PENDING,
+              projectId: message.project.id,
+              messageId: message.id,
+              userId: recipient.userId,
+              recipientId: recipient.id,
+              providerId: "", // 必须为string，INSITE类型传空字符串
+              channelType: channelType,
+            });
+            continue;
+          }
+          // 其它类型校验联系方式
           if (
             (channelType === ChannelType.EMAIL ||
               channelType === ChannelType.MKTEMAIL) &&
             !recipient.email
           )
-            continue; //邮件收件人不存在则跳过
+            continue;
           if (
             (channelType === ChannelType.SMS ||
               channelType === ChannelType.MKTSMS) &&
             !recipient.phone
           )
-            continue; //短信收件人不存在则跳过
+            continue;
 
           // 根据用户语言偏好选择最匹配的配置
           const selectedConfig = this.selectChannelConfigByLanguage(
@@ -368,23 +389,19 @@ export class MessageService {
             recipient.lang || [],
             message.channelConfig,
           );
-
           if (!selectedConfig) continue;
 
           // 获取对应的provider
           const provider = providerMap.get(channelType);
-
-          // 如果没有provider则跳过
           if (!provider) continue;
 
-          //创建投递记录
           deliveryRecords.push({
             status: DeliveryRecordStatus.PENDING,
             projectId: message.project.id,
             messageId: message.id,
             userId: recipient.userId,
             recipientId: recipient.id,
-            providerId: provider.id,
+            providerId: provider!.id,
             channelType: channelType,
           });
         } catch (error) {

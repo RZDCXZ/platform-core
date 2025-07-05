@@ -45,6 +45,16 @@ export enum ChannelType {
   EMAIL = "EMAIL",
   MKTEMAIL = "MKTEMAIL",
   APPPUSH = "APPPUSH",
+  INSITE = "INSITE",
+}
+
+export enum ChannelExtrasKey {
+  SMS = "sms",
+  MKTSMS = "marketSms",
+  EMAIL = "email",
+  MKTEMAIL = "marketEmail",
+  APPPUSH = "appPush",
+  INSITE = "insite",
 }
 
 export type MessageChannelConfig =
@@ -52,7 +62,8 @@ export type MessageChannelConfig =
   | MktSmsMsgChannelConfig
   | EmailMsgChannelConfig
   | MktEmailMsgChannelConfig
-  | AppMsgChannelConfig;
+  | AppMsgChannelConfig
+  | InSiteMsgChannelConfig;
 
 export class MessageChannelConfigBase {
   /**
@@ -239,6 +250,64 @@ export class AppMsgChannelConfigBase extends MessageChannelConfigBase {
 // App推送渠道配置
 export class AppMsgChannelConfig extends AppMsgChannelConfigBase {}
 
+export class InSiteMsgChannelConfigBase extends MessageChannelConfigBase {
+  /**
+   * 标题
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  title!: string;
+
+  /**
+   * 内容
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  content?: string;
+
+  /**
+   * HTML内容
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  html?: string;
+
+  /**
+   * MD格式内容
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  markdown?: string;
+
+  /**
+   * 动作类型
+   */
+  @IsOptional()
+  @IsEnum(AppActionType)
+  @ApiProperty({
+    enum: AppActionType,
+    enumName: "AppActionType",
+    required: false,
+  })
+  @Prop()
+  action?: AppActionType;
+
+  /**
+   * 动作内容：URL地址或内部动作标识
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  actionContent?: string;
+}
+
+// 站内信渠道配置
+export class InSiteMsgChannelConfig extends InSiteMsgChannelConfigBase {}
+
 // 消息发送统计信息
 export class StatusSummary {
   /**
@@ -334,6 +403,7 @@ export class MessageDoc extends MongoBaseDoc {
       { $ref: getSchemaPath(EmailMsgChannelConfig) },
       { $ref: getSchemaPath(MktEmailMsgChannelConfig) },
       { $ref: getSchemaPath(AppMsgChannelConfig) },
+      { $ref: getSchemaPath(InSiteMsgChannelConfig) },
     ],
   })
   @Type(() => MessageChannelConfigBase, {
@@ -359,6 +429,10 @@ export class MessageDoc extends MongoBaseDoc {
         {
           value: AppMsgChannelConfig,
           name: ChannelType.APPPUSH,
+        },
+        {
+          value: InSiteMsgChannelConfig,
+          name: ChannelType.INSITE,
         },
       ],
     },
