@@ -126,6 +126,7 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   },
   PROJECT_NOT_MATCH: {
     providerId: '提供商与项目不匹配',
+    smsSignatureId: '短信签名与项目不匹配',
   },
   PROJECT_DELETED: {
     projectId: '所属项目已被删除',

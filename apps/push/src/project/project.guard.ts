@@ -83,6 +83,13 @@ export class ProjectGuard implements CanActivate {
             errorFields.push("providerId");
           }
         }
+        // 校验 smsSignature 是否属于 projectId
+        if (request.body.smsSignatureId && projectId) {
+          const smsSignature = lodash.get(request, "state.smsSignature");
+          if (smsSignature?.project?.id !== projectId) {
+            errorFields.push("smsSignatureId");
+          }
+        }
 
         break;
       }
