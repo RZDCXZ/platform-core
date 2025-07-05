@@ -130,4 +130,10 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   PROJECT_DELETED: {
     projectId: '所属项目已被删除',
   },
+  SMS_SIGNATURE_DELETED: {
+    smsSignatureId: '短信签名已被删除',
+  },
+  SMS_SIGNATURE_NOT_FOUND: {
+    smsSignatureId: '短信签名不存在',
+  },
 };

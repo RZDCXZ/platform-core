@@ -8,6 +8,7 @@ export function toSMSTemplate(smsTemplate: BaseSMSTemplate): SMSTemplate {
     project: smsTemplate.project,
     provider: smsTemplate.provider,
     providerTemplateId: smsTemplate.providerTemplateId,
+    smsSignature: smsTemplate.smsSignature,
     name: smsTemplate.name,
     description: smsTemplate.description,
     id: smsTemplate.id,

@@ -98,6 +98,11 @@ const SMSTemplateEditor: React.FC = () => {
           autoComplete="off"
           onFinish={handleFinished}
           initialValues={initialValue}
+          onValuesChange={(changed, all) => {
+            if ('smsSignatureId' in changed && changed.smsSignatureId === '') {
+              form.setFieldsValue({ smsSignatureId: undefined });
+            }
+          }}
         >
           <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: '请选择所属项目' }]}>
             <ProjectSelect placeholder="请选择" allowClear />
@@ -121,6 +126,9 @@ const SMSTemplateEditor: React.FC = () => {
           </Form.Item>
           <Form.Item label="模版描述" name="description" rules={[{ required: true, message: '请输入模版描述' }]}>
             <Input.TextArea placeholder="请输入" allowClear rows={3} />
+          </Form.Item>
+          <Form.Item label="短信签名 ID" name="smsSignatureId">
+            <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>

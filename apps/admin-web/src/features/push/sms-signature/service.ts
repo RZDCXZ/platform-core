@@ -130,7 +130,4 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   PROJECT_DELETED: {
     projectId: '所属项目已被删除',
   },
-  DUPLICATE: {
-    name: '签名名称在项目内重复',
-  },
 };

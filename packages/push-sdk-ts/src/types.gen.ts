@@ -383,6 +383,10 @@ export type CreateSMSTemplateDto = {
      */
     providerId: string;
     /**
+     * 短信签名ID
+     */
+    smsSignatureId?: string;
+    /**
      * 短信模板名称
      */
     name: string;
@@ -1128,6 +1132,10 @@ export type SMSTemplate = {
      */
     description: string;
     /**
+     * 短信签名 ID
+     */
+    smsSignature: (SMSSignature);
+    /**
      * Entity id
      */
     id: string;
@@ -1451,6 +1459,10 @@ export type UpdateSMSTemplateDto = {
      */
     providerId?: string;
     /**
+     * 短信签名ID
+     */
+    smsSignatureId?: string;
+    /**
      * 短信模板名称
      */
     name?: string;
@@ -1738,6 +1750,10 @@ export type ListSmsTemplatesData = {
          * 提供商模板 ID
          */
         providerTemplateId?: string;
+        /**
+         * 短信签名ID
+         */
+        smsSignatureId?: string;
         /**
          * 类型
          */

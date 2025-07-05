@@ -1,5 +1,5 @@
 {
-  "hash": "af2d988904f82ebe727d7720fba8f0002f8004e632bc72fc872d85b3f26d7b5c",
+  "hash": "c5c1c84951b4c8d6472511f471e4917eb84f3607a79c6e7f9ef8297c15035e4a",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -538,6 +538,15 @@
             "required": false,
             "in": "query",
             "description": "提供商ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "smsSignatureId",
+            "required": false,
+            "in": "query",
+            "description": "短信签名ID",
             "schema": {
               "type": "string"
             }
@@ -4794,6 +4803,10 @@
             "type": "string",
             "description": "提供商ID"
           },
+          "smsSignatureId": {
+            "type": "string",
+            "description": "短信签名ID"
+          },
           "name": {
             "type": "string",
             "description": "短信模板名称"
@@ -5305,6 +5318,78 @@
           "id"
         ]
       },
+      "SMSSignature": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "description": "项目",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Project"
+              }
+            ]
+          },
+          "provider": {
+            "description": "提供商",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Provider"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "短信签名名称"
+          },
+          "signatureId": {
+            "type": "string",
+            "description": "提供商侧的签名ID"
+          },
+          "description": {
+            "type": "string",
+            "description": "短信签名描述"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          }
+        },
+        "required": [
+          "project",
+          "provider",
+          "name",
+          "signatureId",
+          "description",
+          "id"
+        ]
+      },
       "SMSTemplate": {
         "type": "object",
         "properties": {
@@ -5338,6 +5423,14 @@
           "description": {
             "type": "string",
             "description": "模板描述"
+          },
+          "smsSignature": {
+            "description": "短信签名 ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SMSSignature"
+              }
+            ]
           },
           "id": {
             "type": "string",
@@ -5378,6 +5471,7 @@
           "name",
           "providerTemplateId",
           "description",
+          "smsSignature",
           "id"
         ]
       },
@@ -5394,6 +5488,10 @@
           "providerId": {
             "type": "string",
             "description": "提供商ID"
+          },
+          "smsSignatureId": {
+            "type": "string",
+            "description": "短信签名ID"
           },
           "name": {
             "type": "string",
@@ -5622,78 +5720,6 @@
           "name",
           "signatureId",
           "description"
-        ]
-      },
-      "SMSSignature": {
-        "type": "object",
-        "properties": {
-          "project": {
-            "description": "项目",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Project"
-              }
-            ]
-          },
-          "provider": {
-            "description": "提供商",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Provider"
-              }
-            ]
-          },
-          "name": {
-            "type": "string",
-            "description": "短信签名名称"
-          },
-          "signatureId": {
-            "type": "string",
-            "description": "提供商侧的签名ID"
-          },
-          "description": {
-            "type": "string",
-            "description": "短信签名描述"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
-          "deleteAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity deleted at when"
-          },
-          "deleteBy": {
-            "type": "string",
-            "description": "Entity deleted by who"
-          }
-        },
-        "required": [
-          "project",
-          "provider",
-          "name",
-          "signatureId",
-          "description",
-          "id"
         ]
       },
       "UpdateSMSSignatureDto": {

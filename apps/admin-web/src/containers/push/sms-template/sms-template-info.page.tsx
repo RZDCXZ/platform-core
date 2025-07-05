@@ -22,6 +22,13 @@ function SMSTemplateInfoPage() {
           <Descriptions.Item label="模版名称">{smsTemplate.name ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="模版类型">{toSMSTemplateTypeText(smsTemplate.type) ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="模版描述">{smsTemplate.description ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="短信签名 ID">
+            {smsTemplate?.smsSignature?.id ? (
+              <Link to={`/push/sms-signatures/${smsTemplate.smsSignature.id}/info`}>{smsTemplate.smsSignature.id}</Link>
+            ) : (
+              '--'
+            )}
+          </Descriptions.Item>
           <Descriptions.Item label="创建人">
             <Link to={`/organization/user/${smsTemplate.createBy}/info`}>{smsTemplate.createBy}</Link>
           </Descriptions.Item>

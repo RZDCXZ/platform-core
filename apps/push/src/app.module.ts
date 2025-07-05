@@ -91,8 +91,8 @@ export class AppModule implements NestModule {
     consumer.apply(LoadProviderMiddleware).exclude("/hello").forRoutes("*");
     consumer.apply(LoadMessageMiddleware).exclude("/hello").forRoutes("*");
     consumer.apply(LoadRecipientMiddleware).exclude("/hello").forRoutes("*");
-    consumer.apply(LoadSMSTemplateMiddleware).exclude("/hello").forRoutes("*");
     consumer.apply(LoadSMSSignatureMiddleware).exclude("/hello").forRoutes("*");
+    consumer.apply(LoadSMSTemplateMiddleware).exclude("/hello").forRoutes("*");
     consumer.apply(LoadDeviceMiddleware).exclude("/hello").forRoutes("*");
   }
 

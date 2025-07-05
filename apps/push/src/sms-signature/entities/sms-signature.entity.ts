@@ -64,16 +64,6 @@ export const SMSSignatureSchema = helper(
   SchemaFactory.createForClass(SMSSignatureDoc),
 );
 
-SMSSignatureSchema.index(
-  {
-    project: 1,
-    name: 1,
-  },
-  {
-    unique: true,
-  },
-);
-
 export class SMSSignature extends IntersectionType(
   SMSSignatureDoc,
   MongoEntity,

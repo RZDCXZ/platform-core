@@ -31,6 +31,7 @@ import {
   ProviderGuardModule,
   WithProviderGuard,
 } from "src/provider/provider.guard";
+import { WithSMSSignatureGuard } from "src/sms-signature/sms-signature.guard";
 
 import { CreateSMSTemplateDto } from "./dto/create-sms-template.dto";
 import { ListSMSTemplateQuery } from "./dto/list-sms-template.dto";
@@ -60,6 +61,7 @@ export class SMSTemplateController {
     module: ProviderGuardModule.SMS_TEMPLATE,
     checkDeleted: true,
   })
+  @WithSMSSignatureGuard()
   @Post()
   async create(@Req() _req: Request, @Body() createDto: CreateSMSTemplateDto) {
     return await this.smsTemplateService.create(createDto);
@@ -114,6 +116,7 @@ export class SMSTemplateController {
     module: ProviderGuardModule.SMS_TEMPLATE,
     checkDeleted: true,
   })
+  @WithSMSSignatureGuard(true)
   @Patch(":smsTemplateId")
   async update(
     @Param("smsTemplateId") smsTemplateId: string,

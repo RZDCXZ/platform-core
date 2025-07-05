@@ -1,12 +1,13 @@
 import { ApiProperty, OmitType } from "@nestjs/swagger";
 import { Expose } from "class-transformer";
-import { IsMongoId, IsNotEmpty } from "class-validator";
+import { IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 
 import { SMSTemplateDoc } from "../entities/sms-template.entity";
 
 export class CreateSMSTemplateDto extends OmitType(SMSTemplateDoc, [
   "project",
   "provider",
+  "smsSignature",
   "updateBy",
   "deleteAt",
   "deleteBy",
@@ -28,4 +29,13 @@ export class CreateSMSTemplateDto extends OmitType(SMSTemplateDoc, [
   @Expose({ name: "providerId" })
   @ApiProperty({ name: "providerId" })
   provider!: string;
+
+  /**
+   * 短信签名ID
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Expose({ name: "smsSignatureId" })
+  @ApiProperty({ name: "smsSignatureId" })
+  smsSignature?: string;
 }
