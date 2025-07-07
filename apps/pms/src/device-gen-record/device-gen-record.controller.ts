@@ -33,7 +33,10 @@ import { DeviceGenRecordService } from "./device-gen-record.service";
 import { CreateDeviceGenRecordDto } from "./dto/create-device-gen-record.dto";
 import { ListDeviceGenRecordQuery } from "./dto/list-device-gen-record.dto";
 import { UpdateDeviceGenRecordDto } from "./dto/update-device-gen-record.dto";
-import { DeviceProvistionResult } from "./dto/update-device-provision.dto";
+import {
+  ProvisionDeviceDto,
+  ProvisionDeviceResult,
+} from "./dto/update-device-provision.dto";
 import { DeviceGenRecord } from "./entities/device-gen-record.entity";
 
 @ApiTags("device")
@@ -161,19 +164,32 @@ export class DeviceGenRecordController {
   /**
    * Update device provision
    */
-  @ApiOperation({ operationId: "updateDeviceProvistion" })
+  @ApiOperation({
+    operationId: "updateDeviceProvision",
+    summary: "Provision device with IMEI numbers",
+    description:
+      "Updates device with IMEI numbers and retrieves corresponding MIIT licenses. Only devices with UNSPECIFIED status can be provisioned.",
+  })
   @ApiOkResponse({
     description: "The device has been successfully provisioned.",
-    type: DeviceProvistionResult,
+    type: ProvisionDeviceResult,
+    schema: {
+      example: {
+        sn: "TEST987654321",
+        eid: "TEST002DEVICE002",
+        miitLicenses: ["02-A999-888777", "02-A999-888778 "],
+      },
+    },
   })
-  @Post(":deviceGenRecordId/@provistion")
-  async updateDeviceProvistion(
+  @Post(":deviceGenRecordId/@provision")
+  async updateDeviceProvision(
     @Param("deviceGenRecordId") deviceGenRecordId: string,
+    @Body() provisionDto: ProvisionDeviceDto,
   ) {
-    const result =
-      await this.deviceGenRecordService.updateDeviceProvistion(
-        deviceGenRecordId,
-      );
+    const result = await this.deviceGenRecordService.updateDeviceProvision(
+      deviceGenRecordId,
+      provisionDto.imei,
+    );
     if (!result) {
       throw new NotFoundException({
         code: errCodes.DEVICE_NOT_FOUND,

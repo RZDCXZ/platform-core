@@ -1,5 +1,5 @@
 {
-  "hash": "5f6e2b7ef881fd21d22781cc9b28f3b7f3b0295debe5b955298c4d9a955e9a9d",
+  "hash": "4c563093ae795d413f5418eb095dc671ff40498e403a8a035554b1e36a0c4903",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -380,11 +380,11 @@
         ]
       }
     },
-    "/pms/v1/device-gen-records/{deviceGenRecordId}/@provistion": {
+    "/pms/v1/device-gen-records/{deviceGenRecordId}/@provision": {
       "post": {
-        "operationId": "updateDeviceProvistion",
-        "summary": "",
-        "description": "Update device provision",
+        "operationId": "updateDeviceProvision",
+        "summary": "Provision device with IMEI numbers",
+        "description": "Updates device with IMEI numbers and retrieves corresponding MIIT licenses. Only devices with UNSPECIFIED status can be provisioned.",
         "parameters": [
           {
             "name": "deviceGenRecordId",
@@ -395,13 +395,33 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProvisionDeviceDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "The device has been successfully provisioned.",
+            "schema": {
+              "example": {
+                "sn": "TEST987654321",
+                "eid": "TEST002DEVICE002",
+                "miitLicenses": [
+                  "02-A999-888777",
+                  "02-A999-888778 "
+                ]
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DeviceProvistionResult"
+                  "$ref": "#/components/schemas/ProvisionDeviceResult"
                 }
               }
             }
@@ -411,7 +431,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DeviceProvistionResult"
+                  "$ref": "#/components/schemas/ProvisionDeviceResult"
                 }
               }
             }
@@ -8542,21 +8562,54 @@
           }
         }
       },
-      "DeviceProvistionResult": {
+      "ProvisionDeviceDto": {
+        "type": "object",
+        "properties": {
+          "imei": {
+            "description": "IMEI array for device provision",
+            "example": [
+              "123456789012345",
+              "123456789012346"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "imei"
+        ]
+      },
+      "ProvisionDeviceResult": {
         "type": "object",
         "properties": {
           "sn": {
             "type": "string",
-            "description": "设备SN"
+            "description": "Device serial number",
+            "example": "TEST987654321"
           },
           "eid": {
             "type": "string",
-            "description": "设备EID"
+            "description": "Device EID",
+            "example": "TEST002DEVICE002"
+          },
+          "miitLicenses": {
+            "description": "MIIT license numbers matching the IMEI array",
+            "example": [
+              "02-A999-888777",
+              "02-A999-888778"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
           "sn",
-          "eid"
+          "eid",
+          "miitLicenses"
         ]
       },
       "CreateDeviceSeriesDto": {
@@ -8667,6 +8720,17 @@
       "CreateDeviceDto": {
         "type": "object",
         "properties": {
+          "imei": {
+            "description": "IMEI numbers associated with the device",
+            "example": [
+              "867322040001234",
+              "867322040001235"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "seriesId": {
             "type": "string"
           },
@@ -9067,6 +9131,17 @@
               "$ref": "#/components/schemas/DeviceAbnormalState"
             }
           },
+          "imei": {
+            "description": "IMEI numbers associated with the device",
+            "example": [
+              "867322040001234",
+              "867322040001235"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "eid": {
             "type": "string",
             "description": "设备唯一标识"
@@ -9202,6 +9277,17 @@
       "UpdateDeviceDto": {
         "type": "object",
         "properties": {
+          "imei": {
+            "description": "IMEI numbers associated with the device",
+            "example": [
+              "867322040001234",
+              "867322040001235"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "eid": {
             "type": "string",
             "description": "设备唯一标识"
