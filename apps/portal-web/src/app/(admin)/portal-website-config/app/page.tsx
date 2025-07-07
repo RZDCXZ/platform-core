@@ -41,7 +41,8 @@ async function PortalApplicationPage() {
           >
             <Link href={routes.apps.portalWebsiteConfig.app.edit.path}>
               <PenLine
-                className="text-primary text-2xl"
+                className="text-primary cursor-pointer"
+                size={20}
                 data-cy="app-edit-button"
               />
             </Link>

@@ -19,6 +19,11 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 import { useFieldValidator } from "./use-field-validator";
@@ -86,9 +91,14 @@ export function EditableCellTextarea({
           <div className="flex items-center justify-start gap-1">
             <Dialog>
               <DialogTrigger asChild>
-                <Button variant="ghost">
-                  <Eye size={16} />
-                </Button>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Button variant="ghost">
+                      <Eye size={16} />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>查看</TooltipContent>
+                </Tooltip>
               </DialogTrigger>
               <DialogContent className="w-[800px]! max-w-[800px]!">
                 <DialogHeader>
@@ -98,16 +108,21 @@ export function EditableCellTextarea({
               </DialogContent>
             </Dialog>
             {!disableEdit && (
-              <Button
-                onClick={() => {
-                  reset();
-                  setOpen(true);
-                  setIsLoading(false);
-                }}
-                variant="ghost"
-              >
-                <PenLine size={16} />
-              </Button>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    onClick={() => {
+                      reset();
+                      setOpen(true);
+                      setIsLoading(false);
+                    }}
+                    variant="ghost"
+                  >
+                    <PenLine size={16} />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>编辑</TooltipContent>
+              </Tooltip>
             )}
           </div>
         ) : (

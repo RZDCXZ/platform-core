@@ -39,7 +39,8 @@ async function PortalBaseInfoPage() {
           >
             <Link href={routes.apps.portalWebsiteConfig.baseInfo.edit.path}>
               <PenLine
-                className="text-primary text-2xl"
+                className="text-primary cursor-pointer"
+                size={20}
                 data-cy="base-info-edit-btn"
               />
             </Link>

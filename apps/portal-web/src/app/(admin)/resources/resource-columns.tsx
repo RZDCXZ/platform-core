@@ -127,9 +127,18 @@ function ResourceTableAction({
             event.stopPropagation();
           }}
         >
-          <Button aria-label="Dummy edit resource" variant="ghost" size="sm">
-            <PenLine className="text-base-content/70" size={16} />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button
+                aria-label="Dummy edit resource"
+                variant="ghost"
+                size="sm"
+              >
+                <PenLine className="text-base-content/70" size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>编辑</TooltipContent>
+          </Tooltip>
         </Link>
       </PermissionGuard>
       <PermissionGuard
@@ -139,25 +148,35 @@ function ResourceTableAction({
           aria-label="Show resource link"
           href={routes.apps.resource.show.path(id)}
         >
-          <Button aria-label="Show resource" variant="ghost" size="sm">
-            <Eye className="text-base-content/70" size={16} />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button aria-label="Show resource" variant="ghost" size="sm">
+                <Eye className="text-base-content/70" size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>查看</TooltipContent>
+          </Tooltip>
         </Link>
       </PermissionGuard>
 
       <PermissionGuard requiredPermissions={[permissions.resource.delete]}>
-        <Button
-          aria-label="Dummy delete resource"
-          className="text-error/70! hover:bg-error/20!"
-          variant="ghost"
-          onClick={(event) => {
-            event.stopPropagation();
-            onDelete(id);
-          }}
-          size="sm"
-        >
-          <Trash2 size={16} />
-        </Button>
+        <Tooltip>
+          <TooltipTrigger>
+            <Button
+              aria-label="Dummy delete resource"
+              className="text-error/70! hover:bg-error/20!"
+              variant="ghost"
+              onClick={(event) => {
+                event.stopPropagation();
+                onDelete(id);
+              }}
+              size="sm"
+            >
+              <Trash2 size={16} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>删除</TooltipContent>
+        </Tooltip>
       </PermissionGuard>
     </div>
   );

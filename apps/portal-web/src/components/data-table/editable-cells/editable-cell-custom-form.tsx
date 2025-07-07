@@ -14,6 +14,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 interface EditableCellCustomFormProps {
@@ -49,9 +54,14 @@ export function EditableCellCustomForm({
       <div className="flex items-center justify-start gap-1">
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="ghost">
-              <Eye size={16} />
-            </Button>
+            <Tooltip>
+              <TooltipTrigger>
+                <Button variant="ghost">
+                  <Eye size={16} />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>查看</TooltipContent>
+            </Tooltip>
           </DialogTrigger>
           <DialogContent
             className={cn(
@@ -74,16 +84,21 @@ export function EditableCellCustomForm({
         </Dialog>
 
         {!disableEdit && (
-          <Button
-            variant="ghost"
-            onClick={() => {
-              setOpen(true);
-              setIsLoading(false);
-              onEdit?.();
-            }}
-          >
-            <PenLine size={16} />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  setOpen(true);
+                  setIsLoading(false);
+                  onEdit?.();
+                }}
+              >
+                <PenLine size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>编辑</TooltipContent>
+          </Tooltip>
         )}
       </div>
       <Dialog

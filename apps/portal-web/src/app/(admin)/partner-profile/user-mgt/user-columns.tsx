@@ -7,6 +7,11 @@ import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { getRoleText } from "@/features/role";
 import type { User } from "@/features/user";
 import { permissions, routes } from "@/lib/route";
@@ -68,16 +73,21 @@ function UserTableAction({
             event.stopPropagation();
           }}
         >
-          <Button
-            aria-label="Edit user"
-            color="ghost"
-            className="h-8 w-8"
-            data-cy="user-edit"
-            size="sm"
-            variant="link"
-          >
-            <PenLine className="text-foreground/70" size={16} />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button
+                aria-label="Edit user"
+                color="ghost"
+                className="h-8 w-8"
+                data-cy="user-edit"
+                size="sm"
+                variant="link"
+              >
+                <PenLine className="text-foreground/70" size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>编辑</TooltipContent>
+          </Tooltip>
         </Link>
       </PermissionGuard>
 
@@ -88,36 +98,46 @@ function UserTableAction({
           aria-label="Show user link"
           href={routes.apps.partnerProfile.user.show.path(id)}
         >
-          <Button
-            aria-label="Show user"
-            color="ghost"
-            data-cy="user-view"
-            className="h-8 w-8"
-            size="sm"
-            variant="link"
-          >
-            <Eye className="text-foreground/70" size={16} />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button
+                aria-label="Show user"
+                color="ghost"
+                data-cy="user-view"
+                className="h-8 w-8"
+                size="sm"
+                variant="link"
+              >
+                <Eye className="text-foreground/70" size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>查看</TooltipContent>
+          </Tooltip>
         </Link>
       </PermissionGuard>
 
       <PermissionGuard
         requiredPermissions={[permissions.partnerProfile.delete]}
       >
-        <Button
-          aria-label="Delete user"
-          className="text-error/70! h-8 w-8"
-          color="ghost"
-          data-cy="user-delete"
-          onClick={(event) => {
-            event.stopPropagation();
-            onDelete(id);
-          }}
-          size="sm"
-          variant="link"
-        >
-          <Trash2 size={16} />
-        </Button>
+        <Tooltip>
+          <TooltipTrigger>
+            <Button
+              aria-label="Delete user"
+              className="text-error/70! h-8 w-8"
+              color="ghost"
+              data-cy="user-delete"
+              onClick={(event) => {
+                event.stopPropagation();
+                onDelete(id);
+              }}
+              size="sm"
+              variant="link"
+            >
+              <Trash2 size={16} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>删除</TooltipContent>
+        </Tooltip>
       </PermissionGuard>
     </div>
   );

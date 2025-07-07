@@ -11,6 +11,11 @@ import {
 import type { UpdateFieldDto } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { permissions } from "@/lib/route";
 
 import { wdtStoreEditSchema } from "./schema";
@@ -103,18 +108,23 @@ function StoreEditTableAction({
       <PermissionGuard
         requiredPermissions={[permissions.partnerProfile.delete]}
       >
-        <Button
-          aria-label="Dummy delete partner"
-          className="text-error/70! hover:bg-error/20!"
-          variant="ghost"
-          data-cy="partner-delete-button"
-          onClick={(event) => {
-            event.stopPropagation();
-            onDelete(id);
-          }}
-        >
-          <Trash2 size={20} className="size-5" />
-        </Button>
+        <Tooltip>
+          <TooltipTrigger>
+            <Button
+              aria-label="Dummy delete partner"
+              className="text-error/70! hover:bg-error/20!"
+              variant="ghost"
+              data-cy="partner-delete-button"
+              onClick={(event) => {
+                event.stopPropagation();
+                onDelete(id);
+              }}
+            >
+              <Trash2 size={16} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>删除</TooltipContent>
+        </Tooltip>
       </PermissionGuard>
     </div>
   );

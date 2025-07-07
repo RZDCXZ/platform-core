@@ -7,6 +7,11 @@ import Link from "next/link";
 import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Reseller } from "@/features/reseller";
 import { permissions, routes } from "@/lib/route";
 
@@ -66,9 +71,14 @@ function ResellerTableAction({
             event.stopPropagation();
           }}
         >
-          <Button aria-label="Edit reseller" variant="ghost" size="sm">
-            <PenLine className="text-base-content/70" size={16} />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button aria-label="Edit reseller" variant="ghost" size="sm">
+                <PenLine className="text-base-content/70" size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>编辑</TooltipContent>
+          </Tooltip>
         </Link>
       </PermissionGuard>
 
@@ -79,25 +89,35 @@ function ResellerTableAction({
           aria-label="Show reseller link"
           href={routes.apps.stock.reseller.show.path(id)}
         >
-          <Button aria-label="Show reseller" variant="ghost" size="sm">
-            <Eye className="text-base-content/70" size={16} />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button aria-label="Show reseller" variant="ghost" size="sm">
+                <Eye className="text-base-content/70" size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>查看</TooltipContent>
+          </Tooltip>
         </Link>
       </PermissionGuard>
 
       <PermissionGuard requiredPermissions={[permissions.reseller.delete]}>
-        <Button
-          aria-label="Delete reseller"
-          className="text-error/70! hover:bg-error/20!"
-          variant="ghost"
-          onClick={(event) => {
-            event.stopPropagation();
-            onDelete(id);
-          }}
-          size="sm"
-        >
-          <Trash2 size={16} />
-        </Button>
+        <Tooltip>
+          <TooltipTrigger>
+            <Button
+              aria-label="Delete reseller"
+              className="text-error/70! hover:bg-error/20!"
+              variant="ghost"
+              onClick={(event) => {
+                event.stopPropagation();
+                onDelete(id);
+              }}
+              size="sm"
+            >
+              <Trash2 size={16} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>删除</TooltipContent>
+        </Tooltip>
       </PermissionGuard>
     </div>
   );

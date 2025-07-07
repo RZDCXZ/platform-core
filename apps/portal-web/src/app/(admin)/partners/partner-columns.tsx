@@ -6,6 +6,11 @@ import Link from "next/link";
 import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Partner } from "@/features/partner";
 import { permissions, routes } from "@/lib/route";
 
@@ -51,14 +56,19 @@ function PartnerTableAction({
             event.stopPropagation();
           }}
         >
-          <Button
-            aria-label="Dummy edit partner"
-            variant="ghost"
-            data-cy="partner-edit-button"
-            size="sm"
-          >
-            <PenLine size={16} />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button
+                aria-label="Dummy edit partner"
+                variant="ghost"
+                data-cy="partner-edit-button"
+                size="sm"
+              >
+                <PenLine size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>编辑</TooltipContent>
+          </Tooltip>
         </Link>
       </PermissionGuard>
       <PermissionGuard
@@ -68,31 +78,41 @@ function PartnerTableAction({
           aria-label="Show partner link"
           href={routes.apps.partner.show.path(id)}
         >
-          <Button
-            aria-label="Show partner"
-            variant="ghost"
-            data-cy="partner-detail-button"
-            size="sm"
-          >
-            <Eye size={16} />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button
+                aria-label="Show partner"
+                variant="ghost"
+                data-cy="partner-detail-button"
+                size="sm"
+              >
+                <Eye size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>查看</TooltipContent>
+          </Tooltip>
         </Link>
       </PermissionGuard>
 
       <PermissionGuard requiredPermissions={[permissions.partner.delete]}>
-        <Button
-          aria-label="Dummy delete partner"
-          className="text-error/70! hover:bg-error/20!"
-          variant="ghost"
-          data-cy="partner-delete-button"
-          onClick={(event) => {
-            event.stopPropagation();
-            onDelete(id);
-          }}
-          size="sm"
-        >
-          <Trash2 size={16} />
-        </Button>
+        <Tooltip>
+          <TooltipTrigger>
+            <Button
+              aria-label="Dummy delete partner"
+              className="text-error/70! hover:bg-error/20!"
+              variant="ghost"
+              data-cy="partner-delete-button"
+              onClick={(event) => {
+                event.stopPropagation();
+                onDelete(id);
+              }}
+              size="sm"
+            >
+              <Trash2 size={16} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>删除</TooltipContent>
+        </Tooltip>
       </PermissionGuard>
     </div>
   );

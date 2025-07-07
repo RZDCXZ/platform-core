@@ -14,6 +14,11 @@ import {
 } from "@/components/data-table";
 import type { UpdateFieldDto } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { type Character } from "@/features/character";
 
 const columnHelper = createColumnHelper<Character>();
@@ -116,18 +121,23 @@ export const getTechInfoColumns = ({
           size: 50,
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
-              <Button
-                aria-label="Dummy delete partner"
-                className="text-error/70! hover:bg-error/20!"
-                variant="ghost"
-                data-cy="partner-delete-button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onDelete(row.original.id);
-                }}
-              >
-                <Trash2 size={20} className="size-5" />
-              </Button>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    aria-label="Dummy delete partner"
+                    className="text-error/70! hover:bg-error/20!"
+                    variant="ghost"
+                    data-cy="partner-delete-button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onDelete(row.original.id);
+                    }}
+                  >
+                    <Trash2 size={20} />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>删除</TooltipContent>
+              </Tooltip>
             </div>
           ),
         }),

@@ -120,32 +120,42 @@ export const getResourceCreationColumns = ({
     cell: ({ row }) => (
       <div className="inline-flex w-fit space-x-2">
         {row.original.state === ResourceCreationState.WAITING ? (
-          <Button
-            aria-label="Dummy delete resource"
-            className="text-error/70! hover:bg-error/20!"
-            color="ghost"
-            disabled={loading}
-            onClick={(event) => {
-              event.stopPropagation();
-              remove(row.index);
-            }}
-            size="sm"
-            variant="ghost"
-          >
-            <Trash2 size={16} />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button
+                aria-label="Dummy delete resource"
+                className="text-error/70! hover:bg-error/20!"
+                color="ghost"
+                disabled={loading}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  remove(row.index);
+                }}
+                size="sm"
+                variant="ghost"
+              >
+                <Trash2 size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>删除</TooltipContent>
+          </Tooltip>
         ) : null}
         {row.original.state === ResourceCreationState.FAILED ? (
-          <Button
-            aria-label="Dummy retry to create resource"
-            color="ghost"
-            onClick={() => {
-              retry(row.index);
-            }}
-            size="sm"
-          >
-            <RotateCw size={16} />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger>
+              <Button
+                aria-label="Dummy retry to create resource"
+                color="ghost"
+                onClick={() => {
+                  retry(row.index);
+                }}
+                size="sm"
+              >
+                <RotateCw size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>重试</TooltipContent>
+          </Tooltip>
         ) : null}
       </div>
     ),

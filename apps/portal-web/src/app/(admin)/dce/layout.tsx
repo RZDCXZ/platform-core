@@ -1,4 +1,4 @@
-import { AudioLines, Baby, MessageCircleMore } from "lucide-react";
+import { AudioLines, Bird, MessageCircleMore } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -21,7 +21,7 @@ const menuItems: IMenuItem[] = [
     permissions: routes.apps.dce.character.baseInfo.permissions,
     url: routes.apps.dce.character.baseInfo.path,
     matchRegex: "/dce/character/:id",
-    icon: <Baby size={16} />,
+    icon: <Bird size={16} />,
   },
   {
     key: "dce-voice",

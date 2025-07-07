@@ -24,6 +24,11 @@ export const characterColumns = () => [
   columnHelper.accessor("name", {
     header: "角色名称",
   }),
+  columnHelper.display({
+    id: "actions",
+    header: "操作",
+    cell: ({ row }) => <CharacterTableAction id={row.original.id} />,
+  }),
   columnHelper.accessor("id", {
     header: "角色 ID",
   }),
@@ -114,11 +119,6 @@ export const characterColumns = () => [
       }
       return null;
     },
-  }),
-  columnHelper.display({
-    id: "actions",
-    header: "操作",
-    cell: ({ row }) => <CharacterTableAction id={row.original.id} />,
   }),
 ];
 function CharacterTableAction({ id }: { id: string }) {

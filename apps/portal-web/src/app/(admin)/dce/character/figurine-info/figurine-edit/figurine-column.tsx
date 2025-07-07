@@ -3,6 +3,11 @@ import { Trash2 } from "lucide-react";
 import { editFigurineInfoSchema } from "@/app/(admin)/dce/character/schema";
 import { createColumnHelper, EditableCellInput } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import { type Figurine } from "@/features/figurine";
 
@@ -89,19 +94,24 @@ export const getFigurineEditColumns = ({
           size: 50,
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
-              <Button
-                aria-label="Dummy delete partner"
-                className="text-error/70! hover:bg-error/20!"
-                variant="ghost"
-                data-cy="partner-delete-button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onDelete(row.original.id);
-                }}
-                size="sm"
-              >
-                <Trash2 size={20} className="size-5" />
-              </Button>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    aria-label="Dummy delete partner"
+                    className="text-error/70! hover:bg-error/20!"
+                    variant="ghost"
+                    data-cy="partner-delete-button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onDelete(row.original.id);
+                    }}
+                    size="sm"
+                  >
+                    <Trash2 size={20} />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>删除</TooltipContent>
+              </Tooltip>
             </div>
           ),
         }),

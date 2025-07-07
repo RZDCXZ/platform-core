@@ -19,6 +19,11 @@ export const partnerColumns = () => [
   columnHelper.accessor("name", {
     header: "企业名称",
   }),
+  columnHelper.display({
+    id: "actions",
+    header: "操作",
+    cell: ({ row }) => <PartnerTableAction id={row.original.id} />,
+  }),
   columnHelper.accessor("fullName", {
     header: "企业全称",
   }),
@@ -33,12 +38,6 @@ export const partnerColumns = () => [
   }),
   columnHelper.accessor("contactNum", {
     header: "联系方式",
-  }),
-
-  columnHelper.display({
-    id: "actions",
-    header: "操作",
-    cell: ({ row }) => <PartnerTableAction id={row.original.id} />,
   }),
 ];
 function PartnerTableAction({ id }: { id: string }) {
