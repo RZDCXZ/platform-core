@@ -29,6 +29,8 @@ const MessageChannelsForm: React.FC<{ form: FormInstance }> = ({ form }: { form:
     const newConfig = {
       channelType: data.channelType,
       language: data.language,
+      smsTemplateId: '',
+      signatureId: '',
     };
 
     form.setFieldValue('channelConfig', [...currentChannelConfig, newConfig]);
@@ -83,6 +85,7 @@ export default MessageChannelsForm;
 
 export interface SubFormProps {
   parentField: number;
+  form: FormInstance;
 }
 
 const subForm: Partial<Record<ChannelType, React.FC<SubFormProps>>> = {
@@ -129,7 +132,7 @@ const FormContent = ({ field, form, channelType, language, remove }: FormContent
         />
       }
     >
-      {Comp && <Comp parentField={field.name} />}
+      {Comp && <Comp parentField={field.name} form={form} />}
     </Card>
   );
 };

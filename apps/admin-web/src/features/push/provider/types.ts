@@ -31,7 +31,6 @@ export type SMSChannelLimits = {
 };
 export type SMSChannelConfig = {
   enabled?: boolean;
-  signatures: Array<string>;
 };
 export type EmailChannelSmtp = {
   host?: string;

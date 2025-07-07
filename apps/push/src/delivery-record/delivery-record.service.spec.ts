@@ -45,6 +45,7 @@ import {
   RecipientSchema,
 } from "src/recipient/entities/recipient.entity";
 import { RecipientService } from "src/recipient/recipient.service";
+import { SMSSignatureService } from "src/sms-signature/sms-signature.service";
 import {
   SMSTemplate,
   SMSTemplateSchema,
@@ -207,6 +208,10 @@ describe("DeliveryRecordService", () => {
         {
           provide: getModelToken(SMSTemplate.name),
           useValue: smsTemplateModel,
+        },
+        {
+          provide: SMSSignatureService,
+          useValue: {},
         },
         {
           provide: getQueueToken(JOB_SEND_MESSAGE),

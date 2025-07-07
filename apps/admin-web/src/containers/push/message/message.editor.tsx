@@ -80,7 +80,7 @@ const MessageEditor: React.FC = () => {
   };
 
   const parseFieldPath = (key: string): string[] => {
-    // Handle array notation like channelConfig[0].signature
+    // Handle array notation like channelConfig[0].signatureId
     return key.replace(/\[(\d+)\]/g, '.$1').split('.');
   };
 
@@ -100,24 +100,22 @@ const MessageEditor: React.FC = () => {
 
   const onFailure = (err: ApiError) => {
     const ne = passPushApiErrors(err, apiErrorMap);
-
     if (!ne.keys) {
       // No specific field errors, show general error
       const errorMessage = (ne.message as string) || err.message || 'Operation failed, please try again';
       showGlobalError(errorMessage);
       return;
     }
-
     // Process specific field errors
     ne.keys.forEach((key) => {
       const errorMessage = ne.message[key] || err.message;
-
       if (key.startsWith('channelConfig')) {
         handleChannelConfigError(key, errorMessage);
       } else if (key === 'general') {
         showGlobalError(ne.message[key]);
-      } else {
         handleFieldError(key, errorMessage);
+      } else {
+        showGlobalError(ne.message[key]);
       }
     });
   };
@@ -194,7 +192,7 @@ const MessageEditor: React.FC = () => {
             case 'MKTSMS':
               return {
                 ...baseConfig,
-                signature: item.signature,
+                signatureId: item.signatureId,
                 smsTemplateId: item.smsTemplateId,
               };
             case 'EMAIL':

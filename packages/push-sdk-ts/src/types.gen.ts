@@ -748,9 +748,9 @@ export type MktSmsMsgChannelConfig = {
      */
     smsTemplateId: string;
     /**
-     * 签名
+     * 签名 ID
      */
-    signature: string;
+    signatureId: string;
 };
 
 export type PostmarkWebhookDto = {
@@ -982,10 +982,6 @@ export type providerType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' |
 
 export type SMSChannelConfig = {
     /**
-     * 签名配置
-     */
-    signatures: Array<(string)>;
-    /**
      * 是否启用
      */
     enabled: boolean;
@@ -1002,9 +998,9 @@ export type SmsMsgChannelConfig = {
      */
     smsTemplateId: string;
     /**
-     * 签名
+     * 签名 ID
      */
-    signature: string;
+    signatureId: string;
 };
 
 export type SMSSignature = {

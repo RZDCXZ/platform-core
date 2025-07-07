@@ -53,16 +53,6 @@ const ChannelConfigCard = ({ title, provider, channelKey, providerType }) => {
         </Descriptions.Item>
       );
     }
-
-    // 所有 SMS 渠道通用字段
-    if (['HUOSHANYUN', 'ALIYUN'].includes(providerType)) {
-      fields.push(
-        <Descriptions.Item label="签名">
-          {Array.isArray(config.signatures) ? config.signatures.join(',') : (config.signatures ?? '--')}
-        </Descriptions.Item>
-      );
-    }
-
     // Email 类型：NODEMAILER / POSTMARK
     if (providerType === 'NODEMAILER') {
       fields.push(

@@ -26,14 +26,12 @@ export const cookPushMessages = async (count: number = 50) => {
           baseChannelConfig.push({
             channelType: 'SMS',
             language: faker.helpers.arrayElement(['zh', 'en', 'ja', 'ko', 'es']),
-            signature: provider.channelConfig.sms.signatures[0],
             smsTemplateId: templates[0].id,
           } as MessageChannelConfig);
         } else if (key === 'marketSms' && templates.length) {
           baseChannelConfig.push({
             channelType: 'MKTSMS',
             language: faker.helpers.arrayElement(['zh', 'en', 'ja', 'ko', 'es']),
-            signature: provider.channelConfig.marketSms.signatures[0],
             smsTemplateId: templates[0].id,
           } as MessageChannelConfig);
         } else if (key === 'email') {

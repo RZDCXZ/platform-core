@@ -1,5 +1,5 @@
 {
-  "hash": "7ef623fc57e015d66dc9547ea39ff0c8d58e8ae1ee1e2b8d238efee11f38cd13",
+  "hash": "65de989a422dcaf8526e39fb23c79ef4a407a017cae0bcf2815a50d9ea0f6c1e",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -4920,20 +4920,12 @@
       "SMSChannelConfig": {
         "type": "object",
         "properties": {
-          "signatures": {
-            "description": "签名配置",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
           "enabled": {
             "type": "boolean",
             "description": "是否启用"
           }
         },
         "required": [
-          "signatures",
           "enabled"
         ]
       },
@@ -5717,16 +5709,16 @@
             "type": "string",
             "description": "短信模版Id"
           },
-          "signature": {
+          "signatureId": {
             "type": "string",
-            "description": "签名"
+            "description": "签名 ID"
           }
         },
         "required": [
           "channelType",
           "language",
           "smsTemplateId",
-          "signature"
+          "signatureId"
         ]
       },
       "MktSmsMsgChannelConfig": {
@@ -5744,16 +5736,16 @@
             "type": "string",
             "description": "短信模版Id"
           },
-          "signature": {
+          "signatureId": {
             "type": "string",
-            "description": "签名"
+            "description": "签名 ID"
           }
         },
         "required": [
           "channelType",
           "language",
           "smsTemplateId",
-          "signature"
+          "signatureId"
         ]
       },
       "EmailAttachment": {

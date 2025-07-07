@@ -34,13 +34,6 @@ export const HuoshanyunSmsGroup = ({ prefix }) => (
       <Input placeholder="请输入" allowClear />
     </Form.Item>
     <Form.Item
-      label="签名"
-      name={['channelConfig', prefix, 'signatures']}
-      rules={[{ required: true, message: '请输入签名' }]}
-    >
-      <Input placeholder="请输入,以英文逗号分割" allowClear />
-    </Form.Item>
-    <Form.Item
       label="加密名称配置"
       name={['extras', prefix, hsyunSmsConfigKeys.ENCRYPTION_CONFIG_NAME]}
       rules={[{ required: true, message: '请输入加密名称配置' }]}
@@ -86,13 +79,6 @@ export const AliyunSmsGroup = ({ prefix }) => (
       rules={[{ required: true, message: '请输入访问密钥 Secret' }]}
     >
       <Input placeholder="请输入" allowClear />
-    </Form.Item>
-    <Form.Item
-      label="签名"
-      name={['channelConfig', prefix, 'signatures']}
-      rules={[{ required: true, message: '请输入签名' }]}
-    >
-      <Input placeholder="请输入,以英文逗号分割" allowClear />
     </Form.Item>
   </>
 );

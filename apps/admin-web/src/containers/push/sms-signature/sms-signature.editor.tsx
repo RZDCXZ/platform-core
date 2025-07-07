@@ -41,10 +41,7 @@ const SMSSignatureEditor: React.FC = () => {
     }
   };
   const onFailure = (err: ApiError) => {
-    console.log('err', err);
     const ne = passPushApiErrors(err, apiErrorMap);
-    console.log('ne', ne);
-    console.log('ne.keys', ne.keys);
     if (ne.keys) {
       ne.keys.forEach((key) =>
         form.setFields([{ name: key.includes('.') ? key.split('.') : key, errors: [ne.message[key]] }])

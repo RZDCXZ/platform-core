@@ -101,12 +101,12 @@ export class SmsMsgChannelConfigBase extends MessageChannelConfigBase {
   smsTemplateId!: string;
 
   /**
-   * 签名
+   * 签名 ID
    */
   @IsNotEmpty()
   @IsString()
   @Prop()
-  signature!: string;
+  signatureId!: string;
 }
 
 // 普通短信渠道配置

@@ -1,5 +1,6 @@
 import type { Message as BaseMessage } from '@haivivi/push-sdk-ts-fetch';
 
+import { getSMSTemplate } from 'src/features/push/sms-template';
 import { pushClient } from 'src/lib/sdk';
 import { IResponsePaginated } from 'src/types/actions';
 
@@ -37,6 +38,7 @@ export async function listMessages(query: ListMessageQuery = {}): Promise<IRespo
  */
 export async function createMessage(dto: CreateMessageDto): Promise<Message> {
   try {
+    console.log('CreateMessageDto', dto);
     const res = await pushClient.post<BaseMessage>({
       url: `/message`,
       body: dto as unknown as Record<string, unknown>,
@@ -140,6 +142,19 @@ export async function getMessage(id: string): Promise<Message | undefined> {
   return toMessage(res.data);
 }
 
+export async function checkSMSTemplateBelongProject(
+  smsTemplateId: string,
+  projectId: string
+): Promise<{ success: boolean }> {
+  try {
+    const smsTemplate = await getSMSTemplate(smsTemplateId);
+    if (!smsTemplate) return { success: false };
+    return { success: smsTemplate.project.id === projectId };
+  } catch (e) {
+    return { success: false };
+  }
+}
+
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   PROJECT_DELETED: {
     projectId: '所属项目已被删除',
@@ -201,6 +216,15 @@ export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
     'content': '邮件内容不能为空',
     'smsTemplateId': 'SMS模板ID不能为空',
     'signature': 'SMS签名不能为空',
+  },
+  SMS_SIGNATURE_NOT_BELONG_PROJECT: {
+    signature: '短信签名与项目不匹配',
+  },
+  SMS_SIGNATURE_NOT_FOUND: {
+    signature: '短信签名不存在或者被删除',
+  },
+  SMS_SIGNATURE_PROVIDER_NOT_MATCH: {
+    signature: '短信模板和短信签名的提供商不一致',
   },
 };
 

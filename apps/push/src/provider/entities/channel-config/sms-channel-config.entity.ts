@@ -1,5 +1,4 @@
-import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { IsNotEmpty, IsString } from "class-validator";
+import { Schema, SchemaFactory } from "@nestjs/mongoose";
 
 import { BaseChannelConfig } from "./base-channel-config.entity";
 
@@ -8,15 +7,7 @@ import { BaseChannelConfig } from "./base-channel-config.entity";
  * 支持多种短信发送场景
  */
 @Schema({ _id: false })
-export class SMSChannelConfigDoc extends BaseChannelConfig {
-  /**
-   * 签名配置
-   */
-  @IsNotEmpty()
-  @IsString({ each: true })
-  @Prop()
-  signatures!: string[];
-}
+export class SMSChannelConfigDoc extends BaseChannelConfig {}
 export const SMSChannelConfigSchema =
   SchemaFactory.createForClass(SMSChannelConfigDoc);
 export class SMSChannelConfig extends SMSChannelConfigDoc {}

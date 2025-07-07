@@ -305,15 +305,13 @@ export class ProviderService {
   }
 
   /**
-   * 通过模板ID和签名获取供应商
+   * 通过模板ID获取供应商
    * @param templateId
-   * @param signature
    * @returns
    */
-  async getByTemplateIdAndSignature(
+  async getByTemplateId(
     channelType: ChannelType,
     templateId: string,
-    signature: string,
   ): Promise<Provider | null> {
     const template = await this.SMSTemplateModel.findOne(
       {
@@ -330,15 +328,12 @@ export class ProviderService {
     }
     if (
       (channelType == ChannelType.SMS &&
-        template.provider.channelConfig?.sms?.signatures.includes(signature)) ||
+        template.provider.channelConfig?.sms?.enabled) ||
       (channelType == ChannelType.MKTSMS &&
-        template.provider.channelConfig?.marketSms?.signatures.includes(
-          signature,
-        ))
+        template.provider.channelConfig?.marketSms?.enabled)
     ) {
       return template.provider;
     }
-
     return null;
   }
 

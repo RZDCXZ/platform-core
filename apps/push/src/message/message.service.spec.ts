@@ -5,6 +5,7 @@ import { Connection, Model, connect } from "mongoose";
 
 import { settings } from "src/config";
 import { JOB_SEND_MESSAGE } from "src/config/constants";
+import { SMSSignatureService } from "src/sms-signature/sms-signature.service";
 import {
   SMSTemplate,
   SMSTemplateSchema,
@@ -74,6 +75,10 @@ describe("MessageService", () => {
           useValue: {
             getMostActiveDeviceByUserId: jest.fn(),
           },
+        },
+        {
+          provide: SMSSignatureService,
+          useValue: {},
         },
       ],
     }).compile();

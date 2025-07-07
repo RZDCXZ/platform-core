@@ -77,7 +77,7 @@ export type MessageChannelConfigBase = {
 
 export type SmsMsgChannelConfig = MessageChannelConfigBase & {
   smsTemplateId: string;
-  signature: string;
+  signatureId: string;
 };
 
 export type MktSmsMsgChannelConfig = SmsMsgChannelConfig;

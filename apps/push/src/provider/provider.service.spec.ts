@@ -288,7 +288,6 @@ describe("ProviderService", () => {
       provider.channelConfig = {
         sms: {
           enabled: true,
-          signatures: ["test"],
         },
       };
       await provider.save();
@@ -309,7 +308,6 @@ describe("ProviderService", () => {
       provider.channelConfig = {
         sms: {
           enabled: true,
-          signatures: ["test"],
         },
       };
       await provider.save();
@@ -334,14 +332,12 @@ describe("ProviderService", () => {
       provider.channelConfig = {
         sms: {
           enabled: true,
-          signatures: ["test"],
         },
       };
       await provider.save();
       const updateDto = {
         sms: {
           enabled: false,
-          signatures: ["updated"],
         },
       };
       const updated = await providerService.updateChannel(

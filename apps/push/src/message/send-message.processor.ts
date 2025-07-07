@@ -17,6 +17,7 @@ import {
   DeliveryRecordStatus,
 } from "src/delivery-record/entities/delivery-record.entity";
 import { DeviceService } from "src/device/device.service";
+import { SMSSignatureService } from "src/sms-signature/sms-signature.service";
 import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import {
@@ -54,6 +55,7 @@ export class SendMessageProcessor {
     @InjectQueue(JOB_SEND_MESSAGE)
     private readonly sendMessageQueue: Queue,
     private readonly smsTemplateService: SMSTemplateService,
+    private readonly smsSignatureService: SMSSignatureService,
     private readonly deviceService: DeviceService,
   ) {}
 
@@ -450,12 +452,35 @@ export class SendMessageProcessor {
       await deliveryRecord.save();
       throw new Error(error);
     }
+    //todo签名是否存在，名字是否为空
+    //签名ID是否存在
+    if (!channelConfig.signatureId) {
+      const error = "缺少签名";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+
+    const signature = await this.smsSignatureService.get(
+      channelConfig.signatureId,
+    );
+    //短信签名不存在
+    if (!signature || signature?.deleteAt || !signature.name) {
+      const error = "短信签名不存在";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+
+    //通过id拿到name，赋值给        channelConfig.signature,
     try {
       //目前都是无参数短信，后面可能会拓展短信参数
       const sendResult = await smsSender.send(
         deliveryRecord.recipient.phone,
         template.providerTemplateId,
-        channelConfig.signature,
+        signature.name,
         JSON.stringify({}),
       );
       deliveryRecord.status = sendResult.success

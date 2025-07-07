@@ -85,8 +85,8 @@ function MessageInfoPage() {
                       <Descriptions.Item label="短信模板ID">
                         {smsChannel.smsTemplateId ? smsChannel.smsTemplateId : '--'}
                       </Descriptions.Item>
-                      <Descriptions.Item label="签名">
-                        {smsChannel.signature ? smsChannel.signature : '--'}
+                      <Descriptions.Item label="签名ID">
+                        {smsChannel.signatureId ? smsChannel.signatureId : '--'}
                       </Descriptions.Item>
                     </Descriptions>
                   </Card>

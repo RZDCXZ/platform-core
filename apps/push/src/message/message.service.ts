@@ -23,6 +23,7 @@ import { Provider, ProviderType } from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
 import { Recipient } from "src/recipient/entities/recipient.entity";
 import { RecipientService } from "src/recipient/recipient.service";
+import { SMSSignatureService } from "src/sms-signature/sms-signature.service";
 import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
@@ -55,6 +56,7 @@ export class MessageService {
     private readonly deviceService: DeviceService,
     @InjectQueue(JOB_SEND_MESSAGE)
     private readonly sendMessageQueue: Queue,
+    private readonly smsSignatureService: SMSSignatureService,
   ) {}
 
   //根据用户语言偏好选择最匹配的渠道配置 返回匹配的配置，如果没有匹配则返回第一个配置
@@ -130,25 +132,53 @@ export class MessageService {
             throw new ConflictException({
               code: errCodes.SMS_TEMPLATE_NOT_BELONG_PROJECT,
               message: `SMS template "${smsConifg.smsTemplateId}" does not belong to the selected project or does not exist.`,
-            });
-          }
-          //签名是否在提供商中存在
-          const signatureList =
-            config.channelType === ChannelType.SMS
-              ? smsTemplate?.provider.channelConfig?.sms?.signatures
-              : config.channelType === ChannelType.MKTSMS
-                ? smsTemplate?.provider.channelConfig?.marketSms?.signatures
-                : null;
-
-          if (!signatureList?.includes(smsConifg.signature)) {
-            throw new ConflictException({
-              code: errCodes.SMS_SIGNATURE_NOT_IN_PROVIDER,
-              message: `Signature "${smsConifg.signature}" is not available in provider "${smsTemplate.provider.name}". Available signatures: ${signatureList?.join(", ") || "none"}.`,
               details: [
                 {
-                  field: "channelConfig",
-                  message:
-                    "Please select a valid signature from the provider's signature list.",
+                  field: "smsTemplateId",
+                  message: `SMS template "${smsConifg.smsTemplateId}" does not belong to the selected project or does not exist.`,
+                },
+              ],
+            });
+          }
+          //  检查签名也属于该消息的所属项目/ 签名非删除状态 todo 签名名字是否为空
+          const smsSignature = await this.smsSignatureService.get(
+            smsConifg.signatureId,
+          );
+          if (!smsSignature || smsSignature?.deleteAt) {
+            throw new ConflictException({
+              code: errCodes.SMS_SIGNATURE_NOT_FOUND,
+              message: `Signature "${smsConifg.signatureId}" does not exist or has been deleted.`,
+              details: [
+                {
+                  field: "signature",
+                  message: "Please select a valid signature.",
+                },
+              ],
+            });
+          }
+          //签名名称是否存在
+          if (!smsSignature.name) {
+            throw new ConflictException({
+              code: errCodes.SMS_SIGNATURE_NAME_NOT_FOUND,
+              message: `Signature "${smsSignature.name}" does not exist or has been deleted.`,
+              details: [
+                {
+                  field: "signatureName",
+                  message: "Please select a valid signature.",
+                },
+              ],
+            });
+          }
+
+          //签名和模板是否是同一个提供商
+          if (smsSignature.provider?.id !== smsTemplate.provider.id) {
+            throw new ConflictException({
+              code: errCodes.SMS_SIGNATURE_PROVIDER_NOT_MATCH,
+              message: `Signature "${smsConifg.signatureId}"'s provider does not match the template's provider.`,
+              details: [
+                {
+                  field: "signature",
+                  message: `Signature "${smsConifg.signatureId}"'s provider does not match the template's provider.`,
                 },
               ],
             });
@@ -302,12 +332,10 @@ export class MessageService {
         case ChannelType.SMS:
         case ChannelType.MKTSMS: {
           const smsConfig = config as SmsMsgChannelConfigBase;
-          const provider =
-            await this.providerService.getByTemplateIdAndSignature(
-              smsConfig.channelType,
-              smsConfig.smsTemplateId,
-              smsConfig.signature,
-            );
+          const provider = await this.providerService.getByTemplateId(
+            smsConfig.channelType,
+            smsConfig.smsTemplateId,
+          );
           providerMap.set(channelType, provider);
           break;
         }
@@ -481,6 +509,7 @@ export class MessageService {
   async create(createDto: CreateMessageDto): Promise<MessageDocument> {
     // channelConfig参数验证
     await this.checkChannelConfig(createDto.project, createDto.channelConfig);
+
     // 收件人检查
     await this.checkRecipient(createDto.project, createDto.recipient);
     const createdMessage = new this.MessageModel({
