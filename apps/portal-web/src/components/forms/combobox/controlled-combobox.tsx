@@ -329,12 +329,12 @@ export function ControlledCombobox({
         <div
           aria-expanded={open}
           className={cn(
-            "border-foreground/20 flex w-full cursor-pointer items-center justify-between gap-1 rounded-lg border-[1px] px-3 py-[7px] text-xs",
+            "border-foreground/20 flex w-full min-w-0 cursor-pointer items-center justify-between gap-1 rounded-lg border-[1px] px-3 py-[7px] text-xs",
             classNames,
           )}
         >
           <div
-            className="flex flex-1 flex-wrap items-center gap-1"
+            className="flex min-w-0 flex-1 flex-wrap items-center gap-1"
             ref={containerRef}
           >
             {multiple &&
@@ -344,7 +344,7 @@ export function ControlledCombobox({
             ) : (
               <span
                 className={cn(
-                  "flex-start flex w-full truncate text-xs",
+                  "block w-full max-w-full truncate text-xs",
                   placeholderClassName,
                 )}
               >
