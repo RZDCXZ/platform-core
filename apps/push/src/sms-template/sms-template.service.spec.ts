@@ -307,5 +307,17 @@ describe("SMSTemplateService", () => {
       expect(restored?.deleteAt).toBeUndefined();
       expect(restored?.deleteBy).toBeUndefined();
     });
+
+    it("should throw PreconditionFailedException if not deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const smsTemplate = await smsTemplateService.create(
+        mockSMSTemplate(project.id, provider.id),
+      );
+      // 直接尝试恢复未被删除的模板
+      await expect(smsTemplateService.restore(smsTemplate.id)).rejects.toThrow(
+        "is not deleted and cannot be restored",
+      );
+    });
   });
 });
