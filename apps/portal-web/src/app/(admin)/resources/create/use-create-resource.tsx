@@ -16,9 +16,10 @@ import { routes } from "@/lib/route";
 interface HookProp {
   labels: ResourceLabel[];
   id: string;
+  initialLabelIds?: string[];
 }
 
-const useHook = ({ labels, id }: HookProp) => {
+const useHook = ({ labels, id, initialLabelIds }: HookProp) => {
   const toaster = useToast();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
@@ -43,6 +44,7 @@ const useHook = ({ labels, id }: HookProp) => {
       name: "",
       url: "",
       partnerId: id || "",
+      labelIds: initialLabelIds,
     },
   });
 
