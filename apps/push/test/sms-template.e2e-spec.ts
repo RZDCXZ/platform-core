@@ -44,7 +44,7 @@ const mockProvider = (projectId: string) => ({
 });
 
 const mockSMSTemplate = (projectId: string, providerId: string) => ({
-  type: SMSTemplateType.VERIFICATION,
+  type: SMSTemplateType.MARKETING,
   projectId,
   providerId,
   providerTemplateId: faker.string.alphanumeric(),
