@@ -7,6 +7,10 @@ import { DeviceModule } from "src/device/device.module";
 import { DeviceMfrModule } from "src/device-mfr";
 import { DeviceSellerModule } from "src/device-seller";
 import { DeviceSeriesModule } from "src/device-series";
+import {
+  MIITLicense,
+  MIITLicenseSchema,
+} from "src/miit-license/entities/miit-license.entity";
 
 import { DeviceGenRecordController } from "./device-gen-record.controller";
 import { DeviceGenRecordProcessor } from "./device-gen-record.processor";
@@ -22,6 +26,10 @@ import {
       {
         name: DeviceGenRecord.name,
         schema: DeviceGenRecordSchema,
+      },
+      {
+        name: MIITLicense.name,
+        schema: MIITLicenseSchema,
       },
     ]),
     BullModule.registerQueue({

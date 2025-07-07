@@ -73,7 +73,7 @@ describe("Access control (e2e)", () => {
               "GET, /products/*": "pms:user",
               "GET, /devices": "pms:device_manager",
               "GET, /resellers": "!pms:user",
-              "POST, /device-gen-records/*/\\@provistion":
+              "POST, /device-gen-records/*/\\@provision":
                 "sys:manufacturer-bot",
             });
           return accessControlService;
@@ -210,7 +210,7 @@ describe("Access control (e2e)", () => {
 
     // 无权限 - 没有 sys:manufacturer-bot 角色
     await request(app.getHttpServer())
-      .post(`/device-gen-records/${genRecordId}/@provistion`)
+      .post(`/device-gen-records/${genRecordId}/@provision`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .set(
@@ -227,9 +227,10 @@ describe("Access control (e2e)", () => {
 
     // 有权限 - sys:manufacturer-bot 角色
     await request(app.getHttpServer())
-      .post(`/device-gen-records/${genRecordId}/@provistion`)
+      .post(`/device-gen-records/${genRecordId}/@provision`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
+      .send({ imei: ["867322040001234"] })
       .set(
         "Authorization",
         `Bearer ${jwtService.sign(
@@ -244,9 +245,10 @@ describe("Access control (e2e)", () => {
 
     // super 用户应该也有权限
     await request(app.getHttpServer())
-      .post(`/device-gen-records/${genRecordId}/@provistion`)
+      .post(`/device-gen-records/${genRecordId}/@provision`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
+      .send({ imei: ["867322040001234"] })
       .set(
         "Authorization",
         `Bearer ${jwtService.sign(

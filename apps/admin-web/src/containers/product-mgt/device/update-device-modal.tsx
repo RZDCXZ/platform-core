@@ -15,6 +15,7 @@ type UpdateDeviceProvistionModalProps = {
 type DeviceResult = {
   sn: string;
   eid: string;
+  miitLicenses: string[];
 };
 
 type QueryState = {
@@ -24,6 +25,7 @@ type QueryState = {
 
 type FormValues = {
   deviceGenRecordId: string;
+  imei: string;
 };
 
 export const UpdateDeviceProvistionModal = ({ onClose, onFinish, title }: UpdateDeviceProvistionModalProps) => {
@@ -57,19 +59,28 @@ export const UpdateDeviceProvistionModal = ({ onClose, onFinish, title }: Update
     });
   };
 
-  const [{ loading }, updateDeviceProvistion] = useApi(pms.updateDeviceProvistion, { onSuccess, onFailure });
+  const [{ loading }, updateDeviceProvision] = useApi(pms.updateDeviceProvision, { onSuccess, onFailure });
 
   const handleSearch = async () => {
     try {
       const values = await form.validateFields();
-      const trimmedValue = values.deviceGenRecordId.trim();
+      const trimmedDeviceGenRecordId = values.deviceGenRecordId.trim();
+
+      // 处理 IMEI 输入，支持换行符和逗号分隔
+      const imeiArray = values.imei
+        .split(/[\n,]/) // 同时支持换行符和逗号分隔
+        .map((imei) => imei.trim())
+        .filter((imei) => imei.length > 0);
 
       // 重置状态
       setQueryState({ result: null, error: null });
 
       // 调用 API
-      updateDeviceProvistion({
-        deviceGenRecordId: trimmedValue,
+      updateDeviceProvision({
+        deviceGenRecordId: trimmedDeviceGenRecordId,
+        body: {
+          imei: imeiArray,
+        },
       });
     } catch (error) {
       console.error(error);
@@ -91,17 +102,24 @@ export const UpdateDeviceProvistionModal = ({ onClose, onFinish, title }: Update
               },
             ]}
           >
-            <Input.Search
-              placeholder="请输入批量生成记录 ID，点击查询获取一个设备的信息"
-              onSearch={handleSearch}
-              enterButton={
-                <Button type="primary" loading={loading}>
-                  查询
-                </Button>
-              }
-              allowClear
-              disabled={loading}
-            />
+            <Input placeholder="请输入批量生成记录 ID，点击查询获取一个设备的信息" allowClear disabled={loading} />
+          </Form.Item>
+          <Form.Item
+            name="imei"
+            label="IMEI"
+            rules={[
+              {
+                required: true,
+                message: '请输入IMEI',
+              },
+            ]}
+          >
+            <Input placeholder="请输入IMEI，多个IMEI用逗号或换行符分隔" disabled={loading} />
+          </Form.Item>
+          <Form.Item>
+            <Button type="primary" loading={loading} onClick={handleSearch}>
+              查询
+            </Button>
           </Form.Item>
         </Form>
 
@@ -117,6 +135,11 @@ export const UpdateDeviceProvistionModal = ({ onClose, onFinish, title }: Update
                 <Descriptions.Item label="设备 EID">
                   <Typography.Paragraph copyable={{ text: queryState.result.eid }}>
                     {queryState.result.eid}
+                  </Typography.Paragraph>
+                </Descriptions.Item>
+                <Descriptions.Item label="MIIT 许可证">
+                  <Typography.Paragraph copyable={{ text: queryState.result.miitLicenses.join(', ') }}>
+                    {queryState.result.miitLicenses.join(', ')}
                   </Typography.Paragraph>
                 </Descriptions.Item>
               </>

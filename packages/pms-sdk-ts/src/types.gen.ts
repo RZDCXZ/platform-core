@@ -197,6 +197,10 @@ export type BomItem = {
 };
 
 export type CreateDeviceDto = {
+    /**
+     * IMEI numbers associated with the device
+     */
+    imei?: Array<(string)>;
     seriesId?: string;
     sellerId?: string;
     mfrId?: string;
@@ -433,6 +437,10 @@ export type Device = {
     status: DeviceStatus;
     abnormalStates?: Array<DeviceAbnormalState>;
     /**
+     * IMEI numbers associated with the device
+     */
+    imei?: Array<(string)>;
+    /**
      * 设备唯一标识
      */
     eid: string;
@@ -639,17 +647,6 @@ export type DeviceMfr = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type DeviceProvistionResult = {
-    /**
-     * 设备SN
-     */
-    sn: string;
-    /**
-     * 设备EID
-     */
-    eid: string;
 };
 
 export type DeviceSeller = {
@@ -1256,6 +1253,28 @@ export type ProductMediaAssets = {
     pairing?: (MediaAssets);
 };
 
+export type ProvisionDeviceDto = {
+    /**
+     * IMEI array for device provision
+     */
+    imei: Array<(string)>;
+};
+
+export type ProvisionDeviceResult = {
+    /**
+     * Device serial number
+     */
+    sn: string;
+    /**
+     * Device EID
+     */
+    eid: string;
+    /**
+     * MIIT license numbers matching the IMEI array
+     */
+    miitLicenses: Array<(string)>;
+};
+
 export type Reseller = {
     /**
      * 名称
@@ -1585,6 +1604,10 @@ export type UpdateBomDto = {
 };
 
 export type UpdateDeviceDto = {
+    /**
+     * IMEI numbers associated with the device
+     */
+    imei?: Array<(string)>;
     /**
      * 设备唯一标识
      */
@@ -2084,15 +2107,16 @@ export type DeleteDeviceGenRecordResponse = (void);
 
 export type DeleteDeviceGenRecordError = unknown;
 
-export type UpdateDeviceProvistionData = {
+export type UpdateDeviceProvisionData = {
+    body: ProvisionDeviceDto;
     path: {
         deviceGenRecordId: string;
     };
 };
 
-export type UpdateDeviceProvistionResponse = (DeviceProvistionResult);
+export type UpdateDeviceProvisionResponse = (ProvisionDeviceResult);
 
-export type UpdateDeviceProvistionError = unknown;
+export type UpdateDeviceProvisionError = unknown;
 
 export type CreateDeviceSeriesData = {
     body: CreateDeviceSeriesDto;

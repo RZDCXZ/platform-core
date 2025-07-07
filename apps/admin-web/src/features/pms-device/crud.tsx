@@ -26,6 +26,9 @@ export const deviceApiErrorMap: { [key: string]: { [key: string]: string } } = {
   FORBIDDEN: {
     deviceGenRecordId: '您没有查询权限，需要角色sys:manufacturer-bot',
   },
+  MIIT_LICENSE_NOT_FOUND: {
+    imei: '没有符合条件的数据',
+  },
 };
 
 /**

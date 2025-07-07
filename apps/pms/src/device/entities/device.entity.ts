@@ -355,6 +355,20 @@ export class DeviceDoc {
   @IsString()
   @Prop()
   salesOrderNo?: string;
+
+  /**
+   * IMEI numbers associated with the device
+   */
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  @ApiProperty({
+    description: "IMEI numbers associated with the device",
+    example: ["867322040001234", "867322040001235"],
+    type: [String],
+  })
+  @Prop({ default: [] })
+  imei?: string[];
 }
 
 export const DeviceSchema = helper(SchemaFactory.createForClass(DeviceDoc));
