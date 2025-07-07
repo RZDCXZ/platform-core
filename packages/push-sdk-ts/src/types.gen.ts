@@ -264,7 +264,7 @@ export type CreateProviderDto = {
      */
     name: string;
     /**
-     * 提供商代码(用于URL和标识,不少于8位)
+     * 提供商代码(用于URL和标识)
      */
     key: string;
     /**
@@ -324,7 +324,7 @@ export type CreateSMSSignatureDto = {
     /**
      * 短信签名描述
      */
-    description: string;
+    description?: string;
 };
 
 export type CreateSMSTemplateDto = {
@@ -830,7 +830,7 @@ export type Provider = {
      */
     name: string;
     /**
-     * 提供商代码(用于URL和标识,不少于8位)
+     * 提供商代码(用于URL和标识)
      */
     key: string;
     /**
@@ -1023,7 +1023,7 @@ export type SMSSignature = {
     /**
      * 短信签名描述
      */
-    description: string;
+    description?: string;
     /**
      * Entity id
      */
@@ -1113,7 +1113,7 @@ export type SMSTemplate = {
 /**
  * 提供商类型，枚举值
  */
-export type SMSTemplateType = 'VERIFICATION' | 'NOTIFICATION' | 'MARKETING';
+export type SMSTemplateType = 'NOTIFICATION' | 'MARKETING';
 
 export type StatusSummary = {
     /**
@@ -1319,7 +1319,7 @@ export type UpdateProviderDto = {
      */
     name?: string;
     /**
-     * 提供商代码(用于URL和标识,不少于8位)
+     * 提供商代码(用于URL和标识)
      */
     key?: string;
     /**
@@ -1793,7 +1793,7 @@ export type ListProvidersData = {
          */
         id?: Array<(string)>;
         /**
-         * 提供商代码(用于URL和标识,不少于8位)
+         * 提供商代码(用于URL和标识)
          */
         key?: string;
         /**
@@ -2633,6 +2633,10 @@ export type ListDeliveryRecordData = {
          */
         _offset?: number;
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'sendAt' | '-sendAt' | 'deliveredAt' | '-deliveredAt' | 'readAt' | '-readAt' | 'retryAt' | '-retryAt' | 'status' | '-status';
+        /**
+         * 渠道类型
+         */
+        channelType?: Array<ChannelType>;
         /**
          * 创建时间大于该时间
          */

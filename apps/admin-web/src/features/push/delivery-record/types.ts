@@ -73,6 +73,7 @@ export interface ListDeliveryRecordQuery {
   deliveredAt_lte?: string;
   id?: Array<string>;
   messageId?: string;
+  channelType?: ChannelType;
   onlyDeleted?: boolean;
   projectId?: string;
   providerId?: string;

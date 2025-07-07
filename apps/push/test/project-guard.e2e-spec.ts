@@ -61,7 +61,7 @@ export const mockProvider = (project: string): CreateProviderDto =>
   }) as unknown as CreateProviderDto;
 
 const mockSMSTemplate = (projectId: string, providerId: string) => ({
-  type: SMSTemplateType.VERIFICATION,
+  type: SMSTemplateType.NOTIFICATION,
   projectId,
   providerId,
   providerTemplateId: faker.string.alphanumeric(),

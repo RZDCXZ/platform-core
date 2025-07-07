@@ -19,7 +19,11 @@ import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery
 import { DeliveryRecordStatus } from "src/delivery-record/entities/delivery-record.entity";
 import { DeviceService } from "src/device/device.service";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { Provider, ProviderType } from "src/provider/entities/provider.entity";
+import {
+  Provider,
+  ProviderStatus,
+  ProviderType,
+} from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
 import { Recipient } from "src/recipient/entities/recipient.entity";
 import { RecipientService } from "src/recipient/recipient.service";
@@ -353,6 +357,8 @@ export class MessageService {
           const providers = await this.providerService.list({
             channelType: [ChannelType.APPPUSH],
             project: projectId,
+            status: ProviderStatus.ENABLED,
+            withDeleted: false,
             _limit: 1,
           });
           const provider = providers.length > 0 ? providers[0] : null;

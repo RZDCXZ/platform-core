@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   PreconditionFailedException,
 } from "@nestjs/common";
@@ -26,7 +27,11 @@ import {
   ChannelType,
   channelTypeToField,
 } from "./entities/channel-config/channel-config.entity";
-import { Provider, ProviderDocument } from "./entities/provider.entity";
+import {
+  Provider,
+  ProviderDocument,
+  ProviderStatus,
+} from "./entities/provider.entity";
 import { Quotas } from "./entities/quotas.entity";
 
 const buildQueryFilter = (query: ListProviderQuery) => {
@@ -89,7 +94,48 @@ export class ProviderService {
     private readonly SMSTemplateModel: Model<SMSTemplateDocument>,
   ) {}
 
+  /**
+   * 检查key的唯一性，不管是否处于删除状态
+   * @param key 要检查的key
+   * @param projectId 项目ID
+   * @param excludeId 排除的文档ID（用于更新时排除自身）
+   * @returns 如果key已存在则抛出ConflictException
+   */
+  private async checkKeyUniqueness(
+    key: string,
+    projectId: string,
+    excludeId?: string,
+  ): Promise<void> {
+    const query: { key: string; project: string; _id?: { $ne: string } } = {
+      key,
+      project: projectId,
+    };
+
+    // 如果提供了excludeId，则排除该文档
+    if (excludeId) {
+      query._id = { $ne: excludeId };
+    }
+
+    const existingProvider = await this.ProviderModel.findOne(query).exec();
+
+    if (existingProvider) {
+      throw new ConflictException({
+        code: errCodes.DUPLICATE,
+        message: `Provider with key '${key}' already exists in this project`,
+        details: [
+          {
+            field: "key",
+            message: `Provider with key '${key}' already exists in this project`,
+          },
+        ],
+      });
+    }
+  }
+
   async create(createDto: CreateProviderDto): Promise<ProviderDocument> {
+    // 检查key的唯一性
+    await this.checkKeyUniqueness(createDto.key, createDto.project);
+
     const created = new this.ProviderModel(createDto);
     return created.save();
   }
@@ -126,6 +172,21 @@ export class ProviderService {
     searchCriteria: string,
     updateDto: UpdateProviderDto,
   ): Promise<ProviderDocument | null> {
+    // 获取现有文档
+    const existingProvider = await this.get(searchCriteria);
+    if (!existingProvider) {
+      return null;
+    }
+
+    // 如果更新包含key字段，检查key的唯一性
+    if (updateDto.key && updateDto.key !== existingProvider.key) {
+      await this.checkKeyUniqueness(
+        updateDto.key,
+        updateDto.project || existingProvider.project.toString(),
+        existingProvider.id.toString(),
+      );
+    }
+
     let updated: ProviderDocument | null = null;
     if (isMongoId(searchCriteria)) {
       updated = await this.ProviderModel.findByIdAndUpdate(
@@ -327,10 +388,13 @@ export class ProviderService {
       return null;
     }
     if (
-      (channelType == ChannelType.SMS &&
+      ((channelType == ChannelType.SMS &&
         template.provider.channelConfig?.sms?.enabled) ||
-      (channelType == ChannelType.MKTSMS &&
-        template.provider.channelConfig?.marketSms?.enabled)
+        (channelType == ChannelType.MKTSMS &&
+          template.provider.channelConfig?.marketSms?.enabled)) &&
+      template.provider.status === ProviderStatus.ENABLED &&
+      !template.provider.deleteBy &&
+      !template.provider.deleteAt
     ) {
       return template.provider;
     }
@@ -352,6 +416,7 @@ export class ProviderService {
       {
         $match: {
           project: projectId,
+          status: ProviderStatus.ENABLED,
           deleteBy: { $exists: false },
           [channelKey]: {
             $exists: true,
@@ -398,6 +463,7 @@ export class ProviderService {
 
     const provider = await this.ProviderModel.findOne({
       project: projectId,
+      status: ProviderStatus.ENABLED,
       deleteBy: { $exists: false },
       "channelConfig.appPush": {
         $exists: true,

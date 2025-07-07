@@ -1,5 +1,5 @@
 {
-  "hash": "65de989a422dcaf8526e39fb23c79ef4a407a017cae0bcf2815a50d9ea0f6c1e",
+  "hash": "4c7d920f6016274fcf2f6b30a1a31eaad9dd274c8bc9218eca0e48913e3eb9db",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -1074,7 +1074,7 @@
             "name": "key",
             "required": false,
             "in": "query",
-            "description": "提供商代码(用于URL和标识,不少于8位)",
+            "description": "提供商代码(用于URL和标识)",
             "schema": {
               "type": "string"
             }
@@ -3889,6 +3889,18 @@
             }
           },
           {
+            "name": "channelType",
+            "required": false,
+            "in": "query",
+            "description": "渠道类型",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ChannelType"
+              }
+            }
+          },
+          {
             "name": "recipientId",
             "required": false,
             "in": "query",
@@ -4785,7 +4797,6 @@
         "type": "string",
         "description": "提供商类型，枚举值",
         "enum": [
-          "VERIFICATION",
           "NOTIFICATION",
           "MARKETING"
         ]
@@ -5072,7 +5083,7 @@
           },
           "key": {
             "type": "string",
-            "description": "提供商代码(用于URL和标识,不少于8位)"
+            "description": "提供商代码(用于URL和标识)"
           },
           "channelConfig": {
             "description": "渠道配置",
@@ -5202,7 +5213,6 @@
           "provider",
           "name",
           "signatureId",
-          "description",
           "id"
         ]
       },
@@ -5342,7 +5352,7 @@
           },
           "key": {
             "type": "string",
-            "description": "提供商代码(用于URL和标识,不少于8位)"
+            "description": "提供商代码(用于URL和标识)"
           },
           "channelConfig": {
             "description": "渠道配置",
@@ -5400,7 +5410,7 @@
           },
           "key": {
             "type": "string",
-            "description": "提供商代码(用于URL和标识,不少于8位)"
+            "description": "提供商代码(用于URL和标识)"
           },
           "channelConfig": {
             "description": "渠道配置",
@@ -5537,8 +5547,7 @@
           "projectId",
           "providerId",
           "name",
-          "signatureId",
-          "description"
+          "signatureId"
         ]
       },
       "UpdateSMSSignatureDto": {

@@ -61,6 +61,20 @@ export const getDeliveryRecordsColumns = (props: DeliveryRecordColumnsProps): Ad
       },
     },
     {
+      title: '语言',
+      dataIndex: 'message',
+      render: (_, record) => {
+        if (record.message?.channelConfig && record.message.channelConfig.length > 0) {
+          const languages = record.message.channelConfig
+            .map((config) => config.language)
+            .filter((lang) => lang)
+            .join(', ');
+          return languages || '--';
+        }
+        return '--';
+      },
+    },
+    {
       title: '提供商 ID',
       dataIndex: 'provider',
       render: (_, record) => (

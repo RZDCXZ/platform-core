@@ -21,7 +21,6 @@ export function toSMSTemplate(smsTemplate: BaseSMSTemplate): SMSTemplate {
   };
 }
 export const smsTemplateTypeUiList = [
-  { value: 'VERIFICATION', text: '验证码短信' },
   { value: 'NOTIFICATION', text: '通知短信' },
   { value: 'MARKETING', text: '营销短信' },
 ];

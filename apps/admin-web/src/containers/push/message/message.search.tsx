@@ -31,7 +31,7 @@ export const messageSearchItems: SearchFormItem[] = [
   {
     label: '渠道类型',
     name: 'channelTypes',
-    element: <ChannelTypeSelect placeholder="请选择" allowClear defaultfirst={undefined} />,
+    element: <ChannelTypeSelect placeholder="请选择" allowClear defaultfirst={undefined} mode="multiple" />,
   },
   {
     label: '状态',

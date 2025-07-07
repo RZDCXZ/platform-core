@@ -211,21 +211,7 @@ const ProviderEditor: React.FC = () => {
           <Form.Item label="提供商类型" name="type" rules={[{ required: true, message: '请选择提供商类型' }]}>
             <ProviderTypeSelect placeholder="请选择" allowClear />
           </Form.Item>
-          <Form.Item
-            label="提供商key"
-            name="key"
-            rules={[
-              { required: true, message: '请输入提供商代码' },
-              {
-                validator: (_, value) => {
-                  if (value && value.length < 8) {
-                    return Promise.reject(new Error('提供商代码至少需要 8 位'));
-                  }
-                  return Promise.resolve();
-                },
-              },
-            ]}
-          >
+          <Form.Item label="提供商key" name="key" rules={[{ required: true, message: '请输入提供商代码' }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="联系人" name={['contact', 'name']}>

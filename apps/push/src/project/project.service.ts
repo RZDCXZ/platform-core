@@ -1,4 +1,8 @@
-import { Injectable, PreconditionFailedException } from "@nestjs/common";
+import {
+  Injectable,
+  PreconditionFailedException,
+  ConflictException,
+} from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { isMongoId } from "class-validator";
 import { Model } from "mongoose";
@@ -19,7 +23,44 @@ export class ProjectService {
     private readonly ProjectModel: Model<ProjectDocument>,
   ) {}
 
+  /**
+   * 检查key的唯一性，不管是否处于删除状态
+   * @param key 要检查的key
+   * @param excludeId 排除的文档ID（用于更新时排除自身）
+   * @returns 如果key已存在则抛出ConflictException
+   */
+  private async checkKeyUniqueness(
+    key: string,
+    excludeId?: string,
+  ): Promise<void> {
+    const query: { key: string; _id?: { $ne: string } } = {
+      key,
+    };
+
+    // 如果提供了excludeId，则排除该文档
+    if (excludeId) {
+      query._id = { $ne: excludeId };
+    }
+
+    const existingProject = await this.ProjectModel.findOne(query).exec();
+
+    if (existingProject) {
+      throw new ConflictException({
+        code: errCodes.DUPLICATE,
+        message: `Project with key '${key}' already exists`,
+        details: [
+          {
+            field: "key",
+            message: `Project with key '${key}' already exists`,
+          },
+        ],
+      });
+    }
+  }
+
   async create(createDto: CreateProjectDto): Promise<ProjectDocument> {
+    // 检查key的唯一性
+    await this.checkKeyUniqueness(createDto.key);
     const createdRecord = new this.ProjectModel(createDto);
     return createdRecord.save();
   }
@@ -59,6 +100,20 @@ export class ProjectService {
     searchCriteria: string,
     updateDto: UpdateProjectDto,
   ): Promise<ProjectDocument | null> {
+    // 获取现有文档
+    const existingProject = await this.getByIdOrProjectKey(searchCriteria);
+    if (!existingProject) {
+      return null;
+    }
+
+    // 如果更新包含key字段，检查key的唯一性
+    if (updateDto.key && updateDto.key !== existingProject.key) {
+      await this.checkKeyUniqueness(
+        updateDto.key,
+        existingProject.id.toString(),
+      );
+    }
+
     // 根据查询条件类型执行更新
     if (isMongoId(searchCriteria)) {
       return this.ProjectModel.findByIdAndUpdate(searchCriteria, updateDto, {

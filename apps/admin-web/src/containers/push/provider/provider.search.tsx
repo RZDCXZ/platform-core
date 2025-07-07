@@ -31,7 +31,7 @@ export const providerSearchItems: SearchFormItem[] = [
   {
     label: '渠道类型',
     name: 'channelType',
-    element: <ChannelTypeSelect placeholder="请选择" allowClear defaultfirst={undefined} />,
+    element: <ChannelTypeSelect placeholder="请选择" allowClear defaultfirst={undefined} mode="multiple" />,
   },
   {
     label: '通道状态',

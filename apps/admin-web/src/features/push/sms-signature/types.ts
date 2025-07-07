@@ -6,7 +6,7 @@ export type SMSSignature = {
   provider: Provider;
   signatureId: string;
   name: string;
-  description: string;
+  description?: string;
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -48,7 +48,7 @@ export type CreateSMSSignatureDto = {
   providerId: string;
   signatureId: string;
   name: string;
-  description: string;
+  description?: string;
 };
 
 export type UpdateSMSSignatureDto = {

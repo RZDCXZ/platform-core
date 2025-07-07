@@ -18,10 +18,6 @@ import { SMSSignature } from "src/sms-signature/entities/sms-signature.entity";
 
 export enum SMSTemplateType {
   /**
-   * 验证码短信
-   */
-  VERIFICATION = "VERIFICATION",
-  /**
    * 通知短信
    */
   NOTIFICATION = "NOTIFICATION",

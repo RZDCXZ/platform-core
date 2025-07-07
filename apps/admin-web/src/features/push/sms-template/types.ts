@@ -2,7 +2,7 @@ import { PushProject } from '../project';
 import { Provider } from '../provider';
 import { SMSSignature } from '../sms-signature';
 
-export type SMSTemplateType = 'VERIFICATION' | 'NOTIFICATION' | 'MARKETING';
+export type SMSTemplateType = 'NOTIFICATION' | 'MARKETING';
 export type SMSTemplate = {
   type: SMSTemplateType;
   project: PushProject;

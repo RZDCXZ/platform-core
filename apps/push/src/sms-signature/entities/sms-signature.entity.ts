@@ -57,7 +57,7 @@ export class SMSSignatureDoc extends MongoBaseDoc {
   @IsOptional()
   @IsString()
   @Prop()
-  description!: string;
+  description?: string;
 }
 
 export const SMSSignatureSchema = helper(

@@ -110,7 +110,7 @@ const SMSSignatureEditor: React.FC = () => {
           <Form.Item label="签名名称" name="name" rules={[{ required: true, message: '请输入模版名称' }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="签名描述" name="description" rules={[{ required: true, message: '请输入签名描述' }]}>
+          <Form.Item label="签名描述" name="description">
             <Input.TextArea placeholder="请输入" allowClear rows={3} />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>

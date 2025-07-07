@@ -55,7 +55,7 @@ const mockSMSTemplate = (
   project: string,
   provider: string,
 ): CreateSMSTemplateDto => ({
-  type: SMSTemplateType.VERIFICATION,
+  type: SMSTemplateType.NOTIFICATION,
   project,
   provider,
   providerTemplateId: faker.string.alphanumeric(),

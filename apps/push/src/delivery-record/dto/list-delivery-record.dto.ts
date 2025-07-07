@@ -12,6 +12,7 @@ import {
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
+import { ChannelType } from "../../message/entities/message.entity";
 import {
   DeliveryRecordDoc,
   DeliveryRecordStatus,
@@ -37,6 +38,18 @@ export class ListDeliveryRecordQuery extends OmitType(QueryDto, ["_sort"]) {
   @Expose({ name: "messageId" })
   @ApiProperty({ name: "messageId" })
   message?: string;
+
+  /**
+   * 渠道类型
+   */
+  @IsOptional()
+  @IsEnum(ChannelType, { each: true })
+  @ApiProperty({
+    enum: ChannelType,
+    enumName: "ChannelType",
+    isArray: true,
+  })
+  channelType?: ChannelType[];
 
   /**
    * Recipient ID (mapped to 'recipient' in API)
