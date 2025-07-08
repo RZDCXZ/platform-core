@@ -29,13 +29,13 @@ import { permissions, routes } from "@/lib/route";
 export const listAllCharacterInSeries = makeAction(
   async (query: ListCharacterByPolicyQuery & { status?: string }) => {
     const { data: partner } = await getPartnerByCurrentUser();
-    const ns = partner?.id;
-    if (ns) {
+    const partnerId = partner?.id;
+    if (partnerId) {
       const { limit = 20, offset = 0, status, scope, ...rest } = query;
       const q = {
         ...rest,
         limit: 1000,
-        scope: [ns],
+        scope: [partnerId],
       };
       // 获取所有角色和访问策略
       const [charactersRes, policiesRes] = await Promise.all([
