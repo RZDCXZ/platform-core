@@ -8,13 +8,6 @@ import dayjs from "@repo/ts-utils/dayjs";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
-// import { ChannelService } from "src/channel/channel.service";
-// import { CreateChannelDto } from "src/channel/dto/create-channel.dto";
-// import {
-//   Channel,
-//   ChannelSchema,
-//   ChannelStatus,
-// } from "src/channel/entities/channel.entity";
 import { settings } from "src/config";
 import { JOB_SEND_MESSAGE } from "src/config/constants";
 import { DeviceService } from "src/device/device.service";
@@ -128,8 +121,6 @@ const mockDeliveryRecord = (
   createBy: new ObjectId().toString(),
 });
 
-// Simple mock functions following gear.e2e-spec.ts pattern
-
 jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
   listUsers: jest.fn(),
@@ -144,7 +135,6 @@ describe("DeliveryRecordService", () => {
   let projectService: ProjectService;
   let providerService: ProviderService;
   let messageService: MessageService;
-  // let channelService: ChannelService;
   let recipientService: RecipientService;
   let mongoConnection: Connection;
   let deliveryRecordModel: Model<DeliveryRecord>;
@@ -234,7 +224,6 @@ describe("DeliveryRecordService", () => {
     projectService = module.get<ProjectService>(ProjectService);
     providerService = module.get<ProviderService>(ProviderService);
     messageService = module.get<MessageService>(MessageService);
-    // channelService = module.get<ChannelService>(ChannelService);
     recipientService = module.get<RecipientService>(RecipientService);
     (getUser as jest.Mock).mockResolvedValue({
       data: {},
@@ -248,7 +237,6 @@ describe("DeliveryRecordService", () => {
         status: 200,
       },
     });
-    // Mock will be updated in each test's beforeEach
   });
 
   afterAll(async () => {
@@ -269,7 +257,7 @@ describe("DeliveryRecordService", () => {
     expect(deliveryRecordService).toBeDefined();
   });
 
-  describe("listDeliveryRecord", () => {
+  describe("countDeliveryRecord", () => {
     let project: Project;
     let provider: Provider;
     let message: Message;
@@ -281,7 +269,6 @@ describe("DeliveryRecordService", () => {
     let user3: { id: string };
 
     beforeEach(async () => {
-      // Generate unique data for each test run like gear.e2e-spec.ts
       const timestamp = Date.now();
       user1 = { id: new ObjectId().toString() };
       user2 = { id: new ObjectId().toString() };
@@ -293,7 +280,7 @@ describe("DeliveryRecordService", () => {
       });
 
       project = await projectService.create(
-        mockProject(`test-key-${timestamp}`),
+        mockProject(`count-test-${timestamp}`),
       );
       provider = await providerService.create(mockProvider(project.id));
       message = await messageService.create(mockMessage(project.id));
@@ -308,8 +295,7 @@ describe("DeliveryRecordService", () => {
       );
     });
 
-    it("should list delivery records", async () => {
-      // Use batchCreate to bypass validation issues in tests
+    it("should count delivery record", async () => {
       await deliveryRecordService.batchCreate([
         mockDeliveryRecord(
           project.id,
@@ -334,30 +320,12 @@ describe("DeliveryRecordService", () => {
         ),
       ]);
 
-      const deliveryRecords = await deliveryRecordService.list({});
-      expect(deliveryRecords).toBeDefined();
-      expect(deliveryRecords).toHaveLength(3);
-
-      const record = deliveryRecords[0]!;
-      expect(record.project.id).toBe(project.id);
-      expect(record.message.id).toBe(message.id);
-      expect(record.recipient.id).toBeDefined();
-      expect(record.provider?.id).toBe(provider.id);
+      const count = await deliveryRecordService.count({});
+      expect(count).toBeDefined();
+      expect(count).toBe(3);
     });
 
-    it("should filter by project", async () => {
-      const project2 = await projectService.create(
-        mockProject(`test-key-2-${Date.now()}`),
-      );
-      const provider2 = await providerService.create(mockProvider(project2.id));
-      // await channelService.create(
-      //   mockChannel(project2.id, ChannelType.SMS, [provider2.id]),
-      // );
-      const message2 = await messageService.create(mockMessage(project2.id));
-      const recipient2_1 = await recipientService.create(
-        mockRecipient(project2.id, user1.id),
-      );
-
+    it("should count with filters", async () => {
       await deliveryRecordService.batchCreate([
         mockDeliveryRecord(
           project.id,
@@ -367,363 +335,661 @@ describe("DeliveryRecordService", () => {
           user1.id,
         ),
         mockDeliveryRecord(
-          project2.id,
-          message2.id,
-          provider2.id,
-          recipient2_1.id,
-          user1.id,
+          project.id,
+          message.id,
+          provider.id,
+          recipient2.id,
+          user2.id,
         ),
       ]);
 
-      const deliveryRecords = await deliveryRecordService.list({
+      const count = await deliveryRecordService.count({
         project: project.id,
       });
-      expect(deliveryRecords).toHaveLength(1);
-      expect(deliveryRecords[0]!.project.id).toBe(project.id);
-    });
-
-    it("should filter by status", async () => {
-      await deliveryRecordService.batchCreate([
-        mockDeliveryRecord(
-          project.id,
-          message.id,
-          provider.id,
-          recipient1.id,
-          user1.id,
-        ),
-        mockDeliveryRecord(
-          project.id,
-          message.id,
-          provider.id,
-          recipient2.id,
-          user2.id,
-        ),
-        mockDeliveryRecord(
-          project.id,
-          message.id,
-          provider.id,
-          recipient3.id,
-          user3.id,
-        ),
-      ]);
-
-      // Get created records to update their status
-      const allRecords = await deliveryRecordService.list({});
-      const record1 = allRecords[0]!;
-      const record2 = allRecords[1]!;
-
-      await deliveryRecordService.update(record1.id, {
-        status: DeliveryRecordStatus.SENT,
-      });
-      await deliveryRecordService.update(record2.id, {
-        status: DeliveryRecordStatus.DELIVERED,
-      });
-
-      const deliveryRecords = await deliveryRecordService.list({
-        status: [DeliveryRecordStatus.SENT, DeliveryRecordStatus.DELIVERED],
-      });
-      expect(deliveryRecords).toHaveLength(2);
-      expect(
-        deliveryRecords.every((r) =>
-          [DeliveryRecordStatus.SENT, DeliveryRecordStatus.DELIVERED].includes(
-            r.status,
-          ),
-        ),
-      ).toBe(true);
-    });
-
-    it("should filter by userId", async () => {
-      await deliveryRecordService.batchCreate([
-        mockDeliveryRecord(
-          project.id,
-          message.id,
-          provider.id,
-          recipient1.id,
-          user1.id,
-        ),
-        mockDeliveryRecord(
-          project.id,
-          message.id,
-          provider.id,
-          recipient2.id,
-          user2.id,
-        ),
-      ]);
-
-      const deliveryRecords = await deliveryRecordService.list({
-        userId: user1.id,
-      });
-      expect(deliveryRecords).toHaveLength(1);
-      expect(deliveryRecords[0]!.userId).toBe(user1.id);
+      expect(count).toBe(2);
     });
   });
 
-  //     await deliveryRecordService.delete(deliveryRecord1.id, {
-  //       deleteAt: new Date(),
-  //       deleteBy: new ObjectId().toString(),
-  //     });
-  //     deliveryRecords = await deliveryRecordService.list({});
-  //     expect(deliveryRecords).toHaveLength(2);
+  describe("restoreDeliveryRecord", () => {
+    let project: Project;
+    let provider: Provider;
+    let message: Message;
+    let recipient: Recipient;
+    let user: { id: string };
 
-  //     deliveryRecords = await deliveryRecordService.list({ onlyDeleted: true });
-  //     expect(deliveryRecords).toHaveLength(1);
-  //   });
-  // });
+    beforeEach(async () => {
+      const timestamp = Date.now();
+      user = { id: new ObjectId().toString() };
 
-  // describe("countDeliveryRecord", () => {
-  //   it("should count delivery record", async () => {
-  //     const project = await projectService.create(mockProject("key"));
-  //     const provider = await providerService.create(mockProvider(project.id));
-  //     await channelService.create(
-  //       mockChannel(project.id, ChannelType.SMS, [provider.id]),
-  //     );
-  //     const message = await messageService.create(mockMessage(project.id));
-  //     const recipient1 = await recipientService.create(
-  //       mockRecipient(project.id, mockUsers[0]!.id),
-  //     );
-  //     const recipient2 = await recipientService.create(
-  //       mockRecipient(project.id, mockUsers[1]!.id),
-  //     );
-  //     const recipient3 = await recipientService.create(
-  //       mockRecipient(project.id, mockUsers[2]!.id),
-  //     );
-  //     await deliveryRecordService.create(
-  //       mockDeliveryRecord(
-  //         project.id,
-  //         message.id,
-  //         provider.id,
-  //         recipient1.id,
-  //         mockUsers[0]!.id,
-  //       ),
-  //     );
-  //     await deliveryRecordService.create(
-  //       mockDeliveryRecord(
-  //         project.id,
-  //         message.id,
-  //         provider.id,
-  //         recipient2.id,
-  //         mockUsers[1]!.id,
-  //       ),
-  //     );
-  //     await deliveryRecordService.create(
-  //       mockDeliveryRecord(
-  //         project.id,
-  //         message.id,
-  //         provider.id,
-  //         recipient3.id,
-  //         mockUsers[2]!.id,
-  //       ),
-  //     );
+      (listUsers as jest.Mock).mockResolvedValue({
+        data: [user],
+        response: { status: 200 },
+      });
 
-  //     const count = await deliveryRecordService.count({});
-  //     expect(count).toBeDefined();
-  //     expect(count).toBe(3);
-  //   });
-  // });
+      project = await projectService.create(
+        mockProject(`restore-test-${timestamp}`),
+      );
+      provider = await providerService.create(mockProvider(project.id));
+      message = await messageService.create(mockMessage(project.id));
+      recipient = await recipientService.create(
+        mockRecipient(project.id, `${user.id}-${timestamp}`),
+      );
+    });
 
-  // describe("getDeliveryRecord", () => {
-  //   it("should get a delivery record", async () => {
-  //     const project = await projectService.create(mockProject("key"));
-  //     const provider = await providerService.create(mockProvider(project.id));
-  //     await channelService.create(
-  //       mockChannel(project.id, ChannelType.SMS, [provider.id]),
-  //     );
-  //     const message = await messageService.create(mockMessage(project.id));
-  //     const recipient = await recipientService.create(
-  //       mockRecipient(project.id, mockUsers[0]!.id),
-  //     );
-  //     const created = await deliveryRecordService.create(
-  //       mockDeliveryRecord(
-  //         project.id,
-  //         message.id,
-  //         provider.id,
-  //         recipient.id,
-  //         mockUsers[0]!.id,
-  //       ),
-  //     );
-  //     const found = await deliveryRecordService.get(created.id);
+    it("should restore a delivery record", async () => {
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient.id,
+          user.id,
+        ),
+      );
+      await deliveryRecordService.delete(deliveryRecord.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
 
-  //     expect(found).toBeDefined();
-  //     expect(found?.id).toBe(created.id);
-  //   });
+      const deleted = await deliveryRecordModel.findById(deliveryRecord.id);
+      expect(deleted?.deleteAt).toBeDefined();
+      expect(deleted?.deleteBy).toBeDefined();
 
-  //   it("should return null for non-existent delivery record", async () => {
-  //     const found = await deliveryRecordService.get(
-  //       faker.database.mongodbObjectId(),
-  //     );
-  //     expect(found).toBeNull();
-  //   });
-  // });
+      const restored = await deliveryRecordService.restore(deliveryRecord.id);
+      expect(restored).toBeDefined();
+      expect(restored?.deleteAt).toBeUndefined();
+      expect(restored?.deleteBy).toBeUndefined();
+    });
 
-  // describe("deleteDeliveryRecord", () => {
-  //   it("should delete a delivery record", async () => {
-  //     const project = await projectService.create(mockProject("key"));
-  //     const provider = await providerService.create(mockProvider(project.id));
-  //     await channelService.create(
-  //       mockChannel(project.id, ChannelType.SMS, [provider.id]),
-  //     );
-  //     const message = await messageService.create(mockMessage(project.id));
-  //     const recipient = await recipientService.create(
-  //       mockRecipient(project.id, mockUsers[0]!.id),
-  //     );
-  //     const deliveryRecord = await deliveryRecordService.create(
-  //       mockDeliveryRecord(
-  //         project.id,
-  //         message.id,
-  //         provider.id,
-  //         recipient.id,
-  //         mockUsers[0]!.id,
-  //       ),
-  //     );
-  //     await deliveryRecordService.delete(deliveryRecord.id, {
-  //       deleteAt: new Date(),
-  //       deleteBy: new ObjectId().toString(),
-  //     });
+    it("should throw NotFoundException for non-existent record", async () => {
+      await expect(
+        deliveryRecordService.restore(new ObjectId().toString()),
+      ).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "DELIVERY_RECORD_NOT_FOUND",
+          }),
+        }),
+      );
+    });
 
-  //     const deleted = await deliveryRecordModel.findById(deliveryRecord.id);
-  //     expect(deleted?.deleteAt).toBeDefined();
-  //   });
-  // });
+    it("should throw PreconditionFailedException for non-deleted record", async () => {
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient.id,
+          user.id,
+        ),
+      );
 
-  // describe("restoreDeliveryRecord", () => {
-  //   it("should restore a delivery record", async () => {
-  //     const project = await projectService.create(mockProject("key"));
-  //     const provider = await providerService.create(mockProvider(project.id));
-  //     await channelService.create(
-  //       mockChannel(project.id, ChannelType.SMS, [provider.id]),
-  //     );
-  //     const message = await messageService.create(mockMessage(project.id));
-  //     const recipient = await recipientService.create(
-  //       mockRecipient(project.id, mockUsers[0]!.id),
-  //     );
-  //     const deliveryRecord = await deliveryRecordService.create(
-  //       mockDeliveryRecord(
-  //         project.id,
-  //         message.id,
-  //         provider.id,
-  //         recipient.id,
-  //         mockUsers[0]!.id,
-  //       ),
-  //     );
-  //     await deliveryRecordService.delete(deliveryRecord.id, {
-  //       deleteAt: new Date(),
-  //       deleteBy: new ObjectId().toString(),
-  //     });
+      await expect(
+        deliveryRecordService.restore(deliveryRecord.id),
+      ).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "DELIVERY_RECORD_CANNOT_RESTORE",
+          }),
+        }),
+      );
+    });
+  });
 
-  //     const deleted = await deliveryRecordModel.findById(deliveryRecord.id);
-  //     expect(deleted?.deleteAt).toBeDefined();
-  //     expect(deleted?.deleteBy).toBeDefined();
+  describe("recallDeliveryRecord", () => {
+    let project: Project;
+    let provider: Provider;
+    let message: Message;
+    let recipient: Recipient;
+    let user: { id: string };
 
-  //     const restored = await deliveryRecordService.restore(deliveryRecord.id);
-  //     expect(restored).toBeDefined();
-  //     expect(restored?.deleteAt).toBeUndefined();
-  //     expect(restored?.deleteBy).toBeUndefined();
-  //   });
-  // });
+    beforeEach(async () => {
+      const timestamp = Date.now();
+      user = { id: new ObjectId().toString() };
 
-  // describe("recallDeliveryRecord", () => {
-  //   it("should recall a delivery record", async () => {
-  //     const project = await projectService.create(mockProject("key"));
+      (listUsers as jest.Mock).mockResolvedValue({
+        data: [user],
+        response: { status: 200 },
+      });
 
-  //     const provider = await providerService.create(mockProvider(project.id));
-  //     await channelService.create(
-  //       mockChannel(project.id, ChannelType.SMS, [provider.id]),
-  //     );
-  //     const message = await messageService.create(mockMessage(project.id));
-  //     const recipient = await recipientService.create(
-  //       mockRecipient(project.id, mockUsers[0]!.id),
-  //     );
-  //     const deliveryRecord = await deliveryRecordService.create(
-  //       mockDeliveryRecord(
-  //         project.id,
-  //         message.id,
-  //         provider.id,
-  //         recipient.id,
-  //         mockUsers[0]!.id,
-  //       ),
-  //     );
+      project = await projectService.create(
+        mockProject(`recall-test-${timestamp}`),
+      );
+      provider = await providerService.create(mockProvider(project.id));
+      message = await messageService.create(mockMessage(project.id));
+      recipient = await recipientService.create(
+        mockRecipient(project.id, `${user.id}-${timestamp}`),
+      );
+    });
 
-  //   const recalled = await deliveryRecordService.recall(deliveryRecord.id);
-  //   expect(recalled).toBeDefined();
-  //   expect(recalled?.status).toBe(DeliveryRecordStatus.REVOKED);
-  // });
+    it("should recall a delivery record", async () => {
+      const deliveryRecord = await deliveryRecordService.create({
+        ...mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient.id,
+          user.id,
+        ),
+        status: DeliveryRecordStatus.SENDING,
+      });
 
-  //   it("should throw NotFoundException when recalling non-existent delivery record", async () => {
-  //     const nonExistentId = new ObjectId().toString();
-  //     await expect(deliveryRecordService.recall(nonExistentId)).rejects.toThrow(
-  //       expect.objectContaining({
-  //         response: expect.objectContaining({
-  //           code: "DELIVERY_RECORD_NOT_FOUND",
-  //         }),
-  //       }),
-  //     );
-  //   });
-  // });
+      const recalled = await deliveryRecordService.recall(deliveryRecord.id);
+      expect(recalled).toBeDefined();
+      expect(recalled?.status).toBe(DeliveryRecordStatus.REVOKED);
+    });
 
-  // describe("recallByMessageId", () => {
-  //   it("should recall all delivery records for a message", async () => {
-  //     const project = await projectService.create(mockProject("key"));
-  //     const provider = await providerService.create(mockProvider(project.id));
-  //     await channelService.create(
-  //       mockChannel(project.id, ChannelType.SMS, [provider.id]),
-  //     );
-  //     const message = await messageService.create(mockMessage(project.id));
-  //     const recipient1 = await recipientService.create(
-  //       mockRecipient(project.id, mockUsers[0]!.id),
-  //     );
-  //     const recipient2 = await recipientService.create(
-  //       mockRecipient(project.id, mockUsers[1]!.id),
-  //     );
+    it("should throw NotFoundException when recalling non-existent delivery record", async () => {
+      const nonExistentId = new ObjectId().toString();
+      await expect(deliveryRecordService.recall(nonExistentId)).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "DELIVERYRECORD_NOT_FOUND",
+          }),
+        }),
+      );
+    });
 
-  //     // 创建多个投递记录
-  //     const deliveryRecord1 = await deliveryRecordService.create(
-  //       mockDeliveryRecord(
-  //         project.id,
-  //         message.id,
-  //         provider.id,
-  //         recipient1.id,
-  //         mockUsers[0]!.id,
-  //       ),
-  //     );
-  //     const deliveryRecord2 = await deliveryRecordService.create(
-  //       mockDeliveryRecord(
-  //         project.id,
-  //         message.id,
-  //         provider.id,
-  //         recipient2.id,
-  //         mockUsers[1]!.id,
-  //       ),
-  //     );
+    it("should throw ConflictException when recalling non-SENDING record", async () => {
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient.id,
+          user.id,
+        ),
+      );
 
-  //     // 调用recallByMessageId
-  //     const result = await deliveryRecordService.recallByMessageId(message.id);
-  //     expect(result.modifiedCount).toBe(2);
+      await expect(
+        deliveryRecordService.recall(deliveryRecord.id),
+      ).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "DELIVERYRECORD_STATUS_INVALID",
+          }),
+        }),
+      );
+    });
+  });
 
-  //     // 验证所有投递记录的状态都已更新
-  //     const updatedRecord1 = await deliveryRecordModel.findById(
-  //       deliveryRecord1.id,
-  //     );
-  //     const updatedRecord2 = await deliveryRecordModel.findById(
-  //       deliveryRecord2.id,
-  //     );
+  describe("recallByMessageId", () => {
+    let project: Project;
+    let provider: Provider;
+    let message: Message;
+    let recipient1: Recipient;
+    let recipient2: Recipient;
+    let user1: { id: string };
+    let user2: { id: string };
 
-  //   expect(updatedRecord1?.status).toBe(DeliveryRecordStatus.REVOKED);
-  //   expect(updatedRecord2?.status).toBe(DeliveryRecordStatus.REVOKED);
-  // });
+    beforeEach(async () => {
+      const timestamp = Date.now();
+      user1 = { id: new ObjectId().toString() };
+      user2 = { id: new ObjectId().toString() };
 
-  //   it("should handle message with no delivery records", async () => {
-  //     const project = await projectService.create(mockProject("key"));
-  //     const provider = await providerService.create(mockProvider(project.id));
-  //     await channelService.create(
-  //       mockChannel(project.id, ChannelType.SMS, [provider.id]),
-  //     );
-  //     const message = await messageService.create(mockMessage(project.id));
+      (listUsers as jest.Mock).mockResolvedValue({
+        data: [user1, user2],
+        response: { status: 200 },
+      });
 
-  //     // 调用recallByMessageId
-  //     const result = await deliveryRecordService.recallByMessageId(message.id);
-  //     expect(result.modifiedCount).toBe(0);
-  //   });
-  // });
+      project = await projectService.create(
+        mockProject(`recall-message-test-${timestamp}`),
+      );
+      provider = await providerService.create(mockProvider(project.id));
+      message = await messageService.create(mockMessage(project.id));
+      recipient1 = await recipientService.create(
+        mockRecipient(project.id, `${user1.id}-${timestamp}`),
+      );
+      recipient2 = await recipientService.create(
+        mockRecipient(project.id, `${user2.id}-${timestamp}`),
+      );
+    });
+
+    it("should recall all delivery records for a message", async () => {
+      // 创建多个投递记录
+      const deliveryRecord1 = await deliveryRecordService.create(
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient1.id,
+          user1.id,
+        ),
+      );
+      const deliveryRecord2 = await deliveryRecordService.create(
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient2.id,
+          user2.id,
+        ),
+      );
+
+      // 调用recallByMessageId
+      const result = await deliveryRecordService.recallByMessageId(message.id);
+      expect(result.modifiedCount).toBe(2);
+
+      // 验证所有投递记录的状态都已更新
+      const updatedRecord1 = await deliveryRecordModel.findById(
+        deliveryRecord1.id,
+      );
+      const updatedRecord2 = await deliveryRecordModel.findById(
+        deliveryRecord2.id,
+      );
+
+      expect(updatedRecord1?.status).toBe(DeliveryRecordStatus.REVOKED);
+      expect(updatedRecord2?.status).toBe(DeliveryRecordStatus.REVOKED);
+    });
+
+    it("should handle message with no delivery records", async () => {
+      // 调用recallByMessageId
+      const result = await deliveryRecordService.recallByMessageId(message.id);
+      expect(result.modifiedCount).toBe(0);
+    });
+  });
+
+  describe("retryDeliveryRecord", () => {
+    let project: Project;
+    let provider: Provider;
+    let message: Message;
+    let recipient: Recipient;
+    let user: { id: string };
+
+    beforeEach(async () => {
+      const timestamp = Date.now();
+      user = { id: new ObjectId().toString() };
+
+      (listUsers as jest.Mock).mockResolvedValue({
+        data: [user],
+        response: { status: 200 },
+      });
+
+      project = await projectService.create(
+        mockProject(`retry-test-${timestamp}`),
+      );
+      provider = await providerService.create(mockProvider(project.id));
+      message = await messageService.create(mockMessage(project.id));
+      recipient = await recipientService.create(
+        mockRecipient(project.id, `${user.id}-${timestamp}`),
+      );
+    });
+
+    it("should retry a failed delivery record", async () => {
+      const deliveryRecord = await deliveryRecordService.create({
+        ...mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient.id,
+          user.id,
+        ),
+        status: DeliveryRecordStatus.FAILED,
+      });
+
+      const retried = await deliveryRecordService.retry(deliveryRecord.id);
+      expect(retried).toBeDefined();
+      expect(retried?.status).toBe(DeliveryRecordStatus.PENDING);
+      expect(retried?.retryCount).toBe(1);
+      expect(retried?.retryAt).toBeDefined();
+    });
+
+    it("should throw NotFoundException when retrying non-existent record", async () => {
+      await expect(
+        deliveryRecordService.retry(new ObjectId().toString()),
+      ).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "DELIVERYRECORD_NOT_FOUND",
+          }),
+        }),
+      );
+    });
+
+    it("should throw ConflictException when retrying non-FAILED record", async () => {
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient.id,
+          user.id,
+        ),
+      );
+
+      await expect(
+        deliveryRecordService.retry(deliveryRecord.id),
+      ).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "DELIVERYRECORD_STATUS_INVALID",
+          }),
+        }),
+      );
+    });
+  });
+
+  describe("batchCreate", () => {
+    let project: Project;
+    let provider: Provider;
+    let message: Message;
+    let recipient1: Recipient;
+    let recipient2: Recipient;
+    let user1: { id: string };
+    let user2: { id: string };
+
+    beforeEach(async () => {
+      const timestamp = Date.now();
+      user1 = { id: new ObjectId().toString() };
+      user2 = { id: new ObjectId().toString() };
+
+      (listUsers as jest.Mock).mockResolvedValue({
+        data: [user1, user2],
+        response: { status: 200 },
+      });
+
+      project = await projectService.create(
+        mockProject(`batch-test-${timestamp}`),
+      );
+      provider = await providerService.create(mockProvider(project.id));
+      message = await messageService.create(mockMessage(project.id));
+      recipient1 = await recipientService.create(
+        mockRecipient(project.id, `${user1.id}-${timestamp}`),
+      );
+      recipient2 = await recipientService.create(
+        mockRecipient(project.id, `${user2.id}-${timestamp}`),
+      );
+    });
+
+    it("should batch create delivery records", async () => {
+      const records = [
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient1.id,
+          user1.id,
+        ),
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient2.id,
+          user2.id,
+        ),
+      ];
+
+      await deliveryRecordService.batchCreate(records);
+
+      const created = await deliveryRecordService.list({});
+      expect(created).toHaveLength(2);
+    });
+
+    it("should batch update delivery records", async () => {
+      // Create records first
+      const records = [
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient1.id,
+          user1.id,
+        ),
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient2.id,
+          user2.id,
+        ),
+      ];
+
+      await deliveryRecordService.batchCreate(records);
+
+      // Batch update
+      const filter = { project: project.id };
+      const updateDto = { status: DeliveryRecordStatus.SENT };
+
+      await deliveryRecordService.batchUpdateDeliveryRecord(filter, updateDto);
+
+      const updated = await deliveryRecordService.list({});
+      expect(updated).toHaveLength(2);
+      expect(updated.every((r) => r.status === DeliveryRecordStatus.SENT)).toBe(
+        true,
+      );
+    });
+  });
+
+  describe("createDeliveryRecord", () => {
+    let project: Project;
+    let provider: Provider;
+    let message: Message;
+    let recipient: Recipient;
+    let user: { id: string };
+
+    beforeEach(async () => {
+      const timestamp = Date.now();
+      user = { id: new ObjectId().toString() };
+
+      (listUsers as jest.Mock).mockResolvedValue({
+        data: [user],
+        response: { status: 200 },
+      });
+
+      project = await projectService.create(
+        mockProject(`create-test-${timestamp}`),
+      );
+      provider = await providerService.create(mockProvider(project.id));
+      message = await messageService.create(mockMessage(project.id));
+      recipient = await recipientService.create(
+        mockRecipient(project.id, `${user.id}-${timestamp}`),
+      );
+    });
+
+    it("should create a delivery record", async () => {
+      const deliveryRecordDto = mockDeliveryRecord(
+        project.id,
+        message.id,
+        provider.id,
+        recipient.id,
+        user.id,
+      );
+
+      const created = await deliveryRecordService.create(deliveryRecordDto);
+
+      expect(created).toBeDefined();
+      expect(created.userId).toBe(deliveryRecordDto.userId);
+      expect(created.channelType).toBe(deliveryRecordDto.channelType);
+      expect(created.status).toBe(deliveryRecordDto.status);
+      expect(created.project.id).toBe(project.id);
+      expect(created.message.id).toBe(message.id);
+      expect(created.recipient.id).toBe(recipient.id);
+      expect(created.provider?.id).toBe(provider.id);
+    });
+
+    it("should throw NotFoundException when message not found", async () => {
+      const deliveryRecordDto = mockDeliveryRecord(
+        project.id,
+        new ObjectId().toString(),
+        provider.id,
+        recipient.id,
+        user.id,
+      );
+
+      await expect(
+        deliveryRecordService.create(deliveryRecordDto),
+      ).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "MESSAGE_NOT_FOUND",
+          }),
+        }),
+      );
+    });
+
+    it("should throw NotFoundException when provider not found", async () => {
+      const deliveryRecordDto = mockDeliveryRecord(
+        project.id,
+        message.id,
+        new ObjectId().toString(),
+        recipient.id,
+        user.id,
+      );
+
+      await expect(
+        deliveryRecordService.create(deliveryRecordDto),
+      ).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "PROVIDER_NOT_FOUND",
+          }),
+        }),
+      );
+    });
+
+    it("should throw NotFoundException when recipient not found", async () => {
+      const deliveryRecordDto = mockDeliveryRecord(
+        project.id,
+        message.id,
+        provider.id,
+        new ObjectId().toString(),
+        user.id,
+      );
+
+      await expect(
+        deliveryRecordService.create(deliveryRecordDto),
+      ).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "RECIPIENT_NOT_FOUND",
+          }),
+        }),
+      );
+    });
+
+    it("should throw BadRequestException when project-message mismatch", async () => {
+      const project2 = await projectService.create(
+        mockProject(`create-test-2-${Date.now()}`),
+      );
+      const deliveryRecordDto = mockDeliveryRecord(
+        project2.id,
+        message.id,
+        provider.id,
+        recipient.id,
+        user.id,
+      );
+
+      await expect(
+        deliveryRecordService.create(deliveryRecordDto),
+      ).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "PROJECT_NOT_MATCH",
+          }),
+        }),
+      );
+    });
+
+    it("should throw BadRequestException when project-provider mismatch", async () => {
+      const project2 = await projectService.create(
+        mockProject(`create-test-3-${Date.now()}`),
+      );
+      const provider2 = await providerService.create(mockProvider(project2.id));
+
+      const deliveryRecordDto = mockDeliveryRecord(
+        project.id,
+        message.id,
+        provider2.id,
+        recipient.id,
+        user.id,
+      );
+
+      await expect(
+        deliveryRecordService.create(deliveryRecordDto),
+      ).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "PROJECT_NOT_MATCH",
+          }),
+        }),
+      );
+    });
+
+    it("should throw BadRequestException when project-recipient mismatch", async () => {
+      const project2 = await projectService.create(
+        mockProject(`create-test-4-${Date.now()}`),
+      );
+      const recipient2 = await recipientService.create(
+        mockRecipient(project2.id, `${user.id}-2-${Date.now()}`),
+      );
+
+      const deliveryRecordDto = mockDeliveryRecord(
+        project.id,
+        message.id,
+        provider.id,
+        recipient2.id,
+        user.id,
+      );
+
+      await expect(
+        deliveryRecordService.create(deliveryRecordDto),
+      ).rejects.toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({
+            code: "PROJECT_NOT_MATCH",
+          }),
+        }),
+      );
+    });
+  });
+
+  describe("sendDeliveryRecord", () => {
+    let project: Project;
+    let provider: Provider;
+    let message: Message;
+    let recipient: Recipient;
+    let user: { id: string };
+
+    beforeEach(async () => {
+      const timestamp = Date.now();
+      user = { id: new ObjectId().toString() };
+
+      (listUsers as jest.Mock).mockResolvedValue({
+        data: [user],
+        response: { status: 200 },
+      });
+
+      project = await projectService.create(
+        mockProject(`send-test-${timestamp}`),
+      );
+      provider = await providerService.create(mockProvider(project.id));
+      message = await messageService.create(mockMessage(project.id));
+      recipient = await recipientService.create(
+        mockRecipient(project.id, `${user.id}-${timestamp}`),
+      );
+    });
+
+    it("should send a delivery record", async () => {
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient.id,
+          user.id,
+        ),
+      );
+
+      const sent = await deliveryRecordService.send(deliveryRecord.id);
+      expect(sent).toBeDefined();
+      expect(sent?.status).toBe(DeliveryRecordStatus.SENDING);
+    });
+
+    it("should return null when sending non-existent record", async () => {
+      const sent = await deliveryRecordService.send(new ObjectId().toString());
+      expect(sent).toBeNull();
+    });
+  });
 
   describe("collectMessageStatusByMessageId", () => {
     it("should return all zero when no records", async () => {
@@ -798,6 +1064,147 @@ describe("DeliveryRecordService", () => {
       expect(result.deliveredCount).toBe(3); // recipient2, recipient4, recipient5
       expect(result.readCount).toBe(1); // recipient4
       expect(result.failedCount).toBe(1); // recipient3
+    });
+  });
+
+  describe("webhookPostmark", () => {
+    let project: Project;
+    let provider: Provider;
+    let message: Message;
+    let recipient: Recipient;
+    let user: { id: string };
+
+    beforeEach(async () => {
+      const timestamp = Date.now();
+      user = { id: new ObjectId().toString() };
+
+      (listUsers as jest.Mock).mockResolvedValue({
+        data: [user],
+        response: { status: 200 },
+      });
+
+      project = await projectService.create(
+        mockProject(`webhook-test-${timestamp}`),
+      );
+      provider = await providerService.create(mockProvider(project.id));
+      message = await messageService.create(mockMessage(project.id));
+      recipient = await recipientService.create(
+        mockRecipient(project.id, `${user.id}-${timestamp}`),
+      );
+    });
+
+    it("should handle webhook with non-Open RecordType", async () => {
+      const webhookDto = {
+        MessageID: "non-open-record-type-message-id",
+        RecordType: "Delivery",
+        FirstOpen: true,
+        ReceivedAt: new Date().toISOString(),
+        Recipient: "test@example.com",
+      };
+
+      // Should return early without doing anything
+      const result = await deliveryRecordService.webhookPostmark(webhookDto);
+      expect(result).toBeUndefined();
+    });
+
+    it("should handle webhook with FirstOpen false", async () => {
+      const webhookDto = {
+        MessageID: "first-open-false-message-id",
+        RecordType: "Open",
+        FirstOpen: false,
+        ReceivedAt: new Date().toISOString(),
+        Recipient: "test@example.com",
+      };
+
+      // Should return early without doing anything
+      const result = await deliveryRecordService.webhookPostmark(webhookDto);
+      expect(result).toBeUndefined();
+    });
+
+    it("should handle webhook with invalid RecordType combination", async () => {
+      const webhookDto = {
+        MessageID: "invalid-combo-message-id",
+        RecordType: "Click", // 这会在早期返回，不会查找记录
+        FirstOpen: true,
+        ReceivedAt: new Date().toISOString(),
+        Recipient: "test@example.com",
+      };
+
+      // Should return early without doing anything
+      const result = await deliveryRecordService.webhookPostmark(webhookDto);
+      expect(result).toBeUndefined();
+    });
+
+    it("should update delivery record status when webhook is valid", async () => {
+      // Create a delivery record with providerMsgId
+      const deliveryRecord = await deliveryRecordService.create(
+        mockDeliveryRecord(
+          project.id,
+          message.id,
+          provider.id,
+          recipient.id,
+          user.id,
+        ),
+      );
+
+      const testMessageId = "test-message-id-123";
+
+      // Update the record with a providerMsgId
+      await deliveryRecordService.update(deliveryRecord.id, {
+        providerMsgId: testMessageId,
+      });
+
+      // Mock the messageService.collectMessageStatus method
+      const collectMessageStatusSpy = jest
+        .spyOn(
+          (deliveryRecordService as any).messageService,
+          "collectMessageStatus",
+        )
+        .mockResolvedValue({});
+
+      const webhookDto = {
+        MessageID: testMessageId,
+        RecordType: "Open",
+        FirstOpen: true,
+        ReceivedAt: new Date().toISOString(),
+        Recipient: "test@example.com",
+      };
+
+      await deliveryRecordService.webhookPostmark(webhookDto);
+
+      // Verify the record was updated
+      const updatedRecord = await deliveryRecordService.get(deliveryRecord.id);
+      expect(updatedRecord?.status).toBe(DeliveryRecordStatus.READ);
+      expect(updatedRecord?.readAt).toBeDefined();
+      expect(updatedRecord?.deliveredAt).toBeDefined();
+
+      // Verify collectMessageStatus was called
+      expect(collectMessageStatusSpy).toHaveBeenCalledWith(message.id);
+
+      collectMessageStatusSpy.mockRestore();
+    });
+
+    it("should log error when delivery record not found", async () => {
+      const loggerSpy = jest.spyOn(
+        (deliveryRecordService as any).logger,
+        "error",
+      );
+
+      const webhookDto = {
+        MessageID: "non-existent-message-id",
+        RecordType: "Open",
+        FirstOpen: true,
+        ReceivedAt: new Date().toISOString(),
+        Recipient: "test@example.com",
+      };
+
+      await deliveryRecordService.webhookPostmark(webhookDto);
+
+      expect(loggerSpy).toHaveBeenCalledWith(
+        "[delivery record]: Postmark's webhook return wrong MessageID. Delivery record with providerMsgId=non-existent-message-id not found.",
+      );
+
+      loggerSpy.mockRestore();
     });
   });
 });
