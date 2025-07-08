@@ -96,8 +96,8 @@ importers:
         specifier: 1.52.5-pr-641-8a996cbd48
         version: 1.52.5-pr-641-8a996cbd48
       '@haivivi/pms-sdk-ts':
-        specifier: 1.52.5-pr-688-895c4b11c2
-        version: 1.52.5-pr-688-895c4b11c2
+        specifier: 1.52.5-pr-711-137f6587b0
+        version: 1.52.5-pr-711-137f6587b0
       '@haivivi/portal-sdk-ts-fetch':
         specifier: workspace:*
         version: link:../../packages/portal-sdk-ts
@@ -2154,7 +2154,7 @@ importers:
         version: 0.511.0(react@19.1.0)
       next:
         specifier: 15.3.2
-        version: 15.3.2(@babel/core@7.26.10)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+        version: 15.3.2(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       next-themes:
         specifier: ^0.4.6
         version: 0.4.6(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -2603,7 +2603,7 @@ importers:
         version: 0.6.4
       next:
         specifier: 15.3.2
-        version: 15.3.2(@babel/core@7.26.10)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+        version: 15.3.2(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       next-video:
         specifier: ^1.1.0
         version: 1.4.0(@types/react-dom@19.1.5(@types/react@19.1.4))(@types/react@19.1.4)(next@15.3.2(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -2757,7 +2757,7 @@ importers:
         version: 0.6.4
       next:
         specifier: 15.3.2
-        version: 15.3.2(@babel/core@7.26.10)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+        version: 15.3.2(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       next-video:
         specifier: ^1.1.0
         version: 1.4.0(@types/react-dom@19.1.5(@types/react@19.1.4))(@types/react@19.1.4)(next@15.3.2(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -5182,8 +5182,8 @@ packages:
   '@haivivi/pal-sdk-ts@1.52.5-pr-641-8a996cbd48':
     resolution: {integrity: sha512-S/j66if/IvSj9jtR1lgEeUgV6rxViSrgvIfIzAn4o6inViLxB9ELsZ8MioVLIF6ZDe/tIH7kgcqD+z7itowJXA==, tarball: https://npm.pkg.github.com/download/@haivivi/pal-sdk-ts/1.52.5-pr-641-8a996cbd48/943c130c8d13d13a46d8a4f6e0155b28c03f0f25}
 
-  '@haivivi/pms-sdk-ts@1.52.5-pr-688-895c4b11c2':
-    resolution: {integrity: sha512-8yc/NzLvH0R+gOgs1TKq8NX9ZxUI1hacEJoUu2+l82Lns5iNEeMxjIgeSYWWJnZiGOQ8jxIroJaXglXGbDws8g==, tarball: https://npm.pkg.github.com/download/@haivivi/pms-sdk-ts/1.52.5-pr-688-895c4b11c2/3ff4e29623dc0f4db6c50dfee444d9334b19214f}
+  '@haivivi/pms-sdk-ts@1.52.5-pr-711-137f6587b0':
+    resolution: {integrity: sha512-BG/ESD4Ksq6m7Uda6W/aqlkPj5n+TquEJPtl3bAam86DgTFKzYy5fg/5pn2xYrn8Ubd8+T7gkxAkHl73CcYAZg==, tarball: https://npm.pkg.github.com/download/@haivivi/pms-sdk-ts/1.52.5-pr-711-137f6587b0/4f46ef5dd221b9a962c50422ab2bb8b8a09fdfa8}
 
   '@hapi/hoek@9.3.0':
     resolution: {integrity: sha512-/c6rf4UJlmHlC9b5BaNvzAcFv7HZ2QHaV0D4/HNlBdvFnvQq8RI4kYdhyPCl7Xj+oWvTWQ8ujhqS53LIgAe6KQ==}
@@ -21900,7 +21900,7 @@ snapshots:
     transitivePeerDependencies:
       - debug
 
-  '@haivivi/pms-sdk-ts@1.52.5-pr-688-895c4b11c2':
+  '@haivivi/pms-sdk-ts@1.52.5-pr-711-137f6587b0':
     dependencies:
       axios: 1.6.7(debug@4.4.0)
     transitivePeerDependencies:
@@ -23008,7 +23008,7 @@ snapshots:
     dependencies:
       '@lingui/core': 5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)
     optionalDependencies:
-      next: 15.3.2(@babel/core@7.26.10)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      next: 15.3.2(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
 
   '@lukeed/csprng@1.1.0': {}
 
@@ -25715,7 +25715,7 @@ snapshots:
       semver: 7.7.1
       storybook: 8.6.12(prettier@3.5.3)
       style-loader: 3.3.4(webpack@5.99.5(esbuild@0.25.2))
-      styled-jsx: 5.1.6(@babel/core@7.26.10)(babel-plugin-macros@3.1.0)(react@19.1.0)
+      styled-jsx: 5.1.6(@babel/core@7.26.10)(react@19.1.0)
       ts-dedent: 2.2.0
       tsconfig-paths: 4.2.0
       tsconfig-paths-webpack-plugin: 4.2.0
@@ -34106,7 +34106,7 @@ snapshots:
       chalk: 4.1.2
       chokidar: 3.5.3
       magicast: 0.3.5
-      next: 15.3.2(@babel/core@7.26.10)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      next: 15.3.2(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       react: 19.1.0
       react-dom: 19.1.0(react@19.1.0)
       resolve: 1.22.10
@@ -34120,7 +34120,7 @@ snapshots:
       - aws-crt
       - encoding
 
-  next@15.3.2(@babel/core@7.26.10)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
+  next@15.3.2(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
     dependencies:
       '@next/env': 15.3.2
       '@swc/counter': 0.1.3
@@ -34130,7 +34130,33 @@ snapshots:
       postcss: 8.4.31
       react: 19.1.0
       react-dom: 19.1.0(react@19.1.0)
-      styled-jsx: 5.1.6(@babel/core@7.26.10)(babel-plugin-macros@3.1.0)(react@19.1.0)
+      styled-jsx: 5.1.6(babel-plugin-macros@3.1.0)(react@19.1.0)
+    optionalDependencies:
+      '@next/swc-darwin-arm64': 15.3.2
+      '@next/swc-darwin-x64': 15.3.2
+      '@next/swc-linux-arm64-gnu': 15.3.2
+      '@next/swc-linux-arm64-musl': 15.3.2
+      '@next/swc-linux-x64-gnu': 15.3.2
+      '@next/swc-linux-x64-musl': 15.3.2
+      '@next/swc-win32-arm64-msvc': 15.3.2
+      '@next/swc-win32-x64-msvc': 15.3.2
+      '@opentelemetry/api': 1.9.0
+      sharp: 0.34.1
+    transitivePeerDependencies:
+      - '@babel/core'
+      - babel-plugin-macros
+
+  next@15.3.2(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
+    dependencies:
+      '@next/env': 15.3.2
+      '@swc/counter': 0.1.3
+      '@swc/helpers': 0.5.15
+      busboy: 1.6.0
+      caniuse-lite: 1.0.30001713
+      postcss: 8.4.31
+      react: 19.1.0
+      react-dom: 19.1.0(react@19.1.0)
+      styled-jsx: 5.1.6(@babel/core@7.26.10)(react@19.1.0)
     optionalDependencies:
       '@next/swc-darwin-arm64': 15.3.2
       '@next/swc-darwin-x64': 15.3.2
@@ -34156,7 +34182,7 @@ snapshots:
       postcss: 8.4.31
       react: 19.1.0
       react-dom: 19.1.0(react@19.1.0)
-      styled-jsx: 5.1.6(@babel/core@7.26.10)(babel-plugin-macros@3.1.0)(react@19.1.0)
+      styled-jsx: 5.1.6(@babel/core@7.26.10)(react@19.1.0)
     optionalDependencies:
       '@next/swc-darwin-arm64': 15.3.3
       '@next/swc-darwin-x64': 15.3.3
@@ -34174,7 +34200,7 @@ snapshots:
 
   nextjs-toploader@1.6.12(next@15.3.2(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
     dependencies:
-      next: 15.3.2(@babel/core@7.26.10)(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      next: 15.3.2(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       nprogress: 0.2.0
       prop-types: 15.8.1
       react: 19.1.0
@@ -37429,12 +37455,18 @@ snapshots:
       stylis: 4.3.1
       tslib: 2.5.0
 
-  styled-jsx@5.1.6(@babel/core@7.26.10)(babel-plugin-macros@3.1.0)(react@19.1.0):
+  styled-jsx@5.1.6(@babel/core@7.26.10)(react@19.1.0):
     dependencies:
       client-only: 0.0.1
       react: 19.1.0
     optionalDependencies:
       '@babel/core': 7.26.10
+
+  styled-jsx@5.1.6(babel-plugin-macros@3.1.0)(react@19.1.0):
+    dependencies:
+      client-only: 0.0.1
+      react: 19.1.0
+    optionalDependencies:
       babel-plugin-macros: 3.1.0
 
   stylehacks@5.1.1(postcss@8.5.3):
