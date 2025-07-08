@@ -29,7 +29,7 @@ import { permissions, routes } from "@/lib/route";
 export const listAllCharacterInSeries = makeAction(
   async (query: ListCharacterByPolicyQuery & { status?: string }) => {
     const { data: partner } = await getPartnerByCurrentUser();
-    const ns = partner?.loginNsKey;
+    const ns = partner?.id;
     if (ns) {
       const { limit = 20, offset = 0, status, scope, ...rest } = query;
       const q = {
@@ -48,7 +48,6 @@ export const listAllCharacterInSeries = makeAction(
         }),
       ]);
       const characters = charactersRes.result;
-
       const policyMap = new Map<string, AccessPolicy>(
         (policiesRes.result as AccessPolicy[]).map((policy) => [
           policy.resource,
@@ -63,6 +62,7 @@ export const listAllCharacterInSeries = makeAction(
           accessPolicy: policyMap.get(char.id),
         }));
         const paginatedResult = result.slice(offset, offset + limit);
+
         return {
           result: paginatedResult,
           total: result.length,
