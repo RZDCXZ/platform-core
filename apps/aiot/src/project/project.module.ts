@@ -2,6 +2,7 @@ import {
   MiddlewareConsumer,
   Module,
   NestModule,
+  OnModuleInit,
   RequestMethod,
 } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
@@ -33,7 +34,12 @@ import { ProjectService } from "./project.service";
   providers: [ProjectService],
   exports: [ProjectService],
 })
-export class ProjectModule implements NestModule {
+export class ProjectModule implements NestModule, OnModuleInit {
+  constructor(private readonly projectService: ProjectService) {}
+  onModuleInit() {
+    this.projectService.createScope();
+  }
+
   configure(consumer: MiddlewareConsumer) {
     consumer.apply(LoadProjectMiddleware).forRoutes(
       {
@@ -64,7 +70,15 @@ export class ProjectModule implements NestModule {
         method: RequestMethod.GET,
       },
       {
-        path: "*projects/:projectKeyOrId/gears/:gearId/@sign-token",
+        path: "*projects/:projectKeyOrId/gears/:searchCriteria/@signToken",
+        method: RequestMethod.POST,
+      },
+      {
+        path: "*projects/:projectKeyOrId/gears/:searchCriteria/@verifyData",
+        method: RequestMethod.POST,
+      },
+      {
+        path: "*projects/:projectKeyOrId/gears/:gearId/@resetSession",
         method: RequestMethod.POST,
       },
     );

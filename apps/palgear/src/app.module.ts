@@ -39,6 +39,8 @@ import { RedisModule } from "./redis";
     JwtModule.register({
       global: true,
       privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
+      // 这里和其他服务不太一样 因为有在请求体中验证token的需求 所以这里加上了publicKey 不加的话JwtService.verify是无法工作的
+      publicKey: fs.readFileSync("ssl/public.key", "utf-8"),
       signOptions: {
         allowInsecureKeySizes: true,
         algorithm: "RS256",

@@ -563,6 +563,24 @@ export type UpdateProjectDto = {
     data?: string;
 };
 
+export type VerifySignatureDto = {
+    /**
+     * 原生请求体数据
+     */
+    data: string;
+    /**
+     * 签名
+     */
+    signature: string;
+};
+
+export type VerifySignatureRes = {
+    /**
+     * 是否合法
+     */
+    isValid: boolean;
+};
+
 export type WifiScan = {
     /**
      * ssid
@@ -1108,7 +1126,6 @@ export type GetGearStateError = unknown;
 
 export type CreateGearSignTokenData = {
     path: {
-        gearId: string;
         /**
          * Project key or id
          */
@@ -1119,6 +1136,19 @@ export type CreateGearSignTokenData = {
 export type CreateGearSignTokenResponse = (GearSignToken);
 
 export type CreateGearSignTokenError = unknown;
+
+export type ResetSessionData = {
+    path: {
+        /**
+         * Project key or id
+         */
+        projectKeyOrId: string;
+    };
+};
+
+export type ResetSessionResponse = (void);
+
+export type ResetSessionError = unknown;
 
 export type RegisterProjectAgentData = {
     body: CreateAgentDto;
@@ -1266,6 +1296,20 @@ export type GetProjectAgentStateData = {
 export type GetProjectAgentStateResponse = (AgentState);
 
 export type GetProjectAgentStateError = unknown;
+
+export type VerifyDataData = {
+    body: VerifySignatureDto;
+    path: {
+        /**
+         * Project key or id
+         */
+        projectKeyOrId: string;
+    };
+};
+
+export type VerifyDataResponse = (VerifySignatureRes | unknown);
+
+export type VerifyDataError = unknown;
 
 export type CreateProjectResponseTransformer = (data: any) => Promise<CreateProjectResponse>;
 

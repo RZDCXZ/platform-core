@@ -1,5 +1,4 @@
 {
-  "hash": "f91156b871579b359e791ee239e99e78aa033c0eddbd414bc782009a1d10f324",
   "openapi": "3.0.0",
   "paths": {
     "/palgear/v1/hello": {
@@ -25,7 +24,7 @@
         ]
       }
     },
-    "/palgear/v1/device-auth/setup": {
+    "/palgear/v1/setup": {
       "post": {
         "operationId": "setupDeviceAuth",
         "summary": "",
@@ -73,7 +72,30 @@
         ]
       }
     },
-    "/palgear/v1/device-auth/refresh-token": {
+    "/palgear/v1/setup2": {
+      "post": {
+        "operationId": "setupDeviceAuth2",
+        "summary": "",
+        "description": "未绑定设备认证登陆",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "认证结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Setup2Response"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device-auth"
+        ]
+      }
+    },
+    "/palgear/v1/refresh-token": {
       "post": {
         "operationId": "refreshDeviceToken",
         "summary": "",
@@ -116,7 +138,7 @@
         ]
       }
     },
-    "/palgear/v1/device-auth/ping": {
+    "/palgear/v1/ping": {
       "get": {
         "operationId": "ping",
         "summary": "",
@@ -149,7 +171,7 @@
     }
   },
   "info": {
-    "title": "Haivivi API Server",
+    "title": "Palgear API Server",
     "description": "Haivivi API for palgear service",
     "version": "1.0",
     "contact": {}
@@ -218,6 +240,43 @@
           "key",
           "token",
           "expiryUnixSec"
+        ]
+      },
+      "Setup2Response": {
+        "type": "object",
+        "properties": {
+          "keyId": {
+            "type": "string",
+            "description": "KEY ID"
+          },
+          "key": {
+            "type": "string",
+            "description": "KEY"
+          },
+          "token": {
+            "type": "string",
+            "description": "口令"
+          },
+          "expiryUnixSec": {
+            "type": "number",
+            "description": "过期时间"
+          },
+          "mqttEndpoint": {
+            "type": "string",
+            "description": "MQTT 地址"
+          },
+          "mqttScope": {
+            "type": "string",
+            "description": "MQTT Scope"
+          }
+        },
+        "required": [
+          "keyId",
+          "key",
+          "token",
+          "expiryUnixSec",
+          "mqttEndpoint",
+          "mqttScope"
         ]
       },
       "RefreshTokenDto": {

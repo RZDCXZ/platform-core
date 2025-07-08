@@ -38,6 +38,33 @@ export type RefreshTokenDto = {
     key: string;
 };
 
+export type Setup2Response = {
+    /**
+     * KEY ID
+     */
+    keyId: string;
+    /**
+     * KEY
+     */
+    key: string;
+    /**
+     * 口令
+     */
+    token: string;
+    /**
+     * 过期时间
+     */
+    expiryUnixSec: number;
+    /**
+     * MQTT 地址
+     */
+    mqttEndpoint: string;
+    /**
+     * MQTT Scope
+     */
+    mqttScope: string;
+};
+
 export type SetupDeviceDto = {
     /**
      * 虚拟设备 id
@@ -60,6 +87,10 @@ export type SetupDeviceAuthData = {
 export type SetupDeviceAuthResponse = (DeviceAuth);
 
 export type SetupDeviceAuthError = unknown;
+
+export type SetupDeviceAuth2Response = (Setup2Response);
+
+export type SetupDeviceAuth2Error = unknown;
 
 export type RefreshDeviceTokenData = {
     body: RefreshTokenDto;

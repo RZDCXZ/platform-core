@@ -34,6 +34,8 @@ async function bootstrap() {
     cors: { exposedHeaders: ["Link", "X-Total-Count"] },
     // 开启所有日志级别，保留原有日志配置
     logger: ["error", "warn", "log", "debug", "verbose"],
+    // 放弃使用内置解析器
+    bodyParser: false,
   });
   app.setGlobalPrefix(settings.prefix);
 
@@ -63,7 +65,15 @@ async function bootstrap() {
       exceptionFactory,
     }),
   );
-  app.use(json({ limit: settings.json.limit }));
+
+  app.use((req, res, next) => {
+    if (req.path !== `${settings.prefix}/setup2`) {
+      // 其他接口用 body-parser
+      return json({ limit: settings.json.limit })(req, res, next);
+    } else {
+      next();
+    }
+  });
 
   const { httpAdapter } = app.get(HttpAdapterHost);
   app.useGlobalFilters(new AllExceptionsFilter(httpAdapter));

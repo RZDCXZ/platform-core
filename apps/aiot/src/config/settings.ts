@@ -40,6 +40,9 @@ export const settings = env({
       ns: "haivivi.com",
       super: true,
     },
+    scope: {
+      project: "aiot.haivivi.cn",
+    },
   },
   auth: {
     endpoint: "http://localhost:9527",

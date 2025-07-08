@@ -147,6 +147,10 @@ export type CreateSessionDto = {
      */
     uid: string;
     /**
+     * refresh token key
+     */
+    key?: string;
+    /**
      * 访问控制列表
      */
     acl?: {
@@ -1122,6 +1126,10 @@ export type UpdateSessionDto = {
      * 用户 ID
      */
     uid?: string;
+    /**
+     * refresh token key
+     */
+    key?: string;
 };
 
 export type UpdateUserDto = {

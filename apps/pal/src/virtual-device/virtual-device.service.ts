@@ -428,7 +428,7 @@ export class VirtualDeviceService {
     const signTokenResp = await createGearSignToken({
       path: {
         projectKeyOrId: settings.aiot.project.key,
-        gearId: gear.id,
+        searchCriteria: gear.id,
       },
     });
 
