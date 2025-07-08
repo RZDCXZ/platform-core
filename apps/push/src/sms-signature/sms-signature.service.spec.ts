@@ -181,6 +181,14 @@ describe("SMSSignatureService", () => {
       expect(updated).toBeDefined();
       expect(updated?.name).toBe(updateDto.name);
     });
+    it("should return null when updating non-existent smsSignature", async () => {
+      const updateDto = { name: faker.string.alphanumeric() };
+      const updated = await smsSignatureService.update(
+        faker.database.mongodbObjectId(),
+        updateDto,
+      );
+      expect(updated).toBeNull();
+    });
   });
 
   describe("listSMSSignature", () => {
@@ -315,6 +323,16 @@ describe("SMSSignatureService", () => {
       const deleted = await smsSignatureModel.findById(smsSignature.id);
       expect(deleted?.deleteAt).toBeDefined();
     });
+    it("should return null when deleting non-existent smsSignature", async () => {
+      const deleted = await smsSignatureService.delete(
+        faker.database.mongodbObjectId(),
+        {
+          deleteAt: new Date(),
+          deleteBy: new ObjectId().toString(),
+        },
+      );
+      expect(deleted).toBeNull();
+    });
   });
 
   describe("restoreSMSSignature", () => {
@@ -337,6 +355,16 @@ describe("SMSSignatureService", () => {
       expect(restored).toBeDefined();
       expect(restored?.deleteAt).toBeUndefined();
       expect(restored?.deleteBy).toBeUndefined();
+    });
+    it("should throw PreconditionFailedException when smsSignature is not deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const smsSignature = await smsSignatureService.create(
+        mockSMSSignature(project.id, provider.id),
+      );
+      await expect(
+        smsSignatureService.restore(smsSignature.id),
+      ).rejects.toThrow("is not deleted and cannot be restored");
     });
   });
 });
