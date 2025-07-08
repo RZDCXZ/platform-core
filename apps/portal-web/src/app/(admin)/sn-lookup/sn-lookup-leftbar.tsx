@@ -102,7 +102,7 @@ export function SnLookupLeftbar() {
                     <SidebarMenuButton className="cursor-pointer rounded-lg">
                       <div
                         className={cn(
-                          "text-foreground flex items-center justify-center px-1 py-0.5 text-sm",
+                          "text-foreground flex max-w-[170px] items-center justify-center px-1 py-0.5 text-sm",
                         )}
                       >
                         <span className="truncate text-sm">{sn}</span>
@@ -174,7 +174,7 @@ export function SnLookupLeftbar() {
                     <SidebarMenuButton className="cursor-pointer rounded-lg">
                       <div
                         className={cn(
-                          "text-foreground flex items-center justify-center px-1 py-0.5 text-sm",
+                          "text-foreground flex max-w-[170px] items-center justify-center px-1 py-0.5 text-sm",
                         )}
                       >
                         <span className="truncate text-sm">{order}</span>

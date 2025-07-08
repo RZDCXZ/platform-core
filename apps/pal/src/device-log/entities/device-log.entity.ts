@@ -282,3 +282,22 @@ DeviceLogSchema.index({
   createAt: -1,
   updateAt: -1,
 });
+
+DeviceLogSchema.index({
+  virtualDeviceIds: 1,
+  type: 1,
+  createAt: 1,
+  updateAt: 1,
+});
+DeviceLogSchema.index({
+  gearIds: 1,
+  type: 1,
+  createAt: 1,
+  updateAt: 1,
+});
+DeviceLogSchema.index({
+  userIds: 1,
+  type: 1,
+  createAt: 1,
+  updateAt: 1,
+});

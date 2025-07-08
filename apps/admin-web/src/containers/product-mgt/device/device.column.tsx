@@ -89,9 +89,10 @@ export const getDevicesColumns = (): AdColumnsType<Device> => {
       compute: ymdhms,
     },
     {
-      title: 'BU',
-      dataIndex: 'bu',
+      title: 'IMEI',
+      dataIndex: 'imei',
       ellipsis: true,
+      render: (imei) => (imei && imei.length > 0 ? imei.join(', ') : '--'),
     },
   ];
 };

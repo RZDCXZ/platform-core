@@ -19,6 +19,7 @@ export class CreateDeviceDto extends OmitType(DeviceDoc, [
   "destroyAt",
   "abnormalStates",
   "salesOrderNo",
+  "imei",
 ]) {
   @IsOptional()
   @IsMongoId()

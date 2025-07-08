@@ -105,7 +105,7 @@ export class DeviceGenRecordService {
   /**
    * Provision device with IMEI numbers and MIIT licenses
    */
-  async updateDeviceProvision(
+  async provisionDevice(
     genRecordId: string,
     imeiNumbers: string[],
   ): Promise<ProvisionDeviceResult | null> {

@@ -3,9 +3,8 @@ import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-route
 
 import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
 import ErrorBoundary from 'src/components/error-boundary';
-import { PermissionControl } from 'src/components/permission-control';
 import { useMIITLicense } from 'src/features/miit-license';
-import { hasPermission, routePermissions } from 'src/features/role';
+import { hasPermission } from 'src/features/role';
 import { useSession } from 'src/features/session';
 import { ymdhms } from 'src/lib/lang/time';
 import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
@@ -46,11 +45,7 @@ const MIITLicenseDetailLayout: React.FC<MIITLicenseDetailLayoutProps> = ({ entit
       disabled: !hasPermission('/product-mgt/devices/miit-licenses/edit/:id', session.user.roles || []),
     },
     {
-      customOp: (
-        <PermissionControl requiredRoles={routePermissions['/product-mgt/devices/miit-licenses/create']}>
-          <DeleteOperator func={handleDelete} disabled={!Boolean(id)} />
-        </PermissionControl>
-      ),
+      customOp: <DeleteOperator func={handleDelete} disabled={!Boolean(id)} />,
     },
   ];
 

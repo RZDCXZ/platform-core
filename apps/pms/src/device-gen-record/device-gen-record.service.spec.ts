@@ -298,7 +298,7 @@ describe("DeviceGenRecordService", () => {
       });
       await device.save();
 
-      const result = await deviceGenRecordService.updateDeviceProvision(
+      const result = await deviceGenRecordService.provisionDevice(
         genRecordId,
         imeiNumbers,
       );
@@ -330,7 +330,7 @@ describe("DeviceGenRecordService", () => {
       // 不创建MIIT licenses，直接调用provision
 
       await expect(
-        deviceGenRecordService.updateDeviceProvision(
+        deviceGenRecordService.provisionDevice(
           testData.genRecordId,
           testData.imeiNumbers,
         ),
@@ -352,7 +352,7 @@ describe("DeviceGenRecordService", () => {
         },
       ]);
 
-      const result = await deviceGenRecordService.updateDeviceProvision(
+      const result = await deviceGenRecordService.provisionDevice(
         testData.genRecordId,
         testData.imeiNumbers,
       );
@@ -384,7 +384,7 @@ describe("DeviceGenRecordService", () => {
       });
       await device.save();
 
-      const result = await deviceGenRecordService.updateDeviceProvision(
+      const result = await deviceGenRecordService.provisionDevice(
         genRecordId,
         imeiNumbers,
       );
@@ -437,7 +437,7 @@ describe("DeviceGenRecordService", () => {
       await device.save();
 
       // 尝试用不同的IMEI进行provision (应该成功，覆盖现有IMEI)
-      const result1 = await deviceGenRecordService.updateDeviceProvision(
+      const result1 = await deviceGenRecordService.provisionDevice(
         genRecordId,
         newImei,
       );
@@ -460,7 +460,7 @@ describe("DeviceGenRecordService", () => {
       });
 
       // 尝试用不同的IMEI进行provision (应该成功，再次覆盖IMEI)
-      const result2 = await deviceGenRecordService.updateDeviceProvision(
+      const result2 = await deviceGenRecordService.provisionDevice(
         genRecordId,
         existingImei,
       );
@@ -477,9 +477,7 @@ describe("DeviceGenRecordService", () => {
       expect(updatedDevice2.imei).toEqual(existingImei);
       expect(updatedDevice2.status).toBe(DeviceStatus.WAITING);
     });
-  });
 
-  describe("updateDeviceProvision (using correct method)", () => {
     it("should update device status from UNSPECIFIED to WAITING", async () => {
       const testData = generateUniqueTestData("status");
       const { genRecordId, imeiNumbers, deviceData, licenses } = testData;
@@ -500,10 +498,9 @@ describe("DeviceGenRecordService", () => {
       });
       await device.save();
 
-      const result = await deviceGenRecordService.updateDeviceProvision(
-        genRecordId,
-        [imeiNumbers[0]],
-      );
+      const result = await deviceGenRecordService.provisionDevice(genRecordId, [
+        imeiNumbers[0],
+      ]);
 
       expect(result).toBeDefined();
       expect(result.sn).toBe(device.sn);
@@ -532,130 +529,12 @@ describe("DeviceGenRecordService", () => {
         },
       ]);
 
-      const result = await deviceGenRecordService.updateDeviceProvision(
+      const result = await deviceGenRecordService.provisionDevice(
         testData.genRecordId,
         testData.imeiNumbers,
       );
 
       expect(result).toBeNull();
-    });
-
-    it("should return null when device status is not UNSPECIFIED", async () => {
-      const testData = generateUniqueTestData("nonunspec");
-      const { genRecordId, imeiNumbers, deviceData, licenses } = testData;
-
-      // Create MIIT license record
-      await miitLicenseModel.insertMany([
-        {
-          imei: imeiNumbers[0],
-          licenseNumber: licenses[0],
-        },
-        {
-          imei: imeiNumbers[1],
-          licenseNumber: licenses[1],
-        },
-      ]);
-
-      // 创建一个设备，状态为 WAITING (不是 UNSPECIFIED)
-      const device = new deviceModel({
-        ...deviceData,
-        genRecordId,
-        status: DeviceStatus.WAITING,
-      });
-      await device.save();
-
-      const result = await deviceGenRecordService.updateDeviceProvision(
-        genRecordId,
-        imeiNumbers,
-      );
-
-      expect(result).toBeNull();
-    });
-
-    it("should allow updating device IMEI when device already has IMEI (overwrites existing IMEI)", async () => {
-      const testData = generateUniqueTestData("hasimei-final");
-      const { genRecordId, deviceData } = testData;
-
-      // Generate unique IMEI numbers for this test
-      const timestamp = Date.now();
-      const existingImei = [
-        `867322040${timestamp.toString().slice(-6)}1`,
-        `867322040${timestamp.toString().slice(-6)}2`,
-      ];
-      const newImei = [
-        `867322040${timestamp.toString().slice(-6)}3`,
-        `867322040${timestamp.toString().slice(-6)}4`,
-      ];
-
-      // Create MIIT license records for both existing and new IMEI
-      await miitLicenseModel.insertMany([
-        {
-          imei: existingImei[0],
-          licenseNumber: `LICENSE-${timestamp}-001`,
-        },
-        {
-          imei: existingImei[1],
-          licenseNumber: `LICENSE-${timestamp}-002`,
-        },
-        {
-          imei: newImei[0],
-          licenseNumber: `LICENSE-${timestamp}-003`,
-        },
-        {
-          imei: newImei[1],
-          licenseNumber: `LICENSE-${timestamp}-004`,
-        },
-      ]);
-
-      // 创建一个已经有IMEI的设备
-      const device = new deviceModel({
-        ...deviceData,
-        genRecordId,
-        status: DeviceStatus.UNSPECIFIED,
-        imei: existingImei,
-      });
-      await device.save();
-
-      // 尝试用不同的IMEI进行provision (应该成功，覆盖现有IMEI)
-      const result1 = await deviceGenRecordService.updateDeviceProvision(
-        genRecordId,
-        newImei,
-      );
-      expect(result1).toBeDefined();
-      expect(result1.sn).toBe(device.sn);
-      expect(result1.eid).toBe(device.eid);
-      expect(result1.miitLicenses).toEqual([
-        `LICENSE-${timestamp}-003`,
-        `LICENSE-${timestamp}-004`,
-      ]);
-
-      // 验证设备的IMEI已更新
-      const updatedDevice1 = await deviceModel.findById(device.id);
-      expect(updatedDevice1.imei).toEqual(newImei);
-      expect(updatedDevice1.status).toBe(DeviceStatus.WAITING);
-
-      // 将设备状态重置为UNSPECIFIED以便再次测试
-      await deviceModel.findByIdAndUpdate(device.id, {
-        status: DeviceStatus.UNSPECIFIED,
-      });
-
-      // 尝试用不同的IMEI进行provision (应该成功，再次覆盖IMEI)
-      const result2 = await deviceGenRecordService.updateDeviceProvision(
-        genRecordId,
-        existingImei,
-      );
-      expect(result2).toBeDefined();
-      expect(result2.sn).toBe(device.sn);
-      expect(result2.eid).toBe(device.eid);
-      expect(result2.miitLicenses).toEqual([
-        `LICENSE-${timestamp}-001`,
-        `LICENSE-${timestamp}-002`,
-      ]);
-
-      // 验证设备的IMEI已再次更新
-      const updatedDevice2 = await deviceModel.findById(device.id);
-      expect(updatedDevice2.imei).toEqual(existingImei);
-      expect(updatedDevice2.status).toBe(DeviceStatus.WAITING);
     });
   });
 });
