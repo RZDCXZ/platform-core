@@ -1,4 +1,8 @@
 import { faker } from "@faker-js/faker";
+import {
+  BadRequestException,
+  PreconditionFailedException,
+} from "@nestjs/common";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
@@ -22,6 +26,7 @@ import { ChannelType } from "./entities/channel-config/channel-config.entity";
 import {
   Provider,
   ProviderSchema,
+  ProviderStatus,
   ProviderType,
 } from "./entities/provider.entity";
 import { ProviderService } from "./provider.service";
@@ -355,6 +360,703 @@ describe("ProviderService", () => {
       await expect(
         providerService.updateChannel(provider.id, ChannelType.SMS, {}),
       ).rejects.toThrowError(/sms cannot be empty/);
+    });
+
+    it("should throw BadRequestException for invalid channelType", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      await expect(
+        providerService.updateChannel(provider.id, "INVALID_TYPE", {}),
+      ).rejects.toThrow(BadRequestException);
+    });
+
+    it("should return null when provider not found", async () => {
+      const result = await providerService.updateChannel(
+        new ObjectId().toString(),
+        ChannelType.SMS,
+        {
+          sms: {
+            enabled: true,
+          },
+        },
+      );
+      expect(result).toBeNull();
+    });
+  });
+
+  describe("delete with prop:value format", () => {
+    it("should delete provider using prop:value format", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+
+      const deleteDto = {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      };
+
+      const deleted = await providerService.delete(
+        `key:${provider.key}`,
+        deleteDto,
+      );
+      expect(deleted).toBeDefined();
+      expect(deleted?.deleteAt).toBeDefined();
+      expect(deleted?.deleteBy).toBe(deleteDto.deleteBy);
+    });
+
+    it("should return null for invalid prop:value format", async () => {
+      const deleteDto = {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      };
+
+      const result = await providerService.delete("invalid_format", deleteDto);
+      expect(result).toBeNull();
+    });
+  });
+
+  describe("restore edge cases", () => {
+    it("should throw PreconditionFailedException when trying to restore non-deleted provider", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+
+      await expect(providerService.restore(provider.id)).rejects.toThrow(
+        PreconditionFailedException,
+      );
+    });
+
+    it("should restore provider using prop:value format", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+
+      await providerService.delete(provider.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+
+      const restored = await providerService.restore(`key:${provider.key}`);
+      expect(restored).toBeDefined();
+      expect(restored?.deleteAt).toBeUndefined();
+      expect(restored?.deleteBy).toBeUndefined();
+    });
+
+    it("should return null for invalid restore format", async () => {
+      const result = await providerService.restore("invalid_format");
+      expect(result).toBeNull();
+    });
+  });
+
+  describe("getQuotas edge cases", () => {
+    it("should return empty array when provider has no channelConfig", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+
+      const quotas = await providerService.getQuotas(provider.id);
+      expect(quotas).toBeDefined();
+      expect(Array.isArray(quotas)).toBe(true);
+      expect(quotas).toHaveLength(0);
+    });
+
+    it("should handle provider not found", async () => {
+      const quotas = await providerService.getQuotas(new ObjectId().toString());
+      expect(quotas).toBeDefined();
+      expect(Array.isArray(quotas)).toBe(true);
+      expect(quotas).toHaveLength(0);
+    });
+  });
+
+  describe("updateQuotas edge cases", () => {
+    it("should handle provider with no matching channel config", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+
+      const updateDto = {
+        type: ChannelType.SMS,
+      };
+
+      const result = await providerService.updateQuotas(provider.id, updateDto);
+      expect(result).toEqual(updateDto);
+    });
+
+    it("should handle provider not found", async () => {
+      const updateDto = {
+        type: ChannelType.SMS,
+      };
+
+      const result = await providerService.updateQuotas(
+        new ObjectId().toString(),
+        updateDto,
+      );
+      expect(result).toEqual(updateDto);
+    });
+  });
+
+  describe("getByEmailType", () => {
+    it("should return provider for email channel type", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        email: {
+          enabled: true,
+          outbox: "test@example.com",
+        },
+      };
+      await provider.save();
+
+      const result = await providerService.getByEmailType("email", project.id);
+
+      expect(result).toBeDefined();
+      expect(result?.id).toBe(provider.id);
+    });
+
+    it("should return provider for marketEmail channel type", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        marketEmail: {
+          enabled: true,
+          outbox: "market@example.com",
+        },
+      };
+      await provider.save();
+
+      const result = await providerService.getByEmailType(
+        "marketEmail",
+        project.id,
+      );
+
+      expect(result).toBeDefined();
+      expect(result?.id).toBe(provider.id);
+    });
+
+    it("should return null when no provider found for project", async () => {
+      const result = await providerService.getByEmailType(
+        "email",
+        new ObjectId().toString(),
+      );
+
+      expect(result).toBeNull();
+    });
+
+    it("should return null when provider has no matching email config", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      // Provider has no email channelConfig
+      await provider.save();
+
+      const result = await providerService.getByEmailType("email", project.id);
+
+      expect(result).toBeNull();
+    });
+  });
+
+  describe("channelType filtering in list", () => {
+    it("should filter providers by MKTSMS channel type", async () => {
+      const project = await projectService.create(mockProject("key"));
+
+      // Create provider with marketSms config
+      const provider1 = await providerService.create(mockProvider(project.id));
+      provider1.channelConfig = {
+        marketSms: { enabled: true },
+      };
+      await provider1.save();
+
+      // Create provider with sms config
+      const provider2 = await providerService.create(mockProvider(project.id));
+      provider2.channelConfig = {
+        sms: { enabled: true },
+      };
+      await provider2.save();
+
+      const result = await providerService.list({
+        channelType: [ChannelType.MKTSMS],
+      });
+      expect(result).toHaveLength(1);
+      expect(result[0]?.id).toBe(provider1.id);
+    });
+
+    it("should filter providers by EMAIL channel type", async () => {
+      const project = await projectService.create(mockProject("key"));
+
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        email: {
+          enabled: true,
+          outbox: "test@example.com",
+        },
+      };
+      await provider.save();
+
+      const result = await providerService.list({
+        channelType: [ChannelType.EMAIL],
+      });
+      expect(result).toHaveLength(1);
+      expect(result[0]?.id).toBe(provider.id);
+    });
+
+    it("should filter providers by MKTEMAIL channel type", async () => {
+      const project = await projectService.create(mockProject("key"));
+
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        marketEmail: {
+          enabled: true,
+          outbox: "market@example.com",
+        },
+      };
+      await provider.save();
+
+      const result = await providerService.list({
+        channelType: [ChannelType.MKTEMAIL],
+      });
+      expect(result).toHaveLength(1);
+      expect(result[0]?.id).toBe(provider.id);
+    });
+
+    it("should filter providers by APPPUSH channel type", async () => {
+      const project = await projectService.create(mockProject("key"));
+
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          enabled: true,
+          ios: { enabled: true },
+        },
+      };
+      await provider.save();
+
+      const result = await providerService.list({
+        channelType: [ChannelType.APPPUSH],
+      });
+      expect(result).toHaveLength(1);
+      expect(result[0]?.id).toBe(provider.id);
+    });
+
+    it("should handle multiple channelTypes as array", async () => {
+      const project = await projectService.create(mockProject("key"));
+
+      const provider1 = await providerService.create(mockProvider(project.id));
+      provider1.channelConfig = {
+        sms: { enabled: true },
+      };
+      await provider1.save();
+
+      const provider2 = await providerService.create(mockProvider(project.id));
+      provider2.channelConfig = {
+        email: {
+          enabled: true,
+          outbox: "test@example.com",
+        },
+      };
+      await provider2.save();
+
+      const result = await providerService.list({
+        channelType: [ChannelType.SMS, ChannelType.EMAIL],
+      });
+      expect(result).toHaveLength(2);
+    });
+
+    it("should handle unknown channelType gracefully", async () => {
+      const project = await projectService.create(mockProject("key"));
+      await providerService.create(mockProvider(project.id));
+
+      const result = await providerService.list({ channelType: [] });
+      expect(result).toHaveLength(1);
+    });
+  });
+
+  describe("getByTemplateId", () => {
+    it("should return provider when template exists and SMS is enabled", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        sms: { enabled: true },
+      };
+      await provider.save();
+
+      // Create SMS template with provider reference
+      const template = new smsTemplateModel({
+        name: faker.string.alphanumeric(),
+        provider: provider._id,
+        createBy: new ObjectId().toString(),
+      });
+      await template.save();
+
+      const result = await providerService.getByTemplateId(
+        ChannelType.SMS,
+        template.id,
+      );
+      expect(result).toBeDefined();
+      expect(result?.id).toBe(provider.id);
+    });
+
+    it("should return provider when template exists and MKTSMS is enabled", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        marketSms: { enabled: true },
+      };
+      await provider.save();
+
+      // Create SMS template with provider reference
+      const template = new smsTemplateModel({
+        name: faker.string.alphanumeric(),
+        provider: provider._id,
+        createBy: new ObjectId().toString(),
+      });
+      await template.save();
+
+      const result = await providerService.getByTemplateId(
+        ChannelType.MKTSMS,
+        template.id,
+      );
+      expect(result).toBeDefined();
+      expect(result?.id).toBe(provider.id);
+    });
+
+    it("should return null when template does not exist", async () => {
+      const result = await providerService.getByTemplateId(
+        ChannelType.SMS,
+        new ObjectId().toString(),
+      );
+      expect(result).toBeNull();
+    });
+
+    it("should return null when template exists but channel is not enabled", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        sms: { enabled: false },
+      };
+      await provider.save();
+
+      // Create SMS template with provider reference
+      const template = new smsTemplateModel({
+        name: faker.string.alphanumeric(),
+        provider: provider._id,
+        createBy: new ObjectId().toString(),
+      });
+      await template.save();
+
+      const result = await providerService.getByTemplateId(
+        ChannelType.SMS,
+        template.id,
+      );
+      expect(result).toBeNull();
+    });
+
+    it("should return null when template exists but no matching channel config", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      // No channel config set
+      await provider.save();
+
+      // Create SMS template with provider reference
+      const template = new smsTemplateModel({
+        name: faker.string.alphanumeric(),
+        provider: provider._id,
+        createBy: new ObjectId().toString(),
+      });
+      await template.save();
+
+      const result = await providerService.getByTemplateId(
+        ChannelType.SMS,
+        template.id,
+      );
+      expect(result).toBeNull();
+    });
+  });
+
+  describe("getAppPushProviderByPlatform", () => {
+    it("should return provider for iOS platform", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          enabled: true,
+          ios: { enabled: true },
+        },
+      };
+      await provider.save();
+
+      const result = await providerService.getAppPushProviderByPlatform(
+        project.id,
+        "ios",
+      );
+      expect(result).toBeDefined();
+      expect(result?.id).toBe(provider.id);
+    });
+
+    it("should return provider for Android platform", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          enabled: true,
+          android: { enabled: true },
+        },
+      };
+      await provider.save();
+
+      const result = await providerService.getAppPushProviderByPlatform(
+        project.id,
+        "android",
+      );
+      expect(result).toBeDefined();
+      expect(result?.id).toBe(provider.id);
+    });
+
+    it("should return provider for HarmonyOS platform", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          enabled: true,
+          harmony: { enabled: true },
+        },
+      };
+      await provider.save();
+
+      const result = await providerService.getAppPushProviderByPlatform(
+        project.id,
+        "harmonyos",
+      );
+      expect(result).toBeDefined();
+      expect(result?.id).toBe(provider.id);
+    });
+
+    it("should return null for unsupported platform", async () => {
+      const project = await projectService.create(mockProject("key"));
+      await providerService.create(mockProvider(project.id));
+
+      const result = await providerService.getAppPushProviderByPlatform(
+        project.id,
+        "unsupported",
+      );
+      expect(result).toBeNull();
+    });
+
+    it("should return null when no provider found for platform", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          enabled: true,
+          android: { enabled: false }, // disabled
+        },
+      };
+      await provider.save();
+
+      const result = await providerService.getAppPushProviderByPlatform(
+        project.id,
+        "android",
+      );
+      expect(result).toBeNull();
+    });
+
+    it("should handle case insensitive platform names", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          enabled: true,
+          ios: { enabled: true },
+        },
+      };
+      await provider.save();
+
+      const result = await providerService.getAppPushProviderByPlatform(
+        project.id,
+        "IOS",
+      );
+      expect(result).toBeDefined();
+      expect(result?.id).toBe(provider.id);
+    });
+  });
+
+  describe("isProviderSupportPlatform", () => {
+    it("should return true for supported iOS platform", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          ios: { enabled: true },
+        },
+      };
+
+      const result = providerService.isProviderSupportPlatform(provider, "ios");
+      expect(result).toBe(true);
+    });
+
+    it("should return false for unsupported iOS platform", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          ios: { enabled: false },
+        },
+      };
+
+      const result = providerService.isProviderSupportPlatform(provider, "ios");
+      expect(result).toBe(false);
+    });
+
+    it("should return true for supported Android platform", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          android: { enabled: true },
+        },
+      };
+
+      const result = providerService.isProviderSupportPlatform(
+        provider,
+        "android",
+      );
+      expect(result).toBe(true);
+    });
+
+    it("should return false for unsupported Android platform", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          android: { enabled: false },
+        },
+      };
+
+      const result = providerService.isProviderSupportPlatform(
+        provider,
+        "android",
+      );
+      expect(result).toBe(false);
+    });
+
+    it("should return true for supported HarmonyOS platform", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          harmony: { enabled: true },
+        },
+      };
+
+      const result = providerService.isProviderSupportPlatform(
+        provider,
+        "harmonyos",
+      );
+      expect(result).toBe(true);
+    });
+
+    it("should return false for unsupported HarmonyOS platform", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          harmony: { enabled: false },
+        },
+      };
+
+      const result = providerService.isProviderSupportPlatform(
+        provider,
+        "harmonyos",
+      );
+      expect(result).toBe(false);
+    });
+
+    it("should return false for unknown platform", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          ios: { enabled: true },
+        },
+      };
+
+      const result = providerService.isProviderSupportPlatform(
+        provider,
+        "unknown",
+      );
+      expect(result).toBe(false);
+    });
+
+    it("should return false when no appPush config exists", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      // No channelConfig set
+
+      const result = providerService.isProviderSupportPlatform(provider, "ios");
+      expect(result).toBe(false);
+    });
+
+    it("should handle case insensitive platform names", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      provider.channelConfig = {
+        appPush: {
+          ios: { enabled: true },
+        },
+      };
+
+      const result = providerService.isProviderSupportPlatform(provider, "IOS");
+      expect(result).toBe(true);
+    });
+  });
+
+  describe("update method with prop:value format", () => {
+    it("should update provider using prop:value format", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+
+      const updateDto = {
+        name: faker.string.alphanumeric(),
+      };
+
+      const updated = await providerService.update(
+        `key:${provider.key}`,
+        updateDto,
+      );
+      expect(updated).toBeDefined();
+      expect(updated?.name).toBe(updateDto.name);
+    });
+
+    it("should return null for invalid prop:value format in update", async () => {
+      const updateDto = {
+        name: faker.string.alphanumeric(),
+      };
+
+      const result = await providerService.update("invalid_format", updateDto);
+      expect(result).toBeNull();
+    });
+  });
+
+  describe("updateStatus with prop:value format", () => {
+    it("should update status using prop:value format", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+
+      const updateStatusDto = {
+        status: ProviderStatus.DISABLED,
+      };
+
+      const updated = await providerService.updateStatus(
+        `key:${provider.key}`,
+        updateStatusDto,
+      );
+      expect(updated).toBeDefined();
+      expect(updated?.status).toBe(updateStatusDto.status);
+    });
+
+    it("should return null for invalid prop:value format in updateStatus", async () => {
+      const updateStatusDto = {
+        status: ProviderStatus.DISABLED,
+      };
+
+      const result = await providerService.updateStatus(
+        "invalid_format",
+        updateStatusDto,
+      );
+      expect(result).toBeNull();
     });
   });
 });
