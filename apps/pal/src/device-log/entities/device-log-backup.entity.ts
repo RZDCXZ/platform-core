@@ -271,6 +271,24 @@ DeviceLogBackupSchema.index({
   "timeRange.start": 1,
   "timeRange.end": 1,
 });
+DeviceLogBackupSchema.index({
+  virtualDeviceIds: 1,
+  type: 1,
+  "timeRange.start": 1,
+  "timeRange.end": 1,
+});
+DeviceLogBackupSchema.index({
+  gearIds: 1,
+  type: 1,
+  "timeRange.start": 1,
+  "timeRange.end": 1,
+});
+DeviceLogBackupSchema.index({
+  userIds: 1,
+  type: 1,
+  "timeRange.start": 1,
+  "timeRange.end": 1,
+});
 DeviceLogBackupSchema.index(
   { logIds: 1 },
   {
