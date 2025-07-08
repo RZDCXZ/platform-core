@@ -1,4 +1,4 @@
-import { Device } from '@haivivi/pms-sdk';
+import { Device } from '@haivivi/pms-sdk-ts';
 
 export interface OutletContextData {
   device: Device;

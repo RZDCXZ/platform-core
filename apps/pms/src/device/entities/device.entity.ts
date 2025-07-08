@@ -360,7 +360,6 @@ export class DeviceDoc {
    * IMEI numbers associated with the device
    */
   @IsOptional()
-  @IsArray()
   @IsString({ each: true })
   @ApiProperty({
     description: "IMEI numbers associated with the device",

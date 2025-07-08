@@ -59,7 +59,7 @@ export const UpdateDeviceProvistionModal = ({ onClose, onFinish, title }: Update
     });
   };
 
-  const [{ loading }, updateDeviceProvision] = useApi(pms.updateDeviceProvision, { onSuccess, onFailure });
+  const [{ loading }, updateDeviceProvision] = useApi(pms.provisionDevice, { onSuccess, onFailure });
 
   const handleSearch = async () => {
     try {
@@ -102,11 +102,10 @@ export const UpdateDeviceProvistionModal = ({ onClose, onFinish, title }: Update
               },
             ]}
           >
-            <Input placeholder="请输入批量生成记录 ID，点击查询获取一个设备的信息" allowClear disabled={loading} />
+            <Input placeholder="请输入批量生成记录 ID" allowClear disabled={loading} />
           </Form.Item>
           <Form.Item
             name="imei"
-            label="IMEI"
             rules={[
               {
                 required: true,
@@ -114,7 +113,7 @@ export const UpdateDeviceProvistionModal = ({ onClose, onFinish, title }: Update
               },
             ]}
           >
-            <Input placeholder="请输入IMEI，多个IMEI用逗号或换行符分隔" disabled={loading} />
+            <Input placeholder="请输入 IMEI，多个 IMEI 用英文逗号分割" disabled={loading} />
           </Form.Item>
           <Form.Item>
             <Button type="primary" loading={loading} onClick={handleSearch}>
@@ -137,7 +136,7 @@ export const UpdateDeviceProvistionModal = ({ onClose, onFinish, title }: Update
                     {queryState.result.eid}
                   </Typography.Paragraph>
                 </Descriptions.Item>
-                <Descriptions.Item label="MIIT 许可证">
+                <Descriptions.Item label="入网许可号">
                   <Typography.Paragraph copyable={{ text: queryState.result.miitLicenses.join(', ') }}>
                     {queryState.result.miitLicenses.join(', ')}
                   </Typography.Paragraph>

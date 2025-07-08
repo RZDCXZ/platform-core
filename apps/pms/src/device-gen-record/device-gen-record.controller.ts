@@ -165,7 +165,7 @@ export class DeviceGenRecordController {
    * Update device provision
    */
   @ApiOperation({
-    operationId: "updateDeviceProvision",
+    operationId: "provisionDevice",
     summary: "Provision device with IMEI numbers",
     description:
       "Updates device with IMEI numbers and retrieves corresponding MIIT licenses. Only devices with UNSPECIFIED status can be provisioned.",
@@ -186,7 +186,7 @@ export class DeviceGenRecordController {
     @Param("deviceGenRecordId") deviceGenRecordId: string,
     @Body() provisionDto: ProvisionDeviceDto,
   ) {
-    const result = await this.deviceGenRecordService.updateDeviceProvision(
+    const result = await this.deviceGenRecordService.provisionDevice(
       deviceGenRecordId,
       provisionDto.imei,
     );

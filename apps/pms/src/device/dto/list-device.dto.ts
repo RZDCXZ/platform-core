@@ -28,7 +28,9 @@ import {
 
 const sortParams = getSortParams(DeviceDoc);
 export class ListDeviceQuery extends IntersectionType(
-  PartialType(PickType(DeviceDoc, ["activateCity", "guaranteeDays"] as const)),
+  PartialType(
+    PickType(DeviceDoc, ["activateCity", "guaranteeDays", "imei"] as const),
+  ),
   PartialType(PickType(CreateDeviceDto, ["name", "genRecordId"] as const)),
   OmitType(QueryDto, ["_sort"]),
 ) {

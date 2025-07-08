@@ -100,14 +100,6 @@ const MIITLicenseEditorPage = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          <Form.Item label="IMEI" name="imei" rules={[{ required: true, message: '请填写IMEI' }]}>
-            <Input placeholder="请输入IMEI" />
-          </Form.Item>
-
-          <Form.Item label="入网许可号" name="licenseNumber" rules={[{ required: true, message: '请填写入网许可号' }]}>
-            <Input placeholder="请输入入网许可号" />
-          </Form.Item>
-
           <Form.Item label="型号" name="model" rules={[{ required: true, message: '请填写型号' }]}>
             <Input placeholder="请输入型号" />
           </Form.Item>

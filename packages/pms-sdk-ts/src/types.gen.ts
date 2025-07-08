@@ -197,10 +197,6 @@ export type BomItem = {
 };
 
 export type CreateDeviceDto = {
-    /**
-     * IMEI numbers associated with the device
-     */
-    imei?: Array<(string)>;
     seriesId?: string;
     sellerId?: string;
     mfrId?: string;
@@ -1605,10 +1601,6 @@ export type UpdateBomDto = {
 
 export type UpdateDeviceDto = {
     /**
-     * IMEI numbers associated with the device
-     */
-    imei?: Array<(string)>;
-    /**
      * 设备唯一标识
      */
     eid?: string;
@@ -1761,14 +1753,6 @@ export type UpdateMaterialResourceDto = {
 };
 
 export type UpdateMIITLicenseDto = {
-    /**
-     * IMEI (International Mobile Equipment Identity) unique identifier for mobile communication device
-     */
-    imei?: string;
-    /**
-     * MIIT license number
-     */
-    licenseNumber?: string;
     /**
      * Device model
      */
@@ -2107,16 +2091,16 @@ export type DeleteDeviceGenRecordResponse = (void);
 
 export type DeleteDeviceGenRecordError = unknown;
 
-export type UpdateDeviceProvisionData = {
+export type ProvisionDeviceData = {
     body: ProvisionDeviceDto;
     path: {
         deviceGenRecordId: string;
     };
 };
 
-export type UpdateDeviceProvisionResponse = (ProvisionDeviceResult);
+export type ProvisionDeviceResponse = (ProvisionDeviceResult);
 
-export type UpdateDeviceProvisionError = unknown;
+export type ProvisionDeviceError = unknown;
 
 export type CreateDeviceSeriesData = {
     body: CreateDeviceSeriesDto;
@@ -2606,6 +2590,10 @@ export type ListDevicesData = {
          */
         id?: Array<(string)>;
         /**
+         * IMEI numbers associated with the device
+         */
+        imei?: Array<(string)>;
+        /**
          * 制造商
          */
         mfrId?: Array<(string)>;
@@ -2830,6 +2818,10 @@ export type AggregateDevicesData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * IMEI numbers associated with the device
+         */
+        imei?: Array<(string)>;
         /**
          * 制造商
          */

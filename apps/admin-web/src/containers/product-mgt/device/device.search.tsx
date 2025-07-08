@@ -67,4 +67,9 @@ export const deviceSearchItems: SearchFormItem[] = [
     name: 'seriesId',
     element: <DeviceSeriesSelect placeholder="请选择" allowClear />,
   },
+  {
+    label: 'IMEI',
+    name: 'imei',
+    element: <Input placeholder="请输入 IMEI" allowClear />,
+  },
 ];

@@ -15,7 +15,7 @@ import { ApiError, passPmsApiErrors, pms } from 'src/services';
 
 import { getDevicesColumns } from './device.column';
 import { deviceSearchItems } from './device.search';
-import { UpdateDeviceProvistionModal } from './update-device-modal';
+import { UpdateDeviceProvistionModal } from './provision-device.modal';
 
 type SearchValues = {
   activateAt?: any;
@@ -64,7 +64,7 @@ const reducers = {
 };
 
 const toQuery = (props: SearchValues): ListDevicesRequest => {
-  const { activateAt, activateCity, ...rest } = props;
+  const { activateAt, activateCity, imei, ...rest } = props;
   if (activateAt && isArray(activateAt) && activateAt[0] && activateAt[1]) {
     rest.activateAt_gt = dayjs(props.activateAt[0].toISOString()).startOf('minute').toISOString();
     rest.activateAt_lt = dayjs(props.activateAt[1].toISOString()).endOf('minute').toISOString();
@@ -80,7 +80,13 @@ const toQuery = (props: SearchValues): ListDevicesRequest => {
     finalCity = activateCity.toString();
   }
 
-  return { ...defaultQuery, ...rest, activateCity: finalCity };
+  let finalImei = undefined;
+  if (imei) {
+    finalImei = isArray(imei) ? imei : [imei];
+  }
+  console.log('imei', finalImei);
+
+  return { ...defaultQuery, ...rest, activateCity: finalCity, imei: finalImei };
 };
 
 const DeviceListPage: React.FC = () => {
