@@ -10,13 +10,13 @@ import {
   EditableCellTextarea,
   type UpdateFieldDto,
 } from "@/components/data-table";
+import { FilePreview } from "@/components/file-preview";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { ChatTopic } from "@/features/chat-topics";
 import { PresetLabelKey } from "@/features/resource-label";
@@ -27,10 +27,12 @@ export const getBaseInfoColumns = ({
   handleUpdate,
   onDelete,
   canDelete,
+  canEdit,
 }: {
   handleUpdate: (props: UpdateFieldDto) => void;
   onDelete: (id: string) => void;
   canDelete: boolean;
+  canEdit: boolean;
 }) => [
   columnHelper.accessor("title", {
     header: "聊天主题标题",
@@ -60,60 +62,154 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
-  columnHelper.accessor("avatarUrl", {
-    header: "聊天主题头像",
-    size: 100,
-    cell: ({ row, table }) => (
-      <EditableCellUploadWithResource
-        allowedResourceTypes={["image/"]}
-        presetLabelKeys={[PresetLabelKey.CHAT_TOPIC_AVATAR]}
-        syncResource
-        columnId="avatarUrl"
-        editorProps={{
-          accept: "image/*",
-          defaultFiles: row.original.avatarUrl ? [row.original.avatarUrl] : [],
-          multiple: false,
-          maxFiles: 1,
-          dir: "portal/chat-topic",
-        }}
-        rowIndex={row.index}
-        schema={editChatTopicBaseInfoSchema.shape.avatarUrl}
-        table={table}
-        updateField={handleUpdate}
-        uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
-        uploadItemClassName="w-19 h-19 rounded-full border-0"
-        uploadItemPreviewClassName="rounded-full"
-      />
-    ),
+  columnHelper.accessor("mediaAssets", {
+    id: "avatar-preview",
+    header: "头像",
+    size: 60,
+    cell: ({ row }) => {
+      const mediaAssets = row.original.mediaAssets?.avatar;
+      const asset =
+        mediaAssets?.riv ||
+        mediaAssets?.mp4 ||
+        mediaAssets?.gif ||
+        mediaAssets?.image;
+
+      return (
+        <div className="flex items-center justify-center">
+          {asset?.url ? (
+            <FilePreview file={asset.url} className="size-11 rounded-full" />
+          ) : (
+            <div className="flex size-[44px] items-center justify-center text-black/35">
+              无
+            </div>
+          )}
+        </div>
+      );
+    },
   }),
-  columnHelper.accessor("coverImageUrl", {
-    header: "聊天主题封面图",
-    size: 160,
-    cell: ({ row, table }) => (
-      <EditableCellUploadWithResource
-        allowedResourceTypes={["image/"]}
-        presetLabelKeys={[PresetLabelKey.CHAT_TOPIC_COVER]}
-        syncResource
-        columnId="coverImageUrl"
-        editorProps={{
-          accept: "image/*",
-          defaultFiles: row.original.coverImageUrl
-            ? [row.original.coverImageUrl]
-            : [],
-          multiple: false,
-          maxFiles: 1,
-          dir: "portal/chat-topic",
-        }}
-        rowIndex={row.index}
-        schema={editChatTopicBaseInfoSchema.shape.coverImageUrl}
-        table={table}
-        updateField={handleUpdate}
-        uploadInputClassName="w-[111px] h-19 rounded bg-[#1E23281A] border-0"
-        uploadItemClassName="w-[111px] h-19 rounded border-0"
-        uploadItemPreviewClassName="rounded"
-      />
-    ),
+  columnHelper.accessor("mediaAssets", {
+    id: "advertise-avatar-preview",
+    header: "广告头像",
+    size: 60,
+    cell: ({ row }) => {
+      const mediaAssets = row.original.mediaAssets?.advertiseAvatar;
+      const asset =
+        mediaAssets?.riv ||
+        mediaAssets?.mp4 ||
+        mediaAssets?.gif ||
+        mediaAssets?.image;
+
+      return (
+        <div className="flex items-center justify-center">
+          {asset?.url ? (
+            <FilePreview file={asset.url} className="size-11 rounded-full" />
+          ) : (
+            <div className="flex size-[44px] items-center justify-center text-black/35">
+              无
+            </div>
+          )}
+        </div>
+      );
+    },
   }),
+  columnHelper.accessor("mediaAssets", {
+    id: "cover-preview",
+    header: "封面图",
+    size: 60,
+    cell: ({ row }) => {
+      const mediaAssets = row.original.mediaAssets?.cover;
+      const asset =
+        mediaAssets?.riv ||
+        mediaAssets?.mp4 ||
+        mediaAssets?.gif ||
+        mediaAssets?.image;
+
+      return (
+        <div className="flex items-center justify-center">
+          {asset?.url ? (
+            <FilePreview file={asset.url} className="size-11 rounded-full" />
+          ) : (
+            <div className="flex size-[44px] items-center justify-center text-black/35">
+              无
+            </div>
+          )}
+        </div>
+      );
+    },
+  }),
+  ...(canEdit
+    ? [
+        columnHelper.accessor("mediaAssets", {
+          header: "多媒体资源",
+          size: 100,
+          cell: ({ row, table }) => {
+            const mediaAssets = [
+              {
+                label: "头像",
+                field: "avatar",
+                mediaAssets: row.original.mediaAssets?.avatar || {},
+                presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_AVATAR],
+              },
+              {
+                label: "广告头像",
+                field: "advertiseAvatar",
+                mediaAssets: row.original.mediaAssets?.advertiseAvatar || {},
+                presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_AD_AVATAR],
+              },
+              {
+                label: "封面图",
+                field: "cover",
+                mediaAssets: row.original.mediaAssets?.cover || {},
+                presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_COVER],
+              },
+            ];
+
+            return (
+              <MediaAssetsEditCell
+                dir="portal/chat-topic"
+                mediaAssets={mediaAssets}
+                id={row.original.id}
+                row={row}
+                table={table}
+                hideView
+                onUpdate={(data) => {
+                  // 提取头像和封面图URL，优先级：gif > image
+                  const avatarUrl =
+                    data.mediaAssets?.avatar?.gif?.url ||
+                    data.mediaAssets?.avatar?.image?.url ||
+                    null;
+                  const coverUrl =
+                    data.mediaAssets?.cover?.gif?.url ||
+                    data.mediaAssets?.cover?.image?.url ||
+                    null;
+
+                  // 构建批量更新的数据对象
+                  const updateData: Record<string, unknown> = {
+                    mediaAssets: data.mediaAssets,
+                  };
+
+                  // 只有当值发生变化时才添加到更新数据中
+                  if (avatarUrl !== row.original.avatarUrl) {
+                    updateData.avatarUrl = avatarUrl;
+                  }
+
+                  if (coverUrl !== row.original.coverImageUrl) {
+                    updateData.coverImageUrl = coverUrl;
+                  }
+
+                  // 一次性批量更新所有字段
+                  handleUpdate({
+                    rowIndex: row.index,
+                    columnId: "_batch",
+                    value: updateData,
+                  });
+                }}
+              />
+            );
+          },
+        }),
+      ]
+    : []),
   columnHelper.accessor("themeColor", {
     header: "主题颜色",
     size: 160,
@@ -142,46 +238,6 @@ export const getBaseInfoColumns = ({
         value={getValue()}
       />
     ),
-  }),
-  columnHelper.accessor("mediaAssets", {
-    header: "多媒体资源",
-    size: 100,
-    cell: ({ row, table }) => {
-      const mediaAssets = [
-        {
-          label: "头像",
-          field: "avatar",
-          mediaAssets: row.original.mediaAssets?.avatar || {},
-        },
-        {
-          label: "广告头像",
-          field: "advertiseAvatar",
-          mediaAssets: row.original.mediaAssets?.advertiseAvatar || {},
-        },
-        {
-          label: "封面图",
-          field: "cover",
-          mediaAssets: row.original.mediaAssets?.cover || {},
-        },
-      ];
-
-      return (
-        <MediaAssetsEditCell
-          dir="portal/chat-topic"
-          id={row.original.id}
-          mediaAssets={mediaAssets}
-          onUpdate={(data) => {
-            handleUpdate({
-              rowIndex: row.index,
-              columnId: "mediaAssets",
-              value: data.mediaAssets,
-            });
-          }}
-          row={row}
-          table={table}
-        />
-      );
-    },
   }),
   ...(canDelete
     ? [

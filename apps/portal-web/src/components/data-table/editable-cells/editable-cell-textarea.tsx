@@ -90,16 +90,16 @@ export function EditableCellTextarea({
         {editTrigger === "button" ? (
           <div className="flex items-center justify-start gap-1">
             <Dialog>
-              <DialogTrigger asChild>
-                <Tooltip>
-                  <TooltipTrigger>
+              <Tooltip>
+                <TooltipTrigger>
+                  <DialogTrigger asChild>
                     <Button variant="ghost">
                       <Eye size={16} />
                     </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>查看</TooltipContent>
-                </Tooltip>
-              </DialogTrigger>
+                  </DialogTrigger>
+                </TooltipTrigger>
+                <TooltipContent>查看</TooltipContent>
+              </Tooltip>
               <DialogContent className="w-[800px]! max-w-[800px]!">
                 <DialogHeader>
                   <DialogTitle>{title}</DialogTitle>

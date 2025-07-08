@@ -11,13 +11,13 @@ import {
   EditableCellTextarea,
   type UpdateFieldDto,
 } from "@/components/data-table";
+import { FilePreview } from "@/components/file-preview";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { Character } from "@/features/character";
 import { PresetLabelKey } from "@/features/resource-label";
@@ -30,6 +30,7 @@ export const getBaseInfoColumns = ({
   handleUpdate,
   onDelete,
   canDelete,
+  canEdit,
   seriesOptions,
   tagOptions,
   genderOptions,
@@ -38,6 +39,7 @@ export const getBaseInfoColumns = ({
   handleUpdate: (props: UpdateFieldDto) => void;
   onDelete: (id: string) => void;
   canDelete: boolean;
+  canEdit: boolean;
   seriesOptions: { label: string; value: number }[];
   tagOptions: { label: string; value: string; color: string }[];
   genderOptions: { label: string; value: string }[];
@@ -57,6 +59,185 @@ export const getBaseInfoColumns = ({
       />
     ),
   }),
+  columnHelper.accessor("mediaAssets", {
+    id: "avatar-preview",
+    header: "头像",
+    size: 60,
+    cell: ({ row }) => {
+      const mediaAssets = row.original.mediaAssets?.avatar;
+      const asset =
+        mediaAssets?.riv ||
+        mediaAssets?.mp4 ||
+        mediaAssets?.gif ||
+        mediaAssets?.image;
+
+      return (
+        <div className="flex items-center justify-center">
+          {asset?.url ? (
+            <FilePreview file={asset.url} className="size-11 rounded-full" />
+          ) : (
+            <div className="flex size-[44px] items-center justify-center text-black/35">
+              无
+            </div>
+          )}
+        </div>
+      );
+    },
+  }),
+  columnHelper.accessor("mediaAssets", {
+    id: "advertise-avatar-preview",
+    header: "广告头像",
+    size: 60,
+    cell: ({ row }) => {
+      const mediaAssets = row.original.mediaAssets?.advertiseAvatar;
+      const asset =
+        mediaAssets?.riv ||
+        mediaAssets?.mp4 ||
+        mediaAssets?.gif ||
+        mediaAssets?.image;
+
+      return (
+        <div className="flex items-center justify-center">
+          {asset?.url ? (
+            <FilePreview file={asset.url} className="size-11 rounded-full" />
+          ) : (
+            <div className="flex size-[44px] items-center justify-center text-black/35">
+              无
+            </div>
+          )}
+        </div>
+      );
+    },
+  }),
+  columnHelper.accessor("mediaAssets", {
+    id: "portrait-preview",
+    header: "肖像图",
+    size: 60,
+    cell: ({ row }) => {
+      const mediaAssets = row.original.mediaAssets?.portrait;
+      const asset =
+        mediaAssets?.riv ||
+        mediaAssets?.mp4 ||
+        mediaAssets?.gif ||
+        mediaAssets?.image;
+
+      return (
+        <div className="flex items-center justify-center">
+          {asset?.url ? (
+            <FilePreview file={asset.url} className="size-11 rounded-full" />
+          ) : (
+            <div className="flex size-[44px] items-center justify-center text-black/35">
+              无
+            </div>
+          )}
+        </div>
+      );
+    },
+  }),
+  columnHelper.accessor("mediaAssets", {
+    id: "background-preview",
+    header: "背景",
+    size: 60,
+    cell: ({ row }) => {
+      const mediaAssets = row.original.mediaAssets?.background;
+      const asset =
+        mediaAssets?.riv ||
+        mediaAssets?.mp4 ||
+        mediaAssets?.gif ||
+        mediaAssets?.image;
+
+      return (
+        <div className="flex items-center justify-center">
+          {asset?.url ? (
+            <FilePreview file={asset.url} className="size-11 rounded-full" />
+          ) : (
+            <div className="flex size-[44px] items-center justify-center text-black/35">
+              无
+            </div>
+          )}
+        </div>
+      );
+    },
+  }),
+  ...(canEdit
+    ? [
+        columnHelper.accessor("mediaAssets", {
+          header: "多媒体资源",
+          size: 100,
+          cell: ({ row, table }) => {
+            const mediaAssets = [
+              {
+                label: "头像",
+                field: "avatar",
+                mediaAssets: row.original.mediaAssets?.avatar || {},
+                presetLabelKeys: [PresetLabelKey.CHARACTER_AVATAR],
+              },
+              {
+                label: "广告头像",
+                field: "advertiseAvatar",
+                mediaAssets: row.original.mediaAssets?.advertiseAvatar || {},
+                presetLabelKeys: [PresetLabelKey.CHARACTER_AD_AVATAR],
+              },
+              {
+                label: "肖像图",
+                field: "portrait",
+                mediaAssets: row.original.mediaAssets?.portrait || {},
+                presetLabelKeys: [PresetLabelKey.CHARACTER_PORTRAIT_PHOTO],
+              },
+              {
+                label: "背景",
+                field: "background",
+                mediaAssets: row.original.mediaAssets?.background || {},
+                presetLabelKeys: [PresetLabelKey.CHARACTER_BACKGROUND],
+              },
+            ];
+
+            return (
+              <MediaAssetsEditCell
+                dir="portal/character"
+                mediaAssets={mediaAssets}
+                id={row.original.id}
+                row={row}
+                table={table}
+                hideView
+                onUpdate={(data) => {
+                  // 提取头像和肖像图URL，优先级：gif > image
+                  const avatarUrl =
+                    data.mediaAssets?.avatar?.gif?.url ||
+                    data.mediaAssets?.avatar?.image?.url ||
+                    null;
+                  const portraitUrl =
+                    data.mediaAssets?.portrait?.gif?.url ||
+                    data.mediaAssets?.portrait?.image?.url ||
+                    null;
+
+                  // 构建批量更新的数据对象
+                  const updateData: Record<string, unknown> = {
+                    mediaAssets: data.mediaAssets,
+                  };
+
+                  // 只有当值发生变化时才添加到更新数据中
+                  if (avatarUrl !== row.original.avatar) {
+                    updateData.avatar = avatarUrl;
+                  }
+
+                  if (portraitUrl !== row.original.portraitPhotoUrl) {
+                    updateData.portraitPhotoUrl = portraitUrl;
+                  }
+
+                  // 一次性批量更新所有字段
+                  handleUpdate({
+                    rowIndex: row.index,
+                    columnId: "_batch",
+                    value: updateData,
+                  });
+                }}
+              />
+            );
+          },
+        }),
+      ]
+    : []),
   columnHelper.accessor("type", {
     header: "角色类型",
     size: 160,
@@ -72,60 +253,6 @@ export const getBaseInfoColumns = ({
         table={table}
         updateField={handleUpdate}
         value={row.original.type}
-      />
-    ),
-  }),
-  columnHelper.accessor("avatar", {
-    header: "角色头像",
-    size: 100,
-    cell: ({ row, table }) => (
-      <EditableCellUploadWithResource
-        allowedResourceTypes={["image/"]}
-        presetLabelKeys={[PresetLabelKey.CHARACTER_AVATAR]}
-        syncResource
-        columnId="avatar"
-        editorProps={{
-          accept: "image/*",
-          defaultFiles: row.original.avatar ? [row.original.avatar] : [],
-          multiple: false,
-          maxFiles: 1,
-          dir: "portal/character",
-        }}
-        rowIndex={row.index}
-        schema={editCharacterBaseInfoSchema.shape.avatar}
-        table={table}
-        updateField={handleUpdate}
-        uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
-        uploadItemClassName="w-19 h-19 rounded-full border-0"
-        uploadItemPreviewClassName="rounded-full"
-      />
-    ),
-  }),
-  columnHelper.accessor("portraitPhotoUrl", {
-    header: "肖像图",
-    size: 100,
-    cell: ({ row, table }) => (
-      <EditableCellUploadWithResource
-        allowedResourceTypes={["image/"]}
-        presetLabelKeys={[PresetLabelKey.CHARACTER_PORTRAIT_PHOTO]}
-        syncResource
-        columnId="portraitPhotoUrl"
-        editorProps={{
-          accept: "image/*",
-          defaultFiles: row.original.portraitPhotoUrl
-            ? [row.original.portraitPhotoUrl]
-            : [],
-          multiple: false,
-          maxFiles: 1,
-          dir: "portal/character",
-        }}
-        rowIndex={row.index}
-        schema={editCharacterBaseInfoSchema.shape.portraitPhotoUrl}
-        table={table}
-        updateField={handleUpdate}
-        uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
-        uploadItemClassName="w-19 h-19 rounded-full border-0"
-        uploadItemPreviewClassName="rounded-full"
       />
     ),
   }),
@@ -316,55 +443,6 @@ export const getBaseInfoColumns = ({
         table={table}
       />
     ),
-  }),
-  columnHelper.accessor("mediaAssets", {
-    header: "多媒体资源",
-    size: 100,
-    cell: ({ row, table }) => {
-      const mediaAssets = [
-        {
-          label: "头像",
-          field: "avatar",
-          mediaAssets: row.original.mediaAssets?.avatar || {},
-          presetLabelKeys: [PresetLabelKey.CHARACTER_AVATAR],
-        },
-        {
-          label: "广告头像",
-          field: "advertiseAvatar",
-          mediaAssets: row.original.mediaAssets?.advertiseAvatar || {},
-          presetLabelKeys: [PresetLabelKey.CHARACTER_AD_AVATAR],
-        },
-        {
-          label: "肖像图",
-          field: "portrait",
-          mediaAssets: row.original.mediaAssets?.portrait || {},
-          presetLabelKeys: [PresetLabelKey.CHARACTER_PORTRAIT_PHOTO],
-        },
-        {
-          label: "背景",
-          field: "background",
-          mediaAssets: row.original.mediaAssets?.background || {},
-          presetLabelKeys: [PresetLabelKey.CHARACTER_BACKGROUND],
-        },
-      ];
-
-      return (
-        <MediaAssetsEditCell
-          dir="portal/character"
-          mediaAssets={mediaAssets}
-          id={row.original.id}
-          row={row}
-          table={table}
-          onUpdate={(data) => {
-            handleUpdate({
-              rowIndex: row.index,
-              columnId: "mediaAssets",
-              value: data.mediaAssets,
-            });
-          }}
-        />
-      );
-    },
   }),
   ...(canDelete
     ? [

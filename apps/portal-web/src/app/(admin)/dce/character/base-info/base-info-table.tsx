@@ -11,6 +11,7 @@ export function BaseInfoTable() {
   const {
     showDeleteConfirm,
     canDelete,
+    canEdit,
     handleUpdateCharacter,
     tagOptions,
     seriesOptions,
@@ -24,6 +25,7 @@ export function BaseInfoTable() {
         handleUpdate: handleUpdateCharacter,
         tagOptions,
         canDelete,
+        canEdit,
         onDelete: showDeleteConfirm,
         seriesOptions,
         genderOptions,
@@ -31,6 +33,7 @@ export function BaseInfoTable() {
       }),
     [
       canDelete,
+      canEdit,
       handleUpdateCharacter,
       seriesOptions,
       showDeleteConfirm,

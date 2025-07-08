@@ -123,9 +123,16 @@ const useHook = ({
     setIsLoading(true);
     const _chatTopic = chatTopics[rowIndex];
     try {
-      const response = await updateChatTopicAction(_chatTopic.id, {
-        [columnId]: value,
-      });
+      // 处理批量更新
+      const updatePayload =
+        columnId === "_batch"
+          ? (value as Record<string, unknown>)
+          : { [columnId]: value };
+
+      const response = await updateChatTopicAction(
+        _chatTopic.id,
+        updatePayload,
+      );
       if (response.success) {
         toaster.success("聊天主题列表更新成功");
       } else {

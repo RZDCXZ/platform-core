@@ -191,9 +191,16 @@ const useHook = ({
     setIsLoading(true);
     const _character = characters[rowIndex];
     try {
-      const response = await updateCharacterAction(_character.id, {
-        [columnId]: value,
-      });
+      // 处理批量更新
+      const updatePayload =
+        columnId === "_batch"
+          ? (value as Record<string, unknown>)
+          : { [columnId]: value };
+
+      const response = await updateCharacterAction(
+        _character.id,
+        updatePayload,
+      );
       if (response.success) {
         toaster.success("角色列表更新成功");
       } else {
