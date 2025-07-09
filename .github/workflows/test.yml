@@ -116,6 +116,7 @@ jobs:
           cd apps/pms && PORT=9530 pnpm nest start & wait-on -t 60000 http://localhost:9530/pms/v1/hello
           cd apps/portal && PORT=9531 pnpm nest start & wait-on -t 60000 http://localhost:9531/portal/v1/hello
           cd apps/push && PORT=9532 pnpm nest start & wait-on -t 60000 http://localhost:9532/push/v1/hello
+          cd apps/palgear && PORT=9533 pnpm nest start & wait-on -t 60000 http://localhost:9533/palgear/v1/hello
         env:
           NODE_ENV: development
           MQTT_URL: mqtt://localhost:1883
@@ -128,10 +129,11 @@ jobs:
           PMS_ENDPOINT: http://localhost:9530
           PORTAL_ENDPOINT: http://localhost:9531
           PUSH_ENDPOINT: http://localhost:9532
+          PALGEAR_ENDPOINT: http://localhost:9533
 
       - name: Check openapi.json & SDK
         run: |
-          SERVICES=('pal' 'auth' 'aiot' 'pms' 'palapp' 'portal' 'push')
+          SERVICES=('pal' 'auth' 'aiot' 'pms' 'palapp' 'portal' 'push' 'palgear')
 
           for SERVICE in "${SERVICES[@]}"; do
             echo "🔍 Checking $SERVICE..."

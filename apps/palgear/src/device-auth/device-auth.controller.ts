@@ -46,7 +46,9 @@ import { Public, RequestWithPassport } from "src/auth";
 import { errCodes } from "src/common";
 import { settings } from "src/config";
 
+import { ProjectSettings } from "./dto/project-settings.entity";
 import { RefreshTokenDto } from "./dto/refresh-token.dto";
+import { RefreshReqDto, RefreshTokenResult } from "./dto/refresh.dto";
 import { SetupDeviceDto } from "./dto/setup-device.dto";
 import { Setup2Request, Setup2Response } from "./dto/setup2.dto";
 import { DeviceAuth } from "./entities/device-auth.entity";
@@ -396,6 +398,112 @@ export class DeviceAuthController {
       recv_at: Date.now(),
       send_at: Date.now(),
       ...(timestamp >= 0 && { timestamp }),
+    };
+  }
+
+  @ApiOperation({ operationId: "getSettings" })
+  @ApiOkResponse({
+    description: "project settings.",
+    type: ProjectSettings,
+  })
+  @Public()
+  @Get("/settings")
+  async settings() {
+    const projectRes = await getProject({
+      path: {
+        projectKeyOrId: settings.aiot.project.key,
+      },
+    });
+    return {
+      data: projectRes?.data?.data,
+    };
+  }
+
+  @ApiOperation({ operationId: "refreshToken" })
+  @ApiBody({ type: RefreshReqDto })
+  @ApiCreatedResponse({
+    description: "refresh token.",
+    type: RefreshTokenResult,
+  })
+  @Public()
+  @Post("@refresh")
+  @HttpCode(200)
+  async refresh(@Req() req: Request) {
+    const rawBody = await getRawBody(req as any, {
+      length: req.headers["content-length"],
+      limit: "1mb",
+      encoding: true,
+    });
+    const reqBody = JSON.parse(rawBody);
+
+    // 手动验证body是否符合RefreshReqDto的约束
+    const dtoInstance = plainToInstance(RefreshReqDto, reqBody);
+    const errors = await validate(dtoInstance);
+    if (errors.length) {
+      throw new BadRequestException(errors);
+    }
+
+    const { sn, reqMilliSec } = reqBody as RefreshReqDto;
+
+    // 验证时间戳
+    const time = dayjs(Number(reqMilliSec));
+    const now = dayjs();
+    if (
+      !(
+        time.isAfter(now.subtract(5, "minute")) &&
+        time.isBefore(now.add(5, "minute"))
+      )
+    ) {
+      throw new ForbiddenException({
+        code: errCodes.REQUEST_EXPIRED,
+        message: "Request expired",
+        detail: [
+          {
+            field: "timestamp",
+            message: "Request expired",
+          },
+        ],
+      });
+    }
+
+    const signature = req.headers["x-body-signature"];
+    if (!signature) {
+      throw new UnauthorizedException({
+        code: errCodes.INVALID_SIGNATURE,
+        message: "Invalid signature",
+      });
+    }
+
+    const projectKey = settings.aiot.project.key;
+    // 验证签名
+    const verify = await verifyData({
+      path: {
+        projectKeyOrId: projectKey,
+        searchCriteria: `sn:${sn}`,
+      },
+      body: {
+        data: rawBody,
+        signature,
+      },
+    });
+    const { eid, isValid } = verify.data as VerifySignatureRes;
+    if (!isValid) {
+      throw new UnauthorizedException({
+        code: errCodes.INVALID_SIGNATURE,
+        message: "Invalid signature",
+      });
+    }
+    //刷新session
+    const sessionRes = await refreshSession({
+      body: {
+        key: eid,
+      },
+    });
+    const session = sessionRes.data;
+    return {
+      token: session.token,
+      tokenExpireAt: dayjs(session.tokenExpireAt).unix(),
+      gearId: session.user.username,
     };
   }
 }

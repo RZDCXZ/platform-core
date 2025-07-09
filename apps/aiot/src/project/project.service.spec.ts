@@ -2,14 +2,16 @@ import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
 import { connect, Connection, Model, Query, Types } from "mongoose";
+import { RedisClientType, createClient } from "redis";
 
 import { settings } from "src/config";
 import { Counter, CounterSchema, CounterService } from "src/counter";
+import { Gear, GearSchema, GearService } from "src/gear";
 
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { Project, ProjectSchema } from "./entities/project.entity";
 import { ProjectService } from "./project.service";
-
+const { host } = settings.redis;
 const mockProject: CreateProjectDto = {
   name: "mock",
   key: "mock",
@@ -23,12 +25,17 @@ describe("ProjectService", () => {
   let service: ProjectService;
   let projectModel: Model<Project>;
   let counterModel: Model<Counter>;
-
+  let gearModel: Model<Gear>;
+  let redisClient: RedisClientType;
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
     projectModel = mongoConnection.model<Project>(Project.name, ProjectSchema);
     counterModel = mongoConnection.model<Counter>(Counter.name, CounterSchema);
-
+    gearModel = mongoConnection.model<Gear>(Gear.name, GearSchema);
+    redisClient = createClient({
+      database: 1,
+      url: `redis://${host}`,
+    });
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         ProjectService,
@@ -40,6 +47,15 @@ describe("ProjectService", () => {
         {
           provide: getModelToken(Counter.name),
           useValue: counterModel,
+        },
+        GearService,
+        {
+          provide: getModelToken(Gear.name),
+          useValue: gearModel,
+        },
+        {
+          provide: "REDIS_CLIENT",
+          useValue: redisClient,
         },
       ],
     }).compile();

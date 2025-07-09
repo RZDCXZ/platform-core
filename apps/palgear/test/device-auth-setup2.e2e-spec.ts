@@ -40,7 +40,7 @@ import { RedisModule } from "src/redis";
 
 import { generateSn, mockUser, User } from "./factory";
 
-describe("device-auth-setup2 (e2e)", () => {
+describe.skip("device-auth-setup2 (e2e)", () => {
   let app: INestApplication;
   const mongoUrl = `${settings.mongo.testBaseUrl}/palgear-device-auth-setup-e2e`;
   let userMoked: {

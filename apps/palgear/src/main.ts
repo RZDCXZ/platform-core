@@ -67,7 +67,7 @@ async function bootstrap() {
   );
 
   app.use((req, res, next) => {
-    if (req.path !== `${settings.prefix}/setup2`) {
+    if (req.path !== `${settings.prefix}/@refresh`) {
       // 其他接口用 body-parser
       return json({ limit: settings.json.limit })(req, res, next);
     } else {

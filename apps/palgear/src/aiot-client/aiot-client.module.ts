@@ -4,8 +4,11 @@ import { Module } from "@nestjs/common";
 import { fetchErrorHanding } from "src/common";
 import { injectFetchToken, settings } from "src/config";
 
+import { AiotClientService } from "./aiot-client.service";
+
 @Module({
   providers: [
+    AiotClientService,
     {
       provide: "AIOT_CLIENT",
       useFactory: async () => {
@@ -18,4 +21,10 @@ import { injectFetchToken, settings } from "src/config";
   ],
   exports: ["AIOT_CLIENT"],
 })
-export class AiotClientModule {}
+export class AiotClientModule {
+  constructor(private readonly aiotClientService: AiotClientService) {}
+
+  async onModuleInit() {
+    await this.aiotClientService.initProject();
+  }
+}

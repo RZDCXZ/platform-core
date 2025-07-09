@@ -579,6 +579,10 @@ export type VerifySignatureRes = {
      * 是否合法
      */
     isValid: boolean;
+    /**
+     * 设备 EID
+     */
+    eid: string;
 };
 
 export type WifiScan = {
