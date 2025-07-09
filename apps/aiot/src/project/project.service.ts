@@ -196,13 +196,21 @@ export class ProjectService {
       )?.data;
     } catch (error) {}
     if (!ns) {
-      await createNamespace({
-        body: {
-          name: `project-${project.id}`,
-          key: project.id,
-          parent: settings.init.scope.project,
-        },
-      });
+      try {
+        await createNamespace({
+          body: {
+            name: `project-${project.id}`,
+            key: project.id,
+            parent: settings.init.scope.project,
+          },
+        });
+      } catch (err: any) {
+        // 如果是已存在的错误则忽略
+        if (err?.response?.status !== 409) {
+          throw err;
+        }
+        // 409 表示已存在，无需处理
+      }
     }
 
     // 检查或创建user
