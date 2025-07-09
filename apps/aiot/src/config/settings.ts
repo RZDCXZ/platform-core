@@ -29,17 +29,6 @@ export const settings = env({
     password: "Hai12345",
   },
   init: {
-    namespace: {
-      name: "haivivi",
-      ns: "haivivi.com",
-    },
-    user: {
-      username: "admin",
-      password: "hai1234",
-      name: "管理员",
-      ns: "haivivi.com",
-      super: true,
-    },
     scope: {
       project: "aiot.haivivi.cn",
     },

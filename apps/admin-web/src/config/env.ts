@@ -61,6 +61,7 @@ export const PUSH_ENDPOINT = env('PUSH_ENDPOINT', 'http://localhost:9532');
 export const AUTH_PROVIDER = env('AUTH_PROVIDER', '6214dd09a1896600127d9541');
 export const PAL_BU = env('PAL_BU', 'bubblepal');
 export const PAL_PROJECT_KEY = env('PAL_PROJECT_KEY', 'bubblepal.haivivi.cn');
+export const AIOT_GEAR_SCOPE = env('AIOT_GEAR_SCOPE', 'aiot.haivivi.cn');
 export const DEFAULT_LABEL_KEYS = env(
   'DEFAULT_LABEL_KEYS',
   'character_avatar, character_image, author_avatar, original_voice'
