@@ -20,7 +20,7 @@ export const cookPushDevices = async (count: number = 30) => {
         projectKey: provider[0].project.key,
         providerKey: provider[0].key,
         deviceToken: faker.string.alpha(5),
-        platform: faker.helpers.arrayElement(['iOS', 'Android', 'Web']),
+        platform: faker.helpers.arrayElement(['iOS', 'Android', 'HarmonyOS']),
         deviceModel: faker.string.alphanumeric(9).toUpperCase(),
         lastActiveTime: faker.date.soon(),
       };
