@@ -3,14 +3,13 @@ import {
   deleteProjectGear,
   Gear,
 } from "@haivivi/aiot-sdk-ts-fetch";
-import { createSession } from "@haivivi/auth-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { EventEmitterModule } from "@nestjs/event-emitter";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
-import { delay, splitShortTimeSpan } from "@repo/ts-utils/helpers";
+import { delay } from "@repo/ts-utils/helpers";
 import { lodash } from "@repo/ts-utils/lodash";
 import { Connection } from "mongoose";
 import request from "supertest";
@@ -362,18 +361,6 @@ describe("character-setup (e2e)", () => {
     expect(virtualDevice).toBeDefined();
     expect(virtualDevice.child).toMatchObject(child);
 
-    // 创建会话
-    const [spanK, unitK] = splitShortTimeSpan("2y");
-    await createSession({
-      body: {
-        uid: user.id,
-        key: gear.eid,
-        client: gear.id,
-        expireAt: dayjs().add(spanK, unitK).toDate(),
-        tokenExpiresIn: "6h",
-      },
-    });
-
     //绑定设备
     await request(app.getHttpServer())
       .post("/device-auth/setup")
@@ -529,18 +516,6 @@ describe("character-setup (e2e)", () => {
     virtualDevice = updateResp.body;
     expect(virtualDevice).toBeDefined();
     expect(virtualDevice.child).toMatchObject(child);
-
-    // 创建会话
-    const [spanK, unitK] = splitShortTimeSpan("2y");
-    await createSession({
-      body: {
-        uid: user.id,
-        key: gear.eid,
-        client: gear.id,
-        expireAt: dayjs().add(spanK, unitK).toDate(),
-        tokenExpiresIn: "6h",
-      },
-    });
 
     //绑定设备
     await request(app.getHttpServer())

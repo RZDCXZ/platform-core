@@ -8,11 +8,7 @@ import {
   Gear,
   getProject,
 } from "@haivivi/aiot-sdk-ts-fetch";
-import {
-  createSession,
-  deleteSession,
-  Namespace,
-} from "@haivivi/auth-sdk-ts-fetch";
+import { Namespace } from "@haivivi/auth-sdk-ts-fetch";
 import {
   bindDevice,
   createVirtualDevice,
@@ -26,7 +22,6 @@ import { JwtModule } from "@nestjs/jwt";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
-import { splitShortTimeSpan } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
 import request from "supertest";
 
@@ -283,18 +278,7 @@ describe.skip("device-auth-setup2 (e2e)", () => {
       const projectRes = await getProject({
         path: { projectKeyOrId: settings.aiot.project.key },
       });
-
-      // 创建会话
       const { shortId } = projectRes.data;
-      const [spanK, unitK] = splitShortTimeSpan("2y");
-      const sessionRes = await createSession({
-        body: {
-          uid: userMoked.user.id,
-          key: eid,
-          expireAt: dayjs().add(spanK, unitK).toDate(),
-          tokenExpiresIn: "6h",
-        },
-      });
 
       // 模拟绑定用户
       await bindDevice({
@@ -320,8 +304,6 @@ describe.skip("device-auth-setup2 (e2e)", () => {
       expect(res.body.expiryUnixSec).toBeDefined();
       expect(res.body.mqttEndpoint).toEqual(settings.mqtt.url);
       expect(res.body.mqttScope).toEqual(shortId);
-
-      await deleteSession({ path: { sessionId: sessionRes.data.id } });
     });
   });
 
@@ -352,18 +334,7 @@ describe.skip("device-auth-setup2 (e2e)", () => {
       const projectRes = await getProject({
         path: { projectKeyOrId: settings.aiot.project.key },
       });
-
-      // 创建会话
       const { shortId } = projectRes.data;
-      const [spanK, unitK] = splitShortTimeSpan("2y");
-      const sessionRes = await createSession({
-        body: {
-          uid: userMoked.user.id,
-          key: eid,
-          expireAt: dayjs().add(spanK, unitK).toDate(),
-          tokenExpiresIn: "6h",
-        },
-      });
 
       const req = {
         sn,
@@ -388,8 +359,6 @@ describe.skip("device-auth-setup2 (e2e)", () => {
       expect(res.body.expiryUnixSec).toBeDefined();
       expect(res.body.mqttEndpoint).toEqual(settings.mqtt.url);
       expect(res.body.mqttScope).toEqual(shortId);
-
-      await deleteSession({ path: { sessionId: sessionRes.data.id } });
     });
   });
 });
