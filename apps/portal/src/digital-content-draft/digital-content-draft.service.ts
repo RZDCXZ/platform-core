@@ -174,7 +174,6 @@ export class DigitalContentDraftService {
         digitalContentDraftId,
         {
           assignTo,
-          status: DigitalContentDraftStatus.ASSIGNED,
           updateBy,
         },
         { new: true },

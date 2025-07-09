@@ -184,7 +184,7 @@ export class DigitalContentDraftController {
   /**
    * assign digital content draft to a user
    */
-  @ApiOperation({ operationId: "assignToDigitalContentDraftStatus" })
+  @ApiOperation({ operationId: "assignDigitalContentDraft" })
   @ApiOkResponse({
     description: "DigitalContentDraft assigned to a user",
     type: DigitalContentDraft,

@@ -1,5 +1,5 @@
 {
-  "hash": "ee4528c89488772e149b78280df170678caf8e721998bb13a3e0583c6f230317",
+  "hash": "ee4cc11d60118f1c4298fe2644753b57552e7cc00ec334336bd728510dd5c5d5",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -2536,7 +2536,7 @@
     },
     "/portal/v1/digitalContentDrafts/{digitalContentDraftId}/@assign": {
       "post": {
-        "operationId": "assignToDigitalContentDraftStatus",
+        "operationId": "assignDigitalContentDraft",
         "summary": "",
         "description": "assign digital content draft to a user",
         "parameters": [

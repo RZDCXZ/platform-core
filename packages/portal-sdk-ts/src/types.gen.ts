@@ -1720,18 +1720,18 @@ export type UpdateDigitalContentDraftStatusResponse = (DigitalContentDraft | {
 
 export type UpdateDigitalContentDraftStatusError = unknown;
 
-export type AssignToDigitalContentDraftStatusData = {
+export type AssignDigitalContentDraftData = {
     body: AssignToDigitalContentDraftDto;
     path: {
         digitalContentDraftId: string;
     };
 };
 
-export type AssignToDigitalContentDraftStatusResponse = (DigitalContentDraft | {
+export type AssignDigitalContentDraftResponse = (DigitalContentDraft | {
     [key: string]: unknown;
 });
 
-export type AssignToDigitalContentDraftStatusError = unknown;
+export type AssignDigitalContentDraftError = unknown;
 
 export type GetPortalBaseinfoResponseTransformer = (data: any) => Promise<GetPortalBaseinfoResponse>;
 
