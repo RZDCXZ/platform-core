@@ -1,5 +1,5 @@
 {
-  "hash": "0f5a3301296163a23f00454bdf90d0140a3fcabc55bbac8544d221e9fb0ce839",
+  "hash": "ee4528c89488772e149b78280df170678caf8e721998bb13a3e0583c6f230317",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -2125,6 +2125,471 @@
           }
         ]
       }
+    },
+    "/portal/v1/digitalContentDrafts": {
+      "post": {
+        "operationId": "createDigitalContentDraft",
+        "summary": "",
+        "description": "Create digitalContentDraft",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDigitalContentDraftDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The digitalContentDraft has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DigitalContentDraft"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "digitalContentDraft"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listDigitalContentDraft",
+        "summary": "",
+        "description": "List digitalContentDrafts",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "类型筛选，支持多个值。格式: type[]=AUDIO_TRACK&type[]=OTHER 或 type=AUDIO_TRACK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AUDIO_TRACK"
+                ]
+              }
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "状态筛选，支持多个值。格式: status[]=PENDING&status[]=ASSIGNED 或 status=ASSIGNED",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PENDING",
+                  "ASSIGNED",
+                  "REJECTED",
+                  "APPROVED"
+                ]
+              }
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "author",
+            "required": false,
+            "in": "query",
+            "description": "作者",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "assignTo",
+            "required": false,
+            "in": "query",
+            "description": "被分配人 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of digitalContentDraft.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DigitalContentDraft"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "digitalContentDraft"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/digitalContentDrafts/{digitalContentDraftId}": {
+      "get": {
+        "operationId": "getDigitalContentDraft",
+        "summary": "",
+        "description": "Find digitalContentDraft by id",
+        "parameters": [
+          {
+            "name": "digitalContentDraftId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The digitalContentDraft with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DigitalContentDraft"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "digitalContentDraft"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateDigitalContentDraft",
+        "summary": "",
+        "description": "Update digitalContentDraft",
+        "parameters": [
+          {
+            "name": "digitalContentDraftId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDigitalContentDraftDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The digitalContentDraft updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DigitalContentDraft"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "digitalContentDraft"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteDigitalContentDraft",
+        "summary": "",
+        "description": "Delete digitalContentDraft",
+        "parameters": [
+          {
+            "name": "digitalContentDraftId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "digitalContentDraft"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/digitalContentDrafts/{digitalContentDraftId}/@updateStatus": {
+      "post": {
+        "operationId": "updateDigitalContentDraftStatus",
+        "summary": "",
+        "description": "Update digitalContentDraft status",
+        "parameters": [
+          {
+            "name": "digitalContentDraftId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DigitalContentDraft"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "digitalContentDraft"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/digitalContentDrafts/{digitalContentDraftId}/@assign": {
+      "post": {
+        "operationId": "assignToDigitalContentDraftStatus",
+        "summary": "",
+        "description": "assign digital content draft to a user",
+        "parameters": [
+          {
+            "name": "digitalContentDraftId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignToDigitalContentDraftDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "DigitalContentDraft assigned to a user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DigitalContentDraft"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "digitalContentDraft"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -3371,6 +3836,203 @@
             "description": "同步日志"
           }
         }
+      },
+      "DigitalContentDraftType": {
+        "type": "string",
+        "description": "类型",
+        "enum": [
+          "AUDIO_TRACK"
+        ]
+      },
+      "AudioTrackMetadata": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "author": {
+            "type": "string",
+            "description": "作者"
+          },
+          "lyrics": {
+            "type": "string",
+            "description": "歌词"
+          },
+          "genre": {
+            "type": "string",
+            "description": "分类"
+          },
+          "coverUrl": {
+            "type": "string",
+            "description": "封面图url"
+          },
+          "publishTime": {
+            "format": "date-time",
+            "type": "string",
+            "description": "发布时间"
+          },
+          "albumName": {
+            "type": "string",
+            "description": "专辑"
+          },
+          "cutPrefixMillisec": {
+            "type": "number",
+            "description": "播放开始时间，单位是毫秒（ms），大于等于 0"
+          },
+          "cutSuffixMillisec": {
+            "type": "number",
+            "description": "播放结束时间，单位是毫秒（ms），大于等于 0"
+          },
+          "durationMillisec": {
+            "type": "number",
+            "description": "总时长，单位是毫秒（ms），大于等于 0"
+          }
+        }
+      },
+      "CreateDigitalContentDraftDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/DigitalContentDraftType"
+          },
+          "title": {
+            "type": "string",
+            "description": "数字内容名称"
+          },
+          "url": {
+            "type": "string",
+            "description": "文件 URL"
+          },
+          "audioTrackMetadata": {
+            "description": "音轨类型的数字内容元数据",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AudioTrackMetadata"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "url"
+        ]
+      },
+      "DigitalContentDraftStatus": {
+        "type": "string",
+        "description": "状态",
+        "enum": [
+          "PENDING",
+          "ASSIGNED",
+          "REJECTED",
+          "APPROVED"
+        ]
+      },
+      "DigitalContentDraft": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/DigitalContentDraftStatus"
+          },
+          "type": {
+            "$ref": "#/components/schemas/DigitalContentDraftType"
+          },
+          "title": {
+            "type": "string",
+            "description": "数字内容名称"
+          },
+          "url": {
+            "type": "string",
+            "description": "文件 URL"
+          },
+          "annotation": {
+            "type": "string",
+            "description": "备注"
+          },
+          "assignTo": {
+            "type": "string",
+            "description": "被分配人 ID"
+          },
+          "audioTrackMetadata": {
+            "description": "音轨类型的数字内容元数据",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AudioTrackMetadata"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "status",
+          "type",
+          "url",
+          "id"
+        ]
+      },
+      "UpdateDigitalContentDraftDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "数字内容名称"
+          },
+          "annotation": {
+            "type": "string",
+            "description": "备注"
+          },
+          "audioTrackMetadata": {
+            "description": "音轨类型的数字内容元数据",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AudioTrackMetadata"
+              }
+            ]
+          }
+        }
+      },
+      "UpdateStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/DigitalContentDraftStatus"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "AssignToDigitalContentDraftDto": {
+        "type": "object",
+        "properties": {
+          "assignTo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "assignTo"
+        ]
       }
     }
   }

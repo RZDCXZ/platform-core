@@ -11,6 +11,69 @@ export type Acl = {
     namespaces?: Array<(string)>;
 };
 
+export type AssignToDigitalContentDraftDto = {
+    assignTo: string;
+};
+
+export type AudioTrackMetadata = {
+    /**
+     * 标题
+     */
+    title?: string;
+    /**
+     * 作者
+     */
+    author?: string;
+    /**
+     * 歌词
+     */
+    lyrics?: string;
+    /**
+     * 分类
+     */
+    genre?: string;
+    /**
+     * 封面图url
+     */
+    coverUrl?: string;
+    /**
+     * 发布时间
+     */
+    publishTime?: Date;
+    /**
+     * 专辑
+     */
+    albumName?: string;
+    /**
+     * 播放开始时间，单位是毫秒（ms），大于等于 0
+     */
+    cutPrefixMillisec?: number;
+    /**
+     * 播放结束时间，单位是毫秒（ms），大于等于 0
+     */
+    cutSuffixMillisec?: number;
+    /**
+     * 总时长，单位是毫秒（ms），大于等于 0
+     */
+    durationMillisec?: number;
+};
+
+export type CreateDigitalContentDraftDto = {
+    type: DigitalContentDraftType;
+    /**
+     * 数字内容名称
+     */
+    title?: string;
+    /**
+     * 文件 URL
+     */
+    url: string;
+    /**
+     * 音轨类型的数字内容元数据
+     */
+    audioTrackMetadata?: (AudioTrackMetadata);
+};
+
 export type CreateERPSyncRecordDto = {
     source: SyncSource;
     /**
@@ -143,6 +206,61 @@ export type CreateResourcePolicyDto = {
      */
     thumbnail?: string;
 };
+
+export type DigitalContentDraft = {
+    status: DigitalContentDraftStatus;
+    type: DigitalContentDraftType;
+    /**
+     * 数字内容名称
+     */
+    title?: string;
+    /**
+     * 文件 URL
+     */
+    url: string;
+    /**
+     * 备注
+     */
+    annotation?: string;
+    /**
+     * 被分配人 ID
+     */
+    assignTo?: string;
+    /**
+     * 音轨类型的数字内容元数据
+     */
+    audioTrackMetadata?: (AudioTrackMetadata);
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+/**
+ * 状态
+ */
+export type DigitalContentDraftStatus = 'PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED';
+
+/**
+ * 类型
+ */
+export type DigitalContentDraftType = 'AUDIO_TRACK';
 
 export type ERPSyncRecord = {
     source: SyncSource;
@@ -627,6 +745,21 @@ export type SyncSource = 'WDT';
  */
 export type SyncStatus = 'PENDING' | 'SYNCING' | 'SUCCESS' | 'FAILED';
 
+export type UpdateDigitalContentDraftDto = {
+    /**
+     * 数字内容名称
+     */
+    title?: string;
+    /**
+     * 备注
+     */
+    annotation?: string;
+    /**
+     * 音轨类型的数字内容元数据
+     */
+    audioTrackMetadata?: (AudioTrackMetadata);
+};
+
 export type UpdateERPSyncRecordDto = {
     source?: SyncSource;
     status?: SyncStatus;
@@ -767,6 +900,10 @@ export type UpdateResourcePolicyDto = {
      * 标题
      */
     title?: string;
+};
+
+export type UpdateStatusDto = {
+    status: DigitalContentDraftStatus;
 };
 
 export type UpsertPortalAdDto = {
@@ -1461,6 +1598,141 @@ export type DeleteErpSyncRecordResponse = (void);
 
 export type DeleteErpSyncRecordError = unknown;
 
+export type CreateDigitalContentDraftData = {
+    body: CreateDigitalContentDraftDto;
+};
+
+export type CreateDigitalContentDraftResponse = (DigitalContentDraft);
+
+export type CreateDigitalContentDraftError = unknown;
+
+export type ListDigitalContentDraftData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 被分配人 ID
+         */
+        assignTo?: string;
+        /**
+         * 作者
+         */
+        author?: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 状态筛选，支持多个值。格式: status[]=PENDING&status[]=ASSIGNED 或 status=ASSIGNED
+         */
+        status?: Array<('PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED')>;
+        /**
+         * 类型筛选，支持多个值。格式: type[]=AUDIO_TRACK&type[]=OTHER 或 type=AUDIO_TRACK
+         */
+        type?: Array<('AUDIO_TRACK')>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListDigitalContentDraftResponse = (Array<DigitalContentDraft>);
+
+export type ListDigitalContentDraftError = unknown;
+
+export type GetDigitalContentDraftData = {
+    path: {
+        digitalContentDraftId: string;
+    };
+};
+
+export type GetDigitalContentDraftResponse = (DigitalContentDraft);
+
+export type GetDigitalContentDraftError = unknown;
+
+export type UpdateDigitalContentDraftData = {
+    body: UpdateDigitalContentDraftDto;
+    path: {
+        digitalContentDraftId: string;
+    };
+};
+
+export type UpdateDigitalContentDraftResponse = (DigitalContentDraft);
+
+export type UpdateDigitalContentDraftError = unknown;
+
+export type DeleteDigitalContentDraftData = {
+    path: {
+        digitalContentDraftId: string;
+    };
+};
+
+export type DeleteDigitalContentDraftResponse = (void);
+
+export type DeleteDigitalContentDraftError = unknown;
+
+export type UpdateDigitalContentDraftStatusData = {
+    body: UpdateStatusDto;
+    path: {
+        digitalContentDraftId: string;
+    };
+};
+
+export type UpdateDigitalContentDraftStatusResponse = (DigitalContentDraft | {
+    [key: string]: unknown;
+});
+
+export type UpdateDigitalContentDraftStatusError = unknown;
+
+export type AssignToDigitalContentDraftStatusData = {
+    body: AssignToDigitalContentDraftDto;
+    path: {
+        digitalContentDraftId: string;
+    };
+};
+
+export type AssignToDigitalContentDraftStatusResponse = (DigitalContentDraft | {
+    [key: string]: unknown;
+});
+
+export type AssignToDigitalContentDraftStatusError = unknown;
+
 export type GetPortalBaseinfoResponseTransformer = (data: any) => Promise<GetPortalBaseinfoResponse>;
 
 export type PortalBaseInfoModelResponseTransformer = (data: any) => PortalBaseInfo;
@@ -1799,5 +2071,47 @@ export type UpdateErpSyncRecordResponseTransformer = (data: any) => Promise<Upda
 
 export const UpdateErpSyncRecordResponseTransformer: UpdateErpSyncRecordResponseTransformer = async (data) => {
     ERPSyncRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateDigitalContentDraftResponseTransformer = (data: any) => Promise<CreateDigitalContentDraftResponse>;
+
+export type DigitalContentDraftModelResponseTransformer = (data: any) => DigitalContentDraft;
+
+export const DigitalContentDraftModelResponseTransformer: DigitalContentDraftModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateDigitalContentDraftResponseTransformer: CreateDigitalContentDraftResponseTransformer = async (data) => {
+    DigitalContentDraftModelResponseTransformer(data);
+    return data;
+};
+
+export type ListDigitalContentDraftResponseTransformer = (data: any) => Promise<ListDigitalContentDraftResponse>;
+
+export const ListDigitalContentDraftResponseTransformer: ListDigitalContentDraftResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(DigitalContentDraftModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetDigitalContentDraftResponseTransformer = (data: any) => Promise<GetDigitalContentDraftResponse>;
+
+export const GetDigitalContentDraftResponseTransformer: GetDigitalContentDraftResponseTransformer = async (data) => {
+    DigitalContentDraftModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateDigitalContentDraftResponseTransformer = (data: any) => Promise<UpdateDigitalContentDraftResponse>;
+
+export const UpdateDigitalContentDraftResponseTransformer: UpdateDigitalContentDraftResponseTransformer = async (data) => {
+    DigitalContentDraftModelResponseTransformer(data);
     return data;
 };

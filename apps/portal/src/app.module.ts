@@ -20,6 +20,7 @@ import { AuthModule, JwtAuthGuard } from "./auth";
 import { AuthClientModule } from "./auth-client";
 import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
 import { settings } from "./config";
+import { DigitalContentDraftModule } from "./digital-content-draft";
 import { ERPSyncRecordModule } from "./erp-sync-record";
 import { HelloController } from "./hello.controller";
 import { PartnerModule } from "./partner";
@@ -63,6 +64,7 @@ import { ResourcePolicyModule } from "./resource-policy";
     ResourceModule,
     ResourcePolicyModule,
     ERPSyncRecordModule,
+    DigitalContentDraftModule,
   ],
   controllers: [HelloController],
   providers: [

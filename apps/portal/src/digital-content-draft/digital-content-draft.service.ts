@@ -1,0 +1,199 @@
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import {
+  BadRequestException,
+  HttpStatus,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { FilterQuery, Model } from "mongoose";
+
+import { errCodes } from "src/common";
+import { buildMongooseQuery } from "src/lib/mongoose-helper";
+
+import { CreateDigitalContentDraftDto } from "./dto/create-digital-content-draft.dto";
+import { ListDigitalContentDraftQuery } from "./dto/list-digital-content-draft.dto";
+import { UpdateDigitalContentDraftDto } from "./dto/update-digital-content-draft.dto";
+import {
+  DigitalContentDraft,
+  DigitalContentDraftDoc,
+  DigitalContentDraftDocument,
+  DigitalContentDraftStatus,
+} from "./entities/digital-content-draft.entity";
+
+@Injectable()
+export class DigitalContentDraftService {
+  constructor(
+    @InjectModel(DigitalContentDraft.name)
+    private readonly digitalContentDraftModel: Model<DigitalContentDraftDocument>,
+  ) {}
+
+  checkperms(dto: CreateDigitalContentDraftDto | UpdateDigitalContentDraftDto) {
+    if (dto.audioTrackMetadata) {
+      const { cutPrefixMillisec, cutSuffixMillisec, durationMillisec } =
+        dto.audioTrackMetadata;
+      if (cutPrefixMillisec && cutSuffixMillisec && durationMillisec) {
+        if (
+          !(
+            cutPrefixMillisec < cutSuffixMillisec &&
+            cutSuffixMillisec < durationMillisec
+          )
+        ) {
+          throw new BadRequestException({
+            code: errCodes.INVALID_CUT_META,
+            message:
+              "cutPrefixMillisec < cutSuffixMillisec < durationMillisec must be satisfied",
+            details: [
+              {
+                field: "audioTrackMetadata.cutPrefixMillisec",
+                message: `cutPrefixMillisec < cutSuffixMillisec < durationMillisec must be satisfied (current: ${cutPrefixMillisec} < ${cutSuffixMillisec} < ${durationMillisec})`,
+              },
+              {
+                field: "audioTrackMetadata.cutSuffixMillisec",
+                message: `cutPrefixMillisec < cutSuffixMillisec < durationMillisec must be satisfied (current: ${cutPrefixMillisec} < ${cutSuffixMillisec} < ${durationMillisec})`,
+              },
+              {
+                field: "audioTrackMetadata.durationMillisec",
+                message: `cutPrefixMillisec < cutSuffixMillisec < durationMillisec must be satisfied (current: ${cutPrefixMillisec} < ${cutSuffixMillisec} < ${durationMillisec})`,
+              },
+            ],
+          });
+        }
+      }
+    }
+  }
+  create(createDto: CreateDigitalContentDraftDto) {
+    this.checkperms(createDto);
+    const createdDigitalContentDraft = new this.digitalContentDraftModel(
+      createDto,
+    );
+    return createdDigitalContentDraft.save();
+  }
+
+  private buildFinalFilter(
+    query: ListDigitalContentDraftQuery,
+  ): FilterQuery<DigitalContentDraftDoc> {
+    const { filter: baseFilter } = buildMongooseQuery(query);
+    const orConditions: FilterQuery<DigitalContentDraftDoc>[] = [];
+
+    if (query.author) {
+      delete (baseFilter as any).author;
+      orConditions.push({ "audioTrackMetadata.author": query.author });
+    }
+    // 这里以后可以继续加其他 $or 条件
+
+    if (orConditions.length > 0) {
+      return {
+        $and: [baseFilter, { $or: orConditions }],
+      };
+    }
+
+    return baseFilter;
+  }
+  count(query: ListDigitalContentDraftQuery): Promise<number> {
+    const finalFilter = this.buildFinalFilter(query);
+    return this.digitalContentDraftModel.countDocuments(finalFilter).exec();
+  }
+
+  list(
+    query: ListDigitalContentDraftQuery,
+  ): Promise<DigitalContentDraftDocument[]> {
+    const { limit = 10, sort, offset = 0 } = buildMongooseQuery(query);
+    const finalFilter = this.buildFinalFilter(query);
+    return this.digitalContentDraftModel
+      .find(finalFilter)
+      .sort(sort)
+      .skip(offset)
+      .limit(limit)
+      .exec();
+  }
+
+  get(
+    digitalContentDraftId: string,
+  ): Promise<DigitalContentDraftDocument | null> {
+    return this.digitalContentDraftModel.findById(digitalContentDraftId).exec();
+  }
+
+  async update(
+    digitalContentDraftId: string,
+    updateDto: UpdateDigitalContentDraftDto,
+  ): Promise<DigitalContentDraftDocument | null> {
+    this.checkperms(updateDto);
+    const digitalContentDraft = await this.digitalContentDraftModel
+      .findById(digitalContentDraftId)
+      .exec();
+    if (!digitalContentDraft) {
+      throw new NotFoundException({
+        code: errCodes.DIGITAL_CONTENT_DRAFT_NOT_FOUND,
+        message: `DigitalContentDraft ${digitalContentDraftId} not found.`,
+        details: [
+          {
+            field: "digitalContentDraftId",
+            message: `DigitalContentDraft ${digitalContentDraftId} not found.`,
+          },
+        ],
+      });
+    }
+    return this.digitalContentDraftModel
+      .findByIdAndUpdate(
+        digitalContentDraftId,
+        {
+          ...updateDto,
+        },
+        { new: true },
+      )
+      .exec();
+  }
+  delete(digitalContentDraftId: string) {
+    return this.digitalContentDraftModel
+      .findByIdAndDelete(digitalContentDraftId)
+      .exec();
+  }
+  async assignTo(
+    digitalContentDraftId: string,
+    assignTo: string,
+    updateBy?: string,
+  ) {
+    //判断分配用户是否存在
+    const user = await getUser({ path: { userId: assignTo } });
+    if (user.response.status !== HttpStatus.OK) {
+      throw new NotFoundException({
+        code: errCodes.USER_NOT_FOUND,
+        message: ` User ${assignTo} not found.`,
+        details: [
+          {
+            field: "assignTo",
+            message: ` User ${assignTo} not found.`,
+          },
+        ],
+      });
+    }
+    return this.digitalContentDraftModel
+      .findByIdAndUpdate(
+        digitalContentDraftId,
+        {
+          assignTo,
+          status: DigitalContentDraftStatus.ASSIGNED,
+          updateBy,
+        },
+        { new: true },
+      )
+      .exec();
+  }
+  async updateStatus(
+    digitalContentDraftId: string,
+    status: DigitalContentDraftStatus,
+    updateBy?: string,
+  ) {
+    return this.digitalContentDraftModel
+      .findByIdAndUpdate(
+        digitalContentDraftId,
+        {
+          status,
+          updateBy,
+        },
+        { new: true },
+      )
+      .exec();
+  }
+}
