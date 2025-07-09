@@ -78,6 +78,16 @@
         "summary": "",
         "description": "未绑定设备认证登陆",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Setup2Request"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "认证结果",
@@ -240,6 +250,31 @@
           "key",
           "token",
           "expiryUnixSec"
+        ]
+      },
+      "Setup2Request": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "口令"
+          },
+          "vid": {
+            "type": "string",
+            "description": "虚拟设备 ID"
+          },
+          "sn": {
+            "type": "string",
+            "description": "设备 SN"
+          },
+          "timestampMilli": {
+            "type": "string",
+            "description": "时间戳"
+          }
+        },
+        "required": [
+          "sn",
+          "timestampMilli"
         ]
       },
       "Setup2Response": {

@@ -30,6 +30,7 @@ import {
 import { JwtService } from "@nestjs/jwt";
 import {
   ApiBearerAuth,
+  ApiBody,
   ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
@@ -131,6 +132,7 @@ export class DeviceAuthController {
     description: "认证结果",
     type: Setup2Response,
   })
+  @ApiBody({ type: Setup2Request })
   @Post("setup2")
   @HttpCode(200)
   async setup2(@Req() req: Request) {

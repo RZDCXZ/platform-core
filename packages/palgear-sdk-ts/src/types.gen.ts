@@ -38,6 +38,25 @@ export type RefreshTokenDto = {
     key: string;
 };
 
+export type Setup2Request = {
+    /**
+     * 口令
+     */
+    token?: string;
+    /**
+     * 虚拟设备 ID
+     */
+    vid?: string;
+    /**
+     * 设备 SN
+     */
+    sn: string;
+    /**
+     * 时间戳
+     */
+    timestampMilli: string;
+};
+
 export type Setup2Response = {
     /**
      * KEY ID
@@ -87,6 +106,10 @@ export type SetupDeviceAuthData = {
 export type SetupDeviceAuthResponse = (DeviceAuth);
 
 export type SetupDeviceAuthError = unknown;
+
+export type SetupDeviceAuth2Data = {
+    body: Setup2Request;
+};
 
 export type SetupDeviceAuth2Response = (Setup2Response);
 
