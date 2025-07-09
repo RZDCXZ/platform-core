@@ -25,4 +25,10 @@ export class VerifySignatureRes {
    */
   @ApiProperty({ description: "是否合法" })
   isValid: boolean;
+
+  /**
+   * 设备 EID
+   */
+  @ApiProperty({ description: "设备 EID" })
+  eid: string;
 }

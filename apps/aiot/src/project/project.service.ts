@@ -15,7 +15,7 @@ import { isObjectIdOrHexString, Model } from "mongoose";
 
 import { settings } from "src/config";
 import { CounterService } from "src/counter";
-import { Gear } from "src/gear";
+import { Gear, GearService } from "src/gear";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateProjectDto } from "./dto/create-project.dto";
@@ -31,6 +31,7 @@ export class ProjectService {
     @InjectModel(Project.name)
     private readonly projectModel: Model<ProjectDocument>,
     private readonly counterService: CounterService,
+    private readonly gearService: GearService,
   ) {}
 
   async create(uid: string, createDto: CreateProjectDto) {
@@ -163,7 +164,7 @@ export class ProjectService {
     }
   }
 
-  async resetSession(gear: Gear, projectId: string) {
+  async resetSession(gear: Gear, project: Project) {
     // 删除所有使用gearId创建的session
     const usersRes = await listUsers({
       query: {
@@ -189,7 +190,7 @@ export class ProjectService {
       ns = (
         await getNamespace({
           path: {
-            namespaceIdOrNs: `${settings.init.scope.project}/${projectId}`,
+            namespaceIdOrNs: `${settings.init.scope.project}/${project.id}`,
           },
         })
       )?.data;
@@ -197,8 +198,8 @@ export class ProjectService {
     if (!ns) {
       await createNamespace({
         body: {
-          name: `project-${projectId}`,
-          key: projectId,
+          name: `project-${project.id}`,
+          key: project.id,
           parent: settings.init.scope.project,
         },
       });
@@ -213,13 +214,13 @@ export class ProjectService {
         await createUser({
           body: {
             username: gear.id,
-            ns: `${settings.init.scope.project}/${projectId}`,
+            ns: `${settings.init.scope.project}/${project.id}`,
             nickname: gear.sn,
           },
         })
       ).data;
     }
-
+    const acl = this.gearService.buildAcl(gear.id, project.shortId);
     // 创建session
     const sessionRes = await createSession({
       body: {
@@ -227,6 +228,7 @@ export class ProjectService {
         key: gear.eid,
         client: gear.id,
         expireAt: new Date("2099-12-31"),
+        acl,
       },
     });
     return sessionRes.data;

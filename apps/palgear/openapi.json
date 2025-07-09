@@ -178,6 +178,63 @@
           "device-auth"
         ]
       }
+    },
+    "/palgear/v1/settings": {
+      "get": {
+        "operationId": "getSettings",
+        "summary": "",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "project settings.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectSettings"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device-auth"
+        ]
+      }
+    },
+    "/palgear/v1/@refresh": {
+      "post": {
+        "operationId": "refreshToken",
+        "summary": "",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshReqDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "201": {
+            "description": "refresh token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefreshTokenResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device-auth"
+        ]
+      }
     }
   },
   "info": {
@@ -346,6 +403,54 @@
           "timestamp",
           "recv_at",
           "send_at"
+        ]
+      },
+      "ProjectSettings": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Project settings"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "RefreshReqDto": {
+        "type": "object",
+        "properties": {
+          "sn": {
+            "type": "string",
+            "description": "sn"
+          },
+          "reqMilliSec": {
+            "type": "number",
+            "description": "时间戳 毫秒"
+          }
+        },
+        "required": [
+          "sn",
+          "reqMilliSec"
+        ]
+      },
+      "RefreshTokenResult": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "tokenExpireAt": {
+            "type": "string"
+          },
+          "gearId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "tokenExpireAt",
+          "gearId"
         ]
       }
     }

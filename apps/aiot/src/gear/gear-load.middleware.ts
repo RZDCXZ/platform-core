@@ -49,7 +49,7 @@ export class LoadGearMiddleware implements NestMiddleware {
     if (!gear) {
       throw new NotFoundException({
         code: errCodes.GEAR_NOT_FOUND,
-        message: `Gear ${gearId} not found.`,
+        message: `Gear ${gearId ?? searchCriteria} not found.`,
       });
     }
     lodash.set(req, "state.gear", gear);

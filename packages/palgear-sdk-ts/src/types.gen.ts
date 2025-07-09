@@ -31,11 +31,35 @@ export type PingResult = {
     send_at: number;
 };
 
+export type ProjectSettings = {
+    /**
+     * Project settings
+     */
+    data: string;
+};
+
+export type RefreshReqDto = {
+    /**
+     * sn
+     */
+    sn: string;
+    /**
+     * 时间戳 毫秒
+     */
+    reqMilliSec: number;
+};
+
 export type RefreshTokenDto = {
     /**
      * 授权 key
      */
     key: string;
+};
+
+export type RefreshTokenResult = {
+    token: string;
+    tokenExpireAt: string;
+    gearId: string;
 };
 
 export type Setup2Request = {
@@ -132,3 +156,15 @@ export type PingData = {
 export type PingResponse = (PingResult);
 
 export type PingError = unknown;
+
+export type GetSettingsResponse = (ProjectSettings);
+
+export type GetSettingsError = unknown;
+
+export type RefreshTokenData = {
+    body: RefreshReqDto;
+};
+
+export type RefreshTokenResponse = (unknown | RefreshTokenResult);
+
+export type RefreshTokenError = unknown;

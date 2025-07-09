@@ -1,5 +1,5 @@
 {
-  "hash": "2aa3bf798fa71e756d25f5bc8529dba1d54926d194ca2f3b1dc59cde2ab18791",
+  "hash": "5bec978962370de1ad12d7a1f8dc2fbe22e698c73cebaafc1ebaab7540f88677",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
@@ -2906,10 +2906,15 @@
           "isValid": {
             "type": "boolean",
             "description": "是否合法"
+          },
+          "eid": {
+            "type": "string",
+            "description": "设备 EID"
           }
         },
         "required": [
-          "isValid"
+          "isValid",
+          "eid"
         ]
       }
     }

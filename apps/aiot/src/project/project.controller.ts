@@ -205,10 +205,10 @@ export class ProjectController {
   })
   @Post(":projectKeyOrId/gears")
   async createGear(@Req() req: Request, @Body() createDto: CreateGearDto) {
-    const projectId = lodash.get(req, "state.project.id");
+    const project = lodash.get(req, "state.project") as Project;
     const createBy = lodash.get(req, "user.subject");
-    const gear = await this.gearService.create(projectId, createBy, createDto);
-    await this.projectService.resetSession(gear, projectId);
+    const gear = await this.gearService.create(project.id, createBy, createDto);
+    await this.projectService.resetSession(gear, project);
     return gear;
   }
 
@@ -331,12 +331,12 @@ export class ProjectController {
     @Param("gearId") gearId: string,
     @Body() updateDto: UpdateGearDto,
   ) {
-    const projectId = lodash.get(req, "state.project.id");
+    const project = lodash.get(req, "state.project") as Project;
     const oldGear = lodash.get(req, "state.gear") as Gear;
     const { eid, sn } = updateDto;
     const gear = await this.gearService.update(gearId, updateDto);
     if ((eid && eid !== oldGear.eid) || (sn && sn !== oldGear.sn)) {
-      await this.projectService.resetSession(gear, projectId);
+      await this.projectService.resetSession(gear, project);
     }
     return gear;
   }
@@ -517,8 +517,8 @@ export class ProjectController {
   @Post(":projectKeyOrId/gears/:gearId/@resetSession")
   async resetSession(@Req() req: Request) {
     const gear = lodash.get(req, "state.gear") as Gear;
-    const projectId = lodash.get(req, "state.project.id");
-    await this.projectService.resetSession(gear, projectId);
+    const project = lodash.get(req, "state.project") as Project;
+    await this.projectService.resetSession(gear, project);
   }
 
   /**
@@ -667,6 +667,9 @@ export class ProjectController {
       .createHmac("sha256", eid)
       .update(data)
       .digest("base64");
-    return { isValid: signature === serverSignature };
+    return {
+      isValid: signature === serverSignature,
+      eid,
+    };
   }
 }
