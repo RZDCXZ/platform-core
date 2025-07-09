@@ -34,6 +34,7 @@ export const mockUser = async (
   const mockUser: CreateUserDto = {
     username: `mock-${Math.random().toString(36).substring(4)}`,
     password: "Hai12345",
+    roles: ["sys:service"],
     ns: namespaceKey,
   };
   const userCreateResp = await createUser({ body: mockUser });

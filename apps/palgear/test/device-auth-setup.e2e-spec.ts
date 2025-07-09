@@ -1,3 +1,5 @@
+import fs from "fs";
+
 import { faker } from "@faker-js/faker";
 import {
   createProjectGear,
@@ -7,12 +9,13 @@ import {
 import { OnlyToken, restrictToken } from "@haivivi/auth-sdk-ts-fetch";
 import {
   createVirtualDevice,
-  VirtualDevice,
   unbindDevice,
+  VirtualDevice,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { EventEmitterModule } from "@nestjs/event-emitter";
+import { JwtModule } from "@nestjs/jwt";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
@@ -45,6 +48,16 @@ describe("device-auth-setup (e2e)", () => {
         DeviceAuthModule,
         EventEmitterModule.forRoot(),
         RedisModule,
+        JwtModule.register({
+          global: true,
+          privateKey: fs.readFileSync("ssl/private.key", "utf-8"),
+          publicKey: fs.readFileSync("ssl/public.key", "utf-8"),
+          signOptions: {
+            allowInsecureKeySizes: true,
+            algorithm: "RS256",
+            expiresIn: "60d",
+          },
+        }),
       ],
       providers: [
         {
@@ -123,7 +136,7 @@ describe("device-auth-setup (e2e)", () => {
 
     // 测试设备认证设置
     const deviceAuthRes = await request(app.getHttpServer())
-      .post("/device-auth/setup")
+      .post("/setup")
       .send({
         vid: virtualDevice.id,
         eid: device.eid,
@@ -132,6 +145,7 @@ describe("device-auth-setup (e2e)", () => {
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200);
+
     expect(deviceAuthRes).toBeDefined();
     const deviceAuth: DeviceAuth = deviceAuthRes.body;
     expect(deviceAuth.keyId).toBeDefined();
@@ -151,19 +165,18 @@ describe("device-auth-setup (e2e)", () => {
 
     // 测试刷新token
     const refreshRes = await request(app.getHttpServer())
-      .post("/device-auth/refresh-token")
+      .post("/refresh-token")
       .send({ key: deviceAuth.key })
       .set("Authorization", `Bearer ${deviceAuth.token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200);
+
     const refreshResult: DeviceAuth = refreshRes.body;
     expect(refreshResult.token).toBeDefined();
 
     // 测试ping接口
-    const pingRes = await request(app.getHttpServer())
-      .get("/device-auth/ping")
-      .expect(200);
+    const pingRes = await request(app.getHttpServer()).get("/ping").expect(200);
     expect(pingRes.body.recv_at).toBeDefined();
     expect(pingRes.body.send_at).toBeDefined();
 
@@ -230,6 +243,7 @@ describe("device-auth-setup (e2e)", () => {
       eid: faker.string.uuid(),
       sn: generateSn(),
     };
+
     await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,
@@ -242,7 +256,7 @@ describe("device-auth-setup (e2e)", () => {
 
     // 绑定设备
     const deviceAuthRes = await request(app.getHttpServer())
-      .post("/device-auth/setup")
+      .post("/setup")
       .send({
         vid: virtualDevice.id,
         eid: device.eid,
@@ -268,7 +282,7 @@ describe("device-auth-setup (e2e)", () => {
 
     // 校验解绑状态刷新token应该失败
     const refreshResUnbind = await request(app.getHttpServer())
-      .post("/device-auth/refresh-token")
+      .post("/refresh-token")
       .send({ key: deviceAuth.key })
       .set("Authorization", `Bearer ${deviceAuth.token}`)
       .set("Content-Type", "application/json")

@@ -1,12 +1,17 @@
 import { faker } from "@faker-js/faker";
 import { createProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
-import { OnlyToken, restrictToken } from "@haivivi/auth-sdk-ts-fetch";
+import {
+  createSession,
+  OnlyToken,
+  restrictToken,
+} from "@haivivi/auth-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { EventEmitterModule } from "@nestjs/event-emitter";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import { delay } from "@repo/ts-utils/helpers";
+import dayjs from "@repo/ts-utils/dayjs";
+import { delay, splitShortTimeSpan } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
 import request from "supertest";
 
@@ -220,13 +225,25 @@ describe("device-first-bind (e2e)", () => {
       eid: faker.string.uuid(),
       sn: generateSn(),
     };
-    await createProjectGear({
+    const gearRes = await createProjectGear({
       path: {
         projectKeyOrId: settings.aiot.project.key,
       },
       body: {
         eid: device.eid,
         sn: device.sn,
+      },
+    });
+
+    // 创建会话
+    const [spanK, unitK] = splitShortTimeSpan("2y");
+    await createSession({
+      body: {
+        uid: user.id,
+        key: gearRes.data.eid,
+        client: gearRes.data.id,
+        expireAt: dayjs().add(spanK, unitK).toDate(),
+        tokenExpiresIn: "6h",
       },
     });
 

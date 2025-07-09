@@ -160,23 +160,6 @@ export class DeviceAuthController {
       });
     }
 
-    // 校验虚拟设备所属用户是否与 token 中的用户一致
-    if (vd.uid !== session.user.id) {
-      await deleteSession({ path: { sessionId: session.id } });
-      throw new ForbiddenException({
-        code: errCodes.VIRTUAL_DEVICE_NOT_MATCH_USER,
-        message:
-          "Cannot refresh token: virtual device does not belong to the user.",
-        details: [
-          {
-            field: "key",
-            message:
-              "The virtual device is not associated with the current user.",
-          },
-        ],
-      });
-    }
-
     return {
       keyId: session.client,
       key: session.key,

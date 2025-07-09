@@ -1,5 +1,5 @@
 {
-  "hash": "bd040194d818651704378be44d2f0e6905bacdb4ffdba4614ee2cb0191435d8b",
+  "hash": "2aa3bf798fa71e756d25f5bc8529dba1d54926d194ca2f3b1dc59cde2ab18791",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
@@ -1482,20 +1482,12 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/gears/{gearId}/@sign-token": {
+    "/aiot/v1/projects/{projectKeyOrId}/gears/{searchCriteria}/@signToken": {
       "post": {
         "operationId": "createGearSignToken",
         "summary": "",
         "description": "create gear sign-token",
         "parameters": [
-          {
-            "name": "gearId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
           {
             "name": "projectKeyOrId",
             "required": true,
@@ -1516,6 +1508,37 @@
                 }
               }
             }
+          }
+        },
+        "tags": [
+          "projects"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/aiot/v1/projects/{projectKeyOrId}/gears/{gearId}/@resetSession": {
+      "post": {
+        "operationId": "resetSession",
+        "summary": "",
+        "description": "reset gear session",
+        "parameters": [
+          {
+            "name": "projectKeyOrId",
+            "required": true,
+            "in": "path",
+            "description": "Project key or id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The gear's session has been reset."
           }
         },
         "tags": [
@@ -1938,6 +1961,57 @@
                 }
               }
             }
+          }
+        },
+        "tags": [
+          "projects"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/aiot/v1/projects/{projectKeyOrId}/gears/{searchCriteria}/@verifyData": {
+      "post": {
+        "operationId": "verifyData",
+        "summary": "",
+        "description": "Verify signature",
+        "parameters": [
+          {
+            "name": "projectKeyOrId",
+            "required": true,
+            "in": "path",
+            "description": "Project key or id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifySignatureDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verify signature by raw body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifySignatureRes"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": ""
           }
         },
         "tags": [
@@ -2808,6 +2882,35 @@
             "description": "自定义数据"
           }
         }
+      },
+      "VerifySignatureDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "原生请求体数据"
+          },
+          "signature": {
+            "type": "string",
+            "description": "签名"
+          }
+        },
+        "required": [
+          "data",
+          "signature"
+        ]
+      },
+      "VerifySignatureRes": {
+        "type": "object",
+        "properties": {
+          "isValid": {
+            "type": "boolean",
+            "description": "是否合法"
+          }
+        },
+        "required": [
+          "isValid"
+        ]
       }
     }
   }

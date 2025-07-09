@@ -1,4 +1,12 @@
-import { createSession, refreshSession } from "@haivivi/auth-sdk-ts-fetch";
+import * as crypto from "crypto";
+
+import {
+  deleteSession,
+  deleteUser,
+  listSessions,
+  listUsers,
+  refreshSession,
+} from "@haivivi/auth-sdk-ts-fetch";
 import {
   Body,
   Controller,
@@ -11,7 +19,6 @@ import {
   Param,
   Patch,
   Post,
-  PreconditionFailedException,
   Put,
   Query,
   Req,
@@ -27,7 +34,6 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import dayjs from "@repo/ts-utils/dayjs";
-import { splitShortTimeSpan } from "@repo/ts-utils/helpers";
 import { lodash } from "@repo/ts-utils/lodash";
 import { Request, Response } from "express";
 
@@ -60,6 +66,10 @@ import { GearStateResult } from "src/gear/entities/gear-state-result.entity";
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { ListProjectsQuery } from "./dto/list-projects.dto";
 import { UpdateProjectDto } from "./dto/update-project.dto";
+import {
+  VerifySignatureDto,
+  VerifySignatureRes,
+} from "./dto/verify-signature.dto";
 import { Project } from "./entities/project.entity";
 import { ProjectService } from "./project.service";
 
@@ -197,7 +207,9 @@ export class ProjectController {
   async createGear(@Req() req: Request, @Body() createDto: CreateGearDto) {
     const projectId = lodash.get(req, "state.project.id");
     const createBy = lodash.get(req, "user.subject");
-    return await this.gearService.create(projectId, createBy, createDto);
+    const gear = await this.gearService.create(projectId, createBy, createDto);
+    await this.projectService.resetSession(gear, projectId);
+    return gear;
   }
 
   /**
@@ -315,10 +327,18 @@ export class ProjectController {
   })
   @Patch(":projectKeyOrId/gears/:gearId")
   async updateGear(
+    @Req() req: Request,
     @Param("gearId") gearId: string,
     @Body() updateDto: UpdateGearDto,
   ) {
-    return await this.gearService.update(gearId, updateDto);
+    const projectId = lodash.get(req, "state.project.id");
+    const oldGear = lodash.get(req, "state.gear") as Gear;
+    const { eid, sn } = updateDto;
+    const gear = await this.gearService.update(gearId, updateDto);
+    if ((eid && eid !== oldGear.eid) || (sn && sn !== oldGear.sn)) {
+      await this.projectService.resetSession(gear, projectId);
+    }
+    return gear;
   }
 
   /**
@@ -333,8 +353,26 @@ export class ProjectController {
     description: "Project key or id",
   })
   @Delete(":projectKeyOrId/gears/:gearId")
-  async deleteGear(@Param("gearId") gearId: string) {
+  async deleteGear(@Req() req: Request, @Param("gearId") gearId: string) {
+    const gear = lodash.get(req, "state.gear") as Gear;
     await this.gearService.delete(gearId);
+    const usersRes = await listUsers({
+      query: {
+        username: gear.id,
+        scope: [settings.init.scope.project],
+        _limit: 1,
+      },
+    });
+    for (const user of usersRes.data) {
+      await deleteUser({ path: { userId: user.id } });
+      const sessionRes = await listSessions({ query: { uid: user.id } });
+      const sessions = sessionRes.data;
+      await Promise.all(
+        sessions.map(async (session) => {
+          await deleteSession({ path: { sessionId: session.id } });
+        }),
+      );
+    }
   }
 
   /**
@@ -448,42 +486,39 @@ export class ProjectController {
     type: "string",
     description: "Project key or id",
   })
-  @Post(":projectKeyOrId/gears/:gearId/@sign-token")
-  async createSignToken(@Req() req: Request, @Param("gearId") gearId: string) {
-    const project = lodash.get(req, "state.project") as Project;
+  @Post(":projectKeyOrId/gears/:searchCriteria/@signToken")
+  async createSignToken(@Req() req: Request) {
     const gear = lodash.get(req, "state.gear") as Gear;
-
-    const { bindTo } = gear;
-    if (!bindTo) {
-      throw new PreconditionFailedException(
-        `The gear ${gear.id} is not bind with any user`,
-      );
-    }
-    // 创建 MQTT ACL
-    const acl = this.gearService.buildAcl(gear.id, project.shortId);
-    const [spanK, unitK] = splitShortTimeSpan(settings.gear.sessionExpiresIn);
-
-    const sessionResp = await createSession({
-      body: {
-        uid: bindTo,
-        client: gearId,
-        acl,
-        expireAt: dayjs().add(spanK, unitK).toDate(),
-        tokenExpiresIn: settings.gear.tokenExpiresIn,
-      },
-    });
-    const sessionData = sessionResp.data;
-
     const refreshResp = await refreshSession({
-      body: { key: sessionData.key },
+      body: { key: gear.eid },
     });
     const refreshData = refreshResp.data;
     return {
       keyId: gear.id,
-      key: sessionData.key,
+      key: refreshData.key,
       token: refreshData.token,
       expiryUnixSec: dayjs(refreshData.tokenExpireAt).unix(),
     };
+  }
+
+  /**
+   * reset gear session
+   */
+  @ApiOperation({ operationId: "resetSession" })
+  @ApiNoContentResponse({
+    description: "The gear's session has been reset.",
+  })
+  @ApiParam({
+    name: "projectKeyOrId",
+    type: "string",
+    description: "Project key or id",
+  })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post(":projectKeyOrId/gears/:gearId/@resetSession")
+  async resetSession(@Req() req: Request) {
+    const gear = lodash.get(req, "state.gear") as Gear;
+    const projectId = lodash.get(req, "state.project.id");
+    await this.projectService.resetSession(gear, projectId);
   }
 
   /**
@@ -608,5 +643,30 @@ export class ProjectController {
   @Delete(":projectKeyOrId/agents/:agentId")
   async deleteAgent(@Param("agentId") agentId: string) {
     return this.agentService.delete(agentId);
+  }
+
+  /**
+   * Verify signature
+   */
+  @ApiOperation({ operationId: "verifyData" })
+  @ApiOkResponse({
+    description: "Verify signature by raw body",
+    type: VerifySignatureRes,
+  })
+  @ApiParam({
+    name: "projectKeyOrId",
+    type: "string",
+    description: "Project key or id",
+  })
+  @Post(":projectKeyOrId/gears/:searchCriteria/@verifyData")
+  async verifyData(@Req() req: Request, @Body() body: VerifySignatureDto) {
+    const gear = lodash.get(req, "state.gear") as Gear;
+    const { eid } = gear;
+    const { signature, data } = body;
+    const serverSignature = crypto
+      .createHmac("sha256", eid)
+      .update(data)
+      .digest("base64");
+    return { isValid: signature === serverSignature };
   }
 }

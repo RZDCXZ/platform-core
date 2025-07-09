@@ -1,5 +1,5 @@
 import { OmitType } from "@nestjs/swagger";
-import { IsMongoId, IsNotEmpty } from "class-validator";
+import { IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
 
 import { SessionDoc } from "../entities/session.entity";
 
@@ -13,4 +13,11 @@ export class CreateSessionDto extends OmitType(SessionDoc, [
   @IsNotEmpty()
   @IsMongoId()
   uid: string;
+
+  /**
+   * refresh token key
+   */
+  @IsOptional()
+  @IsString()
+  key?: string;
 }

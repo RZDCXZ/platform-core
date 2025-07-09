@@ -1,8 +1,21 @@
+import {
+  createNamespace,
+  createSession,
+  createUser,
+  deleteSession,
+  getNamespace,
+  listSessions,
+  listUsers,
+  Namespace,
+  User,
+} from "@haivivi/auth-sdk-ts-fetch";
 import { Injectable, InternalServerErrorException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { isObjectIdOrHexString, Model } from "mongoose";
 
+import { settings } from "src/config";
 import { CounterService } from "src/counter";
+import { Gear } from "src/gear";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateProjectDto } from "./dto/create-project.dto";
@@ -130,5 +143,92 @@ export class ProjectService {
     }
 
     throw new InternalServerErrorException("Generate shortId failed");
+  }
+
+  async createScope() {
+    try {
+      await getNamespace({
+        path: {
+          namespaceIdOrNs: settings.init.scope.project,
+        },
+      });
+    } catch (error) {
+      await createNamespace({
+        body: {
+          name: "aiot init",
+          key: settings.init.scope.project,
+          parent: null,
+        },
+      });
+    }
+  }
+
+  async resetSession(gear: Gear, projectId: string) {
+    // 删除所有使用gearId创建的session
+    const usersRes = await listUsers({
+      query: {
+        username: gear.id,
+        scope: [settings.init.scope.project],
+        _limit: 1,
+      },
+    });
+    const users = usersRes.data;
+    for (const user of users) {
+      const sessionRes = await listSessions({ query: { uid: user.id } });
+      const sessions = sessionRes.data;
+      await Promise.all(
+        sessions.map(async (session) => {
+          await deleteSession({ path: { sessionId: session.id } });
+        }),
+      );
+    }
+
+    let ns: Namespace;
+    // 检查或创建对应project的namespace
+    try {
+      ns = (
+        await getNamespace({
+          path: {
+            namespaceIdOrNs: `${settings.init.scope.project}/${projectId}`,
+          },
+        })
+      )?.data;
+    } catch (error) {}
+    if (!ns) {
+      await createNamespace({
+        body: {
+          name: `project-${projectId}`,
+          key: projectId,
+          parent: settings.init.scope.project,
+        },
+      });
+    }
+
+    // 检查或创建user
+    let user: User;
+    if (users.length) {
+      user = users[0];
+    } else {
+      user = (
+        await createUser({
+          body: {
+            username: gear.id,
+            ns: `${settings.init.scope.project}/${projectId}`,
+            nickname: gear.sn,
+          },
+        })
+      ).data;
+    }
+
+    // 创建session
+    const sessionRes = await createSession({
+      body: {
+        uid: user.id,
+        key: gear.eid,
+        client: gear.id,
+        expireAt: new Date("2099-12-31"),
+      },
+    });
+    return sessionRes.data;
   }
 }

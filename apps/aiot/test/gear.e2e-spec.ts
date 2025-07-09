@@ -2,6 +2,7 @@ import { faker } from "@faker-js/faker";
 import {
   client,
   createNamespace,
+  createSession,
   createUser,
   CreateUserDto,
   deleteUser,
@@ -14,6 +15,8 @@ import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import dayjs from "@repo/ts-utils/dayjs";
+import { splitShortTimeSpan } from "@repo/ts-utils/helpers";
 import { Connection, Types } from "mongoose";
 import request from "supertest";
 
@@ -142,16 +145,28 @@ describe("Gear crud (e2e)", () => {
       sn: faker.lorem.words(),
     });
 
-    // bindTo 不存在时，返回 412
+    // bindTo 不存在时，返回 404
     await request(app.getHttpServer())
-      .post(`/projects/${project.key}/gears/${gear.id}/@sign-token`)
+      .post(`/projects/${project.key}/gears/${gear.id}/@signToken`)
       .set("Authorization", `Bearer ${token}`)
-      .expect(412);
+      .expect(404);
+
+    // 创建会话
+    const [spanK, unitK] = splitShortTimeSpan("2y");
+    await createSession({
+      body: {
+        uid: user.id,
+        key: gear.eid,
+        client: gear.id,
+        expireAt: dayjs().add(spanK, unitK).toDate(),
+        tokenExpiresIn: "6h",
+      },
+    });
 
     // 绑定用户
     await gearService.update(gear.id, { bindTo: user.id });
     const resp = await request(app.getHttpServer())
-      .post(`/projects/${project.key}/gears/${gear.id}/@sign-token`)
+      .post(`/projects/${project.key}/gears/${gear.id}/@signToken`)
       .set("Authorization", `Bearer ${token}`)
       .expect(201);
 
