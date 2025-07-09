@@ -170,7 +170,6 @@ export class ProjectService {
       query: {
         username: gear.id,
         scope: [settings.init.scope.project],
-        _limit: 1,
       },
     });
     const users = usersRes.data;

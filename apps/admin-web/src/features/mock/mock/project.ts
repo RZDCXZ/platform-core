@@ -1,5 +1,5 @@
 import { fakerZH_CN as faker } from '@faker-js/faker';
-import { max, range } from 'lodash';
+import { range } from 'lodash';
 
 import { aiot, pms } from 'src/services';
 
@@ -9,6 +9,9 @@ export const cookProjects = async (count: number = 11) => {
   const users = await getUsersWithToken();
   const devicesResp = await pms.listDevices({ _limit: 1000 });
   const devices = devicesResp.data;
+
+  // 用于全局去重
+  const usedDeviceEids = new Set<string>();
 
   await Promise.all(
     range(count).map(async () => {
@@ -29,17 +32,21 @@ export const cookProjects = async (count: number = 11) => {
 
       const project = res.data;
 
-      const ds = faker.helpers.arrayElements(devices, {
+      // 过滤掉已用过的 device
+      const availableDevices = devices.filter((d) => !usedDeviceEids.has(d.eid));
+      const ds = faker.helpers.arrayElements(availableDevices, {
         min: 2,
-        max: max([devices.length, 11]),
+        max: Math.min(availableDevices.length, 11),
       });
 
       for (let i = 0; i < ds.length; i++) {
         const device = ds[i];
+        usedDeviceEids.add(device.eid); // 标记为已用
+        console.log(`Creating gear for device: ${device.eid}`);
         const gearResp = await aiot.createProjectGear({
           projectKeyOrId: project.key,
           body: {
-            eid: device.eid,
+            eid: device.eid + `-${project.key}`,
             sn: device.sn,
           },
         });
