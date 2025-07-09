@@ -64,9 +64,10 @@ export class DigitalContentDraftService {
   }
   create(createDto: CreateDigitalContentDraftDto) {
     this.checkperms(createDto);
-    const createdDigitalContentDraft = new this.digitalContentDraftModel(
-      createDto,
-    );
+    const createdDigitalContentDraft = new this.digitalContentDraftModel({
+      ...createDto,
+      status: DigitalContentDraftStatus.PENDING,
+    });
     return createdDigitalContentDraft.save();
   }
 
