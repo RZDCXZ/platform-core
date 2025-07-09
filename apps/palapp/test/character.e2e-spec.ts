@@ -4,12 +4,7 @@ import {
   deleteProjectGear,
   Gear,
 } from "@haivivi/aiot-sdk-ts-fetch";
-import {
-  createSession,
-  deleteSession,
-  deleteUser,
-  Session,
-} from "@haivivi/auth-sdk-ts-fetch";
+import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   AccessPolicy,
   bindDevice,
@@ -38,8 +33,6 @@ import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
-import { splitShortTimeSpan } from "@repo/ts-utils/helpers";
 import memcachedStore from "cache-manager-memcached-store";
 import MemCache from "memcache-pp";
 import { Connection } from "mongoose";
@@ -76,7 +69,6 @@ describe("Character (e2e)", () => {
   let accessPolicy1: AccessPolicy;
   let accessPolicy2: AccessPolicy;
   let accessPolicy3: AccessPolicy;
-  let session: Session;
   const device = {
     eid: faker.string.uuid(),
     sn: generateSn(),
@@ -188,19 +180,6 @@ describe("Character (e2e)", () => {
       },
     });
     gear = gearResp.data;
-
-    // 创建会话
-    const [spanK, unitK] = splitShortTimeSpan("2y");
-    const sessionRes = await createSession({
-      body: {
-        uid: user.id,
-        key: gear.eid,
-        client: gear.id,
-        expireAt: dayjs().add(spanK, unitK).toDate(),
-        tokenExpiresIn: "6h",
-      },
-    });
-    session = sessionRes.data;
 
     await bindDevice({
       path: {
@@ -336,7 +315,6 @@ describe("Character (e2e)", () => {
           accessPolicyId: accessPolicy3.id,
         },
       });
-      await deleteSession({ path: { sessionId: session.id } });
     } catch (error) {
       console.error(error);
     }
