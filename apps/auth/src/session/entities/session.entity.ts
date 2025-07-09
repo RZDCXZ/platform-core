@@ -36,7 +36,7 @@ export class SessionDoc {
    */
   @IsNotEmpty()
   @IsString()
-  @Prop()
+  @Prop({ unique: true })
   key: string;
 
   /**
