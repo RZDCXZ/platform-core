@@ -101,3 +101,19 @@ export function toFriendlyTimeFormat(time: string, limit?: { unit: TimeUnit; len
   }
   return dayjs(time).fromNow();
 }
+
+/**
+ * 将毫秒数转为“X分X秒X毫秒”字符串
+ * @param ms 毫秒数
+ * @returns 例如 "2分3秒456毫秒"
+ */
+export function msToTimeString(ms: number): string {
+  const minutes = Math.floor(ms / 60000);
+  const seconds = Math.floor((ms % 60000) / 1000);
+  const milliseconds = ms % 1000;
+  let result = '';
+  if (minutes) result += `${minutes}分`;
+  if (seconds) result += `${seconds}秒`;
+  if (milliseconds || (!minutes && !seconds)) result += `${milliseconds}毫秒`;
+  return result;
+}

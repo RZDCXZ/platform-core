@@ -2,6 +2,10 @@
 import { TeamOutlined } from '@ant-design/icons';
 import { Navigate } from 'react-router-dom';
 
+import DigitalContentDraftDebugPage from 'src/containers/portal/digital-content-draft/digital-content-draft-debug.page';
+import DigitalContentDraftInfoPage from 'src/containers/portal/digital-content-draft/digital-content-draft-info.page';
+import DigitalContentDraftDetailLayout from 'src/containers/portal/digital-content-draft/digital-content-draft.detail.layout';
+import DigitalContentDraftListPage from 'src/containers/portal/digital-content-draft/digital-content-draft.list.page';
 import PartnerDebugPage from 'src/containers/portal/partner/partner-debug.page';
 import PartnerInfoPage from 'src/containers/portal/partner/partner-info.page';
 import PartnerListPage from 'src/containers/portal/partner/partner-list.page';
@@ -55,6 +59,11 @@ const resourcePolicyEntires: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <ResourcePolicyInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <ResourcePolicyDebugPage /> },
+];
+const digitalContentDraftEntires: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <DigitalContentDraftInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <DigitalContentDraftDebugPage /> },
 ];
 export const portalEntries: Entry[] = [
   {
@@ -282,6 +291,20 @@ export const portalEntries: Entry[] = [
                 element: <ResourcePolicyEditorPage />,
               },
             ],
+          },
+        ],
+      },
+      {
+        title: '数字内容评审',
+        path: 'digital-content-draft',
+        isLeaf: true,
+        children: [
+          { index: true, element: <DigitalContentDraftListPage /> },
+          {
+            path: ':id',
+            title: '数字内容评审详情',
+            element: <DigitalContentDraftDetailLayout entities={digitalContentDraftEntires} />,
+            children: digitalContentDraftEntires,
           },
         ],
       },

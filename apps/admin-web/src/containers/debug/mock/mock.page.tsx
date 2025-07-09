@@ -49,6 +49,7 @@ import {
 } from 'src/features/mock';
 import { cookChatTopics } from 'src/features/mock/mock/chat-topics';
 import { cookDeviceLogBackups } from 'src/features/mock/mock/device-log-backup';
+import { cookDigitalContentDraft } from 'src/features/mock/mock/digital-content-draft';
 import { cookDiscountOrderTickets } from 'src/features/mock/mock/discount-order-ticket';
 import { cookFigurines } from 'src/features/mock/mock/figurine';
 import { cookFigurineCards } from 'src/features/mock/mock/figurine-card';
@@ -210,6 +211,12 @@ const initState: State = {
       name: '初始化资源访问策略',
       status: 'waiting',
       handle: cookResourcePolicy,
+    },
+    {
+      id: 'init-digital-content-draft',
+      name: '初始化数字内容评审',
+      status: 'waiting',
+      handle: cookDigitalContentDraft,
     },
     {
       id: 'init-portal-website-config',

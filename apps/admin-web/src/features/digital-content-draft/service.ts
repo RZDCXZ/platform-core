@@ -1,0 +1,113 @@
+import { DigitalContentDraft as BaseDigitalContentDraft } from '@haivivi/portal-sdk-ts-fetch';
+
+import { portalClient } from 'src/lib/sdk';
+import { IResponsePaginated } from 'src/types/actions';
+
+import { toDigitalContentDraft } from './dto';
+import {
+  CreateDigitalContentDraftDto,
+  DigitalContentDraft,
+  ListDigitalContentDraftQuery,
+  UpdateDigitalContentDraftDto,
+} from './types';
+
+/**
+ * 列出数字内容评审
+ * @param query - 查询条件
+ * @returns 数字内容评审列表
+ */
+export async function listDigitalContentDraft(
+  query: ListDigitalContentDraftQuery = {}
+): Promise<IResponsePaginated<DigitalContentDraft>> {
+  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const res = await portalClient.get<BaseDigitalContentDraft[]>({
+    url: '/digitalContentDrafts',
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...filter,
+    },
+  });
+  const _total = res.response.headers.get('x-total-count');
+  const data = res.data as BaseDigitalContentDraft[];
+  return {
+    result: data.map(toDigitalContentDraft),
+    total: _total !== null ? Number(_total) : 0,
+  };
+}
+
+/**
+ * 创建数字内容评审
+ * @param dto - 数字内容评审属性
+ */
+export async function createDigitalContentDraft(dto: CreateDigitalContentDraftDto): Promise<DigitalContentDraft> {
+  try {
+    const res = await portalClient.post<BaseDigitalContentDraft>({
+      url: `/digitalContentDrafts`,
+      body: dto as unknown as Record<string, unknown>,
+    });
+    return toDigitalContentDraft(res.data);
+  } catch (error) {
+    console.error('Failed to create digitalContentDraft:', error);
+    throw error;
+  }
+}
+
+/**
+ * 删除数字内容评审
+ * @param id - ID
+ */
+export async function deleteDigitalContentDraft(id: string): Promise<void> {
+  try {
+    await portalClient.delete({
+      url: `/digitalContentDrafts/${id}`,
+      path: {
+        digitalContentDraftId: id,
+      },
+    });
+    console.log(`DigitalContentDraft with ID ${id} deleted successfully.`);
+  } catch (error) {
+    console.error('Failed to delete digitalContentDraft:', error);
+    throw error;
+  }
+}
+
+/**
+ * 更新数字内容评审
+ * @param id - ID
+ * @param dto - 数字内容评审属性
+ */
+export async function updateDigitalContentDraft(
+  id: string,
+  dto: UpdateDigitalContentDraftDto
+): Promise<DigitalContentDraft> {
+  try {
+    const res = await portalClient.patch<BaseDigitalContentDraft>({
+      url: `/digitalContentDrafts/${id}`,
+      path: {
+        digitalContentDraftId: id,
+      },
+      body: dto as Record<string, unknown>,
+    });
+    return toDigitalContentDraft(res.data);
+  } catch (error) {
+    console.error('Failed to update digitalContentDraft:', error);
+    throw error;
+  }
+}
+
+/**
+ * 获取数字内容评审详情
+ * @param id - ID
+ * @returns 数字内容评审详情
+ */
+export async function getDigitalContentDraft(id: string): Promise<DigitalContentDraft | undefined> {
+  const res = await portalClient.get<BaseDigitalContentDraft>({
+    url: `/digitalContentDrafts/${id}`,
+    path: {
+      digitalContentDraftId: id,
+    },
+  });
+  return toDigitalContentDraft(res.data);
+}
