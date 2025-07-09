@@ -1,9 +1,13 @@
-import { Spin } from 'antd';
+import { message, Spin } from 'antd';
 import { useEffect, useState } from 'react';
-import { Outlet, UIMatch, useMatches, useParams } from 'react-router-dom';
+import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
 
 import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import { DigitalContentDraft, getDigitalContentDraft } from 'src/features/digital-content-draft';
+import {
+  deleteDigitalContentDraft,
+  DigitalContentDraft,
+  getDigitalContentDraft,
+} from 'src/features/digital-content-draft';
 import { ymdhms } from 'src/lib/lang/time';
 import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
 
@@ -14,7 +18,7 @@ type DigitalContentDraftDetailLayoutProps = {
 const DigitalContentDraftDetailLayout: React.FC<DigitalContentDraftDetailLayoutProps> = ({ entities }) => {
   const matches = useMatches() as UIMatch<any, RouteHandle>[];
   const { id } = useParams();
-
+  const navigate = useNavigate();
   const [loading, setLoading] = useState<boolean>(true);
   const [data, setData] = useState<DigitalContentDraft>();
   const getDigitalContentDraftDetail = async () => {
@@ -31,6 +35,11 @@ const DigitalContentDraftDetailLayout: React.FC<DigitalContentDraftDetailLayoutP
 
   // 请求未结束
   if (loading) return <Spin />;
+  const handleDelete = async (id: string) => {
+    await deleteDigitalContentDraft(id);
+    message.success('删除成功');
+    navigate('/portal/digital-content-draft');
+  };
   const operators: OperatorProps[] = [
     {
       label: '编辑',
@@ -45,7 +54,7 @@ const DigitalContentDraftDetailLayout: React.FC<DigitalContentDraftDetailLayoutP
       label: '修改评审人',
     },
     {
-      customOp: <DeleteOperator />,
+      customOp: <DeleteOperator func={() => handleDelete(id)} />,
     },
   ];
   return (
