@@ -2,6 +2,7 @@ import {
   createGearSignToken,
   Gear,
   getProject,
+  getProjectGear,
   getProjectGearBySn,
   verifyData,
   VerifySignatureRes,
@@ -11,6 +12,7 @@ import {
   bindDevice,
   getVirtualDevice,
   getVirtualDeviceByGearId,
+  unbindDevice,
   VirtualDevice,
 } from "@haivivi/pal-sdk-ts-fetch";
 import {
@@ -46,6 +48,7 @@ import { Public, RequestWithPassport } from "src/auth";
 import { errCodes } from "src/common";
 import { settings } from "src/config";
 
+import { BindDeviceDto } from "./dto/bind-device.dto";
 import { ProjectSettings } from "./dto/project-settings.entity";
 import { RefreshTokenDto } from "./dto/refresh-token.dto";
 import { RefreshReqDto, RefreshTokenResult } from "./dto/refresh.dto";
@@ -505,5 +508,125 @@ export class DeviceAuthController {
       tokenExpireAt: dayjs(session.tokenExpireAt).unix(),
       gearId: session.user.username,
     };
+  }
+  /**
+   * 绑定设备
+   *
+   * @param bindDto - 绑定设备需要的参数
+   */
+  @ApiOperation({ operationId: "bind" })
+  @Post("@bind")
+  @HttpCode(204)
+  async bindDevice(
+    @Request() req: RequestWithPassport,
+    @Body() bindDto: BindDeviceDto,
+  ) {
+    const { uname: gearId } = req.user;
+    const { uat, vid } = bindDto;
+    const projectKey = settings.aiot.project.key;
+    let uid: string | undefined;
+    let virtualDevice: VirtualDevice | undefined;
+    //1. 验证uat是否有效
+    try {
+      const verify = await this.jwtService.verify(uat);
+      uid = verify.sub;
+    } catch (error) {
+      throw new UnauthorizedException({
+        code: errCodes.UNAUTHORIZED,
+        message: `uat ${uat} is invalid`,
+        detail: [
+          {
+            field: "uat",
+            message: `uat ${uat} is invalid`,
+          },
+        ],
+      });
+    }
+    //2. 验证虚拟设备是否存在
+    try {
+      const virtualDeviceRes = await getVirtualDevice({
+        path: { virtualDeviceId: vid },
+      });
+      virtualDevice = virtualDeviceRes.data;
+    } catch (error) {
+      throw new NotFoundException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
+        message: `Virtual device ${vid} not found`,
+        details: [
+          {
+            field: "vid",
+            message: `Virtual device ${vid} not found`,
+          },
+        ],
+      });
+    }
+
+    //3. 验证用户和虚拟设备是否匹配
+    if (uid !== virtualDevice.uid) {
+      throw new UnauthorizedException({
+        code: errCodes.USER_NOT_MATCH,
+        message: `User token not match virtual device ${vid}`,
+        details: [
+          {
+            field: "vid",
+            message: `User token not match virtual device ${vid}`,
+          },
+        ],
+      });
+    }
+    //4. 验证设备是否存在
+    try {
+      const gearRes = await getProjectGear({
+        path: {
+          projectKeyOrId: projectKey,
+          gearId,
+        },
+      });
+      const { eid } = gearRes.data as Gear;
+      await bindDevice({
+        path: { virtualDeviceId: vid },
+        body: { eid },
+      });
+    } catch (error) {
+      throw new NotFoundException({
+        code: errCodes.GEAR_NOT_FOUND,
+        message: `Gear eid for  ${gearId} not found`,
+        detail: [
+          {
+            field: "eid",
+            message: `Gear eid for ${gearId} not found`,
+          },
+        ],
+      });
+    }
+  }
+  /**
+   * 解绑设备
+   *
+   */
+  @ApiOperation({ operationId: "unbind" })
+  @Post("@unbind")
+  @HttpCode(204)
+  async unBindDevice(@Request() req: RequestWithPassport) {
+    const { uname: gearId } = req.user;
+    let virtualDevice: VirtualDevice | undefined;
+
+    //1. 验证虚拟设备是否存在
+    try {
+      const virtualDeviceRes = await getVirtualDeviceByGearId({
+        path: { gearId },
+      });
+      virtualDevice = virtualDeviceRes.data;
+    } catch (error) {
+      throw new NotFoundException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
+        message: `Virtual device not found by gearId ${gearId}`,
+      });
+    }
+
+    //2. 设备解绑
+    await unbindDevice({
+      path: { virtualDeviceId: virtualDevice.id },
+    });
   }
 }

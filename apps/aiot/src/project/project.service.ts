@@ -223,6 +223,7 @@ export class ProjectService {
             username: gear.id,
             ns: `${settings.init.scope.project}/${project.id}`,
             nickname: gear.sn,
+            roles: ["biz:bubblepal-gear"],
           },
         })
       ).data;

@@ -14,7 +14,7 @@ import { settings } from "src/config";
 const rootDir = __dirname + "/../../";
 
 @Injectable()
-export class PalAccessControlGuard extends AccessControlGuard {
+export class PalGearAccessControlGuard extends AccessControlGuard {
   constructor(
     reflector: Reflector,
     accessControlService: AccessControlService,

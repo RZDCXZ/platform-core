@@ -235,6 +235,48 @@
           "device-auth"
         ]
       }
+    },
+    "/palgear/v1/@bind": {
+      "post": {
+        "operationId": "bind",
+        "summary": "",
+        "description": "绑定设备",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BindDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "device-auth"
+        ]
+      }
+    },
+    "/palgear/v1/@unbind": {
+      "post": {
+        "operationId": "unbind",
+        "summary": "",
+        "description": "解绑设备",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "device-auth"
+        ]
+      }
     }
   },
   "info": {
@@ -451,6 +493,23 @@
           "token",
           "tokenExpireAt",
           "gearId"
+        ]
+      },
+      "BindDeviceDto": {
+        "type": "object",
+        "properties": {
+          "vid": {
+            "type": "string",
+            "description": "虚拟设备 ID"
+          },
+          "uat": {
+            "type": "string",
+            "description": "用户 token"
+          }
+        },
+        "required": [
+          "vid",
+          "uat"
         ]
       }
     }
