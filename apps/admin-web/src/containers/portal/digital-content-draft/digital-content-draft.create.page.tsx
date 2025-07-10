@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 
+import { CommonUploader, MultiSourceUploader, MultiSourceUploadFile } from 'src/components/uploader';
 import { createDigitalContentDraft, CreateDigitalContentDraftDto } from 'src/features/digital-content-draft';
 
 const Header = styled.div`
@@ -67,29 +68,33 @@ const DigitalContentDraftCreatePage = () => {
           <Form.Item label="数字内容名字" name="title">
             <Input placeholder="请输入数字内容名字" allowClear />
           </Form.Item>
-          <Form.Item label="封面图 URL" name={['audioTrackMetadata', 'coverUrl']}>
-            <Input placeholder="请输入封面图 URL" allowClear />
+          <Form.Item label="封面图" name={['audioTrackMetadata', 'coverUrl']}>
+            <CommonUploader dir="digital-content-draft" maxFiles={1} />
           </Form.Item>
 
-          <Form.Item
-            label="音频 URL"
-            name="url"
-            rules={[
-              { required: true, message: '请输入音频 URL' },
-              {
-                validator: (_, value) => {
-                  if (!value) return Promise.resolve();
-                  // 支持的音频格式
-                  const audioExt = /\.(mp3|wav|aac|flac|ogg|m4a)(\?.*)?$/i;
-                  if (!audioExt.test(value)) {
-                    return Promise.reject('请输入有效的音频文件链接');
-                  }
-                  return Promise.resolve();
-                },
-              },
-            ]}
-          >
-            <Input placeholder="请输入音频 URL" allowClear />
+          <Form.Item label="音频" name="url" rules={[{ required: true, message: '请上传音频' }]}>
+            <MultiSourceUploader
+              onlyUrl={false}
+              onError={(error) => {
+                message.warning(error);
+              }}
+              onChange={(newValue: MultiSourceUploadFile) => {
+                if (!newValue) return;
+                form.setFieldsValue({ url: newValue.url });
+                // 新增：获取音频时长
+                if (newValue.url) {
+                  const audio = new Audio(newValue.url);
+                  audio.addEventListener('loadedmetadata', () => {
+                    const durationMs = Math.round(audio.duration * 1000);
+                    const prev = form.getFieldValue('audioTrackMetadata') || {};
+                    form.setFieldsValue({ audioTrackMetadata: { ...prev, durationMillisec: durationMs } });
+                  });
+                }
+              }}
+              dir="digital-content-draft"
+              maxFiles={1}
+              fileType="audio"
+            />
           </Form.Item>
           <Form.Item label="总时长 / 毫秒（ms）" name={['audioTrackMetadata', 'durationMillisec']}>
             <InputNumber placeholder="请输入总时长" style={{ width: '100%' }} min={0} />
