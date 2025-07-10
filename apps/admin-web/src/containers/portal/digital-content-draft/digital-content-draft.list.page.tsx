@@ -2,6 +2,7 @@ import { Empty, MenuProps } from 'antd';
 import dayjs from 'dayjs';
 import { isArray } from 'lodash';
 import React, { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { AdTable } from 'src/components/antd/ad-table';
 import { SearchForm } from 'src/components/antd/search-form';
@@ -41,6 +42,7 @@ const toQuery = (props: SearchValues): ListDigitalContentDraftQuery => {
 };
 
 const DigitalContentDraftListPage: React.FC = () => {
+  const navigate = useNavigate();
   const [search, setSearch] = useSearch<ListDigitalContentDraft>({
     sort: '-createAt',
   });
@@ -74,7 +76,9 @@ const DigitalContentDraftListPage: React.FC = () => {
       key: '1',
       label: (
         // eslint-disable-next-line jsx-a11y/anchor-is-valid
-        <a rel="noopener noreferrer">音频</a>
+        <a rel="noopener noreferrer" onClick={() => navigate(`/portal/digital-content-draft/new`)}>
+          音频
+        </a>
       ),
     },
     {

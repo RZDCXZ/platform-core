@@ -7,6 +7,7 @@ import DigitalContentDraftChangeStatusPage from 'src/containers/portal/digital-c
 import DigitalContentDraftDebugPage from 'src/containers/portal/digital-content-draft/digital-content-draft-debug.page';
 import EditAnnotation from 'src/containers/portal/digital-content-draft/digital-content-draft-edit-annotation.page';
 import DigitalContentDraftInfoPage from 'src/containers/portal/digital-content-draft/digital-content-draft-info.page';
+import DigitalContentDraftCreatePage from 'src/containers/portal/digital-content-draft/digital-content-draft.create.page';
 import DigitalContentDraftDetailLayout from 'src/containers/portal/digital-content-draft/digital-content-draft.detail.layout';
 import DigitalContentDraftListPage from 'src/containers/portal/digital-content-draft/digital-content-draft.list.page';
 import PartnerDebugPage from 'src/containers/portal/partner/partner-debug.page';
@@ -309,6 +310,7 @@ export const portalEntries: Entry[] = [
             element: <DigitalContentDraftDetailLayout entities={digitalContentDraftEntires} />,
             children: digitalContentDraftEntires,
           },
+          { path: 'new', title: '新建', element: <DigitalContentDraftCreatePage /> },
           {
             path: 'edit-assignee',
             children: [

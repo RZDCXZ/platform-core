@@ -1,0 +1,129 @@
+import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import styled from 'styled-components';
+
+import { createDigitalContentDraft, CreateDigitalContentDraftDto } from 'src/features/digital-content-draft';
+
+const Header = styled.div`
+  width: calc(100% + 48px);
+  margin: -24px -24px 24px -24px;
+  padding: 24px;
+  background-color: white;
+  .title {
+    font-size: 20px;
+    font-weight: 650;
+  }
+`;
+
+const Body = styled.div`
+  width: 100%;
+  background: white;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+`;
+
+const DigitalContentDraftCreatePage = () => {
+  const navigate = useNavigate();
+
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const onSuccess = () => {
+    message.success('创建成功');
+    navigate(`/portal/digital-content-draft`, { replace: true });
+  };
+
+  const handleFinished = async (values: CreateDigitalContentDraftDto) => {
+    setLoading(true);
+    try {
+      await createDigitalContentDraft({ ...values, type: 'AUDIO_TRACK' });
+      onSuccess();
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const [form] = Form.useForm();
+
+  if (loading) return <Spin />;
+
+  return (
+    <>
+      <Header>
+        <div className="title">{'编辑数字内容评审'}</div>
+      </Header>
+      <Body>
+        <Form
+          disabled={loading}
+          form={form}
+          style={{ width: 800 }}
+          labelCol={{ span: 5 }}
+          wrapperCol={{ span: 19 }}
+          onFinish={handleFinished}
+        >
+          <Form.Item label="数字内容名字" name="title">
+            <Input placeholder="请输入数字内容名字" allowClear />
+          </Form.Item>
+          <Form.Item label="封面图 URL" name={['audioTrackMetadata', 'coverUrl']}>
+            <Input placeholder="请输入封面图 URL" allowClear />
+          </Form.Item>
+
+          <Form.Item
+            label="音频 URL"
+            name="url"
+            rules={[
+              { required: true, message: '请输入音频 URL' },
+              {
+                validator: (_, value) => {
+                  if (!value) return Promise.resolve();
+                  // 支持的音频格式
+                  const audioExt = /\.(mp3|wav|aac|flac|ogg|m4a)(\?.*)?$/i;
+                  if (!audioExt.test(value)) {
+                    return Promise.reject('请输入有效的音频文件链接');
+                  }
+                  return Promise.resolve();
+                },
+              },
+            ]}
+          >
+            <Input placeholder="请输入音频 URL" allowClear />
+          </Form.Item>
+          <Form.Item label="总时长 / 毫秒（ms）" name={['audioTrackMetadata', 'durationMillisec']}>
+            <InputNumber placeholder="请输入总时长" style={{ width: '100%' }} min={0} />
+          </Form.Item>
+          <Form.Item label="文件名" name={['audioTrackMetadata', 'title']}>
+            <Input placeholder="请输入文件名" style={{ width: '100%' }} />
+          </Form.Item>
+
+          <Form.Item label="作者" name={['audioTrackMetadata', 'author']}>
+            <Input placeholder="请输入作者" allowClear />
+          </Form.Item>
+
+          <Form.Item wrapperCol={{ offset: 5 }}>
+            <Space>
+              <Button type="primary" htmlType="submit" loading={loading}>
+                提交
+              </Button>
+
+              <Button
+                disabled={loading}
+                type="default"
+                danger
+                onClick={() => {
+                  navigate(`/portal/digital-content-draft`, { replace: true });
+                }}
+              >
+                取消
+              </Button>
+            </Space>
+          </Form.Item>
+        </Form>
+      </Body>
+    </>
+  );
+};
+
+export default DigitalContentDraftCreatePage;
