@@ -8,6 +8,7 @@ import {
   AssignToDigitalContentDraftDto,
   CreateDigitalContentDraftDto,
   DigitalContentDraft,
+  DigitalContentDraftStatus,
   ListDigitalContentDraftQuery,
   UpdateDigitalContentDraftDto,
 } from './types';
@@ -111,6 +112,31 @@ export async function getDigitalContentDraft(id: string): Promise<DigitalContent
     },
   });
   return toDigitalContentDraft(res.data);
+}
+
+/**
+ * 更新数字内容评审状态
+ * @param id - ID
+ * @param status - 新状态
+ * @returns 更新后的数字内容评审
+ */
+export async function updateDigitalContentDraftStatus(
+  id: string,
+  status: DigitalContentDraftStatus
+): Promise<DigitalContentDraft> {
+  try {
+    const res = await portalClient.post<BaseDigitalContentDraft>({
+      url: `/digitalContentDrafts/${id}/@updateStatus`,
+      path: {
+        digitalContentDraftId: id,
+      },
+      body: { status },
+    });
+    return toDigitalContentDraft(res.data);
+  } catch (error) {
+    console.error('Failed to update digitalContentDraft status:', error);
+    throw error;
+  }
 }
 
 export async function updateAssignTo(id: string, dto: AssignToDigitalContentDraftDto) {

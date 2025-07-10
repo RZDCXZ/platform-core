@@ -3,6 +3,7 @@ import { TeamOutlined } from '@ant-design/icons';
 import { Navigate } from 'react-router-dom';
 
 import EditAssignee from 'src/containers/portal/digital-content-draft/dcd-edit-assignee.page';
+import DigitalContentDraftChangeStatusPage from 'src/containers/portal/digital-content-draft/digital-content-draft-change-status.page';
 import DigitalContentDraftDebugPage from 'src/containers/portal/digital-content-draft/digital-content-draft-debug.page';
 import EditAnnotation from 'src/containers/portal/digital-content-draft/digital-content-draft-edit-annotation.page';
 import DigitalContentDraftInfoPage from 'src/containers/portal/digital-content-draft/digital-content-draft-info.page';
@@ -319,7 +320,7 @@ export const portalEntries: Entry[] = [
                     path: `${params.id}`,
                   },
                   {
-                    title: `编辑`,
+                    title: `分配评审人`,
                   },
                 ],
                 element: <EditAssignee />,
@@ -337,10 +338,28 @@ export const portalEntries: Entry[] = [
                     path: `${params.id}`,
                   },
                   {
-                    title: `编辑`,
+                    title: `编辑备注`,
                   },
                 ],
                 element: <EditAnnotation />,
+              },
+            ],
+          },
+          {
+            path: 'change-status',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `修改评审状态`,
+                  },
+                ],
+                element: <DigitalContentDraftChangeStatusPage />,
               },
             ],
           },

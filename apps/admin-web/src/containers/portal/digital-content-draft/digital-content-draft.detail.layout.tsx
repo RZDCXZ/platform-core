@@ -49,7 +49,8 @@ const DigitalContentDraftDetailLayout: React.FC<DigitalContentDraftDetailLayoutP
       url: `/portal/digital-content-draft/edit-annotation/${id}`,
     },
     {
-      label: '修改状态',
+      label: '修改状态 ',
+      url: `/portal/digital-content-draft/change-status/${id}`,
     },
     {
       label: '修改评审人',
