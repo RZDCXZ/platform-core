@@ -5,6 +5,7 @@ import { IResponsePaginated } from 'src/types/actions';
 
 import { toDigitalContentDraft } from './dto';
 import {
+  AssignToDigitalContentDraftDto,
   CreateDigitalContentDraftDto,
   DigitalContentDraft,
   ListDigitalContentDraftQuery,
@@ -111,3 +112,28 @@ export async function getDigitalContentDraft(id: string): Promise<DigitalContent
   });
   return toDigitalContentDraft(res.data);
 }
+
+export async function updateAssignTo(id: string, dto: AssignToDigitalContentDraftDto) {
+  try {
+    const res = await portalClient.post<BaseDigitalContentDraft>({
+      url: `/digitalContentDrafts/${id}/@assign`,
+      path: {
+        digitalContentDraftId: id,
+      },
+      body: dto,
+    });
+    return toDigitalContentDraft(res.data);
+  } catch (error) {
+    console.error('Failed to assign to digitalContentDraft:', error);
+    throw error;
+  }
+}
+
+export const digitalContentDraftApiErrorMap: { [key: string]: { [key: string]: string } } = {
+  USER_NOT_FOUND: {
+    assignTo: '评审人不存在',
+  },
+  VALIDATE_FAILED: {
+    assignTo: '请输入有效的评审人 ID',
+  },
+};

@@ -2,6 +2,7 @@
 import { TeamOutlined } from '@ant-design/icons';
 import { Navigate } from 'react-router-dom';
 
+import EditAssignee from 'src/containers/portal/digital-content-draft/dcd-edit-assignee.page';
 import DigitalContentDraftDebugPage from 'src/containers/portal/digital-content-draft/digital-content-draft-debug.page';
 import DigitalContentDraftInfoPage from 'src/containers/portal/digital-content-draft/digital-content-draft-info.page';
 import DigitalContentDraftDetailLayout from 'src/containers/portal/digital-content-draft/digital-content-draft.detail.layout';
@@ -305,6 +306,24 @@ export const portalEntries: Entry[] = [
             title: '数字内容评审详情',
             element: <DigitalContentDraftDetailLayout entities={digitalContentDraftEntires} />,
             children: digitalContentDraftEntires,
+          },
+          {
+            path: 'edit-assignee',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <EditAssignee />,
+              },
+            ],
           },
         ],
       },

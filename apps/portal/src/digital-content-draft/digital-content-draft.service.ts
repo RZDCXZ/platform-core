@@ -1,7 +1,6 @@
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
-  HttpStatus,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
@@ -156,8 +155,9 @@ export class DigitalContentDraftService {
     updateBy?: string,
   ) {
     //判断分配用户是否存在
-    const user = await getUser({ path: { userId: assignTo } });
-    if (user.response.status !== HttpStatus.OK) {
+    try {
+      await getUser({ path: { userId: assignTo } });
+    } catch (error) {
       throw new NotFoundException({
         code: errCodes.USER_NOT_FOUND,
         message: ` User ${assignTo} not found.`,

@@ -64,3 +64,7 @@ export interface UpdateDigitalContentDraftDto {
   annotation?: string;
   audioTrackMetadata?: AudioTrackMetadata;
 }
+
+export interface AssignToDigitalContentDraftDto {
+  assignTo: string;
+}

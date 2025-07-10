@@ -52,6 +52,7 @@ const DigitalContentDraftDetailLayout: React.FC<DigitalContentDraftDetailLayoutP
     },
     {
       label: '修改评审人',
+      url: `/portal/digital-content-draft/edit-assignee/${id}`,
     },
     {
       customOp: <DeleteOperator func={() => handleDelete(id)} />,
