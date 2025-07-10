@@ -10,7 +10,7 @@ import {
   getDigitalContentDraft,
   updateDigitalContentDraft,
 } from 'src/features/digital-content-draft';
-import { msToParts, partsToMs } from 'src/lib/lang/time';
+import { msToParts, msToTimeString, partsToMs } from 'src/lib/lang/time';
 import { ApiError, passPalApiErrors } from 'src/services';
 
 const Header = styled.div`
@@ -167,6 +167,9 @@ const DigitalContentDraftEditorPage = () => {
 
           <Form.Item label="专辑名" name={['audioTrackMetadata', 'albumName']}>
             <Input placeholder="请输入专辑名" allowClear />
+          </Form.Item>
+          <Form.Item label="总时长" name={['audioTrackMetadata', 'durationMillisec']}>
+            {msToTimeString(data?.audioTrackMetadata?.durationMillisec)}
           </Form.Item>
           <Form.Item label="播放开始时间" required>
             <Space.Compact>

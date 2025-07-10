@@ -43,6 +43,16 @@ function DigitalContentDraftInfoPage() {
               msToTimeString(digitalContentDraft.audioTrackMetadata.durationMillisec)) ||
               '--'}
           </Descriptions.Item>
+          <Descriptions.Item label="播放开始时间">
+            {(digitalContentDraft?.audioTrackMetadata?.cutPrefixMillisec &&
+              msToTimeString(digitalContentDraft.audioTrackMetadata.cutPrefixMillisec)) ||
+              '--'}
+          </Descriptions.Item>
+          <Descriptions.Item label="播放结束时间">
+            {(digitalContentDraft?.audioTrackMetadata?.cutSuffixMillisec &&
+              msToTimeString(digitalContentDraft.audioTrackMetadata.cutSuffixMillisec)) ||
+              '--'}
+          </Descriptions.Item>
           <Descriptions.Item label="歌词">
             {digitalContentDraft?.audioTrackMetadata?.lyrics ? (
               <pre style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{digitalContentDraft.audioTrackMetadata.lyrics}</pre>
