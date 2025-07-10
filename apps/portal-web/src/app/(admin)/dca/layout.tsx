@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutGrid } from "lucide-react";
+import { LayoutGrid, SquareMenu } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -16,6 +16,14 @@ const menuItems: IMenuItem[] = [
     key: "dca-title",
     isTitle: true,
     label: "数字内容评审",
+  },
+  {
+    key: "dca-pending-review",
+    label: "待我评审",
+    icon: <SquareMenu size={16} />,
+    permissions: routes.apps.dca.pendingReview.index.permissions,
+    url: routes.apps.dca.pendingReview.index.path,
+    matchRegex: "/dca/pending-review",
   },
   {
     key: "dca-all",

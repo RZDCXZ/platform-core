@@ -46,3 +46,8 @@ export const toDigitalContentDraftStatusText = (
   status: DigitalContentDraftStatus,
 ) =>
   digitalContentDraftStatusUiList.find((item) => item.value === status)?.text;
+
+export enum DigitalContentDraftDefaultStatus {
+  PENDING = "PENDING",
+  ASSIGNED = "ASSIGNED",
+}

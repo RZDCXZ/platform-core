@@ -59,20 +59,20 @@ const DigitalContentDraftEditorPage = () => {
       ne.keys.forEach((key) => {
         // 针对 cutSuffixMillisec 的错误，分配到三个子字段
         if (key === 'audioTrackMetadata.cutSuffixMillisec') {
-          ['cutSuffixMin', 'cutSuffixSec', 'cutSuffixMs'].forEach((subKey) => {
+          ['cutSuffixMin', 'cutSuffixSec', 'cutSuffixMs'].forEach((subKey, idx) => {
             form.setFields([
               {
                 name: ['audioTrackMetadata', subKey],
-                errors: [ne.message[key]],
+                errors: [idx === 0 ? ne.message[key] : ' '],
               },
             ]);
           });
         } else if (key === 'audioTrackMetadata.cutPrefixMillisec') {
-          ['cutPrefixMin', 'cutPrefixSec', 'cutPrefixMs'].forEach((subKey) => {
+          ['cutPrefixMin', 'cutPrefixSec', 'cutPrefixMs'].forEach((subKey, idx) => {
             form.setFields([
               {
                 name: ['audioTrackMetadata', subKey],
-                errors: [ne.message[key]],
+                errors: [idx === 0 ? ne.message[key] : ' '],
               },
             ]);
           });

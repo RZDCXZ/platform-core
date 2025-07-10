@@ -424,6 +424,12 @@ export const routes = {
         path: "/dca/all",
         permissions: [permissions.dca.view],
       },
+      pendingReview: {
+        index: {
+          path: "/dca/pending-review",
+          permissions: [permissions.dca.view],
+        },
+      },
     },
   },
 };
