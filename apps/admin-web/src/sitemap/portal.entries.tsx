@@ -4,6 +4,7 @@ import { Navigate } from 'react-router-dom';
 
 import EditAssignee from 'src/containers/portal/digital-content-draft/dcd-edit-assignee.page';
 import DigitalContentDraftDebugPage from 'src/containers/portal/digital-content-draft/digital-content-draft-debug.page';
+import EditAnnotation from 'src/containers/portal/digital-content-draft/digital-content-draft-edit-annotation.page';
 import DigitalContentDraftInfoPage from 'src/containers/portal/digital-content-draft/digital-content-draft-info.page';
 import DigitalContentDraftDetailLayout from 'src/containers/portal/digital-content-draft/digital-content-draft.detail.layout';
 import DigitalContentDraftListPage from 'src/containers/portal/digital-content-draft/digital-content-draft.list.page';
@@ -322,6 +323,24 @@ export const portalEntries: Entry[] = [
                   },
                 ],
                 element: <EditAssignee />,
+              },
+            ],
+          },
+          {
+            path: 'edit-annotation',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <EditAnnotation />,
               },
             ],
           },
