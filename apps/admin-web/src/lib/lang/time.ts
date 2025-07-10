@@ -117,3 +117,14 @@ export function msToTimeString(ms: number): string {
   if (milliseconds || (!minutes && !seconds)) result += `${milliseconds}毫秒`;
   return result;
 }
+
+export function msToParts(ms?: number) {
+  if (typeof ms !== 'number' || isNaN(ms)) return { min: '', sec: '', ms: '' };
+  const min = Math.floor(ms / 60000);
+  const sec = Math.floor((ms % 60000) / 1000);
+  const msPart = ms % 1000;
+  return { min: String(min), sec: String(sec), ms: String(msPart) };
+}
+export function partsToMs(min?: string, sec?: string, ms?: string) {
+  return parseInt(min || '0', 10) * 60000 + parseInt(sec || '0', 10) * 1000 + parseInt(ms || '0', 10);
+}

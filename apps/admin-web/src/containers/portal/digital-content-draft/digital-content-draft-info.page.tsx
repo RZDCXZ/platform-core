@@ -13,9 +13,9 @@ function DigitalContentDraftInfoPage() {
     <PageBox>
       <Card title="基本信息">
         <Descriptions column={1}>
-          <Descriptions.Item label="评审任务 ID">{digitalContentDraft.id}</Descriptions.Item>
-          <Descriptions.Item label="数字内容名字">{digitalContentDraft.title || '--'}</Descriptions.Item>
-          <Descriptions.Item label="文件名">{digitalContentDraft.audioTrackMetadata.title || '--'}</Descriptions.Item>
+          <Descriptions.Item label="评审任务 ID">{digitalContentDraft?.id}</Descriptions.Item>
+          <Descriptions.Item label="数字内容名字">{digitalContentDraft?.title || '--'}</Descriptions.Item>
+          <Descriptions.Item label="文件名">{digitalContentDraft?.audioTrackMetadata?.title || '--'}</Descriptions.Item>
           <Descriptions.Item label="封面图">
             {digitalContentDraft?.audioTrackMetadata?.coverUrl ? (
               <AssetDisplay
@@ -33,22 +33,24 @@ function DigitalContentDraftInfoPage() {
               '--'
             )}
           </Descriptions.Item>
-          <Descriptions.Item label="作者">{digitalContentDraft.audioTrackMetadata.author || '--'}</Descriptions.Item>
+          <Descriptions.Item label="作者">{digitalContentDraft?.audioTrackMetadata?.author || '--'}</Descriptions.Item>
           <Descriptions.Item label="专辑名">
-            {digitalContentDraft.audioTrackMetadata.albumName || '--'}
+            {digitalContentDraft?.audioTrackMetadata?.albumName || '--'}
           </Descriptions.Item>
           <Descriptions.Item label="时长">
-            {msToTimeString(digitalContentDraft.audioTrackMetadata.durationMillisec) || '--'}
+            {(digitalContentDraft?.audioTrackMetadata?.durationMillisec &&
+              msToTimeString(digitalContentDraft.audioTrackMetadata.durationMillisec)) ||
+              '--'}
           </Descriptions.Item>
           <Descriptions.Item label="歌词">
-            {digitalContentDraft.audioTrackMetadata.lyrics ? (
+            {digitalContentDraft?.audioTrackMetadata?.lyrics ? (
               <pre style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{digitalContentDraft.audioTrackMetadata.lyrics}</pre>
             ) : (
               '--'
             )}
           </Descriptions.Item>
           <Descriptions.Item label="创建人">
-            <Link to={`/organization/user/${digitalContentDraft.createBy}/info`}>{digitalContentDraft.createBy}</Link>
+            <Link to={`/organization/user/${digitalContentDraft?.createBy}/info`}>{digitalContentDraft.createBy}</Link>
           </Descriptions.Item>
           {digitalContentDraft?.updateBy && (
             <Descriptions.Item label="更新人">

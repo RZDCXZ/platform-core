@@ -9,6 +9,7 @@ import EditAnnotation from 'src/containers/portal/digital-content-draft/digital-
 import DigitalContentDraftInfoPage from 'src/containers/portal/digital-content-draft/digital-content-draft-info.page';
 import DigitalContentDraftCreatePage from 'src/containers/portal/digital-content-draft/digital-content-draft.create.page';
 import DigitalContentDraftDetailLayout from 'src/containers/portal/digital-content-draft/digital-content-draft.detail.layout';
+import DigitalContentDraftEditorPage from 'src/containers/portal/digital-content-draft/digital-content-draft.editor.page';
 import DigitalContentDraftListPage from 'src/containers/portal/digital-content-draft/digital-content-draft.list.page';
 import PartnerDebugPage from 'src/containers/portal/partner/partner-debug.page';
 import PartnerInfoPage from 'src/containers/portal/partner/partner-info.page';
@@ -325,6 +326,7 @@ export const portalEntries: Entry[] = [
                     title: `分配评审人`,
                   },
                 ],
+
                 element: <EditAssignee />,
               },
             ],
@@ -362,6 +364,24 @@ export const portalEntries: Entry[] = [
                   },
                 ],
                 element: <DigitalContentDraftChangeStatusPage />,
+              },
+            ],
+          },
+          {
+            path: 'edit',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <DigitalContentDraftEditorPage />,
               },
             ],
           },

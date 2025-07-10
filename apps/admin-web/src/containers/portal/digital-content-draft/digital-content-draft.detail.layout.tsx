@@ -43,6 +43,7 @@ const DigitalContentDraftDetailLayout: React.FC<DigitalContentDraftDetailLayoutP
   const operators: OperatorProps[] = [
     {
       label: '编辑',
+      url: `/portal/digital-content-draft/edit/${id}`,
     },
     {
       label: '编辑备注',
@@ -65,7 +66,7 @@ const DigitalContentDraftDetailLayout: React.FC<DigitalContentDraftDetailLayoutP
       <DetailLayout
         menuItems={menuItems}
         title={{
-          content: `数字内容: ${data.title}`,
+          content: `数字内容: ${data?.title}`,
         }}
         time={{
           createAt: data.createAt && ymdhms(data.createAt),
