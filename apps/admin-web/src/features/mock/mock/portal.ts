@@ -103,6 +103,15 @@ export const cookPortalWebsiteConfig = async () => {
       runParams: '/dsppm/product',
       showInList: true,
     },
+    {
+      icon: faker.image.avatar(),
+      name: '数字内容评审',
+      notes: 'Digital Content Draft',
+      appId: 'com.haivivi.digital_contents_assessment',
+      appPermId: 'hvv.dca',
+      runParams: '/dca/all',
+      showInList: true,
+    },
   ];
 
   await upsertPortalAppList({

@@ -5,6 +5,7 @@ import styled from 'styled-components';
 
 import { CommonUploader, MultiSourceUploader, MultiSourceUploadFile } from 'src/components/uploader';
 import { createDigitalContentDraft, CreateDigitalContentDraftDto } from 'src/features/digital-content-draft';
+import { msToParts } from 'src/lib/lang/time';
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -87,7 +88,16 @@ const DigitalContentDraftCreatePage = () => {
                   audio.addEventListener('loadedmetadata', () => {
                     const durationMs = Math.round(audio.duration * 1000);
                     const prev = form.getFieldValue('audioTrackMetadata') || {};
-                    form.setFieldsValue({ audioTrackMetadata: { ...prev, durationMillisec: durationMs } });
+                    const durationParts = msToParts(durationMs);
+                    form.setFieldsValue({
+                      audioTrackMetadata: {
+                        ...prev,
+                        durationMillisec: durationMs,
+                        durationMin: durationParts.min,
+                        durationSec: durationParts.sec,
+                        durationMs: durationParts.ms,
+                      },
+                    });
                   });
                 }
               }}
@@ -96,8 +106,30 @@ const DigitalContentDraftCreatePage = () => {
               fileType="audio"
             />
           </Form.Item>
-          <Form.Item label="总时长 / 毫秒（ms）" name={['audioTrackMetadata', 'durationMillisec']}>
-            <InputNumber placeholder="请输入总时长" style={{ width: '100%' }} min={0} />
+          <Form.Item label="总时长" name={['audioTrackMetadata', 'durationMillisec']}>
+            <Space.Compact>
+              <Form.Item
+                name={['audioTrackMetadata', 'durationMin']}
+                rules={[{ required: true, message: '请输入分钟' }]}
+                noStyle
+              >
+                <InputNumber placeholder="分钟" addonAfter="分钟" max={59} min={0} />
+              </Form.Item>
+              <Form.Item
+                name={['audioTrackMetadata', 'durationSec']}
+                rules={[{ required: true, message: '请输入秒' }]}
+                noStyle
+              >
+                <InputNumber placeholder="秒" addonAfter="秒" max={59} min={0} />
+              </Form.Item>
+              <Form.Item
+                name={['audioTrackMetadata', 'durationMs']}
+                rules={[{ required: true, message: '请输入毫秒' }]}
+                noStyle
+              >
+                <InputNumber placeholder="毫秒" addonAfter="毫秒" max={999} min={0} />
+              </Form.Item>
+            </Space.Compact>
           </Form.Item>
           <Form.Item label="文件名" name={['audioTrackMetadata', 'title']}>
             <Input placeholder="请输入文件名" style={{ width: '100%' }} />

@@ -19,7 +19,7 @@ import {
 
 const sortParams = getSortParams({});
 export class ListDigitalContentDraftQuery extends IntersectionType(
-  PickType(DigitalContentDraftDoc, ["assignTo"]),
+  PickType(DigitalContentDraftDoc, ["assignTo", "title"]),
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**
@@ -57,6 +57,16 @@ export class ListDigitalContentDraftQuery extends IntersectionType(
   @IsOptional()
   @IsString()
   author?: string;
+
+  /**
+   * 标题
+   */
+  @IsOptional()
+  @IsString()
+  @ApiPropertyOptional({
+    description: "标题模糊搜索",
+  })
+  title_like?: string;
 
   @IsOptional()
   @IsString()

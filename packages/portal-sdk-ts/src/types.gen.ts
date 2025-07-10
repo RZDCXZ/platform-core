@@ -1650,6 +1650,14 @@ export type ListDigitalContentDraftData = {
          */
         status?: Array<('PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED')>;
         /**
+         * 数字内容名称
+         */
+        title?: string;
+        /**
+         * 标题模糊搜索
+         */
+        title_like?: string;
+        /**
          * 类型筛选，支持多个值。格式: type[]=AUDIO_TRACK&type[]=OTHER 或 type=AUDIO_TRACK
          */
         type?: Array<('AUDIO_TRACK')>;

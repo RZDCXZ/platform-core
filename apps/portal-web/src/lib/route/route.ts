@@ -417,6 +417,14 @@ export const routes = {
         },
       },
     },
+    // 数字内容评审
+    dca: {
+      index: {
+        // 全部评审
+        path: "/dca/all",
+        permissions: [permissions.dca.view],
+      },
+    },
   },
 };
 

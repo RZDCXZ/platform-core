@@ -1,5 +1,5 @@
 {
-  "hash": "ec88278fae97886ee341a61768e9b68816e7326b3d4acf059a2b6f716c28a72b",
+  "hash": "40d97a4b3f091bcf91690d1ef6d062e582b62ef87854d4c35ec4934b6765f740",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -2202,6 +2202,15 @@
             }
           },
           {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "description": "标题模糊搜索",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -2229,6 +2238,15 @@
             "required": false,
             "in": "query",
             "description": "被分配人 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "数字内容名称",
             "schema": {
               "type": "string"
             }
