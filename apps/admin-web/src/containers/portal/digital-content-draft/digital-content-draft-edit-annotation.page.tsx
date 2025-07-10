@@ -56,7 +56,7 @@ export default function EditAnnotation() {
           initialValues={initialValue}
         >
           <Form.Item label="备注" name="annotation">
-            <Input.TextArea placeholder="请输入" rows={4} />
+            <Input.TextArea placeholder="请输入" rows={10} />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>

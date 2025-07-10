@@ -1,4 +1,4 @@
-import { Button, Form, Input, message, Space, Spin } from 'antd';
+import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
@@ -178,21 +178,21 @@ const DigitalContentDraftEditorPage = () => {
                 rules={[{ required: true, message: '请输入分钟' }]}
                 noStyle
               >
-                <Input placeholder="分钟" />
+                <InputNumber placeholder="分钟" addonAfter="分钟" max={59} min={0} />
               </Form.Item>
               <Form.Item
                 name={['audioTrackMetadata', 'cutPrefixSec']}
                 rules={[{ required: true, message: '请输入秒' }]}
                 noStyle
               >
-                <Input placeholder="秒" />
+                <InputNumber placeholder="秒" addonAfter="秒" max={59} min={0} />
               </Form.Item>
               <Form.Item
                 name={['audioTrackMetadata', 'cutPrefixMs']}
                 rules={[{ required: true, message: '请输入毫秒' }]}
                 noStyle
               >
-                <Input placeholder="毫秒" />
+                <InputNumber placeholder="毫秒" addonAfter="毫秒" max={999} min={0} />
               </Form.Item>
             </Space.Compact>
           </Form.Item>
@@ -203,21 +203,21 @@ const DigitalContentDraftEditorPage = () => {
                 rules={[{ required: true, message: '请输入分钟' }]}
                 noStyle
               >
-                <Input placeholder="分钟" />
+                <InputNumber placeholder="分钟" addonAfter="分钟" max={59} min={0} />
               </Form.Item>
               <Form.Item
                 name={['audioTrackMetadata', 'cutSuffixSec']}
                 rules={[{ required: true, message: '请输入秒' }]}
                 noStyle
               >
-                <Input placeholder="秒" />
+                <InputNumber placeholder="秒" addonAfter="秒" max={59} min={0} />
               </Form.Item>
               <Form.Item
                 name={['audioTrackMetadata', 'cutSuffixMs']}
                 rules={[{ required: true, message: '请输入毫秒' }]}
                 noStyle
               >
-                <Input placeholder="毫秒" />
+                <InputNumber placeholder="毫秒" addonAfter="毫秒" max={999} min={0} />
               </Form.Item>
             </Space.Compact>
           </Form.Item>

@@ -53,7 +53,7 @@ const DigitalContentDraftCreatePage = () => {
   return (
     <>
       <Header>
-        <div className="title">{'编辑数字内容评审'}</div>
+        <div className="title">{'创建数字内容评审草稿'}</div>
       </Header>
       <Body>
         <Form
