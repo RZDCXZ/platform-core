@@ -1,5 +1,5 @@
 {
-  "hash": "ee4cc11d60118f1c4298fe2644753b57552e7cc00ec334336bd728510dd5c5d5",
+  "hash": "ec88278fae97886ee341a61768e9b68816e7326b3d4acf059a2b6f716c28a72b",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -3985,7 +3985,6 @@
           }
         },
         "required": [
-          "status",
           "type",
           "url",
           "id"

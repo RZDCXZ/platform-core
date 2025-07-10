@@ -175,14 +175,14 @@ export class DigitalContentDraftDoc extends MongoBaseDoc {
   /**
    * 状态
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsEnum(DigitalContentDraftStatus)
   @ApiProperty({
     enum: DigitalContentDraftStatus,
     enumName: "DigitalContentDraftStatus",
   })
   @Prop()
-  status!: DigitalContentDraftStatus;
+  status?: DigitalContentDraftStatus;
 
   /**
    * 类型

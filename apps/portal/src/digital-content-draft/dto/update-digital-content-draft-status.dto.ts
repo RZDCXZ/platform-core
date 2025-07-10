@@ -1,8 +1,22 @@
-import { PickType } from "@nestjs/swagger";
+import { ApiProperty, PickType } from "@nestjs/swagger";
+import { IsEnum, IsNotEmpty } from "class-validator";
 
-import { DigitalContentDraftDoc } from "../entities/digital-content-draft.entity";
+import {
+  DigitalContentDraftDoc,
+  DigitalContentDraftStatus,
+} from "../entities/digital-content-draft.entity";
 
 export class UpdateStatusDto extends PickType(DigitalContentDraftDoc, [
-  "status",
   "updateBy",
-]) {}
+]) {
+  /**
+   * 状态
+   */
+  @IsNotEmpty()
+  @IsEnum(DigitalContentDraftStatus)
+  @ApiProperty({
+    enum: DigitalContentDraftStatus,
+    enumName: "DigitalContentDraftStatus",
+  })
+  status!: DigitalContentDraftStatus;
+}

@@ -208,7 +208,7 @@ export type CreateResourcePolicyDto = {
 };
 
 export type DigitalContentDraft = {
-    status: DigitalContentDraftStatus;
+    status?: DigitalContentDraftStatus;
     type: DigitalContentDraftType;
     /**
      * 数字内容名称
