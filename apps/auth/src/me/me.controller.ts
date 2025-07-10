@@ -120,6 +120,7 @@ export class MeController {
       roles: session.user.roles,
       ns: session.user.ns,
       super: session.user.super,
+      ...(session.user.username && { uname: session.user.username }),
     };
     if (settings.jwt.manual) {
       jwtpayload.iat = dayjs()
@@ -843,6 +844,7 @@ export class MeController {
       super: session.user.super,
       acl: session.acl,
       iat: dayjs().subtract(1, "minute").unix(),
+      ...(session.user.username && { uname: session.user.username }),
     };
     const token = this.jwtService.sign(jwtpayload, {
       expiresIn,

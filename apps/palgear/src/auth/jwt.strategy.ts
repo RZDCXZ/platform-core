@@ -27,6 +27,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       acl: payload.acl,
       roles: payloadRoles,
       super: payload.super,
+      uname: payload.uname,
     };
   }
 }

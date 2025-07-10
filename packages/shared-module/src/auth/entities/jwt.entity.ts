@@ -12,4 +12,5 @@ export class JwtPayload {
   acl?: Acl; // ACL 权限控制列表
   super?: boolean; // 是否是超级管理员
   iat?: number; // 签发时间，时间戳，单位秒
+  uname?: string; // 用户名
 }

@@ -198,6 +198,7 @@ export class SessionController {
       roles: session.user.roles,
       ns: session.user.ns,
       acl: restrictDto.acl,
+      ...(session.user.username && { uname: session.user.username }),
     };
     if (settings.jwt.manual) {
       jwtpayload.iat = dayjs()

@@ -8,6 +8,7 @@ export interface PassportAuth {
   roles?: string[];
   acl?: Acl;
   super?: boolean;
+  uname?: string; // 用户名
 }
 
 export class RequestWithPassport {

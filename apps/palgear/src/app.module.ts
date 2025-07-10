@@ -3,14 +3,19 @@ import fs from "fs";
 import { BullModule } from "@nestjs/bull";
 import { CACHE_MANAGER, CacheModule } from "@nestjs/cache-manager";
 import { Inject, MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
-import { APP_GUARD } from "@nestjs/core";
+import { APP_GUARD, Reflector } from "@nestjs/core";
 import { EventEmitterModule } from "@nestjs/event-emitter";
 import { JwtModule } from "@nestjs/jwt";
 import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
 import { ScheduleModule } from "@nestjs/schedule";
+import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
 import memcachedStore from "cache-manager-memcached-store";
 import MemCache from "memcache-pp";
 
+import {
+  AccessControlModule,
+  PalGearAccessControlGuard,
+} from "./access-control";
 import { AiotClientModule } from "./aiot-client";
 import { AuthModule, JwtAuthGuard } from "./auth";
 import { AuthClientModule } from "./auth-client/auth-client.module";
@@ -55,12 +60,19 @@ import { RedisModule } from "./redis";
     ScheduleModule.forRoot(),
     EventEmitterModule.forRoot(),
     RedisModule,
+    AccessControlModule,
   ],
   controllers: [HelloController],
   providers: [
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useFactory: (reflector, accessControlService) =>
+        new PalGearAccessControlGuard(reflector, accessControlService),
+      inject: [Reflector, AccessControlService],
     },
   ],
 })
