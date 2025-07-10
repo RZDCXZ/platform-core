@@ -19,7 +19,7 @@ export type AudioTrackMetadata = {
   durationMillisec?: number;
 };
 export interface DigitalContentDraft {
-  status: DigitalContentDraftStatus;
+  status?: DigitalContentDraftStatus;
   type: DigitalContentDraftType;
   title?: string;
   url: string;

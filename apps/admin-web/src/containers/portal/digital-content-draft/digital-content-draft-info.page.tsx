@@ -3,6 +3,7 @@ import { Link, useOutletContext } from 'react-router-dom';
 import { styled } from 'styled-components';
 
 import { AssetDisplay } from 'src/components/uploader';
+import { toDigitalContentDraftStatusText } from 'src/features/digital-content-draft';
 import { msToTimeString } from 'src/lib/lang/time';
 
 import { OutletContextData } from './type';
@@ -45,6 +46,23 @@ function DigitalContentDraftInfoPage() {
           <Descriptions.Item label="歌词">
             {digitalContentDraft?.audioTrackMetadata?.lyrics ? (
               <pre style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{digitalContentDraft.audioTrackMetadata.lyrics}</pre>
+            ) : (
+              '--'
+            )}
+          </Descriptions.Item>
+          <Descriptions.Item label="备注">
+            {digitalContentDraft?.annotation ? (
+              <pre style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{digitalContentDraft.annotation}</pre>
+            ) : (
+              '--'
+            )}
+          </Descriptions.Item>
+          <Descriptions.Item label="评审状态">
+            {digitalContentDraft?.status ? toDigitalContentDraftStatusText(digitalContentDraft.status) : '--'}
+          </Descriptions.Item>
+          <Descriptions.Item label="评审人">
+            {digitalContentDraft?.assignTo ? (
+              <Link to={`/organization/user/${digitalContentDraft.assignTo}/info`}>{digitalContentDraft.assignTo}</Link>
             ) : (
               '--'
             )}

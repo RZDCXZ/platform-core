@@ -43,7 +43,7 @@ export default function EditAnnotation() {
   return (
     <div>
       <Header>
-        <div className="title">编辑</div>
+        <div className="title">编辑备注</div>
       </Header>
       <Body>
         <Form
