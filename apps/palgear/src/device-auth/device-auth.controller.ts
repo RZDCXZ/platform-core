@@ -505,7 +505,7 @@ export class DeviceAuthController {
     const session = sessionRes.data;
     return {
       token: session.token,
-      tokenExpireAt: dayjs(session.tokenExpireAt).unix(),
+      expiryUnixSec: dayjs(session.tokenExpireAt).unix(),
       gearId: session.user.username,
     };
   }

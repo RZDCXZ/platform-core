@@ -482,8 +482,8 @@
           "token": {
             "type": "string"
           },
-          "tokenExpireAt": {
-            "type": "string"
+          "expiryUnixSec": {
+            "type": "number"
           },
           "gearId": {
             "type": "string"
@@ -491,7 +491,7 @@
         },
         "required": [
           "token",
-          "tokenExpireAt",
+          "expiryUnixSec",
           "gearId"
         ]
       },

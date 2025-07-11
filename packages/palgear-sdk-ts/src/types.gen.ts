@@ -69,7 +69,7 @@ export type RefreshTokenDto = {
 
 export type RefreshTokenResult = {
     token: string;
-    tokenExpireAt: string;
+    expiryUnixSec: number;
     gearId: string;
 };
 
