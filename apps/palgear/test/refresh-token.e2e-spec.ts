@@ -122,7 +122,7 @@ describe("refresh-token(e2e)", () => {
         .set("Accept", "application/json");
       expect(res.status).toEqual(200);
       expect(res.body.token).toBeDefined();
-      expect(res.body.tokenExpireAt).toBeDefined();
+      expect(res.body.expiryUnixSec).toBeDefined();
       expect(res.body.gearId).toBeDefined();
     });
 
