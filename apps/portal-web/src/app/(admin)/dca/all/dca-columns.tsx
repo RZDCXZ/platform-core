@@ -20,6 +20,7 @@ import {
 } from "@/features/digital-content-draft";
 
 import { editDigitalContentDraftSchema } from "./schema";
+import { useDigitalContentDraft } from "./use-digital-content-draft";
 
 const columnHelper = createColumnHelper<DigitalContentDraft>();
 
@@ -88,16 +89,24 @@ export const getDcaColumns = ({
   columnHelper.display({
     id: "actions",
     header: "操作",
-    cell: () => <DcaTableAction />,
+    cell: ({ row }) => <DcaTableAction data={row.original} />,
   }),
 ];
 
-function DcaTableAction() {
+function DcaTableAction({ data }: { data: DigitalContentDraft }) {
+  const { handleOpenDetailDrawer } = useDigitalContentDraft();
+
   return (
     <div className="inline-flex w-fit space-x-2">
       <Tooltip>
         <TooltipTrigger>
-          <Eye className="cursor-pointer" size={16} />
+          <Eye
+            className="cursor-pointer"
+            size={16}
+            onClick={() => {
+              handleOpenDetailDrawer(data);
+            }}
+          />
         </TooltipTrigger>
         <TooltipContent>
           <p>详情</p>

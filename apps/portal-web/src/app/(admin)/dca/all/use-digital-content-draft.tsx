@@ -46,6 +46,9 @@ const useHook = ({
   const searchParams = useSearchParams();
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [detailDrawerOpen, setDetailDrawerOpen] = useState<boolean>(false);
+  const [selectedDigitalContentDraft, setSelectedDigitalContentDraft] =
+    useState<DigitalContentDraft | null>(null);
 
   // 类型选项
   const typeOptions = useMemo(
@@ -157,6 +160,16 @@ const useHook = ({
     }
   };
 
+  const handleOpenDetailDrawer = (digitalContentDraft: DigitalContentDraft) => {
+    setSelectedDigitalContentDraft(digitalContentDraft);
+    setDetailDrawerOpen(true);
+  };
+
+  const handleCloseDetailDrawer = () => {
+    setDetailDrawerOpen(false);
+    setSelectedDigitalContentDraft(null);
+  };
+
   return {
     digitalContentDrafts,
     handlePageChange,
@@ -174,6 +187,10 @@ const useHook = ({
     typeOptions,
     statusOptions,
     userOptions,
+    detailDrawerOpen,
+    selectedDigitalContentDraft,
+    handleOpenDetailDrawer,
+    handleCloseDetailDrawer,
   };
 };
 

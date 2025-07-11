@@ -12,8 +12,11 @@ import { generateQueryString } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
 import { listDigitalContentDraftsAction } from "./action";
+import { PendingReviewDetailDrawerContainer } from "./pending-review-detail-drawer-container";
 import PendingReviewSearch from "./pending-review-search";
 import { PendingReviewTable } from "./pending-review-table";
+
+export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
 
@@ -97,6 +100,7 @@ export default async function DcdListPage(props: {
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <PendingReviewSearch />
           <PendingReviewTable />
+          <PendingReviewDetailDrawerContainer />
         </div>
       </PendingReviewProvider>
     </div>

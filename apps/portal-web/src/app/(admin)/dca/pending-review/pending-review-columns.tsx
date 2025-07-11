@@ -20,6 +20,7 @@ import {
 } from "@/features/digital-content-draft";
 
 import { editDigitalContentDraftSchema } from "./schema";
+import { usePendingReview } from "./use-pending-review";
 
 const columnHelper = createColumnHelper<DigitalContentDraft>();
 
@@ -82,16 +83,24 @@ export const getPendingReviewColumns = ({
   columnHelper.display({
     id: "actions",
     header: "操作",
-    cell: () => <PendingReviewTableAction />,
+    cell: ({ row }) => <PendingReviewTableAction data={row.original} />,
   }),
 ];
 
-function PendingReviewTableAction() {
+function PendingReviewTableAction({ data }: { data: DigitalContentDraft }) {
+  const { handleOpenDetailDrawer } = usePendingReview();
+
   return (
     <div className="inline-flex w-fit space-x-2">
       <Tooltip>
         <TooltipTrigger>
-          <Eye className="cursor-pointer" size={16} />
+          <Eye
+            className="cursor-pointer"
+            size={16}
+            onClick={() => {
+              handleOpenDetailDrawer(data);
+            }}
+          />
         </TooltipTrigger>
         <TooltipContent>
           <p>详情</p>
