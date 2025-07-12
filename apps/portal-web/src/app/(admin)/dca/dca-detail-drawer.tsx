@@ -25,12 +25,15 @@ import { type DigitalContentDraft } from "@/features/digital-content-draft";
 import { digitalContentDraftStatusUiList } from "@/features/digital-content-draft/dto";
 import { permissions } from "@/lib/route";
 
-interface DcaDetailDrawerProps {
+interface AllDcaDetailDrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  data?: DigitalContentDraft | null;
-  onStatusChange?: (id: string, status: string) => Promise<void>;
-  isUpdating?: boolean;
+  data: DigitalContentDraft | null;
+  onStatusChange: (id: string, status: string) => Promise<void>;
+  isUpdating: boolean;
+  currentDraftIndex: number;
+  draftIds: string[];
+  onNavigateTo: (id: string) => void;
 }
 
 export function DcaDetailDrawer({
@@ -39,7 +42,10 @@ export function DcaDetailDrawer({
   data,
   onStatusChange,
   isUpdating = false,
-}: DcaDetailDrawerProps) {
+  currentDraftIndex = -1,
+  draftIds = [],
+  onNavigateTo,
+}: AllDcaDetailDrawerProps) {
   if (!data) {
     return null;
   }
@@ -55,6 +61,23 @@ export function DcaDetailDrawer({
     return "--";
   };
 
+  const canNavigateToPrevious = currentDraftIndex > 0;
+  const canNavigateToNext = currentDraftIndex < draftIds.length - 1;
+
+  const handleNavigateToPrevious = () => {
+    if (canNavigateToPrevious) {
+      const prevDraftId = draftIds[currentDraftIndex - 1];
+      onNavigateTo(prevDraftId);
+    }
+  };
+
+  const handleNavigateToNext = () => {
+    if (canNavigateToNext) {
+      const nextDraftId = draftIds[currentDraftIndex + 1];
+      onNavigateTo(nextDraftId);
+    }
+  };
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
@@ -67,18 +90,30 @@ export function DcaDetailDrawer({
             <Button
               variant="ghost"
               className="-ml-3 flex h-auto items-center justify-start gap-1.5"
+              disabled={!canNavigateToPrevious}
+              onClick={handleNavigateToPrevious}
             >
-              <CircleChevronLeft className="text-foreground h-4 w-4" />
-              <div className="text-foreground/60 justify-center text-sm font-normal leading-tight">
+              <CircleChevronLeft
+                className={`h-4 w-4 ${canNavigateToPrevious ? "text-foreground" : "text-foreground/30"}`}
+              />
+              <div
+                className={`justify-center text-sm font-normal leading-tight ${canNavigateToPrevious ? "text-foreground/60" : "text-foreground/30"}`}
+              >
                 上一项
               </div>
             </Button>
             <Button
               variant="ghost"
               className="-ml-6 flex h-auto items-center justify-start gap-1.5"
+              disabled={!canNavigateToNext}
+              onClick={handleNavigateToNext}
             >
-              <CircleChevronRight className="text-foreground h-4 w-4" />
-              <div className="text-foreground/60 justify-center text-sm font-normal leading-tight">
+              <CircleChevronRight
+                className={`h-4 w-4 ${canNavigateToNext ? "text-foreground" : "text-foreground/30"}`}
+              />
+              <div
+                className={`justify-center text-sm font-normal leading-tight ${canNavigateToNext ? "text-foreground/60" : "text-foreground/30"}`}
+              >
                 下一项
               </div>
             </Button>
@@ -86,8 +121,8 @@ export function DcaDetailDrawer({
           <div className="flex items-center justify-start gap-6">
             <PermissionGuard requiredPermissions={[permissions.dca.edit]}>
               <Select
-                defaultValue={data.status}
-                onValueChange={(status) => onStatusChange?.(data.id, status)}
+                value={data.status || ""}
+                onValueChange={(status) => onStatusChange(data.id, status)}
                 disabled={isUpdating}
               >
                 <SelectTrigger className="w-28 rounded" size="sm">

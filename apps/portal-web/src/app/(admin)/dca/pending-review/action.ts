@@ -9,6 +9,7 @@ import type {
 } from "@/features/digital-content-draft";
 import {
   listDigitalContentDrafts,
+  getDigitalContentDraft,
   updateDigitalContentDraft,
   updateDigitalContentDraftStatus,
 } from "@/features/digital-content-draft";
@@ -18,6 +19,14 @@ import { permissions, routes } from "@/lib/route";
 export const listDigitalContentDraftsAction = makeAction(
   async (query: ListDigitalContentDraftQuery) => {
     const res = await listDigitalContentDrafts(query);
+    return res;
+  },
+  { permission: { requiredPermissions: [permissions.dca.view] } },
+);
+
+export const getDigitalContentDraftAction = makeAction(
+  async (id: string) => {
+    const res = await getDigitalContentDraft(id);
     return res;
   },
   { permission: { requiredPermissions: [permissions.dca.view] } },

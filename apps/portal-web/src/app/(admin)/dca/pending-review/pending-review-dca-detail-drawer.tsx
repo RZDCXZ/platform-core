@@ -1,0 +1,115 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { toast } from "sonner";
+
+import { DcaDetailDrawer } from "@/app/(admin)/dca/dca-detail-drawer";
+import {
+  type DigitalContentDraft,
+  type DigitalContentDraftStatus,
+} from "@/features/digital-content-draft";
+
+import {
+  updateDigitalContentDraftStatusAction,
+  getDigitalContentDraftAction,
+} from "./action";
+import { usePendingReview } from "./use-pending-review";
+
+export function PendingReviewDcaDetailDrawer() {
+  const {
+    detailDrawerOpen,
+    handleCloseDetailDrawer,
+    currentDraftIndex,
+    draftIds,
+    setCurrentDraftIndex,
+  } = usePendingReview();
+
+  const [isUpdating, setIsUpdating] = useState(false);
+
+  const [currentDigitalContentDraft, setCurrentDigitalContentDraft] =
+    useState<DigitalContentDraft | null>(null);
+
+  const handleStatusChange = async (id: string, status: string) => {
+    try {
+      setIsUpdating(true);
+      const {
+        data: updatedDigitalContentDraft,
+        success,
+        message,
+      } = await updateDigitalContentDraftStatusAction(
+        id,
+        status as DigitalContentDraftStatus,
+      );
+      if (!success) {
+        toast.error(message ?? "状态更新失败");
+        return;
+      }
+      if (updatedDigitalContentDraft) {
+        setCurrentDigitalContentDraft(updatedDigitalContentDraft);
+        toast.success("状态更新成功");
+      }
+    } catch (error) {
+      toast.error("状态更新失败");
+      console.error("Failed to update status:", error);
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
+  const handleNavigateTo = async (targetId: string) => {
+    const targetIndex = draftIds.indexOf(targetId);
+    if (targetIndex >= 0) {
+      try {
+        const {
+          data: targetDigitalContentDraft,
+          success,
+          message,
+        } = await getDigitalContentDraftAction(targetId);
+        if (!success) {
+          toast.error(message ?? "获取数据失败");
+          return;
+        }
+        if (targetDigitalContentDraft) {
+          setCurrentDraftIndex(targetIndex);
+          setCurrentDigitalContentDraft(targetDigitalContentDraft);
+        }
+      } catch (error) {
+        toast.error("获取数据失败");
+        console.error("Failed to fetch digital content draft:", error);
+      }
+    }
+  };
+
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      setCurrentDigitalContentDraft(null);
+      handleCloseDetailDrawer();
+    }
+  };
+
+  useEffect(() => {
+    if (currentDraftIndex >= 0 && currentDraftIndex < draftIds.length) {
+      const targetId = draftIds[currentDraftIndex];
+      if (
+        !currentDigitalContentDraft ||
+        currentDigitalContentDraft.id !== targetId
+      ) {
+        void handleNavigateTo(targetId);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- init only
+  }, [currentDraftIndex, draftIds]);
+
+  return (
+    <DcaDetailDrawer
+      open={detailDrawerOpen}
+      onOpenChange={handleOpenChange}
+      data={currentDigitalContentDraft}
+      onStatusChange={handleStatusChange}
+      isUpdating={isUpdating}
+      currentDraftIndex={currentDraftIndex}
+      draftIds={draftIds}
+      onNavigateTo={handleNavigateTo}
+    />
+  );
+}

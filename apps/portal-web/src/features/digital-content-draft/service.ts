@@ -1,4 +1,4 @@
-import { listUsers } from "@/features/user";
+import { listUsers, getUser } from "@/features/user";
 import { portal } from "@/lib/sdk";
 import { type IResponsePaginated } from "@/types/actions";
 
@@ -43,6 +43,22 @@ export async function listDigitalContentDrafts(
     }),
     total: _total !== null ? Number(_total) : 0,
   };
+}
+
+export async function getDigitalContentDraft(
+  id: string,
+): Promise<DigitalContentDraft> {
+  const res = await portal.getDigitalContentDraft({
+    path: { digitalContentDraftId: id },
+  });
+
+  // 如果有 assignTo，获取用户信息
+  let assignToUser;
+  if (res.data.assignTo) {
+    assignToUser = await getUser(res.data.assignTo);
+  }
+
+  return toDigitalContentDraft(res.data, assignToUser);
 }
 
 export async function updateDigitalContentDraft(

@@ -9,7 +9,7 @@ import {
   listAllUsersByPartner,
   listDigitalContentDraftsAction,
 } from "./action";
-import { DcaDetailDrawerContainer } from "./dca-detail-drawer-container";
+import { AllDcaDetailDrawer } from "./all-dca-detail-drawer";
 import DcaSearch from "./dca-search";
 import { DcaTable } from "./dca-table";
 
@@ -79,7 +79,7 @@ export default async function DcdListPage(props: {
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <DcaSearch />
           <DcaTable />
-          <DcaDetailDrawerContainer />
+          <AllDcaDetailDrawer />
         </div>
       </DigitalContentDraftProvider>
     </div>
