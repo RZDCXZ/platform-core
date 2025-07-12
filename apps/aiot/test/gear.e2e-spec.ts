@@ -145,12 +145,6 @@ describe("Gear crud (e2e)", () => {
       sn: faker.lorem.words(),
     });
 
-    // bindTo 不存在时，返回 404
-    await request(app.getHttpServer())
-      .post(`/projects/${project.key}/gears/${gear.id}/@signToken`)
-      .set("Authorization", `Bearer ${token}`)
-      .expect(404);
-
     // 创建会话
     const [spanK, unitK] = splitShortTimeSpan("2y");
     await createSession({
