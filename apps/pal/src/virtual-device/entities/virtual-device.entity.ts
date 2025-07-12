@@ -543,7 +543,7 @@ export class VirtualDeviceDoc {
    */
   @IsNotEmpty()
   @IsMongoId()
-  @Prop()
+  @Prop({ index: true })
   uid: string;
 
   /**
@@ -711,7 +711,10 @@ export class VirtualDeviceDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop()
+  @Prop({
+    unique: true,
+    sparse: true,
+  })
   gearId?: string;
 
   /**
@@ -719,7 +722,10 @@ export class VirtualDeviceDoc {
    */
   @IsOptional()
   @IsString()
-  @Prop()
+  @Prop({
+    unique: true,
+    sparse: true,
+  })
   deviceSn?: string;
 
   /**
