@@ -1,5 +1,5 @@
 {
-  "hash": "40d97a4b3f091bcf91690d1ef6d062e582b62ef87854d4c35ec4934b6765f740",
+  "hash": "c472bd8a9e1ee7c29e60097597ae7039d343ef64ce9e6a755fca0288b0c029af",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -2527,16 +2527,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DigitalContentDraft"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
                 }
               }
             }

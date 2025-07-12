@@ -4,12 +4,14 @@ import { revalidatePath } from "next/cache";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import type {
+  DigitalContentDraftStatus,
   ListDigitalContentDraftQuery,
   UpdateDigitalContentDraftDto,
 } from "@/features/digital-content-draft";
 import {
   listDigitalContentDrafts,
   updateDigitalContentDraft,
+  updateDigitalContentDraftStatus,
 } from "@/features/digital-content-draft";
 import { listUsers, type ListUsersQuery } from "@/features/user";
 import { makeAction } from "@/lib/action";
@@ -44,6 +46,25 @@ export const updateDigitalContentDraftAction = makeAction(
   async (id: string, dto: UpdateDigitalContentDraftDto) => {
     const updated = await updateDigitalContentDraft(id, dto);
     revalidatePath(routes.apps.dca.index.path, "layout");
+    return updated;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dca.edit],
+    },
+  },
+);
+
+export const updateDigitalContentDraftStatusAction = makeAction(
+  async (
+    id: string,
+    status: DigitalContentDraftStatus,
+    shouldRevalidate = true,
+  ) => {
+    const updated = await updateDigitalContentDraftStatus(id, status);
+    if (shouldRevalidate) {
+      revalidatePath(routes.apps.dca.index.path, "layout");
+    }
     return updated;
   },
   {

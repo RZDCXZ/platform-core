@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { FilePreview, FileTypes } from "@/components/file-preview";
+import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
@@ -22,17 +23,22 @@ import {
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { type DigitalContentDraft } from "@/features/digital-content-draft";
 import { digitalContentDraftStatusUiList } from "@/features/digital-content-draft/dto";
+import { permissions } from "@/lib/route";
 
 interface DcaDetailDrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   data?: DigitalContentDraft | null;
+  onStatusChange?: (id: string, status: string) => Promise<void>;
+  isUpdating?: boolean;
 }
 
 export function DcaDetailDrawer({
   open,
   onOpenChange,
   data,
+  onStatusChange,
+  isUpdating = false,
 }: DcaDetailDrawerProps) {
   if (!data) {
     return null;
@@ -78,18 +84,24 @@ export function DcaDetailDrawer({
             </Button>
           </div>
           <div className="flex items-center justify-start gap-6">
-            <Select value={data.status}>
-              <SelectTrigger className="w-28 rounded" size="sm">
-                <SelectValue placeholder="评审状态" />
-              </SelectTrigger>
-              <SelectContent>
-                {digitalContentDraftStatusUiList.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.text}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <PermissionGuard requiredPermissions={[permissions.dca.edit]}>
+              <Select
+                defaultValue={data.status}
+                onValueChange={(status) => onStatusChange?.(data.id, status)}
+                disabled={isUpdating}
+              >
+                <SelectTrigger className="w-28 rounded" size="sm">
+                  <SelectValue placeholder="评审状态" />
+                </SelectTrigger>
+                <SelectContent>
+                  {digitalContentDraftStatusUiList.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.text}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </PermissionGuard>
             <Button
               variant="ghost"
               className="-ml-3 flex h-auto items-center justify-start gap-1.5"

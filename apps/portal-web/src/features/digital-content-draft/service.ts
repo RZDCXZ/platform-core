@@ -6,6 +6,7 @@ import { toDigitalContentDraft } from "./dto";
 
 import type {
   DigitalContentDraft,
+  DigitalContentDraftStatus,
   ListDigitalContentDraftQuery,
   UpdateDigitalContentDraftDto,
 } from "./types";
@@ -51,6 +52,17 @@ export async function updateDigitalContentDraft(
   const res = await portal.updateDigitalContentDraft({
     path: { digitalContentDraftId: id },
     body: dto,
+  });
+  return toDigitalContentDraft(res.data);
+}
+
+export async function updateDigitalContentDraftStatus(
+  id: string,
+  status: DigitalContentDraftStatus,
+): Promise<DigitalContentDraft> {
+  const res = await portal.updateDigitalContentDraftStatus({
+    path: { digitalContentDraftId: id },
+    body: { status },
   });
   return toDigitalContentDraft(res.data);
 }

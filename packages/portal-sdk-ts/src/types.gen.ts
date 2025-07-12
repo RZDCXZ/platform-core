@@ -1722,9 +1722,7 @@ export type UpdateDigitalContentDraftStatusData = {
     };
 };
 
-export type UpdateDigitalContentDraftStatusResponse = (DigitalContentDraft | {
-    [key: string]: unknown;
-});
+export type UpdateDigitalContentDraftStatusResponse = (DigitalContentDraft);
 
 export type UpdateDigitalContentDraftStatusError = unknown;
 
@@ -2120,6 +2118,13 @@ export const GetDigitalContentDraftResponseTransformer: GetDigitalContentDraftRe
 export type UpdateDigitalContentDraftResponseTransformer = (data: any) => Promise<UpdateDigitalContentDraftResponse>;
 
 export const UpdateDigitalContentDraftResponseTransformer: UpdateDigitalContentDraftResponseTransformer = async (data) => {
+    DigitalContentDraftModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateDigitalContentDraftStatusResponseTransformer = (data: any) => Promise<UpdateDigitalContentDraftStatusResponse>;
+
+export const UpdateDigitalContentDraftStatusResponseTransformer: UpdateDigitalContentDraftStatusResponseTransformer = async (data) => {
     DigitalContentDraftModelResponseTransformer(data);
     return data;
 };

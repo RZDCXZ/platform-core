@@ -158,16 +158,18 @@ export class DigitalContentDraftController {
     description: "OK.",
     type: DigitalContentDraft,
   })
+  @HttpCode(HttpStatus.OK)
   @Post(":digitalContentDraftId/@updateStatus")
   async updateStatus(
     @Param("digitalContentDraftId") digitalContentDraftId: string,
     @Body() updateDto: UpdateStatusDto,
   ) {
-    const digitalContentDraft = this.digitalContentDraftService.updateStatus(
-      digitalContentDraftId,
-      updateDto.status,
-      updateDto.updateBy,
-    );
+    const digitalContentDraft =
+      await this.digitalContentDraftService.updateStatus(
+        digitalContentDraftId,
+        updateDto.status,
+        updateDto.updateBy,
+      );
     if (!digitalContentDraft)
       throw new NotFoundException({
         code: errCodes.DIGITAL_CONTENT_DRAFT_NOT_FOUND,
