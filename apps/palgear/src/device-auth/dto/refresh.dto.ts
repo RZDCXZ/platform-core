@@ -21,8 +21,8 @@ export class RefreshTokenResult {
   token: string;
 
   @IsNotEmpty()
-  @IsString()
-  tokenExpireAt: string;
+  @IsNumber()
+  expiryUnixSec: number;
 
   @IsNotEmpty()
   @IsString()

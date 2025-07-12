@@ -207,7 +207,7 @@ export const createGearSignToken = <ThrowOnError extends boolean = true>(options
 export const resetSession = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<ResetSessionData, ThrowOnError>) => {
     return (options?.client ?? client).post<ResetSessionResponse, ResetSessionError, ThrowOnError>({
         ...options,
-        url: '/aiot/v1/projects/{projectKeyOrId}/gears/{gearId}/@resetSession'
+        url: '/aiot/v1/projects/{projectKeyOrId}/gears/{searchCriteria}/@resetSession'
     });
 };
 

@@ -163,7 +163,7 @@ msgstr ""
 "让我们一起 \n"
 "翻个筋斗云 \n"
 "去看看 \n"
-"n前面发生了什么吧！"
+"前面发生了什么吧！"
 
 #: apps/www-com/src/components/store-button.tsx:29
 #: apps/www-web/src/components/store-button.tsx:28

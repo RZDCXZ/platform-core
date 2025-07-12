@@ -26,7 +26,11 @@ import { Response } from "express";
 
 import { Public, RequestWithPassport } from "src/auth";
 import { errCodes } from "src/common";
-import { DeviceLogType } from "src/device-log";
+import {
+  DeviceLogService,
+  DeviceLogSource,
+  DeviceLogType,
+} from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
 import { CreateDeviceLogVdBindingChangedDto } from "src/device-log/dto/create-device-log-vd-binding-changed.dto";
 import { LogRecord, setDeviceLogContext } from "src/lib/log";
@@ -45,6 +49,7 @@ export class DeviceAuthController {
   constructor(
     private deviceAuthService: DeviceAuthService,
     private virtualDeviceService: VirtualDeviceService,
+    private deviceLogService: DeviceLogService,
   ) {}
 
   /**
@@ -100,7 +105,33 @@ export class DeviceAuthController {
       });
     }
 
-    const data = await this.virtualDeviceService.bindDevice(vid, eid);
+    const { signToken, unbind } = await this.virtualDeviceService.bindDevice(
+      vid,
+      eid,
+    );
+
+    // 创建解绑日志
+    if (unbind) {
+      const roles = req.user.roles;
+      const source: DeviceLogSource = roles.includes("biz:user")
+        ? DeviceLogSource.USER
+        : DeviceLogSource.SYSTEM;
+      await this.deviceLogService.create({
+        type: DeviceLogType.VD_BINDING_CHANGED,
+        source,
+        userId: req.user.subject,
+        userIds: [unbind.uid],
+        virtualDeviceIds: [unbind.id],
+        gearIds: [unbind.gearId],
+        characterIds: unbind.characterId ? [unbind.characterId] : [],
+        chatTopicIds: unbind.chatTopicId ? [unbind.chatTopicId] : [],
+        payload: JSON.stringify({
+          virtualDeviceId: unbind.id,
+          prevGearId: signToken.keyId,
+          afterGearId: null,
+        }),
+      });
+    }
 
     const deviceLogContext: Omit<
       CreateDeviceLogVdBindingChangedDto,
@@ -108,18 +139,18 @@ export class DeviceAuthController {
     > = {
       userIds: [uid],
       virtualDeviceIds: [vid],
-      gearIds: [virtualDevice.gearId, data.keyId],
+      gearIds: [virtualDevice.gearId, signToken.keyId],
       characterIds: [virtualDevice.characterId],
       chatTopicIds: [virtualDevice.chatTopicId],
       payload: {
         virtualDeviceId: vid,
         prevGearId: null,
-        afterGearId: data.keyId,
+        afterGearId: signToken.keyId,
       },
     };
     setDeviceLogContext(res, deviceLogContext);
-    res.json(data);
-    return data;
+    res.json(signToken);
+    return signToken;
   }
 
   /**

@@ -379,12 +379,15 @@ describe("VirtualDeviceService", () => {
 
       const toBeUpdated =
         await virtualDeviceService.create(mockVirtualDevice());
-      const updated = await virtualDeviceService.bind(toBeUpdated.id, bindDto);
+      const { bind: updated } = await virtualDeviceService.bind(
+        toBeUpdated.id,
+        bindDto,
+      );
       expect(updated).toMatchObject(bindDto);
 
       const unbindedVd = await virtualDeviceService.get(bindedVd.id);
-      expect(unbindedVd.gearId).toBe("");
-      expect(unbindedVd.deviceSn).toBe("");
+      expect(unbindedVd.gearId).toBe(null);
+      expect(unbindedVd.deviceSn).toBe(null);
       expect(unbindedVd.bindAt).toBeNull();
     });
   });

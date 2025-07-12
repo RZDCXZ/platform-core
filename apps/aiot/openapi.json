@@ -1,5 +1,5 @@
 {
-  "hash": "5bec978962370de1ad12d7a1f8dc2fbe22e698c73cebaafc1ebaab7540f88677",
+  "hash": "9391ec84da25410669dddd0849d0ef39f35f0cf40e8cb8c8306080575712f139",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
@@ -1520,7 +1520,7 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/gears/{gearId}/@resetSession": {
+    "/aiot/v1/projects/{projectKeyOrId}/gears/{searchCriteria}/@resetSession": {
       "post": {
         "operationId": "resetSession",
         "summary": "",

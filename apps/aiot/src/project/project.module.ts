@@ -78,7 +78,7 @@ export class ProjectModule implements NestModule, OnModuleInit {
         method: RequestMethod.POST,
       },
       {
-        path: "*projects/:projectKeyOrId/gears/:gearId/@resetSession",
+        path: "*projects/:projectKeyOrId/gears/:searchCriteria/@resetSession",
         method: RequestMethod.POST,
       },
     );

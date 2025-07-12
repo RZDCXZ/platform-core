@@ -6,6 +6,7 @@ import {
   listSessions,
   listUsers,
   refreshSession,
+  SessionWithToken,
 } from "@haivivi/auth-sdk-ts-fetch";
 import {
   Body,
@@ -489,15 +490,35 @@ export class ProjectController {
   @Post(":projectKeyOrId/gears/:searchCriteria/@signToken")
   async createSignToken(@Req() req: Request) {
     const gear = lodash.get(req, "state.gear") as Gear;
-    const refreshResp = await refreshSession({
-      body: { key: gear.eid },
-    });
-    const refreshData = refreshResp.data;
+    const project = lodash.get(req, "state.project") as Project;
+
+    let session: SessionWithToken;
+    try {
+      const sessionRes = await refreshSession({
+        body: {
+          key: gear.eid,
+        },
+      });
+      session = sessionRes.data;
+    } catch (error: any) {
+      if (error.status && error.status === 404) {
+        await this.projectService.resetSession(gear, project);
+        const sessionRes = await refreshSession({
+          body: {
+            key: gear.eid,
+          },
+        });
+        session = sessionRes.data;
+      } else {
+        throw error;
+      }
+    }
+
     return {
       keyId: gear.id,
-      key: refreshData.key,
-      token: refreshData.token,
-      expiryUnixSec: dayjs(refreshData.tokenExpireAt).unix(),
+      key: session.key,
+      token: session.token,
+      expiryUnixSec: dayjs(session.tokenExpireAt).unix(),
     };
   }
 
@@ -514,7 +535,7 @@ export class ProjectController {
     description: "Project key or id",
   })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post(":projectKeyOrId/gears/:gearId/@resetSession")
+  @Post(":projectKeyOrId/gears/:searchCriteria/@resetSession")
   async resetSession(@Req() req: Request) {
     const gear = lodash.get(req, "state.gear") as Gear;
     const project = lodash.get(req, "state.project") as Project;

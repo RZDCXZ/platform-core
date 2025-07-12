@@ -7,6 +7,11 @@ import {
   deleteProjectGear,
   Gear,
 } from "@haivivi/aiot-sdk-ts-fetch";
+import {
+  deleteSession,
+  refreshSession,
+  SessionWithToken,
+} from "@haivivi/auth-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { EventEmitterModule } from "@nestjs/event-emitter";
@@ -30,6 +35,8 @@ import { generateSn } from "./factory";
 describe("refresh-token(e2e)", () => {
   let app: INestApplication;
   const mongoUrl = `${settings.mongo.testBaseUrl}/palgear-refresh-token-e2e`;
+  let session: SessionWithToken;
+  let gear: Gear;
 
   const device = {
     eid: faker.string.uuid(),
@@ -37,7 +44,6 @@ describe("refresh-token(e2e)", () => {
     id: faker.database.mongodbObjectId(),
   };
 
-  let gear: Gear;
   beforeEach(async () => {
     const { sn, eid } = device;
     const gearRes = await createProjectGear({
@@ -48,6 +54,9 @@ describe("refresh-token(e2e)", () => {
       },
     });
     gear = gearRes.data;
+
+    const sessionRes = await refreshSession({ body: { key: eid } });
+    session = sessionRes.data;
   });
 
   afterEach(async () => {
@@ -122,7 +131,7 @@ describe("refresh-token(e2e)", () => {
         .set("Accept", "application/json");
       expect(res.status).toEqual(200);
       expect(res.body.token).toBeDefined();
-      expect(res.body.tokenExpireAt).toBeDefined();
+      expect(res.body.expiryUnixSec).toBeDefined();
       expect(res.body.gearId).toBeDefined();
     });
 
@@ -177,6 +186,29 @@ describe("refresh-token(e2e)", () => {
         .set("Content-Type", "application/json")
         .set("Accept", "application/json");
       expect(res.status).toEqual(404);
+    });
+
+    it("session 不存在", async () => {
+      await deleteSession({ path: { sessionId: session.id } });
+      const { sn, eid } = device;
+      const req = {
+        sn: sn,
+        reqMilliSec: dayjs().valueOf(),
+      };
+      const serverSignature = crypto
+        .createHmac("sha256", eid)
+        .update(JSON.stringify(req))
+        .digest("base64");
+      const res = await request(app.getHttpServer())
+        .post("/@refresh")
+        .send(req)
+        .set("x-body-signature", serverSignature)
+        .set("Content-Type", "application/json")
+        .set("Accept", "application/json");
+      expect(res.status).toEqual(200);
+      expect(res.body.token).toBeDefined();
+      expect(res.body.expiryUnixSec).toBeDefined();
+      expect(res.body.gearId).toBeDefined();
     });
   });
 });

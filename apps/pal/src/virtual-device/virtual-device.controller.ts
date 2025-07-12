@@ -11,6 +11,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   Res,
   UseInterceptors,
 } from "@nestjs/common";
@@ -24,12 +25,17 @@ import {
 } from "@nestjs/swagger";
 import { lodash } from "@repo/ts-utils/lodash";
 
+import { RequestWithPassport } from "src/auth";
 import { CharacterService } from "src/character";
 import { ChatTopicService } from "src/chat-topic";
 import { errCodes } from "src/common";
 import { settings } from "src/config";
 import { DeviceAuth } from "src/device-auth/entities/device-auth.entity";
-import { DeviceLogType } from "src/device-log";
+import {
+  DeviceLogService,
+  DeviceLogSource,
+  DeviceLogType,
+} from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
 import { CreateDeviceLogVdBindingChangedDto } from "src/device-log/dto/create-device-log-vd-binding-changed.dto";
 import { CreateDeviceLogVdCreatedDto } from "src/device-log/dto/create-device-log-vd-created.dto";
@@ -68,6 +74,7 @@ export class VirtualDeviceController {
     private virtualDeviceService: VirtualDeviceService,
     private characterService: CharacterService,
     private chatTopicService: ChatTopicService,
+    private deviceLogService: DeviceLogService,
   ) {}
 
   /**
@@ -615,6 +622,7 @@ export class VirtualDeviceController {
     type: DeviceLogType.VD_BINDING_CHANGED,
   })
   async bind(
+    @Req() request: RequestWithPassport,
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() bindDto: BindDeviceDto,
     @Res() res: Response,
@@ -630,28 +638,52 @@ export class VirtualDeviceController {
       });
     }
 
-    const data = await this.virtualDeviceService.bindDevice(
+    const { signToken, unbind } = await this.virtualDeviceService.bindDevice(
       virtualDeviceId,
       bindDto.eid,
     );
+
+    // 创建解绑日志
+    if (unbind) {
+      const roles = request.user.roles;
+      const source: DeviceLogSource = roles.includes("biz:user")
+        ? DeviceLogSource.USER
+        : DeviceLogSource.SYSTEM;
+      await this.deviceLogService.create({
+        type: DeviceLogType.VD_BINDING_CHANGED,
+        source,
+        userId: request.user.subject,
+        userIds: [unbind.uid],
+        virtualDeviceIds: [unbind.id],
+        gearIds: [unbind.gearId],
+        characterIds: unbind.characterId ? [unbind.characterId] : [],
+        chatTopicIds: unbind.chatTopicId ? [unbind.chatTopicId] : [],
+        payload: JSON.stringify({
+          virtualDeviceId: unbind.id,
+          prevGearId: signToken.keyId,
+          afterGearId: null,
+        }),
+      });
+    }
+
     const deviceLogContext: Omit<
       CreateDeviceLogVdBindingChangedDto,
       "userId" | "source"
     > = {
       userIds: [virtualDevice.uid],
       virtualDeviceIds: [virtualDevice.id],
-      gearIds: [virtualDevice.gearId, data.keyId],
+      gearIds: [virtualDevice.gearId, signToken.keyId],
       characterIds: [virtualDevice.characterId],
       chatTopicIds: [virtualDevice.chatTopicId],
       payload: {
         virtualDeviceId: virtualDevice.id,
         prevGearId: null,
-        afterGearId: data.keyId,
+        afterGearId: signToken.keyId,
       },
     };
     setDeviceLogContext(res, deviceLogContext);
-    res.json(data);
-    return data;
+    res.json(signToken);
+    return signToken;
   }
 
   /**

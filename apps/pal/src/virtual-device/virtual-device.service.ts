@@ -141,31 +141,43 @@ export class VirtualDeviceService {
   async bind(
     id: string,
     bindDto: BindVirtualDeviceDto,
-  ): Promise<VirtualDeviceDocument> {
-    // 删除该设备其他的绑定信息
-    await this.virtualDeviceModel
-      .updateMany(
-        { gearId: bindDto.gearId },
+  ): Promise<{
+    unbind: VirtualDeviceDocument | null;
+    bind: VirtualDeviceDocument | null;
+  }> {
+    // 解绑该 gearId 的其他虚拟设备（gearId 有唯一索引，所以只会有一条）
+    const unbind = await this.virtualDeviceModel
+      .findOneAndUpdate(
         {
-          gearId: "",
-          deviceSn: "",
+          gearId: bindDto.gearId,
+          _id: { $ne: id },
+        },
+        {
+          gearId: null,
+          deviceSn: null,
           bindAt: null,
           unbindAt: new Date(),
         },
+        { new: false }, // 返回解绑前的文档
       )
       .exec();
 
     // 绑定该设备
-    const virtualDevice = await this.virtualDeviceModel
+    const bind = await this.virtualDeviceModel
       .findByIdAndUpdate(id, bindDto, { new: true })
       .exec();
-    if (virtualDevice) {
+
+    if (bind) {
       this.eventEmitter.emit(
         EVENT_VIRTUAL_DEVICE_UPDATED,
-        new VirtualDeviceUpdatedEvent(virtualDevice),
+        new VirtualDeviceUpdatedEvent(bind),
       );
     }
-    return virtualDevice;
+
+    return {
+      unbind,
+      bind,
+    };
   }
 
   async unbind(id: string): Promise<VirtualDeviceDocument> {
@@ -384,7 +396,10 @@ export class VirtualDeviceService {
       .exec();
   }
 
-  async bindDevice(id: string, eid: string): Promise<DeviceAuth> {
+  async bindDevice(
+    id: string,
+    eid: string,
+  ): Promise<{ signToken: DeviceAuth; unbind: VirtualDeviceDocument | null }> {
     // 绑定设备信息
     const gearResp = await getProjectGearByEid({
       path: {
@@ -415,7 +430,7 @@ export class VirtualDeviceService {
     });
 
     // 在虚拟设备中绑定设备信息, 同时解绑该设备的其他绑定关系
-    await this.bind(id, {
+    const { unbind } = await this.bind(id, {
       gearId: gear.id,
       deviceSn: gear.sn,
       bindAt: new Date(),
@@ -456,6 +471,9 @@ export class VirtualDeviceService {
       }
     }
 
-    return signTokenResp.data;
+    return {
+      signToken: signTokenResp.data,
+      unbind,
+    };
   }
 }
