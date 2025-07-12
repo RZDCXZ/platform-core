@@ -1,13 +1,16 @@
 import {
-  createGearSignToken,
   Gear,
   getProject,
   getProjectGear,
-  getProjectGearBySn,
+  resetSession,
   verifyData,
   VerifySignatureRes,
 } from "@haivivi/aiot-sdk-ts-fetch";
-import { deleteSession, refreshSession } from "@haivivi/auth-sdk-ts-fetch";
+import {
+  deleteSession,
+  refreshSession,
+  SessionWithToken,
+} from "@haivivi/auth-sdk-ts-fetch";
 import {
   bindDevice,
   getVirtualDevice,
@@ -53,7 +56,6 @@ import { ProjectSettings } from "./dto/project-settings.entity";
 import { RefreshTokenDto } from "./dto/refresh-token.dto";
 import { RefreshReqDto, RefreshTokenResult } from "./dto/refresh.dto";
 import { SetupDeviceDto } from "./dto/setup-device.dto";
-import { Setup2Request, Setup2Response } from "./dto/setup2.dto";
 import { DeviceAuth } from "./entities/device-auth.entity";
 import { PingResult } from "./entities/ping-result";
 
@@ -123,212 +125,6 @@ export class DeviceAuthController {
     });
 
     return bindRes.data;
-  }
-
-  /**
-   * 未绑定设备认证登陆
-   *
-   * @param setup2Dto - 登陆信息
-   * @returns
-   */
-  @Public()
-  @ApiOperation({ operationId: "setupDeviceAuth2" })
-  @ApiOkResponse({
-    description: "认证结果",
-    type: Setup2Response,
-  })
-  @ApiBody({ type: Setup2Request })
-  @Post("setup2")
-  @HttpCode(200)
-  async setup2(@Req() req: Request) {
-    // 为安全考虑 如果请求头无签名 直接拒绝解析 如果有签名 稍后再做签名验证
-    const signature = req.headers["x-body-signature"];
-    if (!signature) {
-      throw new UnauthorizedException({
-        code: errCodes.INVALID_SIGNATURE,
-        message: "Invalid signature",
-      });
-    }
-
-    const rawBody = await getRawBody(req as any, {
-      length: req.headers["content-length"],
-      limit: "1mb",
-      encoding: true,
-    });
-    const reqBody = JSON.parse(rawBody);
-
-    // 手动验证body是否符合Setup2Request的约束
-    const dtoInstance = plainToInstance(Setup2Request, reqBody);
-    const errors = await validate(dtoInstance);
-    if (errors.length) {
-      throw new BadRequestException(errors);
-    }
-
-    const { token, vid, sn, timestampMilli } = reqBody as Setup2Request;
-    const projectKey = settings.aiot.project.key;
-
-    // 验证签名
-    try {
-      const verify = await verifyData({
-        path: {
-          projectKeyOrId: projectKey,
-          searchCriteria: `sn:${sn}`,
-        },
-        body: {
-          data: rawBody,
-          signature,
-        },
-      });
-      if (!(verify.data as VerifySignatureRes).isValid) {
-        throw new UnauthorizedException({
-          code: errCodes.INVALID_SIGNATURE,
-          message: "Invalid signature",
-        });
-      }
-    } catch (error) {
-      throw error;
-    }
-
-    let uid: string | undefined;
-    let virtualDevice: VirtualDevice | undefined;
-
-    // token认证
-    if (token && vid) {
-      // 验证token有效性
-      try {
-        const verify = await this.jwtService.verify(token);
-        uid = verify.sub;
-      } catch (error) {
-        throw new UnauthorizedException({
-          code: errCodes.UNAUTHORIZED,
-          message: `Token ${token} is invalid`,
-          detail: [
-            {
-              field: "token",
-              message: `Token ${token} is invalid`,
-            },
-          ],
-        });
-      }
-      // 验证虚拟设备是否存在
-      try {
-        const virtualDeviceRes = await getVirtualDevice({
-          path: { virtualDeviceId: vid },
-        });
-        virtualDevice = virtualDeviceRes.data;
-      } catch (error) {
-        throw new NotFoundException({
-          code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
-          message: `Virtual device ${vid} not found`,
-          details: [
-            {
-              field: "vid",
-              message: `Virtual device ${vid} not found`,
-            },
-          ],
-        });
-      }
-      // 验证用户和虚拟设备是否匹配
-      if (uid !== virtualDevice.uid) {
-        throw new UnauthorizedException({
-          code: errCodes.USER_NOT_MATCH,
-          message: `User token not match virtual device ${vid}`,
-          details: [
-            {
-              field: "vid",
-              message: `User token not match virtual device ${vid}`,
-            },
-          ],
-        });
-      }
-      // 验证设备
-      try {
-        const gearRes = await getProjectGearBySn({
-          path: {
-            projectKeyOrId: projectKey,
-          },
-          body: {
-            sn,
-          },
-        });
-        const { projectId, eid } = gearRes.data as Gear;
-        const signRes = await bindDevice({
-          path: { virtualDeviceId: vid },
-          body: { eid },
-        });
-
-        const {
-          data: { key, keyId, token, expiryUnixSec },
-        } = signRes;
-        const projectRes = await getProject({
-          path: { projectKeyOrId: projectId as string },
-        });
-        return {
-          key,
-          keyId,
-          token,
-          expiryUnixSec,
-          mqttEndpoint: settings.mqtt.url,
-          mqttScope: projectRes.data.shortId,
-        };
-      } catch (error) {
-        throw new NotFoundException({
-          code: errCodes.GEAR_NOT_FOUND,
-          message: `Gear for sn ${sn} not found`,
-          detail: [
-            {
-              field: "sn",
-              message: `Gear for sn ${sn} not found`,
-            },
-          ],
-        });
-      }
-    }
-    // sn认证
-    else {
-      // 验证时间戳
-      const time = dayjs(Number(timestampMilli)); // 假设是秒级时间戳
-      const now = dayjs();
-      if (
-        !(
-          time.isAfter(now.subtract(5, "minute")) &&
-          time.isBefore(now.add(5, "minute"))
-        )
-      ) {
-        throw new BadRequestException({
-          code: errCodes.REQUEST_EXPIRED,
-          message: "Request expired",
-          detail: [
-            {
-              field: "timestamp",
-              message: "Request expired",
-            },
-          ],
-        });
-      }
-
-      // 签发token
-      const projectRes = await getProject({
-        path: { projectKeyOrId: projectKey },
-      });
-      const signRes = await createGearSignToken({
-        path: {
-          searchCriteria: `sn:${sn}`,
-          projectKeyOrId: projectKey,
-        },
-      });
-      const {
-        data: { key, keyId, token, expiryUnixSec },
-      } = signRes;
-      return {
-        key,
-        keyId,
-        token,
-        expiryUnixSec,
-        mqttEndpoint: settings.mqtt.url,
-        mqttScope: projectRes.data.shortId,
-      };
-    }
   }
 
   /**
@@ -497,12 +293,32 @@ export class DeviceAuthController {
       });
     }
     //刷新session
-    const sessionRes = await refreshSession({
-      body: {
-        key: eid,
-      },
-    });
-    const session = sessionRes.data;
+    let session: SessionWithToken;
+    try {
+      const sessionRes = await refreshSession({
+        body: {
+          key: eid,
+        },
+      });
+      session = sessionRes.data;
+    } catch (error: any) {
+      if (error.status && error.status === 404) {
+        await resetSession({
+          path: {
+            projectKeyOrId: settings.aiot.project.key,
+            searchCriteria: `sn:${sn}`,
+          },
+        });
+        const sessionRes = await refreshSession({
+          body: {
+            key: eid,
+          },
+        });
+        session = sessionRes.data;
+      } else {
+        throw error;
+      }
+    }
     return {
       token: session.token,
       expiryUnixSec: dayjs(session.tokenExpireAt).unix(),

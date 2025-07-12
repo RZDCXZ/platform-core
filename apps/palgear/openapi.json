@@ -72,39 +72,6 @@
         ]
       }
     },
-    "/palgear/v1/setup2": {
-      "post": {
-        "operationId": "setupDeviceAuth2",
-        "summary": "",
-        "description": "未绑定设备认证登陆",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Setup2Request"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "认证结果",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Setup2Response"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "device-auth"
-        ]
-      }
-    },
     "/palgear/v1/refresh-token": {
       "post": {
         "operationId": "refreshDeviceToken",
@@ -349,68 +316,6 @@
           "key",
           "token",
           "expiryUnixSec"
-        ]
-      },
-      "Setup2Request": {
-        "type": "object",
-        "properties": {
-          "token": {
-            "type": "string",
-            "description": "口令"
-          },
-          "vid": {
-            "type": "string",
-            "description": "虚拟设备 ID"
-          },
-          "sn": {
-            "type": "string",
-            "description": "设备 SN"
-          },
-          "timestampMilli": {
-            "type": "string",
-            "description": "时间戳"
-          }
-        },
-        "required": [
-          "sn",
-          "timestampMilli"
-        ]
-      },
-      "Setup2Response": {
-        "type": "object",
-        "properties": {
-          "keyId": {
-            "type": "string",
-            "description": "KEY ID"
-          },
-          "key": {
-            "type": "string",
-            "description": "KEY"
-          },
-          "token": {
-            "type": "string",
-            "description": "口令"
-          },
-          "expiryUnixSec": {
-            "type": "number",
-            "description": "过期时间"
-          },
-          "mqttEndpoint": {
-            "type": "string",
-            "description": "MQTT 地址"
-          },
-          "mqttScope": {
-            "type": "string",
-            "description": "MQTT Scope"
-          }
-        },
-        "required": [
-          "keyId",
-          "key",
-          "token",
-          "expiryUnixSec",
-          "mqttEndpoint",
-          "mqttScope"
         ]
       },
       "RefreshTokenDto": {

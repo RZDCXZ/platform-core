@@ -514,7 +514,7 @@ export class ProjectController {
     description: "Project key or id",
   })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post(":projectKeyOrId/gears/:gearId/@resetSession")
+  @Post(":projectKeyOrId/gears/:searchCriteria/@resetSession")
   async resetSession(@Req() req: Request) {
     const gear = lodash.get(req, "state.gear") as Gear;
     const project = lodash.get(req, "state.project") as Project;
