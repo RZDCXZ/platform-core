@@ -796,7 +796,7 @@ VirtualDeviceSchema.index(
     partialFilterExpression: {
       gearId: {
         $exists: true,
-        $ne: null,
+        $type: "string",
       },
     },
   },
@@ -811,7 +811,7 @@ VirtualDeviceSchema.index(
     partialFilterExpression: {
       deviceSn: {
         $exists: true,
-        $ne: null,
+        $type: "string",
       },
     },
   },
