@@ -52,9 +52,15 @@ export const getDigitalContentDraftAction = makeAction(
 );
 
 export const updateDigitalContentDraftAction = makeAction(
-  async (id: string, dto: UpdateDigitalContentDraftDto) => {
+  async (
+    id: string,
+    dto: UpdateDigitalContentDraftDto,
+    shouldRevalidate = true,
+  ) => {
     const updated = await updateDigitalContentDraft(id, dto);
-    revalidatePath(routes.apps.dca.index.path, "layout");
+    if (shouldRevalidate) {
+      revalidatePath(routes.apps.dca.index.path, "layout");
+    }
     return updated;
   },
   {
@@ -79,6 +85,18 @@ export const updateDigitalContentDraftStatusAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dca.edit],
+    },
+  },
+);
+
+export const revalidateListAction = makeAction(
+  // eslint-disable-next-line @typescript-eslint/require-await -- server action must be async
+  async () => {
+    revalidatePath(routes.apps.dca.index.path, "layout");
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dca.view],
     },
   },
 );

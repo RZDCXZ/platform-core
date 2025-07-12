@@ -12,6 +12,7 @@ import {
 import {
   updateDigitalContentDraftStatusAction,
   getDigitalContentDraftAction,
+  revalidateListAction,
 } from "./action";
 import { useDigitalContentDraft } from "./use-digital-content-draft";
 
@@ -38,6 +39,7 @@ export function AllDcaDetailDrawer() {
       } = await updateDigitalContentDraftStatusAction(
         id,
         status as DigitalContentDraftStatus,
+        false,
       );
       if (!success) {
         toast.error(message ?? "状态更新失败");
@@ -80,10 +82,11 @@ export function AllDcaDetailDrawer() {
     }
   };
 
-  const handleOpenChange = (open: boolean) => {
+  const handleOpenChange = async (open: boolean) => {
     if (!open) {
       setCurrentDigitalContentDraft(null);
       handleCloseDetailDrawer();
+      await revalidateListAction();
     }
   };
 

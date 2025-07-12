@@ -1,7 +1,7 @@
 "use client";
 
 import dayjs from "@repo/ts-utils/dayjs";
-import { msToTimeString } from "@repo/ts-utils/helpers";
+import { msToParts } from "@repo/ts-utils/helpers";
 import {
   CircleChevronLeft,
   CircleChevronRight,
@@ -56,7 +56,10 @@ export function DcaDetailDrawer({
     if (audioMeta?.cutSuffixMillisec && audioMeta.cutPrefixMillisec) {
       const duration =
         audioMeta.cutSuffixMillisec - audioMeta.cutPrefixMillisec;
-      return msToTimeString(duration);
+      // 向上取整到秒
+      const roundedDuration = Math.ceil(duration / 1000) * 1000;
+      const { min, sec } = msToParts(roundedDuration);
+      return `${min.padStart(2, "0")}:${sec.padStart(2, "0")}`;
     }
     return "--";
   };
