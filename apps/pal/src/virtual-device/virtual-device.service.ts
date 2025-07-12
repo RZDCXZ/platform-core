@@ -147,8 +147,8 @@ export class VirtualDeviceService {
       .updateMany(
         { gearId: bindDto.gearId },
         {
-          gearId: "",
-          deviceSn: "",
+          gearId: null,
+          deviceSn: null,
           bindAt: null,
           unbindAt: new Date(),
         },
