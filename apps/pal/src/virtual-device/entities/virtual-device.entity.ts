@@ -711,10 +711,7 @@ export class VirtualDeviceDoc {
    */
   @IsOptional()
   @IsMongoId()
-  @Prop({
-    unique: true,
-    sparse: true,
-  })
+  @Prop()
   gearId?: string;
 
   /**
@@ -722,10 +719,7 @@ export class VirtualDeviceDoc {
    */
   @IsOptional()
   @IsString()
-  @Prop({
-    unique: true,
-    sparse: true,
-  })
+  @Prop()
   deviceSn?: string;
 
   /**
@@ -792,6 +786,36 @@ export class VirtualDevice extends IntersectionType(
   MongoEntity,
 ) {}
 export type VirtualDeviceDocument = VirtualDevice & Document;
+
+VirtualDeviceSchema.index(
+  {
+    gearId: 1,
+  },
+  {
+    unique: true,
+    partialFilterExpression: {
+      gearId: {
+        $exists: true,
+        $ne: null,
+      },
+    },
+  },
+);
+
+VirtualDeviceSchema.index(
+  {
+    deviceSn: 1,
+  },
+  {
+    unique: true,
+    partialFilterExpression: {
+      deviceSn: {
+        $exists: true,
+        $ne: null,
+      },
+    },
+  },
+);
 
 // auto populate
 VirtualDeviceSchema.plugin(autopopulate);
