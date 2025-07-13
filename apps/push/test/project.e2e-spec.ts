@@ -17,6 +17,10 @@ import { Project, ProjectStatus } from "src/project/entities/project.entity";
 import { AppModule } from "../src/app.module";
 import { settings } from "../src/config/settings";
 
+function uniqueKey(prefix: string) {
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
 const mockProject = (projectKey: string): CreateProjectDto => ({
   key: projectKey,
   name: faker.string.alphanumeric(),
@@ -78,7 +82,7 @@ describe("Project (e2e)", () => {
 
   describe("POST /project", () => {
     it("should create a project", async () => {
-      const projectData = mockProject("test-project");
+      const projectData = mockProject(uniqueKey("test-project"));
 
       const response = await request(app.getHttpServer())
         .post("/project")
@@ -119,8 +123,8 @@ describe("Project (e2e)", () => {
   describe("GET /project", () => {
     it("should list projects", async () => {
       // Create multiple projects
-      const project1 = mockProject("project-1");
-      const project2 = mockProject("project-2");
+      const project1 = mockProject(uniqueKey("project1"));
+      const project2 = mockProject(uniqueKey("project2"));
 
       await request(app.getHttpServer())
         .post("/project")
@@ -145,7 +149,7 @@ describe("Project (e2e)", () => {
     });
 
     it("should return count in header when _count=true", async () => {
-      const project1 = mockProject("project-1");
+      const project1 = mockProject(uniqueKey("project1"));
 
       await request(app.getHttpServer())
         .post("/project")
@@ -180,9 +184,9 @@ describe("Project (e2e)", () => {
     });
 
     it("should support filtering by status", async () => {
-      const enabledProject = mockProject("enabled-project");
+      const enabledProject = mockProject(uniqueKey("enabled-project"));
       const disabledProject = {
-        ...mockProject("disabled-project"),
+        ...mockProject(uniqueKey("disabled-project")),
         status: ProjectStatus.DISABLED,
       };
 
@@ -209,7 +213,7 @@ describe("Project (e2e)", () => {
 
     it("should support withDeleted and onlyDeleted filters", async () => {
       // Create and delete a project
-      const projectData = mockProject("test-project");
+      const projectData = mockProject(uniqueKey("test-project"));
       const createResponse = await request(app.getHttpServer())
         .post("/project")
         .send(projectData)
@@ -259,7 +263,7 @@ describe("Project (e2e)", () => {
 
   describe("GET /project/:searchCriteria", () => {
     it("should get project by id", async () => {
-      const projectData = mockProject("test-project");
+      const projectData = mockProject(uniqueKey("test-project"));
       const createResponse = await request(app.getHttpServer())
         .post("/project")
         .send(projectData)
@@ -278,7 +282,7 @@ describe("Project (e2e)", () => {
     });
 
     it("should get project by key", async () => {
-      const projectData = mockProject("test-project");
+      const projectData = mockProject(uniqueKey("test-project"));
       await request(app.getHttpServer())
         .post("/project")
         .send(projectData)
@@ -310,7 +314,7 @@ describe("Project (e2e)", () => {
 
   describe("PATCH /project/:searchCriteria", () => {
     it("should update project by id", async () => {
-      const projectData = mockProject("test-project");
+      const projectData = mockProject(uniqueKey("test-project"));
       const createResponse = await request(app.getHttpServer())
         .post("/project")
         .send(projectData)
@@ -337,7 +341,7 @@ describe("Project (e2e)", () => {
     });
 
     it("should update project by key", async () => {
-      const projectData = mockProject("test-project");
+      const projectData = mockProject(uniqueKey("test-project"));
       await request(app.getHttpServer())
         .post("/project")
         .send(projectData)
@@ -388,7 +392,7 @@ describe("Project (e2e)", () => {
 
   describe("DELETE /project/:searchCriteria", () => {
     it("should delete project by id", async () => {
-      const projectData = mockProject("test-project");
+      const projectData = mockProject(uniqueKey("test-project"));
       const createResponse = await request(app.getHttpServer())
         .post("/project")
         .send(projectData)
@@ -419,7 +423,7 @@ describe("Project (e2e)", () => {
     });
 
     it("should delete project by key", async () => {
-      const projectData = mockProject("test-project");
+      const projectData = mockProject(uniqueKey("test-project"));
       await request(app.getHttpServer())
         .post("/project")
         .send(projectData)
@@ -450,7 +454,7 @@ describe("Project (e2e)", () => {
 
   describe("POST /project/:searchCriteria/@restore", () => {
     it("should restore deleted project by id", async () => {
-      const projectData = mockProject("test-project");
+      const projectData = mockProject(uniqueKey("test-project"));
       const createResponse = await request(app.getHttpServer())
         .post("/project")
         .send(projectData)
@@ -482,7 +486,7 @@ describe("Project (e2e)", () => {
     });
 
     it("should restore deleted project by key", async () => {
-      const projectData = mockProject("test-project");
+      const projectData = mockProject(uniqueKey("test-project"));
 
       // 先创建项目
       await request(app.getHttpServer())
@@ -514,7 +518,7 @@ describe("Project (e2e)", () => {
     });
 
     it("should throw error when trying to restore non-deleted project", async () => {
-      const projectData = mockProject("test-project");
+      const projectData = mockProject(uniqueKey("test-project"));
       const createResponse = await request(app.getHttpServer())
         .post("/project")
         .send(projectData)
