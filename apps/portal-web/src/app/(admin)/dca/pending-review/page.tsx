@@ -3,11 +3,8 @@ import { redirect } from "next/navigation";
 
 import { PendingReviewProvider } from "@/app/(admin)/dca/pending-review/use-pending-review";
 import { getLoginUserInfo } from "@/app/action";
-import { PageTitle } from "@/components/page-title";
-import {
-  DigitalContentDraftDefaultStatus,
-  type ListDigitalContentDraftQuery,
-} from "@/features/digital-content-draft";
+import { type ListDigitalContentDraftQuery } from "@/features/digital-content-draft";
+import { DigitalContentDraftDefaultStatus } from "@/features/digital-content-draft/dto";
 import { generateQueryString } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
@@ -71,20 +68,6 @@ export default async function DcdListPage(props: {
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
-          {
-            label: "数字内容评审",
-            active: true,
-          },
-          {
-            label: "待我评审",
-            active: true,
-          },
-        ]}
-        title="数字内容评审"
-      />
-
       <PendingReviewProvider
         digitalContentDrafts={digitalContentDraftRes.data?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}

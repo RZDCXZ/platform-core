@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 
 import type { SortingState, UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
+import { useTopbarContext } from "@/contexts/topbar";
 import { type DigitalContentDraft } from "@/features/digital-content-draft";
 import {
   DigitalContentDraftDefaultStatus,
@@ -20,7 +21,7 @@ import {
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { checkPermission, permissions } from "@/lib/route";
+import { checkPermission, permissions, routes } from "@/lib/route";
 
 import { updateDigitalContentDraftAction } from "./action";
 import { searchPendingReviewListSchema } from "./schema";
@@ -52,6 +53,23 @@ const useHook = ({
   const [detailDrawerOpen, setDetailDrawerOpen] = useState<boolean>(false);
   const [draftIds, setDraftIds] = useState<string[]>([]);
   const [currentDraftIndex, setCurrentDraftIndex] = useState<number>(-1);
+
+  const { setBreadcrumbs } = useTopbarContext();
+
+  // Set breadcrumbs
+  useEffect(() => {
+    setBreadcrumbs([
+      {
+        label: "数字内容评审",
+        path: routes.apps.dca.index.path,
+      },
+      {
+        label: "待我评审",
+        active: true,
+      },
+    ]);
+  }, [setBreadcrumbs]);
+
   const DEFAULT_STATUS = [
     DigitalContentDraftDefaultStatus.PENDING,
     DigitalContentDraftDefaultStatus.ASSIGNED,

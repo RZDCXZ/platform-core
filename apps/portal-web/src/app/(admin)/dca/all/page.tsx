@@ -1,7 +1,6 @@
 import { lodash } from "@repo/ts-utils/lodash";
 
 import { DigitalContentDraftProvider } from "@/app/(admin)/dca/all/use-digital-content-draft";
-import { PageTitle } from "@/components/page-title";
 import type { ListDigitalContentDraftQuery } from "@/features/digital-content-draft";
 import type { SearchParamsType } from "@/types/search";
 
@@ -48,25 +47,12 @@ export default async function DcdListPage(props: {
 
   // 获取可用的评审人列表，即 partner 下的用户列表
   const { data: users } = await listAllUsersByPartner({});
+
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
-          {
-            label: "数字内容评审",
-            active: true,
-          },
-          {
-            label: "全部评审",
-            active: true,
-          },
-        ]}
-        title="数字内容评审"
-      />
-
       <DigitalContentDraftProvider
         digitalContentDrafts={digitalContentDraftRes.data?.result ?? []}
-        users={users?.result ? users.result : []}
+        users={users?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 50}
         sorting={

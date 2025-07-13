@@ -30,10 +30,10 @@ const menuItems: IMenuItem[] = [
   {
     key: "dca-all",
     label: "全部评审",
-    icon: <LayoutGrid size={16} />,
     permissions: routes.apps.dca.index.permissions,
     url: routes.apps.dca.index.path,
     matchRegex: "/dca/all",
+    icon: <LayoutGrid size={16} />,
   },
 ];
 

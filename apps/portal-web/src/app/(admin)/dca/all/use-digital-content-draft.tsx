@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import type { SortingState, UpdateFieldDto } from "@/components/data-table";
+import { useTopbarContext } from "@/contexts/topbar";
 import { type DigitalContentDraft } from "@/features/digital-content-draft";
 import {
   digitalContentDraftStatusUiList,
@@ -19,6 +20,7 @@ import {
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/route";
 
 import { updateDigitalContentDraftAction } from "./action";
 import { searchDcaListSchema } from "./schema";
@@ -49,6 +51,21 @@ const useHook = ({
   const [detailDrawerOpen, setDetailDrawerOpen] = useState<boolean>(false);
   const [draftIds, setDraftIds] = useState<string[]>([]);
   const [currentDraftIndex, setCurrentDraftIndex] = useState<number>(-1);
+  const { setBreadcrumbs } = useTopbarContext();
+
+  // 设置面包屑
+  useEffect(() => {
+    setBreadcrumbs([
+      {
+        label: "数字内容评审",
+        path: routes.apps.dca.index.path,
+      },
+      {
+        label: "全部评审",
+        active: true,
+      },
+    ]);
+  }, [setBreadcrumbs]);
 
   // 类型选项
   const typeOptions = useMemo(

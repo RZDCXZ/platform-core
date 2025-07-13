@@ -4,6 +4,7 @@ import darkLogo from "@/assets/images/logo/logo-blue.png";
 import lightLogo from "@/assets/images/logo/logo.svg";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { ApplicationContextProvider } from "@/contexts/application";
+import { TopbarContextProvider } from "@/contexts/topbar";
 import { getPermissionsByRoles } from "@/lib/route";
 
 async function Layout({ children }: { children: React.ReactNode }) {
@@ -21,7 +22,9 @@ async function Layout({ children }: { children: React.ReactNode }) {
       permissions={getPermissionsByRoles(myInfo?.roles || [])}
       scope={myInfo?.scope || ""}
     >
-      <SidebarProvider className="h-svh">{children}</SidebarProvider>
+      <TopbarContextProvider>
+        <SidebarProvider className="h-svh">{children}</SidebarProvider>
+      </TopbarContextProvider>
     </ApplicationContextProvider>
   );
 }
