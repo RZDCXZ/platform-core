@@ -191,6 +191,7 @@ export class DigitalContentDraftController {
     description: "DigitalContentDraft assigned to a user",
     type: DigitalContentDraft,
   })
+  @HttpCode(HttpStatus.OK)
   @Post(":digitalContentDraftId/@assign")
   async assignTo(
     @Param("digitalContentDraftId") digitalContentDraftId: string,

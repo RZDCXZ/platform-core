@@ -1,5 +1,6 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import dayjs from "@repo/ts-utils/dayjs";
 import { msToParts } from "@repo/ts-utils/helpers";
 import {
@@ -8,10 +9,20 @@ import {
   Redo,
   PenLine,
 } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
 import { FilePreview, FileTypes } from "@/components/file-preview";
+import { FormInput } from "@/components/forms/input";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import { Form } from "@/components/ui/form";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Select,
@@ -23,9 +34,16 @@ import {
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { type DigitalContentDraft } from "@/features/digital-content-draft";
 import { digitalContentDraftStatusUiList } from "@/features/digital-content-draft/dto";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
-interface AllDcaDetailDrawerProps {
+const assignmentFormSchema = z.object({
+  email: z.string().min(1, "请输入邮箱地址").email("邮箱地址格式不正确"),
+});
+
+type AssignmentFormData = z.infer<typeof assignmentFormSchema>;
+
+interface DcaDetailDrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   data: DigitalContentDraft | null;
@@ -34,6 +52,14 @@ interface AllDcaDetailDrawerProps {
   currentDraftIndex: number;
   draftIds: string[];
   onNavigateTo: (id: string) => void;
+  onAssign: (
+    id: string,
+    email: string,
+  ) => Promise<{
+    success: boolean;
+    message?: string;
+    errors?: Record<string, string>;
+  }>;
 }
 
 export function DcaDetailDrawer({
@@ -45,7 +71,22 @@ export function DcaDetailDrawer({
   currentDraftIndex = -1,
   draftIds = [],
   onNavigateTo,
-}: AllDcaDetailDrawerProps) {
+  onAssign,
+}: DcaDetailDrawerProps) {
+  const [assignPopoverOpen, setAssignPopoverOpen] = useState(false);
+  const [isAssigning, setIsAssigning] = useState(false);
+  const toaster = useToast();
+
+  const assignmentForm = useForm<AssignmentFormData>({
+    resolver: zodResolver(assignmentFormSchema),
+    mode: "onChange",
+    defaultValues: {
+      email: "",
+    },
+  });
+
+  const { handleSubmit, reset, setError } = assignmentForm;
+
   if (!data) {
     return null;
   }
@@ -78,6 +119,29 @@ export function DcaDetailDrawer({
     if (canNavigateToNext) {
       const nextDraftId = draftIds[currentDraftIndex + 1];
       onNavigateTo(nextDraftId);
+    }
+  };
+
+  const handleAssignment = async (formData: AssignmentFormData) => {
+    setIsAssigning(true);
+    try {
+      const { success, message, errors } = await onAssign(
+        data.id,
+        formData.email,
+      );
+      if (success) {
+        setAssignPopoverOpen(false);
+        reset();
+        toaster.success("分配成功");
+      } else if (errors?.email) {
+        setError("email", { message: errors.email });
+      } else {
+        throw new Error(message ?? "分配失败");
+      }
+    } catch (error) {
+      toaster.error("分配失败");
+    } finally {
+      setIsAssigning(false);
     }
   };
 
@@ -140,15 +204,54 @@ export function DcaDetailDrawer({
                 </SelectContent>
               </Select>
             </PermissionGuard>
-            <Button
-              variant="ghost"
-              className="-ml-3 flex h-auto items-center justify-start gap-1.5"
-            >
-              <Redo className="text-foreground h-4 w-4" />
-              <div className="text-foreground/60 justify-center text-sm font-normal leading-tight">
-                分配给
-              </div>
-            </Button>
+            <PermissionGuard requiredPermissions={[permissions.dca.edit]}>
+              <Popover
+                open={assignPopoverOpen}
+                onOpenChange={(_open) => {
+                  setAssignPopoverOpen(_open);
+                  if (!_open) {
+                    reset();
+                  }
+                }}
+              >
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    className="-ml-3 flex h-auto items-center justify-start gap-1.5"
+                  >
+                    <Redo className="text-foreground h-4 w-4" />
+                    <div className="text-foreground/60 justify-center text-sm font-normal leading-tight">
+                      分配给
+                    </div>
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent
+                  align="end"
+                  className="bg-background outline-border w-64 rounded p-3 outline-[0.50px] outline-offset-[-0.50px]"
+                >
+                  <Form {...assignmentForm}>
+                    <form
+                      onSubmit={handleSubmit(handleAssignment)}
+                      className="flex flex-row items-start gap-3"
+                    >
+                      <FormInput
+                        name="email"
+                        placeholder="请输入登录邮箱"
+                        control={assignmentForm.control}
+                      />
+                      <Button
+                        type="submit"
+                        disabled={isAssigning}
+                        className="outline-border flex h-9 items-center justify-center gap-1.5 rounded bg-transparent px-3 text-xs font-medium leading-none outline-[0.50px] outline-offset-[-0.50px]"
+                        variant="outline"
+                      >
+                        分配
+                      </Button>
+                    </form>
+                  </Form>
+                </PopoverContent>
+              </Popover>
+            </PermissionGuard>
             <div className="w-6" />
           </div>
         </div>

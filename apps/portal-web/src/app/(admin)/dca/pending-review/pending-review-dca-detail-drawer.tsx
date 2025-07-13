@@ -13,6 +13,7 @@ import {
   updateDigitalContentDraftStatusAction,
   getDigitalContentDraftAction,
   revalidateListAction,
+  assignDigitalContentDraftAction,
 } from "./action";
 import { usePendingReview } from "./use-pending-review";
 
@@ -90,6 +91,15 @@ export function PendingReviewDcaDetailDrawer() {
     }
   };
 
+  const handleAssign = async (id: string, email: string) => {
+    const { success, message, errors } = await assignDigitalContentDraftAction(
+      id,
+      email,
+      false,
+    );
+    return { success, message, errors };
+  };
+
   useEffect(() => {
     if (currentDraftIndex >= 0 && currentDraftIndex < draftIds.length) {
       const targetId = draftIds[currentDraftIndex];
@@ -113,6 +123,7 @@ export function PendingReviewDcaDetailDrawer() {
       currentDraftIndex={currentDraftIndex}
       draftIds={draftIds}
       onNavigateTo={handleNavigateTo}
+      onAssign={handleAssign}
     />
   );
 }

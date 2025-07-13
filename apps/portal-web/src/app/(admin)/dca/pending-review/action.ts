@@ -2,19 +2,23 @@
 
 import { revalidatePath } from "next/cache";
 
+import { getMyInfo } from "@/features/auth";
 import type {
   DigitalContentDraftStatus,
   ListDigitalContentDraftQuery,
   UpdateDigitalContentDraftDto,
 } from "@/features/digital-content-draft";
 import {
+  assignDigitalContentDraft,
   listDigitalContentDrafts,
   getDigitalContentDraft,
   updateDigitalContentDraft,
   updateDigitalContentDraftStatus,
 } from "@/features/digital-content-draft";
+import { listUsers } from "@/features/user";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
+import { ValidationError } from "@/types/validation-error";
 
 export const listDigitalContentDraftsAction = makeAction(
   async (query: ListDigitalContentDraftQuery) => {
@@ -58,6 +62,41 @@ export const updateDigitalContentDraftStatusAction = makeAction(
     shouldRevalidate = true,
   ) => {
     const updated = await updateDigitalContentDraftStatus(id, status);
+    if (shouldRevalidate) {
+      revalidatePath(routes.apps.dca.pendingReview.index.path, "layout");
+    }
+    return updated;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dca.edit],
+    },
+  },
+);
+
+export const assignDigitalContentDraftAction = makeAction(
+  async (id: string, email: string, shouldRevalidate = true) => {
+    const loginUser = await getMyInfo();
+
+    const users = await listUsers({
+      scope: [loginUser.scope],
+      email: email,
+      limit: 1,
+    });
+
+    if (!users.result.length) {
+      throw new ValidationError("用户不存在", "USER_NOT_FOUND", [
+        {
+          message: "用户不存在",
+          field: "email",
+        },
+      ]);
+    }
+
+    const targetUser = users.result[0];
+
+    const updated = await assignDigitalContentDraft(id, targetUser.id);
+
     if (shouldRevalidate) {
       revalidatePath(routes.apps.dca.pendingReview.index.path, "layout");
     }

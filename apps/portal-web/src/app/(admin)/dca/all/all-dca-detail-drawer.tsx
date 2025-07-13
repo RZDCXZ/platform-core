@@ -13,6 +13,7 @@ import {
   updateDigitalContentDraftStatusAction,
   getDigitalContentDraftAction,
   revalidateListAction,
+  assignDigitalContentDraftAction,
 } from "./action";
 import { useDigitalContentDraft } from "./use-digital-content-draft";
 
@@ -90,6 +91,15 @@ export function AllDcaDetailDrawer() {
     }
   };
 
+  const handleAssign = async (id: string, email: string) => {
+    const { success, message, errors } = await assignDigitalContentDraftAction(
+      id,
+      email,
+      false,
+    );
+    return { success, message, errors };
+  };
+
   useEffect(() => {
     if (currentDraftIndex >= 0 && currentDraftIndex < draftIds.length) {
       const targetId = draftIds[currentDraftIndex];
@@ -113,6 +123,7 @@ export function AllDcaDetailDrawer() {
       currentDraftIndex={currentDraftIndex}
       draftIds={draftIds}
       onNavigateTo={handleNavigateTo}
+      onAssign={handleAssign}
     />
   );
 }

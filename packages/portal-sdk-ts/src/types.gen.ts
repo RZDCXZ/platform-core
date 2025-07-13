@@ -1733,9 +1733,7 @@ export type AssignDigitalContentDraftData = {
     };
 };
 
-export type AssignDigitalContentDraftResponse = (DigitalContentDraft | {
-    [key: string]: unknown;
-});
+export type AssignDigitalContentDraftResponse = (DigitalContentDraft);
 
 export type AssignDigitalContentDraftError = unknown;
 
@@ -2125,6 +2123,13 @@ export const UpdateDigitalContentDraftResponseTransformer: UpdateDigitalContentD
 export type UpdateDigitalContentDraftStatusResponseTransformer = (data: any) => Promise<UpdateDigitalContentDraftStatusResponse>;
 
 export const UpdateDigitalContentDraftStatusResponseTransformer: UpdateDigitalContentDraftStatusResponseTransformer = async (data) => {
+    DigitalContentDraftModelResponseTransformer(data);
+    return data;
+};
+
+export type AssignDigitalContentDraftResponseTransformer = (data: any) => Promise<AssignDigitalContentDraftResponse>;
+
+export const AssignDigitalContentDraftResponseTransformer: AssignDigitalContentDraftResponseTransformer = async (data) => {
     DigitalContentDraftModelResponseTransformer(data);
     return data;
 };

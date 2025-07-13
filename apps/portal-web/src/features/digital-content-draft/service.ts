@@ -82,3 +82,14 @@ export async function updateDigitalContentDraftStatus(
   });
   return toDigitalContentDraft(res.data);
 }
+
+export async function assignDigitalContentDraft(
+  id: string,
+  assignTo: string,
+): Promise<DigitalContentDraft> {
+  const res = await portal.assignDigitalContentDraft({
+    path: { digitalContentDraftId: id },
+    body: { assignTo },
+  });
+  return toDigitalContentDraft(res.data);
+}
