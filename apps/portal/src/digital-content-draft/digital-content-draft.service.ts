@@ -171,10 +171,18 @@ export class DigitalContentDraftService {
     return this.digitalContentDraftModel
       .findByIdAndUpdate(
         digitalContentDraftId,
-        {
-          assignTo,
-          updateBy,
-        },
+        [
+          {
+            $set: {
+              assignTo,
+              updateBy,
+              status: {
+                $ifNull: ["$status", DigitalContentDraftStatus.ASSIGNED],
+              },
+            },
+          },
+        ],
+
         { new: true },
       )
       .exec();

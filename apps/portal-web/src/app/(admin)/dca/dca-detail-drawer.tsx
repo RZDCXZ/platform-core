@@ -197,7 +197,11 @@ export function DcaDetailDrawer({
                 </SelectTrigger>
                 <SelectContent>
                   {digitalContentDraftStatusUiList.map((item) => (
-                    <SelectItem key={item.value} value={item.value}>
+                    <SelectItem
+                      key={item.value}
+                      value={item.value}
+                      disabled={item.value === "ASSIGNED"}
+                    >
                       {item.text}
                     </SelectItem>
                   ))}
