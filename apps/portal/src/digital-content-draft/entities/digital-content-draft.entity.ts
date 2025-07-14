@@ -97,6 +97,7 @@ class AudioTrackMetadataDoc {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
+  @Prop()
   publishTime?: Date;
   /**
    * 专辑

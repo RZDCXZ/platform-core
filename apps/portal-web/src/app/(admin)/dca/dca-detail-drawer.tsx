@@ -94,7 +94,11 @@ export function DcaDetailDrawer({
   const audioMeta = data.audioTrackMetadata;
 
   const calculateDuration = () => {
-    if (audioMeta?.cutSuffixMillisec && audioMeta.cutPrefixMillisec) {
+    if (
+      audioMeta &&
+      typeof audioMeta.cutSuffixMillisec === "number" &&
+      typeof audioMeta.cutPrefixMillisec === "number"
+    ) {
       const duration =
         audioMeta.cutSuffixMillisec - audioMeta.cutPrefixMillisec;
       // 向上取整到秒
