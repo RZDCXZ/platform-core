@@ -6,12 +6,18 @@ export interface TusUploadOptions {
   hashFile?: boolean;
   onProgress?: (bytesUploaded: number, bytesTotal: number) => void;
   autoResume?: boolean;
+  endpoint?: string;
 }
 
 export const uploadFileWithTus = (
   options: TusUploadOptions,
 ): Promise<{ name: string; url: string; hash?: string }> => {
-  const { autoResume = true, hashFile = true, ...rest } = options;
+  const {
+    autoResume = true,
+    hashFile = true,
+    endpoint = "/api/tus-upload",
+    ...rest
+  } = options;
 
   const doUpload = (resume: boolean) => {
     const { file, dir, onProgress } = rest;
@@ -29,7 +35,7 @@ export const uploadFileWithTus = (
         }
 
         const uploadOptions: tus.UploadOptions = {
-          endpoint: "/api/tus-upload",
+          endpoint,
           retryDelays: [0, 1000, 3000, 5000],
           metadata,
           onError: (error: Error) => {
