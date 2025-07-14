@@ -165,23 +165,14 @@ export class ProjectService {
   }
 
   async resetSession(gear: Gear, project: Project) {
-    // 删除所有使用gearId创建的session
-    const usersRes = await listUsers({
-      query: {
-        username: gear.id,
-        scope: [settings.init.scope.project],
-      },
-    });
-    const users = usersRes.data;
-    for (const user of users) {
-      const sessionRes = await listSessions({ query: { uid: user.id } });
-      const sessions = sessionRes.data;
-      await Promise.all(
-        sessions.map(async (session) => {
-          await deleteSession({ path: { sessionId: session.id } });
-        }),
-      );
-    }
+    // 删除所有使用 gear eid 创建的 session
+    const listSessionRes = await listSessions({ query: { key: gear.eid } });
+    const sessions = listSessionRes.data;
+    await Promise.all(
+      sessions.map(async (session) => {
+        await deleteSession({ path: { sessionId: session.id } });
+      }),
+    );
 
     let ns: Namespace;
     // 检查或创建对应project的namespace
@@ -213,6 +204,13 @@ export class ProjectService {
     }
 
     // 检查或创建user
+    const usersRes = await listUsers({
+      query: {
+        username: gear.id,
+        scope: [settings.init.scope.project],
+      },
+    });
+    const users = usersRes.data;
     let user: User;
     if (users.length) {
       user = users[0];
