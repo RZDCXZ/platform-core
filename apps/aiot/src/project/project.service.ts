@@ -166,7 +166,7 @@ export class ProjectService {
 
   async resetSession(gear: Gear, project: Project) {
     // 删除所有使用 gear eid 创建的 session
-    const listSessionRes = await listSessions({ query: { key: gear.eid } });
+    const listSessionRes = await listSessions({ query: { client: gear.id } });
     const sessions = listSessionRes.data;
     await Promise.all(
       sessions.map(async (session) => {
