@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, FileEdit } from "lucide-react";
+import { Eye, FilePen } from "lucide-react";
 
 import {
   createColumnHelper,
@@ -88,7 +88,7 @@ export const getPendingReviewColumns = ({
 ];
 
 function PendingReviewTableAction({ data }: { data: DigitalContentDraft }) {
-  const { handleOpenDetailDrawer } = usePendingReview();
+  const { handleOpenDetailDrawer, openAnnotationModal } = usePendingReview();
 
   return (
     <div className="inline-flex w-fit space-x-2">
@@ -108,10 +108,18 @@ function PendingReviewTableAction({ data }: { data: DigitalContentDraft }) {
       </Tooltip>
       <Tooltip>
         <TooltipTrigger>
-          <FileEdit className="cursor-pointer" size={16} />
+          <FilePen
+            className="cursor-pointer"
+            size={16}
+            onClick={() => {
+              openAnnotationModal(data);
+            }}
+          />
         </TooltipTrigger>
         <TooltipContent>
-          <p>备注</p>
+          <div className="line-clamp-3 max-w-xs overflow-hidden text-ellipsis whitespace-pre-line break-words">
+            {data.annotation || "备注"}
+          </div>
         </TooltipContent>
       </Tooltip>
     </div>

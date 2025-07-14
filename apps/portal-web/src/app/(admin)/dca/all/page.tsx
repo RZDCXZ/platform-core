@@ -10,9 +10,12 @@ import {
 } from "./action";
 import { AllDcaDetailDrawer } from "./all-dca-detail-drawer";
 import DcaSearch from "./dca-search";
+// eslint-disable-next-line import/order -- import order
 import { DcaTable } from "./dca-table";
 
 export const dynamic = "force-dynamic";
+
+import { DcaUpdateAnnotation } from "./dca-update-annotation";
 
 import type { Metadata } from "next";
 
@@ -66,6 +69,7 @@ export default async function DcdListPage(props: {
           <DcaSearch />
           <DcaTable />
           <AllDcaDetailDrawer />
+          <DcaUpdateAnnotation />
         </div>
       </DigitalContentDraftProvider>
     </div>

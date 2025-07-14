@@ -55,6 +55,10 @@ const useHook = ({
   const [currentDraftIndex, setCurrentDraftIndex] = useState<number>(-1);
 
   const { setBreadcrumbs } = useTopbarContext();
+  const [annotationModalOpen, setAnnotationModalOpen] =
+    useState<boolean>(false);
+  const [currentEditingDraft, setCurrentEditingDraft] =
+    useState<DigitalContentDraft | null>(null);
 
   // Set breadcrumbs
   useEffect(() => {
@@ -207,7 +211,37 @@ const useHook = ({
     setDraftIds([]);
     setCurrentDraftIndex(-1);
   };
+  const editForm = useForm<{ annotation: string }>({
+    defaultValues: {
+      annotation: "",
+    },
+  });
+  const { handleSubmit: handleSubmitEdit, reset: resetEdit } = editForm;
 
+  // 打开备注编辑弹窗时，设置当前草稿并回显 annotation
+  const openAnnotationModal = (draft: DigitalContentDraft) => {
+    setCurrentEditingDraft(draft);
+    resetEdit({ annotation: draft.annotation || "" });
+    setAnnotationModalOpen(true);
+  };
+
+  // 修改备注提交
+  const handleEditAnnotation = handleSubmitEdit(async (data) => {
+    if (!currentEditingDraft) return;
+    setIsLoading(true);
+    try {
+      await updateDigitalContentDraftAction(currentEditingDraft.id, {
+        annotation: data.annotation,
+      });
+      toaster.success("备注已成功更新");
+      setAnnotationModalOpen(false);
+      setCurrentEditingDraft(null);
+    } catch (error) {
+      toaster.error("更新备注失败");
+    } finally {
+      setIsLoading(false);
+    }
+  });
   return {
     digitalContentDrafts,
     handlePageChange,
@@ -231,6 +265,13 @@ const useHook = ({
     draftIds,
     currentDraftIndex,
     setCurrentDraftIndex,
+    editForm,
+    currentEditingDraft,
+    setCurrentEditingDraft,
+    openAnnotationModal,
+    handleEditAnnotation,
+    annotationModalOpen,
+    setAnnotationModalOpen,
   };
 };
 
