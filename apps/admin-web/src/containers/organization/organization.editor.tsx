@@ -1,4 +1,4 @@
-import { Button, Drawer, Flex, Form, Input, message } from 'antd';
+import { Button, Drawer, Flex, Form, Input, message, Switch } from 'antd';
 
 import { NamespaceApiErrorMap } from 'src/features/admin-user';
 import { RoleSelect } from 'src/features/role';
@@ -19,22 +19,31 @@ interface NamespaceEditorProps {
 const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
   const { namespace, onClose: handleClose, onFinish: handleFinish } = props;
   const { ns, isEdit } = namespace;
-
+  const [form] = Form.useForm();
+  const syncRecipientEnabled = Form.useWatch(['syncRecipient', 'enable'], form);
   const onSuccess = () => {
     message.success(isEdit ? '编辑成功' : '创建成功');
     handleClose();
     handleFinish?.();
   };
   const onFailure = (err: any) => {
+    console.error('onFailure', err);
     const ne = passPalApiErrors(err, NamespaceApiErrorMap);
+    console.log('ne', ne);
+    const fieldMap = {
+      projectId: ['syncRecipient', 'pushProjectKey'],
+    };
     if (ne.keys) {
-      ne.keys.forEach((key) => form.setFields([{ name: key, errors: [ne.message[key]] }]));
+      console.log('ne.keys', ne.keys);
+      ne.keys.forEach((key) => {
+        const name = fieldMap[key] || key;
+        form.setFields([{ name, errors: [ne.message[key]] }]);
+      });
     } else {
       message.error(ne.message as string);
     }
   };
 
-  const [form] = Form.useForm();
   const [createState, createNamespace] = useApi(auth.createNamespace, { onSuccess, onFailure });
   const [updateState, updateNamespace] = useApi(auth.updateNamespace, { onSuccess, onFailure });
 
@@ -52,6 +61,7 @@ const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
             sms: newNamespace.sms,
             email: newNamespace.email,
             phoneQuickAuth: newNamespace.phoneQuickAuth,
+            syncRecipient: newNamespace.syncRecipient,
           },
         });
       }
@@ -76,7 +86,20 @@ const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
         </Flex>
       }
     >
-      <Form name="namespace-editor" labelCol={{ span: 6 }} wrapperCol={{ span: 18 }} autoComplete="off" form={form}>
+      <Form
+        name="namespace-editor"
+        labelCol={{ span: 6 }}
+        wrapperCol={{ span: 18 }}
+        autoComplete="off"
+        form={form}
+        initialValues={{
+          ...namespace.ns,
+          syncRecipient: {
+            enable: namespace.ns.syncRecipient?.enable ?? false,
+            pushProjectKey: namespace.ns.syncRecipient?.pushProjectKey,
+          },
+        }}
+      >
         <Form.Item
           label={namespace.isScope ? '组织ID' : '分组ID'}
           name="key"
@@ -136,6 +159,25 @@ const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
         <Form.Item noStyle name="phoneQuickAuth" initialValue={isEdit ? namespace.ns.phoneQuickAuth : undefined}>
           <PhoneQuickAuthOperator style={{ marginLeft: 12 }} />
         </Form.Item>
+        <div style={{ marginTop: 24 }} />
+        <Form.Item
+          label={<span style={{ display: 'block', textAlign: 'left', marginRight: 8 }}>是否同步收件人</span>}
+          name={['syncRecipient', 'enable']}
+          valuePropName="checked"
+          labelCol={{ span: 6 }}
+          wrapperCol={{ span: 18, offset: 16 }}
+        >
+          <Switch />
+        </Form.Item>
+        {syncRecipientEnabled && (
+          <Form.Item
+            label="推送服务项目key "
+            name={['syncRecipient', 'pushProjectKey']}
+            rules={[{ required: true, message: '请输入 pushProjectKey' }]}
+          >
+            <Input placeholder="请输入推送服务项目key " allowClear />
+          </Form.Item>
+        )}
       </Form>
     </Drawer>
   );

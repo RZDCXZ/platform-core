@@ -108,12 +108,8 @@ export class NamespaceService {
       .exec();
 
     //如果开启了同步收件人功能并且与当前数据库里的命名空间的同步收件人状态不一致，则需要同步
-    if (
-      updateResult &&
-      updateDto.syncRecipient?.enable &&
-      updateDto.syncRecipient?.enable !== currNamespace.syncRecipient?.enable
-    ) {
-      //check pushProjectKey是否存在
+    if (updateResult && updateDto.syncRecipient?.enable) {
+      //只要开启的时候 pushProjectKey是否存在
       const projectRes = await getProject({
         path: {
           searchCriteria: `key:${updateDto.syncRecipient?.pushProjectKey}`,
@@ -132,8 +128,12 @@ export class NamespaceService {
           ],
         });
       }
-      //如果开启了同步收件人功能，则需要同步
-      await this.syncRecipient(currNamespace.key, projectRes.data.id);
+      if (
+        updateDto.syncRecipient?.enable !== currNamespace.syncRecipient?.enable
+      ) {
+        //如果开启状态从false变成true，则需要同步
+        await this.syncRecipient(currNamespace.key, projectRes.data.id);
+      }
     }
     return updateResult;
   }

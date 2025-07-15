@@ -15,7 +15,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@faker-js/faker": "^8.4.1",
     "@haivivi/aiot-sdk-ts": "^1.42.0",
-    "@haivivi/auth-sdk-ts": "1.52.5-pr-735-d744cd0d39",
+    "@haivivi/auth-sdk-ts": "1.52.5-pr-641-43abaf99cb",
     "@haivivi/pal-sdk-ts": "1.52.5-pr-641-8a996cbd48",
     "@haivivi/pms-sdk-ts": "1.52.5-pr-711-137f6587b0",
     "@haivivi/portal-sdk-ts-fetch": "workspace:*",

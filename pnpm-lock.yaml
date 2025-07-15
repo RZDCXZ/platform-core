@@ -90,8 +90,8 @@ importers:
         specifier: ^1.42.0
         version: 1.44.1
       '@haivivi/auth-sdk-ts':
-        specifier: 1.52.5-pr-735-d744cd0d39
-        version: 1.52.5-pr-735-d744cd0d39
+        specifier: 1.52.5-pr-641-43abaf99cb
+        version: 1.52.5-pr-641-43abaf99cb
       '@haivivi/pal-sdk-ts':
         specifier: 1.52.5-pr-641-8a996cbd48
         version: 1.52.5-pr-641-8a996cbd48
@@ -5188,8 +5188,8 @@ packages:
   '@haivivi/aiot-sdk-ts@1.44.1':
     resolution: {integrity: sha512-NbYglkQCNm6igcFwwyHzl5UeROnRfE28U2P+aWUtciPvPiIes3cV49V2XDx+i/WVwnoaGvkdWM4bcbDOlDS9rA==, tarball: https://npm.pkg.github.com/download/@haivivi/aiot-sdk-ts/1.44.1/ef9e3e198a24407a534e21beaa59eb5599253679}
 
-  '@haivivi/auth-sdk-ts@1.52.5-pr-735-d744cd0d39':
-    resolution: {integrity: sha512-vSNfn90SmECvvoDkrjAGcV2ovKSqY5BQ2MNh6k/DSLOfB0R4YexuOS4Ci/jNeEgF9ouCrvW14vbvjXsECtdFsQ==, tarball: https://npm.pkg.github.com/download/@haivivi/auth-sdk-ts/1.52.5-pr-735-d744cd0d39/a1efb9c5928a2b370837b25e841c40eb959beada}
+  '@haivivi/auth-sdk-ts@1.52.5-pr-641-43abaf99cb':
+    resolution: {integrity: sha512-9t7F8S3To+xyuEj8etzMUSBwA6+QeWj4+nu7lviyvqVo6iz/uV2qXK1pTwlFGDqewQwo3fVuBVbgD+bb1JwZKw==, tarball: https://npm.pkg.github.com/download/@haivivi/auth-sdk-ts/1.52.5-pr-641-43abaf99cb/8e7b1393385975606feba66bc2dd322ad2ccec6b}
 
   '@haivivi/pal-sdk-ts@1.52.5-pr-641-8a996cbd48':
     resolution: {integrity: sha512-S/j66if/IvSj9jtR1lgEeUgV6rxViSrgvIfIzAn4o6inViLxB9ELsZ8MioVLIF6ZDe/tIH7kgcqD+z7itowJXA==, tarball: https://npm.pkg.github.com/download/@haivivi/pal-sdk-ts/1.52.5-pr-641-8a996cbd48/943c130c8d13d13a46d8a4f6e0155b28c03f0f25}
@@ -21904,7 +21904,7 @@ snapshots:
     transitivePeerDependencies:
       - debug
 
-  '@haivivi/auth-sdk-ts@1.52.5-pr-735-d744cd0d39':
+  '@haivivi/auth-sdk-ts@1.52.5-pr-641-43abaf99cb':
     dependencies:
       axios: 1.6.7(debug@4.4.0)
     transitivePeerDependencies:
