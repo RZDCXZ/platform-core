@@ -9,6 +9,7 @@ import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { CreateRecipientDto } from "./dto/create-recipient.dto";
 import { ListRecipientQuery } from "./dto/list-recipient.dto";
 import { UpdateRecipientDto } from "./dto/update-recipient.dto";
+import { UpsertRecipientDto } from "./dto/upsert-recipient.dto";
 import { Recipient, RecipientDocument } from "./entities/recipient.entity";
 
 @Injectable()
@@ -125,5 +126,29 @@ export class RecipientService {
       deleteBy: { $exists: false },
       _id: { $in: ids },
     }).exec();
+  }
+
+  /**
+   * 根据 userId 和 projectId 更新或创建收件人
+   * @param dto
+   * @returns
+   */
+  async upsert(dto: UpsertRecipientDto): Promise<RecipientDocument> {
+    // 以 userId 和 project 作为唯一索引，判断是否存在
+    const filter = {
+      userId: dto.userId,
+      project: dto.project,
+    };
+    let recipient = await this.RecipientModel.findOneAndUpdate(filter, dto, {
+      new: true,
+      upsert: true,
+      setDefaultsOnInsert: false,
+    }).exec();
+    // 如果 updateDto 中包含 phone 字段，无论是否为空，都要更新
+    if (recipient && "phone" in dto) {
+      recipient.phone = dto.phone;
+      recipient = await recipient.save();
+    }
+    return recipient;
   }
 }

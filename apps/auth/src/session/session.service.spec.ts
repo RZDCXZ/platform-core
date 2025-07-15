@@ -1,3 +1,4 @@
+import { JwtService } from "@nestjs/jwt";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
@@ -43,6 +44,13 @@ describe("SessionService", () => {
         {
           provide: getModelToken(User.name),
           useValue: userModel,
+        },
+        {
+          provide: JwtService,
+          useValue: {
+            sign: jest.fn(),
+            verify: jest.fn(),
+          },
         },
       ],
     }).compile();

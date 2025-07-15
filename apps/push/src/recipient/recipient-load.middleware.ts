@@ -11,7 +11,7 @@ export class LoadRecipientMiddleware implements NestMiddleware {
   constructor(private readonly recipientService: RecipientService) {}
 
   getRecipientId(req: Request): string | undefined {
-    const match = req.originalUrl.match(/recipients\/([^\/]+)/);
+    const match = req.originalUrl.match(/^\/recipients\/([a-f\d]{24})(\/|$)/i);
     return match && match[1] ? decodeURIComponent(match[1]) : undefined;
   }
 

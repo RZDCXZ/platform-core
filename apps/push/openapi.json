@@ -1,5 +1,5 @@
 {
-  "hash": "4c7d920f6016274fcf2f6b30a1a31eaad9dd274c8bc9218eca0e48913e3eb9db",
+  "hash": "71d6eaa4d560c3b4573a5d1c9ecfe5c782390ba7f87c7d0509fbdeff599f290a",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2558,6 +2558,54 @@
         "responses": {
           "200": {
             "description": "Restore recipient.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recipient"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "recipient"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/recipients/upsert": {
+      "post": {
+        "operationId": "upsertRecipient",
+        "summary": "",
+        "description": "Upsert recipient",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRecipientDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Upsert recipient (create or update).",
             "content": {
               "application/json": {
                 "schema": {

@@ -23,6 +23,7 @@ import { HelloController } from "./hello.controller";
 import { InitModule } from "./init";
 import { MeModule } from "./me";
 import { NamespaceModule } from "./namespace";
+import { PushClientModule } from "./push-client";
 import { RedisModule } from "./redis";
 import { SessionModule } from "./session";
 import { SmsModule } from "./sms";
@@ -65,6 +66,7 @@ import { UserModule } from "./user";
     UserModule,
     InitModule,
     MeModule,
+    PushClientModule,
   ],
   controllers: [HelloController],
   providers: [

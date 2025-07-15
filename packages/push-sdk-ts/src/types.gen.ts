@@ -2233,6 +2233,16 @@ export type RestoreRecipientResponse = (Recipient | {
 
 export type RestoreRecipientError = unknown;
 
+export type UpsertRecipientData = {
+    body: CreateRecipientDto;
+};
+
+export type UpsertRecipientResponse = (Recipient | {
+    [key: string]: unknown;
+});
+
+export type UpsertRecipientError = unknown;
+
 export type CreateMessageData = {
     body: CreateMessageDto;
 };

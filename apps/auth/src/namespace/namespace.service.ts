@@ -1,10 +1,23 @@
-import { BadRequestException, Injectable } from "@nestjs/common";
+import { getProject } from "@haivivi/push-sdk-ts-fetch";
+import { InjectQueue } from "@nestjs/bull";
+import {
+  BadRequestException,
+  forwardRef,
+  Inject,
+  Injectable,
+} from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import { Queue } from "bull";
 import { isObjectIdOrHexString, Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { settings } from "src/config";
+import {
+  ACTION_SYNC_RECIPIENT,
+  JOB_SYNC_RECIPIENT,
+} from "src/config/constants";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { UserService } from "src/user";
 
 import { CreateNamespaceDto } from "./dto/create-namespace.dto";
 import { ListNamespaceQuery } from "./dto/list-namespace.dto";
@@ -49,6 +62,10 @@ export class NamespaceService {
   constructor(
     @InjectModel(Namespace.name)
     private readonly namespaceModel: Model<NamespaceDocument>,
+    @InjectQueue(JOB_SYNC_RECIPIENT)
+    private readonly syncRecipientQueue: Queue,
+    @Inject(forwardRef(() => UserService))
+    private readonly userService: UserService,
   ) {
     this.passwordRegExp = new RegExp(settings.passwordRegExpString);
   }
@@ -80,13 +97,45 @@ export class NamespaceService {
     return this.getByFullPath(idOrNs);
   }
 
-  update(
+  async update(
     id: string,
     updateDto: UpdateNamespaceDto,
   ): Promise<NamespaceDocument> {
-    return this.namespaceModel
+    //取得当前命名空间
+    const currNamespace = await this.namespaceModel.findById(id).exec();
+    const updateResult = this.namespaceModel
       .findByIdAndUpdate(id, changeUpdateDto(updateDto), { new: true })
       .exec();
+
+    //如果开启了同步收件人功能并且与当前数据库里的命名空间的同步收件人状态不一致，则需要同步
+    if (
+      updateResult &&
+      updateDto.syncRecipient?.enable &&
+      updateDto.syncRecipient?.enable !== currNamespace.syncRecipient?.enable
+    ) {
+      //check pushProjectKey是否存在
+      const projectRes = await getProject({
+        path: {
+          searchCriteria: `key:${updateDto.syncRecipient?.pushProjectKey}`,
+        },
+      });
+
+      if (!projectRes) {
+        throw new BadRequestException({
+          code: errCodes.PROJECT_NOT_FOUND,
+          message: `Project ${updateDto.syncRecipient.pushProjectKey} not found.`,
+          details: [
+            {
+              field: "projectId",
+              message: `Project ${updateDto.syncRecipient.pushProjectKey} not found.`,
+            },
+          ],
+        });
+      }
+      //如果开启了同步收件人功能，则需要同步
+      await this.syncRecipient(currNamespace.key, projectRes.data.id);
+    }
+    return updateResult;
   }
 
   upsert(namespace: CreateNamespaceDto) {
@@ -231,6 +280,59 @@ export class NamespaceService {
           },
         ],
       );
+    }
+  }
+
+  /**
+   * 根据 scope获取需要同步的收件人分批同步到pushProjectKey对应的项目的收件人
+   * @param syncDto
+   * @param scope
+   */
+  async syncRecipient(scope: string, projectId: string) {
+    // 通过递归方法按批次发送收件人信息到消息队列
+    await this.sendRecipientToMq(0, projectId, scope);
+  }
+
+  /**
+   * 按批次查询收件人信息，并发送到消息队列
+   * @param offset
+   * @param pushProjectKey
+   * @param scope
+   */
+  async sendRecipientToMq(offset: number, projectId: string, scope: string) {
+    const limit = 1000; // 每次查询的数量
+    if (!scope) {
+      // 没有 scope，不同步
+      return;
+    }
+    const query = {
+      _offset: offset,
+      _limit: limit,
+      scope: [scope],
+    };
+    const result = (await this.userService.list(query))?.map((user) => ({
+      id: user.id,
+      phone: user.phone,
+      email: user.email,
+    }));
+    if (result) {
+      // 如果结果数量达到1000，则继续递归调用，直到结果数量小于1000
+      if (result?.length) {
+        await this.syncRecipientQueue.add(
+          ACTION_SYNC_RECIPIENT,
+          {
+            projectId,
+            recipients: result,
+          },
+          {
+            attempts: 3,
+          },
+        );
+        if (result.length === limit) {
+          // 继续递归
+          await this.sendRecipientToMq(offset + limit, projectId, scope);
+        }
+      }
     }
   }
 }

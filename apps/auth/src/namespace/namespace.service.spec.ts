@@ -1,9 +1,12 @@
 import { faker } from "@faker-js/faker/locale/af_ZA";
+import { getQueueToken } from "@nestjs/bull";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
+import { JOB_SYNC_RECIPIENT } from "src/config/constants";
+import { User, UserService } from "src/user";
 
 import { CreateNamespaceDto } from "./dto/create-namespace.dto";
 import { EmailStatus, EmailTransporter } from "./entities/email.entity";
@@ -37,6 +40,15 @@ describe("NamespaceService", () => {
         {
           provide: getModelToken(Namespace.name),
           useValue: namespaceModel,
+        },
+        {
+          provide: getQueueToken(JOB_SYNC_RECIPIENT),
+          useValue: {},
+        },
+        UserService,
+        {
+          provide: getModelToken(User.name),
+          useValue: {},
         },
       ],
     }).compile();
@@ -214,6 +226,31 @@ describe("NamespaceService", () => {
       const closeResult = await service.update(namespace.id, closeEmail);
       expect(closeResult).toMatchObject({
         email: { status: EmailStatus.OPEN },
+      });
+    });
+    it("should update syncRecipient in namespace", async () => {
+      const toBeCreated = mockNamespace("n-1");
+      const namespace = await service.create(toBeCreated);
+      const openSyncRecipient = {
+        syncRecipient: {
+          enable: false,
+          pushProjectKey: "testKey",
+        },
+      };
+      const openResult = await service.update(namespace.id, openSyncRecipient);
+      expect(openResult).toMatchObject(openSyncRecipient);
+      const closeSyncRecipient = {
+        syncRecipient: {
+          enable: false,
+          pushProjectKey: "",
+        },
+      };
+      const closeResult = await service.update(
+        namespace.id,
+        closeSyncRecipient,
+      );
+      expect(closeResult).toMatchObject({
+        syncRecipient: { enable: false },
       });
     });
   });

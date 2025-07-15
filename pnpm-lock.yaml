@@ -90,8 +90,8 @@ importers:
         specifier: ^1.42.0
         version: 1.44.1
       '@haivivi/auth-sdk-ts':
-        specifier: 1.50.0-pr-215-52e2533941
-        version: 1.50.0-pr-215-52e2533941
+        specifier: 1.52.5-pr-735-d744cd0d39
+        version: 1.52.5-pr-735-d744cd0d39
       '@haivivi/pal-sdk-ts':
         specifier: 1.52.5-pr-641-8a996cbd48
         version: 1.52.5-pr-641-8a996cbd48
@@ -734,6 +734,9 @@ importers:
       '@36node/openapi-ts-gen':
         specifier: ^0.2.9
         version: 0.2.12
+      '@haivivi/push-sdk-ts-fetch':
+        specifier: workspace:*
+        version: link:../../packages/push-sdk-ts
       '@hey-api/client-fetch':
         specifier: ^0.5.3
         version: 0.5.7
@@ -743,6 +746,9 @@ importers:
       '@nestjs/cli':
         specifier: 9.5.0
         version: 9.5.0
+      '@nestjs/schedule':
+        specifier: ^4.0.2
+        version: 4.1.2(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.2))(@nestjs/core@9.4.3(@nestjs/common@9.4.3(cache-manager@5.7.6)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.1.14)(rxjs@7.8.2))(@nestjs/microservices@9.4.3)(@nestjs/platform-express@9.4.3)(reflect-metadata@0.1.14)(rxjs@7.8.2))
       '@nestjs/schematics':
         specifier: 9.2.0
         version: 9.2.0(chokidar@3.5.3)(typescript@5.5.4)
@@ -5182,8 +5188,8 @@ packages:
   '@haivivi/aiot-sdk-ts@1.44.1':
     resolution: {integrity: sha512-NbYglkQCNm6igcFwwyHzl5UeROnRfE28U2P+aWUtciPvPiIes3cV49V2XDx+i/WVwnoaGvkdWM4bcbDOlDS9rA==, tarball: https://npm.pkg.github.com/download/@haivivi/aiot-sdk-ts/1.44.1/ef9e3e198a24407a534e21beaa59eb5599253679}
 
-  '@haivivi/auth-sdk-ts@1.50.0-pr-215-52e2533941':
-    resolution: {integrity: sha512-Z10g6Ols4aHPcdgn5m6kmQWVxswUPmsFvRFInZH+VlbNRk5wHxd2D6zLmlwXdzzWsrPJAB57jLsm2LeM8ZW7AA==, tarball: https://npm.pkg.github.com/download/@haivivi/auth-sdk-ts/1.50.0-pr-215-52e2533941/704b6c89239ec964bed0eda477f135d0a26062f7}
+  '@haivivi/auth-sdk-ts@1.52.5-pr-735-d744cd0d39':
+    resolution: {integrity: sha512-vSNfn90SmECvvoDkrjAGcV2ovKSqY5BQ2MNh6k/DSLOfB0R4YexuOS4Ci/jNeEgF9ouCrvW14vbvjXsECtdFsQ==, tarball: https://npm.pkg.github.com/download/@haivivi/auth-sdk-ts/1.52.5-pr-735-d744cd0d39/a1efb9c5928a2b370837b25e841c40eb959beada}
 
   '@haivivi/pal-sdk-ts@1.52.5-pr-641-8a996cbd48':
     resolution: {integrity: sha512-S/j66if/IvSj9jtR1lgEeUgV6rxViSrgvIfIzAn4o6inViLxB9ELsZ8MioVLIF6ZDe/tIH7kgcqD+z7itowJXA==, tarball: https://npm.pkg.github.com/download/@haivivi/pal-sdk-ts/1.52.5-pr-641-8a996cbd48/943c130c8d13d13a46d8a4f6e0155b28c03f0f25}
@@ -21898,7 +21904,7 @@ snapshots:
     transitivePeerDependencies:
       - debug
 
-  '@haivivi/auth-sdk-ts@1.50.0-pr-215-52e2533941':
+  '@haivivi/auth-sdk-ts@1.52.5-pr-735-d744cd0d39':
     dependencies:
       axios: 1.6.7(debug@4.4.0)
     transitivePeerDependencies:

@@ -1,5 +1,5 @@
 {
-  "hash": "c0b2d33948022c51a142ab6e5dd74aea59ee0f68bef2d4653dbfa4d81d0aaab5",
+  "hash": "43abaf99cb7458532ea4b3a576e9974f8a7a1bc53243701f3e05d5c0cc4b3540",
   "openapi": "3.0.0",
   "paths": {
     "/auth/v1/hello": {
@@ -3008,6 +3008,23 @@
           }
         }
       },
+      "SyncRecipient": {
+        "type": "object",
+        "properties": {
+          "enable": {
+            "type": "boolean",
+            "description": "同步收件人是否启用"
+          },
+          "pushProjectKey": {
+            "type": "string",
+            "description": "推送服务项目key"
+          }
+        },
+        "required": [
+          "enable",
+          "pushProjectKey"
+        ]
+      },
       "CreateNamespaceDto": {
         "type": "object",
         "properties": {
@@ -3070,6 +3087,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PhoneQuickAuth"
+              }
+            ]
+          },
+          "syncRecipient": {
+            "description": "同步收件人相关配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SyncRecipient"
               }
             ]
           }
@@ -3149,6 +3174,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PhoneQuickAuth"
+              }
+            ]
+          },
+          "syncRecipient": {
+            "description": "同步收件人相关配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SyncRecipient"
               }
             ]
           },
@@ -3248,6 +3281,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PhoneQuickAuth"
+              }
+            ]
+          },
+          "syncRecipient": {
+            "description": "同步收件人相关配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SyncRecipient"
               }
             ]
           }

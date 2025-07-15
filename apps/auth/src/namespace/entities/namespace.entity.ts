@@ -20,6 +20,7 @@ import {
   PhoneQuickAuthSchema,
 } from "./phone-quick-auth.entity";
 import { Sms, SmsSchema } from "./sms.entity";
+import { SyncRecipient, SyncRecipientSchema } from "./sync-recipient.entity";
 
 @Schema()
 export class NamespaceDoc {
@@ -132,6 +133,15 @@ export class NamespaceDoc {
   @Type(() => PhoneQuickAuth)
   @Prop({ type: PhoneQuickAuthSchema })
   phoneQuickAuth?: PhoneQuickAuth;
+
+  /**
+   * 同步收件人相关配置
+   */
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => SyncRecipient)
+  @Prop({ type: SyncRecipientSchema })
+  syncRecipient?: SyncRecipient;
 }
 
 export const NamespaceSchema = helper(
