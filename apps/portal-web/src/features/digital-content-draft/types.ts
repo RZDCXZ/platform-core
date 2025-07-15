@@ -52,7 +52,7 @@ export interface ListDigitalContentDraftQuery {
   createAt_gte?: Date;
   createAt_lt?: Date;
   createAt_lte?: Date;
-  status?: ("PENDING" | "ASSIGNED" | "REJECTED" | "APPROVED")[];
+  status?: ("PENDING" | "ASSIGNED" | "REJECTED" | "APPROVED" | "EMTPY")[];
   type?: "AUDIO_TRACK"[];
   updateAt_gt?: Date;
   updateAt_gte?: Date;

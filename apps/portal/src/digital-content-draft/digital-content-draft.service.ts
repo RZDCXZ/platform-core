@@ -11,7 +11,10 @@ import { errCodes } from "src/common";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateDigitalContentDraftDto } from "./dto/create-digital-content-draft.dto";
-import { ListDigitalContentDraftQuery } from "./dto/list-digital-content-draft.dto";
+import {
+  ListDigitalContentDraftQuery,
+  ListDigitalContentDraftStatus,
+} from "./dto/list-digital-content-draft.dto";
 import { UpdateDigitalContentDraftDto } from "./dto/update-digital-content-draft.dto";
 import {
   DigitalContentDraft,
@@ -83,6 +86,28 @@ export class DigitalContentDraftService {
       delete (baseFilter as any).author;
       orConditions.push({ "audioTrackMetadata.author": query.author });
     }
+    // 处理 status 多选和 EMTPY
+    if (query.status) {
+      const statusArr = Array.isArray(query.status)
+        ? query.status
+        : [query.status];
+      const hasEmpty = statusArr.includes(ListDigitalContentDraftStatus.EMTPY);
+      const realStatus = statusArr.filter(
+        (s) => s !== ListDigitalContentDraftStatus.EMTPY,
+      );
+
+      if (hasEmpty) {
+        // 查无状态
+        orConditions.push({ status: null }, { status: { $exists: false } });
+      }
+      if (realStatus.length > 0) {
+        // 查选中的其它状态
+        orConditions.push({ status: { $in: realStatus } });
+      }
+      // 删除 baseFilter.status，避免冲突
+      delete (baseFilter as any).status;
+    }
+
     // 这里以后可以继续加其他 $or 条件
 
     if (orConditions.length > 0) {

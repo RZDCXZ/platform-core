@@ -13,7 +13,7 @@ function DcaSearch() {
     handleReset,
     handleSearch,
     typeOptions,
-    statusOptions,
+    statusSearchOptions,
     userOptions,
   } = useDigitalContentDraft();
 
@@ -54,7 +54,7 @@ function DcaSearch() {
         <FormCombobox
           control={filterForm.control}
           name="status"
-          options={statusOptions}
+          options={statusSearchOptions}
           placeholder="请选择，可多选"
           allowClear
           multiple

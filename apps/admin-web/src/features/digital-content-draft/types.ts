@@ -44,7 +44,7 @@ export interface ListDigitalContentDraftQuery {
   createAt_gte?: string;
   createAt_lt?: string;
   createAt_lte?: string;
-  status?: Array<'PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED'>;
+  status?: Array<'PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED' | 'EMTPY'>;
   type?: Array<'AUDIO_TRACK'>;
   updateAt_gt?: string;
   updateAt_gte?: string;

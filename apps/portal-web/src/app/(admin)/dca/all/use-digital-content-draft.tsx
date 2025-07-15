@@ -9,6 +9,7 @@ import type { SortingState, UpdateFieldDto } from "@/components/data-table";
 import { useTopbarContext } from "@/contexts/topbar";
 import { type DigitalContentDraft } from "@/features/digital-content-draft";
 import {
+  digitalContentDraftStatusSearchUiList,
   digitalContentDraftStatusUiList,
   digitalContentDraftTypeUiList,
 } from "@/features/digital-content-draft/dto";
@@ -84,6 +85,16 @@ const useHook = ({
   const statusOptions = useMemo(
     () =>
       digitalContentDraftStatusUiList.map((item) => ({
+        label: item.text,
+        value: item.value,
+      })),
+    [],
+  );
+
+  // 筛选用状态选项
+  const statusSearchOptions = useMemo(
+    () =>
+      digitalContentDraftStatusSearchUiList.map((item) => ({
         label: item.text,
         value: item.value,
       })),
@@ -239,6 +250,7 @@ const useHook = ({
     filterForm,
     typeOptions,
     statusOptions,
+    statusSearchOptions,
     userOptions,
     detailDrawerOpen,
     handleOpenDetailDrawer,

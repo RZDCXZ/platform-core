@@ -36,5 +36,10 @@ export const digitalContentDraftStatusUiList = [
   { value: 'APPROVED', text: '批准入库' },
 ];
 
+export const digitalContentDraftStatusSearchUiList = [
+  ...digitalContentDraftStatusUiList,
+  { value: 'EMTPY', text: '无状态' },
+];
+
 export const toDigitalContentDraftStatusText = (status: DigitalContentDraftStatus) =>
   digitalContentDraftStatusUiList.find((item) => item.value === status)?.text;

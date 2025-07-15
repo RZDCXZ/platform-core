@@ -1648,7 +1648,7 @@ export type ListDigitalContentDraftData = {
         /**
          * 状态筛选，支持多个值。格式: status[]=PENDING&status[]=ASSIGNED 或 status=ASSIGNED
          */
-        status?: Array<('PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED')>;
+        status?: Array<('PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED' | 'EMTPY')>;
         /**
          * 数字内容名称
          */

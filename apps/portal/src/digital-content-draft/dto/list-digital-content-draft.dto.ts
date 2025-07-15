@@ -13,11 +13,19 @@ import { getSortParams } from "src/lib/sort";
 
 import {
   DigitalContentDraftDoc,
-  DigitalContentDraftStatus,
   DigitalContentDraftType,
 } from "../entities/digital-content-draft.entity";
 
 const sortParams = getSortParams({});
+
+// 新增
+export enum ListDigitalContentDraftStatus {
+  PENDING = "PENDING",
+  ASSIGNED = "ASSIGNED",
+  REJECTED = "REJECTED",
+  APPROVED = "APPROVED",
+  EMTPY = "EMTPY", // 新增无状态
+}
 export class ListDigitalContentDraftQuery extends IntersectionType(
   PickType(DigitalContentDraftDoc, ["assignTo", "title"]),
   OmitType(QueryDto, ["_sort"]),
@@ -41,15 +49,15 @@ export class ListDigitalContentDraftQuery extends IntersectionType(
    */
   @IsOptional()
   @IsArray()
-  @IsEnum(DigitalContentDraftStatus, { each: true })
+  @IsEnum(ListDigitalContentDraftStatus, { each: true })
   @ApiPropertyOptional({
     description:
       "状态筛选，支持多个值。格式: status[]=PENDING&status[]=ASSIGNED 或 status=ASSIGNED",
-    enum: DigitalContentDraftStatus,
+    enum: ListDigitalContentDraftStatus,
     isArray: true,
   })
   @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
-  status?: DigitalContentDraftStatus[];
+  status?: ListDigitalContentDraftStatus[];
 
   /**
    * 作者

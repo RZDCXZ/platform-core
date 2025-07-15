@@ -1,5 +1,5 @@
 {
-  "hash": "00ea577903042100155a77025758ba81e763418d7294a8641d4f4d924ac83dcc",
+  "hash": "ce177a21ade330b28593940f1c1b24196f745233a28532af74cc244346049154",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -2196,7 +2196,8 @@
                   "PENDING",
                   "ASSIGNED",
                   "REJECTED",
-                  "APPROVED"
+                  "APPROVED",
+                  "EMTPY"
                 ]
               }
             }

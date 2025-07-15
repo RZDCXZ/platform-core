@@ -8,8 +8,13 @@ import { SearchForm } from "@/components/search-form";
 import { usePendingReview } from "./use-pending-review";
 
 function PendingReviewSearch() {
-  const { filterForm, handleReset, handleSearch, typeOptions, statusOptions } =
-    usePendingReview();
+  const {
+    filterForm,
+    handleReset,
+    handleSearch,
+    typeOptions,
+    statusSearchOptions,
+  } = usePendingReview();
 
   const searchColumns = [
     {
@@ -48,7 +53,7 @@ function PendingReviewSearch() {
         <FormCombobox
           control={filterForm.control}
           name="status"
-          options={statusOptions}
+          options={statusSearchOptions}
           placeholder="请选择，可多选"
           allowClear
           multiple

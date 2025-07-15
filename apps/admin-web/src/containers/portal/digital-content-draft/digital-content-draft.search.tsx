@@ -1,7 +1,10 @@
 import { DatePicker, Input } from 'antd';
 
 import { SearchFormItem } from 'src/components/antd/search-form';
-import { DigitalContentDraftStatusSelect, DigitalContentDraftTypeSelect } from 'src/features/digital-content-draft';
+import {
+  DigitalContentDraftStatusSearchSelect,
+  DigitalContentDraftTypeSelect,
+} from 'src/features/digital-content-draft';
 import { validateMongoId } from 'src/lib/validate';
 
 export const DigitalContentDraftFilterItems: SearchFormItem[] = [
@@ -13,7 +16,7 @@ export const DigitalContentDraftFilterItems: SearchFormItem[] = [
   {
     label: '状态',
     name: 'status',
-    element: <DigitalContentDraftStatusSelect placeholder="请选择状态" allowClear />,
+    element: <DigitalContentDraftStatusSearchSelect placeholder="请选择状态" allowClear />,
   },
   {
     label: '评审人',
