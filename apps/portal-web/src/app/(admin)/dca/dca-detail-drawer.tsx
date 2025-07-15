@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import dayjs from "@repo/ts-utils/dayjs";
 import { msToParts } from "@repo/ts-utils/helpers";
 import {
   CircleChevronLeft,
@@ -336,9 +335,7 @@ export function DcaDetailDrawer({
                 发行时间
               </div>
               <div className="text-foreground justify-center text-sm font-normal leading-tight">
-                {audioMeta?.publishTime
-                  ? dayjs(audioMeta.publishTime).format("YYYY年")
-                  : "--"}
+                {audioMeta?.publishTime || "--"}
               </div>
             </div>
 

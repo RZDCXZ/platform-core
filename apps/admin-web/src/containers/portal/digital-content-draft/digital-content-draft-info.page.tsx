@@ -1,5 +1,4 @@
 import { Card, Descriptions } from 'antd';
-import dayjs from 'dayjs';
 import { Link, useOutletContext } from 'react-router-dom';
 import { styled } from 'styled-components';
 
@@ -40,9 +39,7 @@ function DigitalContentDraftInfoPage() {
             {digitalContentDraft?.audioTrackMetadata?.albumName || '--'}
           </Descriptions.Item>
           <Descriptions.Item label="发行时间">
-            {digitalContentDraft?.audioTrackMetadata?.publishTime
-              ? dayjs(digitalContentDraft.audioTrackMetadata.publishTime).format('YYYY年M月D日')
-              : '--'}
+            {digitalContentDraft?.audioTrackMetadata?.publishTime || '--'}
           </Descriptions.Item>
           <Descriptions.Item label="风格">{digitalContentDraft?.audioTrackMetadata?.genre || '--'}</Descriptions.Item>
           <Descriptions.Item label="时长">

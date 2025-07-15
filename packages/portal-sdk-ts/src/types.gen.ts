@@ -39,7 +39,7 @@ export type AudioTrackMetadata = {
     /**
      * 发布时间
      */
-    publishTime?: Date;
+    publishTime?: string;
     /**
      * 专辑
      */

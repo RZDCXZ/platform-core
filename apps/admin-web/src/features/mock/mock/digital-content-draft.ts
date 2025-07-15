@@ -32,7 +32,7 @@ export const cookDigitalContentDraft = async (count: number = 20) => {
           lyrics: generateMockLyrics(4, 5),
           genre: faker.helpers.arrayElement(['流行', '摇滚', '爵士', '古典', '电子', '民谣', '说唱', '乡村']),
           coverUrl: faker.image.url(),
-          publishTime: faker.date.past(),
+          publishTime: faker.date.past().toISOString(),
           albumName: faker.music.songName(),
           cutPrefixMillisec,
           cutSuffixMillisec,

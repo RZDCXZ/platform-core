@@ -2,7 +2,6 @@ import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
-  IsDate,
   IsEnum,
   IsMongoId,
   IsNotEmpty,
@@ -95,10 +94,9 @@ class AudioTrackMetadataDoc {
    * 发布时间
    */
   @IsOptional()
-  @IsDate()
-  @Type(() => Date)
+  @IsString()
   @Prop()
-  publishTime?: Date;
+  publishTime?: string;
   /**
    * 专辑
    */

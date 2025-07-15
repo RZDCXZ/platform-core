@@ -1,5 +1,4 @@
-import { Button, DatePicker, Form, Input, InputNumber, message, Space, Spin } from 'antd';
-import dayjs from 'dayjs';
+import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
@@ -134,7 +133,6 @@ const DigitalContentDraftEditorPage = () => {
       cutSuffixMin: cutSuffixParts.min,
       cutSuffixSec: cutSuffixParts.sec,
       cutSuffixMs: cutSuffixParts.ms,
-      publishTime: data.audioTrackMetadata.publishTime ? dayjs(data.audioTrackMetadata.publishTime) : undefined,
     },
   };
   return (
@@ -171,7 +169,7 @@ const DigitalContentDraftEditorPage = () => {
             <Input placeholder="请输入专辑名" allowClear />
           </Form.Item>
           <Form.Item label="发行时间" name={['audioTrackMetadata', 'publishTime']}>
-            <DatePicker placeholder="请选择" style={{ width: '100%' }} />
+            <Input placeholder="请输入发行时间" allowClear />
           </Form.Item>
           <Form.Item label="风格" name={['audioTrackMetadata', 'genre']}>
             <Input placeholder="请输入风格" allowClear />

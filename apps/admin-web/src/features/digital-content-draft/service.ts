@@ -163,8 +163,8 @@ export const digitalContentDraftApiErrorMap: { [key: string]: { [key: string]: s
     assignTo: '请输入有效的评审人 ID',
   },
   INVALID_CUT_META: {
-    'audioTrackMetadata.cutPrefixMillisec': '截取时间无效: 播放开始时间 < 播放结束时间 < 总时长',
-    'audioTrackMetadata.cutSuffixMillisec': '截取时间无效: 播放开始时间 < 播放结束时间 < 总时长',
-    'audioTrackMetadata.durationMillisec': '截取时间无效: 播放开始时间 < 播放结束时间 < 总时长',
+    'audioTrackMetadata.cutPrefixMillisec': '截取时间无效: 播放开始时间 < 播放结束时间 <= 总时长',
+    'audioTrackMetadata.cutSuffixMillisec': '截取时间无效: 播放开始时间 < 播放结束时间 <= 总时长',
+    'audioTrackMetadata.durationMillisec': '截取时间无效: 播放开始时间 < 播放结束时间 <= 总时长',
   },
 };

@@ -31,29 +31,33 @@ export class DigitalContentDraftService {
     if (dto.audioTrackMetadata) {
       const { cutPrefixMillisec, cutSuffixMillisec, durationMillisec } =
         dto.audioTrackMetadata;
-      if (cutPrefixMillisec && cutSuffixMillisec && durationMillisec) {
+      if (
+        typeof cutPrefixMillisec === "number" &&
+        typeof cutSuffixMillisec === "number" &&
+        typeof durationMillisec === "number"
+      ) {
         if (
           !(
             cutPrefixMillisec < cutSuffixMillisec &&
-            cutSuffixMillisec < durationMillisec
+            cutSuffixMillisec <= durationMillisec
           )
         ) {
           throw new BadRequestException({
             code: errCodes.INVALID_CUT_META,
             message:
-              "cutPrefixMillisec < cutSuffixMillisec < durationMillisec must be satisfied",
+              "cutPrefixMillisec < cutSuffixMillisec <= durationMillisec must be satisfied",
             details: [
               {
                 field: "audioTrackMetadata.cutPrefixMillisec",
-                message: `cutPrefixMillisec < cutSuffixMillisec < durationMillisec must be satisfied (current: ${cutPrefixMillisec} < ${cutSuffixMillisec} < ${durationMillisec})`,
+                message: `cutPrefixMillisec < cutSuffixMillisec <= durationMillisec must be satisfied (current: ${cutPrefixMillisec} < ${cutSuffixMillisec} <= ${durationMillisec})`,
               },
               {
                 field: "audioTrackMetadata.cutSuffixMillisec",
-                message: `cutPrefixMillisec < cutSuffixMillisec < durationMillisec must be satisfied (current: ${cutPrefixMillisec} < ${cutSuffixMillisec} < ${durationMillisec})`,
+                message: `cutPrefixMillisec < cutSuffixMillisec <= durationMillisec must be satisfied (current: ${cutPrefixMillisec} < ${cutSuffixMillisec} <= ${durationMillisec})`,
               },
               {
                 field: "audioTrackMetadata.durationMillisec",
-                message: `cutPrefixMillisec < cutSuffixMillisec < durationMillisec must be satisfied (current: ${cutPrefixMillisec} < ${cutSuffixMillisec} < ${durationMillisec})`,
+                message: `cutPrefixMillisec < cutSuffixMillisec <= durationMillisec must be satisfied (current: ${cutPrefixMillisec} < ${cutSuffixMillisec} <= ${durationMillisec})`,
               },
             ],
           });

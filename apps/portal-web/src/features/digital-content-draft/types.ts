@@ -18,7 +18,7 @@ export interface AudioTrackMetadata {
   lyrics?: string;
   genre?: string;
   coverUrl?: string;
-  publishTime?: Date;
+  publishTime?: string;
   albumName?: string;
   cutPrefixMillisec?: number;
   cutSuffixMillisec?: number;

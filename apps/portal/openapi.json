@@ -1,5 +1,5 @@
 {
-  "hash": "3f92e638bb71f94a1c9756763473b3a09effc91360d3e8991797794c1787995a",
+  "hash": "00ea577903042100155a77025758ba81e763418d7294a8641d4f4d924ac83dcc",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -3866,7 +3866,6 @@
             "description": "封面图url"
           },
           "publishTime": {
-            "format": "date-time",
             "type": "string",
             "description": "发布时间"
           },
