@@ -218,7 +218,9 @@ export class DeviceAuthController {
       mqttConfig = JSON.parse(projectRes?.data?.data).mqtt;
     } catch (error) {}
     return {
-      data: JSON.stringify(mqttConfig),
+      data: JSON.stringify({
+        mqtt: mqttConfig,
+      }),
     };
   }
 
