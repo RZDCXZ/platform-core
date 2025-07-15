@@ -213,8 +213,12 @@ export class DeviceAuthController {
         projectKeyOrId: settings.aiot.project.key,
       },
     });
+    let mqttConfig = {};
+    try {
+      mqttConfig = JSON.parse(projectRes?.data?.data).mqtt;
+    } catch (error) {}
     return {
-      data: projectRes?.data?.data,
+      data: JSON.stringify(mqttConfig),
     };
   }
 
