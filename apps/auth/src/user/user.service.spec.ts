@@ -1,10 +1,13 @@
 import { faker } from "@faker-js/faker";
+import { getQueueToken } from "@nestjs/bull";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
+import { JOB_SYNC_RECIPIENT } from "src/config/constants";
 import { aesDecrypt, aesEncrypt } from "src/lib/crypt";
+import { NamespaceService } from "src/namespace/namespace.service";
 
 import { CreateUserDto } from "./dto/create-user.dto";
 import { User, UserSchema } from "./entities/user.entity";
@@ -35,6 +38,18 @@ describe("UserService", () => {
         {
           provide: getModelToken(User.name),
           useValue: userModel,
+        },
+        {
+          provide: getQueueToken(JOB_SYNC_RECIPIENT),
+          useValue: {
+            add: jest.fn(),
+          },
+        },
+        {
+          provide: NamespaceService,
+          useValue: {
+            getByFullPath: jest.fn(),
+          },
         },
       ],
     }).compile();
