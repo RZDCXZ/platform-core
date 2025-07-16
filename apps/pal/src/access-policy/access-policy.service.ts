@@ -209,8 +209,8 @@ export class AccessPolicyService {
         }
         const gear = await getProjectGear({
           path: {
-            projectKeyOrId: settings.aiot.project.key,
-            gearId: scope,
+            projectSearchCriteria: `key:${settings.aiot.project.key}`,
+            gearSearchCriteria: scope,
           },
         });
         if (gear.response.status !== HttpStatus.OK) {

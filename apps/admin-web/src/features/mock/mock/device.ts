@@ -60,28 +60,24 @@ export const cookDevices = async (count: number = 30) => {
   await Promise.all(
     tempDevices.map(async (item) => {
       await aiot.createProjectGear({
-        projectKeyOrId: PAL_PROJECT_KEY,
+        projectSearchCriteria: `key:${PAL_PROJECT_KEY}`,
         body: {
           eid: item.eid,
           sn: item.sn,
         },
       });
       if (faker.datatype.boolean()) {
-        pms.outboundDevice(
-          {
-            deviceIdOrSN: item.id,
-            body: {
-              outboundType: faker.helpers.arrayElement(Object.values(StockTxnOutboundType)),
-            },
+        pms.outboundDevice({
+          deviceIdOrSN: item.id,
+          body: {
+            outboundType: faker.helpers.arrayElement(Object.values(StockTxnOutboundType)),
           },
-        );
+        });
       } else {
-        pms.inboundDevice(
-          {
-            deviceIdOrSN: item.id,
-            body: {},
-          },
-        );
+        pms.inboundDevice({
+          deviceIdOrSN: item.id,
+          body: {},
+        });
       }
     })
   );

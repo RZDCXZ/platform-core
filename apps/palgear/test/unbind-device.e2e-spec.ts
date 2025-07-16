@@ -8,10 +8,10 @@ import {
 } from "@haivivi/aiot-sdk-ts-fetch";
 import { Namespace, refreshSession } from "@haivivi/auth-sdk-ts-fetch";
 import {
+  bindDevice,
   createVirtualDevice,
   deleteVirtualDevice,
   VirtualDevice,
-  bindDevice,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
@@ -54,7 +54,7 @@ describe("unbind-device (e2e)", () => {
   beforeEach(async () => {
     const { sn, eid } = device;
     const gearRes = await createProjectGear({
-      path: { projectKeyOrId: settings.aiot.project.key },
+      path: { projectSearchCriteria: `key:${settings.aiot.project.key}` },
       body: {
         eid,
         sn,
@@ -81,8 +81,8 @@ describe("unbind-device (e2e)", () => {
   afterEach(async () => {
     await deleteProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
-        gearId: gear.id,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: gear.id,
       },
     });
     await deleteVirtualDevice({
@@ -161,7 +161,7 @@ describe("unbind-device (e2e)", () => {
     it("未找到绑定的虚拟设备", async () => {
       const eid = faker.string.alphanumeric(8);
       await createProjectGear({
-        path: { projectKeyOrId: settings.aiot.project.key },
+        path: { projectSearchCriteria: `key:${settings.aiot.project.key}` },
         body: {
           eid,
           sn: generateSn(),

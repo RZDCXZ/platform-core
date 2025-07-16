@@ -47,7 +47,7 @@ describe("refresh-token(e2e)", () => {
   beforeEach(async () => {
     const { sn, eid } = device;
     const gearRes = await createProjectGear({
-      path: { projectKeyOrId: settings.aiot.project.key },
+      path: { projectSearchCriteria: `key:${settings.aiot.project.key}` },
       body: {
         eid,
         sn,
@@ -62,8 +62,8 @@ describe("refresh-token(e2e)", () => {
   afterEach(async () => {
     await deleteProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
-        gearId: gear.id,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: gear.id,
       },
     });
   });

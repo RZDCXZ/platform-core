@@ -61,12 +61,12 @@ const AgentEditorPage = () => {
   const handleFinished = (values: CreateAgentDto) => {
     if (isEdit) {
       updateAgent({
-        projectKeyOrId: projectKey,
+        projectSearchCriteria: `key:${projectKey}`,
         agentId,
         body: values,
       });
     } else {
-      createAgent({ projectKeyOrId: projectKey, body: values });
+      createAgent({ projectSearchCriteria: `key:${projectKey}`, body: values });
     }
   };
 

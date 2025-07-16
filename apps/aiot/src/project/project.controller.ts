@@ -12,11 +12,9 @@ import {
   Body,
   Controller,
   Delete,
-  ForbiddenException,
   Get,
   HttpCode,
   HttpStatus,
-  NotFoundException,
   Param,
   Patch,
   Post,
@@ -47,19 +45,16 @@ import {
   UpdateAgentDto,
 } from "src/agent";
 import { RequestWithPassport } from "src/auth";
-import { errCodes } from "src/common/err-code";
 import { settings } from "src/config";
 import {
   CreateGearDto,
   Gear,
   GearService,
   GearSignToken,
-  GetGearByEidDto,
   ListGearsQuery,
   UpdateGearDto,
 } from "src/gear";
 import { CountGearsQuery } from "src/gear/dto/count-gears.dto";
-import { GetGearBySnDto } from "src/gear/dto/get-gear-by-sn.dto";
 import { GearCountByScopeResult } from "src/gear/entities/gear-count-by-scope-result.entity";
 import { GearCountResult } from "src/gear/entities/gear-count-result.entity";
 import { GearStateResult } from "src/gear/entities/gear-state-result.entity";
@@ -146,11 +141,11 @@ export class ProjectController {
     type: Project,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Get(":projectKeyOrId")
+  @Get(":projectSearchCriteria")
   async get(@Req() req: Request) {
     return lodash.get(req, "state.project");
   }
@@ -164,11 +159,11 @@ export class ProjectController {
     type: Project,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Patch(":projectKeyOrId")
+  @Patch(":projectSearchCriteria")
   async update(@Req() req: Request, @Body() updateDto: UpdateProjectDto) {
     const projectId = lodash.get(req, "state.project.id");
     return this.projectService.update(projectId, updateDto);
@@ -181,11 +176,11 @@ export class ProjectController {
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Delete(":projectKeyOrId")
+  @Delete(":projectSearchCriteria")
   async delete(@Req() req: Request) {
     const projectId = lodash.get(req, "state.project.id");
     await this.projectService.delete(projectId);
@@ -200,11 +195,11 @@ export class ProjectController {
     type: Gear,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Post(":projectKeyOrId/gears")
+  @Post(":projectSearchCriteria/gears")
   async createGear(@Req() req: Request, @Body() createDto: CreateGearDto) {
     const project = lodash.get(req, "state.project") as Project;
     const createBy = lodash.get(req, "user.subject");
@@ -222,11 +217,11 @@ export class ProjectController {
     type: [Gear],
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Get(":projectKeyOrId/gears")
+  @Get(":projectSearchCriteria/gears")
   async listGears(
     @Req() req: Request,
     @Query() query: ListGearsQuery,
@@ -254,11 +249,11 @@ export class ProjectController {
     type: GearCountResult,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Get(":projectKeyOrId/@countGears")
+  @Get(":projectSearchCriteria/@countGears")
   async countGears(@Req() req: Request, @Query() query: CountGearsQuery) {
     const projectId = lodash.get(req, "state.project.id");
     const count = await this.gearService.count(projectId, query);
@@ -277,11 +272,11 @@ export class ProjectController {
     type: [GearCountByScopeResult],
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Get(":projectKeyOrId/@countGearsByScope")
+  @Get(":projectSearchCriteria/@countGearsByScope")
   async countGearsByScope(
     @Req() req: Request,
     @Query() query: CountGearsQuery,
@@ -295,20 +290,20 @@ export class ProjectController {
    */
   @ApiOperation({ operationId: "getProjectGear" })
   @ApiOkResponse({
-    description: "The gear with expected id.",
+    description: "The gear with search criteria.",
     type: Gear,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
   @ApiParam({
-    name: "gearId",
+    name: "gearSearchCriteria",
     type: "string",
-    description: "Gear id",
+    description: "Gear search criteria",
   })
-  @Get(":projectKeyOrId/gears/:gearId")
+  @Get(":projectSearchCriteria/gears/:gearSearchCriteria")
   getGear(@Req() req: Request) {
     return lodash.get(req, "state.gear");
   }
@@ -322,20 +317,21 @@ export class ProjectController {
     type: Gear,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Patch(":projectKeyOrId/gears/:gearId")
-  async updateGear(
-    @Req() req: Request,
-    @Param("gearId") gearId: string,
-    @Body() updateDto: UpdateGearDto,
-  ) {
+  @ApiParam({
+    name: "gearSearchCriteria",
+    type: "string",
+    description: "Gear search criteria",
+  })
+  @Patch(":projectSearchCriteria/gears/:gearSearchCriteria")
+  async updateGear(@Req() req: Request, @Body() updateDto: UpdateGearDto) {
     const project = lodash.get(req, "state.project") as Project;
     const oldGear = lodash.get(req, "state.gear") as Gear;
     const { eid, sn } = updateDto;
-    const gear = await this.gearService.update(gearId, updateDto);
+    const gear = await this.gearService.update(oldGear.id, updateDto);
     if ((eid && eid !== oldGear.eid) || (sn && sn !== oldGear.sn)) {
       await this.projectService.resetSession(gear, project);
     }
@@ -349,14 +345,19 @@ export class ProjectController {
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Delete(":projectKeyOrId/gears/:gearId")
-  async deleteGear(@Req() req: Request, @Param("gearId") gearId: string) {
+  @ApiParam({
+    name: "gearSearchCriteria",
+    type: "string",
+    description: "Gear search criteria",
+  })
+  @Delete(":projectSearchCriteria/gears/:gearSearchCriteria")
+  async deleteGear(@Req() req: Request) {
     const gear = lodash.get(req, "state.gear") as Gear;
-    await this.gearService.delete(gearId);
+    await this.gearService.delete(gear.id);
     const usersRes = await listUsers({
       query: {
         username: gear.id,
@@ -377,86 +378,6 @@ export class ProjectController {
   }
 
   /**
-   * Find gear by eid
-   */
-  @ApiOperation({ operationId: "getProjectGearByEid" })
-  @ApiOkResponse({
-    description: "The gear with expected eid.",
-    type: Gear,
-  })
-  @ApiParam({
-    name: "projectKeyOrId",
-    type: "string",
-    description: "Project key or id",
-  })
-  @Post(":projectKeyOrId/gears/@getByEid")
-  async getGearByEid(@Req() req: Request, @Body() body: GetGearByEidDto) {
-    const project = lodash.get(req, "state.project") as Project;
-    const gearEid = body.eid;
-    const gear = await this.gearService.getByEid(project?.id, gearEid);
-    if (!gear) {
-      throw new NotFoundException({
-        code: errCodes.GEAR_NOT_FOUND,
-        message: `Gear by eid ${gearEid} not found.`,
-        details: [
-          {
-            message: `Gear by eid ${gearEid} not found.`,
-            field: "eid",
-          },
-        ],
-      });
-    }
-
-    if (project.id !== gear.projectId) {
-      throw new ForbiddenException({
-        code: errCodes.FORBIDDEN,
-        message: `no permission with gear by eid ${gearEid}`,
-      });
-    }
-    return gear;
-  }
-
-  /**
-   * Find gear by sn
-   */
-  @ApiOperation({ operationId: "getProjectGearBySn" })
-  @ApiOkResponse({
-    description: "The gear with expected sn.",
-    type: Gear,
-  })
-  @ApiParam({
-    name: "projectKeyOrId",
-    type: "string",
-    description: "Project key or id",
-  })
-  @Post(":projectKeyOrId/gears/@getBySn")
-  async getGearBySn(@Req() req: Request, @Body() body: GetGearBySnDto) {
-    const project = lodash.get(req, "state.project") as Project;
-    const gearSn = body.sn;
-    const gear = await this.gearService.getBySn(project?.id, gearSn);
-    if (!gear) {
-      throw new NotFoundException({
-        code: errCodes.GEAR_NOT_FOUND,
-        message: `Gear by sn ${gearSn} not found.`,
-        details: [
-          {
-            message: `Gear by sn ${gearSn} not found.`,
-            field: "sn",
-          },
-        ],
-      });
-    }
-
-    if (project.id !== gear.projectId) {
-      throw new ForbiddenException({
-        code: errCodes.FORBIDDEN,
-        message: `no permission with gear by sn ${gearSn}`,
-      });
-    }
-    return gear;
-  }
-
-  /**
    * Get gear state
    */
   @ApiOperation({ operationId: "getGearState" })
@@ -465,13 +386,19 @@ export class ProjectController {
     type: GearStateResult,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Get(":projectKeyOrId/gears/:gearId/state")
-  getGearState(@Param("gearId") gearId: string) {
-    return this.gearService.getGearStateResult(gearId);
+  @ApiParam({
+    name: "gearSearchCriteria",
+    type: "string",
+    description: "Gear search criteria",
+  })
+  @Get(":projectSearchCriteria/gears/:gearSearchCriteria/state")
+  getGearState(@Req() req: Request) {
+    const gear = lodash.get(req, "state.gear") as Gear;
+    return this.gearService.getGearStateResult(gear.id);
   }
 
   /**
@@ -483,11 +410,16 @@ export class ProjectController {
     type: GearSignToken,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Post(":projectKeyOrId/gears/:searchCriteria/@signToken")
+  @ApiParam({
+    name: "gearSearchCriteria",
+    type: "string",
+    description: "Gear search criteria",
+  })
+  @Post(":projectSearchCriteria/gears/:gearSearchCriteria/@signToken")
   async createSignToken(@Req() req: Request) {
     const gear = lodash.get(req, "state.gear") as Gear;
     const project = lodash.get(req, "state.project") as Project;
@@ -530,12 +462,17 @@ export class ProjectController {
     description: "The gear's session has been reset.",
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
+  })
+  @ApiParam({
+    name: "gearSearchCriteria",
+    type: "string",
+    description: "Gear search criteria",
   })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post(":projectKeyOrId/gears/:searchCriteria/@resetSession")
+  @Post(":projectSearchCriteria/gears/:gearSearchCriteria/@resetSession")
   async resetSession(@Req() req: Request) {
     const gear = lodash.get(req, "state.gear") as Gear;
     const project = lodash.get(req, "state.project") as Project;
@@ -551,11 +488,11 @@ export class ProjectController {
     type: Agent,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Post(":projectKeyOrId/agents/@register")
+  @Post(":projectSearchCriteria/agents/@register")
   registerAgent(@Req() req: Request, @Body() createDto: CreateAgentDto) {
     const projectId = lodash.get(req, "state.project.id");
     const createBy = lodash.get(req, "user.subject");
@@ -571,11 +508,11 @@ export class ProjectController {
     type: [Agent],
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Get(":projectKeyOrId/agents")
+  @Get(":projectSearchCriteria/agents")
   async listAgents(
     @Req() req: Request,
     @Query() query: ListAgentQuery,
@@ -603,16 +540,16 @@ export class ProjectController {
     type: Agent,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
   @ApiParam({
     name: "agentId",
     type: "string",
     description: "Agent id",
   })
-  @Get(":projectKeyOrId/agents/:agentId")
+  @Get(":projectSearchCriteria/agents/:agentId")
   async getAgent(@Req() req: Request) {
     return lodash.get(req, "state.agent");
   }
@@ -626,11 +563,11 @@ export class ProjectController {
     type: AgentState,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Get(":projectKeyOrId/agents/:agentId/state")
+  @Get(":projectSearchCriteria/agents/:agentId/state")
   async getAgentState(@Param("agentId") agentId: string) {
     return this.agentService.getAgentState(agentId);
   }
@@ -644,11 +581,11 @@ export class ProjectController {
     type: Agent,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Patch(":projectKeyOrId/agents/:agentId")
+  @Patch(":projectSearchCriteria/agents/:agentId")
   async updateAgent(
     @Param("agentId") agentId: string,
     @Body() updateDto: UpdateAgentDto,
@@ -657,11 +594,11 @@ export class ProjectController {
   }
 
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Delete(":projectKeyOrId/agents/:agentId")
+  @Delete(":projectSearchCriteria/agents/:agentId")
   async deleteAgent(@Param("agentId") agentId: string) {
     return this.agentService.delete(agentId);
   }
@@ -675,11 +612,16 @@ export class ProjectController {
     type: VerifySignatureRes,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Post(":projectKeyOrId/gears/:searchCriteria/@verifyData")
+  @ApiParam({
+    name: "gearSearchCriteria",
+    type: "string",
+    description: "Gear search criteria",
+  })
+  @Post(":projectSearchCriteria/gears/:gearSearchCriteria/@verifyData")
   async verifyData(@Req() req: Request, @Body() body: VerifySignatureDto) {
     const gear = lodash.get(req, "state.gear") as Gear;
     const { eid } = gear;

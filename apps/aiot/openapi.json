@@ -1,5 +1,5 @@
 {
-  "hash": "9391ec84da25410669dddd0849d0ef39f35f0cf40e8cb8c8306080575712f139",
+  "hash": "60dfcc1cf61ced40b6213c7366451b367bc7b190f8e8cf9244483b4b61bbb044",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
@@ -341,17 +341,17 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}": {
+    "/aiot/v1/projects/{projectSearchCriteria}": {
       "get": {
         "operationId": "getProject",
         "summary": "",
         "description": "Find project",
         "parameters": [
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -384,10 +384,10 @@
         "description": "Update project",
         "parameters": [
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -430,10 +430,10 @@
         "description": "Delete project",
         "parameters": [
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -454,17 +454,17 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/gears": {
+    "/aiot/v1/projects/{projectSearchCriteria}/gears": {
       "post": {
         "operationId": "createProjectGear",
         "summary": "",
         "description": "create gear with project",
         "parameters": [
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -723,10 +723,10 @@
             }
           },
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -757,7 +757,7 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/@countGears": {
+    "/aiot/v1/projects/{projectSearchCriteria}/@countGears": {
       "get": {
         "operationId": "countProjectGears",
         "summary": "",
@@ -937,10 +937,10 @@
             }
           },
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -968,7 +968,7 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/@countGearsByScope": {
+    "/aiot/v1/projects/{projectSearchCriteria}/@countGearsByScope": {
       "get": {
         "operationId": "countProjectGearsByScope",
         "summary": "",
@@ -1148,10 +1148,10 @@
             }
           },
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1182,26 +1182,26 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/gears/{gearId}": {
+    "/aiot/v1/projects/{projectSearchCriteria}/gears/{gearSearchCriteria}": {
       "get": {
         "operationId": "getProjectGear",
         "summary": "",
         "description": "Find gear with project by id",
         "parameters": [
           {
-            "name": "gearId",
+            "name": "gearSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Gear id",
+            "description": "Gear search criteria",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1209,7 +1209,7 @@
         ],
         "responses": {
           "200": {
-            "description": "The gear with expected id.",
+            "description": "The gear with search criteria.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1234,18 +1234,19 @@
         "description": "Update gear with project by id",
         "parameters": [
           {
-            "name": "gearId",
+            "name": "gearSearchCriteria",
             "required": true,
             "in": "path",
+            "description": "Gear search criteria",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1288,18 +1289,19 @@
         "description": "Delete gear with project",
         "parameters": [
           {
-            "name": "gearId",
+            "name": "gearSearchCriteria",
             "required": true,
             "in": "path",
+            "description": "Gear search criteria",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1320,141 +1322,26 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/gears/@getByEid": {
-      "post": {
-        "operationId": "getProjectGearByEid",
-        "summary": "",
-        "description": "Find gear by eid",
-        "parameters": [
-          {
-            "name": "projectKeyOrId",
-            "required": true,
-            "in": "path",
-            "description": "Project key or id",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GetGearByEidDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The gear with expected eid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Gear"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "projects"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/aiot/v1/projects/{projectKeyOrId}/gears/@getBySn": {
-      "post": {
-        "operationId": "getProjectGearBySn",
-        "summary": "",
-        "description": "Find gear by sn",
-        "parameters": [
-          {
-            "name": "projectKeyOrId",
-            "required": true,
-            "in": "path",
-            "description": "Project key or id",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GetGearBySnDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The gear with expected sn.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Gear"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "projects"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/aiot/v1/projects/{projectKeyOrId}/gears/{gearId}/state": {
+    "/aiot/v1/projects/{projectSearchCriteria}/gears/{gearSearchCriteria}/state": {
       "get": {
         "operationId": "getGearState",
         "summary": "",
         "description": "Get gear state",
         "parameters": [
           {
-            "name": "gearId",
+            "name": "gearSearchCriteria",
             "required": true,
             "in": "path",
+            "description": "Gear search criteria",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1482,17 +1369,26 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/gears/{searchCriteria}/@signToken": {
+    "/aiot/v1/projects/{projectSearchCriteria}/gears/{gearSearchCriteria}/@signToken": {
       "post": {
         "operationId": "createGearSignToken",
         "summary": "",
         "description": "create gear sign-token",
         "parameters": [
           {
-            "name": "projectKeyOrId",
+            "name": "gearSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Gear search criteria",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectSearchCriteria",
+            "required": true,
+            "in": "path",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1520,17 +1416,26 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/gears/{searchCriteria}/@resetSession": {
+    "/aiot/v1/projects/{projectSearchCriteria}/gears/{gearSearchCriteria}/@resetSession": {
       "post": {
         "operationId": "resetSession",
         "summary": "",
         "description": "reset gear session",
         "parameters": [
           {
-            "name": "projectKeyOrId",
+            "name": "gearSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Gear search criteria",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectSearchCriteria",
+            "required": true,
+            "in": "path",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1551,17 +1456,17 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/agents/@register": {
+    "/aiot/v1/projects/{projectSearchCriteria}/agents/@register": {
       "post": {
         "operationId": "registerProjectAgent",
         "summary": "",
         "description": "Register agent with project",
         "parameters": [
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1599,7 +1504,7 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/agents": {
+    "/aiot/v1/projects/{projectSearchCriteria}/agents": {
       "get": {
         "operationId": "listProjectAgents",
         "summary": "",
@@ -1750,10 +1655,10 @@
             }
           },
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1784,7 +1689,7 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/agents/{agentId}": {
+    "/aiot/v1/projects/{projectSearchCriteria}/agents/{agentId}": {
       "get": {
         "operationId": "getProjectAgent",
         "summary": "",
@@ -1800,10 +1705,10 @@
             }
           },
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1844,10 +1749,10 @@
             }
           },
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1896,10 +1801,10 @@
             }
           },
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1927,7 +1832,7 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/agents/{agentId}/state": {
+    "/aiot/v1/projects/{projectSearchCriteria}/agents/{agentId}/state": {
       "get": {
         "operationId": "getProjectAgentState",
         "summary": "",
@@ -1942,10 +1847,10 @@
             }
           },
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1973,17 +1878,26 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/gears/{searchCriteria}/@verifyData": {
+    "/aiot/v1/projects/{projectSearchCriteria}/gears/{gearSearchCriteria}/@verifyData": {
       "post": {
         "operationId": "verifyData",
         "summary": "",
         "description": "Verify signature",
         "parameters": [
           {
-            "name": "projectKeyOrId",
+            "name": "gearSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Gear search criteria",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectSearchCriteria",
+            "required": true,
+            "in": "path",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -2763,30 +2677,6 @@
             "type": "string"
           }
         }
-      },
-      "GetGearByEidDto": {
-        "type": "object",
-        "properties": {
-          "eid": {
-            "type": "string",
-            "description": "设备唯一标识"
-          }
-        },
-        "required": [
-          "eid"
-        ]
-      },
-      "GetGearBySnDto": {
-        "type": "object",
-        "properties": {
-          "sn": {
-            "type": "string",
-            "description": "SN"
-          }
-        },
-        "required": [
-          "sn"
-        ]
       },
       "GearSignToken": {
         "type": "object",

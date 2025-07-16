@@ -17,9 +17,6 @@ interface DebounceSelectProps extends SelectProps {
 export function AsyncGearSelect({ debounceTimeout = 800, ...props }: DebounceSelectProps) {
   const { projectKey = PAL_PROJECT_KEY, labelField = 'id', valueField = 'id' } = props;
   const [, getProjectGear] = useApi(aiot.getProjectGear);
-  const [, getProjectGearBySn] = useApi(aiot.getProjectGearBySn);
-  const [, getProjectGearByEid] = useApi(aiot.getProjectGearByEid);
-  const [, getGear] = useApi(aiot.getProjectGear);
 
   const [fetching, setFetching] = useState(false);
   const [options, setOptions] = useState([]);
@@ -38,18 +35,18 @@ export function AsyncGearSelect({ debounceTimeout = 800, ...props }: DebounceSel
   const fetchGearList = async (input: string) => {
     if (input) {
       if (labelField === 'id') {
-        return getProjectGear({ projectKeyOrId: projectKey, gearId: input }).then((res) =>
+        return getProjectGear({ projectSearchCriteria: `key:${projectKey}`, gearSearchCriteria: input }).then((res) =>
           getOptions(res ? [res] : [])
         );
       }
       if (labelField === 'eid') {
-        return getProjectGearByEid({ projectKeyOrId: projectKey, body: { eid: input } }).then((res) =>
-          getOptions(res ? [res] : [])
+        return getProjectGear({ projectSearchCriteria: `key:${projectKey}`, gearSearchCriteria: `eid:${input}` }).then(
+          (res) => getOptions(res ? [res] : [])
         );
       }
       if (labelField === 'sn') {
-        return getProjectGearBySn({ projectKeyOrId: projectKey, body: { sn: input } }).then((res) =>
-          getOptions(res ? [res] : [])
+        return getProjectGear({ projectSearchCriteria: `key:${projectKey}`, gearSearchCriteria: `sn:${input}` }).then(
+          (res) => getOptions(res ? [res] : [])
         );
       }
     }
@@ -78,7 +75,9 @@ export function AsyncGearSelect({ debounceTimeout = 800, ...props }: DebounceSel
   useEffect(() => {
     const { value } = props;
     if (value) {
-      getGear({ projectKeyOrId: projectKey, gearId: value.toString() }).then((res) => setOptions(getOptions([res])));
+      getProjectGear({ projectSearchCriteria: `key:${projectKey}`, gearSearchCriteria: value.toString() }).then((res) =>
+        setOptions(getOptions([res]))
+      );
     }
   }, []);
 

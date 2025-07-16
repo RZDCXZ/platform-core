@@ -160,7 +160,7 @@ describe("character-setup (e2e)", () => {
 
     const gearResp = await createProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
       },
       body: {
         eid: Math.random().toString(36).substring(7),
@@ -208,8 +208,8 @@ describe("character-setup (e2e)", () => {
     try {
       await deleteProjectGear({
         path: {
-          projectKeyOrId: settings.aiot.project.key,
-          gearId: gear.id,
+          projectSearchCriteria: `key:${settings.aiot.project.key}`,
+          gearSearchCriteria: gear.id,
         },
       });
     } catch (error) {

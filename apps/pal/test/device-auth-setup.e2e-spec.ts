@@ -3,7 +3,7 @@ import {
   createProjectGear,
   deleteProjectGear,
   Gear,
-  getProjectGearByEid,
+  getProjectGear,
 } from "@haivivi/aiot-sdk-ts-fetch";
 import { OnlyToken, restrictToken } from "@haivivi/auth-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
@@ -192,7 +192,7 @@ describe("device-auth-setup (e2e)", () => {
     };
     await createProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
       },
       body: {
         eid: device.eid,
@@ -214,11 +214,11 @@ describe("device-auth-setup (e2e)", () => {
     const deviceAuth: DeviceAuth = deviceAuthRes.body;
 
     // 校验 Device 的绑定情况
-    const deviceAfterBindResp = await getProjectGearByEid({
+    const deviceAfterBindResp = await getProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: `eid:${device.eid}`,
       },
-      body: { eid: device.eid },
     });
     const deviceAfterBind = deviceAfterBindResp.data;
     expect(deviceAfterBind.eid).toBe(device.eid);
@@ -269,11 +269,11 @@ describe("device-auth-setup (e2e)", () => {
       .set("Accept", "application/json")
       .expect(204);
 
-    const deviceAfterUnbindResp = await getProjectGearByEid({
+    const deviceAfterUnbindResp = await getProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: `eid:${device.eid}`,
       },
-      body: { eid: device.eid },
     });
     const deviceAfterUnbind = deviceAfterUnbindResp.data;
     expect(deviceAfterUnbind.eid).toBe(device.eid);
@@ -320,11 +320,11 @@ describe("device-auth-setup (e2e)", () => {
       .expect(200);
 
     // 校验 Device 的绑定情况
-    const deviceRebindResp = await getProjectGearByEid({
+    const deviceRebindResp = await getProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: `eid:${device.eid}`,
       },
-      body: { eid: device.eid },
     });
     const deviceRebind = deviceRebindResp.data as Gear;
     expect(deviceRebind.eid).toBe(device.eid);
@@ -374,11 +374,11 @@ describe("device-auth-setup (e2e)", () => {
       .expect(200);
 
     // 校验 Device 的绑定情况
-    const deviceBindForThirdResp = await getProjectGearByEid({
+    const deviceBindForThirdResp = await getProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: `eid:${device.eid}`,
       },
-      body: { eid: device.eid },
     });
     const deviceBindForThird = deviceBindForThirdResp.data;
     expect(deviceBindForThird.eid).toBe(device.eid);
@@ -394,8 +394,8 @@ describe("device-auth-setup (e2e)", () => {
       if (user) await userService.delete(user.id);
       await deleteProjectGear({
         path: {
-          projectKeyOrId: settings.aiot.project.key,
-          gearId: deviceRebind.id,
+          projectSearchCriteria: `key:${settings.aiot.project.key}`,
+          gearSearchCriteria: deviceRebind.id,
         },
       });
     } catch (error) {
@@ -479,7 +479,7 @@ describe("device-auth-setup (e2e)", () => {
     };
     await createProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
       },
       body: {
         eid: device.eid,
@@ -500,11 +500,11 @@ describe("device-auth-setup (e2e)", () => {
     expect(deviceAuthRes).toBeDefined();
     const deviceAuth: DeviceAuth = deviceAuthRes.body;
 
-    const deviceAfterBindResp = await getProjectGearByEid({
+    const deviceAfterBindResp = await getProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: `eid:${device.eid}`,
       },
-      body: { eid: device.eid },
     });
     const deviceAfterBind = deviceAfterBindResp.data;
 
@@ -541,8 +541,8 @@ describe("device-auth-setup (e2e)", () => {
       if (user) await userService.delete(user.id);
       await deleteProjectGear({
         path: {
-          projectKeyOrId: settings.aiot.project.key,
-          gearId: deviceAfterBind.id as string,
+          projectSearchCriteria: `key:${settings.aiot.project.key}`,
+          gearSearchCriteria: deviceAfterBind.id as string,
         },
       });
     } catch (error) {
@@ -626,7 +626,7 @@ describe("device-auth-setup (e2e)", () => {
     };
     await createProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
       },
       body: {
         eid: device.eid,
@@ -647,11 +647,11 @@ describe("device-auth-setup (e2e)", () => {
       .expect(200);
     expect(deviceAuthRes).toBeDefined();
     const deviceAuth: DeviceAuth = deviceAuthRes.body;
-    const deviceAfterBindResp = await getProjectGearByEid({
+    const deviceAfterBindResp = await getProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: `eid:${device.eid}`,
       },
-      body: { eid: device.eid },
     });
     const deviceAfterBind = deviceAfterBindResp.data;
 
@@ -796,8 +796,8 @@ describe("device-auth-setup (e2e)", () => {
       if (user) await userService.delete(user.id);
       await deleteProjectGear({
         path: {
-          projectKeyOrId: settings.aiot.project.key,
-          gearId: deviceAfterBind.id as string,
+          projectSearchCriteria: `key:${settings.aiot.project.key}`,
+          gearSearchCriteria: deviceAfterBind.id as string,
         },
       });
 

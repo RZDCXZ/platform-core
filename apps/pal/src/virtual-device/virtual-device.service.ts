@@ -1,7 +1,7 @@
 import {
   createGearSignToken,
   Gear,
-  getProjectGearByEid,
+  getProjectGear,
   updateProjectGear,
 } from "@haivivi/aiot-sdk-ts-fetch";
 import { Injectable, NotFoundException } from "@nestjs/common";
@@ -401,11 +401,11 @@ export class VirtualDeviceService {
     eid: string,
   ): Promise<{ signToken: DeviceAuth; unbind: VirtualDeviceDocument | null }> {
     // 绑定设备信息
-    const gearResp = await getProjectGearByEid({
+    const gearResp = await getProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: `eid:${eid}`,
       },
-      body: { eid },
     });
     if (!gearResp.data) {
       throw new NotFoundException({
@@ -421,8 +421,8 @@ export class VirtualDeviceService {
     // 设备中绑定用户信息
     await updateProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
-        gearId: gear.id,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: gear.id,
       },
       body: {
         bindTo: virtualDevice.uid,
@@ -442,8 +442,8 @@ export class VirtualDeviceService {
     // 签发 token
     const signTokenResp = await createGearSignToken({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
-        searchCriteria: gear.id,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: gear.id,
       },
     });
 

@@ -227,7 +227,7 @@ export class DataAggScheduleService {
     // TODO 这里可能需要在 aiot 中增加接口
     const resp = await listProjectGears({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
       },
       query: {
         firstSeenAt_gte: start,

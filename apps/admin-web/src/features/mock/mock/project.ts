@@ -44,7 +44,7 @@ export const cookProjects = async (count: number = 11) => {
         usedDeviceEids.add(device.eid); // 标记为已用
         console.log(`Creating gear for device: ${device.eid}`);
         const gearResp = await aiot.createProjectGear({
-          projectKeyOrId: project.key,
+          projectSearchCriteria: `key:${project.key}`,
           body: {
             eid: device.eid + `-${project.key}`,
             sn: device.sn,
@@ -53,7 +53,7 @@ export const cookProjects = async (count: number = 11) => {
 
         const gear = gearResp.data;
         await aiot.registerProjectAgent({
-          projectKeyOrId: project.key,
+          projectSearchCriteria: `key:${project.key}`,
           body: {
             gearId: gear.id,
           },

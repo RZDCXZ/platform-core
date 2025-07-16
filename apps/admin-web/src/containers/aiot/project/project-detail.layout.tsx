@@ -25,7 +25,7 @@ const ProjectDetailLayout: React.FC<ProjectLayoutProps> = ({ entities }) => {
   const { result: project, fetched, error } = projectState;
 
   const handleDelete = (key: string) => {
-    aiot.deleteProject({ projectKeyOrId: key }).then(() => {
+    aiot.deleteProject({ projectSearchCriteria: `key:${key}` }).then(() => {
       message.success('删除成功');
       navigate('/aiot/projects');
     });

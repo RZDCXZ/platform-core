@@ -63,7 +63,7 @@ const ProjectEditorPage = () => {
   const handleFinished = (values: CreateProjectDto) => {
     if (isEdit) {
       updateProject({
-        projectKeyOrId: params.key,
+        projectSearchCriteria: `key:${params.key}`,
         body: values,
       });
     } else {

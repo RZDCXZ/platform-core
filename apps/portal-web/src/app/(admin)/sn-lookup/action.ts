@@ -18,11 +18,7 @@ import type {
 } from "@/features/device-logs";
 import { listDeviceLogsByTimeline } from "@/features/device-logs";
 import type { Gear } from "@/features/gear";
-import {
-  countProjectGears,
-  getProjectGear,
-  getProjectGearBySn,
-} from "@/features/gear/service";
+import { countProjectGears, getProjectGear } from "@/features/gear/service";
 import { getMembershipByUser, type Membership } from "@/features/memberships";
 import { listPayments, type Payment } from "@/features/payments";
 import { listProducts, type Product } from "@/features/product";
@@ -108,9 +104,11 @@ export const getAllCardInfo = makeAction(
     }
 
     // 获取AIoT信息
-    const gear = await getProjectGearBySn({
-      body: { sn },
-      path: { projectKeyOrId: settings.aiot.project.key },
+    const gear = await getProjectGear({
+      path: {
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: `sn:${sn}`,
+      },
     }).catch(() => ({}) as Gear);
     // 获取AIoT实时状态
     const gearStateResult = await getGearState(gear.id).catch(() => ({}));
@@ -150,7 +148,7 @@ export const getAllCardInfo = makeAction(
     // 获取用户的设备数量
     const gearCount = virtualDevice.uid
       ? await countProjectGears({
-          path: { projectKeyOrId: settings.aiot.project.key },
+          path: { projectSearchCriteria: `key:${settings.aiot.project.key}` },
           query: { bindTo: virtualDevice.uid },
         }).catch(() => 0)
       : 0;
@@ -206,9 +204,11 @@ export const getAllCardInfo = makeAction(
 
 export const getGearIdBySn = makeAction(
   async (sn: string) => {
-    const gear = await getProjectGearBySn({
-      body: { sn },
-      path: { projectKeyOrId: settings.aiot.project.key },
+    const gear = await getProjectGear({
+      path: {
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: `sn:${sn}`,
+      },
     }).catch(() => undefined);
     return gear?.id;
   },
@@ -223,8 +223,8 @@ export const getSnByGearId = makeAction(
   async (gearId: string) => {
     const gear = await getProjectGear({
       path: {
-        gearId,
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: gearId,
       },
     }).catch(() => undefined);
     return gear?.sn;
@@ -241,7 +241,7 @@ export const getUserInfo = makeAction(
     const user = await getUser(userId);
     const membership = await getMembershipByUser(userId);
     const gearCount = await countProjectGears({
-      path: { projectKeyOrId: settings.aiot.project.key },
+      path: { projectSearchCriteria: `key:${settings.aiot.project.key}` },
       query: { bindTo: userId },
     });
     const virtualDeviceCount = await countVirtualDevices({

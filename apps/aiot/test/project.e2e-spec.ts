@@ -126,7 +126,7 @@ describe("Project crud (e2e)", () => {
 
     // 正常获取
     const resp = await request(app.getHttpServer())
-      .get(`/projects/${project.key}`)
+      .get(`/projects/key:${project.key}`)
       .set("Authorization", `Bearer ${token}`)
       .expect(200);
 
@@ -139,7 +139,7 @@ describe("Project crud (e2e)", () => {
 
     // 协作者获取
     const collaboratorResp = await request(app.getHttpServer())
-      .get(`/projects/${project.key}`)
+      .get(`/projects/key:${project.key}`)
       .set("Authorization", `Bearer ${collaboratorToken}`)
       .expect(200);
 
@@ -159,7 +159,7 @@ describe("Project crud (e2e)", () => {
 
     // super角色获取
     const superResp = await request(app.getHttpServer())
-      .get(`/projects/${project.key}`)
+      .get(`/projects/key:${project.key}`)
       .set("Authorization", `Bearer ${superToken}`)
       .expect(200);
 
@@ -172,7 +172,7 @@ describe("Project crud (e2e)", () => {
     const updateDoc = { name: "updated name" };
 
     const resp = await request(app.getHttpServer())
-      .patch(`/projects/${project.key}`)
+      .patch(`/projects/key:${project.key}`)
       .send(updateDoc)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -220,7 +220,7 @@ describe("Project crud (e2e)", () => {
     const project = await projectService.create(owner, mockProject());
 
     await request(app.getHttpServer())
-      .delete(`/projects/${project.key}`)
+      .delete(`/projects/key:${project.key}`)
       .set("Authorization", `Bearer ${token}`)
       .expect(204);
 
@@ -231,7 +231,7 @@ describe("Project crud (e2e)", () => {
     const project = await projectService.create(owner, mockProject());
     const createDto = mockGear();
     const resp = await request(app.getHttpServer())
-      .post(`/projects/${project.key}/gears`)
+      .post(`/projects/key:${project.key}/gears`)
       .send(createDto)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -239,6 +239,10 @@ describe("Project crud (e2e)", () => {
       .expect(201);
 
     expect(resp.body).toMatchObject(createDto);
+
+    await request(app.getHttpServer())
+      .delete(`/projects/key:${project.key}/gears/${resp.body.id}`)
+      .set("Authorization", `Bearer ${token}`);
   });
 
   it("List gears with project", async () => {
@@ -248,7 +252,7 @@ describe("Project crud (e2e)", () => {
     await gearService.create(project1.id, owner, mockGear());
     await gearService.create(project2.id, owner2, mockGear());
     const resp = await request(app.getHttpServer())
-      .get(`/projects/${project1.key}/gears`)
+      .get(`/projects/key:${project1.key}/gears`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -262,7 +266,7 @@ describe("Project crud (e2e)", () => {
     const gear = await gearService.create(project.id, owner, mockGear());
     const updateDoc = { eid: "eid2" };
     const resp = await request(app.getHttpServer())
-      .patch(`/projects/${project.key}/gears/${gear.id}`)
+      .patch(`/projects/key:${project.key}/gears/${gear.id}`)
       .send(updateDoc)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -270,6 +274,10 @@ describe("Project crud (e2e)", () => {
       .expect(200);
 
     expect(resp.body).toMatchObject(updateDoc);
+
+    await request(app.getHttpServer())
+      .delete(`/projects/key:${project.key}/gears/${gear.id}`)
+      .set("Authorization", `Bearer ${token}`);
   });
 
   it("Delete gear with project", async () => {
@@ -277,26 +285,11 @@ describe("Project crud (e2e)", () => {
     const gear = await gearService.create(project.id, owner, mockGear());
 
     await request(app.getHttpServer())
-      .delete(`/projects/${project.key}/gears/${gear.id}`)
+      .delete(`/projects/key:${project.key}/gears/${gear.id}`)
       .set("Authorization", `Bearer ${token}`)
       .expect(204);
 
     expect(await gearService.get(gear.id)).toBeNull();
-  });
-
-  it("Get gear by eid", async () => {
-    const project = await projectService.create(owner, mockProject());
-    const gear = await gearService.create(project.id, owner, mockGear());
-
-    // 正常获取
-    const resp = await request(app.getHttpServer())
-      .post(`/projects/${project.key}/gears/@getByEid`)
-      .send({ eid: gear.eid })
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept", "application/json")
-      .expect(201);
-    expect(resp.body.id).toEqual(gear.id);
   });
 
   it("Register agent with project", async () => {
@@ -304,7 +297,7 @@ describe("Project crud (e2e)", () => {
     const gearId = new Types.ObjectId().toString();
 
     const resp = await request(app.getHttpServer())
-      .post(`/projects/${project.key}/agents/@register`)
+      .post(`/projects/key:${project.key}/agents/@register`)
       .send({
         gearId,
         data: "mockData",
@@ -319,7 +312,7 @@ describe("Project crud (e2e)", () => {
     expect(resp.body?.data).toBe("mockData");
 
     const resp1 = await request(app.getHttpServer())
-      .post(`/projects/${project.key}/agents/@register`)
+      .post(`/projects/key:${project.key}/agents/@register`)
       .send({
         gearId,
         data: "mockData1",
@@ -342,7 +335,7 @@ describe("Project crud (e2e)", () => {
     await agentService.create(project1.id, owner, { gearId: gearId1 });
     await agentService.create(project2.id, owner, { gearId: gearId2 });
     const resp = await request(app.getHttpServer())
-      .get(`/projects/${project1.key}/agents`)
+      .get(`/projects/key:${project1.key}/agents`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -360,7 +353,7 @@ describe("Project crud (e2e)", () => {
 
     // 正常获取
     const resp = await request(app.getHttpServer())
-      .get(`/projects/${project.key}/agents/${agent.id}`)
+      .get(`/projects/key:${project.key}/agents/${agent.id}`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -377,7 +370,7 @@ describe("Project crud (e2e)", () => {
 
     const updateDoc = { data: "data" };
     const resp = await request(app.getHttpServer())
-      .patch(`/projects/${project.key}/agents/${agent.id}`)
+      .patch(`/projects/key:${project.key}/agents/${agent.id}`)
       .send(updateDoc)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -395,7 +388,7 @@ describe("Project crud (e2e)", () => {
     });
 
     const resp = await request(app.getHttpServer())
-      .get(`/projects/${project.key}/agents/${agent.id}/state`)
+      .get(`/projects/key:${project.key}/agents/${agent.id}/state`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -407,7 +400,7 @@ describe("Project crud (e2e)", () => {
     await agentService.saveAgentState(agent.id, { beatAt });
 
     const resp1 = await request(app.getHttpServer())
-      .get(`/projects/${project.key}/agents/${agent.id}/state`)
+      .get(`/projects/key:${project.key}/agents/${agent.id}/state`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

@@ -1,6 +1,6 @@
 import {
   createGearSignToken,
-  getProjectGearByEid,
+  getProjectGear,
   updateProjectGear,
 } from "@haivivi/aiot-sdk-ts-fetch";
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
@@ -57,7 +57,7 @@ jest.mock("@haivivi/auth-sdk-ts-fetch", () => ({
   getUser: jest.fn(),
 }));
 jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
-  getProjectGearByEid: jest.fn(),
+  getProjectGear: jest.fn(),
   updateProjectGear: jest.fn(),
   createGearSignToken: jest.fn(),
 }));
@@ -155,7 +155,7 @@ describe("VirtualDeviceService", () => {
       },
     });
 
-    (getProjectGearByEid as jest.Mock).mockResolvedValue({
+    (getProjectGear as jest.Mock).mockResolvedValue({
       data: {
         id: "gear-id",
         sn: "gear-sn",

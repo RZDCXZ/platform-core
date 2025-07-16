@@ -43,53 +43,53 @@ export class ProjectModule implements NestModule, OnModuleInit {
   configure(consumer: MiddlewareConsumer) {
     consumer.apply(LoadProjectMiddleware).forRoutes(
       {
-        path: "*projects/:projectKeyOrId",
+        path: "*projects/:projectSearchCriteria",
         method: RequestMethod.ALL,
       },
       {
-        path: "*projects/:projectKeyOrId/*",
+        path: "*projects/:projectSearchCriteria/*",
         method: RequestMethod.ALL,
       },
     );
 
     consumer.apply(LoadGearMiddleware).forRoutes(
       {
-        path: "*projects/:projectKeyOrId/gears/:gearId",
+        path: "*projects/:projectSearchCriteria/gears/:gearSearchCriteria",
         method: RequestMethod.GET,
       },
       {
-        path: "*projects/:projectKeyOrId/gears/:gearId",
+        path: "*projects/:projectSearchCriteria/gears/:gearSearchCriteria",
         method: RequestMethod.PATCH,
       },
       {
-        path: "*projects/:projectKeyOrId/gears/:gearId",
+        path: "*projects/:projectSearchCriteria/gears/:gearSearchCriteria",
         method: RequestMethod.DELETE,
       },
       {
-        path: "*projects/:projectKeyOrId/gears/:gearId/state",
+        path: "*projects/:projectSearchCriteria/gears/:gearSearchCriteria/state",
         method: RequestMethod.GET,
       },
       {
-        path: "*projects/:projectKeyOrId/gears/:searchCriteria/@signToken",
+        path: "*projects/:projectSearchCriteria/gears/:gearSearchCriteria/@signToken",
         method: RequestMethod.POST,
       },
       {
-        path: "*projects/:projectKeyOrId/gears/:searchCriteria/@verifyData",
+        path: "*projects/:projectSearchCriteria/gears/:gearSearchCriteria/@verifyData",
         method: RequestMethod.POST,
       },
       {
-        path: "*projects/:projectKeyOrId/gears/:searchCriteria/@resetSession",
+        path: "*projects/:projectSearchCriteria/gears/:gearSearchCriteria/@resetSession",
         method: RequestMethod.POST,
       },
     );
 
     consumer.apply(LoadAgentMiddleware).forRoutes(
       {
-        path: "*projects/:projectKeyOrId/agents/:agentId",
+        path: "*projects/:projectSearchCriteria/agents/:agentId",
         method: RequestMethod.GET,
       },
       {
-        path: "*projects/:projectKeyOrId/agents/:agentId",
+        path: "*projects/:projectSearchCriteria/agents/:agentId",
         method: RequestMethod.PATCH,
       },
     );

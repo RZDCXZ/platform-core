@@ -172,7 +172,7 @@ describe("Character (e2e)", () => {
 
     const gearResp = await createProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
       },
       body: {
         eid: device.eid,
@@ -296,8 +296,8 @@ describe("Character (e2e)", () => {
       await deleteCharacter({ path: { characterId: character2.id } });
       await deleteProjectGear({
         path: {
-          projectKeyOrId: settings.aiot.project.key,
-          gearId: gear.id,
+          projectSearchCriteria: `key:${settings.aiot.project.key}`,
+          gearSearchCriteria: gear.id,
         },
       });
       await deleteAccessPolicy({

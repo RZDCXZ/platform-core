@@ -11,7 +11,7 @@ import {
 } from "@haivivi/auth-sdk-ts-fetch";
 import { Injectable, InternalServerErrorException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { isObjectIdOrHexString, Model } from "mongoose";
+import { isValidObjectId, Model } from "mongoose";
 
 import { settings } from "src/config";
 import { CounterService } from "src/counter";
@@ -65,15 +65,18 @@ export class ProjectService {
       .exec();
   }
 
-  get(id: string): Promise<ProjectDocument> {
-    return this.projectModel.findById(id).exec();
-  }
-
-  getByKeyOrId(keyOrId: string): Promise<ProjectDocument> {
-    if (isObjectIdOrHexString(keyOrId)) {
-      return this.projectModel.findById(keyOrId).exec();
+  get(searchCriteria: string): Promise<ProjectDocument | null> {
+    if (isValidObjectId(searchCriteria)) {
+      return this.projectModel.findById(searchCriteria).exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        return this.projectModel.findOne(query).exec();
+      }
     }
-    return this.projectModel.findOne({ key: keyOrId }).exec();
+    return Promise.resolve(null);
   }
 
   update(id: string, updateDto: UpdateProjectDto): Promise<ProjectDocument> {
@@ -84,7 +87,7 @@ export class ProjectService {
 
   async upsert(uid: string, dto: CreateProjectDto) {
     const { key } = dto;
-    const project = await this.getByKeyOrId(key);
+    const project = await this.get(`key:${key}`);
 
     if (project) {
       return this.projectModel

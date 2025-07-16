@@ -150,7 +150,7 @@ describe("Gear crud (e2e)", () => {
         .join(""),
     };
     const res = await request(app.getHttpServer())
-      .post(`/projects/${project.key}/gears`)
+      .post(`/projects/key:${project.key}/gears`)
       .send(device)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json");
@@ -190,7 +190,7 @@ describe("Gear crud (e2e)", () => {
     };
     // 创建一个gear
     const gearRes = await request(app.getHttpServer())
-      .post(`/projects/${project.key}/gears`)
+      .post(`/projects/key:${project.key}/gears`)
       .send(device)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json");
@@ -201,7 +201,7 @@ describe("Gear crud (e2e)", () => {
 
     // 删除gear
     const deleteRes = await request(app.getHttpServer())
-      .delete(`/projects/${project.key}/gears/${gear.id}`)
+      .delete(`/projects/key:${project.key}/gears/${gear.id}`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json");
     expect(deleteRes.status).toEqual(204);
@@ -222,7 +222,7 @@ describe("Gear crud (e2e)", () => {
     };
     // 创建一个gear
     const gearRes = await request(app.getHttpServer())
-      .post(`/projects/${project.key}/gears`)
+      .post(`/projects/key:${project.key}/gears`)
       .send(device)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json");
@@ -241,7 +241,7 @@ describe("Gear crud (e2e)", () => {
 
     // 更新gear
     const updateRes = await request(app.getHttpServer())
-      .patch(`/projects/${project.key}/gears/${gear.id}`)
+      .patch(`/projects/key:${project.key}/gears/${gear.id}`)
       .send(device2)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json");
