@@ -37,6 +37,7 @@ export const getTechInfoColumns = ({
   columnHelper.accessor("title", {
     header: "聊天主题标题",
     size: 480,
+    meta: { fixed: "left" },
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="title"

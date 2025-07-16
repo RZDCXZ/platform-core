@@ -48,6 +48,7 @@ export const getBaseInfoColumns = ({
   columnHelper.accessor("name", {
     header: "角色名称",
     size: 160,
+    meta: { fixed: "left" },
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -448,7 +449,7 @@ export const getBaseInfoColumns = ({
     ? [
         columnHelper.display({
           id: "actions",
-          size: 50,
+          size: 60,
           header: "操作",
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">

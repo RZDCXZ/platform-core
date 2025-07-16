@@ -39,6 +39,7 @@ export const getTechInfoColumns = ({
   columnHelper.accessor("name", {
     header: "角色名称",
     size: 320,
+    meta: { fixed: "left" },
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"

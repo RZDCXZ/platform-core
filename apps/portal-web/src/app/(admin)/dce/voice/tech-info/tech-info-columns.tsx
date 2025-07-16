@@ -33,6 +33,7 @@ export const getVoiceTechInfoColumns = ({
   columnHelper.accessor("name", {
     header: "声音名称",
     size: 160,
+    meta: { fixed: "left" },
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"

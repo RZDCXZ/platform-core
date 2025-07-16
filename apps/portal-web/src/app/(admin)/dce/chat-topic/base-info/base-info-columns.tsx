@@ -37,6 +37,7 @@ export const getBaseInfoColumns = ({
   columnHelper.accessor("title", {
     header: "聊天主题标题",
     size: 200,
+    meta: { fixed: "left" },
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="title"
