@@ -155,6 +155,7 @@ export function NumberInput({
             }}
             onClick={increment}
             variant="outline"
+            type="button"
           >
             <ChevronUpIcon />
           </Button>
@@ -174,6 +175,7 @@ export function NumberInput({
             }}
             onClick={decrement}
             variant="outline"
+            type="button"
           >
             <ChevronDownIcon />
           </Button>

@@ -46,7 +46,7 @@ export function UpdateDigitalContentDraftAnnotation({
           <form onSubmit={handleEditAnnotation}>
             <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
               <FormTextarea
-                className="placeholder:text-foreground/40! focus-visible:ring-0"
+                className="placeholder:text-foreground/40! focus-visible:border-ring-0 focus-visible:ring-0"
                 name="annotation"
                 control={editForm.control}
                 placeholder={placeholder}

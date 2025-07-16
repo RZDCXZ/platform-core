@@ -1,9 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import pLimit from "p-limit";
 
 import { getMyInfo } from "@/features/auth";
 import type {
+  DigitalContentDraft,
   DigitalContentDraftStatus,
   ListDigitalContentDraftQuery,
   UpdateDigitalContentDraftDto,
@@ -19,7 +21,11 @@ import { listUsers } from "@/features/user";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 import { ValidationError } from "@/types/validation-error";
-
+export interface AssignDraftsToDigitalContentBatchDto {
+  email: string;
+  count: number;
+  query: ListDigitalContentDraftQuery;
+}
 export const listDigitalContentDraftsAction = makeAction(
   async (query: ListDigitalContentDraftQuery) => {
     const res = await listDigitalContentDrafts(query);
@@ -117,6 +123,65 @@ export const revalidateListAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dca.view],
+    },
+  },
+);
+
+export const assignDraftsToDigitalContentBatchAction = makeAction(
+  async (dto: AssignDraftsToDigitalContentBatchDto) => {
+    const { email, count, query } = dto;
+    const loginUser = await getMyInfo();
+    // 校验用户
+    const users = await listUsers({
+      scope: [loginUser.scope],
+      email,
+      limit: 1,
+    });
+    if (!users.result.length) {
+      throw new ValidationError("用户不存在", "USER_NOT_FOUND", [
+        { message: "用户不存在", field: "email" },
+      ]);
+    }
+    const user = users.result[0];
+    // 分页查询所有草稿，最多只取 count 条
+    let page = 1;
+    const limitPerPage = 1000;
+    let selectedDrafts: DigitalContentDraft[] = [];
+    while (selectedDrafts.length < count) {
+      const { result: drafts } = await listDigitalContentDrafts({
+        ...query,
+        offset: (page - 1) * limitPerPage,
+        limit: limitPerPage,
+      });
+      if (!drafts.length) break;
+      const need = count - selectedDrafts.length;
+      selectedDrafts = selectedDrafts.concat(drafts.slice(0, need));
+      if (drafts.length < limitPerPage) break;
+      page++;
+    }
+    // 3. 校验数量
+    if (selectedDrafts.length < count) {
+      throw new ValidationError("请勿超过符合条件的任务总数", "INVALID_COUNT", [
+        { message: "请勿超过符合条件的任务总数", field: "count" },
+      ]);
+    }
+    // 4. 并发分配
+    const limit = pLimit(5);
+    await Promise.all(
+      selectedDrafts.map((draft) =>
+        limit(() =>
+          assignDigitalContentDraft(draft.id, user.id).catch((err) => {
+            // 这里可以做错误收集
+            console.error(`分配失败 draftId=${draft.id}`, err);
+          }),
+        ),
+      ),
+    );
+    return { success: true, assigned: selectedDrafts.length };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dca.edit],
     },
   },
 );

@@ -8,7 +8,10 @@ import { useForm } from "react-hook-form";
 import type { SortingState, UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import { useTopbarContext } from "@/contexts/topbar";
-import { type DigitalContentDraft } from "@/features/digital-content-draft";
+import {
+  type ListDigitalContentDraftQuery,
+  type DigitalContentDraft,
+} from "@/features/digital-content-draft";
 import {
   DigitalContentDraftDefaultStatus,
   digitalContentDraftStatusSearchUiList,
@@ -24,10 +27,16 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 import { checkPermission, permissions, routes } from "@/lib/route";
 
-import { updateDigitalContentDraftAction } from "./action";
-import { searchPendingReviewListSchema } from "./schema";
+import {
+  assignDraftsToDigitalContentBatchAction,
+  updateDigitalContentDraftAction,
+} from "./action";
+import { assignmentFormSchema, searchPendingReviewListSchema } from "./schema";
 
-import type { SearchPendingReviewListSchemaType } from "./schema";
+import type {
+  AssignmentFormData,
+  SearchPendingReviewListSchemaType,
+} from "./schema";
 
 interface HookProp {
   pageSize: number;
@@ -60,7 +69,8 @@ const useHook = ({
     useState<boolean>(false);
   const [currentEditingDraft, setCurrentEditingDraft] =
     useState<DigitalContentDraft | null>(null);
-
+  const [batchAssignDialogOpen, setBatchAssignDialogOpen] =
+    useState<boolean>(false);
   // Set breadcrumbs
   useEffect(() => {
     setBreadcrumbs([
@@ -253,6 +263,58 @@ const useHook = ({
       setIsLoading(false);
     }
   });
+  const batchAssignForm = useForm<AssignmentFormData>({
+    resolver: zodResolver(assignmentFormSchema),
+    mode: "onChange",
+    defaultValues: {
+      email: "",
+      count: undefined,
+    },
+  });
+  const {
+    handleSubmit: handleSubmitBatchAssign,
+    reset: resetBatchAssignForm,
+    setError,
+  } = batchAssignForm;
+  // 批量分配
+  const handleBatchAssign = handleSubmitBatchAssign(async (data) => {
+    const filterValues = Object.fromEntries(
+      Object.entries(filterForm.getValues()).filter(
+        ([, value]) =>
+          !(typeof value === "string" && value.trim() === "") &&
+          !(Array.isArray(value) && value.length === 0),
+      ),
+    );
+    const query: ListDigitalContentDraftQuery = {
+      ...filterValues,
+      assignTo,
+    };
+    setIsLoading(true);
+    try {
+      const { success, message, errors } =
+        await assignDraftsToDigitalContentBatchAction({
+          email: data.email,
+          count: data.count,
+          query,
+        });
+      if (success) {
+        toaster.success("批量分配成功");
+        setBatchAssignDialogOpen(false);
+        resetBatchAssignForm();
+        router.refresh();
+      } else if (errors?.email) {
+        setError("email", { message: errors.email });
+      } else if (errors?.count) {
+        setError("count", { message: errors.count });
+      } else {
+        throw new Error(message ?? "分配失败");
+      }
+    } catch (error) {
+      toaster.error("批量分配失败");
+    } finally {
+      setIsLoading(false);
+    }
+  });
   return {
     digitalContentDrafts,
     handlePageChange,
@@ -284,6 +346,10 @@ const useHook = ({
     handleEditAnnotation,
     annotationModalOpen,
     setAnnotationModalOpen,
+    batchAssignForm,
+    batchAssignDialogOpen,
+    setBatchAssignDialogOpen,
+    handleBatchAssign,
   };
 };
 

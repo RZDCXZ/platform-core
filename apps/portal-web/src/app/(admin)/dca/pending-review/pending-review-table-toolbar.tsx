@@ -6,6 +6,8 @@ import { Shuffle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { type DigitalContentDraft } from "@/features/digital-content-draft";
 
+import { usePendingReview } from "./use-pending-review";
+
 interface PendingReviewTableToolbarProps {
   table?: Table<DigitalContentDraft>;
   pagination?: React.ReactNode;
@@ -14,16 +16,15 @@ interface PendingReviewTableToolbarProps {
 export function PendingReviewTableToolbar({
   pagination,
 }: PendingReviewTableToolbarProps) {
-  const handleBatchAssign = () => {
-    // TODO: 实现批量分配功能
-  };
-
+  const { setBatchAssignDialogOpen } = usePendingReview();
   return (
     <div className="bg-card border-border-table flex flex-none justify-start border-b-[0.5px] p-4">
       <div className="flex gap-2">
         <Button
           className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
-          onClick={handleBatchAssign}
+          onClick={() => {
+            setBatchAssignDialogOpen(true);
+          }}
           variant="outline"
         >
           <Shuffle size={16} />
