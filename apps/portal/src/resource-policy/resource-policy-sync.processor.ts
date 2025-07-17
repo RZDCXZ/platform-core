@@ -7,6 +7,7 @@ import {
   ACTION_RESOURCE_POLICY_SYNC,
   CRON_RESOURCE_POLICY_SYNC,
 } from "src/config/constants";
+import { settings } from "src/config/settings";
 
 import { ResourcePolicyScheduleService } from "./resource-policy.schedule.service";
 
@@ -25,9 +26,11 @@ export class ResourcePolicySyncProcessor implements OnModuleInit {
       ACTION_RESOURCE_POLICY_SYNC,
       {},
       {
-        repeat: { cron: "0 * * * *" },
+        repeat: {
+          cron: settings.resourcePolicy.cron.replace(/^["']|["']$/g, ""),
+        },
       },
-    ); // 每小时执行一次
+    ); // 默认每小时执行一次
   }
 
   @Process(ACTION_RESOURCE_POLICY_SYNC)

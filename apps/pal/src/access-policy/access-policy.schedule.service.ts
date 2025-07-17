@@ -3,6 +3,8 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
 import { CharacterService } from "src/character";
+import { ChatTopicService } from "src/chat-topic";
+import { VoiceService } from "src/voice";
 
 import {
   AccessPolicy,
@@ -16,49 +18,188 @@ export class AccessPolicyScheduleService {
     @InjectModel(AccessPolicy.name)
     private readonly accessPolicyModel: Model<AccessPolicyDocument>,
     private readonly characterService: CharacterService,
+    private readonly voiceService: VoiceService,
+    private readonly chatTopicService: ChatTopicService,
   ) {}
 
   async syncAccessPolicyData() {
+    // 同步CHARACTER和CHARACTER_FIGURINE类型的AccessPolicy
+    await this.syncCharacterBasedAccessPolicies();
+
+    // 同步VOICE类型的AccessPolicy
+    await this.syncVoiceAccessPolicies();
+
+    // 同步CHAT_TOPIC类型的AccessPolicy
+    await this.syncChatTopicAccessPolicies();
+  }
+
+  async syncVoiceAccessPolicies() {
     const batchSize = 1000;
     const cursor = this.accessPolicyModel
-      .find({ resourceType: ResourceType.CHARACTER })
+      .find({ resourceType: ResourceType.VOICE })
       .cursor({ batchSize });
 
     let batch: string[] = [];
     for await (const { resource } of cursor) {
       batch.push(resource);
       if (batch.length >= batchSize) {
-        await this.batchUpdateFilterData(batch);
+        await this.batchUpdateVoiceFilterData(batch);
         batch = [];
       }
     }
 
     if (batch.length > 0) {
-      await this.batchUpdateFilterData(batch);
+      await this.batchUpdateVoiceFilterData(batch);
     }
   }
 
-  async batchUpdateFilterData(characterIds: string[]) {
-    const characters = await this.characterService.list({ id: characterIds });
-    const ops = [];
-    for (const character of characters) {
-      const { type, tags, name } = character;
-      const filters = [`type:${type}`].concat(tags.map((v) => `tagId:${v.id}`));
+  async syncChatTopicAccessPolicies() {
+    const batchSize = 1000;
+    const cursor = this.accessPolicyModel
+      .find({ resourceType: ResourceType.CHAT_TOPIC })
+      .cursor({ batchSize });
+
+    let batch: string[] = [];
+    for await (const { resource } of cursor) {
+      batch.push(resource);
+      if (batch.length >= batchSize) {
+        await this.batchUpdateChatTopicFilterData(batch);
+        batch = [];
+      }
+    }
+
+    if (batch.length > 0) {
+      await this.batchUpdateChatTopicFilterData(batch);
+    }
+  }
+
+  async syncCharacterBasedAccessPolicies() {
+    const resourceTypes = [
+      ResourceType.CHARACTER,
+      ResourceType.CHARACTER_FIGURINE,
+    ];
+
+    const batchSize = 1000;
+    const cursor = this.accessPolicyModel
+      .find({ resourceType: { $in: resourceTypes } })
+      .cursor({ batchSize });
+
+    let batch: Array<{ characterId: string; resourceType: ResourceType }> = [];
+    for await (const { resource, resourceType } of cursor) {
+      batch.push({
+        characterId: resource,
+        resourceType,
+      });
+      if (batch.length >= batchSize) {
+        await this.batchUpdateCharacterBasedFilterData(batch);
+        batch = [];
+      }
+    }
+
+    if (batch.length > 0) {
+      await this.batchUpdateCharacterBasedFilterData(batch);
+    }
+  }
+
+  async batchUpdateVoiceFilterData(voiceIds: string[]) {
+    const voices = await this.voiceService.list({ id: voiceIds });
+    const foundVoiceIds = voices.map((v) => v.id);
+    const notFoundVoiceIds = voiceIds.filter(
+      (id) => !foundVoiceIds.includes(id),
+    );
+
+    const ops: any[] = [];
+
+    // 删除找不到的资源策略（VOICE不需要更新，只需要删除）
+    for (const voiceId of notFoundVoiceIds) {
       ops.push({
-        updateOne: {
+        deleteOne: {
           filter: {
-            resource: character.id,
-            resourceType: ResourceType.CHARACTER,
-          },
-          update: {
-            $set: {
-              filters,
-              title: name,
-            },
+            resource: voiceId,
+            resourceType: ResourceType.VOICE,
           },
         },
       });
     }
+
+    ops.length && (await this.accessPolicyModel.bulkWrite(ops));
+  }
+
+  async batchUpdateChatTopicFilterData(chatTopicIds: string[]) {
+    const chatTopics = await this.chatTopicService.list({ id: chatTopicIds });
+    const foundChatTopicIds = chatTopics.map((ct) => ct.id);
+    const notFoundChatTopicIds = chatTopicIds.filter(
+      (id) => !foundChatTopicIds.includes(id),
+    );
+
+    const ops: any[] = [];
+
+    // 删除找不到的资源策略（CHAT_TOPIC不需要更新，只需要删除）
+    for (const chatTopicId of notFoundChatTopicIds) {
+      ops.push({
+        deleteOne: {
+          filter: {
+            resource: chatTopicId,
+            resourceType: ResourceType.CHAT_TOPIC,
+          },
+        },
+      });
+    }
+
+    ops.length && (await this.accessPolicyModel.bulkWrite(ops));
+  }
+
+  async batchUpdateCharacterBasedFilterData(
+    batch: Array<{ characterId: string; resourceType: ResourceType }>,
+  ) {
+    const characterIds = batch.map((item) => item.characterId);
+    const characters = await this.characterService.list({ id: characterIds });
+    const foundCharacterIds = characters.map((c) => c.id);
+
+    const ops: any[] = [];
+
+    // 更新找到的资源
+    for (const character of characters) {
+      const { type, tags, name } = character;
+      const filters = [`type:${type}`].concat(tags.map((v) => `tagId:${v.id}`));
+
+      // 为每个资源类型创建更新操作
+      const characterBatchItems = batch.filter(
+        (item) => item.characterId === character.id,
+      );
+      for (const item of characterBatchItems) {
+        ops.push({
+          updateOne: {
+            filter: {
+              resource: character.id,
+              resourceType: item.resourceType,
+            },
+            update: {
+              $set: {
+                filters,
+                title: name,
+              },
+            },
+          },
+        });
+      }
+    }
+
+    // 删除找不到的资源策略
+    const notFoundItems = batch.filter(
+      (item) => !foundCharacterIds.includes(item.characterId),
+    );
+    for (const item of notFoundItems) {
+      ops.push({
+        deleteOne: {
+          filter: {
+            resource: item.characterId,
+            resourceType: item.resourceType,
+          },
+        },
+      });
+    }
+
     ops.length && (await this.accessPolicyModel.bulkWrite(ops));
   }
 }

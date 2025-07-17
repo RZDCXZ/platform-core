@@ -165,7 +165,7 @@ describe("ResourcePolicyScheduleService", () => {
       ]);
     });
 
-    it("should handle empty character response", async () => {
+    it("should delete policy when character not found", async () => {
       const partner = await partnerModel.create({
         name: "Test Partner 2",
         loginNsKey: "test-partner-2",
@@ -183,7 +183,7 @@ describe("ResourcePolicyScheduleService", () => {
         displayOrder: 1,
       });
 
-      // Mock empty character data response
+      // Mock empty character data response (character not found)
       (listCharacters as jest.Mock).mockResolvedValue({
         data: [],
         response: {
@@ -194,8 +194,8 @@ describe("ResourcePolicyScheduleService", () => {
       await resourcePolicyScheduleService.syncResourcePolicyData();
       const result = await resourcePolicyService.get(resourcePolicy.id);
 
-      // Should remain unchanged
-      expect(result?.title).toBe("resource-policy");
+      // Should be deleted when character not found
+      expect(result).toBeNull();
     });
 
     it("should handle API error response", async () => {

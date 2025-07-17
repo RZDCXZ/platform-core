@@ -7,6 +7,7 @@ import {
   ACTION_ACCESS_POLICY_SYNC,
   CRON_ACCESS_POLICY_SYNC,
 } from "src/config/constants";
+import { settings } from "src/config/settings";
 
 import { AccessPolicyScheduleService } from "./access-policy.schedule.service";
 
@@ -25,9 +26,11 @@ export class AccessPolicySyncProcessor implements OnModuleInit {
       ACTION_ACCESS_POLICY_SYNC,
       {},
       {
-        repeat: { cron: "0 * * * *" },
+        repeat: {
+          cron: settings.accessPolicy.cron.replace(/^["']|["']$/g, ""),
+        },
       },
-    ); // 每小时执行一次
+    ); // 默认每小时执行一次
   }
 
   @Process(ACTION_ACCESS_POLICY_SYNC)

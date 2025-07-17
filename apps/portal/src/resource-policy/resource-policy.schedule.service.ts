@@ -126,7 +126,14 @@ export class ResourcePolicyScheduleService {
     }
 
     const characters = charactersResponse.data;
+    const foundCharacterIds = characters.map((c) => c.id);
+    const notFoundCharacterIds = characterIds.filter(
+      (id) => !foundCharacterIds.includes(id),
+    );
+
     const ops: any[] = [];
+
+    // 更新找到的资源
     for (const character of characters) {
       const { type, tags, name } = character;
       const filters = [`type:${type}`].concat(
@@ -147,6 +154,19 @@ export class ResourcePolicyScheduleService {
         },
       });
     }
+
+    // 删除找不到的资源策略
+    for (const characterId of notFoundCharacterIds) {
+      ops.push({
+        deleteOne: {
+          filter: {
+            resource: characterId,
+            resourceType: ResourcePolicyResourceType.CHARACTER,
+          },
+        },
+      });
+    }
+
     ops.length && (await this.resourcePolicyModel.bulkWrite(ops));
   }
 
@@ -163,7 +183,14 @@ export class ResourcePolicyScheduleService {
     }
 
     const products = productsResponse.data;
+    const foundProductIds = products.map((p) => p.id);
+    const notFoundProductIds = productIds.filter(
+      (id) => !foundProductIds.includes(id),
+    );
+
     const ops: any[] = [];
+
+    // 更新找到的资源
     for (const product of products) {
       // 生成产品的过滤条件
       const filters: string[] = [];
@@ -195,6 +222,19 @@ export class ResourcePolicyScheduleService {
         },
       });
     }
+
+    // 删除找不到的资源策略
+    for (const productId of notFoundProductIds) {
+      ops.push({
+        deleteOne: {
+          filter: {
+            resource: productId,
+            resourceType: ResourcePolicyResourceType.PRODUCT,
+          },
+        },
+      });
+    }
+
     ops.length && (await this.resourcePolicyModel.bulkWrite(ops));
   }
 
@@ -211,7 +251,14 @@ export class ResourcePolicyScheduleService {
     }
 
     const deviceSeriesdata = deviceSeriesResponse.data;
+    const foundDeviceSeriesIds = deviceSeriesdata.map((ds) => ds.id);
+    const notFoundDeviceSeriesIds = deviceSeriesIds.filter(
+      (id) => !foundDeviceSeriesIds.includes(id),
+    );
+
     const ops: any[] = [];
+
+    // 更新找到的资源
     for (const deviceSeries of deviceSeriesdata) {
       // 生成设备的的过滤条件
       const filters: string[] = [];
@@ -237,6 +284,19 @@ export class ResourcePolicyScheduleService {
         },
       });
     }
+
+    // 删除找不到的资源策略
+    for (const deviceSeriesId of notFoundDeviceSeriesIds) {
+      ops.push({
+        deleteOne: {
+          filter: {
+            resource: deviceSeriesId,
+            resourceType: ResourcePolicyResourceType.DEVICE_SERIES,
+          },
+        },
+      });
+    }
+
     ops.length && (await this.resourcePolicyModel.bulkWrite(ops));
   }
   async batchResellerFilterData(resellerIds: string[]) {
@@ -250,7 +310,14 @@ export class ResourcePolicyScheduleService {
       return;
     }
     const resellerdata = resellerResponse.data;
+    const foundResellerIds = resellerdata.map((r) => r.id);
+    const notFoundResellerIds = resellerIds.filter(
+      (id) => !foundResellerIds.includes(id),
+    );
+
     const ops: any[] = [];
+
+    // 更新找到的资源
     for (const resellers of resellerdata) {
       // 生成经销商的的过滤条件
       const filters: string[] = [];
@@ -272,6 +339,19 @@ export class ResourcePolicyScheduleService {
         },
       });
     }
+
+    // 删除找不到的资源策略
+    for (const resellerId of notFoundResellerIds) {
+      ops.push({
+        deleteOne: {
+          filter: {
+            resource: resellerId,
+            resourceType: ResourcePolicyResourceType.RESELLER,
+          },
+        },
+      });
+    }
+
     ops.length && (await this.resourcePolicyModel.bulkWrite(ops));
   }
 }
