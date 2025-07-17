@@ -96,7 +96,4 @@ export const settings = env({
     limit: "200kb",
   },
   checkInPoint: 5,
-  accessPolicy: {
-    cron: "0 * * * *",
-  },
 });
