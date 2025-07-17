@@ -1008,15 +1008,17 @@ export type SmsVolc = {
 export type SmsVolcEncryptType = 'AES256' | 'RSA2048';
 
 export type SyncRecipient = {
-    /**
-     * 同步收件人是否启用
-     */
-    enable: boolean;
+    status?: SyncRecipientStatus;
     /**
      * 推送服务项目key
      */
     pushProjectKey: string;
 };
+
+/**
+ * 同步收件人配置状态
+ */
+export type SyncRecipientStatus = 'OPEN' | 'PAUSE' | 'CLOSED';
 
 export type UpdateMyEmailDto = {
     email: string;

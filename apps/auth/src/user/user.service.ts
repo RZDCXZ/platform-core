@@ -16,6 +16,7 @@ import {
 import { aesEncrypt } from "src/lib/crypt";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { NamespaceService } from "src/namespace";
+import { SyncRecipientStatus } from "src/namespace/entities/sync-recipient.entity";
 
 import { CreateUserDto } from "./dto/create-user.dto";
 import { ListUserQuery } from "./dto/list-user.dto";
@@ -340,7 +341,7 @@ export class UserService {
     // Check if sync recipient is enabled and has project key
     if (
       !namespace ||
-      !namespace.syncRecipient?.enable ||
+      namespace.syncRecipient?.status !== SyncRecipientStatus.OPEN ||
       !namespace.syncRecipient?.pushProjectKey
     ) {
       return;

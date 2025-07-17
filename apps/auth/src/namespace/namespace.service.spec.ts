@@ -12,6 +12,7 @@ import { CreateNamespaceDto } from "./dto/create-namespace.dto";
 import { EmailStatus, EmailTransporter } from "./entities/email.entity";
 import { Namespace, NamespaceSchema } from "./entities/namespace.entity";
 import { SmsStatus, SmsTransporter } from "./entities/sms.entity";
+import { SyncRecipientStatus } from "./entities/sync-recipient.entity";
 import { NamespaceService } from "./namespace.service";
 
 const mockNamespace = (ns: string, parent?: string): CreateNamespaceDto => ({
@@ -233,7 +234,7 @@ describe("NamespaceService", () => {
       const namespace = await service.create(toBeCreated);
       const openSyncRecipient = {
         syncRecipient: {
-          enable: false,
+          status: SyncRecipientStatus.PAUSE,
           pushProjectKey: "testKey",
         },
       };
@@ -241,7 +242,7 @@ describe("NamespaceService", () => {
       expect(openResult).toMatchObject(openSyncRecipient);
       const closeSyncRecipient = {
         syncRecipient: {
-          enable: false,
+          status: SyncRecipientStatus.CLOSED,
           pushProjectKey: "",
         },
       };
@@ -250,7 +251,7 @@ describe("NamespaceService", () => {
         closeSyncRecipient,
       );
       expect(closeResult).toMatchObject({
-        syncRecipient: { enable: false },
+        syncRecipient: { status: SyncRecipientStatus.CLOSED },
       });
     });
   });

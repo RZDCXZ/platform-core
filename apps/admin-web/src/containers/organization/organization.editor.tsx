@@ -1,4 +1,4 @@
-import { Button, Drawer, Flex, Form, Input, message, Switch } from 'antd';
+import { Button, Drawer, Flex, Form, Input, message } from 'antd';
 
 import { NamespaceApiErrorMap } from 'src/features/admin-user';
 import { RoleSelect } from 'src/features/role';
@@ -10,6 +10,7 @@ import EmailOperator from './email/email.operator';
 import { EditNamespace } from './organization-list.page';
 import PhoneQuickAuthOperator from './phoneQuickAuth/phoneQuickAuth.operator';
 import SmsOperator from './sms/sms.operator';
+import SyncRecipientOperator from './syncRecipient/syncRecipient.operator';
 
 interface NamespaceEditorProps {
   namespace: EditNamespace;
@@ -20,7 +21,6 @@ const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
   const { namespace, onClose: handleClose, onFinish: handleFinish } = props;
   const { ns, isEdit } = namespace;
   const [form] = Form.useForm();
-  const syncRecipientEnabled = Form.useWatch(['syncRecipient', 'enable'], form);
   const onSuccess = () => {
     message.success(isEdit ? '编辑成功' : '创建成功');
     handleClose();
@@ -86,20 +86,7 @@ const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
         </Flex>
       }
     >
-      <Form
-        name="namespace-editor"
-        labelCol={{ span: 6 }}
-        wrapperCol={{ span: 18 }}
-        autoComplete="off"
-        form={form}
-        initialValues={{
-          ...namespace.ns,
-          syncRecipient: {
-            enable: namespace.ns.syncRecipient?.enable ?? false,
-            pushProjectKey: namespace.ns.syncRecipient?.pushProjectKey,
-          },
-        }}
-      >
+      <Form name="namespace-editor" labelCol={{ span: 6 }} wrapperCol={{ span: 18 }} autoComplete="off" form={form}>
         <Form.Item
           label={namespace.isScope ? '组织ID' : '分组ID'}
           name="key"
@@ -160,24 +147,9 @@ const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
           <PhoneQuickAuthOperator style={{ marginLeft: 12 }} />
         </Form.Item>
         <div style={{ marginTop: 24 }} />
-        <Form.Item
-          label={<span style={{ display: 'block', textAlign: 'left', marginRight: 8 }}>是否同步收件人</span>}
-          name={['syncRecipient', 'enable']}
-          valuePropName="checked"
-          labelCol={{ span: 6 }}
-          wrapperCol={{ span: 18, offset: 16 }}
-        >
-          <Switch />
+        <Form.Item noStyle name="syncRecipient" initialValue={isEdit ? namespace.ns.syncRecipient : undefined}>
+          <SyncRecipientOperator style={{ marginLeft: 12 }} />
         </Form.Item>
-        {syncRecipientEnabled && (
-          <Form.Item
-            label="推送服务项目key "
-            name={['syncRecipient', 'pushProjectKey']}
-            rules={[{ required: true, message: '请输入 pushProjectKey' }]}
-          >
-            <Input placeholder="请输入推送服务项目key " allowClear />
-          </Form.Item>
-        )}
       </Form>
     </Drawer>
   );

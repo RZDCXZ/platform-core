@@ -9,6 +9,7 @@ import { auth, passPalApiErrors } from 'src/services';
 import EmailOperator from './email/email.operator';
 import PhoneQuickAuthOperator from './phoneQuickAuth/phoneQuickAuth.operator';
 import SmsOperator from './sms/sms.operator';
+import SyncRecipientOperator from './syncRecipient/syncRecipient.operator';
 
 const OrganizationScopeEditor: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const [form] = useForm();
@@ -91,6 +92,10 @@ const OrganizationScopeEditor: React.FC<{ onClose: () => void }> = ({ onClose })
         <div style={{ marginTop: 24 }} />
         <Form.Item noStyle name="phoneQuickAuth">
           <PhoneQuickAuthOperator />
+        </Form.Item>
+        <div style={{ marginTop: 24 }} />
+        <Form.Item noStyle name="syncRecipient">
+          <SyncRecipientOperator />
         </Form.Item>
       </Form>
     </Modal>

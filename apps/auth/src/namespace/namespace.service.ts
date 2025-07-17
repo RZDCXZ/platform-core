@@ -27,6 +27,7 @@ import { EmailStatus } from "./entities/email.entity";
 import { Namespace, NamespaceDocument } from "./entities/namespace.entity";
 import { PhoneQuickAuthStatus } from "./entities/phone-quick-auth.entity";
 import { SmsStatus } from "./entities/sms.entity";
+import { SyncRecipientStatus } from "./entities/sync-recipient.entity";
 
 const changeUpdateDto = (updateDto: UpdateNamespaceDto) => {
   const unsetFields: any = {};
@@ -108,7 +109,10 @@ export class NamespaceService {
       .exec();
 
     //如果开启了同步收件人功能并且与当前数据库里的命名空间的同步收件人状态不一致，则需要同步
-    if (updateResult && updateDto.syncRecipient?.enable) {
+    if (
+      updateResult &&
+      updateDto.syncRecipient?.status === SyncRecipientStatus.OPEN
+    ) {
       //只要开启的时候 pushProjectKey是否存在
       const projectRes = await getProject({
         path: {
@@ -129,7 +133,7 @@ export class NamespaceService {
         });
       }
       if (
-        updateDto.syncRecipient?.enable !== currNamespace.syncRecipient?.enable
+        updateDto.syncRecipient?.status !== currNamespace.syncRecipient?.status
       ) {
         //如果开启状态从false变成true，则需要同步
         await this.syncRecipient(currNamespace.key, projectRes.data.id);

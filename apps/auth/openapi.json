@@ -1,5 +1,5 @@
 {
-  "hash": "43abaf99cb7458532ea4b3a576e9974f8a7a1bc53243701f3e05d5c0cc4b3540",
+  "hash": "0699059ff82293229becbf7c4e2f5495343fc94cebc482fe2053ae0d839c0077",
   "openapi": "3.0.0",
   "paths": {
     "/auth/v1/hello": {
@@ -3008,12 +3008,20 @@
           }
         }
       },
+      "SyncRecipientStatus": {
+        "type": "string",
+        "description": "同步收件人配置状态",
+        "enum": [
+          "OPEN",
+          "PAUSE",
+          "CLOSED"
+        ]
+      },
       "SyncRecipient": {
         "type": "object",
         "properties": {
-          "enable": {
-            "type": "boolean",
-            "description": "同步收件人是否启用"
+          "status": {
+            "$ref": "#/components/schemas/SyncRecipientStatus"
           },
           "pushProjectKey": {
             "type": "string",
@@ -3021,7 +3029,6 @@
           }
         },
         "required": [
-          "enable",
           "pushProjectKey"
         ]
       },
