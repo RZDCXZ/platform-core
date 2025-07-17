@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 
-import { BatchAssignDialog } from "@/app/(admin)/dca/batch-assign-dialog";
+import { BatchAssignDialog } from "@/app/(admin)/dca/components/batch-assign-dialog";
 import { ControlledDataTable } from "@/components/data-table";
 import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";

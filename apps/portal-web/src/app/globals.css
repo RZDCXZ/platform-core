@@ -157,6 +157,8 @@
   --sidebar: hsl(0 0% 98%);
   --sidebar-ring: hsl(217.2 91.2% 59.8%);
   --placeholder: hsla(210, 14%, 14%, 40%);
+  --wavesurfer-region: hsla(198, 87%, 43%, 0.4);
+  --wavesurfer-region-handle: hsla(198, 77%, 53%, 1);
 }
 
 .dark {
@@ -199,6 +201,8 @@
   --sidebar-ring: hsl(217.2 91.2% 59.8%);
   --sidebar: hsl(240 5.9% 10%);
   --placeholder:hsla(30, 14%, 86%, 0.4);
+  --wavesurfer-region: hsla(198, 77%, 83%, 0.6);
+  --wavesurfer-region-handle: hsla(198, 90%, 90%, 1);
 }
 
 /* 设置 placeholder 文字颜色 */

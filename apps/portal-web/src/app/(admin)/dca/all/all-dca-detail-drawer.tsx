@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
-import { DcaDetailDrawer } from "@/app/(admin)/dca/dca-detail-drawer";
+import { DcaDetailDrawer } from "@/app/(admin)/dca/components/dca-detail-drawer";
 import {
+  type UpdateDigitalContentDraftDto,
   type DigitalContentDraft,
   type DigitalContentDraftStatus,
 } from "@/features/digital-content-draft";
@@ -14,6 +15,7 @@ import {
   getDigitalContentDraftAction,
   revalidateListAction,
   assignDigitalContentDraftAction,
+  updateDigitalContentDraftAction,
 } from "./action";
 import { useDigitalContentDraft } from "./use-digital-content-draft";
 
@@ -100,6 +102,23 @@ export function AllDcaDetailDrawer() {
     return { success, message, errors };
   };
 
+  const handleUpdate = async (
+    id: string,
+    data: UpdateDigitalContentDraftDto,
+  ) => {
+    try {
+      await updateDigitalContentDraftAction(id, data, false);
+      // 更新成功后，重新获取数据以显示最新状态
+      const { data: updatedDraft, success: fetchSuccess } =
+        await getDigitalContentDraftAction(id);
+      if (fetchSuccess && updatedDraft) {
+        setCurrentDigitalContentDraft(updatedDraft);
+      }
+    } catch (error) {
+      console.error("Failed to update digital content draft:", error);
+    }
+  };
+
   useEffect(() => {
     if (currentDraftIndex >= 0 && currentDraftIndex < draftIds.length) {
       const targetId = draftIds[currentDraftIndex];
@@ -124,6 +143,7 @@ export function AllDcaDetailDrawer() {
       draftIds={draftIds}
       onNavigateTo={handleNavigateTo}
       onAssign={handleAssign}
+      onUpdate={handleUpdate}
     />
   );
 }

@@ -21,6 +21,7 @@ export const assignmentFormSchema = z.object({
 export type AssignmentFormData = z.infer<typeof assignmentFormSchema>;
 
 export type SearchDcaListSchemaType = z.infer<typeof searchDcaListSchema>;
+
 export type EditDigitalContentDraftSchemaType = z.infer<
   typeof editDigitalContentDraftSchema
 >;

@@ -1,18 +1,18 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { msToParts } from "@repo/ts-utils/helpers";
 import {
   CircleChevronLeft,
   CircleChevronRight,
   Redo,
   PenLine,
+  Save,
+  X,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { FilePreview, FileTypes } from "@/components/file-preview";
 import { FormInput } from "@/components/forms/input";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
@@ -36,11 +36,31 @@ import { digitalContentDraftStatusUiList } from "@/features/digital-content-draf
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { DcaDetailEdit } from "./dca-detail-edit";
+import { DcaDetailView } from "./dca-detail-view";
+
 const assignmentFormSchema = z.object({
   email: z.string().min(1, "请输入邮箱地址").email("邮箱地址格式不正确"),
 });
 
+export const editFormSchema = z.object({
+  audioTrackMetadata: z
+    .object({
+      title: z.string().optional(),
+      author: z.string().optional(),
+      lyrics: z.string().optional(),
+      genre: z.string().optional(),
+      coverUrl: z.string().optional(),
+      publishTime: z.string().optional(),
+      albumName: z.string().optional(),
+      cutPrefixMillisec: z.number().optional(),
+      cutSuffixMillisec: z.number().optional(),
+    })
+    .optional(),
+});
+
 type AssignmentFormData = z.infer<typeof assignmentFormSchema>;
+export type EditFormData = z.infer<typeof editFormSchema>;
 
 interface DcaDetailDrawerProps {
   open: boolean;
@@ -59,6 +79,7 @@ interface DcaDetailDrawerProps {
     message?: string;
     errors?: Record<string, string>;
   }>;
+  onUpdate: (id: string, data: EditFormData) => Promise<void>;
 }
 
 export function DcaDetailDrawer({
@@ -71,9 +92,12 @@ export function DcaDetailDrawer({
   draftIds = [],
   onNavigateTo,
   onAssign,
+  onUpdate,
 }: DcaDetailDrawerProps) {
   const [assignPopoverOpen, setAssignPopoverOpen] = useState(false);
   const [isAssigning, setIsAssigning] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const toaster = useToast();
 
   const assignmentForm = useForm<AssignmentFormData>({
@@ -84,32 +108,70 @@ export function DcaDetailDrawer({
     },
   });
 
-  const { handleSubmit, reset, setError } = assignmentForm;
+  const editForm = useForm<EditFormData>({
+    resolver: zodResolver(editFormSchema),
+    mode: "onChange",
+  });
+
+  const {
+    handleSubmit: handleAssignmentSubmit,
+    reset: resetAssignmentForm,
+    setError: setAssignmentError,
+  } = assignmentForm;
+  const {
+    handleSubmit: handleEditSubmit,
+    reset: resetEditForm,
+    setValue: setEditValue,
+  } = editForm;
+
+  useEffect(() => {
+    if (data) {
+      resetEditForm({
+        audioTrackMetadata: {
+          title: data.audioTrackMetadata?.title || "",
+          author: data.audioTrackMetadata?.author || "",
+          lyrics: data.audioTrackMetadata?.lyrics || "",
+          genre: data.audioTrackMetadata?.genre || "",
+          coverUrl: data.audioTrackMetadata?.coverUrl || "",
+          publishTime: data.audioTrackMetadata?.publishTime,
+          albumName: data.audioTrackMetadata?.albumName || "",
+          cutPrefixMillisec: data.audioTrackMetadata?.cutPrefixMillisec,
+          cutSuffixMillisec: data.audioTrackMetadata?.cutSuffixMillisec,
+        },
+      });
+    }
+  }, [data, resetEditForm]);
+
+  useEffect(() => {
+    if (!open) {
+      setIsEditing(false);
+      setIsSubmitting(false);
+    }
+  }, [open]);
+
+  const handleRegionChange = useCallback(
+    (start: number, end: number) => {
+      if (isEditing) {
+        setEditValue(
+          "audioTrackMetadata.cutPrefixMillisec",
+          Math.round(start * 1000), // 转换为毫秒
+        );
+        setEditValue(
+          "audioTrackMetadata.cutSuffixMillisec",
+          Math.round(end * 1000), // 转换为毫秒
+        );
+      }
+    },
+    [isEditing, setEditValue],
+  );
 
   if (!data) {
     return null;
   }
 
-  const audioMeta = data.audioTrackMetadata;
-
-  const calculateDuration = () => {
-    if (
-      audioMeta &&
-      typeof audioMeta.cutSuffixMillisec === "number" &&
-      typeof audioMeta.cutPrefixMillisec === "number"
-    ) {
-      const duration =
-        audioMeta.cutSuffixMillisec - audioMeta.cutPrefixMillisec;
-      // 向上取整到秒
-      const roundedDuration = Math.ceil(duration / 1000) * 1000;
-      const { min, sec } = msToParts(roundedDuration);
-      return `${min.padStart(2, "0")}:${sec.padStart(2, "0")}`;
-    }
-    return "--";
-  };
-
-  const canNavigateToPrevious = currentDraftIndex > 0;
-  const canNavigateToNext = currentDraftIndex < draftIds.length - 1;
+  const canNavigateToPrevious = currentDraftIndex > 0 && !isEditing;
+  const canNavigateToNext =
+    currentDraftIndex < draftIds.length - 1 && !isEditing;
 
   const handleNavigateToPrevious = () => {
     if (canNavigateToPrevious) {
@@ -134,10 +196,10 @@ export function DcaDetailDrawer({
       );
       if (success) {
         setAssignPopoverOpen(false);
-        reset();
+        resetAssignmentForm();
         toaster.success("分配成功");
       } else if (errors?.email) {
-        setError("email", { message: errors.email });
+        setAssignmentError("email", { message: errors.email });
       } else {
         throw new Error(message ?? "分配失败");
       }
@@ -148,10 +210,32 @@ export function DcaDetailDrawer({
     }
   };
 
+  const handleEditSubmitForm = async (formData: EditFormData) => {
+    setIsSubmitting(true);
+    try {
+      await onUpdate(data.id, formData);
+      toaster.success("更新成功");
+      setIsEditing(false);
+    } catch (error) {
+      toaster.error("更新失败");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleEditMode = () => {
+    setIsEditing(true);
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+    resetEditForm();
+  };
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
-        className="bg-background min-w-[666px] gap-0 p-0"
+        className="bg-background min-w-[888px] gap-0 p-0"
         side="right"
       >
         {/* Fixed Header */}
@@ -217,7 +301,7 @@ export function DcaDetailDrawer({
                 onOpenChange={(_open) => {
                   setAssignPopoverOpen(_open);
                   if (!_open) {
-                    reset();
+                    resetAssignmentForm();
                   }
                 }}
               >
@@ -238,7 +322,7 @@ export function DcaDetailDrawer({
                 >
                   <Form {...assignmentForm}>
                     <form
-                      onSubmit={handleSubmit(handleAssignment)}
+                      onSubmit={handleAssignmentSubmit(handleAssignment)}
                       className="flex flex-row items-start gap-3"
                     >
                       <FormInput
@@ -268,111 +352,55 @@ export function DcaDetailDrawer({
           <SheetTitle className="text-foreground/80 justify-center text-sm font-medium leading-tight">
             {data.title}
           </SheetTitle>
-          <Button
-            variant="outline"
-            size="sm"
-            className="bg-background rounded text-xs"
-          >
-            <PenLine className="h-3 w-3" />
-            编辑
-          </Button>
+          <div className="flex items-center gap-2">
+            {isEditing ? (
+              <>
+                <Button
+                  onClick={handleEditSubmit(handleEditSubmitForm)}
+                  variant="default"
+                  size="sm"
+                  className="rounded text-xs"
+                  disabled={isSubmitting}
+                >
+                  <Save className="h-3 w-3" />
+                  保存
+                </Button>
+                <Button
+                  onClick={handleCancelEdit}
+                  variant="outline"
+                  size="sm"
+                  className="bg-background rounded text-xs"
+                  disabled={isSubmitting}
+                >
+                  <X className="h-3 w-3" />
+                  取消
+                </Button>
+              </>
+            ) : (
+              <Button
+                onClick={handleEditMode}
+                variant="outline"
+                size="sm"
+                className="bg-background rounded text-xs"
+              >
+                <PenLine className="h-3 w-3" />
+                编辑
+              </Button>
+            )}
+          </div>
         </div>
 
         {/* Scrollable Content */}
         <ScrollArea className="h-[calc(100vh-96px)]">
-          <div className="inline-flex flex-col items-start justify-start gap-6 self-stretch p-5">
-            {/* 文件名 */}
-            <div className="flex flex-col items-start justify-start gap-2">
-              <div className="text-foreground/60 justify-center text-sm font-normal leading-tight">
-                文件名
-              </div>
-              <div className="text-foreground justify-center text-sm font-normal leading-tight">
-                {audioMeta?.title || "--"}
-              </div>
-            </div>
-
-            {/* 封面图 */}
-            <div className="flex flex-col items-start justify-start gap-2">
-              <div className="text-foreground/60 justify-center text-sm font-normal leading-tight">
-                封面图
-              </div>
-              <div className="text-foreground justify-center text-sm font-normal leading-tight">
-                {audioMeta?.coverUrl ? (
-                  <FilePreview
-                    file={audioMeta.coverUrl}
-                    fileType={FileTypes.IMAGE}
-                    className="h-28 w-28 rounded"
-                  />
-                ) : (
-                  "--"
-                )}
-              </div>
-            </div>
-
-            {/* 作者 */}
-            <div className="flex flex-col items-start justify-start gap-2">
-              <div className="text-foreground/60 justify-center text-sm font-normal leading-tight">
-                作者
-              </div>
-              <div className="text-foreground justify-center text-sm font-normal leading-tight">
-                {audioMeta?.author || "--"}
-              </div>
-            </div>
-
-            {/* 专辑名 */}
-            <div className="flex flex-col items-start justify-start gap-2">
-              <div className="text-foreground/60 justify-center text-sm font-normal leading-tight">
-                专辑名
-              </div>
-              <div className="text-foreground justify-center text-sm font-normal leading-tight">
-                {audioMeta?.albumName || "--"}
-              </div>
-            </div>
-
-            {/* 发行时间 */}
-            <div className="flex flex-col items-start justify-start gap-2">
-              <div className="text-foreground/60 justify-center text-sm font-normal leading-tight">
-                发行时间
-              </div>
-              <div className="text-foreground justify-center text-sm font-normal leading-tight">
-                {audioMeta?.publishTime || "--"}
-              </div>
-            </div>
-
-            {/* 风格 */}
-            <div className="flex flex-col items-start justify-start gap-2">
-              <div className="text-foreground/60 justify-center text-sm font-normal leading-tight">
-                风格
-              </div>
-              <div className="text-foreground justify-center text-sm font-normal leading-tight">
-                {audioMeta?.genre || "--"}
-              </div>
-            </div>
-
-            {/* 时长 */}
-            <div className="flex flex-col items-start justify-start gap-2">
-              <div className="text-foreground/60 justify-center text-sm font-normal leading-tight">
-                时长
-              </div>
-              <div className="text-foreground justify-center text-sm font-normal leading-tight">
-                {calculateDuration()}
-              </div>
-            </div>
-
-            {/* 歌词 */}
-            <div className="flex flex-col items-start justify-start gap-2">
-              <div className="text-foreground/60 justify-center text-sm font-normal leading-tight">
-                歌词
-              </div>
-              <div className="text-foreground justify-center text-sm font-normal leading-tight">
-                {audioMeta?.lyrics ? (
-                  <pre className="whitespace-pre-wrap">{audioMeta.lyrics}</pre>
-                ) : (
-                  "--"
-                )}
-              </div>
-            </div>
-          </div>
+          {isEditing ? (
+            <DcaDetailEdit
+              data={data}
+              editForm={editForm}
+              handleRegionChange={handleRegionChange}
+            />
+          ) : (
+            <DcaDetailView data={data} />
+          )}
         </ScrollArea>
       </SheetContent>
     </Sheet>

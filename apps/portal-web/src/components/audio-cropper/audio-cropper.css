@@ -1,0 +1,7 @@
+#waveform ::part(region) {
+  background-color: var(--wavesurfer-region) !important;
+}
+
+#waveform ::part(region-handle) {
+  border-color: var(--wavesurfer-region-handle) !important;
+}

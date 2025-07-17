@@ -96,6 +96,7 @@
     "tus-js-client": "^4.3.1",
     "use-resize-observer": "^9.1.0",
     "vaul": "^1.1.2",
+    "wavesurfer.js": "^7.9.9",
     "xlsx": "^0.18.5",
     "xlsx-js-style": "^1.2.0",
     "zod": "^3.25.13"

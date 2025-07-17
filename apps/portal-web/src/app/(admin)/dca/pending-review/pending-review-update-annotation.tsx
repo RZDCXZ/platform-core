@@ -1,6 +1,6 @@
 "use client";
 
-import { UpdateDigitalContentDraftAnnotation } from "@/app/(admin)/dca/update-digital-content-draft-annotation";
+import { UpdateDigitalContentDraftAnnotation } from "@/app/(admin)/dca/components/update-digital-content-draft-annotation";
 
 import { usePendingReview } from "./use-pending-review";
 
