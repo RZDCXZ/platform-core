@@ -41,7 +41,7 @@ env:
 jobs:
   check-sdk:
     if: ${{ github.event_name == 'pull_request' && inputs.axios_sdk }}
-    runs-on: ubuntu-latest
+    runs-on: arc-runners-haivivi
     timeout-minutes: 60
     outputs:
       new_fetch_sdk: ${{ steps.check-new-sdk.outputs.new_fetch_sdk }}
@@ -108,7 +108,7 @@ jobs:
           path: ./apps/${{ inputs.app_name }}/openapi.json
 
   build:
-    runs-on: ubuntu-latest
+    runs-on: arc-runners-haivivi
     timeout-minutes: 60
     steps:
       - name: Checkout
@@ -161,7 +161,7 @@ jobs:
   gen-axios-sdk-ts:
     needs: [check-sdk]
     if: needs.check-sdk.outputs.new_axios_sdk == 'true' && github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: arc-runners-haivivi
     timeout-minutes: 60
     outputs:
       sdk_name: ${{ steps.sdk-name.outputs.sdk_name }}
