@@ -140,6 +140,14 @@ function ControlledDataTable({
   const [dataIds, setDataIds] = useState<string[]>([]);
   const [scrollState, setScrollState] = useState({ left: false, right: false });
   const tableContainerRef = useRef<HTMLDivElement>(null);
+  const loadingOverlayContainerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const scrollDiv =
+      loadingOverlayContainerRef.current?.querySelector(".overflow-y-auto");
+    if (scrollDiv) {
+      scrollDiv.scrollTop = 0;
+    }
+  }, [pageIndex, data]);
 
   const columns = canDrag
     ? [
@@ -383,7 +391,10 @@ function ControlledDataTable({
       {DataTableToolbar ? (
         <DataTableToolbar table={table} pagination={paginationComponent} />
       ) : null}
-      <div className="flex min-h-0 flex-1 flex-col overflow-x-auto">
+      <div
+        className="flex min-h-0 flex-1 flex-col overflow-x-auto"
+        ref={loadingOverlayContainerRef}
+      >
         <LoadingOverlay
           className="min-h-0 flex-1 overflow-y-auto"
           isLoading={loading}
