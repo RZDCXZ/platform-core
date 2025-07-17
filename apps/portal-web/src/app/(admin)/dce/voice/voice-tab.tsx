@@ -1,45 +1,53 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { routes } from "@/lib/route";
+
+import { useVoice } from "./use-voice";
 
 interface TabItem {
   label: string;
-  url: string;
+  value: string;
 }
 const tabItems: TabItem[] = [
   {
     label: "基本信息",
-    url: routes.apps.dce.voice.baseInfo.path,
+    value: "base-info",
   },
   {
     label: "技术信息",
-    url: routes.apps.dce.voice.techInfo.path,
+    value: "tech-info",
   },
 ];
 
 export function VoiceTab() {
-  const pathname = usePathname();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const { skipNextScrollResetRef } = useVoice();
+  const currentTab = searchParams.get("tab") || "base-info";
 
-  const handelTabChange = (url: string) => {
-    router.push(url);
+  const handleTabChange = (value: string) => {
+    // 切换 tab 时设置跳过下一次滚动重置
+    skipNextScrollResetRef.current = true;
+
+    const params = new URLSearchParams(searchParams);
+    params.set("tab", value);
+    router.push(`?${params.toString()}`);
   };
 
   return (
     <Tabs
-      className="bg-card h-10 min-h-10 justify-center overflow-hidden rounded-lg border px-4 shadow-sm"
-      value={pathname || routes.apps.dce.voice.baseInfo.path}
-      onValueChange={handelTabChange}
+      className="bg-card h-10 min-h-10 justify-center overflow-hidden rounded-lg px-4 shadow-sm"
+      value={currentTab}
+      onValueChange={handleTabChange}
     >
       <TabsList className="bg-card p-0">
         {tabItems.map((tab) => (
           <TabsTrigger
             className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 w-22 h-10 cursor-pointer px-4 text-sm !shadow-none"
-            value={tab.url}
-            key={tab.url}
+            value={tab.value}
+            key={tab.value}
           >
             {tab.label}
           </TabsTrigger>

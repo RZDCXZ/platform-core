@@ -1,58 +1,63 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { routes } from "@/lib/route";
+
+import { useCharacter } from "./use-character";
 
 interface TabItem {
   label: string;
-  url: string;
+  value: string;
 }
 
 const tabItems: TabItem[] = [
   {
     label: "基本信息",
-    url: routes.apps.dce.character.baseInfo.path,
+    value: "base-info",
   },
   {
     label: "技术信息",
-    url: routes.apps.dce.character.techInfo.path,
+    value: "tech-info",
   },
   {
     label: "触发器信息",
-    url: routes.apps.dce.character.triggerInfo.path,
+    value: "trigger-info",
   },
   {
     label: "小塑像信息",
-    url: routes.apps.dce.character.figurineInfo.path,
+    value: "figurine-info",
   },
 ];
 
-export default function CharacterTab() {
-  const pathname = usePathname();
+export function CharacterTab() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const { skipNextScrollResetRef } = useCharacter();
 
-  // 根据当前路径确定活跃的标签页
-  const getCurrentTab = () =>
-    pathname || routes.apps.dce.character.baseInfo.path;
+  const currentTab = searchParams.get("tab") || "base-info";
 
-  const handleTabChange = (url: string) => {
-    router.push(url);
+  const handleTabChange = (tabValue: string) => {
+    // 切换 tab 时设置跳过下一次滚动重置
+    skipNextScrollResetRef.current = true;
+
+    const params = new URLSearchParams(searchParams);
+    params.set("tab", tabValue);
+    router.push(`/dce/character?${params.toString()}`);
   };
 
   return (
     <Tabs
-      className="bg-card !h-10 !min-h-10 justify-center overflow-hidden rounded-lg !border !px-4 shadow-sm"
-      value={getCurrentTab()}
+      className="bg-card !h-10 !min-h-10 justify-center overflow-hidden rounded-lg !px-4 shadow-sm"
+      value={currentTab}
       onValueChange={handleTabChange}
     >
       <TabsList className="bg-card !p-0">
         {tabItems.map((tab) => (
           <TabsTrigger
             className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 h-10 cursor-pointer px-4 text-sm !shadow-none"
-            key={tab.url}
-            value={tab.url}
+            key={tab.value}
+            value={tab.value}
           >
             {tab.label}
           </TabsTrigger>

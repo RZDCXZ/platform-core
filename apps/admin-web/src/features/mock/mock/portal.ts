@@ -82,7 +82,7 @@ export const cookPortalWebsiteConfig = async () => {
       notes: 'Digital Contents Editing',
       appId: 'com.haivivi.digital_contents_editing',
       appPermId: 'hvv.dce',
-      runParams: '/dce/character/base-info',
+      runParams: '/dce/character',
       showInList: true,
     },
     {

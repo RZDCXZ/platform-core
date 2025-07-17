@@ -57,7 +57,7 @@ function PartnerTableAction({
           }}
         >
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button
                 aria-label="Dummy edit partner"
                 variant="ghost"
@@ -79,7 +79,7 @@ function PartnerTableAction({
           href={routes.apps.partner.show.path(id)}
         >
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button
                 aria-label="Show partner"
                 variant="ghost"
@@ -96,7 +96,7 @@ function PartnerTableAction({
 
       <PermissionGuard requiredPermissions={[permissions.partner.delete]}>
         <Tooltip>
-          <TooltipTrigger>
+          <TooltipTrigger asChild>
             <Button
               aria-label="Dummy delete partner"
               className="text-error/70! hover:bg-error/20!"

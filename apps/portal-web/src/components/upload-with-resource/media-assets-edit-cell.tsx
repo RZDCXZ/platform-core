@@ -98,7 +98,7 @@ const inferMimeType = (
 const renderAsset = (asset?: Asset) => {
   if (!asset?.url) {
     return (
-      <div className="flex size-[56px] items-center justify-center text-black/35">
+      <div className="text-foreground/35 flex size-[56px] items-center justify-center">
         无
       </div>
     );

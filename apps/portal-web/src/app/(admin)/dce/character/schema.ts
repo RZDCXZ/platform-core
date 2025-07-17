@@ -15,7 +15,7 @@ export const createCharacterSchema = z.object({
   }),
 });
 
-export const editCharacterBaseInfoSchema = z.object({
+export const editCharacterSchema = z.object({
   name: z.string().min(1, "名称不能为空"),
   type: z.enum(["IP", "PRESET"]),
   avatar: z.string(),
@@ -30,18 +30,11 @@ export const editCharacterBaseInfoSchema = z.object({
   bgColor: z.string().optional(),
   intro: z.string().optional(),
   story: z.string().optional(),
-});
-
-export const editCharacterTechInfoSchema = z.object({
-  name: z.string().min(1, "名称不能为空"),
   voiceId: z.string().optional(),
   tunedLLMId: z.string().optional(),
   prompt: z.string().optional(),
-});
-
-export const editCharacterTriggerInfoSchema = z.object({
-  name: z.string().min(1, "名称不能为空"),
   triggerCount: z.number().optional(),
+  figurineCount: z.number().optional(),
 });
 
 export const editCharacterAuthorInfoSchema = z.object({
@@ -84,11 +77,6 @@ export type EditTriggerInfoSchemaType = z.infer<typeof editTriggerInfoSchema>;
 export type ListTriggersQuerySchemaType = z.infer<
   typeof listTriggersQuerySchema
 >;
-
-export const editCharacterFigurineInfoSchema = z.object({
-  name: z.string().min(1, "名称不能为空"),
-  figurineCount: z.number().optional(),
-});
 
 export const listFigurinesQuerySchema = z.object({
   name_like: z.string().optional(),

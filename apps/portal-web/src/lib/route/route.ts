@@ -106,15 +106,12 @@ export const routes = {
     },
     dce: {
       index: {
-        path: "/dce/character/base-info",
+        path: "/dce/character",
         permissions: [permissions.dce.view],
       },
       character: {
         index: {
           path: "/dce/character",
-        },
-        baseInfo: {
-          path: "/dce/character/base-info",
           permissions: [permissions.dce.view],
         },
         techInfo: {
@@ -135,14 +132,6 @@ export const routes = {
           path: "/dce/voice",
           permissions: [permissions.dce.view],
         },
-        baseInfo: {
-          path: "/dce/voice/base-info",
-          permissions: [permissions.dce.view],
-        },
-        techInfo: {
-          path: "/dce/voice/tech-info",
-          permissions: [permissions.dce.view],
-        },
         edit: {
           path: "/dce/voice/edit",
           permissions: [permissions.dce.edit],
@@ -151,17 +140,6 @@ export const routes = {
       chatTopic: {
         index: {
           path: "/dce/chat-topic",
-        },
-        baseInfo: {
-          path: "/dce/chat-topic/base-info",
-          permissions: [permissions.dce.view],
-        },
-        techInfo: {
-          path: "/dce/chat-topic/tech-info",
-          permissions: [permissions.dce.view],
-        },
-        triggerInfo: {
-          path: "/dce/chat-topic/trigger-info",
           permissions: [permissions.dce.view],
         },
       },

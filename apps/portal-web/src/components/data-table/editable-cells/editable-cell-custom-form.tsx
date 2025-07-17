@@ -57,7 +57,7 @@ export function EditableCellCustomForm({
         {!hideView && (
           <Dialog>
             <Tooltip>
-              <TooltipTrigger>
+              <TooltipTrigger asChild>
                 <DialogTrigger asChild>
                   <Button variant="ghost">
                     <Eye size={16} />
@@ -89,7 +89,7 @@ export function EditableCellCustomForm({
 
         {!disableEdit && (
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button
                 variant="ghost"
                 onClick={() => {

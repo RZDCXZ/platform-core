@@ -2,17 +2,13 @@ import { z } from "zod";
 export const searchDceVoiceSchema = z.object({
   name_like: z.string().optional(),
 });
-export const editVoiceBaseInfoSchema = z.object({
+export const editVoiceSchema = z.object({
   name: z.string().min(1, "请输入声音名称"),
   voicer: z.string().optional(),
   avatar: z.string().optional(),
   showcase: z.string().optional(),
   showcaseAudio: z.string().optional(),
   originalVoice: z.string().optional(),
-});
-
-export const editVoiceTechInfoSchema = z.object({
-  name: z.string().min(1, "请输入声音名称"),
   ttsModelId: z.string().optional(),
   parameter: z.string().optional(),
 });

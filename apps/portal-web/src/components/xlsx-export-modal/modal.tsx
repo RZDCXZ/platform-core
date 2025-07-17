@@ -142,7 +142,10 @@ export function ExportModal<K extends object, T extends object = object>(
             {title}
           </AlertDialogTitle>
         </AlertDialogHeader>
-        <AlertDialogDescription className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
+        <AlertDialogDescription
+          className="border-border flex flex-col gap-6 border-b-[0.5px] p-5"
+          suppressHydrationWarning
+        >
           {`本次将导出 ${lodash.min([totalProps || total, MAX_TABLE_RECORDS])} 条记录。`}
           <p className="my-2" style={{ color: getColor(status) }}>
             {getTip(status, error)}

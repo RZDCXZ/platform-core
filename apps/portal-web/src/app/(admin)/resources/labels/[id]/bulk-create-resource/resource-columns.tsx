@@ -121,7 +121,7 @@ export const getResourceCreationColumns = ({
       <div className="inline-flex w-fit space-x-2">
         {row.original.state === ResourceCreationState.WAITING ? (
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button
                 aria-label="Dummy delete resource"
                 className="text-error/70! hover:bg-error/20!"
@@ -142,7 +142,7 @@ export const getResourceCreationColumns = ({
         ) : null}
         {row.original.state === ResourceCreationState.FAILED ? (
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button
                 aria-label="Dummy retry to create resource"
                 color="ghost"

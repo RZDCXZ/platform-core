@@ -128,7 +128,7 @@ function ResourceTableAction({
           }}
         >
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button
                 aria-label="Dummy edit resource"
                 variant="ghost"
@@ -149,7 +149,7 @@ function ResourceTableAction({
           href={routes.apps.resource.show.path(id)}
         >
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button aria-label="Show resource" variant="ghost" size="sm">
                 <Eye className="text-base-content/70" size={16} />
               </Button>
@@ -161,7 +161,7 @@ function ResourceTableAction({
 
       <PermissionGuard requiredPermissions={[permissions.resource.delete]}>
         <Tooltip>
-          <TooltipTrigger>
+          <TooltipTrigger asChild>
             <Button
               aria-label="Dummy delete resource"
               className="text-error/70! hover:bg-error/20!"

@@ -74,7 +74,7 @@ function UserTableAction({
           }}
         >
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button
                 aria-label="Edit user"
                 color="ghost"
@@ -99,7 +99,7 @@ function UserTableAction({
           href={routes.apps.partnerProfile.user.show.path(id)}
         >
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button
                 aria-label="Show user"
                 color="ghost"
@@ -120,7 +120,7 @@ function UserTableAction({
         requiredPermissions={[permissions.partnerProfile.delete]}
       >
         <Tooltip>
-          <TooltipTrigger>
+          <TooltipTrigger asChild>
             <Button
               aria-label="Delete user"
               className="text-error/70! h-8 w-8"

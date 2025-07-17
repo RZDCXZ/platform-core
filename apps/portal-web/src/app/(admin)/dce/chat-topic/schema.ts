@@ -9,24 +9,15 @@ export const createChatTopicSchema = z.object({
   title: z.string().min(1, "标题不能为空"),
 });
 
-export const editChatTopicBaseInfoSchema = z.object({
+export const editChatTopicSchema = z.object({
   title: z.string().min(1, "标题不能为空"),
   subtitle: z.string().optional(),
   avatarUrl: z.string().optional(),
   coverImageUrl: z.string().optional(),
   themeColor: z.string().optional(),
   description: z.string().optional(),
-});
-
-export const editChatTopicTechInfoSchema = z.object({
-  title: z.string().min(1, "标题不能为空"),
-  subtitle: z.string().optional(),
   tunedLLMId: z.string().optional(),
   prompt: z.string().optional(),
-});
-
-export const editChatTopicTriggerInfoSchema = z.object({
-  title: z.string().min(1, "名称不能为空"),
   triggerCount: z.number().optional(),
 });
 

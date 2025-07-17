@@ -58,7 +58,7 @@ export const deleteChatTopicsAction = makeAction(
     },
   },
 );
-export const createCharacterAction = makeAction(
+export const createChatTopicAction = makeAction(
   async (dto: CreateChatTopicDto) => {
     const created = await createChatTopic(dto);
     revalidatePath(routes.apps.dce.chatTopic.index.path, "layout");
@@ -101,7 +101,7 @@ export const listTriggersAction = makeAction(
 export const deleteTriggerAction = makeAction(
   async (id: string) => {
     await deleteTrigger(id);
-    revalidatePath(routes.apps.dce.chatTopic.triggerInfo.path, "layout");
+    revalidatePath(routes.apps.dce.chatTopic.index.path, "layout");
   },
   {
     permission: {
@@ -113,7 +113,7 @@ export const deleteTriggerAction = makeAction(
 export const updateTriggerAction = makeAction(
   async (id: string, dto: UpdateTriggerDto) => {
     const updated = await updateTrigger(id, dto);
-    revalidatePath(routes.apps.dce.chatTopic.triggerInfo.path, "layout");
+    revalidatePath(routes.apps.dce.chatTopic.index.path, "layout");
     return updated;
   },
   {
@@ -127,7 +127,7 @@ export const updateTriggerAction = makeAction(
 export const createTriggerAction = makeAction(
   async (dto: CreateTriggerDto) => {
     const created = await createTrigger(dto);
-    revalidatePath(routes.apps.dce.chatTopic.triggerInfo.path, "layout");
+    revalidatePath(routes.apps.dce.chatTopic.index.path, "layout");
     return created;
   },
   {

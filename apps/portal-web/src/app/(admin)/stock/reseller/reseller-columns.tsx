@@ -72,7 +72,7 @@ function ResellerTableAction({
           }}
         >
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button aria-label="Edit reseller" variant="ghost" size="sm">
                 <PenLine className="text-base-content/70" size={16} />
               </Button>
@@ -90,7 +90,7 @@ function ResellerTableAction({
           href={routes.apps.stock.reseller.show.path(id)}
         >
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button aria-label="Show reseller" variant="ghost" size="sm">
                 <Eye className="text-base-content/70" size={16} />
               </Button>
@@ -102,7 +102,7 @@ function ResellerTableAction({
 
       <PermissionGuard requiredPermissions={[permissions.reseller.delete]}>
         <Tooltip>
-          <TooltipTrigger>
+          <TooltipTrigger asChild>
             <Button
               aria-label="Delete reseller"
               className="text-error/70! hover:bg-error/20!"

@@ -62,6 +62,7 @@ import type {
   RowData,
   SortingState,
   Table as TableType,
+  VisibilityState,
 } from "@tanstack/react-table";
 
 declare module "@tanstack/react-table" {
@@ -74,6 +75,7 @@ declare module "@tanstack/react-table" {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars -- The table component is generic and can accept any data type
   interface ColumnMeta<TData = unknown, TValue = unknown> {
     fixed?: "left" | "right" | boolean;
+    tabs?: string[];
   }
 }
 
@@ -108,6 +110,8 @@ export interface ControlledDataTableProps<TData, TValue> {
     pagination?: React.ReactNode;
   }>;
   fixedHeader?: boolean;
+  columnVisibility?: VisibilityState;
+  skipNextScrollResetRef?: React.RefObject<boolean>; // 控制是否跳过下一次滚动重置
 }
 
 export interface TableInstaceProps<TData> {
@@ -132,6 +136,8 @@ function ControlledDataTable({
   onRowDragEnd,
   toolbarComponent: DataTableToolbar,
   fixedHeader = true,
+  columnVisibility,
+  skipNextScrollResetRef,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
 }: ControlledDataTableProps<any, any> & {
   ref?: React.RefObject<unknown>;
@@ -141,13 +147,6 @@ function ControlledDataTable({
   const [scrollState, setScrollState] = useState({ left: false, right: false });
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const loadingOverlayContainerRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const scrollDiv =
-      loadingOverlayContainerRef.current?.querySelector(".overflow-y-auto");
-    if (scrollDiv) {
-      scrollDiv.scrollTop = 0;
-    }
-  }, [pageIndex, data]);
 
   const columns = canDrag
     ? [
@@ -178,7 +177,7 @@ function ControlledDataTable({
     enableMultiSort: false,
     enableSortingRemoval: true,
     sortDescFirst: false,
-    state: { sorting },
+    state: { sorting, columnVisibility },
     onSortingChange: (updater) => {
       const newSorting =
         typeof updater === "function" ? updater(sorting ?? []) : updater;
@@ -224,17 +223,30 @@ function ControlledDataTable({
     [updateScrollState],
   );
 
-  // Initialize scroll state after component mounts
-  useEffect(() => {
-    if (tableContainerRef.current) {
-      updateScrollState(tableContainerRef.current);
-    }
-  }, [localData, updateScrollState]);
-
   useEffect(() => {
     setLocalData(data);
     setDataIds(data.map((_, index) => index.toString()));
+
+    if (tableContainerRef.current) {
+      updateScrollState(tableContainerRef.current);
+      // 检查是否需要跳过这次滚动重置
+      if (skipNextScrollResetRef?.current) {
+        skipNextScrollResetRef.current = false;
+        return;
+      }
+
+      // 正常情况下，数据变化时重置滚动
+      tableContainerRef.current.scrollTop = 0;
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- ignore
   }, [data]);
+
+  // 分页变化时总是重置滚动
+  useEffect(() => {
+    if (tableContainerRef.current) {
+      tableContainerRef.current.scrollTop = 0;
+    }
+  }, [pageIndex]);
 
   const sensors = useSensors(
     useSensor(MouseSensor, {}),
@@ -392,11 +404,11 @@ function ControlledDataTable({
         <DataTableToolbar table={table} pagination={paginationComponent} />
       ) : null}
       <div
-        className="flex min-h-0 flex-1 flex-col overflow-x-auto"
+        className="flex min-h-0 flex-1 flex-col"
         ref={loadingOverlayContainerRef}
       >
         <LoadingOverlay
-          className="min-h-0 flex-1 overflow-y-auto"
+          className="min-h-0 flex-1"
           isLoading={loading}
           overlayClassName="bg-white/50!"
           overlayText="加载中..."
@@ -408,10 +420,9 @@ function ControlledDataTable({
             sensors={sensors}
           >
             <div
-              className="relative w-full"
+              className="relative h-full w-full overflow-auto"
               ref={tableContainerRef}
               onScroll={handleScroll}
-              style={{ overflowX: "auto" }}
             >
               <Table className="rounded-box min-w-full">
                 <TableHeader

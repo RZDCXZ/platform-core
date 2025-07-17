@@ -54,7 +54,7 @@ export function UserMenu({ avatar, name, scope }: UserMenuProps) {
               <div className="text-base-content/85 mb-2 text-[24px] font-semibold">
                 {name}
               </div>
-              <div className="dark:text-base-content/35 flex items-center text-sm text-black/35">
+              <div className="dark:text-base-content/35 text-foreground/35 flex items-center text-sm">
                 <Building2 className="mr-1 inline-block" width={16} />
                 <span className="whitespace-nowrap text-sm">{scope}</span>
               </div>

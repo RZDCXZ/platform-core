@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { type ChatTopic } from "@/features/chat-topics";
 import { permissions } from "@/lib/route";
 
+import { ChatTopicTab } from "./chat-topic-tab";
 import { useChatTopic } from "./use-chat-topic";
 
 interface ChatTopicTableToolbarProps {
@@ -21,20 +22,24 @@ export function ChatTopicTableToolbar({
   const { setShowCreateModal } = useChatTopic();
 
   return (
-    <div className="bg-card border-border-table flex flex-none justify-start border-b-[0.5px] p-4">
-      <PermissionGuard requiredPermissions={[permissions.dce.create]}>
-        <Button
-          className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
-          onClick={() => {
-            setShowCreateModal(true);
-          }}
-          variant="outline"
-        >
-          <Plus size={16} />
-          新增聊天主题
-        </Button>
-      </PermissionGuard>
-      <div className="ml-auto">{pagination}</div>
+    <div className="bg-card border-border-table flex flex-none flex-col border-b-[0.5px]">
+      <div className="flex justify-start p-4">
+        <PermissionGuard requiredPermissions={[permissions.dce.create]}>
+          <Button
+            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            onClick={() => {
+              setShowCreateModal(true);
+            }}
+            variant="outline"
+          >
+            <Plus size={16} />
+            新增聊天主题
+          </Button>
+        </PermissionGuard>
+        <div className="ml-auto">{pagination}</div>
+      </div>
+
+      <ChatTopicTab />
     </div>
   );
 }

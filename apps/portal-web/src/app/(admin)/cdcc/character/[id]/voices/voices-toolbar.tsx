@@ -56,7 +56,7 @@ export function VoiceToolbar({ pagination }: VoiceToolbarProps) {
         </PermissionGuard>
         <PermissionGuard requiredPermissions={[permissions.cdcc.sort]}>
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button
                 aria-label="Show voices"
                 className="gap-1.5 rounded-lg"

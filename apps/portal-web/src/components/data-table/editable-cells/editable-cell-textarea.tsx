@@ -91,7 +91,7 @@ export function EditableCellTextarea({
           <div className="flex items-center justify-start gap-1">
             <Dialog>
               <Tooltip>
-                <TooltipTrigger>
+                <TooltipTrigger asChild>
                   <DialogTrigger asChild>
                     <Button variant="ghost">
                       <Eye size={16} />
@@ -109,7 +109,7 @@ export function EditableCellTextarea({
             </Dialog>
             {!disableEdit && (
               <Tooltip>
-                <TooltipTrigger>
+                <TooltipTrigger asChild>
                   <Button
                     onClick={() => {
                       reset();

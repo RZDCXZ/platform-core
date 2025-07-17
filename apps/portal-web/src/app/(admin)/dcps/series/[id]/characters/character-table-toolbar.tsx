@@ -56,7 +56,7 @@ export function CharacterTableToolbar({ pagination }: CharacterToolbarProps) {
         </PermissionGuard>
         <PermissionGuard requiredPermissions={[permissions.dcps.edit]}>
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button
                 aria-label="Show role"
                 className="gap-1.5 rounded-lg"

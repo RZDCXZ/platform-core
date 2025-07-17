@@ -36,7 +36,7 @@ const snColumns = (order: string) => [
         )}
       >
         <Tooltip>
-          <TooltipTrigger>
+          <TooltipTrigger asChild>
             <Button aria-label="Show SN" variant="ghost" size="sm">
               <Eye size={16} />
             </Button>

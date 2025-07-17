@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import type { SortingState, UpdateFieldDto } from "@/components/data-table";
@@ -19,7 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 import { checkPermission, permissions } from "@/lib/route";
 
 import {
-  createCharacterAction,
+  createChatTopicAction,
   deleteChatTopicsAction,
   updateChatTopicAction,
 } from "./action";
@@ -57,13 +57,14 @@ const useHook = ({
   const [canEdit, setCanEdit] = useState<boolean>(false);
   const [chatTopic, setChatTopic] = useState<ChatTopic | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<boolean>(false);
+  const skipNextScrollResetRef = useRef<boolean>(false);
 
   const tunedLlmOptions = useMemo(
     () =>
       tunedLlms?.map((item) => ({
         label: item.name,
         value: item.id,
-      })),
+      })) ?? [],
     [tunedLlms],
   );
 
@@ -91,6 +92,7 @@ const useHook = ({
       pageIndex: 0,
       pageSize,
       sort: sorting,
+      tab: searchParams.get("tab") || "base-info",
     });
     router.push(`?${queryString}`);
   });
@@ -101,6 +103,7 @@ const useHook = ({
       pageIndex: index,
       pageSize: size,
       sort: sorting,
+      tab: searchParams.get("tab") || "base-info",
     });
     router.push(`?${queryString}`);
   };
@@ -111,6 +114,7 @@ const useHook = ({
       pageIndex: 0,
       pageSize,
       sort: sortingStateToString(sortingState),
+      tab: searchParams.get("tab") || "base-info",
     });
     router.push(`?${queryString}`);
   };
@@ -120,6 +124,9 @@ const useHook = ({
     columnId,
     value,
   }: UpdateFieldDto) => {
+    // 行内编辑时取消滚动重置
+    skipNextScrollResetRef.current = true;
+
     setIsLoading(true);
     const _chatTopic = chatTopics[rowIndex];
     try {
@@ -139,6 +146,7 @@ const useHook = ({
         toaster.error(response.message || "聊天主题列表更新失败");
       }
     } catch {
+      skipNextScrollResetRef.current = false;
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
@@ -160,7 +168,7 @@ const useHook = ({
 
   const handleCreateChatTopic = handleSubmitCreate(async (data) => {
     setIsLoading(true);
-    const response = await createCharacterAction({
+    const response = await createChatTopicAction({
       ...data,
     });
     if (response.success) {
@@ -251,6 +259,7 @@ const useHook = ({
     setChatTopic,
     openDrawer,
     setOpenDrawer,
+    skipNextScrollResetRef,
   };
 };
 

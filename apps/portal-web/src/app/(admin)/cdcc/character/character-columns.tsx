@@ -130,7 +130,7 @@ function CharacterTableAction({ id }: { id: string }) {
           href={routes.apps.cdcc.chatTopics.path(id)}
         >
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button aria-label="Show role" variant="ghost" size="sm">
                 <MessageCircleMore
                   className="aspect-square shrink-0"
@@ -148,7 +148,7 @@ function CharacterTableAction({ id }: { id: string }) {
           href={routes.apps.cdcc.voices.path(id)}
         >
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button aria-label="Show voice" variant="ghost" size="sm">
                 <AudioLines className="aspect-square shrink-0" size={16} />
               </Button>

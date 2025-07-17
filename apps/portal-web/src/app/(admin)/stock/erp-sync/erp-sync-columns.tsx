@@ -124,7 +124,7 @@ export const getErpSyncRecordColumns = ({
       <div className="inline-flex w-fit">
         <PermissionGuard requiredPermissions={[permissions.erpSync.delete]}>
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button
                 aria-label="Dummy delete erp-sync"
                 className="text-error/70! hover:bg-error/20!"

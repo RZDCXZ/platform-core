@@ -223,7 +223,7 @@ export const getProductColumns = ({
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Tooltip>
-                <TooltipTrigger>
+                <TooltipTrigger asChild>
                   <Button
                     aria-label="Dummy delete partner"
                     className="text-error/70! hover:bg-error/20!"
