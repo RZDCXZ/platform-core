@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.53.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.53.0...platform-core-v1.53.1) (2025-07-18)
+
+
+### Bug Fixes
+
+* device-log-backup/upload/website translation ([9f1350e](https://github.com/haivivi/platform-core/commit/9f1350e1bf9f2bb2294081f9424c771c1fe17cc5))
+
 ## [1.53.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.52.5...platform-core-v1.53.0) (2025-07-17)
 
 
