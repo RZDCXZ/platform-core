@@ -45,7 +45,7 @@ on:
 
 jobs:
   changes:
-    runs-on: arc-runners-haivivi
+    runs-on: lighthouse-runner
     timeout-minutes: 60
     outputs:
       aiot: ${{ steps.changed-files-yaml.outputs.aiot_any_changed }}

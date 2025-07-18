@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   pr-verify:
-    runs-on: arc-runners-haivivi
+    runs-on: lighthouse-runner
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

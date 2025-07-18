@@ -11,7 +11,7 @@ env:
 jobs:
   test:
     runs-on: mock-env
-    # runs-on: arc-runners-haivivi
+    # runs-on: lighthouse-runner
     timeout-minutes: 60
     services:
       mongodb:
