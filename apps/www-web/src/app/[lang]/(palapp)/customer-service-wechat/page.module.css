@@ -1,0 +1,31 @@
+/* 背景图原始尺寸 750x1450，宽高比约为 0.517 */
+/* 按钮距顶部 715px，尺寸 327x328px */
+/* 修改媒体查询临界点为 750/1300，避免太细的白边，图片保持原始比例 */
+
+/* 当屏幕宽高比大于 750/1300 时，背景图占满高度，使用 vh 单位 */
+@media (min-aspect-ratio: 750/1300) {
+  .backgroundImage {
+    width: 51.72vh; /* 750/1450 * 100vh */
+    height: 100vh; /* 1450/1450 * 100vh */
+  }
+  
+  .wechatButtonContainer {
+    top: 49.31vh; /* 715/1450 * 100vh */
+    width: 22.6vh; /* 327/1450 * 100vh */
+    height: 22.6vh; /* 328/1450 * 100vh */
+  }
+}
+
+/* 当屏幕宽高比小于等于 750/1300 时，背景图占满宽度，使用 vw 单位 */
+@media (max-aspect-ratio: 750/1300) {
+  .backgroundImage {
+    width: 100vw; /* 750/750 * 100vw */
+    height: 193.33vw; /* 1450/750 * 100vw */
+  }
+  
+  .wechatButtonContainer {
+    top: 95.33vw; /* 715/750 * 100vw */
+    width: 43.6vw; /* 327/750 * 100vw */
+    height: 43.73vw; /* 328/750 * 100vw */
+  }
+}

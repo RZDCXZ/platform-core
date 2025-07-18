@@ -18,4 +18,5 @@ export const settings = env({
   static: {
     endpoint: "https://static.haivivi.cn",
   },
+  wechat: "https://work.weixin.qq.com/ca/cawcde3a2a1fe6e1ac",
 });
