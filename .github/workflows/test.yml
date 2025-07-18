@@ -10,8 +10,7 @@ env:
 
 jobs:
   test:
-    runs-on: mock-env
-    # runs-on: lighthouse-runner
+    runs-on: lighthouse-runner
     timeout-minutes: 60
     services:
       mongodb:
