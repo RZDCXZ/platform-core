@@ -71,7 +71,7 @@ const tusServer = new Server({
   },
   generateUrl: (_req, { proto, host, path, id }) => {
     const encodedId = Buffer.from(id, "utf-8").toString("base64url");
-    return `${proto}://${host}${path}/${encodedId}`;
+    return `${settings.tus.proto || proto}://${host}${path}/${encodedId}`;
   },
   getFileIdFromRequest: (_req, lastPath) => {
     if (!lastPath) return undefined;

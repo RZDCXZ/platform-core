@@ -46,4 +46,7 @@ export const settings = env({
     maxSockets: 3000,
     prefix: "",
   },
+  tus: {
+    proto: "",
+  },
 });
