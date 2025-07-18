@@ -577,7 +577,7 @@ export const getCharacterColumns = ({
             id: "actions",
             header: "操作",
             size: 60,
-            meta: { tabs: ["base-info", "tech-info"] },
+            meta: { tabs: ["base-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-2">
                 <Tooltip>
@@ -628,26 +628,6 @@ export const getCharacterColumns = ({
                     <TooltipContent>编辑</TooltipContent>
                   </Tooltip>
                 ) : null}
-
-                {canDelete ? (
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        aria-label="Dummy delete partner"
-                        className="text-error/70! hover:bg-error/20!"
-                        variant="ghost"
-                        data-cy="partner-delete-button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          onDelete(row.original.id);
-                        }}
-                      >
-                        <Trash2 size={20} />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>删除</TooltipContent>
-                  </Tooltip>
-                ) : null}
               </div>
             ),
           }),
@@ -677,26 +657,6 @@ export const getCharacterColumns = ({
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent>编辑</TooltipContent>
-                  </Tooltip>
-                ) : null}
-
-                {canDelete ? (
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        aria-label="Dummy delete partner"
-                        className="text-error/70! hover:bg-error/20!"
-                        variant="ghost"
-                        data-cy="partner-delete-button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          onDelete(row.original.id);
-                        }}
-                      >
-                        <Trash2 size={20} />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>删除</TooltipContent>
                   </Tooltip>
                 ) : null}
               </div>

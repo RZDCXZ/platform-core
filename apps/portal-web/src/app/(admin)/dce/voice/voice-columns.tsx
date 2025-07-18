@@ -112,35 +112,7 @@ export const getVoiceColumns = ({
         />
       ),
     }),
-    columnHelper.accessor("showcaseAudio", {
-      id: "showcase-audio",
-      header: "演示URL",
-      size: 100,
-      meta: { tabs: ["base-info"] },
-      cell: ({ row, table }) => (
-        <EditableCellUploadWithResource
-          allowedResourceTypes={["audio/"]}
-          presetLabelKeys={[PresetLabelKey.VOICE_SHOWCASE_AUDIO]}
-          columnId="showcaseAudio"
-          editorProps={{
-            accept: "audio/*",
-            defaultFiles: row.original.showcaseAudio
-              ? [row.original.showcaseAudio]
-              : [],
-            multiple: false,
-            maxFiles: 1,
-            dir: "portal/voice",
-          }}
-          rowIndex={row.index}
-          schema={editVoiceSchema.shape.showcaseAudio}
-          table={table}
-          updateField={handleUpdate}
-          uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
-          uploadItemClassName="w-19 h-19 rounded-full border-0"
-          uploadItemPreviewClassName="rounded-full"
-        />
-      ),
-    }),
+
     columnHelper.accessor("originalVoice", {
       id: "original-voice",
       header: "原语音",
@@ -196,6 +168,35 @@ export const getVoiceColumns = ({
         />
       ),
     }),
+    columnHelper.accessor("showcaseAudio", {
+      id: "showcase-audio",
+      header: "演示URL",
+      size: 100,
+      meta: { tabs: ["tech-info"] },
+      cell: ({ row, table }) => (
+        <EditableCellUploadWithResource
+          allowedResourceTypes={["audio/"]}
+          presetLabelKeys={[PresetLabelKey.VOICE_SHOWCASE_AUDIO]}
+          columnId="showcaseAudio"
+          editorProps={{
+            accept: "audio/*",
+            defaultFiles: row.original.showcaseAudio
+              ? [row.original.showcaseAudio]
+              : [],
+            multiple: false,
+            maxFiles: 1,
+            dir: "portal/voice",
+          }}
+          rowIndex={row.index}
+          schema={editVoiceSchema.shape.showcaseAudio}
+          table={table}
+          updateField={handleUpdate}
+          uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
+          uploadItemClassName="w-19 h-19 rounded-full border-0"
+          uploadItemPreviewClassName="rounded-full"
+        />
+      ),
+    }),
     columnHelper.accessor("parameter", {
       id: "parameter",
       header: "参数配置",
@@ -219,7 +220,7 @@ export const getVoiceColumns = ({
             id: "actions",
             header: "操作",
             size: 60,
-            meta: { tabs: ["base-info", "tech-info"] },
+            meta: { tabs: ["base-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-2">
                 <Tooltip>
