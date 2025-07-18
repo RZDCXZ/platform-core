@@ -165,7 +165,7 @@ jobs:
           done
 
       - name: Unit Test
-        run: turbo test --concurrency=3
+        run: turbo test --concurrency=2
 
       - name: Integration Test
         run: turbo test:e2e --concurrency=2
