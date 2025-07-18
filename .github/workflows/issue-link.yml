@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   pr-verify:
-    runs-on: ubuntu-latest
+    runs-on: arc-runners-haivivi
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

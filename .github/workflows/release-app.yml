@@ -36,7 +36,7 @@ env:
   DOCKER_IMAGE: ${{ secrets.HARBOR_REGISTRY }}/haivivi/${{ inputs.docker_image }}
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: arc-runners-haivivi
     timeout-minutes: 60
     outputs:
       docker_image_tag: ${{ steps.docker-image-tag.outputs.docker_image_tag }}
@@ -94,7 +94,7 @@ jobs:
 
   gen-axios-sdk-ts:
     if: ${{ inputs.should_publish_sdk && inputs.axios_sdk }}
-    runs-on: ubuntu-latest
+    runs-on: arc-runners-haivivi
     timeout-minutes: 60
     outputs:
       sdk_name: ${{ steps.sdk-name.outputs.sdk_name }}

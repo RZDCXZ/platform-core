@@ -1,5 +1,70 @@
 # Changelog
 
+## [1.53.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.52.5...platform-core-v1.53.0) (2025-07-17)
+
+
+### Features
+
+* add MIIT license management module with CRUD operations ([#679](https://github.com/haivivi/platform-core/issues/679)) ([b22f74b](https://github.com/haivivi/platform-core/commit/b22f74bb3034c50969e2f756c81d532cadff85d5))
+* milestone v22 ([#618](https://github.com/haivivi/platform-core/issues/618)) ([28ba6de](https://github.com/haivivi/platform-core/commit/28ba6de69a6616a7481a75e061dfbe58684d0a4e))
+* palgear 服务实现设备初始化 v2 版本接口 ([#682](https://github.com/haivivi/platform-core/issues/682)) ([fa73fc8](https://github.com/haivivi/platform-core/commit/fa73fc8656cd0828e461cce073acd262f0669e11))
+* **palgear:** create session while session not found ([4572677](https://github.com/haivivi/platform-core/commit/4572677dabb123b891d203917f684f53e6733157))
+* **palgear:** initialize palgear ([#653](https://github.com/haivivi/platform-core/issues/653)) ([3f62c68](https://github.com/haivivi/platform-core/commit/3f62c6890e202aea5f2f64c01c23233fbaf492b4))
+* **palgear:** 添加v2版本设备认证接口 ([#725](https://github.com/haivivi/platform-core/issues/725)) ([e254186](https://github.com/haivivi/platform-core/commit/e254186ea489414d131cfc9cc832ac1d201969ef))
+* **palgear:** 添加设备绑定接口 ([#732](https://github.com/haivivi/platform-core/issues/732)) ([42f813f](https://github.com/haivivi/platform-core/commit/42f813f543dbb1767a071feffe8e287cd89bda0e))
+* uft field supplement ([#661](https://github.com/haivivi/platform-core/issues/661)) ([11a3a4e](https://github.com/haivivi/platform-core/commit/11a3a4e83761d835301b23dffb86860e5ca959aa))
+* uft starttabsferat ([#650](https://github.com/haivivi/platform-core/issues/650)) ([a40b9fd](https://github.com/haivivi/platform-core/commit/a40b9fdbe57bbe5abfa12f5e9d43217b4e2db179))
+* virtual device index ([cdca53c](https://github.com/haivivi/platform-core/commit/cdca53c36376260b6d354c206cef998f1b9dc91c))
+* virtual device index ([069ce57](https://github.com/haivivi/platform-core/commit/069ce57de4bbc58db18725f6b1c7cffccaa9dcc0))
+* 增加工信部入网许可资源 ([#685](https://github.com/haivivi/platform-core/issues/685)) ([09cb239](https://github.com/haivivi/platform-core/commit/09cb23955a41d8439886a08f303568c91d47413d))
+* 实现设备初始化相关接口 ([#657](https://github.com/haivivi/platform-core/issues/657)) ([ed3055d](https://github.com/haivivi/platform-core/commit/ed3055d88d86bf30b5c490a44f5ca434b61c66ff))
+* 控制文字区域的长度 ([#704](https://github.com/haivivi/platform-core/issues/704)) ([4cf8927](https://github.com/haivivi/platform-core/commit/4cf89279980b8c1a42bda7c049b86d321c051f6c))
+* 数据验证优化 ([32307d6](https://github.com/haivivi/platform-core/commit/32307d65a9a6dce9c050456786d2e1d0af9a76d2))
+* 日志备份接口性能优化 ([#655](https://github.com/haivivi/platform-core/issues/655)) ([6c2af90](https://github.com/haivivi/platform-core/commit/6c2af90b3ed823f20ad12d2ccb7c2bcb4e21f1f2))
+* 生产商给设备写入入网许可证 ([#688](https://github.com/haivivi/platform-core/issues/688)) ([8facbcc](https://github.com/haivivi/platform-core/commit/8facbcce9f5057b52d97bea16be09bf291cd98c4))
+* 用户信息接口调整 ([#649](https://github.com/haivivi/platform-core/issues/649)) ([af81e0c](https://github.com/haivivi/platform-core/commit/af81e0cd8c20b1ef1d8e1ae41ac93219e67cb55e))
+* 邮件发送状态统计 ([2792fbc](https://github.com/haivivi/platform-core/commit/2792fbc7e2b6d437d2bda64813437e2bfcdfdf45))
+* 邮件发送状态统计 ([a898600](https://github.com/haivivi/platform-core/commit/a8986007e989b937981852c61608eadad4817689))
+
+
+### Bug Fixes
+
+* (www-web www-com)fix h201 ([#632](https://github.com/haivivi/platform-core/issues/632)) ([8623581](https://github.com/haivivi/platform-core/commit/8623581fea104cf83dda756ef088b1f7b060bc91))
+* **admin-web:** provision device ([efac1c9](https://github.com/haivivi/platform-core/commit/efac1c9ae50b0f5be4cf1207fe98ab5abc16ab42))
+* **admin:** mock ([e777dee](https://github.com/haivivi/platform-core/commit/e777deeecdf6e76668b179364d1e515bbf68ed87))
+* **aiot:** create project namesapce ([f78fcbe](https://github.com/haivivi/platform-core/commit/f78fcbe06c19af23facfe61335961c8372c1f102))
+* **aiot:** reset session ([c0e201c](https://github.com/haivivi/platform-core/commit/c0e201c573de118a91ce1a3bda48986c5fd47b8d))
+* **aiot:** reset session ([fcbdeb9](https://github.com/haivivi/platform-core/commit/fcbdeb9886a9a0a8c6c509cc1a9946ae0774af99))
+* **auth:** session key ([c7deaff](https://github.com/haivivi/platform-core/commit/c7deaff90aefab43ac58d54a366b57101dfdec56))
+* chore ([033f916](https://github.com/haivivi/platform-core/commit/033f9161b6e77327251876cc9556b43ed5b2c5f6))
+* chore ([305dc01](https://github.com/haivivi/platform-core/commit/305dc0154cdabced58ea95401668494d47c35335))
+* chore ([816ee71](https://github.com/haivivi/platform-core/commit/816ee712828435a513f1321c931c26b7bbb45c80))
+* gen sdk ([7ad8085](https://github.com/haivivi/platform-core/commit/7ad8085a81fc13e8ea497d41e61147a8a0453bf6))
+* **miit-license:** edit miit license ([f87ff49](https://github.com/haivivi/platform-core/commit/f87ff49ae794fa21717ebeb7dd263d3c3bd0a6b9))
+* pal vd migration ([80ca449](https://github.com/haivivi/platform-core/commit/80ca44974365833f7d5be4175333fe924b794e7d))
+* **pal:** add beforeUpdatedVirtualDevice to VD_UPDATED payload ([a9ec7ed](https://github.com/haivivi/platform-core/commit/a9ec7ed9f36c7e15e148b49df4f5a7f4561ee040))
+* **pal:** device-log/device-log-backup index ([6446621](https://github.com/haivivi/platform-core/commit/64466211f05d8963ee006c89c50e475160952ac1))
+* **palgear:** setting api ([30cfde0](https://github.com/haivivi/platform-core/commit/30cfde0e6e0e92c7f55906f9d2b8a7154c128e6d))
+* **palgear:** setting api ([9a42890](https://github.com/haivivi/platform-core/commit/9a428904b7c2de250a178e3fbcb89deb52f51607))
+* **palgear:** 调整refresh接口响应体 ([96c1c5a](https://github.com/haivivi/platform-core/commit/96c1c5a38c4a4dd5140b0502c31c08350facdf45))
+* **palgear:** 调整refresh接口响应体 ([30237e4](https://github.com/haivivi/platform-core/commit/30237e4cd6fb27a09bea767d461a4816afe540e6))
+* pms fix ([#633](https://github.com/haivivi/platform-core/issues/633)) ([334dbd1](https://github.com/haivivi/platform-core/commit/334dbd1e13bfb2783b11651a4a5afcb0c12b669c))
+* **portal-web:** show all characters ([672e066](https://github.com/haivivi/platform-core/commit/672e06655bb7b4edaf35c02033e920131c6daca2))
+* unbind device log ([301ebd4](https://github.com/haivivi/platform-core/commit/301ebd42ad50f5b023d037809976b10d82d69d41))
+* use id in detail title ([#693](https://github.com/haivivi/platform-core/issues/693)) ([1aff740](https://github.com/haivivi/platform-core/commit/1aff74081096f13f2f0ee4abdd2ca0151f871b89))
+* virtual device index ([75776b5](https://github.com/haivivi/platform-core/commit/75776b50aab8a2d7ccb372b73d6f34d84831ff3f))
+* website translation ([c31bfe2](https://github.com/haivivi/platform-core/commit/c31bfe2bdac032d21f62d7edfadc939b9220c115))
+* 从资源库选择图片时的展示问题 ([#689](https://github.com/haivivi/platform-core/issues/689)) ([c410764](https://github.com/haivivi/platform-core/commit/c410764c7ce7f642621c24e567b8501f42779f24))
+* 修正palgear的swagger文档中setup2接口不展示request body的问题 ([#718](https://github.com/haivivi/platform-core/issues/718)) ([49a8141](https://github.com/haivivi/platform-core/commit/49a8141f1fa3320622a05c04c59536383be38065))
+* 删除多余的类型校验 ([560c63e](https://github.com/haivivi/platform-core/commit/560c63eb704005f7da850f5f7528bcf11263a8b9))
+* 删除多媒体资源后，不应在url中显示空数值 ([#678](https://github.com/haivivi/platform-core/issues/678)) ([1d60d5a](https://github.com/haivivi/platform-core/commit/1d60d5ac60d7473bd7839c520b9b028a7b256a79))
+* 图片类型识别错误 ([1e921f9](https://github.com/haivivi/platform-core/commit/1e921f98b3b508206c9f1c4ea1ff31d0f452c864))
+* 图片类型识别错误 ([5bb2760](https://github.com/haivivi/platform-core/commit/5bb27602210a5a5689e75e2a868c6bbac9812db3))
+* 实现设备初始化相关接口 ([#658](https://github.com/haivivi/platform-core/issues/658)) ([7a0803e](https://github.com/haivivi/platform-core/commit/7a0803e591bdcccb1b06ad01a28954a58a23e991))
+* 更新消息状态 ([3e65316](https://github.com/haivivi/platform-core/commit/3e65316ac922ea4200a3646c1043c5409a8d4478))
+* 深色模式下显示的问题 ([#677](https://github.com/haivivi/platform-core/issues/677)) ([bc6c221](https://github.com/haivivi/platform-core/commit/bc6c221826124802feb051205fb30eef9f3b1762))
+* 资源库选择器中图片格式不对 ([#687](https://github.com/haivivi/platform-core/issues/687)) ([ee83b8d](https://github.com/haivivi/platform-core/commit/ee83b8d54f6b062575dc8ef157d81681bfc5c5cc))
+
 ## [1.52.5](https://github.com/haivivi/platform-core/compare/platform-core-v1.52.4...platform-core-v1.52.5) (2025-06-27)
 
 

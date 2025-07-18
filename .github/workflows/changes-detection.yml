@@ -45,7 +45,7 @@ on:
 
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: arc-runners-haivivi
     timeout-minutes: 60
     outputs:
       aiot: ${{ env.BUILD_ALL == 'true' && 'true' || steps.changed-files-yaml.outputs.aiot_any_changed }}
