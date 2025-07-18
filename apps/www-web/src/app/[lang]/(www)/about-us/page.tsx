@@ -1,5 +1,4 @@
 import { t } from "@lingui/macro";
-import { switchLang } from "@repo/i18n";
 import { mergeObject } from "@repo/ts-utils/helpers";
 import {
   AboutUsContent,
@@ -10,6 +9,7 @@ import {
   AboutUsTitleMobile,
 } from "src/components/about-us-banner/about-us-title";
 import { Header } from "src/components/header";
+import { switchLang } from "src/lib/i18n";
 
 import { getAboutUsData } from "./action";
 

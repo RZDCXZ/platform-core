@@ -1,7 +1,7 @@
 /** @type {import("eslint").Linter.Config} */
 module.exports = {
   extends: ["@repo/eslint-config/next.js"],
-  ignorePatterns: ["tailwind.config.ts"],
+  ignorePatterns: ["tailwind.config.ts", "src/locales/**/*.ts"],
   parserOptions: {
     project: "./tsconfig.json",
     tsconfigRootDir: __dirname,

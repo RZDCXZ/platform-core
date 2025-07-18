@@ -2568,12 +2568,18 @@ importers:
       '@heroicons/react':
         specifier: ^2.1.3
         version: 2.2.0(react@19.1.0)
+      '@lingui/conf':
+        specifier: ^5.3.3
+        version: 5.3.3(typescript@5.5.4)
+      '@lingui/core':
+        specifier: 5.3.2
+        version: 5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)
       '@lingui/macro':
         specifier: 5.3.2
         version: 5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)(react@19.1.0)
-      '@repo/i18n':
-        specifier: workspace:*
-        version: link:../../packages/i18n
+      '@lingui/react':
+        specifier: 5.3.2
+        version: 5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)(react@19.1.0)
       '@repo/ts-utils':
         specifier: workspace:*
         version: link:../../packages/ts-utils
@@ -2641,6 +2647,9 @@ importers:
         specifier: ^2.5.4
         version: 2.6.0
     devDependencies:
+      '@lingui/cli':
+        specifier: 5.3.2
+        version: 5.3.2(typescript@5.5.4)
       '@lingui/loader':
         specifier: 5.3.2
         version: 5.3.2(typescript@5.5.4)(webpack@5.99.5)
@@ -2722,12 +2731,18 @@ importers:
       '@heroicons/react':
         specifier: ^2.1.3
         version: 2.2.0(react@19.1.0)
+      '@lingui/conf':
+        specifier: ^5.3.3
+        version: 5.3.3(typescript@5.5.4)
+      '@lingui/core':
+        specifier: 5.3.2
+        version: 5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)
       '@lingui/macro':
-        specifier: 4.8.0
-        version: 4.8.0(@lingui/react@5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)(react@19.1.0))(babel-plugin-macros@3.1.0)(typescript@5.5.4)
-      '@repo/i18n':
-        specifier: workspace:*
-        version: link:../../packages/i18n
+        specifier: 5.3.2
+        version: 5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)(react@19.1.0)
+      '@lingui/react':
+        specifier: 5.3.2
+        version: 5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)(react@19.1.0)
       '@repo/ts-utils':
         specifier: workspace:*
         version: link:../../packages/ts-utils
@@ -2795,6 +2810,9 @@ importers:
         specifier: ^2.5.4
         version: 2.6.0
     devDependencies:
+      '@lingui/cli':
+        specifier: 5.3.2
+        version: 5.3.2(typescript@5.5.4)
       '@lingui/loader':
         specifier: 5.3.2
         version: 5.3.2(typescript@5.5.4)(webpack@5.99.5)
@@ -2935,28 +2953,6 @@ importers:
       '@hey-api/openapi-ts':
         specifier: ^0.59.2
         version: 0.59.2(magicast@0.3.5)(typescript@5.5.4)
-
-  packages/i18n:
-    dependencies:
-      '@lingui/core':
-        specifier: 5.3.2
-        version: 5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)
-      '@lingui/react':
-        specifier: 5.3.2
-        version: 5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)(react@19.1.0)
-      react:
-        specifier: 19.1.0
-        version: 19.1.0
-    devDependencies:
-      '@repo/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@repo/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
-      '@types/react':
-        specifier: 19.1.4
-        version: 19.1.4
 
   packages/jest-config:
     devDependencies:
@@ -5856,17 +5852,13 @@ packages:
     engines: {node: '>=20.0.0'}
     hasBin: true
 
-  '@lingui/conf@4.8.0':
-    resolution: {integrity: sha512-7Vfa25kjY0KBHxrIDIF5QM7jCFRkZO5OjmsJ7xnTYwYhU91gytWcCz7pMn20rLW931w+K+QyIGBroHu60Sj3zA==}
-    engines: {node: '>=16.0.0'}
-
   '@lingui/conf@5.3.2':
     resolution: {integrity: sha512-c0Dfovr9BLuwAnY5GADxKcwBUQdVl0Jo/JUa3cumIXFhHzZGb78kfhCHjWWQdX8+WQD8qzSl/YkVDbxhcQJGmg==}
     engines: {node: '>=20.0.0'}
 
-  '@lingui/core@4.8.0':
-    resolution: {integrity: sha512-csETD7Vi2SSvH1F+gASGPf9TISoQFxA3YTB7MbRthtqK73TtWbEAmNtztIYPjPtNQemd7GwFztT/X6OANbjYhA==}
-    engines: {node: '>=16.0.0'}
+  '@lingui/conf@5.3.3':
+    resolution: {integrity: sha512-YVjGeGQg4BrHrC+/s7kHYYjcBzAPFoGWl/ujdp05J6+PjV7yXnwUaMa3A7XhKFdRqpJReXf9FOWZUsIIBcPSEQ==}
+    engines: {node: '>=20.0.0'}
 
   '@lingui/core@5.3.2':
     resolution: {integrity: sha512-rLtpZvs5RYlebwjb047PldmiuFBbbVOhEofA90N8pgTCIlfnJRTxfevd6gx3Qp0/uG+AV0DWcZxtba6H/MPYug==}
@@ -5890,13 +5882,6 @@ packages:
     peerDependencies:
       webpack: ^5.0.0
 
-  '@lingui/macro@4.8.0':
-    resolution: {integrity: sha512-5/MGOzuBAqi7vQhn6/8HO0/pPdqk+bLO7QzLsz8imEL58amaBbQmc0WmQRI4DvUknIQnnqlMx5wSAyXuHridrg==}
-    engines: {node: '>=16.0.0'}
-    peerDependencies:
-      '@lingui/react': ^4.0.0
-      babel-plugin-macros: 2 || 3
-
   '@lingui/macro@5.3.2':
     resolution: {integrity: sha512-K+G24xhbWFaYVxJRz+I8qXUISfXJ+T9BN+b9RMR+0pwsIshK4TWJNti8WiG8cnPxQmMeQ2waZqCJUPVObGbGvw==}
     engines: {node: '>=20.0.0'}
@@ -5908,10 +5893,6 @@ packages:
         optional: true
       babel-plugin-macros:
         optional: true
-
-  '@lingui/message-utils@4.8.0':
-    resolution: {integrity: sha512-iGTGhtlREy2MwZU9mgs3jydCmf/ik+7th9z1NznNzUBJVcebLD/KPMWRJEkXHkVghLWeCxulvh8PZ08CmyuCzQ==}
-    engines: {node: '>=16.0.0'}
 
   '@lingui/message-utils@5.3.2':
     resolution: {integrity: sha512-YUBrXApa3kxcL9oimJdw7oiAJ2ESkI24uyTMaRp9XYNaWgWqpEgoxC5bDN2Fwnk5THFjUp/l64kAD5LJGQhJxQ==}
@@ -22967,17 +22948,6 @@ snapshots:
       - supports-color
       - typescript
 
-  '@lingui/conf@4.8.0(typescript@5.5.4)':
-    dependencies:
-      '@babel/runtime': 7.27.0
-      chalk: 4.1.2
-      cosmiconfig: 8.3.6(typescript@5.5.4)
-      jest-validate: 29.7.0
-      jiti: 1.21.7
-      lodash.get: 4.4.2
-    transitivePeerDependencies:
-      - typescript
-
   '@lingui/conf@5.3.2(typescript@5.5.4)':
     dependencies:
       '@babel/runtime': 7.27.0
@@ -22988,11 +22958,15 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@lingui/core@4.8.0':
+  '@lingui/conf@5.3.3(typescript@5.5.4)':
     dependencies:
       '@babel/runtime': 7.27.0
-      '@lingui/message-utils': 4.8.0
-      unraw: 3.0.0
+      cosmiconfig: 8.3.6(typescript@5.5.4)
+      jest-validate: 29.7.0
+      jiti: 1.21.7
+      picocolors: 1.1.1
+    transitivePeerDependencies:
+      - typescript
 
   '@lingui/core@5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)':
     dependencies:
@@ -23022,18 +22996,6 @@ snapshots:
       - supports-color
       - typescript
 
-  '@lingui/macro@4.8.0(@lingui/react@5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)(react@19.1.0))(babel-plugin-macros@3.1.0)(typescript@5.5.4)':
-    dependencies:
-      '@babel/runtime': 7.27.0
-      '@babel/types': 7.27.0
-      '@lingui/conf': 4.8.0(typescript@5.5.4)
-      '@lingui/core': 4.8.0
-      '@lingui/message-utils': 4.8.0
-      '@lingui/react': 5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)(react@19.1.0)
-      babel-plugin-macros: 3.1.0
-    transitivePeerDependencies:
-      - typescript
-
   '@lingui/macro@5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)(react@19.1.0)':
     dependencies:
       '@lingui/core': 5.3.2(@lingui/babel-plugin-lingui-macro@5.3.2(babel-plugin-macros@3.1.0)(typescript@5.5.4))(babel-plugin-macros@3.1.0)
@@ -23043,11 +23005,6 @@ snapshots:
       babel-plugin-macros: 3.1.0
     transitivePeerDependencies:
       - react
-
-  '@lingui/message-utils@4.8.0':
-    dependencies:
-      '@messageformat/parser': 5.1.1
-      js-sha256: 0.10.1
 
   '@lingui/message-utils@5.3.2':
     dependencies:

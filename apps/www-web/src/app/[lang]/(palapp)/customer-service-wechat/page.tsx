@@ -1,7 +1,7 @@
-import { switchLang } from "@repo/i18n";
 import Image from "next/image";
 import Link from "next/link";
 import { settings } from "src/config";
+import { switchLang } from "src/lib/i18n";
 
 import styles from "./page.module.css";
 

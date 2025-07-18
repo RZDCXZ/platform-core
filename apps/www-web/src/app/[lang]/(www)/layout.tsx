@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/next-script-for-ga -- 这里是为了嵌入 google 追踪等代码 */
 import { t } from "@lingui/macro";
-import { I18nProvider, switchLang } from "@repo/i18n";
 import { mergeObject } from "@repo/ts-utils/helpers";
 import Script from "next/script";
 import { Footer, FooterMobile } from "src/components/footer";
@@ -10,6 +9,7 @@ import {
   SubscribeStoreProvider,
   WindowSizeProvider,
 } from "src/contexts";
+import { I18nProvider, switchLang } from "src/lib/i18n";
 
 import { getShopQrCodeUrl } from "./action";
 

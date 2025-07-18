@@ -1,9 +1,9 @@
 /* eslint-disable @next/next/next-script-for-ga -- 这里的 Script 标签是为了加载 google 的追踪器 */
 import { t } from "@lingui/macro";
-import { I18nProvider, switchLang } from "@repo/i18n";
 import Script from "next/script";
 import { Footer, FooterMobile } from "src/components/footer";
 import { SubscribeStoreProvider, WindowSizeProvider } from "src/contexts";
+import { I18nProvider, switchLang } from "src/lib/i18n";
 
 import type { Metadata, Viewport } from "next";
 
