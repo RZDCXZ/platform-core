@@ -10,7 +10,7 @@ env:
 
 jobs:
   test:
-    runs-on: mock-env
+    runs-on: arc-runners-haivivi
     # runs-on: arc-runners-haivivi
     timeout-minutes: 60
     services:
