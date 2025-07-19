@@ -684,7 +684,7 @@ describe("DeviceService", () => {
 
   describe("update sales order no", () => {
     it("should update sales order no", async () => {
-      const salesOrderNo = "SO12345";
+      const salesOrderNo = ["SO12345"];
       const device = await deviceService.create(mockDevice("eid-1"));
       const updateDto = { salesOrderNo };
       const updated = await deviceService.updateSalesOrderNo(
@@ -692,21 +692,21 @@ describe("DeviceService", () => {
         updateDto,
       );
       expect(updated).toBeDefined();
-      expect(updated.salesOrderNo).toBe(salesOrderNo);
+      expect(updated.salesOrderNo).toEqual(salesOrderNo);
     });
 
     it("should return devices matching sales order no", async () => {
-      const salesOrderNo = "SO12345";
+      const salesOrderNo = ["SO12345"];
       const device1 = await deviceService.create(mockDevice("eid-1"));
       await deviceService.updateSalesOrderNo(device1.id, { salesOrderNo });
       await deviceService.create(mockDevice("eid-2"));
 
-      const result = await deviceService.list({ salesOrderNo: [salesOrderNo] });
+      const result = await deviceService.list({ salesOrderNo: salesOrderNo });
 
       expect(result).toBeDefined();
       expect(result).toHaveLength(1);
       expect(result[0].id).toBe(device1.id);
-      expect(result[0].salesOrderNo).toBe(salesOrderNo);
+      expect(result[0].salesOrderNo).toEqual(salesOrderNo);
     });
   });
 });

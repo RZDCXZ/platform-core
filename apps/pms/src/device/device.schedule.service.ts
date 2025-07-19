@@ -152,7 +152,10 @@ export class DeviceScheduleService {
     const sn = originRow["SN码"];
     const warehouseName = originRow["仓库"];
     const businessType = originRow["业务类型"];
-    const salesOrderNo = String(originRow["原始单号"] ?? "").split(/[,，]/)[0];
+    const salesOrderNo = String(originRow["原始单号"] ?? "")
+      .split(/[,，]/)
+      .map((no) => no.trim())
+      .filter(Boolean);
     const storeName = originRow["店铺"];
 
     let error = "";
@@ -164,7 +167,7 @@ export class DeviceScheduleService {
       const store = stores.find((v) => v.name === storeName);
       if (!store) {
         error = `未配置：店铺[${storeName}]未配置`;
-      } else if (!salesOrderNo) {
+      } else if (!salesOrderNo || salesOrderNo.length === 0) {
         error = "格式错误：缺少原始订单号";
       } else {
         data = {

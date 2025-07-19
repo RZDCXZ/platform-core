@@ -82,7 +82,7 @@ describe("MIITLicenseService", () => {
 
       try {
         await miitLicenseService.create(mockMIITLicense(imei, "LICENSE-002"));
-        fail("Should have thrown an error for duplicate IMEI");
+        throw new Error("Should have thrown an error for duplicate IMEI");
       } catch (e) {
         // code 11000 corresponds to DuplicateKey exception
         expect(e).toMatchObject({ code: 11000 });
@@ -99,7 +99,9 @@ describe("MIITLicenseService", () => {
         await miitLicenseService.create(
           mockMIITLicense("867322040001235", licenseNumber),
         );
-        fail("Should have thrown an error for duplicate license number");
+        throw new Error(
+          "Should have thrown an error for duplicate license number",
+        );
       } catch (e) {
         // code 11000 corresponds to DuplicateKey exception
         expect(e).toMatchObject({ code: 11000 });

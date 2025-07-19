@@ -47,10 +47,16 @@ const DeviceModifySalesOrderNo = () => {
   };
   const [updateState, updateSalesOrderNo] = useApi(pms.updateDeviceSalesOrderNo, { onSuccess, onFailure });
 
-  const handleFinished = (values: UpdateSalesOrderNoDto) => {
+  const handleFinished = (values: UpdateSalesOrderNoDto & { salesOrderNo: string }) => {
+    // 将逗号分隔的字符串转换为数组
+    const salesOrderNo = values.salesOrderNo
+      .split(/[,，]/)
+      .map((no) => no.trim())
+      .filter(Boolean);
+
     updateSalesOrderNo({
       deviceIdOrSN: params.id,
-      body: { ...values },
+      body: { ...values, salesOrderNo },
     });
   };
 
@@ -63,7 +69,10 @@ const DeviceModifySalesOrderNo = () => {
   }
 
   const loading = updateState.loading;
-  const initialValue = { ...device };
+  const initialValue = {
+    ...device,
+    salesOrderNo: device.salesOrderNo?.join(','),
+  };
   return (
     <>
       <Header>
@@ -80,7 +89,7 @@ const DeviceModifySalesOrderNo = () => {
           form={form}
         >
           <Form.Item label="设备订单号" name="salesOrderNo">
-            <Input placeholder="请输入" allowClear />
+            <Input placeholder="请输入订单号，多个订单号用逗号分隔" allowClear />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>

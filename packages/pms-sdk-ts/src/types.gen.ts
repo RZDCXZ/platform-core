@@ -517,7 +517,7 @@ export type Device = {
     /**
      * 销售订单号
      */
-    salesOrderNo?: string;
+    salesOrderNo?: Array<(string)>;
     /**
      * Entity id
      */
@@ -1825,7 +1825,7 @@ export type UpdateSalesOrderNoDto = {
     /**
      * 销售订单号
      */
-    salesOrderNo?: string;
+    salesOrderNo?: Array<(string)>;
 };
 
 export type UpdateStatusDto = {

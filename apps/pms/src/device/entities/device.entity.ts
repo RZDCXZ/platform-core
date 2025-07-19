@@ -352,9 +352,10 @@ export class DeviceDoc {
    * 销售订单号
    */
   @IsOptional()
-  @IsString()
+  @IsArray()
+  @IsString({ each: true })
   @Prop()
-  salesOrderNo?: string;
+  salesOrderNo?: string[];
 
   /**
    * IMEI numbers associated with the device

@@ -77,7 +77,7 @@ export interface Device {
   guaranteeDays?: number;
   stockState?: StockState;
   statusUpdateAt?: Date;
-  salesOrderNo?: string;
+  salesOrderNo?: string[];
   id: string;
   createAt?: Date;
   updateAt?: Date;
