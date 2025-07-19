@@ -21,6 +21,7 @@ import {
 import { listUsers, type ListUsersQuery } from "@/features/user";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
+import { checkPermission, getPermissionsByRoles } from "@/lib/route/permission";
 import { ValidationError } from "@/types/validation-error";
 export interface AssignDraftsToDigitalContentBatchDto {
   email: string;
@@ -120,6 +121,22 @@ export const assignDigitalContentDraftAction = makeAction(
 
     const targetUser = users.result[0];
 
+    // 检查目标用户是否有DCA编辑权限
+    const targetUserPermissions = getPermissionsByRoles(targetUser.roles ?? []);
+    const hasPermission = checkPermission({
+      requiredPermissions: [permissions.dca.edit],
+      userPermissions: targetUserPermissions,
+    });
+
+    if (!hasPermission) {
+      throw new ValidationError("评审人无评审权限", "USER_NO_PERMISSION", [
+        {
+          message: "评审人无评审权限",
+          field: "email",
+        },
+      ]);
+    }
+
     const updated = await assignDigitalContentDraft(id, targetUser.id);
 
     if (shouldRevalidate) {
@@ -162,6 +179,23 @@ export const assignDraftsToDigitalContentBatchAction = makeAction(
       ]);
     }
     const user = users.result[0];
+
+    // 检查目标用户是否有DCA编辑权限
+    const targetUserPermissions = getPermissionsByRoles(user.roles ?? []);
+    const hasPermission = checkPermission({
+      requiredPermissions: [permissions.dca.edit],
+      userPermissions: targetUserPermissions,
+    });
+
+    if (!hasPermission) {
+      throw new ValidationError("评审人无评审权限", "USER_NO_PERMISSION", [
+        {
+          message: "评审人无评审权限",
+          field: "email",
+        },
+      ]);
+    }
+
     // 分页查询所有草稿，最多只取 count 条
     let page = 1;
     const limitPerPage = 1000;

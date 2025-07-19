@@ -7,6 +7,7 @@ import {
   EditableCellInput,
   type UpdateFieldDto,
 } from "@/components/data-table";
+import { PermissionGuard } from "@/components/permission-guard";
 import {
   Tooltip,
   TooltipContent,
@@ -18,6 +19,7 @@ import {
   toDigitalContentDraftStatusText,
   toDigitalContentDraftTypeText,
 } from "@/features/digital-content-draft";
+import { permissions } from "@/lib/route";
 
 import { editDigitalContentDraftSchema } from "./schema";
 import { useDigitalContentDraft } from "./use-digital-content-draft";
@@ -113,22 +115,24 @@ function DcaTableAction({ data }: { data: DigitalContentDraft }) {
           <p>详情</p>
         </TooltipContent>
       </Tooltip>
-      <Tooltip>
-        <TooltipTrigger>
-          <FilePen
-            className="cursor-pointer"
-            size={16}
-            onClick={() => {
-              openAnnotationModal(data);
-            }}
-          />
-        </TooltipTrigger>
-        <TooltipContent>
-          <div className="line-clamp-3 max-w-xs overflow-hidden text-ellipsis whitespace-pre-line break-words">
-            {data.annotation || "备注"}
-          </div>
-        </TooltipContent>
-      </Tooltip>
+      <PermissionGuard requiredPermissions={[permissions.dca.edit]}>
+        <Tooltip>
+          <TooltipTrigger>
+            <FilePen
+              className="cursor-pointer"
+              size={16}
+              onClick={() => {
+                openAnnotationModal(data);
+              }}
+            />
+          </TooltipTrigger>
+          <TooltipContent>
+            <div className="line-clamp-3 max-w-xs overflow-hidden text-ellipsis whitespace-pre-line break-words">
+              {data.annotation || "备注"}
+            </div>
+          </TooltipContent>
+        </Tooltip>
+      </PermissionGuard>
     </div>
   );
 }

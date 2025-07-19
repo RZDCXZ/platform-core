@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import type { SortingState, UpdateFieldDto } from "@/components/data-table";
+import { useAuthContext } from "@/contexts/auth";
 import { useTopbarContext } from "@/contexts/topbar";
 import {
   type ListDigitalContentDraftQuery,
@@ -24,7 +25,7 @@ import {
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
-import { routes } from "@/lib/route";
+import { checkPermission, permissions, routes } from "@/lib/route";
 
 import {
   assignDraftsToDigitalContentBatchAction,
@@ -55,10 +56,14 @@ const useHook = ({
   const searchParams = useSearchParams();
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [canEdit, setCanEdit] = useState<boolean>(false);
   const [detailDrawerOpen, setDetailDrawerOpen] = useState<boolean>(false);
   const [draftIds, setDraftIds] = useState<string[]>([]);
   const [currentDraftIndex, setCurrentDraftIndex] = useState<number>(-1);
   const { setBreadcrumbs } = useTopbarContext();
+  const {
+    state: { user },
+  } = useAuthContext();
   const [annotationModalOpen, setAnnotationModalOpen] =
     useState<boolean>(false);
   const [currentEditingDraft, setCurrentEditingDraft] =
@@ -78,6 +83,14 @@ const useHook = ({
       },
     ]);
   }, [setBreadcrumbs]);
+
+  useEffect(() => {
+    const editPermission = checkPermission({
+      requiredPermissions: [permissions.dca.edit],
+      userPermissions: user?.permissions || [],
+    });
+    setCanEdit(editPermission);
+  }, [user?.permissions]);
 
   // 类型选项
   const typeOptions = useMemo(
@@ -312,6 +325,7 @@ const useHook = ({
     statusOptions,
     statusSearchOptions,
     userOptions,
+    canEdit,
     detailDrawerOpen,
     handleOpenDetailDrawer,
     handleCloseDetailDrawer,

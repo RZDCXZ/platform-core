@@ -377,15 +377,17 @@ export function DcaDetailDrawer({
                 </Button>
               </>
             ) : (
-              <Button
-                onClick={handleEditMode}
-                variant="outline"
-                size="sm"
-                className="bg-background rounded text-xs"
-              >
-                <PenLine className="h-3 w-3" />
-                编辑
-              </Button>
+              <PermissionGuard requiredPermissions={[permissions.dca.edit]}>
+                <Button
+                  onClick={handleEditMode}
+                  variant="outline"
+                  size="sm"
+                  className="bg-background rounded text-xs"
+                >
+                  <PenLine className="h-3 w-3" />
+                  编辑
+                </Button>
+              </PermissionGuard>
             )}
           </div>
         </div>

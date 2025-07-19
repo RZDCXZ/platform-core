@@ -21,6 +21,7 @@ export function DcaTable() {
     pageSize,
     sorting,
     total,
+    canEdit,
     batchAssignDialogOpen,
     isLoading,
     batchAssignForm,
@@ -51,6 +52,7 @@ export function DcaTable() {
               sorting={sorting ? stringToSortingState(sorting) : []}
               tableScroll={false}
               total={total}
+              context={{ disableEdit: !canEdit }}
               showPagination={false}
               toolbarComponent={DcaTableToolbar}
             />
