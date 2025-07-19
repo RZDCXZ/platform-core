@@ -720,8 +720,8 @@ export class VirtualDeviceController {
     }
     const gearResp = await getProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
-        gearId: virtualDevice.gearId,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: virtualDevice.gearId,
       },
     });
     const gear = gearResp.data;
@@ -741,8 +741,8 @@ export class VirtualDeviceController {
     // 在设备中移除用户信息
     await updateProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
-        gearId: gear.id,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: gear.id,
       },
       body: {
         bindTo: null,

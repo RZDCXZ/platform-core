@@ -16,27 +16,16 @@ export interface Gear {
   updateAt?: Date;
 }
 
-export interface GetGearBySnDto {
-  sn: string;
-}
-
-export interface GetProjectGearBySnData {
-  body: GetGearBySnDto;
-  path: {
-    projectKeyOrId: string;
-  };
-}
-
 export interface GetProjectGearData {
   path: {
-    gearId: string;
-    projectKeyOrId: string;
+    gearSearchCriteria: string;
+    projectSearchCriteria: string;
   };
 }
 
 export interface CountProjectGearsData {
   path: {
-    projectKeyOrId: string;
+    projectSearchCriteria: string;
   };
   query?: {
     bindTo?: string;

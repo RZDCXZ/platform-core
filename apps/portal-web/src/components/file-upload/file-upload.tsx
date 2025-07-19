@@ -48,7 +48,7 @@ export type FileUploadProps = HTMLAttributes<HTMLDivElement> &
 
 function FileUpload({
   className,
-  action = "/api/upload",
+  action = "/api/tus-upload",
   mode = "button",
   autoUpload = true,
   debug = false,

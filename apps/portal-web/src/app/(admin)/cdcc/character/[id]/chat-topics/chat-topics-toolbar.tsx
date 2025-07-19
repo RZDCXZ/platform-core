@@ -56,7 +56,7 @@ export function ChatTopicToolbar({ pagination }: ChatTopicToolbarProps) {
         </PermissionGuard>
         <PermissionGuard requiredPermissions={[permissions.cdcc.sort]}>
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button
                 aria-label="Show role"
                 className="gap-1.5 rounded-lg"

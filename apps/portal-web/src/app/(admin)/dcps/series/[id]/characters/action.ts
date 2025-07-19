@@ -29,13 +29,13 @@ import { permissions, routes } from "@/lib/route";
 export const listAllCharacterInSeries = makeAction(
   async (query: ListCharacterByPolicyQuery & { status?: string }) => {
     const { data: partner } = await getPartnerByCurrentUser();
-    const ns = partner?.loginNsKey;
-    if (ns) {
-      const { limit = 10, offset = 0, status, scope, ...rest } = query;
+    const partnerId = partner?.id;
+    if (partnerId) {
+      const { limit = 20, offset = 0, status, scope, ...rest } = query;
       const q = {
         ...rest,
         limit: 1000,
-        scope: [ns],
+        scope: [partnerId],
       };
       // 获取所有角色和访问策略
       const [charactersRes, policiesRes] = await Promise.all([
@@ -48,7 +48,6 @@ export const listAllCharacterInSeries = makeAction(
         }),
       ]);
       const characters = charactersRes.result;
-
       const policyMap = new Map<string, AccessPolicy>(
         (policiesRes.result as AccessPolicy[]).map((policy) => [
           policy.resource,
@@ -63,6 +62,7 @@ export const listAllCharacterInSeries = makeAction(
           accessPolicy: policyMap.get(char.id),
         }));
         const paginatedResult = result.slice(offset, offset + limit);
+
         return {
           result: paginatedResult,
           total: result.length,
@@ -100,7 +100,7 @@ export const setAccessPolicyInSeries = makeAction(
     character: CharacterWithAccessPolicy,
     seriesId: string,
     seriesNo: string,
-    index?: number,
+    displayOrder?: number,
   ) => {
     if (character.accessPolicy) {
       await deleteAccessPolicy(character.accessPolicy.id);
@@ -110,7 +110,7 @@ export const setAccessPolicyInSeries = makeAction(
         resourceType: ResourceTypeEnum.CHARACTER,
         scope: seriesNo,
         resource: character.id,
-        displayOrder: dayjs().unix() + (index || 0) / 1000, // 确保 displayOrder 在本次操作中不重复,
+        displayOrder: displayOrder ?? dayjs().unix(), // 使用外部传入的 displayOrder 或当前时间
       });
     }
     revalidatePath(routes.apps.dcps.series.character.view.path(seriesId));
@@ -124,9 +124,10 @@ export const getDeviceSeriesDetail = makeAction(async (id: string) => {
 
 export const setDisplayOrder = makeAction(
   async (ids: string[], seriesId: string) => {
+    const baseTime = dayjs().unix();
     await Promise.all(
       ids.map(async (id, index) =>
-        updateAccessPolicy(id, { displayOrder: dayjs().unix() + index }),
+        updateAccessPolicy(id, { displayOrder: baseTime - index / 1000 }),
       ),
     );
     revalidatePath(routes.apps.dcps.series.character.view.path(seriesId));
@@ -140,7 +141,7 @@ export const listAccessPoliciesWithCharacter = makeAction(
       resourceType: ResourceTypeEnum.CHARACTER,
       limit: 1000,
       populate: true,
-      sort: "displayOrder",
+      sort: "-displayOrder",
     });
 
     return policies;

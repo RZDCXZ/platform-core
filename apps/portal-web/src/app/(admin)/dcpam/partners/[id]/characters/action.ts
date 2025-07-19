@@ -3,49 +3,45 @@
 import { revalidatePath } from "next/cache";
 
 import dayjs from "@/dayjs-config";
-import type { AccessPolicy } from "@/features/access-policy";
-import {
-  createAccessPolicy,
-  deleteAccessPolicy,
-  listAccessPolicies,
-} from "@/features/access-policy";
 import type {
-  CharacterWithAccessPolicy,
-  ListCharacterWithAccessPolicyQuery,
+  CharacterWithResourcePolicy,
+  ListCharacterWithResourcePolicyQuery,
   ListTagsQuery,
   ListTunedLlmQuery,
 } from "@/features/character";
-import {
-  listCharacters,
-  listTags,
-  listTunedLlm,
-  ResourceTypeEnum,
-  ScopeLevelEnum,
-} from "@/features/character";
+import { listCharacters, listTags, listTunedLlm } from "@/features/character";
 import { getPartner } from "@/features/partner";
+import {
+  createResourcePolicy,
+  deleteResourcePolicy,
+  listResourcePolicy,
+  PolicyResourceTypeEnum,
+  PolicyScopeLevelEnum,
+} from "@/features/resource-policy";
+import type { ResourcePolicy } from "@/features/resource-policy";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
 export const listAllCharactersWithPolicy = makeAction(
-  async (query: ListCharacterWithAccessPolicyQuery) => {
-    const { scope, status, limit = 10, offset = 0, ...rest } = query;
+  async (query: ListCharacterWithResourcePolicyQuery) => {
+    const { scope, status, limit = 20, offset = 0, ...rest } = query;
 
-    // 获取所有角色和访问策略
+    // 获取所有角色和资源访问策略
     const [charactersRes, policiesRes] = await Promise.all([
       listCharacters({
         ...rest,
         limit: 1000,
         offset: 0,
       }),
-      listAccessPolicies({
-        scopes: scope?.map((v) => `${ScopeLevelEnum.USER_SCOPE}:${v}`),
-        resourceType: ResourceTypeEnum.CHARACTER,
+      listResourcePolicy({
+        scopes: scope?.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
+        resourceType: PolicyResourceTypeEnum.CHARACTER,
         limit: 1000,
       }),
     ]);
 
-    const policyMap = new Map<string, AccessPolicy>(
-      (policiesRes.result as AccessPolicy[]).map((policy) => [
+    const policyMap = new Map<string, ResourcePolicy>(
+      (policiesRes.result as ResourcePolicy[]).map((policy) => [
         policy.resource,
         policy,
       ]),
@@ -54,7 +50,7 @@ export const listAllCharactersWithPolicy = makeAction(
     if (!status) {
       const result = charactersRes.result.map((char) => ({
         ...char,
-        accessPolicy: policyMap.get(char.id),
+        resourcePolicy: policyMap.get(char.id),
       }));
       const paginatedResult = result.slice(offset, offset + limit);
       return {
@@ -69,7 +65,7 @@ export const listAllCharactersWithPolicy = makeAction(
       )
       .map((char) => ({
         ...char,
-        accessPolicy: policyMap.get(char.id),
+        resourcePolicy: policyMap.get(char.id),
       }));
     // 处理分页逻辑
     const paginatedResult = filteredCharacters.slice(offset, offset + limit);
@@ -104,60 +100,58 @@ export const listAllTunedLlm = makeAction(
   { permission: { requiredPermissions: [permissions.dcpam.view] } },
 );
 
-export const setAccessPolicy = makeAction(
+export const setResourcePolicy = makeAction(
   async (
-    character: CharacterWithAccessPolicy,
-    scope: string,
+    character: CharacterWithResourcePolicy,
     partnerId: string,
+    index?: number,
   ) => {
-    if (character.accessPolicy) {
-      await deleteAccessPolicy(character.accessPolicy.id);
+    if (character.resourcePolicy) {
+      await deleteResourcePolicy(character.resourcePolicy.id);
     } else {
-      await createAccessPolicy({
-        scopeLevel: ScopeLevelEnum.USER_SCOPE,
-        resourceType: ResourceTypeEnum.CHARACTER,
-        scope,
+      await createResourcePolicy({
+        scopeLevel: PolicyScopeLevelEnum.PARTNER,
+        resourceType: PolicyResourceTypeEnum.CHARACTER,
+        scope: partnerId,
         resource: character.id,
-        displayOrder: dayjs().unix(),
+        displayOrder: dayjs().unix() + (index || 0),
       });
     }
     revalidatePath(routes.apps.dcpam.partner.character.view.path(partnerId));
   },
 );
 
-export const setAllAccessPolicies = makeAction(
+export const setAllResourcePolicies = makeAction(
   async (
     {
       characters: input,
-      scope,
       partnerId,
     }: {
-      characters: CharacterWithAccessPolicy[];
-      scope: string;
+      characters: CharacterWithResourcePolicy[];
       partnerId: string;
     },
     operation: "put" | "remove",
   ) => {
     if (operation === "put") {
-      const characters = input.filter((character) => !character.accessPolicy);
+      const characters = input.filter((character) => !character.resourcePolicy);
       await Promise.all(
-        characters.map(async (character) =>
-          createAccessPolicy({
-            scopeLevel: ScopeLevelEnum.USER_SCOPE,
-            resourceType: ResourceTypeEnum.CHARACTER,
-            scope,
+        characters.map(async (character, index) =>
+          createResourcePolicy({
+            scopeLevel: PolicyScopeLevelEnum.PARTNER,
+            resourceType: PolicyResourceTypeEnum.CHARACTER,
+            scope: partnerId,
             resource: character.id,
-            displayOrder: dayjs().unix(),
+            displayOrder: dayjs().unix() + index, // 确保 displayOrder 在本次操作中不重复
           }),
         ),
       );
     } else {
-      const characters = input.filter((character) => character.accessPolicy);
+      const characters = input.filter((character) => character.resourcePolicy);
       await Promise.all(
         characters.map(
           async (character) =>
-            character.accessPolicy &&
-            deleteAccessPolicy(character.accessPolicy.id),
+            character.resourcePolicy &&
+            deleteResourcePolicy(character.resourcePolicy.id),
         ),
       );
     }

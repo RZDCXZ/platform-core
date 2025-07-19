@@ -46,6 +46,10 @@ export const ptAppTextList = [
     value: "hvv.dsppm",
     text: "产品参数管理",
   },
+  {
+    value: "hvv.dca",
+    text: "数字内容评审",
+  },
 ];
 
 /**

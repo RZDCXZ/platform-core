@@ -82,7 +82,7 @@ export const cookPortalWebsiteConfig = async () => {
       notes: 'Digital Contents Editing',
       appId: 'com.haivivi.digital_contents_editing',
       appPermId: 'hvv.dce',
-      runParams: '/dce/character/base-info',
+      runParams: '/dce/character',
       showInList: true,
     },
     {
@@ -101,6 +101,15 @@ export const cookPortalWebsiteConfig = async () => {
       appId: 'com.haivivi.dsppm',
       appPermId: 'hvv.dsppm',
       runParams: '/dsppm/product',
+      showInList: true,
+    },
+    {
+      icon: faker.image.avatar(),
+      name: '数字内容评审',
+      notes: 'Digital Content Draft',
+      appId: 'com.haivivi.digital_contents_assessment',
+      appPermId: 'hvv.dca',
+      runParams: '/dca/all',
       showInList: true,
     },
   ];

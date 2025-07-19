@@ -81,3 +81,7 @@ export interface UpdateProductDto {
   capatibilities?: string[];
   media?: ProductMediaAssets;
 }
+
+export interface ListProductByPolicyQuery extends ListProductQuery {
+  scope: string[];
+}

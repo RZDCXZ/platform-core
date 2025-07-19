@@ -14,6 +14,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 interface EditableCellCustomFormProps {
@@ -30,6 +35,7 @@ interface EditableCellCustomFormProps {
     editContent?: string;
     viewContent?: string;
   };
+  hideView?: boolean;
 }
 
 export function EditableCellCustomForm({
@@ -40,6 +46,7 @@ export function EditableCellCustomForm({
   renderEdit,
   table,
   classNames,
+  hideView = false,
 }: EditableCellCustomFormProps) {
   const disableEdit = table?.options.meta?.context.disableEdit;
   const [open, setOpen] = useState(false);
@@ -47,43 +54,55 @@ export function EditableCellCustomForm({
   return (
     <div className="size-full">
       <div className="flex items-center justify-start gap-1">
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button variant="ghost">
-              <Eye size={16} />
-            </Button>
-          </DialogTrigger>
-          <DialogContent
-            className={cn(
-              "w-[800px]! max-w-[800px]! max-h-[90vh] overflow-y-auto px-0 pb-3 pt-4",
-              classNames?.viewContent,
-            )}
-          >
-            <DialogHeader className="gap-0">
-              <DialogTitle
-                className={cn(
-                  "border-border border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5",
-                  classNames?.title,
-                )}
-              >
-                {title}
-              </DialogTitle>
-              {renderView()}
-            </DialogHeader>
-          </DialogContent>
-        </Dialog>
+        {!hideView && (
+          <Dialog>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <DialogTrigger asChild>
+                  <Button variant="ghost">
+                    <Eye size={16} />
+                  </Button>
+                </DialogTrigger>
+              </TooltipTrigger>
+              <TooltipContent>查看</TooltipContent>
+            </Tooltip>
+            <DialogContent
+              className={cn(
+                "w-[800px]! max-w-[800px]! max-h-[90vh] overflow-y-auto px-0 pb-3 pt-4",
+                classNames?.viewContent,
+              )}
+            >
+              <DialogHeader className="gap-0">
+                <DialogTitle
+                  className={cn(
+                    "border-border border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5",
+                    classNames?.title,
+                  )}
+                >
+                  {title}
+                </DialogTitle>
+                {renderView()}
+              </DialogHeader>
+            </DialogContent>
+          </Dialog>
+        )}
 
         {!disableEdit && (
-          <Button
-            variant="ghost"
-            onClick={() => {
-              setOpen(true);
-              setIsLoading(false);
-              onEdit?.();
-            }}
-          >
-            <PenLine size={16} />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  setOpen(true);
+                  setIsLoading(false);
+                  onEdit?.();
+                }}
+              >
+                <PenLine size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>编辑</TooltipContent>
+          </Tooltip>
         )}
       </div>
       <Dialog

@@ -33,6 +33,8 @@ export function ControlledInput(props: ControlledInputProps) {
   } = props;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // 自动去除前后空格
+    e.target.value = e.target.value.trim();
     onChange?.(e);
   };
 

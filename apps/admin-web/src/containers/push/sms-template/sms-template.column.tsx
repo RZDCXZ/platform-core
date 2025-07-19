@@ -49,6 +49,13 @@ export const getSMSTemplateColumns = (props: SMSTemplateColumnsProps): AdColumns
       compute: (value) => toSMSTemplateTypeText(value),
     },
     {
+      title: '短信签名 ID',
+      dataIndex: '[smsSignature,id]',
+      render: (_, record) => (
+        <Link to={`/push/sms-signatures/${record?.smsSignature?.id}/info`}>{record?.smsSignature?.id.slice(-6)}</Link>
+      ),
+    },
+    {
       title: '是否删除',
       dataIndex: 'deleteAt',
       render: (val) => (val ? '是' : '否'),

@@ -2,6 +2,7 @@ import { DatePicker, Input } from 'antd';
 
 import { SearchFormItem } from 'src/components/antd/search-form';
 import { PushDeliveryStatusSelect } from 'src/features/push/delivery-record/form';
+import { ChannelTypeSelect } from 'src/features/push/message';
 import { ProjectSelect } from 'src/features/push/project/form';
 import { validateMongoId } from 'src/lib/validate';
 
@@ -34,6 +35,11 @@ export const pushDeliveryRecordSearchItems: SearchFormItem[] = [
     name: 'messageId',
     element: <Input placeholder="请输入消息 ID" allowClear />,
     rules: [{ validator: validateMongoId, message: '请输入有效的消息 ID' }],
+  },
+  {
+    label: '渠道类型',
+    name: 'channelType',
+    element: <ChannelTypeSelect placeholder="请选择" allowClear defaultfirst={undefined} mode="multiple" />,
   },
   {
     label: '提供商 ID',

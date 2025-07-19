@@ -6,6 +6,11 @@ import { getResourceLabelById } from "@/app/(admin)/resources/labels/action";
 import { PageTitle } from "@/components/page-title/page-title";
 import { PermissionGuard } from "@/components/permission-guard";
 import { TextTruncate } from "@/components/text-truncate";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { routes } from "@/lib/route";
 
 import { ResourceLabelDetail } from "./resource-label-detail";
@@ -56,8 +61,19 @@ export default async function ResourceLabelPage(props: {
                   routes.apps.resourceLabels.edit.permissions
                 }
               >
-                <Link href={routes.apps.resourceLabels.edit.path(params.id)}>
-                  <PencilLine className="text-primary text-2xl" />
+                <Link
+                  href={routes.apps.resourceLabels.edit.path(params.id)}
+                  className="flex items-center"
+                >
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <PencilLine
+                        className="text-primary cursor-pointer"
+                        size={20}
+                      />
+                    </TooltipTrigger>
+                    <TooltipContent>编辑</TooltipContent>
+                  </Tooltip>
                 </Link>
               </PermissionGuard>
               <PermissionGuard
@@ -67,8 +83,17 @@ export default async function ResourceLabelPage(props: {
               >
                 <Link
                   href={`${routes.apps.resource.index.path}?labelIds=${resourceLabel.id}`}
+                  className="flex items-center"
                 >
-                  <Search className="text-primary text-2xl" />
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <Search
+                        className="text-primary cursor-pointer"
+                        size={20}
+                      />
+                    </TooltipTrigger>
+                    <TooltipContent>查看</TooltipContent>
+                  </Tooltip>
                 </Link>
               </PermissionGuard>
               <PermissionGuard
@@ -80,8 +105,17 @@ export default async function ResourceLabelPage(props: {
                   href={routes.apps.resourceLabels.bulkCreateResource.path(
                     params.id,
                   )}
+                  className="flex items-center"
                 >
-                  <Upload className="text-primary text-2xl" />
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <Upload
+                        className="text-primary cursor-pointer"
+                        size={20}
+                      />
+                    </TooltipTrigger>
+                    <TooltipContent>批量新建</TooltipContent>
+                  </Tooltip>
                 </Link>
               </PermissionGuard>
             </div>

@@ -20,12 +20,14 @@ import { AuthModule, JwtAuthGuard } from "./auth";
 import { AuthClientModule } from "./auth-client";
 import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
 import { settings } from "./config";
+import { DigitalContentDraftModule } from "./digital-content-draft";
 import { ERPSyncRecordModule } from "./erp-sync-record";
 import { HelloController } from "./hello.controller";
 import { PartnerModule } from "./partner";
 import { PortalSettingsModule } from "./portal-settings";
 import { ResourceModule } from "./resource";
 import { ResourceLabelModule } from "./resource-label";
+import { ResourcePolicyModule } from "./resource-policy";
 
 @Module({
   imports: [
@@ -60,7 +62,9 @@ import { ResourceLabelModule } from "./resource-label";
     PartnerModule,
     ResourceLabelModule,
     ResourceModule,
+    ResourcePolicyModule,
     ERPSyncRecordModule,
+    DigitalContentDraftModule,
   ],
   controllers: [HelloController],
   providers: [

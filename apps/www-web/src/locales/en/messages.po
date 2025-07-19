@@ -1,0 +1,385 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2025-07-18 12:03+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: src/components/home-banners/application/index.tsx:109
+msgid ""
+"Haivivi Pal 应用中拥有许多用户创造出的经典角色，\n"
+" 每个被创建的角色都有着独特的个性，\n"
+"并伴随着有趣的故事待你探索。\n"
+"此外，你还可以自由的捏出属于你自己的角色哦。"
+msgstr ""
+"Bubblepal supports multiple classic characters, \n"
+"each transforming in appearance and \n"
+" accompanied by unique stories. Additionally, \n"
+" you have the freedom to create and define your \n"
+"own characters."
+
+#: src/components/footer/footer.tsx:415
+msgid "Haivivi 官方微信公众号"
+msgstr "follow Haivivi on WeChat"
+
+#: src/app/[lang]/(www)/layout.tsx:31
+#: src/app/[lang]/(www)/layout.tsx:32
+msgid "Haivivi 跃然创新 - 官方网站"
+msgstr "Haivivi Offical"
+
+#: src/components/home-banners/hero/index.tsx:150
+#: src/components/home-banners/hero/index.tsx:267
+msgid "了解更多"
+msgstr "Learn More"
+
+#: src/components/footer/footer.tsx:418
+msgid "二维码"
+msgstr "Qr Code"
+
+#: src/components/home-banners/subscription-dialog/index.tsx:165
+#: src/components/home-banners/subscription-dialog/index.tsx:263
+#: src/components/home-banners/subscribe/index.tsx:59
+#: src/components/home-banners/subscribe/index.tsx:157
+#: src/components/home-banners/subscribe/index.tsx:166
+msgid "交个朋友吧!"
+msgstr "Let’s be friends!"
+
+#: src/components/header/header.tsx:66
+#: src/components/header/header.tsx:152
+#: src/components/footer/footer.tsx:72
+#: src/components/footer/footer.tsx:263
+msgid "产品"
+msgstr "Product"
+
+#: src/components/application-banner/cards/index.tsx:15
+msgid "全天候情绪陪伴"
+msgstr "Guarding safety at all times."
+
+#: src/components/about-us-banner/about-us-content/mobile-content.tsx:42
+#: src/components/about-us-banner/about-us-content/desktop-content.tsx:120
+msgid ""
+"六年之后，正如 HAIVIVI 的名字，\n"
+"公司希望通过新科技打造独特而又美好的玩具产品，\n"
+"向每一个鲜艳的生命（vivid）招手问好（hai!），\n"
+"陪伴他们在成长之旅中探索未知的乐趣，发挥想象，\n"
+"最终抵达心灵深处的情感共鸣。"
+msgstr ""
+"Six years later, just like the name HAIVIVI, the\n"
+"company hopes to use new technology to create\n"
+"unique and wonderful toy products, waving hello to\n"
+"every vivid life, accompanying them on their\n"
+"journey of growth to explore unknown joys, unleash\n"
+"their imagination, and ultimately reach emotional\n"
+"resonance deep in their hearts."
+
+#: src/components/footer/footer.tsx:99
+#: src/components/footer/footer.tsx:289
+#: src/components/about-us-banner/about-us-title/mobile-title.tsx:15
+#: src/components/about-us-banner/about-us-title/desktop-title.tsx:39
+msgid "关于我们"
+msgstr "About us"
+
+#: src/app/[lang]/(www)/about-us/page.tsx:31
+#: src/app/[lang]/(www)/about-us/page.tsx:32
+msgid "关于我们 - Haivivi 跃然创新"
+msgstr "About US - Haivivi Official"
+
+#: src/components/home-banners/subscription-dialog/index.tsx:227
+#: src/components/home-banners/subscription-dialog/index.tsx:329
+msgid "关闭"
+msgstr "Close"
+
+#: src/components/home-banners/application/index.tsx:116
+#: src/components/home-banners/application/index.tsx:224
+msgid "前往下载"
+msgstr "Download HAIVIVI PAL"
+
+#: src/components/application-banner/introduce/index.tsx:149
+msgid ""
+"同步用户当前的情绪状态，\n"
+"可以更好的捕捉用户对于不同话题的喜爱或者厌恶程度。\n"
+"了解自己的情绪及对话体验。"
+msgstr ""
+"Synchronize the user's current emotional state,\n"
+"which can better capture the user's likes or dislikes\n"
+"regarding different topics.\n"
+"Understand one's own emotions\n"
+"and conversation experiences."
+
+#: src/components/about-us-banner/about-us-content/mobile-content.tsx:35
+#: src/components/about-us-banner/about-us-content/desktop-content.tsx:26
+msgid ""
+"向每一个鲜艳的生命\n"
+"招手问好"
+msgstr ""
+"Waving Hello to\n"
+"Every Vivid Life"
+
+#: src/components/home-banners/feature/index.tsx:129
+msgid ""
+"嗨，伙伴！\n"
+"好久不见你啦，\n"
+"让我们\n"
+"一起跳进泥坑\n"
+"玩游戏吧！"
+msgstr ""
+"Hi buddy!\n"
+"Ride my\n"
+"somersault cloud!\n"
+"Let’s see what\n"
+"lies ahead!"
+
+#: src/components/store-button.tsx:28
+msgid "在线商店"
+msgstr "STORE"
+
+#: src/components/contact-us-banner/contact-us-labels/index.tsx:43
+#: src/components/contact-us-banner/contact-us-labels/index.tsx:56
+msgid ""
+"地址：中国深圳·前海深港合作区南山街道前海鸿荣源中心A座12F \n"
+"时间：(GMT+8) 周一至周五， 10:00-18:30 \n"
+"电话：400-081-7878"
+msgstr ""
+"Address: 12F, Building A, Qianhai Horoy Center, Nanshan Street, Shenzhen \n"
+"Time: (GMT+8) Monday to Friday, 10:00-18:30 \n"
+"Phone: 400-081-7878"
+
+#: src/components/application-banner/cards/index.tsx:16
+msgid "多重角色"
+msgstr "Multi-character"
+
+#: src/components/application-banner/cards/index.tsx:22
+msgid "安全预警"
+msgstr "Emergency Alert"
+
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:87
+#: src/components/contact-us-banner/contact-us-labels/index.tsx:111
+msgid "客户服务"
+msgstr "Customer service"
+
+#: src/components/application-banner/cards/index.tsx:28
+msgid "对话报告"
+msgstr "Growth Report"
+
+#: src/components/header/header.tsx:72
+#: src/components/header/header.tsx:158
+#: src/components/footer/footer.tsx:80
+#: src/components/footer/footer.tsx:271
+msgid "应用下载"
+msgstr "Application"
+
+#: src/app/[lang]/(www)/application/page.tsx:30
+#: src/app/[lang]/(www)/application/page.tsx:31
+msgid "应用下载 - Haivivi 跃然创新"
+msgstr "Application - Haivivi Official"
+
+#: src/components/home-banners/application/index.tsx:212
+msgid ""
+"应用中拥有许多用户创造出的经典角色\n"
+"每个被创建的角色都有着独特的个性\n"
+"并伴随着有趣的故事待你探索\n"
+"此外，你还可以自由的捏出属于你自己的角色哦"
+msgstr ""
+"Bubblepal supports multiple classic characters, \n"
+"each transforming in appearance and \n"
+"accompanied by unique stories. \n"
+"Additionally, you have the freedom \n"
+"to create and define your own characters."
+
+#: src/components/home-banners/subscription-dialog/index.tsx:220
+#: src/components/home-banners/subscription-dialog/index.tsx:322
+#: src/components/home-banners/subscribe/index.tsx:101
+#: src/components/home-banners/subscribe/index.tsx:218
+msgid "感谢你对 Haivivi 的关注和支持"
+msgstr "Thank you for your attention and support."
+
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:57
+#: src/components/contact-us-banner/contact-us-labels/index.tsx:75
+msgid "成为经销商"
+msgstr "Dealer Inquiries"
+
+#: src/components/footer/footer.tsx:412
+msgid "扫码关注"
+msgstr "Scan the QR code to"
+
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:102
+#: src/components/contact-us-banner/contact-us-labels/index.tsx:129
+msgid "投资意向"
+msgstr "Investment intention"
+
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:72
+#: src/components/contact-us-banner/contact-us-labels/index.tsx:93
+msgid "推广合作"
+msgstr "Promotion of cooperation"
+
+#: src/components/header/header.tsx:78
+#: src/components/header/header.tsx:164
+#: src/components/footer/footer.tsx:88
+#: src/components/footer/footer.tsx:279
+msgid "支持中心"
+msgstr "Support"
+
+#: src/components/footer/footer.tsx:380
+msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）3"
+msgstr ""
+"Any direct or indirect promotion of goods or services to consumers\n"
+"on this website is considered as \"advertising\"\n"
+"(excluding product information such as packaging,\n"
+"specifications, after-sales guarantees, etc.)."
+
+#: src/components/footer/footer.tsx:199
+#: src/components/footer/footer.tsx:377
+msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）1"
+msgstr ""
+"Any direct or indirect promotion of goods or services to consumers on this website is considered as \"advertising\"\n"
+"(excluding product information such as packaging, specifications, after-sales guarantees, etc.)."
+
+#: src/components/footer/footer.tsx:202
+msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）2"
+msgstr "Any direct or indirect promotion of goods or services to consumers on this website is considered as \"advertising\"(excluding product information such as packaging, specifications, after-sales guarantees, etc.)."
+
+#: src/components/footer/footer.tsx:128
+#: src/components/footer/footer.tsx:319
+msgid "用户协议"
+msgstr "User agreement"
+
+#: src/components/about-us-banner/about-us-content/mobile-content.tsx:38
+#: src/components/about-us-banner/about-us-content/desktop-content.tsx:70
+msgid ""
+"科技的持续进步帮我们高效解决了太多问题，\n"
+"却似乎遗忘了陪伴所带来的乐趣。"
+msgstr ""
+"The continuous advancement of technology\n"
+" has helped us solve many problems efficiently,\n"
+" yet it seems to have forgotten the joy\n"
+" that companionship brings."
+
+#: src/components/home-banners/introductory/index.tsx:73
+#: src/components/home-banners/introductory/index.tsx:141
+#: src/components/home-banners/introductory/index.tsx:209
+#: src/components/home-banners/introductory/index.tsx:655
+#: src/components/home-banners/introductory/index.tsx:670
+msgid "立即购买"
+msgstr "Shop Now"
+
+#: src/components/home-banners/subscription-dialog/index.tsx:171
+#: src/components/home-banners/subscription-dialog/index.tsx:266
+#: src/components/home-banners/subscribe/index.tsx:63
+#: src/components/home-banners/subscribe/index.tsx:173
+msgid "第一时间了解 HAIVIVI 独家优惠和最新动态！"
+msgstr "Be the first to hear about exclusive HAIVIVI offers and our latest updates！"
+
+#: src/components/footer/footer.tsx:107
+#: src/components/footer/footer.tsx:297
+msgid "联系我们"
+msgstr "Contact us"
+
+#: src/app/[lang]/(www)/contact-us/page.tsx:25
+#: src/app/[lang]/(www)/contact-us/page.tsx:26
+msgid "联系我们 - Haivivi 跃然创新"
+msgstr "Contact - Haivivi Official"
+
+#: src/components/about-us-banner/about-us-title/mobile-title.tsx:19
+#: src/components/about-us-banner/about-us-title/mobile-title.tsx:20
+msgid "致力于打造全新游戏体验的玩具公司"
+msgstr ""
+"Haivivi is a toy company dedicated\n"
+"to creating new experiential products."
+
+#: src/components/home-banners/subscribe/index.tsx:37
+#: src/components/home-banners/subscribe/index.tsx:44
+#: src/components/home-banners/subscribe/index.tsx:108
+#: src/components/home-banners/subscribe/index.tsx:115
+#: src/components/home-banners/subscribe/index.tsx:179
+msgid "订阅"
+msgstr "Subscribe"
+
+#: src/components/home-banners/subscription-dialog/index.tsx:185
+#: src/components/home-banners/subscription-dialog/index.tsx:287
+#: src/components/home-banners/subscribe/index.tsx:75
+#: src/components/home-banners/subscribe/index.tsx:192
+msgid "订阅 HAIVIVI"
+msgstr "Join HAIVIVI joyful club"
+
+#: src/components/home-banners/subscription-dialog/index.tsx:210
+#: src/components/home-banners/subscription-dialog/index.tsx:312
+#: src/components/home-banners/subscribe/index.tsx:96
+#: src/components/home-banners/subscribe/index.tsx:213
+msgid "订阅成功"
+msgstr "Succeed!"
+
+#: src/components/application-banner/cards/index.tsx:27
+msgid "记录和总结对话主题"
+msgstr "Update on every week"
+
+#: src/components/about-us-banner/about-us-title/desktop-title.tsx:50
+msgid "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
+msgstr "Haivivi is a toy company dedicated to creating new experiential products."
+
+#: src/components/home-banners/subscription-dialog/index.tsx:178
+#: src/components/home-banners/subscription-dialog/index.tsx:280
+#: src/components/home-banners/subscribe/index.tsx:68
+#: src/components/home-banners/subscribe/index.tsx:187
+msgid "输入你的 Email"
+msgstr "Enter your email"
+
+#: src/components/application-banner/download/index.tsx:148
+msgid ""
+"通过 Haivivi Pal 应用程序，\n"
+"用户可以通过切换角色，赋予玩偶百变性格；\n"
+"支持个性化自定义角色，输入对话预期，让体验更有趣；\n"
+"查看对话日志，随时了解对话主题及情绪变化。"
+msgstr ""
+"Through the Haivivi Pal app, \n"
+"Users can switch roles\n"
+"to give the doll a variety of personalities;\n"
+"users can also view reports to stay updated\n"
+"on conversation topics and emotional changes."
+
+#: src/components/application-banner/introduce/index.tsx:70
+msgid ""
+"通过聊天分析用户的对话记录，\n"
+"智能输出报告，帮助用户全面了解他们的沟通情况，\n"
+"用户可以更清晰地跟踪和评估他们的对话及互动，\n"
+"同时留下珍贵的回忆记录。"
+msgstr ""
+"By analyzing conversations,\n"
+"we intelligently generate reports\n"
+"that help users gain a comprehensive understanding\n"
+"of their communication.\n"
+"This enables them to track their interactions \n"
+"while preserving precious memories."
+
+#: src/components/about-us-banner/about-us-content/mobile-content.tsx:33
+#: src/components/about-us-banner/about-us-content/desktop-content.tsx:24
+msgid ""
+"陪伴是\n"
+"最好的答案"
+msgstr ""
+"Companionship\n"
+"is the best answer"
+
+#: src/components/footer/footer.tsx:119
+#: src/components/footer/footer.tsx:309
+msgid "隐私政策"
+msgstr "Privacy Policy"
+
+#: src/components/application-banner/cards/index.tsx:21
+msgid "随时关注情绪健康"
+msgstr "Diverse dialogue experiences"
+
+#: src/components/home-banners/feature/index.tsx:92
+msgid ""
+"黑洞呀，就像一\n"
+"个超级吸尘器，\n"
+"能够吸入其附近\n"
+"的任何东西！"
+msgstr "A black hole is like a super vacuum cleaner, capable of sucking up anything in its vicinity!"

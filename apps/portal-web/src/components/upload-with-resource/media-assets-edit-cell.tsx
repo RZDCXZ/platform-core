@@ -98,7 +98,7 @@ const inferMimeType = (
 const renderAsset = (asset?: Asset) => {
   if (!asset?.url) {
     return (
-      <div className="flex size-[56px] items-center justify-center text-black/35">
+      <div className="text-foreground/35 flex size-[56px] items-center justify-center">
         无
       </div>
     );
@@ -309,6 +309,8 @@ export function MediaAssetsEditCell({
   row,
   table,
   columnId = "mediaAssets",
+  tilte = "多媒体资源",
+  hideView = false,
 }: {
   id: string;
   mediaAssets: MediaAssetData[];
@@ -317,6 +319,8 @@ export function MediaAssetsEditCell({
   row: { index: number };
   table: TableType;
   columnId?: string;
+  tilte?: string;
+  hideView?: boolean;
 }) {
   const initialValues: Record<
     string,
@@ -371,7 +375,33 @@ export function MediaAssetsEditCell({
   return (
     <FormProvider {...form}>
       <EditableCellCustomForm
-        onEdit={form.reset}
+        onEdit={() => {
+          // 重新计算当前行的 initialValues，避免使用过时的数据
+          const currentInitialValues: Record<
+            string,
+            Record<string, { url: string; mimeType: string; settings: string }>
+          > = {};
+
+          mediaAssets.forEach((item) => {
+            const field = item.field;
+            const assetData = item.mediaAssets;
+
+            currentInitialValues[field] = {};
+
+            MEDIA_ASSET_RESOURCE_TYPES.forEach((type) => {
+              const asset = assetData[type];
+              if (asset?.url) {
+                currentInitialValues[field][type] = {
+                  url: asset.url,
+                  mimeType: asset.mimeType || "",
+                  settings: asset.settings || "",
+                };
+              }
+            });
+          });
+
+          form.reset(currentInitialValues);
+        }}
         table={table}
         onSubmit={async () => {
           await handleUpdate();
@@ -386,7 +416,8 @@ export function MediaAssetsEditCell({
           />
         )}
         renderView={() => <MediaAssetsView mediaAssets={mediaAssets} />}
-        title="多媒体资源"
+        title={tilte}
+        hideView={hideView}
       />
     </FormProvider>
   );

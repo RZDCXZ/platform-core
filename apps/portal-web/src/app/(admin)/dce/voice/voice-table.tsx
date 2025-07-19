@@ -1,17 +1,18 @@
 "use client";
 
+import { useMemo } from "react";
+
 import { NakedCard } from "@/components/card-container";
-import { type ColumnDef, ControlledDataTable } from "@/components/data-table";
-import { type Voice } from "@/features/voice";
+import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
 import { CreateVoiceModal } from "./ceate-voice";
 import { DeleteVoiceModal } from "./delete-voice";
 import { useVoice } from "./use-voice";
+import { getVoiceColumns } from "./voice-columns";
 import { VoiceTableToolbar } from "./voice-table-toolbar";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- 历史遗留问题
-export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
+export function VoiceTable({ currentTab }: { currentTab: string }) {
   const {
     voices,
     handlePageChange,
@@ -21,7 +22,36 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
     sorting,
     total,
     canEdit,
+    handleUpdateVoice,
+    ttsModelOptions,
+    canDelete,
+    showDeleteConfirm,
+    skipNextScrollResetRef,
   } = useVoice();
+
+  const columns = useMemo(
+    () =>
+      getVoiceColumns({
+        handleUpdate: handleUpdateVoice,
+        onDelete: showDeleteConfirm,
+        canDelete,
+        ttsModelOptions,
+      }),
+    [handleUpdateVoice, showDeleteConfirm, canDelete, ttsModelOptions],
+  );
+
+  const columnVisibility = useMemo(() => {
+    const visibility: Record<string, boolean> = {};
+
+    columns.forEach((column) => {
+      if (column.id) {
+        const isVisible = column.meta?.tabs?.includes(currentTab) ?? false;
+        visibility[column.id] = isVisible;
+      }
+    });
+
+    return visibility;
+  }, [columns, currentTab]);
 
   return (
     <>
@@ -40,6 +70,8 @@ export function VoiceTable({ columns }: { columns: ColumnDef<Voice, any>[] }) {
             context={{ disableEdit: !canEdit }}
             showPagination={false}
             toolbarComponent={VoiceTableToolbar}
+            columnVisibility={columnVisibility}
+            skipNextScrollResetRef={skipNextScrollResetRef}
           />
         </div>
       </NakedCard>

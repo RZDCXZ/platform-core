@@ -106,15 +106,12 @@ export const routes = {
     },
     dce: {
       index: {
-        path: "/dce/character/base-info",
+        path: "/dce/character",
         permissions: [permissions.dce.view],
       },
       character: {
         index: {
           path: "/dce/character",
-        },
-        baseInfo: {
-          path: "/dce/character/base-info",
           permissions: [permissions.dce.view],
         },
         techInfo: {
@@ -125,18 +122,14 @@ export const routes = {
           path: "/dce/character/trigger-info",
           permissions: [permissions.dce.view],
         },
+        figurineInfo: {
+          path: "/dce/character/figurine-info",
+          permissions: [permissions.dce.view],
+        },
       },
       voice: {
         index: {
           path: "/dce/voice",
-          permissions: [permissions.dce.view],
-        },
-        baseInfo: {
-          path: "/dce/voice/base-info",
-          permissions: [permissions.dce.view],
-        },
-        techInfo: {
-          path: "/dce/voice/tech-info",
           permissions: [permissions.dce.view],
         },
         edit: {
@@ -147,17 +140,6 @@ export const routes = {
       chatTopic: {
         index: {
           path: "/dce/chat-topic",
-        },
-        baseInfo: {
-          path: "/dce/chat-topic/base-info",
-          permissions: [permissions.dce.view],
-        },
-        techInfo: {
-          path: "/dce/chat-topic/tech-info",
-          permissions: [permissions.dce.view],
-        },
-        triggerInfo: {
-          path: "/dce/chat-topic/trigger-info",
           permissions: [permissions.dce.view],
         },
       },
@@ -410,6 +392,20 @@ export const routes = {
               `/sn-lookup/order/${order}/sn/${sn}/log`,
             permissions: [permissions.sn.view],
           },
+        },
+      },
+    },
+    // 数字内容评审
+    dca: {
+      index: {
+        // 全部评审
+        path: "/dca/all",
+        permissions: [permissions.dca.view],
+      },
+      pendingReview: {
+        index: {
+          path: "/dca/pending-review",
+          permissions: [permissions.dca.view],
         },
       },
     },

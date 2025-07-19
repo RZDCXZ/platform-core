@@ -293,7 +293,10 @@ describe("GearService", () => {
       const projectId = new Types.ObjectId().toString();
       const createBy = new Types.ObjectId().toString();
       const gear = await service.create(projectId, createBy, mockGear);
-      const found = await service.getByEid(projectId, gear.eid);
+      const found = await service.getBySearchCriteria(
+        projectId,
+        `eid:${gear.eid}`,
+      );
 
       expect(found).toBeDefined();
       expect(found).toMatchObject({

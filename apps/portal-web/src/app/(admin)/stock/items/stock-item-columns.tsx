@@ -87,7 +87,8 @@ export const stockItemColumns = [
   columnHelper.accessor("activateIp", {
     header: "激活 IP",
   }),
-  columnHelper.accessor("salesOrderNo", {
+  columnHelper.accessor((row) => row.salesOrderNo?.join(","), {
+    id: "salesOrderNo",
     header: "订单号",
   }),
 ];

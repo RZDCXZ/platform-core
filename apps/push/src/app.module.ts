@@ -27,6 +27,8 @@ import { LoadProviderMiddleware } from "./provider/provider-load.middleware";
 import { ProviderModule } from "./provider/provider.module";
 import { LoadRecipientMiddleware } from "./recipient/recipient-load.middleware";
 import { RecipientModule } from "./recipient/recipient.module";
+import { LoadSMSSignatureMiddleware } from "./sms-signature/sms-signature-load.middleware";
+import { SMSSignatureModule } from "./sms-signature/sms-signature.module";
 import { LoadSMSTemplateMiddleware } from "./sms-template/sms-template-load.middleware";
 import { SMSTemplateModule } from "./sms-template/sms-template.module";
 
@@ -59,6 +61,7 @@ import { SMSTemplateModule } from "./sms-template/sms-template.module";
     ScheduleModule.forRoot(),
     ProjectModule,
     SMSTemplateModule,
+    SMSSignatureModule,
     ProviderModule,
     RecipientModule,
     MessageModule,
@@ -88,6 +91,7 @@ export class AppModule implements NestModule {
     consumer.apply(LoadProviderMiddleware).exclude("/hello").forRoutes("*");
     consumer.apply(LoadMessageMiddleware).exclude("/hello").forRoutes("*");
     consumer.apply(LoadRecipientMiddleware).exclude("/hello").forRoutes("*");
+    consumer.apply(LoadSMSSignatureMiddleware).exclude("/hello").forRoutes("*");
     consumer.apply(LoadSMSTemplateMiddleware).exclude("/hello").forRoutes("*");
     consumer.apply(LoadDeviceMiddleware).exclude("/hello").forRoutes("*");
   }

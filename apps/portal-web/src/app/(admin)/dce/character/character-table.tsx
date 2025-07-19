@@ -1,21 +1,18 @@
 "use client";
 
-import { type ColumnDef, ControlledDataTable } from "@/components/data-table";
+import { useMemo } from "react";
+
+import { ControlledDataTable } from "@/components/data-table";
 import { Card, CardContent } from "@/components/ui/card";
-import { type Character } from "@/features/character";
 import { stringToSortingState } from "@/helpers/search";
 
+import { getCharacterColumns } from "./character-columns";
 import { CharacterTableToolbar } from "./character-table-toolbar";
 import { CreateCharacterModal } from "./create-character";
 import { DeleteCharacterModal } from "./delete-character";
 import { useCharacter } from "./use-character";
 
-export function CharacterTable({
-  columns,
-}: {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里的类型无法推断
-  columns: ColumnDef<Character, any>[];
-}) {
+export function CharacterTable({ currentTab }: { currentTab: string }) {
   const {
     characters,
     handlePageChange,
@@ -25,7 +22,64 @@ export function CharacterTable({
     sorting,
     total,
     canEdit,
+    showDeleteConfirm,
+    canDelete,
+    handleUpdateCharacter,
+    tagOptions,
+    seriesOptions,
+    genderOptions,
+    typeOptions,
+    tunedLlmOptions,
+    voiceOptions,
+    setCharacter,
+    setOpenDrawer,
+    skipNextScrollResetRef,
   } = useCharacter();
+
+  const columns = useMemo(
+    () =>
+      getCharacterColumns({
+        handleUpdate: handleUpdateCharacter,
+        tagOptions,
+        canDelete,
+        canEdit,
+        onDelete: showDeleteConfirm,
+        seriesOptions,
+        genderOptions,
+        typeOptions,
+        tunedLlmOptions,
+        voiceOptions,
+        setCharacter,
+        setOpenDrawer,
+      }),
+    [
+      canDelete,
+      canEdit,
+      handleUpdateCharacter,
+      seriesOptions,
+      showDeleteConfirm,
+      tagOptions,
+      genderOptions,
+      typeOptions,
+      tunedLlmOptions,
+      voiceOptions,
+      setCharacter,
+      setOpenDrawer,
+    ],
+  );
+
+  const columnVisibility = useMemo(() => {
+    const visibility: Record<string, boolean> = {};
+
+    columns.forEach((column) => {
+      if (column.id) {
+        const isVisible = column.meta?.tabs?.includes(currentTab) ?? false;
+        visibility[column.id] = isVisible;
+      }
+    });
+
+    return visibility;
+  }, [columns, currentTab]);
 
   return (
     <>
@@ -45,6 +99,8 @@ export function CharacterTable({
               context={{ disableEdit: !canEdit }}
               showPagination={false}
               toolbarComponent={CharacterTableToolbar}
+              columnVisibility={columnVisibility}
+              skipNextScrollResetRef={skipNextScrollResetRef}
             />
           </div>
         </CardContent>

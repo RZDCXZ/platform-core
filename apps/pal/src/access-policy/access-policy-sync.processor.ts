@@ -25,9 +25,11 @@ export class AccessPolicySyncProcessor implements OnModuleInit {
       ACTION_ACCESS_POLICY_SYNC,
       {},
       {
-        repeat: { cron: "0 * * * *" },
+        repeat: {
+          cron: "0 * * * *",
+        },
       },
-    ); // 每小时执行一次
+    ); // 默认每小时执行一次
   }
 
   @Process(ACTION_ACCESS_POLICY_SYNC)

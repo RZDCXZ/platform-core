@@ -5,10 +5,11 @@ import type { PushProject, PushProjectStatus } from './types';
 export function toProject(project: BaseProject): PushProject {
   return {
     status: project.status,
-    projectKey: project.projectKey,
+    key: project.key,
     name: project.name,
     description: project.description,
     icon: project.icon,
+    bundleId: project.bundleId,
     id: project.id,
     createAt: project.createAt,
     updateAt: project.updateAt,

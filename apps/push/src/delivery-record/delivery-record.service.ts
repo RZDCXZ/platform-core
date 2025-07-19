@@ -225,7 +225,7 @@ export class DeliveryRecordService {
   }
 
   list(query: ListDeliveryRecordQuery): Promise<DeliveryRecordDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const { limit = 20, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.DeliveryRecordModel.find(filter)
       .sort(sort)
       .skip(offset)

@@ -12,11 +12,9 @@ export function DeviceInfoPage() {
           <Descriptions.Item label="所属项目">
             <Link to={`/push/projects/${device.project?.id}/info`}>{device.project?.name}</Link>
           </Descriptions.Item>
-          <Descriptions.Item label="用户 ID">
-            <Link to={`/organization/user/${device.userId}/info`}>{device.userId}</Link>
-          </Descriptions.Item>
+          <Descriptions.Item label="用户 ID">{device.userId ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="提供商 ID">
-            <Link to={`/push/providers/${device.providerId}/info`}>{device.providerId}</Link>
+            <Link to={`/push/providers/${device.provider?.id}/info`}>{device.provider?.id}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="推送令牌">{device.deviceToken ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="设备平台">{device.platform ?? '--'}</Descriptions.Item>

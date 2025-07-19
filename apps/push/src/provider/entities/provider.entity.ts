@@ -7,7 +7,6 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
-  MinLength,
   ValidateNested,
 } from "class-validator";
 import { Document } from "mongoose";
@@ -31,6 +30,7 @@ export enum ProviderType {
   ALIYUN = "ALIYUN", // 阿里云
   NODEMAILER = "NODEMAILER", // NODE_MAILER
   POSTMARK = "POSTMARK", // POSTMARK
+  JIGUANG = "JIGUANG", // 极光推送
 }
 
 export enum ProviderStatus {
@@ -62,13 +62,12 @@ export class ProviderDoc extends MongoBaseDoc {
   name!: string;
 
   /**
-   * 提供商代码(用于URL和标识,不少于8位)
+   * 提供商代码(用于URL和标识)
    */
   @IsNotEmpty()
   @IsString()
-  @MinLength(8, { message: "code 字符串长度不能少于 8 位" })
-  @Prop({ unique: true })
-  code!: string;
+  @Prop()
+  key!: string;
 
   /**
    * 提供商类型
@@ -125,3 +124,13 @@ export const ProviderSchema = helper(SchemaFactory.createForClass(ProviderDoc));
 export class Provider extends IntersectionType(ProviderDoc, MongoEntity) {}
 export type ProviderDocument = Provider & Document;
 ProviderSchema.plugin(autopopulate);
+
+ProviderSchema.index(
+  {
+    project: 1,
+    key: 1,
+  },
+  {
+    unique: true,
+  },
+);

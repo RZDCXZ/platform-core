@@ -1,6 +1,7 @@
 import { InjectQueue, Process, Processor } from "@nestjs/bull";
 import { InjectModel } from "@nestjs/mongoose";
 import { Job, Queue } from "bull";
+import MarkdownIt from "markdown-it";
 import { Model } from "mongoose";
 
 import { JobResult } from "src/common";
@@ -15,21 +16,35 @@ import {
   DeliveryRecordDocument,
   DeliveryRecordStatus,
 } from "src/delivery-record/entities/delivery-record.entity";
+import { DeviceService } from "src/device/device.service";
+import { SMSSignatureService } from "src/sms-signature/sms-signature.service";
 import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import {
+  AppMsgChannelConfig,
+  AppMsgChannelConfigBase,
   ChannelType,
   EmailMsgChannelConfig,
   EmailMsgChannelConfigBase,
+  InSiteMsgChannelConfig,
+  InSiteMsgChannelConfigBase,
   Message,
   MessageStatus,
   MktEmailMsgChannelConfig,
   MktSmsMsgChannelConfig,
   SmsMsgChannelConfig,
   SmsMsgChannelConfigBase,
+  ChannelExtrasKey,
 } from "./entities/message.entity";
-import { getEmailSender, getSmsSender } from "./integration/sender-factory";
+import {
+  getAppSender,
+  getEmailSender,
+  getSmsSender,
+} from "./integration/sender-factory";
 import { MessageService } from "./message.service";
+
+// 初始化 markdown-it 实例
+const md = new MarkdownIt();
 
 @Processor(JOB_SEND_MESSAGE)
 export class SendMessageProcessor {
@@ -40,6 +55,8 @@ export class SendMessageProcessor {
     @InjectQueue(JOB_SEND_MESSAGE)
     private readonly sendMessageQueue: Queue,
     private readonly smsTemplateService: SMSTemplateService,
+    private readonly smsSignatureService: SMSSignatureService,
+    private readonly deviceService: DeviceService,
   ) {}
 
   @Process(ACTION_SEND_MESSAGE)
@@ -166,7 +183,10 @@ export class SendMessageProcessor {
       await deliveryRecord.save();
       throw new Error(error);
     }
-    if (!deliveryRecord.provider) {
+    if (
+      deliveryRecord.channelType !== ChannelType.INSITE &&
+      !deliveryRecord.provider
+    ) {
       deliveryRecord.status = DeliveryRecordStatus.FAILED;
       const error = `Provider not found or deleted form Message ${deliveryRecordId}`;
       deliveryRecord.errorMessage = error;
@@ -224,10 +244,13 @@ export class SendMessageProcessor {
       message.project.id,
       channelConfig,
     );
-    //如果提供商全部为空，则抛出错误
+    //如果提供商全部为空，则抛出错误（但INSITE类型允许providerMap全为null）
+    const needProviderTypes = message.channelConfig
+      .map((cfg) => cfg.channelType)
+      .filter((type) => type !== ChannelType.INSITE);
     if (
-      !providerMap.size ||
-      [...providerMap.values()].every((v) => v === null)
+      needProviderTypes.length > 0 &&
+      needProviderTypes.some((type) => !providerMap.get(type))
     ) {
       this.messageService.updateStatus(messageId, MessageStatus.FAILED);
       throw new Error(`No provider found for message ${messageId}`);
@@ -263,10 +286,13 @@ export class SendMessageProcessor {
           message: message.id,
           userId: deliveryRecord.userId,
           recipient: deliveryRecord.recipientId,
-          provider: deliveryRecord.providerId,
+          provider: deliveryRecord.providerId
+            ? deliveryRecord.providerId
+            : null,
           retryCount: 0,
           channelType: deliveryRecord.channelType,
         });
+
         //发送MQ消息
         const pushJob = await this.sendMessageQueue.add(
           ACTION_PUSH_MESSAGE,
@@ -284,53 +310,92 @@ export class SendMessageProcessor {
   }
   async pushByProvider(deliveryRecord: DeliveryRecordDocument) {
     try {
+      if (deliveryRecord.channelType === ChannelType.INSITE) {
+        const channelConfig = this.messageService.selectChannelConfigByLanguage(
+          ChannelType.INSITE,
+          deliveryRecord.recipient.lang || [],
+          deliveryRecord.message.channelConfig,
+        ) as InSiteMsgChannelConfig;
+        await this.pushInSiteMessage(deliveryRecord, channelConfig);
+        return;
+      }
+      // 其它类型依赖provider
       const provider = deliveryRecord.provider;
+      if (!provider) {
+        throw new Error("Provider not found for non-INSITE channel");
+      }
       const message = deliveryRecord.message;
       const extras = JSON.parse(provider.extras ?? "{}");
       switch (deliveryRecord.channelType) {
         case ChannelType.SMS: {
-          const channelConfig = message.channelConfig.find(
-            (c) => c.channelType == ChannelType.SMS,
-          ) as SmsMsgChannelConfig;
+          const channelConfig =
+            this.messageService.selectChannelConfigByLanguage(
+              ChannelType.SMS,
+              deliveryRecord.recipient.lang || [],
+              message.channelConfig,
+            ) as SmsMsgChannelConfig;
           await this.pushSmsMessage(
             deliveryRecord,
             channelConfig,
-            extras["sms"],
+            extras[ChannelExtrasKey.SMS],
           );
           break;
         }
         case ChannelType.MKTSMS: {
-          const channelConfig = message.channelConfig.find(
-            (c) => c.channelType == ChannelType.MKTSMS,
-          ) as MktSmsMsgChannelConfig;
+          const channelConfig =
+            this.messageService.selectChannelConfigByLanguage(
+              ChannelType.MKTSMS,
+              deliveryRecord.recipient.lang || [],
+              message.channelConfig,
+            ) as MktSmsMsgChannelConfig;
           await this.pushSmsMessage(
             deliveryRecord,
             channelConfig,
-            extras["marketSms"],
+            extras[ChannelExtrasKey.MKTEMAIL],
           );
           break;
         }
         case ChannelType.EMAIL: {
-          const channelConfig = message.channelConfig.find(
-            (c) => c.channelType == ChannelType.EMAIL,
-          ) as EmailMsgChannelConfig;
+          const channelConfig =
+            this.messageService.selectChannelConfigByLanguage(
+              ChannelType.EMAIL,
+              deliveryRecord.recipient.lang || [],
+              message.channelConfig,
+            ) as EmailMsgChannelConfig;
           await this.pushEmailMessage(
             deliveryRecord,
             channelConfig,
-            extras["email"],
+            extras[ChannelExtrasKey.EMAIL],
             provider.channelConfig?.email?.outbox,
           );
           break;
         }
         case ChannelType.MKTEMAIL: {
-          const channelConfig = message.channelConfig.find(
-            (c) => c.channelType == ChannelType.MKTEMAIL,
-          ) as MktEmailMsgChannelConfig;
+          const channelConfig =
+            this.messageService.selectChannelConfigByLanguage(
+              ChannelType.MKTEMAIL,
+              deliveryRecord.recipient.lang || [],
+              message.channelConfig,
+            ) as MktEmailMsgChannelConfig;
           await this.pushEmailMessage(
             deliveryRecord,
             channelConfig,
-            extras["marketEmail"],
+            extras[ChannelExtrasKey.MKTEMAIL],
             provider.channelConfig?.marketEmail?.outbox,
+          );
+          break;
+        }
+        case ChannelType.APPPUSH: {
+          const channelConfig =
+            this.messageService.selectChannelConfigByLanguage(
+              ChannelType.APPPUSH,
+              deliveryRecord.recipient.lang || [],
+              message.channelConfig,
+            ) as AppMsgChannelConfig;
+          await this.pushAppMessage(
+            deliveryRecord,
+            channelConfig,
+            extras["appPush"],
           );
           break;
         }
@@ -362,7 +427,7 @@ export class SendMessageProcessor {
       await deliveryRecord.save();
       throw new Error(error);
     }
-    const smsSender = getSmsSender(deliveryRecord.provider.type, configs);
+    const smsSender = getSmsSender(deliveryRecord.provider!.type, configs);
     if (!smsSender) {
       const error = "短信服务未发现";
       deliveryRecord.status = DeliveryRecordStatus.FAILED;
@@ -387,12 +452,35 @@ export class SendMessageProcessor {
       await deliveryRecord.save();
       throw new Error(error);
     }
+    //todo签名是否存在，名字是否为空
+    //签名ID是否存在
+    if (!channelConfig.signatureId) {
+      const error = "缺少签名";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+
+    const signature = await this.smsSignatureService.get(
+      channelConfig.signatureId,
+    );
+    //短信签名不存在
+    if (!signature || signature?.deleteAt || !signature.name) {
+      const error = "短信签名不存在";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+
+    //通过id拿到name，赋值给        channelConfig.signature,
     try {
       //目前都是无参数短信，后面可能会拓展短信参数
       const sendResult = await smsSender.send(
         deliveryRecord.recipient.phone,
         template.providerTemplateId,
-        channelConfig.signature,
+        signature.name,
         JSON.stringify({}),
       );
       deliveryRecord.status = sendResult.success
@@ -437,7 +525,7 @@ export class SendMessageProcessor {
       throw new Error(error);
     }
 
-    const sender = getEmailSender(deliveryRecord.provider.type, configs);
+    const sender = getEmailSender(deliveryRecord.provider!.type, configs);
     if (!sender) {
       const error = "邮件服务未发现";
       deliveryRecord.status = DeliveryRecordStatus.FAILED;
@@ -452,11 +540,18 @@ export class SendMessageProcessor {
       await deliveryRecord.save();
       throw new Error(error);
     }
+
+    // 在发送邮件前将 markdown 转换为 HTML
+    const htmlContent = md.render(channelConfig.content);
+
     const sendResult = await sender.send(
       outbox,
       deliveryRecord.recipient.email,
       channelConfig.title,
-      channelConfig.content,
+      htmlContent,
+      channelConfig.attachments,
+      channelConfig.fromName,
+      channelConfig.replyTo,
     );
     deliveryRecord.status = sendResult.success
       ? DeliveryRecordStatus.SENT
@@ -465,6 +560,116 @@ export class SendMessageProcessor {
     deliveryRecord.errorMessage = sendResult.message;
     deliveryRecord.providerMsgId = sendResult.providerMsgId;
     deliveryRecord.sendAt = new Date();
+    await deliveryRecord.save();
+  }
+
+  async pushAppMessage(
+    deliveryRecord: DeliveryRecordDocument,
+    channelConfig: AppMsgChannelConfigBase,
+    configs: Record<string, any>,
+  ): Promise<void> {
+    if (!configs) {
+      const error = "缺少App推送服务配置";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    if (!channelConfig) {
+      const error = "缺少App推送渠道配置";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+
+    let sender;
+    try {
+      sender = getAppSender(deliveryRecord.provider!.type, configs);
+    } catch (error: any) {
+      // 捕获构造函数的配置错误
+      const errorMessage = error.message || "App推送服务配置错误";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = errorMessage;
+      await deliveryRecord.save();
+      throw new Error(errorMessage);
+    }
+
+    if (!sender) {
+      const error = "App推送服务未发现";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+
+    // 查找最近活跃的设备
+    const targetDevice = await this.deviceService.getMostActiveDeviceByUserId(
+      deliveryRecord.recipient.userId,
+      deliveryRecord.project.id,
+      deliveryRecord.provider?.id,
+    );
+
+    if (!targetDevice) {
+      const error = "收件人没有注册的设备，无法发送App推送";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+
+    try {
+      const sendResult = await sender.send(
+        targetDevice.deviceToken,
+        channelConfig.title,
+        channelConfig.content,
+        channelConfig.badge,
+        channelConfig.action,
+        channelConfig.actionContent,
+      );
+
+      deliveryRecord.status = sendResult.success
+        ? DeliveryRecordStatus.SENT
+        : DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorCode = sendResult.code;
+      deliveryRecord.errorMessage = sendResult.message;
+      deliveryRecord.providerMsgId = sendResult.providerMsgId;
+      deliveryRecord.sendAt = new Date();
+      await deliveryRecord.save();
+    } catch (error) {
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = JSON.stringify(error);
+      await deliveryRecord.save();
+    }
+  }
+
+  async pushInSiteMessage(
+    deliveryRecord: DeliveryRecordDocument,
+    channelConfig: InSiteMsgChannelConfigBase,
+  ): Promise<void> {
+    if (!channelConfig) {
+      const error = "缺少应用内消息推送渠道配置";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+    if (
+      !channelConfig.content &&
+      !channelConfig.html &&
+      !channelConfig.markdown
+    ) {
+      const error = "内容、HTML内容、MD格式内容至少填写一项";
+      deliveryRecord.status = DeliveryRecordStatus.FAILED;
+      deliveryRecord.errorMessage = error;
+      await deliveryRecord.save();
+      throw new Error(error);
+    }
+
+    // 站内信只需记录投递，不需要实际推送
+    deliveryRecord.status = DeliveryRecordStatus.DELIVERED;
+    deliveryRecord.sendAt = new Date();
+    deliveryRecord.deliveredAt = new Date();
     await deliveryRecord.save();
   }
 }

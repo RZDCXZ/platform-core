@@ -18,6 +18,7 @@ export enum ProviderGuardModule {
   MESSAGE = "MESSAGE",
   RECIPIENT = "RECIPIENT",
   SMS_TEMPLATE = "SMS_TEMPLATE",
+  SMS_SIGNATURE = "SMS_SIGNATURE",
 }
 
 type ProviderGuardOptions = {
@@ -59,6 +60,16 @@ export class ProviderGuard implements CanActivate {
         const smsTemplate = lodash.get(request, "state.smsTemplate");
         if (!request.body.providerId && request.body.projectId) {
           if (smsTemplate?.provider.project.id !== request.body.projectId) {
+            errorFields.push("projectId");
+          }
+        }
+
+        break;
+      }
+      case ProviderGuardModule.SMS_SIGNATURE: {
+        const smsSignature = lodash.get(request, "state.smsSignature");
+        if (!request.body.providerId && request.body.projectId) {
+          if (smsSignature?.provider.project.id !== request.body.projectId) {
             errorFields.push("projectId");
           }
         }

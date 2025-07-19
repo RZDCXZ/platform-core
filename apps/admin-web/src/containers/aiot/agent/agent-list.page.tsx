@@ -41,7 +41,7 @@ const defaultQuery: ListRequest = {
   _limit: 10,
   _offset: 0,
   _sort: ListProjectAgentsRequest.Sort.CREATE_AT_DESC,
-  projectKeyOrId: '',
+  projectSearchCriteria: '',
 };
 
 const toQuery = (projectKey: string, props: SearchValues): ListProjectAgentsRequest => {
@@ -54,7 +54,7 @@ const toQuery = (projectKey: string, props: SearchValues): ListProjectAgentsRequ
     rest.createAt_lte = undefined;
   }
 
-  return { ...defaultQuery, ...rest, projectKeyOrId: projectKey };
+  return { ...defaultQuery, ...rest, projectSearchCriteria: `key:${projectKey}` };
 };
 
 const AgentListPage: React.FC = () => {
@@ -64,7 +64,7 @@ const AgentListPage: React.FC = () => {
 
   const [search, setSearch] = useSearch<ListRequest>({
     _sort: ListProjectAgentsRequest.Sort.CREATE_AT_DESC,
-    projectKeyOrId: projectKey,
+    projectSearchCriteria: `key:${projectKey}`,
   });
   const [listAgentsState, listAgents] = useAgentsList(toQuery(projectKey, search));
   const { _limit: limit = 10, _offset: offset = 0 } = listAgentsState.request || {};

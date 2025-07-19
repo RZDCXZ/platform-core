@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint --max-warnings 0",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "i18n:extract": "lingui extract --clean",
+    "i18n:compile": "lingui compile --typescript"
   },
   "dependencies": {
     "@formatjs/intl-localematcher": "^0.5.4",
@@ -17,8 +19,10 @@
     "@haivivi/pms-sdk-ts-fetch": "workspace:*",
     "@headlessui/react": "^1.7.18",
     "@heroicons/react": "^2.1.3",
+    "@lingui/conf": "^5.3.3",
+    "@lingui/core": "5.3.2",
     "@lingui/macro": "5.3.2",
-    "@repo/i18n": "workspace:*",
+    "@lingui/react": "5.3.2",
     "@repo/ts-utils": "workspace:*",
     "@rive-app/react-canvas": "^4.18.7",
     "@tailwindcss/forms": "^0.5.7",
@@ -43,6 +47,7 @@
     "tailwind-merge": "^2.5.4"
   },
   "devDependencies": {
+    "@lingui/cli": "5.3.2",
     "@lingui/loader": "5.3.2",
     "@lingui/swc-plugin": "5.5.2",
     "@next/eslint-plugin-next": "15.3.3",

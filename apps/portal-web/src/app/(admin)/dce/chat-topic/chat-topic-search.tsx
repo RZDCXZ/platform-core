@@ -1,0 +1,54 @@
+"use client";
+
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
+import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class";
+import { SearchForm } from "@/components/search-form";
+
+import { useChatTopic } from "./use-chat-topic";
+
+export function ChatTopicSearchBar() {
+  const { filterForm, reset, handleSearch, tunedLlmOptions } = useChatTopic();
+
+  const columns = [
+    {
+      label: "聊天主题标题",
+      name: "title_like",
+      renderComponent: (
+        <FormInput
+          control={filterForm.control}
+          id="title_like"
+          name="title_like"
+          placeholder="请输入"
+          allowClear
+          classNames={searchFormInputClassName}
+        />
+      ),
+    },
+    {
+      label: "预训练大模型",
+      name: "tunedLLMId",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="tunedLLMId"
+          options={tunedLlmOptions}
+          placeholder="请选择"
+          allowClear
+          searchAble
+          classNames="border-0 p-0"
+        />
+      ),
+    },
+  ];
+
+  return (
+    <SearchForm
+      columns={columns}
+      isLoading={false}
+      onReset={reset}
+      onSearch={handleSearch}
+      form={filterForm}
+    />
+  );
+}

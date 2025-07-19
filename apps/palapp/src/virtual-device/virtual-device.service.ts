@@ -328,8 +328,8 @@ export class VirtualDeviceService {
   async getGearState(gearId: string): Promise<PalAppGearStateResult> {
     const res = await getGearState({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
-        gearId,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: gearId,
       },
     });
     return PalAppGearStateResult.transToInstance(res.data);

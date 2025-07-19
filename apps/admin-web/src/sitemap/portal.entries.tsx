@@ -2,6 +2,15 @@
 import { TeamOutlined } from '@ant-design/icons';
 import { Navigate } from 'react-router-dom';
 
+import EditAssignee from 'src/containers/portal/digital-content-draft/dcd-edit-assignee.page';
+import DigitalContentDraftChangeStatusPage from 'src/containers/portal/digital-content-draft/digital-content-draft-change-status.page';
+import DigitalContentDraftDebugPage from 'src/containers/portal/digital-content-draft/digital-content-draft-debug.page';
+import EditAnnotation from 'src/containers/portal/digital-content-draft/digital-content-draft-edit-annotation.page';
+import DigitalContentDraftInfoPage from 'src/containers/portal/digital-content-draft/digital-content-draft-info.page';
+import DigitalContentDraftCreatePage from 'src/containers/portal/digital-content-draft/digital-content-draft.create.page';
+import DigitalContentDraftDetailLayout from 'src/containers/portal/digital-content-draft/digital-content-draft.detail.layout';
+import DigitalContentDraftEditorPage from 'src/containers/portal/digital-content-draft/digital-content-draft.editor.page';
+import DigitalContentDraftListPage from 'src/containers/portal/digital-content-draft/digital-content-draft.list.page';
 import PartnerDebugPage from 'src/containers/portal/partner/partner-debug.page';
 import PartnerInfoPage from 'src/containers/portal/partner/partner-info.page';
 import PartnerListPage from 'src/containers/portal/partner/partner-list.page';
@@ -12,6 +21,11 @@ import ResourceLabelInfoPage from 'src/containers/portal/resource-label/resource
 import ResourceLabelDetailLayout from 'src/containers/portal/resource-label/resource-label.detail.layout';
 import ResourceLabelEditor from 'src/containers/portal/resource-label/resource-label.editor';
 import ResourceLabelPage from 'src/containers/portal/resource-label/resource-label.page';
+import ResourcePolicyDebugPage from 'src/containers/portal/resource-policy/resource-policy.debug';
+import ResourcePolicyDetailLayout from 'src/containers/portal/resource-policy/resource-policy.detail.layout';
+import ResourcePolicyEditorPage from 'src/containers/portal/resource-policy/resource-policy.editor.page';
+import ResourcePolicyInfoPage from 'src/containers/portal/resource-policy/resource-policy.info';
+import ResourcePolicyListPage from 'src/containers/portal/resource-policy/resource-policy.list.page';
 import ResourceDebugPage from 'src/containers/portal/resource/resource-debug.page';
 import ResourceInfoPage from 'src/containers/portal/resource/resource-info.page';
 import ResourceDetailLayout from 'src/containers/portal/resource/resource.detail.layout';
@@ -46,6 +60,16 @@ const partnerEntries: Entry[] = [
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <PartnerDebugPage /> },
 ];
 
+const resourcePolicyEntires: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <ResourcePolicyInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <ResourcePolicyDebugPage /> },
+];
+const digitalContentDraftEntires: Entry[] = [
+  { index: true, element: <Navigate to="info" replace /> },
+  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <DigitalContentDraftInfoPage /> },
+  { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <DigitalContentDraftDebugPage /> },
+];
 export const portalEntries: Entry[] = [
   {
     title: 'Portal',
@@ -233,6 +257,131 @@ export const portalEntries: Entry[] = [
                 ],
                 element: <ResourceLabelDetailLayout entities={resourceLabelEntries} />,
                 children: resourceLabelEntries,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: '资源访问策略',
+        path: 'resource-policy',
+        isLeaf: true,
+        children: [
+          { index: true, element: <ResourcePolicyListPage /> },
+          {
+            path: ':id',
+            title: '访问策略详情',
+            element: <ResourcePolicyDetailLayout entities={resourcePolicyEntires} />,
+            children: resourcePolicyEntires,
+          },
+          {
+            path: 'new',
+            title: '新建',
+            element: <ResourcePolicyEditorPage />,
+          },
+          {
+            path: 'edit',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <ResourcePolicyEditorPage />,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: '数字内容评审',
+        path: 'digital-content-draft',
+        isLeaf: true,
+        children: [
+          { index: true, element: <DigitalContentDraftListPage /> },
+          {
+            path: ':id',
+            title: '数字内容评审详情',
+            element: <DigitalContentDraftDetailLayout entities={digitalContentDraftEntires} />,
+            children: digitalContentDraftEntires,
+          },
+          { path: 'new', title: '新建', element: <DigitalContentDraftCreatePage /> },
+          {
+            path: 'edit-assignee',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `分配评审人`,
+                  },
+                ],
+
+                element: <EditAssignee />,
+              },
+            ],
+          },
+          {
+            path: 'edit-annotation',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑备注`,
+                  },
+                ],
+                element: <EditAnnotation />,
+              },
+            ],
+          },
+          {
+            path: 'change-status',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `修改评审状态`,
+                  },
+                ],
+                element: <DigitalContentDraftChangeStatusPage />,
+              },
+            ],
+          },
+          {
+            path: 'edit',
+            children: [
+              {
+                path: ':id',
+                crumbRender: (params) => [
+                  {
+                    title: `${params.id.slice(-6)}`,
+                    path: `${params.id}`,
+                  },
+                  {
+                    title: `编辑`,
+                  },
+                ],
+                element: <DigitalContentDraftEditorPage />,
               },
             ],
           },

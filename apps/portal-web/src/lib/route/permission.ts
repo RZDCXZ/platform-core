@@ -92,6 +92,12 @@ export const permissions = {
     updateStatus: "sm:update-status",
     updateStockStatus: "sm:update-stock-status",
   },
+  dca: {
+    view: "dca:view",
+    edit: "dca:edit",
+    create: "dca:create",
+    delete: "dca:delete",
+  },
 };
 
 // 定义权限所需的角色
@@ -216,6 +222,12 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.stock.orderSync]: ["pt:hvv.sm:admin", "pt:hvv.sm:editor"],
   [permissions.stock.updateStatus]: ["pt:hvv.sm:admin"],
   [permissions.stock.updateStockStatus]: ["pt:hvv.sm:admin"],
+  [permissions.dca.view]: [
+    "pt:hvv.dca:admin",
+    "pt:hvv.dca:editor",
+    "pt:hvv.dca:viewer",
+  ],
+  [permissions.dca.edit]: ["pt:hvv.dca:admin", "pt:hvv.dca:editor"],
 };
 
 // 工具函数：根据角色列表获取权限列表

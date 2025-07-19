@@ -140,3 +140,43 @@ export function formatTime(time: DateLike, format: string): string {
   if (!validated) return String(time);
   return validated.format(format);
 }
+
+/**
+ * 将毫秒数转为“X分X秒X毫秒”字符串
+ * @param ms 毫秒数
+ * @returns 例如 "2分3秒456毫秒"
+ */
+export function msToTimeString(ms: number): string {
+  const minutes = Math.floor(ms / 60000);
+  const seconds = Math.floor((ms % 60000) / 1000);
+  const milliseconds = ms % 1000;
+  let result = "";
+  if (minutes) result += `${minutes}分`;
+  if (seconds) result += `${seconds}秒`;
+  if (milliseconds || (!minutes && !seconds)) result += `${milliseconds}毫秒`;
+  return result;
+}
+
+export function msToParts(ms?: number) {
+  if (typeof ms !== "number" || isNaN(ms))
+    return {
+      min: "",
+      sec: "",
+      ms: "",
+    };
+  const min = Math.floor(ms / 60000);
+  const sec = Math.floor((ms % 60000) / 1000);
+  const msPart = ms % 1000;
+  return {
+    min: String(min),
+    sec: String(sec),
+    ms: String(msPart),
+  };
+}
+export function partsToMs(min?: string, sec?: string, ms?: string) {
+  return (
+    parseInt(min || "0", 10) * 60000 +
+    parseInt(sec || "0", 10) * 1000 +
+    parseInt(ms || "0", 10)
+  );
+}

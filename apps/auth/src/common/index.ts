@@ -10,3 +10,5 @@ export * from "./role.guard";
 export * from "./ns.guard";
 export * from "./metadata";
 export * from "./region";
+export * from "./job-result";
+export * from "./fetch.interceptor";

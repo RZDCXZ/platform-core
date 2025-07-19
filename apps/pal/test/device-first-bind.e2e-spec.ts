@@ -222,7 +222,7 @@ describe("device-first-bind (e2e)", () => {
     };
     await createProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
       },
       body: {
         eid: device.eid,

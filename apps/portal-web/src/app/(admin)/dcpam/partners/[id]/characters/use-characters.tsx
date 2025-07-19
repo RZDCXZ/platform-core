@@ -5,12 +5,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
-import { setAccessPolicy } from "@/app/(admin)/dcpam/partners/[id]/characters/action";
+import { setResourcePolicy } from "@/app/(admin)/dcpam/partners/[id]/characters/action";
 import type { SortingState } from "@/components/data-table";
 import { type TableInstaceProps } from "@/components/data-table/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import type {
-  CharacterWithAccessPolicy,
+  CharacterWithResourcePolicy,
   Tag,
   TunedLLM,
 } from "@/features/character";
@@ -28,7 +28,7 @@ import {
 } from "./schema";
 
 interface HookProp {
-  characters: CharacterWithAccessPolicy[];
+  characters: CharacterWithResourcePolicy[];
   tunedLlm: TunedLLM[];
   tags: Tag[];
   scope: string;
@@ -54,12 +54,14 @@ const useHook = ({
   const searchParams = useSearchParams();
 
   const [characterInfo, setCharacterInfo] =
-    useState<CharacterWithAccessPolicy>();
+    useState<CharacterWithResourcePolicy>();
   const [showCharacterInfo, setShowCharacterInfo] = useState(false);
-  const [showAccessPolicyOptionModal, setShowAccessPolicyOptionModal] =
+  const [showResourcePolicyOptionModal, setShowResourcePolicyOptionModal] =
     useState<boolean>(false);
-  const [showAllAccessPolicyOptionModal, setShowAllAccessPolicyOptionModal] =
-    useState(false);
+  const [
+    showAllResourcePolicyOptionModal,
+    setShowAllResourcePolicyOptionModal,
+  ] = useState(false);
   const [showBatchProgressModal, setShowBatchProgressModal] = useState(false);
   const [batchOperationType, setBatchOperationType] = useState<
     "put" | "remove" | undefined
@@ -71,9 +73,9 @@ const useHook = ({
   const [isDisabled, setIsDisabled] = useState<boolean>(false);
 
   useEffect(() => {
-    const listedCount = characters.filter((char) => char.accessPolicy).length;
+    const listedCount = characters.filter((char) => char.resourcePolicy).length;
     const unlistedCount = characters.filter(
-      (char) => !char.accessPolicy,
+      (char) => !char.resourcePolicy,
     ).length;
 
     setIsAllListed(listedCount === characters.length || !characters.length);
@@ -81,7 +83,7 @@ const useHook = ({
   }, [characters]);
 
   const tableInstance =
-    useRef<TableInstaceProps<CharacterWithAccessPolicy>>(null);
+    useRef<TableInstaceProps<CharacterWithResourcePolicy>>(null);
 
   const {
     state: { user },
@@ -113,28 +115,30 @@ const useHook = ({
     [tags],
   );
 
-  const showAccessPolicyOperation = (character?: CharacterWithAccessPolicy) => {
+  const showResourcePolicyOperation = (
+    character?: CharacterWithResourcePolicy,
+  ) => {
     if (isDisabled) {
       return;
     }
     if (character) {
       setCharacterInfo(character);
-      setShowAccessPolicyOptionModal(true);
+      setShowResourcePolicyOptionModal(true);
     } else {
-      setShowAccessPolicyOptionModal(false);
+      setShowResourcePolicyOptionModal(false);
       setCharacterInfo(undefined);
     }
   };
 
-  const showAllAccessPolicyOperation = (operation?: "put" | "remove") => {
+  const showAllResourcePolicyOperation = (operation?: "put" | "remove") => {
     if (operation) {
       setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
       setBatchOperationType(operation);
-      setShowAllAccessPolicyOptionModal(true);
+      setShowAllResourcePolicyOptionModal(true);
     } else {
       setAmount(0);
       setBatchOperationType(undefined);
-      setShowAllAccessPolicyOptionModal(false);
+      setShowAllResourcePolicyOptionModal(false);
     }
   };
 
@@ -142,13 +146,13 @@ const useHook = ({
     if (!characterInfo) {
       return;
     }
-    await setAccessPolicy(characterInfo, scope, partnerId);
-    showAccessPolicyOperation();
+    await setResourcePolicy(characterInfo, partnerId);
+    showResourcePolicyOperation();
   };
 
   const handleSetAllPolicies = () => {
     // 关闭确认对话框，显示进度对话框
-    setShowAllAccessPolicyOptionModal(false);
+    setShowAllResourcePolicyOptionModal(false);
     setShowBatchProgressModal(true);
   };
 
@@ -167,14 +171,14 @@ const useHook = ({
     // 筛选需要处理的角色
     const charactersToProcess =
       batchOperationType === "put"
-        ? currentPageData.filter((character) => !character.accessPolicy)
-        : currentPageData.filter((character) => character.accessPolicy);
+        ? currentPageData.filter((character) => !character.resourcePolicy)
+        : currentPageData.filter((character) => character.resourcePolicy);
 
     return {
       items: charactersToProcess,
-      processItem: async (item: unknown) => {
-        const character = item as CharacterWithAccessPolicy;
-        await setAccessPolicy(character, scope, partnerId);
+      processItem: async (item: unknown, index: number) => {
+        const character = item as CharacterWithResourcePolicy;
+        await setResourcePolicy(character, partnerId, index);
       },
     };
   };
@@ -248,7 +252,7 @@ const useHook = ({
 
   const cancelBatchOperation = () => {
     setBatchOperationType(undefined);
-    setShowAllAccessPolicyOptionModal(false);
+    setShowAllResourcePolicyOptionModal(false);
   };
 
   return {
@@ -270,14 +274,14 @@ const useHook = ({
     setShowCharacterInfo,
     characterInfo,
     setCharacterInfo,
-    showAccessPolicyOptionModal,
-    showAccessPolicyOperation,
+    showResourcePolicyOptionModal,
+    showResourcePolicyOperation,
     handleSetPolicy,
     isAllListed,
     isAllUnlisted,
     isDisabled,
-    showAllAccessPolicyOptionModal,
-    showAllAccessPolicyOperation,
+    showAllResourcePolicyOptionModal,
+    showAllResourcePolicyOperation,
     handleSetAllPolicies,
     showBatchProgressModal,
     closeBatchOperation,

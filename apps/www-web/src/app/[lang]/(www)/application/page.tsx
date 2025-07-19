@@ -1,5 +1,4 @@
 import { t } from "@lingui/macro";
-import { switchLang } from "@repo/i18n";
 import { mergeObject } from "@repo/ts-utils/helpers";
 import ApplicationDownload, {
   ApplicationDownloadMobile,
@@ -8,6 +7,7 @@ import ApplicationIntroduce, {
   ApplicationIntroduceMobile,
 } from "src/components/application-banner/introduce";
 import { Header } from "src/components/header";
+import { switchLang } from "src/lib/i18n";
 
 import { getApplicationData } from "./action";
 

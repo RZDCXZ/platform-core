@@ -1,5 +1,5 @@
 {
-  "hash": "137f6587b06f024add98eaabb436f905722456deea9a01066a9aa8ed42f0e486",
+  "hash": "2a7ba4ce1269251118e84732cbdfc208621653b459bc5a9b30f36d23e587d76d",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -9260,8 +9260,11 @@
             "description": "设备（销售）状态更新时间"
           },
           "salesOrderNo": {
-            "type": "string",
-            "description": "销售订单号"
+            "description": "销售订单号",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "id": {
             "type": "string",
@@ -9471,8 +9474,11 @@
         "type": "object",
         "properties": {
           "salesOrderNo": {
-            "type": "string",
-            "description": "销售订单号"
+            "description": "销售订单号",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },

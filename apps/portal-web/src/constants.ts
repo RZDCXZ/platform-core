@@ -28,7 +28,7 @@ export const userErrCodes: Record<string, string> = {
   DUPLICATE_SCOPE_EMAIL: "邮箱已存在,请重新输入",
 };
 export const namespaceErrCodes: Record<string, string> = {
-  DUPLICATE_KEY_PARENT: "ID 重复",
+  DUPLICATE_KEY_PARENT: "部门简称重复",
 };
 export const resellerErrCodes: Record<string, string> = {
   DUPLICATE_NAME_BU: "经销商名已存在,请重新输入",

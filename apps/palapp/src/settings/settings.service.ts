@@ -1,8 +1,4 @@
-import {
-  getProject,
-  getProjectGear,
-  getProjectGearBySn,
-} from "@haivivi/aiot-sdk-ts-fetch";
+import { getProject, getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { Injectable } from "@nestjs/common";
 
 import { settings } from "src/config";
@@ -15,7 +11,7 @@ export class SettingsService {
   async getProjectSettings(): Promise<ProjectSettings> {
     const projectRes = await getProject({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
       },
     });
     return {
@@ -26,8 +22,8 @@ export class SettingsService {
   async getGearSettingsById(gearId: string): Promise<GearSettings> {
     const gearRes = await getProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
-        gearId,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: gearId,
       },
     });
     return {
@@ -36,12 +32,10 @@ export class SettingsService {
   }
 
   async getGearSettingsBySn(gearSn: string): Promise<GearSettings> {
-    const gearRes = await getProjectGearBySn({
+    const gearRes = await getProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
-      },
-      body: {
-        sn: gearSn,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: `sn:${gearSn}`,
       },
     });
     return {

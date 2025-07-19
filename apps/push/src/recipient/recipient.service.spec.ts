@@ -19,11 +19,12 @@ import { UpdateRecipientDto } from "./dto/update-recipient.dto";
 import { Recipient, RecipientSchema } from "./entities/recipient.entity";
 import { RecipientService } from "./recipient.service";
 
-const mockProject = (projectKey: string): CreateProjectDto => ({
-  projectKey,
+const mockProject = (key: string): CreateProjectDto => ({
+  key,
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
+  bundleId: faker.string.uuid(),
   status: ProjectStatus.ENABLED,
   createBy: new ObjectId().toString(),
 });
@@ -143,6 +144,46 @@ describe("RecipientService", () => {
       expect(updated).toBeDefined();
       expect(updated?.phone).toBe(updateDto.phone);
     });
+
+    it("should update recipient with empty phone", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const updateDto: UpdateRecipientDto = {
+        phone: "",
+      };
+      const updated = await recipientService.update(recipient.id, updateDto);
+
+      expect(updated).toBeDefined();
+      expect(updated?.phone).toBe(undefined);
+    });
+
+    it("should update recipient without phone field", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const updateDto: UpdateRecipientDto = {
+        email: faker.internet.email(),
+      };
+      const updated = await recipientService.update(recipient.id, updateDto);
+
+      expect(updated).toBeDefined();
+      expect(updated?.email).toBe(updateDto.email);
+    });
+
+    it("should return null for non-existent recipient", async () => {
+      const updateDto: UpdateRecipientDto = {
+        phone: faker.phone.number(),
+      };
+      const updated = await recipientService.update(
+        new ObjectId().toString(),
+        updateDto,
+      );
+
+      expect(updated).toBeNull();
+    });
   });
 
   describe("listRecipient", () => {
@@ -200,6 +241,26 @@ describe("RecipientService", () => {
       recipients = await recipientService.list({ onlyDeleted: true });
       expect(recipients).toHaveLength(1);
     });
+
+    it("should handle empty query", async () => {
+      const recipients = await recipientService.list({});
+      expect(recipients).toBeDefined();
+      expect(recipients).toHaveLength(0);
+    });
+
+    it("should handle pagination", async () => {
+      const project = await projectService.create(mockProject("key"));
+      for (let i = 0; i < 10; i++) {
+        await recipientService.create(mockRecipient(project.id));
+      }
+
+      const recipients = await recipientService.list({
+        _limit: 5,
+        _offset: 2,
+      });
+      expect(recipients).toBeDefined();
+      expect(recipients).toHaveLength(5);
+    });
   });
 
   describe("countRecipient", () => {
@@ -212,6 +273,33 @@ describe("RecipientService", () => {
       const count = await recipientService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
+    });
+
+    it("should count with filters", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const recipient1 = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      await recipientService.create(mockRecipient(project.id));
+      await recipientService.create(mockRecipient(project.id));
+
+      await recipientService.delete(recipient1.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+
+      const count = await recipientService.count({});
+      expect(count).toBe(2);
+
+      const countWithDeleted = await recipientService.count({
+        withDeleted: true,
+      });
+      expect(countWithDeleted).toBe(3);
+
+      const countOnlyDeleted = await recipientService.count({
+        onlyDeleted: true,
+      });
+      expect(countOnlyDeleted).toBe(1);
     });
   });
 
@@ -231,6 +319,35 @@ describe("RecipientService", () => {
       );
       expect(found).toBeNull();
     });
+
+    it("should get recipient by property:value format", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const created = await recipientService.create(mockRecipient(project.id));
+      const found = await recipientService.get(`email:${created.email}`);
+
+      expect(found).toBeDefined();
+      expect(found?.email).toBe(created.email);
+    });
+
+    it("should return null for invalid search criteria", async () => {
+      const found = await recipientService.get("invalid-format");
+      expect(found).toBeNull();
+    });
+
+    it("should return null for malformed prop:value format", async () => {
+      const found = await recipientService.get("malformed:prop:value");
+      expect(found).toBeNull();
+    });
+
+    it("should return null for empty search criteria", async () => {
+      const found = await recipientService.get("");
+      expect(found).toBeNull();
+    });
+
+    it("should return null for non-existent property:value", async () => {
+      const found = await recipientService.get("email:nonexistent@test.com");
+      expect(found).toBeNull();
+    });
   });
 
   describe("deleteRecipient", () => {
@@ -246,6 +363,14 @@ describe("RecipientService", () => {
 
       const deleted = await recipientModel.findById(recipient.id);
       expect(deleted?.deleteAt).toBeDefined();
+    });
+
+    it("should return null for non-existent recipient", async () => {
+      const result = await recipientService.delete(new ObjectId().toString(), {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+      expect(result).toBeNull();
     });
   });
 
@@ -268,6 +393,156 @@ describe("RecipientService", () => {
       expect(restored).toBeDefined();
       expect(restored?.deleteAt).toBeUndefined();
       expect(restored?.deleteBy).toBeUndefined();
+    });
+
+    it("should throw PreconditionFailedException when recipient is not deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+
+      await expect(recipientService.restore(recipient.id)).rejects.toThrow();
+    });
+
+    it("should throw PreconditionFailedException when recipient is not found", async () => {
+      await expect(
+        recipientService.restore(new ObjectId().toString()),
+      ).rejects.toThrow();
+    });
+
+    it("should throw PreconditionFailedException when recipient has no deleteBy", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+
+      // Manually set deleteAt but not deleteBy
+      await recipientModel.findByIdAndUpdate(recipient.id, {
+        deleteAt: new Date(),
+      });
+
+      await expect(recipientService.restore(recipient.id)).rejects.toThrow();
+    });
+
+    it("should throw PreconditionFailedException when recipient has no deleteAt", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const recipient = await recipientService.create(
+        mockRecipient(project.id),
+      );
+
+      // Manually set deleteBy but not deleteAt
+      await recipientModel.findByIdAndUpdate(recipient.id, {
+        deleteBy: new ObjectId().toString(),
+      });
+
+      await expect(recipientService.restore(recipient.id)).rejects.toThrow();
+    });
+  });
+
+  describe("getAllByProjectId", () => {
+    it("should get all recipients by project id", async () => {
+      const project1 = await projectService.create(mockProject("key1"));
+      const project2 = await projectService.create(mockProject("key2"));
+
+      // Create recipients for project1
+      await recipientService.create(mockRecipient(project1.id));
+      await recipientService.create(mockRecipient(project1.id));
+
+      // Create recipient for project2
+      await recipientService.create(mockRecipient(project2.id));
+
+      const recipients = await recipientService.getAllByProjectId(project1.id);
+      expect(recipients).toHaveLength(2);
+      recipients.forEach((recipient) => {
+        expect(recipient.project.id).toBe(project1.id);
+      });
+    });
+
+    it("should not return deleted recipients", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const recipient1 = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const recipient2 = await recipientService.create(
+        mockRecipient(project.id),
+      );
+
+      // Delete one recipient
+      await recipientService.delete(recipient1.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+
+      const recipients = await recipientService.getAllByProjectId(project.id);
+      expect(recipients).toHaveLength(1);
+      expect(recipients[0]?.id).toBe(recipient2.id);
+    });
+
+    it("should return empty array for non-existent project", async () => {
+      const recipients = await recipientService.getAllByProjectId(
+        new ObjectId().toString(),
+      );
+      expect(recipients).toHaveLength(0);
+    });
+  });
+
+  describe("getByIds", () => {
+    it("should get recipients by ids", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const recipient1 = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const recipient2 = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const recipient3 = await recipientService.create(
+        mockRecipient(project.id),
+      );
+
+      const recipients = await recipientService.getByIds([
+        recipient1.id,
+        recipient3.id,
+      ]);
+      expect(recipients).toHaveLength(2);
+      expect(recipients.map((r) => r.id)).toContain(recipient1.id);
+      expect(recipients.map((r) => r.id)).toContain(recipient3.id);
+      expect(recipients.map((r) => r.id)).not.toContain(recipient2.id);
+    });
+
+    it("should not return deleted recipients", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const recipient1 = await recipientService.create(
+        mockRecipient(project.id),
+      );
+      const recipient2 = await recipientService.create(
+        mockRecipient(project.id),
+      );
+
+      // Delete one recipient
+      await recipientService.delete(recipient1.id, {
+        deleteAt: new Date(),
+        deleteBy: new ObjectId().toString(),
+      });
+
+      const recipients = await recipientService.getByIds([
+        recipient1.id,
+        recipient2.id,
+      ]);
+      expect(recipients).toHaveLength(1);
+      expect(recipients[0]?.id).toBe(recipient2.id);
+    });
+
+    it("should return empty array for non-existent ids", async () => {
+      const recipients = await recipientService.getByIds([
+        new ObjectId().toString(),
+        new ObjectId().toString(),
+      ]);
+      expect(recipients).toHaveLength(0);
+    });
+
+    it("should return empty array for empty ids array", async () => {
+      const recipients = await recipientService.getByIds([]);
+      expect(recipients).toHaveLength(0);
     });
   });
 });

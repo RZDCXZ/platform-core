@@ -5,6 +5,7 @@ import {
   listAllNamespaces,
   listAllProducts,
   listAllScopes,
+  getPartnerResourcePolicies,
 } from "@/app/(admin)/partners/action";
 import { PageTitle } from "@/components/page-title/page-title";
 import { settings } from "@/config";
@@ -37,6 +38,9 @@ async function EditPartnerPage(props: { params: Promise<{ id: string }> }) {
   const { data: scopes = [] } = await listAllScopes();
   const { data: namespaces = [] } = await listAllNamespaces();
   const { data: products = [] } = await listAllProducts();
+  const { data: selectedProducts = [] } = await getPartnerResourcePolicies(
+    params.id,
+  );
 
   return (
     <div>
@@ -64,6 +68,7 @@ async function EditPartnerPage(props: { params: Promise<{ id: string }> }) {
           products={products}
           roles={roles}
           scopes={scopes}
+          selectedProducts={selectedProducts}
         >
           <EditPartner />
         </EditPartnerProvider>

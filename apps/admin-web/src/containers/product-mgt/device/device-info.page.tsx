@@ -29,7 +29,9 @@ const DeviceInfoPage: React.FC = () => {
           <Descriptions.Item label="库存状态">
             {toDeviceStockStatusText(get(device, 'stockState.status'))}
           </Descriptions.Item>
-          <Descriptions.Item label="订单号">{get(device, 'salesOrderNo', '--')}</Descriptions.Item>
+          <Descriptions.Item label="订单号">
+            {device.salesOrderNo && device.salesOrderNo.length > 0 ? device.salesOrderNo.join(',') : '--'}
+          </Descriptions.Item>
           <Descriptions.Item label="IMEI">
             {device.imei && device.imei.length > 0 ? device.imei.join(', ') : '--'}
           </Descriptions.Item>

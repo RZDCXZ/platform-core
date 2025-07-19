@@ -244,7 +244,7 @@ export class DataAggregationService {
     // gear
     const resp = await countProjectGears({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
       },
       query: {
         firstSeenAt_gte: start.toDate(),

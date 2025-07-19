@@ -36,7 +36,11 @@ export class FigurineService {
       ...createDto,
       character: character.id,
     });
-    return await createdFigurine.save();
+    //创建小塑像
+    const figurine = await createdFigurine.save();
+    await this.characterService.updateFigurineCount(character.id, 1);
+
+    return figurine;
   }
 
   count(query: ListFigurineQuery): Promise<number> {
@@ -90,7 +94,16 @@ export class FigurineService {
       .exec();
   }
 
-  delete(id: string) {
-    return this.figurineModel.findByIdAndDelete(id).exec();
+  /**
+   * 删除小塑像
+   * 删除小塑像时会更新角色的小塑像数量
+   * @param id
+   * @param count
+   * @returns
+   */
+  async delete(id: string) {
+    const figurine = await this.figurineModel.findByIdAndDelete(id).exec();
+    await this.characterService.updateFigurineCount(figurine.character.id, -1);
+    return figurine;
   }
 }

@@ -9,10 +9,69 @@ export type Acl = {
      * 报告的用户范围
      */
     namespaces?: Array<(string)>;
+};
+
+export type AssignToDigitalContentDraftDto = {
+    assignTo: string;
+};
+
+export type AudioTrackMetadata = {
     /**
-     * 产品数据范围
+     * 标题
      */
-    products?: Array<(string)>;
+    title?: string;
+    /**
+     * 作者
+     */
+    author?: string;
+    /**
+     * 歌词
+     */
+    lyrics?: string;
+    /**
+     * 分类
+     */
+    genre?: string;
+    /**
+     * 封面图url
+     */
+    coverUrl?: string;
+    /**
+     * 发布时间
+     */
+    publishTime?: string;
+    /**
+     * 专辑
+     */
+    albumName?: string;
+    /**
+     * 播放开始时间，单位是毫秒（ms），大于等于 0
+     */
+    cutPrefixMillisec?: number;
+    /**
+     * 播放结束时间，单位是毫秒（ms），大于等于 0
+     */
+    cutSuffixMillisec?: number;
+    /**
+     * 总时长，单位是毫秒（ms），大于等于 0
+     */
+    durationMillisec?: number;
+};
+
+export type CreateDigitalContentDraftDto = {
+    type: DigitalContentDraftType;
+    /**
+     * 数字内容名称
+     */
+    title?: string;
+    /**
+     * 文件 URL
+     */
+    url: string;
+    /**
+     * 音轨类型的数字内容元数据
+     */
+    audioTrackMetadata?: (AudioTrackMetadata);
 };
 
 export type CreateERPSyncRecordDto = {
@@ -117,6 +176,91 @@ export type CreateResourceLabelDto = {
      */
     color?: string;
 };
+
+export type CreateResourcePolicyDto = {
+    scopeLevel: ResourcePolicyScopeLevel;
+    resourceType: ResourcePolicyResourceType;
+    /**
+     * 显示名称
+     */
+    displayName?: string;
+    /**
+     * 标题
+     */
+    title?: string;
+    /**
+     * 范围
+     */
+    scope: string;
+    /**
+     * 资源
+     */
+    resource: string;
+    displayOrder: number;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 缩略图
+     */
+    thumbnail?: string;
+};
+
+export type DigitalContentDraft = {
+    status?: DigitalContentDraftStatus;
+    type: DigitalContentDraftType;
+    /**
+     * 数字内容名称
+     */
+    title?: string;
+    /**
+     * 文件 URL
+     */
+    url: string;
+    /**
+     * 备注
+     */
+    annotation?: string;
+    /**
+     * 被分配人 ID
+     */
+    assignTo?: string;
+    /**
+     * 音轨类型的数字内容元数据
+     */
+    audioTrackMetadata?: (AudioTrackMetadata);
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+/**
+ * 状态
+ */
+export type DigitalContentDraftStatus = 'PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED';
+
+/**
+ * 类型
+ */
+export type DigitalContentDraftType = 'AUDIO_TRACK';
 
 export type ERPSyncRecord = {
     source: SyncSource;
@@ -449,6 +593,119 @@ export type ResourceLabel = {
     updateBy?: string;
 };
 
+export type ResourcePolicy = {
+    scopeLevel: ResourcePolicyScopeLevel;
+    resourceType: ResourcePolicyResourceType;
+    /**
+     * 显示名称
+     */
+    displayName: string;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 范围
+     */
+    scope: string;
+    /**
+     * 资源
+     */
+    resource: string;
+    displayOrder: number;
+    /**
+     * 筛选参数
+     */
+    filters?: Array<(string)>;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 缩略图
+     */
+    thumbnail?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+export type ResourcePolicyListResult = {
+    scopeLevel: ResourcePolicyScopeLevel;
+    resourceType: ResourcePolicyResourceType;
+    character?: {
+        [key: string]: unknown;
+    };
+    deviceSeries?: {
+        [key: string]: unknown;
+    };
+    product?: {
+        [key: string]: unknown;
+    };
+    reseller?: {
+        [key: string]: unknown;
+    };
+    id?: string;
+    createAt?: Date;
+    updateAt?: Date;
+    /**
+     * 显示名称
+     */
+    displayName: string;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 范围
+     */
+    scope: string;
+    /**
+     * 资源
+     */
+    resource: string;
+    displayOrder: number;
+    /**
+     * 筛选参数
+     */
+    filters?: Array<(string)>;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 缩略图
+     */
+    thumbnail?: string;
+};
+
+/**
+ * 资源类型
+ */
+export type ResourcePolicyResourceType = 'DEVICE_SERIES' | 'PRODUCT' | 'RESELLER' | 'CHARACTER';
+
+/**
+ * 范围层级
+ */
+export type ResourcePolicyScopeLevel = 'PARTNER';
+
 export type Store = {
     outboundType: OutboundType;
     name: string;
@@ -487,6 +744,21 @@ export type SyncSource = 'WDT';
  * 同步状态
  */
 export type SyncStatus = 'PENDING' | 'SYNCING' | 'SUCCESS' | 'FAILED';
+
+export type UpdateDigitalContentDraftDto = {
+    /**
+     * 数字内容名称
+     */
+    title?: string;
+    /**
+     * 备注
+     */
+    annotation?: string;
+    /**
+     * 音轨类型的数字内容元数据
+     */
+    audioTrackMetadata?: (AudioTrackMetadata);
+};
 
 export type UpdateERPSyncRecordDto = {
     source?: SyncSource;
@@ -598,6 +870,40 @@ export type UpdateResourceLabelDto = {
      */
     color?: string;
     partnerId?: string;
+};
+
+export type UpdateResourcePolicyDto = {
+    scopeLevel?: ResourcePolicyScopeLevel;
+    resourceType?: ResourcePolicyResourceType;
+    /**
+     * 范围
+     */
+    scope?: string;
+    /**
+     * 资源
+     */
+    resource?: string;
+    displayOrder?: number;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 缩略图
+     */
+    thumbnail?: string;
+    /**
+     * 显示名称
+     */
+    displayName?: string;
+    /**
+     * 标题
+     */
+    title?: string;
+};
+
+export type UpdateStatusDto = {
+    status: DigitalContentDraftStatus;
 };
 
 export type UpsertPortalAdDto = {
@@ -1049,6 +1355,152 @@ export type DeleteResourceResponse = (void);
 
 export type DeleteResourceError = unknown;
 
+export type CreateResourcePolicyData = {
+    body: CreateResourcePolicyDto;
+};
+
+export type CreateResourcePolicyResponse = (ResourcePolicy);
+
+export type CreateResourcePolicyError = unknown;
+
+export type ListResourcePolicyData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 排序值大于
+         */
+        displayOrder_gt?: number;
+        /**
+         * 排序值大于等于
+         */
+        displayOrder_gte?: number;
+        /**
+         * 排序值小于
+         */
+        displayOrder_lt?: number;
+        /**
+         * 排序值小于等于
+         */
+        displayOrder_lte?: number;
+        /**
+         * filters数组的过滤条件，mongodb查询语句的json字符串
+         */
+        filters?: string;
+        /**
+         * 是否对resource进行populate
+         */
+        populate?: boolean;
+        /**
+         * 资源
+         */
+        resource?: string;
+        /**
+         * 资源类型
+         */
+        resourceType?: ResourcePolicyResourceType;
+        /**
+         * scopes查询，每个元素格式为scopeLevel:scope
+         */
+        scopes?: Array<(string)>;
+        /**
+         * title 模糊查询
+         */
+        title_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListResourcePolicyResponse = (Array<ResourcePolicyListResult>);
+
+export type ListResourcePolicyError = unknown;
+
+export type GetResourcePolicyData = {
+    path: {
+        id: string;
+    };
+};
+
+export type GetResourcePolicyResponse = (ResourcePolicy);
+
+export type GetResourcePolicyError = unknown;
+
+export type UpdateResourcePolicyData = {
+    body: UpdateResourcePolicyDto;
+    path: {
+        id: string;
+    };
+};
+
+export type UpdateResourcePolicyResponse = (ResourcePolicy);
+
+export type UpdateResourcePolicyError = unknown;
+
+export type DeleteResourcePolicyData = {
+    path: {
+        id: string;
+    };
+};
+
+export type DeleteResourcePolicyResponse = (void);
+
+export type DeleteResourcePolicyError = unknown;
+
+export type SyncResourcePolicyData = {
+    path: {
+        resourcePolicyId: string;
+    };
+};
+
+export type SyncResourcePolicyResponse = (void);
+
+export type SyncResourcePolicyError = unknown;
+
 export type CreateErpSyncRecordData = {
     body: CreateERPSyncRecordDto;
 };
@@ -1145,6 +1597,145 @@ export type DeleteErpSyncRecordData = {
 export type DeleteErpSyncRecordResponse = (void);
 
 export type DeleteErpSyncRecordError = unknown;
+
+export type CreateDigitalContentDraftData = {
+    body: CreateDigitalContentDraftDto;
+};
+
+export type CreateDigitalContentDraftResponse = (DigitalContentDraft);
+
+export type CreateDigitalContentDraftError = unknown;
+
+export type ListDigitalContentDraftData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 被分配人 ID
+         */
+        assignTo?: string;
+        /**
+         * 作者
+         */
+        author?: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 状态筛选，支持多个值。格式: status[]=PENDING&status[]=ASSIGNED 或 status=ASSIGNED
+         */
+        status?: Array<('PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED' | 'EMTPY')>;
+        /**
+         * 数字内容名称
+         */
+        title?: string;
+        /**
+         * 标题模糊搜索
+         */
+        title_like?: string;
+        /**
+         * 类型筛选，支持多个值。格式: type[]=AUDIO_TRACK&type[]=OTHER 或 type=AUDIO_TRACK
+         */
+        type?: Array<('AUDIO_TRACK')>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListDigitalContentDraftResponse = (Array<DigitalContentDraft>);
+
+export type ListDigitalContentDraftError = unknown;
+
+export type GetDigitalContentDraftData = {
+    path: {
+        digitalContentDraftId: string;
+    };
+};
+
+export type GetDigitalContentDraftResponse = (DigitalContentDraft);
+
+export type GetDigitalContentDraftError = unknown;
+
+export type UpdateDigitalContentDraftData = {
+    body: UpdateDigitalContentDraftDto;
+    path: {
+        digitalContentDraftId: string;
+    };
+};
+
+export type UpdateDigitalContentDraftResponse = (DigitalContentDraft);
+
+export type UpdateDigitalContentDraftError = unknown;
+
+export type DeleteDigitalContentDraftData = {
+    path: {
+        digitalContentDraftId: string;
+    };
+};
+
+export type DeleteDigitalContentDraftResponse = (void);
+
+export type DeleteDigitalContentDraftError = unknown;
+
+export type UpdateDigitalContentDraftStatusData = {
+    body: UpdateStatusDto;
+    path: {
+        digitalContentDraftId: string;
+    };
+};
+
+export type UpdateDigitalContentDraftStatusResponse = (DigitalContentDraft);
+
+export type UpdateDigitalContentDraftStatusError = unknown;
+
+export type AssignDigitalContentDraftData = {
+    body: AssignToDigitalContentDraftDto;
+    path: {
+        digitalContentDraftId: string;
+    };
+};
+
+export type AssignDigitalContentDraftResponse = (DigitalContentDraft);
+
+export type AssignDigitalContentDraftError = unknown;
 
 export type GetPortalBaseinfoResponseTransformer = (data: any) => Promise<GetPortalBaseinfoResponse>;
 
@@ -1391,6 +1982,60 @@ export const UpdateResourceResponseTransformer: UpdateResourceResponseTransforme
     return data;
 };
 
+export type CreateResourcePolicyResponseTransformer = (data: any) => Promise<CreateResourcePolicyResponse>;
+
+export type ResourcePolicyModelResponseTransformer = (data: any) => ResourcePolicy;
+
+export const ResourcePolicyModelResponseTransformer: ResourcePolicyModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateResourcePolicyResponseTransformer: CreateResourcePolicyResponseTransformer = async (data) => {
+    ResourcePolicyModelResponseTransformer(data);
+    return data;
+};
+
+export type ListResourcePolicyResponseTransformer = (data: any) => Promise<ListResourcePolicyResponse>;
+
+export type ResourcePolicyListResultModelResponseTransformer = (data: any) => ResourcePolicyListResult;
+
+export const ResourcePolicyListResultModelResponseTransformer: ResourcePolicyListResultModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListResourcePolicyResponseTransformer: ListResourcePolicyResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(ResourcePolicyListResultModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetResourcePolicyResponseTransformer = (data: any) => Promise<GetResourcePolicyResponse>;
+
+export const GetResourcePolicyResponseTransformer: GetResourcePolicyResponseTransformer = async (data) => {
+    ResourcePolicyModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateResourcePolicyResponseTransformer = (data: any) => Promise<UpdateResourcePolicyResponse>;
+
+export const UpdateResourcePolicyResponseTransformer: UpdateResourcePolicyResponseTransformer = async (data) => {
+    ResourcePolicyModelResponseTransformer(data);
+    return data;
+};
+
 export type CreateErpSyncRecordResponseTransformer = (data: any) => Promise<CreateErpSyncRecordResponse>;
 
 export type ERPSyncRecordModelResponseTransformer = (data: any) => ERPSyncRecord;
@@ -1430,5 +2075,61 @@ export type UpdateErpSyncRecordResponseTransformer = (data: any) => Promise<Upda
 
 export const UpdateErpSyncRecordResponseTransformer: UpdateErpSyncRecordResponseTransformer = async (data) => {
     ERPSyncRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateDigitalContentDraftResponseTransformer = (data: any) => Promise<CreateDigitalContentDraftResponse>;
+
+export type DigitalContentDraftModelResponseTransformer = (data: any) => DigitalContentDraft;
+
+export const DigitalContentDraftModelResponseTransformer: DigitalContentDraftModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateDigitalContentDraftResponseTransformer: CreateDigitalContentDraftResponseTransformer = async (data) => {
+    DigitalContentDraftModelResponseTransformer(data);
+    return data;
+};
+
+export type ListDigitalContentDraftResponseTransformer = (data: any) => Promise<ListDigitalContentDraftResponse>;
+
+export const ListDigitalContentDraftResponseTransformer: ListDigitalContentDraftResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(DigitalContentDraftModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetDigitalContentDraftResponseTransformer = (data: any) => Promise<GetDigitalContentDraftResponse>;
+
+export const GetDigitalContentDraftResponseTransformer: GetDigitalContentDraftResponseTransformer = async (data) => {
+    DigitalContentDraftModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateDigitalContentDraftResponseTransformer = (data: any) => Promise<UpdateDigitalContentDraftResponse>;
+
+export const UpdateDigitalContentDraftResponseTransformer: UpdateDigitalContentDraftResponseTransformer = async (data) => {
+    DigitalContentDraftModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateDigitalContentDraftStatusResponseTransformer = (data: any) => Promise<UpdateDigitalContentDraftStatusResponse>;
+
+export const UpdateDigitalContentDraftStatusResponseTransformer: UpdateDigitalContentDraftStatusResponseTransformer = async (data) => {
+    DigitalContentDraftModelResponseTransformer(data);
+    return data;
+};
+
+export type AssignDigitalContentDraftResponseTransformer = (data: any) => Promise<AssignDigitalContentDraftResponse>;
+
+export const AssignDigitalContentDraftResponseTransformer: AssignDigitalContentDraftResponseTransformer = async (data) => {
+    DigitalContentDraftModelResponseTransformer(data);
     return data;
 };

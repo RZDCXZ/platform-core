@@ -46,6 +46,12 @@ export const smsTemplateSearchItems: SearchFormItem[] = [
     element: <DeleteStatusSelect placeholder="请选择" allowClear defaultfirst={undefined} />,
   },
   {
+    label: '短信签名 ID',
+    name: 'smsSignatureId',
+    element: <Input placeholder="请输入短信签名 ID" allowClear />,
+    rules: [{ validator: validateMongoId, message: '请输入有效的ID' }],
+  },
+  {
     label: '创建时间',
     name: 'createAt',
     element: (

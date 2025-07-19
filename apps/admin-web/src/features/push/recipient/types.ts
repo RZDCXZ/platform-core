@@ -38,6 +38,10 @@ export type Recipient = {
    */
   email?: string;
   /**
+   * 语言
+   */
+  lang?: Array<string>;
+  /**
    * Entity id
    */
   id: string;
@@ -84,6 +88,10 @@ export interface CreateRecipientDto {
    * 电子邮箱
    */
   email?: string;
+  /**
+   * 语言
+   */
+  lang?: Array<string>;
 }
 
 export interface ListRecipientQuery {
@@ -102,4 +110,5 @@ export type UpdateRecipientDto = {
   projectId?: string;
   userId?: string;
   email?: string;
+  lang?: Array<string>;
 };

@@ -1,3 +1,5 @@
+import { getQueueToken } from "@nestjs/bull";
+import { JwtService } from "@nestjs/jwt";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
@@ -5,6 +7,8 @@ import { connect, Connection, Model } from "mongoose";
 
 import { Role } from "src/common/role.guard";
 import { settings } from "src/config";
+import { JOB_SYNC_RECIPIENT } from "src/config/constants";
+import { NamespaceService } from "src/namespace/namespace.service";
 import { UserService } from "src/user";
 import { User, UserSchema } from "src/user/entities/user.entity";
 
@@ -43,6 +47,25 @@ describe("SessionService", () => {
         {
           provide: getModelToken(User.name),
           useValue: userModel,
+        },
+        {
+          provide: JwtService,
+          useValue: {
+            sign: jest.fn(),
+            verify: jest.fn(),
+          },
+        },
+        {
+          provide: getQueueToken(JOB_SYNC_RECIPIENT),
+          useValue: {
+            add: jest.fn(),
+          },
+        },
+        {
+          provide: NamespaceService,
+          useValue: {
+            getByFullPath: jest.fn(),
+          },
         },
       ],
     }).compile();

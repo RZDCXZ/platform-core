@@ -14,9 +14,23 @@ import { UpdateDeviceDto } from "./update-device.dto";
 const sortParams = getSortParams({});
 
 export class ListDeviceQuery extends IntersectionType(
-  PickType(UpdateDeviceDto, ["projectId", "userId", "providerId"]),
+  PickType(UpdateDeviceDto, ["userId"]),
   OmitType(QueryDto, ["_sort"]),
 ) {
+  /**
+   * 项目ID
+   */
+  @IsOptional()
+  @IsMongoId()
+  projectId?: string;
+
+  /**
+   * 服务商ID
+   */
+  @IsOptional()
+  @IsMongoId()
+  providerId?: string;
+
   /**
    * 按id筛选
    */

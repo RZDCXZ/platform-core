@@ -20,6 +20,7 @@ export class ListSMSTemplateQuery extends IntersectionType(
     "provider",
     "name",
     "providerTemplateId",
+    "smsSignature",
   ]),
   OmitType(QueryDto, ["_sort"]),
 ) {

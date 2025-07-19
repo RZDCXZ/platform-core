@@ -13,6 +13,7 @@ const FigurineInfoPage: React.FC = () => {
     <PageBox>
       <Card title="基本信息">
         <Descriptions column={1}>
+          <Descriptions.Item label="小塑像名称">{figurine.name ?? '--'}</Descriptions.Item>
           <Descriptions.Item label="小塑像形象">
             <MediaAssetsDisplay assets={figurine?.figure} />
           </Descriptions.Item>

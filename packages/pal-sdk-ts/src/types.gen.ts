@@ -419,6 +419,10 @@ export type Character = {
      */
     triggerCount?: number;
     /**
+     * 小塑像总数
+     */
+    figurineCount?: number;
+    /**
      * Entity id
      */
     id: string;
@@ -1158,6 +1162,10 @@ export type CreateFigurineDto = {
      * 封面
      */
     cover?: (MediaAssets);
+    /**
+     * 小塑像名称
+     */
+    name?: string;
 };
 
 export type CreateGearCheckInRecordDto = {
@@ -2284,6 +2292,10 @@ export type Figurine = {
      * 头像
      */
     avatar?: (MediaAssets);
+    /**
+     * 小塑像名称
+     */
+    name?: string;
     /**
      * Entity id
      */
@@ -4014,6 +4026,10 @@ export type UpdateFigurineDto = {
      * 头像
      */
     avatar?: (MediaAssets);
+    /**
+     * 小塑像名称
+     */
+    name?: string;
 };
 
 export type UpdateInvitationDto = {
@@ -10465,6 +10481,10 @@ export type ListFigurineData = {
          * 按Id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 小塑像名称 模糊查询
+         */
+        name_like?: string;
         /**
          * 更新时间大于该时间
          */

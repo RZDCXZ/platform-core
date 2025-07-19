@@ -422,20 +422,6 @@ export type GearWifiStore = {
     list?: Array<WifiStore>;
 };
 
-export type GetGearByEidDto = {
-    /**
-     * 设备唯一标识
-     */
-    eid: string;
-};
-
-export type GetGearBySnDto = {
-    /**
-     * SN
-     */
-    sn: string;
-};
-
 export type HealthCheckResult = {
     message: string;
 };
@@ -729,9 +715,9 @@ export type ListProjectsError = unknown;
 export type GetProjectData = {
     path: {
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
 };
 
@@ -743,9 +729,9 @@ export type UpdateProjectData = {
     body: UpdateProjectDto;
     path: {
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
 };
 
@@ -756,9 +742,9 @@ export type UpdateProjectError = unknown;
 export type DeleteProjectData = {
     path: {
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
 };
 
@@ -770,9 +756,9 @@ export type CreateProjectGearData = {
     body: CreateGearDto;
     path: {
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
 };
 
@@ -783,9 +769,9 @@ export type CreateProjectGearError = unknown;
 export type ListProjectGearsData = {
     path: {
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
     query?: {
         /**
@@ -879,9 +865,9 @@ export type ListProjectGearsError = unknown;
 export type CountProjectGearsData = {
     path: {
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
     query?: {
         /**
@@ -959,9 +945,9 @@ export type CountProjectGearsError = unknown;
 export type CountProjectGearsByScopeData = {
     path: {
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
     query?: {
         /**
@@ -1039,13 +1025,13 @@ export type CountProjectGearsByScopeError = unknown;
 export type GetProjectGearData = {
     path: {
         /**
-         * Gear id
+         * Gear search criteria
          */
-        gearId: string;
+        gearSearchCriteria: string;
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
 };
 
@@ -1056,11 +1042,14 @@ export type GetProjectGearError = unknown;
 export type UpdateProjectGearData = {
     body: UpdateGearDto;
     path: {
-        gearId: string;
         /**
-         * Project key or id
+         * Gear search criteria
          */
-        projectKeyOrId: string;
+        gearSearchCriteria: string;
+        /**
+         * Project search criteria
+         */
+        projectSearchCriteria: string;
     };
 };
 
@@ -1070,11 +1059,14 @@ export type UpdateProjectGearError = unknown;
 
 export type DeleteProjectGearData = {
     path: {
-        gearId: string;
         /**
-         * Project key or id
+         * Gear search criteria
          */
-        projectKeyOrId: string;
+        gearSearchCriteria: string;
+        /**
+         * Project search criteria
+         */
+        projectSearchCriteria: string;
     };
 };
 
@@ -1082,45 +1074,16 @@ export type DeleteProjectGearResponse = (void);
 
 export type DeleteProjectGearError = unknown;
 
-export type GetProjectGearByEidData = {
-    body: GetGearByEidDto;
-    path: {
-        /**
-         * Project key or id
-         */
-        projectKeyOrId: string;
-    };
-};
-
-export type GetProjectGearByEidResponse = (Gear | {
-    [key: string]: unknown;
-});
-
-export type GetProjectGearByEidError = unknown;
-
-export type GetProjectGearBySnData = {
-    body: GetGearBySnDto;
-    path: {
-        /**
-         * Project key or id
-         */
-        projectKeyOrId: string;
-    };
-};
-
-export type GetProjectGearBySnResponse = (Gear | {
-    [key: string]: unknown;
-});
-
-export type GetProjectGearBySnError = unknown;
-
 export type GetGearStateData = {
     path: {
-        gearId: string;
         /**
-         * Project key or id
+         * Gear search criteria
          */
-        projectKeyOrId: string;
+        gearSearchCriteria: string;
+        /**
+         * Project search criteria
+         */
+        projectSearchCriteria: string;
     };
 };
 
@@ -1131,9 +1094,13 @@ export type GetGearStateError = unknown;
 export type CreateGearSignTokenData = {
     path: {
         /**
-         * Project key or id
+         * Gear search criteria
          */
-        projectKeyOrId: string;
+        gearSearchCriteria: string;
+        /**
+         * Project search criteria
+         */
+        projectSearchCriteria: string;
     };
 };
 
@@ -1144,9 +1111,13 @@ export type CreateGearSignTokenError = unknown;
 export type ResetSessionData = {
     path: {
         /**
-         * Project key or id
+         * Gear search criteria
          */
-        projectKeyOrId: string;
+        gearSearchCriteria: string;
+        /**
+         * Project search criteria
+         */
+        projectSearchCriteria: string;
     };
 };
 
@@ -1158,9 +1129,9 @@ export type RegisterProjectAgentData = {
     body: CreateAgentDto;
     path: {
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
 };
 
@@ -1171,9 +1142,9 @@ export type RegisterProjectAgentError = unknown;
 export type ListProjectAgentsData = {
     path: {
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
     query?: {
         /**
@@ -1246,9 +1217,9 @@ export type GetProjectAgentData = {
          */
         agentId: string;
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
 };
 
@@ -1261,9 +1232,9 @@ export type UpdateProjectAgentData = {
     path: {
         agentId: string;
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
 };
 
@@ -1275,9 +1246,9 @@ export type ProjectControllerDeleteAgentData = {
     path: {
         agentId: string;
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
 };
 
@@ -1291,9 +1262,9 @@ export type GetProjectAgentStateData = {
     path: {
         agentId: string;
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
 };
 
@@ -1305,9 +1276,13 @@ export type VerifyDataData = {
     body: VerifySignatureDto;
     path: {
         /**
-         * Project key or id
+         * Gear search criteria
          */
-        projectKeyOrId: string;
+        gearSearchCriteria: string;
+        /**
+         * Project search criteria
+         */
+        projectSearchCriteria: string;
     };
 };
 

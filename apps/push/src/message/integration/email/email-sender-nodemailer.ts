@@ -1,5 +1,6 @@
 import { createTransport, Transporter } from "nodemailer";
 
+import { EmailAttachment } from "src/message/entities/message.entity";
 import { nodeMailerEmailConfigKeys } from "src/provider/constants";
 
 import { EmailSender, EmailSendResult } from "./email-sender";
@@ -51,13 +52,23 @@ export class NodeMailerEmailSender extends EmailSender {
     to: string,
     subject: string,
     content: string,
+    attachments?: EmailAttachment[],
+    fromName?: string,
+    replyTo?: string,
   ): Promise<EmailSendResult> {
     try {
       await this.transporter.sendMail({
-        from,
+        from: fromName
+          ? {
+              name: fromName,
+              address: from,
+            }
+          : from,
         to,
         subject,
         html: content,
+        attachments,
+        replyTo,
       });
       return {
         success: true,

@@ -27,7 +27,7 @@ import { permissions, routes } from "@/lib/route";
 //获取声音
 export const listAllVoiceWithPolicy = makeAction(
   async (query: ListVoiceWithAccessPolicyQuery) => {
-    const { scope, status, limit = 10, offset = 0, ...rest } = query;
+    const { scope, status, limit = 20, offset = 0, ...rest } = query;
 
     // 获取所有声音和访问策略
     const [voiceRes, policiesRes] = await Promise.all([
@@ -86,7 +86,11 @@ export const listAllVoiceWithPolicy = makeAction(
   },
 );
 export const setAccessPolicyInVoices = makeAction(
-  async (voice: VoiceWithAccessPolicy, characterId: string) => {
+  async (
+    voice: VoiceWithAccessPolicy,
+    characterId: string,
+    displayOrder?: number,
+  ) => {
     if (voice.accessPolicy) {
       await deleteAccessPolicy(voice.accessPolicy.id);
     } else {
@@ -95,7 +99,7 @@ export const setAccessPolicyInVoices = makeAction(
         resourceType: ResourceTypeEnum.VOICE,
         scope: characterId,
         resource: voice.id,
-        displayOrder: dayjs().unix(),
+        displayOrder: displayOrder ?? dayjs().unix(), // 使用外部传入的 displayOrder 或当前时间
       });
     }
     revalidatePath(routes.apps.cdcc.voices.path(characterId));
@@ -114,14 +118,15 @@ export const setAllAccessPoliciesInVoices = makeAction(
   ) => {
     if (operation === "put") {
       const voices = input.filter((voice) => !voice.accessPolicy);
+      const baseTime = dayjs().unix();
       await Promise.all(
-        voices.map(async (voice) =>
+        voices.map(async (voice, index) =>
           createAccessPolicy({
             scopeLevel: ScopeLevelEnum.CHARACTER,
             resourceType: ResourceTypeEnum.VOICE,
             scope: characterId,
             resource: voice.id,
-            displayOrder: dayjs().unix(),
+            displayOrder: baseTime - index / 1000,
           }),
         ),
       );
@@ -161,9 +166,10 @@ export const listAllTTSModels = makeAction(
 
 export const setDisplayOrder = makeAction(
   async (ids: string[], characterId: string) => {
+    const baseTime = dayjs().unix();
     await Promise.all(
       ids.map(async (id, index) =>
-        updateAccessPolicy(id, { displayOrder: index }),
+        updateAccessPolicy(id, { displayOrder: baseTime - index / 1000 }),
       ),
     );
     revalidatePath(routes.apps.cdcc.voices.path(characterId));
@@ -176,7 +182,7 @@ export const listAccessPoliciesWithVoice = makeAction(
       resourceType: ResourceTypeEnum.VOICE,
       limit: 1000,
       populate: true,
-      sort: "displayOrder",
+      sort: "-displayOrder",
     });
 
     return policies;

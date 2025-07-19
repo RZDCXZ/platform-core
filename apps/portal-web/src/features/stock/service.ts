@@ -60,9 +60,15 @@ export async function updateDeviceSalesOrderNo(
   sn: string,
   salesOrderNo: string,
 ) {
+  // 将逗号分隔的字符串转换为数组
+  const salesOrderNoArray = salesOrderNo
+    .split(/[,，]/)
+    .map((no) => no.trim())
+    .filter(Boolean);
+
   const res = await pms.updateDeviceSalesOrderNo({
     path: { deviceIdOrSN: sn },
-    body: { salesOrderNo },
+    body: { salesOrderNo: salesOrderNoArray },
   });
   return res.data;
 }

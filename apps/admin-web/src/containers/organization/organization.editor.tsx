@@ -10,6 +10,7 @@ import EmailOperator from './email/email.operator';
 import { EditNamespace } from './organization-list.page';
 import PhoneQuickAuthOperator from './phoneQuickAuth/phoneQuickAuth.operator';
 import SmsOperator from './sms/sms.operator';
+import SyncRecipientOperator from './syncRecipient/syncRecipient.operator';
 
 interface NamespaceEditorProps {
   namespace: EditNamespace;
@@ -19,22 +20,30 @@ interface NamespaceEditorProps {
 const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
   const { namespace, onClose: handleClose, onFinish: handleFinish } = props;
   const { ns, isEdit } = namespace;
-
+  const [form] = Form.useForm();
   const onSuccess = () => {
     message.success(isEdit ? '编辑成功' : '创建成功');
     handleClose();
     handleFinish?.();
   };
   const onFailure = (err: any) => {
+    console.error('onFailure', err);
     const ne = passPalApiErrors(err, NamespaceApiErrorMap);
+    console.log('ne', ne);
+    const fieldMap = {
+      projectId: ['syncRecipient', 'pushProjectKey'],
+    };
     if (ne.keys) {
-      ne.keys.forEach((key) => form.setFields([{ name: key, errors: [ne.message[key]] }]));
+      console.log('ne.keys', ne.keys);
+      ne.keys.forEach((key) => {
+        const name = fieldMap[key] || key;
+        form.setFields([{ name, errors: [ne.message[key]] }]);
+      });
     } else {
       message.error(ne.message as string);
     }
   };
 
-  const [form] = Form.useForm();
   const [createState, createNamespace] = useApi(auth.createNamespace, { onSuccess, onFailure });
   const [updateState, updateNamespace] = useApi(auth.updateNamespace, { onSuccess, onFailure });
 
@@ -52,6 +61,7 @@ const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
             sms: newNamespace.sms,
             email: newNamespace.email,
             phoneQuickAuth: newNamespace.phoneQuickAuth,
+            syncRecipient: newNamespace.syncRecipient,
           },
         });
       }
@@ -135,6 +145,10 @@ const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
         <div style={{ marginTop: 24 }} />
         <Form.Item noStyle name="phoneQuickAuth" initialValue={isEdit ? namespace.ns.phoneQuickAuth : undefined}>
           <PhoneQuickAuthOperator style={{ marginLeft: 12 }} />
+        </Form.Item>
+        <div style={{ marginTop: 24 }} />
+        <Form.Item noStyle name="syncRecipient" initialValue={isEdit ? namespace.ns.syncRecipient : undefined}>
+          <SyncRecipientOperator style={{ marginLeft: 12 }} />
         </Form.Item>
       </Form>
     </Drawer>

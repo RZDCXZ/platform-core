@@ -17,6 +17,12 @@ function PartnerInfoPage() {
             column={3}
             items={[
               {
+                key: '6',
+                label: 'partner ID',
+                children: partner?.id || '--',
+                span: 3,
+              },
+              {
                 key: '0',
                 label: 'Login Ns Key',
                 children: partner?.loginNsKey || '--',

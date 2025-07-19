@@ -1,65 +1,27 @@
 import { PushProject } from '../project';
 
-export type VendorChannelConfigStatus = 'ACTIVE' | 'INACTIVE' | 'ERROR';
-export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK';
+export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
 export type ProviderStatus = 'ENABLED' | 'DISABLED' | 'ERROR';
-export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL';
-export type ResetPeriod = 'DAY' | 'MONTH' | 'NEVER';
+export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INSITE';
 
 export type IOSPushConfig = {
-  environment?: string;
-  bundleId?: string;
-  apnsCertificate?: string;
-  certificatePassword?: string;
-};
-export type VendorChannelConfig = {
-  status?: VendorChannelConfigStatus;
-  appName?: string;
   enabled?: boolean;
-  priority?: number;
-  appId?: string;
-  appKey?: string;
-  appSecret?: string;
-  masterSecret?: string;
-  settings?: string;
-  statusMessage?: string;
 };
 
-export type FCMConfig = {
-  enabled?: boolean;
-  projectId?: string;
-  applicationId?: string;
-  apiKey?: string;
-  messagingSenderId?: string;
-};
-
-export type AndroidPushConfigVendor = {
-  xiaomi?: VendorChannelConfig;
-  huawei?: VendorChannelConfig;
-  oppo?: VendorChannelConfig;
-  vivo?: VendorChannelConfig;
-  meizu?: VendorChannelConfig;
-  honor?: VendorChannelConfig;
-  fcm?: FCMConfig;
-};
 export type AndroidPushConfig = {
-  packageName?: string;
-  vendors?: AndroidPushConfigVendor;
+  enabled?: boolean;
+  vendors?: string[];
 };
+
 export type HarmonyPushConfig = {
-  packageName?: string;
+  enabled?: boolean;
 };
-export type AppPushChannelStrategy = {
-  defaultPriority?: number;
-  timeToLive?: number;
-  maxCacheSize?: number;
-};
+
 export type AppPushChannelConfig = {
-  enable?: boolean;
+  enabled?: boolean;
   ios?: IOSPushConfig;
   android?: AndroidPushConfig;
   harmony?: HarmonyPushConfig;
-  strategy?: AppPushChannelStrategy;
 };
 
 export type SMSChannelLimits = {
@@ -68,11 +30,7 @@ export type SMSChannelLimits = {
   rateLimitPerMinute?: number;
 };
 export type SMSChannelConfig = {
-  reset: ResetPeriod;
   enabled?: boolean;
-  signatures: Array<string>;
-  limit: number;
-  used?: number;
 };
 export type EmailChannelSmtp = {
   host?: string;
@@ -91,11 +49,8 @@ export type EmailChannelLimits = {
   maxRecipients?: number;
 };
 export type EmailChannelConfig = {
-  reset: ResetPeriod;
   outbox: string;
   enabled: boolean;
-  limit: number;
-  used?: number;
 };
 export type InboxChannelConfig = {
   enabled?: boolean;
@@ -125,7 +80,7 @@ export type Provider = {
   status?: ProviderStatus;
   project: PushProject;
   name: string;
-  code: string;
+  key: string;
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;
@@ -139,7 +94,7 @@ export type Provider = {
 };
 export interface ListProviderQuery {
   channelType?: Array<ChannelType>;
-  code?: string;
+  key?: string;
   id?: Array<string>;
   name_like?: string;
   onlyDeleted?: boolean;
@@ -168,7 +123,7 @@ export type CreateProviderDto = {
   status?: ProviderStatus;
   projectId: string;
   name: string;
-  code: string;
+  key: string;
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;
@@ -178,7 +133,7 @@ export type UpdateProviderDto = {
   type?: ProviderType;
   projectId?: string;
   name?: string;
-  code?: string;
+  key?: string;
   channelConfig?: ChannelConfig;
   extras?: string;
   contact?: ProviderContact;

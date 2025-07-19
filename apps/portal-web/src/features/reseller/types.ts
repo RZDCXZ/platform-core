@@ -40,3 +40,6 @@ export interface UpdateResellerDto {
   description?: string;
   bu?: string;
 }
+export interface ListResellerByPolicyQuery extends ListResellerQuery {
+  scope: string;
+}

@@ -14,7 +14,13 @@ import {
 } from 'src/features/push/provider';
 import { ApiError, passPushApiErrors } from 'src/services';
 
-import { AliyunSmsGroup, HuoshanyunSmsGroup, NodemailerEmailGroup, PostmarkEmailGroup } from './provider.form';
+import {
+  AliyunSmsGroup,
+  HuoshanyunSmsGroup,
+  JiGuangAppPushGroup,
+  NodemailerEmailGroup,
+  PostmarkEmailGroup,
+} from './provider.form';
 
 const ProviderEditor: React.FC = () => {
   const navigate = useNavigate();
@@ -42,6 +48,7 @@ const ProviderEditor: React.FC = () => {
   const marketSmsEnabled = Form.useWatch(['channelConfig', 'marketSms', 'enabled'], form);
   const emailEnabled = Form.useWatch(['channelConfig', 'email', 'enabled'], form);
   const marketEmailEnabled = Form.useWatch(['channelConfig', 'marketEmail', 'enabled'], form);
+  const appPushEnabled = Form.useWatch(['channelConfig', 'appPush', 'enabled'], form);
   useEffect(() => {
     if (isEdit) {
       getProvidersDetail();
@@ -61,10 +68,12 @@ const ProviderEditor: React.FC = () => {
         ['channelConfig', 'marketSms'],
         ['channelConfig', 'email'],
         ['channelConfig', 'marketEmail'],
+        ['channelConfig', 'appPush'],
         ['extras', 'sms'],
         ['extras', 'marketSms'],
         ['extras', 'email'],
         ['extras', 'marketEmail'],
+        ['extras', 'appPush'],
       ]);
       setTypeFormCache((prev) => ({
         ...prev,
@@ -81,6 +90,7 @@ const ProviderEditor: React.FC = () => {
             marketSms: undefined,
             email: undefined,
             marketEmail: undefined,
+            appPush: undefined,
           },
           extras: undefined,
         });
@@ -118,16 +128,25 @@ const ProviderEditor: React.FC = () => {
         return value;
       }
     };
-
     const processedValues = { ...values, channelConfig: {}, extras: null };
-
     const processChannel = (channelKey: string, enabledKey: string) => {
       if (values?.channelConfig?.[enabledKey]?.enabled) {
         processedValues.channelConfig[channelKey] = {
           ...values.channelConfig[enabledKey],
           signatures: processSignatures(values.channelConfig?.[enabledKey]?.signatures),
         };
-        processedValues.extras = JSON.stringify(values.extras);
+        if (values.type === 'JIGUANG') {
+          const timeValue = values.extras?.appPush?.TIMETOLIVE ?? 86400;
+          processedValues.extras = JSON.stringify({
+            ...values.extras,
+            appPush: {
+              ...values.extras?.appPush,
+              TIMETOLIVE: timeValue,
+            },
+          });
+        } else {
+          processedValues.extras = JSON.stringify(values.extras);
+        }
       }
     };
 
@@ -135,6 +154,7 @@ const ProviderEditor: React.FC = () => {
     processChannel('marketSms', 'marketSms');
     processChannel('email', 'email');
     processChannel('marketEmail', 'marketEmail');
+    processChannel('appPush', 'appPush');
 
     if (isEdit) {
       try {
@@ -191,21 +211,7 @@ const ProviderEditor: React.FC = () => {
           <Form.Item label="提供商类型" name="type" rules={[{ required: true, message: '请选择提供商类型' }]}>
             <ProviderTypeSelect placeholder="请选择" allowClear />
           </Form.Item>
-          <Form.Item
-            label="提供商代码"
-            name="code"
-            rules={[
-              { required: true, message: '请输入提供商代码' },
-              {
-                validator: (_, value) => {
-                  if (value && value.length < 8) {
-                    return Promise.reject(new Error('提供商代码至少需要 8 位'));
-                  }
-                  return Promise.resolve();
-                },
-              },
-            ]}
-          >
+          <Form.Item label="提供商key" name="key" rules={[{ required: true, message: '请输入提供商代码' }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="联系人" name={['contact', 'name']}>
@@ -266,6 +272,14 @@ const ProviderEditor: React.FC = () => {
               </Form.Item>
               {marketEmailEnabled && providerType === 'NODEMAILER' && <NodemailerEmailGroup prefix="marketEmail" />}
               {marketEmailEnabled && providerType === 'POSTMARK' && <PostmarkEmailGroup prefix="marketEmail" />}
+            </>
+          )}
+          {['JIGUANG'].includes(providerType) && (
+            <>
+              <Form.Item label="是否启用推送通知" name={['channelConfig', 'appPush', 'enabled']}>
+                <Switch defaultValue={null} />
+              </Form.Item>
+              {appPushEnabled && providerType === 'JIGUANG' && <JiGuangAppPushGroup prefix="appPush" />}
             </>
           )}
           <Form.Item wrapperCol={{ offset: 5 }}>

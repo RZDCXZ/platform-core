@@ -67,7 +67,7 @@ export class DeviceLogService {
     try {
       const gearsResp = await listProjectGears({
         path: {
-          projectKeyOrId: settings.aiot.project.key,
+          projectSearchCriteria: `key:${settings.aiot.project.key}`,
         },
         query: {
           id: gearIds,

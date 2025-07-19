@@ -1,9 +1,10 @@
 "use server";
 
+import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PAGE_SIZE } from "@/app/(admin)/sn-lookup/constants";
 import { convertToLocalDateTime } from "@/app/(admin)/sn-lookup/helper";
 import type { DeviceLogWithContent } from "@/app/(admin)/sn-lookup/use-log";
-import { getLoginUserInfo } from "@/app/action";
+import { listDeviceSeriesByPolicy } from "@/app/(admin)/stock/action";
 import { settings } from "@/config/settings";
 import { getGearState } from "@/features/aiot";
 import { type Device, getDeviceBySn } from "@/features/device";
@@ -17,11 +18,7 @@ import type {
 } from "@/features/device-logs";
 import { listDeviceLogsByTimeline } from "@/features/device-logs";
 import type { Gear } from "@/features/gear";
-import {
-  countProjectGears,
-  getProjectGear,
-  getProjectGearBySn,
-} from "@/features/gear/service";
+import { countProjectGears, getProjectGear } from "@/features/gear/service";
 import { getMembershipByUser, type Membership } from "@/features/memberships";
 import { listPayments, type Payment } from "@/features/payments";
 import { listProducts, type Product } from "@/features/product";
@@ -64,7 +61,8 @@ export interface CardsInfo {
 export const getAllCardInfo = makeAction(
   async (sn: string): Promise<CardsInfo> => {
     // 获取当前用户信息
-    const loginUser = await getLoginUserInfo();
+    const { data: partner } = await getPartnerByCurrentUser();
+
     // 获取 sn 信息
     let serialNumber = null;
     try {
@@ -76,7 +74,13 @@ export const getAllCardInfo = makeAction(
     // 获取设备信息
     const device = await getDeviceBySn(sn).catch(() => ({}) as Device);
 
-    if (!device.id || device.series?.bu !== loginUser.data?.scope) {
+    // 获取有效的设备系列
+    const policy = await listDeviceSeriesByPolicy(
+      [partner?.id || ""],
+      device.series?.id,
+    );
+
+    if (!device.id || policy.data?.length === 0) {
       return {
         deviceInfo: undefined,
         gearInfo: undefined,
@@ -100,9 +104,11 @@ export const getAllCardInfo = makeAction(
     }
 
     // 获取AIoT信息
-    const gear = await getProjectGearBySn({
-      body: { sn },
-      path: { projectKeyOrId: settings.aiot.project.key },
+    const gear = await getProjectGear({
+      path: {
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: `sn:${sn}`,
+      },
     }).catch(() => ({}) as Gear);
     // 获取AIoT实时状态
     const gearStateResult = await getGearState(gear.id).catch(() => ({}));
@@ -142,7 +148,7 @@ export const getAllCardInfo = makeAction(
     // 获取用户的设备数量
     const gearCount = virtualDevice.uid
       ? await countProjectGears({
-          path: { projectKeyOrId: settings.aiot.project.key },
+          path: { projectSearchCriteria: `key:${settings.aiot.project.key}` },
           query: { bindTo: virtualDevice.uid },
         }).catch(() => 0)
       : 0;
@@ -198,9 +204,11 @@ export const getAllCardInfo = makeAction(
 
 export const getGearIdBySn = makeAction(
   async (sn: string) => {
-    const gear = await getProjectGearBySn({
-      body: { sn },
-      path: { projectKeyOrId: settings.aiot.project.key },
+    const gear = await getProjectGear({
+      path: {
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: `sn:${sn}`,
+      },
     }).catch(() => undefined);
     return gear?.id;
   },
@@ -215,8 +223,8 @@ export const getSnByGearId = makeAction(
   async (gearId: string) => {
     const gear = await getProjectGear({
       path: {
-        gearId,
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: gearId,
       },
     }).catch(() => undefined);
     return gear?.sn;
@@ -233,7 +241,7 @@ export const getUserInfo = makeAction(
     const user = await getUser(userId);
     const membership = await getMembershipByUser(userId);
     const gearCount = await countProjectGears({
-      path: { projectKeyOrId: settings.aiot.project.key },
+      path: { projectSearchCriteria: `key:${settings.aiot.project.key}` },
       query: { bindTo: userId },
     });
     const virtualDeviceCount = await countVirtualDevices({
@@ -268,12 +276,14 @@ export const listDeviceLogsByTimelineAction = makeAction(
 export const listLogsAction = makeAction(
   async ({
     gearIds,
+    sn,
     sort = "-createAt",
     type,
     datetime,
     limit = PAGE_SIZE,
   }: {
     gearIds?: string[];
+    sn: string;
     sort?: ListDeviceLogsByTimelineQuery["sort"];
     type?: DeviceLogType[];
     datetime?: Date;
@@ -282,6 +292,26 @@ export const listLogsAction = makeAction(
     logsWithContent: DeviceLogWithContent[];
     localDateTime?: string;
   }> => {
+    // 获取当前用户信息
+    const { data: partner } = await getPartnerByCurrentUser();
+
+    // 通过 sn 检查权限
+    const device = await getDeviceBySn(sn).catch(() => undefined);
+    if (device?.series?.id) {
+      const policy = await listDeviceSeriesByPolicy(
+        [partner?.id || ""],
+        device.series.id,
+      );
+
+      // 如果没有权限，返回空数据
+      if (policy.data?.length === 0) {
+        return {
+          logsWithContent: [],
+          localDateTime: undefined,
+        };
+      }
+    }
+
     let timeQuery = {};
     if (datetime) {
       const isDesc = sort !== "createAt";
@@ -312,6 +342,11 @@ export const listLogsAction = makeAction(
       logsWithContent,
       localDateTime,
     };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.sn.view],
+    },
   },
 );
 

@@ -75,14 +75,14 @@ export class DeliveryRecordDoc extends MongoBaseDoc {
   /**
    * 提供商Id，auto populate
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsMongoId()
   @Prop({
     type: String,
     ref: "Provider",
     autopopulate: true,
   })
-  provider!: Provider;
+  provider?: Provider;
 
   /**
    * 渠道类型

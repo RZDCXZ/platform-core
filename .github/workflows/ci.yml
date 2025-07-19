@@ -209,99 +209,53 @@ jobs:
 
       - name: Assemble Tag
         id: assemble_tag
+        env:
+          AIOT_RESULT: ${{ needs.aiot.result }}
+          AIOT_TAG_OUTPUT: ${{ needs.aiot.outputs.docker_image_tag }}
+          AUTH_RESULT: ${{ needs.auth.result }}
+          AUTH_TAG_OUTPUT: ${{ needs.auth.outputs.docker_image_tag }}
+          PAL_RESULT: ${{ needs.pal.result }}
+          PAL_TAG_OUTPUT: ${{ needs.pal.outputs.docker_image_tag }}
+          PALAPP_RESULT: ${{ needs.palapp.result }}
+          PALAPP_TAG_OUTPUT: ${{ needs.palapp.outputs.docker_image_tag }}
+          PALGEAR_RESULT: ${{ needs.palgear.result }}
+          PALGEAR_TAG_OUTPUT: ${{ needs.palgear.outputs.docker_image_tag }}
+          PMS_RESULT: ${{ needs.pms.result }}
+          PMS_TAG_OUTPUT: ${{ needs.pms.outputs.docker_image_tag }}
+          PORTAL_RESULT: ${{ needs.portal.result }}
+          PORTAL_TAG_OUTPUT: ${{ needs.portal.outputs.docker_image_tag }}
+          PUSH_RESULT: ${{ needs.push.result }}
+          PUSH_TAG_OUTPUT: ${{ needs.push.outputs.docker_image_tag }}
+          WWW_WEB_RESULT: ${{ needs.www-web.result }}
+          WWW_WEB_TAG_OUTPUT: ${{ needs.www-web.outputs.docker_image_tag }}
+          WWW_COM_RESULT: ${{ needs.www-com.result }}
+          WWW_COM_TAG_OUTPUT: ${{ needs.www-com.outputs.docker_image_tag }}
+          ADMIN_WEB_RESULT: ${{ needs.admin-web.result }}
+          ADMIN_WEB_TAG_OUTPUT: ${{ needs.admin-web.outputs.docker_image_tag }}
+          PORTAL_WEB_RESULT: ${{ needs.portal-web.result }}
+          PORTAL_WEB_TAG_OUTPUT: ${{ needs.portal-web.outputs.docker_image_tag }}
         run: |
           TAG=""
-          # AIoT Service
-          if [[ "${{ needs.aiot.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.aiot.outputs.docker_image_tag }}" != "" && "${{ needs.aiot.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG aiot_tag=${{ needs.aiot.outputs.docker_image_tag }}"
+          SERVICES=(aiot auth pal palapp palgear pms portal push www-web www-com admin-web portal-web)
+          for service in "${SERVICES[@]}"; do
+            # 环境变量名
+            env_tag_var="$(echo "${service^^}" | tr '-' '_' )_TAG"
+            tag_var="${!env_tag_var}"
+
+            tag_key="$(echo "${service//-/_}_tag" | tr '[:upper:]' '[:lower:]')"
+
+            if [[ "$tag_var" != "" ]]; then
+              TAG="$TAG $tag_key=$tag_var"
+            else
+              result_var="$(echo "${service^^}" | tr '-' '_' )_RESULT"
+              tag_output_var="$(echo "${service^^}" | tr '-' '_' )_TAG_OUTPUT"
+              result="${!result_var}"
+              output_tag="${!tag_output_var}"
+              if [[ "$result" != "skipped" && "$output_tag" != "" && "$output_tag" != "null" ]]; then
+                TAG="$TAG $tag_key=$output_tag"
+              fi
             fi
-          fi
-
-          # Auth Service
-          if [[ "${{ needs.auth.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.auth.outputs.docker_image_tag }}" != "" && "${{ needs.auth.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG auth_tag=${{ needs.auth.outputs.docker_image_tag }}"
-            fi
-          fi
-
-          # Pal Service
-          if [[ "${{ needs.pal.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.pal.outputs.docker_image_tag }}" != "" && "${{ needs.pal.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG pal_tag=${{ needs.pal.outputs.docker_image_tag }}"
-            fi
-          fi
-
-          # Palapp Service
-          if [[ "${{ needs.palapp.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.palapp.outputs.docker_image_tag }}" != "" && "${{ needs.palapp.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG palapp_tag=${{ needs.palapp.outputs.docker_image_tag }}"
-            fi
-          fi
-
-          # Palgear Service
-          if [[ "${{ needs.palgear.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.palgear.outputs.docker_image_tag }}" != "" && "${{ needs.palgear.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG palgear_tag=${{ needs.palgear.outputs.docker_image_tag }}"
-            fi
-          fi
-
-          # PMS Service
-          if [[ "${{ needs.pms.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.pms.outputs.docker_image_tag }}" != "" && "${{ needs.pms.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG pms_tag=${{ needs.pms.outputs.docker_image_tag }}"
-            fi
-          fi
-
-          # Portal Service
-          if [[ "${{ needs.portal.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.portal.outputs.docker_image_tag }}" != "" && "${{ needs.portal.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG portal_tag=${{ needs.portal.outputs.docker_image_tag }}"
-            fi
-          fi
-
-          # Push Service
-          if [[ "${{ needs.push.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.push.outputs.docker_image_tag }}" != "" && "${{ needs.push.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG push_tag=${{ needs.push.outputs.docker_image_tag }}"
-            fi
-          fi
-
-          # WWW Web Service
-          if [[ "${{ needs.www-web.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.www-web.outputs.docker_image_tag }}" != "" && "${{ needs.www-web.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG www_tag=${{ needs.www-web.outputs.docker_image_tag }}"
-            fi
-          fi
-
-          # WWW Com Service
-          if [[ "${{ needs.www-com.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.www-com.outputs.docker_image_tag }}" != "" && "${{ needs.www-com.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG www_com_tag=${{ needs.www-com.outputs.docker_image_tag }}"
-            fi
-          fi
-
-          # Admin Web Service
-          if [[ "${{ needs.admin-web.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.admin-web.outputs.docker_image_tag }}" != "" && "${{ needs.admin-web.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG admin_web_tag=${{ needs.admin-web.outputs.docker_image_tag }}"
-            fi
-          fi
-
-          # Portal Web Service
-          if [[ "${{ needs.portal-web.result }}" != "skipped" ]]; then
-            if [[ "${{ needs.portal-web.outputs.docker_image_tag }}" != "" && "${{ needs.portal-web.outputs.docker_image_tag }}" != "null" ]]; then
-              TAG="$TAG portal_web_tag=${{ needs.portal-web.outputs.docker_image_tag }}"
-            fi
-          fi
-
-          # # Storybook Service
-          # if [[ "${{ needs.storybook.result }}" != "skipped" ]]; then
-          #   if [[ "${{ needs.storybook.outputs.docker_image_tag }}" != "" && "${{ needs.storybook.outputs.docker_image_tag }}" != "null" ]]; then
-          #     TAG="$TAG storybook_tag=${{ needs.storybook.outputs.docker_image_tag }}"
-          #   fi
-          # fi
-
+          done
           echo "tag=$TAG" >> $GITHUB_OUTPUT
 
       - name: Deploy PR

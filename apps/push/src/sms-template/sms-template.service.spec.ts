@@ -28,8 +28,8 @@ import {
 } from "./entities/sms-template.entity";
 import { SMSTemplateService } from "./sms-template.service";
 
-const mockProject = (projectKey: string): CreateProjectDto => ({
-  projectKey,
+const mockProject = (key: string): CreateProjectDto => ({
+  key,
   name: faker.string.alphanumeric(),
   icon: faker.string.alphanumeric(),
   description: faker.string.alphanumeric(),
@@ -46,7 +46,7 @@ const mockProvider = (project: string): CreateProviderDto => ({
     ProviderType.NODEMAILER,
     ProviderType.POSTMARK,
   ]),
-  code: faker.string.alphanumeric(),
+  key: faker.string.alphanumeric(),
 
   createBy: new ObjectId().toString(),
 });
@@ -55,7 +55,7 @@ const mockSMSTemplate = (
   project: string,
   provider: string,
 ): CreateSMSTemplateDto => ({
-  type: SMSTemplateType.VERIFICATION,
+  type: SMSTemplateType.NOTIFICATION,
   project,
   provider,
   providerTemplateId: faker.string.alphanumeric(),
@@ -306,6 +306,18 @@ describe("SMSTemplateService", () => {
       expect(restored).toBeDefined();
       expect(restored?.deleteAt).toBeUndefined();
       expect(restored?.deleteBy).toBeUndefined();
+    });
+
+    it("should throw PreconditionFailedException if not deleted", async () => {
+      const project = await projectService.create(mockProject("key"));
+      const provider = await providerService.create(mockProvider(project.id));
+      const smsTemplate = await smsTemplateService.create(
+        mockSMSTemplate(project.id, provider.id),
+      );
+      // 直接尝试恢复未被删除的模板
+      await expect(smsTemplateService.restore(smsTemplate.id)).rejects.toThrow(
+        "is not deleted and cannot be restored",
+      );
     });
   });
 });

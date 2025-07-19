@@ -55,6 +55,7 @@ export const getProviderColumns = (props: ProviderColumnsProps): AdColumnsType<P
           if (key === 'marketSms') return 'MKTSMS';
           if (key === 'email') return 'EMAIL';
           if (key === 'marketEmail') return 'MKTEMAIL';
+          if (key === 'appPush') return 'APPPUSH';
           return key;
         });
         return toChannelTypeText(transformedKeys);

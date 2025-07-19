@@ -19,6 +19,11 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 import { useFieldValidator } from "./use-field-validator";
@@ -85,11 +90,16 @@ export function EditableCellTextarea({
         {editTrigger === "button" ? (
           <div className="flex items-center justify-start gap-1">
             <Dialog>
-              <DialogTrigger asChild>
-                <Button variant="ghost">
-                  <Eye size={16} />
-                </Button>
-              </DialogTrigger>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <DialogTrigger asChild>
+                    <Button variant="ghost">
+                      <Eye size={16} />
+                    </Button>
+                  </DialogTrigger>
+                </TooltipTrigger>
+                <TooltipContent>查看</TooltipContent>
+              </Tooltip>
               <DialogContent className="w-[800px]! max-w-[800px]!">
                 <DialogHeader>
                   <DialogTitle>{title}</DialogTitle>
@@ -98,16 +108,21 @@ export function EditableCellTextarea({
               </DialogContent>
             </Dialog>
             {!disableEdit && (
-              <Button
-                onClick={() => {
-                  reset();
-                  setOpen(true);
-                  setIsLoading(false);
-                }}
-                variant="ghost"
-              >
-                <PenLine size={16} />
-              </Button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    onClick={() => {
+                      reset();
+                      setOpen(true);
+                      setIsLoading(false);
+                    }}
+                    variant="ghost"
+                  >
+                    <PenLine size={16} />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>编辑</TooltipContent>
+              </Tooltip>
             )}
           </div>
         ) : (
@@ -139,7 +154,11 @@ export function EditableCellTextarea({
               className,
             )}
             onChange={(e) => {
-              setValue(e.target.value);
+              // 自动去除前后空格，但保留换行符
+              const trimmedValue = e.target.value
+                .replace(/^[ \t]+/, "")
+                .replace(/[ \t]+$/, "");
+              setValue(trimmedValue);
             }}
             rows={10}
             value={value as TextareaProps["value"]}

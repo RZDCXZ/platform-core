@@ -2,7 +2,7 @@ import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import { BadRequestException, Inject, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { plainToInstance } from "class-transformer";
-import { Model } from "mongoose";
+import { isValidObjectId, Model } from "mongoose";
 import { RedisClientType } from "redis";
 
 import { errCodes } from "src/common";
@@ -175,22 +175,27 @@ export class GearService {
     return this.gearModel.findById(id).exec();
   }
 
-  getByEid(projectId: string, eid: string): Promise<GearDocument> {
-    return this.gearModel
-      .findOne({
-        projectId,
-        eid,
-      })
-      .exec();
-  }
-
-  getBySn(projectId: string, sn: string): Promise<GearDocument> {
-    return this.gearModel
-      .findOne({
-        projectId,
-        sn,
-      })
-      .exec();
+  getBySearchCriteria(
+    projectId: string,
+    searchCriteria: string,
+  ): Promise<GearDocument | null> {
+    if (isValidObjectId(searchCriteria)) {
+      return this.gearModel.findById(searchCriteria).exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value }; // 构造查询条件
+        return this.gearModel
+          .findOne({
+            projectId,
+            ...query,
+          })
+          .exec();
+      }
+    }
+    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
   }
 
   async update(id: string, updateDto: UpdateGearDto): Promise<GearDocument> {

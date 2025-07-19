@@ -14,7 +14,7 @@ export const cookAccessPolicy = async (count: number = 30) => {
   const namespaces = (await auth.listNamespaces({ _limit: 100 })).data;
   const virtualDevices = (await pal.listVirtualDevices({ _limit: 100 })).data;
   const deviceSeries = (await pms.listDeviceSeries({ _limit: 100 })).data;
-  const gears = (await aiot.listProjectGears({ _limit: 100, projectKeyOrId: PAL_PROJECT_KEY })).data;
+  const gears = (await aiot.listProjectGears({ _limit: 100, projectSearchCriteria: `key:${PAL_PROJECT_KEY}` })).data;
   const chatTopics = (await pal.listChatTopics({ _limit: 100 })).data;
 
   const uniqueKeys = new Set<string>();

@@ -31,4 +31,16 @@ export const settings = env({
     secret: "EncryptSecretAES",
     salt: "EncryptSalt",
   },
+  oss: {
+    domain: "https://minio-api.z-ctyun-stage.36node.com",
+    endpoint: "https://minio-api.z-ctyun-stage.36node.com",
+    accessKeyId: "X5stX43sF6CcCofpv0oa",
+    accessKeySecret: "CjX0w2gXZP5TL2gbWpz97zwtZqLJjIm2Yl65NNnH",
+    bucket: "haivivi-uat",
+    region: "cn",
+    forcePathStyle: true,
+    requestTimeout: 3000,
+    maxSockets: 3000,
+    prefix: "",
+  },
 });

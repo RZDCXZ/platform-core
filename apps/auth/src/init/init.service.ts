@@ -1,7 +1,8 @@
 import { Injectable } from "@nestjs/common";
+import { Cron, CronExpression } from "@nestjs/schedule";
 import dayjs from "@repo/ts-utils/dayjs";
 
-import { settings } from "src/config";
+import { settings, storage } from "src/config";
 import { NamespaceDocument, NamespaceService } from "src/namespace";
 import { SessionService } from "src/session";
 import { UserService } from "src/user";
@@ -46,6 +47,7 @@ export class InitService {
         uid: initUser?.id,
         expireAt: dayjs().add(100, "year").toDate(),
       });
+      await this.refreshToken();
     }
 
     if (settings.preset.enabled) {
@@ -66,6 +68,19 @@ export class InitService {
           }),
         );
       }
+    }
+  }
+
+  @Cron(CronExpression.EVERY_30_MINUTES)
+  async refreshToken() {
+    const { key } = settings.authentication;
+    const token = await this.sessionService.refreshSession(key);
+    if (token) {
+      const { authentication } = storage;
+      storage.authentication = {
+        ...authentication,
+        token: token,
+      };
     }
   }
 }

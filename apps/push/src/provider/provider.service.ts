@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   PreconditionFailedException,
 } from "@nestjs/common";
@@ -26,7 +27,11 @@ import {
   ChannelType,
   channelTypeToField,
 } from "./entities/channel-config/channel-config.entity";
-import { Provider, ProviderDocument } from "./entities/provider.entity";
+import {
+  Provider,
+  ProviderDocument,
+  ProviderStatus,
+} from "./entities/provider.entity";
 import { Quotas } from "./entities/quotas.entity";
 
 const buildQueryFilter = (query: ListProviderQuery) => {
@@ -51,6 +56,9 @@ const buildQueryFilter = (query: ListProviderQuery) => {
           break;
         case ChannelType.MKTEMAIL:
           orConditions.push({ "channelConfig.marketEmail": { $exists: true } });
+          break;
+        case ChannelType.APPPUSH:
+          orConditions.push({ "channelConfig.appPush": { $exists: true } });
           break;
         default:
           break;
@@ -86,7 +94,48 @@ export class ProviderService {
     private readonly SMSTemplateModel: Model<SMSTemplateDocument>,
   ) {}
 
+  /**
+   * 检查key的唯一性，不管是否处于删除状态
+   * @param key 要检查的key
+   * @param projectId 项目ID
+   * @param excludeId 排除的文档ID（用于更新时排除自身）
+   * @returns 如果key已存在则抛出ConflictException
+   */
+  private async checkKeyUniqueness(
+    key: string,
+    projectId: string,
+    excludeId?: string,
+  ): Promise<void> {
+    const query: { key: string; project: string; _id?: { $ne: string } } = {
+      key,
+      project: projectId,
+    };
+
+    // 如果提供了excludeId，则排除该文档
+    if (excludeId) {
+      query._id = { $ne: excludeId };
+    }
+
+    const existingProvider = await this.ProviderModel.findOne(query).exec();
+
+    if (existingProvider) {
+      throw new ConflictException({
+        code: errCodes.DUPLICATE,
+        message: `Provider with key '${key}' already exists in this project`,
+        details: [
+          {
+            field: "key",
+            message: `Provider with key '${key}' already exists in this project`,
+          },
+        ],
+      });
+    }
+  }
+
   async create(createDto: CreateProviderDto): Promise<ProviderDocument> {
+    // 检查key的唯一性
+    await this.checkKeyUniqueness(createDto.key, createDto.project);
+
     const created = new this.ProviderModel(createDto);
     return created.save();
   }
@@ -123,6 +172,21 @@ export class ProviderService {
     searchCriteria: string,
     updateDto: UpdateProviderDto,
   ): Promise<ProviderDocument | null> {
+    // 获取现有文档
+    const existingProvider = await this.get(searchCriteria);
+    if (!existingProvider) {
+      return null;
+    }
+
+    // 如果更新包含key字段，检查key的唯一性
+    if (updateDto.key && updateDto.key !== existingProvider.key) {
+      await this.checkKeyUniqueness(
+        updateDto.key,
+        updateDto.project || existingProvider.project.toString(),
+        existingProvider.id.toString(),
+      );
+    }
+
     let updated: ProviderDocument | null = null;
     if (isMongoId(searchCriteria)) {
       updated = await this.ProviderModel.findByIdAndUpdate(
@@ -246,9 +310,6 @@ export class ProviderService {
       if (config) {
         quotas.push({
           type,
-          limit: config.limit,
-          used: config.used ?? 0,
-          reset: config.reset,
         });
       }
     }
@@ -260,13 +321,6 @@ export class ProviderService {
     updateQuotasDto: UpdateProviderQuotasDto,
   ): Promise<Quotas> {
     const provider = await this.get(searchCriteria);
-    const channelConfig = provider?.channelConfig || {};
-    const field = channelTypeToField[updateQuotasDto.type];
-    if (field && channelConfig[field]) {
-      channelConfig[field].limit = updateQuotasDto.limit;
-      channelConfig[field].used = updateQuotasDto.used;
-      channelConfig[field].reset = updateQuotasDto.reset;
-    }
     await provider?.save();
     return updateQuotasDto;
   }
@@ -312,15 +366,13 @@ export class ProviderService {
   }
 
   /**
-   * 通过模板ID和签名获取供应商
+   * 通过模板ID获取供应商
    * @param templateId
-   * @param signature
    * @returns
    */
-  async getByTemplateIdAndSignature(
+  async getByTemplateId(
     channelType: ChannelType,
     templateId: string,
-    signature: string,
   ): Promise<Provider | null> {
     const template = await this.SMSTemplateModel.findOne(
       {
@@ -336,16 +388,16 @@ export class ProviderService {
       return null;
     }
     if (
-      (channelType == ChannelType.SMS &&
-        template.provider.channelConfig?.sms?.signatures.includes(signature)) ||
-      (channelType == ChannelType.MKTSMS &&
-        template.provider.channelConfig?.marketSms?.signatures.includes(
-          signature,
-        ))
+      ((channelType == ChannelType.SMS &&
+        template.provider.channelConfig?.sms?.enabled) ||
+        (channelType == ChannelType.MKTSMS &&
+          template.provider.channelConfig?.marketSms?.enabled)) &&
+      template.provider.status === ProviderStatus.ENABLED &&
+      !template.provider.deleteBy &&
+      !template.provider.deleteAt
     ) {
       return template.provider;
     }
-
     return null;
   }
 
@@ -364,6 +416,7 @@ export class ProviderService {
       {
         $match: {
           project: projectId,
+          status: ProviderStatus.ENABLED,
           deleteBy: { $exists: false },
           [channelKey]: {
             $exists: true,
@@ -380,5 +433,69 @@ export class ProviderService {
         }
       : null;
     return provider;
+  }
+
+  /**
+   * 根据设备平台获取支持的AppPush提供商
+   * @param projectId 项目ID
+   * @param devicePlatform 设备平台 (ios, android, harmonyos)
+   * @returns 支持该平台的提供商
+   */
+  async getAppPushProviderByPlatform(
+    projectId: string,
+    devicePlatform: string,
+  ): Promise<ProviderDocument | null> {
+    // 根据设备平台构建查询条件
+    let platformQuery = {};
+    switch (devicePlatform?.toLowerCase()) {
+      case "ios":
+        platformQuery = { "channelConfig.appPush.ios.enabled": true };
+        break;
+      case "android":
+        platformQuery = { "channelConfig.appPush.android.enabled": true };
+        break;
+      case "harmonyos":
+        platformQuery = { "channelConfig.appPush.harmony.enabled": true };
+        break;
+      default:
+        return null;
+    }
+
+    const provider = await this.ProviderModel.findOne({
+      project: projectId,
+      status: ProviderStatus.ENABLED,
+      deleteBy: { $exists: false },
+      "channelConfig.appPush": {
+        $exists: true,
+        $ne: null,
+      },
+      ...platformQuery,
+    }).exec();
+
+    return provider;
+  }
+
+  /**
+   * 检查提供商是否支持指定的设备平台
+   * @param provider 提供商对象
+   * @param devicePlatform 设备平台 (ios, android, harmonyos)
+   * @returns 是否支持该平台
+   */
+  isProviderSupportPlatform(
+    provider: Provider | ProviderDocument,
+    devicePlatform: string,
+  ): boolean {
+    const appPushConfig = provider.channelConfig?.appPush || {};
+
+    switch (devicePlatform?.toLowerCase()) {
+      case "ios":
+        return appPushConfig.ios?.enabled || false;
+      case "android":
+        return appPushConfig.android?.enabled || false;
+      case "harmonyos":
+        return appPushConfig.harmony?.enabled || false;
+      default:
+        return false;
+    }
   }
 }

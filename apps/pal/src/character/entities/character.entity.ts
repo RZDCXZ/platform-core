@@ -289,6 +289,15 @@ export class CharacterDoc {
   @Type(() => Number)
   @Prop({ default: 0 })
   triggerCount?: number;
+
+  /**
+   * 小塑像总数
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  @Prop({ default: 0 })
+  figurineCount?: number;
 }
 
 export const CharacterSchema = helper(

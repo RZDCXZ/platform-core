@@ -37,9 +37,25 @@ export function FormTextarea<T extends FieldValues>({
       control={control}
       render={({ field }) => (
         <FormItem>
-          {label ? <FormLabel>{label}</FormLabel> : null}
+          {label ? (
+            <FormLabel className="text-foreground/60 text-sm font-normal leading-5">
+              {label}
+            </FormLabel>
+          ) : null}
           <FormControl>
-            <Textarea {...textareaProps} {...field} />
+            <Textarea
+              {...textareaProps}
+              {...field}
+              // 使用 onBlur 而不是 onChange, 避免输入不了空格
+              onBlur={(e) => {
+                // 失去焦点时自动去除前后空格，但保留换行符
+                e.target.value = e.target.value
+                  .replace(/^[ \t]+/, "")
+                  .replace(/[ \t]+$/, "");
+                field.onChange(e);
+                field.onBlur();
+              }}
+            />
           </FormControl>
           {description ? (
             <FormDescription>{description}</FormDescription>

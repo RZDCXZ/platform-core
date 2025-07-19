@@ -106,7 +106,7 @@ export function HomeApplication({ lang, app }: HomeApplicationProps) {
                     : "w-full text-2xl font-light leading-9"
                 }
               >
-                {t`Haivivi Pal 应用中拥有许多用户创造出的经典角色，\\n 每个被创建的角色都有着独特的个性，\\n并伴随着有趣的故事待你探索。\\n此外，你还可以自由的捏出属于你自己的角色哦。`}
+                {t`Haivivi Pal 应用中拥有许多用户创造出的经典角色，\n 每个被创建的角色都有着独特的个性，\n并伴随着有趣的故事待你探索。\n此外，你还可以自由的捏出属于你自己的角色哦。`}
               </div>
             </div>
             <Link

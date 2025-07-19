@@ -3,7 +3,6 @@
 import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
-import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,8 +11,7 @@ import { Form } from "@/components/ui/form";
 import { useCreateNamespace } from "./use-create-namespace";
 
 export function CreateNamespace() {
-  const { form, onSubmit, isLoading, roleOptions, handleCancel } =
-    useCreateNamespace();
+  const { form, onSubmit, isLoading, handleCancel } = useCreateNamespace();
 
   return (
     <div>
@@ -28,21 +26,11 @@ export function CreateNamespace() {
                 control={form.control}
               />
               <FormInput
-                label="ID"
+                label="简称"
                 name="key"
-                placeholder="请输入部门 ID"
+                placeholder="请输入部门简称，支持英文和数字"
+                description="1至30位, 必须以英文字母开头，可以包含数字和以下符号(.-_)"
                 control={form.control}
-              />
-              <FormCombobox
-                control={form.control}
-                multiple
-                name="registerDefaultRoles"
-                options={roleOptions}
-                placeholder="默认角色"
-                label="默认角色"
-                allowClear
-                searchAble
-                placeholderClassName="text-sm"
               />
             </CardContent>
           </Card>

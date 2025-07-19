@@ -14,10 +14,10 @@ const configPartnerSchemaObject = {
     namespaces: z
       .array(z.string().trim().min(1, { message: "用户范围不能为空" }))
       .min(1, { message: "请选择至少一个用户范围" }),
-    products: z
-      .array(z.string().trim().min(1, { message: "产品数据不能为空" }))
-      .min(1, { message: "请选择至少一个产品数据范围" }),
   }),
+  products: z
+    .array(z.string().trim().min(1, { message: "产品数据不能为空" }))
+    .optional(),
 };
 
 const businessPartnerSchemaObject = {

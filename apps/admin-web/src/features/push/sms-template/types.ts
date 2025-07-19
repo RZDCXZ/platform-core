@@ -1,11 +1,13 @@
 import { PushProject } from '../project';
 import { Provider } from '../provider';
+import { SMSSignature } from '../sms-signature';
 
-export type SMSTemplateType = 'VERIFICATION' | 'NOTIFICATION' | 'MARKETING';
+export type SMSTemplateType = 'NOTIFICATION' | 'MARKETING';
 export type SMSTemplate = {
   type: SMSTemplateType;
   project: PushProject;
   provider: Provider;
+  smsSignature?: SMSSignature;
   providerTemplateId: string;
   name: string;
   description: string;
@@ -31,6 +33,7 @@ export interface ListSMSTemplatesQuery {
   onlyDeleted?: boolean;
   name?: string;
   projectId?: string;
+  smsSignatureId?: string;
   withDeleted?: boolean;
   createAt_gt?: string;
   createAt_gte?: string;
@@ -53,6 +56,7 @@ export type CreateSMSTemplateDto = {
   providerTemplateId: string;
   name: string;
   description: string;
+  smsSignatureId?: string;
 };
 
 export type UpdateSMSTemplateDto = {
@@ -62,4 +66,5 @@ export type UpdateSMSTemplateDto = {
   providerTemplateId?: string;
   name?: string;
   description?: string;
+  smsSignatureId?: string;
 };

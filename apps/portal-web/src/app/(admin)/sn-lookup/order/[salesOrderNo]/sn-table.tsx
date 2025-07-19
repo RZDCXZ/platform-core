@@ -11,6 +11,11 @@ import {
   ControlledDataTable,
 } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { generateQueryString } from "@/helpers/search";
 import { routes } from "@/lib/route";
 
@@ -30,9 +35,14 @@ const snColumns = (order: string) => [
           row.original.sn,
         )}
       >
-        <Button aria-label="Show partner" variant="ghost" size="sm">
-          <Eye size={16} />
-        </Button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button aria-label="Show SN" variant="ghost" size="sm">
+              <Eye size={16} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>查看</TooltipContent>
+        </Tooltip>
       </Link>
     ),
   }),

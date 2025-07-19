@@ -1,5 +1,5 @@
 {
-  "hash": "c0b2d33948022c51a142ab6e5dd74aea59ee0f68bef2d4653dbfa4d81d0aaab5",
+  "hash": "0699059ff82293229becbf7c4e2f5495343fc94cebc482fe2053ae0d839c0077",
   "openapi": "3.0.0",
   "paths": {
     "/auth/v1/hello": {
@@ -3008,6 +3008,30 @@
           }
         }
       },
+      "SyncRecipientStatus": {
+        "type": "string",
+        "description": "同步收件人配置状态",
+        "enum": [
+          "OPEN",
+          "PAUSE",
+          "CLOSED"
+        ]
+      },
+      "SyncRecipient": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SyncRecipientStatus"
+          },
+          "pushProjectKey": {
+            "type": "string",
+            "description": "推送服务项目key"
+          }
+        },
+        "required": [
+          "pushProjectKey"
+        ]
+      },
       "CreateNamespaceDto": {
         "type": "object",
         "properties": {
@@ -3070,6 +3094,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PhoneQuickAuth"
+              }
+            ]
+          },
+          "syncRecipient": {
+            "description": "同步收件人相关配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SyncRecipient"
               }
             ]
           }
@@ -3149,6 +3181,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PhoneQuickAuth"
+              }
+            ]
+          },
+          "syncRecipient": {
+            "description": "同步收件人相关配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SyncRecipient"
               }
             ]
           },
@@ -3248,6 +3288,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PhoneQuickAuth"
+              }
+            ]
+          },
+          "syncRecipient": {
+            "description": "同步收件人相关配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SyncRecipient"
               }
             ]
           }

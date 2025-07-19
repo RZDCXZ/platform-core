@@ -1,5 +1,5 @@
 {
-  "hash": "725de4e2f72500bcd2bfb86e446b17702318365d0bd60bf994b0f953f5a466cb",
+  "hash": "8a996cbd48082702924284dae4d20aebbe840da77d6e3ee3b79663cdc509e8c9",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -16511,6 +16511,15 @@
             }
           },
           {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "小塑像名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -20146,6 +20155,10 @@
           "triggerCount": {
             "type": "number",
             "description": "触发器总数"
+          },
+          "figurineCount": {
+            "type": "number",
+            "description": "小塑像总数"
           },
           "id": {
             "type": "string",
@@ -24991,6 +25004,10 @@
               }
             ]
           },
+          "name": {
+            "type": "string",
+            "description": "小塑像名称"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -25236,6 +25253,10 @@
                 "$ref": "#/components/schemas/MediaAssets"
               }
             ]
+          },
+          "name": {
+            "type": "string",
+            "description": "小塑像名称"
           }
         },
         "required": [
@@ -25268,6 +25289,10 @@
                 "$ref": "#/components/schemas/MediaAssets"
               }
             ]
+          },
+          "name": {
+            "type": "string",
+            "description": "小塑像名称"
           }
         }
       },

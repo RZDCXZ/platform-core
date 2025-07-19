@@ -155,6 +155,7 @@ const OrganizationListPage: React.FC = () => {
   const currentScope = scopes.find(
     (scope) => scope.ns === (isArray(search.scope) ? search.scope[0] : search.scope || defaultQuery.scope)
   );
+
   const [{ result: namespaces = [], loading: listNamespacesLoading }, listNamespaces] = useNamespaceList({
     parent_scope: isArray(search.scope) ? search.scope : [search.scope || defaultQuery.scope],
     _limit: 1000,
@@ -297,6 +298,7 @@ const OrganizationListPage: React.FC = () => {
                               sms: currentScope.sms,
                               email: currentScope.email,
                               phoneQuickAuth: currentScope.phoneQuickAuth,
+                              syncRecipient: currentScope.syncRecipient,
                             },
                             isEdit: true,
                             isScope: true,
@@ -357,7 +359,7 @@ const OrganizationListPage: React.FC = () => {
                               const sms = ns?.sms;
                               const email = ns?.email;
                               const phoneQuickAuth = ns?.phoneQuickAuth;
-
+                              const syncRecipient = ns?.syncRecipient;
                               dispatch.openNamespaceEditor({
                                 ns: {
                                   id: nodeData.id,
@@ -367,6 +369,7 @@ const OrganizationListPage: React.FC = () => {
                                   sms,
                                   email,
                                   phoneQuickAuth,
+                                  syncRecipient,
                                 },
                                 isEdit: true,
                               });

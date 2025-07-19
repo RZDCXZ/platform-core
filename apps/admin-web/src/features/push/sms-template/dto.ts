@@ -8,6 +8,7 @@ export function toSMSTemplate(smsTemplate: BaseSMSTemplate): SMSTemplate {
     project: smsTemplate.project,
     provider: smsTemplate.provider,
     providerTemplateId: smsTemplate.providerTemplateId,
+    smsSignature: smsTemplate.smsSignature,
     name: smsTemplate.name,
     description: smsTemplate.description,
     id: smsTemplate.id,
@@ -20,7 +21,6 @@ export function toSMSTemplate(smsTemplate: BaseSMSTemplate): SMSTemplate {
   };
 }
 export const smsTemplateTypeUiList = [
-  { value: 'VERIFICATION', text: '验证码短信' },
   { value: 'NOTIFICATION', text: '通知短信' },
   { value: 'MARKETING', text: '营销短信' },
 ];

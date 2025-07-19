@@ -9,8 +9,14 @@ import {
 } from "@/features/device";
 import { listDeviceMfrs } from "@/features/device-mfr";
 import { listDeviceSellers } from "@/features/device-seller";
-import { listDeviceSeries } from "@/features/device-series";
+import { listDeviceSeries, type DeviceSeries } from "@/features/device-series";
 import { listReseller } from "@/features/reseller";
+import {
+  listResourcePolicy,
+  PolicyResourceTypeEnum,
+  PolicyScopeLevelEnum,
+  type ResourcePolicyListResult,
+} from "@/features/resource-policy";
 import {
   getStockDailyTimeline,
   updateDeviceStatus,
@@ -36,6 +42,10 @@ export const getStats = makeAction(
     },
   },
 );
+// 设备列表
+type ResourcePolicyWithDeviceSeries = ResourcePolicyListResult & {
+  deviceSeries: DeviceSeries;
+};
 export const listAllDevices = makeAction(
   async (
     query: Pick<
@@ -100,6 +110,31 @@ export const listAllSeries = makeAction(
       requiredPermissions: [permissions.stock.view],
     },
   },
+);
+
+//根据资源访问策略取得设备系列
+export const listDeviceSeriesByPolicy = makeAction(
+  async (partnerIds: string[], resource?: string) => {
+    const offset = 0;
+
+    const policiesRes = await listResourcePolicy({
+      scopes: partnerIds.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
+      resourceType: PolicyResourceTypeEnum.DEVICE_SERIES,
+      populate: true,
+      limit: 1000,
+      offset,
+      resource: resource ? resource : undefined,
+    });
+    const result = policiesRes.result
+      .filter((policy): policy is ResourcePolicyWithDeviceSeries =>
+        Boolean(policy.deviceSeries),
+      )
+      .map((policy) => ({
+        ...policy.deviceSeries,
+      }));
+    return result;
+  },
+  { permission: { requiredPermissions: [permissions.stock.view] } },
 );
 
 export const listAllMfrs = makeAction(

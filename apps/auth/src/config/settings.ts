@@ -115,6 +115,10 @@ export const settings = env({
       },
     ],
   },
+  authentication: {
+    key: "root-session-key",
+    tokenExpiresIn: "1h",
+  },
   access: {
     control: {
       file: "access.yaml",
@@ -138,5 +142,8 @@ export const settings = env({
   },
   json: {
     limit: "200kb",
+  },
+  push: {
+    endpoint: "http://localhost:9532",
   },
 });

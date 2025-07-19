@@ -116,8 +116,8 @@ const VirtualDeviceDetailLayout: React.FC<VirtualDeviceDetailLayoutProps> = ({ e
       <DetailLayout
         menuItems={menuItems}
         title={{
-          label: '虚拟设备',
-          content: virtualDevice?.child ? virtualDevice?.child.name + "'s " + virtualDevice?.name : virtualDevice?.name,
+          label: '虚拟设备 ID',
+          content: virtualDevice?.id,
         }}
         icon={<LaptopOutlined />}
         time={{

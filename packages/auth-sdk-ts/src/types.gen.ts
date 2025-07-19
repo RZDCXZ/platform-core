@@ -139,6 +139,10 @@ export type CreateNamespaceDto = {
      * 一键登录相关配置
      */
     phoneQuickAuth?: (PhoneQuickAuth);
+    /**
+     * 同步收件人相关配置
+     */
+    syncRecipient?: (SyncRecipient);
 };
 
 export type CreateSessionDto = {
@@ -576,6 +580,10 @@ export type Namespace = {
      */
     phoneQuickAuth?: (PhoneQuickAuth);
     /**
+     * 同步收件人相关配置
+     */
+    syncRecipient?: (SyncRecipient);
+    /**
      * Entity id
      */
     id: string;
@@ -999,6 +1007,19 @@ export type SmsVolc = {
  */
 export type SmsVolcEncryptType = 'AES256' | 'RSA2048';
 
+export type SyncRecipient = {
+    status?: SyncRecipientStatus;
+    /**
+     * 推送服务项目key
+     */
+    pushProjectKey: string;
+};
+
+/**
+ * 同步收件人配置状态
+ */
+export type SyncRecipientStatus = 'OPEN' | 'PAUSE' | 'CLOSED';
+
 export type UpdateMyEmailDto = {
     email: string;
     code: string;
@@ -1085,6 +1106,10 @@ export type UpdateNamespaceDto = {
      * 一键登录相关配置
      */
     phoneQuickAuth?: (PhoneQuickAuth);
+    /**
+     * 同步收件人相关配置
+     */
+    syncRecipient?: (SyncRecipient);
 };
 
 export type UpdateSessionDto = {

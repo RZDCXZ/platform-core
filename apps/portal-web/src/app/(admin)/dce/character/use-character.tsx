@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import type { SortingState, UpdateFieldDto } from "@/components/data-table";
@@ -64,7 +64,8 @@ const useHook = ({
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
   const [character, setCharacter] = useState<Character | undefined>(undefined);
-  const [openDrawer, setOpenDrawer] = useState<boolean>(false);
+  const [openDrawer, setOpenDrawer] = useState<string | false>(false);
+  const skipNextScrollResetRef = useRef<boolean>(false);
   const typeOptions = useMemo(
     () => [
       {
@@ -154,31 +155,37 @@ const useHook = ({
   }, [searchParams, setValue, getValues]);
 
   const handleSearch = handleSubmit((data) => {
+    const currentTab = searchParams.get("tab");
     const queryString = generateQueryString({
       ...data,
       pageIndex: 0,
       pageSize,
       sort: sorting,
+      ...(currentTab && { tab: currentTab }),
     });
     router.push(`?${queryString}`);
   });
 
   const handlePageChange = (index: number, size: number) => {
+    const currentTab = searchParams.get("tab");
     const queryString = generateQueryString({
       ...getValues(),
       pageIndex: index,
       pageSize: size,
       sort: sorting,
+      ...(currentTab && { tab: currentTab }),
     });
     router.push(`?${queryString}`);
   };
 
   const handleSortChange = (sortingState: SortingState) => {
+    const currentTab = searchParams.get("tab");
     const queryString = generateQueryString({
       ...getValues(),
       pageIndex: 0,
       pageSize,
       sort: sortingStateToString(sortingState),
+      ...(currentTab && { tab: currentTab }),
     });
     router.push(`?${queryString}`);
   };
@@ -188,18 +195,29 @@ const useHook = ({
     columnId,
     value,
   }: UpdateFieldDto) => {
+    // 行内编辑时取消滚动重置
+    skipNextScrollResetRef.current = true;
+
     setIsLoading(true);
     const _character = characters[rowIndex];
     try {
-      const response = await updateCharacterAction(_character.id, {
-        [columnId]: value,
-      });
+      // 处理批量更新
+      const updatePayload =
+        columnId === "_batch"
+          ? (value as Record<string, unknown>)
+          : { [columnId]: value };
+
+      const response = await updateCharacterAction(
+        _character.id,
+        updatePayload,
+      );
       if (response.success) {
         toaster.success("角色列表更新成功");
       } else {
         toaster.error(response.message || "角色列表更新失败");
       }
     } catch {
+      skipNextScrollResetRef.current = false;
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
@@ -215,6 +233,9 @@ const useHook = ({
     designer?: Character["designer"];
     animator?: Character["animator"];
   }) => {
+    // 行内编辑时取消滚动重置
+    skipNextScrollResetRef.current = true;
+
     setIsLoading(true);
     try {
       const response = await updateCharacterAction(id, {
@@ -227,6 +248,7 @@ const useHook = ({
         toaster.error(response.message || "角色列表更新失败");
       }
     } catch {
+      skipNextScrollResetRef.current = false;
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
@@ -345,6 +367,7 @@ const useHook = ({
     setCharacter,
     openDrawer,
     setOpenDrawer,
+    skipNextScrollResetRef,
   };
 };
 

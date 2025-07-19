@@ -2,7 +2,7 @@ import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
 import { connect, Connection, Model, Query, Types } from "mongoose";
-import { RedisClientType, createClient } from "redis";
+import { createClient, RedisClientType } from "redis";
 
 import { settings } from "src/config";
 import { Counter, CounterSchema, CounterService } from "src/counter";
@@ -160,7 +160,7 @@ describe("ProjectService", () => {
     it("should get a project", async () => {
       const owner = new Types.ObjectId().toString();
       const project = await service.create(owner, mockProject);
-      const foundById = await service.getByKeyOrId(project.id);
+      const foundById = await service.get(project.id);
 
       expect(foundById).toBeDefined();
       expect(foundById).toMatchObject({
@@ -168,7 +168,7 @@ describe("ProjectService", () => {
         owner,
       });
 
-      const foundByKey = await service.getByKeyOrId(project.key);
+      const foundByKey = await service.get(project.key);
 
       expect(foundByKey).toBeDefined();
       expect(foundByKey).toMatchObject({

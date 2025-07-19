@@ -8,9 +8,11 @@ import {
   DeliveryRecord,
   DeliveryRecordSchema,
 } from "src/delivery-record/entities/delivery-record.entity";
+import { DeviceModule } from "src/device/device.module";
 import { ProjectModule } from "src/project/project.module";
 import { ProviderModule } from "src/provider/provider.module";
 import { RecipientModule } from "src/recipient/recipient.module";
+import { SMSSignatureModule } from "src/sms-signature/sms-signature.module";
 import { SMSTemplateModule } from "src/sms-template/sms-template.module";
 
 import { Message, MessageSchema } from "./entities/message.entity";
@@ -30,10 +32,12 @@ import { SendMessageProcessor } from "./send-message.processor";
         schema: DeliveryRecordSchema,
       },
     ]),
+    DeviceModule,
     ProjectModule,
     ProviderModule,
     SMSTemplateModule,
     RecipientModule,
+    SMSSignatureModule,
     forwardRef(() => DeliveryRecordModule),
     BullModule.registerQueue({
       name: JOB_SEND_MESSAGE,

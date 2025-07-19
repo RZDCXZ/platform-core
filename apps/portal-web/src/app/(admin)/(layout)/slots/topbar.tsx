@@ -1,12 +1,21 @@
 "use client";
 
-// import { SearchButton } from "@/app/(admin)/(layout)/components/search-button";
 import { Menu } from "lucide-react";
+import React from "react";
 
 import { ThemeToggleButton } from "@/components/theme-toggle-button";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/components/ui/sidebar";
 import { UserMenu } from "@/components/user-menu";
+import { useTopbarContext } from "@/contexts/topbar";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 
 interface ITopbarProps {
@@ -18,6 +27,9 @@ interface ITopbarProps {
 
 function Topbar({ className, avatar, name, scope }: ITopbarProps) {
   const { toggleSidebar } = useSidebar();
+  const { breadcrumbs } = useTopbarContext();
+  const isMobile = useIsMobile();
+
   return (
     <div
       className={cn(
@@ -38,6 +50,30 @@ function Topbar({ className, avatar, name, scope }: ITopbarProps) {
           <span className="sr-only">Toggle Sidebar</span>
         </Button>
         {/* <SearchButton /> */}
+        {breadcrumbs.length > 0 && !isMobile && (
+          <div className="flex items-center gap-1">
+            <Breadcrumb className="p-0">
+              <BreadcrumbList>
+                {breadcrumbs.map((breadcrumbItem, index) => (
+                  <React.Fragment key={`${index + 1}`}>
+                    <BreadcrumbItem>
+                      {breadcrumbItem.active ? (
+                        <span className="text-foreground text-sm font-normal">
+                          {breadcrumbItem.label}
+                        </span>
+                      ) : (
+                        <BreadcrumbLink href={breadcrumbItem.path}>
+                          {breadcrumbItem.label}
+                        </BreadcrumbLink>
+                      )}
+                    </BreadcrumbItem>
+                    {index < breadcrumbs.length - 1 && <BreadcrumbSeparator />}
+                  </React.Fragment>
+                ))}
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
+        )}
       </div>
       <div className="flex items-center justify-end gap-1.5">
         <ThemeToggleButton color="ghost" size="sm" className="border-none" />

@@ -116,6 +116,9 @@ const FigurineEditorPage = () => {
               <Input placeholder="请填写角色 ID" />
             </Form.Item>
           )}
+          <Form.Item label="小塑像名称:" name="name">
+            <Input placeholder="请输入小塑像名称" allowClear />
+          </Form.Item>
           <MediaAssetsUploader label="小塑像形象" fieldName={['figure']} form={form} />
           <MediaAssetsUploader label="小塑像封面" fieldName={['cover']} form={form} />
           <MediaAssetsUploader label="小塑像头像" fieldName={['avatar']} form={form} />

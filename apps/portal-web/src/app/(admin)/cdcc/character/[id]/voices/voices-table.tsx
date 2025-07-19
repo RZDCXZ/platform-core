@@ -57,6 +57,7 @@ function VoiceTable() {
     showSortVoiceModal,
     setShowSortVoiceModal,
     handleSetDisplayOrder,
+    resetSortList,
   } = useVoice();
 
   const voiceColumns = getVoiceColumns({
@@ -149,7 +150,15 @@ function VoiceTable() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      <Dialog open={showSortVoiceModal} onOpenChange={setShowSortVoiceModal}>
+      <Dialog
+        open={showSortVoiceModal}
+        onOpenChange={(open) => {
+          setShowSortVoiceModal(open);
+          if (!open) {
+            resetSortList();
+          }
+        }}
+      >
         <DialogContent className="p-0">
           <DialogHeader>
             <DialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">

@@ -6,17 +6,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
 
-import {
-  apiErrorMap,
-  createMessage,
-  EmailMsgChannelConfig,
-  getMessage,
-  Message,
-  MktEmailMsgChannelConfig,
-  MktSmsMsgChannelConfig,
-  SmsMsgChannelConfig,
-  updateMessage,
-} from 'src/features/push/message';
+import { apiErrorMap, createMessage, getMessage, Message, updateMessage } from 'src/features/push/message';
 import { ProjectSelect } from 'src/features/push/project';
 import { ApiError, passPushApiErrors } from 'src/services';
 
@@ -90,7 +80,7 @@ const MessageEditor: React.FC = () => {
   };
 
   const parseFieldPath = (key: string): string[] => {
-    // Handle array notation like channelConfig[0].signature
+    // Handle array notation like channelConfig[0].signatureId
     return key.replace(/\[(\d+)\]/g, '.$1').split('.');
   };
 
@@ -110,24 +100,22 @@ const MessageEditor: React.FC = () => {
 
   const onFailure = (err: ApiError) => {
     const ne = passPushApiErrors(err, apiErrorMap);
-
     if (!ne.keys) {
       // No specific field errors, show general error
       const errorMessage = (ne.message as string) || err.message || 'Operation failed, please try again';
       showGlobalError(errorMessage);
       return;
     }
-
     // Process specific field errors
     ne.keys.forEach((key) => {
       const errorMessage = ne.message[key] || err.message;
-
       if (key.startsWith('channelConfig')) {
         handleChannelConfigError(key, errorMessage);
       } else if (key === 'general') {
         showGlobalError(ne.message[key]);
-      } else {
         handleFieldError(key, errorMessage);
+      } else {
+        showGlobalError(ne.message[key]);
       }
     });
   };
@@ -139,10 +127,11 @@ const MessageEditor: React.FC = () => {
     if (originalContents) {
       channelConfig = originalContents
         .map((content) => {
-          if (!content || !content.channelType) return null;
-          const { channelType, channelConfig: config } = content;
+          if (!content || !content.channelType || !content.language) return null;
+          const { channelType, language, ...config } = content;
           return {
             channelType,
+            language,
             ...config,
           };
         })
@@ -191,10 +180,11 @@ const MessageEditor: React.FC = () => {
         tags: data.tags ? data.tags.join(',') : undefined,
         scheduledAt: data.scheduledAt ? dayjs(data.scheduledAt) : undefined,
         expiresAt: dayjs(data.expiresAt),
-        channelConfig: data.channelConfig?.map((item) => {
+        channelConfig: data.channelConfig?.map((item: any) => {
           // 根据渠道类型返回不同的配置结构
           const baseConfig = {
             channelType: item.channelType,
+            language: item.language || 'zh', // 默认语言为中文
           };
 
           switch (item.channelType) {
@@ -202,19 +192,37 @@ const MessageEditor: React.FC = () => {
             case 'MKTSMS':
               return {
                 ...baseConfig,
-                channelConfig: {
-                  signature: (item as SmsMsgChannelConfig | MktSmsMsgChannelConfig).signature,
-                  smsTemplateId: (item as SmsMsgChannelConfig | MktSmsMsgChannelConfig).smsTemplateId,
-                },
+                signatureId: item.signatureId,
+                smsTemplateId: item.smsTemplateId,
               };
             case 'EMAIL':
             case 'MKTEMAIL':
               return {
                 ...baseConfig,
-                channelConfig: {
-                  title: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).title,
-                  content: (item as EmailMsgChannelConfig | MktEmailMsgChannelConfig).content,
-                },
+                title: item.title,
+                content: item.content,
+                attachments: item.attachments,
+                fromName: item.fromName,
+                replyTo: item.replyTo,
+              };
+            case 'APPPUSH':
+              return {
+                ...baseConfig,
+                title: item.title,
+                content: item.content,
+                badge: item.badge,
+                action: item.action,
+                actionContent: item.actionContent,
+              };
+            case 'INSITE':
+              return {
+                ...baseConfig,
+                title: item.title,
+                content: item.content,
+                html: item.html,
+                markdown: item.markdown,
+                action: item.action,
+                actionContent: item.actionContent,
               };
             default:
               return baseConfig;

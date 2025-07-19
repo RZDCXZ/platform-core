@@ -160,7 +160,7 @@ describe("Gear crud (e2e)", () => {
     // 绑定用户
     await gearService.update(gear.id, { bindTo: user.id });
     const resp = await request(app.getHttpServer())
-      .post(`/projects/${project.key}/gears/${gear.id}/@signToken`)
+      .post(`/projects/key:${project.key}/gears/${gear.id}/@signToken`)
       .set("Authorization", `Bearer ${token}`)
       .expect(201);
 
@@ -187,7 +187,7 @@ describe("Gear crud (e2e)", () => {
       ut: time,
     });
     const resp = await request(app.getHttpServer())
-      .get(`/projects/${project.key}/gears/${gear.id}/state`)
+      .get(`/projects/key:${project.key}/gears/${gear.id}/state`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

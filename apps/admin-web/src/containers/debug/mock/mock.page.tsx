@@ -49,6 +49,7 @@ import {
 } from 'src/features/mock';
 import { cookChatTopics } from 'src/features/mock/mock/chat-topics';
 import { cookDeviceLogBackups } from 'src/features/mock/mock/device-log-backup';
+import { cookDigitalContentDraft } from 'src/features/mock/mock/digital-content-draft';
 import { cookDiscountOrderTickets } from 'src/features/mock/mock/discount-order-ticket';
 import { cookFigurines } from 'src/features/mock/mock/figurine';
 import { cookFigurineCards } from 'src/features/mock/mock/figurine-card';
@@ -61,8 +62,10 @@ import { cookPushMessages } from 'src/features/mock/mock/push/message';
 import { cookPushProjects } from 'src/features/mock/mock/push/project';
 import { cookPushProviders } from 'src/features/mock/mock/push/provider';
 import { cookRecipients } from 'src/features/mock/mock/push/recipient';
+import { cookSMSSignatures } from 'src/features/mock/mock/push/sms-signature';
 import { cookSMSTemplates } from 'src/features/mock/mock/push/sms-template';
 import { cookResource } from 'src/features/mock/mock/resource';
+import { cookResourcePolicy } from 'src/features/mock/mock/resource-policy';
 import { cookResourceLabel } from 'src/features/mock/mock/resourceLabel';
 import { cookUserFigurineTokens } from 'src/features/mock/mock/user-figurine-token';
 import { useSlice } from 'src/lib/react-slice';
@@ -204,6 +207,18 @@ const initState: State = {
       handle: cookResource,
     },
     {
+      id: 'init-resource-policy',
+      name: '初始化资源访问策略',
+      status: 'waiting',
+      handle: cookResourcePolicy,
+    },
+    {
+      id: 'init-digital-content-draft',
+      name: '初始化数字内容评审',
+      status: 'waiting',
+      handle: cookDigitalContentDraft,
+    },
+    {
       id: 'init-portal-website-config',
       name: '初始化 Portal 设置',
       status: 'waiting',
@@ -238,6 +253,12 @@ const initState: State = {
       name: '初始化 PUSH 短信模版',
       status: 'waiting',
       handle: cookSMSTemplates,
+    },
+    {
+      id: 'init-push-sms-templates',
+      name: '初始化 PUSH 短信签名',
+      status: 'waiting',
+      handle: cookSMSSignatures,
     },
     {
       id: 'init-push-messages',

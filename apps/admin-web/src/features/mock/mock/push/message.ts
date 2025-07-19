@@ -3,6 +3,7 @@ import { fakerZH_CN as faker } from '@faker-js/faker';
 import { createMessage, CreateMessageDto, MessageChannelConfig } from 'src/features/push/message';
 import { listProviders } from 'src/features/push/provider';
 import { listRecipients } from 'src/features/push/recipient';
+import { listSMSSignatures } from 'src/features/push/sms-signature';
 import { listSMSTemplates } from 'src/features/push/sms-template';
 
 export const cookPushMessages = async (count: number = 50) => {
@@ -17,6 +18,7 @@ export const cookPushMessages = async (count: number = 50) => {
       const projectId = provider.project.id;
       const { result: templates } = await listSMSTemplates({ providerId: provider.id });
       const { result: recipients } = await listRecipients({ limit: 1000, projectId });
+      const { result: signatures } = await listSMSSignatures({ providerId: provider.id });
       const recipientIds = recipients.map((recipient) => recipient.id);
       const scheduledAt = faker.date.soon();
       const baseChannelConfig = [];
@@ -25,19 +27,22 @@ export const cookPushMessages = async (count: number = 50) => {
         if (key === 'sms' && templates.length) {
           baseChannelConfig.push({
             channelType: 'SMS',
-            signature: provider.channelConfig.sms.signatures[0],
+            language: faker.helpers.arrayElement(['zh', 'en', 'ja', 'ko', 'es']),
             smsTemplateId: templates[0].id,
+            signatureId: signatures[0].id,
           } as MessageChannelConfig);
         } else if (key === 'marketSms' && templates.length) {
           baseChannelConfig.push({
             channelType: 'MKTSMS',
-            signature: provider.channelConfig.marketSms.signatures[0],
+            language: faker.helpers.arrayElement(['zh', 'en', 'ja', 'ko', 'es']),
             smsTemplateId: templates[0].id,
+            signatureId: signatures[0].id,
           } as MessageChannelConfig);
         } else if (key === 'email') {
           baseChannelConfig.push({
             title: faker.lorem.sentence(),
             channelType: 'EMAIL',
+            language: faker.helpers.arrayElement(['zh', 'en', 'ja', 'ko', 'es']),
             emailType: 'NODEMAILER',
             content: faker.lorem.paragraph(),
           } as MessageChannelConfig);
@@ -45,11 +50,13 @@ export const cookPushMessages = async (count: number = 50) => {
           baseChannelConfig.push({
             title: faker.lorem.sentence(),
             channelType: 'MKTEMAIL',
+            language: faker.helpers.arrayElement(['zh', 'en', 'ja', 'ko', 'es']),
             emailType: 'POSTMARK',
             content: faker.lorem.paragraph(),
           } as MessageChannelConfig);
         }
       }
+      if (baseChannelConfig.length === 0) return; //如果提供商没有配置则跳过
       const channelConfig = faker.helpers.arrayElements(baseChannelConfig, { min: 1, max: baseChannelConfig.length });
       const dto: CreateMessageDto = {
         projectId,
@@ -58,7 +65,7 @@ export const cookPushMessages = async (count: number = 50) => {
         channelConfig,
         scheduledAt,
         expiresAt: faker.date.soon({ days: 10, refDate: scheduledAt }),
-        publish: faker.datatype.boolean(),
+        publish: false,
         recipient: faker.helpers.arrayElements(recipientIds, { min: 0, max: recipientIds.length }),
       };
 

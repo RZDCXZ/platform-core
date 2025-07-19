@@ -7,6 +7,7 @@ export function toDeliveryRecord(deliveryRecord: BaseDeliveryRecord): PushDelive
     id: deliveryRecord.id,
     project: deliveryRecord.project,
     message: deliveryRecord.message,
+    channelType: deliveryRecord.channelType,
     recipient: deliveryRecord.recipient,
     provider: deliveryRecord.provider,
     userId: deliveryRecord.userId,

@@ -133,7 +133,7 @@ export class UserService {
     try {
       const projectRes = await getProject({
         path: {
-          projectKeyOrId: settings.aiot.project.key,
+          projectSearchCriteria: `key:${settings.aiot.project.key}`,
         },
       });
 

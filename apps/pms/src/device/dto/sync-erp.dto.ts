@@ -9,7 +9,7 @@ export type OutboundData = {
   stockStateStatus: DeviceStockStatus.STOCK_OUT;
   outboundType: OutboundType;
   reseller: string;
-  salesOrderNo: string;
+  salesOrderNo: string[];
 };
 
 export type InBoundData = {

@@ -6,6 +6,7 @@ import {
   PushDeliveryRecord,
   toDeliverfyRecordsStatusText,
 } from 'src/features/push/delivery-record';
+import { toMessageChannelLable } from 'src/features/push/message';
 import { ymdhms } from 'src/lib/lang/time';
 
 export type ListRequest = ListDeliveryRecordQuery;
@@ -47,6 +48,31 @@ export const getDeliveryRecordsColumns = (props: DeliveryRecordColumnsProps): Ad
       render: (_, record) => (
         <Link to={`/push/messages/${record.message?.id}/info`}>{record.message?.id?.slice(-6)}</Link>
       ),
+    },
+    {
+      title: '渠道类型',
+      dataIndex: 'channelType',
+      compute: (value) => {
+        console.log('channelType-------', value);
+        if (!value) {
+          return '--';
+        }
+        return toMessageChannelLable(value);
+      },
+    },
+    {
+      title: '语言',
+      dataIndex: 'message',
+      render: (_, record) => {
+        if (record.message?.channelConfig && record.message.channelConfig.length > 0) {
+          const languages = record.message.channelConfig
+            .map((config) => config.language)
+            .filter((lang) => lang)
+            .join(', ');
+          return languages || '--';
+        }
+        return '--';
+      },
     },
     {
       title: '提供商 ID',

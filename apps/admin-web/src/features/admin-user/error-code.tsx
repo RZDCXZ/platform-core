@@ -17,4 +17,7 @@ export const NamespaceApiErrorMap: { [key: string]: { [key: string]: string } } 
   DUPLICATE: {
     key: '分组ID已存在',
   },
+  PROJECT_NOT_FOUND: {
+    projectId: '推送服务项目key不存在',
+  },
 };

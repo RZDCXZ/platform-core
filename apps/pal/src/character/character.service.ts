@@ -137,4 +137,16 @@ export class CharacterService {
       .findByIdAndUpdate(id, { $inc: { triggerCount: count } }, { new: true })
       .exec();
   }
+
+  /**
+   * 更新小塑像数量
+   * @param id
+   * @param count
+   * @returns
+   */
+  updateFigurineCount(id: string, count: number) {
+    return this.characterModel
+      .findByIdAndUpdate(id, { $inc: { figurineCount: count } }, { new: true })
+      .exec();
+  }
 }

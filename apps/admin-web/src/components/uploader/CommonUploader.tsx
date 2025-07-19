@@ -64,6 +64,10 @@ interface UploaderProp {
   listType?: UploadListType;
   multiple?: boolean;
   maxSize?: number; // 单位：M，可选的文件大小限制
+  maxTotalSize?: number; // 单位：M，可选的总文件大小限制
+  formatter?: (file: UploadFile) => any; // 自定义格式化函数
+  parser?: (value: any) => PalUploadFile; // 自定义解析函数，将外部格式转换为内部格式
+  name?: string | number | (string | number)[];
 }
 
 export function CommonUploader({
@@ -79,19 +83,37 @@ export function CommonUploader({
   listType,
   multiple = false,
   maxSize,
+  maxTotalSize,
+  formatter,
+  parser,
+  name = '',
 }: UploaderProp) {
-  if (value && ((maxFiles === 1 && isArray(value)) || (maxFiles > 1 && !isArray(value)))) {
+  const uniqueValue = useRef(useId());
+
+  if (
+    value &&
+    value !== uniqueValue.current &&
+    ((maxFiles === 1 && isArray(value)) || (maxFiles > 1 && !isArray(value)))
+  ) {
     throw new Error('请传递正确的maxFiles和value！');
   }
 
   const [internalFileList, setInternalFileList] = useState<UploadFile[]>([]);
   const internalValue = useRef(value);
-  const formItemName = useRef('');
-  const uniqueValue = useRef(useId());
+  const formItemName = useRef(name);
   const retries = useRef(0);
   const maxRetries = 3;
   const form = Form.useFormInstance();
   const isUploading = useRef(false);
+  const resultFormatter = formatter ?? (onlyUrl ? (file) => file.url : (file) => ({ name: file.name, url: file.url }));
+  const resultParser =
+    parser ??
+    ((file) => {
+      if (typeof file === 'string') {
+        return { name: file, url: file };
+      }
+      return { name: file.name, url: file.url };
+    });
 
   useEffect(() => {
     if (value) {
@@ -99,9 +121,8 @@ export function CommonUploader({
         (file, i) =>
           ({
             uid: i.toString(),
-            name: typeof file === 'string' ? file : file.name,
             status: 'done',
-            url: typeof file === 'string' ? file : file.url,
+            ...resultParser(file),
           }) as UploadFile
       );
       setInternalFileList(newFileList);
@@ -109,7 +130,7 @@ export function CommonUploader({
       setInternalFileList([]);
     }
 
-    if (form) {
+    if (form && !formItemName.current) {
       const formData = form.getFieldsValue();
       const filteredKeys = Object.keys(formData).filter((key) => formData[key] === value);
       if (filteredKeys.length === 1) {
@@ -176,7 +197,7 @@ export function CommonUploader({
   const beforeUpload = (file: RcFile) => {
     let isAcceptable = true;
 
-    // 只有当传入了 maxSize 参数时才进行大小限制检查
+    // 检查单个文件大小限制
     if (maxSize !== undefined) {
       const isAcceptableSize = file.size / 1024 / 1024 < maxSize;
       if (!isAcceptableSize) {
@@ -184,6 +205,24 @@ export function CommonUploader({
         message.error(`文件大小不能超过${maxSize}MB！`);
       }
     }
+
+    // 检查总文件大小限制
+    if (maxTotalSize !== undefined && isAcceptable) {
+      const currentTotalSize = internalFileList
+        .filter((existingFile) => existingFile.status === 'done')
+        .reduce((total, existingFile) => {
+          return total + (existingFile.size || 0);
+        }, 0);
+
+      const newTotalSize = currentTotalSize + file.size;
+      const newTotalSizeMB = newTotalSize / 1024 / 1024;
+
+      if (newTotalSizeMB > maxTotalSize) {
+        isAcceptable = false;
+        message.error(`总文件大小不能超过${maxTotalSize}MB！`);
+      }
+    }
+
     return isAcceptable ? true : Upload.LIST_IGNORE; // 文件不符合要求时，不需要在文件列表中展示
   };
 
@@ -236,12 +275,8 @@ export function CommonUploader({
     }
     internalValue.current = newValue;
 
-    if (onlyUrl) {
-      const files = successFileList.map((file) => file.url);
-      return onChange(maxFiles <= 1 ? files[files.length - 1] : files);
-    }
-    const PalUploadFiles = successFileList.map((file) => ({ name: file.name, url: file.url }) as PalUploadFile);
-    return onChange(maxFiles <= 1 ? PalUploadFiles[PalUploadFiles.length - 1] : PalUploadFiles);
+    const files = successFileList.map((file) => resultFormatter(file));
+    return onChange(maxFiles <= 1 ? files[files.length - 1] : files);
   };
 
   const showUploadButton: boolean = internalFileList.length < maxFiles;

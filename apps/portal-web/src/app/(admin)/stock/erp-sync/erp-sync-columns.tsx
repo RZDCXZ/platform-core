@@ -8,6 +8,11 @@ import { PermissionGuard } from "@/components/permission-guard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
   type SyncStatus,
   toERPSyncRecordSourceText,
   toERPSyncRecordStatusText,
@@ -118,18 +123,23 @@ export const getErpSyncRecordColumns = ({
     cell: ({ row }) => (
       <div className="inline-flex w-fit">
         <PermissionGuard requiredPermissions={[permissions.erpSync.delete]}>
-          <Button
-            aria-label="Dummy delete erp-sync"
-            className="text-error/70! hover:bg-error/20!"
-            variant="ghost"
-            onClick={(event) => {
-              event.stopPropagation();
-              onDelete(row.original.id);
-            }}
-            size="sm"
-          >
-            <Trash2 size={12} />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                aria-label="Dummy delete erp-sync"
+                className="text-error/70! hover:bg-error/20!"
+                variant="ghost"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onDelete(row.original.id);
+                }}
+                size="sm"
+              >
+                <Trash2 size={12} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>删除</TooltipContent>
+          </Tooltip>
         </PermissionGuard>
       </div>
     ),

@@ -68,6 +68,11 @@ export type DailyDurationDoc = {
     minutes: number;
 };
 
+/**
+ * 设备平台
+ */
+export type DevicePlatform = 'iOS' | 'Android' | 'HarmonyOS';
+
 export type EmotionStatDoc = {
     title: string;
     content: string;
@@ -575,6 +580,30 @@ export type PalAppConversationType = 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE
 export type PalAppCreateFeedbackDto = {
     type: FeedbackType;
     content: string;
+};
+
+export type PalAppCreateUserDeviceDto = {
+    platform: DevicePlatform;
+    /**
+     * 项目Key
+     */
+    projectKey: string;
+    /**
+     * 提供商Key
+     */
+    providerKey: string;
+    /**
+     * 设备Token
+     */
+    deviceToken: string;
+    /**
+     * 设备型号
+     */
+    deviceModel?: string;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
 };
 
 export type PalAppCreateVirtualDeviceDto = {
@@ -1726,6 +1755,50 @@ export type PalAppUserCheckInRecord = {
      * 打卡IP
      */
     checkInIp?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
+export type PalAppUserDevice = {
+    platform: DevicePlatform;
+    /**
+     * 项目Key
+     */
+    projectKey: string;
+    /**
+     * 提供商Key
+     */
+    providerKey: string;
+    /**
+     * 设备Token
+     */
+    deviceToken: string;
+    /**
+     * 设备型号
+     */
+    deviceModel?: string;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
     /**
      * Entity id
      */
@@ -3658,6 +3731,14 @@ export type ListPointBalanceChangesResponse = (Array<PalAppPointBalanceChange>);
 
 export type ListPointBalanceChangesError = unknown;
 
+export type UpsertUserDeviceData = {
+    body: PalAppCreateUserDeviceDto;
+};
+
+export type UpsertUserDeviceResponse = (PalAppUserDevice);
+
+export type UpsertUserDeviceError = unknown;
+
 export type UploadFileData = {
     body: UploadFileDto;
 };
@@ -4586,6 +4667,28 @@ export const ListPointBalanceChangesResponseTransformer: ListPointBalanceChanges
     if (Array.isArray(data)) {
         data.forEach(PalAppPointBalanceChangeModelResponseTransformer);
     }
+    return data;
+};
+
+export type UpsertUserDeviceResponseTransformer = (data: any) => Promise<UpsertUserDeviceResponse>;
+
+export type PalAppUserDeviceModelResponseTransformer = (data: any) => PalAppUserDevice;
+
+export const PalAppUserDeviceModelResponseTransformer: PalAppUserDeviceModelResponseTransformer = data => {
+    if (data?.lastActiveTime) {
+        data.lastActiveTime = new Date(data.lastActiveTime);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const UpsertUserDeviceResponseTransformer: UpsertUserDeviceResponseTransformer = async (data) => {
+    PalAppUserDeviceModelResponseTransformer(data);
     return data;
 };
 

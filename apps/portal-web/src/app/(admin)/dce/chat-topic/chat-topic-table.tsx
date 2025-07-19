@@ -1,21 +1,18 @@
 "use client";
 
+import { useMemo } from "react";
+
 import { NakedCard } from "@/components/card-container";
-import { type ColumnDef, ControlledDataTable } from "@/components/data-table";
-import { type ChatTopic } from "@/features/chat-topics";
+import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
+import { getChatTopicColumns } from "./chat-topic-columns";
 import { ChatTopicTableToolbar } from "./chat-topic-table-toolbar";
 import { CreateChatTopicModal } from "./create-chat-topic";
 import { DeleteChatTopicModal } from "./delete-chat-topic";
 import { useChatTopic } from "./use-chat-topic";
 
-export function ChatTopicTable({
-  columns,
-}: {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里的类型无法推断
-  columns: ColumnDef<ChatTopic, any>[];
-}) {
+export function ChatTopicTable({ currentTab }: { currentTab: string }) {
   const {
     chatTopics,
     handlePageChange,
@@ -25,7 +22,49 @@ export function ChatTopicTable({
     sorting,
     total,
     canEdit,
+    handleUpdateChatTopic,
+    tunedLlmOptions,
+    canDelete,
+    showDeleteConfirm,
+    setChatTopic,
+    setOpenDrawer,
+    skipNextScrollResetRef,
   } = useChatTopic();
+
+  const columns = useMemo(
+    () =>
+      getChatTopicColumns({
+        handleUpdate: handleUpdateChatTopic,
+        onDelete: showDeleteConfirm,
+        canDelete,
+        canEdit,
+        tunedLlmOptions,
+        setChatTopic,
+        setOpenDrawer,
+      }),
+    [
+      handleUpdateChatTopic,
+      showDeleteConfirm,
+      canDelete,
+      canEdit,
+      tunedLlmOptions,
+      setChatTopic,
+      setOpenDrawer,
+    ],
+  );
+
+  const columnVisibility = useMemo(() => {
+    const visibility: Record<string, boolean> = {};
+
+    columns.forEach((column) => {
+      if (column.id) {
+        const isVisible = column.meta?.tabs?.includes(currentTab) ?? false;
+        visibility[column.id] = isVisible;
+      }
+    });
+
+    return visibility;
+  }, [columns, currentTab]);
 
   return (
     <>
@@ -44,6 +83,8 @@ export function ChatTopicTable({
             context={{ disableEdit: !canEdit }}
             showPagination={false}
             toolbarComponent={ChatTopicTableToolbar}
+            columnVisibility={columnVisibility}
+            skipNextScrollResetRef={skipNextScrollResetRef}
           />
         </div>
       </NakedCard>

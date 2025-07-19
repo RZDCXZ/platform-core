@@ -210,7 +210,7 @@ export class DeviceAuthController {
   async settings() {
     const projectRes = await getProject({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
       },
     });
     let mqttConfig = {};
@@ -283,8 +283,8 @@ export class DeviceAuthController {
     // 验证签名
     const verify = await verifyData({
       path: {
-        projectKeyOrId: projectKey,
-        searchCriteria: `sn:${sn}`,
+        projectSearchCriteria: `key:${projectKey}`,
+        gearSearchCriteria: `sn:${sn}`,
       },
       body: {
         data: rawBody,
@@ -311,8 +311,8 @@ export class DeviceAuthController {
       if (error.status && error.status === 404) {
         await resetSession({
           path: {
-            projectKeyOrId: settings.aiot.project.key,
-            searchCriteria: `sn:${sn}`,
+            projectSearchCriteria: `key:${settings.aiot.project.key}`,
+            gearSearchCriteria: `sn:${sn}`,
           },
         });
         const sessionRes = await refreshSession({
@@ -345,7 +345,6 @@ export class DeviceAuthController {
   ) {
     const { uname: gearId } = req.user;
     const { uat, vid } = bindDto;
-    const projectKey = settings.aiot.project.key;
     let uid: string | undefined;
     let virtualDevice: VirtualDevice | undefined;
     //1. 验证uat是否有效
@@ -400,8 +399,8 @@ export class DeviceAuthController {
     try {
       const gearRes = await getProjectGear({
         path: {
-          projectKeyOrId: projectKey,
-          gearId,
+          projectSearchCriteria: `key:${settings.aiot.project.key}`,
+          gearSearchCriteria: gearId,
         },
       });
       const { eid } = gearRes.data as Gear;

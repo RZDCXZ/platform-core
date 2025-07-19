@@ -9,12 +9,18 @@ export const useGearsList = (req: ListProjectGearsRequest) => {
 };
 
 export const useGear = ({ projectKey, gearId }) => {
-  const [state, getGear] = useQuery(aiot.getProjectGear, { projectKeyOrId: projectKey, gearId });
+  const [state, getGear] = useQuery(aiot.getProjectGear, {
+    projectSearchCriteria: `key:${projectKey}`,
+    gearSearchCriteria: gearId,
+  });
   return [state, getGear] as const;
 };
 
 export const useGearState = ({ projectKey, gearId }) => {
-  const [state, getGearState] = useQuery(aiot.getGearState, { projectKeyOrId: projectKey, gearId });
+  const [state, getGearState] = useQuery(aiot.getGearState, {
+    projectSearchCriteria: `key:${projectKey}`,
+    gearSearchCriteria: gearId,
+  });
   return [state, getGearState] as const;
 };
 

@@ -9,7 +9,7 @@ export const useProjectsList = (req: ListProjectsRequest) => {
 };
 
 export const useProject = (key: string) => {
-  const [state, getProjectByKey] = useQuery(aiot.getProject, { projectKeyOrId: key });
+  const [state, getProjectByKey] = useQuery(aiot.getProject, { projectSearchCriteria: `key:${key}` });
   return [state, getProjectByKey] as const;
 };
 

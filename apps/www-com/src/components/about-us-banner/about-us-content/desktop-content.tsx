@@ -22,8 +22,8 @@ export function AboutUsContent({ lang }: ComponentProps) {
     setFontSize(Math.min(24, 24 * (width / 1920)));
   }, [width]);
 
-  const paragraph1 = t`陪伴是\\n最好的答案`.split("\n");
-  const paragraph2 = t`向每一个鲜艳的生命\\n招手问好`.split("\\n");
+  const paragraph1 = t`陪伴是\n最好的答案`.split("\n");
+  const paragraph2 = t`向每一个鲜艳的生命\n招手问好`.split("\n");
   const contentLineHeight = lang === "en" ? 36 : 42;
   const topMargin =
     lang === "en" ? Math.floor(156 * scale) : Math.floor(178 * scale);
@@ -67,7 +67,7 @@ export function AboutUsContent({ lang }: ComponentProps) {
                 lineHeight: `${contentLineHeight * scale}px`,
               }}
             >
-              {t`科技的持续进步帮我们高效解决了太多问题，\\n却似乎遗忘了陪伴所带来的乐趣。`}
+              {t`科技的持续进步帮我们高效解决了太多问题，\n却似乎遗忘了陪伴所带来的乐趣。`}
             </pre>
           </div>
         </div>
@@ -117,7 +117,7 @@ export function AboutUsContent({ lang }: ComponentProps) {
                 lineHeight: `${contentLineHeight * scale}px`,
               }}
             >
-              {t`六年之后，正如 HAIVIVI 的名字，\\n公司希望通过新科技打造独特而又美好的玩具产品，\\n向每一个鲜艳的生命（vivid）招手问好（hai!），\\n陪伴他们在成长之旅中探索未知的乐趣，发挥想象，\\n最终抵达心灵深处的情感共鸣。`}
+              {t`六年之后，正如 HAIVIVI 的名字，\n公司希望通过新科技打造独特而又美好的玩具产品，\n向每一个鲜艳的生命（vivid）招手问好（hai!），\n陪伴他们在成长之旅中探索未知的乐趣，发挥想象，\n最终抵达心灵深处的情感共鸣。`}
             </pre>
           </div>
         </div>

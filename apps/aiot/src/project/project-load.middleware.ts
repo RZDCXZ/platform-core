@@ -1,7 +1,7 @@
 import { Injectable, NestMiddleware, NotFoundException } from "@nestjs/common";
 import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
-import { isObjectIdOrHexString } from "mongoose";
+import { isValidObjectId } from "mongoose";
 
 import { errCodes } from "../common/err-code";
 import { Project } from "./entities/project.entity";
@@ -12,11 +12,12 @@ export class LoadProjectMiddleware implements NestMiddleware {
   constructor(private readonly projectService: ProjectService) {}
 
   async use(req: Request, res: Response, next: NextFunction) {
-    const projectKeyOrId = req.params.projectKeyOrId;
+    const projectSearchCriteria = req.params.projectSearchCriteria;
     let project: Project;
-    if (projectKeyOrId) {
+
+    if (projectSearchCriteria) {
       try {
-        project = await this.projectService.getByKeyOrId(projectKeyOrId);
+        project = await this.projectService.get(projectSearchCriteria);
         lodash.set(req, "state.project", project);
       } catch (error) {
         // 处理查询项目失败的情况
@@ -28,8 +29,10 @@ export class LoadProjectMiddleware implements NestMiddleware {
       throw new NotFoundException({
         code: errCodes.PROJECT_NOT_FOUND,
         message: `Project with ${
-          isObjectIdOrHexString(projectKeyOrId) ? "id" : "key"
-        } ${projectKeyOrId} not found.`,
+          isValidObjectId(projectSearchCriteria)
+            ? `id ${projectSearchCriteria}`
+            : projectSearchCriteria
+        }  not found.`,
       });
     }
     next();

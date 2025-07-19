@@ -1,11 +1,12 @@
 import { lodash } from "@repo/ts-utils/lodash";
 
+import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PageTitle } from "@/components/page-title";
-import { type ListProductQuery } from "@/features/product";
+import { type ListProductByPolicyQuery } from "@/features/product";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 
-import { listProductsAction } from "./action";
+import { listProductsInPartners } from "./action";
 import ProductSearchBar from "./product-search";
 import { ProductTable } from "./product-table";
 import { ProductProvider } from "./use-product";
@@ -16,13 +17,17 @@ export const metadata: Metadata = {
   title: "产品信息 - 产品参数管理 - Portal",
 };
 
-const toQuery = (searchParams: SearchParamsType): ListProductQuery => {
+const toQuery = (
+  scope: string[],
+  searchParams: SearchParamsType,
+): ListProductByPolicyQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
 
   return {
     ...searchParams,
     offset,
     limit,
+    scope,
     sort: "-createAt",
   };
 };
@@ -31,8 +36,10 @@ export default async function ProductPage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const productRes = await listProductsAction(toQuery(searchParams));
-
+  const { data: partner } = await getPartnerByCurrentUser();
+  const productRes = await listProductsInPartners(
+    toQuery([partner?.id || ""], searchParams),
+  );
   return (
     <div className="flex h-[calc(100vh-104px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
@@ -52,7 +59,7 @@ export default async function ProductPage(props: {
       <ProductProvider
         products={productRes.data?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
-        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
           lodash.isArray(searchParams.sort)
             ? searchParams.sort[0]

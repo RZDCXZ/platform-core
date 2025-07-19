@@ -51,6 +51,8 @@ export const messageChannelUiList: { label: string; key: string }[] = [
   { label: '营销短信', key: 'MKTSMS' },
   { label: '电子邮件', key: 'EMAIL' },
   { label: '营销邮件', key: 'MKTEMAIL' },
+  { label: '推送通知', key: 'APPPUSH' },
+  { label: '应用内消息', key: 'INSITE' },
 ];
 
 export const toMessageChannelFields = (channel: string) =>
@@ -62,8 +64,8 @@ export const toMessageChannelLable = (channel: string) =>
 export const toMessageChannel = (field: string) => messageChannelFields.find((item) => item.field === field)?.channel;
 
 export const appPushActionUiList: { value: MessagePushActionEnum; text: string }[] = [
-  { value: 'URL', text: 'URL' },
-  { value: 'INTERNAL_ACTION', text: '内部动作' },
+  { value: 'url', text: 'url' },
+  { value: 'internal', text: 'internal action' },
 ];
 
 export const isPinnedUiList: { value: boolean; text: string }[] = [
@@ -79,6 +81,8 @@ export const channelTypeUiList = [
   { text: '营销短信', value: 'MKTSMS' },
   { text: '电子邮件', value: 'EMAIL' },
   { text: '营销邮件', value: 'MKTEMAIL' },
+  { text: '推送通知', value: 'APPPUSH' },
+  { text: '应用内消息', value: 'INSITE' },
 ];
 
 export const toChannelTypeText = (types: string[]) => {

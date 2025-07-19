@@ -43,6 +43,7 @@ export enum PresetLabelKey {
   AUTHOR_AVATAR = "AuthorAvatar",
   // Chat topic related labels
   CHAT_TOPIC_AD_ICON = "ChatTopicAdIcon",
+  CHAT_TOPIC_AD_AVATAR = "ChatTopicAdAvatar",
   TRIGGER_H201_CHARACTER = "TriggerH201Character",
   TRIGGER_H201_SIGNATURE = "TriggerH201Signature",
   TRIGGER_H201_AUDIO = "TriggerH201Audio",
@@ -173,6 +174,12 @@ export const presetLabels: {
     name: "聊天主题广告图标",
     key: PresetLabelKey.CHAT_TOPIC_AD_ICON,
     description: "聊天主题广告图标",
+    color: "00BCFF",
+  },
+  {
+    name: "聊天主题广告头像",
+    key: PresetLabelKey.CHAT_TOPIC_AD_AVATAR,
+    description: "聊天主题广告头像",
     color: "00BCFF",
   },
   {

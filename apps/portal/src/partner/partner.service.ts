@@ -1,5 +1,5 @@
 import { countNamespaces, getNamespace } from "@haivivi/auth-sdk-ts-fetch";
-import { countDeviceSeries, countProduct } from "@haivivi/pms-sdk-ts-fetch";
+import { countDeviceSeries } from "@haivivi/pms-sdk-ts-fetch";
 import { HttpStatus, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { lodash } from "@repo/ts-utils/lodash";
@@ -151,19 +151,6 @@ export class PartnerService {
         return false;
       }
       return resp.data.count >= deviceSeries.length;
-    } catch (error) {
-      console.error(error);
-      return false;
-    }
-  }
-
-  async checkProducts(products: string[]): Promise<boolean> {
-    try {
-      const resp = await countProduct({ query: { sku: products } });
-      if (resp.response.status !== HttpStatus.OK || !resp.data) {
-        return false;
-      }
-      return resp.data.count >= products.length;
     } catch (error) {
       console.error(error);
       return false;

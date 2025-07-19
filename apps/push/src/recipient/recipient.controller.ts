@@ -135,4 +135,21 @@ export class RecipientController {
   async restore(@Param("recipientId") recipientId: string) {
     return this.recipientService.restore(recipientId);
   }
+
+  /**
+   * Upsert recipient
+   */
+  @ApiOperation({ operationId: "upsertRecipient" })
+  @ApiOkResponse({
+    description: "Upsert recipient (create or update).",
+    type: Recipient,
+  })
+  @WithProjectGuard({
+    module: ProjectGuardModule.RECIPIENT,
+    checkDeleted: true,
+  })
+  @Post("upsert")
+  async upsert(@Body() upsertDto: CreateRecipientDto) {
+    return await this.recipientService.upsert(upsertDto);
+  }
 }

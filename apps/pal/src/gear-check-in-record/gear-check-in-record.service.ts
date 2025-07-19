@@ -38,8 +38,8 @@ export class GearCheckInRecordService {
   async create(createDto: CreateGearCheckInRecordDto) {
     const gearResp = await getProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
-        gearId: createDto.gearId,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        gearSearchCriteria: createDto.gearId,
       },
     });
 

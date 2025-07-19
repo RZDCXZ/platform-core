@@ -19,7 +19,7 @@ export class ProjectDoc extends MongoBaseDoc {
   @IsNotEmpty()
   @IsString()
   @Prop()
-  projectKey!: string;
+  key!: string;
 
   /**
    * 项目名称
@@ -46,6 +46,14 @@ export class ProjectDoc extends MongoBaseDoc {
   icon?: string;
 
   /**
+   * bundle ID
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  bundleId?: string;
+
+  /**
    * 项目状态
    */
   @IsNotEmpty()
@@ -65,7 +73,7 @@ export type ProjectDocument = Project & Document;
 
 ProjectSchema.index(
   {
-    projectKey: 1,
+    key: 1,
   },
   { unique: true },
 );

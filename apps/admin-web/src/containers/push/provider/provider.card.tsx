@@ -1,9 +1,9 @@
 import { Card, Col, Descriptions } from 'antd';
 
-import { toResetText } from 'src/features/push/provider';
 import {
   aliyunSmsConfigKeys,
   hsyunSmsConfigKeys,
+  jiguangAppPushConfigKeys,
   nodeMailerEmailConfigKeys,
   postMarkEmailConfigKeys,
 } from 'src/features/push/provider/constants';
@@ -53,16 +53,6 @@ const ChannelConfigCard = ({ title, provider, channelKey, providerType }) => {
         </Descriptions.Item>
       );
     }
-
-    // 所有 SMS 渠道通用字段
-    if (['HUOSHANYUN', 'ALIYUN'].includes(providerType)) {
-      fields.push(
-        <Descriptions.Item label="签名">
-          {Array.isArray(config.signatures) ? config.signatures.join(',') : (config.signatures ?? '--')}
-        </Descriptions.Item>
-      );
-    }
-
     // Email 类型：NODEMAILER / POSTMARK
     if (providerType === 'NODEMAILER') {
       fields.push(
@@ -96,12 +86,28 @@ const ChannelConfigCard = ({ title, provider, channelKey, providerType }) => {
       fields.push(<Descriptions.Item label="发件箱">{config.outbox ?? '--'}</Descriptions.Item>);
     }
 
-    // 所有渠道通用字段
-    fields.push(
-      <Descriptions.Item label="限额">{config.limit ?? '--'}</Descriptions.Item>,
-      <Descriptions.Item label="已使用">{config.used ?? '--'}</Descriptions.Item>,
-      <Descriptions.Item label="重置周期">{toResetText(config.reset) ?? '--'}</Descriptions.Item>
-    );
+    // 所有 appPush 渠道通用字段
+    if (['JIGUANG'].includes(providerType)) {
+      fields.push(
+        <>
+          <Descriptions.Item label="appKey">
+            {channelExtras[jiguangAppPushConfigKeys.APP_KEY] ?? '--'}
+          </Descriptions.Item>
+          <Descriptions.Item label="masterSecret">
+            {channelExtras[jiguangAppPushConfigKeys.MASTER_SECRET] ?? '--'}
+          </Descriptions.Item>
+          <Descriptions.Item label="消息生存时间 (秒)">
+            {channelExtras[jiguangAppPushConfigKeys.TIMETOLIVE] ?? '--'}
+          </Descriptions.Item>
+          <Descriptions.Item label="是否支持iOS">{config.ios?.enabled ? '是' : '否'}</Descriptions.Item>
+          <Descriptions.Item label="是否支持Android">{config.android?.enabled ? '是' : '否'}</Descriptions.Item>
+          <Descriptions.Item label="vendors">
+            {config.android?.vendors?.filter(Boolean).join(',') || '--'}
+          </Descriptions.Item>
+          <Descriptions.Item label="是否支持鸿蒙">{config.harmony?.enabled ? '是' : '否'}</Descriptions.Item>
+        </>
+      );
+    }
 
     return fields;
   };

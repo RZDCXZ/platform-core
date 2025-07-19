@@ -29,11 +29,13 @@ import { PalClientModule } from "./pal-client";
 import { PlanModule } from "./plan";
 import { PmsClientModule } from "./pms-client";
 import { PresetPromptModule } from "./preset-prompt";
+import { PushClientModule } from "./push-client";
 import { RedisModule } from "./redis";
 import { SettingsModule } from "./settings/settings.module";
 import { SubscriptionModule } from "./subscription";
 import { UploaderModule } from "./uploader";
 import { UserModule } from "./user";
+import { UserDeviceModule } from "./user-device";
 import { UserFigurineTokenModule } from "./user-figurine-token";
 import { VirtualDeviceModule } from "./virtual-device/virtual-device.module";
 import { VoiceModule } from "./voice";
@@ -80,10 +82,12 @@ import { VoiceModule } from "./voice";
     VirtualDeviceModule,
     VoiceModule,
     UserModule,
+    UserDeviceModule,
     AuthClientModule,
     PalClientModule,
     AiotClientModule,
     PmsClientModule,
+    PushClientModule,
     UploaderModule,
     InvitationModule,
     FeedbackModule,

@@ -1,3 +1,4 @@
+import { BullModule } from "@nestjs/bull";
 import {
   forwardRef,
   MiddlewareConsumer,
@@ -7,6 +8,7 @@ import {
 } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
+import { JOB_SYNC_RECIPIENT } from "src/config/constants";
 import { NamespaceModule } from "src/namespace";
 
 import { User, UserSchema } from "./entities/user.entity";
@@ -25,6 +27,9 @@ import { VerifyIdentityService } from "./verify-identity.service";
       },
     ]),
     forwardRef(() => NamespaceModule),
+    BullModule.registerQueue({
+      name: JOB_SYNC_RECIPIENT,
+    }),
   ],
   controllers: [UserController],
   providers: [UserService, VerifyIdentityService, PhoneQuickAuthService],

@@ -87,7 +87,7 @@ async function CharacterListPage(props: {
         accessPolicies={accessPolicies}
         characters={charactersResp.data?.result || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
-        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         seriesId={params.id}
         seriesNo={String(series.seriesNo)}
         seriesName={series.seriesName}

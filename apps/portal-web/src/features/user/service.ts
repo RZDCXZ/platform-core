@@ -21,7 +21,7 @@ import type {
 export async function listUsers(
   query: ListUsersQuery = {},
 ): Promise<IResponsePaginated<User>> {
-  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const { limit = 20, offset = 0, sort, ...filter } = query;
   const res = await auth.listUsers({
     query: {
       _limit: limit,

@@ -113,7 +113,7 @@ describe("gear check in (e2e)", () => {
     const sn = generateSn();
     const gearResp = await createProjectGear({
       path: {
-        projectKeyOrId: settings.aiot.project.key,
+        projectSearchCriteria: `key:${settings.aiot.project.key}`,
       },
       body: {
         eid,

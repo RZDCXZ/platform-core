@@ -21,7 +21,6 @@ export const pushDeviceSearchItems: SearchFormItem[] = [
     label: '用户 ID',
     name: 'userId',
     element: <Input placeholder="请输入接收用户 ID" allowClear />,
-    rules: [{ validator: validateMongoId, message: '请输入有效的用户 ID' }],
   },
 
   {

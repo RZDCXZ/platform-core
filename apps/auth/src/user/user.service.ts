@@ -1,13 +1,22 @@
-import { Injectable } from "@nestjs/common";
+import { getProject } from "@haivivi/push-sdk-ts-fetch";
+import { InjectQueue } from "@nestjs/bull";
+import { forwardRef, Inject, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { countTailZero, isNumber, getScope } from "@repo/ts-utils/helpers";
+import { Queue } from "bull";
 import { isEmail } from "class-validator";
 import Debug from "debug";
 import { Model } from "mongoose";
 
 import { isUserName } from "src/common/validate";
+import {
+  ACTION_SYNC_RECIPIENT,
+  JOB_SYNC_RECIPIENT,
+} from "src/config/constants";
 import { aesEncrypt } from "src/lib/crypt";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { NamespaceService } from "src/namespace";
+import { SyncRecipientStatus } from "src/namespace/entities/sync-recipient.entity";
 
 import { CreateUserDto } from "./dto/create-user.dto";
 import { ListUserQuery } from "./dto/list-user.dto";
@@ -63,12 +72,21 @@ function changeQuery(dto: ListUserQuery) {
 export class UserService {
   constructor(
     @InjectModel(User.name) private readonly userModel: Model<UserDocument>,
+    @InjectQueue(JOB_SYNC_RECIPIENT)
+    private readonly syncRecipientQueue: Queue,
+    @Inject(forwardRef(() => NamespaceService))
+    private readonly namespaceService: NamespaceService,
   ) {}
 
-  create(createDto: CreateUserDto) {
+  async create(createDto: CreateUserDto) {
     debug("create user with %o", createDto);
     const createdUser = new this.userModel(changeDto(createDto));
-    return createdUser.save();
+    const savedUser = await createdUser.save();
+    // Sync user to push service asynchronously without blocking
+    this.syncUserToPush(savedUser).catch((error) => {
+      console.error("Failed to sync user to push service:", error);
+    });
+    return savedUser;
   }
 
   count(query: ListUserQuery): Promise<number> {
@@ -103,10 +121,30 @@ export class UserService {
     return query.exec();
   }
 
-  update(id: string, updateDto: UpdateUserDto): Promise<UserDocument> {
-    return this.userModel
+  async update(id: string, updateDto: UpdateUserDto): Promise<UserDocument> {
+    // Get original user data before update
+    const originalUser = await this.userModel.findById(id).exec();
+
+    const updatedUser = await this.userModel
       .findByIdAndUpdate(id, changeDto(updateDto), { new: true })
       .exec();
+
+    if (updatedUser && originalUser) {
+      // Only sync if phone or email changed
+      const phoneChanged =
+        updateDto.phone !== undefined && originalUser.phone !== updateDto.phone;
+      const emailChanged =
+        updateDto.email !== undefined && originalUser.email !== updateDto.email;
+
+      if (phoneChanged || emailChanged) {
+        // Sync user to push service asynchronously without blocking
+        this.syncUserToPush(updatedUser).catch((error) => {
+          console.error("Failed to sync user to push service:", error);
+        });
+      }
+    }
+
+    return updatedUser;
   }
 
   /**
@@ -290,5 +328,50 @@ export class UserService {
         },
       ],
     );
+  }
+
+  /**
+   * Sync individual user to push service based on namespace configuration
+   * @param user UserDocument
+   */
+  private async syncUserToPush(user: UserDocument): Promise<void> {
+    // Get namespace configuration by scope
+    const namespace = await this.namespaceService.getByFullPath(user.scope);
+
+    // Check if sync recipient is enabled and has project key
+    if (
+      !namespace ||
+      namespace.syncRecipient?.status !== SyncRecipientStatus.OPEN ||
+      !namespace.syncRecipient?.pushProjectKey
+    ) {
+      return;
+    }
+
+    // Get project info from push service
+    const projectRes = await getProject({
+      path: {
+        searchCriteria: `key:${namespace.syncRecipient.pushProjectKey}`,
+      },
+    });
+
+    // Use existing queue and action, just pass single user as array
+    await this.syncRecipientQueue.add(
+      ACTION_SYNC_RECIPIENT,
+      {
+        projectId: projectRes.data.id,
+        recipients: [
+          {
+            id: user.id,
+            phone: user.phone,
+            email: user.email,
+          },
+        ],
+      },
+      {
+        attempts: 3,
+      },
+    );
+
+    debug(`User ${user.id} synced to push project ${projectRes.data.id}`);
   }
 }

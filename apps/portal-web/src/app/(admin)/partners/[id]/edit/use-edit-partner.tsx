@@ -23,6 +23,7 @@ interface HookProp {
   scopes: Namespace[];
   namespaces: Namespace[];
   products: Product[];
+  selectedProducts: string[];
 }
 
 const useHook = ({
@@ -31,6 +32,7 @@ const useHook = ({
   scopes,
   namespaces,
   products,
+  selectedProducts,
 }: HookProp) => {
   const toaster = useToast();
   const router = useRouter();
@@ -59,11 +61,14 @@ const useHook = ({
       })),
     [namespaces],
   );
-  const skuOptions = useMemo(() => {
-    const skus = lodash.uniq(products.map((product) => product.sku));
-    return skus.map((sku) => ({
-      label: sku,
-      value: sku,
+  const productOptions = useMemo(() => {
+    const ids = lodash.uniqBy(products, "id").map((product) => ({
+      id: product.id,
+      name: product.name,
+    }));
+    return ids.map((item) => ({
+      label: item.name,
+      value: item.id,
     }));
   }, [products]);
 
@@ -76,8 +81,8 @@ const useHook = ({
       acl: {
         roles: partner.acl?.roles || [],
         namespaces: partner.acl?.namespaces || [],
-        products: partner.acl?.products || [],
       },
+      products: selectedProducts,
       fullName: partner.fullName || "",
       usciCode: partner.usciCode || "",
       contactName: partner.contactName || "",
@@ -123,7 +128,7 @@ const useHook = ({
     roleOptions,
     scopeOptions,
     namespaceOptions,
-    skuOptions,
+    productOptions,
     formState,
   };
 };

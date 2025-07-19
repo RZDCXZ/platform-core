@@ -40,14 +40,14 @@ const defaultQuery: ListRequest = {
   _limit: 10,
   _offset: 0,
   _sort: ListProjectGearsRequest.Sort.CREATE_AT_DESC,
-  projectKeyOrId: '',
+  projectSearchCriteria: '',
 };
 
 const toQuery = (projectKey: string, props: SearchValues): ListProjectGearsRequest => {
   return {
     ...defaultQuery,
     ...props,
-    projectKeyOrId: projectKey,
+    projectSearchCriteria: `key:${projectKey}`,
   };
 };
 
@@ -57,7 +57,7 @@ const GearListPage: React.FC = () => {
 
   const [search, setSearch] = useSearch<ListRequest>({
     _sort: ListProjectGearsRequest.Sort.CREATE_AT_DESC,
-    projectKeyOrId: projectKey,
+    projectSearchCriteria: `key:${projectKey}`,
   });
   const [listGearsState, listGears] = useGearsList(toQuery(projectKey, search));
   const { _limit: limit = 10, _offset: offset = 0 } = listGearsState.request || {};

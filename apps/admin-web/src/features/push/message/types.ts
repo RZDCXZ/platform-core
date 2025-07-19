@@ -3,7 +3,7 @@ import { ChannelType } from '../provider';
 import { SMSTemplate } from '../sms-template';
 
 export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'REVOKED' | 'EXPIRED' | 'DELETED';
-export type MessagePushActionEnum = 'URL' | 'INTERNAL_ACTION';
+export type MessagePushActionEnum = 'url' | 'internal';
 
 export type AppPushContentAction = {
   type: MessagePushActionEnum;
@@ -35,13 +35,14 @@ export type InboxContentLanguageItem = {
   extras?: string;
 };
 export type EmailAttachment = {
-  name: string;
-  contentType: string;
-  content: string;
+  filename: string;
+  href: string;
+  contentType?: string;
+  size?: number;
 };
 export type EmailFrom = {
-  email: string;
   name?: string;
+  address: string;
 };
 export type EmailContentLanguageItem = {
   languageCode: string;
@@ -70,11 +71,13 @@ export type MessageStatusSummary = {
 
 export type MessageChannelConfigBase = {
   channelType: ChannelType;
+
+  language: string;
 };
 
 export type SmsMsgChannelConfig = MessageChannelConfigBase & {
   smsTemplateId: string;
-  signature: string;
+  signatureId: string;
 };
 
 export type MktSmsMsgChannelConfig = SmsMsgChannelConfig;
@@ -82,15 +85,42 @@ export type MktSmsMsgChannelConfig = SmsMsgChannelConfig;
 export type EmailMsgChannelConfig = MessageChannelConfigBase & {
   title: string;
   content: string;
+  attachments?: EmailAttachment[];
+  fromName?: string;
+  replyTo?: string;
 };
 
 export type MktEmailMsgChannelConfig = EmailMsgChannelConfig;
+
+export type AppMsgChannelConfig = MessageChannelConfigBase & {
+  title: string;
+  content: string;
+  badge?: number;
+  action?: MessagePushActionEnum;
+  actionContent?: string;
+};
+
+export type InSiteMsgChannelConfig = MessageChannelConfigBase & {
+  title: string;
+  content?: string;
+  html?: string;
+  markdown?: string;
+  action?: MessagePushActionEnum;
+  actionContent?: string;
+};
 
 export type MessageChannelConfig =
   | SmsMsgChannelConfig
   | MktSmsMsgChannelConfig
   | EmailMsgChannelConfig
-  | MktEmailMsgChannelConfig;
+  | MktEmailMsgChannelConfig
+  | AppMsgChannelConfig
+  | InSiteMsgChannelConfig;
+
+export type ChannelLanguageSelection = {
+  channelType: ChannelType;
+  language: string;
+};
 
 export interface Message {
   messageStatus: MessageStatus;

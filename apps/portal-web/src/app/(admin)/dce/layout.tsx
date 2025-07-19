@@ -1,4 +1,4 @@
-import { AudioLines, Baby, MessageCircleMore } from "lucide-react";
+import { AudioLines, Bird, MessageCircleMore } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -18,24 +18,24 @@ const menuItems: IMenuItem[] = [
   {
     key: "dce-character",
     label: "角色编辑",
-    permissions: routes.apps.dce.character.baseInfo.permissions,
-    url: routes.apps.dce.character.baseInfo.path,
+    permissions: routes.apps.dce.character.index.permissions,
+    url: routes.apps.dce.character.index.path,
     matchRegex: "/dce/character/:id",
-    icon: <Baby size={16} />,
+    icon: <Bird size={16} />,
   },
   {
     key: "dce-voice",
     label: "声音编辑",
-    permissions: routes.apps.dce.voice.baseInfo.permissions,
-    url: routes.apps.dce.voice.baseInfo.path,
+    permissions: routes.apps.dce.voice.index.permissions,
+    url: routes.apps.dce.voice.index.path,
     matchRegex: "/dce/voice/:id",
     icon: <AudioLines size={16} />,
   },
   {
     key: "dce-chat-topic",
     label: "聊天主题编辑",
-    permissions: routes.apps.dce.chatTopic.baseInfo.permissions,
-    url: routes.apps.dce.chatTopic.baseInfo.path,
+    permissions: routes.apps.dce.chatTopic.index.permissions,
+    url: routes.apps.dce.chatTopic.index.path,
     matchRegex: "/dce/chat-topic/:id",
     icon: <MessageCircleMore size={16} />,
   },

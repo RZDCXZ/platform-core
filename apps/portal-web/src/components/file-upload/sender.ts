@@ -2,6 +2,8 @@ import { type BatchItem, FILE_STATES, type UploadyProps } from "@rpldy/uploady";
 
 import { uploadFileWithTus } from "@/lib/upload/tus-upload";
 
+import { syncResourceAction } from "./action";
+
 interface UploadResult {
   url: string;
   name: string;
@@ -10,7 +12,7 @@ interface UploadResult {
 
 export const send: UploadyProps["send"] = (
   items,
-  url,
+  endpoint,
   sendOptions,
   onProgress,
 ) => {
@@ -48,21 +50,16 @@ export const send: UploadyProps["send"] = (
           dir,
           hashFile: hashFile || syncResource,
           onProgress: progressCallback,
+          endpoint,
         });
 
-        if (syncResource) {
-          const formData = new FormData();
-          formData.append("file", uploadResult.url);
-          formData.append("name", uploadResult.name);
-          formData.append("md5Metadata", uploadResult.hash || "");
-          formData.append("dir", dir);
-          formData.append("hashFile", String(hashFile));
-          formData.append("syncResource", String(syncResource));
-          formData.append("labelKeys", labelKeys);
-
-          await fetch(url || "/api/upload", {
-            method: "POST",
-            body: formData,
+        if (syncResource && uploadResult.hash) {
+          await syncResourceAction({
+            md5Metadata: uploadResult.hash,
+            name: uploadResult.name,
+            fileUrl: uploadResult.url,
+            contentType: item.file.type || "",
+            labelKeys,
           });
         }
       } else {

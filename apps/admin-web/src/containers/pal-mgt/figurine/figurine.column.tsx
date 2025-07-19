@@ -19,6 +19,11 @@ export const getFigurineColumns = ({
     render: (value) => <Link to={`/pal/setting/characters/figurines/${value}/info`}>{value.slice(-6)}</Link>,
   },
   {
+    title: '小塑像名称',
+    dataIndex: 'name',
+    compute: (name) => name || '--',
+  },
+  {
     title: '小塑像形象',
     dataIndex: 'figure',
     render: (_, record) => <MediaAssetsDisplay assets={record?.figure} showFirstOnly={true} />,

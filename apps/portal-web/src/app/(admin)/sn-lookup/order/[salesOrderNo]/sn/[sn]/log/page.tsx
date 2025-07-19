@@ -25,7 +25,10 @@ async function SnLogPage(props: {
   const params = await props.params;
   const { data: gearId } = await getGearIdBySn(params.sn);
   const { data: { logsWithContent, localDateTime } = { logsWithContent: [] } } =
-    await listLogsAction(toLogQuery(searchParams, gearId));
+    await listLogsAction({
+      ...toLogQuery(searchParams, gearId),
+      sn: params.sn,
+    });
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">

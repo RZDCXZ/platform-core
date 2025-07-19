@@ -14,7 +14,10 @@ export const metadata: Metadata = {
   title: "新建 - 资源管理",
 };
 
-async function CreateResourcePage() {
+async function CreateResourcePage(props: {
+  searchParams: Promise<{ labelIds: string[] | undefined }>;
+}) {
+  const searchParams = await props.searchParams;
   const { data: result } = await getPartnerByCurrentUser();
   if (!result) {
     return notFound();
@@ -22,6 +25,11 @@ async function CreateResourcePage() {
   const { data: labels = [] } = await listAllResourceLabel({
     partnerId: result.id,
   });
+  const labelIds = searchParams.labelIds
+    ? Array.isArray(searchParams.labelIds)
+      ? searchParams.labelIds
+      : String(searchParams.labelIds).split(",")
+    : [];
   const id = result.id || "";
   return (
     <PageContainer
@@ -42,7 +50,11 @@ async function CreateResourcePage() {
       title="新建资源"
       contentClassName="bg-transparent"
     >
-      <CreateResourceProvider id={id} labels={labels}>
+      <CreateResourceProvider
+        id={id}
+        labels={labels}
+        initialLabelIds={labelIds}
+      >
         <CreateResource />
       </CreateResourceProvider>
     </PageContainer>

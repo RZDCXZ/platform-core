@@ -17,3 +17,7 @@ export interface ListDeviceSeriesQuery {
   seriesName_like?: string;
   seriesNo?: number[];
 }
+
+export interface ListDeviceSeriesByPolicyQuery extends ListDeviceSeriesQuery {
+  scope: string[];
+}

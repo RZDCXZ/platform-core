@@ -24,6 +24,11 @@ export const characterColumns = () => [
   columnHelper.accessor("name", {
     header: "角色名称",
   }),
+  columnHelper.display({
+    id: "actions",
+    header: "操作",
+    cell: ({ row }) => <CharacterTableAction id={row.original.id} />,
+  }),
   columnHelper.accessor("id", {
     header: "角色 ID",
   }),
@@ -115,11 +120,6 @@ export const characterColumns = () => [
       return null;
     },
   }),
-  columnHelper.display({
-    id: "actions",
-    header: "操作",
-    cell: ({ row }) => <CharacterTableAction id={row.original.id} />,
-  }),
 ];
 function CharacterTableAction({ id }: { id: string }) {
   return (
@@ -130,7 +130,7 @@ function CharacterTableAction({ id }: { id: string }) {
           href={routes.apps.cdcc.chatTopics.path(id)}
         >
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button aria-label="Show role" variant="ghost" size="sm">
                 <MessageCircleMore
                   className="aspect-square shrink-0"
@@ -148,7 +148,7 @@ function CharacterTableAction({ id }: { id: string }) {
           href={routes.apps.cdcc.voices.path(id)}
         >
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <Button aria-label="Show voice" variant="ghost" size="sm">
                 <AudioLines className="aspect-square shrink-0" size={16} />
               </Button>

@@ -1,4 +1,8 @@
-import { listAccessPolicies } from "@/features/access-policy";
+import {
+  listResourcePolicy,
+  PolicyResourceTypeEnum,
+  PolicyScopeLevelEnum,
+} from "@/features/resource-policy";
 import { pal } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
@@ -109,14 +113,13 @@ function buildFiltersQuery(tagIds?: string[]): string | undefined {
 
 export async function listCharacterByPolicy(query: ListCharacterByPolicyQuery) {
   const {
-    limit = 10,
+    limit = 20,
     offset = 0,
     sort,
     name: title,
     id: resource,
     tagIds,
     scope,
-    scopeLevel,
     ...rest
   } = query;
   const q = {
@@ -125,19 +128,20 @@ export async function listCharacterByPolicy(query: ListCharacterByPolicyQuery) {
     filters: buildFiltersQuery(tagIds),
     ...rest,
   };
-  const policies = await listAccessPolicies({
+  //根据资源访问策略取得角色
+  const policies = await listResourcePolicy({
     ...q,
-    scopes: scope.map((v) => `${scopeLevel}:${v}`),
-    resourceType: "CHARACTER",
+    scopes: scope.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
+    resourceType: PolicyResourceTypeEnum.CHARACTER,
+    populate: true,
     limit,
     offset,
     sort,
-    populate: true,
   });
   const characters = policies.result
     .filter((policy) => policy.character)
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 上面已经过滤掉了
-    .map((policy) => toCharacter(policy.character!));
+    .map((policy) => toCharacter(policy.character as unknown as Character));
   return {
     result: characters,
     total: policies.total,

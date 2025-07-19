@@ -14,12 +14,9 @@ import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
 import { Provider } from "src/provider/entities/provider.entity";
+import { SMSSignature } from "src/sms-signature/entities/sms-signature.entity";
 
 export enum SMSTemplateType {
-  /**
-   * 验证码短信
-   */
-  VERIFICATION = "VERIFICATION",
   /**
    * 通知短信
    */
@@ -91,6 +88,18 @@ export class SMSTemplateDoc extends MongoBaseDoc {
   @IsString()
   @Prop()
   description!: string;
+
+  /**
+   * 短信签名 ID
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Prop({
+    type: String,
+    ref: "SMSSignature",
+    autopopulate: true,
+  })
+  smsSignature!: SMSSignature;
 }
 
 export const SMSTemplateSchema = helper(

@@ -34,7 +34,7 @@ export async function createResourceLabel(
 export async function listResourceLabel(
   query: ListResourceLabelQuery = {},
 ): Promise<IResponsePaginated<ResourceLabel>> {
-  const { limit = 10, offset = 0, sort, ...filter } = query;
+  const { limit = 20, offset = 0, sort, ...filter } = query;
   const res = await portal.listResourceLabel({
     query: {
       _limit: limit,

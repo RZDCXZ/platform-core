@@ -17,11 +17,17 @@ import { ACTION_SEND_MESSAGE, JOB_SEND_MESSAGE } from "src/config/constants";
 import { DeliveryRecordService } from "src/delivery-record/delivery-record.service";
 import { CreateDeliveryRecordDto } from "src/delivery-record/dto/create-delivery-record.dto";
 import { DeliveryRecordStatus } from "src/delivery-record/entities/delivery-record.entity";
+import { DeviceService } from "src/device/device.service";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { Provider, ProviderType } from "src/provider/entities/provider.entity";
+import {
+  Provider,
+  ProviderStatus,
+  ProviderType,
+} from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
 import { Recipient } from "src/recipient/entities/recipient.entity";
 import { RecipientService } from "src/recipient/recipient.service";
+import { SMSSignatureService } from "src/sms-signature/sms-signature.service";
 import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
@@ -36,6 +42,7 @@ import {
   MessageStatus,
   SmsMsgChannelConfigBase,
 } from "./entities/message.entity";
+import { JiguangAppSender } from "./integration/app/app-sender-jiguang";
 import { NodeMailerEmailSender } from "./integration/email/email-sender-nodemailer";
 import { PostmarkEmailSender } from "./integration/email/email-sender-postmark";
 import { AliyunSmsSender } from "./integration/sms/sms-sender-aliyun";
@@ -50,9 +57,44 @@ export class MessageService {
     private readonly recipientService: RecipientService,
     private readonly deliveryRecordService: DeliveryRecordService,
     private readonly smstemplateService: SMSTemplateService,
+    private readonly deviceService: DeviceService,
     @InjectQueue(JOB_SEND_MESSAGE)
     private readonly sendMessageQueue: Queue,
+    private readonly smsSignatureService: SMSSignatureService,
   ) {}
+
+  //根据用户语言偏好选择最匹配的渠道配置 返回匹配的配置，如果没有匹配则返回第一个配置
+  selectChannelConfigByLanguage(
+    channelType: ChannelType, //渠道类型
+    userLanguages: string[] = [], //用户语言偏好列表，按优先级排序
+    channelConfigs: MessageChannelConfig[], //该渠道类型的所有配置
+  ): MessageChannelConfig | null {
+    const typeConfigs = channelConfigs.filter(
+      (config) => config.channelType === channelType,
+    );
+
+    if (typeConfigs.length === 0) {
+      return null;
+    }
+
+    // 如果用户没有语言偏好，返回第一个配置
+    if (userLanguages.length === 0) {
+      return typeConfigs[0] || null;
+    }
+
+    // 按用户语言偏好优先级查找匹配的配置
+    for (const lang of userLanguages) {
+      const matchedConfig = typeConfigs.find(
+        (config) => config.language === lang,
+      );
+      if (matchedConfig) {
+        return matchedConfig;
+      }
+    }
+
+    // 如果没有匹配的语言，返回该渠道类型的第一个配置
+    return typeConfigs[0] || null;
+  }
 
   /**
    * 检查渠道配置
@@ -63,7 +105,24 @@ export class MessageService {
     projectId: string,
     messageChannelConfigs: MessageChannelConfig[],
   ) {
+    // 验证每个渠道类型的每种语言配置不能重复
+    const configKeys = new Set<string>();
     for (const config of messageChannelConfigs) {
+      const configKey = `${config.channelType}-${config.language}`;
+      if (configKeys.has(configKey)) {
+        throw new ConflictException({
+          code: errCodes.VALIDATE_FAILED,
+          message: `Duplicate channel configuration found for ${config.channelType} with language ${config.language}. Each channel type can only have one configuration per language.`,
+          details: [
+            {
+              field: "channelConfig",
+              message: `Channel type ${config.channelType} with language ${config.language} already exists`,
+            },
+          ],
+        });
+      }
+      configKeys.add(configKey);
+
       switch (config.channelType) {
         //使用短信时需要传递签名和模板ID
         case ChannelType.SMS:
@@ -77,25 +136,53 @@ export class MessageService {
             throw new ConflictException({
               code: errCodes.SMS_TEMPLATE_NOT_BELONG_PROJECT,
               message: `SMS template "${smsConifg.smsTemplateId}" does not belong to the selected project or does not exist.`,
-            });
-          }
-          //签名是否在提供商中存在
-          const signatureList =
-            config.channelType === ChannelType.SMS
-              ? smsTemplate?.provider.channelConfig?.sms?.signatures
-              : config.channelType === ChannelType.MKTSMS
-                ? smsTemplate?.provider.channelConfig?.marketSms?.signatures
-                : null;
-
-          if (!signatureList?.includes(smsConifg.signature)) {
-            throw new ConflictException({
-              code: errCodes.SMS_SIGNATURE_NOT_IN_PROVIDER,
-              message: `Signature "${smsConifg.signature}" is not available in provider "${smsTemplate.provider.name}". Available signatures: ${signatureList?.join(", ") || "none"}.`,
               details: [
                 {
-                  field: "channelConfig",
-                  message:
-                    "Please select a valid signature from the provider's signature list.",
+                  field: "smsTemplateId",
+                  message: `SMS template "${smsConifg.smsTemplateId}" does not belong to the selected project or does not exist.`,
+                },
+              ],
+            });
+          }
+          //  检查签名也属于该消息的所属项目/ 签名非删除状态 todo 签名名字是否为空
+          const smsSignature = await this.smsSignatureService.get(
+            smsConifg.signatureId,
+          );
+          if (!smsSignature || smsSignature?.deleteAt) {
+            throw new ConflictException({
+              code: errCodes.SMS_SIGNATURE_NOT_FOUND,
+              message: `Signature "${smsConifg.signatureId}" does not exist or has been deleted.`,
+              details: [
+                {
+                  field: "signature",
+                  message: "Please select a valid signature.",
+                },
+              ],
+            });
+          }
+          //签名名称是否存在
+          if (!smsSignature.name) {
+            throw new ConflictException({
+              code: errCodes.SMS_SIGNATURE_NAME_NOT_FOUND,
+              message: `Signature "${smsSignature.name}" does not exist or has been deleted.`,
+              details: [
+                {
+                  field: "signatureName",
+                  message: "Please select a valid signature.",
+                },
+              ],
+            });
+          }
+
+          //签名和模板是否是同一个提供商
+          if (smsSignature.provider?.id !== smsTemplate.provider.id) {
+            throw new ConflictException({
+              code: errCodes.SMS_SIGNATURE_PROVIDER_NOT_MATCH,
+              message: `Signature "${smsConifg.signatureId}"'s provider does not match the template's provider.`,
+              details: [
+                {
+                  field: "signature",
+                  message: `Signature "${smsConifg.signatureId}"'s provider does not match the template's provider.`,
                 },
               ],
             });
@@ -150,10 +237,13 @@ export class MessageService {
       message.project.id,
       message.channelConfig,
     );
-    //如果提供商全部为空，则抛出错误
+    // 只校验非INSITE类型的provider是否为null，INSITE类型允许为null
+    const needProviderTypes = message.channelConfig
+      .map((cfg) => cfg.channelType)
+      .filter((type) => type !== ChannelType.INSITE);
     if (
-      !providerMap.size ||
-      [...providerMap.values()].every((v) => v === null)
+      needProviderTypes.length > 0 &&
+      needProviderTypes.some((type) => !providerMap.get(type))
     ) {
       await this.updateStatus(message.id, MessageStatus.DRAFT);
       throw new BadRequestException({
@@ -179,6 +269,26 @@ export class MessageService {
     if (!deliveryRecords || deliveryRecords.length === 0) {
       await this.updateStatus(message.id, MessageStatus.DRAFT);
 
+      // 检查是否包含AppPush渠道
+      const hasAppPush = message.channelConfig.some(
+        (config) => config.channelType === ChannelType.APPPUSH,
+      );
+
+      if (hasAppPush) {
+        throw new BadRequestException({
+          code: errCodes.APPPUSH_RECIPIENT_INVALID,
+          message:
+            "Recipients cannot receive App push notifications. No provider found for user devices.",
+          details: [
+            {
+              field: "recipient",
+              message:
+                "Please ensure recipients have registered devices with platform information and corresponding service providers are available",
+            },
+          ],
+        });
+      }
+
       throw new BadRequestException({
         code: errCodes.RECIPIENT_MISSING_CONTACT_INFO,
         message:
@@ -203,18 +313,34 @@ export class MessageService {
     messageChannelConfigs: MessageChannelConfig[],
   ): Promise<Map<ChannelType, Provider | null>> {
     const providerMap: Map<ChannelType, Provider | null> = new Map();
+
+    // 按渠道类型分组，每个渠道类型只匹配一个Provider
+    const channelTypeGroups = new Map<ChannelType, MessageChannelConfig[]>();
+
+    // 将配置按渠道类型分组
     for (const config of messageChannelConfigs) {
+      if (!channelTypeGroups.has(config.channelType)) {
+        channelTypeGroups.set(config.channelType, []);
+      }
+      channelTypeGroups.get(config.channelType)!.push(config);
+    }
+
+    // 为每个渠道类型匹配Provider
+    for (const [channelType, configs] of channelTypeGroups) {
+      // 选择第一个配置来匹配Provider（因为同一渠道类型的不同语言配置通常使用相同的Provider）
+      const config = configs[0];
+
+      if (!config) continue;
+
       switch (config.channelType) {
         case ChannelType.SMS:
         case ChannelType.MKTSMS: {
-          const smsConifg = config as SmsMsgChannelConfigBase;
-          const provider =
-            await this.providerService.getByTemplateIdAndSignature(
-              smsConifg.channelType,
-              smsConifg.smsTemplateId,
-              smsConifg.signature,
-            );
-          providerMap.set(config.channelType, provider);
+          const smsConfig = config as SmsMsgChannelConfigBase;
+          const provider = await this.providerService.getByTemplateId(
+            smsConfig.channelType,
+            smsConfig.smsTemplateId,
+          );
+          providerMap.set(channelType, provider);
           break;
         }
         case ChannelType.EMAIL:
@@ -223,7 +349,25 @@ export class MessageService {
             config.channelType == ChannelType.EMAIL ? "email" : "marketEmail",
             projectId,
           );
-          providerMap.set(config.channelType, provider);
+          providerMap.set(channelType, provider);
+          break;
+        }
+        case ChannelType.APPPUSH: {
+          // 查找支持App推送的provider
+          const providers = await this.providerService.list({
+            channelType: [ChannelType.APPPUSH],
+            project: projectId,
+            status: ProviderStatus.ENABLED,
+            withDeleted: false,
+            _limit: 1,
+          });
+          const provider = providers.length > 0 ? providers[0] : null;
+          providerMap.set(channelType, provider as Provider | null);
+          break;
+        }
+        case ChannelType.INSITE: {
+          // 应用内消息不需要特定的provider
+          providerMap.set(channelType, null);
           break;
         }
       }
@@ -258,21 +402,94 @@ export class MessageService {
     recipients: Recipient[],
   ): Promise<CreateDeliveryRecordDto[]> {
     const deliveryRecords: CreateDeliveryRecordDto[] = [];
-    for (const [channel, provider] of providerMap.entries()) {
-      if (!provider) continue; //没有服务商则跳过
+
+    // 获取所有可用的渠道类型
+    const availableChannelTypes = new Set<ChannelType>();
+    for (const channelType of providerMap.keys()) {
+      availableChannelTypes.add(channelType);
+    }
+
+    for (const channelType of availableChannelTypes) {
       for (const recipient of recipients) {
         try {
+          if (channelType === ChannelType.INSITE) {
+            // INSITE类型不校验联系方式和provider
+            deliveryRecords.push({
+              status: DeliveryRecordStatus.PENDING,
+              projectId: message.project.id,
+              messageId: message.id,
+              userId: recipient.userId,
+              recipientId: recipient.id,
+              providerId: "", // 必须为string，INSITE类型传空字符串
+              channelType: channelType,
+            });
+            continue;
+          }
+          // 其它类型校验联系方式
           if (
-            (channel === ChannelType.EMAIL ||
-              channel === ChannelType.MKTEMAIL) &&
+            (channelType === ChannelType.EMAIL ||
+              channelType === ChannelType.MKTEMAIL) &&
             !recipient.email
           )
-            continue; //邮件收件人不存在则跳过
+            continue;
           if (
-            (channel === ChannelType.SMS || channel === ChannelType.MKTSMS) &&
+            (channelType === ChannelType.SMS ||
+              channelType === ChannelType.MKTSMS) &&
             !recipient.phone
           )
-            continue; //短信收件人不存在则跳过
+            continue;
+
+          // 根据用户语言偏好选择最匹配的配置
+          const selectedConfig = this.selectChannelConfigByLanguage(
+            channelType,
+            recipient.lang || [],
+            message.channelConfig,
+          );
+          if (!selectedConfig) continue;
+
+          // 获取对应的provider
+          let provider = providerMap.get(channelType);
+
+          // 如果没有provider则跳过
+          if (!provider) continue;
+
+          // 对于AppPush，需要根据设备平台匹配提供商
+          if (channelType === ChannelType.APPPUSH) {
+            // 查找用户最近活跃的设备
+            const userDevice =
+              await this.deviceService.getMostActiveDeviceByUserId(
+                recipient.userId,
+                message.project.id,
+              );
+
+            // 如果用户没有设备或设备没有平台信息，跳过该投递记录
+            if (!userDevice || !userDevice.platform) {
+              continue;
+            }
+
+            // 先检查当前提供商是否支持用户的设备平台
+            const isCurrentProviderSupported =
+              this.providerService.isProviderSupportPlatform(
+                provider,
+                userDevice.platform,
+              );
+
+            // 如果当前提供商不支持该平台，重新匹配一个支持的提供商
+            if (!isCurrentProviderSupported) {
+              const platformSupportedProvider =
+                await this.providerService.getAppPushProviderByPlatform(
+                  message.project.id,
+                  userDevice.platform,
+                );
+
+              // 如果找不到支持该平台的提供商，跳过该投递记录
+              if (!platformSupportedProvider) {
+                continue;
+              }
+
+              provider = platformSupportedProvider;
+            }
+          }
 
           //创建投递记录
           deliveryRecords.push({
@@ -281,12 +498,12 @@ export class MessageService {
             messageId: message.id,
             userId: recipient.userId,
             recipientId: recipient.id,
-            providerId: provider.id,
-            channelType: channel,
+            providerId: provider!.id,
+            channelType: channelType,
           });
         } catch (error) {
           console.error(
-            `create delivery record error: ${error} for recipient ${recipient.id} and channel ${channel}`,
+            `create delivery record error: ${error} for recipient ${recipient.id} and channel ${channelType}`,
           );
           continue;
         }
@@ -298,6 +515,7 @@ export class MessageService {
   async create(createDto: CreateMessageDto): Promise<MessageDocument> {
     // channelConfig参数验证
     await this.checkChannelConfig(createDto.project, createDto.channelConfig);
+
     // 收件人检查
     await this.checkRecipient(createDto.project, createDto.recipient);
     const createdMessage = new this.MessageModel({
@@ -648,6 +866,9 @@ export class MessageService {
           configs["to"],
           configs["subject"],
           configs["content"],
+          configs["attachments"],
+          configs["fromName"],
+          configs["replyTo"],
         );
       }
       case ProviderType.POSTMARK: {
@@ -657,6 +878,9 @@ export class MessageService {
           configs["to"],
           configs["subject"],
           configs["content"],
+          configs["attachments"],
+          configs["fromName"],
+          configs["replyTo"],
         );
       }
       case ProviderType.ALIYUN: {
@@ -666,6 +890,17 @@ export class MessageService {
           configs["templateId"],
           configs["signature"],
           configs["templateParams"],
+        );
+      }
+      case ProviderType.JIGUANG: {
+        const appService = new JiguangAppSender(configs);
+        return await appService.send(
+          configs["recipient"],
+          configs["title"],
+          configs["content"],
+          configs["badge"],
+          configs["action"],
+          configs["actionContent"],
         );
       }
       default:

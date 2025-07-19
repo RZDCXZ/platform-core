@@ -1,6 +1,6 @@
 import type { Provider as BaseProvider } from '@haivivi/push-sdk-ts-fetch';
 
-import type { Provider, ProviderStatus, ProviderType, ResetPeriod } from './types';
+import type { Provider, ProviderStatus, ProviderType } from './types';
 
 export function toProvider(provider: BaseProvider): Provider {
   return {
@@ -8,7 +8,7 @@ export function toProvider(provider: BaseProvider): Provider {
     status: provider.status,
     project: provider.project,
     name: provider.name,
-    code: provider.code,
+    key: provider.key,
     channelConfig: provider.channelConfig,
     extras: provider.extras,
     contact: provider.contact,
@@ -33,6 +33,7 @@ export const providerTypeUiList: { value: ProviderType; text: string }[] = [
   { value: 'ALIYUN', text: '阿里云' },
   { value: 'NODEMAILER', text: 'NODEMAILER' },
   { value: 'POSTMARK', text: 'POSTMARK' },
+  { value: 'JIGUANG', text: '极光' },
 ];
 export const toProviderTypeText = (type: ProviderType) => providerTypeUiList.find((item) => item.value === type)?.text;
 
@@ -41,12 +42,6 @@ export const booleanUiList = [
   { value: false, text: '否' },
 ];
 export const toBooleanText = (type: boolean) => booleanUiList.find((item) => item.value === type)?.text;
-export const resetUiList = [
-  { value: 'DAY', text: '每日' },
-  { value: 'MONTH', text: '每月' },
-  { value: 'NEVER', text: '从不' },
-];
-export const toResetText = (type: ResetPeriod) => resetUiList.find((item) => item.value === type)?.text;
 export const encryptionMethodUiList = [
   { value: 'AES256', text: 'AES256' },
   { value: 'RSA2048', text: 'RSA2048' },
@@ -57,6 +52,7 @@ export const channelTypeUiList = [
   { text: '营销短信', value: 'MKTSMS' },
   { text: '电子邮件', value: 'EMAIL' },
   { text: '营销邮件', value: 'MKTEMAIL' },
+  { text: '推送通知', value: 'APPPUSH' },
 ];
 
 export const toChannelTypeText = (types: string[]) => {

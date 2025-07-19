@@ -60,12 +60,12 @@ const GearEditorPage = () => {
   const handleFinished = (values: CreateGearDto) => {
     if (isEdit) {
       updateGear({
-        projectKeyOrId: projectKey,
-        gearId,
+        projectSearchCriteria: `key:${projectKey}`,
+        gearSearchCriteria: gearId,
         body: values,
       });
     } else {
-      createGear({ projectKeyOrId: projectKey, body: values });
+      createGear({ projectSearchCriteria: `key:${projectKey}`, body: values });
     }
   };
 

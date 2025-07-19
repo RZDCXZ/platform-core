@@ -1,5 +1,5 @@
 {
-  "hash": "fb4b3da0da16934bdb1e40d32ee193b4337404b8d4336a4a44a6cd4d4049e9b8",
+  "hash": "e2da3f56123f98b3e7cccf7ac46d6cf347e84d97c2aada4c53cdb4e81ffe4a41",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -4322,6 +4322,44 @@
         ]
       }
     },
+    "/palapp/v1/user-device": {
+      "post": {
+        "operationId": "upsertUserDevice",
+        "summary": "",
+        "description": "Create or update user device",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PalAppCreateUserDeviceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The user device has been successfully created or updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppUserDevice"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user-device"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/palapp/v1/upload-file": {
       "post": {
         "operationId": "uploadFile",
@@ -8311,6 +8349,108 @@
         "required": [
           "source",
           "type",
+          "id"
+        ]
+      },
+      "DevicePlatform": {
+        "type": "string",
+        "description": "设备平台",
+        "enum": [
+          "iOS",
+          "Android",
+          "HarmonyOS"
+        ]
+      },
+      "PalAppCreateUserDeviceDto": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "$ref": "#/components/schemas/DevicePlatform"
+          },
+          "projectKey": {
+            "type": "string",
+            "description": "项目Key"
+          },
+          "providerKey": {
+            "type": "string",
+            "description": "提供商Key"
+          },
+          "deviceToken": {
+            "type": "string",
+            "description": "设备Token"
+          },
+          "deviceModel": {
+            "type": "string",
+            "description": "设备型号"
+          },
+          "lastActiveTime": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间"
+          }
+        },
+        "required": [
+          "platform",
+          "projectKey",
+          "providerKey",
+          "deviceToken"
+        ]
+      },
+      "PalAppUserDevice": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "$ref": "#/components/schemas/DevicePlatform"
+          },
+          "projectKey": {
+            "type": "string",
+            "description": "项目Key"
+          },
+          "providerKey": {
+            "type": "string",
+            "description": "提供商Key"
+          },
+          "deviceToken": {
+            "type": "string",
+            "description": "设备Token"
+          },
+          "deviceModel": {
+            "type": "string",
+            "description": "设备型号"
+          },
+          "lastActiveTime": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "platform",
+          "projectKey",
+          "providerKey",
+          "deviceToken",
           "id"
         ]
       },

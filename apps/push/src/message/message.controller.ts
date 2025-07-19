@@ -32,7 +32,9 @@ import { ListMessageDto } from "./dto/list-message.dto";
 import { SendTestMessageDto } from "./dto/send-test-message.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
+  AppMsgChannelConfig,
   EmailMsgChannelConfig,
+  InSiteMsgChannelConfig,
   Message,
   MktEmailMsgChannelConfig,
   MktSmsMsgChannelConfig,
@@ -48,6 +50,8 @@ import { MessageService } from "./message.service";
   MktSmsMsgChannelConfig,
   EmailMsgChannelConfig,
   MktEmailMsgChannelConfig,
+  AppMsgChannelConfig,
+  InSiteMsgChannelConfig,
 )
 export class MessageController {
   constructor(private readonly messageService: MessageService) {}
@@ -55,7 +59,9 @@ export class MessageController {
   /**
    * Create message
    */
-  @ApiOperation({ operationId: "createMessage" })
+  @ApiOperation({
+    operationId: "createMessage",
+  })
   @ApiCreatedResponse({
     description: "Create message.",
     type: Message,
