@@ -32,7 +32,7 @@ export function ChatTopicSearchBar() {
         <FormCombobox
           control={filterForm.control}
           name="tunedLLMId"
-          options={tunedLlmOptions ?? []}
+          options={tunedLlmOptions}
           placeholder="请选择"
           allowClear
           searchAble

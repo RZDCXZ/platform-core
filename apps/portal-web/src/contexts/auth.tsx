@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 import { updatePersonalPassword } from "@/app/(admin)/personal/password/action";
 import { updateUserProfile } from "@/app/(admin)/personal/profile/edit/action";
@@ -44,7 +44,7 @@ const useHook = () => {
     "__HAIVIVI_PORTAL_AUTH__",
     {},
   );
-
+  const stateRef = useRef(state);
   const updateState = (changes: Partial<IAuthState>) => {
     setState({
       ...state,
@@ -108,6 +108,7 @@ const useHook = () => {
       tokenExpireAt: undefined,
     });
     await clearAuthCookie();
+    router.push(`${routes.pages.auth.login}?redirectTo=${pathName}`);
   };
 
   const logout = async () => {
@@ -159,7 +160,9 @@ const useHook = () => {
     password: string;
     confirmPassword: string;
   }) => resetPasswordAction(data);
-
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
   useEffect(() => {
     // 存在 sessionKey 自动登录
     if (state.key) {
@@ -181,14 +184,15 @@ const useHook = () => {
     // 定期刷新 token
     const interval = setInterval(
       () => {
+        const currentState = stateRef.current;
         // 已经有 session，并且 token 还有效
         if (
-          state.token &&
-          state.key &&
-          dayjs(state.tokenExpireAt) <
+          currentState.token &&
+          currentState.key &&
+          dayjs(currentState.tokenExpireAt) <
             dayjs().add(SESSION_TOKEN_THRESHOLD, "minutes")
         ) {
-          refreshSessionAction(state.key)
+          refreshSessionAction(currentState.key)
             .then(async (res) => {
               if (res.success && res.data) {
                 await updateStateWithSession(res.data);
