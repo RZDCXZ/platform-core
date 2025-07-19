@@ -245,7 +245,6 @@ export function MultiSourceUploader({
 
   useEffect(() => {
     if (value) {
-      console.log('value', value);
       const newFileList = (isArray(value) ? value : [value]).map(
         (file, i) =>
           ({

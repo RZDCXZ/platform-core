@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/portal-web",
-  "version": "1.53.0",
+  "version": "1.53.2",
   "private": true,
   "scripts": {
     "build": "next build",

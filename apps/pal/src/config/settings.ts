@@ -96,4 +96,7 @@ export const settings = env({
     limit: "200kb",
   },
   checkInPoint: 5,
+  tus: {
+    proto: "",
+  },
 });

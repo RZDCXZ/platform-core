@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   release-please:
-    runs-on: arc-runners-haivivi
+    runs-on: contabo-hosted
     permissions: write-all
     outputs:
       releases_created: ${{ steps.release.outputs.releases_created }}
@@ -177,7 +177,7 @@ jobs:
   notify:
     needs: [release-please, aiot, auth, pal, palapp, palgear, pms, portal, push, admin-web, www-web, www-com, portal-web]
     if: ${{ always() && needs.release-please.outputs.releases_created == 'true' }}
-    runs-on: arc-runners-haivivi
+    runs-on: contabo-hosted
     steps:
       - name: Assemble Message
         id: assemble_message

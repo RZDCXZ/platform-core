@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   clean:
-    runs-on: arc-runners-haivivi
+    runs-on: contabo-hosted
     timeout-minutes: 60
     steps:
       - name: Extract env from pr body

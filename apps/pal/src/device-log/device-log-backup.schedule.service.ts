@@ -14,15 +14,18 @@ export class DeviceLogBackupScheduleService {
     const start = dayjs().subtract(1, "week").startOf("day").toDate();
     const end = dayjs().subtract(1, "day").endOf("day").toDate();
     await this.deviceLogBackupService.generate(start, end);
+
     const limit = 100;
-    let offset = 0;
-    let backups = await this.deviceLogBackupService.list({
-      _limit: limit,
-      _offset: offset,
-      status: DeviceLogBackupStatus.OPEN,
-    });
     const failedBackups: { id: string; error: any }[] = [];
-    while (backups.length) {
+
+    while (true) {
+      const backups = await this.deviceLogBackupService.list({
+        _limit: limit,
+        _offset: 0, // 每次都从头查
+        status: DeviceLogBackupStatus.OPEN,
+      });
+      if (!backups.length) break;
+
       for (const backup of backups) {
         try {
           await this.deviceLogBackupService.saveToDisk(backup.id);
@@ -33,12 +36,6 @@ export class DeviceLogBackupScheduleService {
           });
         }
       }
-      offset += limit;
-      backups = await this.deviceLogBackupService.list({
-        _limit: limit,
-        _offset: offset,
-        status: DeviceLogBackupStatus.OPEN,
-      });
     }
     return failedBackups;
   }
