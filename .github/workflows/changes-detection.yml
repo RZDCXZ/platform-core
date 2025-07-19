@@ -48,19 +48,19 @@ jobs:
     runs-on: lighthouse-runner
     timeout-minutes: 60
     outputs:
-      aiot: 'true'
-      auth: 'true'
-      pal: 'true'
-      palapp: 'true'
-      palgear: 'true'
-      pms: 'true'
-      portal: 'true'
-      push: 'true'
-      www_com: 'true'
-      www_web: 'true'
-      admin_web: 'true'
-      portal_web: 'true'
-      ui: 'true'
+      aiot: ${{ steps.changed-files-yaml.outputs.aiot_any_changed }}
+      auth: ${{ steps.changed-files-yaml.outputs.auth_any_changed }}
+      pal: ${{ steps.changed-files-yaml.outputs.pal_any_changed }}
+      palapp: ${{ steps.changed-files-yaml.outputs.palapp_any_changed }}
+      palgear: ${{ steps.changed-files-yaml.outputs.palgear_any_changed }}
+      pms: ${{ steps.changed-files-yaml.outputs.pms_any_changed }}
+      portal: ${{ steps.changed-files-yaml.outputs.portal_any_changed }}
+      push: ${{ steps.changed-files-yaml.outputs.push_any_changed }}
+      www_com: ${{ steps.changed-files-yaml.outputs.www_com_any_changed }}
+      www_web: ${{ steps.changed-files-yaml.outputs.www_web_any_changed }}
+      admin_web: ${{ steps.changed-files-yaml.outputs.admin_web_any_changed }}
+      portal_web: ${{ steps.changed-files-yaml.outputs.portal_web_any_changed }}
+      ui: ${{ steps.changed-files-yaml.outputs.ui_any_changed }}
     steps:
       - uses: actions/checkout@v4
         with:
