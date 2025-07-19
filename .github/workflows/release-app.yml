@@ -93,7 +93,7 @@ jobs:
 
   gen-axios-sdk-ts:
     if: ${{ inputs.should_publish_sdk && inputs.axios_sdk }}
-    runs-on: contabo-hosted
+    runs-on: self-hosted
     timeout-minutes: 60
     outputs:
       sdk_name: ${{ steps.sdk-name.outputs.sdk_name }}

@@ -197,7 +197,7 @@ jobs:
     if: |
       always() &&
       needs.test.result == 'success'
-    runs-on: contabo-hosted
+    runs-on: self-hosted
     timeout-minutes: 60
     steps:
       - name: Extract env from pr body
@@ -359,7 +359,7 @@ jobs:
         (needs.portal.outputs.new_axios_sdk == 'true') ||
         (needs.push.outputs.new_axios_sdk == 'true')
       )
-    runs-on: contabo-hosted
+    runs-on: self-hosted
     timeout-minutes: 60
     steps:
       - name: Assemble Message
