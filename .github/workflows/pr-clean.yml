@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   clean:
-    runs-on: lighthouse-runner
+    runs-on: contabo-hosted
     timeout-minutes: 60
     steps:
       - name: Extract env from pr body

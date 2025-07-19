@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   pr-verify:
-    runs-on: lighthouse-runner
+    runs-on: contabo-hosted
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
