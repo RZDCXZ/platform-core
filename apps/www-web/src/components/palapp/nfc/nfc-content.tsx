@@ -17,67 +17,60 @@ export default function NFCContent({
   lang,
 }: NFCContentProps) {
   return (
-    <div className="relative mt-4 flex h-full flex-col items-center justify-center text-black">
-      {character ? (
-        <div className="relative h-[160px] w-[220px]">
-          <MediaDisplay assets={character} />
-        </div>
-      ) : null}
-      <div className="mb-[42px] mt-[25px] flex w-full items-center justify-center px-[11.6%]">
-        <div className="relative aspect-[4.34] w-[330px]">
-          <Image fill src="/assets/nfc/nfc-border.svg" alt="border" />
-          <div className="absolute bottom-[5px] right-[5px] z-10 aspect-square w-[24.1%]">
-            <Image fill src="/assets/nfc/nfc-bow.svg" alt="bow" />
+    <div className="flex flex-col items-center justify-center">
+      <div className="flex flex-col items-center justify-center px-6 pb-8 pt-6">
+        {character ? (
+          <div className="h-65 w-65 relative">
+            <MediaDisplay assets={character} className="h-full w-full" />
           </div>
-          <div className="absolute bottom-[16%] left-[4.8%] aspect-[4.83] w-[70%] text-[clamp(12.65px,3.9vw,17px)] leading-[141%]">
-            {lang === "zh" ? (
-              <div className="flex h-full w-full flex-col items-center justify-center">
-                <div className="flex w-full items-center justify-center">
-                  <span className="whitespace-nowrap">搭配</span>
-                  <div className="relative mx-1 -mt-[2px] aspect-[5.88] w-[40%]">
-                    <Image
-                      fill
-                      src="/assets/nfc/nfc-coco-mate.svg"
-                      alt="art-font"
-                    />
-                  </div>
-                  <span className="whitespace-nowrap">AI 互动玩具</span>
-                </div>
-                <span className="whitespace-nowrap">快乐互动随时开启</span>
-              </div>
-            ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center">
-                <div className="flex w-full items-center justify-center">
-                  <span>Pair with</span>
-                  <div className="relative mx-1 -mt-[2px] aspect-[5.88] w-[40%]">
-                    <Image
-                      fill
-                      src="/assets/nfc/nfc-coco-mate.svg"
-                      alt="art-font"
-                    />
-                  </div>
-                </div>
-                <span className="whitespace-nowrap">
-                  fun interactions anytime
-                </span>
-              </div>
-            )}
+        ) : null}
+        <div className="relative h-20 w-80">
+          <Image
+            fill
+            src="/assets/nfc/nfc-border.svg"
+            alt="border"
+            className="z-0 h-full w-full"
+          />
+          <div className="absolute bottom-2 right-1 z-10 h-20 w-20">
+            <Image src="/assets/nfc/nfc-bow.png" alt="bow" fill />
+          </div>
+          <div className="w-58 absolute left-4 top-4 z-20 flex h-fit flex-col items-center justify-center text-center text-base font-normal leading-normal text-black">
+            <p className="inline-flex items-center gap-1">
+              {lang === "zh" ? "搭配" : "Pair with"}
+              <Image
+                src="/assets/nfc/nfc-coco-mate.svg"
+                alt="CocoMate"
+                width={100}
+                height={16}
+                className="h-4 w-auto"
+              />
+              {lang === "zh" ? "AI 互动玩具" : ""}
+            </p>
+            <p className="text-center text-base font-normal leading-6 text-black">
+              {lang === "zh" ? "快乐互动随时开启" : "Fun interactions anytime"}
+            </p>
           </div>
         </div>
       </div>
-      {signature ? (
-        <div className="flex w-full flex-col items-center justify-center space-y-[1.86%]">
-          <span className="font-poppins text-[clamp(14.88px,4.65vw,20px)] font-medium leading-[120%]">
-            {lang === "zh" ? "嗨，我是" : "HELLO, I AM"}
-          </span>
-          <div className="relative h-[70px] w-[190px]">
-            <MediaDisplay assets={signature} />
-          </div>
-        </div>
-      ) : null}
-      {audioUrl ? (
-        <AudioPlayer className="mb-14 mt-4" audioUrl={audioUrl} />
-      ) : null}
+      <div className="flex flex-col items-center justify-center gap-2 px-6 pb-8 pt-4">
+        {signature ? (
+          <>
+            <p className="text-center text-xl font-medium leading-6 text-black">
+              {lang === "zh" ? "你好呀，我是" : "HELLO, I AM"}
+            </p>
+            <div className="w-65 relative h-20">
+              <MediaDisplay assets={signature} className="h-full w-full" />
+            </div>
+          </>
+        ) : null}
+        {audioUrl ? (
+          <AudioPlayer
+            audioUrl={audioUrl}
+            autoPlay
+            className="-my-4 cursor-pointer"
+          />
+        ) : null}
+      </div>
     </div>
   );
 }

@@ -15,13 +15,14 @@ import { cn } from "src/lib/utils";
 interface Props {
   audioUrl: string;
   className?: string;
+  autoPlay?: boolean;
 }
 
 const RIVE_FILE = "/assets/audio-play.riv"; // 确保路径正确，比如放在 public 目录下
 const STATE_MACHINE = "State Machine 1";
 const BOOLEAN_INPUT = "play";
 
-function AudioPlayer({ audioUrl, className }: Props) {
+function AudioPlayer({ audioUrl, className, autoPlay = false }: Props) {
   const [audioContext, setAudioContext] = useState<AudioContext | null>(null);
   const [riveError, setRiveError] = useState(false);
   const [riveReady, setRiveReady] = useState(false);
@@ -29,7 +30,7 @@ function AudioPlayer({ audioUrl, className }: Props) {
   const [shouldAutoPlay, setShouldAutoPlay] = useState(false);
 
   const { play, pause, isPlaying, isReady } = useAudioPlayer(audioUrl, {
-    autoplay: false,
+    autoplay: autoPlay,
     html5: true,
   });
 
@@ -114,13 +115,13 @@ function AudioPlayer({ audioUrl, className }: Props) {
   if (riveError && !showLoading) {
     return (
       <div
-        className={`h-10 w-10 ${className} flex items-center justify-center text-[#50B9FA]`}
+        className={`h-16 w-16 ${className} flex items-center justify-center text-[#50B9FA]`}
         onClick={toggle}
       >
         {isPlaying ? (
-          <PauseIcon className="h-6 w-6" />
+          <PauseIcon className="h-8 w-8" />
         ) : (
-          <PlayIcon className="h-6 w-6" />
+          <PlayIcon className="h-8 w-8" />
         )}
       </div>
     );
@@ -130,13 +131,13 @@ function AudioPlayer({ audioUrl, className }: Props) {
     <>
       {showLoading ? (
         <div
-          className={`h-10 w-10 ${className} flex items-center justify-center text-[#50B9FA]`}
+          className={`h-16 w-16 ${className} flex items-center justify-center text-[#50B9FA]`}
         >
-          <div className="h-6 w-6 animate-spin rounded-full border-b-2 border-current" />
+          <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-current" />
         </div>
       ) : null}
       <RiveComponent
-        className={cn("h-10 w-10", className, showLoading && "hidden")}
+        className={cn("h-16 w-16", className, showLoading && "hidden")}
         onClick={toggle}
       />
     </>
