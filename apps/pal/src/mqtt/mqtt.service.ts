@@ -32,7 +32,7 @@ export class MqttService implements OnModuleInit, OnModuleDestroy {
 
     const payload =
       typeof message === "string" ? message : JSON.stringify(message);
-    this.client.publish(topic, payload, { qos: 1 });
+    this.client.publish(topic, payload, { qos: 0 });
   }
 
   onModuleDestroy() {
