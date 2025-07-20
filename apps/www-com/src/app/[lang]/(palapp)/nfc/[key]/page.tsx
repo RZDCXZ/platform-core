@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import NFCContent from "src/components/palapp/nfc/nfc-content";
 import NFCFooter from "src/components/palapp/nfc/nfc-footer";
 import NFCHeader from "src/components/palapp/nfc/nfc-header";
+import { AudioProvider } from "src/contexts/audio-context";
 import { getTrigger } from "src/features/pal";
 
 import type { Viewport } from "next";
@@ -73,18 +74,20 @@ export default async function NFCPage(props: NFCPageProps) {
         `,
         }}
       />
-      <div className="flex h-full w-full min-w-[320px] flex-col items-center gap-10 overflow-y-auto">
-        <NFCHeader />
-        <div className="pt-18 pb-42 flex w-full flex-1 items-center justify-center">
-          <NFCContent
-            character={character}
-            signature={signature}
-            audioUrl={audioUrl}
-            lang={lang}
-          />
+      <AudioProvider>
+        <div className="flex h-full w-full min-w-[320px] flex-col items-center gap-10 overflow-y-auto">
+          <NFCHeader />
+          <div className="pt-18 pb-42 flex w-full flex-1 items-center justify-center">
+            <NFCContent
+              character={character}
+              signature={signature}
+              audioUrl={audioUrl}
+              lang={lang}
+            />
+          </div>
+          <NFCFooter lang={lang} buyLink={buyLink} />
         </div>
-        <NFCFooter lang={lang} buyLink={buyLink} />
-      </div>
+      </AudioProvider>
     </div>
   );
 }

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useAudio } from "src/contexts/audio-context";
 
 interface NFCFooterProps {
   lang: string;
@@ -6,6 +9,12 @@ interface NFCFooterProps {
 }
 
 export default function NFCFooter({ lang, buyLink }: NFCFooterProps) {
+  const { pauseAudio } = useAudio();
+
+  const handleLinkClick = () => {
+    pauseAudio();
+  };
+
   return (
     <div
       className="absolute bottom-0 left-0 right-0 z-30 flex w-full min-w-[320px] flex-col items-center justify-center gap-6 p-6"
@@ -16,6 +25,7 @@ export default function NFCFooter({ lang, buyLink }: NFCFooterProps) {
     >
       <Link
         href={buyLink ?? "#"}
+        onClick={handleLinkClick}
         className="inline-flex h-16 w-full max-w-[1280px] items-center justify-center rounded-full bg-[#50B9FA] text-xl font-medium !text-white hover:!text-white active:!text-white"
       >
         {lang === "zh" ? "Hai！一起玩耍吧！" : "Hai! Let's play Together!"}
