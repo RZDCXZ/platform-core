@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题 */
 "use client";
 
 import { t } from "@lingui/macro";

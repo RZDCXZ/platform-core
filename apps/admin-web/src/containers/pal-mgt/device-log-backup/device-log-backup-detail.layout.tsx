@@ -60,7 +60,6 @@ const DeviceLogBackupDetailLayout: React.FC<CharacterDetailLayoutProps> = ({ ent
           cancelText="取消"
           disabled={deviceLogBackup.status === DeviceLogBackupStatus.CLOSE}
         >
-          {/*eslint-disable-next-line jsx-a11y/anchor-is-valid*/}
           <a
             rel="noopener noreferrer"
             onClick={(e) => {

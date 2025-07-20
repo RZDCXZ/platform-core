@@ -11,7 +11,7 @@ export class LoadSMSTemplateMiddleware implements NestMiddleware {
   constructor(private readonly smsTemplateService: SMSTemplateService) {}
 
   getSMSTemplateId(req: Request): string | undefined {
-    const match = req.originalUrl.match(/sms-templates\/([^\/]+)/);
+    const match = req.originalUrl.match(/sms-templates\/([^/]+)/);
     if (match) {
       return match[1];
     }

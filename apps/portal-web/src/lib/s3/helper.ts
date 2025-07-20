@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions -- 历史遗留问题，暂时忽略 */
 /**
  * 是否为 Excel 文件
  * @param file 文件

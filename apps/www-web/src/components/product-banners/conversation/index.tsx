@@ -73,7 +73,7 @@ export function ProductConversation({ lang }: ComponentProps) {
           <div className="absolute left-1/2 top-1/2 z-10 h-[640px] w-[600px] -translate-x-1/2 -translate-y-1/2">
             <MouseMoveImageContainer
               onClick={() => {
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- 历史遗留问题
+
                 setIsShow(true);
               }}
             >

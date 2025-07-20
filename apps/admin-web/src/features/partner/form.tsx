@@ -2,10 +2,10 @@ import { Select } from 'antd';
 import { SelectProps } from 'antd/lib';
 import { useEffect, useState } from 'react';
 
-// eslint-disable-next-line import/order, prettier/prettier
-import { useScopesList } from '../scope/crud';
 import { listPartners } from './service';
 import { Partner } from './types';
+
+import { useScopesList } from '../scope/crud';
 
 export function ScopeSelect({ ...props }) {
   const [{ result: partners = [] }] = useScopesList();

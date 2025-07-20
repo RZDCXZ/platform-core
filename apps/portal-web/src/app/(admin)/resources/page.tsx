@@ -27,7 +27,7 @@ const toQuery = (
     limit,
     ...searchParams,
     partnerId,
-    // eslint-disable-next-line no-nested-ternary -- 默认排序
+
     sort: searchParams.sort
       ? lodash.isArray(searchParams.sort)
         ? (searchParams.sort[0] as ListResourceQuery["sort"])
@@ -74,7 +74,7 @@ async function ResourceListPage(props: {
         partnerId={resultData.id || ""}
         resource={resourceResp.data?.result || []}
         sorting={
-          // eslint-disable-next-line no-nested-ternary -- 默认排序
+
           searchParams.sort
             ? lodash.isArray(searchParams.sort)
               ? (searchParams.sort[0] as ListResourceQuery["sort"])

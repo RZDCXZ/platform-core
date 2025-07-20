@@ -11,7 +11,7 @@ export class LoadMessageMiddleware implements NestMiddleware {
   constructor(private readonly messageService: MessageService) {}
 
   getMessageId(req: Request): string | undefined {
-    const match = req.originalUrl.match(/message\/([^\/@]+)/);
+    const match = req.originalUrl.match(/message\/([^/@]+)/);
     if (match) {
       return match[1];
     }

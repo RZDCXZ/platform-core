@@ -83,7 +83,7 @@ export default async function Page(props: ComponentProps) {
   const tos = dict["Terms of Service"];
   htmlContent = replaceLink(
     htmlContent,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- 历史遗留问题
+
     tos,
     `/${lang}/terms-of-service`,
     ` ${tos} `,

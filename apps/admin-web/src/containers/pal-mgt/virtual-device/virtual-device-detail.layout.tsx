@@ -95,7 +95,6 @@ const VirtualDeviceDetailLayout: React.FC<VirtualDeviceDetailLayoutProps> = ({ e
       ? {
           customOp: (
             <Popconfirm title="是否确认解绑？" onConfirm={() => handleUnbind(id)} okText="确定" cancelText="取消">
-              {/*eslint-disable-next-line jsx-a11y/anchor-is-valid*/}
               <a rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
                 解除绑定
               </a>

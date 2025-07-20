@@ -41,9 +41,9 @@ export const getRequestCacheManager = (options: CacheOptions) => {
     return null;
   }
   function checkCancelCache(map: Map<string, any>, routes: ApiCacheRoute[]) {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
     map.forEach((_, key) => {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
       const [__, url] = key.split('|', 2);
       // 遍历cancel列表，检查是否有匹配项
       for (const cancel of routes) {
@@ -94,7 +94,7 @@ export const getRequestCacheManager = (options: CacheOptions) => {
       const cacheEntry = cache.get(cacheKey);
       const cancelRequest = pendingRequests.has(cacheKey);
       if (cancelRequest && cacheRule) {
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
         return new Promise((_, reject) => {
           const queue = deferRequestsMap.get(cacheKey);
           if (!queue) {

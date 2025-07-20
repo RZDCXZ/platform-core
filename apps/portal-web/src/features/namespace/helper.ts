@@ -19,7 +19,7 @@ export function buildTree(namespaces: Namespace[]): TreeData[] {
 
   // 组装树结构
   namespaces.forEach((ns) => {
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- nodeMap.get(ns.ns) is guaranteed to be non-null because we set it earlier
+
     const node = nodeMap.get(ns.ns)!;
     if (ns.parent && allNs.has(ns.parent)) {
       // 如果 parent 存在于 ns 里，说明它不是根

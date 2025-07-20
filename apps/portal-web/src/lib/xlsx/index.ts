@@ -1,8 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access -- 历史遗留问题，暂时不处理  */
-/* eslint-disable @typescript-eslint/restrict-plus-operands -- 历史遗留问题，暂时不处理 */
-/* eslint-disable @typescript-eslint/no-unsafe-argument -- 历史遗留问题，暂时不处理  */
-/* eslint-disable @typescript-eslint/no-unsafe-return -- 历史遗留问题，暂时不处理 */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment -- 历史遗留问题，暂时不处理  */
 /* eslint-disable @typescript-eslint/no-explicit-any -- 历史遗留问题，暂时不处理 */
 import { lodash } from "@repo/ts-utils/lodash";
 import * as XLSX from "xlsx";
@@ -22,7 +17,7 @@ export function pickF(
 ) {
   const res: Record<string, any> = {};
   for (const key of paths) {
-    // eslint-disable-next-line @typescript-eslint/no-base-to-string, @typescript-eslint/restrict-template-expressions -- 历史遗留问题，暂时不处理
+
     res[`${key}`] = lodash.get(obj, key);
   }
   return res;

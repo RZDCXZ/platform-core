@@ -101,7 +101,6 @@ const UserFigurineTokenDetailLayout: React.FC<UserFigurineTokenDetailLayoutProps
     },
     {
       customOp: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a
           rel="noopener noreferrer"
           onClick={(e) => {
@@ -119,7 +118,6 @@ const UserFigurineTokenDetailLayout: React.FC<UserFigurineTokenDetailLayoutProps
     },
     {
       customOp: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a
           rel="noopener noreferrer"
           onClick={(e) => {
@@ -133,7 +131,6 @@ const UserFigurineTokenDetailLayout: React.FC<UserFigurineTokenDetailLayoutProps
     },
     {
       customOp: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a
           rel="noopener noreferrer"
           onClick={(e) => {
@@ -147,7 +144,6 @@ const UserFigurineTokenDetailLayout: React.FC<UserFigurineTokenDetailLayoutProps
     },
     {
       customOp: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a
           rel="noopener noreferrer"
           onClick={(e) => {

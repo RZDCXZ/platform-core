@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unnecessary-condition -- 历史遗留问题 */
 "use client";
 
 import Autoplay from "embla-carousel-autoplay";
@@ -219,7 +218,7 @@ export function HomeCommentWithWeb({
   }, [emblaApi]);
 
   if (!comments?.length) {
-    // eslint-disable-next-line no-param-reassign -- 历史遗留问题，暂不处理
+
     comments = getCardData(lang);
   }
 
@@ -420,7 +419,7 @@ export function HomeCommentWithMobile({
   const [visible] = useOnScreen(ref);
   const { selectedIndex, scrollSnaps } = useDotButton(emblaApi);
   if (!comments?.length) {
-    // eslint-disable-next-line no-param-reassign -- 历史遗留问题，暂时忽略
+
     comments = getCardData(lang);
   }
   return (

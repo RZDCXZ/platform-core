@@ -44,7 +44,7 @@ function Tree({
   return (
     <div className={classes} ref={ref} {...props}>
       <BaseTree
-        // eslint-disable-next-line react/no-children-prop -- 这里只能通过这种方式传递额外的属性
+
         children={(nodeRenderProps) => (
           <TreeNode
             {...nodeRenderProps}

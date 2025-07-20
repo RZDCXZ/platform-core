@@ -256,7 +256,7 @@ function ControlledDataTable({
 
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- active 有可能是 undefined
+
     if (active && over && active.id !== over.id) {
       const oldIndex = dataIds.indexOf(active.id as string);
       const newIndex = dataIds.indexOf(over.id as string);
@@ -284,7 +284,7 @@ function ControlledDataTable({
         header.column.columnDef.meta?.fixed === "left" ||
         header.column.columnDef.meta?.fixed === true;
       if (isFixed) {
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 确保 size 存在
+
         offset += header.column.columnDef.size! || 150;
       } else {
         break;
@@ -306,7 +306,7 @@ function ControlledDataTable({
       const header = headers[i];
       const isFixed = header.column.columnDef.meta?.fixed === "right";
       if (isFixed) {
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 确保 size 存在
+
         offset += header.column.columnDef.size! || 150;
       } else {
         break;
@@ -323,19 +323,18 @@ function ControlledDataTable({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Table header groups are complex
     headerGroups: any[],
   ) => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- Table column types are complex
+
     const fixed = column.columnDef.meta?.fixed;
     if (!fixed) return false;
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- Table header groups are complex
     const headers = headerGroups[0]?.headers ?? [];
 
     if (fixed === "left" || fixed === true) {
       // Check if this is the last left fixed column
       let isLastLeftFixed = true;
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- headers array length access is safe
+
       for (let i = headerIndex + 1; i < headers.length; i++) {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- Table column types are complex
+
         const nextFixed = headers[i]?.column.columnDef.meta?.fixed;
         if (nextFixed === "left" || nextFixed === true) {
           isLastLeftFixed = false;
@@ -347,7 +346,7 @@ function ControlledDataTable({
       // Check if this is the first right fixed column
       let isFirstRightFixed = true;
       for (let i = headerIndex - 1; i >= 0; i--) {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- Table column types are complex
+
         const prevFixed = headers[i]?.column.columnDef.meta?.fixed;
         if (prevFixed === "right") {
           isFirstRightFixed = false;
@@ -368,7 +367,7 @@ function ControlledDataTable({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Table header groups are complex
     headerGroups: any[],
   ) => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- Table column types are complex
+
     const fixed = column.columnDef.meta?.fixed;
     if (!fixed) return {};
 
@@ -481,7 +480,7 @@ function ControlledDataTable({
                                 header.column.columnDef.enableSorting ===
                                   true &&
                                 (() => {
-                                  // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- getCanSort 做保障
+
                                   switch (header.column.getIsSorted()) {
                                     case "asc":
                                       return (

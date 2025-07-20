@@ -129,7 +129,6 @@ const UserDetailLayout: React.FC<UserDetailLayoutProps> = ({ entries }) => {
     },
     {
       customOp: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a rel="noopener noreferrer" onClick={handleAdd}>
           增加积分
         </a>
@@ -137,7 +136,6 @@ const UserDetailLayout: React.FC<UserDetailLayoutProps> = ({ entries }) => {
     },
     {
       customOp: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a rel="noopener noreferrer" onClick={handleSubtract}>
           减少积分
         </a>

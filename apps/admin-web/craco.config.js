@@ -8,7 +8,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 
 module.exports = {
   eslint: {
-    mode: 'file',
+    enable: false, // Disable ESLint webpack plugin - use ESLint v9 directly
   },
   babel: {
     loaderOptions: {

@@ -2,7 +2,7 @@ import { jiguangAppConfigKeys } from "src/provider/constants";
 
 import { AppSendResult, AppSender, AppActionType } from "./app-sender";
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires -- JPush SDK doesn't have TypeScript definitions
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- JPush SDK doesn't have TypeScript definitions
 const JPush = require("jpush-async");
 
 /**

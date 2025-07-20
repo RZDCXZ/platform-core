@@ -78,7 +78,6 @@ export function HomePage() {
     message.error(ne.message as string);
   };
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_, upsertHomeContent] = useApi(pms.upsertHomeContent, { onSuccess, onFailure });
   const [, upsertPrivacyPolicyContent] = useApi(pms.upsertPrivacyPolicyContent);
   const [, upsertUserAgreementContent] = useApi(pms.upsertUserAgreementContent);

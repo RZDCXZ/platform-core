@@ -108,7 +108,7 @@ export function ErpSyncTable() {
                   if (typeof value === "string" || typeof value === "number") {
                     const selectedValue = value as SyncSource;
                     const selectedTemplate = erpSyncTemplateUiList.find(
-                      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里目前就只有一个选项
+
                       (item) => item.value === selectedValue,
                     );
                     if (selectedTemplate) {

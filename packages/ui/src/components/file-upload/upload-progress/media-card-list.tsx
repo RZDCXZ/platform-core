@@ -55,7 +55,7 @@ function MediaCard({
   const urlUploadRef = useRef(null);
 
   const handleUrlUpload = () => {
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- uploadRef 可能为 null
+
     if (urlUploadRef?.current) {
       setReplaceFileId(id);
       // @ts-expect-error -- UploadUrlInput 的内部逻辑

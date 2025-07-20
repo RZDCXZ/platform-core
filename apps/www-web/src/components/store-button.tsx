@@ -15,7 +15,7 @@ export default function StoreButton({
     <button
       className={`${showText ? "w-36" : "w-8"} h-8 rounded-full ${!inMenu && "bg-[#F5DC5B] hover:bg-[#FFEA7D]"} flex items-center justify-center text-sm font-bold leading-5 text-[#2D2B31]`}
       onClick={() => {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- 历史遗留问题
+
         setShowDialog(true);
       }}
     >

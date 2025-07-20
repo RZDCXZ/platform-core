@@ -42,7 +42,9 @@ export const mockUser = async (
         },
       })
     )?.data;
-  } catch (error) {}
+  } catch (error) {
+    // ignore
+  }
 
   const userCreateResp = await createUser({ body: createUserDto });
   const user = userCreateResp.data;

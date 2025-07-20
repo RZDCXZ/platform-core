@@ -60,7 +60,7 @@ const useUpdateStockStatus = () => {
         key: index,
         outboundType:
           statusToUpdate?.value === "STOCK_OUT"
-            ? // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 前置操作，必然有值
+            ?
               data.outboundType!
             : undefined,
         resellerId:
@@ -92,7 +92,7 @@ const useUpdateStockStatus = () => {
       }
       const result = await outboundDeviceAction(
         dto.sn,
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 前置操作，必然有值
+
         dto.outboundType!,
         dto.resellerId,
       );

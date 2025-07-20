@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题 */
 import React, { useCallback, useEffect, useState } from "react";
 
 export const usePrevNextButtons = (emblaApi: any) => {
@@ -15,7 +14,6 @@ export const usePrevNextButtons = (emblaApi: any) => {
     emblaApi.scrollNext();
   }, [emblaApi]);
 
-  // eslint-disable-next-line @typescript-eslint/no-shadow -- 历史遗留问题，暂是忽略
   const onSelect = useCallback((emblaApi: any) => {
     setPrevBtnDisabled(!emblaApi.canScrollPrev());
     setNextBtnDisabled(!emblaApi.canScrollNext());

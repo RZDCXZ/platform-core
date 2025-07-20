@@ -34,7 +34,6 @@ export default function ShopPage() {
     message.error(ne.message as string);
   };
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_, upsertShop] = useApi(pms.upsertShop, { onSuccess, onFailure });
   // 请求未结束
   if (!fetched) return <Spin />;

@@ -115,8 +115,7 @@ const useHook = ({
       const response = await updateProductAction(product.id, {
         [columnId]: value,
       });
-      if (response.success) {
-      } else {
+      if (!response.success) {
         toaster.error(response.message || "产品列表更新失败");
       }
     } catch {

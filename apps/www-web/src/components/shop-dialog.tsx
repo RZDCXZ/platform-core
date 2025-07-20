@@ -22,7 +22,7 @@ export function ShopShopDialog({
       labelImgList={labelImgList}
       linkList={linkList}
       mobileClassName="hidden customMobile:block"
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call -- 历史遗留问题
+
       onClose={() => setIsShow(false)}
       qrImgList={qrImgList}
     />

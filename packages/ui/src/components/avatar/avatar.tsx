@@ -138,7 +138,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
         return cloneElement(firstChild, {
           // @ts-expect-error -- 暂时忽略
           className: cn(imgClasses, firstChild.props.className as string),
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- 模板遗留问题，暂时忽略
+
           style: {
             ...customImgDimension,
             // @ts-expect-error -- 暂时忽略

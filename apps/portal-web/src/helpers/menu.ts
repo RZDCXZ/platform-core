@@ -15,9 +15,9 @@ const findItem = (menuItems: IMenuItem[], url: string): IMenuItem | null => {
     }
     if (item.matchRegex) {
       // 使用 path-to-regexp 将路径模板转为正则表达式
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-assignment -- path-to-regexp 版本问题，暂时忽略
+
       const pathRegex = pathToRegexp(item.matchRegex);
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access -- path-to-regexp 版本问题，暂时忽略
+
       if (pathRegex.test(url)) {
         return item;
       }

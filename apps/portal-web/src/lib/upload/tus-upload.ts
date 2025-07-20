@@ -71,7 +71,7 @@ export const uploadFileWithTus = (
                 throw new Error("empty response");
               }
               resolve(responseData);
-            } catch (parseError) {
+            } catch (error) {
               reject(new Error("Failed to parse upload response"));
             }
           },

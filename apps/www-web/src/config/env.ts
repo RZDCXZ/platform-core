@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-return -- 历史遗留问题 */
 import {
   isBoolean,
   isNumber,

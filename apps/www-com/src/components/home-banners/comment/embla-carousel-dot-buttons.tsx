@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-argument -- 历史遗留问题 */
-/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题 */
 import { useCallback, useEffect, useState } from "react";
 
 import "./embla.css";
@@ -22,12 +20,10 @@ export const useDotButton = (emblaApi: any): UseDotButtonType => {
     [emblaApi],
   );
 
-  // eslint-disable-next-line @typescript-eslint/no-shadow -- 历史遗留问题，暂是忽略
   const onInit = useCallback((emblaApi: any) => {
     setScrollSnaps(emblaApi.scrollSnapList());
   }, []);
 
-  // eslint-disable-next-line @typescript-eslint/no-shadow -- 历史遗留问题，暂是忽略
   const onSelect = useCallback((emblaApi: any) => {
     setSelectedIndex(emblaApi.selectedScrollSnap());
   }, []);

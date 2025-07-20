@@ -1,10 +1,7 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { PromisePool } from '@supercharge/promise-pool';
 import { ColumnType } from 'antd/es/table';
 import Schema, { Rule, Rules } from 'async-validator';
 import { useCallback } from 'react';
-
-// eslint-disable-next-line import/no-extraneous-dependencies
 
 import { MAX_TABLE_RECORDS } from 'src/config';
 import { useSlice } from 'src/lib/react-slice';

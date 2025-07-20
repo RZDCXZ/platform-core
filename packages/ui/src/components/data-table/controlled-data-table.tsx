@@ -60,7 +60,7 @@ import type {
 } from "@tanstack/react-table";
 
 declare module "@tanstack/react-table" {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- The table component is generic and can accept any data type
+
   interface TableMeta<TData extends RowData> {
     updateData: (rowIndex: number, columnId: string, value: unknown) => void;
     context: TableContext;
@@ -118,9 +118,9 @@ const ControlledDataTable = forwardRef(
       canDrag = false,
       onRowDragEnd,
       fixedHeader = true,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
+
     }: ControlledDataTableProps<any, any>,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
+
     ref: ForwardedRef<TableInstaceProps<any>>,
   ) => {
     const [localData, setLocalData] = useState(data);
@@ -194,7 +194,7 @@ const ControlledDataTable = forwardRef(
 
     function handleDragEnd(event: DragEndEvent) {
       const { active, over } = event;
-      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- active 有可能是 undefined
+
       if (active && over && active.id !== over.id) {
         const oldIndex = dataIds.indexOf(active.id as string);
         const newIndex = dataIds.indexOf(over.id as string);

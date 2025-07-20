@@ -22,7 +22,7 @@ type FormInputPasswordProps<
 
 function FormInputPassword<
   TFieldValues extends FieldValues = FieldValues,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 模板遗留问题，暂时忽略
+
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 >({ ...props }: FormInputPasswordProps<TFieldValues>) {
   const [showPassword, setShowPassword] = useState(false);

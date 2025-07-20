@@ -57,7 +57,6 @@ export function ApplicationPage() {
     message.error(ne.message as string);
   };
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_, upsertApplicationContent] = useApi(pms.upsertApplicationContent, { onSuccess, onFailure });
 
   // 请求未结束

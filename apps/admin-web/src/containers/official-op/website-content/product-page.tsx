@@ -34,7 +34,6 @@ export function ProductPage() {
     message.error(ne.message as string);
   };
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_, upsertProductDetailContent] = useApi(pms.upsertProductDetailContent, { onSuccess, onFailure });
 
   // 请求未结束

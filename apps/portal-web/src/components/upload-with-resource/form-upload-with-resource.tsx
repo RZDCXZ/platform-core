@@ -13,9 +13,8 @@ import { ResourceInfoEditModal } from "./resource-info-edit-modal";
 import { ResourceSelectModal } from "./resource-select-modal";
 import { type ResourceInfoEditSchemaType } from "./schema";
 
-import type { FieldValues } from "react-hook-form";
-// eslint-disable-next-line import/order -- disable rule for next line
 import type { ResourceSelectType } from "./resource-select-modal";
+import type { FieldValues } from "react-hook-form";
 
 type FormUploadWithResourceProps<T extends FieldValues> = Omit<
   FormUploadProps<T>,

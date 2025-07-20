@@ -21,7 +21,7 @@ const Theme = forwardRef<HTMLDivElement, ThemeProps>(
   ): ReactElement => {
     // Either use provided ref or create a new ref
     const themeRef = useRef<HTMLDivElement>(
-      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 模板遗留问题，暂时忽略
+
       (ref as MutableRefObject<HTMLDivElement>)?.current,
     );
 
@@ -32,7 +32,6 @@ const Theme = forwardRef<HTMLDivElement, ThemeProps>(
       dataTheme || closestAncestorTheme || defaultTheme,
     );
 
-    // eslint-disable-next-line @typescript-eslint/no-shadow -- 模板遗留问题，暂时忽略
     const handleThemeChange = (theme: DataTheme) => {
       //  Fire custom onChange, if provided. Ie, user provided function to store theme in session/local storage
       onChange && onChange(theme);

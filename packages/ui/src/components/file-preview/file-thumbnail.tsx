@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-named-as-default -- Rive is a default export
 import Rive from "@rive-app/react-canvas";
 import {
   AudioLinesIcon,

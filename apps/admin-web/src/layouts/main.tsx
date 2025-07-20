@@ -89,7 +89,6 @@ const MainLayout: React.FC<MainLayoutProps> = ({ menuItems }) => {
       key: 'modify-password',
       icon: <EditOutlined />,
       label: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a target="_blank" rel="noopener noreferrer" onClick={goToModifyPassword} onKeyDown={goToModifyPassword}>
           修改密码
         </a>
@@ -99,7 +98,6 @@ const MainLayout: React.FC<MainLayoutProps> = ({ menuItems }) => {
       key: 'logout',
       icon: <LogoutOutlined />,
       label: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a target="_blank" rel="noopener noreferrer" onClick={onLogout} onKeyDown={onLogout}>
           退出登录
         </a>

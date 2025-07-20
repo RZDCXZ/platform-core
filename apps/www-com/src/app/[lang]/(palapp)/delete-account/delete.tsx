@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-return -- 历史遗留问题 */
-/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题 */
 import React, { useState } from "react";
 import { deleteMeAction, logoutAction } from "src/app/[lang]/(palapp)/actions";
 

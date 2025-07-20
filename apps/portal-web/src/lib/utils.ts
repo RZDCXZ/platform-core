@@ -18,7 +18,7 @@ export async function cropAudio(
   endTime: number,
 ): Promise<string> {
   // 创建 AudioContext
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 兼容性处理
+
   const audioContext = new (window.AudioContext ||
     // @ts-expect-error - webkit兼容性
     window.webkitAudioContext)();

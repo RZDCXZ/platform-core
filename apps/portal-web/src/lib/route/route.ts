@@ -1,7 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/no-unsafe-return -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment -- 历史遗留问题，暂时忽略 */
 // @ts-expect-error express 引用 0.1.7 版本
 import pathToRegexp from "path-to-regexp";
 

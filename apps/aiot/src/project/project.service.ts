@@ -187,7 +187,9 @@ export class ProjectService {
           },
         })
       )?.data;
-    } catch (error) {}
+    } catch (error) {
+      // ignore
+    }
     if (!ns) {
       try {
         await createNamespace({

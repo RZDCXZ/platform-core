@@ -24,7 +24,7 @@ const CodeMockup = forwardRef<HTMLDivElement, CodeMockupProps>(
         {Children.map(children, (child, index) => {
           const childComponent = child as ReactElement<CodeMockupLineProps>;
           return cloneElement(childComponent, {
-            // eslint-disable-next-line react/no-array-index-key -- 模板遗留问题，暂时忽略
+
             key: index,
           });
         })}

@@ -75,7 +75,6 @@ const DigitalContentDraftListPage: React.FC = () => {
     {
       key: '1',
       label: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a rel="noopener noreferrer" onClick={() => navigate(`/portal/digital-content-draft/new`)}>
           音频
         </a>
@@ -84,7 +83,6 @@ const DigitalContentDraftListPage: React.FC = () => {
     {
       key: '2',
       label: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a rel="noopener noreferrer">视频</a>
       ),
     },

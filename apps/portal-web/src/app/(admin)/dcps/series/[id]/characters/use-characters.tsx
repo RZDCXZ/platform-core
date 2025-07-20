@@ -13,6 +13,7 @@ import {
 import type { SortingState } from "@/components/data-table";
 import { type TableInstaceProps } from "@/components/data-table/data-table";
 import { useAuthContext } from "@/contexts/auth";
+import type { AccessPolicyListResult } from "@/features/access-policy";
 import type { CharacterWithAccessPolicy, Tag } from "@/features/character";
 import {
   generateQueryString,
@@ -26,8 +27,6 @@ import {
   searchCharacterSchema,
   type SearchCharacterSchemaType,
 } from "./schema";
-
-import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
 
 interface HookProp {
   characters: CharacterWithAccessPolicy[];

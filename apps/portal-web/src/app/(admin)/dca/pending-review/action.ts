@@ -133,7 +133,7 @@ export const assignDigitalContentDraftAction = makeAction(
 );
 
 export const revalidateListAction = makeAction(
-  // eslint-disable-next-line @typescript-eslint/require-await -- server action must be async
+
   async () => {
     revalidatePath(routes.apps.dca.pendingReview.index.path, "layout");
   },

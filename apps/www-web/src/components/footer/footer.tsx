@@ -34,7 +34,7 @@ export function Footer({ lang }: { lang: string }) {
         setOpacity(0);
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题
+
   }, [top, hideLayout, ref]);
 
   if (hideLayout) {
@@ -235,7 +235,7 @@ export function FooterMobile({ lang }: { lang: string }) {
         setOpacity(0);
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题
+
   }, [top, hideLayout, ref]);
 
   if (hideLayout) {

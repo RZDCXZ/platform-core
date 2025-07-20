@@ -28,9 +28,8 @@ import { PdfPreview } from "./pdf-preview";
 import { RivePreview } from "./rive-preview";
 import { FileTypes } from "./types.ts";
 
-import type { HTMLAttributes } from "react";
-// eslint-disable-next-line import/order -- disable rule for next line
 import type { FileThumbnailProps } from "./file-thumbnail";
+import type { HTMLAttributes } from "react";
 
 // 获取文件类型的预览组件
 const getFilePreview = (
@@ -39,7 +38,7 @@ const getFilePreview = (
   filePreviewClassName?: string,
 ) => {
   const normalizedFileType = fileType || getFileTypeFromFile(file);
-  // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- 仅支持部分类型文件的预览
+
   switch (normalizedFileType) {
     case FileTypes.IMAGE:
       return (

@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form";
 import type { SortingState } from "@/components/data-table";
 import { type TableInstaceProps } from "@/components/data-table/data-table";
 import { useAuthContext } from "@/contexts/auth";
+import type { AccessPolicyListResult } from "@/features/access-policy";
 import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
 import {
   generateQueryString,
@@ -22,7 +23,6 @@ import { setAccessPolicyInCharacters, setDisplayOrder } from "./action";
 import { searchChatTopicSchema } from "./schema";
 
 import type { SearchChatTopicSchemaType } from "./schema";
-import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
 
 interface HookProp {
   chatTopics: ChatTopicWithAccessPolicy[];

@@ -81,7 +81,7 @@ export const composed =
  * mutate the passed-in state object directly; these mutations will then be
  * automatically and efficiently translated into copies, giving you both
  * convenience and immutability.
- * 
+ *
  * @overloadSummary
  * This overload accepts an object where the keys are string action types, and the values
  * are case reducer functions to handle those action types.
@@ -95,7 +95,7 @@ const counterReducer = makeReducer(0, {
   increment: (state, action) => state + action.payload,
   decrement: (state, action) => state - action.payload
 })
- 
+
  * Action creators that were generated using [`makeAction`](./makeAction) may be used directly as the keys here, using computed property syntax:
 ```js
 const increment = makeAction('increment')

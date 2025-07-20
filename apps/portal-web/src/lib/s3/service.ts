@@ -1,7 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-argument -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access -- 历史遗留问题，暂时忽略  */
-/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment -- 历史遗留问题，暂时忽略 */
 /* eslint-disable @typescript-eslint/no-explicit-any -- 历史遗留问题，暂时忽略  */
 "use server";
 

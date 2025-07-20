@@ -39,7 +39,7 @@ export type SelectElementProps<
 const SelectElement = forwardRef(
   <T = unknown, IsMulti extends boolean = boolean>(
     bProps: SelectElementProps<T, IsMulti>,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 模板遗留问题，暂时忽略
+
     ref: any,
   ) => {
     const {
@@ -86,17 +86,17 @@ const SelectElement = forwardRef(
         }
       });
       const nValue =
-        // eslint-disable-next-line no-nested-ternary, eqeqeq -- 模板遗留问题，暂时忽略
+
         value != undefined
           ? value instanceof Array
             ? value
             : [value]
           : undefined;
-      // eslint-disable-next-line eqeqeq -- 模板遗留问题，暂时忽略
+
       if (nValue == undefined) {
         return [];
       }
-      // eslint-disable-next-line @typescript-eslint/no-shadow -- 模板遗留问题，暂时忽略
+
       const checkInArray = <T,>(value: T, array: T[]) => array.includes(value);
 
       // 查找匹配现有选项的值
@@ -146,7 +146,7 @@ const SelectElement = forwardRef(
         noOptionsMessage={() => "无匹配项"}
         onChange={handleChange}
         options={options}
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 模板遗留问题，暂时忽略
+
         ref={ref}
         value={valueObject}
       />

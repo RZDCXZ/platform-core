@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unnecessary-condition -- 历史遗留问题 */
-/* eslint-disable @typescript-eslint/no-non-null-assertion -- 历史遗留问题 */
 "use client";
 
 import { Disclosure, Transition } from "@headlessui/react";

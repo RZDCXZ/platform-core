@@ -1,6 +1,5 @@
 "use client";
 
-/* eslint-disable @typescript-eslint/no-unsafe-argument -- 遗留问题 */
 /* eslint-disable @typescript-eslint/no-explicit-any -- 遗留问题 */
 
 import { PlusIcon } from "lucide-react";

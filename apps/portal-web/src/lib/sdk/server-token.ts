@@ -10,7 +10,7 @@ interface TokenCache {
 
 // 使用 Node.js 全局对象存储 token 缓存
 declare global {
-  // eslint-disable-next-line no-var -- 允许使用 var 声明全局变量
+
   var tokenCache: TokenCache | undefined;
 }
 

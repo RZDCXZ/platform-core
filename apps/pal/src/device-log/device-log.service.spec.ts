@@ -181,7 +181,6 @@ describe("DeviceLogService", () => {
 
       jest
         .spyOn(deviceLogService, "getJsonl")
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
         .mockImplementation(async (backupId) => JSON.stringify(deviceLog));
 
       const deviceLogs = await deviceLogService.listByTimeline({
@@ -310,7 +309,6 @@ describe("DeviceLogService", () => {
       });
       jest
         .spyOn(deviceLogService, "getJsonl")
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
         .mockImplementation(async (id) => JSON.stringify(deviceLog));
       const deviceLogs = await deviceLogService.listRecordsByBackupId(id);
       expect(deviceLogs).toBeDefined();
@@ -366,7 +364,6 @@ describe("DeviceLogService", () => {
       });
       jest
         .spyOn(deviceLogService, "getJsonl")
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
         .mockImplementation(async (id) => JSON.stringify(deviceLog));
       await expect(
         deviceLogService.getRecordByBackupId(id, "659602f51c6b08c9d3f4ef43"),
@@ -398,7 +395,6 @@ describe("DeviceLogService", () => {
       });
       jest
         .spyOn(deviceLogService, "getJsonl")
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
         .mockImplementation(async (id) => JSON.stringify(createdLog));
 
       const deviceLogs = await deviceLogService.listRecordsByBackupId(id);

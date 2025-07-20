@@ -1,1 +1,1 @@
-export * from "./audio-player";
+export { default as AudioPlayer } from "./audio-player";

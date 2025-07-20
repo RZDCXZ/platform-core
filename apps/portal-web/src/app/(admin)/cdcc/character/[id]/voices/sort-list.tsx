@@ -1,21 +1,16 @@
 "use client";
 
+import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+import { reorder } from "@atlaskit/pragmatic-drag-and-drop/reorder";
+import { getReorderDestinationIndex } from "@atlaskit/pragmatic-drag-and-drop-hitbox/util/get-reorder-destination-index";
 import { useCallback, useEffect } from "react";
+
+import type { AccessPolicyListResult } from "@/features/access-policy";
 
 import { isItemData, SortListItem } from "./sort-list-item";
 import { useVoice } from "./use-voices";
 
 import type { Edge } from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
-
-// eslint-disable-next-line import/order -- ignore this line
-import { reorder } from "@atlaskit/pragmatic-drag-and-drop/reorder";
-// eslint-disable-next-line import/order -- ignore this line
-import { getReorderDestinationIndex } from "@atlaskit/pragmatic-drag-and-drop-hitbox/util/get-reorder-destination-index";
-
-// eslint-disable-next-line import/order -- ignore this line
-import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
-
-import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
 
 export type ItemPosition = "first" | "last" | "middle" | "only";
 function getItemPosition({
@@ -82,7 +77,7 @@ export function SortList() {
         },
         onDrop({ location, source }) {
           const target = location.current.dropTargets[0];
-          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里 target 和 source 可能是 undefind
+
           if (!target || !source) {
             return false;
           }

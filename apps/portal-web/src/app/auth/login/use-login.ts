@@ -38,7 +38,7 @@ const useLogin = () => {
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
     Object.entries(errors).forEach(([key, value]: any[]) => {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-assignment -- 这里受到返回值的问题，只能是 any
+
       setError(key, { message: value });
     });
   };
@@ -79,7 +79,7 @@ const useLogin = () => {
     } catch (e: any) {
       // toaster.error("服务器错误，请联系管理员");
       setLoginFailed(true);
-      // eslint-disable-next-line no-console -- 错误日志
+
       console.error(e);
     } finally {
       setIsLoading(false);

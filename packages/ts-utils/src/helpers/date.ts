@@ -4,7 +4,6 @@ type KnownFormats = "DD MM" | "DD MM YYYY" | "DD MMM" | "MMM YYYY";
 
 interface IdateProps {
   onlyDate?: boolean;
-  // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents -- allow this line
   format?: KnownFormats | string;
 }
 

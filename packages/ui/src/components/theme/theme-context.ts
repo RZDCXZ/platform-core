@@ -11,6 +11,6 @@ export interface IThemeContext {
 
 export const ThemeContext = createContext<IThemeContext>({
   theme: "light",
-  // eslint-disable-next-line @typescript-eslint/no-empty-function -- 模板遗留问题，暂时忽略
+
   setTheme: () => {},
 });

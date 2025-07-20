@@ -49,7 +49,6 @@ interface DetailLayoutProps {
 
 export const DeleteOperator = ({ func, disabled = false, isDeleted = false }: DeleteOperatorProps) => (
   <Popconfirm title={isDeleted ? '是否确认恢复删除' : '是否确认删除'} onConfirm={func} okText="确定" cancelText="取消">
-    {/*eslint-disable-next-line jsx-a11y/anchor-is-valid*/}
     <a
       style={disabled ? { color: '#bfbfbf' } : { color: 'red' }}
       rel="noopener noreferrer"
@@ -99,7 +98,6 @@ const DetailLayout: React.FC<DetailLayoutProps> = (props) => {
     const items: MenuProps['items'] = links?.map((link, index) => ({
       key: index,
       label: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a
           rel="noopener noreferrer"
           onClick={() => {
@@ -130,7 +128,6 @@ const DetailLayout: React.FC<DetailLayoutProps> = (props) => {
       label: operator.customOp ? (
         operator.customOp
       ) : (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a
           rel="noopener noreferrer"
           onClick={() => {

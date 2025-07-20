@@ -312,7 +312,7 @@ export class UserService {
     // 更新符合条件的文档，保留符合条件的角色
     await this.userModel.updateMany(
       {
-        ns: { $regex: `^${nsScope}(?:\/.*)?$` },
+        ns: { $regex: `^${nsScope}(?:/.*)?$` },
       },
       [
         {

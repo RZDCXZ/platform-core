@@ -20,7 +20,6 @@ export interface EditableCellProps {
   table: TableType;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
 export type TableType = Table<any>;
 
 export type TableContext = {

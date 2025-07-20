@@ -91,7 +91,7 @@ function NotificationButton() {
             />
             <div className="grow">
               <p className="text-sm">
-                {/* eslint-disable-next-line react/no-unescaped-entities -- 模板遗留问题，暂时忽略 */}
+                { }
                 Product 'ABC123' is running low in stock.
               </p>
               <p className="text-base-content/60 text-xs">1 Hour ago</p>

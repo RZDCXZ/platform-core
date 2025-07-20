@@ -140,7 +140,7 @@ export async function listCharacterByPolicy(query: ListCharacterByPolicyQuery) {
   });
   const characters = policies.result
     .filter((policy) => policy.character)
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 上面已经过滤掉了
+
     .map((policy) => toCharacter(policy.character as unknown as Character));
   return {
     result: characters,

@@ -148,7 +148,7 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
       toaster.success("触发器创建成功");
       resetCreate();
       setShowCreateModal(false);
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 历史遗留问题
+
       setTriggers((pre) => [...pre, response.data!]);
     } else if (response.errors) {
       Object.entries(response.errors).forEach(([key, value]) => {
@@ -219,7 +219,6 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
     }
   };
 
-  // eslint-disable-next-line @typescript-eslint/require-await -- 历史遗留问题
   const handleExport = async () => {
     const res = {
       result: triggers,

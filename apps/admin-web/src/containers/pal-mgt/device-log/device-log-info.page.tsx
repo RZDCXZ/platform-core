@@ -115,7 +115,6 @@ const DeviceLogInfoPage: React.FC = () => {
                     {
                       key: 'yes',
                       label: (
-                        // eslint-disable-next-line jsx-a11y/anchor-is-valid
                         <a
                           target="_blank"
                           rel="noopener noreferrer"
@@ -129,7 +128,6 @@ const DeviceLogInfoPage: React.FC = () => {
                     {
                       key: 'no',
                       label: (
-                        // eslint-disable-next-line jsx-a11y/anchor-is-valid
                         <a
                           target="_blank"
                           rel="noopener noreferrer"

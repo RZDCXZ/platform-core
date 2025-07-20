@@ -29,7 +29,6 @@ export class AccessControlService {
     }
     if (endsWith(filePath, "yaml") || endsWith(filePath, "yml")) {
       const fData = fs.readFileSync(filePath, "utf8");
-      // eslint-disable-next-line import/no-named-as-default-member -- 历史遗留问题
       const accessMap = yaml.load(fData) as Record<string, string>;
       return accessMap;
     }

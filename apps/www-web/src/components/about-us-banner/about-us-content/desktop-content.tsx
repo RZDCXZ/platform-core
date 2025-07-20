@@ -13,7 +13,7 @@ interface ComponentProps {
 export function AboutUsContent({ lang }: ComponentProps) {
   const { width } = useWindowSize();
   const [scale, setScale] = useState(1);
-  // eslint-disable-next-line react/hook-use-state -- 临时禁用此规则，因为这里的状态不需要初始化值
+
   const [_, setFontSize] = useState(1);
 
   useEffect(() => {

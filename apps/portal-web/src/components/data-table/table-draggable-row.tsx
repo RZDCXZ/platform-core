@@ -39,19 +39,19 @@ function TableDraggableRow({
   const calculateLeftOffset = (cellIndex: number) => {
     if (!table || !row) return 0;
     let offset = 0;
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access -- Table types are complex
+
     const headers = table.getHeaderGroups()[0]?.headers ?? [];
     for (let i = 0; i < cellIndex; i++) {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- Table types are complex
+
       const header = headers[i];
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- Table types are complex
+
       const isFixed =
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- Table types are complex
+
         header.column.columnDef.meta?.fixed === "left" ||
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- Table types are complex
+
         header.column.columnDef.meta?.fixed === true;
       if (isFixed) {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- Table types are complex
+
         offset += (header.column.columnDef.size as number) || 150;
       } else {
         break;
@@ -63,11 +63,11 @@ function TableDraggableRow({
   // Helper function to get fixed column styles
   const getFixedColumnStyles = (cellIndex: number) => {
     if (!table || !row) return {};
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access -- Table types are complex
+
     const headers = table.getHeaderGroups()[0]?.headers ?? [];
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- Table types are complex
+
     const column = headers[cellIndex]?.column;
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- Table types are complex
+
     const fixed = column?.columnDef.meta?.fixed;
     if (!fixed) return {};
 

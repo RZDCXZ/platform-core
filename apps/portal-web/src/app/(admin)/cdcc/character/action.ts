@@ -46,7 +46,7 @@ export const listCharactersWithDigitalContents = makeAction(
         policyMap.set(policy.scope, []);
       }
       // 将 policy 添加到对应 scope 的数组中
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- ignore
+
       policyMap.get(policy.scope)!.push(policy);
     });
 

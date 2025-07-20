@@ -90,7 +90,7 @@ const useHook = ({
 
       return true;
     } catch (err) {
-      // eslint-disable-next-line no-console -- print error
+
       console.error("Excel 文件读取失败:", err);
       setErrorMessage("无法读取 Excel 文件内容");
       return false;

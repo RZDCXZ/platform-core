@@ -109,7 +109,7 @@ jobs:
           path: ./apps/${{ inputs.app_name }}/openapi.json
 
   build:
-    runs-on: self-hosted
+    runs-on: lighthouse-runner
     timeout-minutes: 60
     outputs:
       docker_image_tag: ${{ steps.set-docker-tag.outputs.docker_image_tag }}

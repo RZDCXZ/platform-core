@@ -32,7 +32,6 @@ export * from './mock/product';
 export * from './mock/publish-message';
 export * from './mock/report';
 export * from './mock/reseller';
-export * from './mock/leads';
 export * from './mock/session';
 export * from './mock/subscription';
 export * from './mock/user';

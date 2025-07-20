@@ -24,7 +24,7 @@ export const getFileTypeFromFile = (file: string | Blob): FileTypes => {
       return FileTypes.AUDIO;
     } else if (
       file.type === "application/octet-stream" &&
-      // eslint-disable-next-line @typescript-eslint/prefer-optional-chain -- disable rule for next line
+
       (file as File).name &&
       (file as File).name.endsWith(".riv")
     ) {

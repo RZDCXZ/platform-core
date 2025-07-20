@@ -71,7 +71,7 @@ function MediaCard({
   const urlUploadRef = useRef<UploadMethod>(null as unknown as UploadMethod);
 
   const handleUrlUpload = () => {
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- uploadRef 可能为 null
+
     if (urlUploadRef?.current) {
       setReplaceFileId(id);
       urlUploadRef.current(); //initiate upload

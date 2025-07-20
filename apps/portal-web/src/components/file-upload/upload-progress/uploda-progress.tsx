@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unnecessary-condition -- 历史遗留问题 */
 "use client";
 
 import {
@@ -120,7 +119,7 @@ export function UploadProgress({
 
   // 单个上传完成
   useItemFinalizeListener((item) => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- 返回结构是约束好的
+
     const uploadResponse = item.uploadResponse?.data as
       | UploadResponse
       | undefined;
@@ -161,17 +160,17 @@ export function UploadProgress({
               mimeType = "application/rive";
             }
             return {
-              // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- item.url 经过处理一定有值
+
               url: _item.url!,
               name: _item.name,
               mimeType,
-              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
+
               extension: _item.extension,
-              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
+
               size: _item.size,
-              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
+
               nameWithoutExtension: _item.nameWithoutExtension,
-              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
+
               hash: _item.hash,
             };
           });

@@ -1,11 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/no-unsafe-argument -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/restrict-template-expressions -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/no-non-null-assertion -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/prefer-optional-chain -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment -- 历史遗留问题，暂时忽略 */
+
 import { toUpperSnakeCase } from "@repo/ts-utils/helpers";
 import { lodash } from "@repo/ts-utils/lodash";
 

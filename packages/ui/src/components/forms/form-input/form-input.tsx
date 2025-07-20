@@ -61,7 +61,7 @@ function FormInput<
               })}
               onChange={(event) => {
                 field.onChange(
-                  // eslint-disable-next-line no-nested-ternary -- 模板遗留问题，暂时忽略
+
                   other.type === "number"
                     ? event.target.value.length > 0
                       ? `${parseFloat(event.target.value)}`

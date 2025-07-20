@@ -3,6 +3,7 @@ import crypto from "crypto";
 import { lodash } from "@repo/ts-utils/lodash";
 import { S3Store } from "@tus/s3-store";
 import { Server } from "@tus/server";
+
 import { settings } from "src/config";
 import {
   getFileNameUUID,
@@ -80,7 +81,7 @@ const tusServer = new Server({
   onUploadCreate: (_req, upload) => {
     const metadata = upload.metadata;
     if (!metadata?.filename) {
-      // eslint-disable-next-line @typescript-eslint/only-throw-error -- required to throw an object
+
       throw {
         status_code: 400,
         headers: {

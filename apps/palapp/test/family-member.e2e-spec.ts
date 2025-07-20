@@ -365,6 +365,8 @@ describe("Family member (e2e)", () => {
         },
       });
       await deleteInvitation({ path: { invitationId: invitation2.id } });
-    } catch (error) {}
+    } catch (error) {
+      // ignore
+    }
   });
 });

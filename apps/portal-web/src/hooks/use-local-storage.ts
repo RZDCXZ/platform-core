@@ -29,7 +29,7 @@ const useLocalStorage = <T>(key: string | undefined, initialValue: T) => {
         window.localStorage.setItem(key, JSON.stringify(valueToStore));
       }
     } catch (error) {
-      // eslint-disable-next-line no-console  -- 错误日志
+
       console.error(error);
     }
   };

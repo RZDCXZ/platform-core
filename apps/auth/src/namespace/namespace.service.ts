@@ -258,7 +258,7 @@ export class NamespaceService {
       // 更新子命名空间
       await this.namespaceModel.updateMany(
         {
-          parent: { $regex: `^${ns.ns}(?:\/.*)?$` },
+          parent: { $regex: `^${ns.ns}(?:/.*)?$` },
         },
         [
           {

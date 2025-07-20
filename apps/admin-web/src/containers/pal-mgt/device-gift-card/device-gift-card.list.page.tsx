@@ -66,7 +66,6 @@ const DeviceGiftCardsListPage: React.FC = () => {
     {
       key: '1',
       label: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a
           rel="noopener noreferrer"
           onClick={() => {
@@ -80,7 +79,6 @@ const DeviceGiftCardsListPage: React.FC = () => {
     {
       key: '2',
       label: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a
           rel="noopener noreferrer"
           onClick={() => {

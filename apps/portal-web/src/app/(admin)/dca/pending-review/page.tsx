@@ -11,13 +11,12 @@ import type { SearchParamsType } from "@/types/search";
 import { listDigitalContentDraftsAction } from "./action";
 import { PendingReviewDcaDetailDrawer } from "./pending-review-dca-detail-drawer";
 import PendingReviewSearch from "./pending-review-search";
-// eslint-disable-next-line import/order -- import order
 import { PendingReviewTable } from "./pending-review-table";
-
-export const dynamic = "force-dynamic";
 import { PendingReviewUpdateAnnotation } from "./pending-review-update-annotation";
 
 import type { Metadata } from "next";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "数字内容评审 - 待我评审",

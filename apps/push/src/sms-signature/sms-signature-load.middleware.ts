@@ -11,7 +11,7 @@ export class LoadSMSSignatureMiddleware implements NestMiddleware {
   constructor(private readonly smsSignatureService: SMSSignatureService) {}
 
   getSMSSignatureId(req: Request): string | undefined {
-    const match = req.originalUrl.match(/sms-signatures\/([^\/]+)/);
+    const match = req.originalUrl.match(/sms-signatures\/([^/]+)/);
     if (match) {
       return match[1];
     }

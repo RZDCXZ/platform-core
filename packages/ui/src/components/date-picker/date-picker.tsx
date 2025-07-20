@@ -19,7 +19,7 @@ registerLocale("zh-CN", zhCN);
 
 // 扩展原始DatePickerProps类型
 export type DatePickerProps = ReactDatePickerProps & {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 允许任何类型
+
   onConfirm?: (date: any) => void;
 };
 

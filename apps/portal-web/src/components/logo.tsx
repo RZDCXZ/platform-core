@@ -1,13 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { useTheme } from "next-themes";
 
 import defaultDarkLogo from "@/assets/images/logo/logo-blue.png";
 import defaultLightLogo from "@/assets/images/logo/logo.svg";
 import { cn } from "@/lib/utils";
-
-// eslint-disable-next-line import/order -- disable import/order rule for this file
-import { useTheme } from "next-themes";
 
 interface ILogoProp {
   size?: number;

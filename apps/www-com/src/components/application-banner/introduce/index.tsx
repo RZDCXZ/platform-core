@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities -- 历史遗留问题 */
 "use client";
 
 import { t } from "@lingui/macro";

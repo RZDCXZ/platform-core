@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment -- 历史遗留问题 */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access -- 历史遗留问题 */
-/* eslint-disable @typescript-eslint/no-unsafe-argument -- 历史遗留问题 */
 import { getDaisyUIConfig } from "./daisyui.config";
 
 // 从 daisyui 配置转换为 tailwind 主题配置

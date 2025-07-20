@@ -60,7 +60,7 @@ export function PhoneLoginForm({
         message: dict["wrong captcha"],
       });
     } else {
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 历史遗留问题s
+
       onLogin(res.data!);
     }
   };
@@ -146,7 +146,7 @@ export function PhoneLoginForm({
             onClick={createCaptcha}
           >
             {captchaTimer > 0
-              ? // eslint-disable-next-line @typescript-eslint/restrict-plus-operands -- 历史遗留问题
+              ?
                 captchaTimer + dict["retry in"]
               : dict["send captcha"]}
           </button>

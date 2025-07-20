@@ -34,7 +34,7 @@ export function EditPortalAd() {
         },
         onDrop({ location, source }) {
           const target = location.current.dropTargets[0];
-          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里 target 和 source 可能是 undefind
+
           if (!target || !source) {
             return false;
           }

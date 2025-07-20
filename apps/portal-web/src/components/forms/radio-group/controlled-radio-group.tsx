@@ -1,11 +1,10 @@
+import { RadioGroupProps } from "@radix-ui/react-radio-group";
+
 import { FormControl, FormItem, FormLabel } from "@/components/ui/form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
 
-import type * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
-
-export interface ControlledRadioGroupProps
-  extends RadioGroupPrimitive.RadioGroupProps {
+export interface ControlledRadioGroupProps extends RadioGroupProps {
   classNames?: {
     wrapper?: string;
     item?: string;

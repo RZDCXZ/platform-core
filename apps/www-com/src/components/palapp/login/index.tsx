@@ -31,7 +31,7 @@ export function PalappLogin({
   regions,
 }: PalappLoginProps) {
   // form mode: phone | email
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史遗留问题
+
   const [mode, setMode] = useState(initialMode || "phone");
   const toggleMode = () => {
     setMode((oldValue) => (oldValue === "phone" ? "email" : "phone"));

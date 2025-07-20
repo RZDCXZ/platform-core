@@ -54,10 +54,10 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
         {Children.map(children, (child, index) => {
           const childComponent = child as ReactElement<RatingItemProps>;
           return cloneElement(childComponent, {
-            // eslint-disable-next-line react/no-array-index-key -- 模板遗留问题，暂时忽略
+
             key: index + value,
             checked: value === index + 1,
-            // eslint-disable-next-line eqeqeq -- 模板遗留问题，暂时忽略
+
             readOnly: onChange == null,
             onChange: () => {
               onChange?.(index + 1);

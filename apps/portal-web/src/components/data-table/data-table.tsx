@@ -155,7 +155,7 @@ function DataTable({
                         {header.column.getCanSort() &&
                           header.column.columnDef.enableSorting === true &&
                           (() => {
-                            // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- getCanSort 做保障
+
                             switch (header.column.getIsSorted()) {
                               case "asc":
                                 return (

@@ -1,4 +1,3 @@
-/* eslint-disable no-bitwise -- allow this file to use bitwise operations*/
 export function base32Decode(input: string, variant: string) {
   let alphabet: string;
 
@@ -28,7 +27,6 @@ export function base32Decode(input: string, variant: string) {
   let value = 0;
   const output = [];
 
-  // eslint-disable-next-line @typescript-eslint/prefer-for-of -- enable this
   for (let i = 0; i < formatted.length; i++) {
     const idx = alphabet.indexOf(formatted[i].toUpperCase());
     if (idx === -1) {

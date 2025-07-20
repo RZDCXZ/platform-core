@@ -1,10 +1,7 @@
-/* eslint-disable @typescript-eslint/no-unsafe-argument -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/no-unsafe-call -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment -- 历史遗留问题，暂时忽略 */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access -- 历史遗留问题，暂时忽略 */
 /* eslint-disable @typescript-eslint/no-explicit-any -- 历史遗留问题，暂时忽略 */
 import { lodash } from "@repo/ts-utils/lodash";
 import { useCallback, useState } from "react";
+
 import { MAX_TABLE_RECORDS } from "src/config";
 import { writeXlsx } from "src/lib/xlsx";
 
@@ -61,7 +58,7 @@ export const useExport = <K extends object, T extends object = object>(
         );
         if (!res) return;
         const { result: data, total: totalCount } = res;
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史遗留问题，暂时忽略
+
         if (data) {
           result = result.concat(data);
         }

@@ -23,7 +23,7 @@ function ShopNowButton({ lang }: ComponentProps) {
         <div
           className="customDesktop:hidden fixed bottom-10 left-1/2 z-30 flex h-14 w-[300px] -translate-x-1/2 items-center justify-center rounded-full bg-black"
           onClick={() => {
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- 历史遗留问题
+
             setShowDialog(true);
           }}
         >

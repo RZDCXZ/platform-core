@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unnecessary-condition -- 历史遗留问题 */
 "use client";
 
 import {
@@ -104,7 +103,7 @@ export function UploadProgress({
 
   // 单个上传完成
   useItemFinalizeListener((item) => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access -- 返回结构是约束好的
+
     const uploadResponse = item.uploadResponse?.data as
       | UploadResponse
       | undefined;
@@ -135,16 +134,16 @@ export function UploadProgress({
         const successFiles: UploadFile[] = values
           .filter((_item) => _item.success && _item.url)
           .map((_item) => ({
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- item.url 经过处理一定有值
+
             url: _item.url!,
             name: _item.name,
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
+
             mimeType: _item.mimeType,
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
+
             extension: _item.extension,
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
+
             size: _item.size,
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 忽略
+
             nameWithoutExtension: _item.nameWithoutExtension,
           }));
         onUploadDone?.(successFiles);
@@ -162,7 +161,7 @@ export function UploadProgress({
     const file = uploads[id];
     setUploads((prev) => {
       const next = { ...prev };
-      const { [id]: _, ...rest } = next; // eslint-disable-line @typescript-eslint/no-unused-vars -- _ 是占位符
+      const { [id]: _, ...rest } = next;
       return rest;
     });
     if (onDelete && file?.url) {

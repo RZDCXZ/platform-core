@@ -19,7 +19,6 @@ const WindowSizeContext = React.createContext<WindowSizeProviderStore>({});
 export const useWindowSizeContext = () => {
   const context = useContext(WindowSizeContext);
 
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- context is a context
   if (!context) {
     throw new Error("context must be use within SubscribeStoreContext");
   }

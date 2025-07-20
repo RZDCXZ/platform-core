@@ -10,7 +10,6 @@ const dictionaries: Dictionary = {
 };
 
 export const getDictionary = (locale: string | number) => {
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史遗留问题
   if (!locale || dictionaries[locale] === undefined) {
     return dictionaries.en();
   }

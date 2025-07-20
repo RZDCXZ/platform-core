@@ -8,14 +8,14 @@ const locales = ["en", "zh"];
 
 const getLocale = (request: NextRequest) => {
   const headers = new Headers(request.headers);
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- Headers constructor
+
   const languages = new Negotiator({
     headers: { "accept-language": headers.get("accept-language") },
   } as any).languages();
   const defaultLocale = "en";
   return match(languages, locales, defaultLocale);
 };
-// eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- 返回 void 是合理的，因为某些情况下不需要返回 NextResponse
+
 export function middleware(request: NextRequest): NextResponse | void {
   // Check if there is any supported locale in the pathname
   const { pathname } = request.nextUrl;

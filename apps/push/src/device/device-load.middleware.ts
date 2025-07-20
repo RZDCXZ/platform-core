@@ -11,7 +11,7 @@ export class LoadDeviceMiddleware implements NestMiddleware {
   constructor(private readonly deviceService: DeviceService) {}
 
   getDeviceId(req: Request): string | undefined {
-    const match = req.originalUrl.match(/devices\/([^\/]+)/);
+    const match = req.originalUrl.match(/devices\/([^/]+)/);
     if (match) {
       return match[1];
     }

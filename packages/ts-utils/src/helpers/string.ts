@@ -38,12 +38,10 @@ export const convertToStorageUnits = (bytes: number): string => {
 };
 
 export const convertToCurrency = (amount: number): string =>
-  // eslint-disable-next-line prefer-named-capture-group -- 模板遗留问题，暂时忽略
   amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
 export const convertToFixed = (number: number, fixed = 2): string => {
   const n = number.toFixed(fixed);
-  // eslint-disable-next-line eqeqeq -- 模板遗留问题，暂时忽略
   if (Math.floor(Number(n)) == number) return number.toString();
   return n;
 };

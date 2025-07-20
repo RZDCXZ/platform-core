@@ -52,7 +52,7 @@ const useUpdateStatus = () => {
     async (dto) => {
       const result = await updateDeviceStatusAction(
         dto.sn,
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion, @typescript-eslint/no-non-null-asserted-optional-chain -- statusToUpdate 是前置操作的结果
+        // eslint-disable-next-line @typescript-eslint/no-non-null-asserted-optional-chain -- statusToUpdate 是前置操作的结果
         statusToUpdate?.value!,
       );
       const salesStatus = {

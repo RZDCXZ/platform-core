@@ -415,7 +415,7 @@ export const getCharacterColumns = ({
           value={row.original.tags?.map((tag) => tag.id) || []}
           valueTransformForTable={(value: unknown) => {
             if (Array.isArray(value)) {
-              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 历史遗留问题
+
               return value.map((id: unknown) => ({ id }));
             }
             return value;

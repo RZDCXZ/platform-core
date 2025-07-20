@@ -61,7 +61,6 @@ function Carousel({
   const [canScrollPrev, setCanScrollPrev] = React.useState(false);
   const [canScrollNext, setCanScrollNext] = React.useState(false);
 
-  // eslint-disable-next-line @typescript-eslint/no-shadow -- 组件问题，暂时忽略
   const onSelect = React.useCallback((api: CarouselApi) => {
     if (!api) return;
     setCanScrollPrev(api.canScrollPrev());
@@ -112,7 +111,7 @@ function Carousel({
         api: api,
         opts,
         orientation:
-          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 组件问题，暂时忽略
+
           orientation || (opts?.axis === "y" ? "vertical" : "horizontal"),
         scrollPrev,
         scrollNext,

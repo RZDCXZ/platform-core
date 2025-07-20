@@ -1,4 +1,3 @@
-/* eslint-disable import/no-named-as-default-member -- 历史遗留问题，暂时不删除 */
 import fs from "fs";
 import path from "path";
 

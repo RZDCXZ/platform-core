@@ -1,6 +1,5 @@
 "use client";
-/* eslint-disable @typescript-eslint/no-unsafe-member-access -- 遗留问题  */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment -- 遗留问题  */
+
 /* eslint-disable @typescript-eslint/no-explicit-any -- 遗留问题 */
 
 import { lodash } from "@repo/ts-utils/lodash";

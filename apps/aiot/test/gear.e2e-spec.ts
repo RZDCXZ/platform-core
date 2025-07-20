@@ -93,7 +93,9 @@ describe("Gear crud (e2e)", () => {
           path: { namespaceIdOrNs: ns },
         })
       )?.data;
-    } catch (error) {}
+    } catch (error) {
+      // ignore
+    }
 
     if (!namespace) {
       namespace = (

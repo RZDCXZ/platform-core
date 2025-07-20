@@ -54,9 +54,9 @@ const DataTable = forwardRef(
       showPagination = true,
       allowScroll = true,
       fixedHeader = true,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The DataTable component is generic and can accept any type of data.
+
     }: DataTableProps<any, any>,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The DataTable component is generic and can accept any type of data.
+
     ref: ForwardedRef<TableInstaceProps<any>>,
   ) => {
     const [pagination, setPagination] = useState<PaginationState>({

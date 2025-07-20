@@ -67,9 +67,9 @@ const Range = forwardRef<HTMLInputElement, RangeProps>(
         />
         {calculatedDisplayTicks ? (
           <div className="ui-flex ui-w-full ui-justify-between ui-px-2 ui-text-xs">
-            {/* eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 模板遗留问题，暂时忽略 */}
+            { }
             {[...Array(numTicks)].map((_, i) => (
-              // eslint-disable-next-line react/no-array-index-key -- 模板遗留问题，暂时忽略
+
               <span key={i}>|</span>
             ))}
           </div>

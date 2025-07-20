@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access -- disable rule for this file*/
-/* eslint-disable @typescript-eslint/no-unsafe-call -- disable rule for this file*/
-/* eslint-disable @typescript-eslint/no-unsafe-assignment -- disable rule for this file*/
 import { FileTextIcon } from "lucide-react";
 import Image from "next/image";
 import { getDocument } from "pdfjs-dist";

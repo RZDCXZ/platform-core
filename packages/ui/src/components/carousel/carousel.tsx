@@ -47,7 +47,7 @@ const Carousel = ({
 
   return (
     <div className="h-full w-full !rounded" {...props}>
-      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any -- 遗留问题，暂时忽略 */}
+      { }
       <Slider {...settings}>{children as any}</Slider>
     </div>
   );

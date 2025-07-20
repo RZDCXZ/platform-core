@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 import { fakerZH_CN as faker } from '@faker-js/faker';
 import { DeviceGenRecordStatus, StockTxnOutboundType } from '@haivivi/pms-sdk-ts';
 

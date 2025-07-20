@@ -88,7 +88,7 @@ const WindowMockup = forwardRef<HTMLDivElement, WindowMockupProps>(
     const innerEl =
       firstChild && isValidElement(firstChild) ? (
         cloneElement(firstChild as ReactElement, {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-argument -- 模板遗留问题，暂时忽略
+
           className: cn(innerClasses, firstChild.props.className),
         })
       ) : (

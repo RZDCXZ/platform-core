@@ -11,7 +11,7 @@ export class LoadProviderMiddleware implements NestMiddleware {
   constructor(private readonly providerService: ProviderService) {}
 
   getSearchCriteria(req: Request): string | undefined {
-    const match = req.originalUrl.match(/providers\/([^\/]+)/);
+    const match = req.originalUrl.match(/providers\/([^/]+)/);
     return match && match[1] ? decodeURIComponent(match[1]) : undefined;
   }
 

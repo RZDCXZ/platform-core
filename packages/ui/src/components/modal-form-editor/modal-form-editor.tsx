@@ -37,7 +37,7 @@ export interface ModalFormEditorContextValue<T extends FieldValues> {
 }
 
 const ModalFormEditorContext = createContext<
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- any
+
   ModalFormEditorContextValue<any> | undefined
 >(undefined);
 
@@ -65,7 +65,7 @@ export function ModalFormEditor<T extends FieldValues>({
       await onSubmit(data);
       dialog.handleHide();
     } catch (error) {
-      /* eslint-disable-next-line no-console -- Error logging is necessary for debugging form submission issues */
+
       console.error("Form submission error:", error);
       form.reset();
     }

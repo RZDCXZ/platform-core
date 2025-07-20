@@ -52,7 +52,7 @@ export function EmailLoginForm({ dict, onLogin }: EmailLoginFormProps) {
         message: dict["wrong email or password"],
       });
     } else {
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 历史遗留问题
+
       onLogin(res.data!);
     }
   };

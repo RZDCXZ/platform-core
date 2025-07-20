@@ -140,12 +140,10 @@ export function MediaAssetsView({
             {renderAsset(item.mediaAssets.mp4)}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            {Boolean(
-              item.mediaAssets.image?.url ||
+            {item.mediaAssets.image?.url ||
                 item.mediaAssets.mp4?.url ||
                 item.mediaAssets.riv?.url ||
-                item.mediaAssets.gif?.url,
-            ) ? (
+                item.mediaAssets.gif?.url ? (
               <Check size={20} />
             ) : null}
           </div>
@@ -212,7 +210,7 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
             }
 
             // 更新特定资源类型，保留其他类型
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- 历史遗留问题
+
             setValue(field as Path<T>, {
               ...formValues[field],
               [assetType]: {
@@ -224,20 +222,20 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
             // 当文件被删除时，移除对应的字段
             const formValues = { ...control._formValues };
             if (formValues[field]) {
-              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- 历史遗留问题
+
               const fieldValue = { ...formValues[field] } as Record<
                 string,
                 unknown
               >;
-              // eslint-disable-next-line @typescript-eslint/no-dynamic-delete -- 需要动态删除属性
+
               delete fieldValue[assetType];
 
               // 如果字段下没有任何资源了，删除整个字段
               if (Object.keys(fieldValue).length === 0) {
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- 历史遗留问题
+
                 setValue(field as Path<T>, {} as PathValue<T, Path<T>>);
               } else {
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- 历史遗留问题
+
                 setValue(field as Path<T>, fieldValue as PathValue<T, Path<T>>);
               }
             }
@@ -331,7 +329,6 @@ export function MediaAssetsEditCell({
     const field = item.field;
     const assetData = item.mediaAssets;
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里是为了确保 assetData 存在
     if (assetData) {
       initialValues[field] = {};
 
@@ -360,7 +357,7 @@ export function MediaAssetsEditCell({
   const handleUpdate = async () => {
     await form.handleSubmit((data) => {
       // 先更新本地表格数据
-      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里是为了确保 row 和 table 存在
+
       if (table && row) {
         table.options.meta?.updateData(row.index, columnId, data);
       }

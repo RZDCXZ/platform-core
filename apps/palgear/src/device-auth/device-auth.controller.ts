@@ -216,7 +216,9 @@ export class DeviceAuthController {
     let mqttConfig = {};
     try {
       mqttConfig = JSON.parse(projectRes?.data?.data).mqtt;
-    } catch (error) {}
+    } catch (error) {
+      // ignore
+    }
     return {
       data: JSON.stringify({
         mqtt: mqttConfig,

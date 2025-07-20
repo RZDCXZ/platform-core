@@ -91,8 +91,7 @@ const useHook = ({ appList }: HookProp) => {
     setIsLoading(true);
     try {
       const response = await upsertAppList(newAppList);
-      if (response.success) {
-      } else {
+      if (!response.success) {
         toaster.error(response.message || "portal App 列表更新失败");
       }
     } catch {

@@ -31,7 +31,7 @@ export const register = async (_data: {
   username: string;
   email: string;
   password: string;
-  // eslint-disable-next-line @typescript-eslint/require-await -- 模板遗留问题，暂时忽略
+
 }): Promise<IResponse<string, IResponseValidationError>> => ({
   status: "success",
   code: 200,
@@ -40,7 +40,7 @@ export const register = async (_data: {
 
 export const forgotPassword = async (_data: {
   email: string;
-  // eslint-disable-next-line @typescript-eslint/require-await -- 模板遗留问题，暂时忽略
+
 }): Promise<IResponse<string, IResponseValidationError>> => ({
   status: "success",
   code: 200,
@@ -50,7 +50,7 @@ export const forgotPassword = async (_data: {
 export const resetPassword = async (_data: {
   password: string;
   confirmPassword: string;
-  // eslint-disable-next-line @typescript-eslint/require-await -- 模板遗留问题，暂时忽略
+
 }): Promise<IResponse<string, IResponseValidationError>> => ({
   status: "success",
   code: 200,

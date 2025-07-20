@@ -184,7 +184,7 @@ export const getwdt = makeAction(
 
 export const updateStoreById = makeAction(
   async (id: string, data) => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- any
+
     const res = await updatePartner(id, data);
     revalidatePath(routes.apps.partnerProfile.wdt.store.index.path);
     return res;
@@ -197,7 +197,7 @@ export const updateStoreById = makeAction(
 );
 export const updateWarehouseById = makeAction(
   async (id: string, data) => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument -- any
+
     const res = await updatePartner(id, data);
     revalidatePath(routes.apps.partnerProfile.wdt.warehouse.index.path);
     return res;

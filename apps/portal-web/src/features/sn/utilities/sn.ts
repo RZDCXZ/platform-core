@@ -1,5 +1,3 @@
-/* eslint-disable no-bitwise -- allow this file to use bitwise operations*/
-// eslint-disable-next-line unicorn/prefer-node-protocol -- prefix of node is not supported by nextjs
 import * as crypto from "crypto";
 
 import { base32Decode } from "./base32decode";

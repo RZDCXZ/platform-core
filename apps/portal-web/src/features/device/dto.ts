@@ -110,7 +110,7 @@ export const deviceStatusUiList: DeviceStatusUiItem[] = [
     text: "未指定",
     actionText: "",
     actions: [],
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
+
     icon: deviceUnspecified.src,
   },
   {
@@ -118,7 +118,7 @@ export const deviceStatusUiList: DeviceStatusUiItem[] = [
     text: "可销售",
     actionText: "",
     actions: [],
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
+
     icon: deviceWaitingIcon.src,
   },
   {
@@ -126,7 +126,7 @@ export const deviceStatusUiList: DeviceStatusUiItem[] = [
     text: "已售出",
     actionText: "取消退货",
     actions: ["RETURNED"],
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
+
     icon: deviceShippedIcon.src,
   },
   {
@@ -134,7 +134,7 @@ export const deviceStatusUiList: DeviceStatusUiItem[] = [
     text: "已退款",
     actionText: "退货",
     actions: ["SHIPPED", "DESTROYED"],
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
+
     icon: deviceReturnedIcon.src,
   },
   {
@@ -142,7 +142,7 @@ export const deviceStatusUiList: DeviceStatusUiItem[] = [
     text: "已销毁",
     actionText: "销毁",
     actions: [],
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
+
     icon: deviceDestroyedIcon.src,
   },
 ];
@@ -152,14 +152,14 @@ export const deviceStockStatusUiList: DeviceStockStatusUiItem[] = [
     value: "IN_STOCK",
     text: "在库",
     actionText: "入库",
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
+
     icon: inStockIcon.src,
   },
   {
     value: "STOCK_OUT",
     text: "未在库",
     actionText: "出库",
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- SVG 图片
+
     icon: stockOutIcon.src,
   },
 ];

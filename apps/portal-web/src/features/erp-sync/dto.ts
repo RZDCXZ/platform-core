@@ -59,5 +59,5 @@ export const erpSyncTemplateUiList: ErpSyncTemplateOption[] = [
 
 // 同步来源文本转换
 export const toERPSyncRecordSourceText = (source: SyncSource) =>
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里暂时只有一个选项
+
   erpSyncTemplateUiList.find((item) => item.value === source)?.text;

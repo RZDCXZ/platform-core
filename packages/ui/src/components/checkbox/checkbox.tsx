@@ -41,7 +41,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     });
 
     const checkboxRef = useRef<HTMLInputElement>(null);
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 模板遗留问题，暂时忽略
+
     useImperativeHandle(ref, () => checkboxRef.current!);
 
     useEffect(() => {

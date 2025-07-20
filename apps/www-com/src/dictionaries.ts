@@ -1,6 +1,5 @@
 import "server-only";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- this is a generic type
 type Dictionary = Record<string, () => Promise<any>>;
 
 const dictionaries: Dictionary = {
@@ -11,7 +10,7 @@ const dictionaries: Dictionary = {
 };
 
 export const getDictionary = (locale: string | number) => {
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- locale is a string or number
+
   if (!locale || dictionaries[locale] === undefined) {
     return dictionaries.en();
   }

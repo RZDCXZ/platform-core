@@ -14,7 +14,6 @@ const createHookedContext = <T, E>(fn: (props: E) => T) => {
     ...other
   }: { children: ReactNode } & E) {
     return (
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment -- 这里使用 @ts-expect-error 会导致编译错误
 
       <Context.Provider value={fn(other as E)}>{children}</Context.Provider>
     );

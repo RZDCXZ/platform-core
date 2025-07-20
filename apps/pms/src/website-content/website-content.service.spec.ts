@@ -137,7 +137,6 @@ const mockShop = (): UpsertShopDto => ({
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-website-content-test`;
 
 describe("WebsiteContentService", () => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
   let websiteContentModule: Model<WebsiteContent>;
   let websiteContentService: WebsiteContentService;
   let markdownService: MarkdownContentService;

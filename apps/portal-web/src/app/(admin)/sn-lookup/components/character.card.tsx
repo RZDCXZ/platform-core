@@ -40,7 +40,7 @@ function CharacterCard({
                 {virtualDeviceWithChar.child?.name ? "有" : "--"}
               </DescriptionItem>
               <DescriptionItem label="预设提示词">
-                {/* eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- virtualDeviceWithChar 可能为空对象 */}
+                { }
                 {virtualDeviceWithChar?.presetPrompts?.length > 0 ? "有" : "--"}
               </DescriptionItem>
             </div>

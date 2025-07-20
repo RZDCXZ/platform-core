@@ -27,7 +27,7 @@ export function ShopDialogProvider({ children }: ShopDialogProviderProps) {
 
 export const useShopDialog = () => {
   const context = useContext(ShopDialogContext);
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史遗留问题
+
   if (!context) {
     throw new Error("context must be use within ShopDialogContext");
   }

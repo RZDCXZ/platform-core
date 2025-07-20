@@ -92,8 +92,7 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
     };
     try {
       const response = await updateStoreById(id, transformedData);
-      if (response.success) {
-      } else {
+      if (!response.success) {
         toaster.error(response.message || "店铺管理列表更新失败");
       }
     } catch {

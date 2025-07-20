@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities -- 历史遗留问题 */
 "use client";
 
 import Image from "next/image";
@@ -84,7 +83,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
         setTab2(false);
       }
     }
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises -- 立即运行动画序列，确保组件加载时动画能够正确执行
+
     runAnimationSequence();
     const interval = setInterval(
       async () => {
@@ -330,7 +329,7 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
       setPop6(false);
       setMoving3(false);
     }
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises -- 立即运行动画序列，确保组件加载时动画能够正确执行
+
     runAnimationSequence();
     const interval = setInterval(
       async () => {

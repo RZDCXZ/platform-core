@@ -90,7 +90,7 @@ export function buildMongooseQuery(query) {
     match = /(.+)_(scope)/.exec(key);
     if (match && val) {
       path = [match[1]];
-      val = new RegExp(`^${val}(?:\/.*)?$`);
+      val = new RegExp(`^${val}(?:/.*)?$`);
     }
 
     // `_gt`, `_lt`, `_gte` `_lte` `_ne` `_size`

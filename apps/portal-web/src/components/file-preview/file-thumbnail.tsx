@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-named-as-default -- Rive is a default export
 import Rive from "@rive-app/react-canvas";
 import {
   AudioLinesIcon,
@@ -20,7 +19,7 @@ import type { HTMLAttributes } from "react";
 
 // 文件图标组件
 function FileIcon({ type }: { type: FileTypes }) {
-  // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check -- 其他的都使用默认 icon
+
   switch (type) {
     case FileTypes.IMAGE:
       return <ImageIcon className="size-1/2" />;

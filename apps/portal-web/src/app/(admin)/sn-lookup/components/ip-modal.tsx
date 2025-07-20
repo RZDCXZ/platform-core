@@ -94,7 +94,7 @@ export function useIpModal() {
         setIpInfo(data as IpInfo);
       })
       .catch((error) => {
-        // eslint-disable-next-line no-console -- 仅用于调试，记录API错误信息
+
         console.error("获取IP信息失败:", error);
       });
   };

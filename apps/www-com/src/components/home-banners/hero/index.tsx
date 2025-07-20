@@ -42,7 +42,7 @@ export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
   }, [width]);
 
   if (!videoUrl) {
-    // eslint-disable-next-line no-param-reassign -- 历史遗留问题，暂时忽略
+
     videoUrl =
       lang === "zh"
         ? `${domain}/public/assets/videos/bubblepal_tvc_2405_zh.webm`

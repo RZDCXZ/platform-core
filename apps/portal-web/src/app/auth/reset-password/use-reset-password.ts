@@ -38,7 +38,7 @@ const useResetPassword = () => {
   const setErrors = (errors: Record<string, any>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 模板遗留问题，暂时忽略
     Object.entries(errors).forEach(([key, value]: any[]) => {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-argument -- 模板遗留问题，暂时忽略
+
       setError(key, { message: value });
     });
   };
@@ -46,7 +46,7 @@ const useResetPassword = () => {
   const onSubmit = handleSubmit(async (data) => {
     setIsLoading(true);
     const response = await resetPassword(data);
-    // eslint-disable-next-line eqeqeq -- 模板遗留问题，暂时忽略
+
     if (response.status == "success") {
       toaster.success(response.data);
       router.push(routes.pages.auth.login);

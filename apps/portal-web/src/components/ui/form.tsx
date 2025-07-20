@@ -48,7 +48,6 @@ const useFormField = () => {
   const formState = useFormState({ name: fieldContext.name });
   const fieldState = getFieldState(fieldContext.name, formState);
 
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 这里是为了确保 fieldContext 存在
   if (!fieldContext) {
     throw new Error("useFormField should be used within <FormField>");
   }

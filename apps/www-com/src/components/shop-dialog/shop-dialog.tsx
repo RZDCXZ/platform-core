@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- allow img*/
-/* eslint-disable react/no-array-index-key -- index can be used */
+
 "use client";
 
 import { Dialog, Transition } from "@headlessui/react";

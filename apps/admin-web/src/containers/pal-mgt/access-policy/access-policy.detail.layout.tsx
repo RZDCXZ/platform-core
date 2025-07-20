@@ -48,7 +48,6 @@ const AccessPolicyDetailLayout: React.FC<AccessPolicyDetailLayoutProps> = ({ ent
     {
       customOp: (
         <Popconfirm title="是否确认同步？" onConfirm={() => handleSync(id)} okText="确定" cancelText="取消">
-          {/*eslint-disable-next-line jsx-a11y/anchor-is-valid*/}
           <a rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
             同步
           </a>

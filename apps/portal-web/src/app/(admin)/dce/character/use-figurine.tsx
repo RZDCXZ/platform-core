@@ -132,7 +132,7 @@ const useHook = () => {
       toaster.success("小塑像创建成功");
       resetCreate();
       setShowCreateModal(false);
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 历史遗留问题
+
       setFigurines((pre) => [...pre, response.data!]);
     } else if (response.errors) {
       Object.entries(response.errors).forEach(([key, value]) => {

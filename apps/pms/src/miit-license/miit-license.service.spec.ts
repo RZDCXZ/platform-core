@@ -31,6 +31,9 @@ describe("MIITLicenseService", () => {
       MIITLicenseSchema,
     );
 
+    // Ensure unique indexes are created
+    await miitLicenseModel.createIndexes();
+
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         MIITLicenseService,

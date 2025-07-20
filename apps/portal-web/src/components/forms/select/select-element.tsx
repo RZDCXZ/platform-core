@@ -92,17 +92,17 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
       }
     });
     const nValue =
-      // eslint-disable-next-line no-nested-ternary, eqeqeq -- 模板遗留问题，暂时忽略
+
       value != undefined
         ? value instanceof Array
           ? value
           : [value]
         : undefined;
-    // eslint-disable-next-line eqeqeq -- 模板遗留问题，暂时忽略
+
     if (nValue == undefined) {
       return [];
     }
-    // eslint-disable-next-line @typescript-eslint/no-shadow -- 模板遗留问题，暂时忽略
+
     const checkInArray = <T,>(value: T, array: T[]) => array.includes(value);
 
     // 查找匹配现有选项的值

@@ -65,7 +65,6 @@ const DeviceDetailLayout: React.FC<DeviceDetailLayoutProps> = ({ entities }) => 
     {
       disabled: !Boolean(id),
       customOp: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a
           rel="noopener noreferrer"
           onClick={(e) => {

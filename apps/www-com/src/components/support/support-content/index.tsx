@@ -161,12 +161,12 @@ export function SupportContent({ lang, dict, supportData }: ComponentProps) {
         <div className="h-2" />
         {supportData.map((faqs, index) => (
           <FaqContainer
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 历史遗留问题
+
             faqs={faqs.items!}
             key={faqs.title}
             lang={lang}
             style={{ animationDelay: `${1000 + (index + 1) * 500}ms` }}
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 历史遗留问题
+
             title={faqs.title!}
           />
         ))}
@@ -184,12 +184,12 @@ export function SupportContentWithMobile({
     <div className="flex w-[19.2em] flex-col items-center justify-center bg-white text-black">
       {supportData.map((faqs, index) => (
         <FaqContainerWithMobile
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 历史遗留问题
+
           faqs={faqs.items!}
           key={faqs.title}
           lang={lang}
           style={{ animationDelay: `${1000 + (index + 1) * 500}ms` }}
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 历史遗留问题
+
           title={faqs.title!}
         />
       ))}

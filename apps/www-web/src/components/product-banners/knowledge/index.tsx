@@ -23,7 +23,7 @@ export function ProductKnowledge({ dict, lang }: { dict: any; lang: string }) {
         <div className="absolute left-0 top-0 z-10 size-full">
           <MouseMoveImageContainer
             onClick={() => {
-              // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- 历史遗留问题
+
               setIsShow(true);
             }}
           >

@@ -1,16 +1,15 @@
 "use client";
 
-// eslint-disable-next-line import/order -- ignore this line
-import {
-  attachClosestEdge,
-  extractClosestEdge,
-  type Edge,
-} from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
 import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 import {
   draggable,
   dropTargetForElements,
 } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+import {
+  attachClosestEdge,
+  extractClosestEdge,
+  type Edge,
+} from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
 import { ArrowDownToLine, ArrowUpToLine, GripVertical } from "lucide-react";
 import {
   useCallback,
@@ -22,10 +21,8 @@ import {
 import invariant from "tiny-invariant";
 
 import { DropIndicator } from "@/app/(admin)/portal-website-config/ad/edit/drop-indicator";
-
-// eslint-disable-next-line import/order -- disable rule for next line
-import type { AccessPolicyListResult } from "@haivivi/pal-sdk-ts-fetch";
 import { FilePreview } from "@/components/file-preview";
+import type { AccessPolicyListResult } from "@/features/access-policy";
 
 import type { ItemPosition } from "./sort-list";
 

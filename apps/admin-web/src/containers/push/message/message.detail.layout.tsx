@@ -64,7 +64,6 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
     },
     {
       customOp: (
-        // eslint-disable-next-line jsx-a11y/anchor-is-valid
         <a rel="noopener noreferrer" onClick={(event) => handleRecall(data.id)}>
           撤回
         </a>

@@ -45,7 +45,7 @@ export const CodeMockupLine = forwardRef<HTMLPreElement, CodeMockupLineProps>(
       ...props,
       className: classes,
       ...(dataPrefix !== false && { "data-prefix": dataPrefix || ">" }),
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 模板遗留问题，暂时忽略
+
     } as Record<string, any>;
 
     return (

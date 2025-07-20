@@ -88,8 +88,7 @@ const useHook = ({ warehouseList, id }: HookProp) => {
     };
     try {
       const response = await updateWarehouseById(id, transformedData);
-      if (response.success) {
-      } else {
+      if (!response.success) {
         toaster.error(response.message || "仓库管理列表更新失败");
       }
     } catch {

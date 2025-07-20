@@ -170,7 +170,7 @@ export function ResourceSelectModal({
         setResources(res.data ?? []);
       })
       .catch((err) => {
-        // eslint-disable-next-line no-console -- 错误日志
+
         console.error(err);
       })
       .finally(() => {

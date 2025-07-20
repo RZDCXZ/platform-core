@@ -136,7 +136,7 @@ const useHook = ({ label, id }: HookProp) => {
         toaster.error("部分资源创建失败");
       } else {
         toaster.success("新建资源成功");
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 忽略
+
         if (shouldRedirectRef.current) {
           router.push(
             `${routes.apps.resource.index.path}?labelIds=${label.id}`,

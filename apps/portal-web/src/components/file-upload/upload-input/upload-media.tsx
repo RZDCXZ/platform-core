@@ -38,7 +38,7 @@ export function UploadMedia({
   };
 
   const handleUrlUpload = () => {
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- uploadRef 可能为 null
+
     if (urlUploadRef?.current) {
       urlUploadRef.current(); //initiate upload
       setIsUrlInputOpen(false);

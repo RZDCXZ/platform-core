@@ -54,7 +54,7 @@ export function HomeSubstriptionDialog({
       const email = localStorage.getItem("subscribe");
       if (email) {
         setIsRegister(true);
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- 历史遗留问题
+
         setIsPrompt(true);
       } else {
         setIsShow(true);
@@ -68,7 +68,7 @@ export function HomeSubstriptionDialog({
 
   const handleClose = () => {
     setIsShow(false);
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- 历史遗留问题
+
     setIsPrompt(true);
   };
 
@@ -243,7 +243,7 @@ export function HomeSubstriptionDialogItemWithMobile({
 }: ItemProps) {
   return (
     <Dialog.Panel
-      // eslint-disable-next-line no-nested-ternary -- 历史遗留问题，暂不处理
+
       className={`block w-[360px] overflow-hidden rounded-2xl bg-white text-black shadow-xl transition-all ${isRegister ? "h-[400px]" : lang === "en" ? "h-[505px]" : "h-[492px]"} relative`}
       style={{ scale, transformOrigin: "center" }}
     >

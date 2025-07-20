@@ -17,7 +17,7 @@ export const cookReports = async (count: number = 10) => {
   let start = dayjs().subtract(count, 'week').startOf('week');
   for (const vd of virtuals.filter((item) => item.gearId)) {
     const user = faker.helpers.arrayElement(users);
-    // eslint-disable-next-line no-loop-func
+
     const dailyDuration = range(7).map((i) => ({
       date: dayjs(start).add(i, 'day').toISOString(),
       minutes: random(100, 300),
@@ -37,7 +37,7 @@ export const cookReports = async (count: number = 10) => {
             color: faker.color.rgb(),
             score: faker.number.float({ min: 1, max: 10, multipleOf: 0.01 }).toFixed(2),
           })),
-        // eslint-disable-next-line no-loop-func
+
         dailyDuration,
         chatMinutes: dailyDuration.reduce((a, b) => a + b.minutes, 0),
         wordsCount: random(10, 30),

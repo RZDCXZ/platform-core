@@ -103,7 +103,7 @@ export function SnTable({
           total={total}
           showPagination={false}
           onPageChange={handlePageChange}
-          // eslint-disable-next-line react/no-unstable-nested-components -- disable rule for next line
+
           toolbarComponent={({ table, pagination }) => (
             <SnTableToolbar
               table={table}

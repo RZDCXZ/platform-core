@@ -1,4 +1,4 @@
-import { Material } from '@haivivi/core-sdk';
+import { Material } from '@haivivi/pms-sdk-ts';
 
 export interface OutletContextData {
   material: Material;

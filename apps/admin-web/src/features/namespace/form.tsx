@@ -4,10 +4,9 @@ import { isArray } from 'lodash';
 import { useApi } from 'src/lib/react-api';
 import { auth } from 'src/services';
 
-// eslint-disable-next-line import/order
-import { useScopesList } from '../scope';
-// eslint-disable-next-line import/order
 import { cascadeList, fromCascaderValue, NamespaceSelectProps, toCascaderValue, useNamespaceList } from './crud';
+
+import { useScopesList } from '../scope';
 
 export function NamespaceSelect(props: SelectProps) {
   const [state, listNamespaces] = useApi(auth.listNamespaces);
@@ -31,7 +30,7 @@ export function NamespaceCascaderSelect(props: NamespaceSelectProps) {
   const [{ result: scopes = [] }] = useScopesList({ _limit: 1000 });
   const ns = [
     ...namespaces,
-    ...scopes?.filter((scope) => scope.ns === (isArray(parentScope) ? parentScope[0] : parentScope)),
+    ...scopes?.filter((scope) => scope.ns === (isArray(parentScope) ? parentScope[0] : parentScope)) || [],
   ];
   const treeData = cascadeList(ns);
 

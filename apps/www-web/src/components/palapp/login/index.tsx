@@ -32,7 +32,7 @@ export function PalappLogin({
   regions,
 }: PalappLoginProps) {
   // form mode: phone | email
-  // eslint-disable-next-line react/hook-use-state, @typescript-eslint/no-unnecessary-condition -- 初始模式暂时不需要更改
+
   const [mode] = useState(initialMode || "phone");
   // const toggleMode = () => {
   //   setMode((oldValue) => (oldValue === "phone" ? "email" : "phone"));

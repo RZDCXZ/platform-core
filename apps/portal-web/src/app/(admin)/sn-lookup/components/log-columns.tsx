@@ -20,7 +20,7 @@ interface PayloadViewerProps {
 function PayloadViewer({ log }: PayloadViewerProps) {
   const formatJSON = (jsonString: string) => {
     try {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- ignore type check
+
       const obj = JSON.parse(jsonString);
       return JSON.stringify(obj, null, 2);
     } catch {

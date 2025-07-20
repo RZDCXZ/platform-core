@@ -1,4 +1,3 @@
-/* eslint-disable no-bitwise -- allow this file to use bitwise operations*/
 const RFC4648 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 const RFC4648_HEX = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
 const CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";

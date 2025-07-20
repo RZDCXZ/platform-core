@@ -82,7 +82,6 @@ export default function DeleteAccount({
     );
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史遗留问题
   if (stage === "complete") {
     return <DeleteComplete dict={dict} />;
   }
