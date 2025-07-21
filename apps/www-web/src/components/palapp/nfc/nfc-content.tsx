@@ -34,8 +34,8 @@ export default function NFCContent({
           <div className="absolute bottom-2 right-1 z-10 h-20 w-20">
             <Image src="/assets/nfc/nfc-bow.png" alt="bow" fill />
           </div>
-          <div className="w-58 absolute left-4 top-4 z-20 flex h-fit flex-col items-center justify-center text-center text-base font-normal leading-normal text-black">
-            <p className="inline-flex items-center gap-1">
+          <div className="w-58 absolute left-4 top-4 z-20 flex h-12 text-center text-base font-normal text-black">
+            <p className="absolute left-0 right-0 top-0 flex h-6 flex-row items-center justify-center gap-1 text-center leading-6">
               {lang === "zh" ? "搭配" : "Pair with"}
               <Image
                 src="/assets/nfc/nfc-coco-mate.svg"
@@ -46,7 +46,7 @@ export default function NFCContent({
               />
               {lang === "zh" ? "AI 互动玩具" : ""}
             </p>
-            <p className="text-center text-base font-normal leading-6 text-black">
+            <p className="absolute left-0 right-0 bottom-0 flex h-6 flex-row items-center justify-center text-center leading-6">
               {lang === "zh" ? "快乐互动随时开启" : "Fun interactions anytime"}
             </p>
           </div>
