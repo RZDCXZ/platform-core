@@ -74,9 +74,11 @@ export class ProjectService {
         const [prop, value] = parts;
         const query = { [prop as string]: value };
         return this.projectModel.findOne(query).exec();
+      }else{
+        return this.projectModel.findOne({ key: searchCriteria }).exec();
       }
     }
-    return Promise.resolve(null);
+    // return Promise.resolve(null);
   }
 
   update(id: string, updateDto: UpdateProjectDto): Promise<ProjectDocument> {

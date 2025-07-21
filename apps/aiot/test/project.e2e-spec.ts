@@ -132,6 +132,13 @@ describe("Project crud (e2e)", () => {
 
     expect(resp.body.id).toEqual(project.id);
 
+    const resp1 = await request(app.getHttpServer())
+      .get(`/projects/${project.key}`)
+      .set("Authorization", `Bearer ${token}`)
+      .expect(200);
+
+    expect(resp1.body.id).toEqual(project.id);
+
     const collaboratorToken = jwtService.sign(defaultJwtpayload, {
       expiresIn: "10s",
       subject: collaborator,
