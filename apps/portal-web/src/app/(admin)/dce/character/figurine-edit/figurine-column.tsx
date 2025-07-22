@@ -48,7 +48,7 @@ export const getFigurineEditColumns = ({
     cell: ({ row, table }) => {
       const mediaAssets = [
         {
-          label: "小塑像形像",
+          label: "小塑像形象",
           field: "figure",
           mediaAssets: row.original.figure || {},
         },
