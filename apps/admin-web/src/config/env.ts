@@ -92,20 +92,6 @@ export const PAL_USER_SCOPES = env('PAL_USER_SCOPES', 'bubblepal.haivivi.cn,gizt
  */
 export const MQTT_URL = env('MQTT_URL', 'wss://emqx.z-ctyun-stage.36node.com:8084/mqtt');
 
-/**
- * oss
- * 示例 后面 key 和 secret 动态获取
- * 这里使用 minio
- * OSS_FORCE_PATH_STYLE false会将bucket放到endpoint前拼接，然后发起请求，目前阿里云支持拼接，minio禁止拼接，天翼云均支持
- */
-export const OSS_FORCE_PATH_STYLE = env('OSS_FORCE_PATH_STYLE', 'on') === 'on';
-export const OSS_DOMAIN = env('OSS_DOMAIN', 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat');
-export const OSS_ENDPOINT = env('OSS_ENDPOINT', 'https://minio-api.z-ctyun-stage.36node.com');
-export const ASSCESS_KEY_ID = env('ASSCESS_KEY_ID', 'X5stX43sF6CcCofpv0oa');
-export const ASSCESS_KEY_SECRET = env('ASSCESS_KEY_SECRET', 'CjX0w2gXZP5TL2gbWpz97zwtZqLJjIm2Yl65NNnH');
-export const FILE_BUCKET = env('FILE_BUCKET', 'haivivi-uat');
-export const OSS_REGION = env('OSS_REGION', 'cn');
-
 // request expiration milliseconds
 export const REQUEST_EXPIRATION = env('REQUEST_EXPIRATION', `60`);
 
