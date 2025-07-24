@@ -102,7 +102,7 @@ export class AccessPolicyScheduleService {
   }
 
   async batchUpdateVoiceFilterData(voiceIds: string[]) {
-    const voices = await this.voiceService.list({ id: voiceIds });
+    const voices = await this.voiceService.list({ id: voiceIds, _limit: voiceIds.length });
     const foundVoiceIds = voices.map((v) => v.id);
     const notFoundVoiceIds = voiceIds.filter(
       (id) => !foundVoiceIds.includes(id),
@@ -126,7 +126,7 @@ export class AccessPolicyScheduleService {
   }
 
   async batchUpdateChatTopicFilterData(chatTopicIds: string[]) {
-    const chatTopics = await this.chatTopicService.list({ id: chatTopicIds });
+    const chatTopics = await this.chatTopicService.list({ id: chatTopicIds, _limit: chatTopicIds.length });
     const foundChatTopicIds = chatTopics.map((ct) => ct.id);
     const notFoundChatTopicIds = chatTopicIds.filter(
       (id) => !foundChatTopicIds.includes(id),
@@ -153,7 +153,7 @@ export class AccessPolicyScheduleService {
     batch: Array<{ characterId: string; resourceType: ResourceType }>,
   ) {
     const characterIds = batch.map((item) => item.characterId);
-    const characters = await this.characterService.list({ id: characterIds });
+    const characters = await this.characterService.list({ id: characterIds, _limit: characterIds.length });
     const foundCharacterIds = characters.map((c) => c.id);
 
     const ops: any[] = [];
