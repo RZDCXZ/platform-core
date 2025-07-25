@@ -108,7 +108,7 @@ export function buildMongooseQuery(query) {
   }, {});
 
   return {
-    limit: limit ? Number(limit) : limit,
+    limit: limit ? Number(limit) : 10,
     offset: offset ? Number(offset) : offset,
     sort,
     populate: [].concat(embed).concat(expand) as string[],
