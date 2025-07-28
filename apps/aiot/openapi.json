@@ -1,5 +1,5 @@
 {
-  "hash": "60dfcc1cf61ced40b6213c7366451b367bc7b190f8e8cf9244483b4b61bbb044",
+  "hash": "bb49e179a099384e01605a99d9befafd3e1e30fb891d07791d33fafe8e3b15cd",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
@@ -1310,6 +1310,122 @@
         "responses": {
           "204": {
             "description": "No content."
+          }
+        },
+        "tags": [
+          "projects"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/aiot/v1/projects/{projectSearchCriteria}/gears/@getByEid": {
+      "post": {
+        "operationId": "getProjectGearByEid",
+        "summary": "",
+        "description": "Find gear by eid",
+        "parameters": [
+          {
+            "name": "projectKeyOrId",
+            "required": true,
+            "in": "path",
+            "description": "Project key or id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetGearByEidDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The gear with expected eid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Gear"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "projects"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/aiot/v1/projects/{projectKeyOrId}/gears/@getBySn": {
+      "post": {
+        "operationId": "getProjectGearBySn",
+        "summary": "",
+        "description": "Find gear by sn",
+        "parameters": [
+          {
+            "name": "projectKeyOrId",
+            "required": true,
+            "in": "path",
+            "description": "Project key or id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetGearBySnDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The gear with expected sn.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Gear"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -2677,6 +2793,30 @@
             "type": "string"
           }
         }
+      },
+      "GetGearByEidDto": {
+        "type": "object",
+        "properties": {
+          "eid": {
+            "type": "string",
+            "description": "设备唯一标识"
+          }
+        },
+        "required": [
+          "eid"
+        ]
+      },
+      "GetGearBySnDto": {
+        "type": "object",
+        "properties": {
+          "sn": {
+            "type": "string",
+            "description": "SN"
+          }
+        },
+        "required": [
+          "sn"
+        ]
       },
       "GearSignToken": {
         "type": "object",

@@ -422,6 +422,20 @@ export type GearWifiStore = {
     list?: Array<WifiStore>;
 };
 
+export type GetGearByEidDto = {
+    /**
+     * 设备唯一标识
+     */
+    eid: string;
+};
+
+export type GetGearBySnDto = {
+    /**
+     * SN
+     */
+    sn: string;
+};
+
 export type HealthCheckResult = {
     message: string;
 };
@@ -1073,6 +1087,38 @@ export type DeleteProjectGearData = {
 export type DeleteProjectGearResponse = (void);
 
 export type DeleteProjectGearError = unknown;
+
+export type GetProjectGearByEidData = {
+    body: GetGearByEidDto;
+    path: {
+        /**
+         * Project key or id
+         */
+        projectKeyOrId: string;
+    };
+};
+
+export type GetProjectGearByEidResponse = (Gear | {
+    [key: string]: unknown;
+});
+
+export type GetProjectGearByEidError = unknown;
+
+export type GetProjectGearBySnData = {
+    body: GetGearBySnDto;
+    path: {
+        /**
+         * Project key or id
+         */
+        projectKeyOrId: string;
+    };
+};
+
+export type GetProjectGearBySnResponse = (Gear | {
+    [key: string]: unknown;
+});
+
+export type GetProjectGearBySnError = unknown;
 
 export type GetGearStateData = {
     path: {
