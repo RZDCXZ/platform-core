@@ -2,6 +2,47 @@ name: TEST
 
 on:
   workflow_call:
+    inputs:
+      aiot_changed:
+        description: "Whether aiot files changed"
+        required: false
+        type: string
+        default: "false"
+      auth_changed:
+        description: "Whether auth files changed"
+        required: false
+        type: string
+        default: "false"
+      pal_changed:
+        description: "Whether pal files changed"
+        required: false
+        type: string
+        default: "false"
+      palapp_changed:
+        description: "Whether palapp files changed"
+        required: false
+        type: string
+        default: "false"
+      palgear_changed:
+        description: "Whether palgear files changed"
+        required: false
+        type: string
+        default: "false"
+      pms_changed:
+        description: "Whether pms files changed"
+        required: false
+        type: string
+        default: "false"
+      portal_changed:
+        description: "Whether portal files changed"
+        required: false
+        type: string
+        default: "false"
+      push_changed:
+        description: "Whether push files changed"
+        required: false
+        type: string
+        default: "false"
 
 env:
   TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
@@ -106,7 +147,35 @@ jobs:
       - name: Eslint
         run: turbo lint --concurrency=1
 
+      - name: Check Backend Services Changes
+        id: backend-changes
+        run: |
+          # 后端服务输入参数数组
+          inputs=(
+            "${{ inputs.aiot_changed }}"
+            "${{ inputs.auth_changed }}"
+            "${{ inputs.pal_changed }}"
+            "${{ inputs.palapp_changed }}"
+            "${{ inputs.palgear_changed }}"
+            "${{ inputs.pms_changed }}"
+            "${{ inputs.portal_changed }}"
+            "${{ inputs.push_changed }}"
+          )
+          
+          # 检查是否有任何后端服务变化
+          BACKEND_CHANGED=false
+          for changed in "${inputs[@]}"; do
+            if [[ "$changed" == "true" ]]; then
+              BACKEND_CHANGED=true
+              break
+            fi
+          done
+
+          echo "backend_changed=$BACKEND_CHANGED" >> $GITHUB_OUTPUT
+          echo "Backend services changed: $BACKEND_CHANGED"
+
       - name: Start Local Services
+        if: steps.backend-changes.outputs.backend_changed == 'true'
         run: |
           npm install -g wait-on
           cd apps/auth && PORT=9527 pnpm nest start & wait-on -t 60000 http://localhost:9527/auth/v1/hello
@@ -131,42 +200,92 @@ jobs:
           PALGEAR_ENDPOINT: http://localhost:9533
 
       - name: Check openapi.json & SDK
+        if: steps.backend-changes.outputs.backend_changed == 'true'
         run: |
-          SERVICES=('pal' 'auth' 'aiot' 'pms' 'palapp' 'portal' 'push' 'palgear')
+          # 服务配置映射
+          declare -A services=(
+            ["pal"]="${{ inputs.pal_changed }}"
+            ["auth"]="${{ inputs.auth_changed }}"
+            ["aiot"]="${{ inputs.aiot_changed }}"
+            ["pms"]="${{ inputs.pms_changed }}"
+            ["palapp"]="${{ inputs.palapp_changed }}"
+            ["portal"]="${{ inputs.portal_changed }}"
+            ["push"]="${{ inputs.push_changed }}"
+            ["palgear"]="${{ inputs.palgear_changed }}"
+          )
 
-          for SERVICE in "${SERVICES[@]}"; do
-            echo "🔍 Checking $SERVICE..."
+          # 只检查有变化的服务
+          for SERVICE in "${!services[@]}"; do
+            if [[ "${services[$SERVICE]}" == "true" ]]; then
+              echo "🔍 Checking $SERVICE..."
 
-            APP_PATH="apps/$SERVICE"
-            SDK_PATH="packages/${SERVICE}-sdk-ts"
-            OPEN_API_FILE="$APP_PATH/openapi.json"
-            FILTER="@haivivi/$SERVICE"
+              APP_PATH="apps/$SERVICE"
+              SDK_PATH="packages/${SERVICE}-sdk-ts"
+              OPEN_API_FILE="$APP_PATH/openapi.json"
+              FILTER="@haivivi/$SERVICE"
 
-            echo "👉 Checking openapi.json"
-            cd "$APP_PATH"
-            if git diff --name-only | grep "$OPEN_API_FILE"; then
-              echo "❌ openapi.json for $SERVICE does not match the code."
-              exit 1
-            else
-              echo "✅ openapi.json for $SERVICE matches the code."
-            fi
-            cd -
+              echo "👉 Checking openapi.json"
+              cd "$APP_PATH"
+              if git diff --name-only | grep "$OPEN_API_FILE"; then
+                echo "❌ openapi.json for $SERVICE does not match the code."
+                exit 1
+              else
+                echo "✅ openapi.json for $SERVICE matches the code."
+              fi
+              cd -
 
-            echo "👉 Checking SDK"
-            pnpm gen:sdk --filter=$FILTER
-            if git diff --name-only | grep "$SDK_PATH/"; then
-              echo "❌ SDK for $SERVICE is out of sync."
-              echo "Please run 'pnpm gen:sdk --filter=$FILTER' locally and commit the changes."
-              exit 1
-            else
-              echo "✅ SDK for $SERVICE is up to date."
+              echo "👉 Checking SDK"
+              pnpm gen:sdk --filter=$FILTER
+              if git diff --name-only | grep "$SDK_PATH/"; then
+                echo "❌ SDK for $SERVICE is out of sync."
+                echo "Please run 'pnpm gen:sdk --filter=$FILTER' locally and commit the changes."
+                exit 1
+              else
+                echo "✅ SDK for $SERVICE is up to date."
+              fi
             fi
           done
 
+      - name: Build Unit Test Filter
+        id: unit-test-filter
+        run: |
+          # 服务列表和对应的输入参数映射
+          declare -A services=(
+            ["aiot"]="${{ inputs.aiot_changed }}"
+            ["auth"]="${{ inputs.auth_changed }}"
+            ["pal"]="${{ inputs.pal_changed }}"
+            ["palapp"]="${{ inputs.palapp_changed }}"
+            ["palgear"]="${{ inputs.palgear_changed }}"
+            ["pms"]="${{ inputs.pms_changed }}"
+            ["portal"]="${{ inputs.portal_changed }}"
+            ["push"]="${{ inputs.push_changed }}"
+          )
+
+          # 构建 filter 参数
+          FILTERS=""
+          for service in "${!services[@]}"; do
+            if [[ "${services[$service]}" == "true" ]]; then
+              FILTERS="$FILTERS --filter=@haivivi/$service"
+            fi
+          done
+
+          # 设置输出
+          if [[ -z "$FILTERS" ]]; then
+            echo "skip_tests=true" >> $GITHUB_OUTPUT
+            echo "filters=" >> $GITHUB_OUTPUT
+          else
+            echo "skip_tests=false" >> $GITHUB_OUTPUT
+            echo "filters=$FILTERS" >> $GITHUB_OUTPUT
+          fi
+
+          echo "Unit test filters: $FILTERS"
+
       - name: Unit Test
-        run: turbo test --concurrency=1
+        if: steps.unit-test-filter.outputs.skip_tests != 'true'
+        run: turbo test --concurrency=1 ${{ steps.unit-test-filter.outputs.filters }}
 
       - name: Integration Test
+        if: steps.backend-changes.outputs.backend_changed == 'true'
         run: turbo test:e2e --concurrency=1
 
       - name: Stop Local Services
