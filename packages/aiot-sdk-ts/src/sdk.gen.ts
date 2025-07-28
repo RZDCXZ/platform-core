@@ -177,7 +177,7 @@ export const getProjectGearByEid = <ThrowOnError extends boolean = true>(options
 export const getProjectGearBySn = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<GetProjectGearBySnData, ThrowOnError>) => {
     return (options?.client ?? client).post<GetProjectGearBySnResponse, GetProjectGearBySnError, ThrowOnError>({
         ...options,
-        url: '/aiot/v1/projects/{projectKeyOrId}/gears/@getBySn'
+        url: '/aiot/v1/projects/{projectSearchCriteria}/gears/@getBySn'
     });
 };
 

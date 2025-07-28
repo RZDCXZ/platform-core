@@ -391,9 +391,9 @@ export class ProjectController {
     type: Gear,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
   @Post(":projectSearchCriteria/gears/@getByEid")
   async getGearByEid(@Req() req: Request, @Body() body: GetGearByEidDto) {
@@ -431,11 +431,11 @@ export class ProjectController {
     type: Gear,
   })
   @ApiParam({
-    name: "projectKeyOrId",
+    name: "projectSearchCriteria",
     type: "string",
-    description: "Project key or id",
+    description: "Project search criteria",
   })
-  @Post(":projectKeyOrId/gears/@getBySn")
+  @Post(":projectSearchCriteria/gears/@getBySn")
   async getGearBySn(@Req() req: Request, @Body() body: GetGearBySnDto) {
     const project = lodash.get(req, "state.project") as Project;
     const gearSn = body.sn;

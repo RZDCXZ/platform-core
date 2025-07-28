@@ -1,5 +1,5 @@
 {
-  "hash": "bb49e179a099384e01605a99d9befafd3e1e30fb891d07791d33fafe8e3b15cd",
+  "hash": "4154775ee2e6d3a71706501299baa63d20527dd7d5f0c08a128ad7c457faad91",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
@@ -1329,10 +1329,10 @@
         "description": "Find gear by eid",
         "parameters": [
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }
@@ -1380,17 +1380,17 @@
         ]
       }
     },
-    "/aiot/v1/projects/{projectKeyOrId}/gears/@getBySn": {
+    "/aiot/v1/projects/{projectSearchCriteria}/gears/@getBySn": {
       "post": {
         "operationId": "getProjectGearBySn",
         "summary": "",
         "description": "Find gear by sn",
         "parameters": [
           {
-            "name": "projectKeyOrId",
+            "name": "projectSearchCriteria",
             "required": true,
             "in": "path",
-            "description": "Project key or id",
+            "description": "Project search criteria",
             "schema": {
               "type": "string"
             }

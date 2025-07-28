@@ -1092,9 +1092,9 @@ export type GetProjectGearByEidData = {
     body: GetGearByEidDto;
     path: {
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
 };
 
@@ -1108,9 +1108,9 @@ export type GetProjectGearBySnData = {
     body: GetGearBySnDto;
     path: {
         /**
-         * Project key or id
+         * Project search criteria
          */
-        projectKeyOrId: string;
+        projectSearchCriteria: string;
     };
 };
 
