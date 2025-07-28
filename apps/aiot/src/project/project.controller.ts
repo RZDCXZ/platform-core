@@ -12,9 +12,11 @@ import {
   Body,
   Controller,
   Delete,
+  ForbiddenException,
   Get,
   HttpCode,
   HttpStatus,
+  NotFoundException,
   Param,
   Patch,
   Post,
@@ -51,6 +53,7 @@ import {
   Gear,
   GearService,
   GearSignToken,
+  GetGearByEidDto,
   ListGearsQuery,
   UpdateGearDto,
 } from "src/gear";
@@ -68,6 +71,8 @@ import {
 } from "./dto/verify-signature.dto";
 import { Project } from "./entities/project.entity";
 import { ProjectService } from "./project.service";
+import { errCodes } from "src/common";
+import { GetGearBySnDto } from "src/gear/dto/get-gear-by-sn.dto";
 
 @ApiTags("projects")
 @ApiBearerAuth()
@@ -375,6 +380,86 @@ export class ProjectController {
         }),
       );
     }
+  }
+
+    /**
+   * Find gear by eid
+   */
+  @ApiOperation({ operationId: "getProjectGearByEid" })
+  @ApiOkResponse({
+    description: "The gear with expected eid.",
+    type: Gear,
+  })
+  @ApiParam({
+    name: "projectKeyOrId",
+    type: "string",
+    description: "Project key or id",
+  })
+  @Post(":projectSearchCriteria/gears/@getByEid")
+  async getGearByEid(@Req() req: Request, @Body() body: GetGearByEidDto) {
+    const project = lodash.get(req, "state.project") as Project;
+    const gearEid = body.eid;
+    const gear = await this.gearService.getBySearchCriteria(project?.id, `eid:${gearEid}`);
+    if (!gear) {
+      throw new NotFoundException({
+        code: errCodes.GEAR_NOT_FOUND,
+        message: `Gear by eid ${gearEid} not found.`,
+        details: [
+          {
+            message: `Gear by eid ${gearEid} not found.`,
+            field: "eid",
+          },
+        ],
+      });
+    }
+
+    if (project.id !== gear.projectId) {
+      throw new ForbiddenException({
+        code: errCodes.FORBIDDEN,
+        message: `no permission with gear by eid ${gearEid}`,
+      });
+    }
+    return gear;
+  }
+
+  /**
+   * Find gear by sn
+   */
+  @ApiOperation({ operationId: "getProjectGearBySn" })
+  @ApiOkResponse({
+    description: "The gear with expected sn.",
+    type: Gear,
+  })
+  @ApiParam({
+    name: "projectKeyOrId",
+    type: "string",
+    description: "Project key or id",
+  })
+  @Post(":projectKeyOrId/gears/@getBySn")
+  async getGearBySn(@Req() req: Request, @Body() body: GetGearBySnDto) {
+    const project = lodash.get(req, "state.project") as Project;
+    const gearSn = body.sn;
+    const gear = await this.gearService.getBySearchCriteria(project?.id, `sn:${gearSn}`);
+    if (!gear) {
+      throw new NotFoundException({
+        code: errCodes.GEAR_NOT_FOUND,
+        message: `Gear by sn ${gearSn} not found.`,
+        details: [
+          {
+            message: `Gear by sn ${gearSn} not found.`,
+            field: "sn",
+          },
+        ],
+      });
+    }
+
+    if (project.id !== gear.projectId) {
+      throw new ForbiddenException({
+        code: errCodes.FORBIDDEN,
+        message: `no permission with gear by sn ${gearSn}`,
+      });
+    }
+    return gear;
   }
 
   /**
