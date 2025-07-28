@@ -14,6 +14,7 @@ export const virtualDeviceColumns: AdColumnsType<ExpanVirtualDevice> = [
   {
     title: '虚拟设备名',
     dataIndex: 'name',
+    render: (value) => value || 'BubblePal',
   },
   {
     title: '用户',

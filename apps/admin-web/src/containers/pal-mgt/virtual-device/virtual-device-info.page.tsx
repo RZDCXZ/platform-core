@@ -76,7 +76,11 @@ const VirtualDeviceInfoPage: React.FC = () => {
           <Descriptions.Item label="角色名称">{get(virtualDevice, 'character.name', '--')}</Descriptions.Item>
           <Descriptions.Item label="角色介绍">{get(virtualDevice, 'character.intro', '--')}</Descriptions.Item>
           <Descriptions.Item label="昵称">
-            {virtualDevice.child ? virtualDevice.child.name + "'s " + virtualDevice?.name : virtualDevice?.name}
+            {virtualDevice.child?.name
+              ? virtualDevice.name
+                ? `${virtualDevice.child.name}'s ${virtualDevice.name}`
+                : `${virtualDevice.child.name}'s BubblePal`
+              : virtualDevice.name || 'BubblePal'}
           </Descriptions.Item>
           <Descriptions.Item label="性别">{characterGender ? toGenderText(characterGender) : '--'}</Descriptions.Item>
           <Descriptions.Item label="年龄">{get(virtualDevice, 'character.age', '--')}</Descriptions.Item>
