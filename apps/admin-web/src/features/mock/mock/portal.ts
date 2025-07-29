@@ -109,7 +109,7 @@ export const cookPortalWebsiteConfig = async () => {
       notes: 'Digital Content Draft',
       appId: 'com.haivivi.digital_contents_assessment',
       appPermId: 'hvv.dca',
-      runParams: '/dca/all',
+      runParams: '/dca/pending-review',
       showInList: true,
     },
   ];

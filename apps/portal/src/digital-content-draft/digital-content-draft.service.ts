@@ -84,7 +84,7 @@ export class DigitalContentDraftService {
 
     if (query.author) {
       delete (baseFilter as any).author;
-      orConditions.push({ "audioTrackMetadata.author": query.author });
+      baseFilter["audioTrackMetadata.author"] = query.author;
     }
     // 处理 status 多选和 EMTPY
     if (query.status) {
