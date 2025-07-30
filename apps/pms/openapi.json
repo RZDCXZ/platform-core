@@ -1,5 +1,5 @@
 {
-  "hash": "2a7ba4ce1269251118e84732cbdfc208621653b459bc5a9b30f36d23e587d76d",
+  "hash": "3764eebc48197c1df02510302c489f30a9c3c40c0f56ae83186e30fd6b7fc64e",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -9963,6 +9963,11 @@
       "UpdateMIITLicenseDto": {
         "type": "object",
         "properties": {
+          "licenseNumber": {
+            "type": "string",
+            "description": "MIIT license number",
+            "example": "02-A123-201234"
+          },
           "model": {
             "type": "string",
             "description": "Device model",

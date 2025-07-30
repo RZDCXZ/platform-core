@@ -1754,6 +1754,10 @@ export type UpdateMaterialResourceDto = {
 
 export type UpdateMIITLicenseDto = {
     /**
+     * MIIT license number
+     */
+    licenseNumber?: string;
+    /**
      * Device model
      */
     model?: string;
