@@ -1,6 +1,6 @@
 "use client";
 
-import { PenLine, Trash2 } from "lucide-react";
+import { Eye, Trash2 } from "lucide-react";
 
 import {
   createColumnHelper,
@@ -30,6 +30,7 @@ export const getChatTopicColumns = ({
   onDelete,
   canDelete,
   canEdit,
+  canView,
   tunedLlmOptions = [],
   setChatTopic,
   setOpenDrawer,
@@ -38,6 +39,7 @@ export const getChatTopicColumns = ({
   onDelete: (id: string) => void;
   canDelete: boolean;
   canEdit: boolean;
+  canView: boolean;
   tunedLlmOptions: { label: string; value: string }[];
   setChatTopic: (chatTopic: ChatTopic) => void;
   setOpenDrawer: (open: boolean) => void;
@@ -342,7 +344,7 @@ export const getChatTopicColumns = ({
           }),
         ]
       : []),
-    ...(canEdit || canDelete
+    ...(canEdit || canDelete || canView
       ? [
           columnHelper.display({
             id: "trigger-info-actions",
@@ -351,23 +353,21 @@ export const getChatTopicColumns = ({
             meta: { tabs: ["trigger-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-2">
-                {canEdit ? (
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        aria-label="Dummy edit trigger"
-                        variant="ghost"
-                        onClick={() => {
-                          setChatTopic(row.original);
-                          setOpenDrawer(true);
-                        }}
-                      >
-                        <PenLine size={20} />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>编辑</TooltipContent>
-                  </Tooltip>
-                ) : null}
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      aria-label="Dummy edit trigger"
+                      variant="ghost"
+                      onClick={() => {
+                        setChatTopic(row.original);
+                        setOpenDrawer(true);
+                      }}
+                    >
+                      <Eye size={20} />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>查看</TooltipContent>
+                </Tooltip>
               </div>
             ),
           }),

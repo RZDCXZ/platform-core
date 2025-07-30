@@ -55,6 +55,7 @@ const useHook = ({
   const [toBeDelete, setToBeDelete] = useState<ChatTopic>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
+  const [canView, setCanView] = useState<boolean>(false);
   const [chatTopic, setChatTopic] = useState<ChatTopic | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<boolean>(false);
   const skipNextScrollResetRef = useRef<boolean>(false);
@@ -203,6 +204,11 @@ const useHook = ({
       userPermissions: user?.permissions || [],
     });
     setCanEdit(editPermission);
+    const viewPermission = checkPermission({
+      requiredPermissions: [permissions.dce.view],
+      userPermissions: user?.permissions || [],
+    });
+    setCanView(viewPermission);
   }, [user?.permissions]);
 
   const showDeleteConfirm = (id?: ChatTopic["id"]) => {
@@ -252,6 +258,7 @@ const useHook = ({
     isLoading,
     canDelete,
     canEdit,
+    canView,
     toBeDelete,
     showDeleteConfirm,
     handleDelete,

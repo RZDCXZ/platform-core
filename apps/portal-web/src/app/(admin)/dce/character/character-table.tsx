@@ -22,6 +22,7 @@ export function CharacterTable({ currentTab }: { currentTab: string }) {
     sorting,
     total,
     canEdit,
+    canView,
     showDeleteConfirm,
     canDelete,
     handleUpdateCharacter,
@@ -43,6 +44,7 @@ export function CharacterTable({ currentTab }: { currentTab: string }) {
         tagOptions,
         canDelete,
         canEdit,
+        canView,
         onDelete: showDeleteConfirm,
         seriesOptions,
         genderOptions,
@@ -55,6 +57,7 @@ export function CharacterTable({ currentTab }: { currentTab: string }) {
     [
       canDelete,
       canEdit,
+      canView,
       handleUpdateCharacter,
       seriesOptions,
       showDeleteConfirm,

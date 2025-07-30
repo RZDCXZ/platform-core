@@ -1,6 +1,6 @@
 "use client";
 
-import { PenLine, Trash2 } from "lucide-react";
+import { Eye, Trash2 } from "lucide-react";
 
 import {
   createColumnHelper,
@@ -31,6 +31,7 @@ export const getCharacterColumns = ({
   onDelete,
   canDelete,
   canEdit,
+  canView,
   seriesOptions,
   tagOptions,
   genderOptions,
@@ -44,6 +45,7 @@ export const getCharacterColumns = ({
   onDelete: (id: string) => void;
   canDelete: boolean;
   canEdit: boolean;
+  canView: boolean;
   seriesOptions: { label: string; value: number }[];
   tagOptions: { label: string; value: string; color: string }[];
   genderOptions: { label: string; value: string }[];
@@ -415,7 +417,6 @@ export const getCharacterColumns = ({
           value={row.original.tags?.map((tag) => tag.id) || []}
           valueTransformForTable={(value: unknown) => {
             if (Array.isArray(value)) {
-
               return value.map((id: unknown) => ({ id }));
             }
             return value;
@@ -602,7 +603,7 @@ export const getCharacterColumns = ({
           }),
         ]
       : []),
-    ...(canEdit || canDelete
+    ...(canEdit || canDelete || canView
       ? [
           columnHelper.display({
             id: "trigger-info-actions",
@@ -611,29 +612,27 @@ export const getCharacterColumns = ({
             meta: { tabs: ["trigger-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-2">
-                {canEdit ? (
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        aria-label="Dummy edit trigger"
-                        variant="ghost"
-                        onClick={() => {
-                          setCharacter(row.original);
-                          setOpenDrawer("trigger");
-                        }}
-                      >
-                        <PenLine size={20} />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>编辑</TooltipContent>
-                  </Tooltip>
-                ) : null}
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      aria-label="Dummy edit trigger"
+                      variant="ghost"
+                      onClick={() => {
+                        setCharacter(row.original);
+                        setOpenDrawer("trigger");
+                      }}
+                    >
+                      <Eye size={20} />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>查看</TooltipContent>
+                </Tooltip>
               </div>
             ),
           }),
         ]
       : []),
-    ...(canEdit || canDelete
+    ...(canEdit || canDelete || canView
       ? [
           columnHelper.display({
             id: "figurine-info-actions",
@@ -642,23 +641,21 @@ export const getCharacterColumns = ({
             meta: { tabs: ["figurine-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-2">
-                {canEdit ? (
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        aria-label="Dummy edit figurine"
-                        variant="ghost"
-                        onClick={() => {
-                          setCharacter(row.original);
-                          setOpenDrawer("figurine");
-                        }}
-                      >
-                        <PenLine size={20} />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>编辑</TooltipContent>
-                  </Tooltip>
-                ) : null}
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      aria-label="Dummy edit figurine"
+                      variant="ghost"
+                      onClick={() => {
+                        setCharacter(row.original);
+                        setOpenDrawer("figurine");
+                      }}
+                    >
+                      <Eye size={20} />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>查看</TooltipContent>
+                </Tooltip>
               </div>
             ),
           }),
