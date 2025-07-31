@@ -193,6 +193,8 @@ export const getChatTopicColumns = ({
                   table={table}
                   hideView
                   onUpdate={(data) => {
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
+                    const norm = (v: any) => (v == null || v === '') ? null : v;
                     // 提取头像和封面图URL，优先级：gif > image
                     const avatarUrl =
                       data.mediaAssets?.avatar?.gif?.url ||
@@ -203,17 +205,27 @@ export const getChatTopicColumns = ({
                       data.mediaAssets?.cover?.image?.url ||
                       null;
 
+                    // 原始url（从mediaAssets对象里提取）
+                    const oldAvatarUrl =
+                      row.original.mediaAssets?.avatar?.gif?.url ||
+                      row.original.mediaAssets?.avatar?.image?.url ||
+                      null;
+                    const oldCoverUrl =
+                      row.original.mediaAssets?.cover?.gif?.url ||
+                      row.original.mediaAssets?.cover?.image?.url ||
+                      null;
+
                     // 构建批量更新的数据对象
                     const updateData: Record<string, unknown> = {
                       mediaAssets: data.mediaAssets,
                     };
 
                     // 只有当值发生变化时才添加到更新数据中
-                    if (avatarUrl !== row.original.avatarUrl) {
+                    if (norm(avatarUrl) !== norm(oldAvatarUrl)) {
                       updateData.avatarUrl = avatarUrl;
                     }
 
-                    if (coverUrl !== row.original.coverImageUrl) {
+                    if (norm(coverUrl) !== norm(oldCoverUrl)) {
                       updateData.coverImageUrl = coverUrl;
                     }
 

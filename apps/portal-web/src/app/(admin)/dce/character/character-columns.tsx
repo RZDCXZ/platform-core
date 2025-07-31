@@ -223,6 +223,8 @@ export const getCharacterColumns = ({
                   table={table}
                   hideView
                   onUpdate={(data) => {
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
+                    const norm = (v: any) => (v == null || v === '') ? null : v;
                     // 提取头像和肖像图URL，优先级：gif > image
                     const avatarUrl =
                       data.mediaAssets?.avatar?.gif?.url ||
@@ -233,17 +235,26 @@ export const getCharacterColumns = ({
                       data.mediaAssets?.portrait?.image?.url ||
                       null;
 
+                    // 原始url（从mediaAssets对象里提取）
+                    const oldAvatarUrl =
+                      row.original.mediaAssets?.avatar?.gif?.url ||
+                      row.original.mediaAssets?.avatar?.image?.url ||
+                      null;
+                    const oldPortraitUrl =
+                      row.original.mediaAssets?.portrait?.gif?.url ||
+                      row.original.mediaAssets?.portrait?.image?.url ||
+                      null;
+
                     // 构建批量更新的数据对象
                     const updateData: Record<string, unknown> = {
                       mediaAssets: data.mediaAssets,
                     };
 
                     // 只有当值发生变化时才添加到更新数据中
-                    if (avatarUrl !== row.original.avatar) {
+                    if (norm(avatarUrl) !== norm(oldAvatarUrl)) {
                       updateData.avatar = avatarUrl;
                     }
-
-                    if (portraitUrl !== row.original.portraitPhotoUrl) {
+                    if (norm(portraitUrl) !== norm(oldPortraitUrl)) {
                       updateData.portraitPhotoUrl = portraitUrl;
                     }
 
