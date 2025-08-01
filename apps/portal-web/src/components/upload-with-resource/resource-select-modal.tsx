@@ -88,6 +88,7 @@ export function ResourceSelectModal({
   const [loading, setLoading] = useState<boolean>(false);
   const [previewingId, setPreviewingId] = useState<string | null>(null);
   const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const isInitializedRef = useRef<boolean>(false);
   const availableTypes = useMemo(
     () =>
       allowedTypes
@@ -96,14 +97,25 @@ export function ResourceSelectModal({
     [allowedTypes],
   );
 
+  // 当可用类型改变时，默认选中所有类型
   useEffect(() => {
-    if (!presetLabelKeys.length) return;
+    setSelectedTypes(availableTypes.map((type) => type.value));
+  }, [availableTypes]);
+
+  useEffect(() => {
+    if (!presetLabelKeys.length) {
+      // 没有预设标签时，直接标记初始化完成
+      isInitializedRef.current = true;
+      return;
+    }
     setLoading(true);
     listPresetResourceLabelByPartner(presetLabelKeys)
       .then((res) => {
         const _labels = res.data ?? [];
         setLabels(_labels);
         setSelectedLabelIds(_labels.map((_label) => _label.id));
+        // 标记初始化完成，触发首次资源加载
+        isInitializedRef.current = true;
       })
       .catch((err) => {
         console.error(err);
@@ -118,11 +130,14 @@ export function ResourceSelectModal({
       modalRef.current?.showModal();
     } else {
       modalRef.current?.close();
+      // 关闭时重置初始化状态
+      isInitializedRef.current = false;
     }
   }, [open]);
 
   useEffect(() => {
-    if (!selectedLabelIds.length) return;
+    // 只有在初始化完成后才加载资源
+    if (!isInitializedRef.current) return;
     setLoading(true);
     let typesToFilter =
       selectedTypes.length > 0
@@ -161,7 +176,7 @@ export function ResourceSelectModal({
     }
     listResourceByPartner({
       limit: 1000,
-      labelIds: selectedLabelIds,
+      labelIds: selectedLabelIds.length > 0 ? selectedLabelIds : undefined,
       contentTypeStart,
       contentTypeNotStart,
       nameLike: keywords || undefined,
@@ -200,8 +215,8 @@ export function ResourceSelectModal({
                   {availableTypes.map(({ label, value }) => (
                     <Badge
                       className="cursor-pointer"
-                      color={
-                        selectedTypes.includes(value) ? "primary" : undefined
+                      variant={
+                        selectedTypes.includes(value) ? "default" : "outline"
                       }
                       key={label}
                       onClick={() => {
@@ -227,8 +242,8 @@ export function ResourceSelectModal({
                   {labels.map(({ id, name }) => (
                     <Badge
                       className="cursor-pointer"
-                      color={
-                        selectedLabelIds.includes(id) ? "primary" : undefined
+                      variant={
+                        selectedLabelIds.includes(id) ? "default" : "outline"
                       }
                       key={id}
                       onClick={() => {
