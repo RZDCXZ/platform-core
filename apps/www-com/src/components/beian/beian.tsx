@@ -16,7 +16,7 @@ export function Beian() {
       {host && host.includes(".cn") ? (
         <>
           <a
-            className="mt-6 flex justify-start hover:text-white"
+            className="mt-6 flex justify-start hover:text-white!"
             href="https://beian.miit.gov.cn/"
             rel="noopener"
             target="_blank"
