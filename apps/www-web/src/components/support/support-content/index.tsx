@@ -99,7 +99,7 @@ function FaqContainerWithMobile({
   return (
     <Disclosure
       as="div"
-      className="animate__animated animate__fadeInUp mt-2 w-full rounded-[1em] bg-[#F9F9F9] p-6"
+      className="animate__animated animate__fadeInUp relative z-[40] mt-2 w-full rounded-[1em] bg-[#F9F9F9] p-6"
       style={style}
     >
       {({ open }) => (
@@ -256,7 +256,7 @@ export function SupportContentWithMobile({
   supportData,
 }: ComponentProps) {
   return (
-    <div className="flex w-[19.2em] flex-col items-center justify-center bg-white text-black">
+    <div className="relative z-[35] flex w-[19.2em] flex-col items-center justify-center bg-white pb-8 text-black">
       {supportData.map((faqs, index) => (
         <FaqContainerWithMobile
           faqs={faqs.items!}
