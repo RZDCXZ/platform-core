@@ -1,5 +1,44 @@
 # Changelog
 
+## [1.54.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.53.2...platform-core-v1.54.0) (2025-08-05)
+
+
+### Features
+
+* admin-web虚拟设备中为空着的玩具名显示默认内容[#695](https://github.com/haivivi/platform-core/issues/695) ([#834](https://github.com/haivivi/platform-core/issues/834)) ([1dfb32d](https://github.com/haivivi/platform-core/commit/1dfb32d634d3ea0f417aa9708724d93d74a71d68))
+* ci test optimize ([#838](https://github.com/haivivi/platform-core/issues/838)) ([f8129ea](https://github.com/haivivi/platform-core/commit/f8129ead83b910bcb353c629461bc16fe1bd2634))
+* h201 页面优化 ([#778](https://github.com/haivivi/platform-core/issues/778)) ([a3ca4dc](https://github.com/haivivi/platform-core/commit/a3ca4dc88783e1b5bbbb063e4eb0f5c01c407e43))
+* milestone v23 ([#641](https://github.com/haivivi/platform-core/issues/641)) ([508fe3f](https://github.com/haivivi/platform-core/commit/508fe3fc6cdcab8de194b412313d4b35cecf40fd))
+* 允许viewer权限查看portal中角色、聊天主题的触发器、小塑像 ([#864](https://github.com/haivivi/platform-core/issues/864)) ([7656ecd](https://github.com/haivivi/platform-core/commit/7656ecdab7b151c21749dfc8afe683775c9a4215))
+* 允许去除勾选资源选择器中的格式、标签 ([#868](https://github.com/haivivi/platform-core/issues/868)) ([7558f27](https://github.com/haivivi/platform-core/commit/7558f27621d5a46ba2d598b48676d1008c542d9b))
+* 把 ESLint 升级 v9 ([7d0f94f](https://github.com/haivivi/platform-core/commit/7d0f94f975e88db9eafb2284258de01134146465))
+* 数字内容评审-待我评审查询结果出错 ([#856](https://github.com/haivivi/platform-core/issues/856)) ([8bb5206](https://github.com/haivivi/platform-core/commit/8bb5206a424d5a3dc1ad03350db1163504cdf3e2))
+* 聊天主题编辑中增加主题颜色编辑 ([508fe3f](https://github.com/haivivi/platform-core/commit/508fe3fc6cdcab8de194b412313d4b35cecf40fd))
+* 角色权限 ([#774](https://github.com/haivivi/platform-core/issues/774)) ([5242364](https://github.com/haivivi/platform-core/commit/5242364dc48a149963441d08077e156cfcfa5988))
+* 设备支持多个订单号 ([#771](https://github.com/haivivi/platform-core/issues/771)) ([fe2cf13](https://github.com/haivivi/platform-core/commit/fe2cf137d6da601efe67b3df5ee238582b313c4d))
+
+
+### Bug Fixes
+
+* **aiot:** get gear by eid or sn ([aadd2d6](https://github.com/haivivi/platform-core/commit/aadd2d63f2f672bb4620787e235af41bef771cbd))
+* **aiot:** get gear by eid or sn ([2d03c11](https://github.com/haivivi/platform-core/commit/2d03c11bb3c80ce3c0233b448d5f40f0406e5c26))
+* **aiot:** get gear by eid or sn ([ae53e27](https://github.com/haivivi/platform-core/commit/ae53e275e7f12dc3f2f4dfbe9c45cf43b5cc6d62))
+* **aiot:** load project with key ([b06ac29](https://github.com/haivivi/platform-core/commit/b06ac29f0a462ba8d30b72a68547d7c91fd2f3e5))
+* husky ([0de7fe2](https://github.com/haivivi/platform-core/commit/0de7fe2b1823eb758aaf5cfadb97dc1a32a23c21))
+* limit default number ([822f490](https://github.com/haivivi/platform-core/commit/822f490e10a30c876350f8d867d87eceb130312b))
+* oss default config ([11e0659](https://github.com/haivivi/platform-core/commit/11e06594e77a3dcfd711872b5e99df9b0ec7ce89))
+* **pal:** sync access policy ([abaa183](https://github.com/haivivi/platform-core/commit/abaa1832ce2d5e95e61a8a4218a106e734c47f8d))
+* **pms:** device salesOrderNo migrate ([87a6ec0](https://github.com/haivivi/platform-core/commit/87a6ec03d5f4a0c88b5f1e2de73c3eb913c6991b))
+* **portal-web:** figurine label ([2a01bf5](https://github.com/haivivi/platform-core/commit/2a01bf5a6e9afd09781d61a4ec25f8bff65865e4))
+* **potal-web:** 修复意外403缺陷 ([#768](https://github.com/haivivi/platform-core/issues/768)) ([0abaee8](https://github.com/haivivi/platform-core/commit/0abaee8ed2502d03d400f367389a63cd79b82d1e))
+* publish mqtt message with qos 0 ([c197eda](https://github.com/haivivi/platform-core/commit/c197edaa0459d1c0d08f78ba3aece9c1cc8ceb0d))
+* update miit license ([#861](https://github.com/haivivi/platform-core/issues/861)) ([70157f6](https://github.com/haivivi/platform-core/commit/70157f6d60eab1581bae8654601f38ebd57a58c3))
+* www footer fix ([#895](https://github.com/haivivi/platform-core/issues/895)) ([8965dc1](https://github.com/haivivi/platform-core/commit/8965dc176cd3859454da206d2d4862adfa13b792))
+* www style fix ([#894](https://github.com/haivivi/platform-core/issues/894)) ([913f5dd](https://github.com/haivivi/platform-core/commit/913f5ddc47400c9b8ca94371cd4ec7f6064faa23))
+* 修复 prettier 引用路径 ([#782](https://github.com/haivivi/platform-core/issues/782)) ([351c0ae](https://github.com/haivivi/platform-core/commit/351c0aed34cea83c8e80e556a39cf5cacbc08f03))
+* 官网-手机端触发区域问题 ([#899](https://github.com/haivivi/platform-core/issues/899)) ([1bc8c7b](https://github.com/haivivi/platform-core/commit/1bc8c7b42595b76e41143cac398893236bc0ae81))
+* 文字排版使用绝对定位 ([#784](https://github.com/haivivi/platform-core/issues/784)) ([3c5789d](https://github.com/haivivi/platform-core/commit/3c5789da056662d2a870233cf7c95fc0ca0884be))
+
 ## [1.53.2](https://github.com/haivivi/platform-core/compare/platform-core-v1.53.1...platform-core-v1.53.2) (2025-07-19)
 
 
