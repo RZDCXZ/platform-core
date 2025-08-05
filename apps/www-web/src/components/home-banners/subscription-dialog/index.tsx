@@ -243,7 +243,6 @@ export function HomeSubstriptionDialogItemWithMobile({
 }: ItemProps) {
   return (
     <Dialog.Panel
-
       className={`block w-[360px] overflow-hidden rounded-2xl bg-white text-black shadow-xl transition-all ${isRegister ? "h-[400px]" : lang === "en" ? "h-[505px]" : "h-[492px]"} relative`}
       style={{ scale, transformOrigin: "center" }}
     >

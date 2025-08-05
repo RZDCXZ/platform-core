@@ -54,11 +54,11 @@ export function SubscribeForm({
         void handleSubmit(onSubmit)(e);
       }}
     >
-      <div className="relative flex w-full items-center">
+      <div className="customDesktop:mb-[18px] relative mb-[8px] flex w-full items-center">
         <input
           className={`w-full ${
             !dialog ? "customDesktop:h-[102px] h-[60px]" : "h-[54px]"
-          } rounded-[10px] border border-[#CBCBCB] text-center text-gray-700 placeholder:text-center placeholder:font-normal placeholder:text-[#999999] focus:ring-2 focus:ring-[#2CADE4] ${lang === "en" ? "placeholder:italic" : ""} customDesktop:mb-[18px] mb-[8px]`}
+          } rounded-[10px] border border-[#CBCBCB] text-center text-gray-700 placeholder:text-center placeholder:font-normal placeholder:text-[#999999] focus:ring-2 focus:ring-[#2CADE4] ${lang === "en" ? "placeholder:italic" : ""}`}
           placeholder={emailPlaceholder}
           style={{
             fontSize,
@@ -71,13 +71,13 @@ export function SubscribeForm({
         />
 
         {!formState.errors.email && formState.dirtyFields.email ? (
-          <span className="pointer-events-none absolute bottom-0 right-3 top-1/2 mx-auto -translate-y-1/2 text-green-500">
+          <span className="pointer-events-none absolute right-3 top-1/2 mx-auto -translate-y-1/2 text-green-500">
             <img alt="check" height={24} src="/assets/check.svg" width={24} />
           </span>
         ) : null}
 
         {formState.errors.email && formState.dirtyFields.email ? (
-          <span className="pointer-events-none absolute bottom-0 right-3 top-1/2 mx-auto -translate-y-1/2 text-red-500">
+          <span className="pointer-events-none absolute right-3 top-1/2 mx-auto -translate-y-1/2 text-red-500">
             <img
               alt="error"
               height={24}

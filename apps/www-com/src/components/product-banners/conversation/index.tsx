@@ -286,7 +286,7 @@ export function ProductConversationMobile({ lang }: ComponentProps) {
         />
 
         {lang === "en" ? (
-          <div className="absolute left-0 top-3 z-10 flex w-full flex-col items-center justify-start">
+          <div className="absolute -top-1 left-0 z-10 flex w-full flex-col items-center justify-start">
             <div className="flex size-full items-end justify-center">
               <Image
                 alt="magic-wand"
@@ -327,7 +327,7 @@ export function ProductConversationMobile({ lang }: ComponentProps) {
             />
           </div>
         ) : (
-          <div className="absolute left-0 top-3 z-10 flex w-full flex-col items-center justify-start">
+          <div className="absolute left-0 top-0 z-10 flex w-full flex-col items-center justify-start">
             <div className="-mt-4 flex size-full items-end justify-center">
               <Image
                 alt="magic-wand"
