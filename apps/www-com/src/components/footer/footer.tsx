@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 import { SHOP_URL } from "src/config";
 import useElementPosition from "src/hooks/use-element-position";
 
-import { Beian } from "../beian";
 import { Language } from "../language";
 
 export function Footer({ lang }: { lang: string }) {
@@ -181,13 +180,12 @@ export function Footer({ lang }: { lang: string }) {
               <div className="mt-4 text-[12px] font-light leading-4">
                 Copyright © 2024 HAIVIVI All Rights Reserved.
               </div>
-              <pre className="broad:hidden font-poppins mt-[7px] text-[9px] font-light leading-3">
-                {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）1`}
-              </pre>
-              <pre className="broad:block font-poppins mt-[7px] hidden text-[9px] font-light leading-3">
-                {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）2`}
-              </pre>
-              <Beian />
+              <div className="broad:hidden font-poppins mt-[7px] whitespace-normal break-words text-[9px] font-light leading-3">
+                {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于"广告"（包装及参数、售后保障等商品信息除外）`}
+              </div>
+              <div className="broad:block font-poppins mt-[7px] hidden whitespace-normal break-words text-[9px] font-light leading-3">
+                {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于"广告" （包装及参数、售后保障等商品信息除外）`}
+              </div>
             </div>
           </div>
           <Language footer lang={lang} />
@@ -365,12 +363,12 @@ export function FooterMobile({ lang }: { lang: string }) {
         <div className="text-[12px] leading-4">
           Copyright © 2024 HAIVIVI All Rights Reserved.
         </div>
-        <pre className="narrow:block font-poppins mt-2 hidden text-center text-[9px] leading-3">
-          {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）1`}
-        </pre>
-        <pre className="narrow:hidden font-poppins mt-2 text-center text-[9px] leading-3">
-          {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）3`}
-        </pre>
+        <div className="narrow:block font-poppins mt-2 hidden whitespace-normal break-words text-center text-[9px] leading-3">
+          {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于"广告"（包装及参数、售后保障等商品信息除外）`}
+        </div>
+        <div className="narrow:hidden font-poppins mt-2 whitespace-normal break-words text-center text-[9px] leading-3">
+          {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于"广告" （包装及参数、售后保障等商品信息除外）`}
+        </div>
       </div>
     </footer>
   );

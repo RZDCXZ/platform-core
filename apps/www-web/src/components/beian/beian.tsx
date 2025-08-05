@@ -13,7 +13,7 @@ export function Beian() {
 
   return (
     <>
-      {host && host.includes(".cn") ? (
+      {host ? (
         <>
           <a
             className="mt-6 flex justify-start hover:text-white"

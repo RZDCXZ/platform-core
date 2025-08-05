@@ -25,7 +25,7 @@ msgstr ""
 "并伴随着有趣的故事待你探索。\n"
 "此外，你还可以自由的捏出属于你自己的角色哦。"
 
-#: src/components/footer/footer.tsx:415
+#: src/components/footer/footer.tsx:414
 msgid "Haivivi 官方微信公众号"
 msgstr "Haivivi 官方微信公众号"
 
@@ -39,12 +39,12 @@ msgstr "Haivivi 跃然创新 - 官方网站"
 msgid "了解更多"
 msgstr "了解更多"
 
-#: src/components/footer/footer.tsx:418
+#: src/components/footer/footer.tsx:417
 msgid "二维码"
 msgstr "二维码"
 
 #: src/components/home-banners/subscription-dialog/index.tsx:165
-#: src/components/home-banners/subscription-dialog/index.tsx:263
+#: src/components/home-banners/subscription-dialog/index.tsx:262
 #: src/components/home-banners/subscribe/index.tsx:59
 #: src/components/home-banners/subscribe/index.tsx:157
 #: src/components/home-banners/subscribe/index.tsx:166
@@ -53,8 +53,8 @@ msgstr "交个朋友吧!"
 
 #: src/components/header/header.tsx:66
 #: src/components/header/header.tsx:152
-#: src/components/footer/footer.tsx:72
-#: src/components/footer/footer.tsx:263
+#: src/components/footer/footer.tsx:71
+#: src/components/footer/footer.tsx:261
 msgid "产品"
 msgstr "产品"
 
@@ -77,8 +77,8 @@ msgstr ""
 "陪伴他们在成长之旅中探索未知的乐趣，发挥想象，\n"
 "最终抵达心灵深处的情感共鸣。"
 
-#: src/components/footer/footer.tsx:99
-#: src/components/footer/footer.tsx:289
+#: src/components/footer/footer.tsx:98
+#: src/components/footer/footer.tsx:287
 #: src/components/about-us-banner/about-us-title/mobile-title.tsx:15
 #: src/components/about-us-banner/about-us-title/desktop-title.tsx:39
 msgid "关于我们"
@@ -90,16 +90,16 @@ msgid "关于我们 - Haivivi 跃然创新"
 msgstr "关于我们 - Haivivi 跃然创新"
 
 #: src/components/home-banners/subscription-dialog/index.tsx:227
-#: src/components/home-banners/subscription-dialog/index.tsx:329
+#: src/components/home-banners/subscription-dialog/index.tsx:328
 msgid "关闭"
 msgstr "关闭"
 
 #: src/components/home-banners/application/index.tsx:116
-#: src/components/home-banners/application/index.tsx:224
+#: src/components/home-banners/application/index.tsx:226
 msgid "前往下载"
 msgstr "前往下载"
 
-#: src/components/application-banner/introduce/index.tsx:149
+#: src/components/application-banner/introduce/index.tsx:148
 msgid ""
 "同步用户当前的情绪状态，\n"
 "可以更好的捕捉用户对于不同话题的喜爱或者厌恶程度。\n"
@@ -166,8 +166,8 @@ msgstr "对话报告"
 
 #: src/components/header/header.tsx:72
 #: src/components/header/header.tsx:158
-#: src/components/footer/footer.tsx:80
-#: src/components/footer/footer.tsx:271
+#: src/components/footer/footer.tsx:79
+#: src/components/footer/footer.tsx:269
 msgid "应用下载"
 msgstr "应用下载"
 
@@ -176,20 +176,8 @@ msgstr "应用下载"
 msgid "应用下载 - Haivivi 跃然创新"
 msgstr "应用下载 - Haivivi 跃然创新"
 
-#: src/components/home-banners/application/index.tsx:212
-msgid ""
-"应用中拥有许多用户创造出的经典角色\n"
-"每个被创建的角色都有着独特的个性\n"
-"并伴随着有趣的故事待你探索\n"
-"此外，你还可以自由的捏出属于你自己的角色哦"
-msgstr ""
-"应用中拥有许多用户创造出的经典角色\n"
-"每个被创建的角色都有着独特的个性\n"
-"并伴随着有趣的故事待你探索\n"
-"此外，你还可以自由的捏出属于你自己的角色哦"
-
 #: src/components/home-banners/subscription-dialog/index.tsx:220
-#: src/components/home-banners/subscription-dialog/index.tsx:322
+#: src/components/home-banners/subscription-dialog/index.tsx:321
 #: src/components/home-banners/subscribe/index.tsx:101
 #: src/components/home-banners/subscribe/index.tsx:218
 msgid "感谢你对 Haivivi 的关注和支持"
@@ -200,7 +188,7 @@ msgstr "感谢你对 Haivivi 的关注和支持"
 msgid "成为经销商"
 msgstr "成为经销商"
 
-#: src/components/footer/footer.tsx:412
+#: src/components/footer/footer.tsx:411
 msgid "扫码关注"
 msgstr "扫码关注"
 
@@ -216,26 +204,23 @@ msgstr "推广合作"
 
 #: src/components/header/header.tsx:78
 #: src/components/header/header.tsx:164
-#: src/components/footer/footer.tsx:88
-#: src/components/footer/footer.tsx:279
+#: src/components/footer/footer.tsx:87
+#: src/components/footer/footer.tsx:277
 msgid "支持中心"
 msgstr "支持中心"
 
-#: src/components/footer/footer.tsx:380
-msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）3"
-msgstr "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）3"
+#: src/components/footer/footer.tsx:378
+msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）"
+msgstr "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）"
 
-#: src/components/footer/footer.tsx:199
-#: src/components/footer/footer.tsx:377
-msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）1"
-msgstr "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）1"
+#: src/components/footer/footer.tsx:198
+#: src/components/footer/footer.tsx:201
+#: src/components/footer/footer.tsx:375
+msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）"
+msgstr "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）"
 
-#: src/components/footer/footer.tsx:202
-msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）2"
-msgstr "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）2"
-
-#: src/components/footer/footer.tsx:128
-#: src/components/footer/footer.tsx:319
+#: src/components/footer/footer.tsx:127
+#: src/components/footer/footer.tsx:317
 msgid "用户协议"
 msgstr "用户协议"
 
@@ -248,23 +233,23 @@ msgstr ""
 "科技的持续进步帮我们高效解决了太多问题，\n"
 "却似乎遗忘了陪伴所带来的乐趣。"
 
-#: src/components/home-banners/introductory/index.tsx:73
-#: src/components/home-banners/introductory/index.tsx:141
-#: src/components/home-banners/introductory/index.tsx:209
-#: src/components/home-banners/introductory/index.tsx:655
-#: src/components/home-banners/introductory/index.tsx:670
+#: src/components/home-banners/introductory/index.tsx:72
+#: src/components/home-banners/introductory/index.tsx:140
+#: src/components/home-banners/introductory/index.tsx:208
+#: src/components/home-banners/introductory/index.tsx:654
+#: src/components/home-banners/introductory/index.tsx:669
 msgid "立即购买"
 msgstr "立即购买"
 
 #: src/components/home-banners/subscription-dialog/index.tsx:171
-#: src/components/home-banners/subscription-dialog/index.tsx:266
+#: src/components/home-banners/subscription-dialog/index.tsx:265
 #: src/components/home-banners/subscribe/index.tsx:63
 #: src/components/home-banners/subscribe/index.tsx:173
 msgid "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 msgstr "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 
-#: src/components/footer/footer.tsx:107
-#: src/components/footer/footer.tsx:297
+#: src/components/footer/footer.tsx:106
+#: src/components/footer/footer.tsx:295
 msgid "联系我们"
 msgstr "联系我们"
 
@@ -287,14 +272,14 @@ msgid "订阅"
 msgstr "订阅"
 
 #: src/components/home-banners/subscription-dialog/index.tsx:185
-#: src/components/home-banners/subscription-dialog/index.tsx:287
+#: src/components/home-banners/subscription-dialog/index.tsx:286
 #: src/components/home-banners/subscribe/index.tsx:75
 #: src/components/home-banners/subscribe/index.tsx:192
 msgid "订阅 HAIVIVI"
 msgstr "订阅 HAIVIVI"
 
 #: src/components/home-banners/subscription-dialog/index.tsx:210
-#: src/components/home-banners/subscription-dialog/index.tsx:312
+#: src/components/home-banners/subscription-dialog/index.tsx:311
 #: src/components/home-banners/subscribe/index.tsx:96
 #: src/components/home-banners/subscribe/index.tsx:213
 msgid "订阅成功"
@@ -309,7 +294,7 @@ msgid "跃然创新，是一家致力于打造全新游戏体验的玩具公司�
 msgstr "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 
 #: src/components/home-banners/subscription-dialog/index.tsx:178
-#: src/components/home-banners/subscription-dialog/index.tsx:280
+#: src/components/home-banners/subscription-dialog/index.tsx:279
 #: src/components/home-banners/subscribe/index.tsx:68
 #: src/components/home-banners/subscribe/index.tsx:187
 msgid "输入你的 Email"
@@ -327,7 +312,7 @@ msgstr ""
 "支持个性化自定义角色，输入对话预期，让体验更有趣；\n"
 "查看对话日志，随时了解对话主题及情绪变化。"
 
-#: src/components/application-banner/introduce/index.tsx:70
+#: src/components/application-banner/introduce/index.tsx:69
 msgid ""
 "通过聊天分析用户的对话记录，\n"
 "智能输出报告，帮助用户全面了解他们的沟通情况，\n"
@@ -348,8 +333,8 @@ msgstr ""
 "陪伴是\n"
 "最好的答案"
 
-#: src/components/footer/footer.tsx:119
-#: src/components/footer/footer.tsx:309
+#: src/components/footer/footer.tsx:118
+#: src/components/footer/footer.tsx:307
 msgid "隐私政策"
 msgstr "隐私政策"
 

@@ -34,7 +34,6 @@ export function Footer({ lang }: { lang: string }) {
         setOpacity(0);
       }
     }
-
   }, [top, hideLayout, ref]);
 
   if (hideLayout) {
@@ -195,11 +194,11 @@ export function Footer({ lang }: { lang: string }) {
               <div className="mt-4 text-[12px] font-light leading-4">
                 Copyright © 2024 HAIVIVI All Rights Reserved.
               </div>
-              <pre className="broad:hidden font-poppins mt-[7px] text-[9px] font-light leading-3">
-                {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）1`}
+              <pre className="broad:hidden font-poppins mt-[7px] whitespace-normal break-words text-[9px] font-light leading-3">
+                {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）`}
               </pre>
-              <pre className="broad:block font-poppins mt-[7px] hidden text-[9px] font-light leading-3">
-                {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）2`}
+              <pre className="broad:block font-poppins mt-[7px] hidden whitespace-normal break-words text-[9px] font-light leading-3">
+                {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）`}
               </pre>
               <Beian />
             </div>
@@ -227,16 +226,17 @@ export function FooterMobile({ lang }: { lang: string }) {
   useEffect(() => {
     if (hideLayout) return;
     const viewHeight = window.innerHeight;
+    // 英文语言下，底部高度为380px（英文字数比中文多，mobile下比中文多换两行，所以高度要大），中文语言下，底部高度为360px
+    const footerHeight = lang === "en" ? 380 : 360;
     if (ref.current) {
       if (top < viewHeight) {
         setBgHeight(viewHeight - top);
-        setOpacity((viewHeight - top) / 360);
+        setOpacity((viewHeight - top) / footerHeight);
       } else {
         setOpacity(0);
       }
     }
-
-  }, [top, hideLayout, ref]);
+  }, [top, hideLayout, ref, lang]);
 
   if (hideLayout) {
     return null;
@@ -244,14 +244,17 @@ export function FooterMobile({ lang }: { lang: string }) {
 
   return (
     <>
-      <footer className="slim:hidden relative h-[360px] w-full" ref={ref}>
+      <footer
+        className={`slim:hidden relative w-full ${lang === "en" ? "h-[380px]" : "h-[360px]"}`}
+        ref={ref}
+      >
         <div
-          className="absolute bottom-0 left-0 z-0 max-h-[360px] w-full bg-[#2CADE4]"
+          className={`absolute bottom-0 left-0 z-0 w-full bg-[#2CADE4] ${lang === "en" ? "max-h-[380px]" : "max-h-[360px]"}`}
           style={{ height: bgHeight }}
         />
         <div
           className="narrow:px-20 absolute left-0 z-10 flex size-full flex-col items-center justify-between px-12 py-10 text-white"
-          style={{ opacity, top: 360 - bgHeight }}
+          style={{ opacity, top: (lang === "en" ? 380 : 360) - bgHeight }}
         >
           <div className="flex w-full items-start justify-between text-[13px] leading-[26px]">
             <div className="flex flex-col items-start justify-start space-y-[4px]">
@@ -373,12 +376,13 @@ export function FooterMobile({ lang }: { lang: string }) {
             <div className="text-[12px] leading-4">
               Copyright © 2024 HAIVIVI All Rights Reserved.
             </div>
-            <pre className="narrow:block font-poppins mt-2 hidden text-center text-[9px] leading-3">
-              {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）1`}
+            <pre className="narrow:block font-poppins mt-2 hidden whitespace-normal break-words text-center text-[9px] leading-3">
+              {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）`}
             </pre>
-            <pre className="narrow:hidden font-poppins mt-2 text-center text-[9px] leading-3">
-              {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）3`}
+            <pre className="narrow:hidden font-poppins mt-2 whitespace-normal break-words text-center text-[9px] leading-3">
+              {t`本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）`}
             </pre>
+            <Beian />
           </div>
         </div>
       </footer>

@@ -51,8 +51,8 @@ msgstr "Let’s be friends!"
 
 #: src/components/header/header.tsx:61
 #: src/components/header/header.tsx:149
-#: src/components/footer/footer.tsx:62
-#: src/components/footer/footer.tsx:238
+#: src/components/footer/footer.tsx:61
+#: src/components/footer/footer.tsx:236
 msgid "产品"
 msgstr "Product"
 
@@ -66,7 +66,7 @@ msgid "公司总部"
 msgstr "Headquarters"
 
 #: src/components/about-us-banner/about-us-content/mobile-content.tsx:42
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:120
+#: src/components/about-us-banner/about-us-content/desktop-content.tsx:119
 msgid ""
 "六年之后，正如 HAIVIVI 的名字，\n"
 "公司希望通过新科技打造独特而又美好的玩具产品，\n"
@@ -82,8 +82,8 @@ msgstr ""
 "their imagination, and ultimately reach emotional\n"
 "resonance deep in their hearts."
 
-#: src/components/footer/footer.tsx:89
-#: src/components/footer/footer.tsx:264
+#: src/components/footer/footer.tsx:88
+#: src/components/footer/footer.tsx:262
 #: src/components/about-us-banner/about-us-title/mobile-title.tsx:15
 #: src/components/about-us-banner/about-us-title/desktop-title.tsx:14
 msgid "关于我们"
@@ -100,11 +100,11 @@ msgid "关闭"
 msgstr "Close"
 
 #: src/components/home-banners/application/index.tsx:116
-#: src/components/home-banners/application/index.tsx:224
+#: src/components/home-banners/application/index.tsx:226
 msgid "前往下载"
 msgstr "Download HAIVIVI PAL"
 
-#: src/components/application-banner/introduce/index.tsx:149
+#: src/components/application-banner/introduce/index.tsx:148
 msgid ""
 "同步用户当前的情绪状态，\n"
 "可以更好的捕捉用户对于不同话题的喜爱或者厌恶程度。\n"
@@ -117,7 +117,7 @@ msgstr ""
 "and conversation experiences."
 
 #: src/components/about-us-banner/about-us-content/mobile-content.tsx:35
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:26
+#: src/components/about-us-banner/about-us-content/desktop-content.tsx:25
 msgid ""
 "向每一个鲜艳的生命\n"
 "招手问好"
@@ -167,8 +167,8 @@ msgstr "Growth Report"
 
 #: src/components/header/header.tsx:67
 #: src/components/header/header.tsx:155
-#: src/components/footer/footer.tsx:70
-#: src/components/footer/footer.tsx:246
+#: src/components/footer/footer.tsx:69
+#: src/components/footer/footer.tsx:244
 msgid "应用下载"
 msgstr "Application"
 
@@ -176,19 +176,6 @@ msgstr "Application"
 #: src/app/[lang]/(www)/application/page.tsx:31
 msgid "应用下载 - Haivivi 跃然创新"
 msgstr "Application - Haivivi Official"
-
-#: src/components/home-banners/application/index.tsx:212
-msgid ""
-"应用中拥有许多用户创造出的经典角色\n"
-"每个被创建的角色都有着独特的个性\n"
-"并伴随着有趣的故事待你探索\n"
-"此外，你还可以自由的捏出属于你自己的角色哦"
-msgstr ""
-"Bubblepal supports multiple classic characters, \n"
-"each transforming in appearance and \n"
-"accompanied by unique stories. \n"
-"Additionally, you have the freedom \n"
-"to create and define your own characters."
 
 #: src/components/home-banners/subscription-dialog/index.tsx:220
 #: src/components/home-banners/subscription-dialog/index.tsx:322
@@ -214,8 +201,8 @@ msgstr "Promotion of cooperation"
 
 #: src/components/header/header.tsx:73
 #: src/components/header/header.tsx:161
-#: src/components/footer/footer.tsx:78
-#: src/components/footer/footer.tsx:254
+#: src/components/footer/footer.tsx:77
+#: src/components/footer/footer.tsx:252
 msgid "支持中心"
 msgstr "Support"
 
@@ -224,32 +211,31 @@ msgstr "Support"
 msgid "时间"
 msgstr "Time"
 
-#: src/components/footer/footer.tsx:372
-msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）3"
+#: src/components/footer/footer.tsx:187
+#: src/components/footer/footer.tsx:370
+msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于\"广告\" （包装及参数、售后保障等商品信息除外）"
 msgstr ""
 "Any direct or indirect promotion of goods or services to consumers\n"
 "on this website is considered as \"advertising\"\n"
 "(excluding product information such as packaging,\n"
 "specifications, after-sales guarantees, etc.)."
 
-#: src/components/footer/footer.tsx:185
-#: src/components/footer/footer.tsx:369
-msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）1"
+#: src/components/footer/footer.tsx:184
+#: src/components/footer/footer.tsx:367
+msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于\"广告\"（包装及参数、售后保障等商品信息除外）"
 msgstr ""
-"Any direct or indirect promotion of goods or services to consumers on this website is considered as \"advertising\"\n"
-"(excluding product information such as packaging, specifications, after-sales guarantees, etc.)."
+"Any direct or indirect promotion of goods or services to consumers\n"
+"on this website is considered as \"advertising\"\n"
+"(excluding product information such as packaging,\n"
+"specifications, after-sales guarantees, etc.)."
 
-#: src/components/footer/footer.tsx:188
-msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）2"
-msgstr "Any direct or indirect promotion of goods or services to consumers on this website is considered as \"advertising\"(excluding product information such as packaging, specifications, after-sales guarantees, etc.)."
-
-#: src/components/footer/footer.tsx:118
-#: src/components/footer/footer.tsx:294
+#: src/components/footer/footer.tsx:117
+#: src/components/footer/footer.tsx:292
 msgid "用户协议"
 msgstr "User agreement"
 
 #: src/components/about-us-banner/about-us-content/mobile-content.tsx:38
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:70
+#: src/components/about-us-banner/about-us-content/desktop-content.tsx:69
 msgid ""
 "科技的持续进步帮我们高效解决了太多问题，\n"
 "却似乎遗忘了陪伴所带来的乐趣。"
@@ -276,8 +262,8 @@ msgstr "Shop Now"
 msgid "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 msgstr "Be the first to hear about exclusive HAIVIVI offers and our latest updates！"
 
-#: src/components/footer/footer.tsx:97
-#: src/components/footer/footer.tsx:272
+#: src/components/footer/footer.tsx:96
+#: src/components/footer/footer.tsx:270
 msgid "联系我们"
 msgstr "Contact us"
 
@@ -344,7 +330,7 @@ msgstr ""
 "users can also view reports to stay updated\n"
 "on conversation topics and emotional changes."
 
-#: src/components/application-banner/introduce/index.tsx:70
+#: src/components/application-banner/introduce/index.tsx:69
 msgid ""
 "通过聊天分析用户的对话记录，\n"
 "智能输出报告，帮助用户全面了解他们的沟通情况，\n"
@@ -359,7 +345,7 @@ msgstr ""
 "while preserving precious memories."
 
 #: src/components/about-us-banner/about-us-content/mobile-content.tsx:33
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:25
+#: src/components/about-us-banner/about-us-content/desktop-content.tsx:24
 msgid ""
 "陪伴是\n"
 "最好的答案"
@@ -367,8 +353,8 @@ msgstr ""
 "Companionship\n"
 "is the best answer"
 
-#: src/components/footer/footer.tsx:109
-#: src/components/footer/footer.tsx:284
+#: src/components/footer/footer.tsx:108
+#: src/components/footer/footer.tsx:282
 msgid "隐私政策"
 msgstr "Privacy Policy"
 
