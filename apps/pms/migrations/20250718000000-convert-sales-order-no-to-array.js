@@ -17,8 +17,13 @@ module.exports = {
     while (await cursor.hasNext()) {
       const doc = await cursor.next();
       
-      // 将字符串转换为数组
-      const salesOrderNoArray = doc.salesOrderNo ? [doc.salesOrderNo] : [];
+    // 将字符串转换为数组，支持逗号分隔
+    const salesOrderNoArray = typeof doc.salesOrderNo === "string"
+      ? doc.salesOrderNo
+          .split(",")
+          .map(s => s.trim())
+          .filter(Boolean)
+      : [];
       
       batch.push({
         updateOne: {
@@ -72,9 +77,10 @@ module.exports = {
     while (await cursor.hasNext()) {
       const doc = await cursor.next();
       
-      // 将数组转换为字符串（取第一个元素，如果为空则删除字段）
-      const salesOrderNoString = doc.salesOrderNo && doc.salesOrderNo.length > 0 
-        ? doc.salesOrderNo[0] 
+    // 将数组转换为字符串（用逗号分隔，如果为空则删除字段）
+    const salesOrderNoString =
+      Array.isArray(doc.salesOrderNo) && doc.salesOrderNo.length > 0
+        ? doc.salesOrderNo.join(",")
         : null;
       
       const update = salesOrderNoString 
