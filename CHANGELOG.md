@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.54.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.54.0...platform-core-v1.54.1) (2025-08-08)
+
+
+### Bug Fixes
+
+* 官网手机端视频播放问题 ([#909](https://github.com/haivivi/platform-core/issues/909)) ([6100e6c](https://github.com/haivivi/platform-core/commit/6100e6c0b3322bb43bb319b3181c1317f4c8deaa))
+
 ## [1.54.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.53.2...platform-core-v1.54.0) (2025-08-05)
 
 
