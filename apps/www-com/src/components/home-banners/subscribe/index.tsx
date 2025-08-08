@@ -131,14 +131,14 @@ export function HomeSubscribeWithMobile({ lang, doPost }: HomeSubscribeProps) {
       <div
         className={`${isRegister ? "h-[70vh]" : "h-[80vh]"} relative flex flex-col items-center justify-center overflow-hidden bg-white`}
       >
-        <div className="absolute left-[-8em] top-[10em] size-[16.5em]">
+        <div className="absolute left-[-8em] top-[10em] z-0 size-[16.5em]">
           <Image
             alt="subscribe-bg-1"
             fill
             src="/assets/home-subscribe-star.svg"
           />
         </div>
-        <div className="absolute left-[10em] top-[-1em] size-[16.5em]">
+        <div className="absolute left-[10em] top-[-1em] z-0 size-[16.5em]">
           <Image
             alt="subscribe-bg-2"
             fill
@@ -180,7 +180,7 @@ export function HomeSubscribeWithMobile({ lang, doPost }: HomeSubscribeProps) {
         </div>
 
         {!isRegister ? (
-          <div className="mt-[1.5em] flex w-[15em] flex-col text-center">
+          <div className="relative z-10 mt-[1.5em] flex w-[15em] flex-col text-center">
             <SubscribeForm
               className="w-full text-center"
               doPost={doPost}
@@ -193,7 +193,7 @@ export function HomeSubscribeWithMobile({ lang, doPost }: HomeSubscribeProps) {
             />
           </div>
         ) : (
-          <div className="mt-[1.5em] flex w-full flex-col items-center justify-center text-black">
+          <div className="relative z-10 mt-[1.5em] flex w-full flex-col items-center justify-center text-black">
             <div className="flex size-16 items-center justify-center rounded-full bg-[#05CD99]">
               <div className="size-8">
                 <svg
