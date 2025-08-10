@@ -469,6 +469,17 @@ export const routes = {
         },
       },
     },
+    // 资源访问策略配置
+    rpc: {
+      index: {
+        path: "/rpc/resource-policy",
+      },
+      resourcePolicy: {
+        index: {
+          path: "/rpc/resource-policy",
+        },
+      },
+    },
   },
 };
 

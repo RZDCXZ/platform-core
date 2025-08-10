@@ -112,6 +112,16 @@ export const permissions = {
       download: "dlm:production:download",
     },
   },
+  // 资源访问策略配置
+  rpc: {
+    resourcePolicy: {
+      view: "rpc:resourcePolicy:view",
+      create: "rpc:resourcePolicy:create",
+      edit: "rpc:resourcePolicy:edit",
+      delete: "rpc:resourcePolicy:delete",
+      sync: "rpc:resourcePolicy:sync",
+    },
+  },
 };
 
 // 定义权限所需的角色
@@ -250,6 +260,16 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.dlm.production.view]: ["pt:hvv.plms:admin", "pt:hvv.plms:editor", "pt:hvv.plms:viewer"],
   [permissions.dlm.production.create]: ["pt:hvv.plms:admin"],
   [permissions.dlm.production.download]: ["pt:hvv.plms:admin", "pt:hvv.plms:editor"],
+  // 资源访问策略配置
+  [permissions.rpc.resourcePolicy.view]: [
+    "pt:hvv.rpc:admin",
+    "pt:hvv.rpc:editor",
+    "pt:hvv.rpc:viewer",
+  ],
+  [permissions.rpc.resourcePolicy.create]: ["pt:hvv.rpc:admin"],
+  [permissions.rpc.resourcePolicy.edit]: ["pt:hvv.rpc:admin"],
+  [permissions.rpc.resourcePolicy.delete]: ["pt:hvv.rpc:admin"],
+  [permissions.rpc.resourcePolicy.sync]: ["pt:hvv.rpc:admin"],
 };
 
 // 工具函数：根据角色列表获取权限列表
