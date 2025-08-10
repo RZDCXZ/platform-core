@@ -15,7 +15,7 @@ import {
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { IsAfterDate } from "src/common/validate";
+import { IsAfterDate } from "@repo/shared-module/common/validate";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { AppActionType } from "src/message/integration/app/app-sender";

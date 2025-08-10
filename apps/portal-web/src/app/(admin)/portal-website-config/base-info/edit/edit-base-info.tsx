@@ -4,10 +4,10 @@ import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
 import { FormInput } from "@/components/forms/input";
-import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
+import { FormUploadWithResource } from "@/components/upload-with-resource/form-upload-with-resource";
 import { PresetLabelKey } from "@/features/resource-label";
 
 import { useEditPortalBaseInfo } from "./use-edit-base-info";
@@ -21,7 +21,7 @@ export function EditPortalBaseInfo() {
       <form onSubmit={onSubmit}>
         <Card className="w-[360px] rounded border-[0.5px] p-5">
           <CardContent className="flex flex-col gap-6 p-0">
-            <FormUpload
+            <FormUploadWithResource
               label="Logo (建议尺寸240x80像素)"
               accept="image/*"
               control={form.control}
@@ -31,7 +31,8 @@ export function EditPortalBaseInfo() {
               mode="media"
               name="logo"
               syncResource
-              labelKeys={[PresetLabelKey.PORTAL_LOGO]}
+              presetLabelKeys={[PresetLabelKey.PORTAL_LOGO]}
+              showResourceSelect={false}
               className="mb-[-20px]"
               uploadInputClassName="w-[320px] h-[106px] rounded bg-[#1E23281A] border-0"
               uploadItemClassName="w-[320px] h-[106px] rounded border-0"

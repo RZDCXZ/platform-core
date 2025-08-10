@@ -1,5 +1,6 @@
 import { Process, Processor } from "@nestjs/bull";
 import dayjs from "@repo/ts-utils/dayjs";
+import { downloadAndParseExcel } from "@repo/ts-utils/excel";
 import { lodash } from "@repo/ts-utils/lodash";
 import { Job } from "bull";
 
@@ -11,7 +12,6 @@ import {
   JOB_DEVICE_BATCH_BOUND,
 } from "src/config/constants";
 import { DeviceService } from "src/device/device.service";
-import { downloadAndParseExcel } from "src/lib/excel";
 import { ResellerService } from "src/reseller";
 import {
   StockTxnException,

@@ -4,8 +4,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { useChatTopic } from "./use-chat-topic";
-
 interface TabItem {
   label: string;
   value: string;
@@ -28,13 +26,9 @@ const tabItems: TabItem[] = [
 export function ChatTopicTab() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { skipNextScrollResetRef } = useChatTopic();
   const currentTab = searchParams.get("tab") || "base-info";
 
   const handleTabChange = (value: string) => {
-    // 切换 tab 时设置跳过下一次滚动重置
-    skipNextScrollResetRef.current = true;
-
     const params = new URLSearchParams(searchParams);
     params.set("tab", value);
     router.push(`?${params.toString()}`);

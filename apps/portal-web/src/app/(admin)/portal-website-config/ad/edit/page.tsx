@@ -29,7 +29,6 @@ async function EditPortalAdPage() {
           active: true,
         },
       ]}
-      title="编辑广告图片"
       contentClassName="bg-transparent"
     >
       <EditPortalAdProvider images={ad.data?.images || []}>

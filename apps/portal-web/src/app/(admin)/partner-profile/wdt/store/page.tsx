@@ -30,11 +30,11 @@ async function PortalStorelicationPage() {
       breadCrumbItems={[
         {
           label: "我的企业",
-          active: true,
+          path: routes.apps.partnerProfile.info.path,
         },
         {
           label: "旺店通委外序列",
-          active: true,
+          path: routes.apps.partnerProfile.wdt.warehouse.index.path,
         },
         {
           label: "店铺管理",

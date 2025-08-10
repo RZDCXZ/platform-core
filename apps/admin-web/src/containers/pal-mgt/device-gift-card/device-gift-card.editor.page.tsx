@@ -68,7 +68,7 @@ const DeviceGiftCardEditorPage = () => {
       createDeviceGiftCard({ body: { ...values, code: `DGC${code}` } });
     } else {
       updateDeviceGiftCard({
-        deviceGiftCardId: id,
+        searchCriteria: id,
         body: {
           ...values,
           code: `DGC${code}`,

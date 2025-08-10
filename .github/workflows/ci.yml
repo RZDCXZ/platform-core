@@ -26,6 +26,20 @@ jobs:
 
   test:
     needs: [changes-detection]
+    if: |
+      needs.changes-detection.outputs.aiot == 'true' ||
+      needs.changes-detection.outputs.auth == 'true' ||
+      needs.changes-detection.outputs.pal == 'true' ||
+      needs.changes-detection.outputs.palapp == 'true' ||
+      needs.changes-detection.outputs.palgear == 'true' ||
+      needs.changes-detection.outputs.pms == 'true' ||
+      needs.changes-detection.outputs.portal == 'true' ||
+      needs.changes-detection.outputs.push == 'true' ||
+      needs.changes-detection.outputs.www_com == 'true' ||
+      needs.changes-detection.outputs.www_web == 'true' ||
+      needs.changes-detection.outputs.admin_web == 'true' ||
+      needs.changes-detection.outputs.portal_web == 'true' ||
+      needs.changes-detection.outputs.ui == 'true'
     uses: ./.github/workflows/test.yml
     with:
       aiot_changed: ${{ needs.changes-detection.outputs.aiot }}
@@ -204,8 +218,7 @@ jobs:
         test,
       ]
     if: |
-      always() &&
-      needs.test.result == 'success'
+      always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
     runs-on: self-hosted
     timeout-minutes: 60
     steps:
@@ -315,30 +328,6 @@ jobs:
           message: ${{ steps.deploy_pr.outcome == 'success' && format('✅ 部署成功!<br>{0}', steps.assemble_endpoint.outputs.endpoint) || '❌ 部署失败!' }}
           reactions: ${{ steps.deploy_pr.outcome == 'success' && 'rocket, eyes' || 'confused' }}
 
-      - name: Feishu Robot Message
-        if: ${{ github.event_name == 'pull_request' && always() }}
-        run: |
-          MESSAGE=$([ "${{ steps.deploy_pr.outcome }}" == "success" ] && echo "${{ steps.assemble_endpoint.outputs.endpoint }}" | sed 's|<br>|\\n|g' || echo "")
-
-          curl -X POST -H "Content-Type: application/json" \
-            -d '{
-              "msg_type": "post",
-              "content": {
-                "post": {
-                  "zh_cn": {
-                    "title": "请查阅: PR ${{ github.event.pull_request.number }} ${{ steps.deploy_pr.outcome == 'success' && '已部署' || '部署失败' }}",
-                    "content": [
-                      [{
-                        "tag": "a",
-                        "text": "${{ github.event.pull_request.title }}\n",
-                        "href": "${{ github.event.pull_request.html_url }}"
-                      }]
-                    ]
-                  }
-                }
-              }
-            }' \
-            https://open.feishu.cn/open-apis/bot/v2/hook/${{ secrets.HAIVIVI_FEISHU_ROBOT_TOKEN }}
 
       - name: Deploy UAT
         if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
@@ -352,6 +341,90 @@ jobs:
             cd ${{ env.CLUSTER_DIR }}
             source .envrc
             ansible-playbook ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag.outputs.tag }}"
+
+  check-mock-cache:
+    needs: [deploy]
+    if: |
+      always() &&
+      github.event_name == 'pull_request' && 
+      needs.deploy.result == 'success'
+    runs-on: mock-env
+    outputs:
+      should-run: ${{ steps.check.outputs.should-run }}
+    steps:
+      - name: Check mock cache
+        id: cache-check
+        uses: actions/cache/restore@v4
+        with:
+          path: .github/mock-cache
+          key: mock-pr-${{ github.event.pull_request.number }}
+      
+      - name: Set output and prepare cache
+        id: check
+        run: |
+          if [[ "${{ steps.cache-check.outputs.cache-hit }}" == "true" ]]; then
+            echo "should-run=false" >> $GITHUB_OUTPUT
+            echo "✅ Mock already executed for PR #${{ github.event.pull_request.number }}, skipping..."
+            echo "## Mock Status" >> $GITHUB_STEP_SUMMARY
+            echo "✅ Mock data already generated for this PR." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "should-run=true" >> $GITHUB_OUTPUT
+            echo "📦 Mock not yet executed for PR #${{ github.event.pull_request.number }}, will run..."
+            # Create cache marker for first run
+            mkdir -p .github/mock-cache
+            echo "Mock scheduled for PR #${{ github.event.pull_request.number }} at $(date)" > .github/mock-cache/marker.txt
+          fi
+      
+      - name: Save cache for first run
+        if: steps.check.outputs.should-run == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .github/mock-cache
+          key: mock-pr-${{ github.event.pull_request.number }}
+
+  mock:
+    needs: [check-mock-cache]
+    if: |
+      always() &&
+      needs.check-mock-cache.outputs.should-run == 'true'
+    uses: ./.github/workflows/mock.yml
+    with:
+      endpoint: 'http://api.haivivi-platform-core-${{ github.event.pull_request.number }}.36node.com'
+      clear: false
+      pr_number: '${{ github.event.pull_request.number }}'
+    secrets: inherit
+
+  notify-deploy:
+    needs: [deploy, mock]
+    if: |
+      always() &&
+      github.event_name == 'pull_request' &&
+      (needs.deploy.result == 'success' || needs.deploy.result == 'failure')
+    runs-on: self-hosted
+    steps:
+      - name: Feishu Robot Message
+        if: ${{ github.event_name == 'pull_request' && always() }}
+        run: |
+
+          curl -X POST -H "Content-Type: application/json" \
+            -d '{
+              "msg_type": "post",
+              "content": {
+                "post": {
+                  "zh_cn": {
+                    "title": "请查阅: PR ${{ github.event.pull_request.number }} ${{ needs.deploy.result == 'success' && '已部署' || '部署失败' }}",
+                    "content": [
+                      [{
+                        "tag": "a",
+                        "text": "${{ github.event.pull_request.title }}\n",
+                        "href": "${{ github.event.pull_request.html_url }}"
+                      }]
+                    ]
+                  }
+                }
+              }
+            }' \
+            https://open.feishu.cn/open-apis/bot/v2/hook/${{ secrets.HAIVIVI_FEISHU_ROBOT_TOKEN }}
 
   notify-for-sdk:
     needs: [aiot, auth, pal, palapp, pms, portal, push, test]

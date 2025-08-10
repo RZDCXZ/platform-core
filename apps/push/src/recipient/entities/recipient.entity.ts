@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
+import { aesDecrypt, aesEncrypt } from "@repo/ts-utils/crypt";
 import {
   IsEmail,
   IsMongoId,
@@ -10,7 +11,7 @@ import {
 import { Document } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { aesDecrypt, aesEncrypt } from "src/lib/crypt/aes-crypto";
+import { settings } from "src/config";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";
 import { Project } from "src/project/entities/project.entity";
@@ -87,7 +88,7 @@ RecipientSchema.plugin(autopopulate);
 
 RecipientSchema.virtual("phone").set(function (phone: string) {
   this.phoneEncrypted = phone
-    ? aesEncrypt(phone)
+    ? aesEncrypt(phone, settings.crypto.secret, settings.crypto.salt)
     : phone === undefined
       ? undefined
       : "";
@@ -96,7 +97,11 @@ RecipientSchema.virtual("phone").set(function (phone: string) {
 
 RecipientSchema.virtual("phone").get(function () {
   if (this.phoneEncrypted) {
-    return aesDecrypt(this.phoneEncrypted as string);
+    return aesDecrypt(
+      this.phoneEncrypted as string,
+      settings.crypto.secret,
+      settings.crypto.salt,
+    );
   }
   return undefined;
 });
@@ -113,7 +118,13 @@ RecipientSchema.index(
 
 RecipientSchema.methods.toJSON = function () {
   const obj = this.toObject();
-  obj.phone = obj.phoneEncrypted ? aesDecrypt(obj.phoneEncrypted) : undefined;
+  obj.phone = obj.phoneEncrypted
+    ? aesDecrypt(
+        obj.phoneEncrypted,
+        settings.crypto.secret,
+        settings.crypto.salt,
+      )
+    : undefined;
   delete obj.phoneEncrypted;
   return obj;
 };

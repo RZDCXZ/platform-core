@@ -4,14 +4,10 @@ import { PageTitle } from "@/components/page-title";
 import type { Character } from "@/features/character";
 import type { ListCharacterWithAccessPolicyQuery } from "@/features/chat-topics";
 import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
-import {
-  listCharactersWithDigitalContents,
-  listAllTags,
-  listAllChatTopics,
-  listAllVoices,
-} from "./action";
+import { listCharactersWithDigitalContents } from "./action";
 import CharacterSearchBar from "./character-search";
 import { CharacterTable } from "./character-table";
 import { CharactersProvider } from "./use-character";
@@ -47,9 +43,6 @@ async function CharacterListPage(props: {
   const charactersResp = await listCharactersWithDigitalContents(
     toQuery(searchParams),
   );
-  const { data: tags = [] } = await listAllTags({});
-  const { data: chatTopics = [] } = await listAllChatTopics({});
-  const { data: voices = [] } = await listAllVoices({});
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -57,19 +50,16 @@ async function CharacterListPage(props: {
         breadCrumbItems={[
           {
             label: "角色数字内容配置",
-            active: true,
+            path: routes.apps.cdcc.index.path,
           },
           {
             label: "角色列表",
             active: true,
           },
         ]}
-        title="角色列表"
       />
       <CharactersProvider
         characters={charactersResp.data?.result as Character[]}
-        chatTopics={chatTopics}
-        voices={voices}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
@@ -77,7 +67,6 @@ async function CharacterListPage(props: {
             ? searchParams.sort[0]
             : searchParams.sort
         }
-        tags={tags}
         total={charactersResp.data?.total || 0}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">

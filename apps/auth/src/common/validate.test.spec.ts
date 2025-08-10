@@ -1,4 +1,4 @@
-import { isNs } from "./validate";
+import { isNs } from "@repo/shared-module/common/validate";
 
 describe("common validate", () => {
   it("should validate ns", () => {

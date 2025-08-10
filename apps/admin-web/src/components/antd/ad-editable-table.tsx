@@ -10,7 +10,7 @@ import styled from 'styled-components';
 
 import { Format } from 'src/components/format';
 import { MAX_TABLE_RECORDS } from 'src/config';
-import { Omits } from 'src/lib/lang/tsHelpers';
+import { Omits } from 'src/lib/lang/ts-helpers';
 
 import { EditableCell, EditableCellProps } from './ad-editable-cell';
 

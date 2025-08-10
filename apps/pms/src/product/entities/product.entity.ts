@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
-import { IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { Type } from "class-transformer";
+import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 import { Document } from "mongoose";
 
 import { MediaAssets } from "src/common/media-assets.entity";
@@ -135,6 +136,15 @@ export class ProductDoc {
   @IsString({ each: true })
   @Prop()
   capatibilities?: string[];
+
+  /**
+   * 保修天数
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  @Prop({ default: 0 })
+  guaranteeDays?: number;
 
   /**
    * 媒体资源

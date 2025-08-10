@@ -1,3 +1,4 @@
+import { InjectQueue } from "@nestjs/bull";
 import {
   Body,
   Controller,
@@ -24,12 +25,18 @@ import {
   ApiParam,
   ApiTags,
 } from "@nestjs/swagger";
+import { Queue } from "bull";
 import { Response } from "express";
 
-import { ByWhoInterceptor } from "src/auth";
+import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { errCodes } from "src/common";
+import {
+  ACTION_LICENSE_IMPORT,
+  JOB_LICENSE_IMPORT,
+} from "src/config/constants";
 
 import { CreateMIITLicenseDto } from "./dto/create-miit-license.dto";
+import { ImportMIITLicenseDto } from "./dto/import-miit-license.dto";
 import { ListMIITLicenseQuery } from "./dto/list-miit-license.dto";
 import { UpdateMIITLicenseDto } from "./dto/update-miit-license.dto";
 import { MIITLicense } from "./entities/miit-license.entity";
@@ -40,7 +47,11 @@ import { MIITLicenseService } from "./miit-license.service";
 @Controller("miit-licenses")
 @UseInterceptors(ByWhoInterceptor)
 export class MIITLicenseController {
-  constructor(private readonly miitLicenseService: MIITLicenseService) {}
+  constructor(
+    private readonly miitLicenseService: MIITLicenseService,
+    @InjectQueue(JOB_LICENSE_IMPORT)
+    private readonly licenseImportQueue: Queue,
+  ) {}
 
   /**
    * Create MIIT license
@@ -283,6 +294,23 @@ export class MIITLicenseController {
         ],
       });
     return miitLicense;
+  }
+
+  /**
+   * Import MIIT licenses
+   */
+  @ApiOperation({ operationId: "importMIITLicenses" })
+  @ApiNoContentResponse({
+    description: "The license import job has been successfully add to queue.",
+  })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post("@import")
+  async import(@Body() importDto: ImportMIITLicenseDto) {
+    const { licenseImportRecordId } = importDto;
+    await this.licenseImportQueue.add(
+      ACTION_LICENSE_IMPORT,
+      licenseImportRecordId,
+    );
   }
 
   /**

@@ -1,4 +1,4 @@
-import Rive from "@rive-app/react-canvas";
+import { useRive, Layout, Fit, Alignment } from "@rive-app/react-canvas";
 import {
   AudioLinesIcon,
   File,
@@ -34,11 +34,26 @@ function FileIcon({ type }: { type: FileTypes }) {
   }
 }
 
+// Rive 缩略图组件
+function RiveThumbnail({ src, objectFit }: { src: string; objectFit?: "cover" | "contain" }) {
+  const { RiveComponent } = useRive({
+    src,
+    autoplay: true,
+    layout: new Layout({
+      fit: objectFit === "cover" ? Fit.Cover : Fit.Contain,
+      alignment: Alignment.Center,
+    }),
+  });
+
+  return <RiveComponent className="size-full" />;
+}
+
 // 根据文件类型返回对应的图标或缩略图
 const getFileTypeIcon = (
   file: string | Blob,
   fileType?: FileTypes,
   fileThumbnailClassName?: string,
+  objectFit?: "cover" | "contain",
 ) => {
   const resolvedFileType = fileType || getFileTypeFromFile(file);
   if (resolvedFileType === FileTypes.IMAGE) {
@@ -47,7 +62,7 @@ const getFileTypeIcon = (
         alt="file-thumbnail"
         fill
         className={cn("h-full w-full", fileThumbnailClassName)}
-        objectFit="cover"
+        objectFit={objectFit || "cover"}
         src={getThumbnailUrl(file)}
       />
     );
@@ -58,7 +73,7 @@ const getFileTypeIcon = (
     return <PDFThumbnail src={getThumbnailUrl(file)} />;
   }
   if (resolvedFileType === FileTypes.RIVE) {
-    return <Rive className="size-full" src={getThumbnailUrl(file)} />;
+    return <RiveThumbnail src={getThumbnailUrl(file)} objectFit={objectFit || "cover"} />;
   }
   return <FileIcon type={resolvedFileType} />;
 };
@@ -67,6 +82,7 @@ export type FileThumbnailProps = HTMLAttributes<HTMLDivElement> & {
   file: string | Blob;
   fileType?: FileTypes; // 可选的文件类型字段
   fileThumbnailClassName?: string;
+  objectFit?: "cover" | "contain"; // 图片适应模式
 };
 
 function FileThumbnail({
@@ -74,13 +90,14 @@ function FileThumbnail({
   file,
   fileType,
   fileThumbnailClassName,
+  objectFit,
   ...props
 }: FileThumbnailProps) {
   const classes = cn("w-14 h-14 flex items-center justify-center ", className);
 
   return (
     <div {...props} className={classes}>
-      {getFileTypeIcon(file, fileType, fileThumbnailClassName)}
+      {getFileTypeIcon(file, fileType, fileThumbnailClassName, objectFit)}
     </div>
   );
 }

@@ -1,11 +1,12 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
+import React from "react";
 
-import { type DeviceLogWithContent } from "@/app/(admin)/sn-lookup/use-log";
 import { createColumnHelper } from "@/components/data-table";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import {
+  DeviceLog,
   toDeviceLogsModerationText,
   toDeviceLogSourceText,
   toDeviceLogTypeText,
@@ -14,13 +15,12 @@ import {
 import { UserInfoDrawer } from "./user-info-drawer";
 
 interface PayloadViewerProps {
-  log: DeviceLogWithContent;
+  log: DeviceLog;
 }
 
 function PayloadViewer({ log }: PayloadViewerProps) {
   const formatJSON = (jsonString: string) => {
     try {
-
       const obj = JSON.parse(jsonString);
       return JSON.stringify(obj, null, 2);
     } catch {
@@ -37,7 +37,7 @@ function PayloadViewer({ log }: PayloadViewerProps) {
         </div>
       </DialogTrigger>
       <DialogContent>
-        <pre className="max-h-[60vh] overflow-auto rounded-lg bg-gray-100 p-4 text-sm">
+        <pre className="bg-background max-h-[60vh] overflow-auto rounded-lg p-4 text-sm">
           {log.payload ? formatJSON(log.payload) : ""}
         </pre>
       </DialogContent>
@@ -45,7 +45,7 @@ function PayloadViewer({ log }: PayloadViewerProps) {
   );
 }
 
-const columnHelper = createColumnHelper<DeviceLogWithContent>();
+const columnHelper = createColumnHelper<DeviceLog>();
 
 export const getLogColumns = () => [
   columnHelper.accessor("id", {
@@ -63,8 +63,17 @@ export const getLogColumns = () => [
       toDeviceLogTypeText(row.original.type) || row.original.type,
   }),
   columnHelper.accessor("userId", {
-    header: "所属用户",
-    cell: ({ row }) => <UserInfoDrawer userId={row.original.userIds?.[0]} />,
+    header: "相关用户",
+    cell: ({ row }) => (
+      <div className="flex">
+        {row.original.userIds?.map((userId, index, array) => (
+          <React.Fragment key={`${index + 1}`}>
+            <UserInfoDrawer key={index} userId={userId} />
+            {index < array.length - 1 && <span>，</span>}
+          </React.Fragment>
+        ))}
+      </div>
+    ),
   }),
   columnHelper.accessor("source", {
     header: "来源",
@@ -75,12 +84,12 @@ export const getLogColumns = () => [
     header: "是否敏感",
     cell: ({ row }) => toDeviceLogsModerationText(row.original),
   }),
-  columnHelper.accessor("content", {
+  columnHelper.accessor("contentTranslated", {
     header: "操作内容",
     cell: ({ row }) => {
       const log = row.original;
-      if (log.content) {
-        return log.content;
+      if (log.contentTranslated) {
+        return log.contentTranslated;
       }
       return <PayloadViewer log={log} />;
     },

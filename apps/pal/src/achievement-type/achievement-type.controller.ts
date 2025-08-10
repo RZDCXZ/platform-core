@@ -24,9 +24,9 @@ import { Response } from "express";
 
 import { errCodes } from "src/common";
 
+import { ListAchievementTypeQuery } from "@repo/shared-module/achievement-type/dto/list-achievement-type.dto";
 import { AchievementTypeService } from "./achievement-type.service";
 import { CreateAchievementTypeDto } from "./dto/create-achievement-type.dto";
-import { ListAchievementTypeQuery } from "./dto/list-achievement-type.dto";
 import { UpdateAchievementTypeDto } from "./dto/update-achievement-type.dto";
 import { AchievementType } from "./entities/achievement-type.entity";
 

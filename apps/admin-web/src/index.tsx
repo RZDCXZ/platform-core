@@ -11,7 +11,7 @@ import App from './app';
 
 import './app.css';
 
-import reportWebVitals from './reportWebVitals';
+import reportWebVitals from './report-web-vitals';
 
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 

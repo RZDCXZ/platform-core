@@ -221,3 +221,9 @@ export interface DeviceGiftCard {
   createBy?: string;
   updateBy?: string;
 }
+
+export interface GetDeviceGiftCardData {
+  path: {
+    searchCriteria: string;
+  };
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -166,7 +166,11 @@ export function BatchProgressModal({
             disabled={progress.processing}
             type="button"
           >
-            <Check size={16} />
+            {progress.processing ? (
+              <Loader2 className="animate-spin" size={16} />
+            ) : (
+              <Check size={16} />
+            )}
             完成
           </Button>
         </DialogFooter>

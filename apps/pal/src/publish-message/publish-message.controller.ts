@@ -19,7 +19,8 @@ import {
 import { Queue } from "bull";
 import { Response } from "express";
 
-import { RequestWithPassport } from "src/auth";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+
 import {
   ACTION_PUBLISH_MSG_FOLLOW_UP,
   JOB_PUBLISH_MSG_FOLLOW_UP,

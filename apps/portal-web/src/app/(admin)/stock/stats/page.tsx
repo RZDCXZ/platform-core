@@ -58,7 +58,6 @@ export default async function StockStatsPage(props: {
           active: true,
         },
       ]}
-      title="库存状态概览"
     >
       <StockStatsProvider
         latestState={latestState}

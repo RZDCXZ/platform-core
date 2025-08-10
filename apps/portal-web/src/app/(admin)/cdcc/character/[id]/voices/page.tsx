@@ -9,7 +9,6 @@ import type { SearchParamsType } from "@/types/search";
 import {
   getCharacterName,
   listAccessPoliciesWithVoice,
-  listAllTTSModels,
   listAllVoiceWithPolicy,
 } from "./action";
 import { VoiceProvider } from "./use-voices";
@@ -45,7 +44,6 @@ async function VoiceListPage(props: {
   );
   const { data: characterName = "" } = await getCharacterName(params.id);
 
-  const { data: ttsModels = [] } = await listAllTTSModels({});
   const { data: accessPolicies = [] } = await listAccessPoliciesWithVoice([
     params.id,
   ]);
@@ -55,7 +53,7 @@ async function VoiceListPage(props: {
         breadCrumbItems={[
           {
             label: "角色数字内容配置",
-            active: true,
+            path: routes.apps.cdcc.index.path,
           },
           {
             label: "角色列表",
@@ -66,14 +64,12 @@ async function VoiceListPage(props: {
             active: true,
           },
         ]}
-        title="声音配置"
       />
       <VoiceProvider
         accessPolicies={accessPolicies}
         characterName={characterName}
         voices={voiceResp.data?.result || []}
         characterId={params.id}
-        ttsModels={ttsModels}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={

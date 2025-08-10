@@ -4,9 +4,17 @@ import { MongooseModule } from "@nestjs/mongoose";
 
 import { JOB_DEVICE_GEN_RECORD } from "src/config/constants";
 import { DeviceModule } from "src/device/device.module";
-import { DeviceMfrModule } from "src/device-mfr";
-import { DeviceSellerModule } from "src/device-seller";
-import { DeviceSeriesModule } from "src/device-series";
+import { DeviceMfr, DeviceMfrModule, DeviceMfrSchema } from "src/device-mfr";
+import {
+  DeviceSeller,
+  DeviceSellerModule,
+  DeviceSellerSchema,
+} from "src/device-seller";
+import {
+  DeviceSeries,
+  DeviceSeriesModule,
+  DeviceSeriesSchema,
+} from "src/device-series";
 import {
   MIITLicense,
   MIITLicenseSchema,
@@ -30,6 +38,18 @@ import {
       {
         name: MIITLicense.name,
         schema: MIITLicenseSchema,
+      },
+      {
+        name: DeviceSeries.name,
+        schema: DeviceSeriesSchema,
+      },
+      {
+        name: DeviceMfr.name,
+        schema: DeviceMfrSchema,
+      },
+      {
+        name: DeviceSeller.name,
+        schema: DeviceSellerSchema,
       },
     ]),
     BullModule.registerQueue({

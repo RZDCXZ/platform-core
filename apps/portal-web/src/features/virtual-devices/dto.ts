@@ -12,6 +12,8 @@ export function toVirtualDeviceWithChar(
     avatar: virtualDeviceWithChar.avatar,
     bindAt: virtualDeviceWithChar.bindAt,
     characterId: virtualDeviceWithChar.characterId,
+    chatSettings: virtualDeviceWithChar.chatSettings,
+    privacySettings: virtualDeviceWithChar.privacySettings,
     child: virtualDeviceWithChar.child,
     familyMembers: virtualDeviceWithChar.familyMembers,
     miTheory: virtualDeviceWithChar.miTheory,

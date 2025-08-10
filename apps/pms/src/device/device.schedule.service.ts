@@ -13,9 +13,9 @@ import {
 } from "@haivivi/portal-sdk-ts-fetch";
 import { Injectable } from "@nestjs/common";
 import dayjs from "@repo/ts-utils/dayjs";
+import { excelStreamingReader } from "@repo/ts-utils/excel";
 
 import { settings } from "src/config";
-import { excelStreamingReader } from "src/lib/excel/streaming-reader";
 import { getObjectStream, headObject, mutiload } from "src/lib/s3";
 
 import { DeviceService } from "./device.service";

@@ -13,12 +13,16 @@ export const getVoiceColumns = ({
   onSetPolicy,
   canPublish,
 }: VoiceColumnsProps) => [
-  columnHelper.accessor("id", {
-    header: "声音 ID",
-    cell: ({ row }) => row.original.id.slice(-6),
-  }),
   columnHelper.accessor("name", {
     header: "声音名称",
+    meta: {
+      fixed: "left",
+    },
+  }),
+  columnHelper.accessor("id", {
+    header: "声音 ID",
+    size: 216,
+    cell: ({ row }) => row.original.id.slice(-6),
   }),
   columnHelper.accessor("showcaseAudio", {
     header: "演示音频",
@@ -26,11 +30,10 @@ export const getVoiceColumns = ({
       row.original.showcaseAudio ? (
         <FilePreview
           file={row.original.showcaseAudio}
-          className="h-11 w-11 rounded"
+          className="rounded"
         />
       ) : null,
   }),
-
   columnHelper.accessor("voicer", {
     header: "声音作者",
   }),
@@ -38,7 +41,11 @@ export const getVoiceColumns = ({
     header: "声音模型",
   }),
   columnHelper.accessor("accessPolicy", {
-    header: "上架",
+    header: "已上架",
+    size: 72,
+    meta: {
+      fixed: "right",
+    },
     cell: ({ row }) => (
       <Switch
         checked={!!row.original.accessPolicy}

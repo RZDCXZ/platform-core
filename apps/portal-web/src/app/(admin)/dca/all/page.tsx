@@ -1,17 +1,16 @@
 import { lodash } from "@repo/ts-utils/lodash";
 
-import { DigitalContentDraftProvider } from "@/app/(admin)/dca/all/use-digital-content-draft";
-import type { ListDigitalContentDraftQuery } from "@/features/digital-content-draft";
-import type { SearchParamsType } from "@/types/search";
-
 import {
   listAllUsersByPartner,
   listDigitalContentDraftsAction,
-} from "./action";
-import { AllDcaDetailDrawer } from "./all-dca-detail-drawer";
-import DcaSearch from "./dca-search";
-import { DcaTable } from "./dca-table";
-import { DcaUpdateAnnotation } from "./dca-update-annotation";
+} from "@/app/(admin)/dca/action";
+import { DcaSearch } from "@/app/(admin)/dca/components/dca-search";
+import { DcaTable } from "@/app/(admin)/dca/components/dca-table";
+import { DcaProvider } from "@/app/(admin)/dca/context";
+import { PageTitle } from "@/components/page-title";
+import type { ListDigitalContentDraftQuery } from "@/features/digital-content-draft";
+import { routes } from "@/lib/route";
+import type { SearchParamsType } from "@/types/search";
 
 import type { Metadata } from "next";
 
@@ -51,7 +50,19 @@ export default async function DcdListPage(props: {
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <DigitalContentDraftProvider
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "数字内容评审",
+            path: routes.apps.dca.index.path,
+          },
+          {
+            label: "全部评审",
+            active: true,
+          },
+        ]}
+      />
+      <DcaProvider
         digitalContentDrafts={digitalContentDraftRes.data?.result ?? []}
         users={users?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -66,10 +77,8 @@ export default async function DcdListPage(props: {
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <DcaSearch />
           <DcaTable />
-          <AllDcaDetailDrawer />
-          <DcaUpdateAnnotation />
         </div>
-      </DigitalContentDraftProvider>
+      </DcaProvider>
     </div>
   );
 }

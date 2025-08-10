@@ -1,6 +1,6 @@
 "use client";
 
-import { House } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -9,6 +9,7 @@ import { Logo } from "@/components/logo";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarHeader,
 } from "@/components/ui/sidebar";
 import { useApplicationContext } from "@/contexts/application";
@@ -47,24 +48,29 @@ function Leftbar({ children, darkLogo, lightLogo }: LeftbarProps) {
 
   return (
     <Sidebar className="border-r-[0.5px]! border-[#2222220D]">
-      <SidebarHeader className="p-0!">
+      <SidebarHeader className="p-2!">
         <Link
-          className="flex h-16 items-center justify-center"
+          className="flex h-12 items-center justify-start p-2 pl-0"
           href={routes.home.index.path}
         >
-          <Logo darkLogo={darkLogo} lightLogo={lightLogo} size={30} />
-        </Link>
-      </SidebarHeader>
-      <SidebarHeader className="px-5!">
-        <Link
-          href={routes.home.index.path}
-          className="flex items-center justify-start gap-2"
-        >
-          <House size={16} />
-          <span>返回 {scope}</span>
+          <Logo
+            darkLogo={darkLogo}
+            lightLogo={lightLogo}
+            size={32}
+            className="w-24"
+          />
         </Link>
       </SidebarHeader>
       <SidebarContent>{children}</SidebarContent>
+      <SidebarFooter className="p-2!">
+        <Link
+          href={routes.home.index.path}
+          className="flex items-center justify-start p-2"
+        >
+          <ChevronLeft size={20} />
+          <span className="text-sm font-semibold leading-5">返回 {scope}</span>
+        </Link>
+      </SidebarFooter>
     </Sidebar>
   );
 }

@@ -1,6 +1,9 @@
 import { IsOptional, IsString } from "class-validator";
 
-import { IsValidDateString, IsValidTimezone } from "src/common/validate";
+import {
+  IsValidDateString,
+  IsValidTimezone,
+} from "@repo/shared-module/common/validate";
 
 export class CharDailyRankAggQuery {
   // 起始时间大于

@@ -43,14 +43,13 @@ export default async function BulkCreateResourcePage(props: {
           },
           {
             label: "标签",
-            active: true,
+            path: routes.apps.resourceLabels.show.path(params.id),
           },
           {
             label: "批量新建资源",
             active: true,
           },
         ]}
-        title="批量新建资源"
       />
       <div className="flex grow flex-col gap-y-6 overflow-hidden">
         <BulkCreateResourceProvider id={id} label={resourceLabel}>

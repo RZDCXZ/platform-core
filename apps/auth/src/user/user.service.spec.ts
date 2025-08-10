@@ -6,7 +6,7 @@ import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
 import { JOB_SYNC_RECIPIENT } from "src/config/constants";
-import { aesDecrypt, aesEncrypt } from "src/lib/crypt";
+import { aesDecrypt, aesEncrypt } from "@repo/ts-utils/crypt";
 import { NamespaceService } from "src/namespace/namespace.service";
 
 import { CreateUserDto } from "./dto/create-user.dto";
@@ -320,7 +320,7 @@ describe("UserService", () => {
   describe("encrypt and decrypt phone", () => {
     it("encrypted phone should remain consistent", async () => {
       const phone = mockUser.phone;
-      const cipher = aesEncrypt(phone);
+      const cipher = aesEncrypt(phone, settings.crypto.secret, settings.crypto.salt);
       const user = await service.create(mockUser);
       const encryptedPhone = (await service.get(user.id)).phoneEncrypted;
       expect(cipher).toBe(encryptedPhone);
@@ -331,7 +331,7 @@ describe("UserService", () => {
       const phone = mockUser.phone;
       const user = await service.create(mockUser);
       const encryptedPhone = (await service.get(user.id)).phoneEncrypted;
-      const decryptedPhone = aesDecrypt(encryptedPhone);
+      const decryptedPhone = aesDecrypt(encryptedPhone, settings.crypto.secret, settings.crypto.salt);
       expect(decryptedPhone).toBe(phone);
     });
   });

@@ -31,6 +31,7 @@ import {
   VirtualDeviceService,
 } from "src/virtual-device";
 
+import { randomDigits } from "@repo/ts-utils/helpers";
 import { CreateGearCheckInRecordDto } from "./dto/create-gear-check-in-record.dto";
 import {
   GearCheckInRecord,
@@ -214,6 +215,7 @@ describe("GearCheckInRecordService", () => {
         id: new ObjectId().toString(),
         gearId,
         userScope: "scope",
+        digitalId: randomDigits(8),
       }).save();
 
       const toBeCreated: CreateGearCheckInRecordDto = {
@@ -241,6 +243,7 @@ describe("GearCheckInRecordService", () => {
         id: new ObjectId().toString(),
         gearId,
         userScope: "scope",
+        digitalId: randomDigits(8),
       }).save();
 
       const toBeCreated: CreateGearCheckInRecordDto = {
@@ -277,6 +280,7 @@ describe("GearCheckInRecordService", () => {
         id: new ObjectId().toString(),
         gearId,
         userScope: "scope",
+        digitalId: randomDigits(8),
       }).save();
 
       const toBeCreated: CreateGearCheckInRecordDto = {
@@ -312,6 +316,7 @@ describe("GearCheckInRecordService", () => {
         id: new ObjectId().toString(),
         gearId,
         userScope: "scope",
+        digitalId: randomDigits(8),
       }).save();
 
       const toBeCreated: CreateGearCheckInRecordDto = {
@@ -335,6 +340,7 @@ describe("GearCheckInRecordService", () => {
         id: new ObjectId().toString(),
         gearId,
         userScope: "scope",
+        digitalId: randomDigits(8),
       }).save();
 
       const toBeCreated: CreateGearCheckInRecordDto = {

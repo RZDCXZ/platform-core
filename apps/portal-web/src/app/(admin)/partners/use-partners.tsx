@@ -1,12 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import type { SortingState } from "@/components/data-table";
 import { type Partner } from "@/features/partner";
-import { generateQueryString, sortingStateToString } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
 
 import { deletePartnerById } from "./action";
@@ -27,26 +25,15 @@ const useHook = ({
   total,
 }: HookProp) => {
   const toaster = useToast();
-  const router = useRouter();
   const [partnerToBeDelete, setPartnerToBeDelete] = useState<Partner>();
 
-  const handlePageChange = (index: number, size: number) => {
-    const queryString = generateQueryString({
-      pageIndex: index,
-      pageSize: size,
-      sort: sorting,
-    });
-    router.push(`?${queryString}`);
-  };
+  const searchList = useSearchList({
+    defaultValues: {},
+    pageSize,
+    pageIndex,
+    sorting,
+  });
 
-  const handleSortChange = (sortingState: SortingState) => {
-    const queryString = generateQueryString({
-      pageIndex: 0,
-      pageSize,
-      sort: sortingStateToString(sortingState),
-    });
-    router.push(`?${queryString}`);
-  };
   const showDeletePartnerConfirmation = (id?: Partner["id"]) => {
     if (id) {
       setPartnerToBeDelete(partners.find(({ id: cId }) => cId === id));
@@ -68,12 +55,12 @@ const useHook = ({
 
   return {
     partners,
-    handlePageChange,
-    handleSortChange,
+    handlePageChange: searchList.handlePageChange,
+    handleSortChange: searchList.handleSortChange,
     total,
-    pageIndex,
-    pageSize,
-    sorting,
+    pageIndex: searchList.pageIndex,
+    pageSize: searchList.pageSize,
+    sorting: searchList.sorting,
     partnerToBeDelete,
     showDeletePartnerConfirmation,
     handleDeletePartner,

@@ -32,11 +32,11 @@ function ThemeToggleButton(props: React.ComponentProps<typeof Button>) {
           aria-label="Theme toggler"
           variant="outline"
           className={cn(
-            "focus-visible:border-border size-12 rounded-full border bg-transparent shadow-none focus-visible:ring-0",
+            "focus-visible:border-border size-10 rounded-full border bg-transparent shadow-none focus-visible:ring-0",
             className,
           )}
         >
-          {resolvedTheme === "light" ? <Sun size={20} /> : <Moon size={20} />}
+          {resolvedTheme === "light" ? <Sun size={18} /> : <Moon size={18} />}
           <span className="sr-only">Toggle theme</span>
         </Button>
       </DropdownMenuTrigger>

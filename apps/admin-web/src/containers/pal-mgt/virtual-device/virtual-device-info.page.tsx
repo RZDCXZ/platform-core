@@ -148,41 +148,41 @@ const VirtualDeviceInfoPage: React.FC = () => {
           labelStyle={{ color: 'rgba(0,0,0,0.45)', marginRight: 4 }}
           contentStyle={{ color: 'rgba(0,0,0,0.88)' }}
         >
-          <Descriptions.Item label="回复使用的语言">
+          <Descriptions.Item label="回复使用语言">
             {get(virtualDevice, 'chatSettings.replyLanguage', '--')}
           </Descriptions.Item>
-          <Descriptions.Item label="回复的速度系数">
+          <Descriptions.Item label="回复速度系数">
             {get(virtualDevice, 'chatSettings.replySpeedFactor', '--')}
           </Descriptions.Item>
-          <Descriptions.Item label="自动检索互联网">
+          <Descriptions.Item label="连网搜索开启状态">
             {virtualDevice.chatSettings?.automaticSearchInternet === undefined
               ? '--'
               : virtualDevice.chatSettings?.automaticSearchInternet
                 ? '是'
                 : '否'}
           </Descriptions.Item>
-          <Descriptions.Item label="语音可以点播音频">
+          <Descriptions.Item label="语音点播音频">
             {virtualDevice.chatSettings?.voicePlayAudio === undefined
               ? '--'
               : virtualDevice.chatSettings?.voicePlayAudio
                 ? '是'
                 : '否'}
           </Descriptions.Item>
-          <Descriptions.Item label="语音可以点播专辑">
+          <Descriptions.Item label="语音点播专辑">
             {virtualDevice.chatSettings?.voicePlayAlbum === undefined
               ? '--'
               : virtualDevice.chatSettings?.voicePlayAlbum
                 ? '是'
                 : '否'}
           </Descriptions.Item>
-          <Descriptions.Item label="语音可以切换角色">
+          <Descriptions.Item label="语音切换角色">
             {virtualDevice.chatSettings?.voiceSwitchCharacter === undefined
               ? '--'
               : virtualDevice.chatSettings?.voiceSwitchCharacter
                 ? '是'
                 : '否'}
           </Descriptions.Item>
-          <Descriptions.Item label="语音可以切换聊天主题">
+          <Descriptions.Item label="语音切换聊天主题">
             {virtualDevice.chatSettings?.voiceSwitchChatTopic === undefined
               ? '--'
               : virtualDevice.chatSettings?.voiceSwitchChatTopic
@@ -196,14 +196,14 @@ const VirtualDeviceInfoPage: React.FC = () => {
                 ? '是'
                 : '否'}
           </Descriptions.Item>
-          <Descriptions.Item label="自动修改回复参数">
+          <Descriptions.Item label="语音控制修改回复参数">
             {virtualDevice.chatSettings?.autoChangeReplyParams === undefined
               ? '--'
               : virtualDevice.chatSettings?.autoChangeReplyParams
                 ? '是'
                 : '否'}
           </Descriptions.Item>
-          <Descriptions.Item label="语音自动更新使用者的信息">
+          <Descriptions.Item label="语音自动更新使用者信息">
             {virtualDevice.chatSettings?.autoUpdateSpeakerInfo === undefined
               ? '--'
               : virtualDevice.chatSettings?.autoUpdateSpeakerInfo

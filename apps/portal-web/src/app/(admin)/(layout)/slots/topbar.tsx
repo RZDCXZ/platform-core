@@ -33,11 +33,11 @@ function Topbar({ className, avatar, name, scope }: ITopbarProps) {
   return (
     <div
       className={cn(
-        "topbar-wrapper bg-sidebar! min-h-[64px]! px-4! py-2! border-b-[0.5px]! z-10 flex items-center justify-between border-[#2222220D]",
+        "topbar-wrapper bg-sidebar! min-h-[64px]! px-6! py-2! border-b-[0.5px]! z-10 flex items-center justify-between border-[#2222220D]",
         className,
       )}
     >
-      <div className="flex h-9 items-center justify-start gap-1.5">
+      <div className="flex h-9 items-center justify-start gap-2">
         <Button
           data-sidebar="trigger"
           data-slot="sidebar-trigger"
@@ -75,7 +75,7 @@ function Topbar({ className, avatar, name, scope }: ITopbarProps) {
           </div>
         )}
       </div>
-      <div className="flex items-center justify-end gap-1.5">
+      <div className="flex items-center justify-end gap-2">
         <ThemeToggleButton color="ghost" size="sm" className="border-none" />
         {/* <NotificationButton /> */}
         <UserMenu avatar={avatar} name={name} scope={scope} />

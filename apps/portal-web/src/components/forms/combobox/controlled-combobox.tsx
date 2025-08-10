@@ -271,7 +271,7 @@ export function ControlledCombobox({
     }
 
     return (
-      <div className="flex flex-1 flex-wrap items-center gap-1">
+      <div className="flex flex-1 flex-wrap items-center gap-2">
         {/* 用于测量宽度的隐藏 span */}
         <span className="pointer-events-none invisible absolute h-0 overflow-hidden">
           {selectedOptions.map((opt, idx) => (
@@ -288,7 +288,7 @@ export function ControlledCombobox({
         {visibleTags.map((opt) => (
           <div
             key={opt.value}
-            className="bg-foreground/5 group flex items-center rounded px-1.5 py-0.5 text-xs"
+            className="bg-foreground/5 group flex items-center rounded px-2 py-0.5 text-xs"
             style={{
               backgroundColor: opt.color ? `${opt.color}1A` : "",
               color: opt.color || undefined,
@@ -297,7 +297,7 @@ export function ControlledCombobox({
           >
             {opt.label}
             <X
-              className="text-muted-foreground hover:text-destructive ml-1 h-3 w-3 flex-shrink-0 cursor-pointer opacity-60 group-hover:opacity-100"
+              className="text-muted-foreground hover:text-destructive ml-2 h-3 w-3 flex-shrink-0 cursor-pointer opacity-60 group-hover:opacity-100"
               onClick={(e) => {
                 handleRemoveTag(e, opt.value);
               }}
@@ -306,7 +306,7 @@ export function ControlledCombobox({
           </div>
         ))}
         {hiddenCount > 0 && (
-          <span className="text-muted-foreground text-xs">+{hiddenCount}</span>
+          <span className="text-muted-foreground">+{hiddenCount}</span>
         )}
       </div>
     );
@@ -329,12 +329,12 @@ export function ControlledCombobox({
         <div
           aria-expanded={open}
           className={cn(
-            "border-foreground/20 flex w-full min-w-0 cursor-pointer items-center justify-between gap-1 rounded-lg border-[1px] px-3 py-[7px] text-xs",
+            "border-foreground/20 flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border-[1px] px-3 py-[7px] text-xs",
             classNames,
           )}
         >
           <div
-            className="flex min-w-0 flex-1 flex-wrap items-center gap-1"
+            className="flex min-w-0 flex-1 flex-wrap items-center gap-2"
             ref={containerRef}
           >
             {multiple &&
@@ -344,7 +344,7 @@ export function ControlledCombobox({
             ) : (
               <span
                 className={cn(
-                  "block w-full max-w-full truncate text-xs",
+                  "block w-full max-w-full truncate",
                   placeholderClassName,
                 )}
               >
@@ -413,7 +413,7 @@ export function ControlledCombobox({
                 return (
                   <CommandItem
                     key={option.value}
-                    value={option.label}
+                    value={`${option.label}:${option.value}`}
                     disabled={option.disabled}
                     onSelect={() => {
                       void handleSelect(option.value);

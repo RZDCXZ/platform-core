@@ -1,4 +1,5 @@
 import type { AccessPolicy } from "@/features/access-policy";
+import { ShelfStatus } from "@/features/common/shelf";
 export interface TtsModel {
   secrets: string;
   name: string;
@@ -75,7 +76,7 @@ export interface ListTTSModelsQuery {
 
 export interface ListVoiceWithAccessPolicyQuery extends ListVoiceQuery {
   scope?: string[];
-  status?: string; // 上下架状态
+  status?: ShelfStatus; // 上下架状态
 }
 export interface VoiceWithAccessPolicy extends Voice {
   accessPolicy?: AccessPolicy;

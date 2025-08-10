@@ -21,6 +21,7 @@ export const searchResourceSchema = z.object({
   name: z.string().optional(),
   labelIds: z.array(z.string()).optional(),
   contentTypeStart: z.string().optional(),
+  contentTypeNotStart: z.string().optional(),
   partnerId: z.string().optional(),
 });
 

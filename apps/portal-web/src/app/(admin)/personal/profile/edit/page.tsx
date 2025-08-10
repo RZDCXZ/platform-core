@@ -30,7 +30,6 @@ async function EditProfilePage() {
           active: true,
         },
       ]}
-      title="编辑个人信息"
       contentClassName="bg-transparent"
     >
       <EditUserProfileProvider myInfo={myInfo}>

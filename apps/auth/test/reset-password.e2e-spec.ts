@@ -9,7 +9,8 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AuthModule, JwtAuthGuard } from "src/auth";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
+import { AuthModule } from "src/auth";
 import { CaptchaModule, CaptchaPurpose, CaptchaService } from "src/captcha";
 import { Role } from "src/common";
 import { settings } from "src/config/settings";

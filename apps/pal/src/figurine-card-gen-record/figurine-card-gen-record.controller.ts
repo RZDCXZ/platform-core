@@ -22,7 +22,7 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { ByWhoInterceptor } from "src/auth/by-who.interceptor";
+import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { errCodes } from "src/common";
 
 import { CreateFigurineCardGenRecordDto } from "./dto/create-figurine-card-gen-record.dto";

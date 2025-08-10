@@ -3,8 +3,8 @@
 import { formatTime } from "@repo/ts-utils/helpers";
 import { PackageOpen } from "lucide-react";
 
-import { DataTable } from "@/components/data-table";
 import type { ColumnDef } from "@/components/data-table";
+import { DataTable } from "@/components/data-table";
 import {
   Description,
   DescriptionContent,
@@ -57,8 +57,12 @@ function PaymentCard({ payments }: { payments: Payment[] | undefined }) {
           title="会员变化记录"
         />
         {payments ? (
-          <DescriptionContent className="flex h-[300px] flex-col gap-6 overflow-auto px-5 pt-5">
-            <DataTable columns={columns} data={payments} showPagination />
+          <DescriptionContent className="flex flex-col gap-6">
+            <DataTable
+              columns={columns}
+              data={payments}
+              showPagination={payments.length > 10}
+            />
           </DescriptionContent>
         ) : (
           <div className="text-foreground/60 gap-4.5 min-h-50 flex flex-col items-center justify-center">

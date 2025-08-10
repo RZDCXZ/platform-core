@@ -31,7 +31,7 @@ async function CreateNamespacePage(props: {
         breadCrumbItems={[
           {
             label: "我的企业",
-            active: true,
+            path: routes.apps.partnerProfile.info.path,
           },
           {
             label: "用户管理",
@@ -42,7 +42,6 @@ async function CreateNamespacePage(props: {
             active: true,
           },
         ]}
-        title="创建部门"
       />
       <div className="mt-5">
         <CreateNamespaceProvider parent={searchParams.parent}>

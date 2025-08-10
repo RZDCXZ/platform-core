@@ -14,8 +14,24 @@ export const getChatTopicColumns = ({
   onSetPolicy,
   canPublish,
 }: ChatTopicColumnsProps) => [
+  columnHelper.accessor("title", {
+    header: "标题",
+    meta: {
+      fixed: "left",
+    },
+    cell: ({ row }) => (
+      <TextTruncate text={row.original.title} />
+    ),
+  }),
+  columnHelper.accessor("subtitle", {
+    header: "副标题",
+    cell: ({ row }) => (
+      <TextTruncate text={row.original.subtitle || ""} />
+    ),
+  }),
   columnHelper.accessor("id", {
     header: "聊天主题 ID",
+    size: 216,
   }),
   columnHelper.accessor("avatarUrl", {
     header: "聊天主题头像",
@@ -23,7 +39,7 @@ export const getChatTopicColumns = ({
       row.original.avatarUrl ? (
         <FilePreview
           file={row.original.avatarUrl}
-          className="rounded-full bg-transparent"
+          className="bg-transparent rounded"
         />
       ) : null,
   }),
@@ -33,24 +49,17 @@ export const getChatTopicColumns = ({
       row.original.coverImageUrl ? (
         <FilePreview
           file={row.original.coverImageUrl}
-          className="h-[44px] w-20 rounded-lg"
+          className="!w-auto rounded"
+          objectFit="contain"
         />
       ) : null,
   }),
-  columnHelper.accessor("title", {
-    header: "标题",
-    cell: ({ row }) => (
-      <TextTruncate maxLength={15} text={row.original.title} />
-    ),
-  }),
-  columnHelper.accessor("subtitle", {
-    header: "副标题",
-    cell: ({ row }) => (
-      <TextTruncate maxLength={15} text={row.original.subtitle || ""} />
-    ),
-  }),
   columnHelper.accessor("accessPolicy", {
     header: "已上架",
+    size: 72,
+    meta: {
+      fixed: "right",
+    },
     cell: ({ row }) => (
       <Switch
         checked={!!row.original.accessPolicy}

@@ -2,6 +2,7 @@ import { DeviceSeller } from '@haivivi/pms-sdk-ts';
 import { Link } from 'react-router-dom';
 
 import { AdColumnsType } from 'src/components/antd/ad-table';
+import { toLicenseTypeText } from 'src/features/device-seller';
 
 export const getDeviceSellerColumns: AdColumnsType<DeviceSeller> = [
   {
@@ -20,5 +21,11 @@ export const getDeviceSellerColumns: AdColumnsType<DeviceSeller> = [
     title: '销售渠道编号',
     dataIndex: 'sellerNo',
     ellipsis: true,
+  },
+  {
+    title: '许可证类型',
+    dataIndex: 'licenseType',
+    ellipsis: true,
+    render: (licenseType: string[]) => toLicenseTypeText(licenseType),
   },
 ];

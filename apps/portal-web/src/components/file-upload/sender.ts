@@ -2,14 +2,6 @@ import { type BatchItem, FILE_STATES, type UploadyProps } from "@rpldy/uploady";
 
 import { uploadFileWithTus } from "@/lib/upload/tus-upload";
 
-import { syncResourceAction } from "./action";
-
-interface UploadResult {
-  url: string;
-  name: string;
-  hash?: string;
-}
-
 export const send: UploadyProps["send"] = (
   items,
   endpoint,
@@ -26,8 +18,6 @@ export const send: UploadyProps["send"] = (
     const params = sendOptions.params || {};
     const dir = (params.dir || "") as string;
     const hashFile = (params.hashFile || false) as boolean;
-    const syncResource = (params.syncResource || false) as boolean;
-    const labelKeys = (params.labelKeys || "") as string;
 
     // 进度回调适配
     const progressCallback = onProgress
@@ -43,31 +33,17 @@ export const send: UploadyProps["send"] = (
       : undefined;
 
     try {
-      let uploadResult: UploadResult;
-      if (item.file instanceof File) {
-        uploadResult = await uploadFileWithTus({
-          file: item.file,
-          dir,
-          hashFile: hashFile || syncResource,
-          onProgress: progressCallback,
-          endpoint,
-        });
-
-        if (syncResource && uploadResult.hash) {
-          await syncResourceAction({
-            md5Metadata: uploadResult.hash,
-            name: uploadResult.name,
-            fileUrl: uploadResult.url,
-            contentType: item.file.type || "",
-            labelKeys,
-          });
-        }
-      } else {
-        uploadResult = {
-          url: item.url,
-          name: item.url.split("/").pop() || "",
-        };
+      if (item.state === FILE_STATES.ERROR || !(item.file instanceof File)) {
+        throw new Error("item cannot be processed");
       }
+
+      const uploadResult = await uploadFileWithTus({
+        file: item.file,
+        dir,
+        hashFile,
+        onProgress: progressCallback,
+        endpoint,
+      });
 
       return {
         status: 200,

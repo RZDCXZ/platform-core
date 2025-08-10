@@ -3,24 +3,33 @@
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PAGE_SIZE } from "@/app/(admin)/sn-lookup/constants";
 import { convertToLocalDateTime } from "@/app/(admin)/sn-lookup/helper";
-import type { DeviceLogWithContent } from "@/app/(admin)/sn-lookup/use-log";
 import { listDeviceSeriesByPolicy } from "@/app/(admin)/stock/action";
 import { settings } from "@/config/settings";
 import { getGearState } from "@/features/aiot";
 import { type Device, getDeviceBySn } from "@/features/device";
-import { listDeviceGiftCards } from "@/features/device-gift-card/service";
+import { getDeviceGiftCard, listDeviceGiftCards } from "@/features/device-gift-card/service";
 import type { DeviceGiftCard } from "@/features/device-gift-card/type";
 import type {
   DeviceLog,
-  DeviceLogPayload,
   DeviceLogType,
   ListDeviceLogsByTimelineQuery,
 } from "@/features/device-logs";
 import { listDeviceLogsByTimeline } from "@/features/device-logs";
+import {
+  FigurineCard,
+  getFigurineCard,
+  listFigurinesCard,
+} from "@/features/figurine-card";
 import type { Gear } from "@/features/gear";
-import { countProjectGears, getProjectGear } from "@/features/gear/service";
+import {
+  countProjectGears,
+  getProjectGear,
+  listProjectGears,
+} from "@/features/gear/service";
 import { getMembershipByUser, type Membership } from "@/features/memberships";
 import { listPayments, type Payment } from "@/features/payments";
+import { getPlan } from "@/features/plan";
+import { Plan } from "@/features/plan/type";
 import { listProducts, type Product } from "@/features/product";
 import type { SnInfo } from "@/features/sn";
 import { SerialNumber } from "@/features/sn";
@@ -33,6 +42,11 @@ import {
 import { makeAction } from "@/lib/action";
 import { permissions } from "@/lib/route";
 import type { IResponsePaginated } from "@/types/actions";
+
+export type DeviceGiftCardExtra = DeviceGiftCard & {
+  plan: Plan;
+  phone?: { dialingPrefix?: string; phoneNo?: string };
+};
 
 export interface CardsInfo {
   deviceInfo: Device | undefined;
@@ -55,7 +69,8 @@ export interface CardsInfo {
       }
     | undefined;
   snInfo: SnInfo | undefined;
-  deviceGiftCardInfo: DeviceGiftCard[] | undefined;
+  virtualDevice: VirtualDeviceWithChar | undefined;
+  deviceGiftCardInfo: DeviceGiftCardExtra[] | undefined;
 }
 
 export const getAllCardInfo = makeAction(
@@ -100,6 +115,7 @@ export const getAllCardInfo = makeAction(
             }
           : undefined,
         deviceGiftCardInfo: undefined,
+        virtualDevice: undefined,
       };
     }
 
@@ -161,10 +177,24 @@ export const getAllCardInfo = makeAction(
       : 0;
 
     // 获取设备礼品卡信息
-    const deviceGiftCardInfo = await listDeviceGiftCards({
-      sn,
-      _limit: 1000,
-    }).catch(() => ({}) as IResponsePaginated<DeviceGiftCard>);
+    const deviceGiftCard = (
+      await listDeviceGiftCards({
+        sn,
+        _limit: 1000,
+      }).catch(() => ({}) as IResponsePaginated<DeviceGiftCard>)
+    ).result;
+
+    const deviceGiftCardInfo: DeviceGiftCardExtra[] = await Promise.all(
+      deviceGiftCard.map(async (card) => {
+        const { id } = card.campaign.freePlan;
+        const plan = await getPlan(id);
+        return {
+          ...card,
+          plan,
+          phone: { dialingPrefix: user?.dialingPrefix, phoneNo: user?.phone },
+        };
+      }),
+    );
 
     return {
       deviceInfo: device,
@@ -192,7 +222,8 @@ export const getAllCardInfo = makeAction(
             week: serialNumber.week,
           }
         : undefined,
-      deviceGiftCardInfo: deviceGiftCardInfo.result,
+      virtualDevice: virtualDevice,
+      deviceGiftCardInfo: deviceGiftCardInfo,
     };
   },
   {
@@ -289,7 +320,7 @@ export const listLogsAction = makeAction(
     datetime?: Date;
     limit?: number;
   }): Promise<{
-    logsWithContent: DeviceLogWithContent[];
+    deviceLogs: DeviceLog[];
     localDateTime?: string;
   }> => {
     // 获取当前用户信息
@@ -306,7 +337,7 @@ export const listLogsAction = makeAction(
       // 如果没有权限，返回空数据
       if (policy.data?.length === 0) {
         return {
-          logsWithContent: [],
+          deviceLogs: [],
           localDateTime: undefined,
         };
       }
@@ -325,21 +356,13 @@ export const listLogsAction = makeAction(
       type,
       limit: limit + 1,
       ...timeQuery,
+      withTranslation: true,
     });
-    const logsWithContent = await Promise.all(
-      deviceLogs.map(async (log) => {
-        const content = await toHumanReadableLog(log);
-        return {
-          ...log,
-          content,
-        };
-      }),
-    );
     const localDateTime = deviceLogs[0]?.createAt
       ? convertToLocalDateTime(deviceLogs[0].createAt)
       : undefined;
     return {
-      logsWithContent,
+      deviceLogs,
       localDateTime,
     };
   },
@@ -350,149 +373,202 @@ export const listLogsAction = makeAction(
   },
 );
 
-/**
- * 转换日志为可读文本
- */
-export const toHumanReadableLog = async (log: DeviceLog) => {
-  const results: string[] = [];
-  let data: DeviceLogPayload = {};
-
-  try {
-    if (log.payload) {
-      data = JSON.parse(log.payload) as DeviceLogPayload;
+export const listAccountLogsAction = makeAction(
+  async ({
+           userIds,
+           sort = "-createAt",
+           type,
+           datetime,
+           limit = PAGE_SIZE,
+         }: {
+    userIds?: string[];
+    sort?: ListDeviceLogsByTimelineQuery["sort"];
+    type?: DeviceLogType[];
+    datetime?: Date;
+    limit?: number;
+  }): Promise<{
+    deviceLogs: DeviceLog[];
+    localDateTime?: string;
+  }> => {
+    let timeQuery = {};
+    if (datetime) {
+      const isDesc = sort !== "createAt";
+      timeQuery = isDesc
+        ? { createAt_lt: datetime }
+        : { createAt_gt: datetime };
     }
-  } catch {
-    // ignore
-  }
+    const deviceLogs = await listDeviceLogsByTimeline({
+      userIds,
+      sort,
+      type,
+      limit: limit + 1,
+      ...timeQuery,
+      withTranslation: true,
+      withUserInfo: true,
+    });
+    const localDateTime = deviceLogs[0]?.createAt
+      ? convertToLocalDateTime(deviceLogs[0].createAt)
+      : undefined;
+    return {
+      deviceLogs,
+      localDateTime,
+    };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.sn.view],
+    },
+  },
+);
 
-  const logType = log.type as string;
+export const getDeviceGiftCardByCode = makeAction(
+  async (code: string) => {
+    const deviceGiftCard = await getDeviceGiftCard({
+      path: {
+        searchCriteria: `code:${code}`,
+      },
+    }).catch(() => undefined);
 
-  if (logType === "VD_UPDATED" && data.updateReq) {
-    const { updateReq } = data;
+    // 获取用户信息
+    const user = deviceGiftCard?.uid
+      ? await getUser(deviceGiftCard.uid).catch(() => undefined)
+      : undefined;
 
-    // 1. 切换角色
-    if (
-      "characterId" in updateReq &&
-      (updateReq.characterId === null ||
-        typeof updateReq.characterId === "string")
-    ) {
-      if (updateReq.characterId) {
-        results.push(`切换角色至 ${updateReq.characterId}`);
-      } else {
-        results.push("切换为默认角色");
-      }
-    }
+    // 获取plan信息
+    const plan = deviceGiftCard?.campaign?.freePlan?.id
+      ? await getPlan(deviceGiftCard.campaign.freePlan.id).catch(() => undefined)
+      : undefined;
 
-    // 2. 设置儿童信息
-    if (
-      "child" in updateReq &&
-      (updateReq.child === null || typeof updateReq.child === "string")
-    ) {
-      if (updateReq.child) {
-        results.push("设置使用者信息");
-      } else {
-        results.push("清除使用者信息");
-      }
-    }
+    // 设备礼品卡详情数据
+    const deviceGiftCardInfo = deviceGiftCard ? [{
+      campaignName: plan?.name,
+      expireAt: deviceGiftCard.campaign.expireAt,
+      useAt: deviceGiftCard.useAt,
+      phone: user?.phone,
+    }] : [];
 
-    // 3. 设置预设提示词
-    if (
-      "presetPrompts" in updateReq &&
-      (updateReq.presetPrompts === null ||
-        Array.isArray(updateReq.presetPrompts))
-    ) {
-      if (updateReq.presetPrompts && updateReq.presetPrompts.length > 0) {
-        results.push("设置预设提示词");
-      } else {
-        results.push("清除预设提示词");
-      }
-    }
+    return {
+      deviceGiftCardInfo,
+    };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.sn.view],
+    },
+  },
+);
 
-    // 4. 切换声音
-    if (
-      "voiceId" in updateReq &&
-      (updateReq.voiceId === null || typeof updateReq.voiceId === "string")
-    ) {
-      if (updateReq.voiceId) {
-        results.push(`设置自定义声音为 ${updateReq.voiceId}`);
-      } else {
-        results.push("清除自定义声音");
-      }
-    }
-
-    // 5. 设置提示词
-    if (
-      "prompt" in updateReq &&
-      (updateReq.prompt === null || typeof updateReq.prompt === "string")
-    ) {
-      if (updateReq.prompt) {
-        results.push("设置提示词");
-      } else {
-        results.push("清除提示词");
-      }
-    }
-
-    // 6. 设置头像
-    if (
-      "avatar" in updateReq &&
-      (updateReq.avatar === null || typeof updateReq.avatar === "string")
-    ) {
-      if (updateReq.avatar) {
-        results.push("设置头像");
-      } else {
-        results.push("清除头像");
-      }
-    }
-
-    // 7. 设置智能体名字
-    if (
-      "name" in updateReq &&
-      (updateReq.name === null || typeof updateReq.name === "string")
-    ) {
-      if (updateReq.name) {
-        results.push(`设置智能体名字为 ${updateReq.name}`);
-      } else {
-        results.push("清除智能体名字");
-      }
-    }
-
-    // 8. 设置智能体性别
-    if (
-      "gender" in updateReq &&
-      (updateReq.gender === null || typeof updateReq.gender === "string")
-    ) {
-      if (updateReq.gender) {
-        results.push(`设置智能体性别为 ${updateReq.gender}`);
-      } else {
-        results.push("清除智能体性别");
-      }
-    }
-  } else if (logType === "VD_BINDING_CHANGED" && "afterGearId" in data) {
-    if (data.afterGearId) {
-      // 9. 绑定设备
-      const { data: sn } = await getSnByGearId(data.afterGearId);
-      results.push(`绑定智能体至 ${sn}`);
-    } else if (data.prevGearId) {
-      // 10. 解绑设备
-      const { data: sn } = await getSnByGearId(data.prevGearId);
-      results.push(`解绑智能体与 ${sn}`);
-    }
-  } else if (logType === "AIOT_INPUT_MESSAGE") {
-    // 11. 用户说话
-    results.push(`用户说：${data.text}`);
-  } else if (
-    logType === "AIOT_OUTPUT_MESSAGE" ||
-    logType === "AITO_OUTPUT_MESSAGE"
-  ) {
-    // 12. AI 回复
-    results.push(`AI 回复：${data.text}`);
-  } else if (
-    logType === "AIOT_OUTPUT_COMMAND" ||
-    logType === "AITO_OUTPUT_COMMAND"
-  ) {
-    // 13. 语音指令
-    results.push(`${data.text}`);
-  }
-
-  return results.join("；");
+export type AccountSearchUserInfoType = {
+  user: User | undefined;
+  membership: Membership | null;
+  gears: Gear[];
+  virtualDeviceCount: number;
 };
+
+export interface AccountCardsInfo {
+  paymentsInfo: Payment[] | undefined;
+  userInfo: AccountSearchUserInfoType;
+  deviceGiftCardInfo: DeviceGiftCardExtra[] | undefined;
+  figurineCardsInfo: FigurineCard[] | undefined;
+}
+
+export const getAccountCardsInfo = makeAction(
+  async (account: string): Promise<AccountCardsInfo> => {
+    // 获取当前用户信息
+    const user = (await getUser(account)) as User;
+
+    const gears = await listProjectGears(`key:${settings.aiot.project.key}`, {
+      bindTo: user.id,
+      limit: 1000,
+    });
+    const virtualDeviceCount = await countVirtualDevices({
+      query: { uid: user.id },
+    });
+
+    // 获取会员信息
+    const paymentsInfo = (
+      await listPayments({
+        uid: user.id,
+        _limit: 1000,
+      }).catch(() => ({}) as IResponsePaginated<Payment>)
+    ).result;
+
+    // 获取用户的会员信息
+    const membership = await getMembershipByUser(user.id).catch(
+      () => ({}) as Membership,
+    );
+
+    // 获取设备礼品卡信息
+    const deviceGiftCard = (
+      await listDeviceGiftCards({
+        uid: user.id,
+        _limit: 1000,
+      }).catch(() => ({}) as IResponsePaginated<DeviceGiftCard>)
+    ).result;
+
+    const deviceGiftCardInfo: DeviceGiftCardExtra[] = await Promise.all(
+      deviceGiftCard.map(async (card) => {
+        const { id } = card.campaign.freePlan;
+        const plan = await getPlan(id);
+        return { ...card, plan };
+      }),
+    );
+    // 获取小塑像
+    const figurineCardsInfo = (
+      await listFigurinesCard({ useBy: user.id, limit: 1000 }).catch(
+        () => ({}) as IResponsePaginated<FigurineCard>,
+      )
+    ).result;
+
+    return {
+      userInfo: {
+        user,
+        membership,
+        gears,
+        virtualDeviceCount,
+      },
+      deviceGiftCardInfo,
+      paymentsInfo,
+      figurineCardsInfo,
+    };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.sn.viewAccount],
+    },
+  },
+);
+export const getFigurineCardByCode = makeAction(
+  async (code: string) => {
+    const figurineCard = await getFigurineCard({
+      path: {
+        searchCriteria: `code:${code}`,
+      },
+    }).catch(() => {
+      throw new Error("未找到该小塑像兑换卡");
+    });
+    // 获取用户信息
+    const user = figurineCard.useBy
+      ? await getUser(figurineCard.useBy).catch(() => undefined)
+      : undefined;
+    // 小塑像兑换卡详情
+    const figurineCardInfo = figurineCard
+      ? [
+          {
+            name: figurineCard?.figurine.character.name,
+            uftId: figurineCard.uftId,
+            useAt: figurineCard.useAt,
+            phone: user?.phone,
+          },
+        ]
+      : [];
+    return {
+      figurineCardInfo,
+    };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.sn.view],
+    },
+  },
+);

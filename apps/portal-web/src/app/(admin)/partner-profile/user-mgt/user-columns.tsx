@@ -3,9 +3,9 @@
 import { Eye, PenLine, Trash2 } from "lucide-react";
 import Link from "next/link";
 
-import { createColumnHelper } from "@/components/data-table";
+import { createColumnHelper } from "@/components/data-table-v2";
 import { PermissionGuard } from "@/components/permission-guard";
-import { Badge } from "@/components/ui/badge";
+import { SmartTagList } from "@/components/smart-tag-list";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -31,17 +31,17 @@ export const getUserColumns = ({
   }),
   columnHelper.accessor("roles", {
     header: "许可角色",
+    maxSize: 400,
     cell: ({ row }) => (
-      <div className="flex flex-wrap gap-3 py-4">
-        {row.original.roles?.map((role, index) => (
-          <Badge
-            className="!text-foreground rounded-lg"
-            variant="secondary"
-            key={`role-${index + 1}`}
-          >
-            {getRoleText(role)}
-          </Badge>
-        ))}
+      <div className="py-4">
+        <SmartTagList
+          tags={(row.original.roles || []).map((role) => ({
+            value: role,
+            label: getRoleText(role),
+          }))}
+          renderType="tag"
+          className="w-full"
+        />
       </div>
     ),
   }),

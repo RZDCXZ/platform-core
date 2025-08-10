@@ -1,14 +1,14 @@
 "use client";
 
-import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
+import { FormShelfStatusSelect } from "@/features/common/shelf";
 
 import { useChatTopic } from "./use-chat-topics";
 
 function ChatTopicSearchBar() {
-  const { reset, handleSearch, statusOptions, filterForm } = useChatTopic();
+  const { reset, handleSearch, filterForm } = useChatTopic();
 
   const searchColumns = [
     {
@@ -41,11 +41,9 @@ function ChatTopicSearchBar() {
       label: "上下架状态",
       name: "status",
       renderComponent: (
-        <FormCombobox
+        <FormShelfStatusSelect
           control={filterForm.control}
           name="status"
-          options={statusOptions}
-          placeholder="上下架状态"
           allowClear
           classNames="border-0 p-0"
         />

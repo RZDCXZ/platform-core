@@ -9,20 +9,22 @@ import { JwtModule } from "@nestjs/jwt";
 import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
 import { ScheduleModule } from "@nestjs/schedule";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import { RouteLoggerMiddleware } from "@repo/shared-module/common/route-logger.middleware";
 import memcachedStore from "cache-manager-memcached-store";
 import MemCache from "memcache-pp";
 
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import {
   AccessControlModule,
   PortalAccessControlGuard,
 } from "./access-control";
-import { AuthModule, JwtAuthGuard } from "./auth";
+import { AuthModule } from "./auth";
 import { AuthClientModule } from "./auth-client";
-import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
 import { settings } from "./config";
 import { DigitalContentDraftModule } from "./digital-content-draft";
 import { ERPSyncRecordModule } from "./erp-sync-record";
 import { HelloController } from "./hello.controller";
+import { LicenseImportRecordModule } from "./license-import-record";
 import { PartnerModule } from "./partner";
 import { PortalSettingsModule } from "./portal-settings";
 import { ResourceModule } from "./resource";
@@ -65,6 +67,7 @@ import { ResourcePolicyModule } from "./resource-policy";
     ResourcePolicyModule,
     ERPSyncRecordModule,
     DigitalContentDraftModule,
+    LicenseImportRecordModule,
   ],
   controllers: [HelloController],
   providers: [

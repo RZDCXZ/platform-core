@@ -22,7 +22,6 @@ function UpdatePasswordPage() {
           active: true,
         },
       ]}
-      title="修改密码"
     >
       <UpdatePassword />
     </PageContainer>

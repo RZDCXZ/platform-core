@@ -92,6 +92,7 @@
     "@repo/eslint-config": "workspace:*",
     "@repo/hey-api-config": "workspace:*",
     "@repo/jest-config": "workspace:*",
+    "@repo/shared-module": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/body-parser": "^1.19.5",
     "@types/cache-manager-memcached-store": "^3.0.3",

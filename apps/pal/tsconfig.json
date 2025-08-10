@@ -5,5 +5,5 @@
     "outDir": "./dist",
     "allowJs": true
   },
-  "include": ["src/**/*", "test/**/*"],
+  "include": ["src/**/*", "test/**/*", "../../packages/ts-utils/src/random"],
 }

@@ -1,3 +1,6 @@
+"use client";
+import React, { useRef, useEffect, useState } from "react";
+
 import {
   Tooltip,
   TooltipTrigger,
@@ -14,23 +17,61 @@ export interface TextTruncateProps {
 
 function TextTruncate({
   text,
-  maxLength = 15,
+  maxLength,
   suffix = "...",
   className,
   ...props
 }: TextTruncateProps) {
-  const truncated =
-    text && text.length > maxLength ? text.slice(0, maxLength) + suffix : text;
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <div {...props} className={cn("", className)}>
-          {truncated}
-        </div>
-      </TooltipTrigger>
-      <TooltipContent className="max-w-50">{text}</TooltipContent>
-    </Tooltip>
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [isTruncated, setIsTruncated] = useState(false);
+
+  useEffect(() => {
+    if (typeof maxLength === 'number' && maxLength > 0) return;
+    if (!contentRef.current) return;
+
+    const el = contentRef.current;
+    setIsTruncated(el.scrollHeight > el.offsetHeight + 1);
+  }, [text, maxLength]);
+
+  // 处理 maxLength 模式
+  if (typeof maxLength === 'number' && maxLength > 0) {
+    const isTruncatedByLength = text.length > maxLength;
+    const truncated = isTruncatedByLength ? text.slice(0, maxLength) + suffix : text;
+
+    const content = (
+      <div
+        className={cn("whitespace-nowrap overflow-hidden text-ellipsis", className)}
+        {...props}
+      >
+        {truncated}
+      </div>
+    );
+
+    return isTruncatedByLength ? (
+      <Tooltip>
+        <TooltipTrigger asChild>{content}</TooltipTrigger>
+        <TooltipContent className="max-w-[400px] whitespace-normal break-words">{text}</TooltipContent>
+      </Tooltip>
+    ) : content;
+  }
+
+  // 处理多行省略模式
+  const content = (
+    <div
+      ref={contentRef}
+      className={cn("line-clamp-2 whitespace-normal break-words text-sm", className)}
+      {...props}
+    >
+      {text}
+    </div>
   );
+
+  return isTruncated ? (
+    <Tooltip>
+      <TooltipTrigger asChild>{content}</TooltipTrigger>
+      <TooltipContent className="max-w-[400px] whitespace-normal break-words">{text}</TooltipContent>
+    </Tooltip>
+  ) : content;
 }
 
 TextTruncate.displayName = "TextTruncate";

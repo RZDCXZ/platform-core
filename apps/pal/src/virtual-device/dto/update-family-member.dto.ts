@@ -1,7 +1,1 @@
-import { PartialType, PickType } from "@nestjs/swagger";
-
-import { VdFamilyMemberDoc } from "../entities/virtual-device.entity";
-
-export class UpdateVdFamilyMemberDto extends PartialType(
-  PickType(VdFamilyMemberDoc, ["relationship"]),
-) {}
+export { UpdateVdFamilyMemberDto } from "@repo/shared-module/virtual-device/dto/update-family-member.dto";

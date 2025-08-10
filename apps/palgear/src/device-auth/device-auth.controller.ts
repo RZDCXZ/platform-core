@@ -47,10 +47,12 @@ import { plainToInstance } from "class-transformer";
 import { validate } from "class-validator";
 import getRawBody from "raw-body";
 
-import { Public, RequestWithPassport } from "src/auth";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+
 import { errCodes } from "src/common";
 import { settings } from "src/config";
 
+import { Public } from "@repo/shared-module/common/metadata";
 import { BindDeviceDto } from "./dto/bind-device.dto";
 import { ProjectSettings } from "./dto/project-settings.entity";
 import { RefreshTokenDto } from "./dto/refresh-token.dto";
@@ -88,7 +90,7 @@ export class DeviceAuthController {
     let virtualDevice;
     try {
       const virtualDeviceRes = await getVirtualDevice({
-        path: { virtualDeviceId: vid },
+        path: { searchCriteria: vid },
       });
       virtualDevice = virtualDeviceRes.data;
     } catch (error: any) {
@@ -368,7 +370,7 @@ export class DeviceAuthController {
     //2. 验证虚拟设备是否存在
     try {
       const virtualDeviceRes = await getVirtualDevice({
-        path: { virtualDeviceId: vid },
+        path: { searchCriteria: vid },
       });
       virtualDevice = virtualDeviceRes.data;
     } catch (error) {

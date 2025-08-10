@@ -13,11 +13,6 @@ export type AboutUsImage = {
 
 export type AboutUsPage = {
     /**
-     * 配图
-     */
-    image?: (AboutUsImage);
-    langCode: string;
-    /**
      * Entity id
      */
     id: string;
@@ -37,6 +32,11 @@ export type AboutUsPage = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 配图
+     */
+    image?: (AboutUsImage);
+    langCode: string;
 };
 
 export type AddBomDto = {
@@ -116,23 +116,6 @@ export type ApplicationMaterial = {
 
 export type ApplicationPage = {
     /**
-     * 扫描二维码
-     */
-    qr?: (ApplicationQr);
-    /**
-     * 下载地址
-     */
-    download?: (ApplicationDownload);
-    /**
-     * app图片素材
-     */
-    material?: (ApplicationMaterial);
-    /**
-     * 配图
-     */
-    image?: (ApplicationImage);
-    langCode: string;
-    /**
      * Entity id
      */
     id: string;
@@ -152,6 +135,23 @@ export type ApplicationPage = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 扫描二维码
+     */
+    qr?: (ApplicationQr);
+    /**
+     * 下载地址
+     */
+    download?: (ApplicationDownload);
+    /**
+     * app图片素材
+     */
+    material?: (ApplicationMaterial);
+    /**
+     * 配图
+     */
+    image?: (ApplicationImage);
+    langCode: string;
 };
 
 export type ApplicationQr = {
@@ -231,9 +231,9 @@ export type CreateDeviceDto = {
 };
 
 export type CreateDeviceGenRecordDto = {
-    seriesId?: string;
-    sellerId?: string;
-    mfrId?: string;
+    seriesId: string;
+    sellerId: string;
+    mfrId: string;
     /**
      * 生产批次
      */
@@ -264,7 +264,10 @@ export type CreateDeviceSellerDto = {
      * 销售渠道名称
      */
     sellerName: string;
+    licenseType?: 'MIIT';
 };
+
+export type licenseType = 'MIIT';
 
 export type CreateDeviceSeriesDto = {
     /**
@@ -390,6 +393,10 @@ export type CreateProductDto = {
      */
     capatibilities?: Array<(string)>;
     /**
+     * 保修天数
+     */
+    guaranteeDays?: number;
+    /**
      * 媒体资源
      */
     media?: (ProductMediaAssets);
@@ -436,6 +443,26 @@ export type Device = {
      * IMEI numbers associated with the device
      */
     imei?: Array<(string)>;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 设备唯一标识
      */
@@ -518,26 +545,6 @@ export type Device = {
      * 销售订单号
      */
     salesOrderNo?: Array<(string)>;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 /**
@@ -558,6 +565,26 @@ export type DeviceAggregateResult = {
 
 export type DeviceGenRecord = {
     status?: DeviceGenRecordStatus;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 生产商
      */
@@ -590,6 +617,11 @@ export type DeviceGenRecord = {
      * 保修天数
      */
     guaranteeDays?: number;
+};
+
+export type DeviceGenRecordStatus = 'DOING' | 'DONE' | 'ERROR';
+
+export type DeviceMfr = {
     /**
      * Entity id
      */
@@ -610,11 +642,6 @@ export type DeviceGenRecord = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type DeviceGenRecordStatus = 'DOING' | 'DONE' | 'ERROR';
-
-export type DeviceMfr = {
     /**
      * 生产商名称
      */
@@ -623,6 +650,9 @@ export type DeviceMfr = {
      * 生产商编号
      */
     mfrNo: number;
+};
+
+export type DeviceSeller = {
     /**
      * Entity id
      */
@@ -643,9 +673,6 @@ export type DeviceMfr = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type DeviceSeller = {
     /**
      * 销售渠道名称
      */
@@ -654,6 +681,10 @@ export type DeviceSeller = {
      * 销售渠道编号
      */
     sellerNo: number;
+    licenseType?: 'MIIT';
+};
+
+export type DeviceSeries = {
     /**
      * Entity id
      */
@@ -674,9 +705,6 @@ export type DeviceSeller = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type DeviceSeries = {
     /**
      * 系列模型名称
      */
@@ -697,26 +725,6 @@ export type DeviceSeries = {
      * 功能列表
      */
     capatibilities?: Array<(string)>;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type DeviceSeriesCountResult = {
@@ -739,8 +747,6 @@ export type FaqItem = {
 };
 
 export type FaqPage = {
-    content?: Array<FaqSection>;
-    langCode: string;
     /**
      * Entity id
      */
@@ -761,6 +767,8 @@ export type FaqPage = {
      * Entity updated by who
      */
     updateBy?: string;
+    content?: Array<FaqSection>;
+    langCode: string;
 };
 
 export type FaqSection = {
@@ -778,16 +786,6 @@ export type GetDeviceBySn = {
 
 export type GiztoyApplicationPage = {
     /**
-     * 扫描二维码
-     */
-    qr?: (ApplicationQr);
-    /**
-     * 下载地址
-     */
-    download?: (ApplicationDownload);
-    slogan?: string;
-    langCode: string;
-    /**
      * Entity id
      */
     id: string;
@@ -807,6 +805,16 @@ export type GiztoyApplicationPage = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 扫描二维码
+     */
+    qr?: (ApplicationQr);
+    /**
+     * 下载地址
+     */
+    download?: (ApplicationDownload);
+    slogan?: string;
+    langCode: string;
 };
 
 export type HealthCheckResult = {
@@ -836,11 +844,6 @@ export type HomeHero = {
 };
 
 export type HomePage = {
-    hero?: HomeHero;
-    feature?: HomeFeature;
-    app?: HomeApp;
-    comments?: Array<HomeComment>;
-    langCode: string;
     /**
      * Entity id
      */
@@ -861,6 +864,18 @@ export type HomePage = {
      * Entity updated by who
      */
     updateBy?: string;
+    hero?: HomeHero;
+    feature?: HomeFeature;
+    app?: HomeApp;
+    comments?: Array<HomeComment>;
+    langCode: string;
+};
+
+export type ImportMIITLicenseDto = {
+    /**
+     * License import record ID
+     */
+    licenseImportRecordId: string;
 };
 
 export type InboundDeviceDto = {
@@ -869,9 +884,32 @@ export type InboundDeviceDto = {
 
 export type Leads = {
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 邮箱
      */
     email?: string;
+};
+
+export type MarkdownContent = {
     /**
      * Entity id
      */
@@ -892,9 +930,6 @@ export type Leads = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type MarkdownContent = {
     /**
      * 文档名称
      */
@@ -903,6 +938,12 @@ export type MarkdownContent = {
      * 文档内容
      */
     content: string;
+};
+
+export type Material = {
+    type: MaterialType;
+    texture: MaterialTexture;
+    color: MaterialColor;
     /**
      * Entity id
      */
@@ -923,12 +964,6 @@ export type MarkdownContent = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type Material = {
-    type: MaterialType;
-    texture: MaterialTexture;
-    color: MaterialColor;
     /**
      * 是否归档
      */
@@ -966,26 +1001,6 @@ export type Material = {
      * 资源
      */
     resources: Array<MaterialResource>;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 /**
@@ -995,14 +1010,6 @@ export type MaterialColor = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' 
 
 export type MaterialResource = {
     /**
-     * 资源图片
-     */
-    url: string;
-    /**
-     * 资源文件名
-     */
-    name: string;
-    /**
      * Entity id
      */
     id: string;
@@ -1022,6 +1029,14 @@ export type MaterialResource = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 资源图片
+     */
+    url: string;
+    /**
+     * 资源文件名
+     */
+    name: string;
 };
 
 /**
@@ -1098,8 +1113,6 @@ export type OutboundDeviceDto = {
 };
 
 export type PrivacyPolicyPage = {
-    langCode: string;
-    markdownContent: MarkdownContent;
     /**
      * Entity id
      */
@@ -1120,9 +1133,31 @@ export type PrivacyPolicyPage = {
      * Entity updated by who
      */
     updateBy?: string;
+    langCode: string;
+    markdownContent: MarkdownContent;
 };
 
 export type Product = {
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 商品名
      */
@@ -1164,29 +1199,13 @@ export type Product = {
      */
     capatibilities?: Array<(string)>;
     /**
+     * 保修天数
+     */
+    guaranteeDays?: number;
+    /**
      * 媒体资源
      */
     media?: (ProductMediaAssets);
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type ProductCountResult = {
@@ -1198,8 +1217,6 @@ export type ProductDetail = {
 };
 
 export type ProductDetailPage = {
-    hero?: ProductDetail;
-    langCode: string;
     /**
      * Entity id
      */
@@ -1220,6 +1237,8 @@ export type ProductDetailPage = {
      * Entity updated by who
      */
     updateBy?: string;
+    hero?: ProductDetail;
+    langCode: string;
 };
 
 export type ProductMediaAssets = {
@@ -1273,6 +1292,26 @@ export type ProvisionDeviceResult = {
 
 export type Reseller = {
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 名称
      */
     name: string;
@@ -1300,6 +1339,9 @@ export type Reseller = {
      * 总出库数量
      */
     totalOutboundQty?: number;
+};
+
+export type Shop = {
     /**
      * Entity id
      */
@@ -1320,9 +1362,6 @@ export type Reseller = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type Shop = {
     /**
      * 语言编码
      */
@@ -1351,6 +1390,9 @@ export type Shop = {
      * 官方商城二维码
      */
     officialQr?: string;
+};
+
+export type StockSnapshot = {
     /**
      * Entity id
      */
@@ -1371,9 +1413,6 @@ export type Shop = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type StockSnapshot = {
     cutoffTime: Date;
     mfrNo: number;
     lotNo: string;
@@ -1390,10 +1429,11 @@ export type StockSnapshot = {
     refundOnly: number;
     usedAfterDestroyed: number;
     unAvailableStock: number;
-    /**
-     * Entity id
-     */
-    id: string;
+};
+
+export type StockState = {
+    status: DeviceStockStatus;
+    outboundType?: StockTxnOutboundType;
     /**
      * Entity created at when
      */
@@ -1402,19 +1442,6 @@ export type StockSnapshot = {
      * Entity updated at when
      */
     updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-};
-
-export type StockState = {
-    status: DeviceStockStatus;
-    outboundType?: StockTxnOutboundType;
     /**
      * 最近出入库记录
      */
@@ -1424,14 +1451,6 @@ export type StockState = {
      */
     reseller?: (Reseller);
     notes?: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
 };
 
 export type StockTrend = {
@@ -1451,6 +1470,26 @@ export type StockTxn = {
     method: StockTxnMethod;
     type: StockTxnType;
     status: StockTxnStatus;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 批量操作
      */
@@ -1484,26 +1523,6 @@ export type StockTxn = {
      */
     exceptions?: Array<StockTxnException>;
     notes?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type StockTxnApiRequest = {
@@ -1666,6 +1685,7 @@ export type UpdateDeviceSellerDto = {
      * 销售渠道名称
      */
     sellerName?: string;
+    licenseType?: 'MIIT';
 };
 
 export type UpdateDeviceSeriesDto = {
@@ -1804,6 +1824,10 @@ export type UpdateProductDto = {
      * 功能列表
      */
     capatibilities?: Array<(string)>;
+    /**
+     * 保修天数
+     */
+    guaranteeDays?: number;
     /**
      * 媒体资源
      */
@@ -1956,8 +1980,6 @@ export type UpsertUserAgreementPageDto = {
 };
 
 export type UserAgreementPage = {
-    langCode: string;
-    markdownContent: MarkdownContent;
     /**
      * Entity id
      */
@@ -1978,6 +2000,8 @@ export type UserAgreementPage = {
      * Entity updated by who
      */
     updateBy?: string;
+    langCode: string;
+    markdownContent: MarkdownContent;
 };
 
 export type HelloResponse = (HealthCheckResult);
@@ -2023,24 +2047,29 @@ export type ListDeviceGenRecordsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
-        /**
-         * 保修天数
-         */
-        guaranteeDays?: number;
         /**
          * 按id筛选
          */
         id?: Array<(string)>;
-        mfrId?: string;
-        sellerId?: string;
-        seriesId?: string;
         /**
-         * SKU是Stock Keeping Unit的缩写，即库存进出计量的基本单元，是分配给产品以便识别的唯一代码
+         * 生产商
          */
-        sku?: string;
+        mfrId?: Array<(string)>;
+        /**
+         * 销售渠道
+         */
+        sellerId?: Array<(string)>;
+        /**
+         * 系列
+         */
+        seriesId?: Array<(string)>;
+        /**
+         * sku
+         */
+        sku?: Array<(string)>;
         /**
          * 更新时间大于该时间
          */
@@ -2149,7 +2178,7 @@ export type ListDeviceSeriesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -2214,7 +2243,7 @@ export type CountDeviceSeriesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -2326,13 +2355,17 @@ export type ListDeviceSellersData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 许可证类型
+         */
+        licenseType?: 'MIIT';
         /**
          * 销售渠道名称
          */
@@ -2438,7 +2471,7 @@ export type ListDeviceMfrsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -2574,7 +2607,7 @@ export type ListDevicesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -2803,7 +2836,7 @@ export type AggregateDevicesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -3185,7 +3218,7 @@ export type ListResellerData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -3337,7 +3370,7 @@ export type ListMaterialsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -3541,7 +3574,7 @@ export type ListMiitLicensesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -3635,6 +3668,14 @@ export type DeleteMiitLicenseResponse = (void);
 
 export type DeleteMiitLicenseError = (unknown);
 
+export type ImportMiitLicensesData = {
+    body: ImportMIITLicenseDto;
+};
+
+export type ImportMiitLicensesResponse = (void);
+
+export type ImportMiitLicensesError = unknown;
+
 export type CreateProductData = {
     body: CreateProductDto;
 };
@@ -3682,7 +3723,7 @@ export type ListProductsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -3759,7 +3800,7 @@ export type CountProductData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -4092,19 +4133,19 @@ export type ListLeadsData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
-         * 订阅时间大于该时间
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 订阅时间大于等于该时间
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 订阅时间小于该时间
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 订阅时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -4200,19 +4241,19 @@ export type ListMarkdownContentsData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
-         * 订阅时间大于该时间
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 订阅时间大于等于该时间
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 订阅时间小于该时间
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 订阅时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -4348,7 +4389,7 @@ export type ListStockSnapshotData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         cutoffTime?: Date;
@@ -4447,14 +4488,14 @@ export type CreateDeviceGenRecordResponseTransformer = (data: any) => Promise<Cr
 export type DeviceGenRecordModelResponseTransformer = (data: any) => DeviceGenRecord;
 
 export const DeviceGenRecordModelResponseTransformer: DeviceGenRecordModelResponseTransformer = data => {
-    if (data?.genAt) {
-        data.genAt = new Date(data.genAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.genAt) {
+        data.genAt = new Date(data.genAt);
     }
     return data;
 };
@@ -4618,6 +4659,12 @@ export type CreateDeviceResponseTransformer = (data: any) => Promise<CreateDevic
 export type DeviceModelResponseTransformer = (data: any) => Device;
 
 export const DeviceModelResponseTransformer: DeviceModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
     if (data?.activateAt) {
         data.activateAt = new Date(data.activateAt);
     }
@@ -4629,12 +4676,6 @@ export const DeviceModelResponseTransformer: DeviceModelResponseTransformer = da
     }
     if (data?.statusUpdateAt) {
         data.statusUpdateAt = new Date(data.statusUpdateAt);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
     }
     return data;
 };
@@ -4690,14 +4731,14 @@ export type ListStockTxnResponseTransformer = (data: any) => Promise<ListStockTx
 export type StockTxnModelResponseTransformer = (data: any) => StockTxn;
 
 export const StockTxnModelResponseTransformer: StockTxnModelResponseTransformer = data => {
-    if (data?.completeAt) {
-        data.completeAt = new Date(data.completeAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.completeAt) {
+        data.completeAt = new Date(data.completeAt);
     }
     return data;
 };
@@ -4721,14 +4762,14 @@ export type CreateResellerResponseTransformer = (data: any) => Promise<CreateRes
 export type ResellerModelResponseTransformer = (data: any) => Reseller;
 
 export const ResellerModelResponseTransformer: ResellerModelResponseTransformer = data => {
-    if (data?.lastOutboundAt) {
-        data.lastOutboundAt = new Date(data.lastOutboundAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.lastOutboundAt) {
+        data.lastOutboundAt = new Date(data.lastOutboundAt);
     }
     return data;
 };
@@ -4778,17 +4819,17 @@ export const MaterialResourceModelResponseTransformer: MaterialResourceModelResp
 };
 
 export const MaterialModelResponseTransformer: MaterialModelResponseTransformer = data => {
-    if (data?.archiveAt) {
-        data.archiveAt = new Date(data.archiveAt);
-    }
-    if (Array.isArray(data?.resources)) {
-        data.resources.forEach(MaterialResourceModelResponseTransformer);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.archiveAt) {
+        data.archiveAt = new Date(data.archiveAt);
+    }
+    if (Array.isArray(data?.resources)) {
+        data.resources.forEach(MaterialResourceModelResponseTransformer);
     }
     return data;
 };
@@ -5113,14 +5154,14 @@ export const MarkdownContentModelResponseTransformer: MarkdownContentModelRespon
 };
 
 export const PrivacyPolicyPageModelResponseTransformer: PrivacyPolicyPageModelResponseTransformer = data => {
-    if (data?.markdownContent) {
-        MarkdownContentModelResponseTransformer(data.markdownContent);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.markdownContent) {
+        MarkdownContentModelResponseTransformer(data.markdownContent);
     }
     return data;
 };
@@ -5151,14 +5192,14 @@ export type ListUserAgreementContentsResponseTransformer = (data: any) => Promis
 export type UserAgreementPageModelResponseTransformer = (data: any) => UserAgreementPage;
 
 export const UserAgreementPageModelResponseTransformer: UserAgreementPageModelResponseTransformer = data => {
-    if (data?.markdownContent) {
-        MarkdownContentModelResponseTransformer(data.markdownContent);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.markdownContent) {
+        MarkdownContentModelResponseTransformer(data.markdownContent);
     }
     return data;
 };
@@ -5356,14 +5397,14 @@ export type ListStockSnapshotResponseTransformer = (data: any) => Promise<ListSt
 export type StockSnapshotModelResponseTransformer = (data: any) => StockSnapshot;
 
 export const StockSnapshotModelResponseTransformer: StockSnapshotModelResponseTransformer = data => {
-    if (data?.cutoffTime) {
-        data.cutoffTime = new Date(data.cutoffTime);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.cutoffTime) {
+        data.cutoffTime = new Date(data.cutoffTime);
     }
     return data;
 };

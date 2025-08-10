@@ -9,7 +9,7 @@ import { IsMongoId, IsOptional, IsString } from "class-validator";
 
 import { UpdateUserDto } from "./update-user.dto";
 import { QueryDto } from "../../common/query.dto";
-import { getSortParams } from "../../common/sortable";
+import { getSortParams } from "../../common/sort";
 import { UserBaseDoc } from "../entities/user.entity";
 
 const sortParams = getSortParams(UserBaseDoc);

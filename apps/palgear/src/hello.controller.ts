@@ -5,8 +5,7 @@ import {
   ApiProperty,
   ApiTags,
 } from "@nestjs/swagger";
-
-import { Public } from "./auth";
+import { Public } from "@repo/shared-module/common/metadata";
 
 class HealthCheckResult {
   @ApiProperty({

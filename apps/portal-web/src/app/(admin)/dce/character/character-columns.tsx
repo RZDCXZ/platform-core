@@ -32,7 +32,6 @@ export const getCharacterColumns = ({
   canDelete,
   canEdit,
   canView,
-  seriesOptions,
   tagOptions,
   genderOptions,
   typeOptions,
@@ -46,7 +45,6 @@ export const getCharacterColumns = ({
   canDelete: boolean;
   canEdit: boolean;
   canView: boolean;
-  seriesOptions: { label: string; value: number }[];
   tagOptions: { label: string; value: string; color: string }[];
   genderOptions: { label: string; value: string }[];
   typeOptions: { label: string; value: string }[];
@@ -91,7 +89,7 @@ export const getCharacterColumns = ({
         return (
           <div className="flex items-center justify-center">
             {asset?.url ? (
-              <FilePreview file={asset.url} className="size-11 rounded-full" />
+              <FilePreview file={asset.url} className="rounded" />
             ) : (
               <div className="text-foreground/35 flex size-[44px] items-center justify-center">
                 无
@@ -117,7 +115,7 @@ export const getCharacterColumns = ({
         return (
           <div className="flex items-center justify-center">
             {asset?.url ? (
-              <FilePreview file={asset.url} className="size-11 rounded-full" />
+              <FilePreview file={asset.url} className="rounded" />
             ) : (
               <div className="text-foreground/35 flex size-[44px] items-center justify-center">
                 无
@@ -143,7 +141,7 @@ export const getCharacterColumns = ({
         return (
           <div className="flex items-center justify-center">
             {asset?.url ? (
-              <FilePreview file={asset.url} className="size-11 rounded-full" />
+              <FilePreview file={asset.url} className="rounded" />
             ) : (
               <div className="text-foreground/35 flex size-[44px] items-center justify-center">
                 无
@@ -169,7 +167,7 @@ export const getCharacterColumns = ({
         return (
           <div className="flex items-center justify-center">
             {asset?.url ? (
-              <FilePreview file={asset.url} className="size-11 rounded-full" />
+              <FilePreview file={asset.url} className="rounded" />
             ) : (
               <div className="text-foreground/35 flex size-[44px] items-center justify-center">
                 无
@@ -274,7 +272,7 @@ export const getCharacterColumns = ({
     columnHelper.accessor("type", {
       id: "type",
       header: "角色类型",
-      size: 160,
+      size: 104,
       meta: { tabs: ["base-info"] },
       cell: ({ row, table }) => (
         <EditableCellCombobox
@@ -282,6 +280,7 @@ export const getCharacterColumns = ({
           editorProps={{
             options: typeOptions,
             searchAble: false,
+            classNames: "text-sm",
           }}
           rowIndex={row.index}
           schema={editCharacterSchema.shape.type}
@@ -291,44 +290,17 @@ export const getCharacterColumns = ({
         />
       ),
     }),
-    columnHelper.accessor("series", {
-      id: "series",
-      header: "系列",
-      size: 160,
-      meta: { tabs: ["base-info"] },
-      cell: ({ row, table }) => (
-        <EditableCellCombobox
-          columnId="series"
-          editorProps={{
-            options: seriesOptions,
-            classNames: "w-full",
-            multiple: true,
-            placeholder: "请选择系列",
-            searchAble: true,
-            createAble: true,
-            validateCreateValue: (inputValue: string): boolean =>
-              !isNaN(Number(inputValue)) && inputValue.trim() !== "",
-          }}
-          renderType="text"
-          rowIndex={row.index}
-          schema={editCharacterSchema.shape.series}
-          table={table}
-          updateField={handleUpdate}
-          value={row.original.series}
-        />
-      ),
-    }),
     columnHelper.accessor("gender", {
       id: "gender",
       header: "角色性别",
-      size: 120,
+      size: 104,
       meta: { tabs: ["base-info"] },
       cell: ({ row, table }) => (
         <EditableCellCombobox
           columnId="gender"
           editorProps={{
             options: genderOptions,
-            classNames: "w-full",
+            classNames: "w-full text-sm",
             placeholder: "请选择角色性别",
             searchAble: false,
           }}
@@ -343,7 +315,7 @@ export const getCharacterColumns = ({
     columnHelper.accessor("age", {
       id: "age",
       header: "角色年龄",
-      size: 120,
+      size: 104,
       meta: { tabs: ["base-info"] },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
@@ -438,7 +410,7 @@ export const getCharacterColumns = ({
     columnHelper.accessor("bgColor", {
       id: "bg-color",
       header: "背景色",
-      size: 160,
+      size: 136,
       meta: { tabs: ["base-info"] },
       cell: ({ row, getValue, table }) => (
         <EditableCellColorPicker
@@ -454,7 +426,7 @@ export const getCharacterColumns = ({
     columnHelper.accessor("intro", {
       id: "intro",
       header: "角色介绍",
-      size: 100,
+      size: 104,
       meta: { tabs: ["base-info"] },
       cell: ({ row, getValue, table }) => (
         <EditableCellTextarea
@@ -471,7 +443,7 @@ export const getCharacterColumns = ({
     columnHelper.accessor("story", {
       id: "story",
       header: "角色故事",
-      size: 100,
+      size: 104,
       meta: { tabs: ["base-info"] },
       cell: ({ row, getValue, table }) => (
         <EditableCellTextarea
@@ -488,7 +460,7 @@ export const getCharacterColumns = ({
     columnHelper.accessor("animator", {
       id: "animator",
       header: "作者信息",
-      size: 100,
+      size: 104,
       meta: { tabs: ["base-info"] },
       cell: ({ row, table }) => (
         <AuthorInfoEditCell
@@ -511,7 +483,7 @@ export const getCharacterColumns = ({
           dataFieldName="voice"
           editorProps={{
             options: voiceOptions,
-            classNames: "w-full w-[400px]!",
+            classNames: "w-full w-[400px]! text-sm",
             placeholder: "请选择声音",
             searchAble: true,
           }}
@@ -554,7 +526,7 @@ export const getCharacterColumns = ({
           dataFieldName="tunedLLM"
           editorProps={{
             options: tunedLlmOptions,
-            classNames: "w-full w-[400px]!",
+            classNames: "w-full w-[400px]! text-sm",
             placeholder: "请选择预训练大模型",
             searchAble: true,
           }}
@@ -572,14 +544,14 @@ export const getCharacterColumns = ({
     columnHelper.accessor("triggerCount", {
       id: "trigger-count",
       header: "触发器总数",
-      size: 160,
+      size: 120,
       meta: { tabs: ["trigger-info"] },
       cell: ({ cell }) => <>{cell.getValue()}</>,
     }),
     columnHelper.accessor("figurineCount", {
       id: "figurine-count",
       header: "小塑像总数",
-      size: 160,
+      size: 120,
       meta: { tabs: ["figurine-info"] },
       cell: ({ cell }) => <>{cell.getValue()}</>,
     }),

@@ -1,20 +1,14 @@
 "use client";
 
 import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
-import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
+import { FormTagSelect, FormTunedLlmSelect } from "@/features/character";
+import { FormShelfStatusSelect } from "@/features/common/shelf";
 
 function CharactersSearchBar() {
-  const {
-    reset,
-    handleSearch,
-    filterForm,
-    statusOptions,
-    tunedLlmOptions,
-    tagsOptions,
-  } = useCharacters();
+  const { reset, handleSearch, filterForm } = useCharacters();
 
   const searchColumns = [
     {
@@ -49,12 +43,11 @@ function CharactersSearchBar() {
       label: "标签",
       name: "tagIds",
       renderComponent: (
-        <FormCombobox
+        <FormTagSelect
           control={filterForm.control}
           multiple
           searchAble
           name="tagIds"
-          options={tagsOptions}
           placeholder="标签"
           allowClear
           classNames="border-0 p-0"
@@ -65,10 +58,9 @@ function CharactersSearchBar() {
       label: "大模型",
       name: "tunedLLMId",
       renderComponent: (
-        <FormCombobox
+        <FormTunedLlmSelect
           control={filterForm.control}
           name="tunedLLMId"
-          options={tunedLlmOptions}
           placeholder="大模型"
           allowClear
           searchAble
@@ -80,11 +72,9 @@ function CharactersSearchBar() {
       label: "上下架状态",
       name: "status",
       renderComponent: (
-        <FormCombobox
+        <FormShelfStatusSelect
           control={filterForm.control}
           name="status"
-          options={statusOptions}
-          placeholder="上下架状态"
           allowClear
           classNames="border-0 p-0"
         />

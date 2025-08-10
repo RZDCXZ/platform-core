@@ -1,4 +1,4 @@
-import { env } from "./env";
+import { env } from "@repo/ts-utils/env/nextjs";
 
 export const settings = env({
   prefix: "",

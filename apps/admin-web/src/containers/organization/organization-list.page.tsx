@@ -30,7 +30,7 @@ import { getPhoneNumber } from 'src/features/phone/crud';
 import { RoleSelect } from 'src/features/role';
 import { useScopesList } from 'src/features/scope';
 import { useSearch } from 'src/hook/search';
-import { Omits } from 'src/lib/lang/tsHelpers';
+import { Omits } from 'src/lib/lang/ts-helpers';
 import { useApi } from 'src/lib/react-api';
 import { useSlice } from 'src/lib/react-slice';
 import { auth } from 'src/services';

@@ -2,27 +2,13 @@ import { Achievement } from "@haivivi/pal-sdk-ts-fetch";
 import { IntersectionType } from "@nestjs/swagger";
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
 import { Type } from "class-transformer";
-import {
-  IsMongoId,
-  IsNotEmpty,
-  IsNumber,
-  IsOptional,
-  IsString,
-} from "class-validator";
+import { IsMongoId, IsNotEmpty } from "class-validator";
 
+import { AchievementBaseDoc } from "@repo/shared-module/achievement/entities/achievement.entity";
 import { PalAppAchievementType } from "src/achievement-type";
-import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
 
-@SortFields(["displayOrder"])
-export class PalAppAchievementDoc {
-  /**
-   * 成就名
-   */
-  @IsNotEmpty()
-  @IsString()
-  name: string;
-
+export class PalAppAchievementDoc extends AchievementBaseDoc {
   /**
    * 分类
    */
@@ -30,39 +16,6 @@ export class PalAppAchievementDoc {
   @IsMongoId()
   @Type(() => PalAppAchievementType)
   achievementType: PalAppAchievementType;
-
-  /**
-   * 简要介绍
-   */
-  @IsNotEmpty()
-  @IsString()
-  summary: string;
-
-  /**
-   * 详细介绍
-   */
-  @IsNotEmpty()
-  @IsString()
-  detail: string;
-
-  /**
-   * 成就激活时的徽章图片
-   */
-  @IsNotEmpty()
-  @IsString()
-  badge: string;
-
-  /**
-   * 成就未激活时的徽章图片
-   */
-  @IsNotEmpty()
-  @IsString()
-  badgeInactive: string;
-
-  @IsOptional()
-  @IsNumber()
-  @Type(() => Number)
-  displayOrder?: number;
 }
 
 export class PalAppAchievement extends IntersectionType(

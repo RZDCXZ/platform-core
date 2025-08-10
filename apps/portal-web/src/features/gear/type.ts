@@ -47,3 +47,27 @@ export interface CountProjectGearsData {
     userScope?: string;
   };
 }
+
+export type ListProjectGearsQuery = {
+  count?: boolean;
+  limit?: number;
+  offset?: number;
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
+  bindTo?: string;
+  createAt_gt?: Date;
+  createAt_gte?: Date;
+  createAt_lt?: Date;
+  createAt_lte?: Date;
+  eid?: Array<string>;
+  firstSeenAt_gt?: Date;
+  firstSeenAt_gte?: Date;
+  firstSeenAt_lt?: Date;
+  firstSeenAt_lte?: Date;
+  id?: Array<string>;
+  sn?: Array<string>;
+  updateAt_gt?: Date;
+  updateAt_gte?: Date;
+  updateAt_lt?: Date;
+  updateAt_lte?: Date;
+  userScope?: string;
+};

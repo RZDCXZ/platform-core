@@ -1,31 +1,35 @@
 "use client";
 
-import { formatTime } from "@repo/ts-utils/helpers";
+import { formatTime, getFormattedPhoneNumber } from "@repo/ts-utils/helpers";
 import { PackageOpen } from "lucide-react";
 
+import { DeviceGiftCardExtra } from "@/app/(admin)/sn-lookup/action";
+import { useSnLookup } from "@/app/(admin)/sn-lookup/use-sn-lookup";
 import { type ColumnDef, DataTable } from "@/components/data-table";
 import {
   Description,
   DescriptionContent,
   DescriptionTitle,
 } from "@/components/description";
-import type { DeviceGiftCard as DeviceGiftCardType } from "@/features/device-gift-card";
+import { PermissionGuard } from "@/components/permission-guard";
+import { permissions } from "@/lib/route";
 
 import { ContentCard } from "./content.card";
 
 function DeviceGiftCard({
   deviceGiftCardInfo,
 }: {
-  deviceGiftCardInfo: DeviceGiftCardType[] | undefined;
+  deviceGiftCardInfo: DeviceGiftCardExtra[] | undefined;
 }) {
-  const columns: ColumnDef<DeviceGiftCardType>[] = [
+  const { handleHistoricalSearchAccount } = useSnLookup();
+  const columns: ColumnDef<DeviceGiftCardExtra>[] = [
     {
       header: "卡号",
       accessorKey: "code",
     },
     {
       header: "促销名",
-      accessorKey: "campaign.name",
+      accessorKey: "plan.name",
     },
     {
       header: "兑换截止日期",
@@ -34,12 +38,25 @@ function DeviceGiftCard({
         formatTime(row.original.campaign.expireAt, "YYYY-MM-DD HH:mm:ss"),
     },
     {
-      header: "创建日期",
-      accessorKey: "createAt",
+      header: "使用账号",
       cell: ({ row }) =>
-        row.original.createAt
-          ? formatTime(row.original.createAt, "YYYY-MM-DD HH:mm:ss")
-          : "--",
+        row.original.phone && row.original.phone?.phoneNo ? (
+          <PermissionGuard requiredPermissions={[permissions.sn.viewAccount]}>
+            <span
+              className="text-primary cursor-pointer"
+              onClick={() => {
+                handleHistoricalSearchAccount(row.original.phone!.phoneNo!);
+              }}
+            >
+              {getFormattedPhoneNumber({
+                dialingPrefix: row.original.phone.dialingPrefix,
+                phone: row.original.phone.phoneNo,
+              })}
+            </span>
+          </PermissionGuard>
+        ) : (
+          "--"
+        ),
     },
     {
       header: "使用时间",
@@ -59,11 +76,11 @@ function DeviceGiftCard({
           title="设备礼品卡信息"
         />
         {deviceGiftCardInfo?.length ? (
-          <DescriptionContent className="flex h-[300px] flex-col gap-6 px-5 pt-5">
+          <DescriptionContent className="flex flex-col gap-6">
             <DataTable
               columns={columns}
               data={deviceGiftCardInfo}
-              showPagination
+              showPagination={deviceGiftCardInfo.length > 10}
             />
           </DescriptionContent>
         ) : (

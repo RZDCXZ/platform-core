@@ -24,10 +24,10 @@ import { Response } from "express";
 
 import { errCodes } from "src/common";
 
+import { ListAchievementQuery } from "@repo/shared-module/achievement/dto/list-achievement.dto";
 import { AchievementService } from "./achievement.service";
 import { AggregateAchievementDto } from "./dto/aggregate-achievement.dto";
 import { CreateAchievementDto } from "./dto/create-achievement.dto";
-import { ListAchievementQuery } from "./dto/list-achievement.dto";
 import { UpdateAchievementDto } from "./dto/update-achievement.dto";
 import { AchievementAggregateResult } from "./entities/achievement.aggregate.entity";
 import { Achievement } from "./entities/achievement.entity";

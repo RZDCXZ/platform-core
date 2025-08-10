@@ -16,6 +16,8 @@ export interface EditableCellUploadProps
   uploadInputClassName?: string;
   uploadItemClassName?: string;
   uploadItemPreviewClassName?: string;
+  iconClassName?: string;
+  overlayClassName?: string;
 }
 
 export function EditableCellUpload({
@@ -31,6 +33,8 @@ export function EditableCellUpload({
   uploadInputClassName,
   uploadItemClassName,
   uploadItemPreviewClassName,
+  iconClassName,
+  overlayClassName,
 }: EditableCellUploadProps) {
   const disableEdit = table.options.meta?.context.disableEdit;
 
@@ -87,6 +91,8 @@ export function EditableCellUpload({
           uploadInputClassName={uploadInputClassName}
           uploadItemClassName={uploadItemClassName}
           uploadItemPreviewClassName={uploadItemPreviewClassName}
+          iconClassName={iconClassName}
+          overlayClassName={overlayClassName}
         />
       ) : (
         <div className="flex items-center gap-3">
@@ -95,6 +101,7 @@ export function EditableCellUpload({
                 <FilePreview
                   key={`${index + 1}`}
                   file={typeof file === "string" ? file : file.url}
+                  className="rounded"
                 />
               ))
             : null}

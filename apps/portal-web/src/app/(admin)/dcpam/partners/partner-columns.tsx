@@ -1,6 +1,6 @@
 "use client";
 
-import { Bird } from "lucide-react";
+import { Bird, Server } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";
@@ -18,11 +18,9 @@ const columnHelper = createColumnHelper<Partner>();
 export const partnerColumns = () => [
   columnHelper.accessor("name", {
     header: "企业名称",
-  }),
-  columnHelper.display({
-    id: "actions",
-    header: "操作",
-    cell: ({ row }) => <PartnerTableAction id={row.original.id} />,
+    meta: {
+      fixed: "left",
+    },
   }),
   columnHelper.accessor("fullName", {
     header: "企业全称",
@@ -35,14 +33,24 @@ export const partnerColumns = () => [
   }),
   columnHelper.accessor("contactName", {
     header: "企业联系人",
+    size: 160,
   }),
   columnHelper.accessor("contactNum", {
     header: "联系方式",
   }),
+  columnHelper.display({
+    id: "actions",
+    size: 76,
+    meta: {
+      fixed: "right",
+    },
+    header: "操作",
+    cell: ({ row }) => <PartnerTableAction id={row.original.id} />,
+  }),
 ];
 function PartnerTableAction({ id }: { id: string }) {
   return (
-    <div className="inline-flex w-fit space-x-2">
+    <div className="inline-flex w-fit space-x-3">
       <PermissionGuard
         requiredPermissions={routes.apps.dcpam.partner.show.permission}
       >
@@ -52,12 +60,37 @@ function PartnerTableAction({ id }: { id: string }) {
         >
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button aria-label="Show role" variant="ghost" size="sm">
+              <Button
+                aria-label="Show role"
+                variant="ghost"
+                size="sm"
+                className="!h-4 !p-0"
+              >
                 <Bird className="aspect-square shrink-0" size={16} />
               </Button>
             </TooltipTrigger>
             <TooltipContent>
               <p>角色</p>
+            </TooltipContent>
+          </Tooltip>
+        </Link>
+        <Link
+          aria-label="Show partner link"
+          href={routes.apps.dcpam.partner.series.view.path(id)}
+        >
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                aria-label="Show role"
+                variant="ghost"
+                size="sm"
+                className="!h-4 !p-0"
+              >
+                <Server className="aspect-square shrink-0" size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>设备系列</p>
             </TooltipContent>
           </Tooltip>
         </Link>

@@ -6,8 +6,8 @@ import Link from "next/link";
 import { createColumnHelper } from "@/components/data-table";
 import { FilePreview } from "@/components/file-preview";
 import { PermissionGuard } from "@/components/permission-guard";
+import { SmartTagList } from "@/components/smart-tag-list";
 import { TextTruncate } from "@/components/text-truncate";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -23,27 +23,40 @@ const columnHelper = createColumnHelper<CharacterWithAccessPolicy>();
 export const characterColumns = () => [
   columnHelper.accessor("name", {
     header: "角色名称",
-  }),
-  columnHelper.display({
-    id: "actions",
-    header: "操作",
-    cell: ({ row }) => <CharacterTableAction id={row.original.id} />,
+    meta: {
+      fixed: "left",
+    },
   }),
   columnHelper.accessor("id", {
     header: "角色 ID",
+    size: 216,
   }),
   columnHelper.accessor("avatar", {
     header: "角色头像",
     cell: ({ row }) =>
       row.original.avatar ? (
-        <FilePreview className="rounded-full" file={row.original.avatar} />
+        <FilePreview file={row.original.avatar} className="rounded" />
       ) : null,
   }),
   columnHelper.accessor("series", {
     header: "角色系列",
+    cell: ({ row }) =>
+      row.original.series ? (
+        <div className="w-30">
+          <SmartTagList
+            tags={row.original.series.map((series) => ({
+              value: series,
+              label: series.toString(),
+            }))}
+            renderType="text"
+            className="w-full"
+          />
+        </div>
+      ) : null,
   }),
   columnHelper.accessor("gender", {
     header: "角色性别",
+    size: 88,
     cell: ({ row }) =>
       row.original.gender ? toGenderName(row.original.gender) : "--",
   }),
@@ -51,79 +64,89 @@ export const characterColumns = () => [
     header: "角色标签",
     cell: ({ row }) =>
       row.original.tags ? (
-        <div className="flex max-w-96 flex-wrap items-center gap-1">
-          {row.original.tags.map((tag) => (
-            <Badge
-              style={{ color: tag.color, backgroundColor: `${tag.color}1A` }}
-              key={tag.id}
-            >
-              {tag.name}
-            </Badge>
-          ))}
+        <div className="w-50">
+          <SmartTagList
+            tags={row.original.tags.map((tag) => ({
+              value: tag.id,
+              label: tag.name,
+              color: tag.color,
+            }))}
+            renderType="tag"
+            className="w-full"
+          />
         </div>
       ) : null,
   }),
   columnHelper.accessor("designer.name", {
     header: "创作者名称",
-    cell: ({ getValue }) => <TextTruncate maxLength={15} text={getValue()} />,
+    cell: ({ getValue }) => <TextTruncate text={getValue()} />,
   }),
   columnHelper.accessor("animator.name", {
     header: "动画作者名称",
-    cell: ({ getValue }) => <TextTruncate maxLength={15} text={getValue()} />,
+    cell: ({ getValue }) => <TextTruncate text={getValue()} />,
   }),
-  columnHelper.accessor("accessPolicy", {
+  columnHelper.display({
+    id: "chatTopics",
     header: "已配置聊天主题",
     cell: ({ row }) => {
       if (Array.isArray(row.original.accessPolicy)) {
-        return (
-          <div className="flex max-w-80 flex-wrap items-center gap-1">
-            {row.original.accessPolicy
-              .filter(
-                (item: AccessPolicyListResult) =>
-                  item.resourceType === "CHAT_TOPIC",
-              )
-              .map((item: AccessPolicyListResult) => (
-                <Badge
-                  style={{
-                    color: item.chatTopic?.themeColor ?? "#00a4da",
-                    backgroundColor: `${item.chatTopic?.themeColor ?? "#00a4da"}1A`,
-                  }}
-                  key={item.id}
-                >
-                  {item.title}
-                </Badge>
-              ))}
-          </div>
+        const chatTopics = row.original.accessPolicy.filter(
+          (item: AccessPolicyListResult) => item.resourceType === "CHAT_TOPIC",
         );
+        return chatTopics.length > 0 ? (
+          <div className="w-50">
+            <SmartTagList
+              tags={chatTopics.map((item: AccessPolicyListResult, index) => ({
+                value: item.id || `${item.title}-${index}`,
+                label: item.title,
+                color: item.chatTopic?.themeColor ?? "#00a4da",
+              }))}
+              renderType="tag"
+              className="w-full"
+            />
+          </div>
+        ) : null;
       }
       return null;
     },
   }),
-  columnHelper.accessor("accessPolicy", {
+  columnHelper.display({
+    id: "voices",
     header: "已配置声音",
     cell: ({ row }) => {
       if (Array.isArray(row.original.accessPolicy)) {
-        return (
-          <div className="flex max-w-80 flex-wrap items-center gap-1">
-            {row.original.accessPolicy
-              .filter(
-                (item: AccessPolicyListResult) => item.resourceType === "VOICE",
-              )
-              .map((item: AccessPolicyListResult) => (
-                <Badge className="text-primary bg-primary/10" key={item.id}>
-                  {item.title}
-                </Badge>
-              ))}
-          </div>
+        const voices = row.original.accessPolicy.filter(
+          (item: AccessPolicyListResult) => item.resourceType === "VOICE",
         );
+        return voices.length > 0 ? (
+          <div className="w-50">
+            <SmartTagList
+              tags={voices.map((item: AccessPolicyListResult, index) => ({
+                value: item.id || `${item.title}-${index}`,
+                label: item.title,
+              }))}
+              renderType="tag"
+              className="w-full"
+            />
+          </div>
+        ) : null;
       }
       return null;
     },
+  }),
+  columnHelper.display({
+    id: "actions",
+    header: "操作",
+    size: 76,
+    meta: {
+      fixed: "right",
+    },
+    cell: ({ row }) => <CharacterTableAction id={row.original.id} />,
   }),
 ];
 function CharacterTableAction({ id }: { id: string }) {
   return (
-    <div className="inline-flex w-fit space-x-2">
+    <div className="inline-flex w-fit space-x-3">
       <PermissionGuard requiredPermissions={[permissions.cdcc.view]}>
         <Link
           aria-label="Show partner link"
@@ -131,7 +154,12 @@ function CharacterTableAction({ id }: { id: string }) {
         >
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button aria-label="Show role" variant="ghost" size="sm">
+              <Button
+                aria-label="Show role"
+                variant="ghost"
+                size="sm"
+                className="!h-4 !p-0"
+              >
                 <MessageCircleMore
                   className="aspect-square shrink-0"
                   size={16}
@@ -149,7 +177,12 @@ function CharacterTableAction({ id }: { id: string }) {
         >
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button aria-label="Show voice" variant="ghost" size="sm">
+              <Button
+                aria-label="Show voice"
+                variant="ghost"
+                size="sm"
+                className="!h-4 !p-0"
+              >
                 <AudioLines className="aspect-square shrink-0" size={16} />
               </Button>
             </TooltipTrigger>

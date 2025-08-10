@@ -139,14 +139,14 @@ export function AuthorInfoEditCell({
             <FormUploadWithResource
               accept="image/*"
               key={`${formKey}-designer`} // 强制重置
-              allowedResourceTypes={["image/"]} // 允许的资源类型
+              allowedResourceTypes={["image", "gif"]} // 允许的资源类型
               control={control}
               defaultFiles={designer?.avatar ? [designer.avatar] : []}
               dir="portal/character"
               listType="media"
               mode="media"
               name="designer.avatar"
-              presetLabelKeys={[PresetLabelKey.CHARACTER_DESIGNER_AVATAR]}
+              presetLabelKeys={[PresetLabelKey.AUTHOR_AVATAR]}
               syncResource
               label="创作者头像"
             />
@@ -159,14 +159,14 @@ export function AuthorInfoEditCell({
             <FormUploadWithResource
               accept="image/*"
               key={`${formKey}-animator`} // 强制重置
-              allowedResourceTypes={["image/"]} // 允许的资源类型
+              allowedResourceTypes={["image", "gif"]} // 允许的资源类型
               control={control}
               defaultFiles={animator?.avatar ? [animator.avatar] : []}
               dir="portal/character"
               listType="media"
               mode="media"
               name="animator.avatar"
-              presetLabelKeys={[PresetLabelKey.CHARACTER_ANIMATOR_AVATAR]}
+              presetLabelKeys={[PresetLabelKey.AUTHOR_AVATAR]}
               syncResource
               label="动画作者头像"
             />

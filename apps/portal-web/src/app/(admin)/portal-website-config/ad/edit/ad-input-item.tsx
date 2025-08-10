@@ -14,8 +14,8 @@ import { GripVertical, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import invariant from "tiny-invariant";
 
-import { FormUpload } from "@/components/forms/upload";
 import { PermissionGuard } from "@/components/permission-guard";
+import { FormUploadWithResource } from "@/components/upload-with-resource/form-upload-with-resource";
 import { PresetLabelKey } from "@/features/resource-label";
 import { permissions } from "@/lib/route";
 
@@ -174,7 +174,7 @@ export function AdInputItem({
           <GripVertical size={20} />
         </div>
         <div>
-          <FormUpload
+          <FormUploadWithResource
             accept="image/*"
             control={control}
             defaultFiles={field.image ? [field.image] : []}
@@ -183,7 +183,8 @@ export function AdInputItem({
             mode="media"
             name={`items.${index}.image`}
             syncResource
-            labelKeys={[PresetLabelKey.PORTAL_AD_IMAGE]}
+            presetLabelKeys={[PresetLabelKey.PORTAL_AD_IMAGE]}
+            showResourceSelect={false}
             uploadInputClassName="w-[480px] h-[150px] rounded bg-[#1E23281A] border-0 "
             uploadItemClassName="w-[480px] h-[150px] rounded border-0"
             uploadItemPreviewClassName="rounded"

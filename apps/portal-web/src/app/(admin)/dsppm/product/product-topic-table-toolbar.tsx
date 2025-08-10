@@ -22,7 +22,7 @@ export function ProductTopicTableToolbar({
 
   return (
     <div className="bg-card border-border-table flex flex-none justify-start border-b-[0.5px] p-4">
-      <PermissionGuard requiredPermissions={[permissions.dce.create]}>
+      <PermissionGuard requiredPermissions={[permissions.dsppm.create]}>
         <Button
           className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
           onClick={() => {

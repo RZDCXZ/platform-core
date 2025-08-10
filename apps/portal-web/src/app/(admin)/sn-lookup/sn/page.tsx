@@ -20,7 +20,6 @@ function SnSearchPage() {
         },
       ]}
       className="h-full"
-      title="SN 检索"
     >
       <SnSearch />
     </PageContainer>

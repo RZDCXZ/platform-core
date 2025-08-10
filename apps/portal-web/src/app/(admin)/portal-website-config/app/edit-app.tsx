@@ -46,11 +46,19 @@ export function EditPortalAppList() {
     handleCreatePortalApp,
     form,
     handleReorderField,
+    showAppInfo,
+    showInListModal,
+    setShowInListModal,
+    appInfo,
+    handleShowInList,
+    canEdit,
   } = useEditPortalAppList();
 
   const columns = getPortalAppEditColumns({
     handleUpdate: handleUpdateField,
     onDelete: showDeleteConfirmation,
+    handleShowInList: showAppInfo,
+    canEdit,
   });
 
   return (
@@ -79,6 +87,7 @@ export function EditPortalAppList() {
             showPagination={false}
             tableScroll={false}
             canDrag
+            context={{ disableEdit: !canEdit }}
             onRowDragEnd={handleReorderField}
           />
         </div>
@@ -138,7 +147,7 @@ export function EditPortalAppList() {
               <div className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
                 <FormUploadWithResource
                   accept="image/*"
-                  allowedResourceTypes={["image/"]}
+                  allowedResourceTypes={["image"]}
                   control={form.control}
                   dir="portal/settings"
                   listType="media"
@@ -222,6 +231,37 @@ export function EditPortalAppList() {
           </Form>
         </DialogContent>
       </Dialog>
+
+      <AlertDialog open={showInListModal}>
+        <AlertDialogContent className="p-0">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
+              {appInfo?.showInList ? "下架确认" : "上架确认"}
+            </AlertDialogTitle>
+            <AlertDialogDescription className="px-5 py-3">
+              {appInfo?.showInList
+                ? `确认将 ${appInfo?.name} 下架吗？`
+                : `确认将 ${appInfo?.name} 上架吗？`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
+            <AlertDialogAction
+              onClick={handleShowInList}
+              className="rounded-lg"
+            >
+              <Check size={16} />
+              确认
+            </AlertDialogAction>
+            <AlertDialogCancel
+              className="rounded-lg"
+              onClick={() => setShowInListModal(false)}
+            >
+              <X size={16} />
+              取消
+            </AlertDialogCancel>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

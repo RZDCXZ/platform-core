@@ -23,4 +23,6 @@ export interface ListDeviceLogsByTimelineQuery {
   userIds?: string[];
   userScope?: string;
   virtualDeviceIds?: string[];
+  withTranslation?: boolean;
+  withUserInfo?: boolean;
 }

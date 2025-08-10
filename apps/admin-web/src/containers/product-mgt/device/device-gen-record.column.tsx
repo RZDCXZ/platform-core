@@ -52,10 +52,6 @@ export const getDeviceGenRecordsColumns = (props): AdColumnsType<DeviceGenRecord
       dataIndex: 'quantity',
     },
     {
-      title: '保修天数',
-      dataIndex: 'guaranteeDays',
-    },
-    {
       title: '创建日期',
       dataIndex: 'createAt',
       compute: (value) => ymdhms(value),

@@ -3,12 +3,11 @@ import { APP_GUARD } from "@nestjs/core";
 import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import dayjs from "@repo/ts-utils/dayjs";
 import { delay } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
-import request from "supertest";
-
-import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthModule } from "src/auth";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import {
@@ -22,6 +21,7 @@ import { TtsModel, TtsModelModule, TtsModelService } from "src/tts-model";
 import { PalUser } from "src/user/entities/user.entity";
 import { VirtualDeviceModule, VirtualDeviceService } from "src/virtual-device";
 import { Voice, VoiceModule, VoiceService } from "src/voice";
+import request from "supertest";
 
 import { mockUser } from "./factory/user";
 

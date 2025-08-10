@@ -1,5 +1,5 @@
 {
-  "hash": "4154775ee2e6d3a71706501299baa63d20527dd7d5f0c08a128ad7c457faad91",
+  "hash": "8a0ff32365727b25c9410f8aa77b09edfdf058c4c860bfb8818cbad7d8e8fd6d",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
@@ -145,66 +145,15 @@
         "description": "List projects",
         "parameters": [
           {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt"
-              ],
-              "type": "string"
-            }
-          },
-          {
             "name": "id",
             "required": false,
             "in": "query",
-            "description": "id",
+            "description": "按id筛选",
             "schema": {
               "type": "array",
               "items": {
                 "type": "string"
               }
-            }
-          },
-          {
-            "name": "name_like",
-            "required": false,
-            "in": "query",
-            "description": "名称 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "key_like",
-            "required": false,
-            "in": "query",
-            "description": "key 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "name",
-            "required": false,
-            "in": "query",
-            "description": "项目名称",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "key",
-            "required": false,
-            "in": "query",
-            "description": "唯一 key",
-            "schema": {
-              "type": "string"
             }
           },
           {
@@ -269,7 +218,7 @@
             "name": "createAt_lte",
             "required": false,
             "in": "query",
-            "description": "更新时间小于等于该时间",
+            "description": "创建时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -312,6 +261,57 @@
             "description": "更新时间小于等于该时间",
             "schema": {
               "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key_like",
+            "required": false,
+            "in": "query",
+            "description": "key 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "项目名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "required": false,
+            "in": "query",
+            "description": "唯一 key",
+            "schema": {
               "type": "string"
             }
           }
@@ -507,6 +507,126 @@
         "description": "List gears with project",
         "parameters": [
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -519,18 +639,6 @@
                 "-updateAt"
               ],
               "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "id",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
             }
           },
           {
@@ -611,114 +719,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_count",
-            "required": false,
-            "in": "query",
-            "description": "是否查询总数",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "createAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
               "type": "string"
             }
           },
@@ -1627,39 +1627,15 @@
         "description": "List agents with project",
         "parameters": [
           {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt"
-              ],
-              "type": "string"
-            }
-          },
-          {
             "name": "id",
             "required": false,
             "in": "query",
-            "description": "id",
+            "description": "按id筛选",
             "schema": {
               "type": "array",
               "items": {
                 "type": "string"
               }
-            }
-          },
-          {
-            "name": "gearId",
-            "required": false,
-            "in": "query",
-            "description": "设备 id",
-            "schema": {
-              "type": "string"
             }
           },
           {
@@ -1724,7 +1700,7 @@
             "name": "createAt_lte",
             "required": false,
             "in": "query",
-            "description": "更新时间小于等于该时间",
+            "description": "创建时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -1767,6 +1743,30 @@
             "description": "更新时间小于等于该时间",
             "schema": {
               "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "gearId",
+            "required": false,
+            "in": "query",
+            "description": "设备 id",
+            "schema": {
               "type": "string"
             }
           },
@@ -2516,6 +2516,28 @@
       "Project": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
           "name": {
             "type": "string",
             "description": "项目名称"
@@ -2546,35 +2568,13 @@
           "data": {
             "type": "string",
             "description": "自定义数据"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
           }
         },
         "required": [
+          "id",
           "key",
           "shortId",
-          "owner",
-          "id"
+          "owner"
         ]
       },
       "UpdateProjectDto": {
@@ -2650,6 +2650,28 @@
       "Gear": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
           "projectId": {
             "type": "string",
             "description": "设备所属 project id"
@@ -2690,35 +2712,13 @@
           },
           "userScope": {
             "type": "string"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
           }
         },
         "required": [
+          "id",
           "projectId",
           "eid",
-          "sn",
-          "id"
+          "sn"
         ]
       },
       "GearCountResult": {
@@ -2859,18 +2859,6 @@
       "Agent": {
         "type": "object",
         "properties": {
-          "projectId": {
-            "type": "string",
-            "description": "设备所属 project id"
-          },
-          "gearId": {
-            "type": "string",
-            "description": "设备 id"
-          },
-          "data": {
-            "type": "string",
-            "description": "自定义数据"
-          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -2892,11 +2880,23 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "设备所属 project id"
+          },
+          "gearId": {
+            "type": "string",
+            "description": "设备 id"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
           }
         },
         "required": [
-          "projectId",
-          "id"
+          "id",
+          "projectId"
         ]
       },
       "UpdateAgentDto": {

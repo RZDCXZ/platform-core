@@ -289,4 +289,5 @@ jobs:
         run: turbo test:e2e --concurrency=1
 
       - name: Stop Local Services
-        run: for port in 9527 9528 9529 9530 9531 9532; do lsof -ti:$port | xargs kill -9 2>/dev/null || true; done
+        if: steps.backend-changes.outputs.backend_changed == 'true'
+        run: for port in 9527 9528 9529 9530 9531 9532 9533; do lsof -ti:$port | xargs kill -9 2>/dev/null || true; done

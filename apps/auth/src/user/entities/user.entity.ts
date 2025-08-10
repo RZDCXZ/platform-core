@@ -20,9 +20,10 @@ import {
   aesEncrypt,
   createHash,
   validateHash,
-} from "src/lib/crypt";
+} from "@repo/ts-utils/crypt";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
+import { settings } from "src/config";
 
 type CheckPassword = (pwd: string) => Promise<boolean>;
 
@@ -119,7 +120,7 @@ UserSchema.methods.checkPassword = async function (
 
 UserSchema.methods.toJSON = function () {
   const obj = this.toObject();
-  obj.phone = obj.phoneEncrypted ? aesDecrypt(obj.phoneEncrypted) : undefined;
+  obj.phone = obj.phoneEncrypted ? aesDecrypt(obj.phoneEncrypted, settings.crypto.secret, settings.crypto.salt) : undefined;
   delete obj._password;
   delete obj.phoneEncrypted;
   return obj;
@@ -159,7 +160,7 @@ UserSchema.index(
 
 UserSchema.virtual("phone").set(function (phone: string) {
   this.phoneEncrypted = phone
-    ? aesEncrypt(phone)
+    ? aesEncrypt(phone, settings.crypto.secret, settings.crypto.salt)
     : phone === undefined
       ? undefined
       : "";
@@ -168,7 +169,7 @@ UserSchema.virtual("phone").set(function (phone: string) {
 
 UserSchema.virtual("phone").get(function () {
   if (this.phoneEncrypted) {
-    return aesDecrypt(this.phoneEncrypted as string);
+    return aesDecrypt(this.phoneEncrypted as string, settings.crypto.secret, settings.crypto.salt);
   }
   return undefined;
 });

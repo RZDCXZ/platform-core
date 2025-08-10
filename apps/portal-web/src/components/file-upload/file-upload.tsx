@@ -1,23 +1,41 @@
 "use client";
 
 import { FILE_STATES, Uploady, type UploadyProps } from "@rpldy/uploady";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
+import { getFileNameUUID } from "@/lib/s3";
 import { cn } from "@/lib/utils";
 
 import { send } from "./sender";
 import { UploadInput } from "./upload-input";
 import { UploadProgress } from "./upload-progress";
+import { UrlFileInfoResolver } from "./url-resolver";
 import { FileUploadProvider } from "./use-file-upload";
 
 import type {
+  Plugin,
   ListType,
   UploadFile,
-  UploadMediaCustomAction,
   UploadMode,
   UploadsState,
 } from "./types";
 import type { HTMLAttributes } from "react";
+
+// 拓展允许上传的音频文件格式
+const AUDIO_EXTENSIONS = [".m4r", ".amb"];
+
+// 处理 accept 属性，自动添加音频文件扩展名 如：accept="audio/*,.m4r,.amb"
+const processAccept = (accept?: string): string => {
+  if (!accept) return "";
+
+  // 如果 accept 包含 audio/*，自动添加拓展的音频文件格式
+  if (accept.includes("audio/*")) {
+    const audioExtensions = AUDIO_EXTENSIONS.join(",");
+    return `${accept},${audioExtensions}`;
+  }
+
+  return accept;
+};
 
 // 文件上传组件
 export type FileUploadProps = HTMLAttributes<HTMLDivElement> &
@@ -38,12 +56,13 @@ export type FileUploadProps = HTMLAttributes<HTMLDivElement> &
     filePreviewClassName?: string;
     dir?: string;
     directory?: true; // make the type either true or undefined. uploady enable directory even if the value is false
-    uploadMediaCustomActions?: UploadMediaCustomAction[];
     hashFile?: boolean;
+    downloadFile?: boolean; // Whether to download URL files to get detailed info (size, hash), default false
     errorInfo?: { name: string; message: string } | null;
     onClearError?: () => void;
-    syncResource?: boolean; // Whether to sync to resource library, default false
-    labelKeys?: string | string[]; // Label keys for resource sync
+    plugins?: Plugin[]; // Action plugins for extending upload functionality
+    iconClassName?: string;
+    overlayClassName?: string;
   };
 
 function FileUpload({
@@ -67,17 +86,21 @@ function FileUpload({
   uploadItemPreviewClassName = "",
   fileThumbnailClassName,
   filePreviewClassName,
-  uploadMediaCustomActions,
   hashFile,
+  downloadFile,
   errorInfo,
   onClearError,
-  syncResource,
-  labelKeys,
+  plugins = [],
+  iconClassName = "",
+  overlayClassName = "",
   ...props
 }: FileUploadProps) {
   const [uploads, setUploads] = useState<UploadsState>({});
   // 用于判断defaultFiles是否发生变化
   const [defaultFilesKey, setDefaultFilesKey] = useState<string>("");
+
+  // 处理 accept 属性
+  const processedAccept = useMemo(() => processAccept(accept), [accept]);
 
   useEffect(() => {
     const initial: UploadsState = {};
@@ -85,7 +108,7 @@ function FileUpload({
     for (const file of defaultFiles) {
       if (typeof file === "string") {
         const name = file.split("/").pop() || "未知文件";
-        const id = file;
+        const id = getFileNameUUID();
         initial[id] = {
           name,
           url: file,
@@ -99,7 +122,7 @@ function FileUpload({
         };
       } else {
         const name = file.name || file.url.split("/").pop() || "未知文件";
-        const id = file.name || file.url;
+        const id = getFileNameUUID();
         initial[id] = {
           name,
           url: file.url,
@@ -124,6 +147,126 @@ function FileUpload({
     }
   }, [defaultFiles, defaultFilesKey]);
 
+  // 处理上传完成回调
+  const handleUploadDone = useMemo(() => (files: UploadFile[]) => {
+    // 触发主组件回调
+    onUploadDone?.(files);
+
+    // 触发插件回调
+    plugins.forEach(plugin => {
+      if (plugin.onUploadDone) {
+        try {
+          plugin.onUploadDone(files);
+        } catch (error) {
+          console.error(`Plugin ${plugin.name} onUploadDone failed:`, error);
+        }
+      }
+    });
+  }, [onUploadDone, plugins]);
+
+  // 创建插件上下文
+  const pluginContext = useMemo(() => ({
+    appendFiles: async (files: (string | UploadFile)[]) => {
+      const uploadFiles = await Promise.all(files.map(async file => {
+        // 如果是 url 则转换成 UploadFile
+        const uploadFile = typeof file === "string"
+          ? await UrlFileInfoResolver.resolveFromUrl(file)
+          : file;
+
+        const name = uploadFile.name || uploadFile.url.split("/").pop() || "未知文件";
+        const id = getFileNameUUID();
+
+        return {
+          id,
+          name,
+          url: uploadFile.url,
+          progress: [100],
+          success: true,
+          state: FILE_STATES.FINISHED,
+          mimeType: uploadFile.mimeType || "",
+          extension: uploadFile.extension || (name.split(".").pop() || ""),
+          size: uploadFile.size || 0,
+          nameWithoutExtension: uploadFile.nameWithoutExtension || name.split(".").slice(0, -1).join("."),
+          hash: uploadFile.hash,
+        };
+      }));
+
+      setUploads(prev => {
+        const currentEntries = Object.entries(prev);
+        const totalFiles = currentEntries.length + uploadFiles.length;
+
+        // 如果超出 maxFiles 限制，只保留需要的数量
+        const remainingEntries = totalFiles > maxFiles
+          ? currentEntries.slice(totalFiles - maxFiles)
+          : currentEntries;
+
+        const newUploads = Object.fromEntries(remainingEntries);
+
+        // 添加新文件
+        uploadFiles.forEach(file => {
+          newUploads[file.id] = file;
+        });
+
+        return newUploads;
+      });
+
+      // 触发 onUploadDone 回调
+      if (uploadFiles.length > 0) {
+        const successFiles = uploadFiles
+          .filter(file => file.success && file.url)
+          .map(file => ({
+            url: file.url!,
+            name: file.name,
+            mimeType: file.mimeType,
+            extension: file.extension,
+            size: file.size,
+            nameWithoutExtension: file.nameWithoutExtension,
+            hash: file.hash,
+          }));
+
+        if (successFiles.length > 0) {
+          handleUploadDone(successFiles);
+        }
+      }
+    },
+    currentFiles: Object.values(uploads).map(upload => ({
+      name: upload.name,
+      nameWithoutExtension: upload.nameWithoutExtension,
+      url: upload.url || "",
+      mimeType: upload.mimeType,
+      extension: upload.extension,
+      size: upload.size,
+      hash: upload.hash,
+    })),
+  }), [handleUploadDone, maxFiles, uploads]);
+
+  // 生成插件 actions
+  const pluginActions = useMemo(() => {
+    if (!plugins.length) return [];
+
+    return plugins.flatMap(plugin => {
+      try {
+        return plugin.actions
+          .filter(action => !action.shouldShow || action.shouldShow(pluginContext))
+          .sort((a, b) => (a.displayOrder || 999) - (b.displayOrder || 999))
+          .map(action => ({
+            label: action.label,
+            icon: action.icon,
+            onClick: () => {
+              try {
+                action.execute(pluginContext);
+              } catch (error) {
+                console.error(`Plugin action ${action.name} execution failed:`, error);
+              }
+            },
+          }));
+      } catch (error) {
+        console.error(`Plugin ${plugin.name} failed to process actions:`, error);
+        return [];
+      }
+    });
+  }, [plugins, pluginContext]);
+
   // 是否隐藏上传按钮
   const hideUpload = Object.keys(uploads).length >= maxFiles;
 
@@ -137,7 +280,7 @@ function FileUpload({
         {...props}
       >
         <Uploady
-          accept={accept}
+          accept={processedAccept}
           autoUpload={autoUpload}
           debug={debug}
           destination={{ url: action }}
@@ -146,10 +289,7 @@ function FileUpload({
           params={{
             dir,
             hashFile,
-            syncResource,
-            labelKeys: Array.isArray(labelKeys)
-              ? labelKeys.join(",")
-              : labelKeys,
+            downloadFile,
           }}
           send={send}
           sendWithFormData
@@ -161,22 +301,26 @@ function FileUpload({
               className={uploadInputClassName}
               directory={directory}
               mode={mode}
-              uploadMediaCustomActions={uploadMediaCustomActions}
+              uploadMediaCustomActions={pluginActions}
               errorInfo={errorInfo}
               onClearError={onClearError}
+              iconClassName={iconClassName}
             />
           )}
           <UploadProgress
             listType={listType}
             onDelete={onDelete}
-            onUploadDone={onUploadDone}
+            onUploadDone={handleUploadDone}
             setUploads={setUploads}
             uploadItemClassName={uploadItemClassName}
             uploadItemPreviewClassName={uploadItemPreviewClassName}
-            uploadMediaCustomActions={uploadMediaCustomActions}
+            uploadMediaCustomActions={pluginActions}
             fileThumbnailClassName={fileThumbnailClassName}
             filePreviewClassName={filePreviewClassName}
             uploads={uploads}
+            downloadFile={downloadFile}
+            iconClassName={iconClassName}
+            overlayClassName={overlayClassName}
           />
         </Uploady>
       </div>

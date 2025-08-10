@@ -93,7 +93,7 @@ export const getChatTopicColumns = ({
         return (
           <div className="flex items-center justify-center">
             {asset?.url ? (
-              <FilePreview file={asset.url} className="size-11 rounded-full" />
+              <FilePreview file={asset.url} className="rounded" />
             ) : (
               <div className="text-foreground/35 flex size-[44px] items-center justify-center">
                 无
@@ -119,7 +119,7 @@ export const getChatTopicColumns = ({
         return (
           <div className="flex items-center justify-center">
             {asset?.url ? (
-              <FilePreview file={asset.url} className="size-11 rounded-full" />
+              <FilePreview file={asset.url} className="rounded" />
             ) : (
               <div className="text-foreground/35 flex size-[44px] items-center justify-center">
                 无
@@ -143,15 +143,15 @@ export const getChatTopicColumns = ({
           mediaAssets?.image;
 
         return (
-          <div className="flex items-center justify-center">
+          <>
             {asset?.url ? (
-              <FilePreview file={asset.url} className="size-11 rounded-full" />
+              <FilePreview file={asset.url} className="!w-auto rounded" objectFit="contain" />
             ) : (
               <div className="text-foreground/35 flex size-[44px] items-center justify-center">
                 无
               </div>
             )}
-          </div>
+          </>
         );
       },
     }),
@@ -245,7 +245,7 @@ export const getChatTopicColumns = ({
     columnHelper.accessor("themeColor", {
       id: "theme-color",
       header: "主题颜色",
-      size: 160,
+      size: 120,
       meta: { tabs: ["base-info"] },
       cell: ({ row, getValue, table }) => (
         <EditableCellColorPicker
@@ -286,7 +286,7 @@ export const getChatTopicColumns = ({
           dataFieldName="tunedLLM"
           editorProps={{
             options: tunedLlmOptions,
-            classNames: "w-full",
+            classNames: "w-full text-sm",
             placeholder: "请选择预训练大模型",
             searchAble: true,
           }}
@@ -321,7 +321,7 @@ export const getChatTopicColumns = ({
     columnHelper.accessor("triggerCount", {
       id: "trigger-count",
       header: "触发器总数",
-      size: 200,
+      size: 120,
       meta: { tabs: ["trigger-info"] },
       cell: ({ cell }) => <>{cell.getValue()}</>,
     }),

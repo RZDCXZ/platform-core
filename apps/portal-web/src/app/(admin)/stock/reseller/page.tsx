@@ -5,6 +5,7 @@ import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PageTitle } from "@/components/page-title";
 import type { ListResellerByPolicyQuery } from "@/features/reseller";
 import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listResellersInPartners } from "./action";
@@ -49,14 +50,13 @@ async function ResellerListPage(props: {
         breadCrumbItems={[
           {
             label: "库存管理",
-            active: true,
+            path: routes.apps.stock.index.path,
           },
           {
             label: "经销商管理",
             active: true,
           },
         ]}
-        title="经销商管理"
       />
       <ResellerProvider
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}

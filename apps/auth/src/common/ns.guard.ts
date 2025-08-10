@@ -9,7 +9,7 @@ import {
 import { lodash } from "@repo/ts-utils/lodash";
 import { Observable } from "rxjs";
 
-import { PassportAuth } from "src/auth";
+import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
 
 const defaultNsFields = ["query.ns_scope", "query.ns", "params.ns", "body.ns"];
 

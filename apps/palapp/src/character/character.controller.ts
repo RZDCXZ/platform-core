@@ -14,10 +14,11 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { SetCacheInterceptor } from "@repo/shared-module/common/cache.interceptor";
 import { Response } from "express";
 
-import { RequestWithPassport } from "src/auth";
-import { SetCacheInterceptor } from "src/common";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+
 import { settings } from "src/config";
 
 import { CharacterService } from "./character.service";

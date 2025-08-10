@@ -61,7 +61,7 @@ export function AsyncDeviceGiftCardSelect({ debounceTimeout = 800, onSelect, ...
   useEffect(() => {
     const { value } = props;
     if (value) {
-      getDeviceGiftCard({ deviceGiftCardId: value.toString() }).then((res) => setOptions([getOptions([res])[0]]));
+      getDeviceGiftCard({ searchCriteria: value.toString() }).then((res) => setOptions([getOptions([res])[0]]));
     }
   }, []);
 

@@ -2,6 +2,8 @@ import { fakerZH_CN as faker } from '@faker-js/faker';
 import { DeviceGenRecordStatus, StockTxnOutboundType } from '@haivivi/pms-sdk-ts';
 
 import { PAL_PROJECT_KEY } from 'src/config';
+import { listPartners } from 'src/features/partner';
+import { createResourcePolicy, CreateResourcePolicyDto, listResourcePolicys } from 'src/features/resource-policy';
 import { aiot, pms } from 'src/services';
 
 async function createMultipleDeviceGenRecords(count: number = 10) {
@@ -14,18 +16,86 @@ async function createMultipleDeviceGenRecords(count: number = 10) {
   const deviceSeriesResp = await pms.listDeviceSeries({ _limit: 1000 });
   const deviceSeries = deviceSeriesResp.data;
 
+  const partnerResp = await listPartners({ limit: 1000 });
+  const partners = partnerResp.result;
+
   // Function to create a single DeviceGenRecord
   async function createDeviceGenRecord() {
     const series = faker.helpers.arrayElement(deviceSeries);
+    const seller = faker.helpers.arrayElement(deviceSellers);
+    const mfr = faker.helpers.arrayElement(deviceMfrs);
+    const partner = faker.helpers.arrayElement(partners);
+
+    if (
+      (
+        await listResourcePolicys({
+          resourceType: 'DEVICE_SERIES',
+          resource: series.id,
+          scopes: ['PARTNER:' + partner.id],
+          limit: 1,
+        })
+      ).result.length === 0
+    ) {
+      //创建资源策略
+      await createResourcePolicy({
+        scopeLevel: 'PARTNER',
+        resourceType: 'DEVICE_SERIES',
+        displayName: `合作伙伴${partner.id}的经销商${series.id}的访问策略`,
+        title: faker.string.alphanumeric(10),
+        scope: partner.id,
+        resource: series.id,
+        displayOrder: faker.number.int({ min: 1, max: 100 }),
+      } as CreateResourcePolicyDto);
+    }
+    if (
+      (
+        await listResourcePolicys({
+          resourceType: 'DEVICE_MFR',
+          resource: mfr.id,
+          scopes: ['PARTNER:' + partner.id],
+          limit: 1,
+        })
+      ).result.length === 0
+    ) {
+      await createResourcePolicy({
+        scopeLevel: 'PARTNER',
+        resourceType: 'DEVICE_MFR',
+        displayName: `合作伙伴${partner.id}的制造商${mfr.id}的访问策略`,
+        title: faker.string.alphanumeric(10),
+        scope: partner.id,
+        resource: mfr.id,
+        displayOrder: faker.number.int({ min: 1, max: 100 }),
+      } as CreateResourcePolicyDto);
+    }
+    if (
+      (
+        await listResourcePolicys({
+          resourceType: 'DEVICE_SELLER',
+          resource: seller.id,
+          scopes: ['PARTNER:' + partner.id],
+          limit: 1,
+        })
+      ).result.length === 0
+    ) {
+      await createResourcePolicy({
+        scopeLevel: 'PARTNER',
+        resourceType: 'DEVICE_SELLER',
+        displayName: `合作伙伴${partner.id}的销售渠道${seller.id}的访问策略`,
+        title: faker.string.alphanumeric(10),
+        scope: partner.id,
+        resource: seller.id,
+        displayOrder: faker.number.int({ min: 1, max: 100 }),
+      } as CreateResourcePolicyDto);
+    }
+
     const createRecordResponse = await pms.createDeviceGenRecord({
       body: {
         seriesId: series.id,
-        sellerId: faker.helpers.arrayElement(deviceSellers).id,
-        mfrId: faker.helpers.arrayElement(deviceMfrs).id,
+        sellerId: seller.id,
+        mfrId: mfr.id,
         mfrWeek: `${faker.number.int({ min: 2024, max: 2028 })}${faker.number.int({ min: 1, max: 52 })}`,
-        sku: 'CHI-SMA-' + faker.string.alpha(3),
+        sku: faker.string.alphanumeric(10),
         quantity: faker.number.int({ min: 1, max: 10 }),
-        guaranteeDays: faker.number.int({ min: 30, max: 365 }),
       },
     });
     const recordId = createRecordResponse.data.id;
@@ -41,18 +111,13 @@ async function createMultipleDeviceGenRecords(count: number = 10) {
     return recordId; // Return the record ID or any other info you want to track
   }
 
-  // Create multiple records concurrently
-  const recordPromises = [];
   for (let i = 0; i < count; i++) {
-    recordPromises.push(createDeviceGenRecord());
+    await createDeviceGenRecord();
   }
-
-  // Wait for all records to be created and their statuses to be checked
-  await Promise.all(recordPromises);
 }
 
 export const cookDevices = async (count: number = 30) => {
-  await createMultipleDeviceGenRecords(15);
+  await createMultipleDeviceGenRecords(5);
 
   const deviceDevicesResp = await pms.listDevices({ _limit: 1000 });
   const tempDevices = deviceDevicesResp.data;

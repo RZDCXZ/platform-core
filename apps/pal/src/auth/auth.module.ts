@@ -6,7 +6,7 @@ import { PassportModule } from "@nestjs/passport";
 
 import { UserModule } from "src/user";
 
-import { JwtStrategy } from "./jwt.strategy";
+import { JwtStrategy } from "@repo/shared-module/auth/jwt.strategy";
 
 @Module({
   imports: [

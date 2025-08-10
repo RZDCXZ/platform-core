@@ -1,7 +1,7 @@
-import Image from "next/image";
-
 import { createColumnHelper } from "@/components/data-table";
-import { Badge } from "@/components/ui/badge";
+import { FilePreview } from "@/components/file-preview";
+import { SmartTagList } from "@/components/smart-tag-list";
+import { TextTruncate } from "@/components/text-truncate";
 import { Switch } from "@/components/ui/switch";
 import type { CharacterWithAccessPolicy } from "@/features/character";
 
@@ -16,8 +16,27 @@ export const getCharacterColumnsInSeries = ({
   onShowDetail,
   onSetPolicy,
 }: CharacterColumnsProps) => [
+  columnHelper.accessor("name", {
+    header: "角色",
+    meta: {
+      fixed: "left",
+    },
+    cell: ({ row }) => (
+      <div className="flex items-center gap-3">
+        {row.original.avatar ? (
+          <FilePreview
+            className="flex-shrink-0 rounded"
+            file={row.original.avatar}
+            objectFit="cover"
+          />
+        ) : null}
+        <TextTruncate text={row.original.name} />
+      </div>
+    ),
+  }),
   columnHelper.accessor("id", {
     header: "角色 ID",
+    size: 216,
     cell: ({ row }) => (
       <div
         className="text-primary inline-flex w-fit cursor-pointer"
@@ -29,37 +48,23 @@ export const getCharacterColumnsInSeries = ({
       </div>
     ),
   }),
-  columnHelper.accessor("name", {
-    header: "角色",
-    cell: ({ row }) => (
-      <div className="inline-flex items-center justify-center gap-[10px] text-sm leading-6">
-        <Image
-          className="rounded-full"
-          alt="avatar"
-          height={44}
-          src={row.original.avatar ?? ""}
-          width={44}
-        />
-        <span>{row.original.name}</span>
-      </div>
-    ),
-  }),
   columnHelper.accessor("tags", {
     header: "角色标签",
     cell: ({ row }) => {
       const tags = row.original.tags;
-      return (
-        <div className="flex w-80 flex-wrap gap-3">
-          {tags?.map((tag, index) => (
-            <Badge
-              style={{ color: tag.color, backgroundColor: `${tag.color}1A` }}
-              key={`role-${index + 1}`}
-            >
-              {tag.name}
-            </Badge>
-          ))}
+      return tags ? (
+        <div className="w-80">
+          <SmartTagList
+            tags={tags.map((tag) => ({
+              value: tag.id,
+              label: tag.name,
+              color: tag.color,
+            }))}
+            renderType="tag"
+            className="w-full"
+          />
         </div>
-      );
+      ) : null;
     },
   }),
   columnHelper.accessor("voice", {
@@ -68,9 +73,14 @@ export const getCharacterColumnsInSeries = ({
   }),
   columnHelper.accessor("deviceNum", {
     header: "绑定虚拟设备数",
+    size: 128,
   }),
   columnHelper.accessor("accessPolicy", {
     header: "已上架",
+    size: 72,
+    meta: {
+      fixed: "right",
+    },
     cell: ({ row }) => (
       <Switch
         checked={!!row.original.accessPolicy}

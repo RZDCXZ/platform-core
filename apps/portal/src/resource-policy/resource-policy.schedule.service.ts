@@ -1,5 +1,7 @@
 import { listCharacters } from "@haivivi/pal-sdk-ts-fetch";
 import {
+  listDeviceMfrs,
+  listDeviceSellers,
   listDeviceSeries,
   listProducts,
   listReseller,
@@ -33,6 +35,12 @@ export class ResourcePolicyScheduleService {
 
     // 同步RESELLER类型的ResourcePolicy
     await this.syncResellerPolicies();
+
+    // 同步DEVICE_SELLER类型的ResourcePolicy
+    await this.syncDeviceSellerPolicies();
+
+    // 同步DEVICE_MFR类型的ResourcePolicy
+    await this.syncDeviceMfrPolicies();
   }
 
   async syncCharacterResourcePolicies() {
@@ -347,6 +355,170 @@ export class ResourcePolicyScheduleService {
           filter: {
             resource: resellerId,
             resourceType: ResourcePolicyResourceType.RESELLER,
+          },
+        },
+      });
+    }
+
+    ops.length && (await this.resourcePolicyModel.bulkWrite(ops));
+  }
+
+  async syncDeviceSellerPolicies() {
+    const batchSize = 1000;
+    const cursor = this.resourcePolicyModel
+      .find({ resourceType: ResourcePolicyResourceType.DEVICE_SELLER })
+      .cursor({ batchSize });
+
+    let batch: string[] = [];
+    for await (const { resource } of cursor) {
+      batch.push(resource);
+      if (batch.length >= batchSize) {
+        await this.batchDeviceSellerFilterData(batch);
+        batch = [];
+      }
+    }
+
+    if (batch.length > 0) {
+      await this.batchDeviceSellerFilterData(batch);
+    }
+  }
+
+  async syncDeviceMfrPolicies() {
+    const batchSize = 1000;
+    const cursor = this.resourcePolicyModel
+      .find({ resourceType: ResourcePolicyResourceType.DEVICE_MFR })
+      .cursor({ batchSize });
+
+    let batch: string[] = [];
+    for await (const { resource } of cursor) {
+      batch.push(resource);
+      if (batch.length >= batchSize) {
+        await this.batchDeviceMfrFilterData(batch);
+        batch = [];
+      }
+    }
+
+    if (batch.length > 0) {
+      await this.batchDeviceMfrFilterData(batch);
+    }
+  }
+
+  async batchDeviceSellerFilterData(deviceSellerIds: string[]) {
+    const deviceSellerResponse = await listDeviceSellers({
+      query: {
+        id: deviceSellerIds,
+        _limit: deviceSellerIds.length,
+      },
+    });
+
+    if (deviceSellerResponse.response.status !== HttpStatus.OK) {
+      return;
+    }
+
+    const deviceSellers = deviceSellerResponse.data;
+    const foundDeviceSellerIds = deviceSellers.map((ds) => ds.id);
+    const notFoundDeviceSellerIds = deviceSellerIds.filter(
+      (id) => !foundDeviceSellerIds.includes(id),
+    );
+
+    const ops: any[] = [];
+
+    // 更新找到的资源
+    for (const deviceSeller of deviceSellers) {
+      // 生成销售渠道的过滤条件
+      const filters: string[] = [];
+      if (deviceSeller.sellerName) {
+        filters.push(`sellerName:${deviceSeller.sellerName}`);
+      }
+      if (deviceSeller.sellerNo) {
+        filters.push(`sellerNo:${deviceSeller.sellerNo}`);
+      }
+
+      ops.push({
+        updateOne: {
+          filter: {
+            resource: deviceSeller.id,
+            resourceType: ResourcePolicyResourceType.DEVICE_SELLER,
+          },
+          update: {
+            $set: {
+              filters,
+              title: deviceSeller.sellerName,
+            },
+          },
+        },
+      });
+    }
+
+    // 删除找不到的资源策略
+    for (const deviceSellerId of notFoundDeviceSellerIds) {
+      ops.push({
+        deleteOne: {
+          filter: {
+            resource: deviceSellerId,
+            resourceType: ResourcePolicyResourceType.DEVICE_SELLER,
+          },
+        },
+      });
+    }
+
+    ops.length && (await this.resourcePolicyModel.bulkWrite(ops));
+  }
+
+  async batchDeviceMfrFilterData(deviceMfrIds: string[]) {
+    const deviceMfrResponse = await listDeviceMfrs({
+      query: {
+        id: deviceMfrIds,
+        _limit: deviceMfrIds.length,
+      },
+    });
+
+    if (deviceMfrResponse.response.status !== HttpStatus.OK) {
+      return;
+    }
+
+    const deviceMfrs = deviceMfrResponse.data;
+    const foundDeviceMfrIds = deviceMfrs.map((dm) => dm.id);
+    const notFoundDeviceMfrIds = deviceMfrIds.filter(
+      (id) => !foundDeviceMfrIds.includes(id),
+    );
+
+    const ops: any[] = [];
+
+    // 更新找到的资源
+    for (const deviceMfr of deviceMfrs) {
+      // 生成制造商的过滤条件
+      const filters: string[] = [];
+      if (deviceMfr.mfrName) {
+        filters.push(`mfrName:${deviceMfr.mfrName}`);
+      }
+      if (deviceMfr.mfrNo) {
+        filters.push(`mfrNo:${deviceMfr.mfrNo}`);
+      }
+
+      ops.push({
+        updateOne: {
+          filter: {
+            resource: deviceMfr.id,
+            resourceType: ResourcePolicyResourceType.DEVICE_MFR,
+          },
+          update: {
+            $set: {
+              filters,
+              title: deviceMfr.mfrName,
+            },
+          },
+        },
+      });
+    }
+
+    // 删除找不到的资源策略
+    for (const deviceMfrId of notFoundDeviceMfrIds) {
+      ops.push({
+        deleteOne: {
+          filter: {
+            resource: deviceMfrId,
+            resourceType: ResourcePolicyResourceType.DEVICE_MFR,
           },
         },
       });

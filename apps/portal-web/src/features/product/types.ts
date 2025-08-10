@@ -31,6 +31,7 @@ export interface Product {
   bu?: string;
   themeCssColor?: string;
   capatibilities?: string[];
+  guaranteeDays?: number;
   media?: ProductMediaAssets;
   id: string;
   createAt?: Date;
@@ -65,6 +66,7 @@ export interface CreateProductDto {
   bu?: string;
   themeCssColor?: string;
   capatibilities?: string[];
+  guaranteeDays?: number;
   media?: ProductMediaAssets;
 }
 
@@ -79,6 +81,7 @@ export interface UpdateProductDto {
   bu?: string;
   themeCssColor?: string;
   capatibilities?: string[];
+  guaranteeDays?: number;
   media?: ProductMediaAssets;
 }
 

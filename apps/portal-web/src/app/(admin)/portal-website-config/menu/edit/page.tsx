@@ -30,7 +30,6 @@ async function EditPortalMenuPage() {
           active: true,
         },
       ]}
-      title="编辑菜单"
     >
       <EditPortalMenuoProvider menuItems={menu?.items || []}>
         <EditPortalMenu />

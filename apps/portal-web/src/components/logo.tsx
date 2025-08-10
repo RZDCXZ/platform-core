@@ -11,12 +11,16 @@ interface ILogoProp {
   size?: number;
   darkLogo?: string;
   lightLogo?: string;
+  className?: string;
 }
 
-function Logo({ size = 24, darkLogo, lightLogo }: ILogoProp) {
+function Logo({ size = 24, darkLogo, lightLogo, className }: ILogoProp) {
   const { resolvedTheme } = useTheme();
   return (
-    <div className="relative inline w-[90px]" style={{ height: `${size}px` }}>
+    <div
+      className={cn("relative inline w-[90px]", className)}
+      style={{ height: `${size}px` }}
+    >
       <Image
         alt="logo-dark"
         className={cn("object-contain", {

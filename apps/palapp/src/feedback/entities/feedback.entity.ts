@@ -1,16 +1,21 @@
-import { Feedback, FeedbackType } from "@haivivi/pal-sdk-ts-fetch";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
-import { IsEnum, IsMongoId, IsNotEmpty, IsString } from "class-validator";
 
+import {
+  FeedbackBaseDoc,
+  FeedbackType as FeedbackTypeEnum,
+} from "@repo/shared-module/feedback/entities/feedback.entity";
+
+import { Feedback, FeedbackType } from "@haivivi/pal-sdk-ts-fetch";
+import { IsEnum, IsNotEmpty } from "class-validator";
 import { MongoEntity } from "src/mongo";
 
-export const FeedbackTypeEnum: { [K in FeedbackType]: K } = {
-  APP_WISH_LIST: "APP_WISH_LIST",
-  ABUSE_REPORT: "ABUSE_REPORT",
-};
+export { FeedbackTypeEnum };
 
-export class PalAppFeedbackDoc {
+export class PalAppFeedbackDoc extends OmitType(FeedbackBaseDoc, [
+  "userScope",
+  "type",
+] as const) {
   /**
    * 类型
    */
@@ -21,17 +26,6 @@ export class PalAppFeedbackDoc {
     enumName: "FeedbackType",
   })
   type: FeedbackType;
-
-  /**
-   * 用户ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  uid: string;
-
-  @IsNotEmpty()
-  @IsString()
-  content: string;
 }
 
 export class PalAppFeedback extends IntersectionType(

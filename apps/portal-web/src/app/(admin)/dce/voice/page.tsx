@@ -3,6 +3,7 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { PageTitle } from "@/components/page-title";
 import type { ListVoiceQuery } from "@/features/voice";
 import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listAllTTSModels, listAllVoices } from "./action";
@@ -41,14 +42,13 @@ export default async function VoicePage(props: {
         breadCrumbItems={[
           {
             label: "数字内容编辑",
-            active: true,
+            path: routes.apps.dce.index.path,
           },
           {
             label: "声音编辑",
             active: true,
           },
         ]}
-        title="声音编辑"
       />
 
       <VoiceProvider

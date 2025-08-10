@@ -53,7 +53,7 @@ async function ChatTopicListPage(props: {
         breadCrumbItems={[
           {
             label: "角色数字内容配置",
-            active: true,
+            path: routes.apps.cdcc.index.path,
           },
           {
             label: "角色列表",
@@ -64,7 +64,6 @@ async function ChatTopicListPage(props: {
             active: true,
           },
         ]}
-        title="聊天主题配置"
       />
       <ChatTopicProvider
         accessPolicies={accessPolicies}

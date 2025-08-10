@@ -15,12 +15,11 @@ import {
   type TableType,
 } from "@/components/data-table";
 import { FilePreview } from "@/components/file-preview";
+import { ResourceSelectType } from "@/components/resource-picker";
 import type { Asset, MediaAssets } from "@/features/character/types";
 import { type PresetLabelKey } from "@/features/resource-label";
 
-import { fileTypeMap } from "./constants";
 import { FormUploadWithResource } from "./form-upload-with-resource";
-import { type ResourceSelectType } from "./resource-select-modal";
 
 export const MEDIA_ASSET_RESOURCE_TYPES = [
   "image",
@@ -60,38 +59,6 @@ export const hasAnyAsset = (mediaAssets?: MediaAssets): boolean => {
       mediaAssets.riv?.url ||
       mediaAssets.gif?.url,
   );
-};
-
-// 根据URL和资源类型推断mimeType
-const inferMimeType = (
-  url: string,
-  assetType: MediaAssetResourceType,
-  originalMimeType?: string,
-): string => {
-  // 如果已有有效的mimeType，直接使用
-  if (originalMimeType && originalMimeType !== "") {
-    return originalMimeType;
-  }
-
-  // 从URL扩展名推断
-  const extension = url.split(".").pop()?.toLowerCase();
-  if (extension && fileTypeMap[extension]) {
-    return fileTypeMap[extension];
-  }
-
-  // 根据资源类型返回默认值
-  switch (assetType) {
-    case "image":
-      return "image/jpeg";
-    case "gif":
-      return "image/gif";
-    case "mp4":
-      return "video/mp4";
-    case "riv":
-      return "application/rive";
-    default:
-      return fileTypeMap.default;
-  }
 };
 
 // 渲染资源预览的通用函数
@@ -141,9 +108,9 @@ export function MediaAssetsView({
           </div>
           <div className="col-span-1 flex items-center justify-center">
             {item.mediaAssets.image?.url ||
-                item.mediaAssets.mp4?.url ||
-                item.mediaAssets.riv?.url ||
-                item.mediaAssets.gif?.url ? (
+            item.mediaAssets.mp4?.url ||
+            item.mediaAssets.riv?.url ||
+            item.mediaAssets.gif?.url ? (
               <Check size={20} />
             ) : null}
           </div>
@@ -177,9 +144,17 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
       ? [item.mediaAssets[assetType].url]
       : [];
 
+    // 为图片类型添加文件过滤器，限制不能上传 GIF
+    let finalAccept = accept;
+    if (assetType === "image") {
+      // 修改 accept 属性，排除 GIF 格式
+      finalAccept =
+        "image/jpeg,image/jpg,image/png,image/webp,image/bmp,image/tiff";
+    }
+
     return (
       <FormUploadWithResource
-        accept={accept}
+        accept={finalAccept}
         allowedResourceTypes={allowedResourceTypes}
         className="gap-0!"
         control={control}
@@ -196,10 +171,7 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
         onUploadResult={(files) => {
           if (files.length > 0) {
             const uploadedFile = files[0];
-            const { url, mimeType: originalMimeType } = uploadedFile;
-
-            // 推断正确的mimeType
-            const mimeType = inferMimeType(url, assetType, originalMimeType);
+            const { url, mimeType } = uploadedFile;
 
             // 获取当前字段的所有值
             const formValues = { ...control._formValues };
@@ -210,7 +182,6 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
             }
 
             // 更新特定资源类型，保留其他类型
-
             setValue(field as Path<T>, {
               ...formValues[field],
               [assetType]: {
@@ -222,7 +193,6 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
             // 当文件被删除时，移除对应的字段
             const formValues = { ...control._formValues };
             if (formValues[field]) {
-
               const fieldValue = { ...formValues[field] } as Record<
                 string,
                 unknown
@@ -232,10 +202,8 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
 
               // 如果字段下没有任何资源了，删除整个字段
               if (Object.keys(fieldValue).length === 0) {
-
                 setValue(field as Path<T>, {} as PathValue<T, Path<T>>);
               } else {
-
                 setValue(field as Path<T>, fieldValue as PathValue<T, Path<T>>);
               }
             }
@@ -278,16 +246,16 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
             {item.label}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            {renderEditableAsset(item, "image", "image/*", ["image/"])}
+            {renderEditableAsset(item, "image", "image/*", ["image"])}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            {renderEditableAsset(item, "gif", "image/gif", ["image/"])}
+            {renderEditableAsset(item, "gif", "image/gif", ["gif"])}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            {renderEditableAsset(item, "riv", ".riv", ["riv/"])}
+            {renderEditableAsset(item, "riv", ".riv", ["riv"])}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            {renderEditableAsset(item, "mp4", "video/*", ["video/"])}
+            {renderEditableAsset(item, "mp4", "video/*", ["mp4"])}
           </div>
           <div className="col-span-1 flex items-center justify-center">
             {hasAnyAsset(item.mediaAssets) ? <Check size={20} /> : null}

@@ -5,11 +5,11 @@ import { Trash2 } from "lucide-react";
 import {
   createColumnHelper,
   EditableCellInput,
-  EditableCellCombobox,
   type UpdateFieldDto,
 } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import {
   Tooltip,
   TooltipContent,
@@ -26,36 +26,19 @@ const columnHelper = createColumnHelper<PortalApp>();
 export const getPortalAppEditColumns = ({
   handleUpdate,
   onDelete,
+  handleShowInList,
+  canEdit,
 }: {
   handleUpdate: (props: UpdateFieldDto) => void;
   onDelete: (id: string) => void;
+  handleShowInList: (app: PortalApp) => void;
+  canEdit?: boolean;
 }) => [
-  columnHelper.accessor("icon", {
-    header: "APP 图标",
-    cell: ({ row, getValue, table }) => (
-      <EditableCellUploadWithResource
-        allowedResourceTypes={["image/"]}
-        presetLabelKeys={[PresetLabelKey.PORTAL_APP_ICON]}
-        syncResource
-        columnId="icon"
-        editorProps={{
-          defaultFiles: getValue() ? [getValue()] : [],
-          multiple: false,
-          maxFiles: 1,
-          dir: "portal/settings",
-        }}
-        rowIndex={row.index}
-        schema={portalAppEditSchema.shape.icon}
-        table={table}
-        updateField={handleUpdate}
-        uploadInputClassName="w-19 h-19 bg-[#1E23281A] border-0"
-        uploadItemClassName="w-19 h-19 border-0"
-      />
-    ),
-  }),
   columnHelper.accessor("name", {
     header: "APP 名称",
-    size: 260,
+    meta: {
+      fixed: "left",
+    },
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -67,9 +50,35 @@ export const getPortalAppEditColumns = ({
       />
     ),
   }),
+  columnHelper.accessor("icon", {
+    header: "APP 图标",
+    cell: ({ row, getValue, table }) => (
+      <EditableCellUploadWithResource
+        allowedResourceTypes={["image", "gif"]}
+        presetLabelKeys={[PresetLabelKey.PORTAL_APP_ICON]}
+        syncResource
+        columnId="icon"
+        editorProps={{
+          accept: "image/*",
+          defaultFiles: getValue() ? [getValue()] : [],
+          multiple: false,
+          maxFiles: 1,
+          dir: "portal/settings",
+        }}
+        rowIndex={row.index}
+        schema={portalAppEditSchema.shape.icon}
+        table={table}
+        updateField={handleUpdate}
+        uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
+        uploadItemClassName="w-11 h-11 rounded border-0"
+        uploadItemPreviewClassName="rounded"
+        iconClassName="size-3"
+        overlayClassName="rounded"
+      />
+    ),
+  }),
   columnHelper.accessor("appId", {
     header: "APP ID",
-    size: 400,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="appId"
@@ -83,7 +92,6 @@ export const getPortalAppEditColumns = ({
   }),
   columnHelper.accessor("notes", {
     header: "备注",
-    size: 300,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="notes"
@@ -97,7 +105,6 @@ export const getPortalAppEditColumns = ({
   }),
   columnHelper.accessor("runParams", {
     header: "APP Run Params",
-    size: 300,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="runParams"
@@ -111,7 +118,6 @@ export const getPortalAppEditColumns = ({
   }),
   columnHelper.accessor("appPermId", {
     header: "APP Permission ID",
-    size: 150,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="appPermId"
@@ -124,30 +130,26 @@ export const getPortalAppEditColumns = ({
     ),
   }),
   columnHelper.accessor("showInList", {
-    header: "是否上线",
-    size: 100,
-    cell: ({ cell, row, table }) => (
-      <EditableCellCombobox
-        columnId="showInList"
-        editorProps={{
-          options: [
-            { label: "是", value: "true" },
-            { label: "否", value: "false" },
-          ],
+    header: "上架",
+    size: 64,
+    cell: ({ row }) => (
+      <Switch
+        checked={!!row.original.showInList}
+        onCheckedChange={() => {
+          handleShowInList(row.original);
         }}
-        rowIndex={row.index}
-        schema={portalAppEditSchema.shape.showInList}
-        table={table}
-        updateField={handleUpdate}
-        value={cell.getValue() ? "true" : "false"}
-        valueTransForm={(v: unknown) => (v as string) === "true"}
-        valueTransformForTable={(v: unknown) => v as boolean}
+        disabled={!canEdit}
+        className="data-[state=checked]:bg-primary/10 data-[state=checked]:border-primary data-[state=unchecked]:border-foreground/40 [&>span]:data-[state=checked]:bg-primary! [&>span]:data-[state=unchecked]:bg-foreground/40! data-[state=unchecked]:bg-foreground/10 cursor-pointer p-1 [&>span]:size-3"
       />
     ),
   }),
   columnHelper.display({
     id: "actions",
     header: "操作",
+    size: 64,
+    meta: {
+      fixed: "right",
+    },
     cell: ({ row }) => (
       <PortalAppEditTableAction id={row.original.appId} onDelete={onDelete} />
     ),

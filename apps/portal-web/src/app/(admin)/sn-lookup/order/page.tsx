@@ -20,7 +20,6 @@ function OrderSearchPage() {
         },
       ]}
       className="h-full"
-      title="订单号检索"
     >
       <SalesOrderNoSearch />
     </PageContainer>

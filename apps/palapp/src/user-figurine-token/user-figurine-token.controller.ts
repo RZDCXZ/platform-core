@@ -16,7 +16,7 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { RequestWithPassport } from "src/auth";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 
 import { PalAppListUFTLogQuery } from "./dto/list-uft-log.dto";
 import { PalAppListUserFigurineTokenQuery } from "./dto/list-user-figurine-token.dto";

@@ -1,7 +1,9 @@
 import { IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { IsValidDateString, IsValidTimezone } from "src/common/validate";
-
+import {
+  IsValidDateString,
+  IsValidTimezone,
+} from "@repo/shared-module/common/validate";
 export class DailyTimelineAggQuery {
   // 起始时间大于，对应时区的时间字符串
   @IsOptional()

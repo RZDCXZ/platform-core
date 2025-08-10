@@ -1,3 +1,3 @@
-import { UploadProgress } from "./uploda-progress";
+import { UploadProgress } from "./upload-progress";
 
 export { UploadProgress };

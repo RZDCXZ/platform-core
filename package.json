@@ -25,17 +25,20 @@
     "gen:sdk": "turbo gen:sdk --ui tui --concurrency=5",
     "storybook": "turbo run storybook --filter=@repo/ui",
     "build-storybook": "turbo run build-storybook --filter=@repo/ui",
-    "cache:clean": "node scripts/clean.mjs"
+    "cache:clean": "node scripts/clean.mjs",
+    "mock": "tsx scripts/mock/index.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",
     "@commitlint/config-conventional": "^19.6.0",
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
+    "commander": "^11.1.0",
     "dotenv": "^16.3.1",
     "globby": "^14.1.0",
     "husky": "^9.1.7",
     "prettier": "^3.2.5",
+    "tsx": "^4.20.3",
     "turbo": "^2.3.2"
   },
   "packageManager": "pnpm@9.6.0",
@@ -92,5 +95,18 @@
         ]
       }
     ]
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.9.0",
+    "@haivivi/aiot-sdk-ts-fetch": "workspace:*",
+    "@haivivi/auth-sdk-ts-fetch": "workspace:*",
+    "@haivivi/pal-sdk-ts-fetch": "workspace:*",
+    "@haivivi/palapp-sdk-ts-fetch": "workspace:*",
+    "@haivivi/palgear-sdk-ts-fetch": "workspace:*",
+    "@haivivi/pms-sdk-ts-fetch": "workspace:*",
+    "@haivivi/portal-sdk-ts-fetch": "workspace:*",
+    "@haivivi/push-sdk-ts-fetch": "workspace:*",
+    "@repo/ts-utils": "workspace:*",
+    "p-limit": "^6.2.0"
   }
 }

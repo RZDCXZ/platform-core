@@ -3,6 +3,8 @@ import fs from "fs";
 import { ValidationPipe } from "@nestjs/common";
 import { HttpAdapterHost, NestFactory } from "@nestjs/core";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import { AllExceptionsFilter } from "@repo/shared-module/common/all-exceptions.filter";
+import { exceptionFactory } from "@repo/shared-module/common/exception-factory";
 import { json } from "body-parser";
 import compression from "compression";
 import basicAuth from "express-basic-auth";
@@ -12,8 +14,6 @@ import { settings } from "src/config";
 import { MongoErrorsInterceptor } from "src/mongo";
 
 import { AppModule } from "./app.module";
-import { AllExceptionsFilter } from "./common/all-exceptions.filter";
-import { exceptionFactory } from "./common/exception-factory";
 
 const openapiPath = "openapi.json";
 

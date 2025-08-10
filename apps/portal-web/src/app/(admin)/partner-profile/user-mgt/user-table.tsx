@@ -1,7 +1,6 @@
 "use client";
 
-import { ControlledDataTable } from "@/components/data-table";
-import { stringToSortingState } from "@/helpers/search";
+import { DataTable } from "@/components/data-table-v2";
 import { cn } from "@/lib/utils";
 
 import { usePartnerProfile } from "./use-partner-profile";
@@ -17,8 +16,6 @@ function UserTable({ className }: UserTableProps) {
     users,
     showDeleteUserConfirmation,
     handlePageChange,
-    handleSortChange,
-    sorting,
     pageIndex,
     pageSize,
     total,
@@ -31,18 +28,15 @@ function UserTable({ className }: UserTableProps) {
   return (
     <div className={cn("flex h-full min-h-0 flex-col", className)}>
       <div className="flex-1 overflow-auto">
-        <ControlledDataTable
+        <DataTable
           columns={userColumns}
           data={users}
           loading={false}
           onPageChange={handlePageChange}
-          onSortChange={handleSortChange}
           pageIndex={pageIndex}
           pageSize={pageSize}
-          sorting={sorting ? stringToSortingState(sorting) : []}
           total={total}
-          tableScroll={false}
-          showPagination={false}
+          showPagination={true}
           toolbarComponent={UserTableToolbar}
         />
       </div>

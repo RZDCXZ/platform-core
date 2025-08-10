@@ -8,13 +8,14 @@ import {
 import { ApiCreatedResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { Captcha } from "captcha.gif";
 
-import { errCodes, Public } from "src/common";
+import { errCodes } from "src/common";
 import { settings } from "src/config";
 import { EmailService } from "src/email";
 import { NamespaceService } from "src/namespace";
 import { SendCaptchaSmsDto } from "src/sms/dto/sms.dto";
 import { SmsService } from "src/sms/sms.service";
 
+import { Public } from "@repo/shared-module/common/metadata";
 import { CaptchaService } from "./captcha.service";
 import {
   CreateCaptchaByEmailDto,
@@ -26,7 +27,6 @@ import {
   CaptchaByPhotoResult,
   CaptchaBySmsResult,
 } from "./entities/captcha-result.entity";
-
 @ApiTags("captcha")
 @Public()
 @Controller("captchas")

@@ -29,8 +29,9 @@ export const metadata: Metadata = {
   },
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- 模板遗留问题，暂时忽略
-export default function RootLayout({ children }: { children: any }) {
+export default function RootLayout({ children }: Readonly<{
+  children: React.ReactNode;
+}>) {
   const primary = "oklch(var(--p))";
   return (
     <html lang="en" suppressHydrationWarning>

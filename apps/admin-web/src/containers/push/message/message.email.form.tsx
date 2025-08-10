@@ -1,7 +1,7 @@
 import { Form, Input, message } from 'antd';
 
 import { MarkdownEditor } from 'src/components/markdown-editor/editor';
-import { CommonUploader } from 'src/components/uploader/CommonUploader';
+import { CommonUploader } from 'src/components/uploader/common-uploader';
 
 const EmailForm: React.FC = ({ parentField }: any) => {
   return (

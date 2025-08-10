@@ -7,9 +7,9 @@ import { useApi } from 'src/lib/react-api';
 import { auth, passPalApiErrors } from 'src/services';
 
 import EmailOperator from './email/email.operator';
-import PhoneQuickAuthOperator from './phoneQuickAuth/phoneQuickAuth.operator';
+import PhoneQuickAuthOperator from './phone-quick-auth/phone-quick-auth.operator';
 import SmsOperator from './sms/sms.operator';
-import SyncRecipientOperator from './syncRecipient/syncRecipient.operator';
+import SyncRecipientOperator from './sync-recipient/sync-recipient.operator';
 
 const OrganizationScopeEditor: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const [form] = useForm();

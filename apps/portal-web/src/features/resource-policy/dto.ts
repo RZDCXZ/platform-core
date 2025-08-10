@@ -1,5 +1,6 @@
-import type { ResourcePolicy } from "./types";
 import type { ResourcePolicy as BaseResourcePolicy } from "@haivivi/portal-sdk-ts-fetch";
+// eslint-disable-next-line import/order
+import type { ResourcePolicy } from "./types";
 
 enum ResourcePolicyScopeLevel {
   PARTNER = "PARTNER",
@@ -14,6 +15,8 @@ enum ResourcePolicyResourceType {
   PRODUCT = "PRODUCT",
   RESELLER = "RESELLER",
   CHARACTER = "CHARACTER",
+  DEVICE_SELLER = "DEVICE_SELLER",
+  DEVICE_MFR = "DEVICE_MFR",
 }
 
 const ResourcePolicyResourceTypeText = {
@@ -21,6 +24,8 @@ const ResourcePolicyResourceTypeText = {
   [ResourcePolicyResourceType.PRODUCT]: "产品",
   [ResourcePolicyResourceType.RESELLER]: "经销商",
   [ResourcePolicyResourceType.CHARACTER]: "角色",
+  [ResourcePolicyResourceType.DEVICE_SELLER]: "销售渠道",
+  [ResourcePolicyResourceType.DEVICE_MFR]: "制造商",
 };
 
 export const toResourcePolicyResourceTypeText = (

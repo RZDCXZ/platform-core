@@ -37,32 +37,9 @@ const getActivatedItemParentKeys = (
   const menuItem = findItem(menuItems, url);
 
   if (!menuItem) return [];
-  const list = [];
 
-  for (const item of menuItems) {
-    if (item.key === menuItem.key) {
-      list.push(item.key);
-    }
-    if (item.children) {
-      for (const iItem of item.children) {
-        if (iItem.key === menuItem.key) {
-          list.push(item.key);
-          list.push(iItem.key);
-        }
-
-        if (iItem.children) {
-          for (const i2Item of iItem.children) {
-            if (i2Item.key === menuItem.key) {
-              list.push(item.key);
-              list.push(iItem.key);
-              list.push(i2Item.key);
-            }
-          }
-        }
-      }
-    }
-  }
-  return list;
+  // 只返回实际匹配项的 key，不包括父级
+  return [menuItem.key];
 };
 
 export const menuHelper = {

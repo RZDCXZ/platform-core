@@ -6,6 +6,7 @@ import {
   ScopeLevelEnum,
   type ListCharacterByPolicyQuery,
 } from "@/features/character";
+import { ShelfStatus } from "@/features/common/shelf";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
 const toQuery = (
   scope: string[],
   searchParams: SearchParamsType,
-): ListCharacterByPolicyQuery & { status?: string } => {
+): ListCharacterByPolicyQuery & { status?: ShelfStatus } => {
   const { limit, offset } = parsePaginationParams(searchParams);
   return {
     offset,
@@ -70,7 +71,7 @@ async function CharacterListPage(props: {
         breadCrumbItems={[
           {
             label: "数字内容企业自管理",
-            active: true,
+            path: routes.apps.dcps.index.path,
           },
           {
             label: "设备系列",
@@ -81,7 +82,6 @@ async function CharacterListPage(props: {
             active: true,
           },
         ]}
-        title="角色上下架"
       />
       <CharactersInSeriesProvider
         accessPolicies={accessPolicies}

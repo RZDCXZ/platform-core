@@ -109,7 +109,7 @@ export function Topbar({
       )}
       data-cy="landing-page-topbar"
     >
-      <div className="mx-auto max-w-[1920px] px-[16px] sm:px-[24px] md:px-[32px] lg:px-[56px]">
+      <div className="mx-auto max-w-[1920px] px-6!">
         <div className="min-h-16! p-0! flex justify-between">
           <div className="flex items-center justify-start gap-2">
             <div className="flex-none lg:hidden">
@@ -224,10 +224,10 @@ export function Topbar({
             </div>
           </div>
 
-          <div className="inline-flex items-center justify-start gap-1.5">
+          <div className="inline-flex items-center justify-start gap-2">
             {contactNum ? (
               <div className="hidden sm:block">
-                <div className="flex items-center gap-2.5 px-1.5">
+                <div className="flex items-center gap-2 px-1.5">
                   <Phone className="h-4 w-4" />
                   <span className="inline-flex items-center text-sm leading-none">
                     {contactNum}
@@ -235,10 +235,10 @@ export function Topbar({
                 </div>
               </div>
             ) : null}
-            <div className="hidden items-center justify-start gap-2.5 px-2 sm:block">
+            <div className="hidden items-center justify-start gap-2 px-2 sm:block">
               <div className="h-5 w-[0.50px] bg-neutral-800/20" />
             </div>
-            <div className="flex h-8 w-8 items-center justify-center gap-2.5">
+            <div className="flex items-center justify-center gap-2">
               <ThemeToggleButton
                 color="ghost"
                 size="sm"

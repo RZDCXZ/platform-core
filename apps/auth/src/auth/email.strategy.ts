@@ -14,7 +14,7 @@ import { settings } from "src/config";
 import { LoginSessionByEmailDto } from "src/session/dto/login-session.dto";
 import { UserService } from "src/user";
 
-import { PassportAuth } from "./dto/passport-request.dto";
+import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
 
 @Injectable()
 export class EmailStrategy extends PassportStrategy(Strategy, "email") {

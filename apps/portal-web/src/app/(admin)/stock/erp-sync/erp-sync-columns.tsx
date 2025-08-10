@@ -5,7 +5,6 @@ import { Trash2 } from "lucide-react";
 
 import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -13,7 +12,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import {
-  type SyncStatus,
   toERPSyncRecordSourceText,
   toERPSyncRecordStatusText,
   type ERPSyncRecord,
@@ -33,6 +31,9 @@ export const getErpSyncRecordColumns = ({
   columnHelper.display({
     id: "inputFile",
     header: "同步表格",
+    meta: {
+      fixed: "left",
+    },
     cell: ({ row }) => (
       <div
         className="text-primary inline-flex w-fit cursor-pointer underline"
@@ -48,34 +49,12 @@ export const getErpSyncRecordColumns = ({
   }),
   columnHelper.accessor("status", {
     header: "导入状态",
+    size: 88,
     cell: ({ row }) => {
       const status = row.original.status;
       const statusText = status ? toERPSyncRecordStatusText(status) : "";
 
-      const getBadgeClassName = (statusValue: SyncStatus | undefined) => {
-        switch (statusValue) {
-          case "PENDING":
-          case "SYNCING":
-            return "text-primary bg-primary/10 border-primary/20";
-          case "SUCCESS":
-            return "text-success bg-success/10 border-success/20";
-          case "FAILED":
-            return "text-error bg-error/10 border-error/20";
-          default:
-            return "text-primary bg-primary/10 border-primary/20";
-        }
-      };
-
-      return (
-        <div className="flex flex-wrap gap-3">
-          <Badge
-            className={`rounded-lg border-none px-3 py-1 ${getBadgeClassName(status)}`}
-            key={status}
-          >
-            {statusText}
-          </Badge>
-        </div>
-      );
+      return <span>{statusText}</span>;
     },
   }),
   columnHelper.accessor(
@@ -86,15 +65,18 @@ export const getErpSyncRecordColumns = ({
     {
       id: "result",
       header: "同步结果",
+      size: 200,
     },
   ),
   columnHelper.accessor((row) => (row.createAt ? ymdhms(row.createAt) : "--"), {
     id: "createAt",
     header: "同步时间",
     enableSorting: true,
+    size: 176,
   }),
   columnHelper.accessor("log", {
     header: "日志",
+    size: 88,
     cell: ({ row }) => {
       const log = row.original.log;
       return (
@@ -119,6 +101,10 @@ export const getErpSyncRecordColumns = ({
   }),
   columnHelper.display({
     id: "action",
+    size: 64,
+    meta: {
+      fixed: "right",
+    },
     header: "操作",
     cell: ({ row }) => (
       <div className="inline-flex w-fit">

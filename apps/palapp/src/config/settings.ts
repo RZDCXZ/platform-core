@@ -1,4 +1,4 @@
-import { env } from "./env";
+import { env } from "@repo/ts-utils/env";
 
 export const settings = env({
   port: 9527,

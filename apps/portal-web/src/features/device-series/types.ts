@@ -1,3 +1,7 @@
+import { ShelfStatus } from "@/features/common/shelf";
+
+import type { ResourcePolicy } from "src/features/resource-policy";
+
 export interface DeviceSeries {
   seriesName: string;
   seriesNo: number;
@@ -20,4 +24,13 @@ export interface ListDeviceSeriesQuery {
 
 export interface ListDeviceSeriesByPolicyQuery extends ListDeviceSeriesQuery {
   scope: string[];
+}
+
+export interface DeviceSeriesWithResourcePolicy extends DeviceSeries {
+  resourcePolicy?: ResourcePolicy;
+}
+
+export interface ListDeviceSeriesWithResourcePolicyQuery extends ListDeviceSeriesQuery {
+  scope?: string[];
+  status?: ShelfStatus; // 上下架状态
 }

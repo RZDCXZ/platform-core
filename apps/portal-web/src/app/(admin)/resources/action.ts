@@ -6,6 +6,7 @@ import { resourceErrCodes } from "@/constants";
 import type {
   CreateResourceDto,
   ListResourceQuery,
+  Resource,
   UpdateResourceDto,
 } from "@/features/resource";
 import {
@@ -14,6 +15,8 @@ import {
   updateResource,
   getResource,
   deleteResource,
+  findResourceByPartnerAndKey,
+  mergeLabelsToResource,
 } from "@/features/resource";
 import type { ListResourceLabelQuery } from "@/features/resource-label";
 import { listResourceLabel } from "@/features/resource-label";
@@ -138,6 +141,46 @@ export const listAllResourceLabel = makeAction(
         permissions.resource.view,
         permissions.resourceLabels.view,
       ],
+    },
+  },
+);
+
+export const createResourceWithLabelMerge = makeAction(
+  async (
+    dto: Pick<
+      CreateResourceDto,
+      "key" | "name" | "url" | "partnerId" | "contentType" | "labelIds"
+    >,
+  ) => {
+    let result: Resource | undefined;
+    // 如果有key，先检查资源是否存在
+    if (dto.key) {
+      const existingResource = await findResourceByPartnerAndKey(
+        dto.partnerId,
+        dto.key,
+      );
+
+      if (existingResource) {
+        // 资源已存在，合并标签
+        result = await mergeLabelsToResource(
+          existingResource.id,
+          dto.labelIds || [],
+          dto.partnerId,
+        );
+      }
+    }
+
+    if (!result) {
+      // 资源不存在，正常创建
+      result = await createResource(dto);
+    }
+    revalidatePath(routes.apps.resource.index.path);
+    return result;
+  },
+  {
+    customErrorCodes: resourceErrCodes,
+    permission: {
+      requiredPermissions: [permissions.resource.create],
     },
   },
 );

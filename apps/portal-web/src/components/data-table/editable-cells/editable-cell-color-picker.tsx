@@ -56,7 +56,7 @@ export function EditableCellColorPicker({
       <ColorPicker
         {...rest}
         className={cn(
-          "w-full border p-2 focus:border-transparent focus:outline-0",
+          "px-2! py-1! w-full border focus:border-transparent focus:outline-0",
           className,
         )}
         defaultValue={initialValue as ColorPickerProps["defaultValue"]}

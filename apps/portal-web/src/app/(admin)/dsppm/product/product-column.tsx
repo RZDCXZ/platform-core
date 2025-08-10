@@ -5,8 +5,8 @@ import { Trash2 } from "lucide-react";
 import {
   createColumnHelper,
   EditableCellColorPicker,
-  EditableCellInput,
   EditableCellCombobox,
+  EditableCellInput,
   type UpdateFieldDto,
 } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
@@ -33,13 +33,12 @@ export const getProductColumns = ({
   onDelete: (id: string) => void;
   canDelete: boolean;
 }) => [
-  columnHelper.accessor("id", {
-    header: "产品 ID",
-    cell: ({ cell }) => <span>{cell.getValue()}</span>,
-  }),
   columnHelper.accessor("name", {
     header: "产品名",
     size: 160,
+    meta: {
+      fixed: "left",
+    },
     cell: ({ row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -50,6 +49,11 @@ export const getProductColumns = ({
         value={row.original.name}
       />
     ),
+  }),
+  columnHelper.accessor("id", {
+    header: "产品 ID",
+    size: 216,
+    cell: ({ cell }) => <span>{cell.getValue()}</span>,
   }),
   columnHelper.accessor("model", {
     header: "产品代号",
@@ -81,7 +85,7 @@ export const getProductColumns = ({
   }),
   columnHelper.accessor("barcode", {
     header: "条码",
-    size: 160,
+    size: 184,
     cell: ({ row, table }) => (
       <EditableCellInput
         columnId="barcode"
@@ -98,7 +102,7 @@ export const getProductColumns = ({
     size: 120,
     cell: ({ row, table }) => (
       <EditableCellUploadWithResource
-        allowedResourceTypes={["image/"]}
+        allowedResourceTypes={["image", "gif"]}
         columnId="picture"
         editorProps={{
           accept: "image/*",
@@ -111,14 +115,17 @@ export const getProductColumns = ({
         schema={editProductSchema.shape.picture}
         table={table}
         updateField={handleUpdate}
-        uploadInputClassName="w-19 h-19 bg-[#1E23281A] border-0"
-        uploadItemClassName="w-19 h-19 border-0"
+        uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
+        uploadItemClassName="w-11 h-11 rounded border-0"
+        uploadItemPreviewClassName="rounded"
+        iconClassName="size-3"
+        overlayClassName="rounded"
       />
     ),
   }),
   columnHelper.accessor("themeCssColor", {
     header: "主题颜色",
-    size: 160,
+    size: 136,
     cell: ({ row, table }) => (
       <EditableCellColorPicker
         columnId="themeCssColor"
@@ -152,9 +159,24 @@ export const getProductColumns = ({
       />
     ),
   }),
+  columnHelper.accessor("guaranteeDays", {
+    header: "保修天数",
+    size: 120,
+    cell: ({ row, table }) => (
+      <EditableCellInput
+        columnId="guaranteeDays"
+        onlyNumber
+        rowIndex={row.index}
+        schema={editProductSchema.shape.guaranteeDays}
+        table={table}
+        updateField={handleUpdate}
+        value={row.original.guaranteeDays || ""}
+      />
+    ),
+  }),
   columnHelper.accessor("media", {
     header: "多媒体资源",
-    size: 100,
+    size: 104,
     cell: ({ row, table }) => {
       const mediaAssets = [
         {
@@ -219,7 +241,10 @@ export const getProductColumns = ({
         columnHelper.display({
           id: "actions",
           header: "操作",
-          size: 50,
+          size: 64,
+          meta: {
+            fixed: "right",
+          },
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Tooltip>

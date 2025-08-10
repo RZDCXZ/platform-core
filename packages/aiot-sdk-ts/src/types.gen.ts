@@ -2,18 +2,6 @@
 
 export type Agent = {
     /**
-     * 设备所属 project id
-     */
-    projectId: string;
-    /**
-     * 设备 id
-     */
-    gearId?: string;
-    /**
-     * 自定义数据
-     */
-    data?: string;
-    /**
      * Entity id
      */
     id: string;
@@ -33,6 +21,18 @@ export type Agent = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 设备所属 project id
+     */
+    projectId: string;
+    /**
+     * 设备 id
+     */
+    gearId?: string;
+    /**
+     * 自定义数据
+     */
+    data?: string;
 };
 
 export type AgentState = {
@@ -118,6 +118,26 @@ export type CreateProjectDto = {
 
 export type Gear = {
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 设备所属 project id
      */
     projectId: string;
@@ -154,26 +174,6 @@ export type Gear = {
      */
     lastSeenAt?: Date;
     userScope?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type GearBattery = {
@@ -448,6 +448,26 @@ export type PingResult = {
 
 export type Project = {
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 项目名称
      */
     name?: string;
@@ -475,26 +495,6 @@ export type Project = {
      * 自定义数据
      */
     data?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type UpdateAgentDto = {
@@ -680,11 +680,11 @@ export type ListProjectsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
-         * id
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -821,7 +821,7 @@ export type ListProjectGearsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -845,7 +845,7 @@ export type ListProjectGearsData = {
          */
         firstSeenAt_lte?: Date;
         /**
-         * id
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -1222,7 +1222,7 @@ export type ListProjectAgentsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -1230,7 +1230,7 @@ export type ListProjectAgentsData = {
          */
         gearId?: string;
         /**
-         * id
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -1383,17 +1383,17 @@ export type CreateProjectGearResponseTransformer = (data: any) => Promise<Create
 export type GearModelResponseTransformer = (data: any) => Gear;
 
 export const GearModelResponseTransformer: GearModelResponseTransformer = data => {
-    if (data?.firstSeenAt) {
-        data.firstSeenAt = new Date(data.firstSeenAt);
-    }
-    if (data?.lastSeenAt) {
-        data.lastSeenAt = new Date(data.lastSeenAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.firstSeenAt) {
+        data.firstSeenAt = new Date(data.firstSeenAt);
+    }
+    if (data?.lastSeenAt) {
+        data.lastSeenAt = new Date(data.lastSeenAt);
     }
     return data;
 };

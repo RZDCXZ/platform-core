@@ -21,7 +21,7 @@ export function MenuGroup({ menuItem, activeKeys }: MenuGroupProps) {
 
   if (isTitle) {
     return (
-      <SidebarGroupLabel className="px-3 text-sm font-medium leading-5">
+      <SidebarGroupLabel className="px-2 text-sm font-normal -mb-1">
         {url ? <Link href={url}>{label}</Link> : label}
       </SidebarGroupLabel>
     );

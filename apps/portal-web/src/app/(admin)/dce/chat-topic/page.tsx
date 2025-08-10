@@ -5,6 +5,7 @@ import { PageTitle } from "@/components/page-title";
 import { settings } from "@/config";
 import { type ListChatTopicQuery } from "@/features/chat-topics";
 import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/route";
 import { type SearchParamsType } from "@/types/search";
 
 import { listAllChatTopics, listAllTunedLlm } from "./action";
@@ -43,14 +44,13 @@ export default async function ChatTopicPage(props: {
         breadCrumbItems={[
           {
             label: "数字内容编辑",
-            active: true,
+            path: routes.apps.dce.index.path,
           },
           {
             label: "聊天主题编辑",
             active: true,
           },
         ]}
-        title="聊天主题编辑"
       />
 
       <ChatTopicProvider

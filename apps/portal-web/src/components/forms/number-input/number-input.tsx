@@ -141,7 +141,7 @@ export function NumberInput({
         <div className="flex flex-col border-l border-gray-200">
           <Button
             className={cn(
-              "h-1/2 min-h-0 rounded-none rounded-tr p-0 " +
+              "p-0! h-1/2 min-h-0 rounded-none rounded-tr " +
                 "border-0 text-gray-400 hover:bg-gray-50" +
                 "shadow-none hover:text-gray-400",
               {
@@ -161,7 +161,7 @@ export function NumberInput({
           </Button>
           <Button
             className={cn(
-              "h-1/2 min-h-0 rounded-none rounded-br p-0 " +
+              "p-0! h-1/2 min-h-0 rounded-none rounded-br " +
                 "border-0 border-t border-gray-200 hover:bg-gray-50" +
                 "shadow-none hover:text-gray-400",
               {

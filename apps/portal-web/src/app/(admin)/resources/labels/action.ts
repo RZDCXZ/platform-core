@@ -12,6 +12,7 @@ import {
   getResourceLabel,
   updateResourceLabel,
   createResourceLabel,
+  deleteResourceLabel,
 } from "@/features/resource-label";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -26,11 +27,10 @@ export const getResourceLabelById = makeAction(
 );
 
 export const updateResourceLabelById = makeAction(
-  async (id: string, data: Pick<UpdateResourceLabelDto, "key">) => {
+  async (id: string, data: Pick<UpdateResourceLabelDto, "key" | "name" | "description" | "color">) => {
     const resourceLabel = await updateResourceLabel(id, data);
     revalidatePath(routes.apps.resource.index.path);
-    revalidatePath(routes.apps.resourceLabels.show.path(id));
-    revalidatePath(routes.apps.resourceLabels.edit.path(id));
+    revalidatePath(routes.apps.resourceLabels.index.path);
     return resourceLabel;
   },
   {
@@ -57,6 +57,20 @@ export const createResourceLabelAction = makeAction(
     customErrorCodes: resourceLabelErrCodes,
     permission: {
       requiredPermissions: [permissions.resourceLabels.create],
+    },
+  },
+);
+
+export const deleteResourceLabelAction = makeAction(
+  async (id: string) => {
+    await deleteResourceLabel(id);
+    revalidatePath(routes.apps.resource.index.path);
+    revalidatePath(routes.apps.resourceLabels.index.path);
+  },
+  {
+    customErrorCodes: resourceLabelErrCodes,
+    permission: {
+      requiredPermissions: [permissions.resourceLabels.delete],
     },
   },
 );

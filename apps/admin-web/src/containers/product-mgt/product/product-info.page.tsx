@@ -88,6 +88,9 @@ const ProductInfoPage = () => {
               '--'
             )}
           </Descriptions.Item>
+          <Descriptions.Item label="保修天数">
+            {product?.guaranteeDays ? `${product.guaranteeDays} 天` : '--'}
+          </Descriptions.Item>
           <Descriptions.Item label="聚焦图标">
             <MediaAssetsDisplay assets={product?.media?.focusIcon} />
           </Descriptions.Item>

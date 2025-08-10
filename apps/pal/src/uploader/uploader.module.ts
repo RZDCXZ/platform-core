@@ -1,6 +1,6 @@
-import { Module, NestModule, MiddlewareConsumer } from "@nestjs/common";
+import { MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
 
-import { JwtAuthMiddleware } from "src/auth/jwt-auth.middleware";
+import { JwtAuthMiddleware } from "@repo/shared-module/auth/jwt-auth.middleware";
 
 import { TusMiddleware } from "./tus.middleware";
 import { TusService } from "./tus.service";

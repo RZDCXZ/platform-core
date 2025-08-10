@@ -11,6 +11,7 @@ import {
 } from "@/app/(admin)/stock/action";
 import { PageTitle } from "@/components/page-title";
 import type { Device } from "@/features/device";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { toQuery } from "./helper";
@@ -53,14 +54,13 @@ async function StockItemListPage(props: {
         breadCrumbItems={[
           {
             label: "库存管理",
-            active: true,
+            path: routes.apps.stock.index.path,
           },
           {
             label: "库存明细",
             active: true,
           },
         ]}
-        title="库存明细"
       />
       <StockItemProvider
         devices={devices}

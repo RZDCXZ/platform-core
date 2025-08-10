@@ -1,7 +1,7 @@
 import { Controller, Get, Param } from "@nestjs/common";
 import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 
-import { Public } from "src/auth";
+import { Public } from "@repo/shared-module/common/metadata";
 import { CharacterService, PalAppCharacter } from "src/character";
 import { PalAppUser, UserService } from "src/user";
 import { VirtualDeviceService } from "src/virtual-device";

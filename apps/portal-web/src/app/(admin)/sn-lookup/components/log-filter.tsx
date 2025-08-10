@@ -97,7 +97,7 @@ export function LogFilter() {
           </Button>
 
           <Tooltip>
-            <TooltipTrigger className="flex items-center">
+            <TooltipTrigger asChild className="flex items-center">
               <Button
                 className="ml-3 rounded-lg"
                 size="sm"

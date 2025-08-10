@@ -33,7 +33,7 @@ async function CreateUserPage(props: {
       breadCrumbItems={[
         {
           label: "我的企业",
-          active: true,
+          path: routes.apps.partnerProfile.info.path,
         },
         {
           label: "用户管理",
@@ -44,7 +44,6 @@ async function CreateUserPage(props: {
           active: true,
         },
       ]}
-      title="创建用户"
     >
       <CreateUserProvider
         ns={searchParams.ns}

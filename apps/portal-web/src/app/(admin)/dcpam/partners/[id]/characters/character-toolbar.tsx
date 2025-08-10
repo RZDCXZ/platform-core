@@ -1,9 +1,11 @@
 import { type Table } from "@tanstack/react-table";
 import { Download, Upload } from "lucide-react";
+import { useMemo } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { type Character } from "@/features/character";
+import { ShelfStatus } from "@/features/common/shelf";
 import { permissions } from "@/lib/route";
 
 import { useCharacters } from "./use-characters";
@@ -14,8 +16,17 @@ interface CharacterToolbarProps {
 }
 
 export function CharacterToolbar({ pagination }: CharacterToolbarProps) {
-  const { isAllListed, isAllUnlisted, showAllResourcePolicyOperation } =
-    useCharacters();
+  const { characters, showAllResourcePolicyOperation } = useCharacters();
+
+  const isAllListed = useMemo(() => {
+    if (!characters.length) return true;
+    return characters.every((char) => char.resourcePolicy);
+  }, [characters]);
+
+  const isAllUnlisted = useMemo(() => {
+    if (!characters.length) return true;
+    return characters.every((char) => !char.resourcePolicy);
+  }, [characters]);
 
   return (
     <div className="bg-card border-border-table flex items-center justify-between border-b-[0.5px] p-4">
@@ -26,7 +37,7 @@ export function CharacterToolbar({ pagination }: CharacterToolbarProps) {
             variant="outline"
             disabled={isAllListed}
             onClick={() => {
-              showAllResourcePolicyOperation("put");
+              showAllResourcePolicyOperation(ShelfStatus.LIST);
             }}
             size="sm"
           >
@@ -38,7 +49,7 @@ export function CharacterToolbar({ pagination }: CharacterToolbarProps) {
             variant="outline"
             disabled={isAllUnlisted}
             onClick={() => {
-              showAllResourcePolicyOperation("remove");
+              showAllResourcePolicyOperation(ShelfStatus.UNLIST);
             }}
             size="sm"
           >

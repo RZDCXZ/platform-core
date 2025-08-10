@@ -2,11 +2,22 @@
 
 import { pms } from "src/lib/sdk";
 
+import { listResourcesWithPolicy } from "@/features/common/policy";
+import {
+  listResourcePolicy,
+  PolicyResourceTypeEnum,
+  PolicyScopeLevelEnum,
+} from "@/features/resource-policy";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toDeviceSeries } from "./dto";
 
-import type { DeviceSeries, ListDeviceSeriesQuery } from "./types";
+import type {
+  DeviceSeries,
+  ListDeviceSeriesQuery,
+  ListDeviceSeriesWithResourcePolicyQuery,
+  DeviceSeriesWithResourcePolicy
+} from "./types";
 
 /**
  * 列出 deviceSeries
@@ -46,4 +57,24 @@ export async function getDeviceSeries(
     },
   });
   return toDeviceSeries(res.data);
+}
+
+export async function listDeviceSeriesWithResourcePolicy(
+  query: ListDeviceSeriesWithResourcePolicyQuery
+): Promise<IResponsePaginated<DeviceSeriesWithResourcePolicy>> {
+  const { scope, status, limit = 20, offset = 0, ...rest } = query;
+
+  const result = await listResourcesWithPolicy({
+    listResources: () => listDeviceSeries({ ...rest, limit: 1000, offset: 0 }),
+    listPolicies: () => listResourcePolicy({
+      scopes: scope?.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
+      resourceType: PolicyResourceTypeEnum.DEVICE_SERIES,
+      limit: 1000,
+    }),
+    status,
+    limit,
+    offset,
+  });
+
+  return result as IResponsePaginated<DeviceSeriesWithResourcePolicy>;
 }

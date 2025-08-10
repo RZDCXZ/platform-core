@@ -5,6 +5,7 @@ import { listDeviceSeriesByPolicy } from "@/app/(admin)/dcps/series/action";
 import { PageTitle } from "@/components/page-title";
 import type { ListDeviceSeriesByPolicyQuery } from "@/features/device-series";
 import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { SeriesTable } from "./series-table";
@@ -45,14 +46,13 @@ async function SeriesListPage(props: {
         breadCrumbItems={[
           {
             label: "数字内容企业自管理",
-            active: true,
+            path: routes.apps.dcps.index.path,
           },
           {
             label: "设备系列",
             active: true,
           },
         ]}
-        title="设备系列列表"
       />
 
       <SeriesProvider

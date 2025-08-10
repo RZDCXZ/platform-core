@@ -13,19 +13,25 @@ export const convertToLocalDateTime = (value: Date | string) =>
 
 export const toLogQuery = (
   searchParams: SearchParamsType,
-  gearId?: string,
+  options?: {
+    gearId?: string,
+    userId?: string,
+  }
 ): {
   gearIds?: string[];
+  userIds?: string[];
   sort?: ListDeviceLogsByTimelineQuery["sort"];
   type?: DeviceLogType[];
   datetime?: Date;
   limit?: number;
 } => {
+  const { gearId, userId } = options ?? {};
   const { datetime, type, pageSize, ...rest } = searchParams;
   const { limit } = parsePaginationParams({ pageSize });
   return {
     ...rest,
     gearIds: gearId ? [gearId] : undefined,
+    userIds: userId ? [userId] : undefined,
     limit,
     datetime: datetime ? new Date(Number(datetime)) : undefined,
     type: type

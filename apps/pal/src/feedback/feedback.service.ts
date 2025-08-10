@@ -6,9 +6,9 @@ import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { UserService } from "src/user";
 import { PalUser } from "src/user/entities/user.entity";
 
-import { CreateFeedbackDto } from "./dto/create-feedback.dto";
-import { ListFeedbackQuery } from "./dto/list-feedback.dto";
-import { UpdateFeedbackDto } from "./dto/update-feedback.dto";
+import { CreateFeedbackDto } from "@repo/shared-module/feedback/dto/create-feedback.dto";
+import { ListFeedbackQuery } from "@repo/shared-module/feedback/dto/list-feedback.dto";
+import { UpdateFeedbackDto } from "@repo/shared-module/feedback/dto/update-feedback.dto";
 import { Feedback, FeedbackDocument } from "./entities/feedback.entity";
 
 @Injectable()

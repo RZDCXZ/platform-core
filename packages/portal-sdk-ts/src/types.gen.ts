@@ -90,6 +90,21 @@ export type CreateERPSyncRecordDto = {
     filename: string;
 };
 
+export type CreateLicenseImportRecordDto = {
+    /**
+     * 合作伙伴ID
+     */
+    partnerId: string;
+    /**
+     * 导入表格
+     */
+    input: string;
+    /**
+     * 文件名
+     */
+    filename: string;
+};
+
 export type CreatePartnerDto = {
     /**
      * 名称
@@ -211,6 +226,26 @@ export type DigitalContentDraft = {
     status?: DigitalContentDraftStatus;
     type: DigitalContentDraftType;
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 数字内容名称
      */
     title?: string;
@@ -230,6 +265,21 @@ export type DigitalContentDraft = {
      * 音轨类型的数字内容元数据
      */
     audioTrackMetadata?: (AudioTrackMetadata);
+};
+
+/**
+ * 状态
+ */
+export type DigitalContentDraftStatus = 'PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED';
+
+/**
+ * 类型
+ */
+export type DigitalContentDraftType = 'AUDIO_TRACK';
+
+export type ERPSyncRecord = {
+    source: SyncSource;
+    status?: SyncStatus;
     /**
      * Entity id
      */
@@ -250,21 +300,6 @@ export type DigitalContentDraft = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-/**
- * 状态
- */
-export type DigitalContentDraftStatus = 'PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED';
-
-/**
- * 类型
- */
-export type DigitalContentDraftType = 'AUDIO_TRACK';
-
-export type ERPSyncRecord = {
-    source: SyncSource;
-    status?: SyncStatus;
     /**
      * 同步表格
      */
@@ -285,6 +320,14 @@ export type ERPSyncRecord = {
      * 合作伙伴
      */
     partner: (Partner);
+};
+
+export type HealthCheckResult = {
+    message: string;
+};
+
+export type LicenseImportRecord = {
+    status?: LicenseImportStatus;
     /**
      * Entity id
      */
@@ -305,15 +348,71 @@ export type ERPSyncRecord = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 导入表格
+     */
+    input: string;
+    /**
+     * 文件名
+     */
+    filename: string;
+    /**
+     * 导入结果统计
+     */
+    result?: (LicenseImportResultDoc);
+    /**
+     * 导入日志
+     */
+    log?: string;
+    /**
+     * 合作伙伴
+     */
+    partner: (Partner);
 };
 
-export type HealthCheckResult = {
-    message: string;
+export type LicenseImportResultDoc = {
+    /**
+     * 总条数
+     */
+    total: number;
+    /**
+     * 成功条数
+     */
+    success: number;
+    /**
+     * 失败条数
+     */
+    failed: number;
 };
+
+/**
+ * 导入状态
+ */
+export type LicenseImportStatus = 'PENDING' | 'PROCESSING' | 'SUCCESS' | 'FAILED';
 
 export type OutboundType = 'RETAIL' | 'WHOLESALE';
 
 export type Partner = {
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 名称
      */
@@ -354,30 +453,9 @@ export type Partner = {
      * 旺店通委外序列
      */
     syncConfigWdtWeiWaiXuLie?: (SyncConfigWdtWeiWaiXuLie);
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type PortalAd = {
-    images: Array<(string)>;
     /**
      * Entity id
      */
@@ -398,6 +476,7 @@ export type PortalAd = {
      * Entity updated by who
      */
     updateBy?: string;
+    images: Array<(string)>;
 };
 
 export type PortalApp = {
@@ -411,7 +490,6 @@ export type PortalApp = {
 };
 
 export type PortalAppList = {
-    items: Array<PortalApp>;
     /**
      * Entity id
      */
@@ -432,9 +510,30 @@ export type PortalAppList = {
      * Entity updated by who
      */
     updateBy?: string;
+    items: Array<PortalApp>;
 };
 
 export type PortalBaseInfo = {
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * Logo
      */
@@ -447,30 +546,9 @@ export type PortalBaseInfo = {
      * 欢迎语
      */
     welcomeMessage: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type PortalMenu = {
-    items: Array<PortalMenuItem>;
     /**
      * Entity id
      */
@@ -491,6 +569,7 @@ export type PortalMenu = {
      * Entity updated by who
      */
     updateBy?: string;
+    items: Array<PortalMenuItem>;
 };
 
 export type PortalMenuItem = {
@@ -500,6 +579,26 @@ export type PortalMenuItem = {
 };
 
 export type Resource = {
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 资源名称
      */
@@ -524,6 +623,9 @@ export type Resource = {
      * key
      */
     key?: string;
+};
+
+export type ResourceLabel = {
     /**
      * Entity id
      */
@@ -544,9 +646,6 @@ export type Resource = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type ResourceLabel = {
     /**
      * key
      */
@@ -571,6 +670,11 @@ export type ResourceLabel = {
      * 合作伙伴
      */
     partner: (Partner);
+};
+
+export type ResourcePolicy = {
+    scopeLevel: ResourcePolicyScopeLevel;
+    resourceType: ResourcePolicyResourceType;
     /**
      * Entity id
      */
@@ -591,11 +695,6 @@ export type ResourceLabel = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type ResourcePolicy = {
-    scopeLevel: ResourcePolicyScopeLevel;
-    resourceType: ResourcePolicyResourceType;
     /**
      * 显示名称
      */
@@ -625,26 +724,6 @@ export type ResourcePolicy = {
      * 缩略图
      */
     thumbnail?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type ResourcePolicyListResult = {
@@ -660,6 +739,12 @@ export type ResourcePolicyListResult = {
         [key: string]: unknown;
     };
     reseller?: {
+        [key: string]: unknown;
+    };
+    deviceSeller?: {
+        [key: string]: unknown;
+    };
+    deviceMfr?: {
         [key: string]: unknown;
     };
     id?: string;
@@ -699,7 +784,7 @@ export type ResourcePolicyListResult = {
 /**
  * 资源类型
  */
-export type ResourcePolicyResourceType = 'DEVICE_SERIES' | 'PRODUCT' | 'RESELLER' | 'CHARACTER';
+export type ResourcePolicyResourceType = 'DEVICE_SERIES' | 'PRODUCT' | 'RESELLER' | 'CHARACTER' | 'DEVICE_SELLER' | 'DEVICE_MFR';
 
 /**
  * 范围层级
@@ -781,6 +866,30 @@ export type UpdateERPSyncRecordDto = {
     result?: (SyncResultDoc);
     /**
      * 同步日志
+     */
+    log?: string;
+};
+
+export type UpdateLicenseImportRecordDto = {
+    status?: LicenseImportStatus;
+    /**
+     * 合作伙伴ID
+     */
+    partnerId?: string;
+    /**
+     * 导入表格
+     */
+    input?: string;
+    /**
+     * 文件名
+     */
+    filename?: string;
+    /**
+     * 导入结果统计
+     */
+    result?: (LicenseImportResultDoc);
+    /**
+     * 导入日志
      */
     log?: string;
 };
@@ -1036,7 +1145,7 @@ export type ListPartnerData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -1157,9 +1266,13 @@ export type ListResourceLabelData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         /**
          * 标签 key
          */
@@ -1274,7 +1387,7 @@ export type ListResourceData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -1394,7 +1507,7 @@ export type ListResourcePolicyData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -1418,6 +1531,10 @@ export type ListResourcePolicyData = {
          */
         filters?: string;
         /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
          * 是否对resource进行populate
          */
         populate?: boolean;
@@ -1425,6 +1542,10 @@ export type ListResourcePolicyData = {
          * 资源
          */
         resource?: string;
+        /**
+         * resources 查询，每个元素格式为resourceType:resource
+         */
+        resources?: Array<(string)>;
         /**
          * 资源类型
          */
@@ -1537,9 +1658,13 @@ export type ListErpSyncRecordData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         /**
          * 合作伙伴id
          */
@@ -1642,9 +1767,13 @@ export type ListDigitalContentDraftData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         /**
          * 状态筛选，支持多个值。格式: status[]=PENDING&status[]=ASSIGNED 或 status=ASSIGNED
          */
@@ -1737,6 +1866,107 @@ export type AssignDigitalContentDraftResponse = (DigitalContentDraft);
 
 export type AssignDigitalContentDraftError = unknown;
 
+export type CreateLicenseImportRecordData = {
+    body: CreateLicenseImportRecordDto;
+};
+
+export type CreateLicenseImportRecordResponse = (LicenseImportRecord);
+
+export type CreateLicenseImportRecordError = unknown;
+
+export type ListLicenseImportRecordData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 合作伙伴id
+         */
+        partnerId?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListLicenseImportRecordResponse = (Array<LicenseImportRecord>);
+
+export type ListLicenseImportRecordError = unknown;
+
+export type GetLicenseImportRecordData = {
+    path: {
+        recordId: string;
+    };
+};
+
+export type GetLicenseImportRecordResponse = (LicenseImportRecord);
+
+export type GetLicenseImportRecordError = unknown;
+
+export type UpdateLicenseImportRecordData = {
+    body: UpdateLicenseImportRecordDto;
+    path: {
+        recordId: string;
+    };
+};
+
+export type UpdateLicenseImportRecordResponse = (LicenseImportRecord);
+
+export type UpdateLicenseImportRecordError = unknown;
+
+export type DeleteLicenseImportRecordData = {
+    path: {
+        recordId: string;
+    };
+};
+
+export type DeleteLicenseImportRecordResponse = (void);
+
+export type DeleteLicenseImportRecordError = unknown;
+
 export type GetPortalBaseinfoResponseTransformer = (data: any) => Promise<GetPortalBaseinfoResponse>;
 
 export type PortalBaseInfoModelResponseTransformer = (data: any) => PortalBaseInfo;
@@ -1777,14 +2007,14 @@ export const PortalMenuItemModelResponseTransformer: PortalMenuItemModelResponse
 };
 
 export const PortalMenuModelResponseTransformer: PortalMenuModelResponseTransformer = data => {
-    if (Array.isArray(data?.items)) {
-        data.items.forEach(PortalMenuItemModelResponseTransformer);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (Array.isArray(data?.items)) {
+        data.items.forEach(PortalMenuItemModelResponseTransformer);
     }
     return data;
 };
@@ -1942,14 +2172,14 @@ export type CreateResourceResponseTransformer = (data: any) => Promise<CreateRes
 export type ResourceModelResponseTransformer = (data: any) => Resource;
 
 export const ResourceModelResponseTransformer: ResourceModelResponseTransformer = data => {
-    if (Array.isArray(data?.labels)) {
-        data.labels.forEach(ResourceLabelModelResponseTransformer);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (Array.isArray(data?.labels)) {
+        data.labels.forEach(ResourceLabelModelResponseTransformer);
     }
     return data;
 };
@@ -2131,5 +2361,47 @@ export type AssignDigitalContentDraftResponseTransformer = (data: any) => Promis
 
 export const AssignDigitalContentDraftResponseTransformer: AssignDigitalContentDraftResponseTransformer = async (data) => {
     DigitalContentDraftModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateLicenseImportRecordResponseTransformer = (data: any) => Promise<CreateLicenseImportRecordResponse>;
+
+export type LicenseImportRecordModelResponseTransformer = (data: any) => LicenseImportRecord;
+
+export const LicenseImportRecordModelResponseTransformer: LicenseImportRecordModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateLicenseImportRecordResponseTransformer: CreateLicenseImportRecordResponseTransformer = async (data) => {
+    LicenseImportRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type ListLicenseImportRecordResponseTransformer = (data: any) => Promise<ListLicenseImportRecordResponse>;
+
+export const ListLicenseImportRecordResponseTransformer: ListLicenseImportRecordResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(LicenseImportRecordModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetLicenseImportRecordResponseTransformer = (data: any) => Promise<GetLicenseImportRecordResponse>;
+
+export const GetLicenseImportRecordResponseTransformer: GetLicenseImportRecordResponseTransformer = async (data) => {
+    LicenseImportRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateLicenseImportRecordResponseTransformer = (data: any) => Promise<UpdateLicenseImportRecordResponse>;
+
+export const UpdateLicenseImportRecordResponseTransformer: UpdateLicenseImportRecordResponseTransformer = async (data) => {
+    LicenseImportRecordModelResponseTransformer(data);
     return data;
 };

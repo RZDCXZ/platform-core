@@ -33,7 +33,7 @@ async function NamespaceDetailPage(props: { params: Promise<{ id: string }> }) {
         breadCrumbItems={[
           {
             label: "我的企业",
-            active: true,
+            path: routes.apps.partnerProfile.info.path,
           },
           {
             label: "用户管理",

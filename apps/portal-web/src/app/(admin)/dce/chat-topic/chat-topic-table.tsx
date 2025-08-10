@@ -29,7 +29,6 @@ export function ChatTopicTable({ currentTab }: { currentTab: string }) {
     showDeleteConfirm,
     setChatTopic,
     setOpenDrawer,
-    skipNextScrollResetRef,
   } = useChatTopic();
 
   const columns = useMemo(
@@ -87,7 +86,6 @@ export function ChatTopicTable({ currentTab }: { currentTab: string }) {
             showPagination={false}
             toolbarComponent={ChatTopicTableToolbar}
             columnVisibility={columnVisibility}
-            skipNextScrollResetRef={skipNextScrollResetRef}
           />
         </div>
       </NakedCard>

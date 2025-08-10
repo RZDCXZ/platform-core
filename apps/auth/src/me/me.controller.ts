@@ -25,7 +25,7 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import dayjs from "@repo/ts-utils/dayjs";
-import { getScope, addShortTimeSpan } from "@repo/ts-utils/helpers";
+import { addShortTimeSpan, getScope } from "@repo/ts-utils/helpers";
 import { lodash } from "@repo/ts-utils/lodash";
 import { nanoid } from "nanoid";
 
@@ -34,14 +34,13 @@ import {
   JwtPayload,
   LocalAuthGuard,
   PhoneAuthGuard,
-  RequestWithPassport,
 } from "src/auth";
 import {
   CaptchaPurpose,
   CaptchaScopeSource,
   WithCaptchaGuard,
 } from "src/captcha";
-import { errCodes, Public } from "src/common";
+import { errCodes } from "src/common";
 import { settings } from "src/config";
 import { Namespace, NamespaceService } from "src/namespace";
 import {
@@ -59,6 +58,8 @@ import { Identity, UserDocument } from "src/user/entities/user.entity";
 import { PhoneQuickAuthService } from "src/user/phone-quick-auth.service";
 import { VerifyIdentityService } from "src/user/verify-identity.service";
 
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { Public } from "@repo/shared-module/common/metadata";
 import { LoginByPhoneQuickAuthDto } from "./dto/login-by-phone-quick-auth.dto";
 import {
   RegisterUserByEmailDto,

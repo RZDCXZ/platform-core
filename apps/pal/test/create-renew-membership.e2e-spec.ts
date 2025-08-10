@@ -7,13 +7,12 @@ import {
   getModelToken,
 } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import dayjs from "@repo/ts-utils/dayjs";
 import { delay } from "@repo/ts-utils/helpers";
 import { ObjectId } from "mongodb";
 import { Connection, Model } from "mongoose";
-import request from "supertest";
-
-import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthModule } from "src/auth";
 import { settings } from "src/config";
 import { DeviceLogModule } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
@@ -42,6 +41,7 @@ import {
 } from "src/subscription";
 import { PendingRenewSubscriptionProcessor } from "src/subscription/pending-renew-subscription.processor";
 import { PalUser } from "src/user/entities/user.entity";
+import request from "supertest";
 
 import { mockUser } from "./factory/user";
 

@@ -28,7 +28,8 @@ import dayjs from "@repo/ts-utils/dayjs";
 import { Queue } from "bull";
 import { Request as ExpressRequest, Response } from "express";
 
-import { RequestWithPassport } from "src/auth";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+
 import { errCodes } from "src/common";
 import {
   ACTION_DEVICE_BATCH_INBOUND,

@@ -15,20 +15,6 @@ function ResourceSearchBar() {
 
   const searchColumns = [
     {
-      label: "资源名",
-      name: "name",
-      renderComponent: (
-        <FormInput
-          control={filterForm.control}
-          id="name"
-          name="name"
-          placeholder="资源名"
-          allowClear
-          classNames={searchFormInputClassName}
-        />
-      ),
-    },
-    {
       label: "标签",
       name: "labelIds",
       renderComponent: (
@@ -45,7 +31,21 @@ function ResourceSearchBar() {
       ),
     },
     {
-      label: "文件类型",
+      label: "资源名",
+      name: "name",
+      renderComponent: (
+        <FormInput
+          control={filterForm.control}
+          id="name"
+          name="name"
+          placeholder="资源名"
+          allowClear
+          classNames={searchFormInputClassName}
+        />
+      ),
+    },
+    {
+      label: "资源类型",
       name: "contentTypeStart",
       renderComponent: (
         <FormInput

@@ -9,7 +9,7 @@ import { FormUpload } from "@/components/forms/upload";
 import { Form } from "@/components/ui/form";
 import { type DigitalContentDraft } from "@/features/digital-content-draft";
 
-import { type EditFormData } from "./dca-detail-drawer";
+import { type EditFormData } from "./dca-detail-drawer-content";
 
 interface DcaDetailEditProps {
   data: DigitalContentDraft;

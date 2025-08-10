@@ -1,22 +1,10 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
-import { useForm } from "react-hook-form";
-
-import type { SortingState } from "@/components/data-table";
 import type { DeviceSeries } from "@/features/device";
-import {
-  generateQueryString,
-  parseAndSetFormValues,
-  sortingStateToString,
-} from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useSearchList } from "@/hooks/use-search-list.tsx";
 
 import { searchSeriesSchema } from "./schema";
-
-import type { SearchSeriesSchemaType } from "./schema";
 
 interface HookProp {
   series: DeviceSeries[];
@@ -27,65 +15,21 @@ interface HookProp {
 }
 
 const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-
-  const filterForm = useForm({
-    resolver: zodResolver(searchSeriesSchema),
+  const searchList = useSearchList({
     defaultValues: {
       seriesName: "",
       id: "",
       seriesNo: "",
     },
+    schema: searchSeriesSchema,
+    pageSize,
+    pageIndex,
+    sorting,
   });
-
-  const { handleSubmit, setValue, getValues, reset } = filterForm;
-
-  useEffect(() => {
-    parseAndSetFormValues<SearchSeriesSchemaType>(
-      searchParams,
-      setValue,
-      getValues,
-    );
-  }, [searchParams, setValue, getValues]);
-
-  const handleSearch = handleSubmit((data) => {
-    const queryString = generateQueryString({
-      ...data,
-      pageIndex: 0,
-      pageSize,
-      sort: sorting,
-    });
-    router.push(`?${queryString}`);
-  });
-
-  const handlePageChange = (index: number, size: number) => {
-    const queryString = generateQueryString({
-      ...getValues(),
-      pageIndex: index,
-      pageSize: size,
-      sort: sorting,
-    });
-    router.push(`?${queryString}`);
-  };
-
-  const handleSortChange = (sortingState: SortingState) => {
-    const queryString = generateQueryString({
-      ...getValues(),
-      pageIndex: 0,
-      pageSize,
-      sort: sortingStateToString(sortingState),
-    });
-    router.push(`?${queryString}`);
-  };
 
   return {
+    ...searchList,
     series,
-    reset,
-    filterForm,
-    handleSearch,
-    handlePageChange,
-    handleSortChange,
     total,
     pageIndex,
     pageSize,

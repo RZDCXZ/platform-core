@@ -77,6 +77,7 @@ export type FilePreviewProps = HTMLAttributes<HTMLDivElement> &
     onClosePreview?: () => void; // 关闭预览的回调函数
     fileThumbnailClassName?: string;
     filePreviewClassName?: string;
+    objectFit?: "cover" | "contain"; // 图片适应模式
   };
 
 function FilePreview({
@@ -89,6 +90,7 @@ function FilePreview({
   onClosePreview,
   fileThumbnailClassName,
   filePreviewClassName,
+  objectFit,
   ...props
 }: FilePreviewProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -115,7 +117,7 @@ function FilePreview({
   return (
     <div
       className={cn(
-        "bg-muted/20 group relative h-14 w-14 overflow-hidden rounded-xl",
+        "bg-muted group relative h-11 w-11 overflow-hidden rounded-xl",
         className,
       )}
       {...props}
@@ -126,6 +128,7 @@ function FilePreview({
         file={file}
         fileType={fileType}
         fileThumbnailClassName={fileThumbnailClassName}
+        objectFit={objectFit}
       />
 
       {/* 遮罩操作栏（hover 显示） */}

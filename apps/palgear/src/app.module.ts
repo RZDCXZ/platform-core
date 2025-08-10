@@ -9,23 +9,23 @@ import { JwtModule } from "@nestjs/jwt";
 import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
 import { ScheduleModule } from "@nestjs/schedule";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import { RouteLoggerMiddleware } from "@repo/shared-module/common/route-logger.middleware";
 import memcachedStore from "cache-manager-memcached-store";
 import MemCache from "memcache-pp";
 
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import {
   AccessControlModule,
   PalGearAccessControlGuard,
 } from "./access-control";
 import { AiotClientModule } from "./aiot-client";
-import { AuthModule, JwtAuthGuard } from "./auth";
+import { AuthModule } from "./auth";
 import { AuthClientModule } from "./auth-client/auth-client.module";
-import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
 import { settings } from "./config";
 import { DeviceAuthModule } from "./device-auth";
 import { HelloController } from "./hello.controller";
 import { PalClientModule } from "./pal-client";
 import { RedisModule } from "./redis";
-
 @Module({
   imports: [
     MongooseModule.forRoot(settings.mongo.url),

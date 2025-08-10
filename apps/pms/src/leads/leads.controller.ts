@@ -22,7 +22,7 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { Public } from "src/auth";
+import { Public } from "@repo/shared-module/common/metadata";
 import { errCodes } from "src/common";
 
 import { CreateLeadsDto } from "./dto/create-leads.dto";

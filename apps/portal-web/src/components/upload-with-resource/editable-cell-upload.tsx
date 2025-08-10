@@ -1,18 +1,19 @@
 "use client";
 
-import { Package } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useState } from "react";
 
 import {
   EditableCellUpload,
   type EditableCellUploadProps,
 } from "@/components/data-table";
-import { type UploadMediaCustomAction } from "@/components/file-upload/types";
+import type { PluginContext } from "@/components/file-upload/types";
+import {
+  ResourcePicker,
+  ResourceSelectType,
+} from "@/components/resource-picker";
 import { type PresetLabelKey } from "@/features/resource-label";
 
-import { ResourceSelectModal } from "./resource-select-modal";
-
-import type { ResourceSelectType } from "./resource-select-modal";
+import { useResourcePlugin } from "./use-resource-plugin";
 
 interface EditableCellUploadWithResourceProps extends EditableCellUploadProps {
   allowedResourceTypes?: ResourceSelectType[];
@@ -21,6 +22,9 @@ interface EditableCellUploadWithResourceProps extends EditableCellUploadProps {
   uploadItemClassName?: string;
   uploadItemPreviewClassName?: string;
   syncResource?: boolean;
+  iconClassName?: string;
+  overlayClassName?: string;
+  showResourceSelect?: boolean;
 }
 
 export function EditableCellUploadWithResource({
@@ -30,28 +34,26 @@ export function EditableCellUploadWithResource({
   uploadItemClassName,
   uploadItemPreviewClassName,
   syncResource = false,
+  iconClassName,
+  overlayClassName,
+  showResourceSelect = true,
   ...rest
 }: EditableCellUploadWithResourceProps) {
-  const onSelectedRef = useRef<((url: string) => void) | undefined>(undefined);
   const [showResourceSelectModal, setShowResourceSelectModal] =
     useState<boolean>(false);
-
-  const customActions: UploadMediaCustomAction[] = useMemo(
-    () => [
-      {
-        label: "资源库",
-        icon: <Package size={18} />,
-        onClick: (appendToList) => {
-          setShowResourceSelectModal(true);
-          // ✅ 设置 ref 值，不受重新渲染影响
-          onSelectedRef.current = (url: string) => {
-            appendToList?.([url]);
-          };
-        },
-      },
-    ],
-    [],
+  const [currentContext, setCurrentContext] = useState<PluginContext | null>(
+    null,
   );
+
+  const resourcePlugin = useResourcePlugin({
+    onShowResourceModal: (context) => {
+      setCurrentContext(context);
+      setShowResourceSelectModal(true);
+    },
+    syncResource,
+    presetLabelKeys,
+    showResourceSelect,
+  });
 
   return (
     <>
@@ -59,18 +61,18 @@ export function EditableCellUploadWithResource({
         {...rest}
         editorProps={{
           ...rest.editorProps,
-          uploadMediaCustomActions: customActions,
+          plugins: [resourcePlugin],
           hashFile: true,
           dir: rest.editorProps?.dir ?? `portal/${rest.columnId}`,
-          syncResource,
-          labelKeys: presetLabelKeys,
         }}
         uploadInputClassName={uploadInputClassName}
         uploadItemClassName={uploadItemClassName}
         uploadItemPreviewClassName={uploadItemPreviewClassName}
+        iconClassName={iconClassName}
+        overlayClassName={overlayClassName}
       />
       {showResourceSelectModal ? (
-        <ResourceSelectModal
+        <ResourcePicker
           allowedTypes={allowedResourceTypes}
           presetLabelKeys={presetLabelKeys}
           onClose={() => {
@@ -78,7 +80,9 @@ export function EditableCellUploadWithResource({
           }}
           onSelcted={(url) => {
             setShowResourceSelectModal(false);
-            onSelectedRef.current?.(url);
+            if (currentContext) {
+              currentContext.appendFiles([url]);
+            }
           }}
           open={showResourceSelectModal}
         />

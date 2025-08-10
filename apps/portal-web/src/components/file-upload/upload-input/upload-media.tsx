@@ -17,14 +17,22 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
 export function UploadMedia({
   className,
   customActions,
+  iconClassName,
 }: {
   className?: string;
   customActions?: UploadMediaCustomAction[];
+  iconClassName?: string;
 }) {
   const { upload, showFileUpload } = useUploady();
 
@@ -52,50 +60,51 @@ export function UploadMedia({
     <>
       <div
         className={cn(
-          "bg-foreground/10 relative flex h-24 w-24 cursor-pointer flex-col items-center justify-center rounded-xl text-gray-400 transition-colors duration-200 hover:border-none",
+          "bg-foreground/10 relative flex h-24 w-24 flex-col items-center justify-center rounded-xl text-gray-400 transition-colors duration-200 hover:border-none",
           className,
         )}
       >
-        <PenLine
-          size={20}
-          stroke={resolvedTheme === "light" ? "black" : "white"}
-        />
-
-        {/* 蒙板 */}
-        <div className="absolute left-0 top-0 size-full rounded-xl bg-black/50 opacity-0 transition-opacity duration-300 hover:opacity-100">
-          <div className="flex h-full items-center justify-center">
-            <div className="flex flex-col items-start gap-1 text-sm text-white">
-              <div
-                className="hover:text-primary flex cursor-pointer items-center gap-1"
-                onClick={handleClickUpload}
-              >
-                <UploadIcon size={18} />
-                文件
-              </div>
-              <div
-                className="hover:text-primary flex cursor-pointer items-center gap-1"
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button className="flex items-center justify-center">
+              <PenLine
+                size={20}
+                stroke={resolvedTheme === "light" ? "black" : "white"}
+                className={cn("cursor-pointer", iconClassName)}
+              />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start">
+            <DropdownMenuItem
+              onClick={handleClickUpload}
+              className="flex cursor-pointer items-center gap-2"
+            >
+              <UploadIcon size={18} />
+              <span>文件</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => {
+                setIsUrlInputOpen(true);
+              }}
+              className="flex cursor-pointer items-center gap-2"
+            >
+              <LinkIcon size={18} />
+              <span>URL</span>
+            </DropdownMenuItem>
+            {customActions?.map((action, idx) => (
+              <DropdownMenuItem
+                key={`${idx + 1}`}
                 onClick={() => {
-                  setIsUrlInputOpen(true);
+                  action.onClick(appendToList);
                 }}
+                className="flex cursor-pointer items-center gap-2"
               >
-                <LinkIcon size={18} />
-                URL
-              </div>
-              {customActions?.map((action, idx) => (
-                <div
-                  className="hover:text-primary flex cursor-pointer items-center gap-1"
-                  key={`${idx + 1}`}
-                  onClick={() => {
-                    action.onClick(appendToList);
-                  }}
-                >
-                  {action.icon}
-                  {action.label}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+                {action.icon}
+                <span>{action.label}</span>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
       <AlertDialog open={isUrlInputOpen}>
         <AlertDialogContent>

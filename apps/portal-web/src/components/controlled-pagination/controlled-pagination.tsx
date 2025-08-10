@@ -31,7 +31,7 @@ function ControlledPagination({
   pageSize = 10,
   total = 0,
   pageSizeOptions = [10, 20, 50, 100],
-  showTotal,
+  showTotal = true,
   showSizeChanger,
   onPageChange,
 }: ControlledPaginationProps) {

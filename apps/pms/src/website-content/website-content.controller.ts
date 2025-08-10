@@ -5,8 +5,7 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-
-import { Public } from "src/auth";
+import { Public } from "@repo/shared-module/common/metadata";
 
 import {
   UpsertAboutUsPageDto,

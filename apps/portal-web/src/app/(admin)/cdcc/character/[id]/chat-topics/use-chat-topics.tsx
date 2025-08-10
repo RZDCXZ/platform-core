@@ -1,25 +1,14 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import dayjs from "@repo/ts-utils/dayjs";
-import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
 
-import type { SortingState } from "@/components/data-table";
-import { type TableInstaceProps } from "@/components/data-table/data-table";
-import { useAuthContext } from "@/contexts/auth";
 import type { AccessPolicyListResult } from "@/features/access-policy";
 import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
-import {
-  generateQueryString,
-  parseAndSetFormValues,
-  sortingStateToString,
-} from "@/helpers/search";
+import { ShelfStatus } from "@/features/common/shelf";
 import { createHookedContext } from "@/hooks/create-hooked-context";
-import { permissions, checkPermission } from "@/lib/route";
+import { useSearchList } from "@/hooks/use-search-list";
 
-import { setAccessPolicyInCharacters, setDisplayOrder } from "./action";
+import { setDisplayOrder } from "./action";
 import { searchChatTopicSchema } from "./schema";
 
 import type { SearchChatTopicSchemaType } from "./schema";
@@ -45,58 +34,26 @@ const useHook = ({
   total,
   accessPolicies,
 }: HookProp) => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-
   const [chatTopicInfo, setChatTopicInfo] =
     useState<ChatTopicWithAccessPolicy>();
-  const [showAccessPolicyOptionModal, setShowAccessPolicyOptionModal] =
-    useState<boolean>(false);
   const chatTopicInfoRef = useRef<HTMLDialogElement>(null);
-  const [showAllAccessPolicyOptionModal, setShowAllAccessPolicyOptionModal] =
-    useState<boolean>(false);
-  const [showBatchProgressModal, setShowBatchProgressModal] = useState(false);
+
   const [showSortChatTopicModal, setShowSortChatTopicModal] =
     useState<boolean>(false);
-  const [amount, setAmount] = useState(0);
+
   const [sortList, setSortList] =
     useState<AccessPolicyListResult[]>(accessPolicies);
-  const [isAllListed, setIsAllListed] = useState<boolean>(false);
-  const [isAllUnlisted, setIsAllUnlisted] = useState<boolean>(false);
 
-  const [listedCount, setListedCount] = useState<number>(0);
-  const [canPublish, setCanPublish] = useState<boolean>(false);
+  const [operationType, setOperationType] = useState<ShelfStatus>();
 
-  useEffect(() => {
-    const listed = chatTopics.filter((char) => char.accessPolicy).length;
-    const unlisted = chatTopics.filter((char) => !char.accessPolicy).length;
+  const [showShelfDialog, setShowShelfDialog] = useState(false);
+  const [showBatchShelfDialog, setShowBatchShelfDialog] = useState(false);
+  const [shelfChatTopic, setShelfChatTopic] =
+    useState<ChatTopicWithAccessPolicy>();
 
-    setListedCount(listed);
-    setIsAllListed(listed === chatTopics.length || !chatTopics.length);
-    setIsAllUnlisted(unlisted === chatTopics.length || !chatTopics.length);
-  }, [chatTopics]);
   useEffect(() => {
     setSortList(accessPolicies);
   }, [accessPolicies]);
-
-  const {
-    state: { user },
-  } = useAuthContext();
-  useEffect(() => {
-    const requiredPermissions = [permissions.cdcc.publish];
-    const userRoles = user?.permissions ?? [];
-    const hasPermission = checkPermission({
-      requiredPermissions,
-      userPermissions: userRoles,
-    });
-    setCanPublish(hasPermission);
-  }, [user]);
-  const tableInstance =
-    useRef<TableInstaceProps<ChatTopicWithAccessPolicy>>(null);
-
-  const [batchOperationType, setBatchOperationType] = useState<
-    "put" | "remove" | undefined
-  >(undefined);
 
   const showChatTopicInfo = (chatTopic: ChatTopicWithAccessPolicy) => {
     chatTopicInfoRef.current?.showModal();
@@ -104,40 +61,26 @@ const useHook = ({
   };
 
   const showAccessPolicyOperation = (chatTopic?: ChatTopicWithAccessPolicy) => {
-    if (!canPublish) {
-      return;
-    }
     if (chatTopic) {
-      setChatTopicInfo(chatTopic);
-      setShowAccessPolicyOptionModal(true);
+      setShelfChatTopic(chatTopic);
+      const type = chatTopic.accessPolicy
+        ? ShelfStatus.UNLIST
+        : ShelfStatus.LIST;
+      setOperationType(type);
+      setShowShelfDialog(true);
     } else {
-      setChatTopicInfo(undefined);
-      setShowAccessPolicyOptionModal(false);
+      setShowShelfDialog(false);
+      setOperationType(undefined);
     }
+  };
+
+  const showAllAccessPolicyOperation = (operation: ShelfStatus) => {
+    setOperationType(operation);
+    setShowBatchShelfDialog(true);
   };
 
   const resetSortList = () => {
     setSortList(accessPolicies);
-  };
-
-  const showAllAccessPolicyOperation = (operation?: "put" | "remove") => {
-    if (operation) {
-      setAmount(tableInstance.current?.table.getRowModel().rows.length ?? 0);
-      setBatchOperationType(operation);
-      setShowAllAccessPolicyOptionModal(true);
-    } else {
-      setAmount(0);
-      setBatchOperationType(undefined);
-      setShowAllAccessPolicyOptionModal(false);
-    }
-  };
-
-  const handleSetPolicy = async () => {
-    if (!chatTopicInfo) {
-      return;
-    }
-    await setAccessPolicyInCharacters(chatTopicInfo, characterId);
-    showAccessPolicyOperation();
   };
 
   const handleSetDisplayOrder = async () => {
@@ -146,124 +89,30 @@ const useHook = ({
     setShowSortChatTopicModal(false);
   };
 
-  const handleSetAllPolicies = () => {
-    setShowAllAccessPolicyOptionModal(false);
-    setShowBatchProgressModal(true);
-  };
-
-  const executeBatchOperation = () => {
-    const currentPageData = tableInstance.current
-      ? tableInstance.current.table
-          .getRowModel()
-          .rows.map((row) => row.original)
-      : [];
-
-    if (!currentPageData.length || !batchOperationType) {
-      return { items: [], processItem: async () => {} };
-    }
-
-    const chatTopicsToProcess =
-      batchOperationType === "put"
-        ? currentPageData.filter((chatTopic) => !chatTopic.accessPolicy)
-        : currentPageData.filter((chatTopic) => chatTopic.accessPolicy);
-
-    // 固定基准时间，确保批量操作中的时间戳稳定
-    const baseTime = dayjs().unix();
-
-    return {
-      items: chatTopicsToProcess,
-      processItem: async (item: unknown, index: number) => {
-        const chatTopic = item as ChatTopicWithAccessPolicy;
-        // 传递计算好的 displayOrder，排序在前的更大
-        await setAccessPolicyInCharacters(
-          chatTopic,
-          characterId,
-          baseTime - index / 1000,
-        );
-      },
-    };
-  };
-
   const closeBatchOperation = () => {
-    setShowBatchProgressModal(false);
-    setBatchOperationType(undefined);
-    setAmount(0);
+    setShowBatchShelfDialog(false);
+    setOperationType(undefined);
   };
 
-  const cancelBatchOperation = () => {
-    setBatchOperationType(undefined);
-    setShowAllAccessPolicyOptionModal(false);
-  };
-
-  const statusOptions = [
-    {
-      label: "已上架",
-      value: "put",
-    },
-    {
-      label: "已下架",
-      value: "remove",
-    },
-  ];
-
-  const filterForm = useForm<SearchChatTopicSchemaType>({
-    resolver: zodResolver(searchChatTopicSchema),
+  const searchList = useSearchList<SearchChatTopicSchemaType>({
     defaultValues: {
       id: "",
       title_like: "",
       status: undefined,
     },
+    schema: searchChatTopicSchema,
+    pageSize,
+    pageIndex,
+    sorting,
   });
-
-  const { handleSubmit, reset, setValue, getValues } = filterForm;
-
-  useEffect(() => {
-    parseAndSetFormValues<SearchChatTopicSchemaType>(
-      searchParams,
-      setValue,
-      getValues,
-    );
-  }, [searchParams, setValue, getValues]);
-
-  const handleSearch = handleSubmit((data) => {
-    const queryString = generateQueryString({
-      ...data,
-      pageIndex: 0,
-      pageSize,
-      sort: sorting,
-    });
-    router.push(`?${queryString}`);
-  });
-  const handlePageChange = (index: number, size: number) => {
-    const queryString = generateQueryString({
-      ...getValues(),
-      pageIndex: index,
-      pageSize: size,
-      sort: sorting,
-    });
-    router.push(`?${queryString}`);
-  };
-
-  const handleSortChange = (sortingState: SortingState) => {
-    const queryString = generateQueryString({
-      ...getValues(),
-      pageIndex: 0,
-      pageSize,
-      sort: sortingStateToString(sortingState),
-    });
-    router.push(`?${queryString}`);
-  };
 
   return {
+    ...searchList,
     characterName,
+    characterId,
     chatTopics,
     sortList,
     setSortList,
-    statusOptions,
-    reset,
-    handleSearch,
-    handlePageChange,
-    handleSortChange,
     total,
     pageIndex,
     pageSize,
@@ -271,28 +120,21 @@ const useHook = ({
     chatTopicInfoRef,
     showChatTopicInfo,
     chatTopicInfo,
-    showAccessPolicyOptionModal,
+    operationType,
+    setOperationType,
+    showShelfDialog,
+    setShowShelfDialog,
+    shelfChatTopic,
+    setShelfChatTopic,
+    showBatchShelfDialog,
+    setShowBatchShelfDialog,
     showAccessPolicyOperation,
-    handleSetPolicy,
-    handleSetAllPolicies,
     showAllAccessPolicyOperation,
-    showAllAccessPolicyOptionModal,
-    batchOperationType,
-    tableInstance,
-    amount,
-    showSortChatTopicModal,
-    setShowSortChatTopicModal,
     resetSortList,
     handleSetDisplayOrder,
-    isAllListed,
-    isAllUnlisted,
-    listedCount,
-    canPublish,
-    filterForm,
-    showBatchProgressModal,
     closeBatchOperation,
-    cancelBatchOperation,
-    executeBatchOperation,
+    showSortChatTopicModal,
+    setShowSortChatTopicModal,
   };
 };
 

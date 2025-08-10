@@ -4,6 +4,9 @@ import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
+import { FormTagSelect } from "@/features/character";
+import { FormChatTopicSelect } from "@/features/chat-topics";
+import { FormVoiceSelect } from "@/features/voice";
 
 import { useCharacters } from "./use-character";
 
@@ -11,9 +14,6 @@ function CharacterSearchBar() {
   const {
     reset,
     handleSearch,
-    tagsOptions,
-    chatTopicOptions,
-    voiceOptions,
     filterForm,
   } = useCharacters();
 
@@ -91,12 +91,11 @@ function CharacterSearchBar() {
       label: "角色标签",
       name: "tags",
       renderComponent: (
-        <FormCombobox
+        <FormTagSelect
           control={filterForm.control}
           multiple
           searchAble
           name="tagIds"
-          options={tagsOptions}
           placeholder="标签"
           allowClear
           classNames="border-0 p-0"
@@ -133,12 +132,11 @@ function CharacterSearchBar() {
       label: "已配置聊天主题",
       name: "chatTopicIds",
       renderComponent: (
-        <FormCombobox
+        <FormChatTopicSelect
           control={filterForm.control}
           multiple
           searchAble
           name="chatTopicIds"
-          options={chatTopicOptions}
           placeholder="已配置聊天主题"
           allowClear
           classNames="border-0 p-0"
@@ -149,12 +147,11 @@ function CharacterSearchBar() {
       label: "已配置声音",
       name: "voiceIds",
       renderComponent: (
-        <FormCombobox
+        <FormVoiceSelect
           control={filterForm.control}
           multiple
           name="voiceIds"
           searchAble
-          options={voiceOptions}
           placeholder="已配置声音"
           allowClear
           classNames="border-0 p-0"

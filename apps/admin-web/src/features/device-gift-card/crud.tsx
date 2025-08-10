@@ -15,11 +15,11 @@ export const useDeviceGiftCardsList = (req: ListDeviceGiftCardsRequest = {}) => 
 
 /**
  * 获取设备礼品卡详情
- * @param deviceGiftCardId 设备礼品卡ID
+ * @param searchCriteria 设备礼品卡ID或code
  * @returns
  */
-export const useDeviceGiftCard = (deviceGiftCardId: string) => {
-  const [state, getDeviceGiftCard] = useQuery(pal.getDeviceGiftCard, { deviceGiftCardId });
+export const useDeviceGiftCard = (searchCriteria: string) => {
+  const [state, getDeviceGiftCard] = useQuery(pal.getDeviceGiftCard, { searchCriteria });
   return [state, getDeviceGiftCard] as const;
 };
 

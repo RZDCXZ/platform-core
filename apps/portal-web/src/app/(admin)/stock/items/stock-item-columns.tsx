@@ -3,7 +3,7 @@
 import { ymdhms } from "@repo/ts-utils/helpers";
 
 import { createColumnHelper } from "@/components/data-table";
-import { Badge } from "@/components/ui/badge";
+import { SmartTagList } from "@/components/smart-tag-list";
 import type { Device } from "@/features/device";
 import {
   toDeviceAbnormalStateText,
@@ -15,6 +15,10 @@ const columnHelper = createColumnHelper<Device>();
 export const stockItemColumns = [
   columnHelper.accessor("sn", {
     header: "设备 SN",
+    size: 184,
+    meta: {
+      fixed: "left",
+    },
   }),
   columnHelper.accessor(
     (row) => row.abnormalStates?.map(toDeviceAbnormalStateText).join(","),
@@ -22,16 +26,15 @@ export const stockItemColumns = [
       id: "abnormalStates",
       header: "异常状态",
       cell: ({ row }) => (
-        <div className="flex flex-wrap gap-3">
-          {row.original.abnormalStates?.map((item, index) => (
-            <Badge
-              className="text-destructive bg-destructive/10 rounded"
-              key={`abnormalStates-${index + 1}`}
-            >
-              {toDeviceAbnormalStateText(item)}
-            </Badge>
-          ))}
-        </div>
+          <SmartTagList
+            tags={(row.original.abnormalStates || []).map((item, index) => ({
+              value: `abnormalStates-${index + 1}`,
+              label: toDeviceAbnormalStateText(item) || item,
+              color: "#dc2626",
+            }))}
+            renderType="tag"
+            className="w-full"
+          />
       ),
     },
   ),
@@ -48,10 +51,12 @@ export const stockItemColumns = [
   }),
   columnHelper.accessor("mfrWeek", {
     header: "生产批次",
+    size: 88,
   }),
   columnHelper.accessor((row) => toDeviceStatusText(row.status), {
     id: "saleStatus",
     header: "销售状态",
+    size: 88,
   }),
   columnHelper.accessor(
     (row) =>
@@ -61,6 +66,7 @@ export const stockItemColumns = [
     {
       id: "stockStatus",
       header: "库存状态",
+      size: 88,
     },
   ),
   columnHelper.accessor((row) => row.stockState?.reseller?.name, {
@@ -74,6 +80,7 @@ export const stockItemColumns = [
       id: "stockState.updateAt",
       header: "库存状态更新时间",
       enableSorting: true,
+      size: 176,
     },
   ),
   columnHelper.accessor(
@@ -82,10 +89,12 @@ export const stockItemColumns = [
       id: "statusUpdateAt",
       header: "销售状态更新时间",
       enableSorting: true,
+      size: 176,
     },
   ),
   columnHelper.accessor("activateIp", {
     header: "激活 IP",
+    size: 160,
   }),
   columnHelper.accessor((row) => row.salesOrderNo?.join(","), {
     id: "salesOrderNo",

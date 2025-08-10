@@ -14,8 +14,7 @@ import { settings } from "src/config";
 import { LoginSessionByPhoneDto } from "src/session/dto/login-session.dto";
 import { UserService } from "src/user";
 
-import { PassportAuth } from "./dto/passport-request.dto";
-
+import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
 @Injectable()
 export class PhoneStrategy extends PassportStrategy(Strategy, "phone") {
   constructor(private userService: UserService) {

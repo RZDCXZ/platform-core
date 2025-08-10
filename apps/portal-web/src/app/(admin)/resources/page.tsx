@@ -5,10 +5,11 @@ import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PageTitle } from "@/components/page-title";
 import type { ListResourceQuery } from "@/features/resource";
 import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listAllResource, listAllResourceLabel } from "./action";
-import { ResourceTable } from "./resource-table";
+import { ResourcePageContent } from "./resource-page-content";
 import ResourceSearchBar from "./resource.search";
 import { ResourceProvider } from "./use-resource";
 
@@ -57,24 +58,22 @@ async function ResourceListPage(props: {
         breadCrumbItems={[
           {
             label: "资源管理",
-            active: true,
+            path: routes.apps.resource.index.path,
           },
           {
             label: "所有资源",
             active: true,
           },
         ]}
-        title="所有资源"
       />
 
       <ResourceProvider
         labels={labels}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
-        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 50}
         partnerId={resultData.id || ""}
         resource={resourceResp.data?.result || []}
         sorting={
-
           searchParams.sort
             ? lodash.isArray(searchParams.sort)
               ? (searchParams.sort[0] as ListResourceQuery["sort"])
@@ -83,10 +82,8 @@ async function ResourceListPage(props: {
         }
         total={resourceResp.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <ResourceSearchBar />
-          <ResourceTable />
-        </div>
+        <ResourceSearchBar />
+        <ResourcePageContent view={searchParams.view as string} />
       </ResourceProvider>
     </div>
   );

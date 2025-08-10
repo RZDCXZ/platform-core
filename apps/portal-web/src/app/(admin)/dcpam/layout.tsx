@@ -15,7 +15,7 @@ const menuItems: IMenuItem[] = [
   {
     key: "dcpam-title",
     isTitle: true,
-    label: "数字内容企业访问权限管理",
+    label: "企业访问权限管理",
   },
   {
     key: "dcpam-partner",
@@ -29,6 +29,12 @@ const menuItems: IMenuItem[] = [
         label: "角色上下架",
         disabled: true,
         matchRegex: routes.apps.dcpam.partner.character.view.path(":id"),
+      },
+      {
+        key: "dcpam-partner-series",
+        label: "设备系列上下架",
+        disabled: true,
+        matchRegex: routes.apps.dcpam.partner.series.view.path(":id"),
       },
     ],
   },

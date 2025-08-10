@@ -4,8 +4,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { useCharacter } from "./use-character";
-
 interface TabItem {
   label: string;
   value: string;
@@ -33,14 +31,10 @@ const tabItems: TabItem[] = [
 export function CharacterTab() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { skipNextScrollResetRef } = useCharacter();
 
   const currentTab = searchParams.get("tab") || "base-info";
 
   const handleTabChange = (tabValue: string) => {
-    // 切换 tab 时设置跳过下一次滚动重置
-    skipNextScrollResetRef.current = true;
-
     const params = new URLSearchParams(searchParams);
     params.set("tab", tabValue);
     router.push(`/dce/character?${params.toString()}`);

@@ -43,7 +43,6 @@ export const listResourceByPartner = makeAction(
 
 export const listPresetResourceLabelByPartner = makeAction(
   async (presetLabelKeys: string[]) => {
-    if (!presetLabelKeys.length) return [];
     const partnerResp = await getPartnerByCurrentUser();
     if (!partnerResp.data) return [];
     const partnerId = partnerResp.data.id;
@@ -51,7 +50,6 @@ export const listPresetResourceLabelByPartner = makeAction(
     const { result: existingLabels } = await listResourceLabel({
       partnerId,
       limit: 1000,
-      key: presetLabelKeys,
     });
 
     const existingKeys = lodash.uniq(existingLabels.map((label) => label.key));
@@ -70,7 +68,26 @@ export const listPresetResourceLabelByPartner = makeAction(
 
       existingLabels.push(...newLabels);
     }
-    return existingLabels;
+    // 对 labels 进行重拍, 和 presetLabelKeys 相匹配的 label 排前面, 方便展示
+    const keyPriority = new Map(
+      presetLabelKeys.map((key, index) => [key, index]),
+    );
+    const orderedLabels = [...existingLabels].sort((a, b) => {
+      const aIdx =
+        a.key == null
+          ? Infinity
+          : keyPriority.has(a.key)
+            ? keyPriority.get(a.key)!
+            : Infinity;
+      const bIdx =
+        b.key == null
+          ? Infinity
+          : keyPriority.has(b.key)
+            ? keyPriority.get(b.key)!
+            : Infinity;
+      return aIdx - bIdx;
+    });
+    return orderedLabels;
   },
 );
 

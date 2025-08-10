@@ -41,7 +41,7 @@ function SubMenuItems({
   }, [activeKeys]);
 
   return (
-    <>
+    <div className="flex flex-col gap-1">
       {items.map((child) => (
         <SidebarMenuSubItem
           key={child.key}
@@ -73,7 +73,7 @@ function SubMenuItems({
           </SidebarMenuSubButton>
         </SidebarMenuSubItem>
       ))}
-    </>
+    </div>
   );
 }
 

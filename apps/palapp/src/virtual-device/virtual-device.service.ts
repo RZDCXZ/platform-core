@@ -159,7 +159,7 @@ export class VirtualDeviceService {
   async get(id: string): Promise<PalAppVirtualDevice> {
     const res = await getVirtualDevice({
       path: {
-        virtualDeviceId: id,
+        searchCriteria: id,
       },
     });
     return PalAppVirtualDevice.transToInstance(res.data);

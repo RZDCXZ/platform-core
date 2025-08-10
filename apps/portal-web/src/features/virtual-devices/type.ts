@@ -71,6 +71,27 @@ export interface PresetPrompt {
   updateBy?: string;
 }
 
+export interface ChatSettings {
+  replyLanguage?: string;
+  replySpeedFactor?: number;
+  automaticSearchInternet?: boolean;
+  voicePlayAudio?: boolean;
+  voiceSwitchCharacter?: boolean;
+  voicePlayAlbum?: boolean;
+  voiceSwitchChatTopic?: boolean;
+  voiceControlDevice?: boolean;
+  autoChangeReplyParams?: boolean;
+  autoUpdateSpeakerInfo?: boolean;
+  babblingMode?: boolean;
+}
+
+export interface PrivacySettings {
+  notGenerateWeeklyReport?: boolean;
+  notLongTermSaveChatHistory?: boolean;
+  notGenerateEpithet?: boolean;
+  notCalculateScores?: boolean;
+}
+
 export interface VirtualDeviceWithChar {
   gender?: Gender;
   character?: Character;
@@ -79,6 +100,8 @@ export interface VirtualDeviceWithChar {
   avatar?: string;
   bindAt?: Date;
   characterId?: string;
+  chatSettings?: ChatSettings;
+  privacySettings?: PrivacySettings;
   child?: Child;
   familyMembers?: VdFamilyMember[];
   miTheory?: MITheory;

@@ -56,7 +56,7 @@ const DeviceGiftCardInfoPage: React.FC = () => {
               </Descriptions.Item>
               <Descriptions.Item label="订单 ID">
                 {deviceGiftCard.orders ? (
-                  <Space split={<Divider type="vertical" />}>
+                  <Space style={{ flexWrap: 'wrap' }} split={<Divider type="vertical" />}>
                     {deviceGiftCard.orders.map((order) => (
                       <NavLink to={`/pal/membership/orders/${order.id}/info`}>{order.id.slice(-6)}</NavLink>
                     ))}

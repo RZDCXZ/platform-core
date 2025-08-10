@@ -10,8 +10,8 @@ import { IsMongoId, IsOptional, IsString } from "class-validator";
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { UpdateVirtualDeviceDto } from "./update-virtual-device.dto";
 import { VirtualDeviceDoc } from "../entities/virtual-device.entity";
+import { UpdateVirtualDeviceDto } from "./update-virtual-device.dto";
 
 const sortParams = getSortParams(VirtualDeviceDoc);
 export class ListVirtualDeviceQuery extends IntersectionType(
@@ -26,6 +26,7 @@ export class ListVirtualDeviceQuery extends IntersectionType(
       "deviceSn",
       "uid",
       "userScope",
+      "digitalId",
     ] as const),
   ),
   OmitType(QueryDto, ["_sort"]),

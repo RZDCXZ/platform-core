@@ -1,4 +1,4 @@
-import { Database, Plus, Tag } from "lucide-react";
+import { Database, Frame, Tag } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import AdminLayout from "@/app/(admin)/(layout)";
@@ -34,30 +34,32 @@ export default async function ResourceLayout({
       label: "资源管理",
     },
     {
-      key: "resource-label-create",
-      label: "标签管理",
-      permissions: routes.apps.resourceLabels.index.permissions,
-      action: {
-        icon: <Plus size={16} />,
-        url: routes.apps.resourceLabels.create.path,
-        permissions: routes.apps.resourceLabels.create.permissions,
-      },
-      children: resourceLabels.map((label) => ({
-        key: `resource-label-${label.id}`,
-        label: <TextTruncate maxLength={10} text={label.name} />,
-        badge: label.resourceCount ?? 0,
-        url: routes.apps.resourceLabels.show.path(label.id),
-        permissions: routes.apps.resourceLabels.show.permissions,
-      })),
-      icon: <Tag size={16} />,
-      scrollable: true,
-    },
-    {
       key: "resource-manage",
       label: "所有资源",
       url: routes.apps.resource.index.path,
       permissions: routes.apps.resource.index.permissions,
       icon: <Database size={16} />,
+    },
+    {
+      key: "resource-label-create",
+      label: "按标签分类",
+      permissions: routes.apps.resource.index.permissions,
+      children: resourceLabels.map((label) => ({
+        key: `resource-label-${label.id}`,
+        label: <TextTruncate maxLength={10} text={label.name} />,
+        badge: label.resourceCount ?? 0,
+        url: routes.apps.resource.byLabel.path(label.id),
+        permissions: routes.apps.resource.byLabel.permissions,
+      })),
+      icon: <Frame size={16} />,
+      scrollable: true,
+    },
+    {
+      key: "resource-label-manage",
+      label: "标签管理",
+      url: routes.apps.resourceLabels.index.path,
+      permissions: routes.apps.resourceLabels.index.permissions,
+      icon: <Tag size={16} />,
     },
   ];
   return (

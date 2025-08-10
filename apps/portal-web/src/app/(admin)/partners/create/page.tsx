@@ -25,7 +25,6 @@ async function CreatePartnerPage() {
           active: true,
         },
       ]}
-      title="新建合作伙伴"
     >
       <CreatePartnerProvider scopes={scopes}>
         <CreatePartner />

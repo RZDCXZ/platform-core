@@ -21,7 +21,8 @@ import {
 import { seconds, Throttle } from "@nestjs/throttler";
 import { Response } from "express";
 
-import { RequestWithPassport } from "src/auth";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+
 import { UserThrottlerGuard } from "src/common/user-throttler.guard";
 
 import { PalAppListPaymentQuery } from "./dto/list-payment.dto";

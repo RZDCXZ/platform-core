@@ -1,11 +1,18 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsNotEmpty, IsNumber, IsString } from "class-validator";
+import { IsArray, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 import { Document } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
+
+export enum LicenseType {
+  /**
+   * 中国大陆入网许可证
+   */
+  MIIT = "MIIT",
+}
 
 @Schema()
 export class DeviceSellerDoc {
@@ -25,6 +32,12 @@ export class DeviceSellerDoc {
   @Type(() => Number)
   @Prop({ unique: true })
   sellerNo: number;
+
+  @IsOptional()
+  @IsArray()
+  @IsEnum(LicenseType, { each: true })
+  @Prop({ default: [] })
+  licenseType?: LicenseType[];
 }
 
 export const DeviceSellerSchema = helper(

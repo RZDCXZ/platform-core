@@ -47,6 +47,8 @@ function MediaCard({
   fileThumbnailClassName,
   filePreviewClassName,
   customActions,
+  iconClassName,
+  overlayClassName,
 }: {
   id: string;
   upload: Upload;
@@ -56,6 +58,8 @@ function MediaCard({
   fileThumbnailClassName?: string;
   filePreviewClassName?: string;
   customActions?: UploadMediaCustomAction[];
+  iconClassName?: string;
+  overlayClassName?: string;
 }) {
   const { url, state, success } = upload;
   const [showPreview, setShowPreview] = useState(false);
@@ -116,10 +120,10 @@ function MediaCard({
         )}
 
         {/* 遮罩操作栏 */}
-        <div className="absolute inset-0 overflow-visible rounded-xl bg-black/30 opacity-0 transition group-hover:opacity-100">
+        <div className={cn("absolute inset-0 overflow-visible rounded-xl bg-black/30 opacity-0 transition group-hover:opacity-100", overlayClassName)}>
           <div className="flex h-full items-center justify-center gap-2 text-sm">
             <Eye
-              className="text-white! cursor-pointer"
+              className={cn("text-white! cursor-pointer", iconClassName)}
               onClick={() => {
                 setShowPreview(true);
               }}
@@ -127,7 +131,7 @@ function MediaCard({
             />
             <DropdownMenu>
               <DropdownMenuTrigger>
-                <Edit3 className="text-white! cursor-pointer" size={18} />
+                <Edit3 className={cn("text-white! cursor-pointer", iconClassName)} size={18} />
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem
@@ -226,6 +230,8 @@ export function MediaCardList({
   fileThumbnailClassName,
   filePreviewClassName,
   customActions,
+  iconClassName,
+  overlayClassName,
 }: {
   uploads: UploadsState;
   onDelete: (id: string) => void;
@@ -234,6 +240,8 @@ export function MediaCardList({
   fileThumbnailClassName?: string;
   filePreviewClassName?: string;
   customActions?: UploadMediaCustomAction[];
+  iconClassName?: string;
+  overlayClassName?: string;
 }) {
   return (
     <div className="flex flex-wrap gap-3">
@@ -243,6 +251,8 @@ export function MediaCardList({
           previewClassName={uploadItemPreviewClassName}
           fileThumbnailClassName={fileThumbnailClassName}
           filePreviewClassName={filePreviewClassName}
+          iconClassName={iconClassName}
+          overlayClassName={overlayClassName}
           customActions={customActions}
           id={id}
           key={id}

@@ -1,7 +1,7 @@
 import { client } from "@haivivi/auth-sdk-ts-fetch";
 import { Module } from "@nestjs/common";
+import { fetchErrorHanding } from "@repo/shared-module/common/fetch.interceptor";
 
-import { fetchErrorHanding } from "src/common";
 import { injectFetchToken, settings } from "src/config";
 
 import { AuthClientService } from "./auth-client.service";

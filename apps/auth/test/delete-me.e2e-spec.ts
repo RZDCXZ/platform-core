@@ -9,7 +9,8 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { AuthModule, JwtAuthGuard } from "src/auth";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
+import { AuthModule } from "src/auth";
 import { settings } from "src/config/settings";
 import { MeModule } from "src/me";
 import { SessionModule, SessionService } from "src/session";

@@ -1,61 +1,7 @@
-import {
-  ApiProperty,
-  IntersectionType,
-  OmitType,
-  PartialType,
-  PickType,
-} from "@nestjs/swagger";
-import { Type } from "class-transformer";
-import { IsDate, IsOptional, IsString } from "class-validator";
-
-import { QueryDto } from "src/common";
-import { getSortParams } from "src/lib/sort";
-
-import { PalAppFeedbackDoc } from "../entities/feedback.entity";
-
-const sortParams = getSortParams(PalAppFeedbackDoc);
-
-export class PalAppFeedbackQuery extends IntersectionType(
-  PickType(PartialType(PalAppFeedbackDoc), ["type"] as const),
-  OmitType(QueryDto, ["_sort"]),
-) {
-  /**
-   * 创建时间大于等于该时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  createAt_gte?: Date;
-
-  /**
-   * 创建时间大于该时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  createAt_gt?: Date;
-
-  /**
-   * 创建时间小于该时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  createAt_lt?: Date;
-
-  /**
-   * 创建时间小于等于该时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  createAt_lte?: Date;
-
-  /**
-   * 排序参数
-   */
-  @IsOptional()
-  @IsString()
-  @ApiProperty({ enum: sortParams })
-  _sort?: (typeof sortParams)[number];
-}
+import { OmitType } from "@nestjs/swagger";
+import { ListFeedbackQuery } from "@repo/shared-module/feedback/dto/list-feedback.dto";
+export class PalAppFeedbackQuery extends OmitType(ListFeedbackQuery, [
+  "id",
+  "uid",
+  "userScope",
+] as const) {}

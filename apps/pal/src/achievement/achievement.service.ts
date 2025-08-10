@@ -9,9 +9,9 @@ import {
   unWindGroupId,
 } from "src/lib/mongoose-helper";
 
+import { ListAchievementQuery } from "@repo/shared-module/achievement/dto/list-achievement.dto";
 import { AggregateAchievementDto } from "./dto/aggregate-achievement.dto";
 import { CreateAchievementDto } from "./dto/create-achievement.dto";
-import { ListAchievementQuery } from "./dto/list-achievement.dto";
 import { UpdateAchievementDto } from "./dto/update-achievement.dto";
 import { AchievementAggregateResult } from "./entities/achievement.aggregate.entity";
 import {

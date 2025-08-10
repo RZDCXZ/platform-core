@@ -83,9 +83,24 @@ export const uploadFileWithTus = (
           upload
             .findPreviousUploads()
             .then((previousUploads) => {
-              if (previousUploads.length) {
-                upload.resumeFromPreviousUpload(previousUploads[0]);
+              // 循环检查所有 previousUploads，找到 metadata 匹配的续传
+              let matchedUpload = null;
+              for (const previousUpload of previousUploads) {
+                const previousMetadata = previousUpload.metadata || {};
+                const metadataMatches =
+                  JSON.stringify(metadata) === JSON.stringify(previousMetadata);
+
+                if (metadataMatches) {
+                  matchedUpload = previousUpload;
+                  break;
+                }
               }
+
+              // 如果找到匹配的上传则续传
+              if (matchedUpload) {
+                upload.resumeFromPreviousUpload(matchedUpload);
+              }
+
               upload.start();
             })
             .catch(() => {

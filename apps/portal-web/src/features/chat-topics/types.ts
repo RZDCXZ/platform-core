@@ -1,5 +1,6 @@
 import type { AccessPolicy } from "@/features/access-policy";
 import { type ListCharactersQuery } from "@/features/character";
+import { ShelfStatus } from "@/features/common/shelf";
 
 export interface TunedLLM {
   secrets: string;
@@ -84,7 +85,7 @@ export interface UpdateChatTopicDto {
 }
 export interface ListChatTopicWithAccessPolicyQuery extends ListChatTopicQuery {
   scope?: string[];
-  status?: string; // 上下架状态
+  status?: ShelfStatus; // 上下架状态
 }
 export interface ChatTopicWithAccessPolicy extends ChatTopic {
   accessPolicy?: AccessPolicy;

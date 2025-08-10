@@ -1,7 +1,7 @@
 import { Controller, HttpCode, HttpStatus, Post } from "@nestjs/common";
 import { ApiNoContentResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 
-import { Public } from "src/common";
+import { Public } from "@repo/shared-module/common/metadata";
 
 import { InitService } from "./init.service";
 

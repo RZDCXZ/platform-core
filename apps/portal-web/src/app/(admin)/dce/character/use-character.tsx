@@ -2,14 +2,13 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import type { SortingState, UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import { type Character, type Tag, type TunedLLM } from "@/features/character";
 import { toGenderName, toTypeName } from "@/features/character/dto";
-import type { DeviceSeries } from "@/features/device-series";
 import type { Voice } from "@/features/voice";
 import {
   generateQueryString,
@@ -41,7 +40,6 @@ interface HookProp {
   tags?: Tag[];
   tunedLlms?: TunedLLM[];
   characters: Character[];
-  series?: DeviceSeries[];
 }
 
 const useHook = ({
@@ -53,7 +51,6 @@ const useHook = ({
   tags = [],
   tunedLlms = [],
   characters,
-  series = [],
 }: HookProp) => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -66,7 +63,7 @@ const useHook = ({
   const [canView, setCanView] = useState<boolean>(false);
   const [character, setCharacter] = useState<Character | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<string | false>(false);
-  const skipNextScrollResetRef = useRef<boolean>(false);
+
   const typeOptions = useMemo(
     () => [
       {
@@ -123,15 +120,6 @@ const useHook = ({
         value: item.id,
       })),
     [tunedLlms],
-  );
-
-  const seriesOptions = useMemo(
-    () =>
-      series.map((item) => ({
-        label: `${item.seriesNo}`,
-        value: item.seriesNo,
-      })),
-    [series],
   );
 
   const filterForm = useForm<SearchDceCharacterSchemaType>({
@@ -196,9 +184,6 @@ const useHook = ({
     columnId,
     value,
   }: UpdateFieldDto) => {
-    // 行内编辑时取消滚动重置
-    skipNextScrollResetRef.current = true;
-
     setIsLoading(true);
     const _character = characters[rowIndex];
     try {
@@ -218,7 +203,6 @@ const useHook = ({
         toaster.error(response.message || "角色列表更新失败");
       }
     } catch {
-      skipNextScrollResetRef.current = false;
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
@@ -234,9 +218,6 @@ const useHook = ({
     designer?: Character["designer"];
     animator?: Character["animator"];
   }) => {
-    // 行内编辑时取消滚动重置
-    skipNextScrollResetRef.current = true;
-
     setIsLoading(true);
     try {
       const response = await updateCharacterAction(id, {
@@ -249,7 +230,6 @@ const useHook = ({
         toaster.error(response.message || "角色列表更新失败");
       }
     } catch {
-      skipNextScrollResetRef.current = false;
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
@@ -368,13 +348,11 @@ const useHook = ({
     toBeDelete,
     showDeleteConfirm,
     handleDelete,
-    seriesOptions,
     handleUpdateCharacterAuthorInfo,
     character,
     setCharacter,
     openDrawer,
     setOpenDrawer,
-    skipNextScrollResetRef,
   };
 };
 

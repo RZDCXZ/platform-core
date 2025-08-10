@@ -1,14 +1,16 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { upsertAppList } from "@/app/(admin)/portal-website-config/action";
 import type { UpdateFieldDto } from "@/components/data-table";
+import { useAuthContext } from "@/contexts/auth";
 import type { PortalApp } from "@/features/portal-website-config";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
+import { checkPermission, permissions } from "@/lib/route";
 
 import { portalAppEditSchema } from "./schema";
 
@@ -23,6 +25,9 @@ const useHook = ({ appList }: HookProp) => {
   const [isLoading, setIsLoading] = useState(false);
   const [toBeDelete, setToBeDelete] = useState<PortalApp>();
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [appInfo, setAppInfo] = useState<PortalApp>();
+  const [showInListModal, setShowInListModal] = useState(false);
+  const [canEdit, setCanEdit] = useState<boolean>(false);
 
   const form = useForm<PortalAppEditSchemaType>({
     resolver: zodResolver(portalAppEditSchema),
@@ -33,12 +38,23 @@ const useHook = ({ appList }: HookProp) => {
       appId: "",
       runParams: "",
       appPermId: "",
-      showInList: "true",
+      showInList: true,
     },
   });
 
   const { handleSubmit, setError } = form;
-
+  const {
+    state: { user },
+  } = useAuthContext();
+  useEffect(() => {
+    const requiredPermissions = [permissions.portalWebsiteConfig.edit];
+    const userRoles = user?.permissions ?? [];
+    const hasPermission = checkPermission({
+      requiredPermissions,
+      userPermissions: userRoles,
+    });
+    setCanEdit(hasPermission);
+  }, [user]);
   const setErrors = (errors: Record<string, string>) => {
     Object.entries(errors).forEach(([key, value]) => {
       setError(key as keyof PortalAppEditSchemaType, { message: value });
@@ -50,7 +66,7 @@ const useHook = ({ appList }: HookProp) => {
     const response = await upsertAppList([
       {
         ...data,
-        showInList: data.showInList === "true",
+        showInList: data.showInList === true,
       },
       ...appList,
     ]);
@@ -128,7 +144,21 @@ const useHook = ({ appList }: HookProp) => {
       }
     }
   };
-
+  const showAppInfo = (app: PortalApp) => {
+    setAppInfo(app);
+    setShowInListModal(true);
+  };
+  const handleShowInList = async () => {
+    if (appInfo) {
+      await handleUpdateField({
+        rowIndex: appList.findIndex((a) => a.appId === appInfo.appId),
+        columnId: "showInList",
+        value: !appInfo.showInList,
+      });
+      setShowInListModal(false);
+      setAppInfo(undefined);
+    }
+  };
   return {
     handleUpdateField,
     handleDelete,
@@ -141,6 +171,12 @@ const useHook = ({ appList }: HookProp) => {
     showCreateModal,
     setShowCreateModal,
     handleReorderField,
+    showInListModal,
+    setShowInListModal,
+    appInfo,
+    showAppInfo,
+    handleShowInList,
+    canEdit,
   };
 };
 

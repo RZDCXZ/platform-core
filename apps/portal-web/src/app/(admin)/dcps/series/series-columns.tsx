@@ -18,17 +18,26 @@ const columnHelper = createColumnHelper<DeviceSeries>();
 export const getSeriesColumns = () => [
   columnHelper.accessor("seriesName", {
     header: "设备系列名称",
+    meta: {
+      fixed: "left",
+    },
+  }),
+  columnHelper.accessor("id", {
+    header: "系列 ID",
+    size: 216,
+  }),
+  columnHelper.accessor("seriesNo", {
+    header: "系列编号",
+    size: 88,
   }),
   columnHelper.display({
     id: "actions",
     header: "操作",
+    size: 64,
+    meta: {
+      fixed: "right",
+    },
     cell: ({ row }) => <SeriesTableAction id={row.original.id} />,
-  }),
-  columnHelper.accessor("id", {
-    header: "系列 ID",
-  }),
-  columnHelper.accessor("seriesNo", {
-    header: "系列编号",
   }),
 ];
 
@@ -44,7 +53,12 @@ function SeriesTableAction({ id }: { id: string }) {
         >
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button aria-label="Show role" variant="ghost" size="sm">
+              <Button
+                aria-label="Show role"
+                variant="ghost"
+                size="sm"
+                className="!h-4 !p-0"
+              >
                 <Bird className="aspect-square shrink-0" size={16} />
               </Button>
             </TooltipTrigger>

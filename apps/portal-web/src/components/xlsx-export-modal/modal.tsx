@@ -144,19 +144,21 @@ export function ExportModal<K extends object, T extends object = object>(
         </AlertDialogHeader>
         <AlertDialogDescription
           className="border-border flex flex-col gap-6 border-b-[0.5px] p-5"
-          suppressHydrationWarning
+          asChild
         >
-          {`本次将导出 ${lodash.min([totalProps || total, MAX_TABLE_RECORDS])} 条记录。`}
-          <p className="my-2" style={{ color: getColor(status) }}>
-            {getTip(status, error)}
-          </p>
-          <Progress
-            className={cn(
-              "h-[20px] w-[450px]",
-              status === ExportStatus.FAILURE && "[&>div]:bg-error", // 失败时进度条颜色为error色
-            )}
-            value={progress}
-          />
+          <div>
+            {`本次将导出 ${lodash.min([totalProps || total, MAX_TABLE_RECORDS])} 条记录。`}
+            <p className="my-2" style={{ color: getColor(status) }}>
+              {getTip(status, error)}
+            </p>
+            <Progress
+              className={cn(
+                "h-[20px] w-[450px]",
+                status === ExportStatus.FAILURE && "[&>div]:bg-error", // 失败时进度条颜色为error色
+              )}
+              value={progress}
+            />
+          </div>
         </AlertDialogDescription>
         <AlertDialogFooter className="gap-3 px-5 py-3">
           <AlertDialogAction

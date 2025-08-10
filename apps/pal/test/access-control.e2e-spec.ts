@@ -8,14 +8,14 @@ import { AccessControlService } from "@repo/shared-module/access-control/access-
 import { Connection, Types } from "mongoose";
 import request from "supertest";
 
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { AccessControlModule, PalAccessControlGuard } from "src/access-control";
-import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthModule } from "src/auth";
 import { settings } from "src/config";
 import { DeviceLogModule } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
 import { HelloController } from "src/hello.controller";
 import { InvitationModule, InvitationService } from "src/invitation";
-
 import { mockUser } from "./factory";
 
 describe("Access control (e2e)", () => {

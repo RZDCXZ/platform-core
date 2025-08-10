@@ -1,21 +1,5 @@
 "use client";
-
-import {
-  closestCenter,
-  DndContext,
-  type DragEndEvent,
-  KeyboardSensor,
-  MouseSensor,
-  TouchSensor,
-  useSensor,
-  useSensors,
-} from "@dnd-kit/core";
-import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
-import {
-  arrayMove,
-  SortableContext,
-  verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
+import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import {
   flexRender,
   getCoreRowModel,
@@ -111,7 +95,8 @@ export interface ControlledDataTableProps<TData, TValue> {
   }>;
   fixedHeader?: boolean;
   columnVisibility?: VisibilityState;
-  skipNextScrollResetRef?: React.RefObject<boolean>; // 控制是否跳过下一次滚动重置
+  skipScrollReset?: boolean; // 控制是否在数据变化时跳过滚动重置
+  showTotal?: boolean;
 }
 
 export interface TableInstaceProps<TData> {
@@ -137,7 +122,8 @@ function ControlledDataTable({
   toolbarComponent: DataTableToolbar,
   fixedHeader = true,
   columnVisibility,
-  skipNextScrollResetRef,
+  skipScrollReset = true, // 控制是否在数据变化时跳过滚动重置
+  showTotal = true,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
 }: ControlledDataTableProps<any, any> & {
   ref?: React.RefObject<unknown>;
@@ -202,7 +188,9 @@ function ControlledDataTable({
     },
   });
 
-  useImperativeHandle(ref, () => ({ table }));
+  useImperativeHandle(ref, () => ({
+    table,
+  }));
 
   // Handle scroll state for shadow effects
   const updateScrollState = useCallback((element: HTMLElement) => {
@@ -228,18 +216,72 @@ function ControlledDataTable({
     setDataIds(data.map((_, index) => index.toString()));
 
     if (tableContainerRef.current) {
-      updateScrollState(tableContainerRef.current);
-      // 检查是否需要跳过这次滚动重置
-      if (skipNextScrollResetRef?.current) {
-        skipNextScrollResetRef.current = false;
+      const timeoutId = setTimeout(() => {
+        if (tableContainerRef.current) {
+          updateScrollState(tableContainerRef.current);
+        }
+      }, 0);
+
+      // 如果设置了 skipScrollReset，则跳过滚动重置
+      if (skipScrollReset) {
         return;
       }
 
       // 正常情况下，数据变化时重置滚动
       tableContainerRef.current.scrollTop = 0;
+
+      return () => clearTimeout(timeoutId);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- ignore
-  }, [data]);
+  }, [data, skipScrollReset]);
+  useEffect(() => {
+    return monitorForElements({
+      canMonitor: ({ source }) => !!source.data.rowId,
+      onDrop: ({ source, location }) => {
+        const target = location.current.dropTargets[0];
+        if (!target) return;
+        const fromId = source.data.rowId;
+        const toId = target.data.rowId;
+        if (fromId !== toId) {
+          // 重新排序
+          const oldIndex = data.findIndex((row) => row.id === fromId);
+          const newIndex = data.findIndex((row) => row.id === toId);
+          if (oldIndex !== -1 && newIndex !== -1) {
+            const newData = [...data];
+            const [moved] = newData.splice(oldIndex, 1);
+            newData.splice(newIndex, 0, moved);
+            onRowDragEnd?.(newData);
+          }
+        }
+      },
+    });
+  }, [data, onRowDragEnd]);
+
+  useEffect(() => {
+    const container = tableContainerRef.current;
+    if (!container) return;
+
+    // 使用 ResizeObserver 监控父元素的尺寸变化
+    const resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        // 当父元素尺寸发生变化时，重新计算滚动状态
+        updateScrollState(entry.target as HTMLElement);
+      }
+    });
+
+    // 观察表格容器的父元素
+    const parent = container.parentElement;
+    if (parent) {
+      resizeObserver.observe(parent);
+    }
+
+    // 也观察容器本身，以防容器尺寸直接变化
+    resizeObserver.observe(container);
+
+    return () => {
+      resizeObserver.disconnect();
+    };
+  }, [updateScrollState]);
 
   // 分页变化时总是重置滚动
   useEffect(() => {
@@ -247,24 +289,6 @@ function ControlledDataTable({
       tableContainerRef.current.scrollTop = 0;
     }
   }, [pageIndex]);
-
-  const sensors = useSensors(
-    useSensor(MouseSensor, {}),
-    useSensor(TouchSensor, {}),
-    useSensor(KeyboardSensor, {}),
-  );
-
-  function handleDragEnd(event: DragEndEvent) {
-    const { active, over } = event;
-
-    if (active && over && active.id !== over.id) {
-      const oldIndex = dataIds.indexOf(active.id as string);
-      const newIndex = dataIds.indexOf(over.id as string);
-      const newData = arrayMove(localData, oldIndex, newIndex);
-      onRowDragEnd?.(newData);
-      setLocalData(newData);
-    }
-  }
 
   const RowComponent = canDrag ? TableDraggableRow : TableRow;
   const CellComponent = canDrag ? "div" : TableCell;
@@ -284,8 +308,7 @@ function ControlledDataTable({
         header.column.columnDef.meta?.fixed === "left" ||
         header.column.columnDef.meta?.fixed === true;
       if (isFixed) {
-
-        offset += header.column.columnDef.size! || 150;
+        offset += header.column.columnDef.size ?? 150;
       } else {
         break;
       }
@@ -306,8 +329,7 @@ function ControlledDataTable({
       const header = headers[i];
       const isFixed = header.column.columnDef.meta?.fixed === "right";
       if (isFixed) {
-
-        offset += header.column.columnDef.size! || 150;
+        offset += header.column.columnDef.size ?? 150;
       } else {
         break;
       }
@@ -323,7 +345,6 @@ function ControlledDataTable({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Table header groups are complex
     headerGroups: any[],
   ) => {
-
     const fixed = column.columnDef.meta?.fixed;
     if (!fixed) return false;
 
@@ -334,7 +355,6 @@ function ControlledDataTable({
       let isLastLeftFixed = true;
 
       for (let i = headerIndex + 1; i < headers.length; i++) {
-
         const nextFixed = headers[i]?.column.columnDef.meta?.fixed;
         if (nextFixed === "left" || nextFixed === true) {
           isLastLeftFixed = false;
@@ -346,7 +366,6 @@ function ControlledDataTable({
       // Check if this is the first right fixed column
       let isFirstRightFixed = true;
       for (let i = headerIndex - 1; i >= 0; i--) {
-
         const prevFixed = headers[i]?.column.columnDef.meta?.fixed;
         if (prevFixed === "right") {
           isFirstRightFixed = false;
@@ -367,7 +386,6 @@ function ControlledDataTable({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Table header groups are complex
     headerGroups: any[],
   ) => {
-
     const fixed = column.columnDef.meta?.fixed;
     if (!fixed) return {};
 
@@ -392,7 +410,7 @@ function ControlledDataTable({
       onPageChange={onPageChange}
       pageSize={pageSize}
       showSizeChanger
-      showTotal={false}
+      showTotal={showTotal}
       total={total}
     />
   );
@@ -412,194 +430,206 @@ function ControlledDataTable({
           overlayClassName="bg-white/50!"
           overlayText="加载中..."
         >
-          <DndContext
-            collisionDetection={closestCenter}
-            modifiers={[restrictToVerticalAxis]}
-            onDragEnd={handleDragEnd}
-            sensors={sensors}
+          <div
+            className="relative h-full w-full overflow-auto"
+            ref={tableContainerRef}
+            onScroll={handleScroll}
           >
-            <div
-              className="relative h-full w-full overflow-auto"
-              ref={tableContainerRef}
-              onScroll={handleScroll}
-            >
-              <Table className="rounded-box min-w-full">
-                <TableHeader
-                  className={cn(
-                    "[&_tr]:border-border-table! bg-background sticky top-0 z-10 h-[52px] border-b-[0.5px] [&_tr]:border-none",
-                    {
-                      "bg-background sticky top-0 z-10": fixedHeader,
-                    },
-                  )}
-                >
-                  {table.getHeaderGroups().map((headerGroup) => (
-                    <TableRow
-                      key={headerGroup.id}
-                      className="hover:bg-muted-50 bg-inherit"
+            <Table className="rounded-box min-w-full">
+              <TableHeader
+                className={cn(
+                  "[&_tr]:border-border-table! bg-background sticky top-0 z-10 h-[52px] border-b-[0.5px] [&_tr]:border-none",
+                  {
+                    "bg-background sticky top-0 z-10": fixedHeader,
+                  },
+                )}
+              >
+                {table.getHeaderGroups().map((headerGroup) => (
+                  <TableRow
+                    key={headerGroup.id}
+                    className="hover:bg-muted-50 bg-inherit"
+                  >
+                    {headerGroup.headers.map((header, headerIndex) => {
+                      const fixedStyles = getFixedColumnStyles(
+                        header.column,
+                        headerIndex,
+                        table.getHeaderGroups(),
+                      );
+                      const isFixed = header.column.columnDef.meta?.fixed;
+                      const showShadow = shouldShowShadow(
+                        header.column,
+                        headerIndex,
+                        table.getHeaderGroups(),
+                      );
+
+                      return (
+                        <TableHead
+                          key={header.id}
+                          className={cn("relative p-4", {
+                            "[&::after]:pointer-events-none [&::after]:absolute [&::after]:-right-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":
+                              isFixed === "left" || isFixed === true,
+                            "[&::after]:pointer-events-none [&::after]:absolute [&::after]:-left-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_-8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":
+                              isFixed === "right",
+                            "[&::after]:opacity-100": isFixed && showShadow,
+                          })}
+                          style={fixedStyles}
+                        >
+                          <span
+                            className="text-base-content/80 cursor-pointer text-sm font-medium"
+                            onClick={
+                              header.column.columnDef.enableSorting
+                                ? header.column.getToggleSortingHandler()
+                                : () => null
+                            }
+                          >
+                            {header.isPlaceholder
+                              ? null
+                              : flexRender(
+                                  header.column.columnDef.header,
+                                  header.getContext(),
+                                )}
+                            {header.column.getCanSort() &&
+                              header.column.columnDef.enableSorting === true &&
+                              (() => {
+                                switch (header.column.getIsSorted()) {
+                                  case "asc":
+                                    return (
+                                      <Tooltip>
+                                        <TooltipTrigger asChild>
+                                          <ChevronUpIcon className="inline-block w-7 pl-2" />
+                                        </TooltipTrigger>
+                                        <TooltipContent>
+                                          点击降序
+                                        </TooltipContent>
+                                      </Tooltip>
+                                    );
+                                  case "desc":
+                                    return (
+                                      <Tooltip>
+                                        <TooltipTrigger asChild>
+                                          <ChevronDownIcon className="inline-block w-7 pl-2" />
+                                        </TooltipTrigger>
+                                        <TooltipContent>
+                                          点击升序
+                                        </TooltipContent>
+                                      </Tooltip>
+                                    );
+                                  default:
+                                    return (
+                                      <Tooltip>
+                                        <TooltipTrigger asChild>
+                                          <ChevronsUpDownIcon className="inline-block w-7 pl-2" />
+                                        </TooltipTrigger>
+                                        <TooltipContent>
+                                          点击排序
+                                        </TooltipContent>
+                                      </Tooltip>
+                                    );
+                                }
+                              })()}
+                          </span>
+                        </TableHead>
+                      );
+                    })}
+                  </TableRow>
+                ))}
+              </TableHeader>
+              <TableBody className="[&_tr]:border-border-table! bg-card min-h-20 w-full [&_tr]:border-b-[0.5px]">
+                {table.getRowModel().rows.length ? (
+                  table.getRowModel().rows.map((row, index) => (
+                    <RowComponent
+                      key={row.id}
+                      id={index.toString()}
+                      className="min-h-19 h-19 hover:bg-muted-50 bg-inherit"
+                      row={row}
+                      table={table}
+                      {...(canDrag
+                        ? {
+                            onMove: (fromId: string, toId: string) => {
+                              // 找到原始和目标索引
+                              const oldIndex = dataIds.indexOf(fromId);
+                              const newIndex = dataIds.indexOf(toId);
+                              if (
+                                oldIndex !== -1 &&
+                                newIndex !== -1 &&
+                                oldIndex !== newIndex
+                              ) {
+                                const newData = [...localData];
+                                const [moved] = newData.splice(oldIndex, 1);
+                                newData.splice(newIndex, 0, moved);
+                                setLocalData(newData);
+                                onRowDragEnd?.(newData); // 通知父组件
+                              }
+                            },
+                            scrollState,
+                          }
+                        : {})}
                     >
-                      {headerGroup.headers.map((header, headerIndex) => {
+                      {row.getVisibleCells().map((cell, cellIndex) => {
+                        const cellWidth = cell.column.columnDef.size
+                          ? `${cell.column.columnDef.size}px`
+                          : undefined;
+
                         const fixedStyles = getFixedColumnStyles(
-                          header.column,
-                          headerIndex,
+                          cell.column,
+                          cellIndex,
                           table.getHeaderGroups(),
                         );
-                        const isFixed = header.column.columnDef.meta?.fixed;
+                        const isFixed = cell.column.columnDef.meta?.fixed;
                         const showShadow = shouldShowShadow(
-                          header.column,
-                          headerIndex,
+                          cell.column,
+                          cellIndex,
                           table.getHeaderGroups(),
                         );
 
                         return (
-                          <TableHead
-                            key={header.id}
-                            className={cn("relative p-4", {
-                              "[&::after]:pointer-events-none [&::after]:absolute [&::after]:-right-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":
-                                isFixed === "left" || isFixed === true,
-                              "[&::after]:pointer-events-none [&::after]:absolute [&::after]:-left-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_-8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":
-                                isFixed === "right",
-                              "[&::after]:opacity-100": isFixed && showShadow,
-                            })}
-                            style={fixedStyles}
-                          >
-                            <span
-                              className="text-base-content/80 cursor-pointer text-sm font-medium"
-                              onClick={
-                                header.column.columnDef.enableSorting
-                                  ? header.column.getToggleSortingHandler()
-                                  : () => null
-                              }
-                            >
-                              {header.isPlaceholder
-                                ? null
-                                : flexRender(
-                                    header.column.columnDef.header,
-                                    header.getContext(),
-                                  )}
-                              {header.column.getCanSort() &&
-                                header.column.columnDef.enableSorting ===
-                                  true &&
-                                (() => {
-
-                                  switch (header.column.getIsSorted()) {
-                                    case "asc":
-                                      return (
-                                        <Tooltip>
-                                          <TooltipTrigger asChild>
-                                            <ChevronUpIcon className="inline-block w-7 pl-2" />
-                                          </TooltipTrigger>
-                                          <TooltipContent>
-                                            点击降序
-                                          </TooltipContent>
-                                        </Tooltip>
-                                      );
-                                    case "desc":
-                                      return (
-                                        <Tooltip>
-                                          <TooltipTrigger asChild>
-                                            <ChevronDownIcon className="inline-block w-7 pl-2" />
-                                          </TooltipTrigger>
-                                          <TooltipContent>
-                                            点击升序
-                                          </TooltipContent>
-                                        </Tooltip>
-                                      );
-                                    default:
-                                      return (
-                                        <Tooltip>
-                                          <TooltipTrigger asChild>
-                                            <ChevronsUpDownIcon className="inline-block w-7 pl-2" />
-                                          </TooltipTrigger>
-                                          <TooltipContent>
-                                            点击排序
-                                          </TooltipContent>
-                                        </Tooltip>
-                                      );
-                                  }
-                                })()}
-                            </span>
-                          </TableHead>
-                        );
-                      })}
-                    </TableRow>
-                  ))}
-                </TableHeader>
-                <TableBody className="[&_tr]:border-border-table! bg-card min-h-20 w-full [&_tr]:border-b-[0.5px]">
-                  <SortableContext
-                    items={dataIds}
-                    strategy={verticalListSortingStrategy}
-                  >
-                    {table.getRowModel().rows.length ? (
-                      table.getRowModel().rows.map((row, index) => (
-                        <RowComponent
-                          key={row.id}
-                          id={index.toString()}
-                          className="min-h-19 h-19 hover:bg-muted-50 bg-inherit"
-                          row={row}
-                          table={table}
-                        >
-                          {row.getVisibleCells().map((cell, cellIndex) => {
-                            const cellWidth = cell.column.columnDef.size
-                              ? `${cell.column.columnDef.size}px`
-                              : undefined;
-
-                            const fixedStyles = getFixedColumnStyles(
-                              cell.column,
-                              cellIndex,
-                              table.getHeaderGroups(),
-                            );
-                            const isFixed = cell.column.columnDef.meta?.fixed;
-                            const showShadow = shouldShowShadow(
-                              cell.column,
-                              cellIndex,
-                              table.getHeaderGroups(),
-                            );
-
-                            return (
-                              <CellComponent
-                                className={cn(
-                                  "relative whitespace-nowrap p-0 pl-4",
-                                  {
-                                    "[&::after]:pointer-events-none [&::after]:absolute [&::after]:-right-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":
+                          <CellComponent
+                            className={
+                              canDrag
+                                ? "relative size-full"
+                                : cn("relative whitespace-nowrap p-0 pl-4", {
+                                    "pr-4 [&::after]:pointer-events-none [&::after]:absolute [&::after]:-right-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":
                                       isFixed === "left" || isFixed === true,
                                     "[&::after]:pointer-events-none [&::after]:absolute [&::after]:-left-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_-8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":
                                       isFixed === "right",
                                     "[&::after]:opacity-100":
                                       isFixed && showShadow,
-                                  },
-                                )}
-                                key={cell.id}
-                                style={{
-                                  width: cellWidth,
-                                  maxWidth: cellWidth,
-                                  minWidth: cellWidth,
-                                  ...fixedStyles,
-                                }}
-                              >
-                                {flexRender(
-                                  cell.column.columnDef.cell,
-                                  cell.getContext(),
-                                )}
-                              </CellComponent>
-                            );
-                          })}
-                        </RowComponent>
-                      ))
-                    ) : (
-                      <TableRow>
-                        <TableCell
-                          colSpan={columns.length}
-                          className="h-24 text-center"
-                        >
-                          暂无数据
-                        </TableCell>
-                      </TableRow>
-                    )}
-                  </SortableContext>
-                </TableBody>
-              </Table>
-            </div>
-          </DndContext>
+                                  })
+                            }
+                            key={cell.id}
+                            style={
+                              canDrag
+                                ? {}
+                                : {
+                                    width: cellWidth,
+                                    maxWidth: cellWidth,
+                                    minWidth: cellWidth,
+                                    ...fixedStyles,
+                                  }
+                            }
+                          >
+                            {flexRender(
+                              cell.column.columnDef.cell,
+                              cell.getContext(),
+                            )}
+                          </CellComponent>
+                        );
+                      })}
+                    </RowComponent>
+                  ))
+                ) : (
+                  <TableRow>
+                    <TableCell
+                      colSpan={columns.length}
+                      className="h-24 text-center"
+                    >
+                      暂无数据
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
         </LoadingOverlay>
       </div>
       {showPagination ? (

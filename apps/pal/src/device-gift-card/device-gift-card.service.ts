@@ -4,6 +4,7 @@ import { Model } from "mongoose";
 
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { UserService } from "src/user";
+import { isMongoId } from "class-validator";
 
 import {
   CreateDeviceGiftCardByGenDto,
@@ -96,6 +97,20 @@ export class DeviceGiftCardService {
     return this.deviceGiftCardModel.findOne({ code }).exec();
   }
 
+  async getByIdOrCode(searchCriteria: string): Promise<DeviceGiftCardDocument> {
+    if (isMongoId(searchCriteria)) {
+      return this.get(searchCriteria);
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        return this.deviceGiftCardModel.findOne(query).exec();
+      }
+    }
+    return null;
+  }
+
   update(
     id: string,
     updateDto: UpdateDeviceGiftCardDto,
@@ -103,6 +118,27 @@ export class DeviceGiftCardService {
     return this.deviceGiftCardModel
       .findByIdAndUpdate(id, changeDto(updateDto), { new: true })
       .exec();
+  }
+
+  async updateByIdOrCode(
+    searchCriteria: string,
+    updateDto: UpdateDeviceGiftCardDto,
+  ): Promise<DeviceGiftCardDocument> {
+    if (isMongoId(searchCriteria)) {
+      return this.deviceGiftCardModel
+        .findByIdAndUpdate(searchCriteria, changeDto(updateDto), { new: true })
+        .exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        return this.deviceGiftCardModel
+          .findOneAndUpdate(query, changeDto(updateDto), { new: true })
+          .exec();
+      }
+    }
+    return null;
   }
 
   async updateByRedeem(
@@ -129,5 +165,19 @@ export class DeviceGiftCardService {
 
   delete(id: string) {
     return this.deviceGiftCardModel.findByIdAndDelete(id).exec();
+  }
+
+  async deleteByIdOrCode(searchCriteria: string) {
+    if (isMongoId(searchCriteria)) {
+      return this.deviceGiftCardModel.findByIdAndDelete(searchCriteria).exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        return this.deviceGiftCardModel.findOneAndDelete(query).exec();
+      }
+    }
+    return null;
   }
 }

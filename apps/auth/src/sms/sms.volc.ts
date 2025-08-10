@@ -1,9 +1,9 @@
 import { BadRequestException } from "@nestjs/common";
+import { phoneIsCN } from "@repo/ts-utils/phone";
 import { defaultService } from "@volcengine/openapi/lib/services/sms";
 import CryptoJS from "crypto-js";
 
 import { errCodes } from "src/common";
-import { phoneIsCN } from "src/lib/other";
 import { SmsVolc } from "src/namespace/entities/sms.entity";
 
 import { SendCaptchaSmsDto } from "./dto/sms.dto";

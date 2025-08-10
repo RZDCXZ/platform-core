@@ -28,7 +28,7 @@ export const ptAppTextList = [
   },
   {
     value: "hvv.dcpam",
-    text: "数字内容企业访问权限管理",
+    text: "企业访问权限管理",
   },
   {
     value: "hvv.dcps",
@@ -49,6 +49,10 @@ export const ptAppTextList = [
   {
     value: "hvv.dca",
     text: "数字内容评审",
+  },
+  {
+    value: "hvv.plms",
+    text: "设备入网管理",
   },
 ];
 

@@ -39,7 +39,7 @@ export function MenuList({ menuItems = [] }: MenuListProps) {
   );
 
   return (
-    <SidebarGroup>
+    <SidebarGroup className="gap-1">
       {filteredMenuItems.map((item) => (
         <MenuGroup key={item.key} menuItem={item} activeKeys={activeKeys} />
       ))}

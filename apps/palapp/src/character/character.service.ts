@@ -46,7 +46,7 @@ export class CharacterService {
       scopes.push(...seriesArray.map((v) => `DEVICE_SERIES_CODE:${v}`));
     } else if (virtualDeviceId) {
       const virtualDeviceResult = await getVirtualDevice({
-        path: { virtualDeviceId },
+        path: { searchCriteria: virtualDeviceId },
       });
       if (virtualDeviceResult.response.status !== HttpStatus.OK) {
         throw new NotFoundException({

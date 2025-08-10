@@ -1,5 +1,6 @@
 import { type Table } from "@tanstack/react-table";
 import { ArrowUpDown, Download, Upload } from "lucide-react";
+import { useMemo } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { ShelfStatus } from "@/features/common/shelf";
 import { type Voice } from "@/features/voice";
 import { permissions } from "@/lib/route";
 
@@ -18,13 +20,24 @@ interface VoiceToolbarProps {
   pagination?: React.ReactNode;
 }
 export function VoiceToolbar({ pagination }: VoiceToolbarProps) {
-  const {
-    isAllListed,
-    showAllAccessPolicyOperation,
-    isAllUnlisted,
-    listedCount,
-    setShowSortVoiceModal,
-  } = useVoice();
+  const { voices, showAllAccessPolicyOperation, setShowSortVoiceModal } =
+    useVoice();
+
+  const listedCount = useMemo(
+    () => voices.filter((char) => char.accessPolicy).length,
+    [voices],
+  );
+
+  const isAllListed = useMemo(() => {
+    if (!voices.length) return true;
+    return voices.every((char) => char.accessPolicy);
+  }, [voices]);
+
+  const isAllUnlisted = useMemo(() => {
+    if (!voices.length) return true;
+    return voices.every((char) => !char.accessPolicy);
+  }, [voices]);
+
   return (
     <div className="bg-card border-border-table flex items-center justify-between gap-3 border-b-[0.5px] p-4">
       <div className="flex items-center justify-center gap-3">
@@ -34,7 +47,7 @@ export function VoiceToolbar({ pagination }: VoiceToolbarProps) {
             variant="outline"
             disabled={isAllListed}
             onClick={() => {
-              showAllAccessPolicyOperation("put");
+              showAllAccessPolicyOperation(ShelfStatus.LIST);
             }}
             size="sm"
           >
@@ -46,7 +59,7 @@ export function VoiceToolbar({ pagination }: VoiceToolbarProps) {
             variant="outline"
             disabled={isAllUnlisted}
             onClick={() => {
-              showAllAccessPolicyOperation("remove");
+              showAllAccessPolicyOperation(ShelfStatus.UNLIST);
             }}
             size="sm"
           >

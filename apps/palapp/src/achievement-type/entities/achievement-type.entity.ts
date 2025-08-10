@@ -1,26 +1,10 @@
 import { AchievementType } from "@haivivi/pal-sdk-ts-fetch";
 import { IntersectionType } from "@nestjs/swagger";
+import { AchievementTypeBaseDoc } from "@repo/shared-module/achievement-type/entities/achievement-type.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
-import { Type } from "class-transformer";
-import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
-
-import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
 
-@SortFields(["displayOrder"])
-export class PalAppAchievementTypeDoc {
-  /**
-   * 分类名称
-   */
-  @IsNotEmpty()
-  @IsString()
-  name: string;
-
-  @IsOptional()
-  @IsNumber()
-  @Type(() => Number)
-  displayOrder?: number;
-}
+export class PalAppAchievementTypeDoc extends AchievementTypeBaseDoc {}
 
 export class PalAppAchievementType extends IntersectionType(
   PalAppAchievementTypeDoc,

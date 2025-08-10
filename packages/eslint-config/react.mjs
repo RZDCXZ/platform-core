@@ -2,6 +2,7 @@ import js from '@eslint/js';
 import { configs as tsConfigs, parser as tsParser, plugin as tsPlugin } from 'typescript-eslint';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
+import unicorn from 'eslint-plugin-unicorn';
 import globals from 'globals';
 import { FlatCompat } from '@eslint/eslintrc';
 
@@ -67,6 +68,7 @@ export function createReactConfig(options = {}) {
       '@typescript-eslint': tsPlugin,
       'react': react,
       'react-hooks': reactHooks,
+      'unicorn': unicorn,
     },
     settings: {
       react: {
@@ -106,6 +108,9 @@ export function createReactConfig(options = {}) {
       // 基础规则
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'prefer-const': 'error',
+      
+      // 文件命名规则
+      'unicorn/filename-case': ['error', { case: 'kebabCase' }],
       
       // 空行和格式规则
       'no-multiple-empty-lines': ['error', { max: 1, maxEOF: 1, maxBOF: 0 }],

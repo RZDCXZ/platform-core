@@ -8,9 +8,9 @@ import { auth } from 'src/services/auth';
 
 import EmailOperator from './email/email.operator';
 import { EditNamespace } from './organization-list.page';
-import PhoneQuickAuthOperator from './phoneQuickAuth/phoneQuickAuth.operator';
+import PhoneQuickAuthOperator from './phone-quick-auth/phone-quick-auth.operator';
 import SmsOperator from './sms/sms.operator';
-import SyncRecipientOperator from './syncRecipient/syncRecipient.operator';
+import SyncRecipientOperator from './sync-recipient/sync-recipient.operator';
 
 interface NamespaceEditorProps {
   namespace: EditNamespace;

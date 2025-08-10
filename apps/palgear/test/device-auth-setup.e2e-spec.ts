@@ -18,16 +18,16 @@ import { EventEmitterModule } from "@nestjs/event-emitter";
 import { JwtModule } from "@nestjs/jwt";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { Connection } from "mongoose";
-import request from "supertest";
-
 import { AiotClientModule } from "src/aiot-client";
-import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthModule } from "src/auth";
 import { AuthClientModule } from "src/auth-client";
 import { settings } from "src/config";
 import { DeviceAuth, DeviceAuthModule } from "src/device-auth";
 import { PalClientModule } from "src/pal-client";
 import { RedisModule } from "src/redis";
+import request from "supertest";
 
 import { generateSn, mockUser } from "./factory";
 import { mockCharacter } from "./factory/character";

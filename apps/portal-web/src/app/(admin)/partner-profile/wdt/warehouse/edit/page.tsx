@@ -32,7 +32,7 @@ async function EditPortalWarehouselicationPage() {
         breadCrumbItems={[
           {
             label: "我的企业",
-            active: true,
+            path: routes.apps.partnerProfile.info.path,
           },
           {
             label: "旺店通委外序列",
@@ -43,7 +43,6 @@ async function EditPortalWarehouselicationPage() {
             active: true,
           },
         ]}
-        title="编辑仓库管理"
       />
 
       <EditPortalWarehouseListProvider id={id} warehouseList={warehouseList}>

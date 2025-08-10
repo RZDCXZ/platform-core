@@ -277,6 +277,39 @@ describe("VirtualDeviceService", () => {
       const found = await virtualDeviceService.getByGearId("1234");
       expect(found.id).toBe(virtualDevice.id);
     });
+
+    it("should get virtual device by id or digitalId with MongoDB ObjectId", async () => {
+      const virtualDevice =
+        await virtualDeviceService.create(mockVirtualDevice());
+      expect(virtualDevice).toBeDefined();
+
+      const found = await virtualDeviceService.getByIdOrDigitalId(virtualDevice.id);
+      expect(found).toMatchObject(virtualDevice.toJSON());
+    });
+
+    it("should get virtual device by id or digitalId with digitalId search criteria", async () => {
+      const virtualDevice =
+        await virtualDeviceService.create(mockVirtualDevice());
+      expect(virtualDevice).toBeDefined();
+      expect(virtualDevice.digitalId).toBeDefined();
+
+      const found = await virtualDeviceService.getByIdOrDigitalId(`digitalId:${virtualDevice.digitalId}`);
+      expect(found).toMatchObject(virtualDevice.toJSON());
+      expect(found.id).toBe(virtualDevice.id);
+    });
+
+    it("should return null when virtual device not found by id or digitalId", async () => {
+      const notFoundById = await virtualDeviceService.getByIdOrDigitalId("507f1f77bcf86cd799439011");
+      expect(notFoundById).toBeNull();
+
+      const notFoundByDigitalId = await virtualDeviceService.getByIdOrDigitalId("digitalId:99999999");
+      expect(notFoundByDigitalId).toBeNull();
+    });
+
+    it("should return null when search criteria format is invalid", async () => {
+      const invalidFormat = await virtualDeviceService.getByIdOrDigitalId("invalid:format:multiple:colons");
+      expect(invalidFormat).toBeNull();
+    });
   });
 
   describe("updateVirtualDevice", () => {
@@ -362,6 +395,38 @@ describe("VirtualDeviceService", () => {
         epithetDto,
       );
       expect(updated).toMatchObject({ epithet: epithetDto });
+    });
+
+    it("should update virtual device with podId and podcastId", async () => {
+      const updateDoc = {
+        podId: "507f1f77bcf86cd799439011",
+        podcastId: "507f1f77bcf86cd799439012"
+      };
+      const toBeUpdated =
+        await virtualDeviceService.create(mockVirtualDevice());
+
+      const updated = await virtualDeviceService.update(
+        toBeUpdated.id,
+        updateDoc,
+      );
+      expect(updated).toMatchObject(updateDoc);
+    });
+
+    it("should update virtual device with null podId and podcastId", async () => {
+      const updateDoc = {
+        podId: null,
+        podcastId: null
+      };
+      const toBeUpdated =
+        await virtualDeviceService.create(mockVirtualDevice());
+
+      const updated = await virtualDeviceService.update(
+        toBeUpdated.id,
+        updateDoc,
+      );
+      expect(updated).toMatchObject(updateDoc);
+      expect(updated.podId).toBeNull();
+      expect(updated.podcastId).toBeNull();
     });
   });
 

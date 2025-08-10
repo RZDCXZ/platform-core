@@ -9,6 +9,7 @@ import { X } from "lucide-react";
 import { useState } from "react";
 
 import { type CardsInfo, getUserInfo } from "@/app/(admin)/sn-lookup/action";
+import { useSnLookup } from "@/app/(admin)/sn-lookup/use-sn-lookup";
 import {
   Description,
   DescriptionContent,
@@ -31,6 +32,8 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [userInfo, setUserInfo] = useState<CardsInfo["userInfo"] | null>(null);
   const { handleIpClick, IpModalComponent } = useIpModal();
+  const { handleHistoricalSearchAccount, hasViewAccountPermission } =
+    useSnLookup();
 
   // 获取用户信息
   const handleOpenDrawer = () => {
@@ -96,10 +99,39 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                           : "--"}
                       </DescriptionItem>
                       <DescriptionItem label="手机号">
-                        {getFormattedPhoneNumber({
-                          dialingPrefix: userInfo.user?.dialingPrefix,
-                          phone: userInfo.user?.phone,
-                        })}
+                        {userInfo.user?.phone ? (
+                          hasViewAccountPermission ? (
+                            <Button
+                              variant="link"
+                              className="text-primary hover:text-primary/80 h-auto cursor-pointer p-0 hover:underline"
+                              onClick={async () => {
+                                try {
+                                  if (userInfo?.user?.phone) {
+                                    await handleHistoricalSearchAccount(
+                                      userInfo.user.phone,
+                                    );
+                                  }
+                                } catch (err) {
+                                  console.error("账号检索失败:", err);
+                                }
+                              }}
+                            >
+                              {getFormattedPhoneNumber({
+                                dialingPrefix: userInfo.user?.dialingPrefix,
+                                phone: userInfo.user?.phone,
+                              })}
+                            </Button>
+                          ) : (
+                            <span>
+                              {getFormattedPhoneNumber({
+                                dialingPrefix: userInfo.user?.dialingPrefix,
+                                phone: userInfo.user?.phone,
+                              })}
+                            </span>
+                          )
+                        ) : (
+                          <span>--</span>
+                        )}
                       </DescriptionItem>
                       <DescriptionItem label="虚拟设备总数">
                         {userInfo.virtualDeviceCount}

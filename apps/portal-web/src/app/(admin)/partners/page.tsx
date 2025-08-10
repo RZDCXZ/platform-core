@@ -40,7 +40,6 @@ async function PartnerListPage(props: {
             active: true,
           },
         ]}
-        title="合作伙伴管理"
       />
       <PartnersProvider
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}

@@ -4,6 +4,7 @@ import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PageTitle } from "@/components/page-title";
 import { type ListProductByPolicyQuery } from "@/features/product";
 import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listProductsInPartners } from "./action";
@@ -46,14 +47,13 @@ export default async function ProductPage(props: {
         breadCrumbItems={[
           {
             label: "产品参数管理",
-            active: true,
+            path: routes.apps.dsppm.index.path,
           },
           {
             label: "产品信息",
             active: true,
           },
         ]}
-        title="产品信息"
       />
 
       <ProductProvider

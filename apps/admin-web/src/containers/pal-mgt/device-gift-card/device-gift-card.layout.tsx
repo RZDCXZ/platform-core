@@ -37,7 +37,7 @@ const DeviceGiftCardDetailLayout: React.FC<DeviceGiftCardLayoutProps> = ({ entit
   };
 
   const handleDelete = (id: string) => {
-    pal.deleteDeviceGiftCard({ deviceGiftCardId: id }).then(() => {
+    pal.deleteDeviceGiftCard({ searchCriteria: id }).then(() => {
       message.success('删除成功');
       navigate('/pal/gtm/device-gift-cards');
     });

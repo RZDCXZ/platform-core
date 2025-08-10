@@ -1,14 +1,13 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/helpers";
-import { Eye, PenLine, Trash2 } from "lucide-react";
-import Link from "next/link";
+import { Eye, PenLine, Trash2, Link as LinkIcon } from "lucide-react";
 
 import { createColumnHelper } from "@/components/data-table";
 import { FilePreview } from "@/components/file-preview";
 import { PermissionGuard } from "@/components/permission-guard";
+import { SmartTagList } from "@/components/smart-tag-list";
 import { TextTruncate } from "@/components/text-truncate";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -22,141 +21,162 @@ const columnHelper = createColumnHelper<Resource>();
 
 export const getResourceColumns = ({
   onDelete,
+  onShowDetail,
+  onCopyLink,
+  onEdit,
 }: {
   onDelete: (id: string) => void;
+  onShowDetail: (resource: Resource) => void;
+  onCopyLink: (link: string) => void;
+  onEdit: (resource: Resource) => void;
 }) => [
   columnHelper.accessor("url", {
     header: "资源",
-    size: 160,
+    size: 216,
+    meta: {
+      fixed: "left",
+    },
     cell: ({ row }) => (
-      <div className="flex items-center">
+      <div className="flex items-center gap-3">
         {row.original.url ? (
           <FilePreview
-            className="border-1 h-[44px] w-[44px] rounded"
-            fileThumbnailClassName="![width:auto] ![height:auto] object-contain！"
+            className="flex-shrink-0 rounded"
             file={row.original.url}
+            objectFit="cover"
           />
         ) : null}
-      </div>
-    ),
-  }),
-  columnHelper.accessor("name", {
-    header: "资源名",
-    size: 160,
-    cell: ({ row }) => (
-      <div className="flex items-center text-sm font-normal leading-5">
-        <Tooltip>
-          <TooltipTrigger>
-            <div className="max-w-[160px] truncate">{row.original.name}</div>
-          </TooltipTrigger>
-          <TooltipContent className="max-w-50 whitespace-normal">
-            <p>{row.original.name || ""}</p>
-          </TooltipContent>
-        </Tooltip>
+        <TextTruncate text={row.original.name} />
       </div>
     ),
   }),
   columnHelper.accessor("labels", {
     header: "标签",
-    size: 160,
     cell: ({ row }) => (
-      <div className="flex w-40 flex-wrap gap-3">
-        {row.original.labels?.map((label, index) => (
-          <Badge
-            className="truncate"
-            key={`role-${index + 1}`}
-            style={{ color: label.color, backgroundColor: `${label.color}1A` }}
-          >
-            <TextTruncate maxLength={10} text={label.name} />
-          </Badge>
-        ))}
+      <div className="max-w-100">
+        <SmartTagList
+          tags={(row.original.labels || []).map((label) => ({
+            value: label.id,
+            label: label.name,
+            color: label.color,
+          }))}
+          renderType="tag"
+          className="w-full"
+        />
       </div>
     ),
   }),
-
   columnHelper.accessor("contentType", {
     header: "文件类型",
+    size: 160,
     cell: ({ row }) => (
-      <Tooltip>
-        <TooltipTrigger>
-          <div className="max-w-[200px] truncate">
-            {row.original.contentType}
-          </div>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>{row.original.contentType || ""}</p>
-        </TooltipContent>
-      </Tooltip>
+      <TextTruncate text={row.original.contentType || ""} />
     ),
   }),
-
   columnHelper.accessor((row) => (row.createAt ? ymdhms(row.createAt) : "--"), {
     id: "createAt",
     header: "创建时间",
+    size: 160,
     enableSorting: true,
   }),
   columnHelper.accessor((row) => (row.updateAt ? ymdhms(row.updateAt) : "--"), {
     id: "updateAt",
     header: "更新时间",
+    size: 160,
     enableSorting: true,
   }),
   columnHelper.display({
     id: "actions",
     header: "操作",
+    size: 128,
+    meta: {
+      fixed: "right",
+    },
     cell: ({ row }) => (
-      <ResourceTableAction id={row.original.id} onDelete={onDelete} />
+      <ResourceTableAction
+        resource={row.original}
+        onDelete={onDelete}
+        onShowDetail={onShowDetail}
+        onCopyLink={onCopyLink}
+        onEdit={onEdit}
+      />
     ),
   }),
 ];
+
 function ResourceTableAction({
   onDelete,
-  id,
+  onShowDetail,
+  onCopyLink,
+  onEdit,
+  resource,
 }: {
   onDelete: (id: string) => void;
-  id: string;
+  onShowDetail: (resource: Resource) => void;
+  onCopyLink: (link: string) => void;
+  onEdit: (resource: Resource) => void;
+  resource: Resource;
 }) {
   return (
-    <div className="inline-flex w-fit space-x-2">
+    <div className="inline-flex w-fit space-x-3">
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            aria-label="Copy resource link"
+            variant="ghost"
+            size="sm"
+            className="!h-4 !p-0"
+            onClick={(event) => {
+              event.stopPropagation();
+              onCopyLink(resource.url!);
+            }}
+          >
+            <LinkIcon className="text-base-content/70" size={16} />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>复制链接</TooltipContent>
+      </Tooltip>
+
       <PermissionGuard
         requiredPermissions={routes.apps.resource.edit.permissions}
       >
-        <Link
-          aria-label="Edit resource link"
-          href={routes.apps.resource.edit.path(id)}
-          onClick={(event) => {
-            event.stopPropagation();
-          }}
-        >
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                aria-label="Dummy edit resource"
-                variant="ghost"
-                size="sm"
-              >
-                <PenLine className="text-base-content/70" size={16} />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>编辑</TooltipContent>
-          </Tooltip>
-        </Link>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              aria-label="Edit resource"
+              variant="ghost"
+              size="sm"
+              className="!h-4 !p-0"
+              onClick={(event) => {
+                event.stopPropagation();
+                onEdit(resource);
+              }}
+            >
+              <PenLine className="text-base-content/70" size={16} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>编辑</TooltipContent>
+        </Tooltip>
       </PermissionGuard>
       <PermissionGuard
         requiredPermissions={routes.apps.resource.show.permissions}
       >
-        <Link
-          aria-label="Show resource link"
-          href={routes.apps.resource.show.path(id)}
-        >
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button aria-label="Show resource" variant="ghost" size="sm">
-                <Eye className="text-base-content/70" size={16} />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>查看</TooltipContent>
-          </Tooltip>
-        </Link>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              aria-label="Show resource"
+              variant="ghost"
+              size="sm"
+              className="!h-4 !p-0"
+              onClick={(event) => {
+                event.stopPropagation();
+                onShowDetail(resource);
+              }}
+            >
+              <Eye className="text-base-content/70" size={16} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>详细信息</TooltipContent>
+        </Tooltip>
       </PermissionGuard>
 
       <PermissionGuard requiredPermissions={[permissions.resource.delete]}>
@@ -164,11 +184,11 @@ function ResourceTableAction({
           <TooltipTrigger asChild>
             <Button
               aria-label="Dummy delete resource"
-              className="text-error/70! hover:bg-error/20!"
+              className="text-error/70! hover:bg-error/5! !h-4 !p-0"
               variant="ghost"
               onClick={(event) => {
                 event.stopPropagation();
-                onDelete(id);
+                onDelete(resource.id);
               }}
               size="sm"
             >

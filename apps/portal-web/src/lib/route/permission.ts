@@ -26,7 +26,7 @@ export const permissions = {
     create: "dsppm:create",
     delete: "dsppm:delete",
   },
-  // 数字内容企业访问权限管理
+  // 企业访问权限管理
   dcpam: {
     view: "dcpam:view",
     edit: "dcpam:edit",
@@ -85,6 +85,7 @@ export const permissions = {
   },
   sn: {
     view: "sl:viewer",
+    viewAccount: "sl:admin",
   },
   stock: {
     view: "sm:viewer",
@@ -97,6 +98,19 @@ export const permissions = {
     edit: "dca:edit",
     create: "dca:create",
     delete: "dca:delete",
+  },
+  dlm: {
+    license: {
+      view: "dlm:license:view",
+      create: "dlm:license:create",
+      delete: "dlm:license:delete",
+      download: "dlm:license:download",
+    },
+    production: {
+      view: "dlm:production:view",
+      create: "dlm:production:create",
+      download: "dlm:production:download",
+    },
   },
 };
 
@@ -213,6 +227,7 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.sl:viewer",
     "pt:hvv.sl:cs",
   ],
+  [permissions.sn.viewAccount]: ["pt:hvv.sl:admin"],
   [permissions.stock.view]: [
     "pt:hvv.sm:admin",
     "pt:hvv.sm:editor",
@@ -228,6 +243,13 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.dca:viewer",
   ],
   [permissions.dca.edit]: ["pt:hvv.dca:admin", "pt:hvv.dca:editor"],
+  [permissions.dlm.license.view]: ["pt:hvv.plms:admin", "pt:hvv.plms:editor", "pt:hvv.plms:viewer"],
+  [permissions.dlm.license.create]: ["pt:hvv.plms:admin"],
+  [permissions.dlm.license.delete]: ["pt:hvv.plms:admin"],
+  [permissions.dlm.license.download]: ["pt:hvv.plms:admin", "pt:hvv.plms:editor"],
+  [permissions.dlm.production.view]: ["pt:hvv.plms:admin", "pt:hvv.plms:editor", "pt:hvv.plms:viewer"],
+  [permissions.dlm.production.create]: ["pt:hvv.plms:admin"],
+  [permissions.dlm.production.download]: ["pt:hvv.plms:admin", "pt:hvv.plms:editor"],
 };
 
 // 工具函数：根据角色列表获取权限列表
@@ -254,7 +276,6 @@ export const checkPermission = ({
   userPermissions,
   matchAll = false,
 }: PermissionCheckDto): boolean => {
-
   if (!requiredPermissions) {
     return false; // 如果没有要求的权限，默认不通过
   }

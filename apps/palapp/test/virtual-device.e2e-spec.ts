@@ -4,15 +4,15 @@ import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { Connection } from "mongoose";
-import request from "supertest";
-
-import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthModule } from "src/auth";
 import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
 import { PalAppUser } from "src/user/entities/user.entity";
 import { VirtualDeviceModule } from "src/virtual-device";
+import request from "supertest";
 
 import { mockUser } from "./factory/user";
 
@@ -83,6 +83,7 @@ describe("virtual device (e2e)", () => {
       .post("/virtual-devices")
       .send({
         uid: user.id,
+        digitalId: faker.string.uuid(),
       })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -91,6 +92,7 @@ describe("virtual device (e2e)", () => {
     const virtualDevice = createResp.body;
     expect(virtualDevice).toBeDefined();
     expect(virtualDevice.uid).toBe(user.id);
+    expect(virtualDevice.digitalId).toBeDefined();
 
     // 获取虚拟设备列表
     const listResp = await request(app.getHttpServer())

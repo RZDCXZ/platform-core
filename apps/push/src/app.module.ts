@@ -8,12 +8,14 @@ import { JwtModule } from "@nestjs/jwt";
 import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
 import { ScheduleModule } from "@nestjs/schedule";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import { RouteLoggerMiddleware } from "@repo/shared-module/common/route-logger.middleware";
 import memcachedStore from "cache-manager-memcached-store";
 import MemCache from "memcache-pp";
 
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { AccessControlModule, PushAccessControlGuard } from "./access-control";
-import { AuthModule, JwtAuthGuard } from "./auth";
-import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
+import { AuthModule } from "./auth";
+
 import { settings } from "./config";
 import { DeliveryRecordModule } from "./delivery-record/delivery-record.module";
 import { LoadDeviceMiddleware } from "./device/device-load.middleware";
@@ -31,7 +33,6 @@ import { LoadSMSSignatureMiddleware } from "./sms-signature/sms-signature-load.m
 import { SMSSignatureModule } from "./sms-signature/sms-signature.module";
 import { LoadSMSTemplateMiddleware } from "./sms-template/sms-template-load.middleware";
 import { SMSTemplateModule } from "./sms-template/sms-template.module";
-
 @Module({
   imports: [
     MongooseModule.forRoot(settings.mongo.url),

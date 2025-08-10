@@ -12,7 +12,7 @@ import {
   type ControlledSelectProps,
 } from "@/components/forms/select";
 import { type SelectOption } from "@/components/forms/select/controlled-select";
-import { Badge } from "@/components/ui/badge";
+import { SmartTagList } from "@/components/smart-tag-list";
 import { cn } from "@/lib/utils";
 
 import { useFieldValidator } from "./use-field-validator";
@@ -121,25 +121,17 @@ export function EditableCellSelect({
     // 合并选中的选项和新建的选项
     const allSelectedOptions = [...selectedOptionsFromList, ...createdOptions];
 
-    displayContent =
-      renderType === "tag" ? (
-        <div className="flex flex-wrap gap-1">
-          {allSelectedOptions.map((opt) => (
-            <Badge
-              style={{ color: opt.color, backgroundColor: `${opt.color}1A` }}
-              key={`role-${opt.value}`}
-            >
-              {opt.label}
-            </Badge>
-          ))}
-        </div>
-      ) : (
-        allSelectedOptions.map((opt) => (
-          <span className="inline-flex w-fit" key={`series-${opt.value}`}>
-            {opt.label} ;
-          </span>
-        ))
-      );
+    displayContent = (
+      <SmartTagList
+        tags={allSelectedOptions.map((opt) => ({
+          value: opt.value,
+          label: opt.label,
+          color: opt.color,
+        }))}
+        renderType={renderType}
+        className="w-full"
+      />
+    );
   } else {
     const label =
       options?.find((v) => v.value === value)?.label ?? (value as string);

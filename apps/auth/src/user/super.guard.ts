@@ -8,7 +8,7 @@ import {
 } from "@nestjs/common";
 import { Observable } from "rxjs";
 
-import { PassportAuth } from "src/auth";
+import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { errCodes } from "src/common";
 
 export enum Role {

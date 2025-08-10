@@ -23,14 +23,11 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 
 import type { Dayjs } from "@repo/ts-utils/dayjs";
 
-export type DeviceLogWithContent = DeviceLog & {
-  content: string;
-};
-
 interface HookProp {
   gearId?: string;
+  userId?: string;
   adminWebEndpoint: string;
-  logsWithContent: DeviceLogWithContent[];
+  deviceLogs: DeviceLog[];
   localDateTime?: string;
 }
 
@@ -51,8 +48,9 @@ function generateLogQueryString(
 
 const useHook = ({
   gearId,
+  userId,
   adminWebEndpoint,
-  logsWithContent,
+  deviceLogs,
   localDateTime,
 }: HookProp) => {
   const router = useRouter();
@@ -72,14 +70,14 @@ const useHook = ({
 
   const logs = useMemo(
     () =>
-      logsWithContent.length > pageSize
-        ? logsWithContent.slice(0, -1)
-        : logsWithContent,
-    [logsWithContent, pageSize],
+      deviceLogs.length > pageSize
+        ? deviceLogs.slice(0, -1)
+        : deviceLogs,
+    [deviceLogs, pageSize],
   );
 
   useEffect(() => {
-    setHasNextPage(logsWithContent.length > pageSize);
+    setHasNextPage(deviceLogs.length > pageSize);
     localDateTime && setCurrentTime(dayjs(localDateTime).toDate());
 
     let timeQuery = {};
@@ -90,7 +88,7 @@ const useHook = ({
         : { createAt_gt: dayjs(localDateTime).toDate() };
       setTimeParams(timeQuery);
     }
-  }, [localDateTime, logsWithContent, pageSize, sorting]);
+  }, [localDateTime, deviceLogs, pageSize, sorting]);
 
   useEffect(() => {
     const {
@@ -214,6 +212,11 @@ const useHook = ({
       params.gearIds = gearId;
     }
 
+    // 添加用户参数
+    if (userId) {
+      params.userIds = userId;
+    }
+
     // 添加类型参数
     if (selectedTypes.length > 0) {
       params.types = selectedTypes;
@@ -241,6 +244,7 @@ const useHook = ({
   return {
     logs,
     gearId,
+    userId,
     sorting,
     onSortingChange,
     selectedTypes,

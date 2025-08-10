@@ -82,3 +82,16 @@ export async function updateResourceLabel(
   });
   return toResourceLabel(res.data);
 }
+
+/**
+ * 删除标签
+ * @param id - 标签ID
+ * @returns void
+ */
+export async function deleteResourceLabel(id: string): Promise<void> {
+  await portal.deleteResourceLabel({
+    path: {
+      labelId: id,
+    },
+  });
+}

@@ -32,6 +32,8 @@ export const resourcePolicyResourceTypeUiList = [
   { value: 'PRODUCT', text: '产品' },
   { value: 'RESELLER', text: '经销商' },
   { value: 'CHARACTER', text: '角色' },
+  { value: 'DEVICE_SELLER', text: '销售渠道' },
+  { value: 'DEVICE_MFR', text: '制造商' },
 ];
 
 export const toResourcePolicyResourceTypeText = (resourceType: ResourcePolicyResourceType) =>
@@ -59,6 +61,14 @@ export const toResourcePolicyResourceUrl = (resourceType: ResourcePolicyResource
   }
   if (resourceType === 'RESELLER') {
     return `/product-mgt/settings/reseller/${id}/info`;
+  }
+
+  if (resourceType === 'DEVICE_SELLER') {
+    return `/product-mgt/settings/sellers/info/${id}`;
+  }
+
+  if (resourceType === 'DEVICE_MFR') {
+    return `/product-mgt/settings/manufacturers/info/${id}`;
   }
 
   return null;

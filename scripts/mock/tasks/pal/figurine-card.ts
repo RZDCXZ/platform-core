@@ -1,0 +1,25 @@
+import { faker } from "@faker-js/faker";
+import {
+  createFigurineCard,
+  CreateFigurineCardDto,
+  listFigurine,
+} from "@haivivi/pal-sdk-ts-fetch";
+import { lodash } from "@repo/ts-utils/lodash";
+import pLimit from "p-limit";
+import { settings } from "../../settings";
+const limit = pLimit(settings.concurrency);
+
+export const cookFigurineCards = async (count: number = 10) => {
+  const figurinesResp = await listFigurine({ query: { _limit: 1000 } });
+  const figurines = figurinesResp.data.map((d) => d.id);
+
+  await Promise.all(
+    lodash.times(count).map(() => limit(async () => {
+      const dto: CreateFigurineCardDto = {
+        figurineId: faker.helpers.arrayElement(figurines),
+        code: "FIG" + faker.string.alpha(6).toUpperCase(),
+      };
+      await createFigurineCard({ body: dto });
+    })),
+  );
+};

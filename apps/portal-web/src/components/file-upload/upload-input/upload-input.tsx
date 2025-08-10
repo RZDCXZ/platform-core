@@ -14,6 +14,7 @@ interface UploadInputProps {
   uploadMediaCustomActions?: UploadMediaCustomAction[];
   errorInfo?: { name: string; message: string } | null;
   onClearError?: () => void;
+  iconClassName?: string;
 }
 
 export function UploadInput({
@@ -23,6 +24,7 @@ export function UploadInput({
   uploadMediaCustomActions,
   errorInfo,
   onClearError,
+  iconClassName,
 }: UploadInputProps) {
   return (
     <div>
@@ -43,6 +45,7 @@ export function UploadInput({
         <UploadMedia
           className={className}
           customActions={uploadMediaCustomActions}
+          iconClassName={iconClassName}
         />
       )}
     </div>

@@ -5,6 +5,7 @@ import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PageTitle } from "@/components/page-title";
 import type { ListErpSyncRecordQuery } from "@/features/erp-sync";
 import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listErpSyncRecordByPartner } from "./action";
@@ -47,14 +48,13 @@ async function ErpSyncPage(props: { searchParams: Promise<SearchParamsType> }) {
         breadCrumbItems={[
           {
             label: "库存管理",
-            active: true,
+            path: routes.apps.stock.index.path,
           },
           {
             label: "同步 ERP 数据",
             active: true,
           },
         ]}
-        title="同步 ERP 数据"
       />
 
       <ErpSyncProvider

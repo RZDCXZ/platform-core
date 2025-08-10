@@ -18,6 +18,7 @@ export function toProduct(product: BaseProduct): Product {
     bu: product.bu,
     themeCssColor: product.themeCssColor,
     capatibilities: product.capatibilities,
+    guaranteeDays: product.guaranteeDays,
     media: product.media,
     id: product.id,
     createAt: product.createAt,

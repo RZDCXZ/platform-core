@@ -8,15 +8,16 @@ import { EventEmitterModule } from "@nestjs/event-emitter";
 import { JwtModule } from "@nestjs/jwt";
 import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import { RouteLoggerMiddleware } from "@repo/shared-module/common/route-logger.middleware";
 import memcachedStore from "cache-manager-memcached-store";
 import MemCache from "memcache-pp";
 
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { AccessControlModule, AuthAccessControlGuard } from "./access-control";
-import { AuthModule, JwtAuthGuard } from "./auth";
+import { AuthModule } from "./auth";
 import { BaseDataModule } from "./base-data";
 import { CaptchaModule } from "./captcha";
 import { FieldNullMiddleware } from "./common/field-null.middleware";
-import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
 import { settings } from "./config";
 import { EmailModule } from "./email";
 import { HelloController } from "./hello.controller";

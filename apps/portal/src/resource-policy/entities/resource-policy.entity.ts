@@ -24,6 +24,8 @@ export enum ResourcePolicyResourceType {
   PRODUCT = "PRODUCT",
   RESELLER = "RESELLER",
   CHARACTER = "CHARACTER",
+  DEVICE_SELLER = "DEVICE_SELLER",
+  DEVICE_MFR = "DEVICE_MFR",
 }
 
 export const ResourcePolicyScopeLevelText = {
@@ -35,6 +37,8 @@ export const ResourcePolicyResourceTypeText = {
   [ResourcePolicyResourceType.PRODUCT]: "产品",
   [ResourcePolicyResourceType.RESELLER]: "经销商",
   [ResourcePolicyResourceType.CHARACTER]: "角色",
+  [ResourcePolicyResourceType.DEVICE_SELLER]: "销售渠道",
+  [ResourcePolicyResourceType.DEVICE_MFR]: "制造商",
 };
 
 @Schema()

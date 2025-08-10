@@ -1,32 +1,38 @@
 import {
-  Child,
-  FamilyMemberRelationship,
-  Gender,
-  VdFamilyMember,
-  VirtualDevice,
+  Child as ChildType,
+  ChatSettings as ChatSettingsType,
+  Epithet as EpithetType,
+  FamilyMemberRelationship as FamilyMemberRelationshipType,
+  Gender as GenderType,
+  MITheory as MITheoryType,
+  JungTheory as JungTheoryType,
+  PrivacySettings as PrivacySettingsType,
+  VdFamilyMember as VdFamilyMemberType,
+  VirtualDevice as VirtualDeviceType,
 } from "@haivivi/pal-sdk-ts-fetch";
-import { Prop } from "@nestjs/mongoose";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { VdFamilyMemberDoc as PalAppVdFamilyMemberDoc } from "@repo/shared-module/virtual-device/entities/vd-family-member.entity";
+import { ChildDoc } from "@repo/shared-module/virtual-device/entities/child.entity";
+import { MITheoryDoc } from "@repo/shared-module/virtual-device/entities/mi-theory.entity";
+import { JungTheoryDoc } from "@repo/shared-module/virtual-device/entities/jung-theory.entity";
+import { EpithetDoc } from "@repo/shared-module/virtual-device/entities/epithet.entity";
+import { PrivacySettingsDoc } from "@repo/shared-module/virtual-device/entities/privacy-settings.entity";
+import { ChatSettingsDoc } from "@repo/shared-module/virtual-device/entities/chat-settings.entity";
+import { VirtualDeviceBaseDoc } from "@repo/shared-module/virtual-device/entities/virtual-device.entity";
+
 import { Type } from "class-transformer";
 import {
-  IsBoolean,
-  IsDate,
   IsDefined,
   IsEnum,
-  IsInt,
   IsMongoId,
-  IsNotEmpty,
-  IsNumber,
   IsOptional,
   IsString,
-  Max,
-  Min,
   ValidateNested,
 } from "class-validator";
 
+import { IsNonPrimitiveArray } from "@repo/shared-module/common/validate";
 import { ResourceRole } from "src/common/resource-role";
-import { IsNonPrimitiveArray } from "src/common/validate";
 import { MongoEntity } from "src/mongo";
 import { PalAppPresetPrompt } from "src/preset-prompt";
 
@@ -45,44 +51,19 @@ export const PalAppVdRolePermission = {
   [ResourceRole.FAMILY_MEMBER]: [PalAppVdPermissionType.READ],
 };
 
-export const FamilyMemberRelationshipEnum: {
-  [K in FamilyMemberRelationship]: K;
-} = {
-  MOM: "MOM",
-  DAD: "DAD",
-  GRANDMA: "GRANDMA",
-  GRANDPA: "GRANDPA",
-  UNCLE: "UNCLE",
-  AUNTIE: "AUNTIE",
-  SISTER: "SISTER",
-  BROTHER: "BROTHER",
-  OTHER: "OTHER",
-};
+import {
+  FamilyMemberRelationship as FamilyMemberRelationshipEnum,
+  Gender as GenderEnum,
+} from "@repo/shared-module/virtual-device/entities/enums";
 
-export const GenderEnum: { [K in Gender]: K } = {
-  MALE: "MALE",
-  FEMALE: "FEMALE",
-  UNKNOWN: "UNKNOWN",
-};
+export { FamilyMemberRelationshipEnum, GenderEnum };
 
-/**
- * 家庭成员
- */
-export class PalAppVdFamilyMemberDoc {
-  /**
-   * 手机号
-   */
-  @IsOptional()
-  @IsString()
-  phone?: string;
+export { PalAppVdFamilyMemberDoc };
 
-  /**
-   * 邮箱
-   */
-  @IsOptional()
-  @IsString()
-  email?: string;
-
+export class PalAppVdFamilyMember extends IntersectionType(
+  OmitType(PalAppVdFamilyMemberDoc, ['relationship'] as const),
+  MongoEntity,
+) {
   /**
    * 亲子关系
    */
@@ -91,38 +72,11 @@ export class PalAppVdFamilyMemberDoc {
   @ApiProperty({
     enum: FamilyMemberRelationshipEnum,
     enumName: "FamilyMemberRelationship",
+    required: false,
   })
-  relationship?: FamilyMemberRelationship;
+  relationship?: FamilyMemberRelationshipType;
 
-  /**
-   * 用户ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  uid: string;
-
-  /**
-   * 加入时间
-   */
-  @IsNotEmpty()
-  @IsDate()
-  @Type(() => Date)
-  joinAt: Date;
-
-  /**
-   * 最后访问时间
-   */
-  @IsNotEmpty()
-  @IsDate()
-  @Type(() => Date)
-  lastVisitAt: Date;
-}
-
-export class PalAppVdFamilyMember extends IntersectionType(
-  PalAppVdFamilyMemberDoc,
-  MongoEntity,
-) {
-  static transToInstance(vdFamilyMember: VdFamilyMember) {
+  static transToInstance(vdFamilyMember: VdFamilyMemberType) {
     if (!vdFamilyMember) return null;
     const palAppVdFamilyMember = new PalAppVdFamilyMember();
     palAppVdFamilyMember.createAt = vdFamilyMember.createAt;
@@ -140,34 +94,7 @@ export class PalAppVdFamilyMember extends IntersectionType(
   }
 }
 
-/**
- * 儿童
- */
-export class PalAppChild {
-  /**
-   * 姓名
-   */
-  @IsOptional()
-  @IsString()
-  name?: string;
-
-  /**
-   * 推断年龄
-   */
-  @IsOptional()
-  @IsInt()
-  @Min(0)
-  @Type(() => Number)
-  calcAge?: number;
-
-  /**
-   * 生日
-   */
-  @IsOptional()
-  @Type(() => Date)
-  @IsDate()
-  birthday?: Date;
-
+export class PalAppChild extends OmitType(ChildDoc, ['gender', 'calcGender'] as const) {
   /**
    * 性别
    */
@@ -176,8 +103,9 @@ export class PalAppChild {
   @ApiProperty({
     enum: GenderEnum,
     enumName: "Gender",
+    required: false,
   })
-  gender?: Gender;
+  gender?: GenderType;
 
   /**
    * 推断性别
@@ -187,24 +115,11 @@ export class PalAppChild {
   @ApiProperty({
     enum: GenderEnum,
     enumName: "Gender",
+    required: false,
   })
-  calcGender?: Gender;
+  calcGender?: GenderType;
 
-  /**
-   * 亲子关系
-   */
-  @IsOptional()
-  @IsString()
-  relationship?: string;
-
-  /**
-   * 头像地址
-   */
-  @IsOptional()
-  @IsString()
-  avatarUrl?: string;
-
-  static transToInstance(child: Child) {
+  static transToInstance(child: ChildType) {
     if (!child) return null;
     const palAppChild = new PalAppChild();
     palAppChild.birthday = child.birthday;
@@ -218,345 +133,102 @@ export class PalAppChild {
   }
 }
 
-/**
- * 数值 多元智能理论（multiple intelligence theory）
- */
-export class PalAppMITheory {
-  /**
-   * 语言智能（Linguistic Intelligence）
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  linguistic: number;
-
-  /**
-   * 逻辑-数学智能（Logical-Mathematical Intelligence）
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  logical: number;
-
-  /**
-   * 空间智能（Spatial Intelligence）
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  spatial: number;
-
-  /**
-   * 身体-动觉智能（Bodily-Kinesthetic Intelligence）
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  kinesthetic: number;
-
-  /**
-   * 音乐智能（Musical Intelligence）
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  musical: number;
-
-  /**
-   * 人际智能（Interpersonal Intelligence）
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  interpersonal: number;
-
-  /**
-   * 内省智能（Intrapersonal Intelligence）
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  introspective: number;
-
-  /**
-   * 自然观察智能（Naturalistic Intelligence）
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  naturalistic: number;
-
-  /**
-   * 存在智能（Existential Intelligence）
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  existential: number;
+export class PalAppMITheory extends MITheoryDoc {
+  static transToInstance(miTheory: MITheoryType) {
+    if (!miTheory) return null;
+    const palAppMITheory = new PalAppMITheory();
+    palAppMITheory.linguistic = miTheory.linguistic;
+    palAppMITheory.logical = miTheory.logical;
+    palAppMITheory.spatial = miTheory.spatial;
+    palAppMITheory.kinesthetic = miTheory.kinesthetic;
+    palAppMITheory.musical = miTheory.musical;
+    palAppMITheory.interpersonal = miTheory.interpersonal;
+    palAppMITheory.introspective = miTheory.introspective;
+    palAppMITheory.naturalistic = miTheory.naturalistic;
+    palAppMITheory.existential = miTheory.existential;
+    palAppMITheory.calculationState = miTheory.calculationState;
+    return removeUndefinedProperties(palAppMITheory);
+  }
 }
 
-/**
- * 荣格理论 Jung Theory
- */
-export class PalAppJungTheory {
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  extraThinking: number;
-
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  introThinking: number;
-
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  extraFeeling: number;
-
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  introFeeling: number;
-
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  extraSensing: number;
-
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  introSensing: number;
-
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  extraIntuition: number;
-
-  @IsNotEmpty()
-  @IsNumber()
-  @Min(0)
-  @Max(1)
-  @Type(() => Number)
-  introIntuition: number;
+export class PalAppJungTheory extends JungTheoryDoc {
+  static transToInstance(jungTheory: JungTheoryType) {
+    if (!jungTheory) return null;
+    const palAppJungTheory = new PalAppJungTheory();
+    palAppJungTheory.extraThinking = jungTheory.extraThinking;
+    palAppJungTheory.introThinking = jungTheory.introThinking;
+    palAppJungTheory.extraFeeling = jungTheory.extraFeeling;
+    palAppJungTheory.introFeeling = jungTheory.introFeeling;
+    palAppJungTheory.extraSensing = jungTheory.extraSensing;
+    palAppJungTheory.introSensing = jungTheory.introSensing;
+    palAppJungTheory.extraIntuition = jungTheory.extraIntuition;
+    palAppJungTheory.introIntuition = jungTheory.introIntuition;
+    palAppJungTheory.calculationState = jungTheory.calculationState;
+    return removeUndefinedProperties(palAppJungTheory);
+  }
 }
 
-/**
- * 称号
- */
-export class PalAppEpithet {
-  @IsOptional()
-  @IsString()
-  title?: string;
-
-  @IsOptional()
-  @IsString()
-  description?: string;
+export class PalAppEpithet extends EpithetDoc {
+  static transToInstance(epithet: EpithetType) {
+    if (!epithet) return null;
+    const palAppEpithet = new PalAppEpithet();
+    palAppEpithet.title = epithet.title;
+    palAppEpithet.description = epithet.description;
+    palAppEpithet.calculationState = epithet.calculationState;
+    return removeUndefinedProperties(palAppEpithet);
+  }
 }
 
-/**
- * 隐私设置
- */
-export class PalAppPrivacySettings {
-  /**
-   * 不生产周报
-   */
-  @IsOptional()
-  @IsBoolean()
-  notGenerateWeeklyReport?: boolean;
-
-  /**
-   * 不长期保存聊天记录
-   */
-  @IsOptional()
-  @IsBoolean()
-  notLongTermSaveChatHistory?: boolean;
-
-  /**
-   * 不生成称号
-   */
-  @IsOptional()
-  @IsBoolean()
-  notGenerateEpithet?: boolean;
-
-  /**
-   * 不计算评分
-   */
-  @IsOptional()
-  @IsBoolean()
-  notCalculateScores?: boolean;
+export class PalAppPrivacySettings extends PrivacySettingsDoc {
+  static transToInstance(privacySettings: PrivacySettingsType) {
+    if (!privacySettings) return null;
+    const palAppPrivacySettings = new PalAppPrivacySettings();
+    palAppPrivacySettings.notGenerateEpithet =
+      privacySettings.notGenerateEpithet;
+    palAppPrivacySettings.notGenerateWeeklyReport =
+      privacySettings.notGenerateWeeklyReport;
+    palAppPrivacySettings.notCalculateScores =
+      privacySettings.notCalculateScores;
+    palAppPrivacySettings.notLongTermSaveChatHistory =
+      privacySettings.notLongTermSaveChatHistory;
+    return removeUndefinedProperties(palAppPrivacySettings);
+  }
 }
 
-/**
- * 对话设置
- */
-
-export class PalAppChatSettings {
-  /**
-   * ISO639 code
-   */
-  @IsOptional()
-  @IsString()
-  replyLanguage?: string;
-
-  /**
-   * 回复速度系数
-   */
-  @IsOptional()
-  @IsNumber()
-  @Type(() => Number)
-  replySpeedFactor?: number;
-
-  /**
-   * 自动搜索网络
-   */
-  @IsOptional()
-  @IsBoolean()
-  automaticSearchInternet?: boolean;
-
-  /**
-   * 语音点播音频
-   */
-  @IsOptional()
-  @IsBoolean()
-  voicePlayAudio?: boolean;
-
-  /**
-   * 语音切换角色
-   */
-  @IsOptional()
-  @IsBoolean()
-  voiceSwitchCharacter?: boolean;
-
-  /**
-   * 语音点播专辑
-   */
-  @IsOptional()
-  @IsBoolean()
-  voicePlayAlbum?: boolean;
-
-  /**
-   * 语音切换聊天主题
-   */
-  @IsOptional()
-  @IsBoolean()
-  voiceSwitchChatTopic?: boolean;
-
-  /**
-   * 语音控制设备
-   */
-  @IsOptional()
-  @IsBoolean()
-  voiceControlDevice?: boolean;
-
-  /**
-   * 自动修改回复参数
-   */
-  @IsOptional()
-  @IsBoolean()
-  autoChangeReplyParams?: boolean;
-
-  /**
-   * 自动更新使用者信息
-   */
-  @IsOptional()
-  @IsBoolean()
-  autoUpdateSpeakerInfo?: boolean;
-
-  /**
-   * 咿呀学语模式
-   */
-  @IsOptional()
-  @IsBoolean()
-  @Prop()
-  babblingMode?: boolean;
+export class PalAppChatSettings extends ChatSettingsDoc {
+  static transToInstance(chatSettings: ChatSettingsType) {
+    if (!chatSettings) return null;
+    const palAppChatSettings = new PalAppChatSettings();
+    palAppChatSettings.replyLanguage = chatSettings.replyLanguage;
+    palAppChatSettings.replySpeedFactor = chatSettings.replySpeedFactor;
+    palAppChatSettings.automaticSearchInternet =
+      chatSettings.automaticSearchInternet;
+    palAppChatSettings.voicePlayAudio = chatSettings.voicePlayAudio;
+    palAppChatSettings.voiceSwitchCharacter = chatSettings.voiceSwitchCharacter;
+    palAppChatSettings.voicePlayAlbum = chatSettings.voicePlayAlbum;
+    palAppChatSettings.voiceSwitchChatTopic = chatSettings.voiceSwitchChatTopic;
+    palAppChatSettings.voiceControlDevice = chatSettings.voiceControlDevice;
+    palAppChatSettings.autoChangeReplyParams =
+      chatSettings.autoChangeReplyParams;
+    palAppChatSettings.autoUpdateSpeakerInfo =
+      chatSettings.autoUpdateSpeakerInfo;
+    palAppChatSettings.babblingMode = chatSettings.babblingMode;
+    return removeUndefinedProperties(palAppChatSettings);
+  }
 }
 
-export class PalAppVirtualDeviceDoc {
+export class PalAppVirtualDeviceDoc extends OmitType(VirtualDeviceBaseDoc, ['gender', 'userScope'] as const) {
   /**
-   * 用户ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  uid: string;
-
-  /**
-   * 角色头像
+   * 角色性别
    */
   @IsOptional()
-  @IsString()
-  avatar?: string;
-
-  /**
-   * 绑定物理设备的时间
-   */
-  @IsOptional()
-  @Type(() => Date)
-  @IsDate()
-  bindAt?: Date;
-
-  /**
-   * 首次绑定物理设备的时间
-   */
-  @IsOptional()
-  @Type(() => Date)
-  @IsDate()
-  firstBindAt?: Date;
-
-  /**
-   * 解绑物理设备的时间
-   */
-  @IsOptional()
-  @Type(() => Date)
-  @IsDate()
-  unbindAt?: Date;
-
-  /**
-   * 角色ID
-   */
-  @IsOptional()
-  @IsMongoId()
-  characterId?: string;
-
-  /**
-   * 聊天主题ID
-   */
-  @IsOptional()
-  @IsMongoId()
-  chatTopicId?: string;
+  @IsEnum(GenderEnum)
+  @ApiProperty({
+    enum: GenderEnum,
+    enumName: "Gender",
+    required: false,
+  })
+  gender?: GenderType;
 
   /**
    * 儿童信息
@@ -566,18 +238,6 @@ export class PalAppVirtualDeviceDoc {
   @ValidateNested()
   @Type(() => PalAppChild)
   child?: PalAppChild;
-
-  /**
-   * 角色性别
-   */
-  @IsOptional()
-  @IsEnum(GenderEnum)
-  @ApiProperty({
-    enum: GenderEnum,
-    enumName: "Gender",
-  })
-  @Prop()
-  gender?: Gender;
 
   /**
    * 家庭成员
@@ -617,60 +277,10 @@ export class PalAppVirtualDeviceDoc {
   epithet?: PalAppEpithet;
 
   /**
-   * 名称，这里指角色名称
-   */
-  @IsOptional()
-  @IsString()
-  name?: string;
-
-  /**
    * 提示语
    */
   @IsMongoId({ each: true })
   presetPrompts: PalAppPresetPrompt[];
-
-  /**
-   * 角色额外提示词
-   */
-  @IsOptional()
-  @IsString()
-  prompt?: string;
-
-  /**
-   * 角色背景故事
-   */
-  @IsOptional()
-  @IsString()
-  story?: string;
-
-  /**
-   * 角色声音ID
-   */
-  @IsOptional()
-  @IsMongoId()
-  voiceId?: string;
-
-  /**
-   * 设备ID
-   */
-  @IsOptional()
-  @IsMongoId()
-  gearId?: string;
-
-  /**
-   * 设备sn
-   */
-  @IsOptional()
-  @IsString()
-  deviceSn?: string;
-
-  /**
-   * 最后一次使用时间
-   */
-  @IsOptional()
-  @Type(() => Date)
-  @IsDate()
-  lastUsedAt?: Date;
 
   /**
    * 用户权限
@@ -683,22 +293,6 @@ export class PalAppVirtualDeviceDoc {
     isArray: true,
   })
   permissions?: string[];
-
-  /**
-   * 总聊天时长
-   */
-  @IsOptional()
-  @IsNumber()
-  @Type(() => Number)
-  chatMilliSec?: number;
-
-  /**
-   * 总聊天次数
-   */
-  @IsOptional()
-  @IsNumber()
-  @Type(() => Number)
-  chatCount?: number;
 
   /**
    * 对话设置
@@ -723,7 +317,7 @@ export class PalAppVirtualDevice extends IntersectionType(
   PalAppVirtualDeviceDoc,
   MongoEntity,
 ) {
-  static transToInstance(vd: VirtualDevice) {
+  static transToInstance(vd: VirtualDeviceType) {
     if (!vd) return null;
     const palappVD = new PalAppVirtualDevice();
     palappVD.avatar = vd.avatar;
@@ -740,6 +334,7 @@ export class PalAppVirtualDevice extends IntersectionType(
     palappVD.createAt = vd.createAt;
     palappVD.createBy = vd.createBy;
     palappVD.deviceSn = vd.deviceSn;
+    palappVD.digitalId = vd.digitalId;
     palappVD.familyMembers = vd.familyMembers
       ? vd.familyMembers.map((member) =>
           PalAppVdFamilyMember.transToInstance(member),
@@ -749,73 +344,35 @@ export class PalAppVirtualDevice extends IntersectionType(
     palappVD.gender = vd.gender;
     palappVD.id = vd.id;
     palappVD.lastUsedAt = vd.lastUsedAt;
-    if (vd.miTheory) {
-      palappVD.miTheory = {
-        linguistic: vd.miTheory.linguistic,
-        logical: vd.miTheory.logical,
-        spatial: vd.miTheory.spatial,
-        kinesthetic: vd.miTheory.kinesthetic,
-        musical: vd.miTheory.musical,
-        interpersonal: vd.miTheory.interpersonal,
-        introspective: vd.miTheory.introspective,
-        naturalistic: vd.miTheory.naturalistic,
-        existential: vd.miTheory.existential,
-      };
-    }
-    if (vd.jungTheory) {
-      palappVD.jungTheory = {
-        extraThinking: vd.jungTheory.extraThinking,
-        introThinking: vd.jungTheory.introThinking,
-        extraFeeling: vd.jungTheory.extraFeeling,
-        introFeeling: vd.jungTheory.introFeeling,
-        extraSensing: vd.jungTheory.extraSensing,
-        introSensing: vd.jungTheory.introSensing,
-        extraIntuition: vd.jungTheory.extraIntuition,
-        introIntuition: vd.jungTheory.introIntuition,
-      };
-    }
-    if (vd.epithet) {
-      palappVD.epithet = {
-        title: vd.epithet.title,
-        description: vd.epithet.description,
-      };
-    }
     palappVD.name = vd.name;
-    palappVD.presetPrompts = vd.presetPrompts
-      ? vd.presetPrompts.map((presetPrompt) =>
-          PalAppPresetPrompt.transToInstance(presetPrompt),
-        )
-      : undefined;
     palappVD.prompt = vd.prompt;
     palappVD.story = vd.story;
     palappVD.uid = vd.uid;
     palappVD.updateAt = vd.updateAt;
     palappVD.updateBy = vd.updateBy;
     palappVD.voiceId = vd.voiceId;
-    if (vd.chatSettings) {
-      palappVD.chatSettings = {
-        replyLanguage: vd.chatSettings.replyLanguage,
-        replySpeedFactor: vd.chatSettings.replySpeedFactor,
-        automaticSearchInternet: vd.chatSettings.automaticSearchInternet,
-        voicePlayAudio: vd.chatSettings.voicePlayAudio,
-        voiceSwitchCharacter: vd.chatSettings.voiceSwitchCharacter,
-        voicePlayAlbum: vd.chatSettings.voicePlayAlbum,
-        voiceSwitchChatTopic: vd.chatSettings.voiceSwitchChatTopic,
-        voiceControlDevice: vd.chatSettings.voiceControlDevice,
-        autoChangeReplyParams: vd.chatSettings.autoChangeReplyParams,
-        autoUpdateSpeakerInfo: vd.chatSettings.autoUpdateSpeakerInfo,
-        babblingMode: vd.chatSettings.babblingMode,
-      };
-    }
-    if (vd.privacySettings) {
-      palappVD.privacySettings = {
-        notGenerateWeeklyReport: vd.privacySettings.notGenerateWeeklyReport,
-        notLongTermSaveChatHistory:
-          vd.privacySettings.notLongTermSaveChatHistory,
-        notGenerateEpithet: vd.privacySettings.notGenerateEpithet,
-        notCalculateScores: vd.privacySettings.notCalculateScores,
-      };
-    }
+    palappVD.miTheory = vd.miTheory
+      ? PalAppMITheory.transToInstance(vd.miTheory)
+      : undefined;
+    palappVD.jungTheory = vd.jungTheory
+      ? PalAppJungTheory.transToInstance(vd.jungTheory)
+      : undefined;
+    palappVD.epithet = vd.epithet
+      ? PalAppEpithet.transToInstance(vd.epithet)
+      : undefined;
+    palappVD.presetPrompts = vd.presetPrompts
+      ? vd.presetPrompts.map((presetPrompt) =>
+          PalAppPresetPrompt.transToInstance(presetPrompt),
+        )
+      : undefined;
+    palappVD.chatSettings = vd.chatSettings
+      ? PalAppChatSettings.transToInstance(vd.chatSettings)
+      : undefined;
+    palappVD.privacySettings = vd.privacySettings
+      ? PalAppPrivacySettings.transToInstance(vd.privacySettings)
+      : undefined;
+    palappVD.podId = vd.podId ?? null;
+    palappVD.podcastId = vd.podcastId ?? null;
     return removeUndefinedProperties(palappVD);
   }
 }

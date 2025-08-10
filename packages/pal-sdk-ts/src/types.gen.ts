@@ -24,6 +24,26 @@ export type AccessPolicy = {
     scopeLevel: ScopeLevel;
     resourceType: ResourceType;
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 显示名称
      */
     displayName: string;
@@ -52,26 +72,6 @@ export type AccessPolicy = {
      * 缩略图
      */
     thumbnail?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type AccessPolicyListResult = {
@@ -120,14 +120,6 @@ export type Achievement = {
      */
     name: string;
     /**
-     * 分类
-     */
-    achievementType: (AchievementType);
-    /**
-     * 匹配提示词
-     */
-    matchingPrompt: string;
-    /**
      * 简要介绍
      */
     summary: string;
@@ -143,6 +135,9 @@ export type Achievement = {
      * 成就未激活时的徽章图片
      */
     badgeInactive: string;
+    /**
+     * 展示顺序
+     */
     displayOrder?: number;
     /**
      * Entity id
@@ -164,6 +159,14 @@ export type Achievement = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 分类
+     */
+    achievementType: (AchievementType);
+    /**
+     * 匹配提示词
+     */
+    matchingPrompt: string;
 };
 
 export type AchievementAggregateResult = {
@@ -176,6 +179,26 @@ export type AchievementAggregateResult = {
 
 export type AchievementProgress = {
     status: ProgressStatus;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 用户ID
      */
@@ -204,33 +227,16 @@ export type AchievementProgress = {
      * 用户完成成就编号
      */
     finishedNo?: number;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type AchievementType = {
     /**
-     * 分类名称
+     * 成就名
      */
     name: string;
+    /**
+     * 展示顺序
+     */
     displayOrder?: number;
     /**
      * Entity id
@@ -266,6 +272,11 @@ export type AggregateAchievementDto = {
  */
 export type group = 'achievementType';
 
+/**
+ * 泡泡屋状态
+ */
+export type ApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+
 export type Asset = {
     /**
      * 类型
@@ -289,19 +300,6 @@ export type BindDeviceDto = {
 };
 
 export type Campaign = {
-    gtmLabels?: Array<(string)>;
-    /**
-     * 促销名
-     */
-    name: string;
-    /**
-     * 促销过期时间
-     */
-    expireAt: Date;
-    /**
-     * free plan
-     */
-    freePlan: (FreePlanDoc);
     /**
      * Entity id
      */
@@ -322,11 +320,44 @@ export type Campaign = {
      * Entity updated by who
      */
     updateBy?: string;
+    gtmLabels?: Array<(string)>;
+    /**
+     * 促销名
+     */
+    name: string;
+    /**
+     * 促销过期时间
+     */
+    expireAt: Date;
+    /**
+     * free plan
+     */
+    freePlan: (FreePlanDoc);
 };
 
 export type Character = {
     type: CharacterType;
     gender?: Gender;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 年龄
      */
@@ -422,26 +453,6 @@ export type Character = {
      * 小塑像总数
      */
     figurineCount?: number;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type CharacterMediaAssets = {
@@ -506,7 +517,7 @@ export type CharStatsResult = {
 
 export type ChatSettings = {
     /**
-     * ISO639 code
+     * 回复语言 ISO639 code
      */
     replyLanguage?: string;
     /**
@@ -553,6 +564,26 @@ export type ChatSettings = {
 
 export type ChatTopic = {
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 聊天主题头像
      */
     avatarUrl?: string;
@@ -596,26 +627,6 @@ export type ChatTopic = {
      * 触发器总数
      */
     triggerCount?: number;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type ChatTopicMediaAssets = {
@@ -634,8 +645,6 @@ export type ChatTopicMediaAssets = {
 };
 
 export type Child = {
-    gender?: Gender;
-    calcGender?: Gender;
     /**
      * 姓名
      */
@@ -648,6 +657,8 @@ export type Child = {
      * 生日
      */
     birthday?: Date;
+    gender?: Gender;
+    calcGender?: Gender;
     /**
      * 亲子关系
      */
@@ -701,17 +712,9 @@ export type CreateAccessPolicyDto = {
 
 export type CreateAchievementDto = {
     /**
-     * 分类
-     */
-    achievementTypeId: string;
-    /**
      * 成就名
      */
     name: string;
-    /**
-     * 匹配提示词
-     */
-    matchingPrompt: string;
     /**
      * 简要介绍
      */
@@ -728,7 +731,18 @@ export type CreateAchievementDto = {
      * 成就未激活时的徽章图片
      */
     badgeInactive: string;
+    /**
+     * 展示顺序
+     */
     displayOrder?: number;
+    /**
+     * 分类
+     */
+    achievementTypeId: string;
+    /**
+     * 匹配提示词
+     */
+    matchingPrompt: string;
 };
 
 export type CreateAchievementProgressDto = {
@@ -748,9 +762,12 @@ export type CreateAchievementProgressDto = {
 
 export type CreateAchievementTypeDto = {
     /**
-     * 分类名称
+     * 成就名
      */
     name: string;
+    /**
+     * 展示顺序
+     */
     displayOrder?: number;
 };
 
@@ -1219,13 +1236,13 @@ export type CreateHourlyCharAggDto = {
 
 export type CreateInvitationDto = {
     /**
-     * 邀请人ID
-     */
-    createBy?: string;
-    /**
      * 虚拟设备 ID
      */
     virtualDeviceId: string;
+    /**
+     * 邀请人ID
+     */
+    createBy?: string;
 };
 
 export type CreateMembershipDto = {
@@ -1417,6 +1434,40 @@ export type CreatePlanDto = {
      * 启用首购优惠
      */
     enableFirsttimePrice?: boolean;
+};
+
+export type CreatePodDto = {
+    /**
+     * 泡泡屋名称
+     */
+    title: string;
+    type: PodType;
+    /**
+     * 泡泡屋设置
+     */
+    settings: (PodSetting);
+    ownerId: string;
+};
+
+export type CreatePodMemberDto = {
+    userStatus: ApprovalStatus;
+    podStatus: ApprovalStatus;
+    /**
+     * 成员别名
+     */
+    alias?: string;
+    /**
+     * 泡泡屋 Id
+     */
+    podId: string;
+    /**
+     * 成员虚拟设备 Id
+     */
+    virtualDeviceId: string;
+    /**
+     * 邀请人虚拟设备 Id
+     */
+    inviterId?: string;
 };
 
 export type CreatePresetPromptDto = {
@@ -1669,11 +1720,6 @@ export type CreateUserFigurineTokenDto = {
 };
 
 export type CreateVirtualDeviceDto = {
-    gender?: Gender;
-    /**
-     * 预设提示词 ID 数组
-     */
-    presetPromptIds?: Array<(string)>;
     /**
      * 用户ID
      */
@@ -1690,14 +1736,7 @@ export type CreateVirtualDeviceDto = {
      * 角色ID
      */
     characterId?: string;
-    /**
-     * 儿童信息
-     */
-    child?: (Child);
-    /**
-     * 称号
-     */
-    epithet?: (Epithet);
+    gender?: Gender;
     /**
      * 名称，这里指角色名称
      */
@@ -1714,6 +1753,18 @@ export type CreateVirtualDeviceDto = {
      * 角色声音ID
      */
     voiceId?: string;
+    /**
+     * 预设提示词 ID 数组
+     */
+    presetPromptIds?: Array<(string)>;
+    /**
+     * 儿童信息
+     */
+    child?: (Child);
+    /**
+     * 称号
+     */
+    epithet?: (Epithet);
     /**
      * 对话设置
      */
@@ -1832,6 +1883,26 @@ export type DeviceAuth = {
 
 export type DeviceGiftCard = {
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 促销
      */
     campaign: (Campaign);
@@ -1879,6 +1950,11 @@ export type DeviceGiftCard = {
      * 订阅 ID
      */
     subscription?: string;
+};
+
+export type DeviceLog = {
+    source: DeviceLogSource;
+    type: DeviceLogType;
     /**
      * Entity id
      */
@@ -1899,11 +1975,6 @@ export type DeviceGiftCard = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type DeviceLog = {
-    source: DeviceLogSource;
-    type: DeviceLogType;
     /**
      * 用户ID
      */
@@ -1960,6 +2031,12 @@ export type DeviceLog = {
      * uft ID 数组
      */
     userFigurineTokenIds?: Array<(string)>;
+};
+
+export type DeviceLogBackup = {
+    source: DeviceLogSource;
+    type: DeviceLogType;
+    status: DeviceLogBackupStatus;
     /**
      * Entity id
      */
@@ -1980,12 +2057,6 @@ export type DeviceLog = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type DeviceLogBackup = {
-    source: DeviceLogSource;
-    type: DeviceLogType;
-    status: DeviceLogBackupStatus;
     /**
      * 用户ID
      */
@@ -2054,26 +2125,6 @@ export type DeviceLogBackup = {
      * uft ID 数组
      */
     userFigurineTokenIds?: Array<(string)>;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 /**
@@ -2094,6 +2145,26 @@ export type DeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION
 export type DgcGenRecord = {
     status?: DgcGenRecordStatus;
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 促销
      */
     campaign: (Campaign);
@@ -2105,6 +2176,12 @@ export type DgcGenRecord = {
      * 生成数量
      */
     quantity: number;
+};
+
+export type DgcGenRecordStatus = 'DOING' | 'DONE' | 'ERROR';
+
+export type DiscountOrderTicket = {
+    status?: DOTStatus;
     /**
      * Entity id
      */
@@ -2125,12 +2202,6 @@ export type DgcGenRecord = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type DgcGenRecordStatus = 'DOING' | 'DONE' | 'ERROR';
-
-export type DiscountOrderTicket = {
-    status?: DOTStatus;
     /**
      * 用户ID
      */
@@ -2164,26 +2235,6 @@ export type DiscountOrderTicket = {
      * 创建者
      */
     creatorId: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 /**
@@ -2227,8 +2278,17 @@ export type EmotionStatDoc = {
 };
 
 export type Epithet = {
+    /**
+     * 标题
+     */
     title?: string;
+    /**
+     * 描述
+     */
     description?: string;
+    /**
+     * 计算状态
+     */
     calculationState?: string;
 };
 
@@ -2270,32 +2330,9 @@ export type Feedback = {
     updateBy?: string;
 };
 
-/**
- * 类型
- */
 export type FeedbackType = 'APP_WISH_LIST' | 'ABUSE_REPORT';
 
 export type Figurine = {
-    /**
-     * 角色ID
-     */
-    character: (Character);
-    /**
-     * 形象
-     */
-    figure?: (MediaAssets);
-    /**
-     * 封面
-     */
-    cover?: (MediaAssets);
-    /**
-     * 头像
-     */
-    avatar?: (MediaAssets);
-    /**
-     * 小塑像名称
-     */
-    name?: string;
     /**
      * Entity id
      */
@@ -2316,9 +2353,49 @@ export type Figurine = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 角色ID
+     */
+    character: (Character);
+    /**
+     * 形象
+     */
+    figure?: (MediaAssets);
+    /**
+     * 封面
+     */
+    cover?: (MediaAssets);
+    /**
+     * 头像
+     */
+    avatar?: (MediaAssets);
+    /**
+     * 小塑像名称
+     */
+    name?: string;
 };
 
 export type FigurineCard = {
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * figurine ID
      */
@@ -2343,6 +2420,10 @@ export type FigurineCard = {
      * UFT ID
      */
     uftId?: string;
+};
+
+export type FigurineCardGenRecord = {
+    status?: FigurineCardGenRecordStatus;
     /**
      * Entity id
      */
@@ -2363,10 +2444,6 @@ export type FigurineCard = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type FigurineCardGenRecord = {
-    status?: FigurineCardGenRecordStatus;
     /**
      * figurine ID
      */
@@ -2379,26 +2456,6 @@ export type FigurineCardGenRecord = {
      * 描述
      */
     description?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 /**
@@ -2416,6 +2473,26 @@ export type FreePlanDoc = {
 
 export type GearCheckInRecord = {
     type: GearCheckInType;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 设备id
      */
@@ -2444,26 +2521,6 @@ export type GearCheckInRecord = {
      * 打卡IP
      */
     checkInIp?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 /**
@@ -2521,6 +2578,26 @@ export type HighlightWordDoc = {
 
 export type HourlyAggregation = {
     type: HourlyAggregationType;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     startTime: Date;
     endTime: Date;
     characterId?: string;
@@ -2533,6 +2610,12 @@ export type HourlyAggregation = {
     activatedDevicesCount?: number;
     userScope?: string;
     series?: number;
+};
+
+export type HourlyAggregationType = 'HOURLY_EVENT' | 'GEAR_ACTIVE';
+
+export type HourlyCharAgg = {
+    type: HourlyCharAggType;
     /**
      * Entity id
      */
@@ -2553,12 +2636,6 @@ export type HourlyAggregation = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type HourlyAggregationType = 'HOURLY_EVENT' | 'GEAR_ACTIVE';
-
-export type HourlyCharAgg = {
-    type: HourlyCharAggType;
     startTime: Date;
     endTime: Date;
     characterId?: string;
@@ -2568,26 +2645,6 @@ export type HourlyCharAgg = {
     conversationCount?: number;
     humanInputWordsTotal?: number;
     activatedDevicesCount?: number;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type HourlyCharAggType = 'CHARACTER_EVENT' | 'GEAR_ACTIVE';
@@ -2617,6 +2674,26 @@ export type HourlyTimelineResult = {
 export type InboxMessage = {
     status: InboxMessageStatus;
     type: MessageType;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     uid: string;
     /**
      * 用户 scope
@@ -2647,26 +2724,6 @@ export type InboxMessage = {
      * 相关链接
      */
     url?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 /**
@@ -2675,15 +2732,6 @@ export type InboxMessage = {
 export type InboxMessageStatus = 'READ' | 'UNREAD';
 
 export type Invitation = {
-    status?: InvitationStatus;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * 用户 scope
-     */
-    creatorScope?: string;
     /**
      * 虚拟设备 ID
      */
@@ -2692,6 +2740,7 @@ export type Invitation = {
      * 邀请码
      */
     code: string;
+    status: InvitationStatus;
     /**
      * 邀请过期时间
      */
@@ -2709,25 +2758,57 @@ export type Invitation = {
      */
     updateAt?: Date;
     /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 用户 scope
+     */
+    creatorScope?: string;
 };
 
-/**
- * 状态
- */
 export type InvitationStatus = 'PENDING' | 'ACCEPTED' | 'REJECTED';
 
 export type JungTheory = {
+    /**
+     * 外向思维
+     */
     extraThinking: number;
+    /**
+     * 内向思维
+     */
     introThinking: number;
+    /**
+     * 外向情感
+     */
     extraFeeling: number;
+    /**
+     * 内向情感
+     */
     introFeeling: number;
+    /**
+     * 外向感觉
+     */
     extraSensing: number;
+    /**
+     * 内向感觉
+     */
     introSensing: number;
+    /**
+     * 外向直觉
+     */
     extraIntuition: number;
+    /**
+     * 内向直觉
+     */
     introIntuition: number;
+    /**
+     * 计算状态
+     */
     calculationState?: string;
 };
 
@@ -2750,11 +2831,36 @@ export type MediaAssets = {
     gif?: (Asset);
 };
 
+/**
+ * 成员角色，默认为 MEMBER
+ */
+export type MemberRole = 'OWNER' | 'MEMBER';
+
 export type Membership = {
     /**
      * 激活状态
      */
     active: boolean;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 会员过期时间
      */
@@ -2779,27 +2885,12 @@ export type Membership = {
      * 积分余额
      */
     pointBalance?: number;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
+
+/**
+ * 成员状态
+ */
+export type MemberStatus = 'PENDING_JOIN' | 'JOINED' | 'NOT_JOINED';
 
 export type MessageResource = {
     type: MessageResourceType;
@@ -2850,6 +2941,9 @@ export type MITheory = {
      * 存在智能（Existential Intelligence）
      */
     existential: number;
+    /**
+     * 计算状态
+     */
     calculationState?: string;
 };
 
@@ -2860,6 +2954,26 @@ export type Moderation = {
 export type Order = {
     channel: PlanChannel;
     status: OrderStatus;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 用户id
      */
@@ -2888,26 +3002,6 @@ export type Order = {
      * 套餐ID
      */
     planId: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 /**
@@ -2986,9 +3080,33 @@ export type PalUser = {
      */
     password?: string;
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 姓名
      */
     name?: string;
+};
+
+export type Payment = {
+    channel?: PlanChannel;
     /**
      * Entity id
      */
@@ -3009,10 +3127,6 @@ export type PalUser = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type Payment = {
-    channel?: PlanChannel;
     /**
      * 用户id
      */
@@ -3065,6 +3179,23 @@ export type Payment = {
      * 取得回执时间
      */
     receiptAt?: Date;
+};
+
+export type Person = {
+    name: string;
+    avatar: string;
+};
+
+export type PingResult = {
+    timestamp: number;
+    recv_at: number;
+    send_at: number;
+};
+
+export type Plan = {
+    channels: Array<PlanChannel>;
+    type: PlanType;
+    period: PlanPeriod;
     /**
      * Entity id
      */
@@ -3085,23 +3216,6 @@ export type Payment = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type Person = {
-    name: string;
-    avatar: string;
-};
-
-export type PingResult = {
-    timestamp: number;
-    recv_at: number;
-    send_at: number;
-};
-
-export type Plan = {
-    channels: Array<PlanChannel>;
-    type: PlanType;
-    period: PlanPeriod;
     /**
      * 套餐名
      */
@@ -3126,26 +3240,6 @@ export type Plan = {
      * 启用首购优惠
      */
     enableFirsttimePrice?: boolean;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 /**
@@ -3171,25 +3265,24 @@ export type PlanPeriod = 'MONTH' | 'QUARTER' | 'YEAR';
  */
 export type PlanType = 'ONE_TIME' | 'SUBSCRIPTION';
 
-/**
- * 类型
- */
-export type PointUpdateType = 'USER_CHECK_IN' | 'GEAR_CHECK_IN' | 'ADJUST';
-
-export type PresetPrompt = {
+export type Pod = {
     /**
-     * 提示词标题
+     * 泡泡屋编号
+     */
+    digitalId: string;
+    /**
+     * 泡泡屋名称
      */
     title: string;
+    type: PodType;
     /**
-     * 提示词内容
+     * 已加入的成员数量
      */
-    prompt: string;
+    memberCount: number;
     /**
-     * 提示词图标
+     * 泡泡屋设置
      */
-    icon?: string;
-    displayOrder?: number;
+    settings: (PodSetting);
     /**
      * Entity id
      */
@@ -3210,6 +3303,118 @@ export type PresetPrompt = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 拥有者 ID
+     */
+    owner: (VirtualDevice);
+};
+
+export type PodMember = {
+    userStatus: ApprovalStatus;
+    podStatus: ApprovalStatus;
+    status: MemberStatus;
+    role: MemberRole;
+    /**
+     * 成员别名
+     */
+    alias?: string;
+    /**
+     * 接收时间
+     */
+    joinAt?: Date;
+    /**
+     * 拒绝时间
+     */
+    rejectAt?: Date;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 泡泡屋 Id
+     */
+    pod: (Pod);
+    /**
+     * 成员虚拟设备 Id
+     */
+    virtualDevice: (VirtualDevice);
+    /**
+     * 邀请人虚拟设备 Id
+     */
+    inviter?: (VirtualDevice);
+};
+
+export type PodSetting = {
+    /**
+     * 成员加入泡泡屋时是否需要群主审核
+     */
+    requireApproval: boolean;
+    /**
+     * 开放时间，运行聊天的时间区间
+     */
+    openTime?: (DateTimeRange);
+};
+
+/**
+ * 泡泡屋类型
+ */
+export type PodType = 'INTERCOM' | 'CHAT';
+
+/**
+ * 类型
+ */
+export type PointUpdateType = 'USER_CHECK_IN' | 'GEAR_CHECK_IN' | 'ADJUST';
+
+export type PresetPrompt = {
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 提示词标题
+     */
+    title: string;
+    /**
+     * 提示词内容
+     */
+    prompt: string;
+    /**
+     * 提示词图标
+     */
+    icon?: string;
+    displayOrder?: number;
 };
 
 export type PrivacySettings = {
@@ -3239,6 +3444,26 @@ export type ProgressStatus = 'UNFINISHED' | 'FINISHED' | 'SEALED';
 export type PublishMessage = {
     type: MessageType;
     status: PublishMessageStatus;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 标题
      */
@@ -3275,26 +3500,6 @@ export type PublishMessage = {
      * 相关链接
      */
     url?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 /**
@@ -3352,6 +3557,26 @@ export type RejectInvitationDto = {
 export type Report = {
     status?: ReportStatus;
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 标题
      */
     title: string;
@@ -3401,6 +3626,46 @@ export type Report = {
     highlightWord?: Array<HighlightWordDoc>;
     wordsCount?: number;
     chatMinutes?: number;
+};
+
+/**
+ * 状态
+ */
+export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED' | 'RELEASED';
+
+/**
+ * 资源类型
+ */
+export type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC' | 'CHARACTER_FIGURINE';
+
+/**
+ * 范围层级
+ */
+export type ScopeLevel = 'USER_SCOPE' | 'USER' | 'VIRTUAL_DEVICE' | 'DEVICE_SERIES_CODE' | 'DEVICE' | 'CHARACTER';
+
+export type SetOwnerDto = {
+    /**
+     * 新的拥有者 ID
+     */
+    ownerId: string;
+};
+
+export type SetupDeviceDto = {
+    /**
+     * 虚拟设备 id
+     */
+    vid: string;
+    /**
+     * 设备 eid
+     */
+    eid: string;
+};
+
+export type Sort = '-createAt' | 'createAt';
+
+export type Subscription = {
+    status: SubscriptionStatus;
+    channel: PlanChannel;
     /**
      * Entity id
      */
@@ -3421,39 +3686,6 @@ export type Report = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-/**
- * 状态
- */
-export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED' | 'RELEASED';
-
-/**
- * 资源类型
- */
-export type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC' | 'CHARACTER_FIGURINE';
-
-/**
- * 范围层级
- */
-export type ScopeLevel = 'USER_SCOPE' | 'USER' | 'VIRTUAL_DEVICE' | 'DEVICE_SERIES_CODE' | 'DEVICE' | 'CHARACTER';
-
-export type SetupDeviceDto = {
-    /**
-     * 虚拟设备 id
-     */
-    vid: string;
-    /**
-     * 设备 eid
-     */
-    eid: string;
-};
-
-export type Sort = '-createAt' | 'createAt';
-
-export type Subscription = {
-    status: SubscriptionStatus;
-    channel: PlanChannel;
     /**
      * 用户id
      */
@@ -3490,6 +3722,14 @@ export type Subscription = {
      * externalId 唯一
      */
     externalId?: string;
+};
+
+/**
+ * 续订状态
+ */
+export type SubscriptionStatus = 'CREATED' | 'VALID' | 'CANCELLED';
+
+export type Tag = {
     /**
      * Entity id
      */
@@ -3510,14 +3750,6 @@ export type Subscription = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-/**
- * 续订状态
- */
-export type SubscriptionStatus = 'CREATED' | 'VALID' | 'CANCELLED';
-
-export type Tag = {
     /**
      * 标签名称
      */
@@ -3528,6 +3760,14 @@ export type Tag = {
      * 格式 #hexstring
      */
     color: string;
+};
+
+export type TransferUserFigurineTokenDto = {
+    palId: string;
+};
+
+export type Trigger = {
+    type: TriggerType;
     /**
      * Entity id
      */
@@ -3548,14 +3788,6 @@ export type Tag = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type TransferUserFigurineTokenDto = {
-    palId: string;
-};
-
-export type Trigger = {
-    type: TriggerType;
     /**
      * 唯一key
      */
@@ -3576,26 +3808,6 @@ export type Trigger = {
      * 弹出网页设置
      */
     websiteSettings?: (TriggerWebsiteSettings);
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 /**
@@ -3623,6 +3835,26 @@ export type TtsModel = {
      */
     secrets: string;
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 声音模型名称
      */
     name: string;
@@ -3638,6 +3870,17 @@ export type TtsModel = {
      * 配置参数
      */
     parameter: string;
+};
+
+export type TtsModelSecrets = {
+    secrets: string;
+};
+
+export type TunedLLM = {
+    /**
+     * 敏感数据
+     */
+    secrets: string;
     /**
      * Entity id
      */
@@ -3658,17 +3901,6 @@ export type TtsModel = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type TtsModelSecrets = {
-    secrets: string;
-};
-
-export type TunedLLM = {
-    /**
-     * 敏感数据
-     */
-    secrets: string;
     /**
      * 预训练模型名称
      */
@@ -3689,26 +3921,6 @@ export type TunedLLM = {
      * 配置参数
      */
     parameter: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type TunedLLMSecrets = {
@@ -3751,10 +3963,6 @@ export type UpdateAchievementDto = {
      */
     name?: string;
     /**
-     * 匹配提示词
-     */
-    matchingPrompt?: string;
-    /**
      * 简要介绍
      */
     summary?: string;
@@ -3770,7 +3978,14 @@ export type UpdateAchievementDto = {
      * 成就未激活时的徽章图片
      */
     badgeInactive?: string;
+    /**
+     * 展示顺序
+     */
     displayOrder?: number;
+    /**
+     * 匹配提示词
+     */
+    matchingPrompt?: string;
     /**
      * 分类
      */
@@ -3794,9 +4009,12 @@ export type UpdateAchievementProgressDto = {
 
 export type UpdateAchievementTypeDto = {
     /**
-     * 分类名称
+     * 成就名
      */
     name?: string;
+    /**
+     * 展示顺序
+     */
     displayOrder?: number;
 };
 
@@ -4250,6 +4468,28 @@ export type UpdatePlanDto = {
     enableFirsttimePrice?: boolean;
 };
 
+export type UpdatePodDto = {
+    /**
+     * 泡泡屋名称
+     */
+    title: string;
+    type: PodType;
+    /**
+     * 泡泡屋设置
+     */
+    settings: (PodSetting);
+};
+
+export type UpdatePodMemberDto = {
+    /**
+     * 成员别名
+     */
+    alias?: string;
+    userStatus?: ApprovalStatus;
+    podStatus?: ApprovalStatus;
+    role?: MemberRole;
+};
+
 export type UpdatePointDto = {
     type: PointUpdateType;
     /**
@@ -4476,27 +4716,19 @@ export type UpdateVdFamilyMemberDto = {
 };
 
 export type UpdateVirtualDeviceDto = {
-    gender?: Gender;
-    /**
-     * 角色ID
-     */
-    characterId?: string;
-    /**
-     * 儿童信息
-     */
-    child?: (Child);
     /**
      * 角色头像
      */
     avatar?: string;
     /**
+     * 角色ID
+     */
+    characterId?: string;
+    gender?: Gender;
+    /**
      * 名称，这里指角色名称
      */
     name?: string;
-    /**
-     * 预设提示词 ID 数组
-     */
-    presetPromptIds?: Array<(string)>;
     /**
      * 角色额外提示词
      */
@@ -4510,6 +4742,26 @@ export type UpdateVirtualDeviceDto = {
      */
     voiceId?: string;
     /**
+     * 聊天主题 id
+     */
+    chatTopicId?: string;
+    /**
+     * Pod ID
+     */
+    podId?: string;
+    /**
+     * Podcast ID
+     */
+    podcastId?: string;
+    /**
+     * 儿童信息
+     */
+    child?: (Child);
+    /**
+     * 预设提示词 ID 数组
+     */
+    presetPromptIds?: Array<(string)>;
+    /**
      * 对话设置
      */
     chatSettings?: (ChatSettings);
@@ -4517,27 +4769,59 @@ export type UpdateVirtualDeviceDto = {
      * 隐私设置
      */
     privacySettings?: (PrivacySettings);
-    /**
-     * 聊天主题 id
-     */
-    chatTopicId?: string;
 };
 
 export type UpdateVirtualDeviceEpithetDto = {
+    /**
+     * 标题
+     */
     title?: string;
+    /**
+     * 描述
+     */
     description?: string;
+    /**
+     * 计算状态
+     */
     calculationState?: string;
 };
 
 export type UpdateVirtualDeviceJungTheoryDto = {
+    /**
+     * 外向思维
+     */
     extraThinking: number;
+    /**
+     * 内向思维
+     */
     introThinking: number;
+    /**
+     * 外向情感
+     */
     extraFeeling: number;
+    /**
+     * 内向情感
+     */
     introFeeling: number;
+    /**
+     * 外向感觉
+     */
     extraSensing: number;
+    /**
+     * 内向感觉
+     */
     introSensing: number;
+    /**
+     * 外向直觉
+     */
     extraIntuition: number;
+    /**
+     * 内向直觉
+     */
     introIntuition: number;
+    /**
+     * 计算状态
+     */
     calculationState?: string;
 };
 
@@ -4578,6 +4862,9 @@ export type UpdateVirtualDeviceMiTheoryDto = {
      * 存在智能（Existential Intelligence）
      */
     existential: number;
+    /**
+     * 计算状态
+     */
     calculationState?: string;
 };
 
@@ -4656,6 +4943,26 @@ export type UploadFileDto = {
 export type UserCheckInRecord = {
     type: UserCheckInRecordType;
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 用户ID
      */
     userId: string;
@@ -4675,6 +4982,14 @@ export type UserCheckInRecord = {
      * 打卡IP
      */
     checkInIp?: string;
+};
+
+/**
+ * 类型
+ */
+export type UserCheckInRecordType = 'DAILY_APP_CHECK_IN';
+
+export type UserFigurineToken = {
     /**
      * Entity id
      */
@@ -4695,14 +5010,6 @@ export type UserCheckInRecord = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-/**
- * 类型
- */
-export type UserCheckInRecordType = 'DAILY_APP_CHECK_IN';
-
-export type UserFigurineToken = {
     /**
      * 昵称
      */
@@ -4743,30 +5050,9 @@ export type UserFigurineToken = {
      * 在此时间后，可以转移
      */
     transferUnlockAt: Date;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type VdFamilyMember = {
-    relationship?: FamilyMemberRelationship;
     /**
      * 手机号
      */
@@ -4775,6 +5061,7 @@ export type VdFamilyMember = {
      * 邮箱
      */
     email?: string;
+    relationship?: FamilyMemberRelationship;
     /**
      * 用户ID
      */
@@ -4810,7 +5097,6 @@ export type VdFamilyMember = {
 };
 
 export type VirtualDevice = {
-    gender?: Gender;
     /**
      * 用户ID
      */
@@ -4839,34 +5125,11 @@ export type VirtualDevice = {
      * 角色ID
      */
     characterId?: string;
-    /**
-     * 儿童信息
-     */
-    child?: (Child);
-    /**
-     * 家庭成员
-     */
-    familyMembers?: Array<VdFamilyMember>;
-    /**
-     * 多元智能理论
-     */
-    miTheory?: (MITheory);
-    /**
-     * 荣格理论
-     */
-    jungTheory?: (JungTheory);
-    /**
-     * 称号
-     */
-    epithet?: (Epithet);
+    gender?: Gender;
     /**
      * 名称，这里指角色名称
      */
     name?: string;
-    /**
-     * 提示语
-     */
-    presetPrompts: Array<PresetPrompt>;
     /**
      * 角色额外提示词
      */
@@ -4904,13 +5167,17 @@ export type VirtualDevice = {
      */
     chatTopicId?: string;
     /**
-     * 对话设置
+     * digital ID
      */
-    chatSettings?: (ChatSettings);
+    digitalId: string;
     /**
-     * 隐私设置
+     * Pod ID
      */
-    privacySettings?: (PrivacySettings);
+    podId?: string;
+    /**
+     * Podcast ID
+     */
+    podcastId?: string;
     /**
      * Entity id
      */
@@ -4931,6 +5198,38 @@ export type VirtualDevice = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 儿童信息
+     */
+    child?: (Child);
+    /**
+     * 家庭成员
+     */
+    familyMembers?: Array<VdFamilyMember>;
+    /**
+     * 多元智能理论
+     */
+    miTheory?: (MITheory);
+    /**
+     * 荣格理论
+     */
+    jungTheory?: (JungTheory);
+    /**
+     * 称号
+     */
+    epithet?: (Epithet);
+    /**
+     * 提示语
+     */
+    presetPrompts: Array<PresetPrompt>;
+    /**
+     * 对话设置
+     */
+    chatSettings?: (ChatSettings);
+    /**
+     * 隐私设置
+     */
+    privacySettings?: (PrivacySettings);
 };
 
 export type VirtualDeviceCountResult = {
@@ -4938,8 +5237,6 @@ export type VirtualDeviceCountResult = {
 };
 
 export type VirtualDeviceWithChar = {
-    gender?: Gender;
-    character?: Character;
     /**
      * 用户ID
      */
@@ -4968,34 +5265,11 @@ export type VirtualDeviceWithChar = {
      * 角色ID
      */
     characterId?: string;
-    /**
-     * 儿童信息
-     */
-    child?: (Child);
-    /**
-     * 家庭成员
-     */
-    familyMembers?: Array<VdFamilyMember>;
-    /**
-     * 多元智能理论
-     */
-    miTheory?: (MITheory);
-    /**
-     * 荣格理论
-     */
-    jungTheory?: (JungTheory);
-    /**
-     * 称号
-     */
-    epithet?: (Epithet);
+    gender?: Gender;
     /**
      * 名称，这里指角色名称
      */
     name?: string;
-    /**
-     * 提示语
-     */
-    presetPrompts: Array<PresetPrompt>;
     /**
      * 角色额外提示词
      */
@@ -5033,13 +5307,17 @@ export type VirtualDeviceWithChar = {
      */
     chatTopicId?: string;
     /**
-     * 对话设置
+     * digital ID
      */
-    chatSettings?: (ChatSettings);
+    digitalId: string;
     /**
-     * 隐私设置
+     * Pod ID
      */
-    privacySettings?: (PrivacySettings);
+    podId?: string;
+    /**
+     * Podcast ID
+     */
+    podcastId?: string;
     /**
      * Entity id
      */
@@ -5060,6 +5338,39 @@ export type VirtualDeviceWithChar = {
      * Entity updated by who
      */
     updateBy?: string;
+    character?: Character;
+    /**
+     * 儿童信息
+     */
+    child?: (Child);
+    /**
+     * 家庭成员
+     */
+    familyMembers?: Array<VdFamilyMember>;
+    /**
+     * 多元智能理论
+     */
+    miTheory?: (MITheory);
+    /**
+     * 荣格理论
+     */
+    jungTheory?: (JungTheory);
+    /**
+     * 称号
+     */
+    epithet?: (Epithet);
+    /**
+     * 提示语
+     */
+    presetPrompts: Array<PresetPrompt>;
+    /**
+     * 对话设置
+     */
+    chatSettings?: (ChatSettings);
+    /**
+     * 隐私设置
+     */
+    privacySettings?: (PrivacySettings);
 };
 
 export type Voice = {
@@ -5067,6 +5378,26 @@ export type Voice = {
      * 波形采样率
      */
     showcaseAudioWaveSamples?: Array<(number)>;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 头像
      */
@@ -5104,26 +5435,6 @@ export type Voice = {
      * 音频的播放时长（单位 ms）
      */
     showcaseAudioDurationMilliSec?: number;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type WeeklyTimelineAggResult = {
@@ -5180,7 +5491,7 @@ export type ListAchievementTypeData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -5192,7 +5503,7 @@ export type ListAchievementTypeData = {
          */
         id?: Array<(string)>;
         /**
-         * 分类名称
+         * 成就名
          */
         name?: string;
         /**
@@ -5292,7 +5603,7 @@ export type ListAchievementsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -5433,7 +5744,7 @@ export type AggregateAchievementsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -5548,7 +5859,7 @@ export type ListAchievementProgressData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -5684,19 +5995,19 @@ export type ListDeviceLogsData = {
          */
         chatTopicIds?: Array<(string)>;
         /**
-         * 发生时间大于该时间
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 发生时间大于等于该时间
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 发生时间小于该时间
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 发生时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -5825,19 +6136,19 @@ export type ListDeviceLogsByTimelineData = {
          */
         chatTopicIds?: Array<(string)>;
         /**
-         * 发生时间大于该时间
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 发生时间大于等于该时间
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 发生时间小于该时间
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 发生时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -5962,19 +6273,19 @@ export type ListDeviceLogBackupsData = {
          */
         chatTopicIds?: Array<(string)>;
         /**
-         * 发生时间大于该时间
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 发生时间大于等于该时间
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 发生时间小于该时间
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 发生时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -6131,6 +6442,10 @@ export type CreateUserError = unknown;
 export type ListUsersData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -6263,7 +6578,7 @@ export type ListCharactersData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -6428,7 +6743,7 @@ export type ListPresetPromptsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -6558,19 +6873,19 @@ export type ListConversationsData = {
          */
         chatTopicIds?: Array<(string)>;
         /**
-         * 发生时间大于该时间
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 发生时间大于等于该时间
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 发生时间小于该时间
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 发生时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -6718,13 +7033,17 @@ export type ListVirtualDevicesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
          * 设备sn
          */
         deviceSn?: string;
+        /**
+         * digital ID
+         */
+        digitalId?: string;
         /**
          * 家庭成员 uid
          */
@@ -6803,13 +7122,17 @@ export type CountVirtualDevicesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
          * 设备sn
          */
         deviceSn?: string;
+        /**
+         * digital ID
+         */
+        digitalId?: string;
         /**
          * 家庭成员 uid
          */
@@ -6863,13 +7186,23 @@ export type CountVirtualDevicesError = unknown;
 
 export type GetVirtualDeviceData = {
     path: {
-        virtualDeviceId: string;
+        searchCriteria: string;
     };
 };
 
 export type GetVirtualDeviceResponse = (VirtualDevice);
 
 export type GetVirtualDeviceError = unknown;
+
+export type GetVirtualDeviceByGearIdData = {
+    path: {
+        gearId: string;
+    };
+};
+
+export type GetVirtualDeviceByGearIdResponse = (VirtualDevice);
+
+export type GetVirtualDeviceByGearIdError = unknown;
 
 export type UpdateVirtualDeviceData = {
     body: UpdateVirtualDeviceDto;
@@ -6891,16 +7224,6 @@ export type DeleteVirtualDeviceData = {
 export type DeleteVirtualDeviceResponse = (void);
 
 export type DeleteVirtualDeviceError = unknown;
-
-export type GetVirtualDeviceByGearIdData = {
-    path: {
-        gearId: string;
-    };
-};
-
-export type GetVirtualDeviceByGearIdResponse = (VirtualDevice);
-
-export type GetVirtualDeviceByGearIdError = unknown;
 
 export type UpdateVirtualDeviceMiTheoryData = {
     body: UpdateVirtualDeviceMiTheoryDto;
@@ -7030,19 +7353,19 @@ export type ListOrdersData = {
          */
         channel?: PlanChannel;
         /**
-         * 创建时间大于
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 创建时间大于等于
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 创建时间小于
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 创建时间小于等于
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -7182,7 +7505,7 @@ export type ListPlansData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -7298,7 +7621,7 @@ export type ListChatTopicsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -7420,19 +7743,19 @@ export type ListInboxMessagesData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
-         * 创建时间大于
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 创建时间大于等于
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 创建时间小于
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 创建时间小于等于
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -7540,7 +7863,7 @@ export type ListMembershipsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -7694,19 +8017,19 @@ export type ListSubscriptionsData = {
          */
         channel?: PlanChannel;
         /**
-         * 订阅创建时间大于
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 订阅创建时间大于等于
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 订阅创建时间小于
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 订阅创建时间小于等于
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -7714,7 +8037,7 @@ export type ListSubscriptionsData = {
          */
         externalId?: string;
         /**
-         * 订单编号
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -7850,7 +8173,7 @@ export type ListDeviceGiftCardsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -7946,7 +8269,7 @@ export type ListDeviceGiftCardsError = unknown;
 
 export type GetDeviceGiftCardData = {
     path: {
-        deviceGiftCardId: string;
+        searchCriteria: string;
     };
 };
 
@@ -7957,7 +8280,7 @@ export type GetDeviceGiftCardError = unknown;
 export type UpdateDeviceGiftCardData = {
     body: UpdateDeviceGiftCardDto;
     path: {
-        deviceGiftCardId: string;
+        searchCriteria: string;
     };
 };
 
@@ -7967,7 +8290,7 @@ export type UpdateDeviceGiftCardError = unknown;
 
 export type DeleteDeviceGiftCardData = {
     path: {
-        deviceGiftCardId: string;
+        searchCriteria: string;
     };
 };
 
@@ -8002,19 +8325,19 @@ export type ListCampaignData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'expireAt' | '-expireAt';
         /**
-         * 创建时间大于
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 创建时间大于等于
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 创建时间小于
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 创建时间小于等于
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -8131,7 +8454,7 @@ export type ListPaymentsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -8323,7 +8646,7 @@ export type ListGearCheckInRecordsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -8448,7 +8771,7 @@ export type ListUserCheckInRecordsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -8537,19 +8860,19 @@ export type ListPublishMessagesData = {
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
-         * 创建时间大于
+         * 创建时间大于该时间
          */
         createAt_gt?: Date;
         /**
-         * 创建时间大于等于
+         * 创建时间大于等于该时间
          */
         createAt_gte?: Date;
         /**
-         * 创建时间小于
+         * 创建时间小于该时间
          */
         createAt_lt?: Date;
         /**
-         * 创建时间小于等于
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -8640,7 +8963,7 @@ export type ListReportsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -8827,7 +9150,7 @@ export type ListTagsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -8935,7 +9258,7 @@ export type ListTtsModelsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -9053,7 +9376,7 @@ export type ListTunedLlmData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -9179,7 +9502,7 @@ export type ListVoicesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -9576,9 +9899,6 @@ export type ListFeedbackData = {
          * 分页偏移
          */
         _offset?: number;
-        /**
-         * 排序参数
-         */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
         /**
          * 创建时间大于该时间
@@ -9600,9 +9920,6 @@ export type ListFeedbackData = {
          * 按id筛选
          */
         id?: Array<(string)>;
-        /**
-         * 类型
-         */
         type?: FeedbackType;
         /**
          * 用户ID
@@ -9814,7 +10131,7 @@ export type ListHourlyCharAggData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -9928,7 +10245,7 @@ export type ListHourlyAggregationData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -10075,7 +10392,7 @@ export type ListAccessPolicyData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -10237,7 +10554,7 @@ export type ListUserFigurineTokensData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -10474,11 +10791,11 @@ export type ListFigurineData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
-         * 按Id筛选
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -10586,7 +10903,7 @@ export type ListFigurineCardData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -10598,7 +10915,7 @@ export type ListFigurineCardData = {
          */
         genRecordId?: string;
         /**
-         * 按Id筛选
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -10702,7 +11019,7 @@ export type ListTriggersData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -10826,7 +11143,7 @@ export type ListFigurineCardGenRecordData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -10838,7 +11155,7 @@ export type ListFigurineCardGenRecordData = {
          */
         figurineId?: string;
         /**
-         * 按Id筛选
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -10887,6 +11204,361 @@ export type DeleteFigurineCardGenRecordData = {
 export type DeleteFigurineCardGenRecordResponse = (void);
 
 export type DeleteFigurineCardGenRecordError = unknown;
+
+export type CreatePodData = {
+    body: CreatePodDto;
+};
+
+export type CreatePodResponse = (Pod);
+
+export type CreatePodError = unknown;
+
+export type ListPodsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 按digitalId筛选
+         */
+        digitalId?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 成员数量大于
+         */
+        memberCount_gt?: number;
+        /**
+         * 成员数量大于等于
+         */
+        memberCount_gte?: number;
+        /**
+         * 成员数量小于
+         */
+        memberCount_lt?: number;
+        /**
+         * 成员数量小于等于
+         */
+        memberCount_lte?: number;
+        /**
+         * 按拥有者 ID筛选
+         */
+        ownerId?: string;
+        /**
+         * 按名称筛选
+         */
+        title?: string;
+        /**
+         * 类型筛选，支持多个值。格式: type[]=INTERCOM&type[]=CHAT 或 type=CHAT
+         */
+        type?: Array<('INTERCOM' | 'CHAT')>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListPodsResponse = (Array<Pod>);
+
+export type ListPodsError = unknown;
+
+export type GetPodData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type GetPodResponse = (Pod);
+
+export type GetPodError = unknown;
+
+export type UpdatePodData = {
+    body: UpdatePodDto;
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type UpdatePodResponse = (Pod);
+
+export type UpdatePodError = unknown;
+
+export type DeletePodData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type DeletePodResponse = (void);
+
+export type DeletePodError = unknown;
+
+export type SetPodOwnerData = {
+    body: SetOwnerDto;
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type SetPodOwnerResponse = (Pod | unknown | void);
+
+export type SetPodOwnerError = unknown;
+
+export type CreatePodMemberData = {
+    body: CreatePodMemberDto;
+};
+
+export type CreatePodMemberResponse = (PodMember);
+
+export type CreatePodMemberError = unknown;
+
+export type ListPodMembersData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 成员别名 模糊查询
+         */
+        alias_like?: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 邀请人虚拟设备 Id
+         */
+        inviterId?: string;
+        /**
+         * 接收时间大于
+         */
+        joinAt_gt?: Date;
+        /**
+         * 接收时间大于等于
+         */
+        joinAt_gte?: Date;
+        /**
+         * 接收时间小于
+         */
+        joinAt_lt?: Date;
+        /**
+         * 接收时间小于等于
+         */
+        joinAt_lte?: Date;
+        /**
+         * 泡泡屋 Id
+         */
+        podId?: string;
+        /**
+         * 泡泡屋状态筛选，支持多个值。格式: podStatus[]=PENDING&podStatus[]=APPROVED 或 podStatus=PENDING
+         */
+        podStatus?: Array<('PENDING' | 'APPROVED' | 'REJECTED')>;
+        /**
+         * 拒绝时间大于
+         */
+        rejectAt_gt?: Date;
+        /**
+         * 拒绝时间大于等于
+         */
+        rejectAt_gte?: Date;
+        /**
+         * 拒绝时间小于
+         */
+        rejectAt_lt?: Date;
+        /**
+         * 拒绝时间小于等于
+         */
+        rejectAt_lte?: Date;
+        /**
+         * 成员角色筛选，支持多个值。格式: role[]=OWNER&role[]=MEMBER 或 role=OWNER
+         */
+        role?: Array<('OWNER' | 'MEMBER')>;
+        /**
+         * 成员状态筛选，支持多个值。格式: status[]=PENDING_JOIN&status[]=JOINED 或 status=PENDING_JOIN
+         */
+        status?: Array<('PENDING_JOIN' | 'JOINED' | 'NOT_JOINED')>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 用户状态筛选，支持多个值。格式: userStatus[]=PENDING&userStatus[]=APPROVED 或 userStatus=PENDING
+         */
+        userStatus?: Array<('PENDING' | 'APPROVED' | 'REJECTED')>;
+        /**
+         * 成员虚拟设备 Id
+         */
+        virtualDeviceId?: string;
+    };
+};
+
+export type ListPodMembersResponse = (Array<PodMember>);
+
+export type ListPodMembersError = unknown;
+
+export type GetPodMemberData = {
+    path: {
+        memberId: string;
+    };
+};
+
+export type GetPodMemberResponse = (PodMember);
+
+export type GetPodMemberError = unknown;
+
+export type UpdatePodMemberData = {
+    body: UpdatePodMemberDto;
+    path: {
+        memberId: string;
+    };
+};
+
+export type UpdatePodMemberResponse = (PodMember);
+
+export type UpdatePodMemberError = unknown;
+
+export type DeletePodMemberData = {
+    path: {
+        memberId: string;
+    };
+};
+
+export type DeletePodMemberResponse = (void);
+
+export type DeletePodMemberError = unknown;
+
+export type ApprovePodMemberData = {
+    path: {
+        memberId: string;
+    };
+};
+
+export type ApprovePodMemberResponse = (PodMember | {
+    [key: string]: unknown;
+});
+
+export type ApprovePodMemberError = unknown;
+
+export type RejectPodMemberData = {
+    path: {
+        memberId: string;
+    };
+};
+
+export type RejectPodMemberResponse = (PodMember | {
+    [key: string]: unknown;
+});
+
+export type RejectPodMemberError = unknown;
+
+export type PodApprovePodMemberData = {
+    path: {
+        memberId: string;
+    };
+};
+
+export type PodApprovePodMemberResponse = (PodMember | {
+    [key: string]: unknown;
+});
+
+export type PodApprovePodMemberError = unknown;
+
+export type PodRejectPodMemberData = {
+    path: {
+        memberId: string;
+    };
+};
+
+export type PodRejectPodMemberResponse = (PodMember | {
+    [key: string]: unknown;
+});
+
+export type PodRejectPodMemberError = unknown;
 
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
@@ -11185,14 +11857,14 @@ export const TagModelResponseTransformer: TagModelResponseTransformer = data => 
 };
 
 export const CharacterModelResponseTransformer: CharacterModelResponseTransformer = data => {
-    if (Array.isArray(data?.tags)) {
-        data.tags.forEach(TagModelResponseTransformer);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (Array.isArray(data?.tags)) {
+        data.tags.forEach(TagModelResponseTransformer);
     }
     return data;
 };
@@ -11329,12 +12001,6 @@ export const VirtualDeviceModelResponseTransformer: VirtualDeviceModelResponseTr
     if (data?.unbindAt) {
         data.unbindAt = new Date(data.unbindAt);
     }
-    if (Array.isArray(data?.familyMembers)) {
-        data.familyMembers.forEach(VdFamilyMemberModelResponseTransformer);
-    }
-    if (Array.isArray(data?.presetPrompts)) {
-        data.presetPrompts.forEach(PresetPromptModelResponseTransformer);
-    }
     if (data?.lastUsedAt) {
         data.lastUsedAt = new Date(data.lastUsedAt);
     }
@@ -11343,6 +12009,12 @@ export const VirtualDeviceModelResponseTransformer: VirtualDeviceModelResponseTr
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (Array.isArray(data?.familyMembers)) {
+        data.familyMembers.forEach(VdFamilyMemberModelResponseTransformer);
+    }
+    if (Array.isArray(data?.presetPrompts)) {
+        data.presetPrompts.forEach(PresetPromptModelResponseTransformer);
     }
     return data;
 };
@@ -11368,16 +12040,16 @@ export const GetVirtualDeviceResponseTransformer: GetVirtualDeviceResponseTransf
     return data;
 };
 
-export type UpdateVirtualDeviceResponseTransformer = (data: any) => Promise<UpdateVirtualDeviceResponse>;
+export type GetVirtualDeviceByGearIdResponseTransformer = (data: any) => Promise<GetVirtualDeviceByGearIdResponse>;
 
-export const UpdateVirtualDeviceResponseTransformer: UpdateVirtualDeviceResponseTransformer = async (data) => {
+export const GetVirtualDeviceByGearIdResponseTransformer: GetVirtualDeviceByGearIdResponseTransformer = async (data) => {
     VirtualDeviceModelResponseTransformer(data);
     return data;
 };
 
-export type GetVirtualDeviceByGearIdResponseTransformer = (data: any) => Promise<GetVirtualDeviceByGearIdResponse>;
+export type UpdateVirtualDeviceResponseTransformer = (data: any) => Promise<UpdateVirtualDeviceResponse>;
 
-export const GetVirtualDeviceByGearIdResponseTransformer: GetVirtualDeviceByGearIdResponseTransformer = async (data) => {
+export const UpdateVirtualDeviceResponseTransformer: UpdateVirtualDeviceResponseTransformer = async (data) => {
     VirtualDeviceModelResponseTransformer(data);
     return data;
 };
@@ -11424,9 +12096,6 @@ export type GetVirtualDeviceBySnResponseTransformer = (data: any) => Promise<Get
 export type VirtualDeviceWithCharModelResponseTransformer = (data: any) => VirtualDeviceWithChar;
 
 export const VirtualDeviceWithCharModelResponseTransformer: VirtualDeviceWithCharModelResponseTransformer = data => {
-    if (data?.character) {
-        CharacterModelResponseTransformer(data.character);
-    }
     if (data?.bindAt) {
         data.bindAt = new Date(data.bindAt);
     }
@@ -11436,12 +12105,6 @@ export const VirtualDeviceWithCharModelResponseTransformer: VirtualDeviceWithCha
     if (data?.unbindAt) {
         data.unbindAt = new Date(data.unbindAt);
     }
-    if (Array.isArray(data?.familyMembers)) {
-        data.familyMembers.forEach(VdFamilyMemberModelResponseTransformer);
-    }
-    if (Array.isArray(data?.presetPrompts)) {
-        data.presetPrompts.forEach(PresetPromptModelResponseTransformer);
-    }
     if (data?.lastUsedAt) {
         data.lastUsedAt = new Date(data.lastUsedAt);
     }
@@ -11450,6 +12113,15 @@ export const VirtualDeviceWithCharModelResponseTransformer: VirtualDeviceWithCha
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.character) {
+        CharacterModelResponseTransformer(data.character);
+    }
+    if (Array.isArray(data?.familyMembers)) {
+        data.familyMembers.forEach(VdFamilyMemberModelResponseTransformer);
+    }
+    if (Array.isArray(data?.presetPrompts)) {
+        data.presetPrompts.forEach(PresetPromptModelResponseTransformer);
     }
     return data;
 };
@@ -11464,14 +12136,14 @@ export type CreateOrderResponseTransformer = (data: any) => Promise<CreateOrderR
 export type OrderModelResponseTransformer = (data: any) => Order;
 
 export const OrderModelResponseTransformer: OrderModelResponseTransformer = data => {
-    if (data?.purchaseAt) {
-        data.purchaseAt = new Date(data.purchaseAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.purchaseAt) {
+        data.purchaseAt = new Date(data.purchaseAt);
     }
     return data;
 };
@@ -11605,14 +12277,14 @@ export const PublishMessageModelResponseTransformer: PublishMessageModelResponse
 };
 
 export const InboxMessageModelResponseTransformer: InboxMessageModelResponseTransformer = data => {
-    if (data?.publishMessage) {
-        PublishMessageModelResponseTransformer(data.publishMessage);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.publishMessage) {
+        PublishMessageModelResponseTransformer(data.publishMessage);
     }
     return data;
 };
@@ -11636,14 +12308,14 @@ export type CreateMembershipResponseTransformer = (data: any) => Promise<CreateM
 export type MembershipModelResponseTransformer = (data: any) => Membership;
 
 export const MembershipModelResponseTransformer: MembershipModelResponseTransformer = data => {
-    if (data?.expireAt) {
-        data.expireAt = new Date(data.expireAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
     }
     return data;
 };
@@ -11702,14 +12374,14 @@ export type CreateSubscriptionResponseTransformer = (data: any) => Promise<Creat
 export type SubscriptionModelResponseTransformer = (data: any) => Subscription;
 
 export const SubscriptionModelResponseTransformer: SubscriptionModelResponseTransformer = data => {
-    if (data?.nextRenewAt) {
-        data.nextRenewAt = new Date(data.nextRenewAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.nextRenewAt) {
+        data.nextRenewAt = new Date(data.nextRenewAt);
     }
     return data;
 };
@@ -11747,6 +12419,12 @@ export type CreateDeviceGiftCardResponseTransformer = (data: any) => Promise<Cre
 export type DeviceGiftCardModelResponseTransformer = (data: any) => DeviceGiftCard;
 
 export const DeviceGiftCardModelResponseTransformer: DeviceGiftCardModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
     if (data?.expireAt) {
         data.expireAt = new Date(data.expireAt);
     }
@@ -11755,12 +12433,6 @@ export const DeviceGiftCardModelResponseTransformer: DeviceGiftCardModelResponse
     }
     if (Array.isArray(data?.orders)) {
         data.orders.forEach(OrderModelResponseTransformer);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
     }
     return data;
 };
@@ -11798,14 +12470,14 @@ export type CreateCampaignResponseTransformer = (data: any) => Promise<CreateCam
 export type CampaignModelResponseTransformer = (data: any) => Campaign;
 
 export const CampaignModelResponseTransformer: CampaignModelResponseTransformer = data => {
-    if (data?.expireAt) {
-        data.expireAt = new Date(data.expireAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
     }
     return data;
 };
@@ -11843,6 +12515,12 @@ export type CreatePaymentResponseTransformer = (data: any) => Promise<CreatePaym
 export type PaymentModelResponseTransformer = (data: any) => Payment;
 
 export const PaymentModelResponseTransformer: PaymentModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
     if (data?.orderCreateAt) {
         data.orderCreateAt = new Date(data.orderCreateAt);
     }
@@ -11854,12 +12532,6 @@ export const PaymentModelResponseTransformer: PaymentModelResponseTransformer = 
     }
     if (data?.receiptAt) {
         data.receiptAt = new Date(data.receiptAt);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
     }
     return data;
 };
@@ -11897,14 +12569,14 @@ export type CreateGearCheckInRecordResponseTransformer = (data: any) => Promise<
 export type GearCheckInRecordModelResponseTransformer = (data: any) => GearCheckInRecord;
 
 export const GearCheckInRecordModelResponseTransformer: GearCheckInRecordModelResponseTransformer = data => {
-    if (data?.checkInAt) {
-        data.checkInAt = new Date(data.checkInAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.checkInAt) {
+        data.checkInAt = new Date(data.checkInAt);
     }
     return data;
 };
@@ -11942,14 +12614,14 @@ export type CreateUserCheckInRecordResponseTransformer = (data: any) => Promise<
 export type UserCheckInRecordModelResponseTransformer = (data: any) => UserCheckInRecord;
 
 export const UserCheckInRecordModelResponseTransformer: UserCheckInRecordModelResponseTransformer = data => {
-    if (data?.checkInAt) {
-        data.checkInAt = new Date(data.checkInAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.checkInAt) {
+        data.checkInAt = new Date(data.checkInAt);
     }
     return data;
 };
@@ -12019,6 +12691,12 @@ export const DailyDurationDocModelResponseTransformer: DailyDurationDocModelResp
 };
 
 export const ReportModelResponseTransformer: ReportModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
     if (data?.startAt) {
         data.startAt = new Date(data.startAt);
     }
@@ -12027,12 +12705,6 @@ export const ReportModelResponseTransformer: ReportModelResponseTransformer = da
     }
     if (Array.isArray(data?.dailyDuration)) {
         data.dailyDuration.forEach(DailyDurationDocModelResponseTransformer);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
     }
     return data;
 };
@@ -12235,14 +12907,14 @@ export const DOTOperationItemModelResponseTransformer: DOTOperationItemModelResp
 };
 
 export const DiscountOrderTicketModelResponseTransformer: DiscountOrderTicketModelResponseTransformer = data => {
-    if (Array.isArray(data?.operations)) {
-        data.operations.forEach(DOTOperationItemModelResponseTransformer);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (Array.isArray(data?.operations)) {
+        data.operations.forEach(DOTOperationItemModelResponseTransformer);
     }
     return data;
 };
@@ -12444,17 +13116,17 @@ export type CreateHourlyCharAggResponseTransformer = (data: any) => Promise<Crea
 export type HourlyCharAggModelResponseTransformer = (data: any) => HourlyCharAgg;
 
 export const HourlyCharAggModelResponseTransformer: HourlyCharAggModelResponseTransformer = data => {
-    if (data?.startTime) {
-        data.startTime = new Date(data.startTime);
-    }
-    if (data?.endTime) {
-        data.endTime = new Date(data.endTime);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.startTime) {
+        data.startTime = new Date(data.startTime);
+    }
+    if (data?.endTime) {
+        data.endTime = new Date(data.endTime);
     }
     return data;
 };
@@ -12478,17 +13150,17 @@ export type CreateHourlyAggregationResponseTransformer = (data: any) => Promise<
 export type HourlyAggregationModelResponseTransformer = (data: any) => HourlyAggregation;
 
 export const HourlyAggregationModelResponseTransformer: HourlyAggregationModelResponseTransformer = data => {
-    if (data?.startTime) {
-        data.startTime = new Date(data.startTime);
-    }
-    if (data?.endTime) {
-        data.endTime = new Date(data.endTime);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.startTime) {
+        data.startTime = new Date(data.startTime);
+    }
+    if (data?.endTime) {
+        data.endTime = new Date(data.endTime);
     }
     return data;
 };
@@ -12575,6 +13247,12 @@ export type CreateUserFigurineTokenResponseTransformer = (data: any) => Promise<
 export type UserFigurineTokenModelResponseTransformer = (data: any) => UserFigurineToken;
 
 export const UserFigurineTokenModelResponseTransformer: UserFigurineTokenModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
     if (data?.obtainAt) {
         data.obtainAt = new Date(data.obtainAt);
     }
@@ -12586,12 +13264,6 @@ export const UserFigurineTokenModelResponseTransformer: UserFigurineTokenModelRe
     }
     if (data?.transferUnlockAt) {
         data.transferUnlockAt = new Date(data.transferUnlockAt);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
     }
     return data;
 };
@@ -12671,14 +13343,14 @@ export type CreateFigurineCardResponseTransformer = (data: any) => Promise<Creat
 export type FigurineCardModelResponseTransformer = (data: any) => FigurineCard;
 
 export const FigurineCardModelResponseTransformer: FigurineCardModelResponseTransformer = data => {
-    if (data?.useAt) {
-        data.useAt = new Date(data.useAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.useAt) {
+        data.useAt = new Date(data.useAt);
     }
     return data;
 };
@@ -12785,5 +13457,95 @@ export type GetFigurineCardGenRecordResponseTransformer = (data: any) => Promise
 
 export const GetFigurineCardGenRecordResponseTransformer: GetFigurineCardGenRecordResponseTransformer = async (data) => {
     FigurineCardGenRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type CreatePodResponseTransformer = (data: any) => Promise<CreatePodResponse>;
+
+export type PodModelResponseTransformer = (data: any) => Pod;
+
+export const PodModelResponseTransformer: PodModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreatePodResponseTransformer: CreatePodResponseTransformer = async (data) => {
+    PodModelResponseTransformer(data);
+    return data;
+};
+
+export type ListPodsResponseTransformer = (data: any) => Promise<ListPodsResponse>;
+
+export const ListPodsResponseTransformer: ListPodsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PodModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetPodResponseTransformer = (data: any) => Promise<GetPodResponse>;
+
+export const GetPodResponseTransformer: GetPodResponseTransformer = async (data) => {
+    PodModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdatePodResponseTransformer = (data: any) => Promise<UpdatePodResponse>;
+
+export const UpdatePodResponseTransformer: UpdatePodResponseTransformer = async (data) => {
+    PodModelResponseTransformer(data);
+    return data;
+};
+
+export type CreatePodMemberResponseTransformer = (data: any) => Promise<CreatePodMemberResponse>;
+
+export type PodMemberModelResponseTransformer = (data: any) => PodMember;
+
+export const PodMemberModelResponseTransformer: PodMemberModelResponseTransformer = data => {
+    if (data?.joinAt) {
+        data.joinAt = new Date(data.joinAt);
+    }
+    if (data?.rejectAt) {
+        data.rejectAt = new Date(data.rejectAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreatePodMemberResponseTransformer: CreatePodMemberResponseTransformer = async (data) => {
+    PodMemberModelResponseTransformer(data);
+    return data;
+};
+
+export type ListPodMembersResponseTransformer = (data: any) => Promise<ListPodMembersResponse>;
+
+export const ListPodMembersResponseTransformer: ListPodMembersResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PodMemberModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetPodMemberResponseTransformer = (data: any) => Promise<GetPodMemberResponse>;
+
+export const GetPodMemberResponseTransformer: GetPodMemberResponseTransformer = async (data) => {
+    PodMemberModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdatePodMemberResponseTransformer = (data: any) => Promise<UpdatePodMemberResponse>;
+
+export const UpdatePodMemberResponseTransformer: UpdatePodMemberResponseTransformer = async (data) => {
+    PodMemberModelResponseTransformer(data);
     return data;
 };

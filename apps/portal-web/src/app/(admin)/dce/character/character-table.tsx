@@ -27,14 +27,12 @@ export function CharacterTable({ currentTab }: { currentTab: string }) {
     canDelete,
     handleUpdateCharacter,
     tagOptions,
-    seriesOptions,
     genderOptions,
     typeOptions,
     tunedLlmOptions,
     voiceOptions,
     setCharacter,
     setOpenDrawer,
-    skipNextScrollResetRef,
   } = useCharacter();
 
   const columns = useMemo(
@@ -46,7 +44,6 @@ export function CharacterTable({ currentTab }: { currentTab: string }) {
         canEdit,
         canView,
         onDelete: showDeleteConfirm,
-        seriesOptions,
         genderOptions,
         typeOptions,
         tunedLlmOptions,
@@ -59,7 +56,6 @@ export function CharacterTable({ currentTab }: { currentTab: string }) {
       canEdit,
       canView,
       handleUpdateCharacter,
-      seriesOptions,
       showDeleteConfirm,
       tagOptions,
       genderOptions,
@@ -103,7 +99,6 @@ export function CharacterTable({ currentTab }: { currentTab: string }) {
               showPagination={false}
               toolbarComponent={CharacterTableToolbar}
               columnVisibility={columnVisibility}
-              skipNextScrollResetRef={skipNextScrollResetRef}
             />
           </div>
         </CardContent>

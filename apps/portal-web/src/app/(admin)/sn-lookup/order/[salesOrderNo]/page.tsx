@@ -41,7 +41,6 @@ async function SnListPage(props: {
             active: true,
           },
         ]}
-        title="订单号检索"
       />
       <SnTable
         snList={snList}

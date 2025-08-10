@@ -2,22 +2,23 @@ import { getProject } from "@haivivi/push-sdk-ts-fetch";
 import { InjectQueue } from "@nestjs/bull";
 import { forwardRef, Inject, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { countTailZero, isNumber, getScope } from "@repo/ts-utils/helpers";
+import { countTailZero, getScope, isNumber } from "@repo/ts-utils/helpers";
 import { Queue } from "bull";
 import { isEmail } from "class-validator";
 import Debug from "debug";
 import { Model } from "mongoose";
 
-import { isUserName } from "src/common/validate";
+import { aesEncrypt } from "@repo/ts-utils/crypt";
+import { settings } from "src/config";
 import {
   ACTION_SYNC_RECIPIENT,
   JOB_SYNC_RECIPIENT,
 } from "src/config/constants";
-import { aesEncrypt } from "src/lib/crypt";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { NamespaceService } from "src/namespace";
 import { SyncRecipientStatus } from "src/namespace/entities/sync-recipient.entity";
 
+import { isUserName } from "@repo/shared-module/common/validate";
 import { CreateUserDto } from "./dto/create-user.dto";
 import { ListUserQuery } from "./dto/list-user.dto";
 import { RestrictUserRolesDto } from "./dto/restrict-user-roles.dto";
@@ -61,7 +62,11 @@ function changeQuery(dto: ListUserQuery) {
   if (phone) {
     return {
       ...rest,
-      phoneEncrypted: aesEncrypt(phone),
+      phoneEncrypted: aesEncrypt(
+        phone,
+        settings.crypto.secret,
+        settings.crypto.salt,
+      ),
     };
   } else {
     return dto;
@@ -217,7 +222,11 @@ export class UserService {
     dialingPrefix: string,
     scope: string,
   ): Promise<UserDocument> {
-    const phoneEncrypted = aesEncrypt(phone);
+    const phoneEncrypted = aesEncrypt(
+      phone,
+      settings.crypto.secret,
+      settings.crypto.salt,
+    );
     return this.userModel
       .findOne({
         phoneEncrypted,
@@ -264,7 +273,11 @@ export class UserService {
     } else {
       const [dialingPrefix, phone] = login.split("-", 2);
 
-      const phoneEncrypted = aesEncrypt(phone);
+      const phoneEncrypted = aesEncrypt(
+        phone,
+        settings.crypto.secret,
+        settings.crypto.salt,
+      );
 
       return this.userModel
         .findOne({

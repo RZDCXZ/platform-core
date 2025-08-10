@@ -7,12 +7,13 @@ import { PartnersProvider } from "@/app/(admin)/dcpam/partners/use-partners";
 import { PageTitle } from "@/components/page-title";
 import type { ListPartnerQuery } from "@/features/partner";
 import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "数字内容企业访问权限管理 - Portal",
+  title: "企业访问权限管理 - Portal",
 };
 const toQuery = (searchParams: SearchParamsType): ListPartnerQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
@@ -33,15 +34,14 @@ async function PartnerListPage(props: {
       <PageTitle
         breadCrumbItems={[
           {
-            label: "数字内容企业访问权限管理",
-            active: true,
+            label: "企业访问权限管理",
+            path: routes.apps.dcpam.index.path,
           },
           {
             label: "企业列表",
             active: true,
           },
         ]}
-        title="企业列表"
       />
       <PartnersProvider
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}

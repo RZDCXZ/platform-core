@@ -32,11 +32,11 @@ async function ResellerDetailPage(props: { params: Promise<{ id: string }> }) {
       breadCrumbItems={[
         {
           label: "库存管理",
-          path: routes.apps.stock.reseller.index.path,
+          path: routes.apps.stock.index.path,
         },
         {
           label: "经销商管理",
-          active: true,
+          path: routes.apps.stock.reseller.index.path,
         },
         {
           label: reseller.id.slice(-6),

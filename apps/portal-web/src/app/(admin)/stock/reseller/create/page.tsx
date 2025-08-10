@@ -24,7 +24,7 @@ async function CreateResellerPage() {
       breadCrumbItems={[
         {
           label: "库存管理",
-          path: routes.apps.stock.reseller.index.path,
+          path: routes.apps.stock.index.path,
         },
         {
           label: "经销商管理",
@@ -35,7 +35,6 @@ async function CreateResellerPage() {
           active: true,
         },
       ]}
-      title="新建经销商"
     >
       <CreateResellerProvider bu={partner.loginNsKey}>
         <CreateReseller />

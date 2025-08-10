@@ -5,6 +5,7 @@ import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title";
 import type { ListUsersQuery } from "@/features/user";
 import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import {
@@ -79,14 +80,13 @@ async function PartnerProfilePage(props: {
         breadCrumbItems={[
           {
             label: "我的企业",
-            active: true,
+            path: routes.apps.partnerProfile.info.path,
           },
           {
             label: "用户管理",
             active: true,
           },
         ]}
-        title="用户管理"
       />
 
       <PartnerProfileProvider

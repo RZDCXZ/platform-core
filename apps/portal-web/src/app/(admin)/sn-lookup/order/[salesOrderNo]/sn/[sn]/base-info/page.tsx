@@ -10,6 +10,7 @@ import { PaymentCard } from "@/app/(admin)/sn-lookup/components/payment.card";
 import { ProductCard } from "@/app/(admin)/sn-lookup/components/product.card";
 import { SnCard } from "@/app/(admin)/sn-lookup/components/sn.card";
 import { UserCard } from "@/app/(admin)/sn-lookup/components/user.card";
+import { VirtualDeviceCard } from "@/app/(admin)/sn-lookup/components/virtual-device-card.tsx";
 import { PageContainer } from "@/components/page-container";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { routes } from "@/lib/route";
@@ -36,6 +37,7 @@ async function SnBaseInfoPage(props: {
     userInfo,
     gearStateResult,
     deviceGiftCardInfo,
+    virtualDevice,
   } = data || {};
 
   return (
@@ -47,7 +49,7 @@ async function SnBaseInfoPage(props: {
         },
         {
           label: `设备 ${params.sn.slice(-6)}`,
-          active: true,
+          path: routes.apps.snLookup.sn.baseInfo.path(params.sn),
         },
         {
           label: "基本信息",
@@ -55,7 +57,6 @@ async function SnBaseInfoPage(props: {
         },
       ]}
       contentClassName="bg-background p-0!"
-      title={`设备 SN: ${params.sn}`}
     >
       <div className="space-y-6">
         <Tabs
@@ -95,6 +96,7 @@ async function SnBaseInfoPage(props: {
           <CharacterCard virtualDeviceWithChar={charactorInfo} />
           <PaymentCard payments={paymentsInfo} />
           <DeviceGiftCard deviceGiftCardInfo={deviceGiftCardInfo} />
+          <VirtualDeviceCard virtualDevice={virtualDevice} />
         </div>
       </div>
     </PageContainer>

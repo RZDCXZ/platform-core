@@ -1,4 +1,4 @@
-import { env } from "./env";
+import { env } from "@repo/ts-utils/env/nextjs";
 
 export const settings = env({
   auth: {
@@ -12,6 +12,9 @@ export const settings = env({
   },
   pal: {
     endpoint: "http://localhost:9529",
+    user: {
+      scopes: "bubblepal.haivivi.cn",
+    },
   },
   aiot: {
     endpoint: "http://localhost:9528",
@@ -29,13 +32,13 @@ export const settings = env({
     host: "redis://localhost:6379",
   },
   roles:
-    "biz:user,biz:bubblepal-user,sys:root,sys:service,sys:pal-admin,sys:pms-admin,biz:bubblepal-csr,biz:work-report-admin,biz:work-report-viewer,biz:www-editor,biz:work-stock-admin,biz:work-stock-viewer,biz:work-stock-editor,biz:pal-editor,biz:resource-editor,biz:portal:editor,biz:portal:viewer,pt:hvv.pwc:admin,pt:hvv.pwc:editor,pt:hvv.pwc:viewer,pt:hvv.pm:admin,pt:hvv.pm:editor,pt:hvv.pm:viewer,pt:hvv.pp:admin,pt:hvv.pp:editor,pt:hvv.pp:viewer,pt:hvv.rm:admin,pt:hvv.rm:editor,pt:hvv.rm:viewer,pt:hvv.sm:admin,pt:hvv.sm:editor,pt:hvv.sm:viewer,pt:hvv.sm:erp-op,pt:hvv.sl:admin,pt:hvv.sl:editor,pt:hvv.sl:viewer,pt:hvv.sl:cs,pt:hvv.dcpam:admin,pt:hvv.dcpam:editor,pt:hvv.dcpam:viewer,pt:hvv.dcps:admin,pt:hvv.dcps:editor,pt:hvv.dcps:viewer,pt:hvv.dce:admin,pt:hvv.dce:editor,pt:hvv.dce:viewer,pt:hvv.cdcc:admin,pt:hvv.cdcc:editor,pt:hvv.cdcc:viewer,pt:hvv.dsppm:admin,pt:hvv.dsppm:editor,pt:hvv.dsppm:viewer,pt:hvv.dca:viewer,pt:hvv.dca:editor,pt:hvv.dca:admin,",
+    "biz:user,biz:bubblepal-user,sys:root,sys:service,sys:pal-admin,sys:pms-admin,biz:bubblepal-csr,biz:work-report-admin,biz:work-report-viewer,biz:www-editor,biz:work-stock-admin,biz:work-stock-viewer,biz:work-stock-editor,biz:pal-editor,biz:resource-editor,biz:portal:editor,biz:portal:viewer,pt:hvv.pwc:admin,pt:hvv.pwc:editor,pt:hvv.pwc:viewer,pt:hvv.pm:admin,pt:hvv.pm:editor,pt:hvv.pm:viewer,pt:hvv.pp:admin,pt:hvv.pp:editor,pt:hvv.pp:viewer,pt:hvv.rm:admin,pt:hvv.rm:editor,pt:hvv.rm:viewer,pt:hvv.sm:admin,pt:hvv.sm:editor,pt:hvv.sm:viewer,pt:hvv.sm:erp-op,pt:hvv.sl:admin,pt:hvv.sl:editor,pt:hvv.sl:viewer,pt:hvv.sl:cs,pt:hvv.dcpam:admin,pt:hvv.dcpam:editor,pt:hvv.dcpam:viewer,pt:hvv.dcps:admin,pt:hvv.dcps:editor,pt:hvv.dcps:viewer,pt:hvv.dce:admin,pt:hvv.dce:editor,pt:hvv.dce:viewer,pt:hvv.cdcc:admin,pt:hvv.cdcc:editor,pt:hvv.cdcc:viewer,pt:hvv.dsppm:admin,pt:hvv.dsppm:editor,pt:hvv.dsppm:viewer,pt:hvv.dca:viewer,pt:hvv.dca:editor,pt:hvv.dca:admin,pt:hvv.plms:viewer,pt:hvv.plms:editor,pt:hvv.plms:admin,",
   authentication: {
     key: "root-session-key",
     redisStoreKey: "haivivi:portal-web:root-token",
   },
   oss: {
-    domain: "https://minio-api.z-ctyun-stage.36node.com",
+    domain: "https://s3.z-aliyun-stage.36node.com",
     endpoint: "https://s3.z-aliyun-stage.36node.com",
     accessKeyId: "5VkEPkKhSY1qyepIKEw1",
     accessKeySecret: "s4Zi1LaGJ8BQJ4G1QCgJinSJT5MvwGEIpYoWGF3o",

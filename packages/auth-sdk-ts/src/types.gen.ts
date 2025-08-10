@@ -494,11 +494,6 @@ export type MyInfo = {
      */
     dialingPrefix?: string;
     /**
-     * 加密后的手机号,不对外暴露
-     */
-    phoneEncrypted?: string;
-    identity?: Identity;
-    /**
      * Entity id
      */
     id: string;
@@ -519,12 +514,37 @@ export type MyInfo = {
      */
     updateBy?: string;
     /**
+     * 加密后的手机号,不对外暴露
+     */
+    phoneEncrypted?: string;
+    identity?: Identity;
+    /**
      * 是否有密码
      */
     hasPassword: boolean;
 };
 
 export type Namespace = {
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 额外数据
      */
@@ -583,26 +603,6 @@ export type Namespace = {
      * 同步收件人相关配置
      */
     syncRecipient?: (SyncRecipient);
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
 };
 
 export type NamespaceCountResult = {
@@ -775,6 +775,26 @@ export type RestrictTokenDto = {
 
 export type Session = {
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
      * 访问控制列表
      */
     acl?: {
@@ -816,6 +836,9 @@ export type Session = {
      * 无单位 => millisecond
      */
     tokenExpiresIn?: string;
+};
+
+export type SessionWithToken = {
     /**
      * Entity id
      */
@@ -836,9 +859,6 @@ export type Session = {
      * Entity updated by who
      */
     updateBy?: string;
-};
-
-export type SessionWithToken = {
     user: MyInfo;
     /**
      * 访问控制列表
@@ -878,26 +898,6 @@ export type SessionWithToken = {
      * 无单位 => millisecond
      */
     tokenExpiresIn?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * token
      */
@@ -1299,11 +1299,6 @@ export type User = {
      */
     dialingPrefix?: string;
     /**
-     * 加密后的手机号,不对外暴露
-     */
-    phoneEncrypted?: string;
-    identity?: Identity;
-    /**
      * Entity id
      */
     id: string;
@@ -1323,6 +1318,11 @@ export type User = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 加密后的手机号,不对外暴露
+     */
+    phoneEncrypted?: string;
+    identity?: Identity;
 };
 
 export type VerifyIdentityDto = {
@@ -1346,6 +1346,10 @@ export type CreateUserError = unknown;
 export type ListUsersData = {
     query?: {
         /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
          * 分页大小
          */
         _limit?: number;
@@ -1357,6 +1361,22 @@ export type ListUsersData = {
          * 排序参数
          */
         _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
         /**
          * 区号
          */
@@ -1401,6 +1421,22 @@ export type ListUsersData = {
          * scope
          */
         scope?: Array<(string)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
         /**
          * 用户名
          */
@@ -1489,9 +1525,13 @@ export type ListNamespacesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         /**
          * ns 单个或者批量查询
          */
@@ -1554,9 +1594,13 @@ export type CountNamespacesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         /**
          * ns 单个或者批量查询
          */
@@ -1665,9 +1709,13 @@ export type ListScopesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         /**
          * ns 单个或者批量查询
          */
@@ -1785,9 +1833,13 @@ export type ListSessionsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
         /**
          * 用 key 进行查询
          */
@@ -2031,14 +2083,14 @@ export const UserModelResponseTransformer: UserModelResponseTransformer = data =
     if (data?.lastSeenAt) {
         data.lastSeenAt = new Date(data.lastSeenAt);
     }
-    if (data?.identity) {
-        IdentityModelResponseTransformer(data.identity);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.identity) {
+        IdentityModelResponseTransformer(data.identity);
     }
     return data;
 };
@@ -2175,14 +2227,14 @@ export type CreateSessionResponseTransformer = (data: any) => Promise<CreateSess
 export type SessionModelResponseTransformer = (data: any) => Session;
 
 export const SessionModelResponseTransformer: SessionModelResponseTransformer = data => {
-    if (data?.expireAt) {
-        data.expireAt = new Date(data.expireAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
     }
     return data;
 };
@@ -2223,14 +2275,14 @@ export const MyInfoModelResponseTransformer: MyInfoModelResponseTransformer = da
     if (data?.lastSeenAt) {
         data.lastSeenAt = new Date(data.lastSeenAt);
     }
-    if (data?.identity) {
-        IdentityModelResponseTransformer(data.identity);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.identity) {
+        IdentityModelResponseTransformer(data.identity);
     }
     return data;
 };
@@ -2268,17 +2320,17 @@ export type RegisterUserByPhoneResponseTransformer = (data: any) => Promise<Regi
 export type SessionWithTokenModelResponseTransformer = (data: any) => SessionWithToken;
 
 export const SessionWithTokenModelResponseTransformer: SessionWithTokenModelResponseTransformer = data => {
-    if (data?.user) {
-        MyInfoModelResponseTransformer(data.user);
-    }
-    if (data?.expireAt) {
-        data.expireAt = new Date(data.expireAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.user) {
+        MyInfoModelResponseTransformer(data.user);
+    }
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
     }
     if (data?.tokenExpireAt) {
         data.tokenExpireAt = new Date(data.tokenExpireAt);

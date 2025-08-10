@@ -21,6 +21,7 @@ import { useFieldValidator } from "./use-field-validator";
 interface EditableCellInputProps extends EditableCellProps {
   editorProps?: Pick<ControlledInputProps, "classNames">;
   onlyNumber?: boolean;
+  fieldError?: string | null;
 }
 
 export function EditableCellInput({
@@ -34,9 +35,11 @@ export function EditableCellInput({
   error: initialError,
   onlyNumber = false,
   table,
+  fieldError,
 }: EditableCellInputProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
+  const [displayError, setDisplayError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const disableEdit = table.options.meta?.context.disableEdit;
 
@@ -48,7 +51,9 @@ export function EditableCellInput({
       // 检查数据是否发生变化
       if (value === initialValue) {
         // 数据没有变化，直接关闭编辑状态，不触发更新
-        setIsEditing(false);
+        if (!fieldError) {
+          setIsEditing(false);
+        }
         return;
       }
 
@@ -76,6 +81,14 @@ export function EditableCellInput({
       inputRef.current.focus();
     }
   }, [isEditing]);
+
+  useEffect(() => {
+    const _error = fieldError || error;
+    if (_error) {
+      setIsEditing(true);
+    }
+    setDisplayError(_error || null);
+  }, [fieldError, error]);
 
   const { classNames, ...rest } = editorProps || {};
 
@@ -132,7 +145,7 @@ export function EditableCellInput({
         inputComponent
       ) : (
         <div
-          className={`flex h-[34px] w-full items-center px-2 py-1 ${!disableEdit && "hover:cursor-pointer hover:border"} truncate`}
+          className={`flex h-9 w-full items-center rounded-lg border-[0.5px] border-transparent px-3 py-1 ${!disableEdit && "hover:border-border hover:cursor-pointer"} truncate`}
           onClick={() => {
             reset();
             setIsEditing(true);
@@ -141,9 +154,9 @@ export function EditableCellInput({
           <span className="truncate">{String(value)}</span>
         </div>
       )}
-      {error ? (
+      {displayError ? (
         <div className="text-error absolute bottom-[-24px] whitespace-nowrap text-sm">
-          {error}
+          {displayError}
         </div>
       ) : null}
     </div>

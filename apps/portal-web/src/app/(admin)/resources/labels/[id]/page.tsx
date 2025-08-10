@@ -43,7 +43,7 @@ export default async function ResourceLabelPage(props: {
           },
           {
             label: "标签",
-            active: true,
+            path: routes.apps.resourceLabels.show.path(params.id),
           },
           {
             label: resourceLabel.name,

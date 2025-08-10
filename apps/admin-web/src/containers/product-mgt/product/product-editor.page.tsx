@@ -1,5 +1,5 @@
 import { CreateProductDto } from '@haivivi/pms-sdk-ts';
-import { Button, ColorPicker, Form, Input, message, Space, Spin } from 'antd';
+import { Button, ColorPicker, Form, Input, InputNumber, message, Space, Spin } from 'antd';
 import { Color } from 'antd/es/color-picker';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
@@ -135,6 +135,20 @@ const ProductEditorPage = () => {
           </Form.Item>
           <Form.Item label="功能列表" name="capatibilities">
             <ProductCapatibilitySelect placeholder="功能列表" />
+          </Form.Item>
+          <Form.Item
+            label="保修天数"
+            name="guaranteeDays"
+            rules={[
+              { type: 'integer', min: 1, message: '请输入正整数' }
+            ]}
+          >
+            <InputNumber
+              type="number"
+              placeholder="请填写保修天数，如：365"
+              style={{ width: '100%' }}
+              min={1}
+            />
           </Form.Item>
           <MediaAssetsUploader label="聚焦图标" fieldName={['media', 'focusIcon']} form={form} />
           <MediaAssetsUploader label="图标" fieldName={['media', 'icon']} form={form} />

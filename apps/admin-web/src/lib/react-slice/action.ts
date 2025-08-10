@@ -1,6 +1,6 @@
 import { isArray } from 'lodash';
 
-import type { IfVoid, IsAny, IsUnknownOrNonInferrable } from '../lang/tsHelpers';
+import type { IfVoid, IsAny, IsUnknownOrNonInferrable } from '../lang/ts-helpers';
 
 /**
  * 很多类型的灵感来自 redux

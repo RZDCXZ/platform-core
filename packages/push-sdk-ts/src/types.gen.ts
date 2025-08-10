@@ -359,6 +359,34 @@ export type DeliveryRecord = {
     channelType: ChannelType;
     status: DeliveryRecordStatus;
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+    /**
      * 项目Id，auto populate
      */
     project: (Project);
@@ -414,6 +442,22 @@ export type DeliveryRecord = {
      * 消息队列的jobId
      */
     jobId?: string;
+};
+
+/**
+ * 投递记录状态
+ */
+export type DeliveryRecordStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'REVOKED' | 'EXPIRED';
+
+export type Device = {
+    /**
+     * 用户 ID
+     */
+    userId: string;
+    /**
+     * 设备平台
+     */
+    platform?: 'iOS' | 'Android' | 'HarmonyOS';
     /**
      * Entity id
      */
@@ -442,22 +486,6 @@ export type DeliveryRecord = {
      * Entity deleted by who
      */
     deleteBy?: string;
-};
-
-/**
- * 投递记录状态
- */
-export type DeliveryRecordStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'REVOKED' | 'EXPIRED';
-
-export type Device = {
-    /**
-     * 用户 ID
-     */
-    userId: string;
-    /**
-     * 设备平台
-     */
-    platform?: 'iOS' | 'Android' | 'HarmonyOS';
     /**
      * 项目
      */
@@ -478,34 +506,6 @@ export type Device = {
      * 最后活跃时间
      */
     lastActiveTime?: Date;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
-     * Entity deleted at when
-     */
-    deleteAt?: Date;
-    /**
-     * Entity deleted by who
-     */
-    deleteBy?: string;
 };
 
 export type EmailAttachment = {
@@ -643,6 +643,34 @@ export type Message = {
     channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
     messageStatus: MessageStatus;
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+    /**
      * 项目
      */
     project: (Project);
@@ -674,34 +702,6 @@ export type Message = {
      * 消息队列Id
      */
     jobId?: string;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
-     * Entity deleted at when
-     */
-    deleteAt?: Date;
-    /**
-     * Entity deleted by who
-     */
-    deleteBy?: string;
 };
 
 /**
@@ -764,6 +764,34 @@ export type PostmarkWebhookDto = {
 export type Project = {
     status: ProjectStatus;
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+    /**
      * 对外的项目唯一标识 (唯一)
      */
     key: string;
@@ -783,6 +811,16 @@ export type Project = {
      * bundle ID
      */
     bundleId?: string;
+};
+
+/**
+ * 项目状态
+ */
+export type ProjectStatus = 'ENABLED' | 'DISABLED';
+
+export type Provider = {
+    type: ProviderType;
+    status?: ProviderStatus;
     /**
      * Entity id
      */
@@ -811,16 +849,6 @@ export type Project = {
      * Entity deleted by who
      */
     deleteBy?: string;
-};
-
-/**
- * 项目状态
- */
-export type ProjectStatus = 'ENABLED' | 'DISABLED';
-
-export type Provider = {
-    type: ProviderType;
-    status?: ProviderStatus;
     /**
      * 项目
      */
@@ -845,34 +873,6 @@ export type Provider = {
      * 联系信息
      */
     contact?: (ProviderContact);
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
-     * Entity deleted at when
-     */
-    deleteAt?: Date;
-    /**
-     * Entity deleted by who
-     */
-    deleteBy?: string;
 };
 
 export type ProviderContact = {
@@ -926,22 +926,6 @@ export type Recipient = {
      */
     phone?: string;
     /**
-     * 用户ID
-     */
-    userId: string;
-    /**
-     * 项目
-     */
-    project: (Project);
-    /**
-     * 电子邮箱
-     */
-    email?: string;
-    /**
-     * 语言
-     */
-    lang?: Array<(string)>;
-    /**
      * Entity id
      */
     id: string;
@@ -969,6 +953,22 @@ export type Recipient = {
      * Entity deleted by who
      */
     deleteBy?: string;
+    /**
+     * 用户ID
+     */
+    userId: string;
+    /**
+     * 项目
+     */
+    project: (Project);
+    /**
+     * 电子邮箱
+     */
+    email?: string;
+    /**
+     * 语言
+     */
+    lang?: Array<(string)>;
 };
 
 export type SendTestMessageDto = {
@@ -1005,6 +1005,34 @@ export type SmsMsgChannelConfig = {
 
 export type SMSSignature = {
     /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+    /**
      * 项目
      */
     project: (Project);
@@ -1024,6 +1052,10 @@ export type SMSSignature = {
      * 短信签名描述
      */
     description?: string;
+};
+
+export type SMSTemplate = {
+    type: SMSTemplateType;
     /**
      * Entity id
      */
@@ -1052,10 +1084,6 @@ export type SMSSignature = {
      * Entity deleted by who
      */
     deleteBy?: string;
-};
-
-export type SMSTemplate = {
-    type: SMSTemplateType;
     /**
      * 项目
      */
@@ -1080,34 +1108,6 @@ export type SMSTemplate = {
      * 短信签名 ID
      */
     smsSignature: (SMSSignature);
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
-     * Entity deleted at when
-     */
-    deleteAt?: Date;
-    /**
-     * Entity deleted by who
-     */
-    deleteBy?: string;
 };
 
 /**
@@ -1461,7 +1461,7 @@ export type ListProjectData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -1481,7 +1481,7 @@ export type ListProjectData = {
          */
         deleteAt_lte?: Date;
         /**
-         * ID
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -1607,7 +1607,7 @@ export type ListSmsTemplatesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -1627,7 +1627,7 @@ export type ListSmsTemplatesData = {
          */
         deleteAt_lte?: Date;
         /**
-         * ID
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -1769,7 +1769,7 @@ export type ListProvidersData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -1789,7 +1789,7 @@ export type ListProvidersData = {
          */
         deleteAt_lte?: Date;
         /**
-         * ID
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -1969,7 +1969,7 @@ export type ListSmsSignaturesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -1989,7 +1989,7 @@ export type ListSmsSignaturesData = {
          */
         deleteAt_lte?: Date;
         /**
-         * ID
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -2119,7 +2119,7 @@ export type ListRecipientsData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -2143,7 +2143,7 @@ export type ListRecipientsData = {
          */
         email?: string;
         /**
-         * ID
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -2286,7 +2286,7 @@ export type ListMessageData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -2322,7 +2322,7 @@ export type ListMessageData = {
          */
         expiresAt_lte?: Date;
         /**
-         * ID
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -2510,7 +2510,7 @@ export type ListDevicesData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -2660,7 +2660,7 @@ export type ListDeliveryRecordData = {
          */
         createAt_lt?: Date;
         /**
-         * 更新时间小于等于该时间
+         * 创建时间小于等于该时间
          */
         createAt_lte?: Date;
         /**
@@ -2684,7 +2684,7 @@ export type ListDeliveryRecordData = {
         deliveredAt_lt?: Date;
         deliveredAt_lte?: Date;
         /**
-         * ID
+         * 按id筛选
          */
         id?: Array<(string)>;
         /**
@@ -3071,12 +3071,6 @@ export type CreateMessageResponseTransformer = (data: any) => Promise<CreateMess
 export type MessageModelResponseTransformer = (data: any) => Message;
 
 export const MessageModelResponseTransformer: MessageModelResponseTransformer = data => {
-    if (data?.expiresAt) {
-        data.expiresAt = new Date(data.expiresAt);
-    }
-    if (data?.scheduledAt) {
-        data.scheduledAt = new Date(data.scheduledAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
@@ -3085,6 +3079,12 @@ export const MessageModelResponseTransformer: MessageModelResponseTransformer = 
     }
     if (data?.deleteAt) {
         data.deleteAt = new Date(data.deleteAt);
+    }
+    if (data?.expiresAt) {
+        data.expiresAt = new Date(data.expiresAt);
+    }
+    if (data?.scheduledAt) {
+        data.scheduledAt = new Date(data.scheduledAt);
     }
     return data;
 };
@@ -3136,9 +3136,6 @@ export type CreateDeviceResponseTransformer = (data: any) => Promise<CreateDevic
 export type DeviceModelResponseTransformer = (data: any) => Device;
 
 export const DeviceModelResponseTransformer: DeviceModelResponseTransformer = data => {
-    if (data?.lastActiveTime) {
-        data.lastActiveTime = new Date(data.lastActiveTime);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
@@ -3147,6 +3144,9 @@ export const DeviceModelResponseTransformer: DeviceModelResponseTransformer = da
     }
     if (data?.deleteAt) {
         data.deleteAt = new Date(data.deleteAt);
+    }
+    if (data?.lastActiveTime) {
+        data.lastActiveTime = new Date(data.lastActiveTime);
     }
     return data;
 };
@@ -3184,6 +3184,15 @@ export type CreateDeliveryRecordResponseTransformer = (data: any) => Promise<Cre
 export type DeliveryRecordModelResponseTransformer = (data: any) => DeliveryRecord;
 
 export const DeliveryRecordModelResponseTransformer: DeliveryRecordModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.deleteAt) {
+        data.deleteAt = new Date(data.deleteAt);
+    }
     if (data?.sendAt) {
         data.sendAt = new Date(data.sendAt);
     }
@@ -3195,15 +3204,6 @@ export const DeliveryRecordModelResponseTransformer: DeliveryRecordModelResponse
     }
     if (data?.retryAt) {
         data.retryAt = new Date(data.retryAt);
-    }
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.deleteAt) {
-        data.deleteAt = new Date(data.deleteAt);
     }
     return data;
 };

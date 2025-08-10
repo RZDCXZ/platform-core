@@ -27,7 +27,6 @@ async function EditPortalApplicationPage() {
           active: true,
         },
       ]}
-      title="编辑APP列表"
     >
       <EditPortalAppListProvider appList={appList || []}>
         <EditPortalAppList />

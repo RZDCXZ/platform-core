@@ -9,71 +9,21 @@ import type {
   ListTagsQuery,
   ListTunedLlmQuery,
 } from "@/features/character";
-import { listCharacters, listTags, listTunedLlm } from "@/features/character";
+import { listCharactersWithResourcePolicy, listTags, listTunedLlm } from "@/features/character";
+import { ShelfStatus } from "@/features/common/shelf";
 import { getPartner } from "@/features/partner";
 import {
   createResourcePolicy,
   deleteResourcePolicy,
-  listResourcePolicy,
   PolicyResourceTypeEnum,
   PolicyScopeLevelEnum,
 } from "@/features/resource-policy";
-import type { ResourcePolicy } from "@/features/resource-policy";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
 export const listAllCharactersWithPolicy = makeAction(
   async (query: ListCharacterWithResourcePolicyQuery) => {
-    const { scope, status, limit = 20, offset = 0, ...rest } = query;
-
-    // 获取所有角色和资源访问策略
-    const [charactersRes, policiesRes] = await Promise.all([
-      listCharacters({
-        ...rest,
-        limit: 1000,
-        offset: 0,
-      }),
-      listResourcePolicy({
-        scopes: scope?.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
-        resourceType: PolicyResourceTypeEnum.CHARACTER,
-        limit: 1000,
-      }),
-    ]);
-
-    const policyMap = new Map<string, ResourcePolicy>(
-      (policiesRes.result as ResourcePolicy[]).map((policy) => [
-        policy.resource,
-        policy,
-      ]),
-    );
-    // 如果没有筛选状态，直接返回所有角色数据
-    if (!status) {
-      const result = charactersRes.result.map((char) => ({
-        ...char,
-        resourcePolicy: policyMap.get(char.id),
-      }));
-      const paginatedResult = result.slice(offset, offset + limit);
-      return {
-        result: paginatedResult,
-        total: result.length,
-      };
-    }
-    // 根据状态筛选角色
-    const filteredCharacters = charactersRes.result
-      .filter((char) =>
-        status === "put" ? policyMap.has(char.id) : !policyMap.has(char.id),
-      )
-      .map((char) => ({
-        ...char,
-        resourcePolicy: policyMap.get(char.id),
-      }));
-    // 处理分页逻辑
-    const paginatedResult = filteredCharacters.slice(offset, offset + limit);
-
-    return {
-      result: paginatedResult,
-      total: filteredCharacters.length,
-    };
+    return await listCharactersWithResourcePolicy(query);
   },
   { permission: { requiredPermissions: [permissions.dcpam.view] } },
 );
@@ -130,9 +80,9 @@ export const setAllResourcePolicies = makeAction(
       characters: CharacterWithResourcePolicy[];
       partnerId: string;
     },
-    operation: "put" | "remove",
+    operation: ShelfStatus,
   ) => {
-    if (operation === "put") {
+    if (operation === ShelfStatus.LIST) {
       const characters = input.filter((character) => !character.resourcePolicy);
       await Promise.all(
         characters.map(async (character, index) =>
@@ -157,6 +107,76 @@ export const setAllResourcePolicies = makeAction(
     }
     revalidatePath(routes.apps.dcpam.partner.character.view.path(partnerId));
   },
+);
+
+export const createResourcePolicyAction = makeAction(
+  async (
+    character: CharacterWithResourcePolicy,
+    partnerId: string,
+    index?: number,
+  ) => {
+    await createResourcePolicy({
+      scopeLevel: PolicyScopeLevelEnum.PARTNER,
+      resourceType: PolicyResourceTypeEnum.CHARACTER,
+      scope: partnerId,
+      resource: character.id,
+      displayOrder: dayjs().unix() + (index || 0),
+    });
+    revalidatePath(routes.apps.dcpam.partner.character.view.path(partnerId));
+  },
+  { permission: { requiredPermissions: [permissions.dcpam.edit] } },
+);
+
+export const deleteResourcePolicyAction = makeAction(
+  async (character: CharacterWithResourcePolicy, partnerId: string) => {
+    if (!character.resourcePolicy) {
+      throw new Error("角色未上架，无法下架");
+    }
+    await deleteResourcePolicy(character.resourcePolicy.id);
+    revalidatePath(routes.apps.dcpam.partner.character.view.path(partnerId));
+  },
+  { permission: { requiredPermissions: [permissions.dcpam.edit] } },
+);
+
+export const batchCreateResourcePolicyAction = makeAction(
+  async (charactersList: CharacterWithResourcePolicy[], partnerId: string) => {
+    const unlistedCharacters = charactersList.filter(
+      (character) => !character.resourcePolicy,
+    );
+
+    await Promise.all(
+      unlistedCharacters.map(async (character, index) =>
+        createResourcePolicy({
+          scopeLevel: PolicyScopeLevelEnum.PARTNER,
+          resourceType: PolicyResourceTypeEnum.CHARACTER,
+          scope: partnerId,
+          resource: character.id,
+          displayOrder: dayjs().unix() + index,
+        }),
+      ),
+    );
+
+    revalidatePath(routes.apps.dcpam.partner.character.view.path(partnerId));
+  },
+  { permission: { requiredPermissions: [permissions.dcpam.edit] } },
+);
+
+export const batchDeleteResourcePolicyAction = makeAction(
+  async (charactersList: CharacterWithResourcePolicy[], partnerId: string) => {
+    const listedCharacters = charactersList.filter(
+      (character) => character.resourcePolicy,
+    );
+
+    await Promise.all(
+      listedCharacters.map(async (character) =>
+        character.resourcePolicy &&
+        deleteResourcePolicy(character.resourcePolicy.id),
+      ),
+    );
+
+    revalidatePath(routes.apps.dcpam.partner.character.view.path(partnerId));
+  },
+  { permission: { requiredPermissions: [permissions.dcpam.edit] } },
 );
 
 export const getPartnerScope = makeAction(async (partnerId: string) => {

@@ -23,16 +23,16 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { errCodes, Public } from "src/common";
+import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 
+import { Public } from "@repo/shared-module/common/metadata";
 import { DeliveryRecordService } from "./delivery-record.service";
 import { CreateDeliveryRecordDto } from "./dto/create-delivery-record.dto";
 import { ListDeliveryRecordQuery } from "./dto/list-delivery-record.dto";
 import { PostmarkWebhookDto } from "./dto/postmark-webhook.dto";
 import { UpdateDeliveryRecordDto } from "./dto/update-delivery-record.dto";
 import { DeliveryRecord } from "./entities/delivery-record.entity";
-
 @ApiTags("delivery-record")
 @ApiBearerAuth()
 @Controller("delivery-record")

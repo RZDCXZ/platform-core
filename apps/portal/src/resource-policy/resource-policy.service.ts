@@ -1,8 +1,12 @@
 import { getCharacter, listCharacters } from "@haivivi/pal-sdk-ts-fetch";
 import {
+  getDeviceMfr,
+  getDeviceSeller,
   getDeviceSeries,
   getProduct,
   getReseller,
+  listDeviceMfrs,
+  listDeviceSellers,
   listDeviceSeries,
   listProducts,
   listReseller,
@@ -58,9 +62,24 @@ const buildScopesQuery = (scopes?: string[]) => {
   });
   return { $or: orConditions };
 };
+const buildResourcesQuery = (resources?: string[]) => {
+  if (!resources) return {};
+  const orConditions: any[] = [];
+  resources.forEach((v) => {
+    const [resourceType, resource] = v.split(":");
+    if (resourceType && resource) {
+      orConditions.push({ $and: [{ resourceType }, { resource }] });
+    } else if (resource && !resourceType) {
+      orConditions.push({ resource });
+    } else if (!resource && resourceType) {
+      orConditions.push({ resourceType });
+    }
+  });
+  return { $or: orConditions };
+};
 
 const changeListQueryDto = (query: ListResourcePolicyQuery) => {
-  const { populate, filters, scopes, ...restQuery } = query;
+  const { populate, filters, scopes,resources, ...restQuery } = query;
   const {
     limit = 10,
     sort,
@@ -69,16 +88,30 @@ const changeListQueryDto = (query: ListResourcePolicyQuery) => {
   } = buildMongooseQuery(restQuery);
   const filtersCondition = buildFiltersQuery(filters);
   const scopesCondition = buildScopesQuery(scopes);
+  const resourcesCondition = buildResourcesQuery(resources);
+  const conditions: any[] = [];
+
+  // 添加基础过滤条件
+  if (Object.keys(filter).length > 0 || Object.keys(filtersCondition).length > 0) {
+    conditions.push({ ...filter, ...filtersCondition });
+  }
+
+  // 添加 scope 条件
+  if (Object.keys(scopesCondition).length > 0) {
+    conditions.push(scopesCondition);
+  }
+
+  // 添加 resource 条件
+  if (Object.keys(resourcesCondition).length > 0) {
+    conditions.push(resourcesCondition);
+  }
+
   return {
     limit,
     sort,
     offset,
     populate,
-    filter: {
-      ...filter,
-      ...filtersCondition,
-      ...scopesCondition,
-    },
+    filter: conditions.length > 1 ? { $and: conditions } : conditions[0] || {},
   };
 };
 
@@ -247,6 +280,68 @@ export class ResourcePolicyService {
           filters,
         };
       }
+      case ResourcePolicyResourceType.DEVICE_SELLER: {
+        let deviceSeller;
+        try {
+          const deviceSellerRes = await getDeviceSeller({
+            path: { searchCriteria: resourceId },
+          });
+          deviceSeller = deviceSellerRes.data;
+        } catch (error) {
+          throw new NotFoundException({
+            code: errCodes.DEVICE_SELLER_NOT_FOUND,
+            message: `DeviceSeller ${resourceId} not found.`,
+            details: [
+              {
+                field: "resource",
+                message: `DeviceSeller ${resourceId} not found.`,
+              },
+            ],
+          });
+        }
+        const filters: string[] = [];
+        if (deviceSeller.sellerName) {
+          filters.push(`sellerName:${deviceSeller.sellerName}`);
+        }
+        if (deviceSeller.sellerNo) {
+          filters.push(`sellerNo:${deviceSeller.sellerNo}`);
+        }
+        return {
+          resourceName: deviceSeller.sellerName,
+          filters,
+        };
+      }
+      case ResourcePolicyResourceType.DEVICE_MFR: {
+        let deviceMfr;
+        try {
+          const deviceMfrRes = await getDeviceMfr({
+            path: { searchCriteria: resourceId },
+          });
+          deviceMfr = deviceMfrRes.data;
+        } catch (error) {
+          throw new NotFoundException({
+            code: errCodes.DEVICE_MANUFACTURE_NOT_FOUND,
+            message: `DeviceMfr ${resourceId} not found.`,
+            details: [
+              {
+                field: "resource",
+                message: `DeviceMfr ${resourceId} not found.`,
+              },
+            ],
+          });
+        }
+        const filters: string[] = [];
+        if (deviceMfr.mfrName) {
+          filters.push(`mfrName:${deviceMfr.mfrName}`);
+        }
+        if (deviceMfr.mfrNo) {
+          filters.push(`mfrNo:${deviceMfr.mfrNo}`);
+        }
+        return {
+          resourceName: deviceMfr.mfrName,
+          filters,
+        };
+      }
     }
   }
 
@@ -311,6 +406,8 @@ export class ResourcePolicyService {
       const deviceSeriesIds: string[] = [];
       const productIds: string[] = [];
       const resellerIds: string[] = [];
+      const deviceSellerIds: string[] = [];
+      const deviceMfrIds: string[] = [];
 
       result.forEach((v) => {
         if (v.resourceType === ResourcePolicyResourceType.CHARACTER) {
@@ -323,53 +420,82 @@ export class ResourcePolicyService {
           productIds.push(v.resource);
         } else if (v.resourceType === ResourcePolicyResourceType.RESELLER) {
           resellerIds.push(v.resource);
+        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_SELLER) {
+          deviceSellerIds.push(v.resource);
+        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_MFR) {
+          deviceMfrIds.push(v.resource);
         }
       });
 
-      const [characters, deviceSeries, products, resellers] = await Promise.all(
-        [
-          characterIds.length > 0
-            ? listCharacters({
-                query: {
-                  id: characterIds,
-                  _limit: characterIds.length,
-                },
-              }).then((response) =>
-                response.response.status === HttpStatus.OK ? response.data : [],
-              )
-            : [],
-          deviceSeriesIds.length > 0
-            ? listDeviceSeries({
-                query: {
-                  id: deviceSeriesIds,
-                  _limit: deviceSeriesIds.length,
-                },
-              }).then((response) =>
-                response.response.status === HttpStatus.OK ? response.data : [],
-              )
-            : [],
-          productIds.length > 0
-            ? listProducts({
-                query: {
-                  id: productIds,
-                  _limit: productIds.length,
-                },
-              }).then((response) =>
-                response.response.status === HttpStatus.OK ? response.data : [],
-              )
-            : [],
-          resellerIds.length > 0
-            ? listReseller({
-                query: {
-                  id: resellerIds,
-                  _limit: resellerIds.length,
-                },
-              }).then((response) =>
-                response.response.status === HttpStatus.OK ? response.data : [],
-              )
-            : [],
-        ],
-      );
+      const [
+        characters,
+        deviceSeries,
+        products,
+        resellers,
+        deviceSellers,
+        deviceMfrs,
+      ] = await Promise.all([
+        characterIds.length > 0
+          ? listCharacters({
+              query: {
+                id: characterIds,
+                _limit: characterIds.length,
+              },
+            }).then((response) =>
+              response.response.status === HttpStatus.OK ? response.data : [],
+            )
+          : [],
+        deviceSeriesIds.length > 0
+          ? listDeviceSeries({
+              query: {
+                id: deviceSeriesIds,
+                _limit: deviceSeriesIds.length,
+              },
+            }).then((response) =>
+              response.response.status === HttpStatus.OK ? response.data : [],
+            )
+          : [],
+        productIds.length > 0
+          ? listProducts({
+              query: {
+                id: productIds,
+                _limit: productIds.length,
+              },
+            }).then((response) =>
+              response.response.status === HttpStatus.OK ? response.data : [],
+            )
+          : [],
+        resellerIds.length > 0
+          ? listReseller({
+              query: {
+                id: resellerIds,
+                _limit: resellerIds.length,
+              },
+            }).then((response) =>
+              response.response.status === HttpStatus.OK ? response.data : [],
+            )
+          : [],
+        deviceSellerIds.length > 0
+          ? listDeviceSellers({
+              query: {
+                id: deviceSellerIds,
+                _limit: deviceSellerIds.length,
+              },
+            }).then((response) =>
+              response.response.status === HttpStatus.OK ? response.data : [],
+            )
+          : [],
+        deviceMfrIds.length > 0
+          ? listDeviceMfrs({
+              query: {
+                id: deviceMfrIds,
+                _limit: deviceMfrIds.length,
+              },
+            }).then((response) =>
+              response.response.status === HttpStatus.OK ? response.data : [],
+            )
+          : [],
+      ]);
 
       return result.map<ResourcePolicyListResult>((v) => {
         const res: ResourcePolicyListResult = v.toObject();
@@ -388,6 +514,14 @@ export class ResourcePolicyService {
         } else if (v.resourceType === ResourcePolicyResourceType.RESELLER) {
           res.reseller = resellers.find(
             (reseller) => reseller.id === v.resource,
+          );
+        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_SELLER) {
+          res.deviceSeller = deviceSellers.find(
+            (deviceSeller) => deviceSeller.id === v.resource,
+          );
+        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_MFR) {
+          res.deviceMfr = deviceMfrs.find(
+            (deviceMfr) => deviceMfr.id === v.resource,
           );
         }
         return res;

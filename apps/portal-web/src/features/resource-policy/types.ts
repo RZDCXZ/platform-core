@@ -1,6 +1,6 @@
 import type {
-  ResourcePolicyListResult,
   CreateResourcePolicyDto,
+  ResourcePolicyListResult,
   UpdateResourcePolicyDto,
 } from "@haivivi/portal-sdk-ts-fetch";
 
@@ -31,7 +31,9 @@ type ResourcePolicyResourceType =
   | "DEVICE_SERIES"
   | "PRODUCT"
   | "RESELLER"
-  | "CHARACTER";
+  | "CHARACTER"
+  | "DEVICE_SELLER"
+  | "DEVICE_MFR";
 
 type ResourcePolicyScopeLevel = "PARTNER";
 
@@ -44,6 +46,8 @@ enum PolicyResourceTypeEnum {
   PRODUCT = "PRODUCT",
   RESELLER = "RESELLER",
   CHARACTER = "CHARACTER",
+  DEVICE_SELLER = "DEVICE_SELLER",
+  DEVICE_MFR = "DEVICE_MFR",
 }
 
 interface ResourcePolicy {
@@ -65,13 +69,13 @@ interface ResourcePolicy {
 }
 
 export type {
-  ResourcePolicy,
-  ResourcePolicyListResult,
   CreateResourcePolicyDto,
   ListResourcePolicyQuery,
-  UpdateResourcePolicyDto,
+  ResourcePolicy,
+  ResourcePolicyListResult,
   ResourcePolicyResourceType,
   ResourcePolicyScopeLevel,
+  UpdateResourcePolicyDto,
 };
 
-export { PolicyScopeLevelEnum, PolicyResourceTypeEnum };
+export { PolicyResourceTypeEnum, PolicyScopeLevelEnum };

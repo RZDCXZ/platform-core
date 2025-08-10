@@ -4,6 +4,8 @@ import { ValidationPipe } from "@nestjs/common";
 import { HttpAdapterHost, NestFactory } from "@nestjs/core";
 import { MicroserviceOptions, Transport } from "@nestjs/microservices";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import { AllExceptionsFilter } from "@repo/shared-module/common/all-exceptions.filter";
+import { exceptionFactory } from "@repo/shared-module/common/exception-factory";
 import { json } from "body-parser";
 import compression from "compression";
 import { SHA256 } from "crypto-js";
@@ -15,8 +17,6 @@ import { MongoErrorsInterceptor } from "src/mongo";
 
 import { AppModule } from "./app.module";
 // import { ByWhoInterceptor } from "./auth/by-who.interceptor";
-import { AllExceptionsFilter } from "./common/all-exceptions.filter";
-import { exceptionFactory } from "./common/exception-factory";
 
 const openapiPath = "openapi.json";
 

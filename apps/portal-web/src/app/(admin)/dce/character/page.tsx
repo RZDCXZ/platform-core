@@ -4,11 +4,11 @@ import { PageTitle } from "@/components/page-title";
 import { settings } from "@/config";
 import { type ListCharactersQuery } from "@/features/character";
 import { parsePaginationParams } from "@/helpers/search";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import {
   listAllCharacters,
-  listAllSeries,
   listAllTags,
   listAllTunedLlm,
   listAllVoices,
@@ -50,7 +50,6 @@ export default async function InfoPage(props: {
   const tunedLlms = (await listAllTunedLlm({})).data ?? [];
 
   const characterRes = await listAllCharacters(toQuery(searchParams));
-  const { data: series } = await listAllSeries();
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -58,21 +57,19 @@ export default async function InfoPage(props: {
         breadCrumbItems={[
           {
             label: "数字内容编辑",
-            active: true,
+            path: routes.apps.dce.index.path,
           },
           {
             label: "角色编辑",
             active: true,
           },
         ]}
-        title="角色编辑"
       />
 
       <CharacterProvider
         characters={characterRes.data?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
-        series={series ?? []}
         sorting={
           lodash.isArray(searchParams.sort)
             ? searchParams.sort[0]

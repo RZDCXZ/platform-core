@@ -11,10 +11,11 @@ import {
   AccessControlModule,
   AiotAccessControlGuard,
 } from "src/access-control";
-import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthModule } from "src/auth";
 import { HelloController } from "src/hello.controller";
 import { ProjectModule, ProjectService } from "src/project";
 
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { settings } from "../src/config/settings";
 
 describe("Access control (e2e)", () => {

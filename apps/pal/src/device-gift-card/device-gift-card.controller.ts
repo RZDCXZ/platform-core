@@ -90,25 +90,25 @@ export class DeviceGiftCardController {
   }
 
   /**
-   * Find DeviceGiftCard by id
+   * Find DeviceGiftCard by id or code
    */
   @ApiOperation({ operationId: "getDeviceGiftCard" })
   @ApiOkResponse({
-    description: "The deviceGiftCard with expected id.",
+    description: "The deviceGiftCard with expected id or code.",
     type: DeviceGiftCard,
   })
-  @Get(":deviceGiftCardId")
-  async get(@Param("deviceGiftCardId") deviceGiftCardId: string) {
+  @Get(":searchCriteria")
+  async get(@Param("searchCriteria") searchCriteria: string) {
     const deviceGiftCard =
-      await this.deviceGiftCardService.get(deviceGiftCardId);
+      await this.deviceGiftCardService.getByIdOrCode(searchCriteria);
     if (!deviceGiftCard)
       throw new NotFoundException({
         code: errCodes.DEVICE_GIFT_CARD_NOT_FOUND,
-        message: `DeviceGiftCard ${deviceGiftCardId} not found.`,
+        message: `DeviceGiftCard ${searchCriteria} not found.`,
         details: [
           {
-            field: "deviceGiftCardId",
-            message: `DeviceGiftCard ${deviceGiftCardId} not found.`,
+            field: "searchCriteria",
+            message: `DeviceGiftCard ${searchCriteria} not found.`,
           },
         ],
       });
@@ -123,9 +123,9 @@ export class DeviceGiftCardController {
     description: "The deviceGiftCard updated.",
     type: DeviceGiftCard,
   })
-  @Patch(":deviceGiftCardId")
+  @Patch(":searchCriteria")
   async update(
-    @Param("deviceGiftCardId") deviceGiftCardId: string,
+    @Param("searchCriteria") searchCriteria: string,
     @Body() updateDto: UpdateDeviceGiftCardDto,
   ) {
     const { campaignId } = updateDto;
@@ -144,18 +144,18 @@ export class DeviceGiftCardController {
         });
     }
 
-    const deviceGiftCard = await this.deviceGiftCardService.update(
-      deviceGiftCardId,
+    const deviceGiftCard = await this.deviceGiftCardService.updateByIdOrCode(
+      searchCriteria,
       updateDto,
     );
     if (!deviceGiftCard)
       throw new NotFoundException({
         code: errCodes.DEVICE_GIFT_CARD_NOT_FOUND,
-        message: `DeviceGiftCard ${deviceGiftCardId} not found.`,
+        message: `DeviceGiftCard ${searchCriteria} not found.`,
         details: [
           {
-            field: "deviceGiftCardId",
-            message: `DeviceGiftCard ${deviceGiftCardId} not found.`,
+            field: "searchCriteria",
+            message: `DeviceGiftCard ${searchCriteria} not found.`,
           },
         ],
       });
@@ -168,8 +168,8 @@ export class DeviceGiftCardController {
   @ApiOperation({ operationId: "deleteDeviceGiftCard" })
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete(":deviceGiftCardId")
-  async delete(@Param("deviceGiftCardId") deviceGiftCardId: string) {
-    await this.deviceGiftCardService.delete(deviceGiftCardId);
+  @Delete(":searchCriteria")
+  async delete(@Param("searchCriteria") searchCriteria: string) {
+    await this.deviceGiftCardService.deleteByIdOrCode(searchCriteria);
   }
 }

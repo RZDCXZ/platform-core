@@ -60,7 +60,7 @@ export const cookPortalWebsiteConfig = async () => {
     },
     {
       icon: faker.image.avatar(),
-      name: '数字内容企业访问权限管理',
+      name: '企业访问权限管理',
       notes: 'Digital Contents Partner Access Management',
       appId: 'com.haivivi.digital_contents_partner_access_management',
       appPermId: 'hvv.dcpam',
@@ -110,6 +110,15 @@ export const cookPortalWebsiteConfig = async () => {
       appId: 'com.haivivi.digital_contents_assessment',
       appPermId: 'hvv.dca',
       runParams: '/dca/pending-review',
+      showInList: true,
+    },
+    {
+      icon: faker.image.avatar(),
+      name: '设备入网管理',
+      notes: 'Device License Management',
+      appId: 'com.haivivi.device_license_management',
+      appPermId: 'hvv.plms',
+      runParams: '/dlm/license',
       showInList: true,
     },
   ];

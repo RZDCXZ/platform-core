@@ -1,0 +1,103 @@
+"use client";
+import {
+  getFormattedPhoneNumber,
+  toFriendlyTimeFormat,
+  ymdhms,
+} from "@repo/ts-utils/helpers";
+import { PackageOpen } from "lucide-react";
+import Link from "next/link";
+
+import { AccountSearchUserInfoType } from "@/app/(admin)/sn-lookup/action";
+import { useSnLookup } from "@/app/(admin)/sn-lookup/use-sn-lookup";
+import {
+  Description,
+  DescriptionContent,
+  DescriptionItem,
+  DescriptionTitle,
+} from "@/components/description";
+import { Badge } from "@/components/ui/badge";
+import { routes } from "@/lib/route";
+
+import { ContentCard } from "./content.card";
+
+function UserInfoCard({ info }: { info?: AccountSearchUserInfoType }) {
+  const { addSnHistory } = useSnLookup();
+  return (
+    <ContentCard>
+      <Description>
+        <DescriptionTitle
+          className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
+          title="用户信息"
+        />
+        {info ? (
+          <DescriptionContent className="flex flex-col gap-6 p-5">
+            <DescriptionItem label="注册时间">
+              {info?.user?.createAt
+                ? toFriendlyTimeFormat(info.user.createAt)
+                : "-"}
+            </DescriptionItem>
+            <DescriptionItem label="手机号">
+              {getFormattedPhoneNumber({
+                dialingPrefix: info?.user?.dialingPrefix,
+                phone: info?.user?.phone,
+              })}
+            </DescriptionItem>
+            <DescriptionItem label="虚拟设备总数">
+              {info.virtualDeviceCount}
+            </DescriptionItem>
+            <DescriptionItem label="拥有设备">
+              {info.gears && info.gears.length ? (
+                <div>
+                  {info.gears.map((gear) => (
+                    <Link
+                      key={gear.id}
+                      className="text-primary"
+                      href={routes.apps.snLookup.sn.baseInfo.path(gear.sn)}
+                      onClick={() => addSnHistory(gear.sn)}
+                    >
+                      {gear.sn}
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                "-"
+              )}
+            </DescriptionItem>
+            <DescriptionItem label="GTM标签">
+              {info?.membership?.gtmLabels &&
+              info.membership.gtmLabels.length ? (
+                <div className="flex flex-wrap items-center justify-start gap-2">
+                  {info.membership.gtmLabels.map((label) => (
+                    <Badge key={label} className="text-primary bg-primary/10">
+                      {label}
+                    </Badge>
+                  ))}
+                </div>
+              ) : (
+                "-"
+              )}
+            </DescriptionItem>
+            <DescriptionItem label="会员有效期">
+              {info?.membership?.expireAt
+                ? ymdhms(info?.membership?.expireAt)
+                : "-"}
+            </DescriptionItem>
+            <DescriptionItem label="会员注册 IP">
+              {info?.user?.registerIp || "-"}
+            </DescriptionItem>
+            <DescriptionItem label="实名制">
+              {info?.user?.identity?.verified ? "是" : "否"}
+            </DescriptionItem>
+          </DescriptionContent>
+        ) : (
+          <div className="text-foreground/60 gap-4.5 min-h-75 flex flex-col items-center justify-center">
+            <PackageOpen size={24} />
+            暂无数据
+          </div>
+        )}
+      </Description>
+    </ContentCard>
+  );
+}
+
+export { UserInfoCard };

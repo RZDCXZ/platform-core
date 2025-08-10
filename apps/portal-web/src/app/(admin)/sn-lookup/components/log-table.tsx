@@ -24,6 +24,7 @@ function LogTable() {
         sorting={sorting}
         total={10}
         className="min-h-0 flex-1"
+        showTotal={false}
       />
     </NakedCard>
   );

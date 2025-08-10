@@ -25,20 +25,22 @@ export function AppListCard({ className, apps }: AppListCardProps) {
     >
       <CardContent className="p-0! grid grid-cols-3 gap-y-8 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7">
         {apps.map((app) => (
-          <Link
+          <div
             className="flex w-full flex-col items-center justify-start gap-2"
-            href={app.runParams}
             key={app.appId}
           >
-            <div className="bg-primary flex size-[72px] items-center justify-center overflow-hidden rounded-[20px]">
+            <Link
+              className="bg-primary flex size-[72px] items-center justify-center overflow-hidden rounded-[20px]"
+              href={app.runParams}
+            >
               <div className="relative size-full">
                 <Image alt={app.name} src={app.icon} fill objectFit="cover" />
               </div>
-            </div>
+            </Link>
             <p className="w-full max-w-[136px] text-center text-sm leading-5">
               {app.name}
             </p>
-          </Link>
+          </div>
         ))}
       </CardContent>
     </Card>

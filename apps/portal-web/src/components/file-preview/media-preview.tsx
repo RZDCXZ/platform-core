@@ -1,11 +1,16 @@
-import Plyr from "plyr-react";
+import Plyr, { type PlyrOptions } from "plyr-react";
 
 import { getFileTypeFromFile, getThumbnailUrl } from "./helpers.ts";
 import { FileTypes } from "./types.ts";
 
 import "./media-preview.css";
 
-export function MediaPreview({ file }: { file: string | Blob }) {
+interface MediaPreviewProps {
+  file: string | Blob;
+  options?: PlyrOptions;
+}
+
+export function MediaPreview({ file, options }: MediaPreviewProps) {
   const fileType = getFileTypeFromFile(file);
   return (
     <div className="flex w-full items-center justify-center">
@@ -19,6 +24,7 @@ export function MediaPreview({ file }: { file: string | Blob }) {
               },
             ],
           }}
+          options={options}
         />
       </div>
     </div>

@@ -23,7 +23,7 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { ByWhoInterceptor } from "src/auth/by-who.interceptor";
+import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { errCodes } from "src/common";
 import { DeviceLogType } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";

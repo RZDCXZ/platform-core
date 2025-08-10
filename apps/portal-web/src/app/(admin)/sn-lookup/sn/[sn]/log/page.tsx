@@ -24,9 +24,11 @@ async function SnLogPage(props: {
   const searchParams = await props.searchParams;
   const params = await props.params;
   const { data: gearId } = await getGearIdBySn(params.sn);
-  const { data: { logsWithContent, localDateTime } = { logsWithContent: [] } } =
+  const { data: { deviceLogs, localDateTime } = { deviceLogs: [] } } =
     await listLogsAction({
-      ...toLogQuery(searchParams, gearId),
+      ...toLogQuery(searchParams, {
+        gearId: gearId
+      }),
       sn: params.sn,
     });
 
@@ -40,14 +42,13 @@ async function SnLogPage(props: {
           },
           {
             label: `设备 ${params.sn.slice(-6)}`,
-            active: true,
+            path: routes.apps.snLookup.sn.baseInfo.path(params.sn),
           },
           {
             label: "日志",
             active: true,
           },
         ]}
-        title={`设备 SN: ${params.sn}`}
       />
 
       <div className="flex min-h-0 flex-1 flex-col gap-y-6">
@@ -78,7 +79,7 @@ async function SnLogPage(props: {
           adminWebEndpoint={settings.adminWeb.endpoint}
           gearId={gearId}
           localDateTime={localDateTime}
-          logsWithContent={logsWithContent}
+          deviceLogs={deviceLogs}
         >
           <div className="flex min-h-0 flex-1 flex-col gap-y-6">
             <LogFilter />

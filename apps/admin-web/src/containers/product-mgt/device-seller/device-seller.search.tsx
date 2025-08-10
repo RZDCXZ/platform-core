@@ -1,6 +1,7 @@
 import { Input } from 'antd';
 
 import { SearchFormItem } from 'src/components/antd/search-form';
+import { LicenseTypeSelect } from 'src/features/device-seller';
 import { validateMongoId } from 'src/lib/validate';
 
 export const deviceSellerSearchItems: SearchFormItem[] = [
@@ -19,5 +20,10 @@ export const deviceSellerSearchItems: SearchFormItem[] = [
     label: '编号',
     name: 'sellerNo',
     element: <Input placeholder="请输入销售渠道编号" allowClear />,
+  },
+  {
+    label: '许可证类型',
+    name: 'licenseType',
+    element: <LicenseTypeSelect mode="multiple" />,
   },
 ];

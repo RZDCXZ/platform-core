@@ -7,7 +7,7 @@ import { styled } from 'styled-components';
 
 import EditModal, { EditFormItem, EditModalInput } from 'src/components/edit-modal';
 import ErrorBoundary from 'src/components/error-boundary';
-import { CommonUploader } from 'src/components/uploader/CommonUploader';
+import { CommonUploader } from 'src/components/uploader/common-uploader';
 import { CharacterSelect, PresetPromptsSelect } from 'src/features/character';
 import { ChatTopicSelect } from 'src/features/chat-topic';
 import { GenderRadio } from 'src/features/gender';
@@ -180,11 +180,11 @@ const VirtualDeviceEditorPage: React.FC = () => {
           <Form.Item label="与儿童关系" name={['child', 'relationship']}>
             <FamilyMemberRelationshipSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="回复使用的语言" name={['chatSettings', 'replyLanguage']}>
-            <Input placeholder="请输入回复使用的语言" />
+          <Form.Item label="回复使用语言" name={['chatSettings', 'replyLanguage']}>
+            <Input placeholder="请输入回复使用语言" />
           </Form.Item>
           <Form.Item
-            label="回复的速度系数"
+            label="回复速度系数"
             name={['chatSettings', 'replySpeedFactor']}
             normalize={(value) => (value === '' || value == null ? undefined : value)} // 将空值转为 undefined
             // rules={[
@@ -197,19 +197,19 @@ const VirtualDeviceEditorPage: React.FC = () => {
           >
             <Input placeholder="请输入速度系数" />
           </Form.Item>
-          <Form.Item label="自动检索互联网" name={['chatSettings', 'automaticSearchInternet']}>
+          <Form.Item label="连网搜索开启状态" name={['chatSettings', 'automaticSearchInternet']}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="语音可以点播音频" name={['chatSettings', 'voicePlayAudio']}>
+          <Form.Item label="语音点播音频" name={['chatSettings', 'voicePlayAudio']}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="语音可以点播专辑" name={['chatSettings', 'voicePlayAlbum']}>
+          <Form.Item label="语音点播专辑" name={['chatSettings', 'voicePlayAlbum']}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="语音可以切换角色" name={['chatSettings', 'voiceSwitchCharacter']}>
+          <Form.Item label="语音切换角色" name={['chatSettings', 'voiceSwitchCharacter']}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="语音可以切换聊天主题" name={['chatSettings', 'voiceSwitchChatTopic']}>
+          <Form.Item label="语音切换聊天主题" name={['chatSettings', 'voiceSwitchChatTopic']}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
           <Form.Item label="语音控制设备" name={['chatSettings', 'voiceControlDevice']}>
@@ -221,7 +221,7 @@ const VirtualDeviceEditorPage: React.FC = () => {
           <Form.Item label="咿呀学语模式" name={['chatSettings', 'babblingMode']}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="语音自动更新使用者的信息" name={['chatSettings', 'autoUpdateSpeakerInfo']}>
+          <Form.Item label="语音自动更新使用者信息" name={['chatSettings', 'autoUpdateSpeakerInfo']}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
           <Form.Item label="不生成周报" name={['privacySettings', 'notGenerateWeeklyReport']}>

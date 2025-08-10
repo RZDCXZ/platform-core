@@ -3,13 +3,12 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
-import type { SortingState } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import type { MyInfo } from "@/features/auth";
 import type { Namespace } from "@/features/namespace";
 import type { User } from "@/features/user";
-import { generateQueryString, sortingStateToString } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
 import { permissions, routes, checkPermission } from "@/lib/route";
 
@@ -48,37 +47,17 @@ const useHook = ({
     [filterNs, namespaces],
   );
 
-  // 处理分页变化
-  const handlePageChange = (index: number, size: number) => {
-    const currentNs = searchParams.get("ns") || undefined;
-    const currentNsScope = searchParams.get("nsScope") || undefined;
-    const currentShowSub = searchParams.get("showSub") || undefined;
-    const queryString = generateQueryString({
-      ns: currentNs,
-      nsScope: currentNsScope,
-      showSub: currentShowSub,
-      pageIndex: index,
-      pageSize: size,
-      sort: sorting,
-    });
-    router.push(`${pathname}?${queryString}`);
-  };
-
-  // 处理排序变化
-  const handleSortChange = (sortingState: SortingState) => {
-    const currentNs = searchParams.get("ns") || undefined;
-    const currentNsScope = searchParams.get("nsScope") || undefined;
-    const currentShowSub = searchParams.get("showSub") || undefined;
-    const queryString = generateQueryString({
-      ns: currentNs,
-      nsScope: currentNsScope,
-      showSub: currentShowSub,
-      pageIndex: 0,
-      pageSize,
-      sort: sortingStateToString(sortingState),
-    });
-    router.push(`${pathname}?${queryString}`);
-  };
+  // 使用 useSearchList hook 处理分页和排序
+  const searchList = useSearchList({
+    defaultValues: {
+      ns: searchParams.get("ns") || undefined,
+      nsScope: searchParams.get("nsScope") || undefined,
+      showSub: searchParams.get("showSub") || undefined,
+    },
+    pageSize,
+    pageIndex,
+    sorting,
+  });
 
   const [userToBeDelete, setUserToBeDelete] = useState<User>();
 
@@ -191,12 +170,12 @@ const useHook = ({
     canCreate,
     canDelete,
     canView,
-    handlePageChange,
-    handleSortChange,
+    handlePageChange: searchList.handlePageChange,
+    handleSortChange: searchList.handleSortChange,
     total,
-    pageIndex,
-    pageSize,
-    sorting,
+    pageIndex: searchList.pageIndex,
+    pageSize: searchList.pageSize,
+    sorting: searchList.sorting,
   };
 };
 

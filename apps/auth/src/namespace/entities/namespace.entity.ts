@@ -10,7 +10,7 @@ import {
 } from "class-validator";
 import { Document } from "mongoose";
 
-import { IsNs as IsNskey, IsRegExp } from "src/common/validate";
+import { IsNs as IsNskey, IsRegExp } from "@repo/shared-module/common/validate";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 

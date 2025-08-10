@@ -6,7 +6,7 @@ import styled from 'styled-components';
 import DetailLayout, { OperatorProps } from 'src/components/detail-layout';
 import ErrorBoundary from 'src/components/error-boundary';
 import { InfoDescriptions } from 'src/components/info-descriptions';
-import { useDeviceSeller } from 'src/features/device-seller';
+import { toLicenseTypeText, useDeviceSeller } from 'src/features/device-seller';
 import { ymdhms } from 'src/lib/lang/time';
 
 const DeviceSellerInfoPage = () => {
@@ -52,6 +52,9 @@ const DeviceSellerInfoPage = () => {
           <Descriptions.Item label="销售渠道 ID">{deviceSeller?.id}</Descriptions.Item>
           <Descriptions.Item label="销售渠道名">{deviceSeller?.sellerName}</Descriptions.Item>
           <Descriptions.Item label="销售渠道编号"> {deviceSeller?.sellerNo}</Descriptions.Item>
+          <Descriptions.Item label="许可证类型">
+            {toLicenseTypeText(deviceSeller?.licenseType)}
+          </Descriptions.Item>
         </InfoDescriptions>
       </Card>
     </PageBox>

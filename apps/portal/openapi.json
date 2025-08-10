@@ -1,5 +1,5 @@
 {
-  "hash": "ce177a21ade330b28593940f1c1b24196f745233a28532af74cc244346049154",
+  "hash": "f31782bb89158ce964c7feaa3eb946e3cbdf0fa5999652448b126a5c32260f90",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -324,6 +324,126 @@
         "description": "List partners",
         "parameters": [
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -335,18 +455,6 @@
                 "-updateAt"
               ],
               "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
             }
           },
           {
@@ -418,114 +526,6 @@
             "in": "query",
             "description": "企业联系人/联系方式",
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_count",
-            "required": false,
-            "in": "query",
-            "description": "是否查询总数",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "createAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
               "type": "string"
             }
           }
@@ -708,47 +708,15 @@
         "description": "List resource labels",
         "parameters": [
           {
-            "name": "_sort",
+            "name": "id",
             "required": false,
             "in": "query",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "partnerId",
-            "required": false,
-            "in": "query",
-            "description": "合作伙伴id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "key",
-            "required": false,
-            "in": "query",
-            "description": "标签 key",
+            "description": "按id筛选",
             "schema": {
               "type": "array",
               "items": {
                 "type": "string"
               }
-            }
-          },
-          {
-            "name": "name",
-            "required": false,
-            "in": "query",
-            "description": "标签名称",
-            "schema": {
-              "type": "string"
             }
           },
           {
@@ -813,7 +781,7 @@
             "name": "createAt_lte",
             "required": false,
             "in": "query",
-            "description": "更新时间小于等于该时间",
+            "description": "创建时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -856,6 +824,50 @@
             "description": "更新时间小于等于该时间",
             "schema": {
               "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "partnerId",
+            "required": false,
+            "in": "query",
+            "description": "合作伙伴id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "required": false,
+            "in": "query",
+            "description": "标签 key",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "标签名称",
+            "schema": {
               "type": "string"
             }
           }
@@ -1038,6 +1050,126 @@
         "description": "List resources",
         "parameters": [
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -1049,18 +1181,6 @@
                 "-updateAt"
               ],
               "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
             }
           },
           {
@@ -1145,114 +1265,6 @@
               "items": {
                 "type": "string"
               }
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_count",
-            "required": false,
-            "in": "query",
-            "description": "是否查询总数",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "createAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
             }
           }
         ],
@@ -1443,104 +1455,15 @@
             }
           },
           {
-            "name": "_sort",
+            "name": "id",
             "required": false,
             "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt",
-                "displayOrder",
-                "-displayOrder"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "title_like",
-            "required": false,
-            "in": "query",
-            "description": "title 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "filters",
-            "required": false,
-            "in": "query",
-            "description": "filters数组的过滤条件，mongodb查询语句的json字符串",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "scopes",
-            "required": false,
-            "in": "query",
-            "description": "scopes查询，每个元素格式为scopeLevel:scope",
+            "description": "按id筛选",
             "schema": {
               "type": "array",
               "items": {
                 "type": "string"
               }
-            }
-          },
-          {
-            "name": "displayOrder_gt",
-            "required": false,
-            "in": "query",
-            "description": "排序值大于",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "displayOrder_gte",
-            "required": false,
-            "in": "query",
-            "description": "排序值大于等于",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "displayOrder_lt",
-            "required": false,
-            "in": "query",
-            "description": "排序值小于",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "displayOrder_lte",
-            "required": false,
-            "in": "query",
-            "description": "排序值小于等于",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "populate",
-            "required": false,
-            "in": "query",
-            "description": "是否对resource进行populate",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "resource",
-            "required": false,
-            "in": "query",
-            "description": "资源",
-            "schema": {
-              "type": "string"
             }
           },
           {
@@ -1605,7 +1528,7 @@
             "name": "createAt_lte",
             "required": false,
             "in": "query",
-            "description": "更新时间小于等于该时间",
+            "description": "创建时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -1648,6 +1571,119 @@
             "description": "更新时间小于等于该时间",
             "schema": {
               "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "description": "title 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filters",
+            "required": false,
+            "in": "query",
+            "description": "filters数组的过滤条件，mongodb查询语句的json字符串",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scopes",
+            "required": false,
+            "in": "query",
+            "description": "scopes查询，每个元素格式为scopeLevel:scope",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "resources",
+            "required": false,
+            "in": "query",
+            "description": "resources 查询，每个元素格式为resourceType:resource",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值大于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "displayOrder_gte",
+            "required": false,
+            "in": "query",
+            "description": "排序值大于等于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "displayOrder_lt",
+            "required": false,
+            "in": "query",
+            "description": "排序值小于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "displayOrder_lte",
+            "required": false,
+            "in": "query",
+            "description": "排序值小于等于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "populate",
+            "required": false,
+            "in": "query",
+            "description": "是否对resource进行populate",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "resource",
+            "required": false,
+            "in": "query",
+            "description": "资源",
+            "schema": {
               "type": "string"
             }
           }
@@ -1860,26 +1896,15 @@
         "description": "List sync records",
         "parameters": [
           {
-            "name": "_sort",
+            "name": "id",
             "required": false,
             "in": "query",
+            "description": "按id筛选",
             "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "partnerId",
-            "required": false,
-            "in": "query",
-            "description": "合作伙伴id",
-            "schema": {
-              "type": "string"
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -1944,7 +1969,7 @@
             "name": "createAt_lte",
             "required": false,
             "in": "query",
-            "description": "更新时间小于等于该时间",
+            "description": "创建时间小于等于该时间",
             "schema": {
               "format": "date-time",
               "type": "string"
@@ -1987,6 +2012,29 @@
             "description": "更新时间小于等于该时间",
             "schema": {
               "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "partnerId",
+            "required": false,
+            "in": "query",
+            "description": "合作伙伴id",
+            "schema": {
               "type": "string"
             }
           }
@@ -2169,6 +2217,126 @@
         "description": "List digitalContentDrafts",
         "parameters": [
           {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "type",
             "required": false,
             "in": "query",
@@ -2249,114 +2417,6 @@
             "in": "query",
             "description": "数字内容名称",
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_count",
-            "required": false,
-            "in": "query",
-            "description": "是否查询总数",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "createAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
               "type": "string"
             }
           }
@@ -2589,6 +2649,327 @@
           }
         ]
       }
+    },
+    "/portal/v1/license-import-records": {
+      "post": {
+        "operationId": "createLicenseImportRecord",
+        "summary": "",
+        "description": "Create license import record",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLicenseImportRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create license import record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LicenseImportRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "license-import-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listLicenseImportRecord",
+        "summary": "",
+        "description": "List license import records",
+        "parameters": [
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "partnerId",
+            "required": false,
+            "in": "query",
+            "description": "合作伙伴id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List license import records.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LicenseImportRecord"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "license-import-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/license-import-records/{recordId}": {
+      "get": {
+        "operationId": "getLicenseImportRecord",
+        "summary": "",
+        "description": "Find license import record by id",
+        "parameters": [
+          {
+            "name": "recordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get license import record by id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LicenseImportRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "license-import-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateLicenseImportRecord",
+        "summary": "",
+        "description": "Update license import record",
+        "parameters": [
+          {
+            "name": "recordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLicenseImportRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update license import record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LicenseImportRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "license-import-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteLicenseImportRecord",
+        "summary": "",
+        "description": "Delete license import record",
+        "parameters": [
+          {
+            "name": "recordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "license-import-record"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -2622,18 +3003,6 @@
       "PortalBaseInfo": {
         "type": "object",
         "properties": {
-          "logo": {
-            "type": "string",
-            "description": "Logo"
-          },
-          "contactNum": {
-            "type": "string",
-            "description": "联系电话"
-          },
-          "welcomeMessage": {
-            "type": "string",
-            "description": "欢迎语"
-          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -2655,12 +3024,24 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
+          },
+          "logo": {
+            "type": "string",
+            "description": "Logo"
+          },
+          "contactNum": {
+            "type": "string",
+            "description": "联系电话"
+          },
+          "welcomeMessage": {
+            "type": "string",
+            "description": "欢迎语"
           }
         },
         "required": [
+          "id",
           "contactNum",
-          "welcomeMessage",
-          "id"
+          "welcomeMessage"
         ]
       },
       "UpsertPortalBaseInfoDto": {
@@ -2708,12 +3089,6 @@
       "PortalMenu": {
         "type": "object",
         "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PortalMenuItem"
-            }
-          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -2735,11 +3110,17 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PortalMenuItem"
+            }
           }
         },
         "required": [
-          "items",
-          "id"
+          "id",
+          "items"
         ]
       },
       "UpsertPortalMenuDto": {
@@ -2759,12 +3140,6 @@
       "PortalAd": {
         "type": "object",
         "properties": {
-          "images": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -2786,11 +3161,17 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
-          "images",
-          "id"
+          "id",
+          "images"
         ]
       },
       "UpsertPortalAdDto": {
@@ -2845,12 +3226,6 @@
       "PortalAppList": {
         "type": "object",
         "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PortalApp"
-            }
-          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -2872,11 +3247,17 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PortalApp"
+            }
           }
         },
         "required": [
-          "items",
-          "id"
+          "id",
+          "items"
         ]
       },
       "UpsertPortalAppListDto": {
@@ -3039,6 +3420,28 @@
       "Partner": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
           "name": {
             "type": "string",
             "description": "名称"
@@ -3086,35 +3489,13 @@
                 "$ref": "#/components/schemas/SyncConfigWdtWeiWaiXuLie"
               }
             ]
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
           }
         },
         "required": [
+          "id",
           "name",
           "loginNsKey",
-          "loginEmailDomain",
-          "id"
+          "loginEmailDomain"
         ]
       },
       "UpdatePartnerDto": {
@@ -3201,6 +3582,28 @@
       "ResourceLabel": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
           "key": {
             "type": "string",
             "description": "key"
@@ -3228,35 +3631,13 @@
                 "$ref": "#/components/schemas/Partner"
               }
             ]
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
           }
         },
         "required": [
+          "id",
           "name",
           "resourceCount",
-          "partner",
-          "id"
+          "partner"
         ]
       },
       "UpdateResourceLabelDto": {
@@ -3322,6 +3703,28 @@
       "Resource": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
           "name": {
             "type": "string",
             "description": "资源名称"
@@ -3352,35 +3755,13 @@
           "key": {
             "type": "string",
             "description": "key"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
           }
         },
         "required": [
+          "id",
           "name",
           "url",
-          "partner",
-          "id"
+          "partner"
         ]
       },
       "UpdateResourceDto": {
@@ -3428,7 +3809,9 @@
           "DEVICE_SERIES",
           "PRODUCT",
           "RESELLER",
-          "CHARACTER"
+          "CHARACTER",
+          "DEVICE_SELLER",
+          "DEVICE_MFR"
         ]
       },
       "CreateResourcePolicyDto": {
@@ -3485,6 +3868,28 @@
           "resourceType": {
             "$ref": "#/components/schemas/ResourcePolicyResourceType"
           },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
           "displayName": {
             "type": "string",
             "description": "显示名称"
@@ -3518,39 +3923,17 @@
           "thumbnail": {
             "type": "string",
             "description": "缩略图"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
           }
         },
         "required": [
           "scopeLevel",
           "resourceType",
+          "id",
           "displayName",
           "title",
           "scope",
           "resource",
-          "displayOrder",
-          "id"
+          "displayOrder"
         ]
       },
       "ResourcePolicyListResult": {
@@ -3572,6 +3955,12 @@
             "type": "object"
           },
           "reseller": {
+            "type": "object"
+          },
+          "deviceSeller": {
+            "type": "object"
+          },
+          "deviceMfr": {
             "type": "object"
           },
           "id": {
@@ -3742,6 +4131,28 @@
           "status": {
             "$ref": "#/components/schemas/SyncStatus"
           },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
           "input": {
             "type": "string",
             "description": "同步表格"
@@ -3769,36 +4180,14 @@
                 "$ref": "#/components/schemas/Partner"
               }
             ]
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
           }
         },
         "required": [
           "source",
+          "id",
           "input",
           "filename",
-          "partner",
-          "id"
+          "partner"
         ]
       },
       "UpdateERPSyncRecordDto": {
@@ -3935,6 +4324,28 @@
           "type": {
             "$ref": "#/components/schemas/DigitalContentDraftType"
           },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
           "title": {
             "type": "string",
             "description": "数字内容名称"
@@ -3958,34 +4369,12 @@
                 "$ref": "#/components/schemas/AudioTrackMetadata"
               }
             ]
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
           }
         },
         "required": [
           "type",
-          "url",
-          "id"
+          "id",
+          "url"
         ]
       },
       "UpdateDigitalContentDraftDto": {
@@ -4030,6 +4419,156 @@
         "required": [
           "assignTo"
         ]
+      },
+      "CreateLicenseImportRecordDto": {
+        "type": "object",
+        "properties": {
+          "partnerId": {
+            "type": "string",
+            "description": "合作伙伴ID"
+          },
+          "input": {
+            "type": "string",
+            "description": "导入表格"
+          },
+          "filename": {
+            "type": "string",
+            "description": "文件名"
+          }
+        },
+        "required": [
+          "partnerId",
+          "input",
+          "filename"
+        ]
+      },
+      "LicenseImportStatus": {
+        "type": "string",
+        "description": "导入状态",
+        "enum": [
+          "PENDING",
+          "PROCESSING",
+          "SUCCESS",
+          "FAILED"
+        ]
+      },
+      "LicenseImportResultDoc": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "总条数"
+          },
+          "success": {
+            "type": "number",
+            "description": "成功条数"
+          },
+          "failed": {
+            "type": "number",
+            "description": "失败条数"
+          }
+        },
+        "required": [
+          "total",
+          "success",
+          "failed"
+        ]
+      },
+      "LicenseImportRecord": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LicenseImportStatus"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "input": {
+            "type": "string",
+            "description": "导入表格"
+          },
+          "filename": {
+            "type": "string",
+            "description": "文件名"
+          },
+          "result": {
+            "description": "导入结果统计",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LicenseImportResultDoc"
+              }
+            ]
+          },
+          "log": {
+            "type": "string",
+            "description": "导入日志"
+          },
+          "partner": {
+            "description": "合作伙伴",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Partner"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "input",
+          "filename",
+          "partner"
+        ]
+      },
+      "UpdateLicenseImportRecordDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LicenseImportStatus"
+          },
+          "partnerId": {
+            "type": "string",
+            "description": "合作伙伴ID"
+          },
+          "input": {
+            "type": "string",
+            "description": "导入表格"
+          },
+          "filename": {
+            "type": "string",
+            "description": "文件名"
+          },
+          "result": {
+            "description": "导入结果统计",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LicenseImportResultDoc"
+              }
+            ]
+          },
+          "log": {
+            "type": "string",
+            "description": "导入日志"
+          }
+        }
       }
     }
   }

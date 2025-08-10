@@ -30,7 +30,6 @@ async function EditPortalBaseInfoPage() {
           active: true,
         },
       ]}
-      title="编辑基本信息"
       contentClassName="bg-transparent"
     >
       <EditPortalBaseInfoProvider baseInfo={baseInfo}>

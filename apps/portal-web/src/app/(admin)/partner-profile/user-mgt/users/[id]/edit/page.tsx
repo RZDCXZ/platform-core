@@ -41,7 +41,7 @@ async function EditUserPage(props: { params: Promise<{ id: string }> }) {
       breadCrumbItems={[
         {
           label: "我的企业",
-          active: true,
+          path: routes.apps.partnerProfile.info.path,
         },
         {
           label: "用户管理",
@@ -56,7 +56,6 @@ async function EditUserPage(props: { params: Promise<{ id: string }> }) {
           active: true,
         },
       ]}
-      title="编辑用户"
     >
       <EditUserProvider roles={scope?.registerDefaultRoles || []} user={user}>
         <EditUser />

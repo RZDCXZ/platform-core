@@ -305,6 +305,51 @@ describe("ResourceService", () => {
         expect(resource.contentType).not.toMatch(/^image|video\//);
       });
     });
+
+    it("should filter images but exclude GIFs using combined contentType_start and contentType_not_start", async () => {
+      // 创建不同类型的资源
+      await resourceService.create({
+        ...mockResource(),
+        contentType: "image/jpeg",
+      });
+      await resourceService.create({
+        ...mockResource(),
+        contentType: "image/png",
+      });
+      await resourceService.create({
+        ...mockResource(),
+        contentType: "image/gif",
+      });
+      await resourceService.create({
+        ...mockResource(),
+        contentType: "image/webp",
+      });
+      await resourceService.create({
+        ...mockResource(),
+        contentType: "video/mp4",
+      });
+      await resourceService.create({
+        ...mockResource(),
+        contentType: "application/pdf",
+      });
+
+      // 测试图片类型但排除GIF的查询
+      const resources = await resourceService.list({
+        contentType_start: ["image/"],
+        contentType_not_start: ["image/gif"],
+      });
+
+      // 应该返回3个图片资源（jpeg, png, webp），但不包括GIF
+      expect(resources).toHaveLength(3);
+      resources.forEach((resource) => {
+        expect(resource.contentType).toMatch(/^image\//);
+        expect(resource.contentType).not.toBe("image/gif");
+      });
+
+      // 验证返回的具体内容类型
+      const contentTypes = resources.map((r) => r.contentType).sort();
+      expect(contentTypes).toEqual(["image/jpeg", "image/png", "image/webp"]);
+    });
   });
 
   describe("countResource", () => {

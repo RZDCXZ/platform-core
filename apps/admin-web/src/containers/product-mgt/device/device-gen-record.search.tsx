@@ -1,29 +1,30 @@
 import { Input } from 'antd';
 
 import { SearchFormItem } from 'src/components/antd/search-form';
-import { DeviceMfrSelect } from 'src/features/device-mfr';
-import { DeviceSellerSelect } from 'src/features/device-seller';
-import { DeviceSeriesSelect } from 'src/features/device-series';
+import { validateMongoId } from 'src/lib/validate';
 
 export const genRecordSearchItems: SearchFormItem[] = [
   {
-    label: '制造商',
+    label: '制造商Id',
     name: 'mfrId',
-    element: <DeviceMfrSelect placeholder="请选择" allowClear />,
+    element: <Input placeholder="请输入制造商Id" allowClear />,
+    rules: [{ validator: validateMongoId, message: '请输入有效制造商 Id' }],
   },
   {
-    label: '销售渠道',
+    label: '销售渠道Id',
     name: 'sellerId',
-    element: <DeviceSellerSelect placeholder="请选择" allowClear />,
+    element: <Input placeholder="请输入销售渠道Id" allowClear />,
+    rules: [{ validator: validateMongoId, message: '请输入有效销售渠道 Id' }],
   },
   {
-    label: '系列',
+    label: '系列Id',
     name: 'seriesId',
-    element: <DeviceSeriesSelect placeholder="请选择" allowClear />,
+    element: <Input placeholder="请输入系列Id" allowClear />,
+    rules: [{ validator: validateMongoId, message: '请输入有效系列 Id' }],
   },
   {
     label: 'SKU',
     name: 'sku',
-    element: <Input placeholder="请输入SKU" allowClear />,
+    element: <Input placeholder="请输入 SKU" allowClear />,
   },
 ];

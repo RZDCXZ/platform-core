@@ -25,7 +25,8 @@ import {
 } from "@nestjs/swagger";
 import { lodash } from "@repo/ts-utils/lodash";
 
-import { RequestWithPassport } from "src/auth";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+
 import { CharacterService } from "src/character";
 import { ChatTopicService } from "src/chat-topic";
 import { errCodes } from "src/common";
@@ -85,6 +86,7 @@ export class VirtualDeviceController {
     description: "The virtualDevice has been successfully created.",
     type: VirtualDevice,
   })
+  @HttpCode(HttpStatus.CREATED)
   @Post()
   @LogRecord({ type: DeviceLogType.VD_CREATED })
   async create(
@@ -163,24 +165,25 @@ export class VirtualDeviceController {
   }
 
   /**
-   * Find virtualDevice by id
+   * Find virtualDevice by id or digitalId
    */
   @ApiOperation({ operationId: "getVirtualDevice" })
   @ApiOkResponse({
-    description: "The virtualDevice with expected id.",
+    description: "The virtualDevice with expected id or digitalId.",
     type: VirtualDevice,
   })
-  @Get(":virtualDeviceId")
-  async get(@Param("virtualDeviceId") virtualDeviceId: string) {
-    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+  @Get(":searchCriteria")
+  async get(@Param("searchCriteria") searchCriteria: string) {
+    const virtualDevice =
+      await this.virtualDeviceService.getByIdOrDigitalId(searchCriteria);
     if (!virtualDevice)
       throw new NotFoundException({
         code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
-        message: `Virtual device ${virtualDeviceId} not found.`,
+        message: `Virtual device ${searchCriteria} not found.`,
         details: [
           {
-            field: "virtualDeviceId",
-            message: `Virtual device ${virtualDeviceId} not found.`,
+            field: "searchCriteria",
+            message: `Virtual device ${searchCriteria} not found.`,
           },
         ],
       });

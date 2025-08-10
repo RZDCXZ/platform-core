@@ -12,7 +12,7 @@ import {
   ControlledCombobox,
   type ControlledComboboxProps,
 } from "@/components/forms/combobox/controlled-combobox";
-import { Badge } from "@/components/ui/badge";
+import { SmartTagList } from "@/components/smart-tag-list";
 import { cn } from "@/lib/utils";
 
 import { useFieldValidator } from "./use-field-validator";
@@ -146,28 +146,17 @@ export function EditableCellCombobox({
     // 合并选中的选项和新建的选项
     const allSelectedOptions = [...selectedOptionsFromList, ...createdOptions];
 
-    displayContent =
-      renderType === "tag" ? (
-        <div className="flex flex-wrap gap-1">
-          {allSelectedOptions.map((opt) => (
-            <Badge
-              style={{
-                color: opt.color,
-                backgroundColor: opt.color ? `${opt.color}1A` : undefined,
-              }}
-              key={`tag-${opt.value}`}
-            >
-              {opt.label}
-            </Badge>
-          ))}
-        </div>
-      ) : (
-        allSelectedOptions.map((opt) => (
-          <span className="inline-flex w-fit" key={`text-${opt.value}`}>
-            {opt.label};
-          </span>
-        ))
-      );
+    displayContent = (
+      <SmartTagList
+        tags={allSelectedOptions.map((opt) => ({
+          value: opt.value,
+          label: opt.label,
+          color: opt.color,
+        }))}
+        renderType={renderType}
+        className="absolute inset-0 flex items-center px-3"
+      />
+    );
   } else {
     const selectedOption = comboboxProps.options.find((v) => v.value === value);
     const label = selectedOption?.label ?? (value as string);
@@ -206,7 +195,7 @@ export function EditableCellCombobox({
         />
       ) : (
         <div
-          className={`m-2 min-h-[35px] w-full px-2 ${!disableEdit && "hover:cursor-pointer hover:border"} flex flex-wrap items-center gap-2 rounded-[4px]`}
+          className={`relative min-h-[35px] w-full border border-transparent px-3 ${!disableEdit && "hover:border-border hover:cursor-pointer"} flex flex-wrap items-center gap-2 rounded-[4px]`}
           onClick={() => {
             reset();
             setIsEditing(true);

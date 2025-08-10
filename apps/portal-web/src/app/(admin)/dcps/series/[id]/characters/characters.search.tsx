@@ -1,13 +1,14 @@
 "use client";
 
 import { useCharactersInSeries } from "@/app/(admin)/dcps/series/[id]/characters/use-characters";
-import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
+import { FormTagSelect } from "@/features/character";
+import { FormShelfStatusSelect } from "@/features/common/shelf";
 
 function CharactersSearchBarInSeries() {
-  const { reset, handleSearch, filterForm, statusOptions, tagsOptions } =
+  const { reset, handleSearch, filterForm } =
     useCharactersInSeries();
 
   const searchColumns = [
@@ -43,11 +44,10 @@ function CharactersSearchBarInSeries() {
       label: "角色标签",
       name: "tagIds",
       renderComponent: (
-        <FormCombobox
+        <FormTagSelect
           control={filterForm.control}
           multiple
           name="tagIds"
-          options={tagsOptions}
           placeholder="角色标签"
           allowClear
           searchAble
@@ -59,12 +59,10 @@ function CharactersSearchBarInSeries() {
       label: "上下架状态",
       name: "status",
       renderComponent: (
-        <FormCombobox
-          classNames="w-full grow border-0 p-0 text-base"
+        <FormShelfStatusSelect
+          classNames="w-full grow border-0 p-0 text-xs"
           control={filterForm.control}
           name="status"
-          options={statusOptions}
-          placeholder="上下架状态"
           allowClear
         />
       ),

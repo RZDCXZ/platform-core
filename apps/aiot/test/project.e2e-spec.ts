@@ -9,12 +9,13 @@ import { Connection, Types } from "mongoose";
 import request from "supertest";
 
 import { AgentService } from "src/agent";
-import { AuthModule, JwtAuthGuard, JwtPayload } from "src/auth";
+import { AuthModule, JwtPayload } from "src/auth";
 import { CreateGearDto, GearService } from "src/gear";
 import { MongoErrorsInterceptor } from "src/mongo";
 import { CreateProjectDto, ProjectModule, ProjectService } from "src/project";
 import { RedisModule } from "src/redis";
 
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { settings } from "../src/config/settings";
 const mockProject = (key = "key"): CreateProjectDto => ({
   name: faker.lorem.words(),

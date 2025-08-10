@@ -38,7 +38,7 @@ async function EditNamespacePage(props: { params: Promise<{ id: string }> }) {
         breadCrumbItems={[
           {
             label: "我的企业",
-            active: true,
+            path: routes.apps.partnerProfile.info.path,
           },
           {
             label: "用户管理",
@@ -53,7 +53,6 @@ async function EditNamespacePage(props: { params: Promise<{ id: string }> }) {
             active: true,
           },
         ]}
-        title="编辑部门"
       />
       <div className="mt-5">
         <EditNamespaceProvider namespace={namespace}>

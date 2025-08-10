@@ -24,7 +24,6 @@ export const getFileTypeFromFile = (file: string | Blob): FileTypes => {
       return FileTypes.AUDIO;
     } else if (
       file.type === "application/octet-stream" &&
-
       (file as File).name &&
       (file as File).name.endsWith(".riv")
     ) {
@@ -36,7 +35,9 @@ export const getFileTypeFromFile = (file: string | Blob): FileTypes => {
     const isImage = /\.(?:jpg|jpeg|png|gif|bmp|svg|tiff)$/i.test(file);
     const isVideo = /\.(?:mp4|avi|mov|wmv)$/i.test(file);
     const isPdf = /\.pdf$/i.test(file);
-    const isAudio = /\.(?:mp3|wav|ogg|flac)$/i.test(file);
+    const isAudio = /\.(?:mp3|wav|ogg|flac|aac|m4a|amb|opus|m4r|oga)$/i.test(
+      file,
+    );
     const isRive = /\.riv$/i.test(file);
 
     if (isImage) return FileTypes.IMAGE;

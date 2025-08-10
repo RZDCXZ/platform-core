@@ -4,7 +4,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 
 import ErrorBoundary from 'src/components/error-boundary';
-import { deviceSellerApiErrorMap, useDeviceSeller } from 'src/features/device-seller';
+import { deviceSellerApiErrorMap, useDeviceSeller, LicenseTypeSelect } from 'src/features/device-seller';
 import { useApi } from 'src/lib/react-api';
 import { ApiError, passPalApiErrors, pms } from 'src/services';
 
@@ -103,6 +103,11 @@ const DeviceSellerEditorPage = () => {
           </Form.Item>
           <Form.Item label="销售渠道名称" name="sellerName" rules={[{ required: true, message: '请填写销售渠道名称' }]}>
             <Input placeholder="请填写销售渠道名称" />
+          </Form.Item>
+          <Form.Item label="许可证类型" name="licenseType">
+            <LicenseTypeSelect
+              mode="multiple"
+            />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>

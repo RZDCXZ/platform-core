@@ -6,21 +6,22 @@ import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
 import { ScheduleModule } from "@nestjs/schedule";
 import { seconds, ThrottlerModule } from "@nestjs/throttler";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import { RouteLoggerMiddleware } from "@repo/shared-module/common/route-logger.middleware";
 import memcachedStore from "cache-manager-memcached-store";
 import MemCache from "memcache-pp";
 import { ThrottlerStorageRedisService } from "nestjs-throttler-storage-redis";
 
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { AccessControlModule } from "./access-control";
 import { PalappAccessControlGuard } from "./access-control/access-control.guard";
 import { AchievementModule } from "./achievement";
 import { AchievementTypeModule } from "./achievement-type";
 import { AiotClientModule } from "./aiot-client";
-import { AuthModule, JwtAuthGuard } from "./auth";
+import { AuthModule } from "./auth";
 import { AuthClientModule } from "./auth-client";
 import { CharacterModule } from "./character";
 import { ChatTopicModule } from "./chat-topic";
 import { FieldNullMiddleware } from "./common/field-null.middleware";
-import { RouteLoggerMiddleware } from "./common/route-logger.middleware";
 import { settings } from "./config";
 import { FeedbackModule } from "./feedback";
 import { HelloController } from "./hello.controller";
@@ -28,6 +29,7 @@ import { InvitationModule } from "./invitation";
 import { PalClientModule } from "./pal-client";
 import { PlanModule } from "./plan";
 import { PmsClientModule } from "./pms-client";
+import { PodModule } from "./pod";
 import { PresetPromptModule } from "./preset-prompt";
 import { PushClientModule } from "./push-client";
 import { RedisModule } from "./redis";
@@ -39,7 +41,6 @@ import { UserDeviceModule } from "./user-device";
 import { UserFigurineTokenModule } from "./user-figurine-token";
 import { VirtualDeviceModule } from "./virtual-device/virtual-device.module";
 import { VoiceModule } from "./voice";
-
 @Module({
   imports: [
     MongooseModule.forRoot(settings.mongo.url),
@@ -87,6 +88,7 @@ import { VoiceModule } from "./voice";
     PalClientModule,
     AiotClientModule,
     PmsClientModule,
+    PodModule,
     PushClientModule,
     UploaderModule,
     InvitationModule,

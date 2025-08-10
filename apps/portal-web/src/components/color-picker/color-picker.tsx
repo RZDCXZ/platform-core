@@ -24,6 +24,7 @@ export type ColorPickerProps = InputHTMLAttributes<HTMLInputElement> & {
   placeholder?: string;
   onChange?: (color: string) => void;
   onChangeComplete?: (color: string) => void;
+  placement?: "top" | "bottom";
 };
 
 export function ColorPicker({
@@ -36,9 +37,10 @@ export function ColorPicker({
   defaultFormat = "hex",
   showText = false,
   showAlpha = false,
-  placeholder = "请选择颜色",
+  placeholder = "请选择",
   onChange,
   onChangeComplete,
+  placement = "bottom",
 }: ColorPickerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [currentColor, setCurrentColor] = useState(value || defaultValue || "");
@@ -154,7 +156,15 @@ export function ColorPicker({
         ) : null}
       </div>
       {isOpen && !disabled && !readonly ? (
-        <div className="absolute z-10 mt-2" ref={pickerPanelRef}>
+        <div
+          className={cn(
+            "absolute z-10",
+            placement === "bottom"
+              ? "left-0 top-full mt-2"
+              : "bottom-full left-0 mb-2",
+          )}
+          ref={pickerPanelRef}
+        >
           <div className="overflow-hidden rounded bg-white shadow-[0_0_8px_rgba(0,0,0,0.15)]">
             {allowClear ? (
               <div className="flex justify-end border-b p-2">

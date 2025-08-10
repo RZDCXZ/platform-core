@@ -1,4 +1,4 @@
-import { env } from "./env";
+import { env } from "@repo/ts-utils/env";
 
 export const settings = env({
   port: 9527,
@@ -71,5 +71,7 @@ export const settings = env({
     limit: "200kb",
   },
   erpSyncTmp: "erp-sync-tmp",
+  licenseImportTmp: "license-import-tmp",
   erpSyncRecordLogDir: "portal",
+  licenseImportRecordLogDir: "portal",
 });

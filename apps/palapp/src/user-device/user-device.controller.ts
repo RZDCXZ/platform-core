@@ -6,7 +6,7 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 
-import { RequestWithPassport } from "src/auth";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 
 import { PalAppCreateUserDeviceDto } from "./dto/create-user-device.dto";
 import { PalAppUserDevice } from "./entities/user-device.entity";

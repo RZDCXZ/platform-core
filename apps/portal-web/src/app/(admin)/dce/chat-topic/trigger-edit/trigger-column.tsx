@@ -46,17 +46,15 @@ export const getTriggerEditColumns = ({
       />
     ),
   }),
-  columnHelper.accessor("description", {
-    header: "触发器描述",
-    size: 160,
-    cell: ({ cell, row, table }) => (
-      <EditableCellInput
-        columnId="description"
-        rowIndex={row.index}
-        schema={editTriggerInfoSchema.shape.description}
+  columnHelper.accessor("websiteSettings", {
+    header: "触发弹出页内容",
+    size: 100,
+    cell: ({ row, table }) => (
+      <TriggerWebsiteSettingEditCell
+        setting={row.original.websiteSettings}
+        id={row.original.id}
         table={table}
-        updateField={handleUpdate}
-        value={cell.getValue()}
+        handleUpdateWebsiteSettingInfo={handleUpdateWebsiteSettingInfo}
       />
     ),
   }),
@@ -74,15 +72,17 @@ export const getTriggerEditColumns = ({
       />
     ),
   }),
-  columnHelper.accessor("websiteSettings", {
-    header: "触发弹出页内容",
-    size: 100,
-    cell: ({ row, table }) => (
-      <TriggerWebsiteSettingEditCell
-        setting={row.original.websiteSettings}
-        id={row.original.id}
+  columnHelper.accessor("description", {
+    header: "触发器描述",
+    size: 160,
+    cell: ({ cell, row, table }) => (
+      <EditableCellInput
+        columnId="description"
+        rowIndex={row.index}
+        schema={editTriggerInfoSchema.shape.description}
         table={table}
-        handleUpdateWebsiteSettingInfo={handleUpdateWebsiteSettingInfo}
+        updateField={handleUpdate}
+        value={cell.getValue()}
       />
     ),
   }),

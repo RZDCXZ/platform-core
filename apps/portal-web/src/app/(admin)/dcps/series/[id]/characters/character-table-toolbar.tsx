@@ -1,5 +1,6 @@
 import { type Table } from "@tanstack/react-table";
 import { ArrowUpDown, Download, Upload } from "lucide-react";
+import { useMemo } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
@@ -9,22 +10,36 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { type Character } from "@/features/character";
+import { ShelfStatus } from "@/features/common/shelf";
 import { permissions } from "@/lib/route";
 
 import { useCharactersInSeries } from "./use-characters";
-
 interface CharacterToolbarProps {
   table?: Table<Character>;
   pagination?: React.ReactNode;
 }
 export function CharacterTableToolbar({ pagination }: CharacterToolbarProps) {
   const {
-    isAllListed,
+    characters,
     showAllAccessPolicyOperation,
-    isAllUnlisted,
     setShowSortCharacterModal,
-    listedCount,
   } = useCharactersInSeries();
+
+  const isAllListed = useMemo(() => {
+    if (!characters.length) return true;
+    return characters.every((character) => character.accessPolicy);
+  }, [characters]);
+
+  const isAllUnlisted = useMemo(() => {
+    if (!characters.length) return true;
+    return characters.every((character) => !character.accessPolicy);
+  }, [characters]);
+
+  const listedCount = useMemo(
+    () => characters.filter((character) => character.accessPolicy).length,
+    [characters],
+  );
+
   return (
     <div className="bg-card border-border-table flex items-center justify-between border-b-[0.5px] p-4">
       <div className="flex items-center justify-center gap-3">
@@ -34,7 +49,7 @@ export function CharacterTableToolbar({ pagination }: CharacterToolbarProps) {
             variant="outline"
             disabled={isAllListed}
             onClick={() => {
-              showAllAccessPolicyOperation("put");
+              showAllAccessPolicyOperation(ShelfStatus.LIST);
             }}
             size="sm"
           >
@@ -46,7 +61,7 @@ export function CharacterTableToolbar({ pagination }: CharacterToolbarProps) {
             variant="outline"
             disabled={isAllUnlisted}
             onClick={() => {
-              showAllAccessPolicyOperation("remove");
+              showAllAccessPolicyOperation(ShelfStatus.UNLIST);
             }}
             size="sm"
           >

@@ -23,8 +23,9 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { RequestWithPassport } from "src/auth";
-import { ByWhoInterceptor } from "src/auth/by-who.interceptor";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+
+import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { errCodes } from "src/common";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
 import { CreateDeviceLogUftChanedDto } from "src/device-log/dto/create-device-log-uft-chaned.dto";

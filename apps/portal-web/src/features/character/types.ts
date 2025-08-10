@@ -1,3 +1,5 @@
+import { ShelfStatus } from "@/features/common/shelf";
+
 import type { Gender, Person } from "@haivivi/pal-sdk-ts-fetch";
 import type { AccessPolicy } from "src/features/access-policy";
 import type { ResourcePolicy } from "src/features/resource-policy";
@@ -224,11 +226,13 @@ interface CharacterWithResourcePolicy extends Character {
 interface ListCharacterWithAccessPolicyQuery extends ListCharactersQuery {
   scope?: string[];
   status?: string; // 上下架状态
+  chatTopicIds?: string[]; // 已配置聊天主题
+  voiceIds?: string[]; // 已配置声音
 }
 
 interface ListCharacterWithResourcePolicyQuery extends ListCharactersQuery {
   scope?: string[];
-  status?: string; // 上下架状态
+  status?: ShelfStatus; // 上下架状态
 }
 
 interface ListCharacterByPolicyQuery {

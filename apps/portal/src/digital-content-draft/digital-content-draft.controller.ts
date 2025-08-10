@@ -23,7 +23,7 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { ByWhoInterceptor } from "src/auth";
+import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { errCodes } from "src/common";
 
 import { DigitalContentDraftService } from "./digital-content-draft.service";

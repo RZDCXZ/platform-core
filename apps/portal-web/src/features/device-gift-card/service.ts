@@ -5,7 +5,7 @@ import type { IResponsePaginated } from "@/types/actions";
 
 import { toDeviceGiftCard } from "./dto";
 
-import type { ListDeviceGiftCardsQuery, DeviceGiftCard } from "./type";
+import type { ListDeviceGiftCardsQuery, DeviceGiftCard, GetDeviceGiftCardData } from "./type";
 
 export async function listDeviceGiftCards(
   query: ListDeviceGiftCardsQuery = {},
@@ -24,4 +24,11 @@ export async function listDeviceGiftCards(
     result: res.data.map(toDeviceGiftCard),
     total: _total !== null ? Number(_total) : 0,
   };
+}
+
+export async function getDeviceGiftCard(
+  data: GetDeviceGiftCardData,
+): Promise<DeviceGiftCard> {
+  const res = await pal.getDeviceGiftCard(data);
+  return toDeviceGiftCard(res.data);
 }

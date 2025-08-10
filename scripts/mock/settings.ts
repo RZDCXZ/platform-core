@@ -1,0 +1,56 @@
+import { env } from "@repo/ts-utils/env/nextjs";
+
+export const settings = env({
+  auth: {
+    endpoint: "http://localhost:9527",
+  },
+  pms: {
+    endpoint: "http://localhost:9530",
+  },
+  portal: {
+    endpoint: "http://localhost:9531",
+  },
+  pal: {
+    endpoint: "http://localhost:9529",
+    project: {
+      key: "bubblepal.haivivi.cn",
+    },
+    user: {
+      scopes: "bubblepal.haivivi.cn,giztoy.haivivi.cn",
+    },
+    bu: "bubblepal",
+  },
+  aiot: {
+    endpoint: "http://localhost:9528",
+    gear: {
+      scope: "aiot.haivivi.cn",
+    },
+  },
+  palapp: {
+    endpoint: "http://localhost:9534",
+  },
+  palgear: {
+    endpoint: "http://localhost:9535",
+  },
+  push: {
+    endpoint: "http://localhost:9532",
+  },
+  mock: {
+    endpoint: "http://localhost:9533",
+  },
+  authentication: {
+    key: "root-session-key",
+  },
+  root: {
+    ns: "haivivi.cn",
+  },
+  corp: {
+    ns: "haivivi.cn/corp",
+  },
+  bubblepal: {
+    ns: "bubblepal.haivivi.cn",
+  },
+  roles:
+    "biz:user,biz:bubblepal-user,sys:root,sys:service,sys:pal-admin,sys:palgear-admin,sys:pms-admin,biz:bubblepal-csr,biz:work-report-admin,biz:work-report-viewer,biz:www-editor,biz:work-stock-admin,biz:work-stock-viewer,biz:work-stock-editor,biz:pal-editor,biz:resource-editor,biz:portal:editor,biz:portal:viewer,pt:hvv.pwc:admin,pt:hvv.pwc:editor,pt:hvv.pwc:viewer,pt:hvv.pm:admin,pt:hvv.pm:editor,pt:hvv.pm:viewer,pt:hvv.pp:admin,pt:hvv.pp:editor,pt:hvv.pp:viewer,pt:hvv.rm:admin,pt:hvv.rm:editor,pt:hvv.rm:viewer,pt:hvv.sm:admin,pt:hvv.sm:editor,pt:hvv.sm:viewer,pt:hvv.sm:erp-op,pt:hvv.sl:admin,pt:hvv.sl:editor,pt:hvv.sl:viewer,pt:hvv.sl:cs,pt:hvv.dcpam:admin,pt:hvv.dcpam:editor,pt:hvv.dcpam:viewer,pt:hvv.dcps:admin,pt:hvv.dcps:editor,pt:hvv.dcps:viewer,pt:hvv.dce:admin,pt:hvv.dce:editor,pt:hvv.dce:viewer,pt:hvv.cdcc:admin,pt:hvv.cdcc:editor,pt:hvv.cdcc:viewer,pt:hvv.dsppm:admin,pt:hvv.dsppm:editor,pt:hvv.dsppm:viewer,sys:manufacturer-bot,pt:hvv.dca:viewer,pt:hvv.dca:editor,pt:hvv.dca:admin,pt:hvv.plms:viewer,pt:hvv.plms:editor,pt:hvv.plms:admin",
+  concurrency: 3
+});

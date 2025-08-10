@@ -1,5 +1,11 @@
 import { Character } from "@haivivi/pal-sdk-ts-fetch";
-import { DeviceSeries, Product, Reseller } from "@haivivi/pms-sdk-ts-fetch";
+import {
+  DeviceMfr,
+  DeviceSeller,
+  DeviceSeries,
+  Product,
+  Reseller,
+} from "@haivivi/pms-sdk-ts-fetch";
 import { ApiProperty } from "@nestjs/swagger";
 import { IsOptional } from "class-validator";
 
@@ -21,6 +27,14 @@ export class ResourcePolicyListResult extends ResourcePolicyDoc {
   @IsOptional()
   @ApiProperty()
   reseller?: Reseller;
+
+  @IsOptional()
+  @ApiProperty()
+  deviceSeller?: DeviceSeller;
+
+  @IsOptional()
+  @ApiProperty()
+  deviceMfr?: DeviceMfr;
 
   @IsOptional()
   @ApiProperty()

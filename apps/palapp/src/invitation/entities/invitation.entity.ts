@@ -1,9 +1,5 @@
-import { InvitationStatus } from "@haivivi/pal-sdk-ts-fetch";
 import { Prop } from "@nestjs/mongoose";
-import { ApiProperty } from "@nestjs/swagger";
-import { Type } from "class-transformer";
 import {
-  IsDate,
   IsEnum,
   IsMongoId,
   IsNotEmpty,
@@ -11,13 +7,18 @@ import {
   IsString,
 } from "class-validator";
 
-export const InvitationStatusEnum: { [K in InvitationStatus]: K } = {
-  PENDING: "PENDING",
-  ACCEPTED: "ACCEPTED",
-  REJECTED: "REJECTED",
-};
+import { InvitationStatus } from "@haivivi/pal-sdk-ts-fetch";
+import { ApiProperty, OmitType } from "@nestjs/swagger";
+import {
+  InvitationBaseDoc,
+  InvitationStatus as InvitationStatusEnum,
+} from "@repo/shared-module/invitation/entities/invitation.entity";
 
-export class PalAppInvitationDoc {
+export { InvitationStatusEnum };
+
+export class PalAppInvitationDoc extends OmitType(InvitationBaseDoc, [
+  "status",
+] as const) {
   /**
    * id
    */
@@ -36,31 +37,6 @@ export class PalAppInvitationDoc {
     enumName: "InvitationStatus",
   })
   status?: InvitationStatus;
-
-  /**
-   * 邀请码
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  code: string;
-
-  /**
-   * 邀请过期时间
-   */
-  @IsNotEmpty()
-  @IsDate()
-  @Type(() => Date)
-  @Prop()
-  expireAt: Date;
-
-  /**
-   * 虚拟设备的id
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop()
-  virtualDeviceId: string;
 
   /**
    * 虚拟设备的头像

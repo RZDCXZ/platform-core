@@ -163,6 +163,13 @@ export const routes = {
             permission: [permissions.dcpam.view],
           },
         },
+        series: {
+          view: {
+            path: (partrner: string): string =>
+              `/dcpam/partners/${partrner}/series`,
+            permission: [permissions.dcpam.view],
+          },
+        },
       },
     },
     dcps: {
@@ -272,9 +279,9 @@ export const routes = {
         path: "/resources",
         permissions: [permissions.resource.view],
       },
-      create: {
-        path: "/resources/create",
-        permissions: [permissions.resource.create],
+      byLabel: {
+        path: (labelId: string) => `/resources/by-label/${labelId}`,
+        permissions: [permissions.resource.view],
       },
       show: {
         path: (id: string) => `/resources/${id}`,
@@ -283,6 +290,10 @@ export const routes = {
       edit: {
         path: (id: string) => `/resources/${id}/edit`,
         permissions: [permissions.resource.edit],
+      },
+      bulkCreateResource: {
+        path: `/resources/bulk-create-resource`,
+        permissions: [permissions.resource.create],
       },
     },
     resourceLabels: {
@@ -303,7 +314,7 @@ export const routes = {
         permissions: [permissions.resourceLabels.edit],
       },
       bulkCreateResource: {
-        path: (id: string) => `/resources/labels/${id}/bulk-create-resource`,
+        path: (id: string) => `/resources/by-label/${id}/bulk-create-resource`,
         permissions: [permissions.resource.create],
       },
     },
@@ -390,6 +401,40 @@ export const routes = {
           },
         },
       },
+      deviceGiftCard: {
+        index: {
+          path: "/sn-lookup/device-gift-card",
+          permissions: [permissions.sn.view],
+        },
+        baseInfo: {
+          path: (code: string) => `/sn-lookup/device-gift-card/${code}`,
+          permissions: [permissions.sn.view],
+        },
+      },
+      account: {
+        index: {
+          path: "/sn-lookup/account",
+          permissions: [permissions.sn.viewAccount],
+        },
+        baseInfo: {
+          path: (account: string) => `/sn-lookup/account/${account}/base-info`,
+          permissions: [permissions.sn.viewAccount],
+        },
+        log: {
+          path: (account: string) => `/sn-lookup/account/${account}/log`,
+          permissions: [permissions.sn.viewAccount],
+        },
+      },
+      figurineCard: {
+        index: {
+          path: "/sn-lookup/figurine-card",
+          permissions: [permissions.sn.view],
+        },
+        baseInfo: {
+          path: (code: string) => `/sn-lookup/figurine-card/${code}`,
+          permissions: [permissions.sn.view],
+        },
+      },
     },
     // 数字内容评审
     dca: {
@@ -402,6 +447,25 @@ export const routes = {
         index: {
           path: "/dca/pending-review",
           permissions: [permissions.dca.view],
+        },
+      },
+    },
+    // 设备入网管理
+    dlm: {
+      index: {
+        path: "/dlm/license",
+        permissions: [permissions.dlm.license.view],
+      },
+      license: {
+        index: {
+          path: "/dlm/license",
+          permissions: [permissions.dlm.license.view],
+        },
+      },
+      production: {
+        index: {
+          path: "/dlm/production",
+          permissions: [permissions.dlm.production.view],
         },
       },
     },

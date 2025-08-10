@@ -11,7 +11,7 @@ import { Reflector } from "@nestjs/core";
 import { getScope } from "@repo/ts-utils/helpers";
 import { lodash } from "@repo/ts-utils/lodash";
 
-import { PassportAuth } from "src/auth";
+import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { errCodes } from "src/common";
 
 import { CaptchaService } from "./captcha.service";

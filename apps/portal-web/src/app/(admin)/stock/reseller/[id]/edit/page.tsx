@@ -42,7 +42,6 @@ async function EditResellerPage(props: { params: Promise<{ id: string }> }) {
           active: true,
         },
       ]}
-      title="编辑经销商"
       contentClassName="bg-transparent"
     >
       <EditResellerProvider reseller={reseller}>

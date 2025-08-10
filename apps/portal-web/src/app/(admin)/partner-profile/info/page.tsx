@@ -3,6 +3,7 @@ import { getPartnerInfo } from "@/app/(admin)/partner-profile/user-mgt/action";
 import { getLoginUserInfo } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
 import type { User } from "@/features/user";
+import { routes } from "@/lib/route";
 
 import type { Metadata } from "next";
 
@@ -19,14 +20,13 @@ export default async function PartnerProfileInfoPage() {
       breadCrumbItems={[
         {
           label: "我的企业",
-          active: true,
+          path: routes.apps.partnerProfile.info.path,
         },
         {
           label: "基础信息",
           active: true,
         },
       ]}
-      title={`${result?.loginNsKey}基础信息`}
     >
       <InfoDetail info={result} />
     </PageContainer>

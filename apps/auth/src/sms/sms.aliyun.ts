@@ -1,9 +1,9 @@
 import SMSClient from "@alicloud/sms-sdk";
 import { BadRequestException } from "@nestjs/common";
 import { lodash } from "@repo/ts-utils/lodash";
+import { phoneIsCN } from "@repo/ts-utils/phone";
 
 import { errCodes } from "src/common";
-import { phoneIsCN } from "src/lib/other";
 import { SmsAliyun } from "src/namespace/entities/sms.entity";
 
 import { SendCaptchaSmsDto } from "./dto/sms.dto";

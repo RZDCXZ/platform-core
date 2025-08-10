@@ -1,8 +1,10 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { IsEnum, IsNotEmpty, IsString } from "class-validator";
 
-import { IsIdentity, IsRealName } from "src/common/validate";
+import { IsRealName } from "@repo/shared-module/common/validate";
 
+import { IsIdentity } from "@repo/shared-module/common/validate";
+import { settings } from "src/config";
 import { IdentityType } from "../../user/entities/user.entity";
 
 export class VerifyIdentityDto {
@@ -13,7 +15,7 @@ export class VerifyIdentityDto {
 
   @IsNotEmpty()
   @IsString()
-  @IsIdentity()
+  @IsIdentity(settings.identityVerify.fake)
   identity: string;
 
   @IsNotEmpty()

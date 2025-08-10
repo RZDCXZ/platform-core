@@ -59,7 +59,6 @@ async function EditPartnerPage(props: { params: Promise<{ id: string }> }) {
             active: true,
           },
         ]}
-        title="编辑合作伙伴"
       />
       <div className="mt-6">
         <EditPartnerProvider

@@ -38,6 +38,7 @@ import dayjs from "@repo/ts-utils/dayjs";
 import { lodash } from "@repo/ts-utils/lodash";
 import { Request, Response } from "express";
 
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 import {
   Agent,
   AgentService,
@@ -46,7 +47,7 @@ import {
   ListAgentQuery,
   UpdateAgentDto,
 } from "src/agent";
-import { RequestWithPassport } from "src/auth";
+
 import { settings } from "src/config";
 import {
   CreateGearDto,
@@ -62,6 +63,8 @@ import { GearCountByScopeResult } from "src/gear/entities/gear-count-by-scope-re
 import { GearCountResult } from "src/gear/entities/gear-count-result.entity";
 import { GearStateResult } from "src/gear/entities/gear-state-result.entity";
 
+import { errCodes } from "src/common";
+import { GetGearBySnDto } from "src/gear/dto/get-gear-by-sn.dto";
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { ListProjectsQuery } from "./dto/list-projects.dto";
 import { UpdateProjectDto } from "./dto/update-project.dto";
@@ -71,8 +74,6 @@ import {
 } from "./dto/verify-signature.dto";
 import { Project } from "./entities/project.entity";
 import { ProjectService } from "./project.service";
-import { errCodes } from "src/common";
-import { GetGearBySnDto } from "src/gear/dto/get-gear-by-sn.dto";
 
 @ApiTags("projects")
 @ApiBearerAuth()
@@ -382,7 +383,7 @@ export class ProjectController {
     }
   }
 
-    /**
+  /**
    * Find gear by eid
    */
   @ApiOperation({ operationId: "getProjectGearByEid" })
@@ -399,7 +400,10 @@ export class ProjectController {
   async getGearByEid(@Req() req: Request, @Body() body: GetGearByEidDto) {
     const project = lodash.get(req, "state.project") as Project;
     const gearEid = body.eid;
-    const gear = await this.gearService.getBySearchCriteria(project?.id, `eid:${gearEid}`);
+    const gear = await this.gearService.getBySearchCriteria(
+      project?.id,
+      `eid:${gearEid}`,
+    );
     if (!gear) {
       throw new NotFoundException({
         code: errCodes.GEAR_NOT_FOUND,
@@ -439,7 +443,10 @@ export class ProjectController {
   async getGearBySn(@Req() req: Request, @Body() body: GetGearBySnDto) {
     const project = lodash.get(req, "state.project") as Project;
     const gearSn = body.sn;
-    const gear = await this.gearService.getBySearchCriteria(project?.id, `sn:${gearSn}`);
+    const gear = await this.gearService.getBySearchCriteria(
+      project?.id,
+      `sn:${gearSn}`,
+    );
     if (!gear) {
       throw new NotFoundException({
         code: errCodes.GEAR_NOT_FOUND,

@@ -106,3 +106,53 @@ export async function getResource(
   });
   return toResource(res.data);
 }
+
+/**
+ * 根据partnerId和key查找资源
+ * @param partnerId - 合作伙伴ID
+ * @param key - 资源key
+ * @returns 资源或null
+ */
+export async function findResourceByPartnerAndKey(
+  partnerId: string,
+  key?: string,
+): Promise<Resource | null> {
+  if (!key) return null;
+
+  const result = await listResource({
+    partnerId,
+    key: [key],
+    limit: 1,
+  });
+
+  return result.result[0] || null;
+}
+
+/**
+ * 合并标签到资源 - 将新标签与现有标签合并
+ * @param resourceId - 资源ID
+ * @param newLabelIds - 新标签ID列表
+ * @param partnerId - 合作伙伴ID
+ * @returns 更新后的资源
+ */
+export async function mergeLabelsToResource(
+  resourceId: string,
+  newLabelIds: string[],
+  partnerId: string,
+): Promise<Resource | undefined> {
+  // 获取当前资源
+  const currentResource = await getResource(resourceId);
+  if (!currentResource) return undefined;
+
+  // 获取当前标签ID列表
+  const currentLabelIds = currentResource.labels?.map((label) => label.id) || [];
+
+  // 合并标签ID（去重）
+  const allLabelIds = Array.from(new Set([...currentLabelIds, ...newLabelIds]));
+
+  // 更新资源标签
+  return updateResource(resourceId, {
+    labelIds: allLabelIds,
+    partnerId,
+  });
+}

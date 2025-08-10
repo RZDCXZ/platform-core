@@ -64,9 +64,7 @@ import { cookPushProviders } from 'src/features/mock/mock/push/provider';
 import { cookRecipients } from 'src/features/mock/mock/push/recipient';
 import { cookSMSSignatures } from 'src/features/mock/mock/push/sms-signature';
 import { cookSMSTemplates } from 'src/features/mock/mock/push/sms-template';
-import { cookResource } from 'src/features/mock/mock/resource';
 import { cookResourcePolicy } from 'src/features/mock/mock/resource-policy';
-import { cookResourceLabel } from 'src/features/mock/mock/resourceLabel';
 import { cookUserFigurineTokens } from 'src/features/mock/mock/user-figurine-token';
 import { useSlice } from 'src/lib/react-slice';
 
@@ -130,6 +128,13 @@ const initState: State = {
     },
     { id: 'init-virtual-devices', name: '初始化虚拟设备', status: 'waiting', handle: cookVirtualDevices },
     { id: 'init-achievement-progress', name: '初始化成就进度', status: 'waiting', handle: cookAchievementProgress },
+    { id: 'init-products', name: '初始化产品', status: 'waiting', handle: cookProducts },
+    {
+      id: 'init-partner',
+      name: '初始化合作伙伴',
+      status: 'waiting',
+      handle: cookPartner,
+    },
     { id: 'init-devices', name: '初始化物理设备', status: 'waiting', handle: cookDevices },
     { id: 'init-device-auth', name: '初始化设备绑定', status: 'waiting', handle: cookDeviceAuth },
     { id: 'init-device-logs', name: '初始化日志', status: 'waiting', handle: cookDeviceLogs },
@@ -139,7 +144,6 @@ const initState: State = {
     { id: 'init-subscriptions', name: '初始化订阅记录', status: 'waiting', handle: cookSubscriptions },
     { id: 'init-orders', name: '初始化订单', status: 'waiting', handle: cookOrders },
     { id: 'init-payments', name: '初始化支付记录', status: 'waiting', handle: cookPayments },
-    { id: 'init-products', name: '初始化产品', status: 'waiting', handle: cookProducts },
     { id: 'init-materials', name: '初始化物料', status: 'waiting', handle: cookMaterials },
     { id: 'init-resellers', name: '初始化经销商', status: 'waiting', handle: cookResellers },
     { id: 'init-leads', name: '初始化订阅邮箱', status: 'waiting', handle: cookLeads },
@@ -183,34 +187,16 @@ const initState: State = {
       handle: cookAccessPolicy,
     },
     {
-      id: 'init-device-log-backup',
-      name: '初始化日志存档',
-      status: 'waiting',
-      handle: cookDeviceLogBackups,
-    },
-    {
-      id: 'init-partner',
-      name: '初始化合作伙伴',
-      status: 'waiting',
-      handle: cookPartner,
-    },
-    {
-      id: 'init-resource-label',
-      name: '初始化标签',
-      status: 'waiting',
-      handle: cookResourceLabel,
-    },
-    {
-      id: 'init-resource',
-      name: '初始化资源',
-      status: 'waiting',
-      handle: cookResource,
-    },
-    {
       id: 'init-resource-policy',
       name: '初始化资源访问策略',
       status: 'waiting',
       handle: cookResourcePolicy,
+    },
+    {
+      id: 'init-device-log-backup',
+      name: '初始化日志存档',
+      status: 'waiting',
+      handle: cookDeviceLogBackups,
     },
     {
       id: 'init-digital-content-draft',

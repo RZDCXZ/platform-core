@@ -24,7 +24,8 @@ import {
 import dayjs from "@repo/ts-utils/dayjs";
 import { Response } from "express";
 
-import { Public, RequestWithPassport } from "src/auth";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+
 import { errCodes } from "src/common";
 import {
   DeviceLogService,
@@ -36,12 +37,12 @@ import { CreateDeviceLogVdBindingChangedDto } from "src/device-log/dto/create-de
 import { LogRecord, setDeviceLogContext } from "src/lib/log";
 import { VirtualDeviceService } from "src/virtual-device";
 
+import { Public } from "@repo/shared-module/common/metadata";
 import { DeviceAuthService } from "./device-auth.service";
 import { RefreshTokenDto } from "./dto/refresh-token.dto";
 import { SetupDeviceDto } from "./dto/setup-device.dto";
 import { DeviceAuth } from "./entities/device-auth.entity";
 import { PingResult } from "./entities/ping-result";
-
 @ApiTags("device-auth")
 @Controller("device-auth")
 @UseInterceptors(DeviceLogInterceptor)

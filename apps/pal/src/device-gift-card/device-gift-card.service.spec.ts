@@ -126,7 +126,7 @@ describe("DeviceGiftCardService", () => {
   });
 
   describe("updateDeviceGiftCard", () => {
-    it("should update a deviceGiftCard", async () => {
+    it("should update a deviceGiftCard by id", async () => {
       const toBeCreated = mockDeviceGiftCard();
       const expireAt = new Date();
       const deviceGiftCard = await deviceGiftCardService.create(
@@ -148,6 +148,65 @@ describe("DeviceGiftCardService", () => {
         expireAt,
         campaign: await campaignService.get(campaignId),
       });
+    });
+  });
+
+  describe("updateDeviceGiftCardByIdOrCode", () => {
+    it("should update a deviceGiftCard by id using searchCriteria", async () => {
+      const toBeCreated = mockDeviceGiftCard();
+      const expireAt = new Date();
+      const deviceGiftCard = await deviceGiftCardService.create(
+        toBeCreated,
+        expireAt,
+      );
+      const updateDoc = { tags: ["tag1"] };
+      const updated = await deviceGiftCardService.updateByIdOrCode(
+        deviceGiftCard.id,
+        updateDoc,
+      );
+
+      expect(updated).toBeDefined();
+
+      const { campaignId, ...rest } = toBeCreated;
+      expect(updated).toMatchObject({
+        ...rest,
+        ...updateDoc,
+        expireAt,
+        campaign: await campaignService.get(campaignId),
+      });
+    });
+
+    it("should update a deviceGiftCard by code using searchCriteria", async () => {
+      const toBeCreated = mockDeviceGiftCard();
+      const expireAt = new Date();
+      const deviceGiftCard = await deviceGiftCardService.create(
+        toBeCreated,
+        expireAt,
+      );
+      const updateDoc = { tags: ["tag1"] };
+      const updated = await deviceGiftCardService.updateByIdOrCode(
+        `code:${deviceGiftCard.code}`,
+        updateDoc,
+      );
+
+      expect(updated).toBeDefined();
+
+      const { campaignId, ...rest } = toBeCreated;
+      expect(updated).toMatchObject({
+        ...rest,
+        ...updateDoc,
+        expireAt,
+        campaign: await campaignService.get(campaignId),
+      });
+    });
+
+    it("should return null for invalid searchCriteria during update", async () => {
+      const updateDoc = { tags: ["tag1"] };
+      const updated = await deviceGiftCardService.updateByIdOrCode(
+        "invalid",
+        updateDoc,
+      );
+      expect(updated).toBeNull();
     });
   });
 
@@ -210,7 +269,7 @@ describe("DeviceGiftCardService", () => {
   });
 
   describe("getDeviceGiftCard", () => {
-    it("should get a deviceGiftCard", async () => {
+    it("should get a deviceGiftCard by id", async () => {
       const toBeCreated = mockDeviceGiftCard();
       const expireAt = new Date();
       const deviceGiftCard = await deviceGiftCardService.create(
@@ -227,10 +286,71 @@ describe("DeviceGiftCardService", () => {
         campaign: await campaignService.get(campaignId),
       });
     });
+
+    it("should get a deviceGiftCard by code", async () => {
+      const toBeCreated = mockDeviceGiftCard();
+      const expireAt = new Date();
+      const deviceGiftCard = await deviceGiftCardService.create(
+        toBeCreated,
+        expireAt,
+      );
+      const found = await deviceGiftCardService.getByCode(deviceGiftCard.code);
+      expect(found).toBeDefined();
+
+      const { campaignId, ...rest } = toBeCreated;
+      expect(found).toMatchObject({
+        ...rest,
+        expireAt,
+        campaign: await campaignService.get(campaignId),
+      });
+    });
+  });
+
+  describe("getDeviceGiftCardByIdOrCode", () => {
+    it("should get a deviceGiftCard by id using searchCriteria", async () => {
+      const toBeCreated = mockDeviceGiftCard();
+      const expireAt = new Date();
+      const deviceGiftCard = await deviceGiftCardService.create(
+        toBeCreated,
+        expireAt,
+      );
+      const found = await deviceGiftCardService.getByIdOrCode(deviceGiftCard.id);
+      expect(found).toBeDefined();
+
+      const { campaignId, ...rest } = toBeCreated;
+      expect(found).toMatchObject({
+        ...rest,
+        expireAt,
+        campaign: await campaignService.get(campaignId),
+      });
+    });
+
+    it("should get a deviceGiftCard by code using searchCriteria", async () => {
+      const toBeCreated = mockDeviceGiftCard();
+      const expireAt = new Date();
+      const deviceGiftCard = await deviceGiftCardService.create(
+        toBeCreated,
+        expireAt,
+      );
+      const found = await deviceGiftCardService.getByIdOrCode(`code:${deviceGiftCard.code}`);
+      expect(found).toBeDefined();
+
+      const { campaignId, ...rest } = toBeCreated;
+      expect(found).toMatchObject({
+        ...rest,
+        expireAt,
+        campaign: await campaignService.get(campaignId),
+      });
+    });
+
+    it("should return null for invalid searchCriteria", async () => {
+      const found = await deviceGiftCardService.getByIdOrCode("invalid");
+      expect(found).toBeNull();
+    });
   });
 
   describe("deleteDeviceGiftCard", () => {
-    it("should delete a deviceGiftCard", async () => {
+    it("should delete a deviceGiftCard by id", async () => {
       const toBeCreated = mockDeviceGiftCard();
       const expireAt = new Date();
       const deviceGiftCard = await deviceGiftCardService.create(
@@ -246,6 +366,49 @@ describe("DeviceGiftCardService", () => {
         expireAt,
         campaign: await campaignService.get(campaignId),
       });
+    });
+  });
+
+  describe("deleteDeviceGiftCardByIdOrCode", () => {
+    it("should delete a deviceGiftCard by id using searchCriteria", async () => {
+      const toBeCreated = mockDeviceGiftCard();
+      const expireAt = new Date();
+      const deviceGiftCard = await deviceGiftCardService.create(
+        toBeCreated,
+        expireAt,
+      );
+      const deleted = await deviceGiftCardService.deleteByIdOrCode(deviceGiftCard.id);
+
+      expect(deleted).toBeDefined();
+      const { campaignId, ...rest } = toBeCreated;
+      expect(deleted).toMatchObject({
+        ...rest,
+        expireAt,
+        campaign: await campaignService.get(campaignId),
+      });
+    });
+
+    it("should delete a deviceGiftCard by code using searchCriteria", async () => {
+      const toBeCreated = mockDeviceGiftCard();
+      const expireAt = new Date();
+      const deviceGiftCard = await deviceGiftCardService.create(
+        toBeCreated,
+        expireAt,
+      );
+      const deleted = await deviceGiftCardService.deleteByIdOrCode(`code:${deviceGiftCard.code}`);
+
+      expect(deleted).toBeDefined();
+      const { campaignId, ...rest } = toBeCreated;
+      expect(deleted).toMatchObject({
+        ...rest,
+        expireAt,
+        campaign: await campaignService.get(campaignId),
+      });
+    });
+
+    it("should return null for invalid searchCriteria during delete", async () => {
+      const deleted = await deviceGiftCardService.deleteByIdOrCode("invalid");
+      expect(deleted).toBeNull();
     });
   });
 });

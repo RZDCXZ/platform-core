@@ -1,18 +1,19 @@
 import { lodash } from "@repo/ts-utils/lodash";
-import { redirect } from "next/navigation";
 
-import { PendingReviewProvider } from "@/app/(admin)/dca/pending-review/use-pending-review";
+import { listDigitalContentDraftsAction } from "@/app/(admin)/dca/action";
+import { DcaSearch } from "@/app/(admin)/dca/components/dca-search";
+import { DcaTable } from "@/app/(admin)/dca/components/dca-table";
+import { DcaProvider } from "@/app/(admin)/dca/context";
 import { getLoginUserInfo } from "@/app/action";
-import { type ListDigitalContentDraftQuery } from "@/features/digital-content-draft";
-import { DigitalContentDraftDefaultStatus } from "@/features/digital-content-draft/dto";
-import { generateQueryString } from "@/helpers/search";
+import { PageTitle } from "@/components/page-title";
+import {
+  DigitalContentDraftDefaultStatus,
+  DigitalContentDraftStatus,
+  digitalContentDraftStatusUiList,
+  type ListDigitalContentDraftQuery,
+} from "@/features/digital-content-draft";
+import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
-
-import { listDigitalContentDraftsAction } from "./action";
-import { PendingReviewDcaDetailDrawer } from "./pending-review-dca-detail-drawer";
-import PendingReviewSearch from "./pending-review-search";
-import { PendingReviewTable } from "./pending-review-table";
-import { PendingReviewUpdateAnnotation } from "./pending-review-update-annotation";
 
 import type { Metadata } from "next";
 
@@ -24,24 +25,38 @@ export const metadata: Metadata = {
 
 const toQuery = (
   searchParams: SearchParamsType,
-  meId: string,
 ): ListDigitalContentDraftQuery => {
-  const pageIndex = Number(searchParams.pageIndex) || 0;
-  const pageSize = Number(searchParams.pageSize) || 50;
-  const limit = pageSize;
-  const offset = pageIndex * pageSize;
+  const { status: _status, pageIndex, pageSize, ...rest } = searchParams;
+  const limit = Number(pageSize) || 50;
+  const offset = (Number(pageIndex) || 0) * limit;
+  let status: DigitalContentDraftStatus[] | undefined;
+  if (
+    !_status ||
+    !_status.length ||
+    (Array.isArray(_status) && _status.every((s) => !s))
+  ) {
+    status = [
+      DigitalContentDraftDefaultStatus.PENDING,
+      DigitalContentDraftDefaultStatus.ASSIGNED,
+    ];
+  } else {
+    const allStatus = digitalContentDraftStatusUiList.map(
+      (item) => item.value,
+    ) as DigitalContentDraftStatus[];
+    Array.isArray(_status)
+      ? (status = (_status as DigitalContentDraftStatus[]).filter((s) =>
+          allStatus.includes(s),
+        ))
+      : _status === "ALL"
+        ? (status = undefined)
+        : (status = [_status as DigitalContentDraftStatus]);
+  }
   return {
-    ...searchParams,
+    ...rest,
     offset,
     limit,
     sort: "-createAt",
-    ...(!searchParams.status && {
-      status: [
-        DigitalContentDraftDefaultStatus.PENDING,
-        DigitalContentDraftDefaultStatus.ASSIGNED,
-      ],
-    }),
-    assignTo: meId,
+    status,
   };
 };
 
@@ -50,26 +65,28 @@ export default async function DcdListPage(props: {
 }) {
   const searchParams = await props.searchParams;
   const me = await getLoginUserInfo();
-  if (!searchParams.status) {
-    const paramsObj = {
-      ...searchParams,
-      status: [
-        DigitalContentDraftDefaultStatus.PENDING,
-        DigitalContentDraftDefaultStatus.ASSIGNED,
-      ],
-      assignTo: me.data?.id ?? "",
-    };
-    const queryString = generateQueryString(paramsObj);
-    redirect(`?${queryString}`);
-  }
+
   // 获取数字内容评审数据
-  const digitalContentDraftRes = await listDigitalContentDraftsAction(
-    toQuery(searchParams, me.data?.id ?? ""),
-  );
+  const digitalContentDraftRes = await listDigitalContentDraftsAction({
+    ...toQuery(searchParams),
+    assignTo: me.data?.id ?? "",
+  });
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PendingReviewProvider
+      <PageTitle
+        breadCrumbItems={[
+          {
+            label: "数字内容评审",
+            path: routes.apps.dca.index.path,
+          },
+          {
+            label: "待我评审",
+            active: true,
+          },
+        ]}
+      />
+      <DcaProvider
         digitalContentDrafts={digitalContentDraftRes.data?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 50}
@@ -80,14 +97,17 @@ export default async function DcdListPage(props: {
             : searchParams.sort
         }
         total={digitalContentDraftRes.data?.total ?? 0}
+        defaultStatus={[
+          DigitalContentDraftDefaultStatus.PENDING,
+          DigitalContentDraftDefaultStatus.ASSIGNED,
+        ]}
+        showAssignTo={false}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <PendingReviewSearch />
-          <PendingReviewTable />
-          <PendingReviewDcaDetailDrawer />
-          <PendingReviewUpdateAnnotation />
+          <DcaSearch />
+          <DcaTable />
         </div>
-      </PendingReviewProvider>
+      </DcaProvider>
     </div>
   );
 }

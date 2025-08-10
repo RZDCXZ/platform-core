@@ -1,0 +1,55 @@
+import { fakerZH_CN as faker } from "@faker-js/faker";
+
+import {
+  listVirtualDevices,
+  setupDeviceAuth,
+  unbindDevice,
+} from "@haivivi/pal-sdk-ts-fetch";
+
+import { listDevices } from "@haivivi/pms-sdk-ts-fetch";
+import { lodash } from "@repo/ts-utils/lodash";
+import { getUsersWithToken } from "../index";;
+import pLimit from "p-limit";
+import { settings } from "../../settings";
+const limit = pLimit(settings.concurrency);
+
+export const cookDeviceAuth = async (count: number = 30) => {
+  const users = await getUsersWithToken(true);
+
+  const virtualDevicesResp = await listVirtualDevices({
+    query: { _limit: 1000 },
+  });
+  const devicesResp = await listDevices({ query: { _limit: 1000 } });
+  const minCount = lodash.min([
+    virtualDevicesResp.data.length,
+    devicesResp.data.length,
+    count,
+  ]);
+  const virtualDevices = faker.helpers.arrayElements(
+    virtualDevicesResp.data,
+    minCount,
+  );
+  const devices = faker.helpers.arrayElements(devicesResp.data, minCount);
+  await Promise.all(
+    lodash.range(minCount ?? 0).map((number, index) => limit(async () => {
+      const vd = virtualDevices[index];
+      const device = devices[index];
+      const user = users.find((item) => item.id === vd!.uid);
+      await setupDeviceAuth({
+        body: {
+          vid: vd!.id,
+          eid: device!.eid,
+        },
+        headers: {
+          Authorization: `Bearer ${user?.token}`,
+        },
+      });
+
+      if (index % 2 === 0) {
+        await unbindDevice({
+          path: { virtualDeviceId: vd!.id },
+        });
+      }
+    }),
+  ));
+};

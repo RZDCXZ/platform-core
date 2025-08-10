@@ -1,5 +1,5 @@
 import { OmitType } from "@nestjs/swagger";
-import { IsMongoId, IsOptional } from "class-validator";
+import { IsMongoId, IsNotEmpty } from "class-validator";
 
 import { DeviceGenRecordDoc } from "../entities/device-gen-record.entity";
 
@@ -10,15 +10,15 @@ export class CreateDeviceGenRecordDto extends OmitType(DeviceGenRecordDoc, [
   "mfr",
   "seller",
 ]) {
-  @IsOptional()
+  @IsNotEmpty()
   @IsMongoId()
-  seriesId?: string;
+  seriesId: string;
 
-  @IsOptional()
+  @IsNotEmpty()
   @IsMongoId()
-  sellerId?: string;
+  sellerId: string;
 
-  @IsOptional()
+  @IsNotEmpty()
   @IsMongoId()
-  mfrId?: string;
+  mfrId: string;
 }

@@ -111,11 +111,9 @@ export class DeviceLogService {
 
   list(query: ListDeviceLogQuery): Promise<DeviceLogDocument[]> {
     const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
-    //@ts-expect-error -- 对 source 做大小写不敏感处理，因为 source 字段做过调整，历史数据没有迁移
+    // 对 source 做大小写不敏感处理，因为 source 字段做过调整，历史数据没有迁移
     if (filter?.source && typeof filter.source === "string") {
-      //@ts-expect-error -- 对 source 做大小写不敏感处理，因为 source 字段做过调整，历史数据没有迁移
       filter.source = {
-        //@ts-expect-error -- 对 source 做大小写不敏感处理，因为 source 字段做过调整，历史数据没有迁移
         $regex: `^${filter.source}$`,
         $options: "i",
       };

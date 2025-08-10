@@ -32,11 +32,11 @@ async function UserDetailPage(props: { params: Promise<{ id: string }> }) {
       breadCrumbItems={[
         {
           label: "我的企业",
-          active: true,
+          path: routes.apps.partnerProfile.info.path,
         },
         {
           label: "用户管理",
-          path: routes.apps.partnerProfile.index.path,
+          path: routes.apps.partnerProfile.user.view.path,
         },
         {
           label: "用户详情",

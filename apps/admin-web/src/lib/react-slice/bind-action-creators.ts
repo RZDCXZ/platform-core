@@ -1,6 +1,6 @@
 import { Dispatch } from 'react';
 
-import { kindOf } from 'src/lib/lang/tsHelpers';
+import { kindOf } from 'src/lib/lang/ts-helpers';
 
 import { PayloadAction, PayloadActionCreator } from './action';
 

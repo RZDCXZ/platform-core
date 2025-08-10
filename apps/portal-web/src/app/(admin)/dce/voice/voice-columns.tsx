@@ -4,8 +4,8 @@ import { Trash2 } from "lucide-react";
 
 import {
   createColumnHelper,
-  EditableCellInput,
   EditableCellCombobox,
+  EditableCellInput,
   EditableCellTextarea,
   type UpdateFieldDto,
 } from "@/components/data-table";
@@ -74,11 +74,12 @@ export const getVoiceColumns = ({
       meta: { tabs: ["base-info"] },
       cell: ({ row, table }) => (
         <EditableCellUploadWithResource
-          allowedResourceTypes={["image/"]}
+          allowedResourceTypes={["image", "gif"]}
           presetLabelKeys={[PresetLabelKey.AUTHOR_AVATAR]}
           syncResource
           columnId="avatar"
           editorProps={{
+            accept: "image/*",
             defaultFiles: row.original.avatar ? [row.original.avatar] : [],
             multiple: false,
             maxFiles: 1,
@@ -88,9 +89,11 @@ export const getVoiceColumns = ({
           schema={editVoiceSchema.shape.avatar}
           table={table}
           updateField={handleUpdate}
-          uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
-          uploadItemClassName="w-19 h-19 rounded-full border-0"
-          uploadItemPreviewClassName="rounded-full"
+          uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
+          uploadItemClassName="w-11 h-11 rounded border-0"
+          uploadItemPreviewClassName="rounded"
+          iconClassName="size-3"
+          overlayClassName="rounded"
         />
       ),
     }),
@@ -120,7 +123,7 @@ export const getVoiceColumns = ({
       meta: { tabs: ["base-info"] },
       cell: ({ row, table }) => (
         <EditableCellUploadWithResource
-          allowedResourceTypes={["audio/"]}
+          allowedResourceTypes={["audio"]}
           presetLabelKeys={[PresetLabelKey.ORIGINAL_VOICE]}
           syncResource
           columnId="originalVoice"
@@ -137,9 +140,11 @@ export const getVoiceColumns = ({
           schema={editVoiceSchema.shape.originalVoice}
           table={table}
           updateField={handleUpdate}
-          uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
-          uploadItemClassName="w-19 h-19 rounded-full border-0"
-          uploadItemPreviewClassName="rounded-full"
+          uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
+          uploadItemClassName="w-11 h-11 rounded border-0"
+          uploadItemPreviewClassName="rounded"
+          iconClassName="size-3"
+          overlayClassName="rounded"
         />
       ),
     }),
@@ -154,7 +159,7 @@ export const getVoiceColumns = ({
           dataFieldName="ttsModel"
           editorProps={{
             options: ttsModelOptions,
-            classNames: "w-full",
+            classNames: "w-full text-sm",
             searchAble: true,
           }}
           rowIndex={row.index}
@@ -175,7 +180,7 @@ export const getVoiceColumns = ({
       meta: { tabs: ["tech-info"] },
       cell: ({ row, table }) => (
         <EditableCellUploadWithResource
-          allowedResourceTypes={["audio/"]}
+          allowedResourceTypes={["audio"]}
           presetLabelKeys={[PresetLabelKey.VOICE_SHOWCASE_AUDIO]}
           columnId="showcaseAudio"
           editorProps={{
@@ -191,9 +196,11 @@ export const getVoiceColumns = ({
           schema={editVoiceSchema.shape.showcaseAudio}
           table={table}
           updateField={handleUpdate}
-          uploadInputClassName="w-19 h-19 rounded-full bg-[#1E23281A] border-0"
-          uploadItemClassName="w-19 h-19 rounded-full border-0"
-          uploadItemPreviewClassName="rounded-full"
+          uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
+          uploadItemClassName="w-11 h-11 rounded border-0"
+          uploadItemPreviewClassName="rounded"
+          iconClassName="size-3"
+          overlayClassName="rounded"
         />
       ),
     }),
@@ -216,35 +223,35 @@ export const getVoiceColumns = ({
     }),
     ...(canDelete
       ? [
-          columnHelper.display({
-            id: "actions",
-            header: "操作",
-            size: 60,
-            meta: { tabs: ["base-info"] },
-            cell: ({ row }) => (
-              <div className="inline-flex w-fit space-x-2">
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      aria-label="Dummy delete partner"
-                      className="text-error/70! hover:bg-error/20!"
-                      variant="ghost"
-                      data-cy="partner-delete-button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onDelete(row.original.id);
-                      }}
-                      size="sm"
-                    >
-                      <Trash2 size={20} />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>删除</TooltipContent>
-                </Tooltip>
-              </div>
-            ),
-          }),
-        ]
+        columnHelper.display({
+          id: "actions",
+          header: "操作",
+          size: 60,
+          meta: { tabs: ["base-info"] },
+          cell: ({ row }) => (
+            <div className="inline-flex w-fit space-x-2">
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    aria-label="Dummy delete partner"
+                    className="text-error/70! hover:bg-error/20!"
+                    variant="ghost"
+                    data-cy="partner-delete-button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onDelete(row.original.id);
+                    }}
+                    size="sm"
+                  >
+                    <Trash2 size={20} />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>删除</TooltipContent>
+              </Tooltip>
+            </div>
+          ),
+        }),
+      ]
       : []),
   ];
 

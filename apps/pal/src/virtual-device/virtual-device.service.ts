@@ -4,11 +4,16 @@ import {
   getProjectGear,
   updateProjectGear,
 } from "@haivivi/aiot-sdk-ts-fetch";
-import { Injectable, NotFoundException } from "@nestjs/common";
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
 import { lodash } from "@repo/ts-utils/lodash";
 import { Model } from "mongoose";
+import { isMongoId } from "class-validator";
 
 import { errCodes } from "src/common";
 import { settings } from "src/config";
@@ -25,6 +30,7 @@ import { PlanChannel, PlanService } from "src/plan";
 import { UserService } from "src/user";
 import { PalUser } from "src/user/entities/user.entity";
 
+import { randomDigits } from "@repo/ts-utils/helpers";
 import { AddVdFamilyMemberDto } from "./dto/add-family-member.dto";
 import { BindVirtualDeviceDto } from "./dto/bind-virtual-device.dto";
 import { CreateVirtualDeviceDto } from "./dto/create-virtual-device.dto";
@@ -44,6 +50,8 @@ import {
   VirtualDeviceDeletedEvent,
   VirtualDeviceUpdatedEvent,
 } from "./virtual-device.events";
+
+const MAX_RETRIES = 10;
 
 const changeDto = (
   obj: CreateVirtualDeviceDto | UpdateVirtualDeviceDto | ListVirtualDeviceQuery,
@@ -76,12 +84,42 @@ export class VirtualDeviceService {
         error,
       );
     }
-    const virtualDevice = new this.virtualDeviceModel({
-      ...changeDto(createDto),
-      userScope: user?.scope,
-    });
 
-    await virtualDevice.save();
+    let virtualDevice: VirtualDeviceDocument;
+    let attempts = 0;
+    while (attempts < MAX_RETRIES) {
+      try {
+        const digitalId = randomDigits(8);
+        virtualDevice = new this.virtualDeviceModel({
+          ...changeDto(createDto),
+          userScope: user?.scope,
+          digitalId,
+        });
+        await virtualDevice.save();
+        break;
+      } catch (error: any) {
+        if (error.code === 11000) {
+          virtualDevice = undefined;
+          attempts++;
+          console.warn(`Duplicate digitalId detected, retrying...`);
+          continue;
+        }
+        throw error;
+      }
+    }
+
+    if (!virtualDevice) {
+      throw new ConflictException({
+        code: errCodes.VIRTUAL_DEVICE_DIGITAL_ID_DUPLICATE,
+        message: `Failed to create virtual device after ${MAX_RETRIES} attempts due to duplicate digitalId.`,
+        details: [
+          {
+            field: "digitalId",
+            message: `Failed to create virtual device after ${MAX_RETRIES} attempts due to duplicate digitalId.`,
+          },
+        ],
+      });
+    }
 
     this.eventEmitter.emit(
       EVENT_VIRTUAL_DEVICE_CREATED,
@@ -112,6 +150,20 @@ export class VirtualDeviceService {
 
   get(id: string): Promise<VirtualDeviceDocument> {
     return this.virtualDeviceModel.findById(id).exec();
+  }
+
+  async getByIdOrDigitalId(searchCriteria: string): Promise<VirtualDeviceDocument> {
+    if (isMongoId(searchCriteria)) {
+      return this.get(searchCriteria);
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        return this.virtualDeviceModel.findOne(query).exec();
+      }
+    }
+    return null;
   }
 
   getByGearId(gearId: string): Promise<VirtualDeviceDocument> {

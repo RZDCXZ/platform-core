@@ -19,5 +19,5 @@ export class UpdateVirtualDeviceDto extends IntersectionType(
       "privacySettings",
     ] as const),
   ),
-  PartialType(PickType(VirtualDevice, ["chatTopicId"] as const)),
+  PartialType(PickType(VirtualDevice, ["chatTopicId", "podId", "podcastId"] as const)),
 ) {}

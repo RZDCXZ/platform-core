@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import type { SortingState, UpdateFieldDto } from "@/components/data-table";
@@ -51,7 +51,6 @@ const useHook = ({
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
   const searchParams = useSearchParams();
-  const skipNextScrollResetRef = useRef<boolean>(false);
   const ttsModelOptions = useMemo(
     () =>
       ttsModels.map((item) => ({
@@ -134,9 +133,6 @@ const useHook = ({
     columnId,
     value,
   }: UpdateFieldDto) => {
-    // 行内编辑时取消滚动重置
-    skipNextScrollResetRef.current = true;
-
     setIsLoading(true);
     const voice = voices[rowIndex];
     try {
@@ -149,7 +145,6 @@ const useHook = ({
         toaster.error(response.message || "声音列表更新失败");
       }
     } catch {
-      skipNextScrollResetRef.current = false;
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
@@ -236,7 +231,6 @@ const useHook = ({
     handleSearch,
     resetSearch,
     filterForm,
-    skipNextScrollResetRef,
   };
 };
 

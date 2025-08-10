@@ -26,7 +26,6 @@ export function VoiceTable({ currentTab }: { currentTab: string }) {
     ttsModelOptions,
     canDelete,
     showDeleteConfirm,
-    skipNextScrollResetRef,
   } = useVoice();
 
   const columns = useMemo(
@@ -71,7 +70,6 @@ export function VoiceTable({ currentTab }: { currentTab: string }) {
             showPagination={false}
             toolbarComponent={VoiceTableToolbar}
             columnVisibility={columnVisibility}
-            skipNextScrollResetRef={skipNextScrollResetRef}
           />
         </div>
       </NakedCard>

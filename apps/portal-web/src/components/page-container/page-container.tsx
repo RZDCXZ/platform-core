@@ -8,7 +8,7 @@ export interface PageContainerProps {
   children?: JSX.Element | JSX.Element[];
   className?: string;
   contentClassName?: string;
-  title: string | JSX.Element;
+  title?: string | JSX.Element;
   breadCrumbItems?: PageTitleProps["breadCrumbItems"];
   layout?: "vertical" | "horizontal";
 }
@@ -29,8 +29,8 @@ export function PageContainer({
       <div
         className={cn(
           "flex-1",
-          "min-[320px]:mt-4",
-          "md:mt-6",
+          title && "min-[320px]:mt-4",
+          title && "md:mt-6",
           contentClassName,
         )}
       >

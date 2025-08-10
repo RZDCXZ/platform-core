@@ -3,8 +3,6 @@ import { lodash } from "@repo/ts-utils/lodash";
 import {
   getPartnerScope,
   listAllCharactersWithPolicy,
-  listAllTags,
-  listAllTunedLlm,
 } from "@/app/(admin)/dcpam/partners/[id]/characters/action";
 import { CharacterTable } from "@/app/(admin)/dcpam/partners/[id]/characters/character-table";
 import CharactersSearchBar from "@/app/(admin)/dcpam/partners/[id]/characters/characters.search";
@@ -43,15 +41,13 @@ async function CharacterListPage(props: {
   const charactersResp = await listAllCharactersWithPolicy(
     toQuery([params.id], searchParams),
   );
-  const { data: tunedLlm = [] } = await listAllTunedLlm({});
-  const { data: tags = [] } = await listAllTags({});
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
         breadCrumbItems={[
           {
-            label: "数字内容企业访问权限管理",
-            active: true,
+            label: "企业访问权限管理",
+            path: routes.apps.dcpam.index.path,
           },
           {
             label: "企业列表",
@@ -62,7 +58,6 @@ async function CharacterListPage(props: {
             active: true,
           },
         ]}
-        title="角色上下架"
       />
       <CharactersProvider
         characters={charactersResp.data?.result || []}
@@ -75,9 +70,7 @@ async function CharacterListPage(props: {
             ? searchParams.sort[0]
             : searchParams.sort
         }
-        tags={tags}
         total={charactersResp.data?.total || 0}
-        tunedLlm={tunedLlm}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <CharactersSearchBar />

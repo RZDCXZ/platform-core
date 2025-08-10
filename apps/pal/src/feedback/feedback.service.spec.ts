@@ -7,12 +7,10 @@ import { connect, Connection, Model } from "mongoose";
 import { settings } from "src/config";
 import { UserService } from "src/user";
 
-import { CreateFeedbackDto } from "./dto/create-feedback.dto";
-import {
-  Feedback,
-  FeedbackSchema,
-  FeedbackType,
-} from "./entities/feedback.entity";
+import { CreateFeedbackDto } from "@repo/shared-module/feedback/dto/create-feedback.dto";
+
+import { FeedbackType } from "@repo/shared-module/feedback/entities/feedback.entity";
+import { Feedback, FeedbackSchema } from "./entities/feedback.entity";
 import { FeedbackService } from "./feedback.service";
 
 const mockFeedback = (): CreateFeedbackDto => ({

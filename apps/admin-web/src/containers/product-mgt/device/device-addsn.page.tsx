@@ -1,14 +1,13 @@
-import { Alert, Button, Col, Form, Input, InputNumber, message, Row, Space } from 'antd';
+import { Button, Col, Form, Input, InputNumber, message, Row, Space } from 'antd';
 import { padStart } from 'lodash';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 
-import { DeviceMfrSelect } from 'src/features/device-mfr';
-import { DeviceSellerSelect } from 'src/features/device-seller';
-import { DeviceSeriesSelect } from 'src/features/device-series';
+import { apiErrorMap } from 'src/features/device-gen-record';
 import { useApi } from 'src/lib/react-api';
 import { useSlice } from 'src/lib/react-slice';
-import { pms } from 'src/services';
+import { validateMongoId } from 'src/lib/validate';
+import { passPmsApiErrors, pms } from 'src/services';
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -53,7 +52,12 @@ const DeviceAddSnPage = () => {
   const [{ loading }, dispatch] = useSlice(reducers, initState);
   const navigate = useNavigate();
   const onFailure = (err: any) => {
-    message.error(err.message);
+    const ne = passPmsApiErrors(err, apiErrorMap);
+    if (ne.keys) {
+      ne.keys.forEach((key) => form.setFields([{ name: key, errors: [ne.message[key]] }]));
+    } else {
+      message.error(ne.message as string);
+    }
   };
   const onSuccess = () => {
     message.success('创建成功');
@@ -87,7 +91,6 @@ const DeviceAddSnPage = () => {
         <div className="title">新建</div>
       </Header>
       <Body>
-        {error && <Alert message={error.message} type="error" />}
         <Form
           disabled={loading}
           style={{ width: 800 }}
@@ -96,11 +99,38 @@ const DeviceAddSnPage = () => {
           onFinish={handleSubmit}
           form={form}
         >
-          <Form.Item label="制造商" name="mfrId" rules={[{ required: true, message: '请选择制造商' }]}>
-            <DeviceMfrSelect placeholder="请选择制造商" />
+          <Form.Item
+            label="制造商Id"
+            name="mfrId"
+            rules={[
+              { required: true, message: '请输入制造商 Id' },
+              { validator: validateMongoId, message: '请输入有效制造商 Id' },
+            ]}
+          >
+            <Input placeholder="请输入制造商 Id" />
           </Form.Item>
-          <Form.Item label="销售渠道" name="sellerId" rules={[{ required: true, message: '请选择销售渠道' }]}>
-            <DeviceSellerSelect placeholder="请选择销售渠道" />
+          <Form.Item
+            label="销售渠道 Id"
+            name="sellerId"
+            rules={[
+              { required: true, message: '请输入销售渠道 Id' },
+              { validator: validateMongoId, message: '请输入有效销售渠道 Id' },
+            ]}
+          >
+            <Input placeholder="请输入销售渠道 Id" />
+          </Form.Item>
+          <Form.Item
+            label="系列 Id"
+            name="seriesId"
+            rules={[
+              { required: true, message: '请输入系列 Id' },
+              { validator: validateMongoId, message: '请输入有效系列 Id' },
+            ]}
+          >
+            <Input placeholder="请输入系列 Id" />
+          </Form.Item>
+          <Form.Item label="SKU" name="sku" rules={[{ required: true, message: '请输入 SKU' }]}>
+            <Input placeholder="请填写 SKU" />
           </Form.Item>
           <Row style={{ marginLeft: '4px' }}>
             <Col span={13}>
@@ -136,12 +166,6 @@ const DeviceAddSnPage = () => {
             </Col>
             &nbsp;&nbsp;<span style={{ marginTop: '4px' }}>周</span>
           </Row>
-          <Form.Item label="系列" name="seriesId" rules={[{ required: true, message: '请选择系列' }]}>
-            <DeviceSeriesSelect placeholder="请选择系列" />
-          </Form.Item>
-          <Form.Item label="产品SKU" name="sku" rules={[{ required: true, message: '请选择产品SKU' }]}>
-            <Input placeholder="请填写产品SKU" />
-          </Form.Item>
           <Form.Item
             label="生成数量"
             name="quantity"

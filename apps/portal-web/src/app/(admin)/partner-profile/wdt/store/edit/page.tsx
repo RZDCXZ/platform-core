@@ -40,7 +40,7 @@ async function EditPortalStorelicationPage() {
         breadCrumbItems={[
           {
             label: "我的企业",
-            active: true,
+            path: routes.apps.partnerProfile.info.path,
           },
           {
             label: "旺店通委外序列",
@@ -51,7 +51,6 @@ async function EditPortalStorelicationPage() {
             active: true,
           },
         ]}
-        title="编辑店铺管理"
       />
 
       <EditPortalStoreListProvider

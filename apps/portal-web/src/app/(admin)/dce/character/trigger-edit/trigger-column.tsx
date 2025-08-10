@@ -55,17 +55,15 @@ export const getTriggerEditColumns = ({
       />
     ),
   }),
-  columnHelper.accessor("description", {
-    header: "触发器描述",
-    size: 160,
-    cell: ({ cell, row, table }) => (
-      <EditableCellInput
-        columnId="description"
-        rowIndex={row.index}
-        schema={editTriggerInfoSchema.shape.description}
+  columnHelper.accessor("websiteSettings", {
+    header: "触发弹出页内容",
+    size: 100,
+    cell: ({ row, table }) => (
+      <TriggerWebsiteSettingEditCell
+        setting={row.original.websiteSettings}
+        id={row.original.id}
         table={table}
-        updateField={handleUpdate}
-        value={cell.getValue()}
+        handleUpdateWebsiteSettingInfo={handleUpdateWebsiteSettingInfo}
       />
     ),
   }),
@@ -85,13 +83,13 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("type", {
     header: "*触发器类型",
-    size: 160,
+    size: 120,
     cell: ({ row, cell, table }) => (
       <EditableCellCombobox
         columnId="type"
         editorProps={{
           options: triggerOptions,
-          classNames: "w-full min-w-24!",
+          classNames: "w-full min-w-24! text-sm",
           placeholder: "请选择触发器类型",
           searchAble: true,
         }}
@@ -103,15 +101,17 @@ export const getTriggerEditColumns = ({
       />
     ),
   }),
-  columnHelper.accessor("websiteSettings", {
-    header: "触发弹出页内容",
-    size: 100,
-    cell: ({ row, table }) => (
-      <TriggerWebsiteSettingEditCell
-        setting={row.original.websiteSettings}
-        id={row.original.id}
+  columnHelper.accessor("description", {
+    header: "触发器描述",
+    size: 160,
+    cell: ({ cell, row, table }) => (
+      <EditableCellInput
+        columnId="description"
+        rowIndex={row.index}
+        schema={editTriggerInfoSchema.shape.description}
         table={table}
-        handleUpdateWebsiteSettingInfo={handleUpdateWebsiteSettingInfo}
+        updateField={handleUpdate}
+        value={cell.getValue()}
       />
     ),
   }),

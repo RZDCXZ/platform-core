@@ -23,7 +23,8 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { RequestWithPassport } from "src/auth";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+
 import { errCodes } from "src/common";
 
 import { PalAppAcceptInviteVdFamilyMemberDto } from "./dto/accept-invite-family-member.dto";
@@ -265,6 +266,7 @@ export class VirtualDeviceController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @Post(":virtualDeviceId/family-members/@reject")
   async rejectInviteFamilyMember(
+    @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() rejectDto: PalAppRejectInviteVdFamilyMemberDto,
   ) {
     await this.virtualDeviceService.rejectInviteFamilyMember(rejectDto);

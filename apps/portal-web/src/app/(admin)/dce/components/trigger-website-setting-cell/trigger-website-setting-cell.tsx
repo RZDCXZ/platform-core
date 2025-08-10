@@ -24,8 +24,8 @@ import {
 import { PresetLabelKey } from "@/features/resource-label";
 import {
   toTriggerWebsiteTypeLabel,
-  type Trigger,
   triggerWebsiteTypeUiList,
+  type Trigger,
   type TriggerWebsiteSettings,
 } from "@/features/trigger";
 
@@ -204,7 +204,7 @@ export function TriggerWebsiteSettingEditCell({
                 <FormUploadWithResource
                   accept="audio/*"
                   key={`${formKey}-audio`} // 强制重置
-                  allowedResourceTypes={["audio/"]} // 允许的资源类型
+                  allowedResourceTypes={["audio"]} // 允许的资源类型
                   control={control}
                   defaultFiles={
                     setting?.h201?.audioUrl ? [setting.h201.audioUrl] : []

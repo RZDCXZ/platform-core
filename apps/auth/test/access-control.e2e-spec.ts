@@ -9,11 +9,12 @@ import { AccessControlService } from "@repo/shared-module/access-control/access-
 import { Connection } from "mongoose";
 import request from "supertest";
 
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import {
   AccessControlModule,
   AuthAccessControlGuard,
 } from "src/access-control";
-import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthModule } from "src/auth";
 import { settings } from "src/config/settings";
 import { MeModule } from "src/me";
 import { SessionModule } from "src/session";

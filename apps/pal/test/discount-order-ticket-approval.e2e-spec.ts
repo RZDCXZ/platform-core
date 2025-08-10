@@ -4,11 +4,10 @@ import { APP_GUARD } from "@nestjs/core";
 import { EventEmitterModule } from "@nestjs/event-emitter";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { delay } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
-import request from "supertest";
-
-import { AuthModule, JwtAuthGuard } from "src/auth";
+import { AuthModule } from "src/auth";
 import { settings } from "src/config";
 import {
   DiscountOrderTicketModule,
@@ -23,6 +22,7 @@ import {
   PlanType,
 } from "src/plan";
 import { PalUser } from "src/user/entities/user.entity";
+import request from "supertest";
 
 import { mockUser } from "./factory/user";
 
