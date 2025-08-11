@@ -221,6 +221,8 @@ jobs:
       always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
     runs-on: self-hosted
     timeout-minutes: 60
+    outputs:
+      api_endpoint: ${{ steps.assemble_endpoint.outputs.api_endpoint }}
     steps:
       - name: Extract env from pr body
         if: ${{ github.event_name == 'pull_request' }}
@@ -321,6 +323,9 @@ jobs:
 
           echo "endpoint=$ENDPOINT" >> $GITHUB_OUTPUT
 
+          API_ENDPOINT="http://api.haivivi-${{ env.DEPLOY }}.36node.com"
+          echo "api_endpoint=$API_ENDPOINT" >> $GITHUB_OUTPUT
+
       - name: Comment PR
         if: ${{ github.event_name == 'pull_request' && always() }}
         uses: thollander/actions-comment-pull-request@v2
@@ -383,13 +388,13 @@ jobs:
           key: mock-pr-${{ github.event.pull_request.number }}
 
   mock:
-    needs: [check-mock-cache]
+    needs: [check-mock-cache, deploy]
     if: |
       always() &&
       needs.check-mock-cache.outputs.should-run == 'true'
     uses: ./.github/workflows/mock.yml
     with:
-      endpoint: 'http://api.haivivi-${{ env.DEPLOY }}.36node.com'
+      endpoint: http://api.haivivi-${{ needs.deploy.outputs.api_endpoint }}.36node.com
       clear: false
       pr_number: '${{ github.event.pull_request.number }}'
     secrets: inherit
