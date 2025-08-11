@@ -561,7 +561,7 @@ export const getCharacterColumns = ({
             id: "actions",
             header: "操作",
             size: 60,
-            meta: { tabs: ["base-info"] },
+            meta: {fixed: "right", tabs: ["base-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-2">
                 <Tooltip>
@@ -592,7 +592,7 @@ export const getCharacterColumns = ({
             id: "trigger-info-actions",
             header: "操作",
             size: 160,
-            meta: { tabs: ["trigger-info"] },
+            meta: {fixed: "right", tabs: ["trigger-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-2">
                 <Tooltip>
@@ -621,7 +621,7 @@ export const getCharacterColumns = ({
             id: "figurine-info-actions",
             header: "操作",
             size: 160,
-            meta: { tabs: ["figurine-info"] },
+            meta: {fixed: "right", tabs: ["figurine-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-2">
                 <Tooltip>

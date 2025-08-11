@@ -227,7 +227,7 @@ export const getVoiceColumns = ({
           id: "actions",
           header: "操作",
           size: 60,
-          meta: { tabs: ["base-info"] },
+          meta: { fixed: "right", tabs: ["base-info"] },
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Tooltip>

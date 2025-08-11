@@ -92,6 +92,7 @@ export const getFigurineEditColumns = ({
           id: "actions",
           header: "操作",
           size: 50,
+          meta: {fixed: "right"},
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Tooltip>

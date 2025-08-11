@@ -331,7 +331,7 @@ export const getChatTopicColumns = ({
             id: "actions",
             header: "操作",
             size: 60,
-            meta: { tabs: ["base-info"] },
+            meta: {fixed: "right", tabs: ["base-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-2">
                 <Tooltip>
@@ -362,7 +362,7 @@ export const getChatTopicColumns = ({
             id: "trigger-info-actions",
             header: "操作",
             size: 120,
-            meta: { tabs: ["trigger-info"] },
+            meta: {fixed: "right", tabs: ["trigger-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-2">
                 <Tooltip>

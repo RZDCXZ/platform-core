@@ -120,6 +120,7 @@ export const getTriggerEditColumns = ({
         columnHelper.display({
           id: "actions",
           header: "操作",
+          meta: {fixed: "right"},
           size: 50,
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
