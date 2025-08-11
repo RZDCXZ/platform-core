@@ -50,6 +50,7 @@ async function VoiceListPage(props: {
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
+        showBack={true}
         breadCrumbItems={[
           {
             label: "角色数字内容配置",

@@ -8,10 +8,13 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 
 const useHook = () => {
   const [breadcrumbs, setBreadcrumbs] = useState<IBreadcrumbItem[]>([]);
+  const [showBack, setShowBack] = useState(false);
 
   return {
     breadcrumbs,
     setBreadcrumbs,
+    showBack,
+    setShowBack,
   };
 };
 

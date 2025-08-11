@@ -44,6 +44,7 @@ async function CharacterListPage(props: {
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
+        showBack={true}
         breadCrumbItems={[
           {
             label: "企业访问权限管理",
