@@ -10,7 +10,7 @@ import {
   IsOptional,
   IsString,
 } from "class-validator";
-import { Gender } from "./enums";
+import { Gender } from "../../common/entities/enums";
 
 @Schema()
 export class VirtualDeviceBaseDoc {

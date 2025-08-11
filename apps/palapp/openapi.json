@@ -1,5 +1,5 @@
 {
-  "hash": "e674d63476eff84057639e9cddbad57ca69297d30ca85012af0cd4ea805dc1a7",
+  "hash": "9111b748fa00041ee7c6eb76d3b72741f400a0ed46a2ff99aae4caf5c8ea6bf6",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -578,6 +578,18 @@
         "description": "List characters",
         "parameters": [
           {
+            "name": "series",
+            "required": false,
+            "in": "query",
+            "description": "系列编码列表",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
             "name": "type",
             "required": false,
             "in": "query",
@@ -750,18 +762,6 @@
             "description": "是否是小塑像",
             "schema": {
               "type": "boolean"
-            }
-          },
-          {
-            "name": "series",
-            "required": false,
-            "in": "query",
-            "description": "系列编码列表",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              }
             }
           }
         ],
@@ -7164,65 +7164,16 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "姓名"
           },
           "avatar": {
-            "type": "string"
+            "type": "string",
+            "description": "头像"
           }
         },
         "required": [
-          "name",
-          "avatar"
-        ]
-      },
-      "Gender": {
-        "type": "string",
-        "description": "角色性别",
-        "enum": [
-          "MALE",
-          "FEMALE",
-          "UNKNOWN"
-        ]
-      },
-      "PalAppTag": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
-          "name": {
-            "type": "string",
-            "description": "标签名称"
-          },
-          "color": {
-            "type": "string",
-            "description": "标签颜色\n\n格式 #hexstring",
-            "example": "#ffffff"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "color"
+          "name"
         ]
       },
       "Asset": {
@@ -7316,18 +7267,39 @@
           }
         }
       },
-      "PalAppVoice": {
+      "CharacterPrompts": {
         "type": "object",
         "properties": {
-          "showcaseAudioWaveSamples": {
-            "description": "波形采样率",
-            "minItems": 128,
-            "maxItems": 2048,
-            "type": "array",
-            "items": {
-              "type": "number"
-            }
+          "hello": {
+            "type": "string",
+            "description": "欢迎语提示词"
           },
+          "redeem": {
+            "type": "string",
+            "description": "卡克兑换成功提示词"
+          },
+          "wakeUp": {
+            "type": "string",
+            "description": "摇一摇唤醒提示词"
+          },
+          "lowBattery": {
+            "type": "string",
+            "description": "电量低提示词"
+          }
+        }
+      },
+      "Gender": {
+        "type": "string",
+        "description": "角色性别",
+        "enum": [
+          "MALE",
+          "FEMALE",
+          "UNKNOWN"
+        ]
+      },
+      "PalAppTag": {
+        "type": "object",
+        "properties": {
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -7350,6 +7322,34 @@
             "type": "string",
             "description": "Entity updated by who"
           },
+          "name": {
+            "type": "string",
+            "description": "标签名称"
+          },
+          "color": {
+            "type": "string",
+            "description": "标签颜色\n\n格式 #hexstring",
+            "example": "#ffffff"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "color"
+        ]
+      },
+      "VoicePrompts": {
+        "type": "object",
+        "properties": {
+          "hello": {
+            "type": "string",
+            "description": "欢迎语提示词"
+          }
+        }
+      },
+      "PalAppVoice": {
+        "type": "object",
+        "properties": {
           "avatar": {
             "type": "string",
             "description": "头像"
@@ -7371,47 +7371,28 @@
             "description": "演示音频"
           },
           "displayOrder": {
-            "type": "number"
+            "type": "number",
+            "description": "展示顺序",
+            "default": 0
+          },
+          "showcaseAudioWaveSamples": {
+            "description": "波形采样率",
+            "minItems": 128,
+            "maxItems": 2048,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
           },
           "showcaseAudioDurationMilliSec": {
             "type": "number",
             "description": "音频的播放时长（单位 ms）"
-          }
-        },
-        "required": [
-          "id",
-          "name"
-        ]
-      },
-      "PalAppCharacter": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/CharacterType"
           },
-          "animator": {
-            "description": "动画师",
+          "voicePrompts": {
+            "description": "声音提示词",
             "allOf": [
               {
-                "$ref": "#/components/schemas/Person"
-              }
-            ]
-          },
-          "gender": {
-            "$ref": "#/components/schemas/Gender"
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PalAppTag"
-            }
-          },
-          "mediaAssets": {
-            "description": "媒体资源",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/CharacterMediaAssets"
+                "$ref": "#/components/schemas/VoicePrompts"
               }
             ]
           },
@@ -7436,10 +7417,27 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
-          },
+          }
+        },
+        "required": [
+          "name",
+          "id"
+        ]
+      },
+      "PalAppCharacter": {
+        "type": "object",
+        "properties": {
           "age": {
             "type": "number",
             "description": "年龄"
+          },
+          "animator": {
+            "description": "动画师",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Person"
+              }
+            ]
           },
           "avatar": {
             "type": "string",
@@ -7447,7 +7445,7 @@
           },
           "bgColor": {
             "type": "string",
-            "description": "主题颜色\n\n格式 #hexstring",
+            "description": "主题颜色",
             "example": "#ffffff"
           },
           "designer": {
@@ -7478,16 +7476,10 @@
             "type": "string",
             "description": "背景故事"
           },
-          "voice": {
-            "description": "声音资源",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PalAppVoice"
-              }
-            ]
-          },
           "displayOrder": {
-            "type": "number"
+            "type": "number",
+            "description": "展示顺序",
+            "default": 0
           },
           "series": {
             "description": "系列编码列表",
@@ -7495,6 +7487,14 @@
             "items": {
               "type": "number"
             }
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterMediaAssets"
+              }
+            ]
           },
           "layout": {
             "type": "string",
@@ -7507,20 +7507,64 @@
           "genderString": {
             "type": "string",
             "description": "性别 字符串"
+          },
+          "characterPrompts": {
+            "description": "角色提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterPrompts"
+              }
+            ]
+          },
+          "type": {
+            "$ref": "#/components/schemas/CharacterType"
+          },
+          "gender": {
+            "$ref": "#/components/schemas/Gender"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PalAppTag"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "voice": {
+            "description": "声音资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppVoice"
+              }
+            ]
           }
         },
         "required": [
-          "type",
-          "animator",
-          "tags",
-          "id",
-          "avatar",
-          "bgColor",
-          "designer",
-          "intro",
           "name",
-          "portraitPhotoUrl",
-          "prompt"
+          "type",
+          "tags",
+          "id"
         ]
       },
       "PalAppVdPermissionType": {

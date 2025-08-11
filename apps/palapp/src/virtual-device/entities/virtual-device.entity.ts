@@ -51,17 +51,15 @@ export const PalAppVdRolePermission = {
   [ResourceRole.FAMILY_MEMBER]: [PalAppVdPermissionType.READ],
 };
 
-import {
-  FamilyMemberRelationship as FamilyMemberRelationshipEnum,
-  Gender as GenderEnum,
-} from "@repo/shared-module/virtual-device/entities/enums";
+import { FamilyMemberRelationship as FamilyMemberRelationshipEnum } from "@repo/shared-module/virtual-device/entities/enums";
+import { Gender as GenderEnum } from "@repo/shared-module/common/entities/enums";
 
 export { FamilyMemberRelationshipEnum, GenderEnum };
 
 export { PalAppVdFamilyMemberDoc };
 
 export class PalAppVdFamilyMember extends IntersectionType(
-  OmitType(PalAppVdFamilyMemberDoc, ['relationship'] as const),
+  OmitType(PalAppVdFamilyMemberDoc, ["relationship"] as const),
   MongoEntity,
 ) {
   /**
@@ -94,7 +92,10 @@ export class PalAppVdFamilyMember extends IntersectionType(
   }
 }
 
-export class PalAppChild extends OmitType(ChildDoc, ['gender', 'calcGender'] as const) {
+export class PalAppChild extends OmitType(ChildDoc, [
+  "gender",
+  "calcGender",
+] as const) {
   /**
    * 性别
    */
@@ -217,7 +218,10 @@ export class PalAppChatSettings extends ChatSettingsDoc {
   }
 }
 
-export class PalAppVirtualDeviceDoc extends OmitType(VirtualDeviceBaseDoc, ['gender', 'userScope'] as const) {
+export class PalAppVirtualDeviceDoc extends OmitType(VirtualDeviceBaseDoc, [
+  "gender",
+  "userScope",
+] as const) {
   /**
    * 角色性别
    */

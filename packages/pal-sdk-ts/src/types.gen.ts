@@ -337,27 +337,6 @@ export type Campaign = {
 
 export type Character = {
     type: CharacterType;
-    gender?: Gender;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * 年龄
      */
@@ -372,8 +351,6 @@ export type Character = {
     avatar?: string;
     /**
      * 主题颜色
-     *
-     * 格式 #hexstring
      */
     bgColor?: string;
     /**
@@ -384,6 +361,7 @@ export type Character = {
      * 使用设备数量
      */
     deviceNum?: number;
+    gender?: Gender;
     /**
      * 角色介绍
      */
@@ -409,17 +387,8 @@ export type Character = {
      */
     story?: string;
     /**
-     * 标签
+     * 展示顺序
      */
-    tags?: Array<Tag>;
-    /**
-     * 预训练大模型
-     */
-    tunedLLM?: (TunedLLM);
-    /**
-     * 声音资源
-     */
-    voice?: (Voice);
     displayOrder?: number;
     /**
      * 系列编码列表
@@ -453,6 +422,42 @@ export type Character = {
      * 小塑像总数
      */
     figurineCount?: number;
+    /**
+     * 角色提示词
+     */
+    characterPrompts?: (CharacterPrompts);
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 标签
+     */
+    tags?: Array<Tag>;
+    /**
+     * 预训练大模型
+     */
+    tunedLLM?: (TunedLLM);
+    /**
+     * 声音资源
+     */
+    voice?: (Voice);
 };
 
 export type CharacterMediaAssets = {
@@ -472,6 +477,25 @@ export type CharacterMediaAssets = {
      * 背景
      */
     background?: (MediaAssets);
+};
+
+export type CharacterPrompts = {
+    /**
+     * 欢迎语提示词
+     */
+    hello?: string;
+    /**
+     * 卡克兑换成功提示词
+     */
+    redeem?: string;
+    /**
+     * 摇一摇唤醒提示词
+     */
+    wakeUp?: string;
+    /**
+     * 电量低提示词
+     */
+    lowBattery?: string;
 };
 
 /**
@@ -787,19 +811,6 @@ export type CreateCampaignDto = {
 
 export type CreateCharacterDto = {
     type: CharacterType;
-    gender?: Gender;
-    /**
-     * 标签
-     */
-    tagIds?: Array<(string)>;
-    /**
-     * 预训练模型Id
-     */
-    tunedLLMId?: string;
-    /**
-     * 声音资源Id
-     */
-    voiceId?: string;
     /**
      * 年龄
      */
@@ -814,14 +825,13 @@ export type CreateCharacterDto = {
     avatar?: string;
     /**
      * 主题颜色
-     *
-     * 格式 #hexstring
      */
     bgColor?: string;
     /**
      * 设计师
      */
     designer?: (Person);
+    gender?: Gender;
     /**
      * 角色介绍
      */
@@ -846,6 +856,9 @@ export type CreateCharacterDto = {
      * 背景故事
      */
     story?: string;
+    /**
+     * 展示顺序
+     */
     displayOrder?: number;
     /**
      * 系列编码列表
@@ -871,6 +884,22 @@ export type CreateCharacterDto = {
      * 性别 字符串
      */
     genderString?: string;
+    /**
+     * 角色提示词
+     */
+    characterPrompts?: (CharacterPrompts);
+    /**
+     * 标签
+     */
+    tagIds?: Array<(string)>;
+    /**
+     * 预训练模型Id
+     */
+    tunedLLMId?: string;
+    /**
+     * 声音资源Id
+     */
+    voiceId?: string;
 };
 
 export type CreateChatTopicDto = {
@@ -1632,6 +1661,10 @@ export type CreateTriggerDto = {
      * 弹出网页设置
      */
     websiteSettings?: (TriggerWebsiteSettings);
+    /**
+     * 触发器提示词
+     */
+    triggerPrompts?: (TriggerPrompts);
 };
 
 export type CreateTtsModelDto = {
@@ -1777,14 +1810,6 @@ export type CreateVirtualDeviceDto = {
 
 export type CreateVoiceDto = {
     /**
-     * 波形采样率
-     */
-    showcaseAudioWaveSamples?: Array<(number)>;
-    /**
-     * 声音模型Id
-     */
-    ttsModelId?: string;
-    /**
      * 头像
      */
     avatar?: string;
@@ -1808,15 +1833,30 @@ export type CreateVoiceDto = {
      * 演示音频
      */
     showcaseAudio?: string;
+    /**
+     * 展示顺序
+     */
     displayOrder?: number;
     /**
      * 原语音
      */
     originalVoice?: string;
     /**
+     * 波形采样率
+     */
+    showcaseAudioWaveSamples?: Array<(number)>;
+    /**
      * 音频的播放时长（单位 ms）
      */
     showcaseAudioDurationMilliSec?: number;
+    /**
+     * 声音提示词
+     */
+    voicePrompts?: (VoicePrompts);
+    /**
+     * 声音模型Id
+     */
+    ttsModelId?: string;
 };
 
 export type DailyDurationDoc = {
@@ -3182,8 +3222,14 @@ export type Payment = {
 };
 
 export type Person = {
+    /**
+     * 姓名
+     */
     name: string;
-    avatar: string;
+    /**
+     * 头像
+     */
+    avatar?: string;
 };
 
 export type PingResult = {
@@ -3808,6 +3854,17 @@ export type Trigger = {
      * 弹出网页设置
      */
     websiteSettings?: (TriggerWebsiteSettings);
+    /**
+     * 触发器提示词
+     */
+    triggerPrompts?: (TriggerPrompts);
+};
+
+export type TriggerPrompts = {
+    /**
+     * 欢迎语提示词
+     */
+    hello?: string;
 };
 
 /**
@@ -4034,23 +4091,6 @@ export type UpdateCampaignDto = {
 
 export type UpdateCharacterDto = {
     type?: CharacterType;
-    gender?: Gender;
-    /**
-     * 设计者姓名
-     */
-    'designer.name'?: string;
-    /**
-     * 设计者头像
-     */
-    'designer.avatar'?: string;
-    /**
-     * 动画作者姓名
-     */
-    'animator.name'?: string;
-    /**
-     * 动画作者头像
-     */
-    'animator.avatar'?: string;
     /**
      * 年龄
      */
@@ -4065,14 +4105,13 @@ export type UpdateCharacterDto = {
     avatar?: string;
     /**
      * 主题颜色
-     *
-     * 格式 #hexstring
      */
     bgColor?: string;
     /**
      * 设计师
      */
     designer?: (Person);
+    gender?: Gender;
     /**
      * 角色介绍
      */
@@ -4097,6 +4136,9 @@ export type UpdateCharacterDto = {
      * 背景故事
      */
     story?: string;
+    /**
+     * 展示顺序
+     */
     displayOrder?: number;
     /**
      * 系列编码列表
@@ -4122,6 +4164,26 @@ export type UpdateCharacterDto = {
      * 性别 字符串
      */
     genderString?: string;
+    /**
+     * 角色提示词
+     */
+    characterPrompts?: (CharacterPrompts);
+    /**
+     * 设计者姓名
+     */
+    'designer.name'?: string;
+    /**
+     * 设计者头像
+     */
+    'designer.avatar'?: string;
+    /**
+     * 动画作者姓名
+     */
+    'animator.name'?: string;
+    /**
+     * 动画作者头像
+     */
+    'animator.avatar'?: string;
     /**
      * 标签
      */
@@ -4636,6 +4698,10 @@ export type UpdateTriggerDto = {
      * 弹出网页设置
      */
     websiteSettings?: (TriggerWebsiteSettings);
+    /**
+     * 触发器提示词
+     */
+    triggerPrompts?: (TriggerPrompts);
 };
 
 export type UpdateTtsModelDto = {
@@ -4870,10 +4936,6 @@ export type UpdateVirtualDeviceMiTheoryDto = {
 
 export type UpdateVoiceDto = {
     /**
-     * 波形采样率
-     */
-    showcaseAudioWaveSamples?: Array<(number)>;
-    /**
      * 头像
      */
     avatar?: string;
@@ -4897,15 +4959,26 @@ export type UpdateVoiceDto = {
      * 演示音频
      */
     showcaseAudio?: string;
+    /**
+     * 展示顺序
+     */
     displayOrder?: number;
     /**
      * 原语音
      */
     originalVoice?: string;
     /**
+     * 波形采样率
+     */
+    showcaseAudioWaveSamples?: Array<(number)>;
+    /**
      * 音频的播放时长（单位 ms）
      */
     showcaseAudioDurationMilliSec?: number;
+    /**
+     * 声音提示词
+     */
+    voicePrompts?: (VoicePrompts);
     /**
      * 声音模型Id
      */
@@ -5375,9 +5448,49 @@ export type VirtualDeviceWithChar = {
 
 export type Voice = {
     /**
+     * 头像
+     */
+    avatar?: string;
+    /**
+     * 声音名称
+     */
+    name: string;
+    /**
+     * 声优
+     */
+    voicer?: string;
+    /**
+     * 配置参数
+     */
+    parameter?: string;
+    /**
+     * 演示文本
+     */
+    showcase?: string;
+    /**
+     * 演示音频
+     */
+    showcaseAudio?: string;
+    /**
+     * 展示顺序
+     */
+    displayOrder?: number;
+    /**
+     * 原语音
+     */
+    originalVoice?: string;
+    /**
      * 波形采样率
      */
     showcaseAudioWaveSamples?: Array<(number)>;
+    /**
+     * 音频的播放时长（单位 ms）
+     */
+    showcaseAudioDurationMilliSec?: number;
+    /**
+     * 声音提示词
+     */
+    voicePrompts?: (VoicePrompts);
     /**
      * Entity id
      */
@@ -5399,42 +5512,16 @@ export type Voice = {
      */
     updateBy?: string;
     /**
-     * 头像
-     */
-    avatar?: string;
-    /**
-     * 声音名称
-     */
-    name: string;
-    /**
-     * 声优
-     */
-    voicer?: string;
-    /**
      * 声音模型
      */
     ttsModel?: (TtsModel);
+};
+
+export type VoicePrompts = {
     /**
-     * 配置参数
+     * 欢迎语提示词
      */
-    parameter?: string;
-    /**
-     * 演示文本
-     */
-    showcase?: string;
-    /**
-     * 演示音频
-     */
-    showcaseAudio?: string;
-    displayOrder?: number;
-    /**
-     * 原语音
-     */
-    originalVoice?: string;
-    /**
-     * 音频的播放时长（单位 ms）
-     */
-    showcaseAudioDurationMilliSec?: number;
+    hello?: string;
 };
 
 export type WeeklyTimelineAggResult = {

@@ -98,6 +98,15 @@ export const TriggerWebsiteSettingsSchema = SchemaFactory.createForClass(
 );
 export class TriggerWebsiteSettings extends TriggerWebsiteSettingsDoc {}
 
+export class TriggerPrompts {
+  /**
+   * 欢迎语提示词
+   */
+  @IsOptional()
+  @IsString()
+  hello?: string;
+}
+
 @Schema()
 export class TriggerDoc {
   /**
@@ -151,6 +160,13 @@ export class TriggerDoc {
   @Type(() => TriggerWebsiteSettings)
   @Prop({ type: TriggerWebsiteSettingsSchema })
   websiteSettings?: TriggerWebsiteSettings;
+
+  /**
+   * 触发器提示词
+   */
+  @IsOptional()
+  @Prop({ type: TriggerPrompts })
+  triggerPrompts?: TriggerPrompts;
 }
 
 export const TriggerSchema = helper(SchemaFactory.createForClass(TriggerDoc));
