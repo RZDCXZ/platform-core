@@ -19,6 +19,7 @@ import { permissions } from "@/lib/route";
 
 import { BatchShelfDialog } from "./batch-shelf-dialog";
 import { getChatTopicColumns } from "./chat-topics-columns";
+import { ChatTopicDetailDialog } from "./chat-topics-detail-dialog";
 import { ChatTopicToolbar } from "./chat-topics-toolbar";
 import { ShelfDialog } from "./shelf-dialog";
 import { SortList } from "./sort-list";
@@ -40,6 +41,10 @@ function ChatTopicTable() {
     resetSortList,
     showShelfDialog,
     showBatchShelfDialog,
+    chatTopicDetail,
+    showDetailDialog,
+    showChatTopicDetail,
+    hideChatTopicDetail,
   } = useChatTopic();
 
   const { hasPermission } = usePermission({
@@ -49,6 +54,7 @@ function ChatTopicTable() {
   const chatTopicColumns = getChatTopicColumns({
     onSetPolicy: hasPermission ? showAccessPolicyOperation : undefined,
     canPublish: hasPermission,
+    onShowDetail: showChatTopicDetail,
   });
 
   return (
@@ -114,6 +120,15 @@ function ChatTopicTable() {
 
       <ShelfDialog open={showShelfDialog} />
       <BatchShelfDialog open={showBatchShelfDialog} />
+      <ChatTopicDetailDialog
+        chatTopic={chatTopicDetail}
+        open={showDetailDialog}
+        onOpenChange={(open) => {
+          if (!open) {
+            hideChatTopicDetail();
+          }
+        }}
+      />
     </>
   );
 }

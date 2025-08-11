@@ -1,9 +1,15 @@
+import { Eye } from "lucide-react";
+
 import { createColumnHelper } from "@/components/data-table";
 import { FilePreview } from "@/components/file-preview";
+import { PermissionGuard } from "@/components/permission-guard";
 import { SmartTagList } from "@/components/smart-tag-list";
 import { TextTruncate } from "@/components/text-truncate";
+import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import type { CharacterWithAccessPolicy } from "@/features/character";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import type { Character, CharacterWithAccessPolicy } from "@/features/character";
+import { routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<CharacterWithAccessPolicy>();
 interface CharacterColumnsProps {
@@ -34,20 +40,6 @@ export const getCharacterColumnsInSeries = ({
       </div>
     ),
   }),
-  columnHelper.accessor("id", {
-    header: "角色 ID",
-    size: 216,
-    cell: ({ row }) => (
-      <div
-        className="text-primary inline-flex w-fit cursor-pointer"
-        onClick={() => {
-          onShowDetail(row.original);
-        }}
-      >
-        {row.original.id.slice(-6)}
-      </div>
-    ),
-  }),
   columnHelper.accessor("tags", {
     header: "角色标签",
     cell: ({ row }) => {
@@ -75,6 +67,20 @@ export const getCharacterColumnsInSeries = ({
     header: "绑定虚拟设备数",
     size: 128,
   }),
+  columnHelper.display({
+    id: "actions",
+    header: "操作",
+    size: 64,
+    meta: {
+      fixed: "right",
+    },
+    cell: ({ row }) => (
+      <CharacterTableAction
+        character={row.original}
+        onShowDetail={onShowDetail}
+      />
+    ),
+  }),
   columnHelper.accessor("accessPolicy", {
     header: "已上架",
     size: 72,
@@ -92,3 +98,38 @@ export const getCharacterColumnsInSeries = ({
     ),
   }),
 ];
+
+function CharacterTableAction({
+  character,
+  onShowDetail,
+}: {
+  character: Character;
+  onShowDetail: (character: Character) => void;
+}) {
+  return (
+    <div className="inline-flex w-fit space-x-3">
+      <PermissionGuard
+        requiredPermissions={routes.apps.dcps.series.character.view.permission}
+      >
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              aria-label="Show character"
+              variant="ghost"
+              size="sm"
+              className="!h-4 !p-0"
+              onClick={(event) => {
+                event.stopPropagation();
+                onShowDetail(character);
+              }}
+            >
+              <Eye className="text-base-content/70" size={16} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>详细信息</TooltipContent>
+        </Tooltip>
+      </PermissionGuard>
+
+    </div>
+  );
+}

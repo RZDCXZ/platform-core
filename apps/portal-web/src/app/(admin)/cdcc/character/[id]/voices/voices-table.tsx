@@ -22,6 +22,7 @@ import { ShelfDialog } from "./shelf-dialog";
 import { SortList } from "./sort-list";
 import { useVoice } from "./use-voices";
 import { getVoiceColumns } from "./voices-columns";
+import { VoiceDetailDialog } from "./voices-detail-dialog";
 import { VoiceToolbar } from "./voices-toolbar";
 
 function VoiceTable() {
@@ -40,6 +41,10 @@ function VoiceTable() {
     setShowSortVoiceModal,
     handleSetDisplayOrder,
     resetSortList,
+    voiceDetail,
+    showDetailDialog,
+    showVoiceDetail,
+    hideVoiceDetail
   } = useVoice();
 
   const { hasPermission } = usePermission({
@@ -49,6 +54,7 @@ function VoiceTable() {
   const voiceColumns = getVoiceColumns({
     onSetPolicy: hasPermission ? showAccessPolicyOperation : undefined,
     canPublish: hasPermission,
+    onShowDetail: showVoiceDetail,
   });
 
   return (
@@ -114,6 +120,15 @@ function VoiceTable() {
 
       <ShelfDialog open={showShelfDialog} />
       <BatchShelfDialog open={showBatchShelfDialog} />
+      <VoiceDetailDialog
+        voice={voiceDetail}
+        open={showDetailDialog}
+        onOpenChange={(open) => {
+          if (!open) {
+            hideVoiceDetail();
+          }
+        }}
+      />
     </>
   );
 }

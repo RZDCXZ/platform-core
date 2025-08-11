@@ -1,6 +1,8 @@
 "use client";
 
-import type { Character } from "@/features/character";
+import { useState } from "react";
+
+import type { Character, CharacterWithAccessPolicy } from "@/features/character";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
@@ -23,6 +25,8 @@ const useHook = ({
   sorting,
   total,
 }: HookProp) => {
+  const [characterDetail, setCharacterDetail] = useState<Character | null>(null);
+  const [showDetailDialog, setShowDetailDialog] = useState(false);
   const searchList = useSearchList<SearchCharacterSchemaType>({
     defaultValues: {
       name_like: "",
@@ -42,11 +46,22 @@ const useHook = ({
     pageIndex,
     sorting,
   });
-
+  const showCharacterDetail = (character: CharacterWithAccessPolicy) => {
+    setCharacterDetail(character);
+    setShowDetailDialog(true);
+  };
+  const hideCharacterDetail = () => {
+    setCharacterDetail(null);
+    setShowDetailDialog(false);
+  };
   return {
     ...searchList,
     characters,
     total,
+    showCharacterDetail,
+    hideCharacterDetail,
+    characterDetail,
+    showDetailDialog,
   };
 };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Bird, Server } from "lucide-react";
+import { Bird, Eye, Server } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";
@@ -15,7 +15,7 @@ import type { Partner } from "@/features/partner";
 import { routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<Partner>();
-export const partnerColumns = () => [
+export const partnerColumns = ({ onShowDetail }: { onShowDetail: (partner: Partner) => void }) => [
   columnHelper.accessor("name", {
     header: "企业名称",
     meta: {
@@ -40,15 +40,15 @@ export const partnerColumns = () => [
   }),
   columnHelper.display({
     id: "actions",
-    size: 76,
+    size: 104,
     meta: {
       fixed: "right",
     },
     header: "操作",
-    cell: ({ row }) => <PartnerTableAction id={row.original.id} />,
+    cell: ({ row }) => <PartnerTableAction id={row.original.id} partner={row.original} onShowDetail={onShowDetail} />,
   }),
 ];
-function PartnerTableAction({ id }: { id: string }) {
+function PartnerTableAction({ id, partner, onShowDetail }: { id: string, partner: Partner, onShowDetail: (partner: Partner) => void }) {
   return (
     <div className="inline-flex w-fit space-x-3">
       <PermissionGuard
@@ -94,6 +94,23 @@ function PartnerTableAction({ id }: { id: string }) {
             </TooltipContent>
           </Tooltip>
         </Link>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              aria-label="Show partner"
+              variant="ghost"
+              size="sm"
+              className="!h-4 !p-0"
+              onClick={(event) => {
+                event.stopPropagation();
+                onShowDetail(partner);
+              }}
+            >
+              <Eye className="text-base-content/70" size={16} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>详细信息</TooltipContent>
+        </Tooltip>
       </PermissionGuard>
     </div>
   );

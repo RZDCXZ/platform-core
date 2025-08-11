@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import type { DeviceSeries } from "@/features/device";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list.tsx";
@@ -15,6 +17,9 @@ interface HookProp {
 }
 
 const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
+  const [deviceSeriesDetail, setDeviceSeriesDetail] = useState<DeviceSeries | null>
+    (null);
+  const [showDetailDialog, setShowDetailDialog] = useState(false);
   const searchList = useSearchList({
     defaultValues: {
       seriesName: "",
@@ -26,7 +31,14 @@ const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
     pageIndex,
     sorting,
   });
-
+  const showDeviceSeriesDetail = (deviceSeries: DeviceSeries) => {
+    setDeviceSeriesDetail(deviceSeries);
+    setShowDetailDialog(true);
+  };
+  const hideDeviceSeriesDetail = () => {
+    setDeviceSeriesDetail(null);
+    setShowDetailDialog(false);
+  };
   return {
     ...searchList,
     series,
@@ -34,6 +46,10 @@ const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
     pageIndex,
     pageSize,
     sorting,
+    showDeviceSeriesDetail,
+    hideDeviceSeriesDetail,
+    showDetailDialog,
+    deviceSeriesDetail
   };
 };
 

@@ -1,18 +1,10 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useState } from "react";
 
-import type { SortingState } from "@/components/data-table";
 import type { Reseller } from "@/features/reseller";
-import {
-  generateQueryString,
-  parseAndSetFormValues,
-  sortingStateToString,
-} from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
 
 import { deleteResellerById } from "./action";
@@ -36,56 +28,17 @@ const useHook = ({
   total,
 }: HookProp) => {
   const toaster = useToast();
-  const router = useRouter();
-  const searchParams = useSearchParams();
   const [resellerToBeDelete, setResellerToBeDelete] = useState<Reseller>();
+  const [resellerDetail, setResellerDetail] = useState<Reseller | null>(null);
+  const [showDetailDialog, setShowDetailDialog] = useState(false);
 
-  // 数据检索
-  const filterForm = useForm<SearchResellerSchemaType>({
-    resolver: zodResolver(searchResellerSchema),
-    defaultValues: {
-      name_like: "",
-    },
+  const searchList = useSearchList<SearchResellerSchemaType>({
+    defaultValues: { name_like: '' },
+    schema: searchResellerSchema,
+    pageSize,
+    pageIndex,
+    sorting,
   });
-  const { handleSubmit, setValue, getValues, reset } = filterForm;
-
-  useEffect(() => {
-    parseAndSetFormValues<SearchResellerSchemaType>(
-      searchParams,
-      setValue,
-      getValues,
-    );
-  }, [searchParams, setValue, getValues]);
-
-  const handleSearch = handleSubmit((data) => {
-    const queryString = generateQueryString({
-      ...data,
-      pageIndex: 0,
-      pageSize,
-      sort: sorting,
-    });
-    router.push(`?${queryString}`);
-  });
-
-  const handlePageChange = (index: number, size: number) => {
-    const queryString = generateQueryString({
-      ...getValues(),
-      pageIndex: index,
-      pageSize: size,
-      sort: sorting,
-    });
-    router.push(`?${queryString}`);
-  };
-
-  const handleSortChange = (sortingState: SortingState) => {
-    const queryString = generateQueryString({
-      ...getValues(),
-      pageIndex: 0,
-      pageSize,
-      sort: sortingStateToString(sortingState),
-    });
-    router.push(`?${queryString}`);
-  };
 
   const showDeleteResellerConfirmation = (id?: Reseller["id"]) => {
     if (id) {
@@ -104,14 +57,17 @@ const useHook = ({
       }
     }
   };
-
+  const showResellerDetail = (reseller: Reseller) => {
+    setResellerDetail(reseller);
+    setShowDetailDialog(true);
+  };
+  const hideResellerDetail = () => {
+    setResellerDetail(null);
+    setShowDetailDialog(false);
+  };
   return {
+    ...searchList,
     resellers,
-    reset,
-    filterForm,
-    handleSearch,
-    handlePageChange,
-    handleSortChange,
     total,
     pageIndex,
     pageSize,
@@ -119,6 +75,10 @@ const useHook = ({
     resellerToBeDelete,
     showDeleteResellerConfirmation,
     handleDeleteReseller,
+    showResellerDetail,
+    resellerDetail,
+    showDetailDialog,
+    hideResellerDetail,
   };
 };
 

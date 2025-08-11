@@ -19,56 +19,63 @@ const columnHelper = createColumnHelper<Reseller>();
 
 export const getResellerColumns = ({
   onDelete,
+  onShowDetail,
 }: {
   onDelete: (id: string) => void;
+  onShowDetail: (reseller: Reseller) => void;
 }) => [
-  columnHelper.accessor("name", {
-    header: "经销商名",
-    meta: {
-      fixed: "left",
-    },
-    cell: ({ row }) => <pre>{row.original.name}</pre>,
-  }),
-  columnHelper.accessor("id", {
-    header: "经销商 ID",
-    size: 216,
-  }),
-  columnHelper.accessor("lastOutboundQty", {
-    header: "最近出库数量",
-    size: 120,
-  }),
-  columnHelper.accessor(
-    (row) => (row.lastOutboundAt ? ymdhms(row.lastOutboundAt) : "--"),
-    {
-      id: "lastOutboundAt",
-      header: "最近出库时间",
-      enableSorting: true,
-      size: 176,
-    },
-  ),
-  columnHelper.accessor("totalOutboundQty", {
-    header: "总出库数量",
-    size: 104,
-  }),
-  columnHelper.display({
-    id: "actions",
-    header: "操作",
-    size: 104,
-    meta: {
-      fixed: "right",
-    },
-    cell: ({ row }) => (
-      <ResellerTableAction id={row.original.id} onDelete={onDelete} />
+    columnHelper.accessor("name", {
+      header: "经销商名",
+      meta: {
+        fixed: "left",
+      },
+      cell: ({ row }) => <pre>{row.original.name}</pre>,
+    }),
+    columnHelper.accessor("lastOutboundQty", {
+      header: "最近出库数量",
+      size: 120,
+    }),
+    columnHelper.accessor(
+      (row) => (row.lastOutboundAt ? ymdhms(row.lastOutboundAt) : "--"),
+      {
+        id: "lastOutboundAt",
+        header: "最近出库时间",
+        enableSorting: true,
+        size: 176,
+      },
     ),
-  }),
-];
+    columnHelper.accessor("totalOutboundQty", {
+      header: "总出库数量",
+      size: 104,
+    }),
+    columnHelper.display({
+      id: "actions",
+      header: "操作",
+      size: 104,
+      meta: {
+        fixed: "right",
+      },
+      cell: ({ row }) => (
+        <ResellerTableAction
+          id={row.original.id}
+          onDelete={onDelete}
+          reseller={row.original}
+          onShowDetail={onShowDetail}
+        />
+      ),
+    }),
+  ];
 
 function ResellerTableAction({
   onDelete,
   id,
+  reseller,
+  onShowDetail,
 }: {
   onDelete: (id: string) => void;
   id: string;
+  reseller: Reseller;
+  onShowDetail: (reseller: Reseller) => void;
 }) {
   return (
     <div className="inline-flex w-fit space-x-3">
@@ -101,24 +108,23 @@ function ResellerTableAction({
       <PermissionGuard
         requiredPermissions={routes.apps.stock.reseller.show.permissions}
       >
-        <Link
-          aria-label="Show reseller link"
-          href={routes.apps.stock.reseller.show.path(id)}
-        >
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                aria-label="Show reseller"
-                variant="ghost"
-                size="sm"
-                className="!h-4 !p-0"
-              >
-                <Eye className="text-base-content/70" size={16} />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>查看</TooltipContent>
-          </Tooltip>
-        </Link>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              aria-label="Show reseller"
+              variant="ghost"
+              size="sm"
+              className="!h-4 !p-0"
+              onClick={(event) => {
+                event.stopPropagation();
+                onShowDetail(reseller);
+              }}
+            >
+              <Eye className="text-base-content/70" size={16} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>详细信息</TooltipContent>
+        </Tooltip>
       </PermissionGuard>
 
       <PermissionGuard requiredPermissions={[permissions.reseller.delete]}>

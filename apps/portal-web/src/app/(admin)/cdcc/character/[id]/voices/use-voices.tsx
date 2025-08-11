@@ -47,7 +47,8 @@ const useHook = ({
   const [showShelfDialog, setShowShelfDialog] = useState(false);
   const [showBatchShelfDialog, setShowBatchShelfDialog] = useState(false);
   const [shelfVoice, setShelfVoice] = useState<VoiceWithAccessPolicy>();
-
+  const [voiceDetail, setVoiceDetail] = useState<VoiceWithAccessPolicy | null>(null);
+  const [showDetailDialog, setShowDetailDialog] = useState(false);
   useEffect(() => {
     setSortList(accessPolicies);
   }, [accessPolicies]);
@@ -100,7 +101,14 @@ const useHook = ({
     pageIndex,
     sorting,
   });
-
+  const showVoiceDetail = (voice: VoiceWithAccessPolicy) => {
+    setVoiceDetail(voice);
+    setShowDetailDialog(true);
+  };
+  const hideVoiceDetail = () => {
+    setVoiceDetail(null);
+    setShowDetailDialog(false);
+  };
   return {
     ...searchList,
     characterName,
@@ -130,6 +138,10 @@ const useHook = ({
     handleSetDisplayOrder,
     setShowSortVoiceModal,
     resetSortList,
+    voiceDetail,
+    showDetailDialog,
+    showVoiceDetail,
+    hideVoiceDetail
   };
 };
 

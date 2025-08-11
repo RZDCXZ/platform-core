@@ -18,6 +18,7 @@ import {
 import { stringToSortingState } from "@/helpers/search";
 
 import { getResellerColumns } from "./reseller-columns";
+import { ResellerDetailDialog } from "./reseller-detail-dialog";
 import { useReseller } from "./use-reseller";
 
 function ResellerTable() {
@@ -32,10 +33,15 @@ function ResellerTable() {
     pageIndex,
     pageSize,
     total,
+    showResellerDetail,
+    resellerDetail,
+    showDetailDialog,
+    hideResellerDetail,
   } = useReseller();
 
   const resellerColumns = getResellerColumns({
     onDelete: showDeleteResellerConfirmation,
+    onShowDetail: showResellerDetail,
   });
   return (
     <>
@@ -88,6 +94,15 @@ function ResellerTable() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      <ResellerDetailDialog
+        reseller={resellerDetail}
+        open={showDetailDialog}
+        onOpenChange={(open) => {
+          if (!open) {
+            hideResellerDetail();
+          }
+        }}
+      />
     </>
   );
 }

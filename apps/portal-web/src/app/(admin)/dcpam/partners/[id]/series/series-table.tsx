@@ -9,6 +9,7 @@ import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
 import { BatchShelfDialog } from "./batch-shelf-dialog";
+import { DeviceSeriesDetailDialog } from "./series-detail-dialog";
 import { CharacterToolbar } from "./series-toolbar";
 import { ShelfDialog } from "./shelf-dialog";
 
@@ -24,6 +25,10 @@ function SeriesTable() {
     total,
     showShelfDialog,
     showBatchShelfDialog,
+    showDeviceSeriesDetail,
+    hideDeviceSeriesDetail,
+    showDetailDialog,
+    deviceSeriesDetail
   } = useSeries();
 
   const { hasPermission } = usePermission({
@@ -33,6 +38,7 @@ function SeriesTable() {
   const characterColumns = getDeviceSeriesColumns({
     onSetPolicy: hasPermission ? showResourcePolicyOperation : undefined,
     isDisabled: !hasPermission,
+    onShowDetail: showDeviceSeriesDetail,
   });
 
   return (
@@ -59,6 +65,16 @@ function SeriesTable() {
       <ShelfDialog open={showShelfDialog} />
 
       <BatchShelfDialog open={showBatchShelfDialog} />
+
+      <DeviceSeriesDetailDialog
+        deviceSeries={deviceSeriesDetail}
+        open={showDetailDialog}
+        onOpenChange={(open) => {
+          if (!open) {
+            hideDeviceSeriesDetail();
+          }
+        }}
+      />
     </>
   );
 }

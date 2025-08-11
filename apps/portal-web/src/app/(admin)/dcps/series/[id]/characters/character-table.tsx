@@ -83,11 +83,13 @@ function CharacterTableInSeries() {
         </div>
       </NakedCard>
       <Dialog open={showCharacterInfo} onOpenChange={setShowCharacterInfo}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>角色详情</DialogTitle>
-            <CharacterInfo character={characterInfo} />
+        <DialogContent className="bg-card text-foreground/80 flex max-h-[600px] w-[460px]
+!max-w-none flex-col gap-0 p-0 ">
+          <DialogHeader className="h-13 border-border/40 flex justify-center border-b px-5
+py-4">
+            <DialogTitle className="truncate text-sm">查看角色详细信息</DialogTitle>
           </DialogHeader>
+          <CharacterInfo character={characterInfo} isShowTunedLLM={false} />
         </DialogContent>
       </Dialog>
 

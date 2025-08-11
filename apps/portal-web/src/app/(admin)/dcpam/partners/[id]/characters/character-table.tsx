@@ -73,13 +73,13 @@ function CharacterTable() {
       </NakedCard>
 
       <Dialog open={showCharacterInfo} onOpenChange={setShowCharacterInfo}>
-        <DialogContent className="p-0">
-          <DialogHeader>
-            <DialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
-              角色详情
+        <DialogContent className="bg-card text-foreground/80 flex max-h-[600px] w-[460px] !max-w-none flex-col gap-0 p-0 ">
+          <DialogHeader className="h-13 border-border/40 flex justify-center border-b px-5 py-4">
+            <DialogTitle className="truncate text-sm">
+              查看角色详细信息
             </DialogTitle>
-            <CharacterInfo character={characterInfo} />
           </DialogHeader>
+          <CharacterInfo character={characterInfo} isShowTunedLLM={true} />
         </DialogContent>
       </Dialog>
 

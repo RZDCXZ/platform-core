@@ -1,13 +1,12 @@
 "use client";
 
-import { MessageCircleMore, AudioLines } from "lucide-react";
+import { MessageCircleMore, AudioLines, Eye } from "lucide-react";
 import Link from "next/link";
 
 import { createColumnHelper } from "@/components/data-table";
 import { FilePreview } from "@/components/file-preview";
 import { PermissionGuard } from "@/components/permission-guard";
 import { SmartTagList } from "@/components/smart-tag-list";
-import { TextTruncate } from "@/components/text-truncate";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -15,22 +14,19 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { type AccessPolicyListResult } from "@/features/access-policy";
-import type { CharacterWithAccessPolicy } from "@/features/character";
+import type { Character, CharacterWithAccessPolicy } from "@/features/character";
 import { toGenderName } from "@/features/character/dto";
 import { permissions, routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<CharacterWithAccessPolicy>();
-export const characterColumns = () => [
+export const characterColumns = ({ onShowDetail }: { onShowDetail: (character: Character) => void }) => [
   columnHelper.accessor("name", {
     header: "角色名称",
     meta: {
       fixed: "left",
     },
   }),
-  columnHelper.accessor("id", {
-    header: "角色 ID",
-    size: 216,
-  }),
+
   columnHelper.accessor("avatar", {
     header: "角色头像",
     cell: ({ row }) =>
@@ -38,22 +34,7 @@ export const characterColumns = () => [
         <FilePreview file={row.original.avatar} className="rounded" />
       ) : null,
   }),
-  columnHelper.accessor("series", {
-    header: "角色系列",
-    cell: ({ row }) =>
-      row.original.series ? (
-        <div className="w-30">
-          <SmartTagList
-            tags={row.original.series.map((series) => ({
-              value: series,
-              label: series.toString(),
-            }))}
-            renderType="text"
-            className="w-full"
-          />
-        </div>
-      ) : null,
-  }),
+
   columnHelper.accessor("gender", {
     header: "角色性别",
     size: 88,
@@ -77,14 +58,7 @@ export const characterColumns = () => [
         </div>
       ) : null,
   }),
-  columnHelper.accessor("designer.name", {
-    header: "创作者名称",
-    cell: ({ getValue }) => <TextTruncate text={getValue()} />,
-  }),
-  columnHelper.accessor("animator.name", {
-    header: "动画作者名称",
-    cell: ({ getValue }) => <TextTruncate text={getValue()} />,
-  }),
+
   columnHelper.display({
     id: "chatTopics",
     header: "已配置聊天主题",
@@ -137,14 +111,14 @@ export const characterColumns = () => [
   columnHelper.display({
     id: "actions",
     header: "操作",
-    size: 76,
+    size: 104,
     meta: {
       fixed: "right",
     },
-    cell: ({ row }) => <CharacterTableAction id={row.original.id} />,
+    cell: ({ row }) => <CharacterTableAction id={row.original.id} character={row.original} onShowDetail={onShowDetail} />,
   }),
 ];
-function CharacterTableAction({ id }: { id: string }) {
+function CharacterTableAction({ id, character, onShowDetail }: { id: string, character: CharacterWithAccessPolicy, onShowDetail: (character: CharacterWithAccessPolicy) => void; }) {
   return (
     <div className="inline-flex w-fit space-x-3">
       <PermissionGuard requiredPermissions={[permissions.cdcc.view]}>
@@ -189,6 +163,26 @@ function CharacterTableAction({ id }: { id: string }) {
             <TooltipContent>声音</TooltipContent>
           </Tooltip>
         </Link>
+      </PermissionGuard>
+      <PermissionGuard requiredPermissions={[permissions.cdcc.view]}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              aria-label="Show character"
+              variant="ghost"
+              size="sm"
+              className="!h-4 !p-0"
+              onClick={(event) => {
+                event.stopPropagation();
+                onShowDetail(character);
+              }}
+            >
+              <Eye className="text-base-content/70" size={16} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>详细信息</TooltipContent>
+        </Tooltip>
+
       </PermissionGuard>
     </div>
   );
