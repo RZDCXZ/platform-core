@@ -394,7 +394,7 @@ jobs:
       needs.check-mock-cache.outputs.should-run == 'true'
     uses: ./.github/workflows/mock.yml
     with:
-      endpoint: http://api.haivivi-${{ needs.deploy.outputs.api_endpoint }}.36node.com
+      endpoint: ${{ needs.deploy.outputs.api_endpoint }}
       clear: false
       pr_number: '${{ github.event.pull_request.number }}'
     secrets: inherit

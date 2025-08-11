@@ -5,17 +5,13 @@ on:
     inputs:
       endpoint:
         description: 'API endpoint URL (e.g., http://api.haivivi-platform-core-123.36node.com)'
-        required: false
+        required: true
         type: string
       clear:
         description: 'Clear database before mock'
         required: false
         default: false
         type: boolean
-      pr_number:
-        description: 'PR number for environment'
-        required: false
-        type: string
   workflow_call:
     inputs:
       endpoint:
@@ -27,10 +23,6 @@ on:
         required: false
         default: false
         type: boolean
-      pr_number:
-        description: 'PR number for cache key'
-        required: false
-        type: string
 
 jobs:
   mock:
@@ -75,32 +67,18 @@ jobs:
       - name: Build Package
         run: pnpm build --filter=@haivivi/*-sdk-ts-fetch --filter=@repo/*
 
-      - name: Prepare endpoint URL
-        id: prepare-endpoint
-        run: |
-          if [[ -n "${{ inputs.endpoint }}" ]]; then
-            ENDPOINT="${{ inputs.endpoint }}"
-          elif [[ -n "${{ inputs.pr_number }}" ]]; then
-            ENDPOINT="http://api.haivivi-platform-core-${{ inputs.pr_number }}.36node.com"
-          else
-            echo "Error: Either endpoint or pr_number must be provided"
-            exit 1
-          fi
-          echo "endpoint=$ENDPOINT" >> $GITHUB_OUTPUT
-          echo "Using endpoint: $ENDPOINT"
-
       - name: Execute mock script
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "🚀 Starting mock data generation..."
-          echo "Endpoint: ${{ steps.prepare-endpoint.outputs.endpoint }}"
+          echo "Endpoint: ${{ inputs.endpoint }}"
           echo "Clear database: ${{ inputs.clear }}"
           
           if [[ "${{ inputs.clear }}" == "true" ]]; then
-            pnpm mock --endpoint "${{ steps.prepare-endpoint.outputs.endpoint }}" --clear
+            pnpm mock --endpoint "${{ inputs.endpoint }}" --clear
           else
-            pnpm mock --endpoint "${{ steps.prepare-endpoint.outputs.endpoint }}"
+            pnpm mock --endpoint "${{ inputs.endpoint }}"
           fi
 
       - name: Comment PR
@@ -111,7 +89,7 @@ jobs:
             ${{ job.status == 'success' && '✅ Mock 数据生成成功!' || '❌ Mock 数据生成失败!' }}
             
             **执行详情:**
-            - 环境: `${{ steps.prepare-endpoint.outputs.endpoint }}`
+            - 环境: `${{ inputs.endpoint }}`
             - 清空数据库: `${{ inputs.clear }}`
             
             查看 [Actions 日志](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) 了解详情。
