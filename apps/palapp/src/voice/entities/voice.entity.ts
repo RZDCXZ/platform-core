@@ -1,82 +1,14 @@
 import { Voice } from "@haivivi/pal-sdk-ts-fetch";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { IntersectionType, OmitType } from "@nestjs/swagger";
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
-import { Type } from "class-transformer";
-import {
-  ArrayMaxSize,
-  ArrayMinSize,
-  IsNotEmpty,
-  IsNumber,
-  IsOptional,
-  IsString,
-} from "class-validator";
+import { VoiceBaseDoc } from "@repo/shared-module/voice/entities/voice.entity";
 
 import { MongoEntity } from "src/mongo";
 
-export class PalAppVoiceDoc {
-  /**
-   * 头像
-   */
-  @IsOptional()
-  @IsString()
-  avatar?: string;
-
-  /**
-   * 声音名称
-   */
-  @IsNotEmpty()
-  @IsString()
-  name: string;
-
-  /**
-   * 声优
-   */
-  @IsOptional()
-  @IsString()
-  voicer?: string;
-
-  /**
-   * 演示文本
-   */
-  @IsOptional()
-  @IsString()
-  showcase?: string;
-
-  /**
-   * 演示音频
-   */
-  @IsOptional()
-  @IsString()
-  showcaseAudio?: string;
-
-  @IsOptional()
-  @IsNumber()
-  @Type(() => Number)
-  displayOrder?: number;
-
-  /**
-   * 波形采样率
-   */
-  @IsOptional()
-  @IsNumber({}, { each: true })
-  @Type(() => Number)
-  @ApiProperty({
-    type: [Number],
-    minItems: 128,
-    maxItems: 2048,
-  })
-  @ArrayMinSize(128)
-  @ArrayMaxSize(2048)
-  showcaseAudioWaveSamples?: number[];
-
-  /**
-   * 音频的播放时长（单位 ms）
-   */
-  @IsOptional()
-  @IsNumber()
-  @Type(() => Number)
-  showcaseAudioDurationMilliSec?: number;
-}
+export class PalAppVoiceDoc extends OmitType(VoiceBaseDoc, [
+  "parameter",
+  "originalVoice",
+] as const) {}
 
 export class PalAppVoice extends IntersectionType(PalAppVoiceDoc, MongoEntity) {
   static transToInstance(voice: Voice) {
@@ -96,6 +28,7 @@ export class PalAppVoice extends IntersectionType(PalAppVoiceDoc, MongoEntity) {
     palappVoice.showcaseAudioWaveSamples = voice.showcaseAudioWaveSamples;
     palappVoice.showcaseAudioDurationMilliSec =
       voice.showcaseAudioDurationMilliSec;
+    palappVoice.voicePrompts = voice.voicePrompts;
     return removeUndefinedProperties(palappVoice);
   }
 }

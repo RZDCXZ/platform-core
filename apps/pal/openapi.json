@@ -1,5 +1,5 @@
 {
-  "hash": "b12b46e933071cd2a08694f66246e050c396cb586d4a297ee8bb3c2cf1acb514",
+  "hash": "e01167f439d1f927c5e31ae7a94dab419dec0fd5b45e271f06250b5857c934ba",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -3343,6 +3343,36 @@
             }
           },
           {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "角色名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "series",
+            "required": false,
+            "in": "query",
+            "description": "系列编码列表",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "keywords",
+            "required": false,
+            "in": "query",
+            "description": "关键词",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -3602,36 +3632,6 @@
             "required": false,
             "in": "query",
             "description": "声音资源Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "series",
-            "required": false,
-            "in": "query",
-            "description": "系列编码列表",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              }
-            }
-          },
-          {
-            "name": "name",
-            "required": false,
-            "in": "query",
-            "description": "角色名称",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "keywords",
-            "required": false,
-            "in": "query",
-            "description": "关键词",
             "schema": {
               "type": "string"
             }
@@ -12186,6 +12186,24 @@
         "description": "List voices",
         "parameters": [
           {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "声音名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "voicer",
+            "required": false,
+            "in": "query",
+            "description": "声优",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -12377,28 +12395,10 @@
             }
           },
           {
-            "name": "name",
-            "required": false,
-            "in": "query",
-            "description": "声音名称",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "ttsModelId",
             "required": false,
             "in": "query",
             "description": "声音模型Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "voicer",
-            "required": false,
-            "in": "query",
-            "description": "声优",
             "schema": {
               "type": "string"
             }
@@ -20811,15 +20811,16 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "姓名"
           },
           "avatar": {
-            "type": "string"
+            "type": "string",
+            "description": "头像"
           }
         },
         "required": [
-          "name",
-          "avatar"
+          "name"
         ]
       },
       "Asset": {
@@ -20913,29 +20914,32 @@
           }
         }
       },
+      "CharacterPrompts": {
+        "type": "object",
+        "properties": {
+          "hello": {
+            "type": "string",
+            "description": "欢迎语提示词"
+          },
+          "redeem": {
+            "type": "string",
+            "description": "卡克兑换成功提示词"
+          },
+          "wakeUp": {
+            "type": "string",
+            "description": "摇一摇唤醒提示词"
+          },
+          "lowBattery": {
+            "type": "string",
+            "description": "电量低提示词"
+          }
+        }
+      },
       "CreateCharacterDto": {
         "type": "object",
         "properties": {
           "type": {
             "$ref": "#/components/schemas/CharacterType"
-          },
-          "gender": {
-            "$ref": "#/components/schemas/Gender"
-          },
-          "tagIds": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "tunedLLMId": {
-            "type": "string",
-            "description": "预训练模型Id"
-          },
-          "voiceId": {
-            "type": "string",
-            "description": "声音资源Id"
           },
           "age": {
             "type": "number",
@@ -20955,7 +20959,7 @@
           },
           "bgColor": {
             "type": "string",
-            "description": "主题颜色\n\n格式 #hexstring",
+            "description": "主题颜色",
             "example": "#ffffff"
           },
           "designer": {
@@ -20965,6 +20969,9 @@
                 "$ref": "#/components/schemas/Person"
               }
             ]
+          },
+          "gender": {
+            "$ref": "#/components/schemas/Gender"
           },
           "intro": {
             "type": "string",
@@ -20991,7 +20998,9 @@
             "description": "背景故事"
           },
           "displayOrder": {
-            "type": "number"
+            "type": "number",
+            "description": "展示顺序",
+            "default": 0
           },
           "series": {
             "description": "系列编码列表",
@@ -21023,6 +21032,29 @@
           "genderString": {
             "type": "string",
             "description": "性别 字符串"
+          },
+          "characterPrompts": {
+            "description": "角色提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterPrompts"
+              }
+            ]
+          },
+          "tagIds": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tunedLLMId": {
+            "type": "string",
+            "description": "预训练模型Id"
+          },
+          "voiceId": {
+            "type": "string",
+            "description": "声音资源Id"
           }
         },
         "required": [
@@ -21132,6 +21164,15 @@
           "parameter"
         ]
       },
+      "VoicePrompts": {
+        "type": "object",
+        "properties": {
+          "hello": {
+            "type": "string",
+            "description": "欢迎语提示词"
+          }
+        }
+      },
       "TtsModel": {
         "type": "object",
         "properties": {
@@ -21191,37 +21232,6 @@
       "Voice": {
         "type": "object",
         "properties": {
-          "showcaseAudioWaveSamples": {
-            "description": "波形采样率",
-            "minItems": 128,
-            "maxItems": 2048,
-            "type": "array",
-            "items": {
-              "type": "number"
-            }
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
           "avatar": {
             "type": "string",
             "description": "头像"
@@ -21233,14 +21243,6 @@
           "voicer": {
             "type": "string",
             "description": "声优"
-          },
-          "ttsModel": {
-            "description": "声音模型",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TtsModel"
-              }
-            ]
           },
           "parameter": {
             "type": "string",
@@ -21255,30 +21257,34 @@
             "description": "演示音频"
           },
           "displayOrder": {
-            "type": "number"
+            "type": "number",
+            "description": "展示顺序",
+            "default": 0
           },
           "originalVoice": {
             "type": "string",
             "description": "原语音"
           },
+          "showcaseAudioWaveSamples": {
+            "description": "波形采样率",
+            "minItems": 128,
+            "maxItems": 2048,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
           "showcaseAudioDurationMilliSec": {
             "type": "number",
             "description": "音频的播放时长（单位 ms）"
-          }
-        },
-        "required": [
-          "id",
-          "name"
-        ]
-      },
-      "Character": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/CharacterType"
           },
-          "gender": {
-            "$ref": "#/components/schemas/Gender"
+          "voicePrompts": {
+            "description": "声音提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VoicePrompts"
+              }
+            ]
           },
           "id": {
             "type": "string",
@@ -21301,6 +21307,26 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
+          },
+          "ttsModel": {
+            "description": "声音模型",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TtsModel"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "id"
+        ]
+      },
+      "Character": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/CharacterType"
           },
           "age": {
             "type": "number",
@@ -21320,7 +21346,7 @@
           },
           "bgColor": {
             "type": "string",
-            "description": "主题颜色\n\n格式 #hexstring",
+            "description": "主题颜色",
             "example": "#ffffff"
           },
           "designer": {
@@ -21333,7 +21359,12 @@
           },
           "deviceNum": {
             "type": "number",
-            "description": "使用设备数量"
+            "description": "使用设备数量",
+            "default": 0,
+            "minimum": 0
+          },
+          "gender": {
+            "$ref": "#/components/schemas/Gender"
           },
           "intro": {
             "type": "string",
@@ -21359,31 +21390,10 @@
             "type": "string",
             "description": "背景故事"
           },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Tag"
-            }
-          },
-          "tunedLLM": {
-            "description": "预训练大模型",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TunedLLM"
-              }
-            ]
-          },
-          "voice": {
-            "description": "声音资源",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Voice"
-              }
-            ]
-          },
           "displayOrder": {
-            "type": "number"
+            "type": "number",
+            "description": "展示顺序",
+            "default": 0
           },
           "series": {
             "description": "系列编码列表",
@@ -21418,17 +21428,72 @@
           },
           "triggerCount": {
             "type": "number",
-            "description": "触发器总数"
+            "description": "触发器总数",
+            "default": 0
           },
           "figurineCount": {
             "type": "number",
-            "description": "小塑像总数"
+            "description": "小塑像总数",
+            "default": 0
+          },
+          "characterPrompts": {
+            "description": "角色提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterPrompts"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tag"
+            }
+          },
+          "tunedLLM": {
+            "description": "预训练大模型",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TunedLLM"
+              }
+            ]
+          },
+          "voice": {
+            "description": "声音资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Voice"
+              }
+            ]
           }
         },
         "required": [
           "type",
-          "id",
-          "name"
+          "name",
+          "id"
         ]
       },
       "UpdateCharacterDto": {
@@ -21436,25 +21501,6 @@
         "properties": {
           "type": {
             "$ref": "#/components/schemas/CharacterType"
-          },
-          "gender": {
-            "$ref": "#/components/schemas/Gender"
-          },
-          "designer.name": {
-            "type": "string",
-            "description": "设计者姓名"
-          },
-          "designer.avatar": {
-            "type": "string",
-            "description": "设计者头像"
-          },
-          "animator.name": {
-            "type": "string",
-            "description": "动画作者姓名"
-          },
-          "animator.avatar": {
-            "type": "string",
-            "description": "动画作者头像"
           },
           "age": {
             "type": "number",
@@ -21474,7 +21520,7 @@
           },
           "bgColor": {
             "type": "string",
-            "description": "主题颜色\n\n格式 #hexstring",
+            "description": "主题颜色",
             "example": "#ffffff"
           },
           "designer": {
@@ -21484,6 +21530,9 @@
                 "$ref": "#/components/schemas/Person"
               }
             ]
+          },
+          "gender": {
+            "$ref": "#/components/schemas/Gender"
           },
           "intro": {
             "type": "string",
@@ -21510,7 +21559,9 @@
             "description": "背景故事"
           },
           "displayOrder": {
-            "type": "number"
+            "type": "number",
+            "description": "展示顺序",
+            "default": 0
           },
           "series": {
             "description": "系列编码列表",
@@ -21542,6 +21593,30 @@
           "genderString": {
             "type": "string",
             "description": "性别 字符串"
+          },
+          "characterPrompts": {
+            "description": "角色提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CharacterPrompts"
+              }
+            ]
+          },
+          "designer.name": {
+            "type": "string",
+            "description": "设计者姓名"
+          },
+          "designer.avatar": {
+            "type": "string",
+            "description": "设计者头像"
+          },
+          "animator.name": {
+            "type": "string",
+            "description": "动画作者姓名"
+          },
+          "animator.avatar": {
+            "type": "string",
+            "description": "动画作者头像"
           },
           "tagIds": {
             "description": "标签",
@@ -24778,19 +24853,6 @@
       "CreateVoiceDto": {
         "type": "object",
         "properties": {
-          "showcaseAudioWaveSamples": {
-            "description": "波形采样率",
-            "minItems": 128,
-            "maxItems": 2048,
-            "type": "array",
-            "items": {
-              "type": "number"
-            }
-          },
-          "ttsModelId": {
-            "type": "string",
-            "description": "声音模型Id"
-          },
           "avatar": {
             "type": "string",
             "description": "头像"
@@ -24816,15 +24878,38 @@
             "description": "演示音频"
           },
           "displayOrder": {
-            "type": "number"
+            "type": "number",
+            "description": "展示顺序",
+            "default": 0
           },
           "originalVoice": {
             "type": "string",
             "description": "原语音"
           },
+          "showcaseAudioWaveSamples": {
+            "description": "波形采样率",
+            "minItems": 128,
+            "maxItems": 2048,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
           "showcaseAudioDurationMilliSec": {
             "type": "number",
             "description": "音频的播放时长（单位 ms）"
+          },
+          "voicePrompts": {
+            "description": "声音提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VoicePrompts"
+              }
+            ]
+          },
+          "ttsModelId": {
+            "type": "string",
+            "description": "声音模型Id"
           }
         },
         "required": [
@@ -24834,15 +24919,6 @@
       "UpdateVoiceDto": {
         "type": "object",
         "properties": {
-          "showcaseAudioWaveSamples": {
-            "description": "波形采样率",
-            "minItems": 128,
-            "maxItems": 2048,
-            "type": "array",
-            "items": {
-              "type": "number"
-            }
-          },
           "avatar": {
             "type": "string",
             "description": "头像"
@@ -24868,15 +24944,34 @@
             "description": "演示音频"
           },
           "displayOrder": {
-            "type": "number"
+            "type": "number",
+            "description": "展示顺序",
+            "default": 0
           },
           "originalVoice": {
             "type": "string",
             "description": "原语音"
           },
+          "showcaseAudioWaveSamples": {
+            "description": "波形采样率",
+            "minItems": 128,
+            "maxItems": 2048,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
           "showcaseAudioDurationMilliSec": {
             "type": "number",
             "description": "音频的播放时长（单位 ms）"
+          },
+          "voicePrompts": {
+            "description": "声音提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VoicePrompts"
+              }
+            ]
           },
           "ttsModelId": {
             "type": "string",
@@ -26702,6 +26797,15 @@
           "type"
         ]
       },
+      "TriggerPrompts": {
+        "type": "object",
+        "properties": {
+          "hello": {
+            "type": "string",
+            "description": "欢迎语提示词"
+          }
+        }
+      },
       "CreateTriggerDto": {
         "type": "object",
         "properties": {
@@ -26729,6 +26833,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/TriggerWebsiteSettings"
+              }
+            ]
+          },
+          "triggerPrompts": {
+            "description": "触发器提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TriggerPrompts"
               }
             ]
           }
@@ -26790,6 +26902,14 @@
                 "$ref": "#/components/schemas/TriggerWebsiteSettings"
               }
             ]
+          },
+          "triggerPrompts": {
+            "description": "触发器提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TriggerPrompts"
+              }
+            ]
           }
         },
         "required": [
@@ -26826,6 +26946,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/TriggerWebsiteSettings"
+              }
+            ]
+          },
+          "triggerPrompts": {
+            "description": "触发器提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TriggerPrompts"
               }
             ]
           }

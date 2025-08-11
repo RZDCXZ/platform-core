@@ -1,8 +1,15 @@
 import { Prop, Schema } from "@nestjs/mongoose";
 import { ApiProperty } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsDate, IsEnum, IsInt, IsOptional, IsString, Min } from "class-validator";
-import { Gender } from "./enums";
+import {
+  IsDate,
+  IsEnum,
+  IsInt,
+  IsOptional,
+  IsString,
+  Min,
+} from "class-validator";
+import { Gender } from "../../common/entities/enums";
 
 /**
  * 儿童

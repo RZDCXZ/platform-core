@@ -1,67 +1,28 @@
 import { Character, CharacterType, Gender } from "@haivivi/pal-sdk-ts-fetch";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
-import { Type } from "class-transformer";
-import {
-  IsEnum,
-  IsHexColor,
-  IsMongoId,
-  IsNotEmpty,
-  IsNumber,
-  IsOptional,
-  IsString,
-  Min,
-} from "class-validator";
+import { CharacterBaseDoc } from "@repo/shared-module/character/entities/character.entity";
+import { CharacterType as CharacterTypeEnum } from "@repo/shared-module/character/entities/enums";
+import { Gender as GenderEnum } from "@repo/shared-module/common/entities/enums";
+import { CharacterMediaAssets } from "@repo/shared-module/character/entities/character-media-assets.entity";
 
-import { MediaAssets } from "src/common/media-assets.entity";
-import { Person } from "src/common/person";
 import { MongoEntity } from "src/mongo";
 import { PalAppVoice } from "src/voice";
 
 import { PalAppTag } from "./tag.entity";
+import { IsEnum, IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
 
-export const CharacterTypeEnum: { [K in CharacterType]: K } = {
-  IP: "IP",
-  PRESET: "PRESET",
-};
+export { CharacterTypeEnum, GenderEnum, CharacterMediaAssets };
 
-export const GenderEnum: { [K in Gender]: K } = {
-  MALE: "MALE",
-  FEMALE: "FEMALE",
-  UNKNOWN: "UNKNOWN",
-};
-
-export class CharacterMediaAssets {
-  /**
-   * 头像
-   */
-  @IsOptional()
-  @ApiProperty({ type: MediaAssets })
-  avatar?: MediaAssets;
-
-  /**
-   * 广告头像
-   */
-  @IsOptional()
-  @ApiProperty({ type: MediaAssets })
-  advertiseAvatar?: MediaAssets;
-
-  /**
-   * 肖像
-   */
-  @IsOptional()
-  @ApiProperty({ type: MediaAssets })
-  portrait?: MediaAssets;
-
-  /**
-   * 背景
-   */
-  @IsOptional()
-  @ApiProperty({ type: MediaAssets })
-  background?: MediaAssets;
-}
-
-export class PalAppCharacterDoc {
+export class PalAppCharacterDoc extends OmitType(CharacterBaseDoc, [
+  "parameter",
+  "deviceNum",
+  "triggerCount",
+  "figurineCount",
+  "keywords",
+  "gender",
+  "type",
+] as const) {
   /**
    * 类型
    */
@@ -74,47 +35,6 @@ export class PalAppCharacterDoc {
   type: CharacterType;
 
   /**
-   * 年龄
-   */
-  @IsOptional()
-  @IsNumber()
-  @Min(0)
-  @Type(() => Number)
-  age?: number;
-
-  /**
-   * 动画师
-   */
-  @IsNotEmpty()
-  @ApiProperty({ type: Person })
-  animator: Person;
-
-  /**
-   * 头像
-   */
-  @IsNotEmpty()
-  @IsString()
-  avatar: string;
-
-  /**
-   * 主题颜色
-   *
-   * 格式 #hexstring
-   *
-   * @example #ffffff
-   */
-  @IsNotEmpty()
-  @IsHexColor()
-  bgColor: string;
-
-  /**
-   * 设计师
-   */
-  @IsNotEmpty()
-  @Type(() => Person)
-  designer: Person;
-
-  /**
    * 角色性别
    */
   @IsOptional()
@@ -124,41 +44,6 @@ export class PalAppCharacterDoc {
     enumName: "Gender",
   })
   gender?: Gender;
-
-  /**
-   * 角色介绍
-   */
-  @IsNotEmpty()
-  @IsString()
-  intro: string;
-
-  /**
-   * 角色名称
-   */
-  @IsNotEmpty()
-  @IsString()
-  name: string;
-
-  /**
-   * 肖像图的 URL
-   */
-  @IsNotEmpty()
-  @IsString()
-  portraitPhotoUrl: string;
-
-  /**
-   * 提示语
-   */
-  @IsNotEmpty()
-  @IsString()
-  prompt: string;
-
-  /**
-   * 背景故事
-   */
-  @IsOptional()
-  @IsString()
-  story?: string;
 
   /**
    * 标签
@@ -174,47 +59,6 @@ export class PalAppCharacterDoc {
   @IsOptional()
   @IsMongoId()
   voice?: PalAppVoice;
-
-  @IsOptional()
-  @IsNumber()
-  @Type(() => Number)
-  displayOrder?: number;
-
-  /**
-   * 系列编码列表
-   */
-  @IsOptional()
-  @IsNumber({}, { each: true })
-  @Type(() => Number)
-  series?: number[];
-
-  /**
-   * 布局
-   */
-  @IsOptional()
-  @IsString()
-  layout?: string;
-
-  /**
-   * 年龄 字符串
-   */
-  @IsOptional()
-  @IsString()
-  ageString?: string;
-
-  /**
-   * 性别 字符串
-   */
-  @IsOptional()
-  @IsString()
-  genderString?: string;
-
-  /**
-   * 媒体资源
-   */
-  @IsOptional()
-  @ApiProperty({ type: CharacterMediaAssets })
-  mediaAssets?: CharacterMediaAssets;
 }
 
 export class PalAppCharacter extends IntersectionType(
@@ -253,6 +97,7 @@ export class PalAppCharacter extends IntersectionType(
       : undefined;
     palappCharacter.layout = character.layout;
     palappCharacter.mediaAssets = character.mediaAssets;
+    palappCharacter.characterPrompts = character.characterPrompts;
     return removeUndefinedProperties(palappCharacter);
   }
 }

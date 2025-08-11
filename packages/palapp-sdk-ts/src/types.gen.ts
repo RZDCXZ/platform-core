@@ -39,6 +39,25 @@ export type CharacterMediaAssets = {
     background?: (MediaAssets);
 };
 
+export type CharacterPrompts = {
+    /**
+     * 欢迎语提示词
+     */
+    hello?: string;
+    /**
+     * 卡克兑换成功提示词
+     */
+    redeem?: string;
+    /**
+     * 摇一摇唤醒提示词
+     */
+    wakeUp?: string;
+    /**
+     * 电量低提示词
+     */
+    lowBattery?: string;
+};
+
 /**
  * 类型
  */
@@ -297,20 +316,80 @@ export type PalAppAchievementType = {
 };
 
 export type PalAppCharacter = {
-    type: CharacterType;
+    /**
+     * 年龄
+     */
+    age?: number;
     /**
      * 动画师
      */
-    animator: (Person);
+    animator?: (Person);
+    /**
+     * 头像
+     */
+    avatar?: string;
+    /**
+     * 主题颜色
+     */
+    bgColor?: string;
+    /**
+     * 设计师
+     */
+    designer?: (Person);
+    /**
+     * 角色介绍
+     */
+    intro?: string;
+    /**
+     * 角色名称
+     */
+    name: string;
+    /**
+     * 肖像图的 URL
+     */
+    portraitPhotoUrl?: string;
+    /**
+     * 提示语
+     */
+    prompt?: string;
+    /**
+     * 背景故事
+     */
+    story?: string;
+    /**
+     * 展示顺序
+     */
+    displayOrder?: number;
+    /**
+     * 系列编码列表
+     */
+    series?: Array<(number)>;
+    /**
+     * 媒体资源
+     */
+    mediaAssets?: (CharacterMediaAssets);
+    /**
+     * 布局
+     */
+    layout?: string;
+    /**
+     * 年龄 字符串
+     */
+    ageString?: string;
+    /**
+     * 性别 字符串
+     */
+    genderString?: string;
+    /**
+     * 角色提示词
+     */
+    characterPrompts?: (CharacterPrompts);
+    type: CharacterType;
     gender?: Gender;
     /**
      * 标签
      */
     tags: Array<PalAppTag>;
-    /**
-     * 媒体资源
-     */
-    mediaAssets?: (CharacterMediaAssets);
     /**
      * Entity id
      */
@@ -332,64 +411,9 @@ export type PalAppCharacter = {
      */
     updateBy?: string;
     /**
-     * 年龄
-     */
-    age?: number;
-    /**
-     * 头像
-     */
-    avatar: string;
-    /**
-     * 主题颜色
-     *
-     * 格式 #hexstring
-     */
-    bgColor: string;
-    /**
-     * 设计师
-     */
-    designer: (Person);
-    /**
-     * 角色介绍
-     */
-    intro: string;
-    /**
-     * 角色名称
-     */
-    name: string;
-    /**
-     * 肖像图的 URL
-     */
-    portraitPhotoUrl: string;
-    /**
-     * 提示语
-     */
-    prompt: string;
-    /**
-     * 背景故事
-     */
-    story?: string;
-    /**
      * 声音资源
      */
     voice?: (PalAppVoice);
-    displayOrder?: number;
-    /**
-     * 系列编码列表
-     */
-    series?: Array<(number)>;
-    /**
-     * 布局
-     */
-    layout?: string;
-    /**
-     * 年龄 字符串
-     */
-    ageString?: string;
-    /**
-     * 性别 字符串
-     */
-    genderString?: string;
 };
 
 export type PalAppChatSettings = {
@@ -2374,9 +2398,41 @@ export type PalAppVirtualDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | '
 
 export type PalAppVoice = {
     /**
+     * 头像
+     */
+    avatar?: string;
+    /**
+     * 声音名称
+     */
+    name: string;
+    /**
+     * 声优
+     */
+    voicer?: string;
+    /**
+     * 演示文本
+     */
+    showcase?: string;
+    /**
+     * 演示音频
+     */
+    showcaseAudio?: string;
+    /**
+     * 展示顺序
+     */
+    displayOrder?: number;
+    /**
      * 波形采样率
      */
     showcaseAudioWaveSamples?: Array<(number)>;
+    /**
+     * 音频的播放时长（单位 ms）
+     */
+    showcaseAudioDurationMilliSec?: number;
+    /**
+     * 声音提示词
+     */
+    voicePrompts?: (VoicePrompts);
     /**
      * Entity id
      */
@@ -2397,31 +2453,6 @@ export type PalAppVoice = {
      * Entity updated by who
      */
     updateBy?: string;
-    /**
-     * 头像
-     */
-    avatar?: string;
-    /**
-     * 声音名称
-     */
-    name: string;
-    /**
-     * 声优
-     */
-    voicer?: string;
-    /**
-     * 演示文本
-     */
-    showcase?: string;
-    /**
-     * 演示音频
-     */
-    showcaseAudio?: string;
-    displayOrder?: number;
-    /**
-     * 音频的播放时长（单位 ms）
-     */
-    showcaseAudioDurationMilliSec?: number;
 };
 
 export type PalAppWifiScan = {
@@ -2459,8 +2490,14 @@ export type PalAppWifiStore = {
 };
 
 export type Person = {
+    /**
+     * 姓名
+     */
     name: string;
-    avatar: string;
+    /**
+     * 头像
+     */
+    avatar?: string;
 };
 
 /**
@@ -2567,6 +2604,13 @@ export type UserProfile = {
      * 姓名
      */
     name?: string;
+};
+
+export type VoicePrompts = {
+    /**
+     * 欢迎语提示词
+     */
+    hello?: string;
 };
 
 export type HelloResponse = (HealthCheckResult);
