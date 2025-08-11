@@ -396,7 +396,6 @@ jobs:
     with:
       endpoint: ${{ needs.deploy.outputs.api_endpoint }}
       clear: false
-      pr_number: '${{ github.event.pull_request.number }}'
     secrets: inherit
 
   notify-deploy:
