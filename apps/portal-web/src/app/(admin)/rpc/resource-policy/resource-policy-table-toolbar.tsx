@@ -1,0 +1,35 @@
+"use client";
+
+import { type Table } from "@tanstack/react-table";
+import { Plus } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { type ResourcePolicy } from "@/features/resource-policy";
+
+interface ResourcePolicyTableToolbarProps {
+  table?: Table<ResourcePolicy>;
+  pagination?: React.ReactNode;
+}
+
+export function ResourcePolicyTableToolbar({
+  pagination,
+}: ResourcePolicyTableToolbarProps) {
+  return (
+    <div className="bg-card border-border-table flex items-center justify-between border-b-[0.5px] p-4">
+      <div className="inline-flex items-center gap-3">
+        <Button
+          className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            // TODO: 实现新建资源访问策略功能
+          }}
+        >
+          <Plus size={16} />
+          <span className="text-xs">新建资源访问策略</span>
+        </Button>
+      </div>
+      {pagination}
+    </div>
+  );
+}

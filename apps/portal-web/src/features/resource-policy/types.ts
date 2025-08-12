@@ -1,5 +1,6 @@
 import type {
   CreateResourcePolicyDto,
+  Partner,
   ResourcePolicyListResult,
   UpdateResourcePolicyDto,
 } from "@haivivi/portal-sdk-ts-fetch";
@@ -24,6 +25,7 @@ type ListResourcePolicyQuery = Partial<
   displayOrder_lt?: number;
   displayOrder_lte?: number;
   populate?: boolean;
+  scopePopulate?: boolean;
   filters?: string;
 };
 
@@ -66,6 +68,7 @@ interface ResourcePolicy {
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
+  partner?: Partner;
 }
 
 export type {

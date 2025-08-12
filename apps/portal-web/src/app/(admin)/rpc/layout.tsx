@@ -1,4 +1,4 @@
-import { Wifi } from "lucide-react";
+import { KeySquare } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -18,7 +18,7 @@ const menuItems: IMenuItem[] = [
     label: "资源访问策略",
     url: routes.apps.rpc.resourcePolicy.index.path,
     // permissions: routes.apps.rpc.resourcePolicy.index.permissions,
-    icon: <Wifi size={16} />,
+    icon: <KeySquare size={16} />,
   },
 ];
 

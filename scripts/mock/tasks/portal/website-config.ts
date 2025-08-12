@@ -124,6 +124,15 @@ export const cookPortalWebsiteConfig = async () => {
       runParams: "/dlm/license",
       showInList: true,
     },
+    {
+      icon: faker.image.avatar(),
+      name: "资源访问策略配置",
+      notes: "Resource Policy Config",
+      appId: "com.haivivi.resource_policy_config",
+      appPermId: "hvv.rpc",
+      runParams: "/rpc/resource-policy",
+      showInList: true,
+    },
   ];
 
   await upsertPortalAppList({

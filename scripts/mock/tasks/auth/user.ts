@@ -22,26 +22,28 @@ const districts = [
 
 export const cookUsers = async (count = 30) => {
   await Promise.all(
-    lodash.range(count).map((_) => limit(async () => {
-      const registerDto: RegisterUserByUsernameDto = {
-        scope: settings.bubblepal.ns,
-        username: faker.internet.username().replace(/\./g, "_"),
-        password: "Hai12345",
-      };
-      const userResp = await register({ body: registerDto });
-      const user = userResp.data?.user;
+    lodash.range(count).map((_) =>
+      limit(async () => {
+        const registerDto: RegisterUserByUsernameDto = {
+          scope: settings.bubblepal.ns,
+          username: faker.internet.username().replace(/\./g, "_"),
+          password: "Hai12345",
+        };
+        const userResp = await register({ body: registerDto });
+        const user = userResp.data?.user;
 
-      const updateDto: UpdateUserDto = {
-        avatar: faker.image.avatar(),
-        registerRegion: faker.helpers.arrayElement(districts),
-        email: faker.internet.email(),
-        language: faker.helpers.arrayElement(["简体中文", "英文"]),
-        nickname: faker.person.fullName(),
-        phone: faker.helpers.fromRegExp("135[0-9]{8}"),
-        dialingPrefix: "+86",
-      };
-      await updateUser({ path: { userId: user?.id }, body: updateDto });
-    })),
+        const updateDto: UpdateUserDto = {
+          avatar: faker.image.avatar(),
+          registerRegion: faker.helpers.arrayElement(districts),
+          email: faker.internet.email(),
+          language: faker.helpers.arrayElement(["简体中文", "英文"]),
+          nickname: faker.person.fullName(),
+          phone: faker.helpers.fromRegExp("135[0-9]{8}"),
+          dialingPrefix: "+86",
+        };
+        await updateUser({ path: { userId: user?.id }, body: updateDto });
+      }),
+    ),
   );
 };
 
@@ -84,37 +86,39 @@ export const cookAdminUsers = async () => {
             expireAt: new Date(Date.now() + 1000 * 60 * 60 * 24 * 365 * 10),
           },
         });
-      })
+      }),
     ),
   );
 };
 
 export const cookEmployee = async (count = 30) => {
   await Promise.all(
-    lodash.range(count).map(() => limit(async () => {
-      const dto: CreateUserDto = {
-        avatar: faker.image.avatar(),
-        registerRegion: faker.helpers.arrayElement(districts),
-        email: faker.internet.email(),
-        language: faker.helpers.arrayElement(["简体中文", "英文"]),
-        nickname: faker.person.fullName(),
-        ns: faker.helpers.arrayElement([
-          `${settings.corp.ns}/hr-dept`,
-          `${settings.corp.ns}/it-dept`,
-          `${settings.corp.ns}/market-dept`,
-          `${settings.corp.ns}/administration-dept`,
-        ]),
-        phone: faker.helpers.fromRegExp("135[0-9]{8}"),
-        username: faker.internet.username().replace(/\./g, "_"),
-        password: "Hai12345",
-        roles: [
-          ...faker.helpers.arrayElements(settings.roles.split(",")),
-          "biz:user",
-        ],
-        dialingPrefix: "+86",
-      };
-      await createUser({ body: dto });
-    })),
+    lodash.range(count).map(() =>
+      limit(async () => {
+        const dto: CreateUserDto = {
+          avatar: faker.image.avatar(),
+          registerRegion: faker.helpers.arrayElement(districts),
+          email: faker.internet.email(),
+          language: faker.helpers.arrayElement(["简体中文", "英文"]),
+          nickname: faker.person.fullName(),
+          ns: faker.helpers.arrayElement([
+            `${settings.corp.ns}/hr-dept`,
+            `${settings.corp.ns}/it-dept`,
+            `${settings.corp.ns}/market-dept`,
+            `${settings.corp.ns}/administration-dept`,
+          ]),
+          phone: faker.helpers.fromRegExp("135[0-9]{8}"),
+          username: faker.internet.username().replace(/\./g, "_"),
+          password: "Hai12345",
+          roles: [
+            ...faker.helpers.arrayElements(settings.roles.split(",")),
+            "biz:user",
+          ],
+          dialingPrefix: "+86",
+        };
+        await createUser({ body: dto });
+      }),
+    ),
   );
 };
 
@@ -135,6 +139,7 @@ export const cookPartnerUsers = async () => {
     "pt:hvv.dsppm:admin",
     "pt:hvv.dca:admin",
     "pt:hvv.plms:admin",
+    "pt:hvv.rpc:admin",
   ];
   const partnerUsers: CreateUserDto[] = [
     {
@@ -220,10 +225,12 @@ export const cookPartnerUsers = async () => {
     },
   ];
   await Promise.all(
-    partnerUsers.map((user) => limit(async () => {
-      await createUser({
-        body: user,
-      });
-    })),
+    partnerUsers.map((user) =>
+      limit(async () => {
+        await createUser({
+          body: user,
+        });
+      }),
+    ),
   );
 };

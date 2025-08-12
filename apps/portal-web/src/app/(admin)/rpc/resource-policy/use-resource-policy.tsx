@@ -2,6 +2,7 @@
 
 import { type ResourcePolicy } from "@/features/resource-policy";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useSearchList } from "@/hooks/use-search-list";
 
 interface HookProps {
   resourcePolicies: ResourcePolicy[];
@@ -18,8 +19,20 @@ const useHook = ({
   sorting,
   pageIndex,
 }: HookProps) => {
-  return { resourcePolicies, total, pageSize, sorting, pageIndex };
+  const searchList = useSearchList({
+    defaultValues: {},
+    pageSize,
+    pageIndex,
+    sorting,
+  });
+
+  return {
+    resourcePolicies,
+    total,
+    ...searchList,
+  };
 };
 
-const [useResourcePolicy, ResourcePolicyProvider] = createHookedContext(useHook);
+const [useResourcePolicy, ResourcePolicyProvider] =
+  createHookedContext(useHook);
 export { useResourcePolicy, ResourcePolicyProvider };

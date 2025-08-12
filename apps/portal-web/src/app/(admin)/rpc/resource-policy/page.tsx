@@ -1,9 +1,14 @@
 import { lodash } from "@repo/ts-utils/lodash";
 
 import { PageTitle } from "@/components/page-title";
+import type {
+  ListResourcePolicyQuery,
+  ResourcePolicy,
+} from "@/features/resource-policy";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
+import { listResourcePolicyAction } from "./action";
 import { ResourcePolicyTable } from "./resource-policy-table";
 import { ResourcePolicyProvider } from "./use-resource-policy";
 
@@ -13,10 +18,26 @@ export const metadata: Metadata = {
   title: "资源访问策略配置 - 资源访问策略 - Portal",
 };
 
-export default async function LicensePage(props: {
+const toQuery = (searchParams: SearchParamsType): ListResourcePolicyQuery => {
+  const pageIndex = Number(searchParams.pageIndex) || 0;
+  const pageSize = Number(searchParams.pageSize) || 10;
+  const limit = pageSize;
+  const offset = pageIndex * pageSize;
+  return {
+    offset,
+    limit,
+    scopePopulate: true, // 启用合作伙伴信息填充
+    ...searchParams,
+  };
+};
+
+export default async function ResourcePolicyListPage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
+  const resourcePoliciesResp = await listResourcePolicyAction(
+    toQuery(searchParams),
+  );
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -34,7 +55,9 @@ export default async function LicensePage(props: {
       />
 
       <ResourcePolicyProvider
-        resourcePolicies={[]}
+        resourcePolicies={
+          (resourcePoliciesResp.data?.result as ResourcePolicy[]) || []
+        }
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
         sorting={
@@ -42,7 +65,7 @@ export default async function LicensePage(props: {
             ? searchParams.sort[0]
             : searchParams.sort
         }
-        total={0}
+        total={resourcePoliciesResp.data?.total || 0}
       >
         <ResourcePolicyTable />
       </ResourcePolicyProvider>

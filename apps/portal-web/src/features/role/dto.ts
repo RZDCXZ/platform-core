@@ -54,6 +54,10 @@ export const ptAppTextList = [
     value: "hvv.plms",
     text: "设备入网管理",
   },
+  {
+    value: "hvv.rpc",
+    text: "资源访问策略配置",
+  },
 ];
 
 /**
