@@ -100,9 +100,9 @@ export const presetLabels: {
     color: "00BCFF",
   },
   {
-    name: "声音原语音",
+    name: "音色原声",
     key: PresetLabelKey.ORIGINAL_VOICE,
-    description: "声音原语音",
+    description: "音色原声",
     color: "00BCFF",
   },
   {
