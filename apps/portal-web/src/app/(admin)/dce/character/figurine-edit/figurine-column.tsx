@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/tooltip";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import { type Figurine } from "@/features/figurine";
+import { PresetLabelKey } from "@/features/resource-label";
 
 const columnHelper = createColumnHelper<Figurine>();
 
@@ -51,16 +52,19 @@ export const getFigurineEditColumns = ({
           label: "小塑像形象",
           field: "figure",
           mediaAssets: row.original.figure || {},
+          presetLabelKeys: [PresetLabelKey.FIGURINE_IMAGE],
         },
         {
           label: "封面",
           field: "cover",
           mediaAssets: row.original.cover || {},
+          presetLabelKeys: [PresetLabelKey.FIGURINE_COVER],
         },
         {
           label: "头像",
           field: "avatar",
           mediaAssets: row.original.avatar || {},
+          presetLabelKeys: [PresetLabelKey.FIGURINE_AVATAR],
         },
       ];
 
@@ -92,7 +96,7 @@ export const getFigurineEditColumns = ({
           id: "actions",
           header: "操作",
           size: 50,
-          meta: {fixed: "right"},
+          meta: { fixed: "right" },
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Tooltip>

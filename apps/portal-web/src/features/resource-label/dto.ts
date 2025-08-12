@@ -44,9 +44,13 @@ export enum PresetLabelKey {
   // Chat topic related labels
   CHAT_TOPIC_AD_ICON = "ChatTopicAdIcon",
   CHAT_TOPIC_AD_AVATAR = "ChatTopicAdAvatar",
-  TRIGGER_H201_CHARACTER = "TriggerH201Character",
-  TRIGGER_H201_SIGNATURE = "TriggerH201Signature",
-  TRIGGER_H201_AUDIO = "TriggerH201Audio",
+  TRIGGER_H200_CHARACTER = "TriggerH200Character",
+  TRIGGER_H200_SIGNATURE = "TriggerH200Signature",
+  TRIGGER_H200_AUDIO = "TriggerH200Audio",
+  // Figurine related labels
+  FIGURINE_IMAGE = "FigurineImage",
+  FIGURINE_COVER = "FigurineCover",
+  FIGURINE_AVATAR = "FigurineAvatar",
   // Portal settings labels
   PORTAL_LOGO = "PortalLogo",
   PORTAL_AD_IMAGE = "PortalAdImage",
@@ -183,21 +187,40 @@ export const presetLabels: {
     color: "00BCFF",
   },
   {
-    name: "触发器H201页面角色图",
-    key: PresetLabelKey.TRIGGER_H201_CHARACTER,
-    description: "触发器H201页面角色图",
+    name: "触发器H200页面角色图",
+    key: PresetLabelKey.TRIGGER_H200_CHARACTER,
+    description: "触发器H200页面角色图",
     color: "00BCFF",
   },
   {
-    name: "触发器H201页面角色签名",
-    key: PresetLabelKey.TRIGGER_H201_SIGNATURE,
-    description: "触发器H201页面角色签名",
+    name: "触发器H200页面角色签名",
+    key: PresetLabelKey.TRIGGER_H200_SIGNATURE,
+    description: "触发器H200页面角色签名",
     color: "00BCFF",
   },
   {
-    name: "触发器H201页面角色音频",
-    key: PresetLabelKey.TRIGGER_H201_AUDIO,
-    description: "触发器H201页面角色音频",
+    name: "触发器H200页面角色音频",
+    key: PresetLabelKey.TRIGGER_H200_AUDIO,
+    description: "触发器H200页面角色音频",
+    color: "00BCFF",
+  },
+  // Figurine related labels
+  {
+    name: "小塑像形象",
+    key: PresetLabelKey.FIGURINE_IMAGE,
+    description: "小塑像形象",
+    color: "00BCFF",
+  },
+  {
+    name: "小塑像封面",
+    key: PresetLabelKey.FIGURINE_COVER,
+    description: "小塑像封面",
+    color: "00BCFF",
+  },
+  {
+    name: "小塑像头像",
+    key: PresetLabelKey.FIGURINE_AVATAR,
+    description: "小塑像头像",
     color: "00BCFF",
   },
   // Portal settings labels

@@ -45,13 +45,13 @@ export function TriggerWebsiteSettingView({
       label: "头像",
       field: "character",
       mediaAssets: setting?.h201?.character || {},
-      presetLabelKeys: [PresetLabelKey.TRIGGER_H201_CHARACTER],
+      presetLabelKeys: [PresetLabelKey.TRIGGER_H200_CHARACTER],
     },
     {
       label: "签名",
       field: "signature",
       mediaAssets: setting?.h201?.signature || {},
-      presetLabelKeys: [PresetLabelKey.TRIGGER_H201_SIGNATURE],
+      presetLabelKeys: [PresetLabelKey.TRIGGER_H200_SIGNATURE],
     },
   ];
   return !setting ? (
@@ -105,13 +105,13 @@ export function TriggerWebsiteSettingEditCell({
       label: "头像",
       field: "character",
       mediaAssets: setting?.h201?.character || {},
-      presetLabelKeys: [PresetLabelKey.TRIGGER_H201_CHARACTER],
+      presetLabelKeys: [PresetLabelKey.TRIGGER_H200_CHARACTER],
     },
     {
       label: "签名",
       field: "signature",
       mediaAssets: setting?.h201?.signature || {},
-      presetLabelKeys: [PresetLabelKey.TRIGGER_H201_SIGNATURE],
+      presetLabelKeys: [PresetLabelKey.TRIGGER_H200_SIGNATURE],
     },
   ];
 
@@ -213,7 +213,7 @@ export function TriggerWebsiteSettingEditCell({
                   listType="media"
                   mode="media"
                   name="h201.audioUrl"
-                  presetLabelKeys={[PresetLabelKey.TRIGGER_H201_AUDIO]}
+                  presetLabelKeys={[PresetLabelKey.TRIGGER_H200_AUDIO]}
                   syncResource
                   label="展示音频"
                 />
