@@ -1,17 +1,17 @@
 import { type MediaAssets } from "@/features/character";
 
-export interface H201TriggerWebsite {
+export interface H200TriggerWebsite {
   character?: MediaAssets;
   signature?: MediaAssets;
   audioUrl?: string;
   buyLink?: string;
 }
 
-export type TriggerWebsiteType = "H201" | "REDIRECT";
+export type TriggerWebsiteType = "H200" | "REDIRECT";
 
 export interface TriggerWebsiteSettings {
   type: TriggerWebsiteType;
-  h201?: H201TriggerWebsite;
+  h200?: H200TriggerWebsite;
   redirectTo?: string;
 }
 

@@ -44,13 +44,13 @@ export function TriggerWebsiteSettingView({
     {
       label: "头像",
       field: "character",
-      mediaAssets: setting?.h201?.character || {},
+      mediaAssets: setting?.h200?.character || {},
       presetLabelKeys: [PresetLabelKey.TRIGGER_H200_CHARACTER],
     },
     {
       label: "签名",
       field: "signature",
-      mediaAssets: setting?.h201?.signature || {},
+      mediaAssets: setting?.h200?.signature || {},
       presetLabelKeys: [PresetLabelKey.TRIGGER_H200_SIGNATURE],
     },
   ];
@@ -64,16 +64,16 @@ export function TriggerWebsiteSettingView({
         <DescriptionItem label="打开网页">
           {toTriggerWebsiteTypeLabel(setting.type)}
         </DescriptionItem>
-        {setting.type === "H201" ? (
+        {setting.type === "H200" ? (
           <>
             <MediaAssetsView mediaAssets={mediaAssets} />
             <DescriptionItem label="展示音频">
-              {setting.h201?.audioUrl ? (
-                <FilePreview file={setting.h201.audioUrl} />
+              {setting.h200?.audioUrl ? (
+                <FilePreview file={setting.h200.audioUrl} />
               ) : null}
             </DescriptionItem>
             <DescriptionItem label="购买链接">
-              {setting.h201?.buyLink ?? "--"}
+              {setting.h200?.buyLink ?? "--"}
             </DescriptionItem>
           </>
         ) : (
@@ -104,13 +104,13 @@ export function TriggerWebsiteSettingEditCell({
     {
       label: "头像",
       field: "character",
-      mediaAssets: setting?.h201?.character || {},
+      mediaAssets: setting?.h200?.character || {},
       presetLabelKeys: [PresetLabelKey.TRIGGER_H200_CHARACTER],
     },
     {
       label: "签名",
       field: "signature",
-      mediaAssets: setting?.h201?.signature || {},
+      mediaAssets: setting?.h200?.signature || {},
       presetLabelKeys: [PresetLabelKey.TRIGGER_H200_SIGNATURE],
     },
   ];
@@ -123,8 +123,8 @@ export function TriggerWebsiteSettingEditCell({
   } = useForm({
     resolver: zodResolver(triggerMediaAssetsSchema),
     defaultValues: {
-      character: setting?.h201?.character || {},
-      signature: setting?.h201?.signature || {},
+      character: setting?.h200?.character || {},
+      signature: setting?.h200?.signature || {},
     },
   });
 
@@ -132,10 +132,10 @@ export function TriggerWebsiteSettingEditCell({
   const form = useForm<TriggerWebsiteSettingsSchemaType>({
     resolver: zodResolver(triggerWebsiteSettingsSchema),
     defaultValues: {
-      type: setting?.type ?? "H201",
-      h201: {
-        audioUrl: setting?.h201?.audioUrl,
-        buyLink: setting?.h201?.buyLink,
+      type: setting?.type ?? "H200",
+      h200: {
+        audioUrl: setting?.h200?.audioUrl,
+        buyLink: setting?.h200?.buyLink,
       },
       redirectTo: setting?.redirectTo ?? "",
     },
@@ -145,19 +145,19 @@ export function TriggerWebsiteSettingEditCell({
 
   const handleUpdate = handleSubmit(async (data) => {
     const assetsValues = getAssetsValue();
-    const h201 =
-      data.type === "H201" && data.h201
+    const h200 =
+      data.type === "H200" && data.h200
         ? {
-            ...data.h201,
-            ...assetsValues,
-            audioUrl: data.h201.audioUrl || undefined,
-            buyLink: data.h201.buyLink || undefined,
-          }
+          ...data.h200,
+          ...assetsValues,
+          audioUrl: data.h200.audioUrl || undefined,
+          buyLink: data.h200.buyLink || undefined,
+        }
         : undefined;
     const redirectTo = data.type === "REDIRECT" ? data.redirectTo : "";
     const dto: TriggerWebsiteSettings = {
       type: data.type,
-      h201,
+      h200,
       redirectTo,
     };
     await handleUpdateWebsiteSettingInfo({
@@ -193,7 +193,7 @@ export function TriggerWebsiteSettingEditCell({
               name="type"
               control={form.control}
             />
-            {watch("type") === "H201" ? (
+            {watch("type") === "H200" ? (
               <>
                 <MediaAssetsEdit
                   mediaAssets={mediaAssets}
@@ -207,19 +207,19 @@ export function TriggerWebsiteSettingEditCell({
                   allowedResourceTypes={["audio"]} // 允许的资源类型
                   control={control}
                   defaultFiles={
-                    setting?.h201?.audioUrl ? [setting.h201.audioUrl] : []
+                    setting?.h200?.audioUrl ? [setting.h200.audioUrl] : []
                   }
                   dir="portal/character"
                   listType="media"
                   mode="media"
-                  name="h201.audioUrl"
+                  name="h200.audioUrl"
                   presetLabelKeys={[PresetLabelKey.TRIGGER_H200_AUDIO]}
                   syncResource
                   label="展示音频"
                 />
                 <FormInput
                   label="购买链接"
-                  name="h201.buyLink"
+                  name="h200.buyLink"
                   control={form.control}
                   placeholder="请输入"
                 />
