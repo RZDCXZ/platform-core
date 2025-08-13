@@ -10,6 +10,7 @@ import {
 } from "@/components/description";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogHeader,
   DialogTitle,
@@ -40,34 +41,36 @@ function DeviceSeriesDetailDialog({
             查看设备系列详细信息
           </DialogTitle>
         </DialogHeader>
-        <div className="flex h-full flex-1 gap-6 p-5">
-          <Description>
-            <DescriptionContent className="gap-7">
-              <DescriptionItem label="设备系列名称">
-                <div className="break-all text-sm">
-                  {deviceSeries.seriesName || "--"}
-                </div>
-              </DescriptionItem>
-              <DescriptionItem label="系列ID">
-                <div className="flex items-center gap-2">
-                  <div className="break-all text-sm">{deviceSeries.id}</div>
-                  <Tooltip>
-                    <TooltipTrigger asChild className="flex items-center">
-                      <Copy className="size-4 cursor-pointer text-primary" onClick={() => {
-                        copyToClipboard(deviceSeries.id);
-                        toaster.success("ID已复制到剪贴板");
-                      }} />
-                    </TooltipTrigger>
-                    <TooltipContent>复制</TooltipContent>
-                  </Tooltip>
-                </div>
-              </DescriptionItem>
-              <DescriptionItem label="系列编号">
-                {deviceSeries.seriesNo || "--"}
-              </DescriptionItem>
-            </DescriptionContent>
-          </Description>
-        </div>
+        <DialogBody>
+          <div className="flex h-full flex-1 gap-6">
+            <Description>
+              <DescriptionContent className="gap-7">
+                <DescriptionItem label="设备系列名称">
+                  <div className="break-all text-sm">
+                    {deviceSeries.seriesName || "--"}
+                  </div>
+                </DescriptionItem>
+                <DescriptionItem label="系列ID">
+                  <div className="flex items-center gap-2">
+                    <div className="break-all text-sm">{deviceSeries.id}</div>
+                    <Tooltip>
+                      <TooltipTrigger asChild className="flex items-center">
+                        <Copy className="size-4 cursor-pointer text-primary" onClick={() => {
+                          copyToClipboard(deviceSeries.id);
+                          toaster.success("ID已复制到剪贴板");
+                        }} />
+                      </TooltipTrigger>
+                      <TooltipContent>复制</TooltipContent>
+                    </Tooltip>
+                  </div>
+                </DescriptionItem>
+                <DescriptionItem label="系列编号">
+                  {deviceSeries.seriesNo || "--"}
+                </DescriptionItem>
+              </DescriptionContent>
+            </Description>
+          </div>
+        </DialogBody>
       </DialogContent>
     </Dialog >
   );

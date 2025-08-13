@@ -15,7 +15,7 @@ function CharacterInfo({ character, isShowTunedLLM = true }: { character?: Chara
   const toaster = useToast();
   if (!character) return null;
   return (
-    <div className="flex h-full flex-1 gap-6 p-5">
+    <div className="flex h-full flex-1 gap-6">
       <Description className="self-stretch">
         <DescriptionContent className="gap-7">
           <DescriptionItem label="角色">

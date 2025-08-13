@@ -11,6 +11,7 @@ import {
 import { FilePreview } from "@/components/file-preview";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogHeader,
   DialogTitle,
@@ -41,43 +42,45 @@ function VoiceDetailDialog({
             查看声音详细信息
           </DialogTitle>
         </DialogHeader>
-        <div className="flex h-full flex-1 gap-6 p-5">
-          <Description>
-            <DescriptionContent className="gap-7">
-              <DescriptionItem label="声音名称">
-                <div className="break-all text-sm">
-                  {voice.name || "--"}
-                </div>
-              </DescriptionItem>
-              <DescriptionItem label="声音ID">
-                <div className="flex items-center gap-2">
-                  <div className="break-all text-sm">{voice.id}</div>
-                  <Tooltip>
-                    <TooltipTrigger asChild className="flex items-center">
-                      <Copy className="size-4 cursor-pointer text-primary" onClick={() => {
-                        copyToClipboard(voice.id);
-                        toaster.success("ID已复制到剪贴板");
-                      }} />
-                    </TooltipTrigger>
-                    <TooltipContent>复制</TooltipContent>
-                  </Tooltip>
-                </div>
-              </DescriptionItem>
-              <DescriptionItem label="演示音频">
+        <DialogBody>
+          <div className="flex h-full flex-1 gap-6">
+            <Description>
+              <DescriptionContent className="gap-7">
+                <DescriptionItem label="声音名称">
+                  <div className="break-all text-sm">
+                    {voice.name || "--"}
+                  </div>
+                </DescriptionItem>
+                <DescriptionItem label="声音ID">
+                  <div className="flex items-center gap-2">
+                    <div className="break-all text-sm">{voice.id}</div>
+                    <Tooltip>
+                      <TooltipTrigger asChild className="flex items-center">
+                        <Copy className="size-4 cursor-pointer text-primary" onClick={() => {
+                          copyToClipboard(voice.id);
+                          toaster.success("ID已复制到剪贴板");
+                        }} />
+                      </TooltipTrigger>
+                      <TooltipContent>复制</TooltipContent>
+                    </Tooltip>
+                  </div>
+                </DescriptionItem>
+                <DescriptionItem label="演示音频">
                   {voice.showcaseAudio && <FilePreview
                     file={voice.showcaseAudio}
                     className="rounded"
                   />}
-              </DescriptionItem>
-              <DescriptionItem label="声音作者">
+                </DescriptionItem>
+                <DescriptionItem label="声音作者">
                   {voice.voicer || "--"}
-              </DescriptionItem>
-              <DescriptionItem label="声音模型">
+                </DescriptionItem>
+                <DescriptionItem label="声音模型">
                   {voice.ttsModel?.name || "--"}
-              </DescriptionItem>
-            </DescriptionContent>
-          </Description>
-        </div>
+                </DescriptionItem>
+              </DescriptionContent>
+            </Description>
+          </div>
+        </DialogBody>
       </DialogContent>
     </Dialog >
   );

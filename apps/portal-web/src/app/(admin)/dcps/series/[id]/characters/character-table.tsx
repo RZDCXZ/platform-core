@@ -11,6 +11,7 @@ import { ControlledDataTable } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -89,7 +90,9 @@ function CharacterTableInSeries() {
 py-4">
             <DialogTitle className="truncate text-sm">查看角色详细信息</DialogTitle>
           </DialogHeader>
-          <CharacterInfo character={characterInfo} isShowTunedLLM={false} />
+          <DialogBody>
+            <CharacterInfo character={characterInfo} isShowTunedLLM={false} />
+          </DialogBody>
         </DialogContent>
       </Dialog>
 

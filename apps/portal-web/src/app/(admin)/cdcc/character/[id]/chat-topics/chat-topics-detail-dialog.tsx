@@ -11,6 +11,7 @@ import {
 import { FilePreview } from "@/components/file-preview";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogHeader,
   DialogTitle,
@@ -41,48 +42,50 @@ function ChatTopicDetailDialog({
             查看聊天主题详细信息
           </DialogTitle>
         </DialogHeader>
-        <div className="flex h-full flex-1 gap-6 p-5">
-          <Description>
-            <DescriptionContent className="gap-7">
-              <DescriptionItem label="标题">
-                <div className="break-all text-sm">
-                  {chatTopic.title || "--"}
-                </div>
-              </DescriptionItem>
-              <DescriptionItem label="副标题">
-                <div className="break-all text-sm">
-                  {chatTopic.subtitle || "--"}
-                </div>
-              </DescriptionItem>
-              <DescriptionItem label="聊天主题ID">
-                <div className="flex items-center gap-2">
-                  <div className="break-all text-sm">{chatTopic.id}</div>
-                  <Tooltip>
-                    <TooltipTrigger asChild className="flex items-center">
-                      <Copy className="size-4 cursor-pointer text-primary" onClick={() => {
-                        copyToClipboard(chatTopic.id);
-                        toaster.success("ID已复制到剪贴板");
-                      }} />
-                    </TooltipTrigger>
-                    <TooltipContent>复制</TooltipContent>
-                  </Tooltip>
-                </div>
-              </DescriptionItem>
-              <DescriptionItem label="聊天主题头像">
-                {chatTopic.avatarUrl && <FilePreview
-                  file={chatTopic.avatarUrl}
-                  className="bg-transparent rounded"
-                />}
-              </DescriptionItem>
-              <DescriptionItem label="聊天主题封面图">
-                {chatTopic.coverImageUrl && <FilePreview
-                  file={chatTopic.coverImageUrl}
-                  className="bg-transparent rounded"
-                />}
-              </DescriptionItem>
-            </DescriptionContent>
-          </Description>
-        </div>
+        <DialogBody>
+          <div className="flex h-full flex-1 gap-6">
+            <Description>
+              <DescriptionContent className="gap-7">
+                <DescriptionItem label="标题">
+                  <div className="break-all text-sm">
+                    {chatTopic.title || "--"}
+                  </div>
+                </DescriptionItem>
+                <DescriptionItem label="副标题">
+                  <div className="break-all text-sm">
+                    {chatTopic.subtitle || "--"}
+                  </div>
+                </DescriptionItem>
+                <DescriptionItem label="聊天主题ID">
+                  <div className="flex items-center gap-2">
+                    <div className="break-all text-sm">{chatTopic.id}</div>
+                    <Tooltip>
+                      <TooltipTrigger asChild className="flex items-center">
+                        <Copy className="size-4 cursor-pointer text-primary" onClick={() => {
+                          copyToClipboard(chatTopic.id);
+                          toaster.success("ID已复制到剪贴板");
+                        }} />
+                      </TooltipTrigger>
+                      <TooltipContent>复制</TooltipContent>
+                    </Tooltip>
+                  </div>
+                </DescriptionItem>
+                <DescriptionItem label="聊天主题头像">
+                  {chatTopic.avatarUrl && <FilePreview
+                    file={chatTopic.avatarUrl}
+                    className="bg-transparent rounded"
+                  />}
+                </DescriptionItem>
+                <DescriptionItem label="聊天主题封面图">
+                  {chatTopic.coverImageUrl && <FilePreview
+                    file={chatTopic.coverImageUrl}
+                    className="bg-transparent rounded"
+                  />}
+                </DescriptionItem>
+              </DescriptionContent>
+            </Description>
+          </div>
+        </DialogBody>
       </DialogContent>
     </Dialog >
   );

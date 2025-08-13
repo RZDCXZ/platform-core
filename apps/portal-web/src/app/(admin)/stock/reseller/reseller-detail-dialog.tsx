@@ -10,6 +10,7 @@ import {
 } from "@/components/description";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogHeader,
   DialogTitle,
@@ -40,46 +41,48 @@ function ResellerDetailDialog({
             查看经销商详细信息
           </DialogTitle>
         </DialogHeader>
-        <div className="flex h-full flex-1 gap-6 p-5">
-          <Description>
-            <DescriptionContent className="gap-7">
-              <DescriptionItem label="经销商名">
-                <div className="break-all text-sm">
-                  {reseller.name || "--"}
-                </div>
-              </DescriptionItem>
+        <DialogBody>
+          <div className="flex h-full flex-1 gap-6">
+            <Description>
+              <DescriptionContent className="gap-7">
+                <DescriptionItem label="经销商名">
+                  <div className="break-all text-sm">
+                    {reseller.name || "--"}
+                  </div>
+                </DescriptionItem>
 
-              <DescriptionItem label="经销商ID">
-                <div className="flex items-center gap-2">
-                  <div className="break-all text-sm">{reseller.id}</div>
-                  <Tooltip>
-                    <TooltipTrigger asChild className="flex items-center">
-                      <Copy className="size-4 cursor-pointer text-primary" onClick={() => {
-                        copyToClipboard(reseller.id);
-                        toaster.success("ID已复制到剪贴板");
-                      }} />
-                    </TooltipTrigger>
-                    <TooltipContent>复制</TooltipContent>
-                  </Tooltip>
-                </div>
-              </DescriptionItem>
+                <DescriptionItem label="经销商ID">
+                  <div className="flex items-center gap-2">
+                    <div className="break-all text-sm">{reseller.id}</div>
+                    <Tooltip>
+                      <TooltipTrigger asChild className="flex items-center">
+                        <Copy className="size-4 cursor-pointer text-primary" onClick={() => {
+                          copyToClipboard(reseller.id);
+                          toaster.success("ID已复制到剪贴板");
+                        }} />
+                      </TooltipTrigger>
+                      <TooltipContent>复制</TooltipContent>
+                    </Tooltip>
+                  </div>
+                </DescriptionItem>
 
-              <DescriptionItem label="最近出库数量">
-                {reseller.lastOutboundQty || "--"}
-              </DescriptionItem>
+                <DescriptionItem label="最近出库数量">
+                  {reseller.lastOutboundQty || "--"}
+                </DescriptionItem>
 
-              <DescriptionItem label="最近出库时间">
-                <div className="text-sm">
-                  {ymdhms(reseller.lastOutboundAt ?? "--")}
-                </div>
-              </DescriptionItem>
+                <DescriptionItem label="最近出库时间">
+                  <div className="text-sm">
+                    {ymdhms(reseller.lastOutboundAt ?? "--")}
+                  </div>
+                </DescriptionItem>
 
-              <DescriptionItem label="总出库数量">
-                {reseller.totalOutboundQty || "--"}
-              </DescriptionItem>
-            </DescriptionContent>
-          </Description>
-        </div>
+                <DescriptionItem label="总出库数量">
+                  {reseller.totalOutboundQty || "--"}
+                </DescriptionItem>
+              </DescriptionContent>
+            </Description>
+          </div>
+        </DialogBody>
       </DialogContent>
     </Dialog >
   );

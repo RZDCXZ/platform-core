@@ -6,6 +6,7 @@ import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogHeader,
   DialogTitle,
@@ -79,7 +80,9 @@ function CharacterTable() {
               查看角色详细信息
             </DialogTitle>
           </DialogHeader>
-          <CharacterInfo character={characterInfo} isShowTunedLLM={true} />
+          <DialogBody>
+            <CharacterInfo character={characterInfo} isShowTunedLLM={true} />
+          </DialogBody>
         </DialogContent>
       </Dialog>
 
