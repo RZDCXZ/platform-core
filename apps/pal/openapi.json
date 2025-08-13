@@ -1,5 +1,5 @@
 {
-  "hash": "e01167f439d1f927c5e31ae7a94dab419dec0fd5b45e271f06250b5857c934ba",
+  "hash": "47244b4e0578efd26b5b6c7fdad85d5384f96d14b414866754e190c434df616c",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -12539,6 +12539,401 @@
         ]
       }
     },
+    "/pal/v1/podcasts": {
+      "post": {
+        "operationId": "createPodcast",
+        "summary": "",
+        "description": "Create podcast",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePodcastDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The podcast has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Podcast"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "podcasts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listPodcasts",
+        "summary": "",
+        "description": "List podcasts",
+        "parameters": [
+          {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "播客名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "description",
+            "required": false,
+            "in": "query",
+            "description": "播客描述",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "description": "标题 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "description_like",
+            "required": false,
+            "in": "query",
+            "description": "描述 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "virtualDeviceCount_gt",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备数量大于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "virtualDeviceCount_lt",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备数量小于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "virtualDeviceCount_gte",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备数量大于等于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "virtualDeviceCount_lte",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备数量小于等于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "openTime",
+            "required": false,
+            "in": "query",
+            "style": "deepObject",
+            "explode": true,
+            "schema": {
+              "$ref": "#/components/schemas/DateTimeRange"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of podcasts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Podcast"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "podcasts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/podcasts/{podcastId}": {
+      "get": {
+        "operationId": "getPodcast",
+        "summary": "",
+        "description": "Find podcast by id",
+        "parameters": [
+          {
+            "name": "podcastId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The Podcast with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Podcast"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "podcasts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updatePodcast",
+        "summary": "",
+        "description": "Update podcast",
+        "parameters": [
+          {
+            "name": "podcastId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePodcastDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The podcast updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Podcast"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "podcasts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deletePodcast",
+        "summary": "",
+        "description": "Delete Podcast",
+        "parameters": [
+          {
+            "name": "podcastId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "podcasts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pal/v1/discount-order-tickets": {
       "post": {
         "operationId": "createDiscountOrderTicket",
@@ -20328,14 +20723,16 @@
         "type": "object",
         "properties": {
           "start": {
-            "format": "date-time",
             "type": "string",
-            "description": "起始时间"
+            "description": "开始时间，格式 \"HH:mm\"",
+            "example": "09:30",
+            "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]$"
           },
           "end": {
-            "format": "date-time",
             "type": "string",
-            "description": "终止时间"
+            "description": "结束时间，格式 \"HH:mm\"，可以小于开始时间以支持跨天区间",
+            "example": "23:45",
+            "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]$"
           }
         },
         "required": [
@@ -24976,6 +25373,186 @@
           "ttsModelId": {
             "type": "string",
             "description": "声音模型Id"
+          }
+        }
+      },
+      "PodcastMediaAssets": {
+        "type": "object",
+        "properties": {
+          "cover": {
+            "description": "封面图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        }
+      },
+      "PodcastSetting": {
+        "type": "object",
+        "properties": {
+          "openTime": {
+            "description": "开放时间",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DateTimeRange"
+              }
+            ]
+          }
+        }
+      },
+      "CreatePodcastDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "播客名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "播客描述"
+          },
+          "mediaAssets": {
+            "description": "封面图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PodcastMediaAssets"
+              }
+            ]
+          },
+          "settings": {
+            "description": "播客设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PodcastSetting"
+              }
+            ]
+          },
+          "prompt": {
+            "type": "string",
+            "description": "提示词"
+          },
+          "virtualDeviceCount": {
+            "type": "number",
+            "description": "关联的虚拟设备数量"
+          },
+          "tunedLLMId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "Podcast": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "播客名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "播客描述"
+          },
+          "mediaAssets": {
+            "description": "封面图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PodcastMediaAssets"
+              }
+            ]
+          },
+          "settings": {
+            "description": "播客设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PodcastSetting"
+              }
+            ]
+          },
+          "prompt": {
+            "type": "string",
+            "description": "提示词"
+          },
+          "virtualDeviceCount": {
+            "type": "number",
+            "description": "关联的虚拟设备数量"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "tunedLLM": {
+            "description": "使用的大模型",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TunedLLM"
+              }
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "id"
+        ]
+      },
+      "UpdatePodcastDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "播客名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "播客描述"
+          },
+          "mediaAssets": {
+            "description": "封面图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PodcastMediaAssets"
+              }
+            ]
+          },
+          "settings": {
+            "description": "播客设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PodcastSetting"
+              }
+            ]
+          },
+          "prompt": {
+            "type": "string",
+            "description": "提示词"
+          },
+          "virtualDeviceCount": {
+            "type": "number",
+            "description": "关联的虚拟设备数量"
+          },
+          "tunedLLMId": {
+            "type": "string"
           }
         }
       },

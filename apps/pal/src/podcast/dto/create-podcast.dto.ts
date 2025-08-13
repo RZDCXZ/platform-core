@@ -1,0 +1,15 @@
+import { IsMongoId, IsOptional } from "class-validator";
+import { PodcastDoc } from "../entities/podcast.entity";
+import { ApiProperty, PickType } from "@nestjs/swagger";
+import { Expose } from "class-transformer";
+
+export class CreatePodcastDto extends PickType(
+  PodcastDoc,
+  ["title", "description", "mediaAssets", "settings", "prompt", "virtualDeviceCount"] as const
+) {
+  @IsOptional()
+  @IsMongoId()
+  @Expose({ name: "tunedLLMId" })
+  @ApiProperty({ name: "tunedLLMId" })
+  tunedLLM?: string;
+}

@@ -1,0 +1,134 @@
+import { getModelToken } from "@nestjs/mongoose";
+import { Test, TestingModule } from "@nestjs/testing";
+import { connect, Connection, Model } from "mongoose";
+
+import { settings } from "src/config";
+
+import { CreatePodcastDto } from "./dto/create-podcast.dto";
+import { Podcast, PodcastSchema } from "./entities/podcast.entity";
+import { PodcastService } from "./podcast.service";
+
+const mockPodcast = (title: string): CreatePodcastDto => ({
+  title: title,
+  description: "Test podcast description",
+  prompt: "Test podcast prompt",
+  virtualDeviceCount: 0,
+});
+
+const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-podcast-test`;
+
+describe("podcastService", () => {
+  let podcastService: PodcastService;
+  let mongoConnection: Connection;
+  let podcastModel: Model<Podcast>;
+
+  beforeAll(async () => {
+    mongoConnection = (await connect(mongoUrl)).connection;
+    podcastModel = mongoConnection.model<Podcast>(Podcast.name, PodcastSchema);
+
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        PodcastService,
+        {
+          provide: getModelToken(Podcast.name),
+          useValue: podcastModel,
+        },
+      ],
+    }).compile();
+
+    await module.init();
+
+    podcastService = module.get<PodcastService>(PodcastService);
+  });
+
+  afterAll(async () => {
+    // drop the database
+    await mongoConnection.db.dropDatabase();
+    await mongoConnection.close();
+  });
+
+  afterEach(async () => {
+    const collections = mongoConnection.collections;
+    for (const key in collections) {
+      const collection = collections[key];
+      await collection.deleteMany({});
+    }
+  });
+
+  it("should be defined", () => {
+    expect(podcastModel).toBeDefined();
+  });
+
+  it("should connect to mongo", () => {
+    const connectedUrl = `mongodb://${mongoConnection.host}:${mongoConnection.port}/${mongoConnection.name}`;
+    expect(connectedUrl).toEqual(mongoUrl);
+  });
+
+  describe("createPodcast", () => {
+    it("should create a Podcast", async () => {
+      const toBeCreated = mockPodcast("podcast-title");
+
+      const podcast = await podcastService.create(toBeCreated);
+      expect(podcast).toBeDefined();
+      expect(podcast.toObject()).toMatchObject(toBeCreated);
+    });
+  });
+
+  describe("updatePodcast", () => {
+    it("should update a Podcast", async () => {
+      const toBeCreated = mockPodcast("podcast-title");
+      const podcast = await podcastService.create(toBeCreated);
+      const updateDoc = { title: "updated title" };
+
+      const updated = await podcastService.update(podcast.id, updateDoc);
+      expect(updated).toBeDefined();
+      expect(updated.toObject()).toMatchObject({
+        ...toBeCreated,
+        ...updateDoc,
+      });
+    });
+  });
+
+  describe("listPodcast", () => {
+    it("should list Podcasts", async () => {
+      await podcastService.create(mockPodcast("podcast-title-1"));
+      await podcastService.create(mockPodcast("podcast-title-2"));
+      await podcastService.create(mockPodcast("podcast-title-3"));
+      const podcasts = await podcastService.list({});
+      expect(podcasts).toBeDefined();
+      expect(podcasts).toHaveLength(3);
+    });
+  });
+
+  describe("countPodcast", () => {
+    it("should count Podcasts", async () => {
+      await podcastService.create(mockPodcast("podcast-title-1"));
+      await podcastService.create(mockPodcast("podcast-title-2"));
+      await podcastService.create(mockPodcast("podcast-title-3"));
+      const count = await podcastService.count({});
+      expect(count).toBeDefined();
+      expect(count).toBe(3);
+    });
+  });
+
+  describe("getPodcast", () => {
+    it("should get a Podcast", async () => {
+      const toBeCreated = mockPodcast("podcast-title-1");
+      const podcast = await podcastService.create(toBeCreated);
+      const found = await podcastService.get(podcast.id);
+      expect(found).toBeDefined();
+      expect(found.toObject()).toMatchObject(toBeCreated);
+    });
+  });
+
+  describe("deletePodcast", () => {
+    it("should delete a Podcast", async () => {
+      const toBeCreated = mockPodcast("podcast-title-1");
+      const podcast = await podcastService.create(toBeCreated);
+
+      const deleted = await podcastService.delete(podcast.id);
+      expect(deleted).toBeDefined();
+      expect(deleted.toObject()).toMatchObject(toBeCreated);
+    });
+  });
+});

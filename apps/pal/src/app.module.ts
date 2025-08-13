@@ -62,6 +62,7 @@ import { UserFigurineTokenModule } from "./user-figurine-token";
 import { UserModule } from "./user/user.module";
 import { VirtualDeviceModule } from "./virtual-device/virtual-device.module";
 import { VoiceModule } from "./voice";
+import { PodcastModule } from "./podcast";
 @Module({
   imports: [
     MongooseModule.forRoot(settings.mongo.url),
@@ -109,6 +110,7 @@ import { VoiceModule } from "./voice";
     UserModule,
     VirtualDeviceModule,
     VoiceModule,
+    PodcastModule,
     DiscountOrderTicketModule,
     InvitationModule,
     FeedbackModule,

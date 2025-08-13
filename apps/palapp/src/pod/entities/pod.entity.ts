@@ -1,12 +1,12 @@
-import { Pod as TypeofPod, PodType as TypeofPodType, PodSetting as PodSettingType, DateTimeRange as DateTimeRangeType } from "@haivivi/pal-sdk-ts-fetch";
+import {
+  Pod as TypeofPod,
+  PodType as TypeofPodType,
+  PodSetting as PodSettingType,
+  DateTimeRange as DateTimeRangeType,
+} from "@haivivi/pal-sdk-ts-fetch";
 import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import {
-  IsEnum,
-  IsMongoId,
-  IsNotEmpty,
-  ValidateNested,
-} from "class-validator";
+import { IsEnum, IsMongoId, IsNotEmpty, ValidateNested } from "class-validator";
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
 
 import { MongoEntity } from "src/mongo";
@@ -14,7 +14,7 @@ import { PalAppVirtualDevice } from "src/virtual-device/entities/virtual-device.
 
 import { PodBaseDoc } from "@repo/shared-module/pod/entities/pod.entity";
 import { PodSetting as PodSettingBase } from "@repo/shared-module/pod/entities/pod-setting.entity";
-import { DateTimeRange as DateTimeRangeBase } from "@repo/shared-module/pod/entities/datetime-range.entity";
+import { DateTimeRange as DateTimeRangeBase } from "@repo/shared-module/common/entities/datetime-range.entity";
 
 import { PodType } from "@repo/shared-module/pod/entities/enums";
 
@@ -27,11 +27,11 @@ export class PalAppDateTimeRange extends DateTimeRangeBase {
 
     // 将Date对象转换为HH:mm格式的字符串
     const formatTime = (date: Date | string): string => {
-      if (typeof date === 'string') {
+      if (typeof date === "string") {
         return date;
       }
-      const hours = date.getHours().toString().padStart(2, '0');
-      const minutes = date.getMinutes().toString().padStart(2, '0');
+      const hours = date.getHours().toString().padStart(2, "0");
+      const minutes = date.getMinutes().toString().padStart(2, "0");
       return `${hours}:${minutes}`;
     };
 
@@ -41,7 +41,9 @@ export class PalAppDateTimeRange extends DateTimeRangeBase {
   }
 }
 
-export class PalAppPodSetting extends OmitType(PodSettingBase, ['openTime'] as const) {
+export class PalAppPodSetting extends OmitType(PodSettingBase, [
+  "openTime",
+] as const) {
   @ValidateNested()
   @Type(() => PalAppDateTimeRange)
   openTime?: PalAppDateTimeRange;
@@ -57,7 +59,10 @@ export class PalAppPodSetting extends OmitType(PodSettingBase, ['openTime'] as c
   }
 }
 
-export class PalAppPodDoc extends OmitType(PodBaseDoc, ['settings', 'type'] as const) {
+export class PalAppPodDoc extends OmitType(PodBaseDoc, [
+  "settings",
+  "type",
+] as const) {
   /**
    * 泡泡屋类型
    */
@@ -96,8 +101,12 @@ export class PalAppPod extends IntersectionType(PalAppPodDoc, MongoEntity) {
     palAppPod.digitalId = pod.digitalId;
     palAppPod.id = pod.id;
     palAppPod.memberCount = pod.memberCount;
-    palAppPod.owner = pod.owner ? PalAppVirtualDevice.transToInstance(pod.owner) : undefined;
-    palAppPod.settings = pod.settings ? PalAppPodSetting.transToInstance(pod.settings) : undefined;
+    palAppPod.owner = pod.owner
+      ? PalAppVirtualDevice.transToInstance(pod.owner)
+      : undefined;
+    palAppPod.settings = pod.settings
+      ? PalAppPodSetting.transToInstance(pod.settings)
+      : undefined;
     palAppPod.title = pod.title;
     palAppPod.type = pod.type;
     palAppPod.updateAt = pod.updateAt;

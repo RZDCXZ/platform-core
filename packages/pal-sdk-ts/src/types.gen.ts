@@ -1465,6 +1465,34 @@ export type CreatePlanDto = {
     enableFirsttimePrice?: boolean;
 };
 
+export type CreatePodcastDto = {
+    /**
+     * 播客名称
+     */
+    title: string;
+    /**
+     * 播客描述
+     */
+    description?: string;
+    /**
+     * 封面图
+     */
+    mediaAssets?: (PodcastMediaAssets);
+    /**
+     * 播客设置
+     */
+    settings?: (PodcastSetting);
+    /**
+     * 提示词
+     */
+    prompt?: string;
+    /**
+     * 关联的虚拟设备数量
+     */
+    virtualDeviceCount?: number;
+    tunedLLMId?: string;
+};
+
 export type CreatePodDto = {
     /**
      * 泡泡屋名称
@@ -1891,13 +1919,13 @@ export type DailyTimelineResult = {
 
 export type DateTimeRange = {
     /**
-     * 起始时间
+     * 开始时间，格式 "HH:mm"
      */
-    start: Date;
+    start: string;
     /**
-     * 终止时间
+     * 结束时间，格式 "HH:mm"，可以小于开始时间以支持跨天区间
      */
-    end: Date;
+    end: string;
 };
 
 export type DeviceAuth = {
@@ -3355,6 +3383,71 @@ export type Pod = {
     owner: (VirtualDevice);
 };
 
+export type Podcast = {
+    /**
+     * 播客名称
+     */
+    title: string;
+    /**
+     * 播客描述
+     */
+    description?: string;
+    /**
+     * 封面图
+     */
+    mediaAssets?: (PodcastMediaAssets);
+    /**
+     * 播客设置
+     */
+    settings?: (PodcastSetting);
+    /**
+     * 提示词
+     */
+    prompt?: string;
+    /**
+     * 关联的虚拟设备数量
+     */
+    virtualDeviceCount?: number;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 使用的大模型
+     */
+    tunedLLM?: (TunedLLM);
+};
+
+export type PodcastMediaAssets = {
+    /**
+     * 封面图
+     */
+    cover?: (MediaAssets);
+};
+
+export type PodcastSetting = {
+    /**
+     * 开放时间
+     */
+    openTime?: (DateTimeRange);
+};
+
 export type PodMember = {
     userStatus: ApprovalStatus;
     podStatus: ApprovalStatus;
@@ -4528,6 +4621,34 @@ export type UpdatePlanDto = {
      * 启用首购优惠
      */
     enableFirsttimePrice?: boolean;
+};
+
+export type UpdatePodcastDto = {
+    /**
+     * 播客名称
+     */
+    title?: string;
+    /**
+     * 播客描述
+     */
+    description?: string;
+    /**
+     * 封面图
+     */
+    mediaAssets?: (PodcastMediaAssets);
+    /**
+     * 播客设置
+     */
+    settings?: (PodcastSetting);
+    /**
+     * 提示词
+     */
+    prompt?: string;
+    /**
+     * 关联的虚拟设备数量
+     */
+    virtualDeviceCount?: number;
+    tunedLLMId?: string;
 };
 
 export type UpdatePodDto = {
@@ -9686,6 +9807,139 @@ export type DeleteVoiceResponse = (void);
 
 export type DeleteVoiceError = unknown;
 
+export type CreatePodcastData = {
+    body: CreatePodcastDto;
+};
+
+export type CreatePodcastResponse = (Podcast);
+
+export type CreatePodcastError = unknown;
+
+export type ListPodcastsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 播客描述
+         */
+        description?: string;
+        /**
+         * 描述 模糊查询
+         */
+        description_like?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        openTime?: DateTimeRange;
+        /**
+         * 播客名称
+         */
+        title?: string;
+        /**
+         * 标题 模糊查询
+         */
+        title_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 虚拟设备数量大于
+         */
+        virtualDeviceCount_gt?: number;
+        /**
+         * 虚拟设备数量大于等于
+         */
+        virtualDeviceCount_gte?: number;
+        /**
+         * 虚拟设备数量小于
+         */
+        virtualDeviceCount_lt?: number;
+        /**
+         * 虚拟设备数量小于等于
+         */
+        virtualDeviceCount_lte?: number;
+    };
+};
+
+export type ListPodcastsResponse = (Array<Podcast>);
+
+export type ListPodcastsError = unknown;
+
+export type GetPodcastData = {
+    path: {
+        podcastId: string;
+    };
+};
+
+export type GetPodcastResponse = (Podcast);
+
+export type GetPodcastError = unknown;
+
+export type UpdatePodcastData = {
+    body: UpdatePodcastDto;
+    path: {
+        podcastId: string;
+    };
+};
+
+export type UpdatePodcastResponse = (Podcast);
+
+export type UpdatePodcastError = unknown;
+
+export type DeletePodcastData = {
+    path: {
+        podcastId: string;
+    };
+};
+
+export type DeletePodcastResponse = (void);
+
+export type DeletePodcastError = unknown;
+
 export type CreateDiscountOrderTicketData = {
     body: CreateDiscountOrderTicketDto;
 };
@@ -12977,6 +13231,48 @@ export type UpdateVoiceResponseTransformer = (data: any) => Promise<UpdateVoiceR
 
 export const UpdateVoiceResponseTransformer: UpdateVoiceResponseTransformer = async (data) => {
     VoiceModelResponseTransformer(data);
+    return data;
+};
+
+export type CreatePodcastResponseTransformer = (data: any) => Promise<CreatePodcastResponse>;
+
+export type PodcastModelResponseTransformer = (data: any) => Podcast;
+
+export const PodcastModelResponseTransformer: PodcastModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreatePodcastResponseTransformer: CreatePodcastResponseTransformer = async (data) => {
+    PodcastModelResponseTransformer(data);
+    return data;
+};
+
+export type ListPodcastsResponseTransformer = (data: any) => Promise<ListPodcastsResponse>;
+
+export const ListPodcastsResponseTransformer: ListPodcastsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PodcastModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetPodcastResponseTransformer = (data: any) => Promise<GetPodcastResponse>;
+
+export const GetPodcastResponseTransformer: GetPodcastResponseTransformer = async (data) => {
+    PodcastModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdatePodcastResponseTransformer = (data: any) => Promise<UpdatePodcastResponse>;
+
+export const UpdatePodcastResponseTransformer: UpdatePodcastResponseTransformer = async (data) => {
+    PodcastModelResponseTransformer(data);
     return data;
 };
 
