@@ -1,9 +1,17 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsBoolean, IsNotEmpty, IsOptional, ValidateNested } from "class-validator";
+import {
+  IsBoolean,
+  IsNotEmpty,
+  IsOptional,
+  ValidateNested,
+} from "class-validator";
 
-import { DateTimeRange, DateTimeRangeSchema } from "./datetime-range.entity";
+import {
+  DateTimeRange,
+  DateTimeRangeSchema,
+} from "../../common/entities/datetime-range.entity";
 
 /**
  * 泡泡屋设置
