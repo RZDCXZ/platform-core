@@ -51,6 +51,8 @@ export interface ControlledComboboxProps {
   getLabelByValue?: (value: string) => string; // 通过 value 获取 label
   validateCreateValue?: (inputValue: string) => boolean; // 验证创建的值是否有效
   onOpenChange?: (open: boolean) => void; // 下拉框开关状态变化回调
+  popoverClassName?: string; // 弹出层样式
+  disabled?: boolean; // 是否禁用
 }
 
 export function ControlledCombobox({
@@ -69,6 +71,8 @@ export function ControlledCombobox({
   onCreateOption,
   validateCreateValue,
   onOpenChange,
+  popoverClassName,
+  disabled = false,
 }: ControlledComboboxProps) {
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
@@ -318,10 +322,12 @@ export function ControlledCombobox({
 
   return (
     <Popover
-      open={open}
+      open={open && !disabled}
       onOpenChange={(newOpen) => {
-        setOpen(newOpen);
-        onOpenChange?.(newOpen);
+        if (!disabled) {
+          setOpen(newOpen);
+          onOpenChange?.(newOpen);
+        }
       }}
       modal
     >
@@ -330,6 +336,7 @@ export function ControlledCombobox({
           aria-expanded={open}
           className={cn(
             "border-foreground/20 flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border-[1px] px-3 py-[7px] text-xs",
+            disabled && "cursor-not-allowed opacity-50",
             classNames,
           )}
         >
@@ -371,7 +378,10 @@ export function ControlledCombobox({
         </div>
       </PopoverTrigger>
       <PopoverContent
-        className="w-[var(--radix-popover-trigger-width)] p-0"
+        className={cn(
+          "w-[var(--radix-popover-trigger-width)] p-0",
+          popoverClassName,
+        )}
         align="start"
       >
         <Command>

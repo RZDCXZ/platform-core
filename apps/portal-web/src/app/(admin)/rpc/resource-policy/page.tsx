@@ -9,6 +9,7 @@ import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listResourcePolicyAction } from "./action";
+import { ResourcePolicySearch } from "./resource-policy-search";
 import { ResourcePolicyTable } from "./resource-policy-table";
 import { ResourcePolicyProvider } from "./use-resource-policy";
 
@@ -23,11 +24,15 @@ const toQuery = (searchParams: SearchParamsType): ListResourcePolicyQuery => {
   const pageSize = Number(searchParams.pageSize) || 10;
   const limit = pageSize;
   const offset = pageIndex * pageSize;
+
+  const { scope, ...rest } = searchParams;
+
   return {
     offset,
     limit,
     scopePopulate: true, // 启用合作伙伴信息填充
-    ...searchParams,
+    scopes: scope ? [`PARTNER:${scope as string}`] : undefined,
+    ...rest,
   };
 };
 
@@ -67,7 +72,10 @@ export default async function ResourcePolicyListPage(props: {
         }
         total={resourcePoliciesResp.data?.total || 0}
       >
-        <ResourcePolicyTable />
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <ResourcePolicySearch />
+          <ResourcePolicyTable />
+        </div>
       </ResourcePolicyProvider>
     </div>
   );

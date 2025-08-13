@@ -27,7 +27,11 @@ const useHook = ({
   const [showSyncDialog, setShowSyncDialog] = useState(false);
 
   const searchList = useSearchList({
-    defaultValues: {},
+    defaultValues: {
+      scope: "",
+      resourceType: "",
+      resource: "",
+    },
     pageSize,
     pageIndex,
     sorting,
