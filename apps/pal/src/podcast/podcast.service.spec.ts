@@ -131,4 +131,54 @@ describe("podcastService", () => {
       expect(deleted.toObject()).toMatchObject(toBeCreated);
     });
   });
+
+  describe.only("test query by openTime", () => {
+    beforeEach(async () => {
+      await podcastService.create({
+        ...mockPodcast("podcast-title-1"),
+        settings: {
+          openTime: {
+            start: "08:00",
+            end: "20:00",
+          },
+        },
+      });
+      await podcastService.create({
+        ...mockPodcast("podcast-title-2"),
+        settings: {
+          openTime: {
+            start: "22:00",
+            end: "04:00",
+          },
+        },
+      });
+      await podcastService.create({
+        ...mockPodcast("podcast-title-3"),
+        settings: {
+          openTime: {
+            start: "16:00",
+            end: "23:00",
+          },
+        },
+      });
+      await podcastService.create({
+        ...mockPodcast("podcast-title-4"),
+      });
+    });
+
+    it("openTime not overlap", async () => {
+      const podcasts = await podcastService.list({
+        openTime: { start: "06:00", end: "14:00" },
+      });
+      expect(podcasts).toBeDefined();
+      expect(podcasts).toHaveLength(1);
+    });
+    it("openTime overlap", async () => {
+      const podcasts = await podcastService.list({
+        openTime: { start: "22:30", end: "03:00" },
+      });
+      expect(podcasts).toBeDefined();
+      expect(podcasts).toHaveLength(2);
+    });
+  });
 });
