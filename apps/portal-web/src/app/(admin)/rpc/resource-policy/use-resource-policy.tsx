@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { type ResourcePolicy } from "@/features/resource-policy";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -19,6 +21,11 @@ const useHook = ({
   sorting,
   pageIndex,
 }: HookProps) => {
+  const [currentPolicy, setCurrentPolicy] = useState<ResourcePolicy | null>(
+    null,
+  );
+  const [showSyncDialog, setShowSyncDialog] = useState(false);
+
   const searchList = useSearchList({
     defaultValues: {},
     pageSize,
@@ -30,6 +37,10 @@ const useHook = ({
     resourcePolicies,
     total,
     ...searchList,
+    showSyncDialog,
+    setShowSyncDialog,
+    currentPolicy,
+    setCurrentPolicy,
   };
 };
 

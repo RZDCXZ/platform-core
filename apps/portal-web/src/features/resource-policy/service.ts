@@ -137,3 +137,14 @@ export async function deleteResourcePolicy(id: string): Promise<void> {
   });
   return res.data;
 }
+
+/**
+ * 同步资源访问策略
+ * @param id - 资源访问策略ID
+ */
+export async function syncResourcePolicy(id: string): Promise<void> {
+  const res = await portal.syncResourcePolicy({
+    path: { resourcePolicyId: id },
+  });
+  return res.data;
+}

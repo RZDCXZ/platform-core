@@ -18,7 +18,13 @@ import {
 
 const columnHelper = createColumnHelper<ResourcePolicy>();
 
-export const getResourcePolicyColumns = () => [
+interface ResourcePolicyColumnsProps {
+  onShowSyncDialog: (resourcePolicy: ResourcePolicy) => void;
+}
+
+export const getResourcePolicyColumns = ({
+  onShowSyncDialog,
+}: ResourcePolicyColumnsProps) => [
   columnHelper.accessor("partner", {
     id: "partner",
     header: "合作伙伴",
@@ -90,11 +96,22 @@ export const getResourcePolicyColumns = () => [
       fixed: "right",
     },
     header: "操作",
-    cell: ({ row }) => <ResourcePolicyTableActions _id={row.original.id!} />,
+    cell: ({ row }) => (
+      <ResourcePolicyTableActions
+        resourcePolicy={row.original}
+        onShowSyncDialog={onShowSyncDialog}
+      />
+    ),
   }),
 ];
 
-function ResourcePolicyTableActions({ _id }: { _id: string }) {
+function ResourcePolicyTableActions({
+  resourcePolicy,
+  onShowSyncDialog,
+}: {
+  resourcePolicy: ResourcePolicy;
+  onShowSyncDialog: (resourcePolicy: ResourcePolicy) => void;
+}) {
   return (
     <div className="inline-flex w-fit space-x-3">
       <Tooltip>
@@ -124,7 +141,7 @@ function ResourcePolicyTableActions({ _id }: { _id: string }) {
             size="sm"
             onClick={(event) => {
               event.stopPropagation();
-              // TODO: 实现同步功能
+              onShowSyncDialog(resourcePolicy);
             }}
           >
             <RefreshCcw size={16} />
