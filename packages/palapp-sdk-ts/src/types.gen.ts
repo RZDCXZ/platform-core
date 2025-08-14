@@ -92,6 +92,25 @@ export type DailyDurationDoc = {
     minutes: number;
 };
 
+export type DateTimeRange = {
+    /**
+     * 开始时间，格式 "HH:mm"
+     */
+    start: string;
+    /**
+     * 结束时间，格式 "HH:mm"，可以小于开始时间以支持跨天区间
+     */
+    end: string;
+    /**
+     * 开始时间对应的分钟数
+     */
+    startMinutes?: number;
+    /**
+     * 结束时间对应的分钟数
+     */
+    endMinutes?: number;
+};
+
 /**
  * 设备平台
  */
@@ -1498,6 +1517,57 @@ export type PalAppPod = {
     settings: (PalAppPodSetting);
 };
 
+export type PalAppPodcast = {
+    /**
+     * 播客名称
+     */
+    title: string;
+    /**
+     * 播客描述
+     */
+    description?: string;
+    /**
+     * 封面图
+     */
+    mediaAssets?: (PodcastMediaAssets);
+    /**
+     * 播客设置
+     */
+    settings?: (PodcastSetting);
+    /**
+     * 提示词
+     */
+    prompt?: string;
+    /**
+     * 关联的虚拟设备数量
+     */
+    virtualDeviceCount?: number;
+    /**
+     * 使用的大模型
+     */
+    tunedLLM?: (TunedLLM);
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
 export type PalAppPodMember = {
     /**
      * 成员别名
@@ -2515,6 +2585,20 @@ export type PlanPeriod = 'MONTH' | 'QUARTER' | 'YEAR';
  */
 export type PlanType = 'ONE_TIME' | 'SUBSCRIPTION';
 
+export type PodcastMediaAssets = {
+    /**
+     * 封面图
+     */
+    cover?: (MediaAssets);
+};
+
+export type PodcastSetting = {
+    /**
+     * 开放时间
+     */
+    openTime?: (DateTimeRange);
+};
+
 /**
  * 泡泡屋类型
  */
@@ -2545,6 +2629,33 @@ export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED' | 'RELEASED';
  * 续订状态
  */
 export type SubscriptionStatus = 'CREATED' | 'VALID' | 'CANCELLED';
+
+export type TunedLLM = {
+    /**
+     * 预训练模型名称
+     */
+    name: string;
+    /**
+     * 预训练模型唯一 key
+     */
+    key: string;
+    /**
+     * 大模型
+     */
+    llm: string;
+    /**
+     * 驱动程序
+     */
+    driver: string;
+    /**
+     * 配置参数
+     */
+    parameter: string;
+    /**
+     * 敏感数据
+     */
+    secrets: string;
+};
 
 export type UpdateDgcByRedeem = {
     /**
@@ -4796,6 +4907,66 @@ export type GetUftLogFromBackupResponse = (PalAppUFTLog);
 
 export type GetUftLogFromBackupError = unknown;
 
+export type ListPodcastsData = {
+    query: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        _sort?: 'displayOrder' | '-displayOrder';
+        /**
+         * 角色ID
+         */
+        characterId: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        displayOrder_gt?: number;
+        title_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListPodcastsResponse = (Array<PalAppPodcast>);
+
+export type ListPodcastsError = unknown;
+
 export type ListAchievementTypeResponseTransformer = (data: any) => Promise<ListAchievementTypeResponse>;
 
 export type PalAppAchievementTypeModelResponseTransformer = (data: any) => PalAppAchievementType;
@@ -5674,5 +5845,26 @@ export type GetUftLogFromBackupResponseTransformer = (data: any) => Promise<GetU
 
 export const GetUftLogFromBackupResponseTransformer: GetUftLogFromBackupResponseTransformer = async (data) => {
     PalAppUFTLogModelResponseTransformer(data);
+    return data;
+};
+
+export type ListPodcastsResponseTransformer = (data: any) => Promise<ListPodcastsResponse>;
+
+export type PalAppPodcastModelResponseTransformer = (data: any) => PalAppPodcast;
+
+export const PalAppPodcastModelResponseTransformer: PalAppPodcastModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListPodcastsResponseTransformer: ListPodcastsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PalAppPodcastModelResponseTransformer);
+    }
     return data;
 };

@@ -1,5 +1,5 @@
 {
-  "hash": "d7aa1757c96d5a1058983563ad13f4e9808b696e6d83c85ad78456cc68a7d51a",
+  "hash": "b807400ed1565564a0cb9fcd445aba93693b6b49ced7afd6fb003beaac0959a6",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -6979,6 +6979,183 @@
           }
         ]
       }
+    },
+    "/palapp/v1/podcasts": {
+      "get": {
+        "operationId": "listPodcasts",
+        "summary": "",
+        "description": "List podcasts",
+        "parameters": [
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "query",
+            "description": "角色ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of podcasts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppPodcast"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "podcasts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -10865,6 +11042,172 @@
         "required": [
           "source",
           "type",
+          "id"
+        ]
+      },
+      "PodcastMediaAssets": {
+        "type": "object",
+        "properties": {
+          "cover": {
+            "description": "封面图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        }
+      },
+      "DateTimeRange": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "description": "开始时间，格式 \"HH:mm\"",
+            "example": "09:30",
+            "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          "end": {
+            "type": "string",
+            "description": "结束时间，格式 \"HH:mm\"，可以小于开始时间以支持跨天区间",
+            "example": "23:45",
+            "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          "startMinutes": {
+            "type": "number",
+            "description": "开始时间对应的分钟数",
+            "example": 570
+          },
+          "endMinutes": {
+            "type": "number",
+            "description": "结束时间对应的分钟数",
+            "example": 1425
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ]
+      },
+      "PodcastSetting": {
+        "type": "object",
+        "properties": {
+          "openTime": {
+            "description": "开放时间",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DateTimeRange"
+              }
+            ]
+          }
+        }
+      },
+      "TunedLLM": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "预训练模型名称"
+          },
+          "key": {
+            "type": "string",
+            "description": "预训练模型唯一 key"
+          },
+          "llm": {
+            "type": "string",
+            "description": "大模型"
+          },
+          "driver": {
+            "type": "string",
+            "description": "驱动程序"
+          },
+          "parameter": {
+            "type": "string",
+            "description": "配置参数"
+          },
+          "secrets": {
+            "type": "string",
+            "writeOnly": true,
+            "description": "敏感数据"
+          }
+        },
+        "required": [
+          "name",
+          "key",
+          "llm",
+          "driver",
+          "parameter",
+          "secrets"
+        ]
+      },
+      "PalAppPodcast": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "播客名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "播客描述"
+          },
+          "mediaAssets": {
+            "description": "封面图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PodcastMediaAssets"
+              }
+            ]
+          },
+          "settings": {
+            "description": "播客设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PodcastSetting"
+              }
+            ]
+          },
+          "prompt": {
+            "type": "string",
+            "description": "提示词"
+          },
+          "virtualDeviceCount": {
+            "type": "number",
+            "description": "关联的虚拟设备数量"
+          },
+          "tunedLLM": {
+            "description": "使用的大模型",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TunedLLM"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "title",
           "id"
         ]
       }

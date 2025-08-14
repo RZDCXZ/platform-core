@@ -1721,10 +1721,6 @@ export type CreateTtsModelDto = {
 
 export type CreateTunedLLMDto = {
     /**
-     * 敏感数据
-     */
-    secrets: string;
-    /**
      * 预训练模型名称
      */
     name: string;
@@ -1744,6 +1740,10 @@ export type CreateTunedLLMDto = {
      * 配置参数
      */
     parameter: string;
+    /**
+     * 敏感数据
+     */
+    secrets: string;
 };
 
 export type CreateUserCheckInRecordDto = {
@@ -4037,6 +4037,26 @@ export type TtsModelSecrets = {
 
 export type TunedLLM = {
     /**
+     * 预训练模型名称
+     */
+    name: string;
+    /**
+     * 预训练模型唯一 key
+     */
+    key: string;
+    /**
+     * 大模型
+     */
+    llm: string;
+    /**
+     * 驱动程序
+     */
+    driver: string;
+    /**
+     * 配置参数
+     */
+    parameter: string;
+    /**
      * 敏感数据
      */
     secrets: string;
@@ -4060,26 +4080,6 @@ export type TunedLLM = {
      * Entity updated by who
      */
     updateBy?: string;
-    /**
-     * 预训练模型名称
-     */
-    name: string;
-    /**
-     * 预训练模型唯一 key
-     */
-    key: string;
-    /**
-     * 大模型
-     */
-    llm: string;
-    /**
-     * 驱动程序
-     */
-    driver: string;
-    /**
-     * 配置参数
-     */
-    parameter: string;
 };
 
 export type TunedLLMSecrets = {
@@ -4859,10 +4859,6 @@ export type UpdateTtsModelDto = {
 
 export type UpdateTunedLLMDto = {
     /**
-     * 敏感数据
-     */
-    secrets?: string;
-    /**
      * 预训练模型名称
      */
     name?: string;
@@ -4882,6 +4878,10 @@ export type UpdateTunedLLMDto = {
      * 配置参数
      */
     parameter?: string;
+    /**
+     * 敏感数据
+     */
+    secrets?: string;
 };
 
 export type UpdateUserFigurineTokenDto = {
