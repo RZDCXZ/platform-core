@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, Trash2 } from "lucide-react";
+import { Eye, ShoppingCart, Trash2 } from "lucide-react";
 
 import {
   createColumnHelper,
@@ -32,6 +32,8 @@ export const getCharacterColumns = ({
   canDelete,
   canEdit,
   canView,
+  canShelf,
+  handleShowShelfDrawer,
   tagOptions,
   genderOptions,
   typeOptions,
@@ -45,6 +47,8 @@ export const getCharacterColumns = ({
   canDelete: boolean;
   canEdit: boolean;
   canView: boolean;
+  canShelf: boolean;
+  handleShowShelfDrawer: (open: boolean, character?: Character) => void;
   tagOptions: { label: string; value: string; color: string }[];
   genderOptions: { label: string; value: string }[];
   typeOptions: { label: string; value: string }[];
@@ -555,15 +559,32 @@ export const getCharacterColumns = ({
       meta: { tabs: ["figurine-info"] },
       cell: ({ cell }) => <>{cell.getValue()}</>,
     }),
-    ...(canDelete
+    ...(canDelete || canShelf
       ? [
           columnHelper.display({
             id: "actions",
             header: "操作",
-            size: 60,
+            size: 76,
             meta: {fixed: "right", tabs: ["base-info"] },
             cell: ({ row }) => (
-              <div className="inline-flex w-fit space-x-2">
+              <div className="inline-flex w-fit space-x-2 items-center">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      aria-label="Show DeviceSeries"
+                      variant="ghost"
+                      size="sm"
+                      className="!h-4 !p-0"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        handleShowShelfDrawer(true, row.original);
+                      }}
+                    >
+                      <ShoppingCart className="text-base-content/70" size={16} />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>上架于 APP</TooltipContent>
+                </Tooltip>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button
@@ -576,7 +597,7 @@ export const getCharacterColumns = ({
                         onDelete(row.original.id);
                       }}
                     >
-                      <Trash2 size={20} />
+                      <Trash2 size={16} />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent>删除</TooltipContent>

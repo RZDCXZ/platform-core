@@ -13,15 +13,16 @@ export type BatchExecutorItem<T, R> = {
   error?: unknown;
 };
 
-export type BatchExecutorOptions<T, R> = {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Generic type for extra data
+export type BatchExecutorOptions<T, R, E = any> = {
   items: T[];
-  execute: (item: T, index: number) => Promise<R>;
+  execute: (item: T, index: number, extraData?: E) => Promise<R>;
   concurrency?: number;
   onProgress?: (done: number, total: number) => void;
 };
 
-export type BatchExecutorReturn<T, R> = {
-  start: () => void;
+export type BatchExecutorReturn<T, R, E = unknown> = {
+  start: (extraData?: E) => Promise<void>;
   cancel: () => void;
   reset: () => void;
   results: BatchExecutorItem<T, R>[];
@@ -31,9 +32,9 @@ export type BatchExecutorReturn<T, R> = {
   total: number;
 };
 
-export function useBatchExecutor<T, R>(
-  options: BatchExecutorOptions<T, R>
-): BatchExecutorReturn<T, R> {
+export function useBatchExecutor<T, R, E = unknown>(
+  options: BatchExecutorOptions<T, R, E>
+): BatchExecutorReturn<T, R, E> {
   const { items, execute, concurrency = 5, onProgress } = options;
   const [results, setResults] = useState<BatchExecutorItem<T, R>[]>([]);
   const [status, setStatus] = useState<BatchExecutorStatus>(BatchExecutorStatus.IDLE);
@@ -57,8 +58,8 @@ export function useBatchExecutor<T, R>(
     setStatus(BatchExecutorStatus.CANCELLED);
   }, []);
 
-  const start = useCallback(() => {
-    if (status === BatchExecutorStatus.RUNNING) return;
+  const start = useCallback((extraData?: E) => {
+    if (status === BatchExecutorStatus.RUNNING) return Promise.resolve();
 
     setStatus(BatchExecutorStatus.RUNNING);
     setProgress(0);
@@ -87,7 +88,7 @@ export function useBatchExecutor<T, R>(
         const index = currentIndex++;
         inFlight++;
 
-        execute(items[index], index)
+        execute(items[index], index, extraData)
           .then((res) => {
             results.push({ item: items[index], result: res });
           })

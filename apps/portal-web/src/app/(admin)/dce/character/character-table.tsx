@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
 
 import { getCharacterColumns } from "./character-columns";
+import { CharacterShelf } from "./character-shelf";
 import { CharacterTableToolbar } from "./character-table-toolbar";
 import { CreateCharacterModal } from "./create-character";
 import { DeleteCharacterModal } from "./delete-character";
@@ -33,6 +34,8 @@ export function CharacterTable({ currentTab }: { currentTab: string }) {
     voiceOptions,
     setCharacter,
     setOpenDrawer,
+    handleShowShelfDrawer,
+    canShelf,
   } = useCharacter();
 
   const columns = useMemo(
@@ -50,20 +53,24 @@ export function CharacterTable({ currentTab }: { currentTab: string }) {
         voiceOptions,
         setCharacter,
         setOpenDrawer,
+        handleShowShelfDrawer,
+        canShelf,
       }),
     [
+      handleUpdateCharacter,
+      tagOptions,
       canDelete,
       canEdit,
       canView,
-      handleUpdateCharacter,
       showDeleteConfirm,
-      tagOptions,
       genderOptions,
       typeOptions,
       tunedLlmOptions,
       voiceOptions,
       setCharacter,
       setOpenDrawer,
+      handleShowShelfDrawer,
+      canShelf,
     ],
   );
 
@@ -105,6 +112,7 @@ export function CharacterTable({ currentTab }: { currentTab: string }) {
       </Card>
       <CreateCharacterModal />
       <DeleteCharacterModal />
+      <CharacterShelf />
     </>
   );
 }

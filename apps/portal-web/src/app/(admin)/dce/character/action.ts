@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { triggerErrCodes } from "@/constants";
+import { createAccessPolicy, deleteAccessPolicy, listAccessPolicies } from "@/features/access-policy";
 import type {
   CreateCharacterDto,
   ListCharactersQuery,
@@ -29,6 +30,7 @@ import {
   type UpdateFigurineDto,
   type CreateFigurineDto,
 } from "@/features/figurine";
+import { listScopes } from "@/features/namespace";
 import {
   createTrigger,
   deleteTrigger,
@@ -230,6 +232,98 @@ export const deleteFigurineAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dce.delete],
+    },
+  },
+);
+
+/**
+ * ------------------------------------------------------------------------
+ * 角色上架相关操作（Character Listing Related Actions）
+ * ------------------------------------------------------------------------
+ * 以下导出的 action 主要用于角色的上架、下架、编辑等相关操作。
+ * 请在此注释下方添加所有与角色上架相关的业务逻辑。
+ */
+
+/**
+ * 获取全部的 Scope 列表
+ * @returns Promise 返回 Scope 列表
+ */
+export const fetchAllScopesAction = makeAction(
+  async (keywords?: string) => {
+    const scopes = await listScopes({
+      limit: 1000,
+      count: false,
+      name_like: keywords || undefined,
+    });
+    return scopes;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.shelf],
+    },
+  },
+);
+
+/**
+ * 获取某个角色在所有 Scope 下的访问策略
+ * @returns Promise 返回访问策略列表
+ */
+export const fetchAllAccessPolicyByCharacterAction = makeAction(
+  async (characterId: string) => {
+    const policies = await listAccessPolicies({
+      limit: 1000,
+      count: false,
+      resourceType: "CHARACTER",
+      resource: characterId,
+      scopes: ["USER_SCOPE"],
+    });
+    return policies;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.shelf],
+    },
+  },
+);
+
+/**
+ * 创建角色的访问策略
+ * @param characterId - 角色 ID
+ * @param scope - Scope Key
+ * @param displayOrder - 显示顺序
+ * @returns Promise 返回创建的访问策略
+ */
+export const createCharacterAccessPolicyForScopeAction = makeAction(
+  async (characterId: string, scope: string, displayOrder: number) => {
+    const created = await createAccessPolicy({
+      resourceType: "CHARACTER",
+      resource: characterId,
+      scopeLevel: "USER_SCOPE",
+      scope,
+      displayOrder,
+    });
+    return created;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.shelf],
+    },
+  },
+);
+
+/**
+ * 删除角色的访问策略
+ * @param id - 访问策略 ID
+ * @returns Promise 返回删除操作结果
+ */
+export const deleteCharacterAccessPolicyAction = makeAction(
+  async (id: string) => {
+    await deleteAccessPolicy(id);
+    return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.shelf],
     },
   },
 );

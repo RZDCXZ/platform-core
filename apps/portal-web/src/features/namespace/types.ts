@@ -23,6 +23,7 @@ export interface ListNamespacesQuery {
   name_like?: string;
   parent?: string[];
   parent_scope?: string[];
+  count?: boolean;
 }
 
 export interface CreateNamespaceDto {

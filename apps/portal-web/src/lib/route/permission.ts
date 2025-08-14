@@ -19,6 +19,7 @@ export const permissions = {
     edit: "dce:edit",
     create: "dce:create",
     delete: "dce:delete",
+    shelf: "dce:shelf", // 上架
   },
   dsppm: {
     view: "dsppm:view",
@@ -152,6 +153,7 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.dce.edit]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
   [permissions.dce.create]: ["pt:hvv.dce:admin"],
   [permissions.dce.delete]: ["pt:hvv.dce:admin"],
+  [permissions.dce.shelf]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor", "pt:hvv.dce:viewer"],
   [permissions.dsppm.view]: [
     "pt:hvv.dsppm:viewer",
     "pt:hvv.dsppm:editor",

@@ -61,6 +61,8 @@ const useHook = ({
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
   const [canView, setCanView] = useState<boolean>(false);
+  const [canShelf, setCanShelf] = useState<boolean>(false);
+  const [showShelfDrawer, setShowShelfDrawer] = useState<boolean>(false);
   const [character, setCharacter] = useState<Character | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<string | false>(false);
 
@@ -291,6 +293,12 @@ const useHook = ({
       userPermissions: user?.permissions || [],
     });
     setCanView(viewPermission);
+
+    const shelfPermission = checkPermission({
+      requiredPermissions: [permissions.dce.shelf],
+      userPermissions: user?.permissions || [],
+    });
+    setCanShelf(shelfPermission);
   }, [user?.permissions]);
 
   const showDeleteConfirm = (id?: Character["id"]) => {
@@ -318,6 +326,11 @@ const useHook = ({
         setIsLoading(false);
       }
     }
+  };
+
+  const handleShowShelfDrawer = (open: boolean, character?: Character) => {
+    setCharacter(character);
+    setShowShelfDrawer(open);
   };
 
   return {
@@ -353,6 +366,9 @@ const useHook = ({
     setCharacter,
     openDrawer,
     setOpenDrawer,
+    canShelf,
+    handleShowShelfDrawer,
+    showShelfDrawer,
   };
 };
 
