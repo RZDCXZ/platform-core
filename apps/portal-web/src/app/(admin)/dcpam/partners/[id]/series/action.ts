@@ -12,8 +12,6 @@ import { getPartner } from "@/features/partner";
 import {
   createResourcePolicy,
   deleteResourcePolicy,
-  PolicyResourceTypeEnum,
-  PolicyScopeLevelEnum,
 } from "@/features/resource-policy";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -35,8 +33,8 @@ export const setResourcePolicy = makeAction(
       await deleteResourcePolicy(deviceSeries.resourcePolicy.id);
     } else {
       await createResourcePolicy({
-        scopeLevel: PolicyScopeLevelEnum.PARTNER,
-        resourceType: PolicyResourceTypeEnum.DEVICE_SERIES,
+        scopeLevel: "PARTNER",
+        resourceType: "DEVICE_SERIES",
         scope: partnerId,
         resource: deviceSeries.id,
         displayOrder: dayjs().unix() + (index || 0),
@@ -53,8 +51,8 @@ export const createResourcePolicyAction = makeAction(
     index?: number,
   ) => {
     await createResourcePolicy({
-      scopeLevel: PolicyScopeLevelEnum.PARTNER,
-      resourceType: PolicyResourceTypeEnum.DEVICE_SERIES,
+      scopeLevel: "PARTNER",
+      resourceType: "DEVICE_SERIES",
       scope: partnerId,
       resource: deviceSeries.id,
       displayOrder: dayjs().unix() + (index || 0),
@@ -76,7 +74,10 @@ export const deleteResourcePolicyAction = makeAction(
 );
 
 export const batchCreateResourcePolicyAction = makeAction(
-  async (deviceSeriesList: DeviceSeriesWithResourcePolicy[], partnerId: string) => {
+  async (
+    deviceSeriesList: DeviceSeriesWithResourcePolicy[],
+    partnerId: string,
+  ) => {
     const unlistedDeviceSeries = deviceSeriesList.filter(
       (deviceSeries) => !deviceSeries.resourcePolicy,
     );
@@ -84,8 +85,8 @@ export const batchCreateResourcePolicyAction = makeAction(
     await Promise.all(
       unlistedDeviceSeries.map(async (deviceSeries, index) =>
         createResourcePolicy({
-          scopeLevel: PolicyScopeLevelEnum.PARTNER,
-          resourceType: PolicyResourceTypeEnum.DEVICE_SERIES,
+          scopeLevel: "PARTNER",
+          resourceType: "DEVICE_SERIES",
           scope: partnerId,
           resource: deviceSeries.id,
           displayOrder: dayjs().unix() + index,
@@ -99,15 +100,19 @@ export const batchCreateResourcePolicyAction = makeAction(
 );
 
 export const batchDeleteResourcePolicyAction = makeAction(
-  async (deviceSeriesList: DeviceSeriesWithResourcePolicy[], partnerId: string) => {
+  async (
+    deviceSeriesList: DeviceSeriesWithResourcePolicy[],
+    partnerId: string,
+  ) => {
     const listedDeviceSeries = deviceSeriesList.filter(
       (deviceSeries) => deviceSeries.resourcePolicy,
     );
 
     await Promise.all(
-      listedDeviceSeries.map(async (deviceSeries) =>
-        deviceSeries.resourcePolicy &&
-        deleteResourcePolicy(deviceSeries.resourcePolicy.id),
+      listedDeviceSeries.map(
+        async (deviceSeries) =>
+          deviceSeries.resourcePolicy &&
+          deleteResourcePolicy(deviceSeries.resourcePolicy.id),
       ),
     );
 

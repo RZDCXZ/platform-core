@@ -27,8 +27,6 @@ import {
   createResourcePolicy,
   deleteResourcePolicy,
   listResourcePolicy,
-  PolicyResourceTypeEnum,
-  PolicyScopeLevelEnum,
 } from "@/features/resource-policy";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -93,8 +91,8 @@ export const updqatePartnerById = makeAction(
       }
     }
     const policyProductsRes = await listResourcePolicy({
-      scopes: [`${PolicyScopeLevelEnum.PARTNER}:${id}`],
-      resourceType: PolicyResourceTypeEnum.PRODUCT,
+      scopes: [`PARTNER:${id}`],
+      resourceType: "PRODUCT",
       limit: 1000,
     });
     // 提取访问策略中所有resource字段
@@ -118,8 +116,8 @@ export const updqatePartnerById = makeAction(
     toAdd &&
       toAdd.forEach(async (productId, index) => {
         await createResourcePolicy({
-          scopeLevel: PolicyScopeLevelEnum.PARTNER,
-          resourceType: PolicyResourceTypeEnum.PRODUCT,
+          scopeLevel: "PARTNER",
+          resourceType: "PRODUCT",
           scope: id,
           resource: productId,
           displayOrder: dayjs().unix() + (index || 0), // 使用当前时间戳确保唯一性
@@ -188,8 +186,8 @@ export const listAllProducts = makeAction(
 export const getPartnerResourcePolicies = makeAction(
   async (partnerId: string) => {
     const res = await listResourcePolicy({
-      scopes: [`${PolicyScopeLevelEnum.PARTNER}:${partnerId}`],
-      resourceType: PolicyResourceTypeEnum.PRODUCT,
+      scopes: [`PARTNER:${partnerId}`],
+      resourceType: "PRODUCT",
       limit: 1000,
     });
     // 返回产品ID数组

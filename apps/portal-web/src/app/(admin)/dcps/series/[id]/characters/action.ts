@@ -15,8 +15,6 @@ import {
   listCharacterInSeriesWithAccessPolicy,
   listTags,
   ListTagsQuery,
-  ResourceTypeEnum,
-  ScopeLevelEnum,
 } from "@/features/character";
 import { ShelfStatus } from "@/features/common/shelf";
 import { getDeviceSeries } from "@/features/device-series";
@@ -38,8 +36,8 @@ export const createAccessPolicyInSeries = makeAction(
     displayOrder?: number,
   ) => {
     await createAccessPolicy({
-      scopeLevel: ScopeLevelEnum.DEVICE_SERIES_CODE,
-      resourceType: ResourceTypeEnum.CHARACTER,
+      scopeLevel: "DEVICE_SERIES_CODE",
+      resourceType: "CHARACTER",
       scope: seriesNo,
       resource: character.id,
       displayOrder: displayOrder ?? dayjs().unix(), // 使用外部传入的 displayOrder 或当前时间
@@ -78,8 +76,8 @@ export const setDisplayOrder = makeAction(
 export const listAccessPoliciesWithCharacter = makeAction(
   async (scope: string[]) => {
     const { result: policies } = await listAccessPolicies({
-      scopes: scope.map((v) => `${ScopeLevelEnum.DEVICE_SERIES_CODE}:${v}`),
-      resourceType: ResourceTypeEnum.CHARACTER,
+      scopes: scope.map((v) => `DEVICE_SERIES_CODE:${v}`),
+      resourceType: "CHARACTER",
       limit: 1000,
       populate: true,
       sort: "-displayOrder",

@@ -2,6 +2,8 @@ import type {
   CreateResourcePolicyDto,
   Partner,
   ResourcePolicyListResult,
+  ResourcePolicyResourceType,
+  ResourcePolicyScopeLevel,
   UpdateResourcePolicyDto,
 } from "@haivivi/portal-sdk-ts-fetch";
 
@@ -28,29 +30,6 @@ type ListResourcePolicyQuery = Partial<
   scopePopulate?: boolean;
   filters?: string;
 };
-
-type ResourcePolicyResourceType =
-  | "DEVICE_SERIES"
-  | "PRODUCT"
-  | "RESELLER"
-  | "CHARACTER"
-  | "DEVICE_SELLER"
-  | "DEVICE_MFR";
-
-type ResourcePolicyScopeLevel = "PARTNER";
-
-enum PolicyScopeLevelEnum {
-  PARTNER = "PARTNER",
-}
-
-enum PolicyResourceTypeEnum {
-  DEVICE_SERIES = "DEVICE_SERIES",
-  PRODUCT = "PRODUCT",
-  RESELLER = "RESELLER",
-  CHARACTER = "CHARACTER",
-  DEVICE_SELLER = "DEVICE_SELLER",
-  DEVICE_MFR = "DEVICE_MFR",
-}
 
 interface ResourcePolicy {
   scopeLevel: ResourcePolicyScopeLevel;
@@ -80,5 +59,3 @@ export type {
   ResourcePolicyScopeLevel,
   UpdateResourcePolicyDto,
 };
-
-export { PolicyResourceTypeEnum, PolicyScopeLevelEnum };

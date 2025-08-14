@@ -1,27 +1,26 @@
-import type { ResourcePolicy as BaseResourcePolicy } from "@haivivi/portal-sdk-ts-fetch";
+import type {
+  ResourcePolicy as BaseResourcePolicy,
+  ResourcePolicyResourceType,
+  ResourcePolicyScopeLevel,
+} from "@haivivi/portal-sdk-ts-fetch";
 
 // eslint-disable-next-line import/order
-import {
-  PolicyResourceTypeEnum,
-  type ResourcePolicy,
-  type ResourcePolicyResourceType,
-} from "./types";
+import { type ResourcePolicy } from "./types";
 
-enum ResourcePolicyScopeLevel {
-  PARTNER = "PARTNER",
-}
-
-const ResourcePolicyScopeLevelText = {
-  [ResourcePolicyScopeLevel.PARTNER]: "合作伙伴",
+const ResourcePolicyScopeLevelText: Record<ResourcePolicyScopeLevel, string> = {
+  PARTNER: "合作伙伴",
 };
 
-const ResourcePolicyResourceTypeText = {
-  [PolicyResourceTypeEnum.DEVICE_SERIES]: "设备系列",
-  [PolicyResourceTypeEnum.PRODUCT]: "产品",
-  [PolicyResourceTypeEnum.RESELLER]: "经销商",
-  [PolicyResourceTypeEnum.CHARACTER]: "角色",
-  [PolicyResourceTypeEnum.DEVICE_SELLER]: "销售渠道",
-  [PolicyResourceTypeEnum.DEVICE_MFR]: "制造商",
+const ResourcePolicyResourceTypeText: Record<
+  ResourcePolicyResourceType,
+  string
+> = {
+  DEVICE_SERIES: "设备系列",
+  PRODUCT: "产品",
+  RESELLER: "经销商",
+  CHARACTER: "角色",
+  DEVICE_SELLER: "销售渠道",
+  DEVICE_MFR: "制造商",
 };
 
 export const toResourcePolicyResourceTypeText = (

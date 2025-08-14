@@ -9,11 +9,7 @@ import {
   listAccessPolicies,
   updateAccessPolicy,
 } from "@/features/access-policy";
-import {
-  getCharacter,
-  ResourceTypeEnum,
-  ScopeLevelEnum,
-} from "@/features/character";
+import { getCharacter } from "@/features/character";
 import type {
   ChatTopicWithAccessPolicy,
   ListChatTopicWithAccessPolicyQuery,
@@ -52,8 +48,8 @@ export const setDisplayOrder = makeAction(
 export const listAccessPoliciesWithCharacter = makeAction(
   async (scope: string[]) => {
     const { result: policies } = await listAccessPolicies({
-      scopes: scope.map((v) => `${ScopeLevelEnum.CHARACTER}:${v}`),
-      resourceType: ResourceTypeEnum.CHAT_TOPIC,
+      scopes: scope.map((v) => `CHARACTER:${v}`),
+      resourceType: "CHAT_TOPIC",
       limit: 1000,
       populate: true,
       sort: "-displayOrder",
@@ -70,8 +66,8 @@ export const createAccessPolicyInChatTopics = makeAction(
     displayOrder?: number,
   ) => {
     await createAccessPolicy({
-      scopeLevel: ScopeLevelEnum.CHARACTER,
-      resourceType: ResourceTypeEnum.CHAT_TOPIC,
+      scopeLevel: "CHARACTER",
+      resourceType: "CHAT_TOPIC",
       scope: characterId,
       resource: chatTopic.id,
       displayOrder: displayOrder ?? dayjs().unix(), // 使用外部传入的 displayOrder 或当前时间

@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 
 import { PageTitle } from "@/components/page-title";
 import {
-  ScopeLevelEnum,
   type ListCharacterByPolicyQuery,
 } from "@/features/character";
 import { ShelfStatus } from "@/features/common/shelf";
@@ -42,7 +41,7 @@ const toQuery = (
     }),
     scope,
     sort: "displayOrder",
-    scopeLevel: ScopeLevelEnum.USER_SCOPE,
+    scopeLevel: "USER_SCOPE",
   };
 };
 
