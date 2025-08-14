@@ -1,6 +1,12 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty } from "@nestjs/swagger";
-import { IsNotEmpty, IsString, Matches } from "class-validator";
+import {
+  IsNotEmpty,
+  IsString,
+  Matches,
+  IsOptional,
+  IsNumber,
+} from "class-validator";
 
 /**
  * 时间范围
@@ -42,7 +48,37 @@ export class DateTimeRangeDoc {
     required: true,
   })
   end!: string;
+
+  /**
+   * 开始时间对应的分钟数
+   */
+  @IsOptional()
+  @IsNumber()
+  @Prop()
+  @ApiProperty({
+    type: Number,
+    description: "开始时间对应的分钟数",
+    example: 570, // 09:30 = 9*60 + 30 = 570
+    required: false,
+  })
+  startMinutes?: number;
+
+  /**
+   * 结束时间对应的分钟数
+   */
+  @IsOptional()
+  @IsNumber()
+  @Prop()
+  @ApiProperty({
+    type: Number,
+    description: "结束时间对应的分钟数",
+    example: 1425, // 23:45 = 23*60 + 45 = 1425
+    required: false,
+  })
+  endMinutes?: number;
 }
 
-export const DateTimeRangeSchema = SchemaFactory.createForClass(DateTimeRangeDoc);
+export const DateTimeRangeSchema =
+  SchemaFactory.createForClass(DateTimeRangeDoc);
+
 export class DateTimeRange extends DateTimeRangeDoc {}

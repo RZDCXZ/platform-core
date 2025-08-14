@@ -20,7 +20,10 @@ import { PodType } from "@repo/shared-module/pod/entities/enums";
 
 export { PodType as PodTypeEnum };
 
-export class PalAppDateTimeRange extends DateTimeRangeBase {
+export class PalAppDateTimeRange extends OmitType(DateTimeRangeBase, [
+  "startMinutes",
+  "endMinutes",
+] as const) {
   static transToInstance(dateTimeRange: DateTimeRangeType) {
     if (!dateTimeRange) return null;
     const palAppDateTimeRange = new PalAppDateTimeRange();

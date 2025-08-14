@@ -1927,6 +1927,14 @@ export type DateTimeRange = {
      * 结束时间，格式 "HH:mm"，可以小于开始时间以支持跨天区间
      */
     end: string;
+    /**
+     * 开始时间对应的分钟数
+     */
+    startMinutes?: number;
+    /**
+     * 结束时间对应的分钟数
+     */
+    endMinutes?: number;
 };
 
 export type DeviceAuth = {

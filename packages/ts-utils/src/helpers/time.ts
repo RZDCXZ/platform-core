@@ -180,3 +180,17 @@ export function partsToMs(min?: string, sec?: string, ms?: string) {
     parseInt(ms || "0", 10)
   );
 }
+
+/**
+ * 将 HH:mm 格式的时间字符串转换为分钟数
+ * @param timeStr HH:mm 格式的时间字符串
+ * @returns 分钟数
+ */
+export function timeStringToMinutes(timeStr: string): number {
+  const parts = timeStr.split(":");
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return 0;
+  const hours = parseInt(parts[0], 10);
+  const minutes = parseInt(parts[1], 10);
+  if (isNaN(hours) || isNaN(minutes)) return 0;
+  return hours * 60 + minutes;
+}

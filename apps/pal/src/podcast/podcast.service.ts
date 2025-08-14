@@ -3,6 +3,7 @@ import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { timeStringToMinutes } from "@repo/ts-utils/helpers";
 
 import { DateTimeRange } from "@repo/shared-module/common/entities/datetime-range.entity";
 import { CreatePodcastDto } from "./dto/create-podcast.dto";
@@ -10,53 +11,6 @@ import { ListPodcastQuery } from "./dto/list-podcast.dto";
 import { UpdatePodcastDto } from "./dto/update-podcast.dto";
 import { Podcast, PodcastDocument } from "./entities/podcast.entity";
 
-function buildopenTimeFilter(openTime: DateTimeRange) {
-  const { start: queryStart, end: queryEnd } = openTime;
-  return {
-    $and: [
-      { $ne: ["$settings.openTime.start", null] },
-      { $ne: ["$settings.openTime.end", null] },
-      {
-        $function: {
-          body: `function (docStart, docEnd, queryStart, queryEnd) {
-            function toMinutes(t) {
-              if (!t || typeof t !== "string") return null;
-              const [h, m] = t.split(":").map(Number);
-              return h * 60 + m;
-            }
-            const s1 = toMinutes(docStart);
-            const e1 = toMinutes(docEnd);
-            const s2 = toMinutes(queryStart);
-            const e2 = toMinutes(queryEnd);
-            if (s1 === null || e1 === null || s2 === null || e2 === null)
-              return false;
-
-            const normalize = (start, end) =>
-              end >= start
-                ? [[start, end]]
-                : [
-                    [start, 1440],
-                    [0, end],
-                  ];
-
-            const r1Ranges = normalize(s1, e1);
-            const r2Ranges = normalize(s2, e2);
-            return r1Ranges.some(([s1, e1]) =>
-              r2Ranges.some(([s2, e2]) => s1 <= e2 && e1 >= s2),
-            );
-          }`,
-          args: [
-            "$settings.openTime.start",
-            "$settings.openTime.end",
-            queryStart,
-            queryEnd,
-          ],
-          lang: "js",
-        },
-      },
-    ],
-  };
-}
 @Injectable()
 export class PodcastService {
   constructor(
@@ -64,27 +18,126 @@ export class PodcastService {
     private readonly PodcastModel: Model<PodcastDocument>,
   ) {}
 
+  /**
+   * 构建 openTime 查询条件
+   * @returns 返回 MongoDB 查询条件
+   */
+  private buildOpenTimeFilter(openTime: DateTimeRange): any {
+    const queryStartMinutes = timeStringToMinutes(openTime.start);
+    const queryEndMinutes = timeStringToMinutes(openTime.end);
+    const isQueryCrossMidnight = queryEndMinutes < queryStartMinutes;
+
+    const baseCondition = {
+      "settings.openTime.startMinutes": { $exists: true },
+      "settings.openTime.endMinutes": { $exists: true },
+    };
+
+    if (isQueryCrossMidnight) {
+      // 跨午夜查询：查询时间跨越午夜
+      return {
+        ...baseCondition,
+        $or: [
+          // 文档不跨午夜，与晚上部分重叠 [queryStart, 1440]
+          {
+            $expr: {
+              $lte: [
+                "$settings.openTime.startMinutes",
+                "$settings.openTime.endMinutes",
+              ],
+            },
+            "settings.openTime.endMinutes": { $gte: queryStartMinutes },
+          },
+          // 文档不跨午夜，与凌晨部分重叠 [0, queryEnd]
+          {
+            $expr: {
+              $lte: [
+                "$settings.openTime.startMinutes",
+                "$settings.openTime.endMinutes",
+              ],
+            },
+            "settings.openTime.startMinutes": { $lte: queryEndMinutes },
+          },
+          // 文档跨午夜（与跨午夜查询必然重叠）
+          {
+            $expr: {
+              $gt: [
+                "$settings.openTime.startMinutes",
+                "$settings.openTime.endMinutes",
+              ],
+            },
+          },
+        ],
+      };
+    } else {
+      // 不跨午夜
+      return {
+        ...baseCondition,
+        "settings.openTime.startMinutes": { $lte: queryEndMinutes },
+        "settings.openTime.endMinutes": { $gte: queryStartMinutes },
+      };
+    }
+  }
+
+  /**
+   * 处理 openTime 的分钟数计算
+   * @returns 返回处理后的 DTO
+   */
+  private processOpenTimeMinutes<T extends CreatePodcastDto | UpdatePodcastDto>(
+    dto: T,
+  ): T {
+    if (dto.settings?.openTime) {
+      const openTime = dto.settings.openTime;
+      openTime.startMinutes = timeStringToMinutes(openTime.start);
+      openTime.endMinutes = timeStringToMinutes(openTime.end);
+    }
+    return dto;
+  }
+
+  /**
+   * 合并 openTime 查询条件到 filter
+   * @returns 返回合并后的 filter
+   */
+  private mergeOpenTimeFilter(filter: any, openTime?: DateTimeRange): any {
+    if (!openTime) return filter;
+
+    const openTimeFilter = this.buildOpenTimeFilter(openTime);
+
+    // 使用 $and 安全合并，避免字段冲突
+    if (filter.$and) {
+      filter.$and.push(openTimeFilter);
+    } else if (Object.keys(filter).length > 0) {
+      // 如果 filter 有内容但没有 $and，创建 $and 数组
+      filter.$and = [openTimeFilter];
+    } else {
+      // filter 为空时直接赋值
+      Object.assign(filter, openTimeFilter);
+    }
+
+    return filter;
+  }
+
   async create(createDto: CreatePodcastDto) {
-    const createdPodcast = new this.PodcastModel(createDto);
+    const dto = this.processOpenTimeMinutes(createDto);
+    const createdPodcast = new this.PodcastModel(dto);
     return await createdPodcast.save();
   }
 
   count(query: ListPodcastQuery): Promise<number> {
     const { openTime, ...rest } = query;
     const { filter } = buildMongooseQuery(rest);
-    if (openTime) {
-      filter.$expr = buildopenTimeFilter(openTime);
-    }
-    return this.PodcastModel.countDocuments(filter).exec();
+
+    const mergedFilter = this.mergeOpenTimeFilter(filter, openTime);
+
+    return this.PodcastModel.countDocuments(mergedFilter).exec();
   }
 
   list(query: ListPodcastQuery): Promise<PodcastDocument[]> {
     const { openTime, ...rest } = query;
     const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(rest);
-    if (openTime) {
-      filter.$expr = buildopenTimeFilter(openTime);
-    }
-    return this.PodcastModel.find(filter)
+
+    const mergedFilter = this.mergeOpenTimeFilter(filter, openTime);
+
+    return this.PodcastModel.find(mergedFilter)
       .sort(sort)
       .skip(offset)
       .limit(limit)
@@ -99,7 +152,8 @@ export class PodcastService {
     id: string,
     updateDto: UpdatePodcastDto,
   ): Promise<PodcastDocument> {
-    return await this.PodcastModel.findByIdAndUpdate(id, updateDto, {
+    const dto = this.processOpenTimeMinutes(updateDto);
+    return await this.PodcastModel.findByIdAndUpdate(id, dto, {
       new: true,
     }).exec();
   }
