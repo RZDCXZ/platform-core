@@ -16,6 +16,7 @@ import { CreateCharacterDto } from "src/character/dto/create-character.dto";
 import { ChatTopic, ChatTopicSchema, ChatTopicService } from "src/chat-topic";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
+import { Podcast, PodcastSchema, PodcastService } from "src/podcast";
 import { Order, OrderDocument, OrderSchema, OrderService } from "src/order";
 import { Plan, PlanSchema, PlanService } from "src/plan";
 import { PresetPrompt, PresetPromptSchema } from "src/preset-prompt";
@@ -108,6 +109,7 @@ describe("AccessPolicyService", () => {
   let orderModel: Model<OrderDocument>;
   let planModel: Model<Plan>;
   let chatTopicModel: Model<ChatTopic>;
+  let podcastModel: Model<Podcast>;
   let userFigurineTokenModel: Model<UserFigurineToken>;
 
   beforeAll(async () => {
@@ -143,6 +145,8 @@ describe("AccessPolicyService", () => {
       ChatTopic.name,
       ChatTopicSchema,
     );
+
+    podcastModel = mongoConnection.model<Podcast>(Podcast.name, PodcastSchema);
 
     userFigurineTokenModel = mongoConnection.model<UserFigurineToken>(
       UserFigurineToken.name,
@@ -204,6 +208,11 @@ describe("AccessPolicyService", () => {
         {
           provide: getModelToken(ChatTopic.name),
           useValue: chatTopicModel,
+        },
+        PodcastService,
+        {
+          provide: getModelToken(Podcast.name),
+          useValue: podcastModel,
         },
       ],
     }).compile();

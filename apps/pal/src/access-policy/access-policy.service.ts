@@ -19,6 +19,7 @@ import {
   UserFigurineToken,
   UserFigurineTokenDocument,
 } from "src/user-figurine-token/entities/user-figurine-token.entity";
+import { PodcastService } from "src/podcast";
 import { VirtualDeviceService } from "src/virtual-device";
 import { VoiceService } from "src/voice";
 
@@ -101,6 +102,7 @@ export class AccessPolicyService {
     private readonly characterService: CharacterService,
     private readonly virtualDeviceService: VirtualDeviceService,
     private readonly chatTopicService: ChatTopicService,
+    private readonly podcastService: PodcastService,
   ) {}
 
   async checkScope(scope: string, scopeLevel: ScopeLevel) {
@@ -322,6 +324,21 @@ export class AccessPolicyService {
         });
       }
       return { resourceName: chatTopic.title };
+    } else if (resourceType === ResourceType.PODCAST) {
+      const podcast = await this.podcastService.get(resourceId);
+      if (!podcast) {
+        throw new NotFoundException({
+          code: errCodes.PODCAST_NOT_FOUND,
+          message: `Podcast ${resourceId} not found.`,
+          details: [
+            {
+              field: "resource",
+              message: `Podcast ${resourceId} not found.`,
+            },
+          ],
+        });
+      }
+      return { resourceName: podcast.title };
     }
   }
 
@@ -382,6 +399,7 @@ export class AccessPolicyService {
       const voiceIds = [];
       const characterIds = [];
       const chatTopicIds = [];
+      const podcastIds = [];
       result.forEach((v) => {
         if (v.resourceType === ResourceType.VOICE) {
           voiceIds.push(v.resource);
@@ -392,9 +410,11 @@ export class AccessPolicyService {
           characterIds.push(v.resource);
         } else if (v.resourceType === ResourceType.CHAT_TOPIC) {
           chatTopicIds.push(v.resource);
+        } else if (v.resourceType === ResourceType.PODCAST) {
+          podcastIds.push(v.resource);
         }
       });
-      const [voices, characters, chatTopics] = await Promise.all([
+      const [voices, characters, chatTopics, podcasts] = await Promise.all([
         this.voiceService.list({
           id: voiceIds,
           _limit: voiceIds.length,
@@ -406,6 +426,10 @@ export class AccessPolicyService {
         this.chatTopicService.list({
           id: chatTopicIds,
           _limit: chatTopicIds.length,
+        }),
+        this.podcastService.list({
+          id: podcastIds,
+          _limit: podcastIds.length,
         }),
       ]);
 
@@ -428,6 +452,9 @@ export class AccessPolicyService {
           );
 
           res.chatTopic = chatTopic;
+        } else if (v.resourceType === ResourceType.PODCAST) {
+          const podcast = podcasts.find((podcast) => podcast.id === v.resource);
+          res.podcast = podcast;
         }
         return res;
       });
@@ -518,28 +545,20 @@ export class AccessPolicyService {
         ],
       });
     }
-    const { resource } = accessPolicy;
-    const character = await this.characterService.get(resource);
-    if (!character) {
-      throw new NotFoundException({
-        code: errCodes.CHARACTER_NOT_FOUND,
-        message: `Character ${resource} not found.`,
-        details: [
-          {
-            message: `Character ${resource} not found.`,
-          },
-        ],
-      });
-    }
-    const { type, tags, name } = character;
-    const filters = [`type:${type}`].concat(tags.map((v) => `tagId:${v.id}`));
+
+    const { resource, resourceType } = accessPolicy;
+    const { resourceName, filters } = await this.checkResource(
+      resourceType,
+      resource,
+    );
+
     return this.accessPolicyModel
       .findByIdAndUpdate(
         id,
         {
           $set: {
             filters,
-            title: name,
+            title: resourceName,
           },
         },
         { new: true },

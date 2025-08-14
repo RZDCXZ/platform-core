@@ -4,6 +4,7 @@ import { Model } from "mongoose";
 
 import { CharacterService } from "src/character";
 import { ChatTopicService } from "src/chat-topic";
+import { PodcastService } from "src/podcast";
 import { VoiceService } from "src/voice";
 
 import {
@@ -20,6 +21,7 @@ export class AccessPolicyScheduleService {
     private readonly characterService: CharacterService,
     private readonly voiceService: VoiceService,
     private readonly chatTopicService: ChatTopicService,
+    private readonly podcastService: PodcastService,
   ) {}
 
   async syncAccessPolicyData() {
@@ -31,6 +33,9 @@ export class AccessPolicyScheduleService {
 
     // 同步CHAT_TOPIC类型的AccessPolicy
     await this.syncChatTopicAccessPolicies();
+
+    // 同步PODCAST类型的AccessPolicy
+    await this.syncPodcastAccessPolicies();
   }
 
   async syncVoiceAccessPolicies() {
@@ -102,7 +107,10 @@ export class AccessPolicyScheduleService {
   }
 
   async batchUpdateVoiceFilterData(voiceIds: string[]) {
-    const voices = await this.voiceService.list({ id: voiceIds, _limit: voiceIds.length });
+    const voices = await this.voiceService.list({
+      id: voiceIds,
+      _limit: voiceIds.length,
+    });
     const foundVoiceIds = voices.map((v) => v.id);
     const notFoundVoiceIds = voiceIds.filter(
       (id) => !foundVoiceIds.includes(id),
@@ -126,7 +134,10 @@ export class AccessPolicyScheduleService {
   }
 
   async batchUpdateChatTopicFilterData(chatTopicIds: string[]) {
-    const chatTopics = await this.chatTopicService.list({ id: chatTopicIds, _limit: chatTopicIds.length });
+    const chatTopics = await this.chatTopicService.list({
+      id: chatTopicIds,
+      _limit: chatTopicIds.length,
+    });
     const foundChatTopicIds = chatTopics.map((ct) => ct.id);
     const notFoundChatTopicIds = chatTopicIds.filter(
       (id) => !foundChatTopicIds.includes(id),
@@ -153,7 +164,10 @@ export class AccessPolicyScheduleService {
     batch: Array<{ characterId: string; resourceType: ResourceType }>,
   ) {
     const characterIds = batch.map((item) => item.characterId);
-    const characters = await this.characterService.list({ id: characterIds, _limit: characterIds.length });
+    const characters = await this.characterService.list({
+      id: characterIds,
+      _limit: characterIds.length,
+    });
     const foundCharacterIds = characters.map((c) => c.id);
 
     const ops: any[] = [];
@@ -195,6 +209,53 @@ export class AccessPolicyScheduleService {
           filter: {
             resource: item.characterId,
             resourceType: item.resourceType,
+          },
+        },
+      });
+    }
+
+    ops.length && (await this.accessPolicyModel.bulkWrite(ops));
+  }
+
+  async syncPodcastAccessPolicies() {
+    const batchSize = 1000;
+    const cursor = this.accessPolicyModel
+      .find({ resourceType: ResourceType.PODCAST })
+      .cursor({ batchSize });
+
+    let batch: string[] = [];
+    for await (const { resource } of cursor) {
+      batch.push(resource);
+      if (batch.length >= batchSize) {
+        await this.batchUpdatePodcastFilterData(batch);
+        batch = [];
+      }
+    }
+
+    if (batch.length > 0) {
+      await this.batchUpdatePodcastFilterData(batch);
+    }
+  }
+
+  async batchUpdatePodcastFilterData(podcastIds: string[]) {
+    const podcasts = await this.podcastService.list({
+      id: podcastIds,
+      _limit: podcastIds.length,
+    });
+    const foundPodcastIds = podcasts.map((p) => p.id);
+    const notFoundPodcastIds = podcastIds.filter(
+      (id) => !foundPodcastIds.includes(id),
+    );
+
+    const ops: any[] = [];
+
+    // 删除找不到的资源策略
+    for (const podcastId of notFoundPodcastIds) {
+      ops.push({
+        deleteOne: {
+          filter: {
+            resource: podcastId,
+            resourceType: ResourceType.PODCAST,
           },
         },
       });
