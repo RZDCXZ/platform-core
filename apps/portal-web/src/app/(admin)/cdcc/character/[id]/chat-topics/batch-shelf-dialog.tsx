@@ -4,7 +4,7 @@ import dayjs from "@repo/ts-utils/dayjs";
 import { Check, Loader2, X } from "lucide-react";
 import { useState } from "react";
 
-import { BatchProgressModal } from "@/components/batch-progress-modal";
+import { BatchProgress } from "@/components/batch-executor";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -30,7 +30,7 @@ interface BatchShelfDialogProps {
 
 export function BatchShelfDialog({ open }: BatchShelfDialogProps) {
   const [loading, setLoading] = useState(false);
-  const [showBatchProgressModal, setShowBatchProgressModal] = useState(false);
+  const [showBatchProgress, setShowBatchProgress] = useState(false);
 
   const {
     operationType,
@@ -46,45 +46,17 @@ export function BatchShelfDialog({ open }: BatchShelfDialogProps) {
 
   const description = `确认将该页聊天主题全部从角色 ${characterName} ${operationName}吗?`;
 
-  // 批量操作执行函数
-  const executeBatchOperation = () => {
-    if (!chatTopics.length || !operationType) {
-      return { items: [], processItem: async () => {} };
-    }
-
-    // 筛选需要处理的聊天主题
-    const chatTopicsToProcess =
-      operationType === ShelfStatus.LIST
-        ? chatTopics.filter((chatTopic) => !chatTopic.accessPolicy)
-        : chatTopics.filter((chatTopic) => chatTopic.accessPolicy);
-    const baseTime = dayjs().unix();
-    return {
-      items: chatTopicsToProcess,
-      processItem: async (item: unknown, index: number) => {
-        const chatTopic = item as ChatTopic;
-        if (operationType === ShelfStatus.LIST) {
-          await createAccessPolicyInChatTopics(
-            chatTopic,
-            characterId,
-            baseTime - index / 1000,
-          );
-        } else {
-          await deleteAccessPolicyInChatTopics(chatTopic, characterId);
-        }
-      },
-    };
-  };
+  // 筛选需要处理的聊天主题
+  const chatTopicsToProcess =
+    operationType === ShelfStatus.LIST
+      ? chatTopics.filter((chatTopic) => !chatTopic.accessPolicy)
+      : chatTopics.filter((chatTopic) => chatTopic.accessPolicy);
 
   const handleConfirm = async () => {
-    try {
-      setLoading(true);
-      setShowBatchShelfDialog(false);
-      setShowBatchProgressModal(true);
-    } catch (error) {
-      console.error("操作失败:", error);
-    } finally {
-      setLoading(false);
-    }
+    setLoading(true);
+    setShowBatchShelfDialog(false);
+    setShowBatchProgress(true);
+    setLoading(false);
   };
 
   const handleClose = () => {
@@ -98,7 +70,7 @@ export function BatchShelfDialog({ open }: BatchShelfDialogProps) {
   };
 
   const handleCloseBatchProgress = () => {
-    setShowBatchProgressModal(false);
+    setShowBatchProgress(false);
     closeBatchOperation();
   };
 
@@ -139,13 +111,23 @@ export function BatchShelfDialog({ open }: BatchShelfDialogProps) {
         </AlertDialogContent>
       </AlertDialog>
 
-      <BatchProgressModal
-        open={showBatchProgressModal}
+      <BatchProgress
+        open={showBatchProgress}
         title={`${
           operationType === ShelfStatus.UNLIST ? "聊天主题下架" : "聊天主题上架"
         }进度`}
-        onExecute={executeBatchOperation}
         onClose={handleCloseBatchProgress}
+        items={chatTopicsToProcess}
+        execute={async (item: ChatTopic, index: number) => {
+          const order = dayjs().unix() - index / 1000;
+          if (operationType === ShelfStatus.LIST) {
+            await createAccessPolicyInChatTopics(item, characterId, order);
+          } else {
+            await deleteAccessPolicyInChatTopics(item, characterId);
+          }
+        }}
+        concurrency={5}
+        showCancelButton={false}
       />
     </>
   );
