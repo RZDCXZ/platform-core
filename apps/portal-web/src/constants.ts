@@ -38,3 +38,8 @@ export const SESSION_TOKEN_THRESHOLD = 30; // 在 token 过期前多少分钟
 export const triggerErrCodes: Record<string, string> = {
   DUPLICATE_KEY: "唯一 KEY 已存在",
 };
+
+export const resourcePolicyErrCodes: Record<string, string> = {
+  DUPLICATE_SCOPE_LEVEL_SCOPE_RESOURCE_TYPE_RESOURCE: "该资源访问策略已存在",
+  DUPLICATE_DISPLAY_ORDER: "重复的展示顺序",
+};

@@ -6,6 +6,8 @@ import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { type ResourcePolicy } from "@/features/resource-policy";
 
+import { useResourcePolicy } from "./use-resource-policy";
+
 interface ResourcePolicyTableToolbarProps {
   table?: Table<ResourcePolicy>;
   pagination?: React.ReactNode;
@@ -14,6 +16,7 @@ interface ResourcePolicyTableToolbarProps {
 export function ResourcePolicyTableToolbar({
   pagination,
 }: ResourcePolicyTableToolbarProps) {
+  const { setShowCreateModal } = useResourcePolicy();
   return (
     <div className="bg-card border-border-table flex items-center justify-between border-b-[0.5px] p-4">
       <div className="inline-flex items-center gap-3">
@@ -22,7 +25,7 @@ export function ResourcePolicyTableToolbar({
           variant="outline"
           size="sm"
           onClick={() => {
-            // TODO: 实现新建资源访问策略功能
+            setShowCreateModal(true);
           }}
         >
           <Plus size={16} />

@@ -34,6 +34,7 @@ import { type Product } from "@/features/product/types";
 import { listReseller } from "@/features/reseller/service";
 import { type Reseller } from "@/features/reseller/types";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 import type { ResourcePolicyResourceType } from "../types";
 
@@ -287,6 +288,7 @@ interface FormResourceSelectProps<T extends FieldValues> {
   label?: string;
   description?: string;
   setValue?: UseFormSetValue<T>;
+  containerClassName?: string;
 }
 
 export function FormResourceSelect<T extends FieldValues>({
@@ -296,6 +298,7 @@ export function FormResourceSelect<T extends FieldValues>({
   label,
   description,
   setValue,
+  containerClassName,
 }: FormResourceSelectProps<T>) {
   const resourceType = useWatch({
     control,
@@ -303,14 +306,16 @@ export function FormResourceSelect<T extends FieldValues>({
   });
 
   return (
-    <FormItem className="w-full">
+    <FormItem className="w-full gap-0 ">
       {label ? (
         <FormLabel className="text-foreground/60 text-sm font-normal">
           {label}
         </FormLabel>
       ) : null}
       <FormControl>
-        <div className="flex w-full min-w-0 flex-row items-center gap-2">
+        <div className={cn("flex w-full min-w-0 flex-row items-center gap-2",
+          containerClassName,
+        )}>
           <FormField
             name={resourceTypeField}
             control={control}
@@ -347,7 +352,19 @@ export function FormResourceSelect<T extends FieldValues>({
         </div>
       </FormControl>
       {description ? <FormDescription>{description}</FormDescription> : null}
-      <FormMessage />
+      {/* 针对两个字段分别渲染错误信息 */}
+      <div className="space-y-1">
+        <FormField
+          name={resourceTypeField}
+          control={control}
+          render={() => <FormMessage />}
+        />
+        <FormField
+          name={resourceField}
+          control={control}
+          render={() => <FormMessage />}
+        />
+      </div>
     </FormItem>
   );
 }
