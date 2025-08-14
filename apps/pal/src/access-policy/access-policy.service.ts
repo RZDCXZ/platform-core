@@ -342,6 +342,21 @@ export class AccessPolicyService {
     }
   }
 
+  /**
+   * 获取资源信息，资源不存在时返回 null
+   * @private
+   */
+  private async getResourceInfo(
+    resourceType: ResourceType,
+    resourceId: string,
+  ): Promise<{ resourceName: string; filters?: string[] } | null> {
+    try {
+      return await this.checkResource(resourceType, resourceId);
+    } catch {
+      return null;
+    }
+  }
+
   generateDisplayName(
     scopeLevel: ScopeLevel,
     scope: string,
@@ -547,11 +562,16 @@ export class AccessPolicyService {
     }
 
     const { resource, resourceType } = accessPolicy;
-    const { resourceName, filters } = await this.checkResource(
-      resourceType,
-      resource,
-    );
+    const resourceInfo = await this.getResourceInfo(resourceType, resource);
 
+    // 如果资源不存在，删除访问策略
+    if (!resourceInfo) {
+      await this.accessPolicyModel.findByIdAndDelete(id).exec();
+      return null;
+    }
+
+    // 如果资源存在，更新访问策略
+    const { resourceName, filters } = resourceInfo;
     return this.accessPolicyModel
       .findByIdAndUpdate(
         id,

@@ -79,7 +79,7 @@ const buildResourcesQuery = (resources?: string[]) => {
 };
 
 const changeListQueryDto = (query: ListResourcePolicyQuery) => {
-  const { populate, filters, scopes,resources, ...restQuery } = query;
+  const { populate, filters, scopes, resources, ...restQuery } = query;
   const {
     limit = 10,
     sort,
@@ -92,7 +92,10 @@ const changeListQueryDto = (query: ListResourcePolicyQuery) => {
   const conditions: any[] = [];
 
   // 添加基础过滤条件
-  if (Object.keys(filter).length > 0 || Object.keys(filtersCondition).length > 0) {
+  if (
+    Object.keys(filter).length > 0 ||
+    Object.keys(filtersCondition).length > 0
+  ) {
     conditions.push({ ...filter, ...filtersCondition });
   }
 
@@ -345,6 +348,21 @@ export class ResourcePolicyService {
     }
   }
 
+  /**
+   * 获取资源信息，资源不存在时返回 null
+   * @private
+   */
+  private async getResourceInfo(
+    resourceType: ResourcePolicyResourceType,
+    resourceId: string,
+  ): Promise<{ resourceName: string; filters?: string[] } | null> {
+    try {
+      return await this.checkResource(resourceType, resourceId);
+    } catch {
+      return null;
+    }
+  }
+
   generateDisplayName(
     scopeLevel: ResourcePolicyScopeLevel,
     scope: string,
@@ -420,7 +438,9 @@ export class ResourcePolicyService {
           productIds.push(v.resource);
         } else if (v.resourceType === ResourcePolicyResourceType.RESELLER) {
           resellerIds.push(v.resource);
-        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_SELLER) {
+        } else if (
+          v.resourceType === ResourcePolicyResourceType.DEVICE_SELLER
+        ) {
           deviceSellerIds.push(v.resource);
         } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_MFR) {
           deviceMfrIds.push(v.resource);
@@ -515,7 +535,9 @@ export class ResourcePolicyService {
           res.reseller = resellers.find(
             (reseller) => reseller.id === v.resource,
           );
-        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_SELLER) {
+        } else if (
+          v.resourceType === ResourcePolicyResourceType.DEVICE_SELLER
+        ) {
           res.deviceSeller = deviceSellers.find(
             (deviceSeller) => deviceSeller.id === v.resource,
           );
@@ -617,12 +639,16 @@ export class ResourcePolicyService {
     }
 
     const { resource, resourceType } = resourcePolicy;
-    // 根据资源类型获取最新的资源信息和filters
-    const { resourceName, filters } = await this.checkResource(
-      resourceType,
-      resource,
-    );
+    const resourceInfo = await this.getResourceInfo(resourceType, resource);
 
+    // 如果资源不存在，删除资源策略
+    if (!resourceInfo) {
+      await this.resourcePolicyModel.findByIdAndDelete(id).exec();
+      return null;
+    }
+
+    // 如果资源存在，更新资源策略
+    const { resourceName, filters } = resourceInfo;
     return this.resourcePolicyModel
       .findByIdAndUpdate(
         id,
