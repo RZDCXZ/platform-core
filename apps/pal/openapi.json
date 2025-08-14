@@ -1,5 +1,5 @@
 {
-  "hash": "066fa616d076c13912c287bc20b3d12a5f0e3d0f93c0e47757e39b50a2b5c086",
+  "hash": "c4133db85697ac08feb2960f51b587eb65d2c7280eec1eb69681502bd41c091c",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -11779,6 +11779,15 @@
         "description": "List tunedLLM",
         "parameters": [
           {
+            "name": "llm",
+            "required": false,
+            "in": "query",
+            "description": "大模型",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -11918,15 +11927,6 @@
             "required": false,
             "in": "query",
             "description": "名称 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "llm",
-            "required": false,
-            "in": "query",
-            "description": "大模型",
             "schema": {
               "type": "string"
             }
@@ -21513,10 +21513,30 @@
       "TunedLLM": {
         "type": "object",
         "properties": {
+          "name": {
+            "type": "string",
+            "description": "预训练模型名称"
+          },
+          "key": {
+            "type": "string",
+            "description": "预训练模型唯一 key"
+          },
+          "llm": {
+            "type": "string",
+            "description": "大模型"
+          },
+          "driver": {
+            "type": "string",
+            "description": "驱动程序"
+          },
+          "parameter": {
+            "type": "string",
+            "description": "配置参数"
+          },
           "secrets": {
             "type": "string",
-            "description": "敏感数据",
-            "writeOnly": true
+            "writeOnly": true,
+            "description": "敏感数据"
           },
           "id": {
             "type": "string",
@@ -21539,36 +21559,16 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
-          },
-          "name": {
-            "type": "string",
-            "description": "预训练模型名称"
-          },
-          "key": {
-            "type": "string",
-            "description": "预训练模型唯一 key"
-          },
-          "llm": {
-            "type": "string",
-            "description": "大模型"
-          },
-          "driver": {
-            "type": "string",
-            "description": "驱动程序"
-          },
-          "parameter": {
-            "type": "string",
-            "description": "配置参数"
           }
         },
         "required": [
-          "secrets",
-          "id",
           "name",
           "key",
           "llm",
           "driver",
-          "parameter"
+          "parameter",
+          "secrets",
+          "id"
         ]
       },
       "VoicePrompts": {
@@ -25144,11 +25144,6 @@
       "CreateTunedLLMDto": {
         "type": "object",
         "properties": {
-          "secrets": {
-            "type": "string",
-            "description": "敏感数据",
-            "writeOnly": true
-          },
           "name": {
             "type": "string",
             "description": "预训练模型名称"
@@ -25168,25 +25163,25 @@
           "parameter": {
             "type": "string",
             "description": "配置参数"
+          },
+          "secrets": {
+            "type": "string",
+            "writeOnly": true,
+            "description": "敏感数据"
           }
         },
         "required": [
-          "secrets",
           "name",
           "key",
           "llm",
           "driver",
-          "parameter"
+          "parameter",
+          "secrets"
         ]
       },
       "UpdateTunedLLMDto": {
         "type": "object",
         "properties": {
-          "secrets": {
-            "type": "string",
-            "description": "敏感数据",
-            "writeOnly": true
-          },
           "name": {
             "type": "string",
             "description": "预训练模型名称"
@@ -25206,6 +25201,11 @@
           "parameter": {
             "type": "string",
             "description": "配置参数"
+          },
+          "secrets": {
+            "type": "string",
+            "writeOnly": true,
+            "description": "敏感数据"
           }
         }
       },

@@ -1,0 +1,44 @@
+import {
+  listAccessPolicy,
+  ListAccessPolicyData,
+} from "@haivivi/pal-sdk-ts-fetch";
+import { Injectable } from "@nestjs/common";
+import { PalAppListPodcastQuery } from "./dto/list-podcast.dto";
+import { PalAppPodcast } from "./entities/podcast.entity";
+
+export type ListPodcastResult = {
+  list: PalAppPodcast[];
+  count?: number;
+};
+
+@Injectable()
+export class PodcastService {
+  async list(
+    query: PalAppListPodcastQuery,
+    ns: string,
+  ): Promise<ListPodcastResult> {
+    const { characterId, ...rest } = query;
+    const scopes = characterId
+      ? [`CHARACTER:${characterId}`]
+      : [`USER_SCOPE:${ns}`];
+    const res = await listAccessPolicy({
+      query: {
+        scopes,
+        resourceType: "PODCAST",
+        populate: true,
+        ...rest,
+      },
+    } as ListAccessPolicyData);
+    const list = res.data.map(({ podcast }) =>
+      PalAppPodcast.transToInstance(podcast),
+    );
+    if (query._count) {
+      const count = Number(res.response.headers.get("x-total-count"));
+      return {
+        list,
+        count,
+      };
+    }
+    return { list };
+  }
+}

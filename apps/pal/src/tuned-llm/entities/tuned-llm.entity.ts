@@ -1,8 +1,8 @@
-import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
-import { IsNotEmpty, IsString } from "class-validator";
+import { Schema, SchemaFactory } from "@nestjs/mongoose";
+import { IntersectionType } from "@nestjs/swagger";
 import { Document } from "mongoose";
 
+import { TunedLLMBaseDoc } from "@repo/shared-module/tuned-llm/entities/tuned-llm.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 
@@ -16,57 +16,7 @@ export class TunedLLMSecrets {
 }
 
 @Schema()
-export class TunedLLMDoc {
-  /**
-   * 预训练模型名称
-   */
-  @IsString()
-  @Prop()
-  name: string;
-
-  /**
-   * 预训练模型唯一 key
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop({ unique: true })
-  key: string;
-
-  /**
-   * 大模型
-   */
-  @IsString()
-  @Prop()
-  llm: string;
-
-  /**
-   * 驱动程序
-   */
-  @IsString()
-  @Prop()
-  driver: string;
-
-  /**
-   * 配置参数
-   */
-  @IsString()
-  @Prop()
-  parameter: string;
-
-  /**
-   * 敏感数据
-   */
-  @IsString()
-  @ApiProperty({
-    type: String,
-    writeOnly: true,
-  })
-  @Prop({
-    type: String,
-    select: false,
-  })
-  secrets: string;
-}
+export class TunedLLMDoc extends TunedLLMBaseDoc {}
 
 export const TunedLLMSchema = helper(SchemaFactory.createForClass(TunedLLMDoc));
 export class TunedLLM extends IntersectionType(TunedLLMDoc, MongoEntity) {}

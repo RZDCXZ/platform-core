@@ -30,6 +30,7 @@ import { PalClientModule } from "./pal-client";
 import { PlanModule } from "./plan";
 import { PmsClientModule } from "./pms-client";
 import { PodModule } from "./pod";
+import { PodcastModule } from "./podcast/podcast.module";
 import { PresetPromptModule } from "./preset-prompt";
 import { PushClientModule } from "./push-client";
 import { RedisModule } from "./redis";
@@ -95,6 +96,7 @@ import { VoiceModule } from "./voice";
     FeedbackModule,
     ChatTopicModule,
     UserFigurineTokenModule,
+    PodcastModule,
   ],
   controllers: [HelloController],
   providers: [
