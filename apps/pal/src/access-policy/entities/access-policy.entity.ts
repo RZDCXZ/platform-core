@@ -38,6 +38,7 @@ export enum ResourceType {
   VOICE = "VOICE",
   CHAT_TOPIC = "CHAT_TOPIC",
   CHARACTER_FIGURINE = "CHARACTER_FIGURINE",
+  PODCAST = "PODCAST",
 }
 
 export const ResourceTypeText = {
@@ -45,6 +46,7 @@ export const ResourceTypeText = {
   [ResourceType.VOICE]: "声音",
   [ResourceType.CHAT_TOPIC]: "聊天主题",
   [ResourceType.CHARACTER_FIGURINE]: "小塑像角色",
+  [ResourceType.PODCAST]: "播客",
 };
 
 @Schema()

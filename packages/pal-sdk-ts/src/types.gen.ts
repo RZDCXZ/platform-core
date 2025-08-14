@@ -80,6 +80,7 @@ export type AccessPolicyListResult = {
     character?: Character;
     voice?: Voice;
     chatTopic?: ChatTopic;
+    podcast?: Podcast;
     id?: string;
     createAt?: Date;
     updateAt?: Date;
@@ -3775,7 +3776,7 @@ export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED' | 'RELEASED';
 /**
  * 资源类型
  */
-export type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC' | 'CHARACTER_FIGURINE';
+export type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC' | 'CHARACTER_FIGURINE' | 'PODCAST';
 
 /**
  * 范围层级
@@ -13594,6 +13595,9 @@ export const AccessPolicyListResultModelResponseTransformer: AccessPolicyListRes
     }
     if (data?.chatTopic) {
         ChatTopicModelResponseTransformer(data.chatTopic);
+    }
+    if (data?.podcast) {
+        PodcastModelResponseTransformer(data.podcast);
     }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);

@@ -1,5 +1,5 @@
 {
-  "hash": "47244b4e0578efd26b5b6c7fdad85d5384f96d14b414866754e190c434df616c",
+  "hash": "e7a5a5f8525c8cea942409e569ac9464a64f23159a45395fd336ee0a2c8fae99",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -26672,7 +26672,8 @@
           "CHARACTER",
           "VOICE",
           "CHAT_TOPIC",
-          "CHARACTER_FIGURINE"
+          "CHARACTER_FIGURINE",
+          "PODCAST"
         ]
       },
       "CreateAccessPolicyDto": {
@@ -26814,6 +26815,9 @@
           },
           "chatTopic": {
             "$ref": "#/components/schemas/ChatTopic"
+          },
+          "podcast": {
+            "$ref": "#/components/schemas/Podcast"
           },
           "id": {
             "type": "string"

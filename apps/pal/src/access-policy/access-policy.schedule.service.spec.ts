@@ -18,6 +18,7 @@ import { ChatTopic, ChatTopicSchema, ChatTopicService } from "src/chat-topic";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import { Order, OrderDocument, OrderSchema, OrderService } from "src/order";
+import { Podcast, PodcastSchema, PodcastService } from "src/podcast";
 import { Plan, PlanSchema, PlanService } from "src/plan";
 import { TagService, Tag, TagSchema } from "src/tag";
 import { TunedLLMService, TunedLLM, TunedLLMSchema } from "src/tuned-llm";
@@ -86,6 +87,7 @@ describe("AccessPolicyScheduleService", () => {
   let orderModel: Model<OrderDocument>;
   let planModel: Model<Plan>;
   let chatTopicModel: Model<ChatTopic>;
+  let podcastModel: Model<Podcast>;
   let userFigurineTokenModel: Model<UserFigurineToken>;
 
   beforeAll(async () => {
@@ -114,6 +116,7 @@ describe("AccessPolicyScheduleService", () => {
       ChatTopic.name,
       ChatTopicSchema,
     );
+    podcastModel = mongoConnection.model<Podcast>(Podcast.name, PodcastSchema);
     userFigurineTokenModel = mongoConnection.model<UserFigurineToken>(
       UserFigurineToken.name,
       UserFigurineTokenSchema,
@@ -178,6 +181,11 @@ describe("AccessPolicyScheduleService", () => {
         {
           provide: getModelToken(ChatTopic.name),
           useValue: chatTopicModel,
+        },
+        PodcastService,
+        {
+          provide: getModelToken(Podcast.name),
+          useValue: podcastModel,
         },
       ],
     }).compile();

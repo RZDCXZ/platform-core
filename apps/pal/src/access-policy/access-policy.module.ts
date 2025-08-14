@@ -6,6 +6,7 @@ import { AuthClientModule } from "src/auth-client";
 import { CharacterModule } from "src/character";
 import { ChatTopicModule } from "src/chat-topic";
 import { CRON_ACCESS_POLICY_SYNC } from "src/config/constants";
+import { PodcastModule } from "src/podcast";
 import {
   UserFigurineToken,
   UserFigurineTokenModule,
@@ -39,6 +40,7 @@ import {
     CharacterModule,
     VirtualDeviceModule,
     ChatTopicModule,
+    PodcastModule,
     BullModule.registerQueue({
       name: CRON_ACCESS_POLICY_SYNC,
     }),
