@@ -49,20 +49,29 @@ const useHook = () => {
     pathname.startsWith(routes.apps.snLookup.order.snList.path(order));
 
   const isDeviceGiftCardHistoryActive = (deviceGiftCardCode: string) =>
-    pathname === routes.apps.snLookup.deviceGiftCard.baseInfo.path(deviceGiftCardCode);
+    pathname ===
+    routes.apps.snLookup.deviceGiftCard.baseInfo.path(deviceGiftCardCode);
 
   const isAccountHistoryActive = (account: { phone: string; id: string }) =>
-    pathname.startsWith(routes.apps.snLookup.account.baseInfo.path(account.id));
+    pathname.startsWith(
+      routes.apps.snLookup.account.baseInfo.path(account.id),
+    ) || pathname.startsWith(routes.apps.snLookup.account.log.path(account.id));
+
   const isFigurineCardHistoryActive = (figurineCardCode: string) =>
-    pathname === routes.apps.snLookup.figurineCard.baseInfo.path(figurineCardCode);
+    pathname ===
+    routes.apps.snLookup.figurineCard.baseInfo.path(figurineCardCode);
   // 历史记录状态
   const [snHistory, setSnHistory] = useState<string[]>([]);
   const [orderHistory, setOrderHistory] = useState<string[]>([]);
-  const [deviceGiftCardHistory, setDeviceGiftCardHistory] = useState<string[]>([]);
+  const [deviceGiftCardHistory, setDeviceGiftCardHistory] = useState<string[]>(
+    [],
+  );
   const [accountHistory, setAccountHistory] = useState<
     { phone: string; id: string }[]
   >([]);
-  const [figurineCardCodeHistory, setFigurineCardCodeHistory] = useState<string[]>([]);
+  const [figurineCardCodeHistory, setFigurineCardCodeHistory] = useState<
+    string[]
+  >([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
   // 从本地存储加载历史记录
@@ -110,7 +119,13 @@ const useHook = () => {
       // 限制最多10条记录
       const limited = updated.slice(-10);
 
-      saveHistory(limited, orderHistory, deviceGiftCardHistory, accountHistory, figurineCardCodeHistory);
+      saveHistory(
+        limited,
+        orderHistory,
+        deviceGiftCardHistory,
+        accountHistory,
+        figurineCardCodeHistory,
+      );
       return limited;
     });
   };
@@ -125,7 +140,13 @@ const useHook = () => {
       // 限制最多10条记录
       const limited = updated.slice(-10);
 
-      saveHistory(snHistory, limited, deviceGiftCardHistory, accountHistory, figurineCardCodeHistory);
+      saveHistory(
+        snHistory,
+        limited,
+        deviceGiftCardHistory,
+        accountHistory,
+        figurineCardCodeHistory,
+      );
       return limited;
     });
   };
@@ -139,7 +160,13 @@ const useHook = () => {
       const updated = [...filtered, code];
       // 限制最多10条记录
       const limited = updated.slice(-10);
-      saveHistory(snHistory, orderHistory, deviceGiftCardHistory, accountHistory, limited);
+      saveHistory(
+        snHistory,
+        orderHistory,
+        deviceGiftCardHistory,
+        accountHistory,
+        limited,
+      );
       return limited;
     });
   };
@@ -153,7 +180,13 @@ const useHook = () => {
       // 限制最多10条记录
       const limited = updated.slice(-10);
 
-      saveHistory(snHistory, orderHistory, deviceGiftCardHistory, limited, figurineCardCodeHistory);
+      saveHistory(
+        snHistory,
+        orderHistory,
+        deviceGiftCardHistory,
+        limited,
+        figurineCardCodeHistory,
+      );
       return limited;
     });
   };
@@ -163,7 +196,13 @@ const useHook = () => {
     setSnHistory((prev) => {
       const filtered = prev?.filter((item) => item !== sn) || [];
 
-      saveHistory(filtered, orderHistory, deviceGiftCardHistory, accountHistory, figurineCardCodeHistory);
+      saveHistory(
+        filtered,
+        orderHistory,
+        deviceGiftCardHistory,
+        accountHistory,
+        figurineCardCodeHistory,
+      );
 
       return filtered;
     });
@@ -177,7 +216,13 @@ const useHook = () => {
     setOrderHistory((prev) => {
       const filtered = prev?.filter((item) => item !== order) || [];
 
-      saveHistory(snHistory, filtered, deviceGiftCardHistory, accountHistory, figurineCardCodeHistory);
+      saveHistory(
+        snHistory,
+        filtered,
+        deviceGiftCardHistory,
+        accountHistory,
+        figurineCardCodeHistory,
+      );
 
       return filtered;
     });
@@ -189,8 +234,15 @@ const useHook = () => {
   // 移除设备礼品卡码历史记录
   const removeDeviceGiftCardHistory = (deviceGiftCardCode: string) => {
     setDeviceGiftCardHistory((prev) => {
-      const filtered = prev?.filter((item) => item !== deviceGiftCardCode) || [];
-      saveHistory(snHistory, orderHistory, filtered, accountHistory, figurineCardCodeHistory);
+      const filtered =
+        prev?.filter((item) => item !== deviceGiftCardCode) || [];
+      saveHistory(
+        snHistory,
+        orderHistory,
+        filtered,
+        accountHistory,
+        figurineCardCodeHistory,
+      );
       return filtered;
     });
     if (isDeviceGiftCardHistoryActive(deviceGiftCardCode)) {
@@ -208,7 +260,13 @@ const useHook = () => {
       // 限制最多10条记录
       const limited = updated.slice(-10);
 
-      saveHistory(snHistory, orderHistory, deviceGiftCardHistory, accountHistory, limited);
+      saveHistory(
+        snHistory,
+        orderHistory,
+        deviceGiftCardHistory,
+        accountHistory,
+        limited,
+      );
       return limited;
     });
   };
@@ -218,7 +276,13 @@ const useHook = () => {
     setAccountHistory((prev) => {
       const filtered = prev?.filter((item) => item.id !== account.id) || [];
 
-      saveHistory(snHistory, orderHistory, deviceGiftCardHistory, filtered, figurineCardCodeHistory);
+      saveHistory(
+        snHistory,
+        orderHistory,
+        deviceGiftCardHistory,
+        filtered,
+        figurineCardCodeHistory,
+      );
 
       return filtered;
     });
@@ -230,7 +294,13 @@ const useHook = () => {
   const removeFigurineCardHistory = (figurineCardCode: string) => {
     setFigurineCardCodeHistory((prev) => {
       const filtered = prev?.filter((item) => item !== figurineCardCode) || [];
-      saveHistory(snHistory, orderHistory, deviceGiftCardHistory, accountHistory, filtered);
+      saveHistory(
+        snHistory,
+        orderHistory,
+        deviceGiftCardHistory,
+        accountHistory,
+        filtered,
+      );
       return filtered;
     });
     if (isFigurineCardHistoryActive(figurineCardCode)) {
