@@ -243,13 +243,24 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.dca:viewer",
   ],
   [permissions.dca.edit]: ["pt:hvv.dca:admin", "pt:hvv.dca:editor"],
-  [permissions.dlm.license.view]: ["pt:hvv.plms:admin", "pt:hvv.plms:editor", "pt:hvv.plms:viewer"],
-  [permissions.dlm.license.create]: ["pt:hvv.plms:admin"],
-  [permissions.dlm.license.delete]: ["pt:hvv.plms:admin"],
-  [permissions.dlm.license.download]: ["pt:hvv.plms:admin", "pt:hvv.plms:editor"],
-  [permissions.dlm.production.view]: ["pt:hvv.plms:admin", "pt:hvv.plms:editor", "pt:hvv.plms:viewer"],
-  [permissions.dlm.production.create]: ["pt:hvv.plms:admin"],
-  [permissions.dlm.production.download]: ["pt:hvv.plms:admin", "pt:hvv.plms:editor"],
+  [permissions.dlm.license.view]: [
+    "pt:hvv.dlm:admin",
+    "pt:hvv.dlm:editor",
+    "pt:hvv.dlm:viewer",
+  ],
+  [permissions.dlm.license.create]: ["pt:hvv.dlm:admin"],
+  [permissions.dlm.license.delete]: ["pt:hvv.dlm:admin"],
+  [permissions.dlm.license.download]: ["pt:hvv.dlm:admin", "pt:hvv.dlm:editor"],
+  [permissions.dlm.production.view]: [
+    "pt:hvv.dlm:admin",
+    "pt:hvv.dlm:editor",
+    "pt:hvv.dlm:viewer",
+  ],
+  [permissions.dlm.production.create]: ["pt:hvv.dlm:admin"],
+  [permissions.dlm.production.download]: [
+    "pt:hvv.dlm:admin",
+    "pt:hvv.dlm:editor",
+  ],
 };
 
 // 工具函数：根据角色列表获取权限列表

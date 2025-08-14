@@ -117,7 +117,7 @@ export const cookPortalWebsiteConfig = async () => {
       name: '设备入网管理',
       notes: 'Device License Management',
       appId: 'com.haivivi.device_license_management',
-      appPermId: 'hvv.plms',
+      appPermId: 'hvv.dlm',
       runParams: '/dlm/license',
       showInList: true,
     },
