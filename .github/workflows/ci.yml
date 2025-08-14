@@ -347,56 +347,56 @@ jobs:
             source .envrc
             ansible-playbook ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag.outputs.tag }}"
 
-  check-mock-cache:
-    needs: [deploy]
-    if: |
-      always() &&
-      github.event_name == 'pull_request' && 
-      needs.deploy.result == 'success'
-    runs-on: mock-env
-    outputs:
-      should-run: ${{ steps.check.outputs.should-run }}
-    steps:
-      - name: Check mock cache
-        id: cache-check
-        uses: actions/cache/restore@v4
-        with:
-          path: .github/mock-cache
-          key: mock-pr-${{ github.event.pull_request.number }}
+  # check-mock-cache:
+  #   needs: [deploy]
+  #   if: |
+  #     always() &&
+  #     github.event_name == 'pull_request' && 
+  #     needs.deploy.result == 'success'
+  #   runs-on: mock-env
+  #   outputs:
+  #     should-run: ${{ steps.check.outputs.should-run }}
+  #   steps:
+  #     - name: Check mock cache
+  #       id: cache-check
+  #       uses: actions/cache/restore@v4
+  #       with:
+  #         path: .github/mock-cache
+  #         key: mock-pr-${{ github.event.pull_request.number }}
       
-      - name: Set output and prepare cache
-        id: check
-        run: |
-          if [[ "${{ steps.cache-check.outputs.cache-hit }}" == "true" ]]; then
-            echo "should-run=false" >> $GITHUB_OUTPUT
-            echo "✅ Mock already executed for PR #${{ github.event.pull_request.number }}, skipping..."
-            echo "## Mock Status" >> $GITHUB_STEP_SUMMARY
-            echo "✅ Mock data already generated for this PR." >> $GITHUB_STEP_SUMMARY
-          else
-            echo "should-run=true" >> $GITHUB_OUTPUT
-            echo "📦 Mock not yet executed for PR #${{ github.event.pull_request.number }}, will run..."
-            # Create cache marker for first run
-            mkdir -p .github/mock-cache
-            echo "Mock scheduled for PR #${{ github.event.pull_request.number }} at $(date)" > .github/mock-cache/marker.txt
-          fi
+  #     - name: Set output and prepare cache
+  #       id: check
+  #       run: |
+  #         if [[ "${{ steps.cache-check.outputs.cache-hit }}" == "true" ]]; then
+  #           echo "should-run=false" >> $GITHUB_OUTPUT
+  #           echo "✅ Mock already executed for PR #${{ github.event.pull_request.number }}, skipping..."
+  #           echo "## Mock Status" >> $GITHUB_STEP_SUMMARY
+  #           echo "✅ Mock data already generated for this PR." >> $GITHUB_STEP_SUMMARY
+  #         else
+  #           echo "should-run=true" >> $GITHUB_OUTPUT
+  #           echo "📦 Mock not yet executed for PR #${{ github.event.pull_request.number }}, will run..."
+  #           # Create cache marker for first run
+  #           mkdir -p .github/mock-cache
+  #           echo "Mock scheduled for PR #${{ github.event.pull_request.number }} at $(date)" > .github/mock-cache/marker.txt
+  #         fi
       
-      - name: Save cache for first run
-        if: steps.check.outputs.should-run == 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: .github/mock-cache
-          key: mock-pr-${{ github.event.pull_request.number }}
+  #     - name: Save cache for first run
+  #       if: steps.check.outputs.should-run == 'true'
+  #       uses: actions/cache/save@v4
+  #       with:
+  #         path: .github/mock-cache
+  #         key: mock-pr-${{ github.event.pull_request.number }}
 
-  mock:
-    needs: [check-mock-cache, deploy]
-    if: |
-      always() &&
-      needs.check-mock-cache.outputs.should-run == 'true'
-    uses: ./.github/workflows/mock.yml
-    with:
-      endpoint: ${{ needs.deploy.outputs.api_endpoint }}
-      clear: false
-    secrets: inherit
+  # mock:
+  #   needs: [check-mock-cache, deploy]
+  #   if: |
+  #     always() &&
+  #     needs.check-mock-cache.outputs.should-run == 'true'
+  #   uses: ./.github/workflows/mock.yml
+  #   with:
+  #     endpoint: ${{ needs.deploy.outputs.api_endpoint }}
+  #     clear: false
+  #   secrets: inherit
 
   notify-deploy:
     needs: [deploy, mock]
