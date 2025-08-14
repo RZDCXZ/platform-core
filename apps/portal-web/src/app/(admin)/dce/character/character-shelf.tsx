@@ -131,6 +131,7 @@ export function CharacterShelf() {
       loading={loading}
       onSearch={handleSearch}
       // readOnly={true}
+      canCheckAll={false}
     />
   );
 }

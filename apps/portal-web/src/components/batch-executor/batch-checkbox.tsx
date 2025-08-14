@@ -36,6 +36,7 @@ export interface BatchCheckboxProps<T extends BatchCheckboxItem, R>
   onCancel?: () => void;
   onCompleted?: () => void;
   readOnly?: boolean; // 是否只读，true 时不允许执行
+  canCheckAll?: boolean; // 是否允许全选
   onSearch?: (keywords: string) => void;
   loading?: boolean;
   submitButtonText?: string;
@@ -55,6 +56,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
   submitButtonText = "确定",
   cancelButtonText = "取消",
   readOnly = false,
+  canCheckAll = true,
 }: BatchCheckboxProps<T, R>) {
   const [keywords, setKeywords] = useState<string>("");
   const [checkedOptions, setCheckedOptions] = useState<string[]>([]);
@@ -139,7 +141,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
             />
           </div>
 
-          {!readOnly && (
+          {!readOnly && canCheckAll && (
             <div className="flex flex-nowrap items-center gap-2 px-4 pt-5">
               <Checkbox
                 className="!ring-0"
