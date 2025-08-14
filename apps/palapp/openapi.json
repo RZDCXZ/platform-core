@@ -1,5 +1,5 @@
 {
-  "hash": "9111b748fa00041ee7c6eb76d3b72741f400a0ed46a2ff99aae4caf5c8ea6bf6",
+  "hash": "d7aa1757c96d5a1058983563ad13f4e9808b696e6d83c85ad78456cc68a7d51a",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -596,18 +596,6 @@
             "description": "类型",
             "schema": {
               "$ref": "#/components/schemas/CharacterType"
-            }
-          },
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
             }
           },
           {
@@ -2441,18 +2429,6 @@
         "description": "List chatTopics",
         "parameters": [
           {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
             "name": "_limit",
             "required": false,
             "in": "query",
@@ -3516,18 +3492,6 @@
         "summary": "",
         "description": "List voices",
         "parameters": [
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
           {
             "name": "_limit",
             "required": false,
