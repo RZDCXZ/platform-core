@@ -399,7 +399,7 @@ jobs:
   #   secrets: inherit
 
   notify-deploy:
-    needs: [deploy, mock]
+    needs: [deploy]
     if: |
       always() &&
       github.event_name == 'pull_request' &&
