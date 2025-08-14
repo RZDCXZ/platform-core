@@ -2852,10 +2852,6 @@ export type ListCharactersData = {
          */
         figurine?: boolean;
         /**
-         * 按id筛选
-         */
-        id?: Array<(string)>;
-        /**
          * 系列编码列表
          */
         series?: Array<(number)>;
@@ -3436,10 +3432,6 @@ export type GetChatTopicsData = {
          */
         createAt_lte?: Date;
         displayOrder_gt?: number;
-        /**
-         * 按id筛选
-         */
-        id?: Array<(string)>;
         title_like?: string;
         /**
          * 更新时间大于该时间
@@ -3802,10 +3794,6 @@ export type ListVoicesData = {
          */
         createAt_lte?: Date;
         displayOrder_gt?: number;
-        /**
-         * 按id筛选
-         */
-        id?: Array<(string)>;
         title_like?: string;
         /**
          * 更新时间大于该时间

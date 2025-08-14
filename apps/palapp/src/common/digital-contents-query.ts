@@ -10,6 +10,7 @@ const sortParams = toSortParams(["displayOrder"]);
 
 export class DigitalContentsQuery extends OmitType(QueryDto, [
   "_sort",
+  "id",
 ] as const) {
   /**
    * 标题 模糊查询
