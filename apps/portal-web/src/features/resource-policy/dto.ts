@@ -1,11 +1,10 @@
+import { ResourcePolicyPopulateFields, type ResourcePolicy } from "./types";
+
 import type {
   ResourcePolicy as BaseResourcePolicy,
   ResourcePolicyResourceType,
   ResourcePolicyScopeLevel,
 } from "@haivivi/portal-sdk-ts-fetch";
-
-// eslint-disable-next-line import/order
-import { type ResourcePolicy } from "./types";
 
 const ResourcePolicyScopeLevelText: Record<ResourcePolicyScopeLevel, string> = {
   PARTNER: "合作伙伴",
@@ -32,7 +31,7 @@ export const toResourcePolicyScopeLevelText = (
 ) => ResourcePolicyScopeLevelText[scopeLevel];
 
 export function toResourcePolicy(
-  resourcePolicy: BaseResourcePolicy,
+  resourcePolicy: BaseResourcePolicy & Partial<ResourcePolicyPopulateFields>,
 ): ResourcePolicy {
   return {
     scopeLevel: resourcePolicy.scopeLevel,
@@ -50,5 +49,11 @@ export function toResourcePolicy(
     updateAt: resourcePolicy.updateAt,
     createBy: resourcePolicy.createBy,
     updateBy: resourcePolicy.updateBy,
+    character: resourcePolicy.character,
+    deviceSeries: resourcePolicy.deviceSeries,
+    product: resourcePolicy.product,
+    reseller: resourcePolicy.reseller,
+    deviceSeller: resourcePolicy.deviceSeller,
+    deviceMfr: resourcePolicy.deviceMfr,
   };
 }

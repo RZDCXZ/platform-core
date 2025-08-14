@@ -1,3 +1,11 @@
+import type { Character } from "@haivivi/pal-sdk-ts-fetch";
+import type {
+  DeviceSeries,
+  Product,
+  Reseller,
+  DeviceSeller,
+  DeviceMfr,
+} from "@haivivi/pms-sdk-ts-fetch";
 import type {
   CreateResourcePolicyDto,
   Partner,
@@ -31,7 +39,20 @@ type ListResourcePolicyQuery = Partial<
   filters?: string;
 };
 
-interface ResourcePolicy {
+// 定义通用对象类型，表示从 SDK 返回的类型
+type PopulateObject = { [key: string]: unknown };
+
+// 定义 populate 字段的扩展类型
+export interface ResourcePolicyPopulateFields {
+  character?: Character | PopulateObject;
+  deviceSeries?: DeviceSeries | PopulateObject;
+  product?: Product | PopulateObject;
+  reseller?: Reseller | PopulateObject;
+  deviceSeller?: DeviceSeller | PopulateObject;
+  deviceMfr?: DeviceMfr | PopulateObject;
+}
+
+interface ResourcePolicy extends ResourcePolicyPopulateFields {
   scopeLevel: ResourcePolicyScopeLevel;
   resourceType: ResourcePolicyResourceType;
   displayName: string;
