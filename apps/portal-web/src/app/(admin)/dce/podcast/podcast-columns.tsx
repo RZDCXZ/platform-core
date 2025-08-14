@@ -1,0 +1,260 @@
+"use client";
+
+import { ShoppingCart, Trash2 } from "lucide-react";
+
+import {
+  createColumnHelper,
+  EditableCellInput,
+  EditableCellCombobox,
+  EditableCellTextarea,
+  type UpdateFieldDto,
+} from "@/components/data-table";
+import { FilePreview } from "@/components/file-preview";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
+import type { Podcast } from "@/features/podcast";
+import { PresetLabelKey } from "@/features/resource-label";
+
+import { editPodcastSchema } from "./schema";
+
+const columnHelper = createColumnHelper<Podcast>();
+
+export const getPodcastColumns = ({
+  tunedLlmOptions = [],
+  handleUpdate,
+  canDelete,
+  canEdit,
+}: {
+  tunedLlmOptions: { label: string; value: string }[];
+  handleUpdate: (props: UpdateFieldDto) => void;
+  canDelete: boolean;
+  canEdit: boolean;
+}) => {
+  const columns = [
+    columnHelper.accessor("title", {
+      id: "title",
+      header: "播客标题",
+      size: 300,
+      meta: { fixed: "left", tabs: ["base-info", "tech-info"] },
+      cell: ({ cell, row, table }) => (
+        <EditableCellInput
+          columnId="title"
+          rowIndex={row.index}
+          schema={editPodcastSchema.shape.title}
+          table={table}
+          updateField={handleUpdate}
+          value={cell.getValue()}
+        />
+      ),
+    }),
+    columnHelper.accessor("mediaAssets", {
+      id: "cover-preview",
+      header: "封面",
+      size: 60,
+      meta: { tabs: ["base-info"] },
+      cell: ({ row }) => {
+        const mediaAssets = row.original.mediaAssets?.cover;
+        const asset =
+          mediaAssets?.riv ||
+          mediaAssets?.mp4 ||
+          mediaAssets?.gif ||
+          mediaAssets?.image;
+
+        return (
+          <div>
+            {asset?.url ? (
+              <FilePreview
+                file={asset.url}
+                className="h-11 w-11 rounded"
+                objectFit="contain"
+              />
+            ) : (
+              <div className="text-foreground/35 flex size-[44px] items-center justify-center">
+                无
+              </div>
+            )}
+          </div>
+        );
+      },
+    }),
+    ...(canEdit
+      ? [
+          columnHelper.accessor("mediaAssets", {
+            id: "media-assets",
+            header: "多媒体资源",
+            size: 100,
+            meta: { tabs: ["base-info"] },
+            cell: ({ row, table }) => {
+              const mediaAssets = [
+                {
+                  label: "封面",
+                  field: "cover",
+                  mediaAssets: row.original.mediaAssets?.cover || {},
+                  presetLabelKeys: [PresetLabelKey.PODCAST_COVER],
+                },
+              ];
+
+              return (
+                <MediaAssetsEditCell
+                  dir="portal/podcast"
+                  mediaAssets={mediaAssets}
+                  id={row.original.id}
+                  row={row}
+                  table={table}
+                  hideView
+                  onUpdate={(data) => {
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
+                    const norm = (v: any) => (v == null || v === "" ? null : v);
+                    const coverUrl =
+                      data.mediaAssets?.cover?.gif?.url ||
+                      data.mediaAssets?.cover?.image?.url ||
+                      null;
+
+                    const oldCoverUrl =
+                      row.original.mediaAssets?.cover?.gif?.url ||
+                      row.original.mediaAssets?.cover?.image?.url ||
+                      null;
+
+                    const updateData: Record<string, unknown> = {
+                      mediaAssets: data.mediaAssets,
+                    };
+
+                    if (norm(coverUrl) !== norm(oldCoverUrl)) {
+                      updateData.coverImageUrl = coverUrl;
+                    }
+                    handleUpdate({
+                      rowIndex: row.index,
+                      columnId: "_batch",
+                      value: updateData,
+                    });
+                  }}
+                />
+              );
+            },
+          }),
+        ]
+      : []),
+    columnHelper.accessor("settings", {
+      id: "open-time",
+      header: "开放时间",
+      size: 168,
+      meta: { tabs: ["base-info"] },
+      cell: ({ row }) => {
+        const openTime = row.original.settings?.openTime;
+        if (!openTime?.start || !openTime?.end) {
+          return <span className="text-foreground/35">--</span>;
+        }
+        return (
+          <div className="text-sm">
+            {openTime.start} ～ {openTime.end}
+          </div>
+        );
+      },
+    }),
+    columnHelper.accessor("virtualDeviceCount", {
+      id: "virtual-device-count",
+      header: "虚拟设备数量",
+      size: 84,
+      meta: { tabs: ["base-info"] },
+      cell: ({ cell }) => <div>{cell.getValue() ?? 0}</div>,
+    }),
+    columnHelper.accessor("description", {
+      id: "description",
+      header: "播客简介",
+      size: 100,
+      meta: { tabs: ["base-info"] },
+      cell: ({ row, getValue, table }) => (
+        <EditableCellTextarea
+          columnId="description"
+          rowIndex={row.index}
+          schema={editPodcastSchema.shape.description}
+          title="播客简介"
+          table={table}
+          updateField={handleUpdate}
+          value={getValue()}
+        />
+      ),
+    }),
+    ...(canEdit || canDelete
+      ? [
+          columnHelper.display({
+            id: "actions-base",
+            header: "操作",
+            size: 76,
+            meta: { fixed: "right", tabs: ["base-info"] },
+            cell: ({ row: _row }) => (
+              <div className="inline-flex w-fit space-x-3">
+                {canEdit && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <ShoppingCart className="cursor-pointer" size={16} />
+                    </TooltipTrigger>
+                    <TooltipContent>上架于角色</TooltipContent>
+                  </Tooltip>
+                )}
+                {canDelete && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Trash2
+                        className="text-error/70 cursor-pointer"
+                        size={16}
+                      />
+                    </TooltipTrigger>
+                    <TooltipContent>删除</TooltipContent>
+                  </Tooltip>
+                )}
+              </div>
+            ),
+          }),
+        ]
+      : []),
+    columnHelper.accessor("tunedLLM", {
+      id: "tuned-llm",
+      header: "预训练大模型",
+      size: 384,
+      meta: { tabs: ["tech-info"] },
+      cell: ({ row, table }) => (
+        <EditableCellCombobox
+          columnId="tunedLLMId"
+          dataFieldName="tunedLLM"
+          editorProps={{
+            options: tunedLlmOptions,
+            classNames: "w-full text-sm",
+            placeholder: "请选择预训练大模型",
+            searchAble: true,
+          }}
+          rowIndex={row.index}
+          schema={editPodcastSchema.shape.tunedLLMId}
+          table={table}
+          updateField={handleUpdate}
+          valueTransformForTable={(value: unknown) =>
+            value ? { id: value } : null
+          }
+          value={row.original.tunedLLM?.id}
+        />
+      ),
+    }),
+    columnHelper.accessor("prompt", {
+      id: "prompt",
+      header: "提示词",
+      meta: { tabs: ["tech-info"] },
+      cell: ({ row, getValue, table }) => (
+        <EditableCellTextarea
+          columnId="prompt"
+          rowIndex={row.index}
+          schema={editPodcastSchema.shape.prompt}
+          title="提示词"
+          table={table}
+          updateField={handleUpdate}
+          value={getValue()}
+        />
+      ),
+    }),
+  ];
+
+  return columns;
+};

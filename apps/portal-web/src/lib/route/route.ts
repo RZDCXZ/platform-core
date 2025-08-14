@@ -139,6 +139,12 @@ export const routes = {
           permissions: [permissions.dce.view],
         },
       },
+      podcast: {
+        index: {
+          path: "/dce/podcast",
+          permissions: [permissions.dce.view],
+        },
+      },
     },
     dsppm: {
       index: {

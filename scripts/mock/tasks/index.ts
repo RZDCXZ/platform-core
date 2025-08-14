@@ -14,6 +14,7 @@ import { cookJudyHopps } from "./pal/character/judy";
 import { cookPeppaPig } from "./pal/character/peppa-pig";
 import { cookStockExpert } from "./pal/character/stock-expert";
 import { cookChatTopics } from "./pal/chat-topics";
+import { cookPodcasts } from "./pal/podcast";
 import { cookDevices } from "./pms/device";
 import { cookDeviceAuth } from "./pal/device-auth";
 import { cookDeviceGiftCards } from "./pal/device-gift-card";
@@ -207,6 +208,11 @@ export const taskList: TaskType[] = [
     id: "init-chat-topics",
     name: "初始化聊天主题",
     handle: cookChatTopics,
+  },
+  {
+    id: "init-podcasts",
+    name: "初始化播客",
+    handle: cookPodcasts,
   },
   {
     id: "init-figurine",
