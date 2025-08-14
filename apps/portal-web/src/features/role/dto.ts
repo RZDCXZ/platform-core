@@ -51,7 +51,7 @@ export const ptAppTextList = [
     text: "数字内容评审",
   },
   {
-    value: "hvv.plms",
+    value: "hvv.dlm",
     text: "设备入网管理",
   },
   {
