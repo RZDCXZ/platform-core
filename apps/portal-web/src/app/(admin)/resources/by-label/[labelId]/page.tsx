@@ -27,7 +27,11 @@ const toQuery = (
   partnerId: string,
   labelId: string,
 ): ListResourceQuery => {
-  const { limit, offset } = parsePaginationParams(searchParams);
+  const paramsWithDefault = {
+    ...searchParams,
+    pageSize: searchParams.pageSize ? searchParams.pageSize : "50",
+  };
+  const { limit, offset } = parsePaginationParams(paramsWithDefault);
   return {
     offset,
     limit,

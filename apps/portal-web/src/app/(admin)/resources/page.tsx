@@ -22,7 +22,12 @@ const toQuery = (
   searchParams: SearchParamsType,
   partnerId: string,
 ): ListResourceQuery => {
-  const { limit, offset } = parsePaginationParams(searchParams);
+  const paramsWithDefault = {
+    ...searchParams,
+    pageSize: searchParams.pageSize ? searchParams.pageSize : "50",
+  };
+  const { limit, offset } = parsePaginationParams(paramsWithDefault);
+
   return {
     offset,
     limit,
@@ -41,6 +46,7 @@ async function ResourceListPage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
+
   const { data: resultData } = await getPartnerByCurrentUser();
   if (!resultData) {
     return notFound();
