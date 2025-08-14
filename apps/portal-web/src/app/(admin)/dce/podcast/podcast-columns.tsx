@@ -9,6 +9,7 @@ import {
   EditableCellTextarea,
   type UpdateFieldDto,
 } from "@/components/data-table";
+import { EditableCellTimeRangePicker } from "@/components/data-table/editable-cells/editable-cell-time-range-picker";
 import { FilePreview } from "@/components/file-preview";
 import {
   Tooltip,
@@ -19,18 +20,20 @@ import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-ass
 import type { Podcast } from "@/features/podcast";
 import { PresetLabelKey } from "@/features/resource-label";
 
-import { editPodcastSchema } from "./schema";
+import { editPodcastSchema, timeRangeSchema } from "./schema";
 
 const columnHelper = createColumnHelper<Podcast>();
 
 export const getPodcastColumns = ({
   tunedLlmOptions = [],
   handleUpdate,
+  handleDeletePodcast,
   canDelete,
   canEdit,
 }: {
   tunedLlmOptions: { label: string; value: string }[];
   handleUpdate: (props: UpdateFieldDto) => void;
+  handleDeletePodcast: (podcastId: string, podcastTitle: string) => void;
   canDelete: boolean;
   canEdit: boolean;
 }) => {
@@ -66,17 +69,15 @@ export const getPodcastColumns = ({
 
         return (
           <div>
-            {asset?.url ? (
-              <FilePreview
-                file={asset.url}
-                className="h-11 w-11 rounded"
-                objectFit="contain"
-              />
-            ) : (
-              <div className="text-foreground/35 flex size-[44px] items-center justify-center">
-                无
-              </div>
-            )}
+            <div className="flex items-center justify-center">
+              {asset?.url ? (
+                <FilePreview file={asset.url} className="rounded" />
+              ) : (
+                <div className="text-foreground/35 flex size-[44px] items-center justify-center">
+                  无
+                </div>
+              )}
+            </div>
           </div>
         );
       },
@@ -143,17 +144,16 @@ export const getPodcastColumns = ({
       header: "开放时间",
       size: 168,
       meta: { tabs: ["base-info"] },
-      cell: ({ row }) => {
-        const openTime = row.original.settings?.openTime;
-        if (!openTime?.start || !openTime?.end) {
-          return <span className="text-foreground/35">--</span>;
-        }
-        return (
-          <div className="text-sm">
-            {openTime.start} ～ {openTime.end}
-          </div>
-        );
-      },
+      cell: ({ row, table }) => (
+        <EditableCellTimeRangePicker
+          columnId="settings.openTime"
+          rowIndex={row.index}
+          schema={timeRangeSchema.optional()}
+          table={table}
+          updateField={handleUpdate}
+          value={row.original.settings?.openTime}
+        />
+      ),
     }),
     columnHelper.accessor("virtualDeviceCount", {
       id: "virtual-device-count",
@@ -186,7 +186,7 @@ export const getPodcastColumns = ({
             header: "操作",
             size: 76,
             meta: { fixed: "right", tabs: ["base-info"] },
-            cell: ({ row: _row }) => (
+            cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-3">
                 {canEdit && (
                   <Tooltip>
@@ -202,6 +202,12 @@ export const getPodcastColumns = ({
                       <Trash2
                         className="text-error/70 cursor-pointer"
                         size={16}
+                        onClick={() =>
+                          handleDeletePodcast(
+                            row.original.id,
+                            row.original.title,
+                          )
+                        }
                       />
                     </TooltipTrigger>
                     <TooltipContent>删除</TooltipContent>

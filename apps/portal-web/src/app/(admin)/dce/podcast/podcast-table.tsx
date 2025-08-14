@@ -23,6 +23,7 @@ export function PodcastTable() {
     canDelete,
     tunedLlmOptions,
     handleUpdate,
+    handleDeletePodcast,
     currentTab,
   } = usePodcast();
 
@@ -31,10 +32,11 @@ export function PodcastTable() {
       getPodcastColumns({
         tunedLlmOptions,
         handleUpdate,
+        handleDeletePodcast,
         canEdit,
         canDelete,
       }),
-    [tunedLlmOptions, canEdit, canDelete, handleUpdate],
+    [tunedLlmOptions, canEdit, canDelete, handleUpdate, handleDeletePodcast],
   );
 
   const columnVisibility = useMemo(() => {

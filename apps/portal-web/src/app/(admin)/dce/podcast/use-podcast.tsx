@@ -1,7 +1,9 @@
 "use client";
 
+import { lodash } from "@repo/ts-utils/lodash";
 import { useEffect, useMemo, useState } from "react";
 
+import type { UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import { type TunedLLM } from "@/features/character";
 import type { Podcast } from "@/features/podcast";
@@ -9,6 +11,8 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
 import { checkPermission, permissions } from "@/lib/route";
+
+import { updatePodcastAction } from "./action";
 
 interface HookProp {
   pageSize: number;
@@ -30,7 +34,13 @@ const useHook = ({
   currentTab,
 }: HookProp) => {
   const toaster = useToast();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deletingPodcast, setDeletingPodcast] = useState<{
+    id: string;
+    title: string;
+  } | null>(null);
   const [canEdit, setCanEdit] = useState<boolean>(false);
   const [canView, setCanView] = useState<boolean>(false);
   const [canDelete, setCanDelete] = useState<boolean>(false);
@@ -58,7 +68,41 @@ const useHook = ({
     [tunedLlms],
   );
 
-  const handleUpdate = () => {};
+  const handleUpdate = async ({
+    rowIndex,
+    columnId,
+    value,
+  }: UpdateFieldDto) => {
+    setIsLoading(true);
+    const _podcast = podcasts[rowIndex];
+    try {
+      let updatePayload: Record<string, unknown>;
+
+      if (columnId === "_batch") {
+        updatePayload = value as Record<string, unknown>;
+      } else {
+        // 使用 lodash.set 处理嵌套字段更新
+        updatePayload = {};
+        lodash.set(updatePayload, columnId, value);
+      }
+
+      const response = await updatePodcastAction(_podcast.id, updatePayload);
+      if (response.success) {
+        toaster.success("播客列表更新成功");
+      } else {
+        toaster.error(response.message || "播客列表更新失败");
+      }
+    } catch {
+      toaster.error("更新失败，请重试");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleDeletePodcast = (podcastId: string, podcastTitle: string) => {
+    setDeletingPodcast({ id: podcastId, title: podcastTitle });
+    setShowDeleteModal(true);
+  };
 
   const {
     state: { user },
@@ -91,8 +135,13 @@ const useHook = ({
     handleSortChange,
     handlePageChange,
     handleUpdate,
+    handleDeletePodcast,
     showCreateModal,
     setShowCreateModal,
+    showDeleteModal,
+    setShowDeleteModal,
+    deletingPodcast,
+    setDeletingPodcast,
     canEdit,
     canView,
     canDelete,
@@ -102,6 +151,7 @@ const useHook = ({
     reset,
     currentTab,
     toaster,
+    isLoading,
   };
 };
 

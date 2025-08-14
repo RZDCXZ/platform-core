@@ -8,6 +8,7 @@ import { type SearchParamsType } from "@/types/search";
 
 import { listAllPodcasts, listAllTunedLlm } from "./action";
 import { CreatePodcastModal } from "./create-podcast";
+import { DeletePodcastModal } from "./delete-podcast";
 import { PodcastTable } from "./podcast-table";
 import { PodcastProvider } from "./use-podcast";
 
@@ -68,6 +69,7 @@ export default async function PodcastPage(props: {
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <PodcastTable />
           <CreatePodcastModal />
+          <DeletePodcastModal />
         </div>
       </PodcastProvider>
     </div>

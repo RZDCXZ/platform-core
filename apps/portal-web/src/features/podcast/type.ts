@@ -78,3 +78,13 @@ export interface CreatePodcastDto {
   virtualDeviceCount?: number;
   tunedLLMId?: string;
 }
+
+export interface UpdatePodcastDto {
+  title?: string;
+  description?: string;
+  mediaAssets?: PodcastMediaAssets;
+  settings?: PodcastSetting;
+  prompt?: string;
+  virtualDeviceCount?: number;
+  tunedLLMId?: string;
+}

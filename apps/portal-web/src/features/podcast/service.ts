@@ -6,7 +6,12 @@ import { IResponsePaginated } from "@/types/actions";
 
 import { toPodcast } from "./dto";
 
-import type { CreatePodcastDto, listPodcastQuery, Podcast } from "./type";
+import type {
+  CreatePodcastDto,
+  listPodcastQuery,
+  Podcast,
+  UpdatePodcastDto,
+} from "./type";
 
 export async function listPodcast(
   query: listPodcastQuery = {},
@@ -34,4 +39,26 @@ export async function createPodcast(
     body: podcast,
   });
   return toPodcast(res.data);
+}
+
+export async function updatePodcast(
+  podcast: UpdatePodcastDto,
+  podcastId: string,
+): Promise<Podcast> {
+  const res = await pal.updatePodcast({
+    body: podcast,
+    path: {
+      podcastId,
+    },
+  });
+  return toPodcast(res.data);
+}
+
+export async function deletePodcast(podcastId: string): Promise<void> {
+  const res = await pal.deletePodcast({
+    path: {
+      podcastId,
+    },
+  });
+  return res.data;
 }

@@ -12,6 +12,7 @@ import { EditableCellCombobox } from "./editable-cells/editable-cell-combobox";
 import { EditableCellCustomForm } from "./editable-cells/editable-cell-custom-form";
 import { EditableCellInput } from "./editable-cells/editable-cell-input";
 import { EditableCellTextarea } from "./editable-cells/editable-cell-textarea";
+import { EditableCellTimeRangePicker } from "./editable-cells/editable-cell-time-range-picker";
 import { EditableCellUpload } from "./editable-cells/editable-cell-upload";
 import { useFieldValidator } from "./editable-cells/use-field-validator";
 
@@ -29,6 +30,7 @@ export {
   useFieldValidator,
   EditableCellUpload,
   EditableCellTextarea,
+  EditableCellTimeRangePicker,
   EditableCellColorPicker,
   EditableCellCustomForm,
 };
