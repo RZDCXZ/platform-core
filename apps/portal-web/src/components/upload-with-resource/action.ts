@@ -26,12 +26,13 @@ interface SyncResourceParams {
 /**
  * 处理标签逻辑 - 查找现有标签并创建缺失的标签
  */
-async function processLabels(labelKeys: string[], partnerId: string): Promise<string[]> {
+async function processLabels(
+  labelKeys: string[],
+  partnerId: string,
+): Promise<string[]> {
   if (!labelKeys || labelKeys.length === 0) return [];
 
-  const presetLabelKeys = labelKeys
-    .map((key) => key.trim())
-    .filter(Boolean);
+  const presetLabelKeys = labelKeys.map((key) => key.trim()).filter(Boolean);
 
   if (presetLabelKeys.length === 0) return [];
 
@@ -42,9 +43,7 @@ async function processLabels(labelKeys: string[], partnerId: string): Promise<st
     key: presetLabelKeys,
   });
 
-  const existingKeys = lodash.uniq(
-    existingLabels.map((label) => label.key),
-  );
+  const existingKeys = lodash.uniq(existingLabels.map((label) => label.key));
   const missingKeys = presetLabelKeys.filter(
     (key) => !existingKeys.includes(key),
   );

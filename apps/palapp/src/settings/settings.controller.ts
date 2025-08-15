@@ -1,6 +1,5 @@
 import { Controller, Get, Param } from "@nestjs/common";
 import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
-
 import { Public } from "@repo/shared-module/common/metadata";
 
 import { GearSettings } from "./entities/gear-settings.entity";

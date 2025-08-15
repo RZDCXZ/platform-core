@@ -7,6 +7,8 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { Connection, Types } from "mongoose";
+import request from "supertest";
+
 import {
   AccessControlModule,
   PalappAccessControlGuard,
@@ -16,7 +18,6 @@ import { AuthClientModule } from "src/auth-client";
 import { settings } from "src/config";
 import { SettingsModule } from "src/settings/settings.module";
 import { VirtualDeviceModule } from "src/virtual-device";
-import request from "supertest";
 
 describe("Access control (e2e)", () => {
   let app: INestApplication;

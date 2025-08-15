@@ -1,10 +1,10 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
+import { CharacterBaseDoc } from "@repo/shared-module/character/entities/character.entity";
 import { IsMongoId, IsOptional, IsString } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { CharacterBaseDoc } from "@repo/shared-module/character/entities/character.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";

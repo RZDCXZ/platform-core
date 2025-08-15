@@ -13,6 +13,9 @@ module.exports = {
   // 是否使用 tab 缩进（false 表示使用空格）
   useTabs: false,
 
+  // 每行最大字符数
+  printWidth: 80,
+
   // 尾随逗号：在对象、数组、函数参数中是否保留最后一个逗号
   trailingComma: "all", // 可选值："none"、"es5"、"all"
 

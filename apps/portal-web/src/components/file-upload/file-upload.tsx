@@ -148,120 +148,141 @@ function FileUpload({
   }, [defaultFiles, defaultFilesKey]);
 
   // 处理上传完成回调
-  const handleUploadDone = useMemo(() => (files: UploadFile[]) => {
-    // 触发主组件回调
-    onUploadDone?.(files);
+  const handleUploadDone = useMemo(
+    () => (files: UploadFile[]) => {
+      // 触发主组件回调
+      onUploadDone?.(files);
 
-    // 触发插件回调
-    plugins.forEach(plugin => {
-      if (plugin.onUploadDone) {
-        try {
-          plugin.onUploadDone(files);
-        } catch (error) {
-          console.error(`Plugin ${plugin.name} onUploadDone failed:`, error);
+      // 触发插件回调
+      plugins.forEach((plugin) => {
+        if (plugin.onUploadDone) {
+          try {
+            plugin.onUploadDone(files);
+          } catch (error) {
+            console.error(`Plugin ${plugin.name} onUploadDone failed:`, error);
+          }
         }
-      }
-    });
-  }, [onUploadDone, plugins]);
+      });
+    },
+    [onUploadDone, plugins],
+  );
 
   // 创建插件上下文
-  const pluginContext = useMemo(() => ({
-    appendFiles: async (files: (string | UploadFile)[]) => {
-      const uploadFiles = await Promise.all(files.map(async file => {
-        // 如果是 url 则转换成 UploadFile
-        const uploadFile = typeof file === "string"
-          ? await UrlFileInfoResolver.resolveFromUrl(file)
-          : file;
+  const pluginContext = useMemo(
+    () => ({
+      appendFiles: async (files: (string | UploadFile)[]) => {
+        const uploadFiles = await Promise.all(
+          files.map(async (file) => {
+            // 如果是 url 则转换成 UploadFile
+            const uploadFile =
+              typeof file === "string"
+                ? await UrlFileInfoResolver.resolveFromUrl(file)
+                : file;
 
-        const name = uploadFile.name || uploadFile.url.split("/").pop() || "未知文件";
-        const id = getFileNameUUID();
+            const name =
+              uploadFile.name || uploadFile.url.split("/").pop() || "未知文件";
+            const id = getFileNameUUID();
 
-        return {
-          id,
-          name,
-          url: uploadFile.url,
-          progress: [100],
-          success: true,
-          state: FILE_STATES.FINISHED,
-          mimeType: uploadFile.mimeType || "",
-          extension: uploadFile.extension || (name.split(".").pop() || ""),
-          size: uploadFile.size || 0,
-          nameWithoutExtension: uploadFile.nameWithoutExtension || name.split(".").slice(0, -1).join("."),
-          hash: uploadFile.hash,
-        };
-      }));
+            return {
+              id,
+              name,
+              url: uploadFile.url,
+              progress: [100],
+              success: true,
+              state: FILE_STATES.FINISHED,
+              mimeType: uploadFile.mimeType || "",
+              extension: uploadFile.extension || name.split(".").pop() || "",
+              size: uploadFile.size || 0,
+              nameWithoutExtension:
+                uploadFile.nameWithoutExtension ||
+                name.split(".").slice(0, -1).join("."),
+              hash: uploadFile.hash,
+            };
+          }),
+        );
 
-      setUploads(prev => {
-        const currentEntries = Object.entries(prev);
-        const totalFiles = currentEntries.length + uploadFiles.length;
+        setUploads((prev) => {
+          const currentEntries = Object.entries(prev);
+          const totalFiles = currentEntries.length + uploadFiles.length;
 
-        // 如果超出 maxFiles 限制，只保留需要的数量
-        const remainingEntries = totalFiles > maxFiles
-          ? currentEntries.slice(totalFiles - maxFiles)
-          : currentEntries;
+          // 如果超出 maxFiles 限制，只保留需要的数量
+          const remainingEntries =
+            totalFiles > maxFiles
+              ? currentEntries.slice(totalFiles - maxFiles)
+              : currentEntries;
 
-        const newUploads = Object.fromEntries(remainingEntries);
+          const newUploads = Object.fromEntries(remainingEntries);
 
-        // 添加新文件
-        uploadFiles.forEach(file => {
-          newUploads[file.id] = file;
+          // 添加新文件
+          uploadFiles.forEach((file) => {
+            newUploads[file.id] = file;
+          });
+
+          return newUploads;
         });
 
-        return newUploads;
-      });
+        // 触发 onUploadDone 回调
+        if (uploadFiles.length > 0) {
+          const successFiles = uploadFiles
+            .filter((file) => file.success && file.url)
+            .map((file) => ({
+              url: file.url!,
+              name: file.name,
+              mimeType: file.mimeType,
+              extension: file.extension,
+              size: file.size,
+              nameWithoutExtension: file.nameWithoutExtension,
+              hash: file.hash,
+            }));
 
-      // 触发 onUploadDone 回调
-      if (uploadFiles.length > 0) {
-        const successFiles = uploadFiles
-          .filter(file => file.success && file.url)
-          .map(file => ({
-            url: file.url!,
-            name: file.name,
-            mimeType: file.mimeType,
-            extension: file.extension,
-            size: file.size,
-            nameWithoutExtension: file.nameWithoutExtension,
-            hash: file.hash,
-          }));
-
-        if (successFiles.length > 0) {
-          handleUploadDone(successFiles);
+          if (successFiles.length > 0) {
+            handleUploadDone(successFiles);
+          }
         }
-      }
-    },
-    currentFiles: Object.values(uploads).map(upload => ({
-      name: upload.name,
-      nameWithoutExtension: upload.nameWithoutExtension,
-      url: upload.url || "",
-      mimeType: upload.mimeType,
-      extension: upload.extension,
-      size: upload.size,
-      hash: upload.hash,
-    })),
-  }), [handleUploadDone, maxFiles, uploads]);
+      },
+      currentFiles: Object.values(uploads).map((upload) => ({
+        name: upload.name,
+        nameWithoutExtension: upload.nameWithoutExtension,
+        url: upload.url || "",
+        mimeType: upload.mimeType,
+        extension: upload.extension,
+        size: upload.size,
+        hash: upload.hash,
+      })),
+    }),
+    [handleUploadDone, maxFiles, uploads],
+  );
 
   // 生成插件 actions
   const pluginActions = useMemo(() => {
     if (!plugins.length) return [];
 
-    return plugins.flatMap(plugin => {
+    return plugins.flatMap((plugin) => {
       try {
         return plugin.actions
-          .filter(action => !action.shouldShow || action.shouldShow(pluginContext))
+          .filter(
+            (action) => !action.shouldShow || action.shouldShow(pluginContext),
+          )
           .sort((a, b) => (a.displayOrder || 999) - (b.displayOrder || 999))
-          .map(action => ({
+          .map((action) => ({
             label: action.label,
             icon: action.icon,
             onClick: () => {
               try {
                 action.execute(pluginContext);
               } catch (error) {
-                console.error(`Plugin action ${action.name} execution failed:`, error);
+                console.error(
+                  `Plugin action ${action.name} execution failed:`,
+                  error,
+                );
               }
             },
           }));
       } catch (error) {
-        console.error(`Plugin ${plugin.name} failed to process actions:`, error);
+        console.error(
+          `Plugin ${plugin.name} failed to process actions:`,
+          error,
+        );
         return [];
       }
     });

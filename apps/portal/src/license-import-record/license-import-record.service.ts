@@ -19,7 +19,9 @@ export class LicenseImportRecordService {
     private readonly LicenseImportRecordModel: Model<LicenseImportRecordDocument>,
   ) {}
 
-  create(createDto: CreateLicenseImportRecordDto): Promise<LicenseImportRecordDocument> {
+  create(
+    createDto: CreateLicenseImportRecordDto,
+  ): Promise<LicenseImportRecordDocument> {
     const createdRecord = new this.LicenseImportRecordModel(createDto);
     return createdRecord.save();
   }
@@ -29,13 +31,10 @@ export class LicenseImportRecordService {
     return this.LicenseImportRecordModel.countDocuments(filter).exec();
   }
 
-  list(query: ListLicenseImportRecordQuery): Promise<LicenseImportRecordDocument[]> {
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(query);
+  list(
+    query: ListLicenseImportRecordQuery,
+  ): Promise<LicenseImportRecordDocument[]> {
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.LicenseImportRecordModel.find(filter)
       .sort(sort)
       .skip(offset)

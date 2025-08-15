@@ -1,10 +1,10 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import { ListAchievementTypeQuery } from "@repo/shared-module/achievement-type/dto/list-achievement-type.dto";
 import { Model } from "mongoose";
 
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { ListAchievementTypeQuery } from "@repo/shared-module/achievement-type/dto/list-achievement-type.dto";
 import { CreateAchievementTypeDto } from "./dto/create-achievement-type.dto";
 import { UpdateAchievementTypeDto } from "./dto/update-achievement-type.dto";
 import {

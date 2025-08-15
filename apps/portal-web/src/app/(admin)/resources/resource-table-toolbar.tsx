@@ -25,7 +25,7 @@ interface ResourceTopicTableToolbarProps {
 
 export function ResourceTableToolbar({
   pagination,
-  labelId
+  labelId,
 }: ResourceTopicTableToolbarProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -67,9 +67,7 @@ export function ResourceTableToolbar({
           </Tooltip>
         </div>
 
-        <PermissionGuard
-          requiredPermissions={[permissions.resource.create]}
-        >
+        <PermissionGuard requiredPermissions={[permissions.resource.create]}>
           <Button
             className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
             variant="outline"
@@ -83,9 +81,18 @@ export function ResourceTableToolbar({
           </Button>
         </PermissionGuard>
         <PermissionGuard
-          requiredPermissions={routes.apps.resource.bulkCreateResource.permissions}
+          requiredPermissions={
+            routes.apps.resource.bulkCreateResource.permissions
+          }
         >
-          <Link aria-label="Create resource link" href={labelId ? `${routes.apps.resourceLabels.bulkCreateResource.path(labelId)}` : routes.apps.resource.bulkCreateResource.path}>
+          <Link
+            aria-label="Create resource link"
+            href={
+              labelId
+                ? `${routes.apps.resourceLabels.bulkCreateResource.path(labelId)}`
+                : routes.apps.resource.bulkCreateResource.path
+            }
+          >
             <Button
               className="py-1.5! leading-[18px]hidden h-8 gap-1.5 rounded-lg bg-transparent text-xs md:flex"
               variant="outline"

@@ -2,8 +2,8 @@ import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { Podcast, PodcastSchema } from "./entities/podcast.entity";
-import { PodcastService } from "./podcast.service";
 import { PodcastController } from "./podcast.controller";
+import { PodcastService } from "./podcast.service";
 
 @Module({
   imports: [

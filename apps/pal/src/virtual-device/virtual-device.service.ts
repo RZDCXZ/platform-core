@@ -11,9 +11,10 @@ import {
 } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
+import { randomDigits } from "@repo/ts-utils/helpers";
 import { lodash } from "@repo/ts-utils/lodash";
-import { Model } from "mongoose";
 import { isMongoId } from "class-validator";
+import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { settings } from "src/config";
@@ -30,7 +31,6 @@ import { PlanChannel, PlanService } from "src/plan";
 import { UserService } from "src/user";
 import { PalUser } from "src/user/entities/user.entity";
 
-import { randomDigits } from "@repo/ts-utils/helpers";
 import { AddVdFamilyMemberDto } from "./dto/add-family-member.dto";
 import { BindVirtualDeviceDto } from "./dto/bind-virtual-device.dto";
 import { CreateVirtualDeviceDto } from "./dto/create-virtual-device.dto";
@@ -101,7 +101,7 @@ export class VirtualDeviceService {
         if (error.code === 11000) {
           virtualDevice = undefined;
           attempts++;
-          console.warn(`Duplicate digitalId detected, retrying...`);
+          console.warn("Duplicate digitalId detected, retrying...");
           continue;
         }
         throw error;
@@ -152,7 +152,9 @@ export class VirtualDeviceService {
     return this.virtualDeviceModel.findById(id).exec();
   }
 
-  async getByIdOrDigitalId(searchCriteria: string): Promise<VirtualDeviceDocument> {
+  async getByIdOrDigitalId(
+    searchCriteria: string,
+  ): Promise<VirtualDeviceDocument> {
     if (isMongoId(searchCriteria)) {
       return this.get(searchCriteria);
     } else {

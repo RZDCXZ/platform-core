@@ -4,12 +4,10 @@ import { IsMongoId, IsNotEmpty } from "class-validator";
 
 import { LicenseImportRecordDoc } from "../entities/license-import-record.entity";
 
-export class CreateLicenseImportRecordDto extends OmitType(LicenseImportRecordDoc, [
-  "partner",
-  "status",
-  "result",
-  "log",
-]) {
+export class CreateLicenseImportRecordDto extends OmitType(
+  LicenseImportRecordDoc,
+  ["partner", "status", "result", "log"],
+) {
   /**
    * 合作伙伴ID
    */

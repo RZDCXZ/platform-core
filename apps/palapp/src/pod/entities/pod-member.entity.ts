@@ -6,28 +6,27 @@ import {
 } from "@haivivi/pal-sdk-ts-fetch";
 import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
 import {
-  IsEnum,
-  IsMongoId,
-  IsNotEmpty,
-  IsOptional,
-} from "class-validator";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
-
-import { MongoEntity } from "src/mongo";
-import { PalAppPod } from "./pod.entity";
-import { PalAppVirtualDevice } from "src/virtual-device/entities/virtual-device.entity";
-
-import { PodMemberDoc as PodMemberBaseDoc } from "@repo/shared-module/pod/entities/pod-member.entity";
-
-import {
   ApprovalStatus as ApprovalStatusEnum,
   MemberStatus as MemberStatusEnum,
   MemberRole as MemberRoleEnum,
 } from "@repo/shared-module/pod/entities/enums";
+import { PodMemberDoc as PodMemberBaseDoc } from "@repo/shared-module/pod/entities/pod-member.entity";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { IsEnum, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
+
+import { MongoEntity } from "src/mongo";
+import { PalAppVirtualDevice } from "src/virtual-device/entities/virtual-device.entity";
+
+import { PalAppPod } from "./pod.entity";
 
 export { ApprovalStatusEnum, MemberStatusEnum, MemberRoleEnum };
 
-export class PalAppPodMemberDoc extends OmitType(PodMemberBaseDoc, ['userStatus', 'podStatus', 'status', 'role'] as const) {
+export class PalAppPodMemberDoc extends OmitType(PodMemberBaseDoc, [
+  "userStatus",
+  "podStatus",
+  "status",
+  "role",
+] as const) {
   /**
    * 用户状态
    */
@@ -103,14 +102,19 @@ export class PalAppPodMemberDoc extends OmitType(PodMemberBaseDoc, ['userStatus'
   inviter?: PalAppVirtualDevice;
 }
 
-export class PalAppPodMember extends IntersectionType(PalAppPodMemberDoc, MongoEntity) {
+export class PalAppPodMember extends IntersectionType(
+  PalAppPodMemberDoc,
+  MongoEntity,
+) {
   static transToInstance(podMember: PodMemberType) {
     if (!podMember) return null;
     const palAppPodMember = new PalAppPodMember();
     palAppPodMember.createAt = podMember.createAt;
     palAppPodMember.createBy = podMember.createBy;
     palAppPodMember.id = podMember.id;
-    palAppPodMember.pod = podMember.pod ? PalAppPod.transToInstance(podMember.pod) : undefined;
+    palAppPodMember.pod = podMember.pod
+      ? PalAppPod.transToInstance(podMember.pod)
+      : undefined;
     palAppPodMember.virtualDevice = podMember.virtualDevice
       ? PalAppVirtualDevice.transToInstance(podMember.virtualDevice)
       : undefined;

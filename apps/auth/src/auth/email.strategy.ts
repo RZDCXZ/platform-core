@@ -4,6 +4,7 @@ import {
   UnauthorizedException,
 } from "@nestjs/common";
 import { PassportStrategy } from "@nestjs/passport";
+import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { lodash } from "@repo/ts-utils/lodash";
 import { validateOrReject } from "class-validator";
 import { Request } from "express";
@@ -13,8 +14,6 @@ import { errCodes } from "src/common";
 import { settings } from "src/config";
 import { LoginSessionByEmailDto } from "src/session/dto/login-session.dto";
 import { UserService } from "src/user";
-
-import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
 
 @Injectable()
 export class EmailStrategy extends PassportStrategy(Strategy, "email") {

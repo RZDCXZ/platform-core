@@ -4,6 +4,7 @@ import { APP_GUARD } from "@nestjs/core";
 import { JwtService } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import dayjs from "@repo/ts-utils/dayjs";
 import { Connection, Types } from "mongoose";
 import request from "supertest";
@@ -15,7 +16,6 @@ import { MongoErrorsInterceptor } from "src/mongo";
 import { CreateProjectDto, ProjectModule, ProjectService } from "src/project";
 import { RedisModule } from "src/redis";
 
-import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { settings } from "../src/config/settings";
 const mockProject = (key = "key"): CreateProjectDto => ({
   name: faker.lorem.words(),

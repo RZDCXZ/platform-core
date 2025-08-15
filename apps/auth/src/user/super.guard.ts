@@ -6,9 +6,9 @@ import {
   Injectable,
   UseGuards,
 } from "@nestjs/common";
+import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { Observable } from "rxjs";
 
-import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { errCodes } from "src/common";
 
 export enum Role {

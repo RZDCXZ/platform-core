@@ -8,6 +8,8 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { delay } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
+import request from "supertest";
+
 import { AuthModule } from "src/auth";
 import { settings } from "src/config";
 import {
@@ -24,7 +26,6 @@ import { SubscriptionModule } from "src/subscription";
 import { PendingRenewSubscriptionProcessor } from "src/subscription/pending-renew-subscription.processor";
 import { PalUser } from "src/user/entities/user.entity";
 import { VirtualDeviceModule, VirtualDeviceService } from "src/virtual-device";
-import request from "supertest";
 
 import { generateSn } from "./factory";
 import { mockUser } from "./factory/user";

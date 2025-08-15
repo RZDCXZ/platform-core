@@ -23,6 +23,7 @@ import {
   ApiTags,
   getSchemaPath,
 } from "@nestjs/swagger";
+import { DateTimeRange } from "@repo/shared-module/common/entities/datetime-range.entity";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
@@ -32,7 +33,6 @@ import { ListPodcastQuery } from "./dto/list-podcast.dto";
 import { UpdatePodcastDto } from "./dto/update-podcast.dto";
 import { Podcast } from "./entities/podcast.entity";
 import { PodcastService } from "./podcast.service";
-import { DateTimeRange } from "@repo/shared-module/common/entities/datetime-range.entity";
 
 @ApiTags("podcasts")
 @ApiBearerAuth()
@@ -63,9 +63,9 @@ export class PodcastController {
   })
   @ApiExtraModels(DateTimeRange)
   @ApiQuery({
-    name: 'openTime',
+    name: "openTime",
     required: false,
-    style: 'deepObject',
+    style: "deepObject",
     explode: true,
     schema: { $ref: getSchemaPath(DateTimeRange) },
   })

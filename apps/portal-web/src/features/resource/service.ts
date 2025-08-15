@@ -145,7 +145,8 @@ export async function mergeLabelsToResource(
   if (!currentResource) return undefined;
 
   // 获取当前标签ID列表
-  const currentLabelIds = currentResource.labels?.map((label) => label.id) || [];
+  const currentLabelIds =
+    currentResource.labels?.map((label) => label.id) || [];
 
   // 合并标签ID（去重）
   const allLabelIds = Array.from(new Set([...currentLabelIds, ...newLabelIds]));

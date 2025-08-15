@@ -32,11 +32,13 @@ export type BatchExecutorReturn<T, R> = {
 };
 
 export function useBatchExecutor<T, R>(
-  options: BatchExecutorOptions<T, R>
+  options: BatchExecutorOptions<T, R>,
 ): BatchExecutorReturn<T, R> {
   const { items, execute, concurrency = 5, onProgress } = options;
   const [results, setResults] = useState<BatchExecutorItem<T, R>[]>([]);
-  const [status, setStatus] = useState<BatchExecutorStatus>(BatchExecutorStatus.IDLE);
+  const [status, setStatus] = useState<BatchExecutorStatus>(
+    BatchExecutorStatus.IDLE,
+  );
   const [progress, setProgress] = useState(0);
   const [completed, setCompleted] = useState(0);
   const [total, setTotal] = useState(0);
@@ -77,7 +79,11 @@ export function useBatchExecutor<T, R>(
       const runNext = () => {
         if (cancelRef.current || currentIndex >= total) {
           if (completed >= total || cancelRef.current) {
-            setStatus(cancelRef.current ? BatchExecutorStatus.CANCELLED : BatchExecutorStatus.COMPLETED);
+            setStatus(
+              cancelRef.current
+                ? BatchExecutorStatus.CANCELLED
+                : BatchExecutorStatus.COMPLETED,
+            );
             setResults([...results]);
             resolve();
           }
@@ -104,20 +110,32 @@ export function useBatchExecutor<T, R>(
             onProgress?.(completed, total);
 
             if (completed >= total) {
-              setStatus(cancelRef.current ? BatchExecutorStatus.CANCELLED : BatchExecutorStatus.COMPLETED);
+              setStatus(
+                cancelRef.current
+                  ? BatchExecutorStatus.CANCELLED
+                  : BatchExecutorStatus.COMPLETED,
+              );
               resolve();
             } else if (!cancelRef.current) {
               runNext();
             }
           });
 
-        if (inFlight < concurrency && currentIndex < total && !cancelRef.current) {
+        if (
+          inFlight < concurrency &&
+          currentIndex < total &&
+          !cancelRef.current
+        ) {
           runNext();
         }
       };
 
       // Start initial batch
-      for (let i = 0; i < Math.min(concurrency, total) && !cancelRef.current; i++) {
+      for (
+        let i = 0;
+        i < Math.min(concurrency, total) && !cancelRef.current;
+        i++
+      ) {
         runNext();
       }
 

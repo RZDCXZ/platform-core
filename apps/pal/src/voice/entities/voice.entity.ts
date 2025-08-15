@@ -1,10 +1,10 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
+import { VoiceBaseDoc } from "@repo/shared-module/voice/entities/voice.entity";
 import { IsMongoId, IsOptional } from "class-validator";
 import { Document } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { VoiceBaseDoc } from "@repo/shared-module/voice/entities/voice.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 import { TtsModel } from "src/tts-model";

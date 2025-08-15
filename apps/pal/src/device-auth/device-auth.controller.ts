@@ -21,10 +21,10 @@ import {
   ApiQuery,
   ApiTags,
 } from "@nestjs/swagger";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { Public } from "@repo/shared-module/common/metadata";
 import dayjs from "@repo/ts-utils/dayjs";
 import { Response } from "express";
-
-import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 
 import { errCodes } from "src/common";
 import {
@@ -37,7 +37,6 @@ import { CreateDeviceLogVdBindingChangedDto } from "src/device-log/dto/create-de
 import { LogRecord, setDeviceLogContext } from "src/lib/log";
 import { VirtualDeviceService } from "src/virtual-device";
 
-import { Public } from "@repo/shared-module/common/metadata";
 import { DeviceAuthService } from "./device-auth.service";
 import { RefreshTokenDto } from "./dto/refresh-token.dto";
 import { SetupDeviceDto } from "./dto/setup-device.dto";

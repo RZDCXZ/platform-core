@@ -2,9 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-import {
-  setDisplayOrder,
-} from "@/app/(admin)/dcps/series/[id]/characters/action";
+import { setDisplayOrder } from "@/app/(admin)/dcps/series/[id]/characters/action";
 import type { AccessPolicyListResult } from "@/features/access-policy";
 import type { CharacterWithAccessPolicy, Tag } from "@/features/character";
 import { ShelfStatus } from "@/features/common/shelf";
@@ -41,7 +39,6 @@ const useHook = ({
   total,
   accessPolicies,
 }: HookProp) => {
-
   const [showShelfDialog, setShowShelfDialog] = useState(false);
 
   const [characterInfo, setCharacterInfo] =
@@ -78,7 +75,7 @@ const useHook = ({
     } else {
       setShowShelfDialog(false);
       setCharacterInfo(undefined);
-      setOperationType(undefined)
+      setOperationType(undefined);
     }
   };
 

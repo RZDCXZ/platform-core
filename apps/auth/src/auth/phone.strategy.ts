@@ -4,6 +4,7 @@ import {
   UnauthorizedException,
 } from "@nestjs/common";
 import { PassportStrategy } from "@nestjs/passport";
+import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { lodash } from "@repo/ts-utils/lodash";
 import { validateOrReject } from "class-validator";
 import { Request } from "express";
@@ -14,7 +15,6 @@ import { settings } from "src/config";
 import { LoginSessionByPhoneDto } from "src/session/dto/login-session.dto";
 import { UserService } from "src/user";
 
-import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
 @Injectable()
 export class PhoneStrategy extends PassportStrategy(Strategy, "phone") {
   constructor(private userService: UserService) {

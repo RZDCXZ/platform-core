@@ -123,7 +123,12 @@ export function BatchShelfDialog({ open }: BatchShelfDialogProps) {
         items={charactersToProcess}
         execute={async (character: Character, index: number) => {
           if (operationType === ShelfStatus.LIST) {
-            return await createAccessPolicyInSeries(character, seriesId, seriesNo, baseTime - index / 1000);
+            return await createAccessPolicyInSeries(
+              character,
+              seriesId,
+              seriesNo,
+              baseTime - index / 1000,
+            );
           } else {
             return await deleteAccessPolicyInSeries(character, seriesId);
           }

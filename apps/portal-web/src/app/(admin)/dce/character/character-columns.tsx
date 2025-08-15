@@ -222,7 +222,7 @@ export const getCharacterColumns = ({
                   hideView
                   onUpdate={(data) => {
                     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
-                    const norm = (v: any) => (v == null || v === '') ? null : v;
+                    const norm = (v: any) => (v == null || v === "" ? null : v);
                     // 提取头像和肖像图URL，优先级：gif > image
                     const avatarUrl =
                       data.mediaAssets?.avatar?.gif?.url ||

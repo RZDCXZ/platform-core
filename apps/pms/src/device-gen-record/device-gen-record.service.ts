@@ -1,3 +1,7 @@
+import {
+  listResourcePolicy,
+  ResourcePolicyListResult,
+} from "@haivivi/portal-sdk-ts-fetch";
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import Debug from "debug";
@@ -9,13 +13,15 @@ import {
   DeviceDocument,
   DeviceStatus,
 } from "src/device/entities/device.entity";
+import { DeviceMfr } from "src/device-mfr";
+import { DeviceSeller, LicenseType } from "src/device-seller";
+import { DeviceSeries } from "src/device-series";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import {
   MIITLicense,
   MIITLicenseDocument,
 } from "src/miit-license/entities/miit-license.entity";
 
-import { DeviceSeller, LicenseType } from "src/device-seller";
 import { CreateDeviceGenRecordDto } from "./dto/create-device-gen-record.dto";
 import { ListDeviceGenRecordQuery } from "./dto/list-device-gen-record.dto";
 import { UpdateDeviceGenRecordDto } from "./dto/update-device-gen-record.dto";
@@ -24,12 +30,6 @@ import {
   DeviceGenRecord,
   DeviceGenRecordDocument,
 } from "./entities/device-gen-record.entity";
-import { DeviceSeries } from "src/device-series";
-import { DeviceMfr } from "src/device-mfr";
-import {
-  listResourcePolicy,
-  ResourcePolicyListResult,
-} from "@haivivi/portal-sdk-ts-fetch";
 
 const debug = Debug("pms:device-gen-record:service");
 
@@ -143,7 +143,8 @@ export class DeviceGenRecordService {
     if (!isSamePartner) {
       throw new NotFoundException({
         code: errCodes.PARTNER_MISMATCH,
-        message: `Device series, manufacturer and seller are not in the same partner.`,
+        message:
+          "Device series, manufacturer and seller are not in the same partner.",
       });
     }
     return [series, mfr, seller];

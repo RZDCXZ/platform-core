@@ -23,9 +23,8 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { lodash } from "@repo/ts-utils/lodash";
-
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { lodash } from "@repo/ts-utils/lodash";
 
 import { CharacterService } from "src/character";
 import { ChatTopicService } from "src/chat-topic";

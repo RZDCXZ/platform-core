@@ -1,8 +1,7 @@
+import { getPod, getVirtualDevice } from "@haivivi/pal-sdk-ts-fetch";
 import { Injectable, NestMiddleware } from "@nestjs/common";
 import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
-
-import { getPod, getVirtualDevice } from "@haivivi/pal-sdk-ts-fetch";
 
 @Injectable()
 export class LoadPodMiddleware implements NestMiddleware {

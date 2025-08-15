@@ -13,6 +13,8 @@ import dayjs from "@repo/ts-utils/dayjs";
 import { delay } from "@repo/ts-utils/helpers";
 import { lodash } from "@repo/ts-utils/lodash";
 import { Connection } from "mongoose";
+import request from "supertest";
+
 import { AuthModule } from "src/auth";
 import {
   Character,
@@ -43,7 +45,6 @@ import {
   VirtualDeviceService,
 } from "src/virtual-device";
 import { Voice, VoiceModule, VoiceService } from "src/voice";
-import request from "supertest";
 
 import { generateSn } from "./factory";
 import { mockUser } from "./factory/user";

@@ -122,8 +122,8 @@ export const toDeviceLogTypeText = (type: DeviceLogType) =>
  * 转换日志来源为显示文本
  */
 export const toDeviceLogSourceText = (source: DeviceLogSource) =>
-  deviceLogSourceUiList.find((item) =>
-    item.value.toLowerCase() === source?.toLowerCase()
+  deviceLogSourceUiList.find(
+    (item) => item.value.toLowerCase() === source?.toLowerCase(),
   )?.text || source;
 
 /**
@@ -167,7 +167,7 @@ export enum DeviceLogTypeEnum {
   AITO_OUTPUT_COMMAND = "AITO_OUTPUT_COMMAND",
   USER_POINT_ADDED = "USER_POINT_ADDED",
   USER_POINT_SUBTRACTED = "USER_POINT_SUBTRACTED",
-  UFT_OWNERSHIP_CHANED = "UFT_OWNERSHIP_CHANED"
+  UFT_OWNERSHIP_CHANED = "UFT_OWNERSHIP_CHANED",
 }
 
 /**
@@ -176,71 +176,71 @@ export enum DeviceLogTypeEnum {
  * @returns string
  */
 export const toDeviceLogTopic = (log: DeviceLog) => {
-  let topic = '';
-  const payload = JSON.parse(log.payload || '{}');
+  let topic = "";
+  const payload = JSON.parse(log.payload || "{}");
   switch (log.type) {
     case DeviceLogTypeEnum.VD_BINDING_CHANGED:
       if (payload?.prevGearId && payload?.afterGearId) {
-        topic = '换绑设备';
+        topic = "换绑设备";
       } else if (payload?.prevGearId && !payload?.afterGearId) {
-        topic = '解绑设备';
+        topic = "解绑设备";
       } else if (!payload?.prevGearId && payload?.afterGearId) {
-        topic = '绑定设备';
+        topic = "绑定设备";
       } else {
-        topic = '其他';
+        topic = "其他";
       }
       break;
     case DeviceLogTypeEnum.VD_UPDATED:
-      topic = '修改了虚拟设备的参数';
+      topic = "修改了虚拟设备的参数";
       break;
     case DeviceLogTypeEnum.VD_INVITATION:
-      if (payload?.type === 'NEW') {
-        topic = '邀请了家庭成员';
-      } else if (payload?.type === 'ACCEPT') {
-        topic = '接受了家庭成员邀请';
-      } else if (payload?.type === 'CANCEL') {
-        topic = '取消了家庭成员邀请';
+      if (payload?.type === "NEW") {
+        topic = "邀请了家庭成员";
+      } else if (payload?.type === "ACCEPT") {
+        topic = "接受了家庭成员邀请";
+      } else if (payload?.type === "CANCEL") {
+        topic = "取消了家庭成员邀请";
       } else {
-        topic = '其他';
+        topic = "其他";
       }
       break;
     case DeviceLogTypeEnum.UFT_OWNERSHIP_CHANED:
-      if (payload?.type === 'MINT') {
-        topic = '铸造';
-      } else if (payload?.type === 'DESTROYED') {
-        topic = '销毁';
-      } else if (payload?.type === 'TRANSFERRING') {
-        topic = '开始转移';
-      } else if (payload?.type === 'TRANSFER_WITHDRAWN') {
-        topic = '转移撤回';
-      } else if (payload?.type === 'TRANSFER_REJECT') {
-        topic = '转移拒绝';
-      } else if (payload?.type === 'TRANSFERED') {
-        topic = '已转移';
+      if (payload?.type === "MINT") {
+        topic = "铸造";
+      } else if (payload?.type === "DESTROYED") {
+        topic = "销毁";
+      } else if (payload?.type === "TRANSFERRING") {
+        topic = "开始转移";
+      } else if (payload?.type === "TRANSFER_WITHDRAWN") {
+        topic = "转移撤回";
+      } else if (payload?.type === "TRANSFER_REJECT") {
+        topic = "转移拒绝";
+      } else if (payload?.type === "TRANSFERED") {
+        topic = "已转移";
       } else {
-        topic = '其他';
+        topic = "其他";
       }
       break;
     case DeviceLogTypeEnum.VD_CREATED:
-      topic = '新建了虚拟设备';
+      topic = "新建了虚拟设备";
       break;
     case DeviceLogTypeEnum.VD_DELETED:
-      topic = '删除了虚拟设备';
+      topic = "删除了虚拟设备";
       break;
     case DeviceLogTypeEnum.VD_MIT_UPDATED:
-      topic = '更新了多元评分';
+      topic = "更新了多元评分";
       break;
     case DeviceLogTypeEnum.VD_JT_UPDATED:
-      topic = '更新了荣格评分';
+      topic = "更新了荣格评分";
       break;
     case DeviceLogTypeEnum.VD_EPITHET_UPDATED:
-      topic = '更新了称号';
+      topic = "更新了称号";
       break;
     case DeviceLogTypeEnum.VD_REPORT_CREATED:
-      topic = '创建了一份报告';
+      topic = "创建了一份报告";
       break;
     case DeviceLogTypeEnum.VD_ACHIEVEMENT_UPDATED:
-      topic = '更新了成就进度';
+      topic = "更新了成就进度";
       break;
     case DeviceLogTypeEnum.AIOT_INPUT_MESSAGE:
       topic = `输入消息：" ${payload.text} "`;
@@ -255,25 +255,25 @@ export const toDeviceLogTopic = (log: DeviceLog) => {
       topic = `输出指令：" ${payload.text} "`;
       break;
     case DeviceLogTypeEnum.USER_POINT_ADDED:
-      if (payload?.type && payload?.type === 'USER_CHECK_IN') {
-        topic = '用户打卡';
-      } else if (payload?.type && payload?.type === 'GEAR_CHECK_IN') {
-        topic = '设备打卡';
-      } else if (payload?.type && payload?.type === 'ADJUST') {
-        topic = '管理员调整';
+      if (payload?.type && payload?.type === "USER_CHECK_IN") {
+        topic = "用户打卡";
+      } else if (payload?.type && payload?.type === "GEAR_CHECK_IN") {
+        topic = "设备打卡";
+      } else if (payload?.type && payload?.type === "ADJUST") {
+        topic = "管理员调整";
       } else {
-        topic = '其他';
+        topic = "其他";
       }
       break;
     case DeviceLogTypeEnum.USER_POINT_SUBTRACTED:
-      if (payload?.type && payload?.type === 'USER_CHECK_IN') {
-        topic = '用户打卡';
-      } else if (payload?.type && payload?.type === 'GEAR_CHECK_IN') {
-        topic = '设备打卡';
-      } else if (payload?.type && payload?.type === 'ADJUST') {
-        topic = '管理员调整';
+      if (payload?.type && payload?.type === "USER_CHECK_IN") {
+        topic = "用户打卡";
+      } else if (payload?.type && payload?.type === "GEAR_CHECK_IN") {
+        topic = "设备打卡";
+      } else if (payload?.type && payload?.type === "ADJUST") {
+        topic = "管理员调整";
       } else {
-        topic = '其他';
+        topic = "其他";
       }
       break;
     default:

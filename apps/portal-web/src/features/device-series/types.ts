@@ -30,7 +30,8 @@ export interface DeviceSeriesWithResourcePolicy extends DeviceSeries {
   resourcePolicy?: ResourcePolicy;
 }
 
-export interface ListDeviceSeriesWithResourcePolicyQuery extends ListDeviceSeriesQuery {
+export interface ListDeviceSeriesWithResourcePolicyQuery
+  extends ListDeviceSeriesQuery {
   scope?: string[];
   status?: ShelfStatus; // 上下架状态
 }

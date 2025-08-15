@@ -5,6 +5,7 @@ import { TunedLLMBaseDoc } from "@repo/shared-module/tuned-llm/entities/tuned-ll
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
 import { Type } from "class-transformer";
 import { IsOptional } from "class-validator";
+
 import { MongoEntity } from "src/mongo";
 
 class TunedLLM extends TunedLLMBaseDoc {}

@@ -20,9 +20,9 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { Public } from "@repo/shared-module/common/metadata";
 import { Response } from "express";
 
-import { Public } from "@repo/shared-module/common/metadata";
 import { errCodes } from "src/common";
 
 import { CreateLeadsDto } from "./dto/create-leads.dto";

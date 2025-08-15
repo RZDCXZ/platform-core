@@ -167,20 +167,23 @@ const useHook = ({
   const handleDownloadLog = (log: string | undefined, createAt?: Date) => {
     if (log) {
       // 判断是否为 URL
-      const isUrl = log.startsWith('http://') || log.startsWith('https://');
+      const isUrl = log.startsWith("http://") || log.startsWith("https://");
 
       if (isUrl) {
         // 如果是 URL，从 URL 中提取文件扩展名
         const url = new URL(log);
         const pathname = url.pathname;
-        const extension = pathname.split('.').pop() || 'xlsx';
+        const extension = pathname.split(".").pop() || "xlsx";
 
         let fileName = `入网许可返回日志.${extension}`;
         if (createAt) {
           const date = createAt;
-          const dateStr = date.getFullYear() + '-' +
-            String(date.getMonth() + 1).padStart(2, '0') + '-' +
-            String(date.getDate()).padStart(2, '0');
+          const dateStr =
+            date.getFullYear() +
+            "-" +
+            String(date.getMonth() + 1).padStart(2, "0") +
+            "-" +
+            String(date.getDate()).padStart(2, "0");
           fileName = `入网许可返回日志${dateStr}.${extension}`;
         }
         downloadFile(fileName, log);
@@ -189,16 +192,19 @@ const useHook = ({
         let fileName = "入网许可返回日志.txt";
         if (createAt) {
           const date = createAt;
-          const dateStr = date.getFullYear() + '-' +
-            String(date.getMonth() + 1).padStart(2, '0') + '-' +
-            String(date.getDate()).padStart(2, '0');
+          const dateStr =
+            date.getFullYear() +
+            "-" +
+            String(date.getMonth() + 1).padStart(2, "0") +
+            "-" +
+            String(date.getDate()).padStart(2, "0");
           fileName = `入网许可返回日志${dateStr}.txt`;
         }
 
         // 创建文本文件下载
-        const blob = new Blob([log], { type: 'text/plain;charset=utf-8' });
+        const blob = new Blob([log], { type: "text/plain;charset=utf-8" });
         const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
+        const a = document.createElement("a");
         a.href = url;
         a.download = fileName;
         document.body.appendChild(a);

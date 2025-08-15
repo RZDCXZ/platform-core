@@ -21,7 +21,11 @@ export function ProductionActions({ record }: ProductionActionsProps) {
   const { handleDownload } = useProduction();
 
   const handleClick = () => {
-    handleDownload(record.id, record.createAt?.toISOString() || "", record.quantity);
+    handleDownload(
+      record.id,
+      record.createAt?.toISOString() || "",
+      record.quantity,
+    );
   };
 
   if (record.status === "DOING") {
@@ -35,7 +39,9 @@ export function ProductionActions({ record }: ProductionActionsProps) {
   if (record.status === "DONE") {
     return (
       <div className="inline-flex w-fit gap-3">
-        <PermissionGuard requiredPermissions={[permissions.dlm.production.download]}>
+        <PermissionGuard
+          requiredPermissions={[permissions.dlm.production.download]}
+        >
           <Tooltip>
             <TooltipTrigger asChild>
               <FileSpreadsheet

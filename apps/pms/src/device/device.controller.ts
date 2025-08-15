@@ -24,11 +24,10 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 import dayjs from "@repo/ts-utils/dayjs";
 import { Queue } from "bull";
 import { Request as ExpressRequest, Response } from "express";
-
-import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 
 import { errCodes } from "src/common";
 import {

@@ -1,10 +1,9 @@
 import { Select } from 'antd';
 import { useEffect, useState } from 'react';
 
-// eslint-disable-next-line
-import { listPushProjects } from '../project';
-// eslint-disable-next-line
 import { type DevicePlatform } from './types';
+
+import { listPushProjects } from '../project';
 
 export function ProjectSelect({ ...props }) {
   const [projects, setprojects] = useState([]);

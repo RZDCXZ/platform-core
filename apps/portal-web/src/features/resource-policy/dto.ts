@@ -1,6 +1,5 @@
-import type { ResourcePolicy as BaseResourcePolicy } from "@haivivi/portal-sdk-ts-fetch";
-// eslint-disable-next-line import/order
 import type { ResourcePolicy } from "./types";
+import type { ResourcePolicy as BaseResourcePolicy } from "@haivivi/portal-sdk-ts-fetch";
 
 enum ResourcePolicyScopeLevel {
   PARTNER = "PARTNER",

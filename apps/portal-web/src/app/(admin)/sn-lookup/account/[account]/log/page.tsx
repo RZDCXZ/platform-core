@@ -1,6 +1,9 @@
 import Link from "next/link";
 
-import { getAccountCardsInfo, listAccountLogsAction } from "@/app/(admin)/sn-lookup/action";
+import {
+  getAccountCardsInfo,
+  listAccountLogsAction,
+} from "@/app/(admin)/sn-lookup/action";
 import { LogAccountTable } from "@/app/(admin)/sn-lookup/components/log-account-table.tsx";
 import { LogFilter } from "@/app/(admin)/sn-lookup/components/log-filter";
 import { toLogQuery } from "@/app/(admin)/sn-lookup/helper";
@@ -18,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 async function AccountLogPage(props: {
-  params: Promise<{ account : string }>;
+  params: Promise<{ account: string }>;
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
@@ -28,7 +31,7 @@ async function AccountLogPage(props: {
   const { data: { deviceLogs, localDateTime } = { deviceLogs: [] } } =
     await listAccountLogsAction({
       ...toLogQuery(searchParams, {
-        userId: account
+        userId: account,
       }),
     });
 
@@ -62,7 +65,11 @@ async function AccountLogPage(props: {
               asChild
               className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 h-10 cursor-pointer px-4 text-sm !shadow-none"
             >
-              <Link href={routes.apps.snLookup.account.baseInfo.path(params.account)}>
+              <Link
+                href={routes.apps.snLookup.account.baseInfo.path(
+                  params.account,
+                )}
+              >
                 基本信息
               </Link>
             </TabsTrigger>

@@ -5,7 +5,9 @@ import {
   OmitType,
 } from "@nestjs/swagger";
 import { IsOptional, IsEnum } from "class-validator";
+
 import { QueryDto } from "src/common";
+
 import { MemberRoleEnum } from "../entities/pod-member.entity";
 
 export enum ListPodsType {
@@ -47,8 +49,7 @@ export class PalAppListPodsQuery extends IntersectionType(
   @IsOptional()
   @IsEnum(ListPodsType)
   @ApiPropertyOptional({
-    description:
-      "成员与泡泡屋的关系状态",
+    description: "成员与泡泡屋的关系状态",
     enum: ListPodsType,
     enumName: "ListPodsType",
   })

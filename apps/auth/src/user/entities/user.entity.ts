@@ -7,6 +7,12 @@ import {
 } from "@nestjs/swagger";
 import { UserBaseDoc } from "@repo/shared-module/user/entities/user.entity";
 import {
+  aesDecrypt,
+  aesEncrypt,
+  createHash,
+  validateHash,
+} from "@repo/ts-utils/crypt";
+import {
   IsBoolean,
   IsDate,
   IsEnum,
@@ -15,15 +21,9 @@ import {
 } from "class-validator";
 import { Document } from "mongoose";
 
-import {
-  aesDecrypt,
-  aesEncrypt,
-  createHash,
-  validateHash,
-} from "@repo/ts-utils/crypt";
+import { settings } from "src/config";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
-import { settings } from "src/config";
 
 type CheckPassword = (pwd: string) => Promise<boolean>;
 
@@ -120,7 +120,13 @@ UserSchema.methods.checkPassword = async function (
 
 UserSchema.methods.toJSON = function () {
   const obj = this.toObject();
-  obj.phone = obj.phoneEncrypted ? aesDecrypt(obj.phoneEncrypted, settings.crypto.secret, settings.crypto.salt) : undefined;
+  obj.phone = obj.phoneEncrypted
+    ? aesDecrypt(
+        obj.phoneEncrypted,
+        settings.crypto.secret,
+        settings.crypto.salt,
+      )
+    : undefined;
   delete obj._password;
   delete obj.phoneEncrypted;
   return obj;
@@ -169,7 +175,11 @@ UserSchema.virtual("phone").set(function (phone: string) {
 
 UserSchema.virtual("phone").get(function () {
   if (this.phoneEncrypted) {
-    return aesDecrypt(this.phoneEncrypted as string, settings.crypto.secret, settings.crypto.salt);
+    return aesDecrypt(
+      this.phoneEncrypted as string,
+      settings.crypto.secret,
+      settings.crypto.salt,
+    );
   }
   return undefined;
 });

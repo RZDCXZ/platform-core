@@ -1,9 +1,9 @@
-import { IsOptional, IsString } from "class-validator";
-
 import {
   IsValidDateString,
   IsValidTimezone,
 } from "@repo/shared-module/common/validate";
+import { IsOptional, IsString } from "class-validator";
+
 export class HourlyTimelineAggQuery {
   // 起始时间大于，对应时区的时间字符串
   @IsOptional()

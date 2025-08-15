@@ -1,6 +1,5 @@
 import { Module } from "@nestjs/common";
 import { PassportModule } from "@nestjs/passport";
-
 import { JwtStrategy } from "@repo/shared-module/auth/jwt.strategy";
 
 @Module({

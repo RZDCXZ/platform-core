@@ -59,7 +59,7 @@ export function useSearchList<T extends FieldValues>({
   useEffect(() => {
     parseAndSetFormValues<T>(
       searchParams,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- value from URL params is dynamic
       (key: keyof T, value: any) => setValue(key as Path<T>, value),
       getValues,
     );

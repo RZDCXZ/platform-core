@@ -76,7 +76,10 @@ export const deleteResourcePolicyAction = makeAction(
 );
 
 export const batchCreateResourcePolicyAction = makeAction(
-  async (deviceSeriesList: DeviceSeriesWithResourcePolicy[], partnerId: string) => {
+  async (
+    deviceSeriesList: DeviceSeriesWithResourcePolicy[],
+    partnerId: string,
+  ) => {
     const unlistedDeviceSeries = deviceSeriesList.filter(
       (deviceSeries) => !deviceSeries.resourcePolicy,
     );
@@ -99,15 +102,19 @@ export const batchCreateResourcePolicyAction = makeAction(
 );
 
 export const batchDeleteResourcePolicyAction = makeAction(
-  async (deviceSeriesList: DeviceSeriesWithResourcePolicy[], partnerId: string) => {
+  async (
+    deviceSeriesList: DeviceSeriesWithResourcePolicy[],
+    partnerId: string,
+  ) => {
     const listedDeviceSeries = deviceSeriesList.filter(
       (deviceSeries) => deviceSeries.resourcePolicy,
     );
 
     await Promise.all(
-      listedDeviceSeries.map(async (deviceSeries) =>
-        deviceSeries.resourcePolicy &&
-        deleteResourcePolicy(deviceSeries.resourcePolicy.id),
+      listedDeviceSeries.map(
+        async (deviceSeries) =>
+          deviceSeries.resourcePolicy &&
+          deleteResourcePolicy(deviceSeries.resourcePolicy.id),
       ),
     );
 

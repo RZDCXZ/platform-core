@@ -1,6 +1,14 @@
 import js from '@eslint/js';
 import { configs as tsConfigs, parser as tsParser, plugin as tsPlugin } from 'typescript-eslint';
+import unicorn from 'eslint-plugin-unicorn';
 import globals from 'globals';
+import { 
+  createBaseRules, 
+  createImportOrderRules, 
+  createImportConfig, 
+  createEslintCommentsConfig, 
+  createIgnoreConfig 
+} from './base.mjs';
 
 /**
  * 创建库项目的 ESLint v9 Flat Config
@@ -31,8 +39,13 @@ export function createLibraryConfig(options = {}) {
     },
     plugins: {
       '@typescript-eslint': tsPlugin,
+      'unicorn': unicorn,
     },
     rules: {
+      // 基础规则（从 base.mjs 导入）
+      ...createBaseRules(),
+      ...createImportOrderRules(),
+      
       // 库项目特定规则（更严格）
       '@typescript-eslint/no-unused-vars': [
         'error', 
@@ -52,14 +65,9 @@ export function createLibraryConfig(options = {}) {
       '@typescript-eslint/no-empty-function': 'off',
       '@typescript-eslint/no-unused-expressions': 'off',
       
-      // 基础规则
-      'no-console': 'warn',
+      // 额外规则
+      'no-console': 'warn', // 覆盖基础规则，库项目更严格
       'prefer-const': 'error',
-      
-      // 空行和格式规则
-      'no-multiple-empty-lines': ['error', { max: 1, maxEOF: 1, maxBOF: 0 }],
-      'eol-last': ['error', 'always'],
-      'no-trailing-spaces': 'error',
       
       // 自定义规则覆盖
       ...customRules,
@@ -85,22 +93,13 @@ export function createLibraryConfig(options = {}) {
     },
   };
 
-  const ignoreConfig = {
-    // 忽略模式
-    ignores: [
-      'dist/',
-      'lib/',
-      'node_modules/',
-      'coverage/',
-      '.turbo/',
-      '*.config.js',
-      '*.config.ts',
-    ],
-  };
+  const ignoreConfig = createIgnoreConfig(['lib/']);
 
   return [
     js.configs.recommended,
     ...tsConfigs.recommended,
+    ...createImportConfig(project),
+    ...createEslintCommentsConfig(),
     baseConfig,
     testConfig,
     configFileRules,

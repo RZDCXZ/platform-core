@@ -1,8 +1,8 @@
 import { ApiProperty, PickType } from "@nestjs/swagger";
+import { Expose } from "class-transformer";
 import { IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 
 import { PodMemberDoc } from "../entities/pod-member.entity";
-import { Expose } from "class-transformer";
 
 export class CreatePodMemberDto extends PickType(PodMemberDoc, [
   "userStatus",

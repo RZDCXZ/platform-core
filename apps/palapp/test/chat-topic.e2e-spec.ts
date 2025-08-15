@@ -15,6 +15,8 @@ import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { Connection } from "mongoose";
+import request from "supertest";
+
 import { AuthModule } from "src/auth";
 import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
@@ -22,7 +24,6 @@ import { CharacterTypeEnum, GenderEnum, PalAppCharacter } from "src/character";
 import { ChatTopicModule, PalAppChatTopic } from "src/chat-topic";
 import { settings } from "src/config";
 import { PalAppUser } from "src/user/entities/user.entity";
-import request from "supertest";
 
 import { mockUser } from "./factory/user";
 

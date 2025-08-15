@@ -8,6 +8,8 @@ import dayjs from "@repo/ts-utils/dayjs";
 import { delay } from "@repo/ts-utils/helpers";
 import { lodash } from "@repo/ts-utils/lodash";
 import { Connection } from "mongoose";
+import request from "supertest";
+
 import { AuthModule } from "src/auth";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
@@ -29,7 +31,6 @@ import {
   VirtualDeviceService,
 } from "src/virtual-device";
 import { Voice, VoiceModule, VoiceService } from "src/voice";
-import request from "supertest";
 
 import { mockUser } from "./factory/user";
 

@@ -20,11 +20,11 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { Public } from "@repo/shared-module/common/metadata";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
 
-import { Public } from "@repo/shared-module/common/metadata";
 import { CreateTriggerDto } from "./dto/create-trigger.dto";
 import { ListTriggerQuery } from "./dto/list-trigger.dto";
 import { UpdateTriggerDto } from "./dto/update-trigger.dto";

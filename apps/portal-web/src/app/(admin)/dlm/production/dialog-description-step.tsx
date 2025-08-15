@@ -66,8 +66,9 @@ export function DialogDescriptionStep({
         </DescriptionItem>
         <DescriptionItem label="产品">
           {
-            productOptions.find((option) => option.value === formValues.productId)
-              ?.label
+            productOptions.find(
+              (option) => option.value === formValues.productId,
+            )?.label
           }
         </DescriptionItem>
       </Description>

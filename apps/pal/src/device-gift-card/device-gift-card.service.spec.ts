@@ -314,7 +314,9 @@ describe("DeviceGiftCardService", () => {
         toBeCreated,
         expireAt,
       );
-      const found = await deviceGiftCardService.getByIdOrCode(deviceGiftCard.id);
+      const found = await deviceGiftCardService.getByIdOrCode(
+        deviceGiftCard.id,
+      );
       expect(found).toBeDefined();
 
       const { campaignId, ...rest } = toBeCreated;
@@ -332,7 +334,9 @@ describe("DeviceGiftCardService", () => {
         toBeCreated,
         expireAt,
       );
-      const found = await deviceGiftCardService.getByIdOrCode(`code:${deviceGiftCard.code}`);
+      const found = await deviceGiftCardService.getByIdOrCode(
+        `code:${deviceGiftCard.code}`,
+      );
       expect(found).toBeDefined();
 
       const { campaignId, ...rest } = toBeCreated;
@@ -377,7 +381,9 @@ describe("DeviceGiftCardService", () => {
         toBeCreated,
         expireAt,
       );
-      const deleted = await deviceGiftCardService.deleteByIdOrCode(deviceGiftCard.id);
+      const deleted = await deviceGiftCardService.deleteByIdOrCode(
+        deviceGiftCard.id,
+      );
 
       expect(deleted).toBeDefined();
       const { campaignId, ...rest } = toBeCreated;
@@ -395,7 +401,9 @@ describe("DeviceGiftCardService", () => {
         toBeCreated,
         expireAt,
       );
-      const deleted = await deviceGiftCardService.deleteByIdOrCode(`code:${deviceGiftCard.code}`);
+      const deleted = await deviceGiftCardService.deleteByIdOrCode(
+        `code:${deviceGiftCard.code}`,
+      );
 
       expect(deleted).toBeDefined();
       const { campaignId, ...rest } = toBeCreated;

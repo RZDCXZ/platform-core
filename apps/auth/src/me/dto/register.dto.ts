@@ -1,6 +1,5 @@
-import { IsEmail, IsNotEmpty, IsOptional, IsString } from "class-validator";
-
 import { IsUsername } from "@repo/shared-module/common/validate";
+import { IsEmail, IsNotEmpty, IsOptional, IsString } from "class-validator";
 
 export class RegisterUserByPhoneDto {
   /**

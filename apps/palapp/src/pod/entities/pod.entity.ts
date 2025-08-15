@@ -5,18 +5,16 @@ import {
   DateTimeRange as DateTimeRangeType,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
+import { DateTimeRange as DateTimeRangeBase } from "@repo/shared-module/common/entities/datetime-range.entity";
+import { PodType } from "@repo/shared-module/pod/entities/enums";
+import { PodSetting as PodSettingBase } from "@repo/shared-module/pod/entities/pod-setting.entity";
+import { PodBaseDoc } from "@repo/shared-module/pod/entities/pod.entity";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
 import { Type } from "class-transformer";
 import { IsEnum, IsMongoId, IsNotEmpty, ValidateNested } from "class-validator";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
 
 import { MongoEntity } from "src/mongo";
 import { PalAppVirtualDevice } from "src/virtual-device/entities/virtual-device.entity";
-
-import { PodBaseDoc } from "@repo/shared-module/pod/entities/pod.entity";
-import { PodSetting as PodSettingBase } from "@repo/shared-module/pod/entities/pod-setting.entity";
-import { DateTimeRange as DateTimeRangeBase } from "@repo/shared-module/common/entities/datetime-range.entity";
-
-import { PodType } from "@repo/shared-module/pod/entities/enums";
 
 export { PodType as PodTypeEnum };
 

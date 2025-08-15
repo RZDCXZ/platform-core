@@ -7,7 +7,10 @@ import { Job } from "bull";
 
 import { JobResult } from "src/common/job-result";
 import { settings } from "src/config";
-import { ACTION_LICENSE_IMPORT, JOB_LICENSE_IMPORT } from "src/config/constants";
+import {
+  ACTION_LICENSE_IMPORT,
+  JOB_LICENSE_IMPORT,
+} from "src/config/constants";
 
 import { LicenseImportScheduleService } from "./license-import.schedule.service";
 
@@ -28,7 +31,10 @@ export class LicenseImportProcessor {
       settings.licenseImportTmp,
       `${licenseImportRecordId}_input.xlsx`,
     );
-    const resultPath = path.join(settings.licenseImportTmp, `${licenseImportRecordId}_result.xlsx`);
+    const resultPath = path.join(
+      settings.licenseImportTmp,
+      `${licenseImportRecordId}_result.xlsx`,
+    );
     const total = 0;
     const successCount = 0;
     const failCount = 0;
@@ -37,7 +43,9 @@ export class LicenseImportProcessor {
       // 获取导入记录并检查数据
       job.log("checkLicenseImportRecord started");
       const licenseImportRecord =
-        await this.licenseImportScheduleService.checkLicenseImportRecord(licenseImportRecordId);
+        await this.licenseImportScheduleService.checkLicenseImportRecord(
+          licenseImportRecordId,
+        );
       job.log("checkLicenseImportRecord finished");
 
       // 创建临时文件的存放目录
@@ -47,9 +55,12 @@ export class LicenseImportProcessor {
 
       // 更新导入记录状态
       job.log("updateLicenseImportRecordStatus started");
-      await this.licenseImportScheduleService.updateLicenseImportRecord(licenseImportRecordId, {
-        status: "PROCESSING",
-      });
+      await this.licenseImportScheduleService.updateLicenseImportRecord(
+        licenseImportRecordId,
+        {
+          status: "PROCESSING",
+        },
+      );
       job.log("updateLicenseImportRecordStatus finished, status: PROCESSING");
 
       // 下载文件
@@ -74,10 +85,11 @@ export class LicenseImportProcessor {
 
       // 上传结果文件
       job.log("uploadResultFile started");
-      const resultUrl = await this.licenseImportScheduleService.uploadResultFile(
-        licenseImportRecordId,
-        resultPath,
-      );
+      const resultUrl =
+        await this.licenseImportScheduleService.uploadResultFile(
+          licenseImportRecordId,
+          resultPath,
+        );
       job.log(`uploadResultFile finished, resultUrl: ${resultUrl}`);
 
       // 更新导入记录状态
@@ -121,15 +133,18 @@ export class LicenseImportProcessor {
       };
 
       job.log("updateLicenseImportRecord started");
-      await this.licenseImportScheduleService.updateLicenseImportRecord(licenseImportRecordId, {
-        status: "FAILED",
-        result: {
-          total,
-          success: successCount,
-          failed: failCount,
+      await this.licenseImportScheduleService.updateLicenseImportRecord(
+        licenseImportRecordId,
+        {
+          status: "FAILED",
+          result: {
+            total,
+            success: successCount,
+            failed: failCount,
+          },
+          log: JSON.stringify(errorDetails, null, 2),
         },
-        log: JSON.stringify(errorDetails, null, 2),
-      });
+      );
       job.log("updateLicenseImportRecord finished");
     } finally {
       job.log("remove tmp file started");

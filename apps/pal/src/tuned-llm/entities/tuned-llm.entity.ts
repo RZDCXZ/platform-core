@@ -1,8 +1,8 @@
 import { Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
+import { TunedLLMBaseDoc } from "@repo/shared-module/tuned-llm/entities/tuned-llm.entity";
 import { Document } from "mongoose";
 
-import { TunedLLMBaseDoc } from "@repo/shared-module/tuned-llm/entities/tuned-llm.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 

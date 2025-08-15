@@ -5,15 +5,20 @@ import {
   OmitType,
   PickType,
 } from "@nestjs/swagger";
+import { DateTimeRange } from "@repo/shared-module/common/entities/datetime-range.entity";
 import { Type } from "class-transformer";
-import { IsNumber, IsOptional, IsString, ValidateNested } from "class-validator";
+import {
+  IsNumber,
+  IsOptional,
+  IsString,
+  ValidateNested,
+} from "class-validator";
 
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
 import { UpdatePodcastDto } from "./update-podcast.dto";
 import { PodcastDoc } from "../entities/podcast.entity";
-import { DateTimeRange } from "@repo/shared-module/common/entities/datetime-range.entity";
 
 const sortParams = getSortParams(PodcastDoc);
 export class ListPodcastQuery extends IntersectionType(

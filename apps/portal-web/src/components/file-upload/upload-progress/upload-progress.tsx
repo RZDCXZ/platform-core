@@ -73,7 +73,8 @@ export function UploadProgress({
         // 如果浏览器无法识别MIME类型或识别为通用类型，尝试根据扩展名推断
         let mimeType = file.type;
         if (!mimeType || mimeType.includes("octet-stream")) {
-          const inferredType = MIME_TYPE_MAP[extension] || mimeType || MIME_TYPE_MAP.default;
+          const inferredType =
+            MIME_TYPE_MAP[extension] || mimeType || MIME_TYPE_MAP.default;
           mimeType = inferredType;
         }
 
@@ -113,21 +114,28 @@ export function UploadProgress({
             }));
           }
 
-          const resolvedFile = await UrlFileInfoResolver.resolveFromUrl(item.url, {
-            downloadFile,
-            onProgress: downloadFile ? (loaded: number, total: number) => {
-              if (total > 0) {
-                const progressPercent = Math.round((loaded / total) * 100);
-                setUploads((prevUploads) => ({
-                  ...prevUploads,
-                  [id]: {
-                    ...prevUploads[id],
-                    progress: [progressPercent],
-                  },
-                }));
-              }
-            } : undefined,
-          });
+          const resolvedFile = await UrlFileInfoResolver.resolveFromUrl(
+            item.url,
+            {
+              downloadFile,
+              onProgress: downloadFile
+                ? (loaded: number, total: number) => {
+                    if (total > 0) {
+                      const progressPercent = Math.round(
+                        (loaded / total) * 100,
+                      );
+                      setUploads((prevUploads) => ({
+                        ...prevUploads,
+                        [id]: {
+                          ...prevUploads[id],
+                          progress: [progressPercent],
+                        },
+                      }));
+                    }
+                  }
+                : undefined,
+            },
+          );
 
           newUploads[id] = {
             name: resolvedFile.name || "未知文件",
@@ -145,7 +153,8 @@ export function UploadProgress({
           // 解析失败时的回退处理 - 直接更新UI状态，不继续uploady流水线
           const fileName = item.url.split("/").pop() || "未知文件";
           const extension = fileName.split(".").pop()?.toLowerCase() || "";
-          const nameWithoutExtension = fileName.split(".").slice(0, -1).join(".") || "未知文件";
+          const nameWithoutExtension =
+            fileName.split(".").slice(0, -1).join(".") || "未知文件";
 
           // 直接更新uploads状态，不加入newUploads（避免进入uploady流水线）
           setUploads((prevUploads) => ({
@@ -181,13 +190,14 @@ export function UploadProgress({
 
       // 检查是否有成功的URL输入需要立即触发回调
       const hasSuccessfulUrlInputs = Object.values(newUploads).some(
-        (upload) => upload.state === FILE_STATES.FINISHED && upload.success && upload.url
+        (upload) =>
+          upload.state === FILE_STATES.FINISHED && upload.success && upload.url,
       );
 
       if (hasSuccessfulUrlInputs) {
         // 检查是否全部上传完成（包括新添加的URL输入）
         const allDone = Object.values(updatedUploads).every(
-          (file) => file.state === FILE_STATES.FINISHED
+          (file) => file.state === FILE_STATES.FINISHED,
         );
 
         if (allDone) {
@@ -242,7 +252,7 @@ export function UploadProgress({
     // 如果有item需要跳过，更新batch
     if (errorItemIds.size > 0) {
       return {
-        items: validItems
+        items: validItems,
       };
     }
 
@@ -275,7 +285,6 @@ export function UploadProgress({
 
   // 单个上传完成
   useItemFinalizeListener((item) => {
-
     const uploadResponse = item.uploadResponse?.data as
       | UploadResponse
       | undefined;

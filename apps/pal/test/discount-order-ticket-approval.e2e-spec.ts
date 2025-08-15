@@ -7,6 +7,8 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { delay } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
+import request from "supertest";
+
 import { AuthModule } from "src/auth";
 import { settings } from "src/config";
 import {
@@ -22,7 +24,6 @@ import {
   PlanType,
 } from "src/plan";
 import { PalUser } from "src/user/entities/user.entity";
-import request from "supertest";
 
 import { mockUser } from "./factory/user";
 

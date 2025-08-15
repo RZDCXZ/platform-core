@@ -6,10 +6,10 @@ import {
 } from "@nestjs/swagger";
 import { IsOptional, IsString } from "class-validator";
 
+import { UpdateFeedbackDto } from "./update-feedback.dto";
 import { QueryDto } from "../../common/query.dto";
 import { getSortParams } from "../../common/sort/sortable";
 import { FeedbackBaseDoc } from "../entities/feedback.entity";
-import { UpdateFeedbackDto } from "./update-feedback.dto";
 
 const sortParams = getSortParams(FeedbackBaseDoc);
 

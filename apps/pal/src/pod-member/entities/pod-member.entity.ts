@@ -1,17 +1,20 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
+import { PodMemberDoc as PodMemberBaseDoc } from "@repo/shared-module/pod/entities/pod-member.entity";
 import { IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
-
-import { PodMemberDoc as PodMemberBaseDoc } from "@repo/shared-module/pod/entities/pod-member.entity";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 import { Pod } from "src/pod/entities/pod.entity";
 import { VirtualDevice } from "src/virtual-device";
 
-export { ApprovalStatus, MemberStatus, MemberRole } from "@repo/shared-module/pod/entities/enums";
+export {
+  ApprovalStatus,
+  MemberStatus,
+  MemberRole,
+} from "@repo/shared-module/pod/entities/enums";
 
 @Schema()
 export class PodMemberDoc extends PodMemberBaseDoc {

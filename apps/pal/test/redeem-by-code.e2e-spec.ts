@@ -8,6 +8,8 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { delay } from "@repo/ts-utils/helpers";
 import { Connection } from "mongoose";
+import request from "supertest";
+
 import { AuthModule } from "src/auth";
 import { CampaignModule, CampaignService } from "src/campaign";
 import {
@@ -42,7 +44,6 @@ import { TtsModelModule, TtsModelService } from "src/tts-model";
 import { TunedLLMModule, TunedLLMService } from "src/tuned-llm";
 import { VirtualDeviceModule, VirtualDeviceService } from "src/virtual-device";
 import { VoiceModule, VoiceService } from "src/voice";
-import request from "supertest";
 
 import { generateSn, mockUser } from "./factory";
 

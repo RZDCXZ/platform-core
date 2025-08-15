@@ -19,26 +19,27 @@ interface FigurineCardInfoProps {
 }
 
 export function FigurineCardInfo({ data }: FigurineCardInfoProps) {
-  const { handleHistoricalSearchAccount, hasViewAccountPermission } = useSnLookup();
+  const { handleHistoricalSearchAccount, hasViewAccountPermission } =
+    useSnLookup();
 
   const columns: ColumnDef<FigurineCardInfo>[] = [
     {
       header: "小塑像角色名称",
       accessorKey: "name",
-      cell: ({ row }) =>
-        row.original.name ? row.original.name : "--",
+      cell: ({ row }) => (row.original.name ? row.original.name : "--"),
     },
     {
       header: "UFT ID",
       accessorKey: "uftId",
-      cell: ({ row }) =>
-        row.original.uftId ? row.original.uftId : "--",
+      cell: ({ row }) => (row.original.uftId ? row.original.uftId : "--"),
     },
     {
       header: "兑换时间",
       accessorKey: "useAt",
       cell: ({ row }) =>
-        row.original.useAt ? formatTime(row.original.useAt, "YYYY-MM-DD HH:mm:ss") : "--",
+        row.original.useAt
+          ? formatTime(row.original.useAt, "YYYY-MM-DD HH:mm:ss")
+          : "--",
     },
     {
       header: "使用账号",
@@ -54,7 +55,7 @@ export function FigurineCardInfo({ data }: FigurineCardInfoProps) {
           return (
             <Button
               variant="link"
-              className="text-primary hover:text-primary/80 hover:underline cursor-pointer"
+              className="text-primary hover:text-primary/80 cursor-pointer hover:underline"
               onClick={async () => {
                 try {
                   await handleHistoricalSearchAccount(phone);
@@ -74,17 +75,13 @@ export function FigurineCardInfo({ data }: FigurineCardInfoProps) {
   ];
 
   return (
-    <NakedCard className="p-0 h-91">
+    <NakedCard className="h-91 p-0">
       <div>
         <div className="bg-card text-foreground/60 border-border/40 mb-0 border-b px-5 py-4 text-sm font-medium">
           小塑像兑换卡信息
         </div>
         <div className="flex flex-col gap-6 px-5 pt-5">
-          <DataTable
-            columns={columns}
-            data={data}
-            showPagination={false}
-          />
+          <DataTable columns={columns} data={data} showPagination={false} />
         </div>
       </div>
     </NakedCard>

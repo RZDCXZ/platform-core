@@ -15,7 +15,10 @@ interface ProductionColumnsProps {
 const columnHelper = createColumnHelper<DeviceGenRecord>();
 const exportColumnHelper = createColumnHelper<Device>();
 
-export const getProductionColumns = ({ canDownload, skuProductMap }: ProductionColumnsProps) => [
+export const getProductionColumns = ({
+  canDownload,
+  skuProductMap,
+}: ProductionColumnsProps) => [
   columnHelper.accessor((row) => row.mfr.mfrName, {
     id: "mfrName",
     header: "制造商",
@@ -59,28 +62,35 @@ export const getProductionColumns = ({ canDownload, skuProductMap }: ProductionC
     header: "生成时间",
     enableSorting: true,
   }),
-  ...(canDownload ? [
-    columnHelper.display({
-      id: "actions",
-      header: "操作",
-      size: 64,
-      meta: { fixed: "right" },
-      cell: ({ row }) => <ProductionActions record={row.original} />,
-    }),
-  ] : []),
+  ...(canDownload
+    ? [
+        columnHelper.display({
+          id: "actions",
+          header: "操作",
+          size: 64,
+          meta: { fixed: "right" },
+          cell: ({ row }) => <ProductionActions record={row.original} />,
+        }),
+      ]
+    : []),
 ];
 
-export const getProductionExportColumns = (skuProductMap: Record<string, Product>) => [
+export const getProductionExportColumns = (
+  skuProductMap: Record<string, Product>,
+) => [
   exportColumnHelper.accessor("eid", {
     header: "EID",
   }),
   exportColumnHelper.accessor("sn", {
     header: "SN",
   }),
-  exportColumnHelper.accessor((row) => skuProductMap[row.sku]?.name || row.sku, {
-    id: "productName",
-    header: "产品",
-  }),
+  exportColumnHelper.accessor(
+    (row) => skuProductMap[row.sku]?.name || row.sku,
+    {
+      id: "productName",
+      header: "产品",
+    },
+  ),
   exportColumnHelper.accessor((row) => row.series?.seriesName, {
     id: "seriesName",
     header: "设备系列",

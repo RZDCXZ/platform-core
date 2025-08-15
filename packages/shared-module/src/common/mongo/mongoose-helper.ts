@@ -147,7 +147,7 @@ export function buildMongooseQuery(query) {
     }
 
     // 收集字段条件
-    const fieldPath = lodash.isArray(path) ? path.join('.') : path;
+    const fieldPath = lodash.isArray(path) ? path.join(".") : path;
     const wrappedValue = wrapValue(val, isRegex, isNin);
 
     if (!fieldConditions[fieldPath]) {

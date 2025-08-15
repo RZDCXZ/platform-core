@@ -20,11 +20,11 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { ListAchievementTypeQuery } from "@repo/shared-module/achievement-type/dto/list-achievement-type.dto";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
 
-import { ListAchievementTypeQuery } from "@repo/shared-module/achievement-type/dto/list-achievement-type.dto";
 import { AchievementTypeService } from "./achievement-type.service";
 import { CreateAchievementTypeDto } from "./dto/create-achievement-type.dto";
 import { UpdateAchievementTypeDto } from "./dto/update-achievement-type.dto";

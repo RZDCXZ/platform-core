@@ -9,6 +9,8 @@ import { AccessControlService } from "@repo/shared-module/access-control/access-
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { ObjectId } from "mongodb";
 import { Connection, Types } from "mongoose";
+import request from "supertest";
+
 import { AccessControlModule, PmsAccessControlGuard } from "src/access-control";
 import { AuthModule } from "src/auth";
 import { settings } from "src/config";
@@ -18,7 +20,6 @@ import { HelloController } from "src/hello.controller";
 import { MaterialModule } from "src/material";
 import { ProductModule, ProductService } from "src/product";
 import { ResellerModule } from "src/reseller";
-import request from "supertest";
 
 describe("Access control (e2e)", () => {
   let app: INestApplication;

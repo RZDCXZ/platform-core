@@ -6,10 +6,10 @@ import { JwtModule, JwtService } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import {
   AccessControlModule,
   AuthAccessControlGuard,

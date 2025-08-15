@@ -14,7 +14,9 @@ export const metadata: Metadata = {
   title: "批量新建资源 - Portal",
 };
 
-export default async function BulkCreateResourcePage(props: { params: Promise<{ labelId?: string }> }) {
+export default async function BulkCreateResourcePage(props: {
+  params: Promise<{ labelId?: string }>;
+}) {
   const params = await props.params;
   const { data: result } = await getPartnerByCurrentUser();
   if (!result) {
@@ -38,7 +40,9 @@ export default async function BulkCreateResourcePage(props: { params: Promise<{ 
             label: "资源管理",
             path: routes.apps.resource.index.path,
           },
-          label ? { label: "按标签分类" } : { label: "所有资源", path: routes.apps.resource.index.path },
+          label
+            ? { label: "按标签分类" }
+            : { label: "所有资源", path: routes.apps.resource.index.path },
           {
             label: "批量新建资源",
             active: true,
@@ -46,7 +50,10 @@ export default async function BulkCreateResourcePage(props: { params: Promise<{ 
         ]}
       />
       <div className="flex grow flex-col gap-y-6 overflow-hidden">
-        <BulkCreateResourceProvider id={id} initialLabelId={label ? label.id : ''}>
+        <BulkCreateResourceProvider
+          id={id}
+          initialLabelId={label ? label.id : ""}
+        >
           <BulkCreateResource />
         </BulkCreateResourceProvider>
       </div>

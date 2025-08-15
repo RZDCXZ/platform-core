@@ -160,17 +160,18 @@ export async function listCharacterByPolicy(query: ListCharacterByPolicyQuery) {
 }
 
 export async function listCharactersWithResourcePolicy(
-  query: ListCharacterWithResourcePolicyQuery
+  query: ListCharacterWithResourcePolicyQuery,
 ): Promise<IResponsePaginated<CharacterWithResourcePolicy>> {
   const { scope, status, limit = 20, offset = 0, ...rest } = query;
 
   const result = await listResourcesWithPolicy({
     listResources: () => listCharacters({ ...rest, limit: 1000, offset: 0 }),
-    listPolicies: () => listResourcePolicy({
-      scopes: scope?.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
-      resourceType: PolicyResourceTypeEnum.CHARACTER,
-      limit: 1000,
-    }),
+    listPolicies: () =>
+      listResourcePolicy({
+        scopes: scope?.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
+        resourceType: PolicyResourceTypeEnum.CHARACTER,
+        limit: 1000,
+      }),
     status,
     limit,
     offset,
@@ -179,7 +180,9 @@ export async function listCharactersWithResourcePolicy(
   return result as IResponsePaginated<CharacterWithResourcePolicy>;
 }
 
-export async function listCharactersWithAccessPolicy(query: ListCharacterWithAccessPolicyQuery) {
+export async function listCharactersWithAccessPolicy(
+  query: ListCharacterWithAccessPolicyQuery,
+) {
   const {
     scope,
     chatTopicIds,
@@ -239,7 +242,9 @@ export async function listCharactersWithAccessPolicy(query: ListCharacterWithAcc
   };
 }
 
-export async function listCharacterInSeriesWithAccessPolicy(query: ListCharacterByPolicyQuery & { status?: ShelfStatus }) {
+export async function listCharacterInSeriesWithAccessPolicy(
+  query: ListCharacterByPolicyQuery & { status?: ShelfStatus },
+) {
   const { data: partner } = await getPartnerByCurrentUser();
   const partnerId = partner?.id;
 
@@ -254,19 +259,21 @@ export async function listCharacterInSeriesWithAccessPolicy(query: ListCharacter
 
   // 使用通用工具函数获取带访问策略的角色列表
   const result = await listResourcesWithPolicy({
-    listResources: () => listCharacterByPolicy({
-      ...rest,
-      limit: 1000,
-      scope: [partnerId],
-    }),
+    listResources: () =>
+      listCharacterByPolicy({
+        ...rest,
+        limit: 1000,
+        scope: [partnerId],
+      }),
 
     // 获取访问策略列表
-    listPolicies: () => listAccessPolicies({
-      scopes: scope.map((v) => `${ScopeLevelEnum.DEVICE_SERIES_CODE}:${v}`),
-      resourceType: ResourceTypeEnum.CHARACTER,
-      limit: 1000,
-      populate: false,
-    }),
+    listPolicies: () =>
+      listAccessPolicies({
+        scopes: scope.map((v) => `${ScopeLevelEnum.DEVICE_SERIES_CODE}:${v}`),
+        resourceType: ResourceTypeEnum.CHARACTER,
+        limit: 1000,
+        populate: false,
+      }),
     status,
     limit,
     offset,

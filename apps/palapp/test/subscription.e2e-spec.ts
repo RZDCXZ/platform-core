@@ -13,6 +13,8 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import dayjs from "@repo/ts-utils/dayjs";
 import { Connection } from "mongoose";
+import request from "supertest";
+
 import { AuthModule } from "src/auth";
 import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
@@ -25,7 +27,6 @@ import {
 } from "src/plan";
 import { PalAppSubscription, SubscriptionModule } from "src/subscription";
 import { PalAppUser } from "src/user/entities/user.entity";
-import request from "supertest";
 
 import { mockUser } from "./factory/user";
 

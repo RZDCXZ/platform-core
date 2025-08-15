@@ -52,10 +52,9 @@ const sharedConfig = createNextConfig({
 const wwwWebSpecificConfig = [
   {
     // 自定义忽略模式（基于原始配置）
-    files: ['**/*.{js,jsx,ts,tsx}'],
     ignores: [
       'tailwind.config.ts',
-      'src/locales/**/*.ts',
+      'src/locales/**/*',
     ],
   },
 ];

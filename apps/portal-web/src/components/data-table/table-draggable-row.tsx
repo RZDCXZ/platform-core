@@ -75,11 +75,11 @@ function TableDraggableRow({
               <span class="mr-[30px]">${row?.original?.notes || ""}</span>
               <span class="mr-[30px]">${row?.original?.runParams || ""}</span>
               <span class="mr-[30px]">${row?.original?.appPermId || ""}</span>
-              <span>${row?.original?.showInList ? '是' : '否'}</span>
+              <span>${row?.original?.showInList ? "是" : "否"}</span>
             </div>
           `;
             return () => {
-              container.innerHTML = '';
+              container.innerHTML = "";
             };
           },
         });
@@ -283,7 +283,16 @@ function TableDraggableRow({
               className={cellClassName}
               style={cellStyle}
             >
-              <div ref={iconRef} style={{ cursor: "grab", display: "flex", alignItems: "center", justifyContent: "center", height: "100%" }}>
+              <div
+                ref={iconRef}
+                style={{
+                  cursor: "grab",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: "100%",
+                }}
+              >
                 <GripVertical size={20} />
               </div>
             </TableCell>

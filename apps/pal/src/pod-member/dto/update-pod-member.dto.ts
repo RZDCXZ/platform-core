@@ -1,12 +1,12 @@
+import { Prop } from "@nestjs/mongoose";
 import { ApiProperty, PickType } from "@nestjs/swagger";
+import { IsEnum, IsOptional } from "class-validator";
 
 import {
   ApprovalStatus,
   MemberRole,
   PodMemberDoc,
 } from "../entities/pod-member.entity";
-import { IsEnum, IsOptional } from "class-validator";
-import { Prop } from "@nestjs/mongoose";
 
 export class UpdatePodMemberDto extends PickType(PodMemberDoc, [
   "alias",

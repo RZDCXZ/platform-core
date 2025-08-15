@@ -26,26 +26,27 @@ import {
   UnauthorizedException,
   PreconditionFailedException,
 } from "@nestjs/common";
+import { MemberRole } from "@repo/shared-module/pod/entities/enums";
+
+import { PalAppVirtualDevice } from "src/virtual-device";
 
 import { PalAppCreatePodDto } from "./dto/create-pod.dto";
-import { PalAppListPodsQuery, ListPodsType } from "./dto/list-pods.dto";
-import { PalAppListPodMembersQuery } from "./dto/list-pod-members.dto";
-import { PalAppSetPodOwnerDto } from "./dto/set-pod-owner.dto";
-import { PalAppUpdatePodDto } from "./dto/update-pod.dto";
-import { PalAppUpdatePodMemberAliasDto } from "./dto/update-pod-member-alias.dto";
 import { PalAppInvitePodDto } from "./dto/invite-pod.dto";
+import { PalAppListPodMembersQuery } from "./dto/list-pod-members.dto";
+import { PalAppListPodsQuery, ListPodsType } from "./dto/list-pods.dto";
+import { PalAppSetPodOwnerDto } from "./dto/set-pod-owner.dto";
 import { PalAppSwitchToAIModeDto } from "./dto/switch-to-ai-mode.dto";
 import { PalAppSwitchToPodChatModeDto } from "./dto/switch-to-pod-chat-mode.dto";
-import { PalAppPod } from "./entities/pod.entity";
-import { PalAppPodWithMember } from "./entities/pod-with-member.entity";
+import { PalAppUpdatePodMemberAliasDto } from "./dto/update-pod-member-alias.dto";
+import { PalAppUpdatePodDto } from "./dto/update-pod.dto";
 import {
   ApprovalStatusEnum,
   MemberStatusEnum,
   PalAppPodMember,
 } from "./entities/pod-member.entity";
+import { PalAppPodWithMember } from "./entities/pod-with-member.entity";
+import { PalAppPod } from "./entities/pod.entity";
 import { errCodes } from "../common/err-code";
-import { PalAppVirtualDevice } from "src/virtual-device";
-import { MemberRole } from "@repo/shared-module/pod/entities/enums";
 
 @Injectable()
 export class PodService {
