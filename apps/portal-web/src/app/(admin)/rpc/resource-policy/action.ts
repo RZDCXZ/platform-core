@@ -16,12 +16,15 @@ import {
   updateResourcePolicy,
 } from "@/features/resource-policy";
 import { makeAction } from "@/lib/action";
-import { routes } from "@/lib/route";
+import { permissions, routes } from "@/lib/route";
 
 export const listResourcePolicyAction = makeAction(
   async (query: ListResourcePolicyQuery = {}) => {
     const res = await listResourcePolicyService(query);
     return res;
+  },
+  {
+    permission: { requiredPermissions: [permissions.rpc.resourcePolicy.view] },
   },
 );
 
@@ -51,18 +54,37 @@ export const createResourcePolicyAction = makeAction(
     revalidatePath(routes.apps.rpc.resourcePolicy.index.path, "layout");
     return created;
   },
-  { customErrorCodes: resourcePolicyErrCodes },
+  {
+    permission: {
+      requiredPermissions: [permissions.rpc.resourcePolicy.create],
+    },
+    customErrorCodes: resourcePolicyErrCodes,
+  },
 );
 
-export const deleteResourcePolicyAction = makeAction(async (id: string) => {
-  await deleteResourcePolicy(id);
-  revalidatePath(routes.apps.rpc.resourcePolicy.index.path, "layout");
-});
+export const deleteResourcePolicyAction = makeAction(
+  async (id: string) => {
+    await deleteResourcePolicy(id);
+    revalidatePath(routes.apps.rpc.resourcePolicy.index.path, "layout");
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.rpc.resourcePolicy.delete],
+    },
+  },
+);
 
-export const syncResourcePolicyAction = makeAction(async (id: string) => {
-  await syncResourcePolicyService(id);
-  return { success: true };
-});
+export const syncResourcePolicyAction = makeAction(
+  async (id: string) => {
+    await syncResourcePolicyService(id);
+    return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.rpc.resourcePolicy.sync],
+    },
+  },
+);
 
 export const updateResourcePolicyAction = makeAction(
   async (id: string, dto: UpdateResourcePolicyDto) => {
@@ -94,5 +116,10 @@ export const updateResourcePolicyAction = makeAction(
     revalidatePath(routes.apps.rpc.resourcePolicy.index.path, "layout");
     return updated;
   },
-  { customErrorCodes: resourcePolicyErrCodes },
+  {
+    permission: {
+      requiredPermissions: [permissions.rpc.resourcePolicy.edit],
+    },
+    customErrorCodes: resourcePolicyErrCodes,
+  },
 );

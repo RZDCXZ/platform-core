@@ -479,10 +479,12 @@ export const routes = {
     rpc: {
       index: {
         path: "/rpc/resource-policy",
+        permissions: [permissions.rpc.resourcePolicy.view],
       },
       resourcePolicy: {
         index: {
           path: "/rpc/resource-policy",
+          permissions: [permissions.rpc.resourcePolicy.view],
         },
       },
     },

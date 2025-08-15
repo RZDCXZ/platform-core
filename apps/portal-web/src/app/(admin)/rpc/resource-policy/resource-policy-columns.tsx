@@ -22,12 +22,18 @@ interface ResourcePolicyColumnsProps {
   onShowSyncDialog: (resourcePolicy: ResourcePolicy) => void;
   onDelete: (resourcePolicyId: string, resourcePolicyDisplayName: string) => void;
   onEdit: (resourcePolicy: ResourcePolicy) => void;
+  canDelete: boolean;
+  canEdit: boolean;
+  canSync: boolean;
 }
 
 export const getResourcePolicyColumns = ({
   onShowSyncDialog,
   onDelete,
-  onEdit
+  onEdit,
+  canDelete,
+  canEdit,
+  canSync,
 }: ResourcePolicyColumnsProps) => [
   columnHelper.accessor("partner", {
     id: "partner",
@@ -93,7 +99,7 @@ export const getResourcePolicyColumns = ({
     size: 112,
     header: "展示顺序",
   }),
-  columnHelper.display({
+  ...(canDelete || canEdit || canSync ? [columnHelper.display({
     id: "actions",
     size: 104,
     meta: {
@@ -106,25 +112,34 @@ export const getResourcePolicyColumns = ({
         onShowSyncDialog={onShowSyncDialog}
         onDelete={onDelete}
         onEdit={onEdit}
+        canDelete={canDelete}
+        canEdit={canEdit}
+        canSync={canSync}
       />
     ),
-  }),
+  })] : [])
 ];
 
 function ResourcePolicyTableActions({
   resourcePolicy,
   onShowSyncDialog,
   onDelete,
-  onEdit
+  onEdit,
+  canDelete,
+  canEdit,
+  canSync,
 }: {
   resourcePolicy: ResourcePolicy;
   onShowSyncDialog: (resourcePolicy: ResourcePolicy) => void;
   onDelete: (id: string, displayName: string) => void;
   onEdit: (resourcePolicy: ResourcePolicy) => void;
+  canDelete: boolean;
+  canEdit: boolean;
+  canSync: boolean;
 }) {
   return (
     <div className="inline-flex w-fit space-x-3">
-      <Tooltip>
+      {canEdit && <Tooltip>
         <TooltipTrigger asChild>
           <Button
             aria-label="编辑资源访问策略"
@@ -141,9 +156,9 @@ function ResourcePolicyTableActions({
           </Button>
         </TooltipTrigger>
         <TooltipContent>编辑</TooltipContent>
-      </Tooltip>
+      </Tooltip>}
 
-      <Tooltip>
+      {canSync && <Tooltip>
         <TooltipTrigger asChild>
           <Button
             aria-label="同步资源访问策略"
@@ -159,9 +174,9 @@ function ResourcePolicyTableActions({
           </Button>
         </TooltipTrigger>
         <TooltipContent>同步</TooltipContent>
-      </Tooltip>
+      </Tooltip>}
 
-      <Tooltip>
+      {canDelete && <Tooltip>
         <TooltipTrigger asChild>
           <Button
             aria-label="删除资源访问策略"
@@ -180,7 +195,7 @@ function ResourcePolicyTableActions({
           </Button>
         </TooltipTrigger>
         <TooltipContent>删除</TooltipContent>
-      </Tooltip>
-    </div>
+      </Tooltip>}
+    </div >
   );
 }

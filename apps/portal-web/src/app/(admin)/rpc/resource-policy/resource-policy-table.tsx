@@ -22,6 +22,9 @@ export function ResourcePolicyTable() {
     setCurrentPolicy,
     handleDeleteResourcePolicy,
     handleEditResourcePolicy,
+    canDelete,
+    canEdit,
+    canSync,
   } = useResourcePolicy();
 
   const resourcePolicyColumns = getResourcePolicyColumns({
@@ -31,6 +34,9 @@ export function ResourcePolicyTable() {
     },
     onDelete: handleDeleteResourcePolicy,
     onEdit: handleEditResourcePolicy,
+    canDelete,
+    canEdit,
+    canSync,
   });
 
   return (
