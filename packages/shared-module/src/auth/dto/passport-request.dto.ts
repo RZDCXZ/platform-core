@@ -1,4 +1,5 @@
 import { IsNotEmpty } from "class-validator";
+
 import { Acl } from "../entities/jwt.entity";
 
 export interface PassportAuth {

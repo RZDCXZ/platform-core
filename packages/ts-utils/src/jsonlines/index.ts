@@ -1,5 +1,6 @@
 import stream from "stream";
 import { StringDecoder } from "string_decoder";
+
 import { stringify } from "@jsonlines/core";
 const decoder = new StringDecoder("utf-8");
 export const toJsonlines = (data: any) =>

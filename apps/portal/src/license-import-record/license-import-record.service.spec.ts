@@ -22,7 +22,9 @@ const mockPartner = () => ({
 });
 
 // 模拟许可证导入记录数据
-const mockLicenseImportRecord = (partnerId?: string): CreateLicenseImportRecordDto => ({
+const mockLicenseImportRecord = (
+  partnerId?: string,
+): CreateLicenseImportRecordDto => ({
   input: faker.system.filePath(),
   filename: faker.system.fileName(),
   partner: partnerId || faker.database.mongodbObjectId(),
@@ -61,8 +63,9 @@ describe("LicenseImportRecordService", () => {
       ],
     }).compile();
 
-    licenseImportRecordService =
-      module.get<LicenseImportRecordService>(LicenseImportRecordService);
+    licenseImportRecordService = module.get<LicenseImportRecordService>(
+      LicenseImportRecordService,
+    );
   });
 
   // 所有测试完成后清理数据库连接
@@ -116,7 +119,10 @@ describe("LicenseImportRecordService", () => {
         status: LicenseImportStatus.SUCCESS,
         partner: newPartner.id,
       };
-      const updated = await licenseImportRecordService.update(record.id, updateDto);
+      const updated = await licenseImportRecordService.update(
+        record.id,
+        updateDto,
+      );
 
       expect(updated).toBeDefined();
       expect(updated?.status).toBe(updateDto.status);
@@ -131,9 +137,15 @@ describe("LicenseImportRecordService", () => {
       const partner2 = await partnerModel.create(mockPartner());
 
       // 创建多个记录
-      await licenseImportRecordService.create(mockLicenseImportRecord(partner1.id));
-      await licenseImportRecordService.create(mockLicenseImportRecord(partner1.id));
-      await licenseImportRecordService.create(mockLicenseImportRecord(partner2.id));
+      await licenseImportRecordService.create(
+        mockLicenseImportRecord(partner1.id),
+      );
+      await licenseImportRecordService.create(
+        mockLicenseImportRecord(partner1.id),
+      );
+      await licenseImportRecordService.create(
+        mockLicenseImportRecord(partner2.id),
+      );
 
       // 按合作伙伴筛选
       const records = await licenseImportRecordService.list({
@@ -153,11 +165,17 @@ describe("LicenseImportRecordService", () => {
       const partner = await partnerModel.create(mockPartner());
 
       // 创建记录
-      await licenseImportRecordService.create(mockLicenseImportRecord(partner.id));
-      await licenseImportRecordService.create(mockLicenseImportRecord(partner.id));
+      await licenseImportRecordService.create(
+        mockLicenseImportRecord(partner.id),
+      );
+      await licenseImportRecordService.create(
+        mockLicenseImportRecord(partner.id),
+      );
       await licenseImportRecordService.create(mockLicenseImportRecord());
 
-      const count = await licenseImportRecordService.count({ partner: partner.id });
+      const count = await licenseImportRecordService.count({
+        partner: partner.id,
+      });
       expect(count).toBeDefined();
       expect(count).toBe(2);
     });
@@ -165,7 +183,9 @@ describe("LicenseImportRecordService", () => {
 
   describe("getLicenseImportRecord", () => {
     it("should get a license import record by id", async () => {
-      const created = await licenseImportRecordService.create(mockLicenseImportRecord());
+      const created = await licenseImportRecordService.create(
+        mockLicenseImportRecord(),
+      );
       const found = await licenseImportRecordService.get(created.id);
 
       expect(found).toBeDefined();
@@ -182,7 +202,9 @@ describe("LicenseImportRecordService", () => {
 
   describe("deleteLicenseImportRecord", () => {
     it("should delete a license import record", async () => {
-      const record = await licenseImportRecordService.create(mockLicenseImportRecord());
+      const record = await licenseImportRecordService.create(
+        mockLicenseImportRecord(),
+      );
       await licenseImportRecordService.delete(record.id);
 
       const deleted = await licenseImportRecordModel.findById(record.id);

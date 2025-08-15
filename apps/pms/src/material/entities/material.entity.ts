@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { IsNonPrimitiveArray } from "@repo/shared-module/common/validate";
 import { Type } from "class-transformer";
 import {
   IsBoolean,
@@ -16,7 +17,6 @@ import {
 } from "class-validator";
 import { Document } from "mongoose";
 
-import { IsNonPrimitiveArray } from "@repo/shared-module/common/validate";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 

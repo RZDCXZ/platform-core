@@ -1,17 +1,6 @@
-/* eslint-disable import/order */
-
 import { ProductOutlined } from '@ant-design/icons';
 import { Navigate } from 'react-router-dom';
 
-import DeviceMfrEditorPage from 'src/containers/product-mgt/device-mfr/device-mfr-editor.page';
-import DeviceMfrInfoPage from 'src/containers/product-mgt/device-mfr/device-mfr-info.page';
-import DeviceMfrListPage from 'src/containers/product-mgt/device-mfr/device-mfr-list.page';
-import DeviceSellerEditorPage from 'src/containers/product-mgt/device-seller/device-seller-editor.page';
-import DeviceSellerInfoPage from 'src/containers/product-mgt/device-seller/device-seller-info.page';
-import DeviceSellerListPage from 'src/containers/product-mgt/device-seller/device-seller-list.page';
-import DeviceSeriesEditorPage from 'src/containers/product-mgt/device-series/device-series-editor.page';
-import DeviceSeriesInfoPage from 'src/containers/product-mgt/device-series/device-series-info.page';
-import DeviceSeriesListPage from 'src/containers/product-mgt/device-series/device-series-list.page';
 import DeviceAddSnPage from 'src/containers/product-mgt/device/device-addsn.page';
 import PlatformDeviceDebugPage from 'src/containers/product-mgt/device/device-debug.page';
 import DeviceDetailLayout from 'src/containers/product-mgt/device/device-detail.layout';
@@ -23,6 +12,15 @@ import DeviceActivationModifierPage from 'src/containers/product-mgt/device/devi
 import DeviceModifySalesOrderNo from 'src/containers/product-mgt/device/device-modify-sales-order-no.page';
 import DeviceStatusModifierPage from 'src/containers/product-mgt/device/device-modify-status.page';
 import DeviceRecentlyUsed from 'src/containers/product-mgt/device/device-recently-used.page';
+import DeviceMfrEditorPage from 'src/containers/product-mgt/device-mfr/device-mfr-editor.page';
+import DeviceMfrInfoPage from 'src/containers/product-mgt/device-mfr/device-mfr-info.page';
+import DeviceMfrListPage from 'src/containers/product-mgt/device-mfr/device-mfr-list.page';
+import DeviceSellerEditorPage from 'src/containers/product-mgt/device-seller/device-seller-editor.page';
+import DeviceSellerInfoPage from 'src/containers/product-mgt/device-seller/device-seller-info.page';
+import DeviceSellerListPage from 'src/containers/product-mgt/device-seller/device-seller-list.page';
+import DeviceSeriesEditorPage from 'src/containers/product-mgt/device-series/device-series-editor.page';
+import DeviceSeriesInfoPage from 'src/containers/product-mgt/device-series/device-series-info.page';
+import DeviceSeriesListPage from 'src/containers/product-mgt/device-series/device-series-list.page';
 import MaterialArchivedInfoPage from 'src/containers/product-mgt/material/material-archived-info.page';
 import MaterialArchivedListPage from 'src/containers/product-mgt/material/material-archived-list.page';
 import MaterialBomPage from 'src/containers/product-mgt/material/material-bom.page';
@@ -43,8 +41,8 @@ import ResellerDetailLayout from 'src/containers/product-mgt/reseller/reseller-d
 import ResellerEditorPage from 'src/containers/product-mgt/reseller/reseller-edit.page';
 import ResellerInfoPage from 'src/containers/product-mgt/reseller/reseller-info.page';
 import ResellerListPage from 'src/containers/product-mgt/reseller/reseller-list.page';
-import StockTxnListPage from 'src/containers/product-mgt/stock-txn/stock-txn-list.page';
 import StockPage from 'src/containers/product-mgt/stock/stock.page';
+import StockTxnListPage from 'src/containers/product-mgt/stock-txn/stock-txn-list.page';
 import { Entry } from 'src/lib/react-sitemap';
 
 const deviceEntires: Entry[] = [

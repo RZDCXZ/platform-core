@@ -1,4 +1,10 @@
+import { InvitationStatus } from "@haivivi/pal-sdk-ts-fetch";
 import { Prop } from "@nestjs/mongoose";
+import { ApiProperty, OmitType } from "@nestjs/swagger";
+import {
+  InvitationBaseDoc,
+  InvitationStatus as InvitationStatusEnum,
+} from "@repo/shared-module/invitation/entities/invitation.entity";
 import {
   IsEnum,
   IsMongoId,
@@ -6,13 +12,6 @@ import {
   IsOptional,
   IsString,
 } from "class-validator";
-
-import { InvitationStatus } from "@haivivi/pal-sdk-ts-fetch";
-import { ApiProperty, OmitType } from "@nestjs/swagger";
-import {
-  InvitationBaseDoc,
-  InvitationStatus as InvitationStatusEnum,
-} from "@repo/shared-module/invitation/entities/invitation.entity";
 
 export { InvitationStatusEnum };
 

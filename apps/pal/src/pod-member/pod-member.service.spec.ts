@@ -1,10 +1,24 @@
+import { faker } from "@faker-js/faker";
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
+import { OrderService } from "src/order";
+import { PlanService } from "src/plan";
+import { CreatePodDto } from "src/pod/dto/create-pod.dto";
+import { Pod, PodSchema, PodType } from "src/pod/entities/pod.entity";
+import { PodService } from "src/pod/pod.service";
+import { PresetPrompt, PresetPromptSchema } from "src/preset-prompt";
+import { UserService } from "src/user";
+import {
+  VirtualDevice,
+  VirtualDeviceSchema,
+  VirtualDeviceService,
+} from "src/virtual-device";
 
 import { CreatePodMemberDto } from "./dto/create-pod-member.dto";
 import {
@@ -15,20 +29,6 @@ import {
   PodMemberSchema,
 } from "./entities/pod-member.entity";
 import { PodMemberService } from "./pod-member.service";
-import { faker } from "@faker-js/faker";
-import {
-  VirtualDevice,
-  VirtualDeviceSchema,
-  VirtualDeviceService,
-} from "src/virtual-device";
-import { CreatePodDto } from "src/pod/dto/create-pod.dto";
-import { Pod, PodSchema, PodType } from "src/pod/entities/pod.entity";
-import { PodService } from "src/pod/pod.service";
-import { PresetPrompt, PresetPromptSchema } from "src/preset-prompt";
-import { OrderService } from "src/order";
-import { PlanService } from "src/plan";
-import { UserService } from "src/user";
-import { EventEmitterModule } from "@nestjs/event-emitter";
 
 const mockPodMember = (
   podId: string,
@@ -527,7 +527,7 @@ describe("PodMemberService", () => {
 
       // 先设置pod状态为已批准
       await podMemberModel.findByIdAndUpdate(podMember.id, {
-        podStatus: ApprovalStatus.APPROVED
+        podStatus: ApprovalStatus.APPROVED,
       });
 
       // 获取成员并处理用户批准

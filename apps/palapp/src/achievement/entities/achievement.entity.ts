@@ -1,10 +1,10 @@
 import { Achievement } from "@haivivi/pal-sdk-ts-fetch";
 import { IntersectionType } from "@nestjs/swagger";
+import { AchievementBaseDoc } from "@repo/shared-module/achievement/entities/achievement.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
 import { Type } from "class-transformer";
 import { IsMongoId, IsNotEmpty } from "class-validator";
 
-import { AchievementBaseDoc } from "@repo/shared-module/achievement/entities/achievement.entity";
 import { PalAppAchievementType } from "src/achievement-type";
 import { MongoEntity } from "src/mongo";
 

@@ -1,6 +1,5 @@
-import type { DeviceGenRecord as BaseDeviceGenRecord } from "@haivivi/pms-sdk-ts-fetch";
-// eslint-disable-next-line import/order
 import type { DeviceGenRecord } from "./types";
+import type { DeviceGenRecord as BaseDeviceGenRecord } from "@haivivi/pms-sdk-ts-fetch";
 
 /**
  * 转换制造商

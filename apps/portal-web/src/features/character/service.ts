@@ -155,7 +155,7 @@ export async function listCharacterByPolicy(query: ListCharacterByPolicyQuery) {
 }
 
 export async function listCharactersWithResourcePolicy(
-  query: ListCharacterWithResourcePolicyQuery
+  query: ListCharacterWithResourcePolicyQuery,
 ): Promise<IResponsePaginated<CharacterWithResourcePolicy>> {
   const { scope, status, limit = 20, offset = 0, ...rest } = query;
 

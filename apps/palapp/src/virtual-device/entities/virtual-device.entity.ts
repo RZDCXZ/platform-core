@@ -11,16 +11,18 @@ import {
   VirtualDevice as VirtualDeviceType,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
-import { VdFamilyMemberDoc as PalAppVdFamilyMemberDoc } from "@repo/shared-module/virtual-device/entities/vd-family-member.entity";
-import { ChildDoc } from "@repo/shared-module/virtual-device/entities/child.entity";
-import { MITheoryDoc } from "@repo/shared-module/virtual-device/entities/mi-theory.entity";
-import { JungTheoryDoc } from "@repo/shared-module/virtual-device/entities/jung-theory.entity";
-import { EpithetDoc } from "@repo/shared-module/virtual-device/entities/epithet.entity";
-import { PrivacySettingsDoc } from "@repo/shared-module/virtual-device/entities/privacy-settings.entity";
+import { Gender as GenderEnum } from "@repo/shared-module/common/entities/enums";
+import { IsNonPrimitiveArray } from "@repo/shared-module/common/validate";
 import { ChatSettingsDoc } from "@repo/shared-module/virtual-device/entities/chat-settings.entity";
+import { ChildDoc } from "@repo/shared-module/virtual-device/entities/child.entity";
+import { FamilyMemberRelationship as FamilyMemberRelationshipEnum } from "@repo/shared-module/virtual-device/entities/enums";
+import { EpithetDoc } from "@repo/shared-module/virtual-device/entities/epithet.entity";
+import { JungTheoryDoc } from "@repo/shared-module/virtual-device/entities/jung-theory.entity";
+import { MITheoryDoc } from "@repo/shared-module/virtual-device/entities/mi-theory.entity";
+import { PrivacySettingsDoc } from "@repo/shared-module/virtual-device/entities/privacy-settings.entity";
+import { VdFamilyMemberDoc as PalAppVdFamilyMemberDoc } from "@repo/shared-module/virtual-device/entities/vd-family-member.entity";
 import { VirtualDeviceBaseDoc } from "@repo/shared-module/virtual-device/entities/virtual-device.entity";
-
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
 import { Type } from "class-transformer";
 import {
   IsDefined,
@@ -31,7 +33,6 @@ import {
   ValidateNested,
 } from "class-validator";
 
-import { IsNonPrimitiveArray } from "@repo/shared-module/common/validate";
 import { ResourceRole } from "src/common/resource-role";
 import { MongoEntity } from "src/mongo";
 import { PalAppPresetPrompt } from "src/preset-prompt";
@@ -50,9 +51,6 @@ export const PalAppVdRolePermission = {
   ],
   [ResourceRole.FAMILY_MEMBER]: [PalAppVdPermissionType.READ],
 };
-
-import { FamilyMemberRelationship as FamilyMemberRelationshipEnum } from "@repo/shared-module/virtual-device/entities/enums";
-import { Gender as GenderEnum } from "@repo/shared-module/common/entities/enums";
 
 export { FamilyMemberRelationshipEnum, GenderEnum };
 

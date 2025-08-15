@@ -6,6 +6,8 @@ import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { Connection } from "mongoose";
+import request from "supertest";
+
 import { AuthModule } from "src/auth";
 import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
@@ -14,7 +16,6 @@ import { ApprovalStatusEnum, MemberStatusEnum, PodModule } from "src/pod";
 import { PodTypeEnum } from "src/pod/entities/pod.entity";
 import { PalAppUser } from "src/user/entities/user.entity";
 import { VirtualDeviceModule } from "src/virtual-device";
-import request from "supertest";
 
 import { mockUser } from "./factory/user";
 
@@ -161,6 +162,17 @@ describe("pod (e2e)", () => {
     expect(podsList).toHaveLength(1);
     expect(podsList[0].id).toBe(pod.id);
 
+    // 验证返回的是 PodWithMember 结构
+    const podWithMember = podsList[0];
+    expect(podWithMember).toHaveProperty("userStatus");
+    expect(podWithMember).toHaveProperty("podStatus");
+    expect(podWithMember).toHaveProperty("status");
+    expect(podWithMember).toHaveProperty("memberThumbnail");
+    expect(podWithMember).toHaveProperty("memberCount");
+    expect(podWithMember.userStatus).toBeDefined();
+    expect(podWithMember.podStatus).toBeDefined();
+    expect(podWithMember.status).toBeDefined();
+
     // 非成员获取泡泡屋列表应该返回空
     const listPodsOtherResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${otherVirtualDevice.id}/pods`)
@@ -289,9 +301,33 @@ describe("pod (e2e)", () => {
     const podsWithCount = listPodsWithCountResp.body;
     expect(Array.isArray(podsWithCount)).toBe(true);
 
-    // 测试其他查询参数（role, status, inviterId）
+    // 测试其他查询参数（role, status）
     await request(app.getHttpServer())
       .get(`/virtual-devices/${virtualDevice.id}/pods?role=OWNER&status=JOINED`)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    // 测试 ListPodsType.JOINED
+    await request(app.getHttpServer())
+      .get(`/virtual-devices/${virtualDevice.id}/pods?status=JOINED`)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    // 测试 ListPodsType.INVITED
+    await request(app.getHttpServer())
+      .get(`/virtual-devices/${virtualDevice.id}/pods?status=INVITED`)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    // 测试 ListPodsType.REQUESTED
+    await request(app.getHttpServer())
+      .get(`/virtual-devices/${virtualDevice.id}/pods?status=REQUESTED`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -2037,5 +2073,223 @@ describe("pod (e2e)", () => {
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(404);
+  });
+
+  it("list pods with different ListPodsType filters (JOINED, INVITED, REQUESTED)", async () => {
+    // 创建拥有者虚拟设备
+    const createOwnerVdResp = await request(app.getHttpServer())
+      .post("/virtual-devices")
+      .send({
+        uid: user.id,
+        digitalId: faker.string.uuid(),
+      })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(201);
+    const ownerVirtualDevice = createOwnerVdResp.body;
+
+    // 创建成员虚拟设备（将加入泡泡屋）
+    const createMemberVdResp = await request(app.getHttpServer())
+      .post("/virtual-devices")
+      .send({
+        uid: otherUser.id,
+        digitalId: faker.string.uuid(),
+      })
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(201);
+    const memberVirtualDevice = createMemberVdResp.body;
+
+    // 创建申请者虚拟设备（将申请加入需要审批的泡泡屋）
+    const createApplicantVdResp = await request(app.getHttpServer())
+      .post("/virtual-devices")
+      .send({
+        uid: thirdUser.id,
+        digitalId: faker.string.uuid(),
+      })
+      .set("Authorization", `Bearer ${thirdToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(201);
+    const applicantVirtualDevice = createApplicantVdResp.body;
+
+    // 创建泡泡屋A（不需要审批）
+    const podAData = {
+      title: faker.company.name(),
+      type: PodTypeEnum.CHAT,
+      settings: {
+        requireApproval: false,
+        openTime: {
+          start: "09:00",
+          end: "21:00",
+        },
+      },
+    };
+
+    const createPodAResp = await request(app.getHttpServer())
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/pods`)
+      .send(podAData)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(201);
+    const podA = createPodAResp.body;
+
+    // 创建泡泡屋B（需要审批）
+    const podBData = {
+      title: faker.company.name(),
+      type: PodTypeEnum.CHAT,
+      settings: {
+        requireApproval: true,
+        openTime: {
+          start: "09:00",
+          end: "21:00",
+        },
+      },
+    };
+
+    const createPodBResp = await request(app.getHttpServer())
+      .post(`/virtual-devices/${memberVirtualDevice.id}/pods`)
+      .send(podBData)
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(201);
+    const podB = createPodBResp.body;
+
+    // 场景1: 设置 JOINED 场景 - memberVirtualDevice 成功加入 podA
+    const joinPodAResp = await request(app.getHttpServer())
+      .post(`/virtual-devices/${memberVirtualDevice.id}/pods/${podA.id}/@join`)
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    const joinedMember = joinPodAResp.body;
+    expect(joinedMember.status).toBe(MemberStatusEnum.JOINED);
+
+    // 场景2: 设置 INVITED 场景 - ownerVirtualDevice 邀请 applicantVirtualDevice 加入 podA
+    const inviteResp = await request(app.getHttpServer())
+      .post(
+        `/virtual-devices/${ownerVirtualDevice.id}/pods/${podA.id}/@inviteByDigitalId`,
+      )
+      .send({
+        digitalId: applicantVirtualDevice.digitalId,
+      })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    const invitation = inviteResp.body;
+    expect(invitation.status).toBe(MemberStatusEnum.PENDING_JOIN);
+    expect(invitation.inviter?.id).toBe(ownerVirtualDevice.id);
+
+    // 场景3: 设置 REQUESTED 场景 - ownerVirtualDevice 主动申请加入需要审批的 podB
+    const requestJoinResp = await request(app.getHttpServer())
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/pods/${podB.id}/@join`)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    const requestedMember = requestJoinResp.body;
+    expect(requestedMember.status).toBe(MemberStatusEnum.PENDING_JOIN);
+    expect(requestedMember.inviter).toBeUndefined();
+
+    // 验证1: 测试 JOINED 查询 - memberVirtualDevice 应该看到已加入的 podA 和拥有的 podB
+    const joinedPodsResp = await request(app.getHttpServer())
+      .get(`/virtual-devices/${memberVirtualDevice.id}/pods?status=JOINED`)
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    const joinedPods = joinedPodsResp.body;
+    expect(joinedPods).toHaveLength(2); // podA (加入的) 和 podB (拥有的)
+
+    // 找到对应的泡泡屋
+    const joinedPodA = joinedPods.find((p) => p.id === podA.id);
+    const joinedPodB = joinedPods.find((p) => p.id === podB.id);
+
+    expect(joinedPodA).toBeDefined();
+    expect(joinedPodA.status).toBe(MemberStatusEnum.JOINED);
+    expect(joinedPodA.userStatus).toBe(ApprovalStatusEnum.APPROVED);
+    expect(joinedPodA.podStatus).toBe(ApprovalStatusEnum.APPROVED);
+
+    expect(joinedPodB).toBeDefined();
+    expect(joinedPodB.status).toBe(MemberStatusEnum.JOINED);
+
+    // 验证2: 测试 INVITED 查询 - applicantVirtualDevice 应该看到被邀请的 podA
+    const invitedPodsResp = await request(app.getHttpServer())
+      .get(`/virtual-devices/${applicantVirtualDevice.id}/pods?status=INVITED`)
+      .set("Authorization", `Bearer ${thirdToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    const invitedPods = invitedPodsResp.body;
+    expect(invitedPods).toHaveLength(1);
+    expect(invitedPods[0].id).toBe(podA.id);
+    expect(invitedPods[0].status).toBe(MemberStatusEnum.PENDING_JOIN);
+    expect(invitedPods[0].userStatus).toBe(ApprovalStatusEnum.PENDING);
+
+    // 验证3: 测试 REQUESTED 查询 - 我主动申请加入的泡泡屋（包括我创建的）
+    const requestedPodsResp = await request(app.getHttpServer())
+      .get(`/virtual-devices/${ownerVirtualDevice.id}/pods?status=REQUESTED`)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    const requestedPods = requestedPodsResp.body;
+    expect(requestedPods).toHaveLength(2); // 包含我创建的和主动申请加入的
+
+    // 找到对应的泡泡屋
+    const requestedPodA = requestedPods.find((p) => p.id === podA.id);
+    const requestedPodB = requestedPods.find((p) => p.id === podB.id);
+
+    // 验证 podA - 我创建的泡泡屋（作为群主主动加入）
+    expect(requestedPodA).toBeDefined();
+    expect(requestedPodA.status).toBe(MemberStatusEnum.JOINED);
+    expect(requestedPodA.inviter).toBeFalsy(); // 群主创建，无邀请人
+
+    // 验证 podB - 我主动申请加入的泡泡屋
+    expect(requestedPodB).toBeDefined();
+    expect(requestedPodB.status).toBe(MemberStatusEnum.PENDING_JOIN);
+    expect(requestedPodB.podStatus).toBe(ApprovalStatusEnum.PENDING);
+    expect(requestedPodB.inviter).toBeFalsy(); // 主动申请，无邀请人
+
+    // 验证4: 验证 PodWithMember 结构完整性
+    const podWithMember = joinedPods[0];
+    expect(podWithMember).toHaveProperty("id");
+    expect(podWithMember).toHaveProperty("digitalId");
+    expect(podWithMember).toHaveProperty("title");
+    expect(podWithMember).toHaveProperty("type");
+    expect(podWithMember).toHaveProperty("owner");
+    expect(podWithMember).toHaveProperty("memberCount");
+    expect(podWithMember).toHaveProperty("memberThumbnail");
+    expect(podWithMember).toHaveProperty("settings");
+    expect(podWithMember).toHaveProperty("userStatus");
+    expect(podWithMember).toHaveProperty("podStatus");
+    expect(podWithMember).toHaveProperty("status");
+    expect(podWithMember).toHaveProperty("createAt");
+    expect(podWithMember).toHaveProperty("updateAt");
+
+    // 验证5: 测试组合查询（role + status）
+    const ownerJoinedPodsResp = await request(app.getHttpServer())
+      .get(
+        `/virtual-devices/${ownerVirtualDevice.id}/pods?role=OWNER&status=JOINED`,
+      )
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    const ownerJoinedPods = ownerJoinedPodsResp.body;
+    expect(ownerJoinedPods).toHaveLength(1);
+    expect(ownerJoinedPods[0].id).toBe(podA.id);
   });
 });

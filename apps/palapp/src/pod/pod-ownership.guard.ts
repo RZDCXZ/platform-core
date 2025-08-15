@@ -1,15 +1,14 @@
+import { VirtualDevice } from "@haivivi/pal-sdk-ts-fetch";
 import {
   CanActivate,
   ExecutionContext,
   Injectable,
   UnauthorizedException,
 } from "@nestjs/common";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { lodash } from "@repo/ts-utils/lodash";
 
-import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { errCodes } from "../common/err-code";
-
-import { VirtualDevice } from "@haivivi/pal-sdk-ts-fetch";
 
 @Injectable()
 export class PodOwnershipGuard implements CanActivate {

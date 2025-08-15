@@ -78,7 +78,10 @@ export class LicenseImportRecordController {
     type: [LicenseImportRecord],
   })
   @Get()
-  async list(@Query() query: ListLicenseImportRecordQuery, @Res() res: Response) {
+  async list(
+    @Query() query: ListLicenseImportRecordQuery,
+    @Res() res: Response,
+  ) {
     const data = await this.licenseImportRecordService.list(query);
 
     if (query._count) {
@@ -145,7 +148,10 @@ export class LicenseImportRecordController {
       }
     }
 
-    const record = await this.licenseImportRecordService.update(recordId, updateDto);
+    const record = await this.licenseImportRecordService.update(
+      recordId,
+      updateDto,
+    );
     if (!record)
       throw new NotFoundException({
         code: errCodes.LICENSE_IMPORT_RECORD_NOT_FOUND,

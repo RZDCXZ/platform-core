@@ -6,11 +6,11 @@ import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
 import { ScheduleModule } from "@nestjs/schedule";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { RouteLoggerMiddleware } from "@repo/shared-module/common/route-logger.middleware";
 import memcachedStore from "cache-manager-memcached-store";
 import MemCache from "memcache-pp";
 
-import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { AccessControlModule, PalAccessControlGuard } from "./access-control";
 import { AccessPolicyModule } from "./access-policy";
 import { AchievementModule } from "./achievement";
@@ -44,8 +44,9 @@ import { MqttModule } from "./mqtt";
 import { OrderModule } from "./order";
 import { PaymentModule } from "./payment";
 import { PlanModule } from "./plan";
-import { PodMemberModule } from "./pod-member";
 import { PodModule } from "./pod/pod.module";
+import { PodMemberModule } from "./pod-member";
+import { PodcastModule } from "./podcast";
 import { PresetPromptModule } from "./preset-prompt/preset-prompt.module";
 import { PublishMessageModule } from "./publish-message";
 import { RedisModule } from "./redis";
@@ -57,12 +58,11 @@ import { TriggerModule } from "./trigger/trigger.module";
 import { TtsModelModule } from "./tts-model";
 import { TunedLLMModule } from "./tuned-llm";
 import { UploaderModule } from "./uploader";
+import { UserModule } from "./user/user.module";
 import { UserCheckInRecordModule } from "./user-check-in-record/user-check-in-record.module";
 import { UserFigurineTokenModule } from "./user-figurine-token";
-import { UserModule } from "./user/user.module";
 import { VirtualDeviceModule } from "./virtual-device/virtual-device.module";
 import { VoiceModule } from "./voice";
-import { PodcastModule } from "./podcast";
 @Module({
   imports: [
     MongooseModule.forRoot(settings.mongo.url),

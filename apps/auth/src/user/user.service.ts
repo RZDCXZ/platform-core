@@ -2,13 +2,14 @@ import { getProject } from "@haivivi/push-sdk-ts-fetch";
 import { InjectQueue } from "@nestjs/bull";
 import { forwardRef, Inject, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import { isUserName } from "@repo/shared-module/common/validate";
+import { aesEncrypt } from "@repo/ts-utils/crypt";
 import { countTailZero, getScope, isNumber } from "@repo/ts-utils/helpers";
 import { Queue } from "bull";
 import { isEmail } from "class-validator";
 import Debug from "debug";
 import { Model } from "mongoose";
 
-import { aesEncrypt } from "@repo/ts-utils/crypt";
 import { settings } from "src/config";
 import {
   ACTION_SYNC_RECIPIENT,
@@ -18,7 +19,6 @@ import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { NamespaceService } from "src/namespace";
 import { SyncRecipientStatus } from "src/namespace/entities/sync-recipient.entity";
 
-import { isUserName } from "@repo/shared-module/common/validate";
 import { CreateUserDto } from "./dto/create-user.dto";
 import { ListUserQuery } from "./dto/list-user.dto";
 import { RestrictUserRolesDto } from "./dto/restrict-user-roles.dto";

@@ -1,5 +1,14 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
+import { ChatSettingsDoc } from "@repo/shared-module/virtual-device/entities/chat-settings.entity";
+import { ChildDoc } from "@repo/shared-module/virtual-device/entities/child.entity";
+import { FamilyMemberRelationship } from "@repo/shared-module/virtual-device/entities/enums";
+import { EpithetDoc } from "@repo/shared-module/virtual-device/entities/epithet.entity";
+import { JungTheoryDoc } from "@repo/shared-module/virtual-device/entities/jung-theory.entity";
+import { MITheoryDoc } from "@repo/shared-module/virtual-device/entities/mi-theory.entity";
+import { PrivacySettingsDoc } from "@repo/shared-module/virtual-device/entities/privacy-settings.entity";
+import { VdFamilyMemberDoc } from "@repo/shared-module/virtual-device/entities/vd-family-member.entity";
+import { VirtualDeviceBaseDoc } from "@repo/shared-module/virtual-device/entities/virtual-device.entity";
 import { Type } from "class-transformer";
 import {
   isDefined,
@@ -16,15 +25,6 @@ import autopopulate from "mongoose-autopopulate";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 import { PresetPrompt } from "src/preset-prompt";
-import { VdFamilyMemberDoc } from "@repo/shared-module/virtual-device/entities/vd-family-member.entity";
-import { ChildDoc } from "@repo/shared-module/virtual-device/entities/child.entity";
-import { MITheoryDoc } from "@repo/shared-module/virtual-device/entities/mi-theory.entity";
-import { JungTheoryDoc } from "@repo/shared-module/virtual-device/entities/jung-theory.entity";
-import { EpithetDoc } from "@repo/shared-module/virtual-device/entities/epithet.entity";
-import { PrivacySettingsDoc } from "@repo/shared-module/virtual-device/entities/privacy-settings.entity";
-import { ChatSettingsDoc } from "@repo/shared-module/virtual-device/entities/chat-settings.entity";
-import { VirtualDeviceBaseDoc } from "@repo/shared-module/virtual-device/entities/virtual-device.entity";
-import { FamilyMemberRelationship } from "@repo/shared-module/virtual-device/entities/enums";
 
 export {
   VdFamilyMemberDoc,

@@ -8,7 +8,7 @@ import {
   PersonStanding,
   CreditCard,
   Trash2,
-  Gift
+  Gift,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -54,22 +54,27 @@ export function SnLookupLeftbar() {
     isAccountHistoryActive,
     figurineCardCodeHistory,
     isFigurineCardHistoryActive,
-    removeFigurineCardHistory
+    removeFigurineCardHistory,
   } = useSnLookup();
 
   if (!isLoaded) {
     return null;
   }
 
-  const snHistoryReverse = snHistory?.length > 0 ? [...snHistory].reverse() : [];
+  const snHistoryReverse =
+    snHistory?.length > 0 ? [...snHistory].reverse() : [];
   const orderHistoryReverse =
     orderHistory?.length > 0 ? [...orderHistory].reverse() : [];
   const deviceGiftCardCodeHistoryReverse =
-    deviceGiftCardHistory?.length > 0 ? [...deviceGiftCardHistory].reverse() : [];
+    deviceGiftCardHistory?.length > 0
+      ? [...deviceGiftCardHistory].reverse()
+      : [];
   const accountHistoryReverse =
     accountHistory?.length > 0 ? [...accountHistory].reverse() : [];
   const figurineCardCodeHistoryReverse =
-    figurineCardCodeHistory?.length > 0 ? [...figurineCardCodeHistory].reverse() : [];
+    figurineCardCodeHistory?.length > 0
+      ? [...figurineCardCodeHistory].reverse()
+      : [];
   return (
     <div className="mt-2 flex flex-col gap-0.5">
       <span className="text-foreground/60 mb-1.5 px-5 text-sm font-medium">
@@ -333,11 +338,14 @@ export function SnLookupLeftbar() {
                 <SidebarMenuItem
                   key={`deviceGiftCardCode-${deviceGiftCardCode}`}
                   className={cn("rounded-lg hover:bg-transparent", {
-                    "bg-sidebar-primary": isDeviceGiftCardHistoryActive(deviceGiftCardCode),
+                    "bg-sidebar-primary":
+                      isDeviceGiftCardHistoryActive(deviceGiftCardCode),
                   })}
                 >
                   <Link
-                    href={routes.apps.snLookup.deviceGiftCard.baseInfo.path(deviceGiftCardCode)}
+                    href={routes.apps.snLookup.deviceGiftCard.baseInfo.path(
+                      deviceGiftCardCode,
+                    )}
                     title={deviceGiftCardCode}
                   >
                     <SidebarMenuButton className="cursor-pointer rounded-lg">
@@ -346,7 +354,9 @@ export function SnLookupLeftbar() {
                           "text-foreground flex max-w-[170px] items-center justify-center px-1 py-0.5 text-sm",
                         )}
                       >
-                          <span className="truncate text-sm">{deviceGiftCardCode}</span>
+                        <span className="truncate text-sm">
+                          {deviceGiftCardCode}
+                        </span>
                       </div>
                     </SidebarMenuButton>
                   </Link>
@@ -403,7 +413,8 @@ export function SnLookupLeftbar() {
                 <SidebarMenuItem
                   key={`figurineCardCode-${figurineCardCode}`}
                   className={cn("rounded-lg hover:bg-transparent", {
-                    "bg-sidebar-primary": isFigurineCardHistoryActive(figurineCardCode),
+                    "bg-sidebar-primary":
+                      isFigurineCardHistoryActive(figurineCardCode),
                   })}
                 >
                   <Link

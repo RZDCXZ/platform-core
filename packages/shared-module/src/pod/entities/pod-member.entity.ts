@@ -1,4 +1,4 @@
-import { Prop, Schema, } from "@nestjs/mongoose";
+import { Prop, Schema } from "@nestjs/mongoose";
 import { ApiProperty } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
@@ -9,13 +9,11 @@ import {
   IsString,
 } from "class-validator";
 
-import { MongoBaseDoc } from "../../common/mongo/mongo.entity";
-
 import { ApprovalStatus, MemberStatus, MemberRole } from "./enums";
+import { MongoBaseDoc } from "../../common/mongo/mongo.entity";
 
 @Schema()
 export class PodMemberDoc extends MongoBaseDoc {
-
   /**
    * 用户状态
    */

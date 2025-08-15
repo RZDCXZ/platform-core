@@ -4,6 +4,7 @@ import { ValidationPipe } from "@nestjs/common";
 import { HttpAdapterHost, NestFactory } from "@nestjs/core";
 import { NestExpressApplication } from "@nestjs/platform-express";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { AllExceptionsFilter } from "@repo/shared-module/common/all-exceptions.filter";
 import { exceptionFactory } from "@repo/shared-module/common/exception-factory";
 import { json } from "body-parser";
@@ -15,7 +16,6 @@ import * as sourceMapSupport from "source-map-support";
 import { settings } from "src/config";
 import { MongoErrorsInterceptor } from "src/mongo";
 
-import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { AppModule } from "./app.module";
 
 const openapiPath = "openapi.json";

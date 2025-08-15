@@ -65,7 +65,9 @@ export class LicenseImportResultDoc {
   failed!: number;
 }
 
-const LicenseImportResultSchema = SchemaFactory.createForClass(LicenseImportResultDoc);
+const LicenseImportResultSchema = SchemaFactory.createForClass(
+  LicenseImportResultDoc,
+);
 
 @Schema()
 export class LicenseImportRecordDoc {

@@ -87,10 +87,14 @@ const useHook = ({
   );
 
   const skuProductMap = useMemo(
-    () => products.reduce((map, product) => {
-      map[product.sku] = product;
-      return map;
-    }, {} as Record<string, Product>),
+    () =>
+      products.reduce(
+        (map, product) => {
+          map[product.sku] = product;
+          return map;
+        },
+        {} as Record<string, Product>,
+      ),
     [products],
   );
 
@@ -186,9 +190,11 @@ const useHook = ({
   ) => {
     try {
       const mfrWeek = convertDateToBatch(data.selectedDate);
-      const selectedProduct = products.find(product => product.id === data.productId);
+      const selectedProduct = products.find(
+        (product) => product.id === data.productId,
+      );
 
-      const { success, message} = await createProductionPlan({
+      const { success, message } = await createProductionPlan({
         mfrId: data.mfrId,
         sellerId: data.sellerId,
         seriesId: data.seriesId,

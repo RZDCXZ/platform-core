@@ -15,7 +15,7 @@ import type {
   DeviceLogPayloadAiotInputMessage,
   DeviceLogPayloadAiotOutputCommand,
   DeviceLogPayloadAiotOutputMessage,
-  DeviceLogPayloadUftChanged
+  DeviceLogPayloadUftChanged,
 } from "./type";
 
 export async function listDeviceLogsByTimeline(
@@ -52,7 +52,7 @@ export async function listDeviceLogsByTimeline(
       });
       users = userResponse.result;
       // 创建用户映射便于查找
-      userMap = new Map(users.map(user => [user.id, user]));
+      userMap = new Map(users.map((user) => [user.id, user]));
     }
   }
 
@@ -64,7 +64,7 @@ export async function listDeviceLogsByTimeline(
         id: gearIds,
         limit: 1000,
       });
-      gearSnMap = new Map(gears.map(gear => [gear.id, gear.sn]));
+      gearSnMap = new Map(gears.map((gear) => [gear.id, gear.sn]));
     }
   }
 
@@ -73,11 +73,17 @@ export async function listDeviceLogsByTimeline(
     const processedLog: DeviceLog = { ...log };
 
     if (withTranslation) {
-      processedLog.contentTranslated = translateLogContent(log, userMap, gearSnMap);
+      processedLog.contentTranslated = translateLogContent(
+        log,
+        userMap,
+        gearSnMap,
+      );
     }
 
     if (withUserInfo) {
-      processedLog.users = log.userIds?.map(id => userMap.get(id)).filter(Boolean) as User[];
+      processedLog.users = log.userIds
+        ?.map((id) => userMap.get(id))
+        .filter(Boolean) as User[];
     }
 
     return processedLog;
@@ -89,7 +95,11 @@ export async function listDeviceLogsByTimeline(
 /**
  * 翻译日志内容
  */
-function translateLogContent(log: DeviceLog, userMap: Map<string, User>, gearSnMap: Map<string, string>): string {
+function translateLogContent(
+  log: DeviceLog,
+  userMap: Map<string, User>,
+  gearSnMap: Map<string, string>,
+): string {
   const results: string[] = [];
   let data: DeviceLogPayload = {} as DeviceLogPayload;
 
@@ -104,7 +114,7 @@ function translateLogContent(log: DeviceLog, userMap: Map<string, User>, gearSnM
   const logType = log.type as string;
 
   if (logType === "VD_UPDATED") {
-    const { updateReq } = (data as DeviceLogPayloadVdUpdated);
+    const { updateReq } = data as DeviceLogPayloadVdUpdated;
 
     // 切换角色
     if (
@@ -207,11 +217,13 @@ function translateLogContent(log: DeviceLog, userMap: Map<string, User>, gearSnM
     const bindingData = data as DeviceLogPayloadVdBindingChanged;
     if (bindingData.afterGearId) {
       // 绑定设备
-      const sn = gearSnMap.get(bindingData.afterGearId) || bindingData.afterGearId;
+      const sn =
+        gearSnMap.get(bindingData.afterGearId) || bindingData.afterGearId;
       results.push(`绑定智能体至 ${sn}`);
     } else if (bindingData.prevGearId) {
       // 解绑设备
-      const sn = gearSnMap.get(bindingData.prevGearId) || bindingData.prevGearId;
+      const sn =
+        gearSnMap.get(bindingData.prevGearId) || bindingData.prevGearId;
       results.push(`解绑智能体与 ${sn}`);
     }
   } else if (logType === "AIOT_INPUT_MESSAGE") {
@@ -222,7 +234,7 @@ function translateLogContent(log: DeviceLog, userMap: Map<string, User>, gearSnM
     logType === "AITO_OUTPUT_MESSAGE"
   ) {
     const outputData = data as DeviceLogPayloadAiotOutputMessage;
-    results.push(`AI 回复：${outputData.text || ''}`);
+    results.push(`AI 回复：${outputData.text || ""}`);
   } else if (
     logType === "AIOT_OUTPUT_COMMAND" ||
     logType === "AITO_OUTPUT_COMMAND"
@@ -233,17 +245,27 @@ function translateLogContent(log: DeviceLog, userMap: Map<string, User>, gearSnM
     // UFT 所有权变更 - 使用用户信息生成详细翻译
     const uftData = data as DeviceLogPayloadUftChanged;
     const ownerUser = uftData.owner ? userMap.get(uftData.owner) : undefined;
-    const recipientUser = uftData.recipient ? userMap.get(uftData.recipient) : undefined;
+    const recipientUser = uftData.recipient
+      ? userMap.get(uftData.recipient)
+      : undefined;
     const uftId = log.userFigurineTokenIds?.join(",");
 
     if (uftData.type === "TRANSFERRING") {
-      results.push(`用户${ownerUser?.phone}发起转移UFT：${uftId}至用户${recipientUser?.phone}。`);
+      results.push(
+        `用户${ownerUser?.phone}发起转移UFT：${uftId}至用户${recipientUser?.phone}。`,
+      );
     } else if (uftData.type === "TRANSFER_WITHDRAWN") {
-      results.push(`用户${ownerUser?.phone}取消转移UFT：${uftId}至用户${recipientUser?.phone}。`);
+      results.push(
+        `用户${ownerUser?.phone}取消转移UFT：${uftId}至用户${recipientUser?.phone}。`,
+      );
     } else if (uftData.type === "TRANSFERED") {
-      results.push(`用户${ownerUser?.phone}完成转移UFT：${uftId}至用户${recipientUser?.phone}。`);
+      results.push(
+        `用户${ownerUser?.phone}完成转移UFT：${uftId}至用户${recipientUser?.phone}。`,
+      );
     } else if (uftData.type === "TRANSFER_REJECT") {
-      results.push(`用户${ownerUser?.phone}被拒绝转移UFT：${uftId}至用户${recipientUser?.phone}。`);
+      results.push(
+        `用户${ownerUser?.phone}被拒绝转移UFT：${uftId}至用户${recipientUser?.phone}。`,
+      );
     } else if (uftData.type === "MINT") {
       results.push(`用户${ownerUser?.phone}铸造UFT：${uftId}`);
     } else if (uftData.type === "DESTROYED") {
@@ -260,8 +282,8 @@ function translateLogContent(log: DeviceLog, userMap: Map<string, User>, gearSnM
 function extractUserIdsFromLogs(logs: DeviceLog[]): string[] {
   const userIds = new Set<string>();
 
-  logs.forEach(log => {
-    log.userIds?.forEach(id => userIds.add(id));
+  logs.forEach((log) => {
+    log.userIds?.forEach((id) => userIds.add(id));
   });
 
   return Array.from(userIds).filter(Boolean);
@@ -273,8 +295,8 @@ function extractUserIdsFromLogs(logs: DeviceLog[]): string[] {
 function extractGearIdsFromLogs(logs: DeviceLog[]): string[] {
   const gearIds = new Set<string>();
 
-  logs.forEach(log => {
-    log.gearIds?.forEach(id => gearIds.add(id));
+  logs.forEach((log) => {
+    log.gearIds?.forEach((id) => gearIds.add(id));
   });
 
   return Array.from(gearIds).filter(Boolean);

@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, useContext, useRef, useCallback, ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useRef,
+  useCallback,
+  ReactNode,
+} from "react";
 
 interface AudioContextType {
   // 全局暂停功能
@@ -21,9 +27,12 @@ const AudioContext = createContext<AudioContextType | null>(null);
 export function AudioProvider({ children }: { children: ReactNode }) {
   const controllersRef = useRef<Map<string, AudioController>>(new Map());
 
-  const registerAudioController = useCallback((id: string, controller: AudioController) => {
-    controllersRef.current.set(id, controller);
-  }, []);
+  const registerAudioController = useCallback(
+    (id: string, controller: AudioController) => {
+      controllersRef.current.set(id, controller);
+    },
+    [],
+  );
 
   const unregisterAudioController = useCallback((id: string) => {
     controllersRef.current.delete(id);
@@ -42,9 +51,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AudioContext.Provider value={value}>
-      {children}
-    </AudioContext.Provider>
+    <AudioContext.Provider value={value}>{children}</AudioContext.Provider>
   );
 }
 

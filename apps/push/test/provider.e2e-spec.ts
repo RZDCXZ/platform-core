@@ -6,6 +6,8 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { ObjectId } from "mongodb";
 import { Connection, Types } from "mongoose";
+import request from "supertest";
+
 import { AppModule } from "src/app.module";
 import { JwtPayload } from "src/auth";
 import { settings } from "src/config/settings";
@@ -17,7 +19,6 @@ import {
   ProviderStatus,
   ProviderType,
 } from "src/provider/entities/provider.entity";
-import request from "supertest";
 
 const mockProject = (projectKey: string): CreateProjectDto => ({
   key: projectKey,

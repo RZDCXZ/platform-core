@@ -8,13 +8,14 @@ import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import dayjs from "@repo/ts-utils/dayjs";
 import { Connection } from "mongoose";
 import { ThrottlerStorageRedisService } from "nestjs-throttler-storage-redis";
+import request from "supertest";
+
 import { AuthModule } from "src/auth";
 import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
 import { UserModule } from "src/user";
 import { PalAppUser } from "src/user/entities/user.entity";
-import request from "supertest";
 
 import { mockUser } from "./factory/user";
 

@@ -4,16 +4,11 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { Model } from "mongoose";
-import { Pod, PodDocument } from "./entities/pod.entity";
-import { CreatePodDto } from "./dto/create-pod.dto";
-import { UpdatePodDto } from "./dto/update-pod.dto";
-import { VirtualDeviceService } from "src/virtual-device";
-import { errCodes } from "src/common";
-import { ListPodQuery } from "./dto/list-pod.dto";
-import { buildMongooseQuery } from "../lib/mongoose-helper";
-import { isMongoId } from "class-validator";
 import { randomDigits } from "@repo/ts-utils/helpers";
+import { isMongoId } from "class-validator";
+import { Model } from "mongoose";
+
+import { errCodes } from "src/common";
 import {
   ApprovalStatus,
   MemberRole,
@@ -21,6 +16,13 @@ import {
   PodMember,
   PodMemberDocument,
 } from "src/pod-member/entities/pod-member.entity";
+import { VirtualDeviceService } from "src/virtual-device";
+
+import { CreatePodDto } from "./dto/create-pod.dto";
+import { ListPodQuery } from "./dto/list-pod.dto";
+import { UpdatePodDto } from "./dto/update-pod.dto";
+import { Pod, PodDocument } from "./entities/pod.entity";
+import { buildMongooseQuery } from "../lib/mongoose-helper";
 
 const MAX_RETRIES = 10;
 
@@ -68,7 +70,7 @@ export class PodService {
       } catch (error: any) {
         if (error.code === 11000) {
           attempts++;
-          console.warn(`Duplicate digitalId detected, retrying...`);
+          console.warn("Duplicate digitalId detected, retrying...");
           if (attempts === MAX_RETRIES) {
             throw new ConflictException({
               code: errCodes.POD_DIGITAL_ID_DUPLICATE,

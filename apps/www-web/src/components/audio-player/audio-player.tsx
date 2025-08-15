@@ -43,7 +43,12 @@ function AudioPlayer({ audioUrl, className, autoPlay = false }: Props) {
   // 使用原生音频还是 useAudioPlayer
   const useNativeAudio = isEdgeMobile();
 
-  const { play, pause, isPlaying: audioPlayerIsPlaying, isReady: audioPlayerIsReady } = useAudioPlayer(audioUrl, {
+  const {
+    play,
+    pause,
+    isPlaying: audioPlayerIsPlaying,
+    isReady: audioPlayerIsReady,
+  } = useAudioPlayer(audioUrl, {
     autoplay: autoPlay && !useNativeAudio,
     html5: true,
   });
@@ -55,21 +60,21 @@ function AudioPlayer({ audioUrl, className, autoPlay = false }: Props) {
   useEffect(() => {
     if (useNativeAudio && !nativeAudioRef.current) {
       const audio = new Audio(audioUrl);
-      audio.preload = 'metadata';
+      audio.preload = "metadata";
 
-      audio.addEventListener('loadeddata', () => {
+      audio.addEventListener("loadeddata", () => {
         setNativeIsReady(true);
       });
 
-      audio.addEventListener('play', () => {
+      audio.addEventListener("play", () => {
         setNativeIsPlaying(true);
       });
 
-      audio.addEventListener('pause', () => {
+      audio.addEventListener("pause", () => {
         setNativeIsPlaying(false);
       });
 
-      audio.addEventListener('ended', () => {
+      audio.addEventListener("ended", () => {
         setNativeIsPlaying(false);
       });
 
@@ -106,7 +111,12 @@ function AudioPlayer({ audioUrl, className, autoPlay = false }: Props) {
     return () => {
       unregisterAudioController(controllerId);
     };
-  }, [registerAudioController, unregisterAudioController, pauseAudio, isPlayingNow]);
+  }, [
+    registerAudioController,
+    unregisterAudioController,
+    pauseAudio,
+    isPlayingNow,
+  ]);
 
   // 播放切换函数
   const toggle = useCallback(async () => {
@@ -137,7 +147,15 @@ function AudioPlayer({ audioUrl, className, autoPlay = false }: Props) {
     } catch (err) {
       console.error("Audio playback failed:", err);
     }
-  }, [useNativeAudio, nativeIsPlaying, nativeIsReady, audioPlayerIsPlaying, audioPlayerIsReady, play, pause]);
+  }, [
+    useNativeAudio,
+    nativeIsPlaying,
+    nativeIsReady,
+    audioPlayerIsPlaying,
+    audioPlayerIsReady,
+    play,
+    pause,
+  ]);
 
   // 当音频准备就绪且应该自动播放时自动播放
   useEffect(() => {
@@ -152,7 +170,15 @@ function AudioPlayer({ audioUrl, className, autoPlay = false }: Props) {
         play();
       }
     }
-  }, [nativeIsReady, shouldAutoPlay, nativeIsPlaying, audioPlayerIsReady, audioPlayerIsPlaying, play, useNativeAudio]);
+  }, [
+    nativeIsReady,
+    shouldAutoPlay,
+    nativeIsPlaying,
+    audioPlayerIsReady,
+    audioPlayerIsPlaying,
+    play,
+    useNativeAudio,
+  ]);
 
   // 计算状态
   const isPlaying = useNativeAudio ? nativeIsPlaying : audioPlayerIsPlaying;

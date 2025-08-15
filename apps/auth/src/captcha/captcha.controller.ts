@@ -6,6 +6,7 @@ import {
   Post,
 } from "@nestjs/common";
 import { ApiCreatedResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
+import { Public } from "@repo/shared-module/common/metadata";
 import { Captcha } from "captcha.gif";
 
 import { errCodes } from "src/common";
@@ -15,7 +16,6 @@ import { NamespaceService } from "src/namespace";
 import { SendCaptchaSmsDto } from "src/sms/dto/sms.dto";
 import { SmsService } from "src/sms/sms.service";
 
-import { Public } from "@repo/shared-module/common/metadata";
 import { CaptchaService } from "./captcha.service";
 import {
   CreateCaptchaByEmailDto,

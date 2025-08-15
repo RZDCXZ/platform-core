@@ -7,6 +7,16 @@ export default createReactConfig({
   enableA11y: false, // 原配置没有启用 A11y 检查
   enableImportOrder: true,
   customRules: {
+    quotes: 'off',
+    'max-len': ['warn', { 
+      code: 120, 
+      ignoreUrls: true, 
+      ignoreStrings: true, 
+      ignoreTemplateLiterals: true,
+      ignoreRegExpLiterals: true,
+      ignoreComments: true,
+    }],
+    
     // 基于原始配置的规则调整
     '@typescript-eslint/interface-name-prefix': 'off',
     '@typescript-eslint/explicit-function-return-type': 'off',

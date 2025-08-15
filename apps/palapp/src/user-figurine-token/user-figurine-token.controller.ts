@@ -14,9 +14,8 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { Response } from "express";
-
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { Response } from "express";
 
 import { PalAppListUFTLogQuery } from "./dto/list-uft-log.dto";
 import { PalAppListUserFigurineTokenQuery } from "./dto/list-user-figurine-token.dto";

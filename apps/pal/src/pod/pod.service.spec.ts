@@ -1,24 +1,10 @@
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import { connect, Connection, Model } from "mongoose";
-import { Pod, PodSchema, PodType } from "./entities/pod.entity";
-import { PodService } from "./pod.service";
-import { CreatePodDto } from "./dto/create-pod.dto";
-import { UpdatePodDto } from "./dto/update-pod.dto";
-import { ListPodQuery } from "./dto/list-pod.dto";
-import { settings } from "../config";
-import {
-  VirtualDevice,
-  VirtualDeviceSchema,
-  VirtualDeviceService,
-} from "../virtual-device";
-import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import { ObjectId } from "mongodb";
-import { EventEmitterModule } from "@nestjs/event-emitter";
-import { OrderService } from "../order";
-import { PlanService } from "../plan";
-import { UserService } from "../user";
-import { PresetPrompt, PresetPromptSchema } from "../preset-prompt";
+import { connect, Connection, Model } from "mongoose";
+
 import {
   ApprovalStatus,
   MemberRole,
@@ -26,6 +12,22 @@ import {
   PodMember,
   PodMemberSchema,
 } from "src/pod-member/entities/pod-member.entity";
+
+import { settings } from "../config";
+import { OrderService } from "../order";
+import { PlanService } from "../plan";
+import { PresetPrompt, PresetPromptSchema } from "../preset-prompt";
+import { UserService } from "../user";
+import {
+  VirtualDevice,
+  VirtualDeviceSchema,
+  VirtualDeviceService,
+} from "../virtual-device";
+import { CreatePodDto } from "./dto/create-pod.dto";
+import { ListPodQuery } from "./dto/list-pod.dto";
+import { UpdatePodDto } from "./dto/update-pod.dto";
+import { Pod, PodSchema, PodType } from "./entities/pod.entity";
+import { PodService } from "./pod.service";
 
 const mockPod = (ownerId: string): CreatePodDto => ({
   title: "pod title",

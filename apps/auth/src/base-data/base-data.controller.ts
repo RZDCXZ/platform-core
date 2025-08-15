@@ -1,9 +1,8 @@
 import { Controller, Get } from "@nestjs/common";
 import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
+import { Public } from "@repo/shared-module/common/metadata";
 
 import { Region } from "src/common";
-
-import { Public } from "@repo/shared-module/common/metadata";
 
 import { BaseDataService } from "./base-data.service";
 

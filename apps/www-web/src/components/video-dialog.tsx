@@ -154,9 +154,11 @@ export function VideoDialog({ url, children }: ComponentProps) {
                   {url && (
                     <div
                       className="relative"
-                      onClick={!useVideoControls ? showControlsTemporarily : undefined}
+                      onClick={
+                        !useVideoControls ? showControlsTemporarily : undefined
+                      }
                     >
-                      {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                      {/* eslint-disable-next-line jsx-a11y/media-has-caption -- caption is not needed */}
                       <video
                         ref={videoRef}
                         src={url}

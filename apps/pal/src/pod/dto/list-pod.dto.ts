@@ -1,13 +1,22 @@
-import { IsOptional, IsMongoId, IsString, IsEnum, IsArray, IsInt } from "class-validator";
-import { PodDoc, PodType } from "../entities/pod.entity";
-import { getSortParams } from "src/lib/sort";
 import { ApiProperty, ApiPropertyOptional, OmitType } from "@nestjs/swagger";
-import { QueryDto } from "src/common";
 import { Expose, Transform } from "class-transformer";
+import {
+  IsOptional,
+  IsMongoId,
+  IsString,
+  IsEnum,
+  IsArray,
+  IsInt,
+} from "class-validator";
+
+import { QueryDto } from "src/common";
+import { getSortParams } from "src/lib/sort";
+
+import { PodDoc, PodType } from "../entities/pod.entity";
 
 const sortParams = getSortParams(PodDoc);
 
-export class ListPodQuery extends OmitType(QueryDto, ["_sort"]){
+export class ListPodQuery extends OmitType(QueryDto, ["_sort"]) {
   /**
    * 按digitalId筛选
    */
@@ -43,7 +52,7 @@ export class ListPodQuery extends OmitType(QueryDto, ["_sort"]){
   @IsOptional()
   @IsMongoId()
   @Expose({ name: "ownerId" })
-  @ApiProperty({ name: "ownerId"})
+  @ApiProperty({ name: "ownerId" })
   "owner"?: string;
 
   /**

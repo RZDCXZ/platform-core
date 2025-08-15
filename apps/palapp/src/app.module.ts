@@ -6,12 +6,12 @@ import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
 import { ScheduleModule } from "@nestjs/schedule";
 import { seconds, ThrottlerModule } from "@nestjs/throttler";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { RouteLoggerMiddleware } from "@repo/shared-module/common/route-logger.middleware";
 import memcachedStore from "cache-manager-memcached-store";
 import MemCache from "memcache-pp";
 import { ThrottlerStorageRedisService } from "nestjs-throttler-storage-redis";
 
-import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { AccessControlModule } from "./access-control";
 import { PalappAccessControlGuard } from "./access-control/access-control.guard";
 import { AchievementModule } from "./achievement";

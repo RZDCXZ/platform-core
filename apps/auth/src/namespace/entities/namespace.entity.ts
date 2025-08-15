@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
+import { IsNs as IsNskey, IsRegExp } from "@repo/shared-module/common/validate";
 import { Type } from "class-transformer";
 import {
   IsBoolean,
@@ -10,7 +11,6 @@ import {
 } from "class-validator";
 import { Document } from "mongoose";
 
-import { IsNs as IsNskey, IsRegExp } from "@repo/shared-module/common/validate";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 

@@ -43,8 +43,8 @@ export const createAccessPolicyInSeries = makeAction(
       displayOrder: displayOrder ?? dayjs().unix(), // 使用外部传入的 displayOrder 或当前时间
     });
     revalidatePath(routes.apps.dcps.series.character.view.path(seriesId));
-  }
-)
+  },
+);
 
 export const deleteAccessPolicyInSeries = makeAction(
   async (character: CharacterWithAccessPolicy, seriesId: string) => {
@@ -53,8 +53,8 @@ export const deleteAccessPolicyInSeries = makeAction(
     }
     await deleteAccessPolicy(character.accessPolicy.id);
     revalidatePath(routes.apps.dcps.series.character.view.path(seriesId));
-  }
-)
+  },
+);
 
 export const getDeviceSeriesDetail = makeAction(async (id: string) => {
   const series = await getDeviceSeries(id);

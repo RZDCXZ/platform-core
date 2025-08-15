@@ -29,7 +29,7 @@ export class UrlFileInfoResolver {
    */
   static async resolveFromUrl(
     url: string,
-    options: ResolveOptions = {}
+    options: ResolveOptions = {},
   ): Promise<UploadFile> {
     const { downloadFile = false, downloadTimeout = 0, onProgress } = options;
 
@@ -39,8 +39,10 @@ export class UrlFileInfoResolver {
       const pathname = urlObj.pathname;
 
       // 提取文件名（路径的最后一部分）
-      const segments = pathname.split('/');
-      const fileName = this.extractFileName(segments[segments.length - 1] || '未知文件');
+      const segments = pathname.split("/");
+      const fileName = this.extractFileName(
+        segments[segments.length - 1] || "未知文件",
+      );
 
       // 提取扩展名
       const { extension, nameWithoutExtension } = this.parseFileName(fileName);
@@ -56,7 +58,7 @@ export class UrlFileInfoResolver {
         mimeType: inferredMimeType,
         extension,
         size: 0,
-        hash: '', // 不下载文件时返回空字符串
+        hash: "", // 不下载文件时返回空字符串
       };
 
       // 如果需要下载文件获取详细信息
@@ -65,14 +67,17 @@ export class UrlFileInfoResolver {
           const downloadedInfo = await this.downloadAndAnalyzeFile(
             url,
             downloadTimeout,
-            onProgress
+            onProgress,
           );
 
           // 智能选择 MIME 类型
-          const finalMimeType = extension === 'riv' ? MIME_TYPE_MAP.riv : this.selectBestMimeType(
-            downloadedInfo.mimeType,
-            inferredMimeType
-          );
+          const finalMimeType =
+            extension === "riv"
+              ? MIME_TYPE_MAP.riv
+              : this.selectBestMimeType(
+                  downloadedInfo.mimeType,
+                  inferredMimeType,
+                );
 
           return {
             ...baseFileInfo,
@@ -81,7 +86,10 @@ export class UrlFileInfoResolver {
             mimeType: finalMimeType,
           };
         } catch (downloadError) {
-          console.warn(`Failed to download file for analysis: ${url}`, downloadError);
+          console.warn(
+            `Failed to download file for analysis: ${url}`,
+            downloadError,
+          );
           // 下载失败时返回基础信息
           return baseFileInfo;
         }
@@ -90,7 +98,9 @@ export class UrlFileInfoResolver {
       return baseFileInfo;
     } catch (error) {
       // URL 解析失败时直接抛出错误
-      throw new Error(`无法解析URL: ${url} - ${error instanceof Error ? error.message : 'Unknown error'}`);
+      throw new Error(
+        `无法解析URL: ${url} - ${error instanceof Error ? error.message : "Unknown error"}`,
+      );
     }
   }
 
@@ -99,7 +109,7 @@ export class UrlFileInfoResolver {
    */
   private static extractFileName(fileName: string): string {
     if (!fileName) {
-      return '未知文件';
+      return "未知文件";
     }
 
     // 解码 URL 编码的文件名
@@ -117,20 +127,20 @@ export class UrlFileInfoResolver {
     extension: string;
     nameWithoutExtension: string;
   } {
-    if (!fileName || fileName === '未知文件') {
+    if (!fileName || fileName === "未知文件") {
       return {
-        extension: '',
-        nameWithoutExtension: fileName || '未知文件',
+        extension: "",
+        nameWithoutExtension: fileName || "未知文件",
       };
     }
 
     // 查找最后一个点的位置
-    const lastDotIndex = fileName.lastIndexOf('.');
+    const lastDotIndex = fileName.lastIndexOf(".");
 
     if (lastDotIndex === -1 || lastDotIndex === 0) {
       // 没有扩展名或者点在开头（隐藏文件）
       return {
-        extension: '',
+        extension: "",
         nameWithoutExtension: fileName,
       };
     }
@@ -161,7 +171,7 @@ export class UrlFileInfoResolver {
    */
   private static selectBestMimeType(
     serverMimeType?: string,
-    inferredMimeType?: string
+    inferredMimeType?: string,
   ): string {
     // 如果没有服务器返回的类型，使用推断的类型
     if (!serverMimeType) {
@@ -169,7 +179,7 @@ export class UrlFileInfoResolver {
     }
 
     // 如果服务器返回的是通用类型，优先使用推断的类型
-    if (serverMimeType.includes('octet-stream')) {
+    if (serverMimeType.includes("octet-stream")) {
       return inferredMimeType || MIME_TYPE_MAP.default;
     }
 
@@ -183,7 +193,7 @@ export class UrlFileInfoResolver {
   private static async downloadAndAnalyzeFile(
     url: string,
     timeout: number,
-    onProgress?: (loaded: number, total: number) => void
+    onProgress?: (loaded: number, total: number) => void,
   ): Promise<{
     size: number;
     hash: string;
@@ -200,7 +210,7 @@ export class UrlFileInfoResolver {
     try {
       const response = await fetch(url, {
         signal: controller.signal,
-        method: 'GET',
+        method: "GET",
       });
 
       if (!response.ok) {
@@ -208,16 +218,16 @@ export class UrlFileInfoResolver {
       }
 
       // 获取文件大小
-      const contentLength = response.headers.get('Content-Length');
+      const contentLength = response.headers.get("Content-Length");
       const totalSize = contentLength ? parseInt(contentLength, 10) : 0;
 
       // 获取真实的 MIME 类型
-      const mimeType = response.headers.get('Content-Type')?.split(';')[0];
+      const mimeType = response.headers.get("Content-Type")?.split(";")[0];
 
       // 获取响应流并逐块读取以支持进度回调
       const reader = response.body?.getReader();
       if (!reader) {
-        throw new Error('Failed to get response body reader');
+        throw new Error("Failed to get response body reader");
       }
 
       const chunks: Uint8Array[] = [];
@@ -269,9 +279,9 @@ export class UrlFileInfoResolver {
    * 计算文件内容的 MD5 hash
    */
   private static calculateMD5Hash(data: Uint8Array): string {
-    const hash = crypto.createHash('md5');
+    const hash = crypto.createHash("md5");
     hash.update(Buffer.from(data));
-    return hash.digest('hex');
+    return hash.digest("hex");
   }
 
   /**
@@ -284,12 +294,12 @@ export class UrlFileInfoResolver {
       const urlObj = new URL(url);
 
       // 检查协议是否为 http 或 https
-      if (!['http:', 'https:'].includes(urlObj.protocol)) {
+      if (!["http:", "https:"].includes(urlObj.protocol)) {
         return false;
       }
 
       // 检查是否有路径
-      if (!urlObj.pathname || urlObj.pathname === '/') {
+      if (!urlObj.pathname || urlObj.pathname === "/") {
         return false;
       }
 

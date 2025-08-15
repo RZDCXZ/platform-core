@@ -6,7 +6,10 @@ import {
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
+import { errCodes } from "src/common";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { PodService } from "src/pod/pod.service";
+import { VirtualDeviceService } from "src/virtual-device";
 
 import { CreatePodMemberDto } from "./dto/create-pod-member.dto";
 import { ListPodMemberQuery } from "./dto/list-pod-member.dto";
@@ -17,9 +20,6 @@ import {
   PodMember,
   PodMemberDocument,
 } from "./entities/pod-member.entity";
-import { VirtualDeviceService } from "src/virtual-device";
-import { PodService } from "src/pod/pod.service";
-import { errCodes } from "src/common";
 
 @Injectable()
 export class PodMemberService {
@@ -160,7 +160,7 @@ export class PodMemberService {
     if (member.userStatus === REJECTED || member.podStatus === REJECTED) {
       throw new PreconditionFailedException({
         code: errCodes.POD_MEMBER_STATUS_ERROR,
-        message: `Member has been rejected`,
+        message: "Member has been rejected",
         details: [
           {
             field: "status",
@@ -175,7 +175,7 @@ export class PodMemberService {
     if (member.status != null && member.status !== PENDING_JOIN) {
       throw new PreconditionFailedException({
         code: errCodes.POD_MEMBER_STATUS_ERROR,
-        message: `Member status is not PENDING`,
+        message: "Member status is not PENDING",
         details: [
           {
             field: "status",

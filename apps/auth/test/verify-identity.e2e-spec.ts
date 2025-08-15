@@ -5,10 +5,10 @@ import { APP_GUARD } from "@nestjs/core";
 import { JwtModule, JwtService } from "@nestjs/jwt";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { Connection } from "mongoose";
 import request from "supertest";
 
-import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { AuthModule, JwtPayload } from "src/auth";
 import { errCodes, Role } from "src/common";
 import { settings } from "src/config/settings";

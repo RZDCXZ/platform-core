@@ -23,9 +23,8 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { Response } from "express";
-
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { DeviceLogType } from "src/device-log";

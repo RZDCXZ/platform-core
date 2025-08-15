@@ -7,6 +7,8 @@ import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import dayjs from "@repo/ts-utils/dayjs";
 import { lodash } from "@repo/ts-utils/lodash";
 import { Connection } from "mongoose";
+import request from "supertest";
+
 import { AuthModule } from "src/auth";
 import {
   Character,
@@ -25,7 +27,6 @@ import { TunedLLM, TunedLLMModule, TunedLLMService } from "src/tuned-llm";
 import { PalUser } from "src/user/entities/user.entity";
 import { VirtualDeviceModule, VirtualDeviceService } from "src/virtual-device";
 import { Voice, VoiceModule, VoiceService } from "src/voice";
-import request from "supertest";
 
 import { mockUser } from "./factory/user";
 

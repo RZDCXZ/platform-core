@@ -21,12 +21,12 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { Public } from "@repo/shared-module/common/metadata";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
 
-import { Public } from "@repo/shared-module/common/metadata";
 import { DeliveryRecordService } from "./delivery-record.service";
 import { CreateDeliveryRecordDto } from "./dto/create-delivery-record.dto";
 import { ListDeliveryRecordQuery } from "./dto/list-delivery-record.dto";

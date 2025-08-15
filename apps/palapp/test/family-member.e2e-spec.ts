@@ -17,6 +17,8 @@ import memcachedStore from "cache-manager-memcached-store";
 import MemCache from "memcache-pp";
 import { Connection, Types } from "mongoose";
 import { ThrottlerStorageRedisService } from "nestjs-throttler-storage-redis";
+import request from "supertest";
+
 import { AuthModule } from "src/auth";
 import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
@@ -28,7 +30,6 @@ import {
   PalAppVirtualDevice,
   VirtualDeviceModule,
 } from "src/virtual-device";
-import request from "supertest";
 
 import { mockUser } from "./factory/user";
 const invitationData = {

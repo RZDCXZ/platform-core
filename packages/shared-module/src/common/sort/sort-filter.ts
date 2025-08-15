@@ -16,7 +16,10 @@ export const sortFilterByIndex = (
 
   // 将其他字段添加到 otherFields 中
   for (const key in filter) {
-    if (Object.prototype.hasOwnProperty.call(filter, key) && !indexOrder.includes(key)) {
+    if (
+      Object.prototype.hasOwnProperty.call(filter, key) &&
+      !indexOrder.includes(key)
+    ) {
       otherFields[key] = filter[key];
     }
   }

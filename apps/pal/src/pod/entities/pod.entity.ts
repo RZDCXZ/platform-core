@@ -1,10 +1,9 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
+import { PodBaseDoc } from "@repo/shared-module/pod/entities/pod.entity";
 import { IsMongoId, IsNotEmpty } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
-
-import { PodBaseDoc } from "@repo/shared-module/pod/entities/pod.entity";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";

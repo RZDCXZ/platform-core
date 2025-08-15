@@ -42,17 +42,16 @@ import {
   ApiQuery,
   ApiTags,
 } from "@nestjs/swagger";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { Public } from "@repo/shared-module/common/metadata";
 import dayjs from "@repo/ts-utils/dayjs";
 import { plainToInstance } from "class-transformer";
 import { validate } from "class-validator";
 import getRawBody from "raw-body";
 
-import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
-
 import { errCodes } from "src/common";
 import { settings } from "src/config";
 
-import { Public } from "@repo/shared-module/common/metadata";
 import { BindDeviceDto } from "./dto/bind-device.dto";
 import { ProjectSettings } from "./dto/project-settings.entity";
 import { RefreshTokenDto } from "./dto/refresh-token.dto";

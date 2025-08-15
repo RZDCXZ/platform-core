@@ -1,6 +1,14 @@
 import js from '@eslint/js';
 import { configs as tsConfigs, parser as tsParser, plugin as tsPlugin } from 'typescript-eslint';
+import unicorn from 'eslint-plugin-unicorn';
 import globals from 'globals';
+import { 
+  createBaseRules, 
+  createImportOrderRules, 
+  createImportConfig, 
+  createEslintCommentsConfig, 
+  createIgnoreConfig 
+} from './base.mjs';
 
 /**
  * 创建 NestJS 项目的 ESLint v9 Flat Config
@@ -32,8 +40,13 @@ export function createNestJSConfig(options = {}) {
     },
     plugins: {
       '@typescript-eslint': tsPlugin,
+      'unicorn': unicorn,
     },
     rules: {
+      // 基础规则（从 base.mjs 导入）
+      ...createBaseRules(),
+      ...createImportOrderRules(),
+      
       // NestJS 特定规则
       '@typescript-eslint/no-unused-vars': [
         'warn', 
@@ -55,14 +68,8 @@ export function createNestJSConfig(options = {}) {
       '@typescript-eslint/no-empty-function': 'off',
       '@typescript-eslint/no-unused-expressions': 'off',
       
-      // 基础规则
-      'no-console': ['warn', { allow: ['warn', 'error'] }],
+      // 额外规则
       'prefer-const': 'error',
-      
-      // 空行和格式规则
-      'no-multiple-empty-lines': ['error', { max: 1, maxEOF: 1, maxBOF: 0 }],
-      'eol-last': ['error', 'always'],
-      'no-trailing-spaces': 'error',
       
       // 自定义规则覆盖
       ...customRules,
@@ -88,21 +95,13 @@ export function createNestJSConfig(options = {}) {
     },
   };
 
-  const ignoreConfig = {
-    // 忽略模式
-    ignores: [
-      'dist/',
-      'node_modules/',
-      'coverage/',
-      '.turbo/',
-      '*.config.js',
-      '*.config.ts',
-    ],
-  };
+  const ignoreConfig = createIgnoreConfig();
 
   return [
     js.configs.recommended,
     ...tsConfigs.recommended,
+    ...createImportConfig(project),
+    ...createEslintCommentsConfig(),
     baseConfig,
     testConfig,
     configFileRules,

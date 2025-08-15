@@ -1,16 +1,14 @@
 import fs from "fs";
 import path from "path";
+
 import dotenv from "dotenv";
-import {
-  isBoolean,
-  toBoolean,
-  isNumber,
-  toUpperSnakeCase,
-} from "../helpers";
+
+import { isBoolean, toBoolean, isNumber, toUpperSnakeCase } from "../helpers";
 import { lodash } from "../lodash";
 
 const appDirectory = fs.realpathSync(process.cwd());
-const resolveApp = (relativePath: string) => path.resolve(appDirectory, relativePath);
+const resolveApp = (relativePath: string) =>
+  path.resolve(appDirectory, relativePath);
 const pathsDotenv = resolveApp(".env");
 
 dotenv.config({ path: `${pathsDotenv}.${process.env.NODE_ENV}` });

@@ -46,7 +46,9 @@ function ResourceTable() {
             sorting={sorting ? stringToSortingState(sorting) : []}
             total={total}
             showPagination={false}
-            toolbarComponent={(props) => <ResourceTableToolbar {...props} labelId={initialLabelId || ''} />}
+            toolbarComponent={(props) => (
+              <ResourceTableToolbar {...props} labelId={initialLabelId || ""} />
+            )}
           />
         </div>
       </NakedCard>

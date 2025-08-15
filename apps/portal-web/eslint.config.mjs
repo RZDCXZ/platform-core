@@ -5,7 +5,6 @@ const sharedConfig = createNextConfig({
   project: './tsconfig.json',
   tsconfigRootDir: import.meta.dirname,
   enableA11y: true,
-  enableImportOrder: true,
   customRules: {
     // 从当前配置复制的基础规则已在共享配置中包含
   },

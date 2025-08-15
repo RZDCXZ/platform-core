@@ -1,10 +1,9 @@
-import { Type } from "class-transformer";
-import { IsMongoId, IsNumber, IsOptional, IsString } from "class-validator";
-
 import {
   IsValidDateString,
   IsValidTimezone,
 } from "@repo/shared-module/common/validate";
+import { Type } from "class-transformer";
+import { IsMongoId, IsNumber, IsOptional, IsString } from "class-validator";
 
 export class CharStatsQuery {
   // 起始时间大于

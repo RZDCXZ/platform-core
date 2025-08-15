@@ -1,8 +1,8 @@
 import { Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
+import { FeedbackBaseDoc } from "@repo/shared-module/feedback/entities/feedback.entity";
 import { Document } from "mongoose";
 
-import { FeedbackBaseDoc } from "@repo/shared-module/feedback/entities/feedback.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 

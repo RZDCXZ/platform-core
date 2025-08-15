@@ -8,7 +8,7 @@ export interface TableColumnConfig {
 
 // 使用模块扩展来添加自定义属性到 TanStack Table 的类型中
 declare module "@tanstack/react-table" {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-empty-object-type
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-empty-object-type -- module augmentation
   interface ColumnDefBase<TData, TValue = unknown> extends TableColumnConfig {}
 }
 

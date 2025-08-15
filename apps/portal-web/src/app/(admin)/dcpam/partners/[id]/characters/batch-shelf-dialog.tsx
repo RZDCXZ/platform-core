@@ -119,7 +119,11 @@ export function BatchShelfDialog({ open }: BatchShelfDialogProps) {
         items={charactersToProcess}
         execute={async (character: Character, index: number) => {
           if (operationType === ShelfStatus.LIST) {
-            return await createResourcePolicyAction(character, partnerId, index);
+            return await createResourcePolicyAction(
+              character,
+              partnerId,
+              index,
+            );
           } else {
             return await deleteResourcePolicyAction(character, partnerId);
           }

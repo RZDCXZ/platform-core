@@ -162,6 +162,8 @@ export type HighlightWordDoc = {
  */
 export type InvitationStatus = 'PENDING' | 'ACCEPTED' | 'REJECTED';
 
+export type ListPodsType = 'JOINED' | 'INVITED' | 'REQUESTED';
+
 export type MediaAssets = {
     /**
      * 图片
@@ -1473,6 +1475,10 @@ export type PalAppPlanChannelItem = {
     config: string;
 };
 
+export type PalAppPlayPodcastDto = {
+    podcastId: string;
+};
+
 export type PalAppPod = {
     /**
      * 泡泡屋编号
@@ -1629,6 +1635,65 @@ export type PalAppPodSetting = {
      */
     requireApproval: boolean;
     openTime?: PalAppDateTimeRange;
+};
+
+export type PalAppPodWithMember = {
+    /**
+     * 泡泡屋编号
+     */
+    digitalId: string;
+    /**
+     * 泡泡屋名称
+     */
+    title: string;
+    /**
+     * 已加入的成员数量
+     */
+    memberCount: number;
+    /**
+     * 存储当前泡泡屋内按照加入顺序的前9个人的头像地址
+     */
+    memberThumbnail?: Array<(string)>;
+    type: PodType;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    userStatus: ApprovalStatus;
+    podStatus: ApprovalStatus;
+    status: MemberStatus;
+    /**
+     * 接收时间
+     */
+    joinAt?: Date;
+    /**
+     * 拒绝时间
+     */
+    rejectAt?: Date;
+    /**
+     * 拥有者 ID
+     */
+    owner: (PalAppVirtualDevice);
+    /**
+     * 泡泡屋设置
+     */
+    settings: (PalAppPodSetting);
 };
 
 export type PalAppPointBalanceChange = {
@@ -3511,6 +3576,17 @@ export type GetVirtualDeviceLogFromBackupResponse = (PalAppVirtualDeviceLog);
 
 export type GetVirtualDeviceLogFromBackupError = unknown;
 
+export type PlayPodcastData = {
+    body: PalAppPlayPodcastDto;
+    path: {
+        virtualDeviceId: string;
+    };
+};
+
+export type PlayPodcastResponse = (PalAppVirtualDevice);
+
+export type PlayPodcastError = unknown;
+
 export type GetChatTopicsData = {
     query: {
         /**
@@ -4247,17 +4323,13 @@ export type ListPodsData = {
          */
         id?: Array<(string)>;
         /**
-         * 邀请人Id
-         */
-        inviterId?: string;
-        /**
          * 用户角色
          */
         role?: MemberRole;
         /**
-         * 成员状态
+         * 成员与泡泡屋的关系状态
          */
-        status?: MemberStatus;
+        status?: ListPodsType;
         /**
          * 更新时间大于该时间
          */
@@ -4277,7 +4349,7 @@ export type ListPodsData = {
     };
 };
 
-export type ListPodsResponse = (Array<PalAppPod>);
+export type ListPodsResponse = (Array<PalAppPodWithMember>);
 
 export type ListPodsError = unknown;
 
@@ -4971,6 +5043,16 @@ export type ListPodcastsResponse = (Array<PalAppPodcast>);
 
 export type ListPodcastsError = unknown;
 
+export type GetPodcastData = {
+    path: {
+        podcastId: string;
+    };
+};
+
+export type GetPodcastResponse = (PalAppPodcast);
+
+export type GetPodcastError = unknown;
+
 export type ListAchievementTypeResponseTransformer = (data: any) => Promise<ListAchievementTypeResponse>;
 
 export type PalAppAchievementTypeModelResponseTransformer = (data: any) => PalAppAchievementType;
@@ -5327,6 +5409,13 @@ export const GetVirtualDeviceLogFromBackupResponseTransformer: GetVirtualDeviceL
     return data;
 };
 
+export type PlayPodcastResponseTransformer = (data: any) => Promise<PlayPodcastResponse>;
+
+export const PlayPodcastResponseTransformer: PlayPodcastResponseTransformer = async (data) => {
+    PalAppVirtualDeviceModelResponseTransformer(data);
+    return data;
+};
+
 export type GetChatTopicsResponseTransformer = (data: any) => Promise<GetChatTopicsResponse>;
 
 export type PalAppChatTopicModelResponseTransformer = (data: any) => PalAppChatTopic;
@@ -5609,9 +5698,27 @@ export const CreatePodResponseTransformer: CreatePodResponseTransformer = async 
 
 export type ListPodsResponseTransformer = (data: any) => Promise<ListPodsResponse>;
 
+export type PalAppPodWithMemberModelResponseTransformer = (data: any) => PalAppPodWithMember;
+
+export const PalAppPodWithMemberModelResponseTransformer: PalAppPodWithMemberModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.joinAt) {
+        data.joinAt = new Date(data.joinAt);
+    }
+    if (data?.rejectAt) {
+        data.rejectAt = new Date(data.rejectAt);
+    }
+    return data;
+};
+
 export const ListPodsResponseTransformer: ListPodsResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
-        data.forEach(PalAppPodModelResponseTransformer);
+        data.forEach(PalAppPodWithMemberModelResponseTransformer);
     }
     return data;
 };
@@ -5870,5 +5977,12 @@ export const ListPodcastsResponseTransformer: ListPodcastsResponseTransformer = 
     if (Array.isArray(data)) {
         data.forEach(PalAppPodcastModelResponseTransformer);
     }
+    return data;
+};
+
+export type GetPodcastResponseTransformer = (data: any) => Promise<GetPodcastResponse>;
+
+export const GetPodcastResponseTransformer: GetPodcastResponseTransformer = async (data) => {
+    PalAppPodcastModelResponseTransformer(data);
     return data;
 };

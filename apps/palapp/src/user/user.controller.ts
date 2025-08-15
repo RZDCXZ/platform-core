@@ -19,9 +19,8 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { seconds, Throttle } from "@nestjs/throttler";
-import { Response } from "express";
-
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { Response } from "express";
 
 import { UserThrottlerGuard } from "src/common/user-throttler.guard";
 

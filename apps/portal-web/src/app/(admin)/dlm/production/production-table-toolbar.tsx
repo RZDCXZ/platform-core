@@ -21,7 +21,9 @@ export function ProductionTableToolbar({
   return (
     <div className="bg-card border-border-table flex flex-none flex-col border-b-[0.5px]">
       <div className="flex justify-start p-4">
-        <PermissionGuard requiredPermissions={[permissions.dlm.production.create]}>
+        <PermissionGuard
+          requiredPermissions={[permissions.dlm.production.create]}
+        >
           <Button
             className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
             variant="outline"

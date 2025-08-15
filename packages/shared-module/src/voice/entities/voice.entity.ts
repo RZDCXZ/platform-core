@@ -9,8 +9,9 @@ import {
   IsOptional,
   IsString,
 } from "class-validator";
-import { SortFields } from "../../common/sort";
+
 import { VoicePrompts } from "./voice-prompts.entity";
+import { SortFields } from "../../common/sort";
 
 @SortFields(["displayOrder"])
 export class VoiceBaseDoc {

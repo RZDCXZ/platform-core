@@ -32,7 +32,7 @@ export class FeedbackBaseDoc {
   @IsNotEmpty()
   @IsMongoId()
   @Prop()
-  @ApiProperty({ type: String, description: '用户ID', required: true })
+  @ApiProperty({ type: String, description: "用户ID", required: true })
   uid!: string;
 
   /**
@@ -41,7 +41,7 @@ export class FeedbackBaseDoc {
   @IsOptional()
   @IsString()
   @Prop()
-  @ApiProperty({ type: String, description: '用户 scope', required: false })
+  @ApiProperty({ type: String, description: "用户 scope", required: false })
   userScope?: string;
 
   @IsNotEmpty()
@@ -50,4 +50,3 @@ export class FeedbackBaseDoc {
   @ApiProperty({ type: String, required: true })
   content!: string;
 }
-

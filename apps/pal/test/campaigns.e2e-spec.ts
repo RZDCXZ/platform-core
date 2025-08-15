@@ -2,6 +2,7 @@ import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import dayjs from "@repo/ts-utils/dayjs";
 import { Connection } from "mongoose";
 import request from "supertest";
@@ -11,7 +12,6 @@ import { CampaignModule } from "src/campaign";
 import { settings } from "src/config";
 import { Plan, PlanChannel, PlanPeriod, PlanService, PlanType } from "src/plan";
 
-import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { mockUser } from "./factory/user";
 describe("device gift card campaigns (e2e)", () => {
   let app: INestApplication;

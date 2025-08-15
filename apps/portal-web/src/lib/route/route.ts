@@ -298,7 +298,7 @@ export const routes = {
         permissions: [permissions.resource.edit],
       },
       bulkCreateResource: {
-        path: `/resources/bulk-create-resource`,
+        path: "/resources/bulk-create-resource",
         permissions: [permissions.resource.create],
       },
     },

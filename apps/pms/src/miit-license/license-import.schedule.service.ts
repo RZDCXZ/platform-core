@@ -31,7 +31,9 @@ export class LicenseImportScheduleService {
   /**
    * 检测LicenseImportRecord的input和status
    */
-  async checkLicenseImportRecord(recordId: string): Promise<LicenseImportRecord> {
+  async checkLicenseImportRecord(
+    recordId: string,
+  ): Promise<LicenseImportRecord> {
     const licenseImportRecordRes = await getLicenseImportRecord({
       path: { recordId },
     });
@@ -57,7 +59,10 @@ export class LicenseImportScheduleService {
     return settings.licenseImportTmp;
   }
 
-  async updateLicenseImportRecord(recordId: string, data: UpdateLicenseImportRecordDto) {
+  async updateLicenseImportRecord(
+    recordId: string,
+    data: UpdateLicenseImportRecordDto,
+  ) {
     await updateLicenseImportRecord({
       path: { recordId },
       body: data,
@@ -78,13 +83,19 @@ export class LicenseImportScheduleService {
     const worksheet = workbook.Sheets[sheetName];
 
     // 转换为JSON数组
-    const allRows = xlsx.utils.sheet_to_json(worksheet, { header: 1 }) as any[][];
+    const allRows = xlsx.utils.sheet_to_json(worksheet, {
+      header: 1,
+    }) as any[][];
     const headers = allRows[0] as string[];
     const dataRows = allRows.slice(1);
 
     // 按列提取原始数据
     const imeiColumn: Array<{ imei: any; rowIndex: number }> = [];
-    const licenseColumn: Array<{ licenseNumber: any; model: any; rowIndex: number }> = [];
+    const licenseColumn: Array<{
+      licenseNumber: any;
+      model: any;
+      rowIndex: number;
+    }> = [];
 
     const imeiIndex = headers.indexOf("IMEI");
     const licenseIndex = headers.indexOf("入网许可证号");
@@ -94,32 +105,51 @@ export class LicenseImportScheduleService {
       const row = dataRows[i];
 
       // 提取IMEI
-      const imeiStr = String(row[imeiIndex] ?? '').trim();
+      const imeiStr = String(row[imeiIndex] ?? "").trim();
       if (imeiStr) {
         imeiColumn.push({ imei: imeiStr, rowIndex: i });
       }
 
       // 提取license+model
-      const licenseNumberStr = String(row[licenseIndex] ?? '').trim();
-      const modelStr = String(row[modelIndex] ?? '').trim();
+      const licenseNumberStr = String(row[licenseIndex] ?? "").trim();
+      const modelStr = String(row[modelIndex] ?? "").trim();
       if (licenseNumberStr || modelStr) {
-        licenseColumn.push({ licenseNumber: licenseNumberStr, model: modelStr, rowIndex: i });
+        licenseColumn.push({
+          licenseNumber: licenseNumberStr,
+          model: modelStr,
+          rowIndex: i,
+        });
       }
     }
 
     const validImeis: Array<{ imei: string; rowIndex: number }> = [];
-    const validLicenses: Array<{ licenseNumber: string; model: string; rowIndex: number }> = [];
-    const imeiFailures: Array<{ rowIndex: number; reason: string; imei: any }> = [];
-    const licenseFailures: Array<{ rowIndex: number; reason: string; licenseNumber: any; model: any }> = [];
+    const validLicenses: Array<{
+      licenseNumber: string;
+      model: string;
+      rowIndex: number;
+    }> = [];
+    const imeiFailures: Array<{ rowIndex: number; reason: string; imei: any }> =
+      [];
+    const licenseFailures: Array<{
+      rowIndex: number;
+      reason: string;
+      licenseNumber: any;
+      model: any;
+    }> = [];
 
     const processedImeis = new Set<string>();
     const processedLicenseNumbers = new Set<string>();
 
     // 按顺序匹配并校验
     const batch: CreateMIITLicenseDto[] = [];
-    const successResults: Array<{ imei: string; licenseNumber: string; model: string }> = [];
+    const successResults: Array<{
+      imei: string;
+      licenseNumber: string;
+      model: string;
+    }> = [];
 
-    let i = 0, j = 0;
+    let i = 0,
+      j = 0;
     while (i < imeiColumn.length && j < licenseColumn.length) {
       const imeiItem = imeiColumn[i];
       const licenseItem = licenseColumn[j];
@@ -129,15 +159,25 @@ export class LicenseImportScheduleService {
       let imeiValid = true;
 
       // 检查IMEI是否在系统中已存在
-      const existingByImei = await this.miitLicenseModel.findOne({ imei: imeiStr }).exec();
+      const existingByImei = await this.miitLicenseModel
+        .findOne({ imei: imeiStr })
+        .exec();
       if (existingByImei) {
-        imeiFailures.push({ rowIndex: imeiItem.rowIndex, reason: "失败，IMEI重复", imei: imeiItem.imei });
+        imeiFailures.push({
+          rowIndex: imeiItem.rowIndex,
+          reason: "失败，IMEI重复",
+          imei: imeiItem.imei,
+        });
         imeiValid = false;
       }
 
       // 检查当前批次中是否重复
       if (imeiValid && processedImeis.has(imeiStr)) {
-        imeiFailures.push({ rowIndex: imeiItem.rowIndex, reason: "失败，IMEI重复", imei: imeiItem.imei });
+        imeiFailures.push({
+          rowIndex: imeiItem.rowIndex,
+          reason: "失败，IMEI重复",
+          imei: imeiItem.imei,
+        });
         imeiValid = false;
       }
 
@@ -148,26 +188,30 @@ export class LicenseImportScheduleService {
 
       // 首先检查license是否有效
       if (!licenseStr || !modelStr) {
-        const reason = !licenseStr ? "失败，入网许可证号不存在" : "失败，入网许可没有对应的model";
+        const reason = !licenseStr
+          ? "失败，入网许可证号不存在"
+          : "失败，入网许可没有对应的model";
         licenseFailures.push({
           rowIndex: licenseItem.rowIndex,
           reason: reason,
           licenseNumber: licenseItem.licenseNumber,
-          model: licenseItem.model
+          model: licenseItem.model,
         });
         licenseValid = false;
       } else {
         // 检查系统中是否已存在相同的入网许可证号
-        const existingByLicense = await this.miitLicenseModel.findOne({
-          licenseNumber: licenseStr
-        }).exec();
+        const existingByLicense = await this.miitLicenseModel
+          .findOne({
+            licenseNumber: licenseStr,
+          })
+          .exec();
 
         if (existingByLicense) {
           licenseFailures.push({
             rowIndex: licenseItem.rowIndex,
             reason: "失败，入网许可证号重复",
             licenseNumber: licenseItem.licenseNumber,
-            model: licenseItem.model
+            model: licenseItem.model,
           });
           licenseValid = false;
         }
@@ -178,7 +222,7 @@ export class LicenseImportScheduleService {
             rowIndex: licenseItem.rowIndex,
             reason: "失败，入网许可证号重复",
             licenseNumber: licenseItem.licenseNumber,
-            model: licenseItem.model
+            model: licenseItem.model,
           });
           licenseValid = false;
         }
@@ -190,7 +234,11 @@ export class LicenseImportScheduleService {
         processedLicenseNumbers.add(licenseStr);
 
         validImeis.push({ imei: imeiStr, rowIndex: imeiItem.rowIndex });
-        validLicenses.push({ licenseNumber: licenseStr, model: modelStr, rowIndex: licenseItem.rowIndex });
+        validLicenses.push({
+          licenseNumber: licenseStr,
+          model: modelStr,
+          rowIndex: licenseItem.rowIndex,
+        });
 
         const data: CreateMIITLicenseDto = {
           imei: imeiStr,
@@ -227,13 +275,27 @@ export class LicenseImportScheduleService {
       const imeiStr = String(imeiItem.imei).trim();
 
       // 校验剩余的IMEI
-      const existingByImei = await this.miitLicenseModel.findOne({ imei: imeiStr }).exec();
+      const existingByImei = await this.miitLicenseModel
+        .findOne({ imei: imeiStr })
+        .exec();
       if (existingByImei) {
-        imeiFailures.push({ rowIndex: imeiItem.rowIndex, reason: "失败，IMEI重复", imei: imeiItem.imei });
+        imeiFailures.push({
+          rowIndex: imeiItem.rowIndex,
+          reason: "失败，IMEI重复",
+          imei: imeiItem.imei,
+        });
       } else if (processedImeis.has(imeiStr)) {
-        imeiFailures.push({ rowIndex: imeiItem.rowIndex, reason: "失败，IMEI重复", imei: imeiItem.imei });
+        imeiFailures.push({
+          rowIndex: imeiItem.rowIndex,
+          reason: "失败，IMEI重复",
+          imei: imeiItem.imei,
+        });
       } else {
-        imeiFailures.push({ rowIndex: imeiItem.rowIndex, reason: "失败，无其它入网许可可用来进行匹配", imei: imeiItem.imei });
+        imeiFailures.push({
+          rowIndex: imeiItem.rowIndex,
+          reason: "失败，无其它入网许可可用来进行匹配",
+          imei: imeiItem.imei,
+        });
       }
     }
 
@@ -243,30 +305,32 @@ export class LicenseImportScheduleService {
       const licenseStr = String(licenseItem.licenseNumber).trim();
 
       // 校验剩余的license
-      const existingByLicense = await this.miitLicenseModel.findOne({
-        licenseNumber: licenseStr
-      }).exec();
+      const existingByLicense = await this.miitLicenseModel
+        .findOne({
+          licenseNumber: licenseStr,
+        })
+        .exec();
 
       if (existingByLicense) {
         licenseFailures.push({
           rowIndex: licenseItem.rowIndex,
           reason: "失败，入网许可证号重复",
           licenseNumber: licenseItem.licenseNumber,
-          model: licenseItem.model
+          model: licenseItem.model,
         });
       } else if (processedLicenseNumbers.has(licenseStr)) {
         licenseFailures.push({
           rowIndex: licenseItem.rowIndex,
           reason: "失败，入网许可证号重复",
           licenseNumber: licenseItem.licenseNumber,
-          model: licenseItem.model
+          model: licenseItem.model,
         });
       } else {
         licenseFailures.push({
           rowIndex: licenseItem.rowIndex,
           reason: "失败，无其它IMEI可用来进行匹配",
           licenseNumber: licenseItem.licenseNumber,
-          model: licenseItem.model
+          model: licenseItem.model,
         });
       }
     }
@@ -290,16 +354,27 @@ export class LicenseImportScheduleService {
     // 添加成功匹配的结果
     if (insertSuccess) {
       for (const result of successResults) {
-        resultRows.push([result.imei, result.licenseNumber, result.model, "成功"]);
+        resultRows.push([
+          result.imei,
+          result.licenseNumber,
+          result.model,
+          "成功",
+        ]);
       }
       failCount = imeiFailures.length + licenseFailures.length;
     } else {
       // 如果插入失败，将所有成功记录改为失败
       for (const result of successResults) {
-        resultRows.push([result.imei, result.licenseNumber, result.model, "失败，系统错误"]);
+        resultRows.push([
+          result.imei,
+          result.licenseNumber,
+          result.model,
+          "失败，系统错误",
+        ]);
       }
       successCount = 0;
-      failCount = imeiFailures.length + licenseFailures.length + successResults.length;
+      failCount =
+        imeiFailures.length + licenseFailures.length + successResults.length;
     }
 
     // 添加IMEI校验失败的结果
@@ -309,7 +384,12 @@ export class LicenseImportScheduleService {
 
     // 添加license校验失败的结果
     for (const failure of licenseFailures) {
-      resultRows.push(["", failure.licenseNumber, failure.model, failure.reason]);
+      resultRows.push([
+        "",
+        failure.licenseNumber,
+        failure.model,
+        failure.reason,
+      ]);
     }
 
     total = resultRows.length - 1; // 减去表头行
@@ -327,7 +407,10 @@ export class LicenseImportScheduleService {
     };
   }
 
-  async uploadResultFile(recordId: string, resultPath: string): Promise<string> {
+  async uploadResultFile(
+    recordId: string,
+    resultPath: string,
+  ): Promise<string> {
     const objName = `${settings.licenseImportRecordLogDir}/license-import/result-${recordId}.xlsx`;
     const { url } = await mutiload({
       objName,

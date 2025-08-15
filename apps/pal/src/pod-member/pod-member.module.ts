@@ -1,11 +1,12 @@
 import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
+import { PodModule } from "src/pod/pod.module";
+import { VirtualDeviceModule } from "src/virtual-device";
+
 import { PodMember, PodMemberSchema } from "./entities/pod-member.entity";
 import { PodMemberController } from "./pod-member.controller";
 import { PodMemberService } from "./pod-member.service";
-import { VirtualDeviceModule } from "src/virtual-device";
-import { PodModule } from "src/pod/pod.module";
 
 @Module({
   imports: [

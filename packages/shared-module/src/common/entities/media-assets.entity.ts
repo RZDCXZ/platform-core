@@ -1,5 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { IsOptional } from "class-validator";
+
 import { Asset } from "./asset.entity";
 
 export class MediaAssets {

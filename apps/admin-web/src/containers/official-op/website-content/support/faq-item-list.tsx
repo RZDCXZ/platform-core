@@ -5,10 +5,10 @@ import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-ki
 import { Button, Col, Flex, Popconfirm } from 'antd';
 import React, { useEffect, useState } from 'react';
 
-// eslint-disable-next-line import/order
-import { useSuppportContext } from '../support-page';
 import FaqItem from './faq-item';
 import { FaqData } from './faq-title';
+
+import { useSuppportContext } from '../support-page';
 
 const FaqItemList: React.FC = () => {
   const { editorActions, faqData, selectedKey, supportPageActions, getCounter } = useSuppportContext();

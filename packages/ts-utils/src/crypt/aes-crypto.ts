@@ -30,7 +30,7 @@ export function aesDecrypt(ciphertext: string, secret: string, salt: string) {
     );
     return decryptedValue;
   } catch (err) {
-    // eslint-disable-next-line no-console
+    // eslint-disable-next-line no-console -- debug
     console.error("解密失败:", err);
     return null;
   }

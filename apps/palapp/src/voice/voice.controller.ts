@@ -5,9 +5,8 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { Response } from "express";
-
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { Response } from "express";
 
 import { PalAppListVoiceQuery } from "./dto/list-voice.dto";
 import { PalAppVoice } from "./entities/voice.entity";

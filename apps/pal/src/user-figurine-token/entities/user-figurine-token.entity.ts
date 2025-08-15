@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
+import { IsValidUftStateString } from "@repo/shared-module/common/validate";
 import { Type } from "class-transformer";
 import {
   IsDate,
@@ -11,9 +12,8 @@ import {
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { IsValidUftStateString } from "@repo/shared-module/common/validate";
-import { FigurineCard } from "src/figurine-card/entities/figurine-card.entity";
 import { Figurine } from "src/figurine/entities/figurine.entity";
+import { FigurineCard } from "src/figurine-card/entities/figurine-card.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";

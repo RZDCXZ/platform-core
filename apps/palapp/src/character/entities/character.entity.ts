@@ -1,16 +1,22 @@
 import { Character, CharacterType, Gender } from "@haivivi/pal-sdk-ts-fetch";
 import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { CharacterMediaAssets } from "@repo/shared-module/character/entities/character-media-assets.entity";
 import { CharacterBaseDoc } from "@repo/shared-module/character/entities/character.entity";
 import { CharacterType as CharacterTypeEnum } from "@repo/shared-module/character/entities/enums";
 import { Gender as GenderEnum } from "@repo/shared-module/common/entities/enums";
-import { CharacterMediaAssets } from "@repo/shared-module/character/entities/character-media-assets.entity";
+import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import {
+  IsEnum,
+  IsMongoId,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from "class-validator";
 
 import { MongoEntity } from "src/mongo";
 import { PalAppVoice } from "src/voice";
 
 import { PalAppTag } from "./tag.entity";
-import { IsEnum, IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
 
 export { CharacterTypeEnum, GenderEnum, CharacterMediaAssets };
 

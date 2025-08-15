@@ -6,11 +6,11 @@ import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule } from "@nestjs/mongoose/dist/mongoose.module";
 import { ScheduleModule } from "@nestjs/schedule";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { RouteLoggerMiddleware } from "@repo/shared-module/common/route-logger.middleware";
 import memcachedStore from "cache-manager-memcached-store";
 import MemCache from "memcache-pp";
 
-import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { AccessControlModule } from "src/access-control";
 import { AiotAccessControlGuard } from "src/access-control/access-control.guard";
 import { AgentModule } from "src/agent";

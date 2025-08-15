@@ -39,6 +39,7 @@ import { lodash } from "@repo/ts-utils/lodash";
 import { errCodes } from "src/common";
 import { ResourceRole } from "src/common/resource-role";
 import { settings } from "src/config";
+import { PalAppPlayPodcastDto } from "src/podcast/dto/play-podcast.dto";
 
 import { PalAppAcceptInviteVdFamilyMemberDto } from "./dto/accept-invite-family-member.dto";
 import { PalAppCreateVirtualDeviceDto } from "./dto/create-virtual-device.dto";
@@ -855,5 +856,23 @@ export class VirtualDeviceService {
       });
     }
     return PalAppVirtualDeviceLog.transToInstance(virtualDeviceId, res.data);
+  }
+
+  /**
+   * switch to podcast mode
+   * @param virtualDeviceId
+   * @param dto
+   * @returns
+   */
+  async playPodcast(virtualDeviceId: string, dto: PalAppPlayPodcastDto) {
+    const { podcastId } = dto;
+    const res = await updateVirtualDevice({
+      path: { virtualDeviceId },
+      body: {
+        podcastId,
+        podId: null,
+      },
+    });
+    return PalAppVirtualDevice.transToInstance(res.data);
   }
 }

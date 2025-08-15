@@ -11,12 +11,13 @@ import {
   IsString,
   Min,
 } from "class-validator";
-import { Gender } from "../../common/entities/enums";
-import { Person } from "../../common/entities/person.entity";
-import { SortFields } from "../../common/sort";
+
 import { CharacterMediaAssets } from "./character-media-assets.entity";
 import { CharacterPrompts } from "./character-prompts.entity";
 import { CharacterType } from "./enums";
+import { Gender } from "../../common/entities/enums";
+import { Person } from "../../common/entities/person.entity";
+import { SortFields } from "../../common/sort";
 
 @SortFields(["deviceNum", "displayOrder"])
 export class CharacterBaseDoc {

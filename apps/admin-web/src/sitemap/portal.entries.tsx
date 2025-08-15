@@ -1,4 +1,3 @@
-/* eslint-disable import/order */
 import { TeamOutlined } from '@ant-design/icons';
 import { Navigate } from 'react-router-dom';
 
@@ -16,6 +15,11 @@ import PartnerInfoPage from 'src/containers/portal/partner/partner-info.page';
 import PartnerListPage from 'src/containers/portal/partner/partner-list.page';
 import PartnerDetailLayout from 'src/containers/portal/partner/partner.detail.layout';
 import PartnerEditor from 'src/containers/portal/partner/partner.editor';
+import ResourceDebugPage from 'src/containers/portal/resource/resource-debug.page';
+import ResourceInfoPage from 'src/containers/portal/resource/resource-info.page';
+import ResourceDetailLayout from 'src/containers/portal/resource/resource.detail.layout';
+import ResourceEditor from 'src/containers/portal/resource/resource.editor';
+import ResourcePage from 'src/containers/portal/resource/resource.page';
 import ResourceLabelDebugPage from 'src/containers/portal/resource-label/resource-label-debug.page';
 import ResourceLabelInfoPage from 'src/containers/portal/resource-label/resource-label-info.page';
 import ResourceLabelDetailLayout from 'src/containers/portal/resource-label/resource-label.detail.layout';
@@ -26,11 +30,6 @@ import ResourcePolicyDetailLayout from 'src/containers/portal/resource-policy/re
 import ResourcePolicyEditorPage from 'src/containers/portal/resource-policy/resource-policy.editor.page';
 import ResourcePolicyInfoPage from 'src/containers/portal/resource-policy/resource-policy.info';
 import ResourcePolicyListPage from 'src/containers/portal/resource-policy/resource-policy.list.page';
-import ResourceDebugPage from 'src/containers/portal/resource/resource-debug.page';
-import ResourceInfoPage from 'src/containers/portal/resource/resource-info.page';
-import ResourceDetailLayout from 'src/containers/portal/resource/resource.detail.layout';
-import ResourceEditor from 'src/containers/portal/resource/resource.editor';
-import ResourcePage from 'src/containers/portal/resource/resource.page';
 import PortalAdEditPage from 'src/containers/portal/website-config/ad/portal-ad-edit.page';
 import PortalAdPage from 'src/containers/portal/website-config/ad/portal-ad.page';
 import PortalAppsEditPage from 'src/containers/portal/website-config/apps/portal-apps-edit.page';

@@ -23,6 +23,7 @@ import {
 } from "@nestjs/swagger";
 import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { Response } from "express";
+
 import { errCodes } from "../common";
 import { CreatePodDto } from "./dto/create-pod.dto";
 import { ListPodQuery } from "./dto/list-pod.dto";
@@ -129,7 +130,9 @@ export class PodController {
    */
   @ApiOperation({ operationId: "setPodOwner" })
   @ApiOkResponse({ description: "Pod owner set successfully", type: Pod })
-  @ApiNoContentResponse({ description: "New owner is already the pod owner, no change needed" })
+  @ApiNoContentResponse({
+    description: "New owner is already the pod owner, no change needed",
+  })
   @Post(":searchCriteria/@setOwner")
   async setPodOwner(
     @Param("searchCriteria") searchCriteria: string,

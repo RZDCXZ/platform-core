@@ -5,6 +5,13 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import unicorn from 'eslint-plugin-unicorn';
 import globals from 'globals';
 import { FlatCompat } from '@eslint/eslintrc';
+import { 
+  createBaseRules, 
+  createImportOrderRules, 
+  createImportConfig, 
+  createEslintCommentsConfig, 
+  createIgnoreConfig 
+} from './base.mjs';
 
 const compat = new FlatCompat({
   baseDirectory: process.cwd(),
@@ -15,7 +22,6 @@ const compat = new FlatCompat({
  * @param {Object} options - 配置选项
  * @param {string} options.project - TypeScript 项目路径，默认为 './tsconfig.json'
  * @param {boolean} options.enableA11y - 是否启用可访问性检查，默认为 true
- * @param {boolean} options.enableImportOrder - 是否启用导入顺序检查，默认为 true
  * @param {Object} options.customRules - 自定义规则覆盖
  * @returns {Array} ESLint Flat Config 数组
  */
@@ -24,7 +30,6 @@ export function createNextConfig(options = {}) {
     project = './tsconfig.json',
     tsconfigRootDir = process.cwd(),
     enableA11y = true,
-    enableImportOrder = true,
     customRules = {},
   } = options;
 
@@ -109,51 +114,18 @@ export function createNextConfig(options = {}) {
       '@typescript-eslint/no-empty-function': 'off',
       '@typescript-eslint/no-unused-expressions': 'off',
       
+      // 基础规则（从 base.mjs 导入）
+      ...createBaseRules(),
+      
       // 基础规则
-      'no-console': ['warn', { allow: ['warn', 'error'] }],
       'prefer-const': 'error',
-      
-      // 文件命名规则
-      'unicorn/filename-case': ['error', { case: 'kebabCase' }],
-      
-      // 空行和格式规则
-      'no-multiple-empty-lines': ['error', { max: 1, maxEOF: 1, maxBOF: 0 }],
-      'eol-last': ['error', 'always'],
-      'no-trailing-spaces': 'error',
       
       // 可访问性规则调整
       'jsx-a11y/click-events-have-key-events': 'off',
       'jsx-a11y/no-static-element-interactions': 'off',
       
       // 导入顺序规则
-      ...(enableImportOrder ? {
-        'import/order': [
-          'error',
-          {
-            groups: [
-              'builtin',
-              'external',
-              'internal',
-              ['parent', 'sibling', 'index'],
-              'object',
-              'type',
-            ],
-            pathGroups: [
-              {
-                pattern: '@/**',
-                group: 'internal',
-                position: 'after',
-              },
-            ],
-            pathGroupsExcludedImportTypes: ['builtin'],
-            alphabetize: {
-              order: 'asc',
-              caseInsensitive: true,
-            },
-            'newlines-between': 'always',
-          },
-        ],
-      } : {}),
+      ...createImportOrderRules(),
       
       // 自定义规则覆盖
       ...customRules,
@@ -169,24 +141,13 @@ export function createNextConfig(options = {}) {
     },
   };
 
-  const ignoreConfig = {
-    // 忽略模式
-    ignores: [
-      'dist/',
-      'node_modules/',
-      '.next/',
-      'out/',
-      'coverage/',
-      '.turbo/',
-      '*.config.js',
-      '*.config.ts',
-    ],
-  };
+  const ignoreConfig = createIgnoreConfig(['.next/', 'out/']);
 
   return [
     js.configs.recommended,
     ...tsConfigs.recommended,
-    ...importConfig,
+    ...createImportConfig(project),
+    ...createEslintCommentsConfig(),
     ...nextConfig,
     ...a11yConfig,
     baseConfig,

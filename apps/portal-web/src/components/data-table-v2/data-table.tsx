@@ -25,7 +25,7 @@ import {
   calculateColumnWidths,
 } from "./use-table-column-widths";
 
-export interface DataTableV2Props<TData, TValue> {
+export interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
   loading?: boolean;
@@ -60,8 +60,8 @@ export function DataTable<TData>({
     maxSize: 320,
     grow: true,
   },
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-}: DataTableV2Props<TData, any>) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- columns may have mixed value types
+}: DataTableProps<TData, any>) {
   const loadingOverlayContainerRef = useRef<HTMLDivElement>(null);
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState<number>();

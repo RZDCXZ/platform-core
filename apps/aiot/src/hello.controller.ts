@@ -6,7 +6,6 @@ import {
   ApiQuery,
   ApiTags,
 } from "@nestjs/swagger";
-
 import { Public } from "@repo/shared-module/common/metadata";
 
 class HealthCheckResult {

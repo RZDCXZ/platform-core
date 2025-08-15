@@ -1,8 +1,17 @@
 import { ApprovalStatus, MemberStatus } from "@haivivi/pal-sdk-ts-fetch";
-import { ApiPropertyOptional, IntersectionType, OmitType } from "@nestjs/swagger";
+import {
+  ApiPropertyOptional,
+  IntersectionType,
+  OmitType,
+} from "@nestjs/swagger";
 import { IsOptional, IsEnum } from "class-validator";
+
 import { QueryDto } from "src/common";
-import { ApprovalStatusEnum, MemberStatusEnum } from "../entities/pod-member.entity";
+
+import {
+  ApprovalStatusEnum,
+  MemberStatusEnum,
+} from "../entities/pod-member.entity";
 
 export class PalAppListPodMembersQuery extends IntersectionType(
   OmitType(QueryDto, ["_sort"]),
@@ -15,7 +24,7 @@ export class PalAppListPodMembersQuery extends IntersectionType(
   @ApiPropertyOptional({
     description: "用户状态",
     enum: ApprovalStatusEnum,
-    enumName: "ApprovalStatus"
+    enumName: "ApprovalStatus",
   })
   userStatus?: ApprovalStatus;
 
@@ -27,7 +36,7 @@ export class PalAppListPodMembersQuery extends IntersectionType(
   @ApiPropertyOptional({
     description: "泡泡屋状态",
     enum: ApprovalStatusEnum,
-    enumName: "ApprovalStatus"
+    enumName: "ApprovalStatus",
   })
   podStatus?: ApprovalStatus;
 
@@ -39,7 +48,7 @@ export class PalAppListPodMembersQuery extends IntersectionType(
   @ApiPropertyOptional({
     description: "成员状态",
     enum: MemberStatusEnum,
-    enumName: "MemberStatus"
+    enumName: "MemberStatus",
   })
   status?: MemberStatus;
 }

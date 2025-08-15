@@ -16,10 +16,9 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { Queue } from "bull";
 import { Response } from "express";
-
-import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 
 import {
   ACTION_PUBLISH_MSG_FOLLOW_UP,

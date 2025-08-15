@@ -26,25 +26,27 @@ import {
   UnauthorizedException,
   PreconditionFailedException,
 } from "@nestjs/common";
+import { MemberRole } from "@repo/shared-module/pod/entities/enums";
+
+import { PalAppVirtualDevice } from "src/virtual-device";
 
 import { PalAppCreatePodDto } from "./dto/create-pod.dto";
-import { PalAppListPodsQuery } from "./dto/list-pods.dto";
-import { PalAppListPodMembersQuery } from "./dto/list-pod-members.dto";
-import { PalAppSetPodOwnerDto } from "./dto/set-pod-owner.dto";
-import { PalAppUpdatePodDto } from "./dto/update-pod.dto";
-import { PalAppUpdatePodMemberAliasDto } from "./dto/update-pod-member-alias.dto";
 import { PalAppInvitePodDto } from "./dto/invite-pod.dto";
+import { PalAppListPodMembersQuery } from "./dto/list-pod-members.dto";
+import { PalAppListPodsQuery, ListPodsType } from "./dto/list-pods.dto";
+import { PalAppSetPodOwnerDto } from "./dto/set-pod-owner.dto";
 import { PalAppSwitchToAIModeDto } from "./dto/switch-to-ai-mode.dto";
 import { PalAppSwitchToPodChatModeDto } from "./dto/switch-to-pod-chat-mode.dto";
-import { PalAppPod } from "./entities/pod.entity";
+import { PalAppUpdatePodMemberAliasDto } from "./dto/update-pod-member-alias.dto";
+import { PalAppUpdatePodDto } from "./dto/update-pod.dto";
 import {
   ApprovalStatusEnum,
   MemberStatusEnum,
   PalAppPodMember,
 } from "./entities/pod-member.entity";
+import { PalAppPodWithMember } from "./entities/pod-with-member.entity";
+import { PalAppPod } from "./entities/pod.entity";
 import { errCodes } from "../common/err-code";
-import { PalAppVirtualDevice } from "src/virtual-device";
-import { MemberRole } from "@repo/shared-module/pod/entities/enums";
 
 @Injectable()
 export class PodService {
@@ -66,17 +68,35 @@ export class PodService {
   }
 
   async listPods(virtualDeviceId: string, query: PalAppListPodsQuery) {
+    const queryParams: any = {
+      virtualDeviceId,
+      ...(query.role && { role: [query.role] }),
+    };
+
+    // 根据 ListPodsType 构建不同的查询条件
+    if (query.status) {
+      switch (query.status) {
+        case ListPodsType.JOINED:
+          // 我加入的：status=JOINED
+          queryParams.status = ["JOINED"];
+          break;
+        case ListPodsType.INVITED:
+          // 被邀请的：inviterId != null
+          queryParams.inviterId = { $ne: null };
+          break;
+        case ListPodsType.REQUESTED:
+          // 我申请的：inviterId == null
+          queryParams.inviterId = null;
+          break;
+      }
+    }
+
     const res = await listPodMembers({
-      query: {
-        ...(query.role && { role: [query.role] }),
-        ...(query.status && { status: [query.status] }),
-        ...(query.inviterId && { inviterId: query.inviterId }),
-        virtualDeviceId,
-      },
+      query: queryParams,
     });
 
     const list = res.data.map((podMember) =>
-      PalAppPod.transToInstance(podMember.pod),
+      PalAppPodWithMember.transToInstance(podMember),
     );
 
     if (query._count) {

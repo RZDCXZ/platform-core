@@ -1,8 +1,10 @@
 import {
+  getPodcast,
   listAccessPolicy,
   ListAccessPolicyData,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { Injectable } from "@nestjs/common";
+
 import { PalAppListPodcastQuery } from "./dto/list-podcast.dto";
 import { PalAppPodcast } from "./entities/podcast.entity";
 
@@ -40,5 +42,14 @@ export class PodcastService {
       };
     }
     return { list };
+  }
+
+  async get(id: string): Promise<PalAppPodcast> {
+    const res = await getPodcast({
+      path: {
+        podcastId: id,
+      },
+    });
+    return PalAppPodcast.transToInstance(res.data);
   }
 }

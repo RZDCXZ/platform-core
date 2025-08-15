@@ -20,9 +20,9 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { Response } from "express";
 
-import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { errCodes } from "src/common";
 
 import { CreateFigurineCardGenRecordDto } from "./dto/create-figurine-card-gen-record.dto";

@@ -24,6 +24,8 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { Public } from "@repo/shared-module/common/metadata";
 import dayjs from "@repo/ts-utils/dayjs";
 import { addShortTimeSpan, getScope } from "@repo/ts-utils/helpers";
 import { lodash } from "@repo/ts-utils/lodash";
@@ -58,8 +60,6 @@ import { Identity, UserDocument } from "src/user/entities/user.entity";
 import { PhoneQuickAuthService } from "src/user/phone-quick-auth.service";
 import { VerifyIdentityService } from "src/user/verify-identity.service";
 
-import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
-import { Public } from "@repo/shared-module/common/metadata";
 import { LoginByPhoneQuickAuthDto } from "./dto/login-by-phone-quick-auth.dto";
 import {
   RegisterUserByEmailDto,

@@ -11,10 +11,9 @@ import {
   ValidateNested,
 } from "class-validator";
 
-import { MongoBaseDoc } from "../../common/mongo/mongo.entity";
-
-import { PodSetting, PodSettingSchema } from "./pod-setting.entity";
 import { PodType } from "./enums";
+import { PodSetting, PodSettingSchema } from "./pod-setting.entity";
+import { MongoBaseDoc } from "../../common/mongo/mongo.entity";
 
 @Schema()
 export class PodBaseDoc extends MongoBaseDoc {

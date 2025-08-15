@@ -21,9 +21,9 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { Response } from "express";
 
-import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { errCodes } from "src/common";
 
 import { DigitalContentDraftService } from "./digital-content-draft.service";

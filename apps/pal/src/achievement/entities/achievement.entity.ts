@@ -1,10 +1,10 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
+import { AchievementBaseDoc } from "@repo/shared-module/achievement/entities/achievement.entity";
 import { IsMongoId, IsNotEmpty, IsString } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { AchievementBaseDoc } from "@repo/shared-module/achievement/entities/achievement.entity";
 import { AchievementType } from "src/achievement-type";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";

@@ -7,7 +7,10 @@ import { listDeviceSeriesByPolicy } from "@/app/(admin)/stock/action";
 import { settings } from "@/config/settings";
 import { getGearState } from "@/features/aiot";
 import { type Device, getDeviceBySn } from "@/features/device";
-import { getDeviceGiftCard, listDeviceGiftCards } from "@/features/device-gift-card/service";
+import {
+  getDeviceGiftCard,
+  listDeviceGiftCards,
+} from "@/features/device-gift-card/service";
 import type { DeviceGiftCard } from "@/features/device-gift-card/type";
 import type {
   DeviceLog,
@@ -375,12 +378,12 @@ export const listLogsAction = makeAction(
 
 export const listAccountLogsAction = makeAction(
   async ({
-           userIds,
-           sort = "-createAt",
-           type,
-           datetime,
-           limit = PAGE_SIZE,
-         }: {
+    userIds,
+    sort = "-createAt",
+    type,
+    datetime,
+    limit = PAGE_SIZE,
+  }: {
     userIds?: string[];
     sort?: ListDeviceLogsByTimelineQuery["sort"];
     type?: DeviceLogType[];
@@ -436,16 +439,22 @@ export const getDeviceGiftCardByCode = makeAction(
 
     // 获取plan信息
     const plan = deviceGiftCard?.campaign?.freePlan?.id
-      ? await getPlan(deviceGiftCard.campaign.freePlan.id).catch(() => undefined)
+      ? await getPlan(deviceGiftCard.campaign.freePlan.id).catch(
+          () => undefined,
+        )
       : undefined;
 
     // 设备礼品卡详情数据
-    const deviceGiftCardInfo = deviceGiftCard ? [{
-      campaignName: plan?.name,
-      expireAt: deviceGiftCard.campaign.expireAt,
-      useAt: deviceGiftCard.useAt,
-      phone: user?.phone,
-    }] : [];
+    const deviceGiftCardInfo = deviceGiftCard
+      ? [
+          {
+            campaignName: plan?.name,
+            expireAt: deviceGiftCard.campaign.expireAt,
+            useAt: deviceGiftCard.useAt,
+            phone: user?.phone,
+          },
+        ]
+      : [];
 
     return {
       deviceGiftCardInfo,

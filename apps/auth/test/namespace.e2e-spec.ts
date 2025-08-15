@@ -10,10 +10,10 @@ import {
   MongooseModule,
 } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { Connection, Model, Types } from "mongoose";
 import request from "supertest";
 
-import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { AuthModule, JwtPayload } from "src/auth";
 import { Role } from "src/common";
 import { settings } from "src/config/settings";

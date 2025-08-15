@@ -6,6 +6,8 @@ import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { Connection, Types } from "mongoose";
+import request from "supertest";
+
 import { AuthModule } from "src/auth";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
@@ -21,7 +23,6 @@ import {
   VirtualDeviceModule,
   VirtualDeviceService,
 } from "src/virtual-device";
-import request from "supertest";
 
 import { mockUser } from "./factory/user";
 

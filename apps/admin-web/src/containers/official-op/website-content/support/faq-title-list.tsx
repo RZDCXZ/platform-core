@@ -2,10 +2,10 @@ import { PlusOutlined } from '@ant-design/icons';
 import { Button, Col, Flex } from 'antd';
 import React from 'react';
 
-// eslint-disable-next-line import/order
-import { useSuppportContext } from '../support-page';
 import FaqTitle from './faq-title';
 import SupportTitleEditor from './support-title-editor';
+
+import { useSuppportContext } from '../support-page';
 
 const FaqTitleList: React.FC = () => {
   const { editorActions } = useSuppportContext();

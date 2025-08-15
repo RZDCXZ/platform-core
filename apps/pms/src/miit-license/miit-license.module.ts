@@ -23,7 +23,11 @@ import { MIITLicenseService } from "./miit-license.service";
     }),
   ],
   controllers: [MIITLicenseController],
-  providers: [MIITLicenseService, LicenseImportProcessor, LicenseImportScheduleService],
+  providers: [
+    MIITLicenseService,
+    LicenseImportProcessor,
+    LicenseImportScheduleService,
+  ],
   exports: [MIITLicenseService],
 })
 export class MIITLicenseModule {}

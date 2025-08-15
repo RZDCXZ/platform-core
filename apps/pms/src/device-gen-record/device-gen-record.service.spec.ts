@@ -1,3 +1,8 @@
+import { faker } from "@faker-js/faker";
+import {
+  listResourcePolicy,
+  ResourcePolicyListResult,
+} from "@haivivi/portal-sdk-ts-fetch";
 import { NotFoundException } from "@nestjs/common";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
@@ -7,23 +12,26 @@ import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config/settings";
 import { Counter, CounterSchema, CounterService } from "src/counter";
+import {
+  Device,
+  DeviceSchema,
+  DeviceStatus,
+} from "src/device/entities/device.entity";
 import { DeviceMfr, DeviceMfrSchema, DeviceMfrService } from "src/device-mfr";
+import { CreateDeviceMfrDto } from "src/device-mfr/dto/create-device-mfr.dto";
 import {
   DeviceSeller,
   DeviceSellerSchema,
   DeviceSellerService,
   LicenseType,
 } from "src/device-seller";
+import { CreateDeviceSellerDto } from "src/device-seller/dto/create-device-seller.dto";
 import {
   DeviceSeries,
   DeviceSeriesSchema,
   DeviceSeriesService,
 } from "src/device-series";
-import {
-  Device,
-  DeviceSchema,
-  DeviceStatus,
-} from "src/device/entities/device.entity";
+import { CreateDeviceSeriesDto } from "src/device-series/dto/create-device-series.dto";
 import {
   MIITLicense,
   MIITLicenseSchema,
@@ -35,14 +43,7 @@ import {
   DeviceGenRecord,
   DeviceGenRecordSchema,
 } from "./entities/device-gen-record.entity";
-import { CreateDeviceMfrDto } from "src/device-mfr/dto/create-device-mfr.dto";
-import { faker } from "@faker-js/faker";
-import { CreateDeviceSellerDto } from "src/device-seller/dto/create-device-seller.dto";
-import { CreateDeviceSeriesDto } from "src/device-series/dto/create-device-series.dto";
-import {
-  listResourcePolicy,
-  ResourcePolicyListResult,
-} from "@haivivi/portal-sdk-ts-fetch";
+
 jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
   ...jest.requireActual("@haivivi/portal-sdk-ts-fetch"),
   listResourcePolicy: jest.fn(),
