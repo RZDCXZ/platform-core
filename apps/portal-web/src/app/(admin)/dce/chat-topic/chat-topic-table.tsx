@@ -7,6 +7,7 @@ import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
 import { getChatTopicColumns } from "./chat-topic-columns";
+import { ChatTopicShelf } from "./chat-topic-shelf";
 import { ChatTopicTableToolbar } from "./chat-topic-table-toolbar";
 import { CreateChatTopicModal } from "./create-chat-topic";
 import { DeleteChatTopicModal } from "./delete-chat-topic";
@@ -29,6 +30,8 @@ export function ChatTopicTable({ currentTab }: { currentTab: string }) {
     showDeleteConfirm,
     setChatTopic,
     setOpenDrawer,
+    handleShowShelfDrawer,
+    canShelf,
   } = useChatTopic();
 
   const columns = useMemo(
@@ -42,6 +45,8 @@ export function ChatTopicTable({ currentTab }: { currentTab: string }) {
         tunedLlmOptions,
         setChatTopic,
         setOpenDrawer,
+        handleShowShelfDrawer,
+        canShelf,
       }),
     [
       handleUpdateChatTopic,
@@ -52,6 +57,8 @@ export function ChatTopicTable({ currentTab }: { currentTab: string }) {
       tunedLlmOptions,
       setChatTopic,
       setOpenDrawer,
+      handleShowShelfDrawer,
+      canShelf,
     ],
   );
 
@@ -91,6 +98,7 @@ export function ChatTopicTable({ currentTab }: { currentTab: string }) {
       </NakedCard>
       <CreateChatTopicModal />
       <DeleteChatTopicModal />
+      <ChatTopicShelf />
     </>
   );
 }

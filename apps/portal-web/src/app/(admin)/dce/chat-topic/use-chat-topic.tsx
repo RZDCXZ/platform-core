@@ -56,6 +56,8 @@ const useHook = ({
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
   const [canView, setCanView] = useState<boolean>(false);
+  const [canShelf, setCanShelf] = useState<boolean>(false);
+  const [showShelfDrawer, setShowShelfDrawer] = useState<boolean>(false);
   const [chatTopic, setChatTopic] = useState<ChatTopic | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<boolean>(false);
 
@@ -204,6 +206,11 @@ const useHook = ({
       userPermissions: user?.permissions || [],
     });
     setCanView(viewPermission);
+    const shelfPermission = checkPermission({
+      requiredPermissions: [permissions.dce.shelf],
+      userPermissions: user?.permissions || [],
+    });
+    setCanShelf(shelfPermission);
   }, [user?.permissions]);
 
   const showDeleteConfirm = (id?: ChatTopic["id"]) => {
@@ -232,7 +239,10 @@ const useHook = ({
       }
     }
   };
-
+  const handleShowShelfDrawer = (open: boolean, chatTopic?: ChatTopic) => {
+    setChatTopic(chatTopic);
+    setShowShelfDrawer(open);
+  };
   return {
     pageIndex,
     pageSize,
@@ -261,6 +271,9 @@ const useHook = ({
     setChatTopic,
     openDrawer,
     setOpenDrawer,
+    canShelf,
+    handleShowShelfDrawer,
+    showShelfDrawer,
   };
 };
 

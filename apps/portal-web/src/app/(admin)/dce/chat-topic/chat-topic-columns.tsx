@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, Trash2 } from "lucide-react";
+import { Eye, ShoppingCart, Trash2 } from "lucide-react";
 
 import {
   createColumnHelper,
@@ -31,6 +31,8 @@ export const getChatTopicColumns = ({
   canDelete,
   canEdit,
   canView,
+  canShelf,
+  handleShowShelfDrawer,
   tunedLlmOptions = [],
   setChatTopic,
   setOpenDrawer,
@@ -40,6 +42,8 @@ export const getChatTopicColumns = ({
   canDelete: boolean;
   canEdit: boolean;
   canView: boolean;
+  canShelf: boolean;
+  handleShowShelfDrawer: (open: boolean, chatTopic?: ChatTopic) => void;
   tunedLlmOptions: { label: string; value: string }[];
   setChatTopic: (chatTopic: ChatTopic) => void;
   setOpenDrawer: (open: boolean) => void;
@@ -145,7 +149,11 @@ export const getChatTopicColumns = ({
         return (
           <>
             {asset?.url ? (
-              <FilePreview file={asset.url} className="!w-auto rounded" objectFit="contain" />
+              <FilePreview
+                file={asset.url}
+                className="!w-auto rounded"
+                objectFit="contain"
+              />
             ) : (
               <div className="text-foreground/35 flex size-[44px] items-center justify-center">
                 无
@@ -194,7 +202,7 @@ export const getChatTopicColumns = ({
                   hideView
                   onUpdate={(data) => {
                     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
-                    const norm = (v: any) => (v == null || v === '') ? null : v;
+                    const norm = (v: any) => (v == null || v === "" ? null : v);
                     // 提取头像和封面图URL，优先级：gif > image
                     const avatarUrl =
                       data.mediaAssets?.avatar?.gif?.url ||
@@ -325,15 +333,35 @@ export const getChatTopicColumns = ({
       meta: { tabs: ["trigger-info"] },
       cell: ({ cell }) => <>{cell.getValue()}</>,
     }),
-    ...(canDelete
+    ...(canDelete || canShelf
       ? [
           columnHelper.display({
             id: "actions",
             header: "操作",
-            size: 60,
-            meta: {fixed: "right", tabs: ["base-info"] },
+            size: 76,
+            meta: { fixed: "right", tabs: ["base-info"] },
             cell: ({ row }) => (
-              <div className="inline-flex w-fit space-x-2">
+              <div className="inline-flex w-fit items-center space-x-2">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      aria-label="Show DeviceSeries"
+                      variant="ghost"
+                      size="sm"
+                      className="!h-4 !p-0"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        handleShowShelfDrawer(true, row.original);
+                      }}
+                    >
+                      <ShoppingCart
+                        className="text-base-content/70"
+                        size={16}
+                      />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>上架于角色</TooltipContent>
+                </Tooltip>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button
@@ -362,7 +390,7 @@ export const getChatTopicColumns = ({
             id: "trigger-info-actions",
             header: "操作",
             size: 120,
-            meta: {fixed: "right", tabs: ["trigger-info"] },
+            meta: { fixed: "right", tabs: ["trigger-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-2">
                 <Tooltip>
