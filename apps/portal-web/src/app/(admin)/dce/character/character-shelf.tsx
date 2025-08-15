@@ -16,7 +16,8 @@ import { useCharacter } from "./use-character";
 
 export function CharacterShelf() {
   const toaster = useToast();
-  const { handleShowShelfDrawer, showShelfDrawer, character } = useCharacter();
+  const { handleShowShelfDrawer, showShelfDrawer, character, canShelf } =
+    useCharacter();
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);
   const [policies, setPolicies] = useState<AccessPolicyListResult[]>([]);
@@ -130,7 +131,7 @@ export function CharacterShelf() {
       execute={handleExecute}
       loading={loading}
       onSearch={handleSearch}
-      // readOnly={true}
+      readOnly={!canShelf}
       canCheckAll={false}
     />
   );

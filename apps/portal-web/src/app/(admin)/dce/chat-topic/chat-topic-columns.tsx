@@ -333,7 +333,7 @@ export const getChatTopicColumns = ({
       meta: { tabs: ["trigger-info"] },
       cell: ({ cell }) => <>{cell.getValue()}</>,
     }),
-    ...(canDelete || canShelf
+    ...(canDelete || canShelf || canView
       ? [
           columnHelper.display({
             id: "actions",
@@ -362,23 +362,25 @@ export const getChatTopicColumns = ({
                   </TooltipTrigger>
                   <TooltipContent>上架于角色</TooltipContent>
                 </Tooltip>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      aria-label="Dummy delete partner"
-                      className="text-error/70! hover:bg-error/20!"
-                      variant="ghost"
-                      data-cy="partner-delete-button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onDelete(row.original.id);
-                      }}
-                    >
-                      <Trash2 size={20} />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>删除</TooltipContent>
-                </Tooltip>
+                {canDelete && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        aria-label="Dummy delete partner"
+                        className="text-error/70! hover:bg-error/20!"
+                        variant="ghost"
+                        data-cy="partner-delete-button"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onDelete(row.original.id);
+                        }}
+                      >
+                        <Trash2 size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>删除</TooltipContent>
+                  </Tooltip>
+                )}
               </div>
             ),
           }),

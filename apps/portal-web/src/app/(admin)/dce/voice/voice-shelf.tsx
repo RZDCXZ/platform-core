@@ -16,7 +16,8 @@ import { useVoice } from "./use-voice";
 
 export function VoiceShelf() {
   const toaster = useToast();
-  const { handleShowShelfDrawer, showShelfDrawer, voice } = useVoice();
+  const { handleShowShelfDrawer, showShelfDrawer, voice, canShelf } =
+    useVoice();
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);
   const [policies, setPolicies] = useState<AccessPolicyListResult[]>([]);
@@ -130,6 +131,7 @@ export function VoiceShelf() {
       execute={handleExecute}
       loading={loading}
       onSearch={handleSearch}
+      readOnly={!canShelf}
       canCheckAll={true}
     />
   );

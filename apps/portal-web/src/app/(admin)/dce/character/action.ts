@@ -3,7 +3,11 @@
 import { revalidatePath } from "next/cache";
 
 import { triggerErrCodes } from "@/constants";
-import { createAccessPolicy, deleteAccessPolicy, listAccessPolicies } from "@/features/access-policy";
+import {
+  createAccessPolicy,
+  deleteAccessPolicy,
+  listAccessPolicies,
+} from "@/features/access-policy";
 import type {
   CreateCharacterDto,
   ListCharactersQuery,
@@ -259,7 +263,7 @@ export const fetchAllScopesAction = makeAction(
   },
   {
     permission: {
-      requiredPermissions: [permissions.dce.shelf],
+      requiredPermissions: [permissions.dce.view],
     },
   },
 );
@@ -281,7 +285,7 @@ export const fetchAllAccessPolicyByCharacterAction = makeAction(
   },
   {
     permission: {
-      requiredPermissions: [permissions.dce.shelf],
+      requiredPermissions: [permissions.dce.view],
     },
   },
 );

@@ -226,7 +226,7 @@ export const getCharacterColumns = ({
                   hideView
                   onUpdate={(data) => {
                     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
-                    const norm = (v: any) => (v == null || v === '') ? null : v;
+                    const norm = (v: any) => (v == null || v === "" ? null : v);
                     // 提取头像和肖像图URL，优先级：gif > image
                     const avatarUrl =
                       data.mediaAssets?.avatar?.gif?.url ||
@@ -559,15 +559,15 @@ export const getCharacterColumns = ({
       meta: { tabs: ["figurine-info"] },
       cell: ({ cell }) => <>{cell.getValue()}</>,
     }),
-    ...(canDelete || canShelf
+    ...(canDelete || canShelf || canView
       ? [
           columnHelper.display({
             id: "actions",
             header: "操作",
             size: 76,
-            meta: {fixed: "right", tabs: ["base-info"] },
+            meta: { fixed: "right", tabs: ["base-info"] },
             cell: ({ row }) => (
-              <div className="inline-flex w-fit space-x-2 items-center">
+              <div className="inline-flex w-fit items-center space-x-2">
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button
@@ -580,28 +580,33 @@ export const getCharacterColumns = ({
                         handleShowShelfDrawer(true, row.original);
                       }}
                     >
-                      <ShoppingCart className="text-base-content/70" size={16} />
+                      <ShoppingCart
+                        className="text-base-content/70"
+                        size={16}
+                      />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent>上架于 APP</TooltipContent>
                 </Tooltip>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      aria-label="Dummy delete partner"
-                      className="text-error/70! hover:bg-error/20!"
-                      variant="ghost"
-                      data-cy="partner-delete-button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onDelete(row.original.id);
-                      }}
-                    >
-                      <Trash2 size={16} />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>删除</TooltipContent>
-                </Tooltip>
+                {canDelete && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        aria-label="Dummy delete partner"
+                        className="text-error/70! hover:bg-error/20!"
+                        variant="ghost"
+                        data-cy="partner-delete-button"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onDelete(row.original.id);
+                        }}
+                      >
+                        <Trash2 size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>删除</TooltipContent>
+                  </Tooltip>
+                )}
               </div>
             ),
           }),
@@ -613,7 +618,7 @@ export const getCharacterColumns = ({
             id: "trigger-info-actions",
             header: "操作",
             size: 160,
-            meta: {fixed: "right", tabs: ["trigger-info"] },
+            meta: { fixed: "right", tabs: ["trigger-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-2">
                 <Tooltip>
@@ -642,7 +647,7 @@ export const getCharacterColumns = ({
             id: "figurine-info-actions",
             header: "操作",
             size: 160,
-            meta: {fixed: "right", tabs: ["figurine-info"] },
+            meta: { fixed: "right", tabs: ["figurine-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-2">
                 <Tooltip>

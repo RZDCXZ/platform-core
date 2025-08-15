@@ -153,7 +153,7 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.dce.edit]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
   [permissions.dce.create]: ["pt:hvv.dce:admin"],
   [permissions.dce.delete]: ["pt:hvv.dce:admin"],
-  [permissions.dce.shelf]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor", "pt:hvv.dce:viewer"],
+  [permissions.dce.shelf]: ["pt:hvv.dce:admin"],
   [permissions.dsppm.view]: [
     "pt:hvv.dsppm:viewer",
     "pt:hvv.dsppm:editor",
@@ -255,13 +255,24 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.dca:viewer",
   ],
   [permissions.dca.edit]: ["pt:hvv.dca:admin", "pt:hvv.dca:editor"],
-  [permissions.dlm.license.view]: ["pt:hvv.dlm:admin", "pt:hvv.dlm:editor", "pt:hvv.dlm:viewer"],
+  [permissions.dlm.license.view]: [
+    "pt:hvv.dlm:admin",
+    "pt:hvv.dlm:editor",
+    "pt:hvv.dlm:viewer",
+  ],
   [permissions.dlm.license.create]: ["pt:hvv.dlm:admin"],
   [permissions.dlm.license.delete]: ["pt:hvv.dlm:admin"],
   [permissions.dlm.license.download]: ["pt:hvv.dlm:admin", "pt:hvv.dlm:editor"],
-  [permissions.dlm.production.view]: ["pt:hvv.dlm:admin", "pt:hvv.dlm:editor", "pt:hvv.dlm:viewer"],
+  [permissions.dlm.production.view]: [
+    "pt:hvv.dlm:admin",
+    "pt:hvv.dlm:editor",
+    "pt:hvv.dlm:viewer",
+  ],
   [permissions.dlm.production.create]: ["pt:hvv.dlm:admin"],
-  [permissions.dlm.production.download]: ["pt:hvv.dlm:admin", "pt:hvv.dlm:editor"],
+  [permissions.dlm.production.download]: [
+    "pt:hvv.dlm:admin",
+    "pt:hvv.dlm:editor",
+  ],
   // 资源访问策略配置
   [permissions.rpc.resourcePolicy.view]: [
     "pt:hvv.rpc:admin",

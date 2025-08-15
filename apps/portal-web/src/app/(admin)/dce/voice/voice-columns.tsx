@@ -28,6 +28,7 @@ export const getVoiceColumns = ({
   onDelete,
   canDelete,
   canShelf,
+  canView,
   handleShowShelfDrawer,
   ttsModelOptions = [],
 }: {
@@ -35,6 +36,7 @@ export const getVoiceColumns = ({
   onDelete: (id: string) => void;
   canDelete: boolean;
   canShelf: boolean;
+  canView: boolean;
   handleShowShelfDrawer: (open: boolean, voice?: Voice) => void;
   ttsModelOptions?: { label: string; value: string }[];
 }) => {
@@ -225,7 +227,7 @@ export const getVoiceColumns = ({
         />
       ),
     }),
-    ...(canDelete || canShelf
+    ...(canDelete || canShelf || canView
       ? [
           columnHelper.display({
             id: "actions",
@@ -254,24 +256,26 @@ export const getVoiceColumns = ({
                   </TooltipTrigger>
                   <TooltipContent>上架于角色</TooltipContent>
                 </Tooltip>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      aria-label="Dummy delete partner"
-                      className="text-error/70! hover:bg-error/20!"
-                      variant="ghost"
-                      data-cy="partner-delete-button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onDelete(row.original.id);
-                      }}
-                      size="sm"
-                    >
-                      <Trash2 size={16} />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>删除</TooltipContent>
-                </Tooltip>
+                {canDelete && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        aria-label="Dummy delete partner"
+                        className="text-error/70! hover:bg-error/20!"
+                        variant="ghost"
+                        data-cy="partner-delete-button"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onDelete(row.original.id);
+                        }}
+                        size="sm"
+                      >
+                        <Trash2 size={16} />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>删除</TooltipContent>
+                  </Tooltip>
+                )}
               </div>
             ),
           }),

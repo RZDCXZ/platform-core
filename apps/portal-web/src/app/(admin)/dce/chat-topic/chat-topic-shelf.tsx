@@ -16,7 +16,8 @@ import { useChatTopic } from "./use-chat-topic";
 
 export function ChatTopicShelf() {
   const toaster = useToast();
-  const { handleShowShelfDrawer, showShelfDrawer, chatTopic } = useChatTopic();
+  const { handleShowShelfDrawer, showShelfDrawer, chatTopic, canShelf } =
+    useChatTopic();
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);
   const [policies, setPolicies] = useState<AccessPolicyListResult[]>([]);
@@ -130,6 +131,7 @@ export function ChatTopicShelf() {
       execute={handleExecute}
       loading={loading}
       onSearch={handleSearch}
+      readOnly={!canShelf}
       canCheckAll={true}
     />
   );

@@ -50,6 +50,7 @@ const useHook = ({
   const [toBeDelete, setToBeDelete] = useState<Voice>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
+  const [canView, setCanView] = useState<boolean>(false);
   const [canShelf, setCanShelf] = useState<boolean>(false);
   const [showShelfDrawer, setShowShelfDrawer] = useState<boolean>(false);
   const [voice, setVoice] = useState<Voice | undefined>(undefined);
@@ -78,6 +79,11 @@ const useHook = ({
       userPermissions: user?.permissions || [],
     });
     setCanEdit(editPermission);
+    const viewPermission = checkPermission({
+      requiredPermissions: [permissions.dce.view],
+      userPermissions: user?.permissions || [],
+    });
+    setCanView(viewPermission);
     const shelfPermission = checkPermission({
       requiredPermissions: [permissions.dce.shelf],
       userPermissions: user?.permissions || [],
@@ -249,6 +255,7 @@ const useHook = ({
     canShelf,
     handleShowShelfDrawer,
     showShelfDrawer,
+    canView,
   };
 };
 

@@ -157,7 +157,7 @@ export const fetchAllCharactersAction = makeAction(
   },
   {
     permission: {
-      requiredPermissions: [permissions.dce.shelf],
+      requiredPermissions: [permissions.dce.view],
     },
   },
 );
@@ -179,7 +179,7 @@ export const fetchAllAccessPolicyByChatTopicAction = makeAction(
   },
   {
     permission: {
-      requiredPermissions: [permissions.dce.shelf],
+      requiredPermissions: [permissions.dce.view],
     },
   },
 );

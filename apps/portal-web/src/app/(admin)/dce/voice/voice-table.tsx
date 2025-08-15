@@ -23,6 +23,7 @@ export function VoiceTable({ currentTab }: { currentTab: string }) {
     sorting,
     total,
     canEdit,
+    canView,
     handleUpdateVoice,
     ttsModelOptions,
     canDelete,
@@ -40,6 +41,7 @@ export function VoiceTable({ currentTab }: { currentTab: string }) {
         ttsModelOptions,
         handleShowShelfDrawer,
         canShelf,
+        canView,
       }),
     [
       handleUpdateVoice,
@@ -48,6 +50,7 @@ export function VoiceTable({ currentTab }: { currentTab: string }) {
       ttsModelOptions,
       handleShowShelfDrawer,
       canShelf,
+      canView,
     ],
   );
 
