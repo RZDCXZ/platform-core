@@ -36,13 +36,19 @@ function CharacterDetailDialog({
 }: ResellerDetailDialogProps) {
   const toaster = useToast();
   if (!character) return null;
-  const chatTopics = Array.isArray(character?.accessPolicy) && character?.accessPolicy?.filter(
-    (item: AccessPolicyListResult) => item.resourceType === "CHAT_TOPIC"
-  ) || [];
+  const chatTopics =
+    Array.isArray(character?.accessPolicy) &&
+    character?.accessPolicy?.filter(
+      (item: AccessPolicyListResult) => item.resourceType === "CHAT_TOPIC"
+    ) ||
+    [];
 
-  const voices = Array.isArray(character?.accessPolicy) && character?.accessPolicy?.filter(
-    (item: AccessPolicyListResult) => item.resourceType === "VOICE"
-  ) || [];
+  const voices =
+    Array.isArray(character?.accessPolicy) &&
+    character?.accessPolicy?.filter(
+      (item: AccessPolicyListResult) => item.resourceType === "VOICE"
+    ) ||
+    [];
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -113,8 +119,8 @@ function CharacterDetailDialog({
                         <Badge
                           key={`resource-${index + 1}`}
                           style={{
-                            color: tag?.chatTopic?.themeColor ?? '#00a4da',
-                            backgroundColor: `${tag?.chatTopic?.themeColor ?? '#00a4da'}1A`,
+                            color: tag?.chatTopic?.themeColor ?? "#00a4da",
+                            backgroundColor: `${tag?.chatTopic?.themeColor ?? "#00a4da"}1A`,
                           }}
                           className="flex h-6 items-center gap-1.5 rounded px-3 text-sm leading-tight"
                         >

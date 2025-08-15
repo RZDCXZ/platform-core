@@ -22,7 +22,9 @@ export function ResourcePolicyTableToolbar({
   return (
     <div className="bg-card border-border-table flex items-center justify-between border-b-[0.5px] p-4">
       <div className="inline-flex items-center gap-3">
-        <PermissionGuard requiredPermissions={[permissions.rpc.resourcePolicy.create]}>
+        <PermissionGuard
+          requiredPermissions={[permissions.rpc.resourcePolicy.create]}
+        >
           <Button
             className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
             variant="outline"

@@ -57,7 +57,7 @@ type ResourceResponse<T = unknown> = {
 type ResourceConfigType = {
   [K in ResourcePolicyResourceType]: {
     fetchFn: (query: ResourceQuery) => Promise<ResourceResponse>;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里无法确定类型
     transform: (item: any) => ResourceOption;
   };
 };
@@ -167,7 +167,7 @@ function useResourceOptions(resourceType?: ResourcePolicyResourceType) {
     };
 
     fetchResources();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 依赖项中添加 resourceType
   }, [resourceType]);
 
   return { resources, loading };
@@ -325,7 +325,7 @@ export function FormResourceSelect<T extends FieldValues>({
                 value={field.value}
                 onChange={(value) => {
                   field.onChange(value);
-                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里无法确定类型
                   setValue?.(resourceField, "" as any);
                 }}
                 placeholder="资源类型"

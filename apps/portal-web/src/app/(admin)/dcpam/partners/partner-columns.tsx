@@ -15,7 +15,13 @@ import type { Partner } from "@/features/partner";
 import { routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<Partner>();
-export const partnerColumns = ({ onShowDetail }: { onShowDetail: (partner: Partner) => void }) => [
+export const partnerColumns = (
+  {
+    onShowDetail,
+  }: {
+    onShowDetail: (partner: Partner) => void;
+  }
+) => [
   columnHelper.accessor("name", {
     header: "企业名称",
     meta: {
@@ -45,10 +51,26 @@ export const partnerColumns = ({ onShowDetail }: { onShowDetail: (partner: Partn
       fixed: "right",
     },
     header: "操作",
-    cell: ({ row }) => <PartnerTableAction id={row.original.id} partner={row.original} onShowDetail={onShowDetail} />,
+    cell: ({ row }) => (
+      <PartnerTableAction
+        id={row.original.id}
+        partner={row.original}
+        onShowDetail={onShowDetail}
+      />
+    ),
   }),
 ];
-function PartnerTableAction({ id, partner, onShowDetail }: { id: string, partner: Partner, onShowDetail: (partner: Partner) => void }) {
+function PartnerTableAction(
+  {
+    id,
+    partner,
+    onShowDetail,
+  }: {
+    id: string;
+    partner: Partner;
+    onShowDetail: (partner: Partner) => void;
+  }
+) {
   return (
     <div className="inline-flex w-fit space-x-3">
       <PermissionGuard

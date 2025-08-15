@@ -27,37 +27,44 @@ import { createResourcePolicySchema, CreateResourcePolicySchemaType, editResourc
 import { useResourcePolicy } from "./use-resource-policy";
 
 export function CreateResourcePolicyModal() {
-  const { showCreateModal, setShowCreateModal, showEditModal, setShowEditModal, currentPolicy, toaster } = useResourcePolicy();
+  const {
+    showCreateModal,
+    setShowCreateModal,
+    showEditModal,
+    setShowEditModal,
+    currentPolicy,
+    toaster,
+  } = useResourcePolicy();
   const [isLoading, setIsLoading] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
 
   const createForm = useForm<CreateResourcePolicySchemaType>({
     resolver: zodResolver(createResourcePolicySchema),
     defaultValues: {
-      scopeLevel: 'PARTNER',
+      scopeLevel: "PARTNER",
       resourceType: undefined,
-      displayName: '',
-      title: '',
-      scope: '',
-      resource: '',
+      displayName: "",
+      title: "",
+      scope: "",
+      resource: "",
       displayOrder: undefined,
-      description: '',
-      thumbnail: '',
+      description: "",
+      thumbnail: "",
     },
   });
 
   const editForm = useForm<EditResourcePolicySchemaType>({
     resolver: zodResolver(editResourcePolicySchema),
     defaultValues: {
-      scopeLevel: 'PARTNER',
+      scopeLevel: "PARTNER",
       resourceType: undefined,
-      displayName: '',
-      title: '',
-      scope: '',
-      resource: '',
+      displayName: "",
+      title: "",
+      scope: "",
+      resource: "",
       displayOrder: undefined,
-      description: '',
-      thumbnail: '',
+      description: "",
+      thumbnail: "",
     },
   });
 
@@ -78,15 +85,15 @@ export function CreateResourcePolicyModal() {
     if (showEditModal && currentPolicy) {
       setIsEditMode(true);
       resetEdit({
-        scopeLevel: 'PARTNER',
+        scopeLevel: "PARTNER",
         resourceType: currentPolicy.resourceType,
-        displayName: currentPolicy.displayName || '',
-        title: currentPolicy.title || '',
-        scope: currentPolicy.scope.split(':')[0] || '',
-        resource: currentPolicy.resource || '',
+        displayName: currentPolicy.displayName || "",
+        title: currentPolicy.title || "",
+        scope: currentPolicy.scope.split(":")[0] || "",
+        resource: currentPolicy.resource || "",
         displayOrder: currentPolicy.displayOrder,
-        description: currentPolicy.description || '',
-        thumbnail: currentPolicy.thumbnail || '',
+        description: currentPolicy.description || "",
+        thumbnail: currentPolicy.thumbnail || "",
       });
     } else if (showCreateModal) {
       setIsEditMode(false);
@@ -119,7 +126,10 @@ export function CreateResourcePolicyModal() {
     if (!currentPolicy) return;
     setIsLoading(true);
     const { ...updateData } = data;
-    const response = await updateResourcePolicyAction(currentPolicy.id, updateData);
+    const response = await updateResourcePolicyAction(
+      currentPolicy.id,
+      updateData
+    );
     if (response.success) {
       toaster.success("资源访问策略更新成功");
       resetEdit();
@@ -145,7 +155,9 @@ export function CreateResourcePolicyModal() {
   };
 
   const title = isEditMode ? "编辑资源访问策略" : "新建资源访问策略";
-  const handleSubmit = isEditMode ? handleEditResourcePolicy : handleCreateResourcePolicy;
+  const handleSubmit = isEditMode
+    ? handleEditResourcePolicy
+    : handleCreateResourcePolicy;
   const form = isEditMode ? editForm : createForm;
 
   return (
@@ -209,7 +221,11 @@ export function CreateResourcePolicyModal() {
                   accept="image/*"
                   control={form.control}
                   dir="portal/resource-policy"
-                  defaultFiles={currentPolicy?.thumbnail ? [currentPolicy.thumbnail] : []}
+                  defaultFiles={
+                    currentPolicy?.thumbnail
+                      ? [currentPolicy.thumbnail]
+                      : []
+                  }
                   listType="media"
                   mode="media"
                   name="thumbnail"

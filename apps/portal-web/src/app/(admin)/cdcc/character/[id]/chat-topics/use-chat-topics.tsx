@@ -50,7 +50,8 @@ const useHook = ({
   const [showBatchShelfDialog, setShowBatchShelfDialog] = useState(false);
   const [shelfChatTopic, setShelfChatTopic] =
     useState<ChatTopicWithAccessPolicy>();
-  const [chatTopicDetail, setChatTopicDetail] = useState<ChatTopicWithAccessPolicy | null>(null);
+  const [chatTopicDetail, setChatTopicDetail] =
+    useState<ChatTopicWithAccessPolicy | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
   useEffect(() => {
     setSortList(accessPolicies);

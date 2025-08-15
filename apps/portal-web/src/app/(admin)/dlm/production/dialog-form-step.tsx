@@ -72,8 +72,8 @@ export function DialogFormStep({
                 label="创建批次"
                 placeholder="请选择"
                 allowClear={false}
-                minDate={dayjs().startOf('year').toDate()}
-                maxDate={dayjs().add(15, 'year').endOf('year').toDate()}
+                minDate={dayjs().startOf("year").toDate()}
+                maxDate={dayjs().add(15, "year").endOf("year").toDate()}
               />
 
               <FormCombobox

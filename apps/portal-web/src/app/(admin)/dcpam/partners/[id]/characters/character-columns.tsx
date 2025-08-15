@@ -119,7 +119,9 @@ function CharacterTableAction({
   return (
     <div className="inline-flex w-fit space-x-3">
       <PermissionGuard
-        requiredPermissions={routes.apps.dcpam.partner.character.view.permission}
+        requiredPermissions={
+          routes.apps.dcpam.partner.character.view.permission
+        }
       >
         <Tooltip>
           <TooltipTrigger asChild>

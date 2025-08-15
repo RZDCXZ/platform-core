@@ -63,7 +63,11 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
 
   useEffect(() => {
     // 初始化时设置已选中的选项
-    setCheckedOptions(items.filter((item) => item.checked).map((item) => item.value));
+    setCheckedOptions(
+      items
+        .filter((item) => item.checked)
+        .map((item) => item.value)
+    );
   }, [items]);
 
   // 内部使用 useBatchExecutor

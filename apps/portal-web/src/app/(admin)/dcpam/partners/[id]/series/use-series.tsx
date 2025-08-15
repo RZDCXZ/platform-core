@@ -34,7 +34,8 @@ const useHook = ({
   const [operationType, setOperationType] = useState<ShelfStatus>();
 
   const [showBatchShelfDialog, setShowBatchShelfDialog] = useState(false);
-  const [deviceSeriesDetail, setDeviceSeriesDetail] = useState<DeviceSeries | null>(null);
+  const [deviceSeriesDetail, setDeviceSeriesDetail] =
+    useState<DeviceSeries | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
 
   const showResourcePolicyOperation = (

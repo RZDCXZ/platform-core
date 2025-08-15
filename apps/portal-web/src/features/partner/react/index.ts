@@ -1,1 +1,1 @@
-export { PartnerSelect, FormPartnerSelect } from './partner-select';
+export { PartnerSelect, FormPartnerSelect } from "./partner-select";

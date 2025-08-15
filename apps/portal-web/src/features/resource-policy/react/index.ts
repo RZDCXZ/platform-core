@@ -1,1 +1,1 @@
-export { ResourceSelect, FormResourceSelect } from './resource-select';
+export { ResourceSelect, FormResourceSelect } from "./resource-select";

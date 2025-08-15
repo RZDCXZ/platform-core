@@ -11,7 +11,15 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import type { Character } from "@/features/character";
 import { useToast } from "@/hooks/use-toast";
 
-function CharacterInfo({ character, isShowTunedLLM = true }: { character?: Character, isShowTunedLLM: boolean }) {
+function CharacterInfo(
+  {
+    character,
+    isShowTunedLLM = true,
+  }: {
+    character?: Character,
+    isShowTunedLLM: boolean
+  }
+) {
   const toaster = useToast();
   if (!character) return null;
   return (

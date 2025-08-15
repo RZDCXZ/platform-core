@@ -24,7 +24,9 @@ function SeriesTable() {
     deviceSeriesDetail
   } = useSeries();
 
-  const seriesColumns = getSeriesColumns({ onShowDetail: showDeviceSeriesDetail, });
+  const seriesColumns = getSeriesColumns({
+    onShowDetail: showDeviceSeriesDetail,
+  });
 
   return (
     <>

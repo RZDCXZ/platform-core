@@ -19,7 +19,11 @@ import { deleteResourcePolicyAction } from "./action";
 import { useResourcePolicy } from "./use-resource-policy";
 
 export function DeleteResourcePolicyModal() {
-  const { setShowDeleteModal, deletingResourcePolicy, setDeletingResourcePolicy } = useResourcePolicy();
+  const {
+    setShowDeleteModal,
+    deletingResourcePolicy,
+    setDeletingResourcePolicy
+  } = useResourcePolicy();
   const [isDeleting, setIsDeleting] = useState(false);
   const toaster = useToast();
   const handleClose = () => {
@@ -30,7 +34,9 @@ export function DeleteResourcePolicyModal() {
     if (!deletingResourcePolicy?.id) return;
     setIsDeleting(true);
     try {
-      const response = await deleteResourcePolicyAction(deletingResourcePolicy.id);
+      const response = await deleteResourcePolicyAction(
+        deletingResourcePolicy.id
+      );
       if (response.success) {
         toaster.success("访问策略删除成功");
         handleClose();

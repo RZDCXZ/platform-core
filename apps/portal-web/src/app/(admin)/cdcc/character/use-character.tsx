@@ -25,7 +25,8 @@ const useHook = ({
   sorting,
   total,
 }: HookProp) => {
-  const [characterDetail, setCharacterDetail] = useState<Character | null>(null);
+  const [characterDetail, setCharacterDetail] =
+    useState<Character | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
   const searchList = useSearchList<SearchCharacterSchemaType>({
     defaultValues: {

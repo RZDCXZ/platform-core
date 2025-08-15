@@ -20,7 +20,10 @@ const columnHelper = createColumnHelper<ResourcePolicy>();
 
 interface ResourcePolicyColumnsProps {
   onShowSyncDialog: (resourcePolicy: ResourcePolicy) => void;
-  onDelete: (resourcePolicyId: string, resourcePolicyDisplayName: string) => void;
+  onDelete: (
+    resourcePolicyId: string,
+    resourcePolicyDisplayName: string
+  ) => void;
   onEdit: (resourcePolicy: ResourcePolicy) => void;
   canDelete: boolean;
   canEdit: boolean;
@@ -188,7 +191,7 @@ function ResourcePolicyTableActions({
               onDelete(
                 resourcePolicy.id,
                 resourcePolicy.displayName,
-              )
+              );
             }}
           >
             <Trash2 size={16} />

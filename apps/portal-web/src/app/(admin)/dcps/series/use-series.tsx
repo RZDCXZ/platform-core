@@ -17,8 +17,8 @@ interface HookProp {
 }
 
 const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
-  const [deviceSeriesDetail, setDeviceSeriesDetail] = useState<DeviceSeries | null>
-    (null);
+  const [deviceSeriesDetail, setDeviceSeriesDetail] =
+    useState<DeviceSeries | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
   const searchList = useSearchList({
     defaultValues: {

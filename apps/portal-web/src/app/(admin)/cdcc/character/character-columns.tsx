@@ -19,7 +19,13 @@ import { toGenderName } from "@/features/character/dto";
 import { permissions, routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<CharacterWithAccessPolicy>();
-export const characterColumns = ({ onShowDetail }: { onShowDetail: (character: Character) => void }) => [
+export const characterColumns = (
+  {
+    onShowDetail,
+  }: {
+    onShowDetail: (character: Character) => void;
+  }
+) => [
   columnHelper.accessor("name", {
     header: "角色名称",
     meta: {
@@ -115,10 +121,26 @@ export const characterColumns = ({ onShowDetail }: { onShowDetail: (character: C
     meta: {
       fixed: "right",
     },
-    cell: ({ row }) => <CharacterTableAction id={row.original.id} character={row.original} onShowDetail={onShowDetail} />,
+    cell: ({ row }) => (
+      <CharacterTableAction
+        id={row.original.id}
+        character={row.original}
+        onShowDetail={onShowDetail}
+      />
+    ),
   }),
 ];
-function CharacterTableAction({ id, character, onShowDetail }: { id: string, character: CharacterWithAccessPolicy, onShowDetail: (character: CharacterWithAccessPolicy) => void; }) {
+function CharacterTableAction(
+  {
+    id,
+    character,
+    onShowDetail,
+  }: {
+    id: string;
+    character: CharacterWithAccessPolicy;
+    onShowDetail: (character: CharacterWithAccessPolicy) => void;
+  }
+) {
   return (
     <div className="inline-flex w-fit space-x-3">
       <PermissionGuard requiredPermissions={[permissions.cdcc.view]}>

@@ -50,7 +50,8 @@ export function DialogDescriptionStep({
           </DescriptionItem>
           <DescriptionItem label="销售渠道">
             {
-              sellerOptions.find((option) => option.value === formValues.sellerId)
+              sellerOptions
+                .find((option) => option.value === formValues.sellerId)
                 ?.label
             }
           </DescriptionItem>
@@ -61,13 +62,21 @@ export function DialogDescriptionStep({
           </DescriptionItem>
           <DescriptionItem label="设备系列">
             {
-              seriesOptions.find((option) => option.value === formValues.seriesId)
+              seriesOptions
+                .find(
+                  (option) =>
+                    option.value === formValues.seriesId
+                )
                 ?.label
             }
           </DescriptionItem>
           <DescriptionItem label="产品">
             {
-              productOptions.find((option) => option.value === formValues.productId)
+              productOptions
+                .find(
+                  (option) =>
+                    option.value === formValues.productId
+                )
                 ?.label
             }
           </DescriptionItem>

@@ -47,7 +47,9 @@ const useHook = ({
   const [showShelfDialog, setShowShelfDialog] = useState(false);
   const [showBatchShelfDialog, setShowBatchShelfDialog] = useState(false);
   const [shelfVoice, setShelfVoice] = useState<VoiceWithAccessPolicy>();
-  const [voiceDetail, setVoiceDetail] = useState<VoiceWithAccessPolicy | null>(null);
+  const [voiceDetail, setVoiceDetail] = useState<
+    VoiceWithAccessPolicy | null
+  >(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
   useEffect(() => {
     setSortList(accessPolicies);

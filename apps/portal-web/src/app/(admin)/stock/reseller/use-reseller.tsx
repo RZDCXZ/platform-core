@@ -33,7 +33,7 @@ const useHook = ({
   const [showDetailDialog, setShowDetailDialog] = useState(false);
 
   const searchList = useSearchList<SearchResellerSchemaType>({
-    defaultValues: { name_like: '' },
+    defaultValues: { name_like: "" },
     schema: searchResellerSchema,
     pageSize,
     pageIndex,

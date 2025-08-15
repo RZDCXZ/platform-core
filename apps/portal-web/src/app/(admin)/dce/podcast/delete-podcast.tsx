@@ -19,7 +19,11 @@ import { deletePodcastAction } from "./action";
 import { usePodcast } from "./use-podcast";
 
 export function DeletePodcastModal() {
-  const { setShowDeleteModal, deletingPodcast, setDeletingPodcast } = usePodcast();
+  const {
+    setShowDeleteModal,
+    deletingPodcast,
+    setDeletingPodcast,
+  } = usePodcast();
   const [isDeleting, setIsDeleting] = useState(false);
   const toaster = useToast();
 
