@@ -1,6 +1,6 @@
 "use client";
 
-import { Trash2 } from "lucide-react";
+import { ShoppingCart, Trash2 } from "lucide-react";
 
 import {
   createColumnHelper,
@@ -27,11 +27,15 @@ export const getVoiceColumns = ({
   handleUpdate,
   onDelete,
   canDelete,
+  canShelf,
+  handleShowShelfDrawer,
   ttsModelOptions = [],
 }: {
   handleUpdate: (props: UpdateFieldDto) => void;
   onDelete: (id: string) => void;
   canDelete: boolean;
+  canShelf: boolean;
+  handleShowShelfDrawer: (open: boolean, voice?: Voice) => void;
   ttsModelOptions?: { label: string; value: string }[];
 }) => {
   const columns = [
@@ -221,37 +225,57 @@ export const getVoiceColumns = ({
         />
       ),
     }),
-    ...(canDelete
+    ...(canDelete || canShelf
       ? [
-        columnHelper.display({
-          id: "actions",
-          header: "操作",
-          size: 60,
-          meta: { fixed: "right", tabs: ["base-info"] },
-          cell: ({ row }) => (
-            <div className="inline-flex w-fit space-x-2">
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    aria-label="Dummy delete partner"
-                    className="text-error/70! hover:bg-error/20!"
-                    variant="ghost"
-                    data-cy="partner-delete-button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      onDelete(row.original.id);
-                    }}
-                    size="sm"
-                  >
-                    <Trash2 size={20} />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>删除</TooltipContent>
-              </Tooltip>
-            </div>
-          ),
-        }),
-      ]
+          columnHelper.display({
+            id: "actions",
+            header: "操作",
+            size: 76,
+            meta: { fixed: "right", tabs: ["base-info"] },
+            cell: ({ row }) => (
+              <div className="inline-flex w-fit items-center space-x-2">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      aria-label="Show DeviceSeries"
+                      variant="ghost"
+                      size="sm"
+                      className="!h-4 !p-0"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        handleShowShelfDrawer(true, row.original);
+                      }}
+                    >
+                      <ShoppingCart
+                        className="text-base-content/70"
+                        size={16}
+                      />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>上架于角色</TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      aria-label="Dummy delete partner"
+                      className="text-error/70! hover:bg-error/20!"
+                      variant="ghost"
+                      data-cy="partner-delete-button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onDelete(row.original.id);
+                      }}
+                      size="sm"
+                    >
+                      <Trash2 size={16} />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>删除</TooltipContent>
+                </Tooltip>
+              </div>
+            ),
+          }),
+        ]
       : []),
   ];
 

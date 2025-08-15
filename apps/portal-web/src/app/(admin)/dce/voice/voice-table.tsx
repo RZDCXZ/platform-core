@@ -10,6 +10,7 @@ import { CreateVoiceModal } from "./ceate-voice";
 import { DeleteVoiceModal } from "./delete-voice";
 import { useVoice } from "./use-voice";
 import { getVoiceColumns } from "./voice-columns";
+import { VoiceShelf } from "./voice-shelf";
 import { VoiceTableToolbar } from "./voice-table-toolbar";
 
 export function VoiceTable({ currentTab }: { currentTab: string }) {
@@ -26,6 +27,8 @@ export function VoiceTable({ currentTab }: { currentTab: string }) {
     ttsModelOptions,
     canDelete,
     showDeleteConfirm,
+    handleShowShelfDrawer,
+    canShelf,
   } = useVoice();
 
   const columns = useMemo(
@@ -35,8 +38,17 @@ export function VoiceTable({ currentTab }: { currentTab: string }) {
         onDelete: showDeleteConfirm,
         canDelete,
         ttsModelOptions,
+        handleShowShelfDrawer,
+        canShelf,
       }),
-    [handleUpdateVoice, showDeleteConfirm, canDelete, ttsModelOptions],
+    [
+      handleUpdateVoice,
+      showDeleteConfirm,
+      canDelete,
+      ttsModelOptions,
+      handleShowShelfDrawer,
+      canShelf,
+    ],
   );
 
   const columnVisibility = useMemo(() => {
@@ -75,6 +87,7 @@ export function VoiceTable({ currentTab }: { currentTab: string }) {
       </NakedCard>
       <CreateVoiceModal />
       <DeleteVoiceModal />
+      <VoiceShelf />
     </>
   );
 }

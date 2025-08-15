@@ -50,6 +50,9 @@ const useHook = ({
   const [toBeDelete, setToBeDelete] = useState<Voice>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
+  const [canShelf, setCanShelf] = useState<boolean>(false);
+  const [showShelfDrawer, setShowShelfDrawer] = useState<boolean>(false);
+  const [voice, setVoice] = useState<Voice | undefined>(undefined);
   const searchParams = useSearchParams();
   const ttsModelOptions = useMemo(
     () =>
@@ -75,6 +78,11 @@ const useHook = ({
       userPermissions: user?.permissions || [],
     });
     setCanEdit(editPermission);
+    const shelfPermission = checkPermission({
+      requiredPermissions: [permissions.dce.shelf],
+      userPermissions: user?.permissions || [],
+    });
+    setCanShelf(shelfPermission);
   }, [user?.permissions]);
   const filterForm = useForm<SearchDceVoiceSchemaType>({
     resolver: zodResolver(searchDceVoiceSchema),
@@ -208,6 +216,11 @@ const useHook = ({
     setIsLoading(false);
   });
 
+  const handleShowShelfDrawer = (open: boolean, voice?: Voice) => {
+    setVoice(voice);
+    setShowShelfDrawer(open);
+  };
+
   return {
     voices,
     handlePageChange,
@@ -231,6 +244,11 @@ const useHook = ({
     handleSearch,
     resetSearch,
     filterForm,
+    voice,
+    setVoice,
+    canShelf,
+    handleShowShelfDrawer,
+    showShelfDrawer,
   };
 };
 
