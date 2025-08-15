@@ -219,6 +219,21 @@ export class PodMemberService {
    */
   async userApprove(memberId: string): Promise<PodMemberDocument> {
     const member = await this.validateMember(memberId);
+
+    // 只能从PENDING转为APPROVED
+    if (member.userStatus !== ApprovalStatus.PENDING) {
+      throw new PreconditionFailedException({
+        code: errCodes.POD_MEMBER_STATUS_ERROR,
+        message: `Cannot approve when user status is ${member.userStatus}`,
+        details: [
+          {
+            field: "userStatus",
+            message: `Current user status is ${member.userStatus}, must be PENDING`,
+          },
+        ],
+      });
+    }
+
     member.userStatus = ApprovalStatus.APPROVED;
     return this.handleApproval(member);
   }
@@ -228,6 +243,21 @@ export class PodMemberService {
    */
   async userReject(memberId: string): Promise<PodMemberDocument> {
     const member = await this.validateMember(memberId);
+
+    // 只能从PENDING转为REJECTED
+    if (member.userStatus !== ApprovalStatus.PENDING) {
+      throw new PreconditionFailedException({
+        code: errCodes.POD_MEMBER_STATUS_ERROR,
+        message: `Cannot reject when user status is ${member.userStatus}`,
+        details: [
+          {
+            field: "userStatus",
+            message: `Current user status is ${member.userStatus}, must be PENDING`,
+          },
+        ],
+      });
+    }
+
     member.userStatus = ApprovalStatus.REJECTED;
     return this.handleApproval(member);
   }
@@ -237,6 +267,21 @@ export class PodMemberService {
    */
   async podApprove(memberId: string): Promise<PodMemberDocument> {
     const member = await this.validateMember(memberId);
+
+    // 只能从PENDING转为APPROVED
+    if (member.podStatus !== ApprovalStatus.PENDING) {
+      throw new PreconditionFailedException({
+        code: errCodes.POD_MEMBER_STATUS_ERROR,
+        message: `Cannot approve when pod status is ${member.podStatus}`,
+        details: [
+          {
+            field: "podStatus",
+            message: `Current user pod is ${member.podStatus}, must be PENDING`,
+          },
+        ],
+      });
+    }
+
     member.podStatus = ApprovalStatus.APPROVED;
     return this.handleApproval(member);
   }
@@ -246,6 +291,21 @@ export class PodMemberService {
    */
   async podReject(memberId: string): Promise<PodMemberDocument> {
     const member = await this.validateMember(memberId);
+
+    // 只能从PENDING转为REJECTED
+    if (member.podStatus !== ApprovalStatus.PENDING) {
+      throw new PreconditionFailedException({
+        code: errCodes.POD_MEMBER_STATUS_ERROR,
+        message: `Cannot reject when pod status is ${member.podStatus}`,
+        details: [
+          {
+            field: "podStatus",
+            message: `Current pod status is ${member.podStatus}, must be PENDING`,
+          },
+        ],
+      });
+    }
+
     member.podStatus = ApprovalStatus.REJECTED;
     return this.handleApproval(member);
   }

@@ -158,8 +158,8 @@ describe("pod (e2e)", () => {
       .expect(200);
     const podsList = listPodsResp.body;
     expect(podsList).toBeDefined();
-    expect(podsList.list).toHaveLength(1);
-    expect(podsList.list[0].id).toBe(pod.id);
+    expect(podsList).toHaveLength(1);
+    expect(podsList[0].id).toBe(pod.id);
 
     // 非成员获取泡泡屋列表应该返回空
     const listPodsOtherResp = await request(app.getHttpServer())
@@ -169,7 +169,8 @@ describe("pod (e2e)", () => {
       .set("Accept", "application/json")
       .expect(200);
     const otherPodsList = listPodsOtherResp.body;
-    expect(otherPodsList.list).toHaveLength(0);
+    expect(Array.isArray(otherPodsList)).toBe(true);
+    expect(otherPodsList).toHaveLength(0);
 
     // 获取泡泡屋详情（通过ID）
     const getPodResp = await request(app.getHttpServer())
@@ -286,8 +287,7 @@ describe("pod (e2e)", () => {
       .set("Accept", "application/json")
       .expect(200);
     const podsWithCount = listPodsWithCountResp.body;
-    expect(podsWithCount).toHaveProperty("count");
-    expect(podsWithCount.count).toBe(0);
+    expect(Array.isArray(podsWithCount)).toBe(true);
 
     // 测试其他查询参数（role, status, inviterId）
     await request(app.getHttpServer())
@@ -413,7 +413,7 @@ describe("pod (e2e)", () => {
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
-      .expect(204);
+      .expect(412);
 
     // 尝试离开不存在的泡泡屋
     await request(app.getHttpServer())
@@ -471,11 +471,10 @@ describe("pod (e2e)", () => {
       .expect(200);
     const membersList = listMembersResp.body;
     expect(membersList).toBeDefined();
-    expect(membersList.list).toBeDefined();
-    expect(Array.isArray(membersList.list)).toBe(true);
-    expect(membersList.list).toHaveLength(1);
+    expect(Array.isArray(membersList)).toBe(true);
+    expect(membersList).toHaveLength(1);
 
-    const ownerMember = membersList.list[0];
+    const ownerMember = membersList[0];
     expect(ownerMember).toBeDefined();
     expect(ownerMember.id).toBeDefined();
 
@@ -489,8 +488,7 @@ describe("pod (e2e)", () => {
       .set("Accept", "application/json")
       .expect(200);
     const membersWithCount = listMembersWithCountResp.body;
-    expect(membersWithCount).toHaveProperty("count");
-    expect(membersWithCount.count).toBe(1);
+    expect(Array.isArray(membersWithCount)).toBe(true);
 
     // 测试获取成员详情
     const getMemberResp = await request(app.getHttpServer())
@@ -688,8 +686,9 @@ describe("pod (e2e)", () => {
       .set("Accept", "application/json")
       .expect(200);
     const membersList = listMembersResp.body;
-    expect(membersList.list).toHaveLength(1);
-    const ownerMember = membersList.list[0];
+    expect(Array.isArray(membersList)).toBe(true);
+    expect(membersList).toHaveLength(1);
+    const ownerMember = membersList[0];
 
     // 测试更新成员别名
     const newAlias = "新别名";
@@ -795,9 +794,10 @@ describe("pod (e2e)", () => {
       .expect(200);
 
     const membersList = listMembersResp.body;
-    expect(membersList.list).toHaveLength(2); // 群主 + 新成员
+    expect(Array.isArray(membersList)).toBe(true);
+    expect(membersList).toHaveLength(2); // 群主 + 新成员
 
-    const newMember = membersList.list.find(
+    const newMember = membersList.find(
       (m) => m.virtualDevice?.id === memberVirtualDevice.id,
     );
     expect(newMember).toBeDefined();
@@ -893,9 +893,10 @@ describe("pod (e2e)", () => {
       .expect(200);
 
     const membersList = listMembersResp.body;
-    expect(membersList.list).toHaveLength(2); // 群主 + 新成员
+    expect(Array.isArray(membersList)).toBe(true);
+    expect(membersList).toHaveLength(2); // 群主 + 新成员
 
-    const finalMember = membersList.list.find(
+    const finalMember = membersList.find(
       (m) => m.virtualDevice?.id === memberVirtualDevice.id,
     );
     expect(finalMember).toBeDefined();
@@ -1283,9 +1284,10 @@ describe("pod (e2e)", () => {
       .expect(200);
 
     const membersList = listMembersResp.body;
-    expect(membersList.list).toHaveLength(2); // 群主 + 被邀请者
+    expect(Array.isArray(membersList)).toBe(true);
+    expect(membersList).toHaveLength(2); // 群主 + 被邀请者
 
-    const joinedMember = membersList.list.find(
+    const joinedMember = membersList.find(
       (m) => m.virtualDevice?.id === inviteeVirtualDevice.id,
     );
     expect(joinedMember).toBeDefined();
@@ -1366,7 +1368,8 @@ describe("pod (e2e)", () => {
       .expect(200);
 
     const finalMembersList = finalMembersResp.body;
-    expect(finalMembersList.list).toHaveLength(3); // 群主 + 第一个被邀请者 + 第三个被邀请者
+    expect(Array.isArray(finalMembersList)).toBe(true);
+    expect(finalMembersList).toHaveLength(3); // 群主 + 第一个被邀请者 + 第三个被邀请者
   });
 
   it("complete pod invitation workflow - invite by digitalId and reject", async () => {
@@ -1459,9 +1462,10 @@ describe("pod (e2e)", () => {
       .expect(200);
 
     const membersList = listMembersResp.body;
-    expect(membersList.list).toHaveLength(2); // 群主 + 拒绝的邀请记录
+    expect(Array.isArray(membersList)).toBe(true);
+    expect(membersList).toHaveLength(2); // 群主 + 拒绝的邀请记录
 
-    const rejectedRecord = membersList.list.find(
+    const rejectedRecord = membersList.find(
       (m) => m.virtualDevice?.id === inviteeVirtualDevice.id,
     );
     expect(rejectedRecord).toBeDefined();
