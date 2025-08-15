@@ -6,7 +6,12 @@ import {
   PickType,
 } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsNumber, IsOptional, IsString, ValidateNested } from "class-validator";
+import {
+  IsNumber,
+  IsOptional,
+  IsString,
+  ValidateNested,
+} from "class-validator";
 
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
@@ -17,7 +22,7 @@ import { DateTimeRange } from "@repo/shared-module/common/entities/datetime-rang
 
 const sortParams = getSortParams(PodcastDoc);
 export class ListPodcastQuery extends IntersectionType(
-  PickType(UpdatePodcastDto, ["title", "description"] as const),
+  PickType(UpdatePodcastDto, ["title", "description", "tunedLLM"] as const),
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**

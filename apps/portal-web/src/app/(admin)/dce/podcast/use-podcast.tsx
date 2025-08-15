@@ -13,6 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 import { checkPermission, permissions } from "@/lib/route";
 
 import { updatePodcastAction } from "./action";
+import { searchPodcastSchema, type SearchPodcastSchemaType } from "./schema";
 
 interface HookProp {
   pageSize: number;
@@ -51,8 +52,18 @@ const useHook = ({
     handlePageChange,
     handleSortChange,
     reset,
-  } = useSearchList({
-    defaultValues: {},
+  } = useSearchList<SearchPodcastSchemaType>({
+    defaultValues: {
+      title_like: "",
+      description_like: "",
+      tunedLLMId: "",
+      openTime: {
+        start: "",
+        end: "",
+      },
+      status: "",
+    },
+    schema: searchPodcastSchema,
     pageSize,
     pageIndex,
     sorting,

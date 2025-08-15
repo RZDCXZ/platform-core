@@ -9883,6 +9883,7 @@ export type ListPodcastsData = {
          * 标题 模糊查询
          */
         title_like?: string;
+        tunedLLMId?: string;
         /**
          * 更新时间大于该时间
          */

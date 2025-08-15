@@ -21,4 +21,18 @@ export const editPodcastSchema = z.object({
     .optional(),
 });
 
+export const searchPodcastSchema = z.object({
+  title_like: z.string().optional(),
+  description_like: z.string().optional(),
+  tunedLLMId: z.string().optional(),
+  openTime: z
+    .object({
+      start: z.string().optional(),
+      end: z.string().optional(),
+    })
+    .optional(),
+  status: z.string().optional(),
+});
+
 export type CreatePodcastSchemaType = z.infer<typeof createPodcastSchema>;
+export type SearchPodcastSchemaType = z.infer<typeof searchPodcastSchema>;

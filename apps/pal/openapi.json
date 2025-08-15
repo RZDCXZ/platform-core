@@ -1,5 +1,5 @@
 {
-  "hash": "edf63aa3fc816273ccc5df66ed8b16c6c552d18d34d12eb586f598abf0c06799",
+  "hash": "a4b919a19ab9a2e388754cf0dc464ed4dedd685a5110facf8f5d6712ca0f0499",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -12595,6 +12595,14 @@
             "required": false,
             "in": "query",
             "description": "播客描述",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tunedLLMId",
+            "required": false,
+            "in": "query",
             "schema": {
               "type": "string"
             }

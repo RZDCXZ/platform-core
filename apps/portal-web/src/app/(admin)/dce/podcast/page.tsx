@@ -3,12 +3,14 @@ import { type Metadata } from "next";
 
 import { PageTitle } from "@/components/page-title";
 import type { listPodcastQuery } from "@/features/podcast";
+import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { type SearchParamsType } from "@/types/search";
 
 import { listAllPodcasts, listAllTunedLlm } from "./action";
 import { CreatePodcastModal } from "./create-podcast";
 import { DeletePodcastModal } from "./delete-podcast";
+import { PodcastSearchBar } from "./podcast-search";
 import { PodcastTable } from "./podcast-table";
 import { PodcastProvider } from "./use-podcast";
 
@@ -17,15 +19,32 @@ export const metadata: Metadata = {
 };
 
 const toQuery = (searchParams: SearchParamsType): listPodcastQuery => {
-  const pageIndex = Number(searchParams.pageIndex) || 0;
-  const pageSize = Number(searchParams.pageSize) || 10;
-  const limit = pageSize;
-  const offset = pageIndex * pageSize;
+  const { limit, offset } = parsePaginationParams(searchParams);
+
+  // 处理 openTime 参数
+  const openTimeStart = searchParams["openTime.start"] as string | undefined;
+  const openTimeEnd = searchParams["openTime.end"] as string | undefined;
+
+  // 构建查询对象，排除扁平的 openTime 键
+  const restParams = Object.fromEntries(
+    Object.entries(searchParams).filter(
+      ([key]) => !key.startsWith("openTime."),
+    ),
+  );
+
   return {
-    ...searchParams,
+    ...restParams,
     offset,
     limit,
     sort: "-createAt",
+    // 只有当两个时间都存在时才添加 openTime
+    ...(openTimeStart &&
+      openTimeEnd && {
+        openTime: {
+          start: openTimeStart,
+          end: openTimeEnd,
+        },
+      }),
   };
 };
 
@@ -67,6 +86,7 @@ export default async function PodcastPage(props: {
         currentTab={currentTab}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <PodcastSearchBar />
           <PodcastTable />
           <CreatePodcastModal />
           <DeletePodcastModal />

@@ -18,6 +18,7 @@ export function parseAndSetFormValues<TSchema>(
 ) {
   const parsedParams = parse(searchParams.toString(), {
     ignoreQueryPrefix: true,
+    allowDots: true, // 允许解析嵌套对象
   });
 
   // 获取表单值
@@ -26,26 +27,50 @@ export function parseAndSetFormValues<TSchema>(
   Object.keys(formValues as Record<string, unknown>).forEach((key) => {
     const typedKey = key as keyof TSchema;
     const defaultValue = formValues[typedKey];
+
     // 如果 parsedParams 中存在该字段，则更新表单值
     if (key in parsedParams) {
       const value = parsedParams[key];
-      let newValue: string[] | undefined;
-      if (Array.isArray(value)) {
-        newValue = value.filter((v): v is string => typeof v === "string");
-      } else if (typeof value === "string") {
-        newValue = [value];
-      } else {
-        newValue = undefined;
+
+      // 处理对象类型（如 openTime）
+      if (
+        typeof value === "object" &&
+        !Array.isArray(value) &&
+        value !== null
+      ) {
+        setValue(typedKey, value);
       }
-      if (Array.isArray(defaultValue)) {
+      // 处理数组类型
+      else if (Array.isArray(defaultValue)) {
+        let newValue: string[] | undefined;
+        if (Array.isArray(value)) {
+          newValue = value.filter((v): v is string => typeof v === "string");
+        } else if (typeof value === "string") {
+          newValue = [value];
+        } else {
+          newValue = undefined;
+        }
         setValue(typedKey, newValue ?? []);
-      } else {
+      }
+      // 处理字符串类型
+      else {
+        let newValue: string[] | undefined;
+        if (Array.isArray(value)) {
+          newValue = value.filter((v): v is string => typeof v === "string");
+        } else if (typeof value === "string") {
+          newValue = [value];
+        } else {
+          newValue = undefined;
+        }
         setValue(typedKey, newValue?.[0] ?? undefined);
       }
     } else {
       // 如果 parsedParams 中不存在该字段，则清空表单值
       if (Array.isArray(defaultValue)) {
         setValue(typedKey, []);
+      } else if (typeof defaultValue === "object" && defaultValue !== null) {
+        // 对象类型，重置为默认值
+        setValue(typedKey, defaultValue);
       } else {
         setValue(typedKey, "");
       }
