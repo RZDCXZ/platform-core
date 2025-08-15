@@ -1,4 +1,5 @@
 import {
+  getPodcast,
   listAccessPolicy,
   ListAccessPolicyData,
 } from "@haivivi/pal-sdk-ts-fetch";
@@ -40,5 +41,14 @@ export class PodcastService {
       };
     }
     return { list };
+  }
+
+  async get(id: string): Promise<PalAppPodcast> {
+    const res = await getPodcast({
+      path: {
+        podcastId: id,
+      },
+    });
+    return PalAppPodcast.transToInstance(res.data);
   }
 }

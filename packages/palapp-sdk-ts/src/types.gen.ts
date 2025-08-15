@@ -1473,6 +1473,10 @@ export type PalAppPlanChannelItem = {
     config: string;
 };
 
+export type PalAppPlayPodcastDto = {
+    podcastId: string;
+};
+
 export type PalAppPod = {
     /**
      * 泡泡屋编号
@@ -3511,6 +3515,17 @@ export type GetVirtualDeviceLogFromBackupResponse = (PalAppVirtualDeviceLog);
 
 export type GetVirtualDeviceLogFromBackupError = unknown;
 
+export type PlayPodcastData = {
+    body: PalAppPlayPodcastDto;
+    path: {
+        virtualDeviceId: string;
+    };
+};
+
+export type PlayPodcastResponse = (PalAppVirtualDevice);
+
+export type PlayPodcastError = unknown;
+
 export type GetChatTopicsData = {
     query: {
         /**
@@ -4971,6 +4986,16 @@ export type ListPodcastsResponse = (Array<PalAppPodcast>);
 
 export type ListPodcastsError = unknown;
 
+export type GetPodcastData = {
+    path: {
+        podcastId: string;
+    };
+};
+
+export type GetPodcastResponse = (PalAppPodcast);
+
+export type GetPodcastError = unknown;
+
 export type ListAchievementTypeResponseTransformer = (data: any) => Promise<ListAchievementTypeResponse>;
 
 export type PalAppAchievementTypeModelResponseTransformer = (data: any) => PalAppAchievementType;
@@ -5324,6 +5349,13 @@ export type GetVirtualDeviceLogFromBackupResponseTransformer = (data: any) => Pr
 
 export const GetVirtualDeviceLogFromBackupResponseTransformer: GetVirtualDeviceLogFromBackupResponseTransformer = async (data) => {
     PalAppVirtualDeviceLogModelResponseTransformer(data);
+    return data;
+};
+
+export type PlayPodcastResponseTransformer = (data: any) => Promise<PlayPodcastResponse>;
+
+export const PlayPodcastResponseTransformer: PlayPodcastResponseTransformer = async (data) => {
+    PalAppVirtualDeviceModelResponseTransformer(data);
     return data;
 };
 
@@ -5870,5 +5902,12 @@ export const ListPodcastsResponseTransformer: ListPodcastsResponseTransformer = 
     if (Array.isArray(data)) {
         data.forEach(PalAppPodcastModelResponseTransformer);
     }
+    return data;
+};
+
+export type GetPodcastResponseTransformer = (data: any) => Promise<GetPodcastResponse>;
+
+export const GetPodcastResponseTransformer: GetPodcastResponseTransformer = async (data) => {
+    PalAppPodcastModelResponseTransformer(data);
     return data;
 };

@@ -6,6 +6,7 @@ import {
   createCharacter,
   createPodcast,
   createTunedLlm,
+  createVirtualDevice,
   deleteAccessPolicy,
   deleteCharacter,
   deletePodcast,
@@ -26,6 +27,7 @@ import { settings } from "src/config";
 import { PalAppPodcast } from "src/podcast/entities/podcast.entity";
 import { PodcastModule } from "src/podcast/podcast.module";
 import { PalAppUser } from "src/user";
+import { VirtualDeviceModule } from "src/virtual-device";
 import request from "supertest";
 import { mockUser } from "./factory/user";
 
@@ -48,6 +50,7 @@ describe("Podcast (e2e)", () => {
         AuthModule,
         AuthClientModule,
         PodcastModule,
+        VirtualDeviceModule,
       ],
       providers: [
         {
@@ -183,5 +186,44 @@ describe("Podcast (e2e)", () => {
     const podcasts = listPodcastResp.body;
     expect(podcasts).toBeDefined();
     expect(podcasts.length).toBe(1);
+  });
+
+  it("Get podcasts", async () => {
+    // 获取播客(成功)
+    const podcastResp = await request(app.getHttpServer())
+      .get(`/podcasts/${podcast.id}`)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+    const podcastFounded = podcastResp.body;
+    expect(podcastFounded).toBeDefined();
+    expect(JSON.stringify(podcastFounded)).toMatch(JSON.stringify(podcast));
+  });
+
+  it("Play podcast", async () => {
+    const virtualDeviceResp = await createVirtualDevice({
+      body: { uid: user.id },
+    });
+    const virtualDevice = virtualDeviceResp.data;
+    const playPodcastResp = await request(app.getHttpServer())
+      .post(`/virtual-devices/${virtualDevice.id}/@playPodcast`)
+      .send({ podcastId: podcast.id })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+    expect(playPodcastResp.body).toBeDefined();
+    expect(playPodcastResp.body.podcastId).toBe(podcast.id);
+    expect(playPodcastResp.body.podId).toBeNull();
+
+    const virtualDeviceFoundedResp = await request(app.getHttpServer())
+      .get(`/virtual-devices/${virtualDevice.id}`)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
+    const virtualDeviceFounded = virtualDeviceFoundedResp.body;
+    expect(virtualDeviceFounded.podcastId).toBe(podcast.id);
+    expect(virtualDeviceFounded.podId).toBeNull();
   });
 });

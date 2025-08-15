@@ -1,5 +1,5 @@
 {
-  "hash": "3af7a2827d57171fadc044b1fe9d1c3b91267b44595875869562bee7561909c8",
+  "hash": "a7b3387e89703b0673ff7f4677dfe7ae0866dbdb488f95a23ebdccfe7c06705f",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -2407,6 +2407,53 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PalAppVirtualDeviceLog"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/@playPodcast": {
+      "post": {
+        "operationId": "playPodcast",
+        "summary": "",
+        "description": "Switch to Podcast mode",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PalAppPlayPodcastDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Switch to Podcast mode successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVirtualDevice"
                 }
               }
             }
@@ -7156,6 +7203,43 @@
           }
         ]
       }
+    },
+    "/palapp/v1/podcasts/{podcastId}": {
+      "get": {
+        "operationId": "getPodcast",
+        "summary": "",
+        "description": "Find podcasts by id",
+        "parameters": [
+          {
+            "name": "podcastId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The Podcast with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppPodcast"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "podcasts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -9369,6 +9453,17 @@
           "source",
           "type",
           "id"
+        ]
+      },
+      "PalAppPlayPodcastDto": {
+        "type": "object",
+        "properties": {
+          "podcastId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "podcastId"
         ]
       },
       "ChatTopicMediaAssets": {

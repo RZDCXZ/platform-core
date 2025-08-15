@@ -27,6 +27,7 @@ import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-reque
 
 import { errCodes } from "src/common";
 
+import { PalAppPlayPodcastDto } from "src/podcast/dto/play-podcast.dto";
 import { PalAppAcceptInviteVdFamilyMemberDto } from "./dto/accept-invite-family-member.dto";
 import { PalAppCreateVirtualDeviceDto } from "./dto/create-virtual-device.dto";
 import { PalAppListConversationQuery } from "./dto/list-conversation.dto";
@@ -637,5 +638,25 @@ export class VirtualDeviceController {
       );
 
     return deviceLog;
+  }
+
+  /**
+   * Switch to Podcast mode
+   */
+  @ApiOperation({ operationId: "playPodcast" })
+  @ApiOkResponse({
+    description: "Switch to Podcast mode successfully.",
+    type: PalAppVirtualDevice,
+  })
+  @Post(":virtualDeviceId/@playPodcast")
+  @HttpCode(HttpStatus.OK)
+  async playPodcast(
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Body() playPodcastDto: PalAppPlayPodcastDto,
+  ) {
+    return await this.virtualDeviceService.playPodcast(
+      virtualDeviceId,
+      playPodcastDto,
+    );
   }
 }

@@ -1,4 +1,4 @@
-import { Controller, Get, Query, Request, Res } from "@nestjs/common";
+import { Controller, Get, Param, Query, Request, Res } from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -39,5 +39,18 @@ export class PodcastController {
       res.json(list);
     }
     return list;
+  }
+
+  /**
+   * Find podcasts by id
+   */
+  @ApiOperation({ operationId: "getPodcast" })
+  @ApiOkResponse({
+    description: "The Podcast with expected id.",
+    type: PalAppPodcast,
+  })
+  @Get(":podcastId")
+  async get(@Param("podcastId") podcastId: string) {
+    return await this.podcastService.get(podcastId);
   }
 }
