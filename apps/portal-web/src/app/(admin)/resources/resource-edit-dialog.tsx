@@ -10,6 +10,7 @@ import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogHeader,
   DialogTitle,
@@ -65,62 +66,63 @@ function ResourceEditDialog({ open, onOpenChange }: ResourceEditDialogProps) {
                 onSubmit={handleEditResource}
                 className="flex h-full flex-col"
               >
-                <div className="flex flex-1 flex-col gap-4">
-                  <FormUpload
-                    label="内容"
-                    control={editForm.control}
-                    defaultFiles={
-                      resourceToEdit.url ? [resourceToEdit.url] : []
-                    }
-                    dir="portal/resources"
-                    listType="media"
-                    mode="media"
-                    name="url"
-                    onUploadResult={(files) => {
-                      if (files[0]) {
-                        setValueEdit("contentType", files[0].mimeType);
-                        if (files[0].hash) {
-                          setValueEdit("key", files[0].hash);
-                        }
-                        if (
-                          files[0].nameWithoutExtension &&
-                          !editForm.getValues("name")
-                        ) {
-                          setValueEdit("name", files[0].nameWithoutExtension);
-                        }
+                <DialogBody className="p-0">
+                  <div className="flex flex-1 flex-col gap-4">
+                    <FormUpload
+                      label="内容"
+                      control={editForm.control}
+                      defaultFiles={
+                        resourceToEdit.url ? [resourceToEdit.url] : []
                       }
-                    }}
-                    uploadInputClassName="w-[120px] h-[120px] rounded bg-[#1E23281A] border-[1px] radius-[4px]"
-                    uploadItemClassName="w-[120px] h-[120px] rounded border-[1px] radius-[4px]"
-                    uploadItemPreviewClassName="rounded"
-                    hashFile
-                  />
-                  <FormInput
-                    control={editForm.control}
-                    name="name"
-                    label="资源名"
-                    placeholder="文件名"
-                  />
-                  <FormCombobox
-                    control={editForm.control}
-                    classNames="overflow-hidden text-sm border-border/70"
-                    multiple
-                    allowClear
-                    name="labelIds"
-                    options={resourceLabelOptions}
-                    placeholder="请选择"
-                    label="标签（非必填）"
-                    searchAble
-                    placeholderClassName="text-sm"
-                  />
-                  <FormInput
-                    control={editForm.control}
-                    name="contentType"
-                    label="文件类型（非必填）"
-                    placeholder="文件类型"
-                  />
-                </div>
-
+                      dir="portal/resources"
+                      listType="media"
+                      mode="media"
+                      name="url"
+                      onUploadResult={(files) => {
+                        if (files[0]) {
+                          setValueEdit("contentType", files[0].mimeType);
+                          if (files[0].hash) {
+                            setValueEdit("key", files[0].hash);
+                          }
+                          if (
+                            files[0].nameWithoutExtension &&
+                            !editForm.getValues("name")
+                          ) {
+                            setValueEdit("name", files[0].nameWithoutExtension);
+                          }
+                        }
+                      }}
+                      uploadInputClassName="w-[120px] h-[120px] rounded bg-[#1E23281A] border-[1px] radius-[4px]"
+                      uploadItemClassName="w-[120px] h-[120px] rounded border-[1px] radius-[4px]"
+                      uploadItemPreviewClassName="rounded"
+                      hashFile
+                    />
+                    <FormInput
+                      control={editForm.control}
+                      name="name"
+                      label="资源名"
+                      placeholder="文件名"
+                    />
+                    <FormCombobox
+                      control={editForm.control}
+                      classNames="overflow-hidden text-sm border-border/70"
+                      multiple
+                      allowClear
+                      name="labelIds"
+                      options={resourceLabelOptions}
+                      placeholder="请选择"
+                      label="标签（非必填）"
+                      searchAble
+                      placeholderClassName="text-sm"
+                    />
+                    <FormInput
+                      control={editForm.control}
+                      name="contentType"
+                      label="文件类型（非必填）"
+                      placeholder="文件类型"
+                    />
+                  </div>
+                </DialogBody>
                 {/* 底部按钮 */}
                 <div className="mt-6 flex justify-end gap-3">
                   <Button

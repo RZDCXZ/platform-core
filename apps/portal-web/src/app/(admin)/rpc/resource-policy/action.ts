@@ -6,11 +6,14 @@ import { resourcePolicyErrCodes } from "@/constants";
 import type {
   CreateResourcePolicyDto,
   ListResourcePolicyQuery,
+  UpdateResourcePolicyDto,
 } from "@/features/resource-policy";
 import {
   createResourcePolicy,
+  deleteResourcePolicy,
   listResourcePolicy as listResourcePolicyService,
   syncResourcePolicy as syncResourcePolicyService,
+  updateResourcePolicy,
 } from "@/features/resource-policy";
 import { makeAction } from "@/lib/action";
 import { routes } from "@/lib/route";
@@ -51,11 +54,45 @@ export const createResourcePolicyAction = makeAction(
   { customErrorCodes: resourcePolicyErrCodes },
 );
 
-export const deleteResourcePolicy = makeAction(async () => {
-  return [];
+export const deleteResourcePolicyAction = makeAction(async (id: string) => {
+  await deleteResourcePolicy(id);
+  revalidatePath(routes.apps.rpc.resourcePolicy.index.path, "layout");
 });
 
 export const syncResourcePolicyAction = makeAction(async (id: string) => {
   await syncResourcePolicyService(id);
   return { success: true };
 });
+
+export const updateResourcePolicyAction = makeAction(
+  async (id: string, dto: UpdateResourcePolicyDto) => {
+    // 检查是否存在相同展示顺序的 ResourcePolicy(partner+resourceType)
+    const existingPolicies = await listResourcePolicyService({
+      resourceType: dto.resourceType,
+      scopes: [`PARTNER:${dto.scope}`],
+      displayOrder_gte: dto.displayOrder,
+      displayOrder_lte: dto.displayOrder,
+      limit: 1,
+    });
+    // 排除当前正在编辑的策略
+    const duplicate = existingPolicies.result.find(
+      (policy) => policy.id !== id,
+    );
+    if (duplicate) {
+      const error = {
+        code: "DUPLICATE_DISPLAY_ORDER",
+        details: [
+          {
+            message: "重复的展示顺序",
+            field: "displayOrder",
+          },
+        ],
+      };
+      throw error;
+    }
+    const updated = await updateResourcePolicy(id, dto);
+    revalidatePath(routes.apps.rpc.resourcePolicy.index.path, "layout");
+    return updated;
+  },
+  { customErrorCodes: resourcePolicyErrCodes },
+);

@@ -10,6 +10,7 @@ import type { SearchParamsType } from "@/types/search";
 
 import { listResourcePolicyAction } from "./action";
 import { CreateResourcePolicyModal } from "./create-resource-policy";
+import { DeleteResourcePolicyModal } from "./delete-resource-policy";
 import { ResourcePolicySearch } from "./resource-policy-search";
 import { ResourcePolicyTable } from "./resource-policy-table";
 import { ResourcePolicyProvider } from "./use-resource-policy";
@@ -77,6 +78,7 @@ export default async function ResourcePolicyListPage(props: {
           <ResourcePolicySearch />
           <ResourcePolicyTable />
           <CreateResourcePolicyModal />
+          <DeleteResourcePolicyModal />
         </div>
       </ResourcePolicyProvider>
     </div>

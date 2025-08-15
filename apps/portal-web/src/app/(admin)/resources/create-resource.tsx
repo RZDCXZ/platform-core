@@ -6,6 +6,7 @@ import { FormUpload } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -38,58 +39,60 @@ export function CreateResourceModal() {
           <DialogTitle className="text-sm font-medium">新建资源</DialogTitle>
         </DialogHeader>
         <Form {...createForm}>
-          <form onSubmit={handleCreateResource}>
-            <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
-              <FormUpload
-                label="内容"
-                control={createForm.control}
-                dir="portal/resources"
-                listType="media"
-                mode="media"
-                name="url"
-                onUploadResult={(files) => {
-                  if (files[0]) {
-                    setValueCreate("contentType", files[0].mimeType);
-                    if (files[0].hash) {
-                      setValueCreate("key", files[0].hash);
+          <form onSubmit={handleCreateResource} className="contents">
+            <DialogBody className="p-0" >
+              <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
+                <FormUpload
+                  label="内容"
+                  control={createForm.control}
+                  dir="portal/resources"
+                  listType="media"
+                  mode="media"
+                  name="url"
+                  onUploadResult={(files) => {
+                    if (files[0]) {
+                      setValueCreate("contentType", files[0].mimeType);
+                      if (files[0].hash) {
+                        setValueCreate("key", files[0].hash);
+                      }
+                      if (
+                        files[0].nameWithoutExtension &&
+                        !createForm.getValues("name")
+                      ) {
+                        setValueCreate("name", files[0].nameWithoutExtension);
+                      }
                     }
-                    if (
-                      files[0].nameWithoutExtension &&
-                      !createForm.getValues("name")
-                    ) {
-                      setValueCreate("name", files[0].nameWithoutExtension);
-                    }
-                  }
-                }}
-                uploadInputClassName="w-[120px] h-[120px] rounded bg-[#1E23281A] border-[1px] radius-[4px]"
-                uploadItemClassName="w-[120px] h-[120px] rounded border-[1px] radius-[4px]"
-                uploadItemPreviewClassName="rounded"
-                hashFile
-              />
-              <FormInput
-                control={createForm.control}
-                name="name"
-                label="资源名"
-                placeholder="文件名"
-              />
-              <FormCombobox
-                control={createForm.control}
-                multiple
-                allowClear
-                name="labelIds"
-                options={resourceLabelOptions}
-                placeholder="请选择"
-                label="标签 (非必填)"
-                searchAble
-                placeholderClassName="text-sm"
-              />
-              <FormInput
-                control={createForm.control}
-                name="contentType"
-                label="文件类型 (非必填)"
-                placeholder="文件类型"
-              />
-            </div>
+                  }}
+                  uploadInputClassName="w-[120px] h-[120px] rounded bg-[#1E23281A] border-[1px] radius-[4px]"
+                  uploadItemClassName="w-[120px] h-[120px] rounded border-[1px] radius-[4px]"
+                  uploadItemPreviewClassName="rounded"
+                  hashFile
+                />
+                <FormInput
+                  control={createForm.control}
+                  name="name"
+                  label="资源名"
+                  placeholder="文件名"
+                />
+                <FormCombobox
+                  control={createForm.control}
+                  multiple
+                  allowClear
+                  name="labelIds"
+                  options={resourceLabelOptions}
+                  placeholder="请选择"
+                  label="标签 (非必填)"
+                  searchAble
+                  placeholderClassName="text-sm"
+                />
+                <FormInput
+                  control={createForm.control}
+                  name="contentType"
+                  label="文件类型 (非必填)"
+                  placeholder="文件类型"
+                />
+              </div>
+            </DialogBody>
             <DialogFooter className="gap-3 px-5 py-3">
               <Button
                 color="primary"

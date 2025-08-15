@@ -20,10 +20,14 @@ const columnHelper = createColumnHelper<ResourcePolicy>();
 
 interface ResourcePolicyColumnsProps {
   onShowSyncDialog: (resourcePolicy: ResourcePolicy) => void;
+  onDelete: (resourcePolicyId: string, resourcePolicyDisplayName: string) => void;
+  onEdit: (resourcePolicy: ResourcePolicy) => void;
 }
 
 export const getResourcePolicyColumns = ({
   onShowSyncDialog,
+  onDelete,
+  onEdit
 }: ResourcePolicyColumnsProps) => [
   columnHelper.accessor("partner", {
     id: "partner",
@@ -100,6 +104,8 @@ export const getResourcePolicyColumns = ({
       <ResourcePolicyTableActions
         resourcePolicy={row.original}
         onShowSyncDialog={onShowSyncDialog}
+        onDelete={onDelete}
+        onEdit={onEdit}
       />
     ),
   }),
@@ -108,9 +114,13 @@ export const getResourcePolicyColumns = ({
 function ResourcePolicyTableActions({
   resourcePolicy,
   onShowSyncDialog,
+  onDelete,
+  onEdit
 }: {
   resourcePolicy: ResourcePolicy;
   onShowSyncDialog: (resourcePolicy: ResourcePolicy) => void;
+  onDelete: (id: string, displayName: string) => void;
+  onEdit: (resourcePolicy: ResourcePolicy) => void;
 }) {
   return (
     <div className="inline-flex w-fit space-x-3">
@@ -123,7 +133,8 @@ function ResourcePolicyTableActions({
             size="sm"
             onClick={(event) => {
               event.stopPropagation();
-              // TODO: 实现编辑功能
+              // 实现编辑功能
+              onEdit(resourcePolicy);
             }}
           >
             <PenLine size={16} />
@@ -159,7 +170,10 @@ function ResourcePolicyTableActions({
             size="sm"
             onClick={(event) => {
               event.stopPropagation();
-              // TODO: 实现删除功能
+              onDelete(
+                resourcePolicy.id,
+                resourcePolicy.displayName,
+              )
             }}
           >
             <Trash2 size={16} />

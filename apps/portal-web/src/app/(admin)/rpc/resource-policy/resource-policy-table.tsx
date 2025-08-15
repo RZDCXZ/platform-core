@@ -20,6 +20,8 @@ export function ResourcePolicyTable() {
     setShowSyncDialog,
     currentPolicy,
     setCurrentPolicy,
+    handleDeleteResourcePolicy,
+    handleEditResourcePolicy,
   } = useResourcePolicy();
 
   const resourcePolicyColumns = getResourcePolicyColumns({
@@ -27,6 +29,8 @@ export function ResourcePolicyTable() {
       setCurrentPolicy(resourcePolicy);
       setShowSyncDialog(true);
     },
+    onDelete: handleDeleteResourcePolicy,
+    onEdit: handleEditResourcePolicy,
   });
 
   return (

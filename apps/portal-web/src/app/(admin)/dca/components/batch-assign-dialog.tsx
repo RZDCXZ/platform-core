@@ -14,6 +14,7 @@ import { FormNumberInput } from "@/components/forms/number-input";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -117,30 +118,32 @@ export function BatchAssignDialog() {
           <DialogTitle className="text-sm font-medium">批量分配</DialogTitle>
         </DialogHeader>
         <Form {...batchAssignForm}>
-          <form onSubmit={handleBatchAssign}>
-            <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
-              <div className="text-sm">
-                将当前筛选条件下的任务 (共{total}项) 分配给:
+          <form onSubmit={handleBatchAssign} className="contents" >
+            <DialogBody className="p-0">
+              <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
+                <div className="text-sm">
+                  将当前筛选条件下的任务 (共{total}项) 分配给:
+                </div>
+                <FormInput
+                  name="email"
+                  label="评审人"
+                  control={batchAssignForm.control}
+                  placeholder="请输入登录邮箱"
+                  allowClear
+                />
+                <FormNumberInput
+                  classNames={{
+                    input:
+                      "placeholder:text-foreground/40! focus-visible:border-ring-0 border-foreground/10! border-[0.5px]! rounded-lg shadow-none",
+                  }}
+                  name="count"
+                  label="分配数量"
+                  control={batchAssignForm.control}
+                  placeholder="请输入"
+                  min={1}
+                />
               </div>
-              <FormInput
-                name="email"
-                label="评审人"
-                control={batchAssignForm.control}
-                placeholder="请输入登录邮箱"
-                allowClear
-              />
-              <FormNumberInput
-                classNames={{
-                  input:
-                    "placeholder:text-foreground/40! focus-visible:border-ring-0 border-foreground/10! border-[0.5px]! rounded-lg shadow-none",
-                }}
-                name="count"
-                label="分配数量"
-                control={batchAssignForm.control}
-                placeholder="请输入"
-                min={1}
-              />
-            </div>
+            </DialogBody>
             <DialogFooter className="gap-3 px-5 py-3">
               <Button
                 color="primary"

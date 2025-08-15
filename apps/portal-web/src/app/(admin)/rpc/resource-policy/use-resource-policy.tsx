@@ -28,6 +28,12 @@ const useHook = ({
   );
   const [showSyncDialog, setShowSyncDialog] = useState(false);
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deletingResourcePolicy, setDeletingResourcePolicy] = useState<{
+    id: string;
+    displayName: string;
+  } | null>(null);
   const searchList = useSearchList({
     defaultValues: {
       scope: "",
@@ -38,6 +44,15 @@ const useHook = ({
     pageIndex,
     sorting,
   });
+  const handleDeleteResourcePolicy = (id: string, displayName: string) => {
+    setDeletingResourcePolicy({ id, displayName: displayName });
+    setShowDeleteModal(true);
+  };
+  // 编辑处理函数
+  const handleEditResourcePolicy = (resourcePolicy: ResourcePolicy) => {
+    setCurrentPolicy(resourcePolicy);
+    setShowEditModal(true);
+  };
 
   return {
     resourcePolicies,
@@ -49,7 +64,15 @@ const useHook = ({
     setCurrentPolicy,
     showCreateModal,
     setShowCreateModal,
-    toaster
+    showEditModal,
+    setShowEditModal,
+    toaster,
+    handleDeleteResourcePolicy,
+    handleEditResourcePolicy,
+    showDeleteModal,
+    setShowDeleteModal,
+    deletingResourcePolicy,
+    setDeletingResourcePolicy
   };
 };
 

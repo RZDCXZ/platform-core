@@ -17,7 +17,7 @@ export type NumberInputProps = Omit<
   precision?: number;
   defaultValue?: number;
   value?: number;
-  onChange?: (value: number) => void;
+  onChange?: (value: number | undefined) => void;
   hideControls?: boolean;
   classNames?: {
     input?: string;
@@ -57,6 +57,7 @@ export function NumberInput({
   const handleChange = (val: string) => {
     if (val === "") {
       setInternalValue(null);
+      onChange?.(undefined);
       return;
     }
 

@@ -1,6 +1,5 @@
 import { z } from "zod";
-
-export const createResourcePolicySchema = z.object({
+const baseResourcePolicySchemaObject = {
   scopeLevel: z.enum(["PARTNER"]),
   resourceType: z.enum(
     [
@@ -20,8 +19,18 @@ export const createResourcePolicySchema = z.object({
   displayOrder: z.number({ required_error: "请输入展示顺序" }),
   description: z.string().optional(),
   thumbnail: z.string().optional(),
+};
+export const createResourcePolicySchema = z.object({
+  ...baseResourcePolicySchemaObject,
 });
 
 export type CreateResourcePolicySchemaType = z.infer<
   typeof createResourcePolicySchema
+>;
+export const editResourcePolicySchema = z.object({
+  ...baseResourcePolicySchemaObject,
+});
+
+export type EditResourcePolicySchemaType = z.infer<
+  typeof editResourcePolicySchema
 >;

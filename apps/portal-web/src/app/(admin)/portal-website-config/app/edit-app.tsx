@@ -20,6 +20,7 @@ import {
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -143,63 +144,64 @@ export function EditPortalAppList() {
             <DialogTitle className="text-sm font-normal">新增APP</DialogTitle>
           </DialogHeader>
           <Form {...form}>
-            <form onSubmit={handleCreatePortalApp}>
-              <div className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
-                <FormUploadWithResource
-                  accept="image/*"
-                  allowedResourceTypes={["image"]}
-                  control={form.control}
-                  dir="portal/settings"
-                  listType="media"
-                  mode="media"
-                  name="icon"
-                  label="APP 图标"
-                  uploadItemClassName="size-24"
-                />
-                <FormInput
-                  name="name"
-                  placeholder="请输入"
-                  label="APP 名称"
-                  control={form.control}
-                />
-                <FormInput
-                  name="appId"
-                  placeholder="请输入"
-                  label="APP ID"
-                  control={form.control}
-                />
-                <FormInput
-                  name="notes"
-                  placeholder="请输入"
-                  label="备注"
-                  control={form.control}
-                />
-                <FormInput
-                  name="runParams"
-                  placeholder="请输入"
-                  label="APP Run Params"
-                  control={form.control}
-                />
-                <FormInput
-                  name="appPermId"
-                  placeholder="请输入"
-                  label="APP Permission ID"
-                  control={form.control}
-                />
-                <FormCombobox
-                  control={form.control}
-                  name="showInList"
-                  options={[
-                    { label: "是", value: "true" },
-                    { label: "否", value: "false" },
-                  ]}
-                  placeholder="请选择"
-                  label="是否上线"
-                  allowClear
-                  placeholderClassName="text-sm"
-                />
-              </div>
-
+            <form onSubmit={handleCreatePortalApp} className="contents" >
+              <DialogBody className="p-0" >
+                <div className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
+                  <FormUploadWithResource
+                    accept="image/*"
+                    allowedResourceTypes={["image"]}
+                    control={form.control}
+                    dir="portal/settings"
+                    listType="media"
+                    mode="media"
+                    name="icon"
+                    label="APP 图标"
+                    uploadItemClassName="size-24"
+                  />
+                  <FormInput
+                    name="name"
+                    placeholder="请输入"
+                    label="APP 名称"
+                    control={form.control}
+                  />
+                  <FormInput
+                    name="appId"
+                    placeholder="请输入"
+                    label="APP ID"
+                    control={form.control}
+                  />
+                  <FormInput
+                    name="notes"
+                    placeholder="请输入"
+                    label="备注"
+                    control={form.control}
+                  />
+                  <FormInput
+                    name="runParams"
+                    placeholder="请输入"
+                    label="APP Run Params"
+                    control={form.control}
+                  />
+                  <FormInput
+                    name="appPermId"
+                    placeholder="请输入"
+                    label="APP Permission ID"
+                    control={form.control}
+                  />
+                  <FormCombobox
+                    control={form.control}
+                    name="showInList"
+                    options={[
+                      { label: "是", value: "true" },
+                      { label: "否", value: "false" },
+                    ]}
+                    placeholder="请选择"
+                    label="是否上线"
+                    allowClear
+                    placeholderClassName="text-sm"
+                  />
+                </div>
+              </DialogBody>
               <DialogFooter className="gap-3 px-5 py-3">
                 <Button
                   color="primary"
