@@ -31,6 +31,7 @@ import { PalAppInvitePodDto } from "./dto/invite-pod.dto";
 import { PalAppSwitchToAIModeDto } from "./dto/switch-to-ai-mode.dto";
 import { PalAppSwitchToPodChatModeDto } from "./dto/switch-to-pod-chat-mode.dto";
 import { PalAppPod } from "./entities/pod.entity";
+import { PalAppPodWithMember } from "./entities/pod-with-member.entity";
 import { PalAppPodMember } from "./entities/pod-member.entity";
 import { PodService } from "./pod.service";
 import { PodOwnershipGuard } from "./pod-ownership.guard";
@@ -66,7 +67,7 @@ export class PodController {
   @ApiOperation({ operationId: "listPods" })
   @ApiOkResponse({
     description: "The pods have been successfully retrieved.",
-    type: [PalAppPod],
+    type: [PalAppPodWithMember],
   })
   @Get("pods")
   async list(
@@ -117,7 +118,7 @@ export class PodController {
       virtualDeviceId,
       searchCriteria,
       query,
-    )
+    );
     res.set({ "X-Total-Count": count.toString() }).json(list);
     return list;
   }
@@ -136,7 +137,11 @@ export class PodController {
     @Param("searchCriteria") searchCriteria: string,
     @Param("memberId") memberId: string,
   ) {
-    return this.podService.getPodMember(virtualDeviceId, searchCriteria, memberId);
+    return this.podService.getPodMember(
+      virtualDeviceId,
+      searchCriteria,
+      memberId,
+    );
   }
 
   /**
@@ -153,7 +158,11 @@ export class PodController {
     @Param("searchCriteria") searchCriteria: string,
     @Body() updateDto: PalAppUpdatePodDto,
   ) {
-    return this.podService.updatePod(virtualDeviceId, searchCriteria, updateDto);
+    return this.podService.updatePod(
+      virtualDeviceId,
+      searchCriteria,
+      updateDto,
+    );
   }
 
   /**
@@ -191,7 +200,11 @@ export class PodController {
     @Body() setPodOwnerDto: PalAppSetPodOwnerDto,
     @Res({ passthrough: true }) res: any,
   ) {
-    const result = await this.podService.setPodOwner(virtualDeviceId, searchCriteria, setPodOwnerDto);
+    const result = await this.podService.setPodOwner(
+      virtualDeviceId,
+      searchCriteria,
+      setPodOwnerDto,
+    );
     if (result === null) {
       res.status(HttpStatus.NO_CONTENT);
       return;
@@ -264,7 +277,12 @@ export class PodController {
     @Param("memberId") memberId: string,
     @Body() updateAliasDto: PalAppUpdatePodMemberAliasDto,
   ) {
-    return this.podService.updatePodMemberAlias(virtualDeviceId, searchCriteria, memberId, updateAliasDto);
+    return this.podService.updatePodMemberAlias(
+      virtualDeviceId,
+      searchCriteria,
+      memberId,
+      updateAliasDto,
+    );
   }
 
   /**
@@ -282,7 +300,11 @@ export class PodController {
     @Param("searchCriteria") searchCriteria: string,
     @Param("memberId") memberId: string,
   ) {
-    return this.podService.podAcceptJoin(virtualDeviceId, searchCriteria, memberId);
+    return this.podService.podAcceptJoin(
+      virtualDeviceId,
+      searchCriteria,
+      memberId,
+    );
   }
 
   /**
@@ -300,7 +322,11 @@ export class PodController {
     @Param("searchCriteria") searchCriteria: string,
     @Param("memberId") memberId: string,
   ) {
-    return this.podService.podRejectJoin(virtualDeviceId, searchCriteria, memberId);
+    return this.podService.podRejectJoin(
+      virtualDeviceId,
+      searchCriteria,
+      memberId,
+    );
   }
 
   /**
@@ -318,7 +344,11 @@ export class PodController {
     @Param("searchCriteria") searchCriteria: string,
     @Body() inviteDto: PalAppInvitePodDto,
   ) {
-    return this.podService.invitePod(virtualDeviceId, searchCriteria, inviteDto);
+    return this.podService.invitePod(
+      virtualDeviceId,
+      searchCriteria,
+      inviteDto,
+    );
   }
 
   /**
@@ -334,7 +364,10 @@ export class PodController {
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Param("searchCriteria") searchCriteria: string,
   ) {
-    return this.podService.recentInviteListPodMember(virtualDeviceId, searchCriteria);
+    return this.podService.recentInviteListPodMember(
+      virtualDeviceId,
+      searchCriteria,
+    );
   }
 
   /**
@@ -385,7 +418,11 @@ export class PodController {
     @Param("searchCriteria") searchCriteria: string,
     @Param("memberId") memberId: string,
   ) {
-    return this.podService.cancelInvitePod(virtualDeviceId, searchCriteria, memberId);
+    return this.podService.cancelInvitePod(
+      virtualDeviceId,
+      searchCriteria,
+      memberId,
+    );
   }
 
   /**
@@ -402,7 +439,11 @@ export class PodController {
     @Param("searchCriteria") searchCriteria: string,
     @Param("memberId") memberId: string,
   ) {
-    return this.podService.deletePodMember(virtualDeviceId, searchCriteria, memberId);
+    return this.podService.deletePodMember(
+      virtualDeviceId,
+      searchCriteria,
+      memberId,
+    );
   }
 
   /**

@@ -1,5 +1,5 @@
 {
-  "hash": "a7b3387e89703b0673ff7f4677dfe7ae0866dbdb488f95a23ebdccfe7c06705f",
+  "hash": "7770f55a1c63fa014241a502c7c8ff521e3f15838c39f6dd05ef7a4dae044af5",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -4740,18 +4740,9 @@
             "name": "status",
             "required": false,
             "in": "query",
-            "description": "成员状态",
+            "description": "成员与泡泡屋的关系状态",
             "schema": {
-              "$ref": "#/components/schemas/MemberStatus"
-            }
-          },
-          {
-            "name": "inviterId",
-            "required": false,
-            "in": "query",
-            "description": "邀请人Id",
-            "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/ListPodsType"
             }
           }
         ],
@@ -4763,7 +4754,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/PalAppPod"
+                    "$ref": "#/components/schemas/PalAppPodWithMember"
                   }
                 }
               }
@@ -10506,13 +10497,12 @@
           "MEMBER"
         ]
       },
-      "MemberStatus": {
+      "ListPodsType": {
         "type": "string",
-        "description": "成员状态",
         "enum": [
-          "PENDING_JOIN",
           "JOINED",
-          "NOT_JOINED"
+          "INVITED",
+          "REQUESTED"
         ]
       },
       "ApprovalStatus": {
@@ -10522,6 +10512,117 @@
           "PENDING",
           "APPROVED",
           "REJECTED"
+        ]
+      },
+      "MemberStatus": {
+        "type": "string",
+        "description": "成员状态",
+        "enum": [
+          "PENDING_JOIN",
+          "JOINED",
+          "NOT_JOINED"
+        ]
+      },
+      "PalAppPodWithMember": {
+        "type": "object",
+        "properties": {
+          "digitalId": {
+            "type": "string",
+            "description": "泡泡屋编号"
+          },
+          "title": {
+            "type": "string",
+            "description": "泡泡屋名称"
+          },
+          "memberCount": {
+            "type": "number",
+            "description": "已加入的成员数量",
+            "minimum": 1,
+            "default": 1
+          },
+          "memberThumbnail": {
+            "description": "存储当前泡泡屋内按照加入顺序的前9个人的头像地址",
+            "example": [
+              "https://xxx",
+              "https://xxxx"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "type": {
+            "$ref": "#/components/schemas/PodType"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "userStatus": {
+            "$ref": "#/components/schemas/ApprovalStatus"
+          },
+          "podStatus": {
+            "$ref": "#/components/schemas/ApprovalStatus"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MemberStatus"
+          },
+          "joinAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "接收时间"
+          },
+          "rejectAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "拒绝时间"
+          },
+          "owner": {
+            "description": "拥有者 ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppVirtualDevice"
+              }
+            ]
+          },
+          "settings": {
+            "description": "泡泡屋设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppPodSetting"
+              }
+            ]
+          }
+        },
+        "required": [
+          "digitalId",
+          "title",
+          "memberCount",
+          "type",
+          "id",
+          "userStatus",
+          "podStatus",
+          "status",
+          "owner",
+          "settings"
         ]
       },
       "PalAppPodMember": {
