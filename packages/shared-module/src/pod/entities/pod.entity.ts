@@ -2,9 +2,11 @@ import { Prop, Schema } from "@nestjs/mongoose";
 import { ApiProperty } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
+  IsArray,
   IsEnum,
   IsNotEmpty,
   IsNumber,
+  IsOptional,
   IsString,
   ValidateNested,
 } from "class-validator";
@@ -84,4 +86,19 @@ export class PodBaseDoc extends MongoBaseDoc {
     required: true,
   })
   settings!: PodSetting;
+
+  /**
+   * 成员头像
+   */
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  @Prop({ type: [String], default: [] })
+  @ApiProperty({
+    type: [String],
+    description: "存储当前泡泡屋内按照加入顺序的前9个人的头像地址",
+    required: false,
+    example: ["https://xxx", "https://xxxx"],
+  })
+  memberThumbnail?: string[];
 }

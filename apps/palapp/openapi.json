@@ -1,5 +1,5 @@
 {
-  "hash": "b807400ed1565564a0cb9fcd445aba93693b6b49ced7afd6fb003beaac0959a6",
+  "hash": "3af7a2827d57171fadc044b1fe9d1c3b91267b44595875869562bee7561909c8",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -10338,6 +10338,17 @@
             "description": "已加入的成员数量",
             "minimum": 1,
             "default": 1
+          },
+          "memberThumbnail": {
+            "description": "存储当前泡泡屋内按照加入顺序的前9个人的头像地址",
+            "example": [
+              "https://xxx",
+              "https://xxxx"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "type": {
             "$ref": "#/components/schemas/PodType"

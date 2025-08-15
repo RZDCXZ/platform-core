@@ -104,6 +104,7 @@ export class PalAppPod extends IntersectionType(PalAppPodDoc, MongoEntity) {
     palAppPod.digitalId = pod.digitalId;
     palAppPod.id = pod.id;
     palAppPod.memberCount = pod.memberCount;
+    palAppPod.memberThumbnail = pod.memberThumbnail;
     palAppPod.owner = pod.owner
       ? PalAppVirtualDevice.transToInstance(pod.owner)
       : undefined;

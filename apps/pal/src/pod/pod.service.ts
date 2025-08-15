@@ -61,6 +61,7 @@ export class PodService {
         pod = new this.podModel({
           ...baseData,
           digitalId,
+          memberThumbnail: owner.avatar ? [owner.avatar] : [],
         });
         await pod.save();
         break;
@@ -307,6 +308,43 @@ export class PodService {
           new: true,
         },
       )
+      .exec();
+  }
+
+  async updateMemberThumbnail(
+    searchCriteria: string,
+  ): Promise<PodDocument | null> {
+    // 获取 Pod
+    const pod = await this.getByIdOrDigitalld(searchCriteria);
+    if (!pod) {
+      throw new NotFoundException({
+        code: errCodes.POD_NOT_FOUND,
+        message: `Pod ${searchCriteria} not found.`,
+        details: [
+          {
+            field: "searchCriteria",
+            message: `Pod ${searchCriteria} not found.`,
+          },
+        ],
+      });
+    }
+
+    // 查询所有已加入的成员，按加入时间排序，取前9个
+    const members = await this.podMemberModel
+      .find({ pod: pod.id, status: MemberStatus.JOINED })
+      .populate("virtualDevice")
+      .sort({ joinAt: 1 })
+      .limit(9)
+      .exec();
+
+    // 提取成员头像
+    const memberThumbnail = members
+      .map((member) => member.virtualDevice?.avatar)
+      .filter(Boolean); // 过滤掉空值
+
+    // 更新 Pod 的 memberThumbnail 字段
+    return await this.podModel
+      .findByIdAndUpdate(pod.id, { memberThumbnail }, { new: true })
       .exec();
   }
 }

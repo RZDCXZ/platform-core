@@ -128,6 +128,7 @@ export class PodMemberService {
     const member = await this.podMemberModel.findByIdAndDelete(id).exec();
     if (member) {
       await this.podService.updateMemberCount(member.pod.id);
+      await this.podService.updateMemberThumbnail(member.pod.id);
     }
     return member;
   }
@@ -210,6 +211,7 @@ export class PodMemberService {
     }
     await member.save();
     const pod = await this.podService.updateMemberCount(member.pod.id);
+    await this.podService.updateMemberThumbnail(member.pod.id);
     member.pod = pod;
     return member;
   }
