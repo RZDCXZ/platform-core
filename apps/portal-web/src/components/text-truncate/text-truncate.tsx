@@ -21,7 +21,7 @@ function TextTruncate({
   maxLength,
   suffix = "...",
   className,
-  lines = 2, // 默认超出两行省略并显示tooltip
+  lines = 2, // 默认超出两行省略并显示tooltip(最多支持6行)
   ...props
 }: TextTruncateProps) {
   const contentRef = useRef<HTMLDivElement>(null);
@@ -72,16 +72,20 @@ function TextTruncate({
   }
 
   // 处理多行省略模式
+  // tailwind是静态解析的，不能使用动态类名，所以需要显式列出常用的 line-clamp 类名，确保它们被包含在最终的 CSS 中
+  const getLineClampClass = () => {
+    if (lines === 1) return "overflow-hidden text-ellipsis whitespace-nowrap";
+    if (lines === 2) return "line-clamp-2 whitespace-normal break-words";
+    if (lines === 3) return "line-clamp-3 whitespace-normal break-words";
+    if (lines === 4) return "line-clamp-4 whitespace-normal break-words";
+    if (lines === 5) return "line-clamp-5 whitespace-normal break-words";
+    if (lines === 6) return "line-clamp-6 whitespace-normal break-words";
+  };
+
   const content = (
     <div
       ref={contentRef}
-      className={cn(
-        lines === 1
-          ? "overflow-hidden text-ellipsis whitespace-nowrap"
-          : `line-clamp-${lines} whitespace-normal break-words`,
-        "text-sm",
-        className,
-      )}
+      className={cn(getLineClampClass(), "text-sm", className)}
       {...props}
     >
       {text}
