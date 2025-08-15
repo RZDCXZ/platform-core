@@ -3367,6 +3367,10 @@ export type Pod = {
      */
     settings: (PodSetting);
     /**
+     * 存储当前泡泡屋内按照加入顺序的前9个人的头像地址
+     */
+    memberThumbnail?: Array<(string)>;
+    /**
      * Entity id
      */
     id: string;
@@ -11697,6 +11701,18 @@ export type SetPodOwnerData = {
 export type SetPodOwnerResponse = (Pod | unknown | void);
 
 export type SetPodOwnerError = unknown;
+
+export type UpdateMemberThumbnailData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type UpdateMemberThumbnailResponse = (Pod | {
+    [key: string]: unknown;
+});
+
+export type UpdateMemberThumbnailError = unknown;
 
 export type CreatePodMemberData = {
     body: CreatePodMemberDto;

@@ -1486,6 +1486,10 @@ export type PalAppPod = {
      * 已加入的成员数量
      */
     memberCount: number;
+    /**
+     * 存储当前泡泡屋内按照加入顺序的前9个人的头像地址
+     */
+    memberThumbnail?: Array<(string)>;
     type: PodType;
     /**
      * Entity id

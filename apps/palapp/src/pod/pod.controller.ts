@@ -35,6 +35,7 @@ import { PalAppPodMember } from "./entities/pod-member.entity";
 import { PodService } from "./pod.service";
 import { PodOwnershipGuard } from "./pod-ownership.guard";
 import { PalAppVirtualDevice } from "src/virtual-device";
+import { Response } from "express";
 
 @ApiTags("pods")
 @ApiBearerAuth()
@@ -68,11 +69,17 @@ export class PodController {
     type: [PalAppPod],
   })
   @Get("pods")
-  list(
+  async list(
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Query() query: PalAppListPodsQuery,
+    @Res() res: Response,
   ) {
-    return this.podService.listPods(virtualDeviceId, query);
+    const { count, list } = await this.podService.listPods(
+      virtualDeviceId,
+      query,
+    );
+    res.set({ "X-Total-Count": count.toString() }).json(list);
+    return list;
   }
 
   /**
@@ -100,12 +107,19 @@ export class PodController {
     type: [PalAppPodMember],
   })
   @Get("pods/:searchCriteria/members")
-  listMembers(
+  async listMembers(
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Param("searchCriteria") searchCriteria: string,
     @Query() query: PalAppListPodMembersQuery,
+    @Res() res: Response,
   ) {
-    return this.podService.listPodMembers(virtualDeviceId, searchCriteria, query);
+    const { count, list } = await this.podService.listPodMembers(
+      virtualDeviceId,
+      searchCriteria,
+      query,
+    )
+    res.set({ "X-Total-Count": count.toString() }).json(list);
+    return list;
   }
 
   /**

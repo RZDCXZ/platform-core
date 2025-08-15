@@ -1,5 +1,5 @@
 {
-  "hash": "c4133db85697ac08feb2960f51b587eb65d2c7280eec1eb69681502bd41c091c",
+  "hash": "edf63aa3fc816273ccc5df66ed8b16c6c552d18d34d12eb586f598abf0c06799",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -18639,7 +18639,7 @@
         },
         "responses": {
           "200": {
-            "description": "设置群主成功",
+            "description": "Pod owner set successfully",
             "content": {
               "application/json": {
                 "schema": {
@@ -18652,7 +18652,54 @@
             "description": ""
           },
           "204": {
-            "description": "新拥有者已是群主，无需变更"
+            "description": "New owner is already the pod owner, no change needed"
+          }
+        },
+        "tags": [
+          "pods"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/pods/{searchCriteria}/@updateMemberThumbnail": {
+      "post": {
+        "operationId": "updateMemberThumbnail",
+        "summary": "",
+        "description": "Update Member Thumbnail",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pod member thumbnail updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pod"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -27715,6 +27762,17 @@
                 "$ref": "#/components/schemas/PodSetting"
               }
             ]
+          },
+          "memberThumbnail": {
+            "description": "存储当前泡泡屋内按照加入顺序的前9个人的头像地址",
+            "example": [
+              "https://xxx",
+              "https://xxxx"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "id": {
             "type": "string",

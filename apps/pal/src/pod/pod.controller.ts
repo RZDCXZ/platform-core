@@ -123,12 +123,13 @@ export class PodController {
   async deletePod(@Param("searchCriteria") searchCriteria: string) {
     await this.podService.deleteByIdOrDigitalld(searchCriteria);
   }
+
   /**
    * Set Pod Owner
    */
   @ApiOperation({ operationId: "setPodOwner" })
-  @ApiOkResponse({ description: "设置群主成功", type: Pod })
-  @ApiNoContentResponse({ description: "新拥有者已是群主，无需变更" })
+  @ApiOkResponse({ description: "Pod owner set successfully", type: Pod })
+  @ApiNoContentResponse({ description: "New owner is already the pod owner, no change needed" })
   @Post(":searchCriteria/@setOwner")
   async setPodOwner(
     @Param("searchCriteria") searchCriteria: string,
@@ -143,5 +144,18 @@ export class PodController {
       return res.status(HttpStatus.NO_CONTENT).send();
     }
     return res.json(pod);
+  }
+
+  /**
+   * Update Member Thumbnail
+   */
+  @ApiOperation({ operationId: "updateMemberThumbnail" })
+  @ApiOkResponse({
+    description: "Pod member thumbnail updated successfully",
+    type: Pod,
+  })
+  @Post(":searchCriteria/@updateMemberThumbnail")
+  async updateMemberThumbnail(@Param("searchCriteria") searchCriteria: string) {
+    return this.podService.updateMemberThumbnail(searchCriteria);
   }
 }

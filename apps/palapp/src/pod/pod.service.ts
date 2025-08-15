@@ -44,6 +44,7 @@ import {
 } from "./entities/pod-member.entity";
 import { errCodes } from "../common/err-code";
 import { PalAppVirtualDevice } from "src/virtual-device";
+import { MemberRole } from "@repo/shared-module/pod/entities/enums";
 
 @Injectable()
 export class PodService {
@@ -195,6 +196,21 @@ export class PodService {
     }
 
     const member = podMembers[0];
+
+    // 判断成员是否为群主，如果是群主不能退群
+    if (member.role === MemberRole.OWNER) {
+      throw new PreconditionFailedException({
+        code: errCodes.POD_OWNER_NOT_LEAVEPOD,
+        message: `Pod owner not leave pod ${searchCriteria}.`,
+        details: [
+          {
+            field: "virtualDeviceId",
+            message: `Pod owner not leave pod ${searchCriteria}.`,
+          },
+        ],
+      });
+    }
+
     await deletePodMember({
       path: { memberId: member.id },
     });
@@ -329,6 +345,19 @@ export class PodService {
       searchCriteria,
       memberId,
     );
+
+    if (virtualDeviceId !== podMember.virtualDevice.id) {
+      throw new UnauthorizedException({
+        code: errCodes.NOT_POD_MEMBER,
+        message: `Pod member ${virtualDeviceId} does not belong to current user.`,
+        details: [
+          {
+            field: "virtualDeviceId",
+            message: `Pod member ${virtualDeviceId} does not belong to current user.`,
+          },
+        ],
+      });
+    }
 
     const { data: updatedMember } = await updatePodMember({
       path: { memberId },
