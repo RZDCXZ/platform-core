@@ -1,6 +1,6 @@
 "use client";
 
-import { DataTable } from "@/components/data-table-v2";
+import { ControlledDataTable } from "@/components/data-table";
 import { cn } from "@/lib/utils";
 
 import { usePartnerProfile } from "./use-partner-profile";
@@ -28,7 +28,7 @@ function UserTable({ className }: UserTableProps) {
   return (
     <div className={cn("flex h-full min-h-0 flex-col", className)}>
       <div className="flex-1 overflow-auto">
-        <DataTable
+        <ControlledDataTable
           columns={userColumns}
           data={users}
           loading={false}
