@@ -3,7 +3,7 @@
 import { Eye, PenLine, Trash2 } from "lucide-react";
 import Link from "next/link";
 
-import { createColumnHelper } from "@/components/data-table-v2";
+import { createColumnHelper } from "@/components/data-table";
 import { PermissionGuard } from "@/components/permission-guard";
 import { SmartTagList } from "@/components/smart-tag-list";
 import { Button } from "@/components/ui/button";
