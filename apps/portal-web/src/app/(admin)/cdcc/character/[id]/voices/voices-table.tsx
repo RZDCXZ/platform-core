@@ -14,21 +14,18 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { stringToSortingState } from "@/helpers/search";
-import { usePermission } from "@/hooks/use-permission";
-import { permissions } from "@/lib/route";
 
 import { BatchShelfDialog } from "./batch-shelf-dialog";
 import { ShelfDialog } from "./shelf-dialog";
 import { SortList } from "./sort-list";
 import { useVoice } from "./use-voices";
-import { getVoiceColumns } from "./voices-columns";
+import { useVoiceColumns } from "./voices-columns";
 import { VoiceDetailDialog } from "./voices-detail-dialog";
 import { VoiceToolbar } from "./voices-toolbar";
 
 function VoiceTable() {
   const {
     voices,
-    showAccessPolicyOperation,
     handlePageChange,
     handleSortChange,
     sorting,
@@ -43,19 +40,10 @@ function VoiceTable() {
     resetSortList,
     voiceDetail,
     showDetailDialog,
-    showVoiceDetail,
-    hideVoiceDetail
+    hideVoiceDetail,
   } = useVoice();
 
-  const { hasPermission } = usePermission({
-    requiredPermissions: [permissions.cdcc.publish],
-  });
-
-  const voiceColumns = getVoiceColumns({
-    onSetPolicy: hasPermission ? showAccessPolicyOperation : undefined,
-    canPublish: hasPermission,
-    onShowDetail: showVoiceDetail,
-  });
+  const voiceColumns = useVoiceColumns();
 
   return (
     <>

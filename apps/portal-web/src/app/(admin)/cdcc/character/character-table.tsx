@@ -4,7 +4,7 @@ import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
-import { characterColumns } from "./character-columns";
+import { useCharacterColumns } from "./character-columns";
 import { CharacterDetailDialog } from "./character-detail-dialog";
 import { CharacterTableToolbar } from "./character-table-toolbar";
 import { useCharacters } from "./use-character";
@@ -18,13 +18,12 @@ function CharacterTable() {
     pageIndex,
     pageSize,
     total,
-    showCharacterDetail,
     hideCharacterDetail,
     characterDetail,
     showDetailDialog,
   } = useCharacters();
 
-  const columns = characterColumns({ onShowDetail: showCharacterDetail });
+  const columns = useCharacterColumns();
 
   return (
     <>

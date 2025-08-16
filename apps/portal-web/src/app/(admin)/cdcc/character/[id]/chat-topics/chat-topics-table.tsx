@@ -14,11 +14,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { stringToSortingState } from "@/helpers/search";
-import { usePermission } from "@/hooks/use-permission";
-import { permissions } from "@/lib/route";
 
 import { BatchShelfDialog } from "./batch-shelf-dialog";
-import { getChatTopicColumns } from "./chat-topics-columns";
+import { useChatTopicColumns } from "./chat-topics-columns";
 import { ChatTopicDetailDialog } from "./chat-topics-detail-dialog";
 import { ChatTopicToolbar } from "./chat-topics-toolbar";
 import { ShelfDialog } from "./shelf-dialog";
@@ -28,7 +26,6 @@ import { useChatTopic } from "./use-chat-topics";
 function ChatTopicTable() {
   const {
     chatTopics,
-    showAccessPolicyOperation,
     handlePageChange,
     handleSortChange,
     handleSetDisplayOrder,
@@ -43,19 +40,10 @@ function ChatTopicTable() {
     showBatchShelfDialog,
     chatTopicDetail,
     showDetailDialog,
-    showChatTopicDetail,
     hideChatTopicDetail,
   } = useChatTopic();
 
-  const { hasPermission } = usePermission({
-    requiredPermissions: [permissions.cdcc.publish],
-  });
-
-  const chatTopicColumns = getChatTopicColumns({
-    onSetPolicy: hasPermission ? showAccessPolicyOperation : undefined,
-    canPublish: hasPermission,
-    onShowDetail: showChatTopicDetail,
-  });
+  const chatTopicColumns = useChatTopicColumns();
 
   return (
     <>
