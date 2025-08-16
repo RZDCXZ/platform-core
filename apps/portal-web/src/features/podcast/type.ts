@@ -1,3 +1,4 @@
+import { AccessPolicyListResult } from "../access-policy";
 import { TunedLLM } from "../character";
 
 export interface DateTimeRange {
@@ -18,6 +19,7 @@ export interface listPodcastQuery {
   description_like?: string;
   id?: Array<string>;
   openTime?: DateTimeRange;
+  status?: string;
   title?: string;
   title_like?: string;
   updateAt_gt?: Date;
@@ -67,6 +69,10 @@ export interface Podcast {
   createBy?: string;
   updateBy?: string;
   tunedLLM?: TunedLLM;
+}
+
+export interface PodcastWithAccessPolicy extends Podcast {
+  accessPolicies?: AccessPolicyListResult[];
 }
 
 export interface CreatePodcastDto {

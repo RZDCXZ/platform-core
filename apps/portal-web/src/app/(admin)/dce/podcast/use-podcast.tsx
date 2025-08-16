@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { UpdateFieldDto } from "@/components/data-table";
 import { useAuthContext } from "@/contexts/auth";
 import { type TunedLLM } from "@/features/character";
-import type { Podcast } from "@/features/podcast";
+import type { PodcastWithAccessPolicy } from "@/features/podcast";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
@@ -21,7 +21,7 @@ interface HookProp {
   sorting?: string;
   total: number;
   tunedLlms?: TunedLLM[];
-  podcasts: Podcast[];
+  podcasts: PodcastWithAccessPolicy[];
   currentTab: string;
 }
 
@@ -45,6 +45,11 @@ const useHook = ({
   const [canEdit, setCanEdit] = useState<boolean>(false);
   const [canView, setCanView] = useState<boolean>(false);
   const [canDelete, setCanDelete] = useState<boolean>(false);
+  const [canShelf, setCanShelf] = useState<boolean>(false);
+  const [showShelfDrawer, setShowShelfDrawer] = useState(false);
+  const [shelfPodcast, setShelfPodcast] = useState<
+    PodcastWithAccessPolicy | undefined
+  >(undefined);
 
   const {
     filterForm,
@@ -115,6 +120,18 @@ const useHook = ({
     setShowDeleteModal(true);
   };
 
+  const handleShowShelfDrawer = (
+    show: boolean,
+    podcast?: PodcastWithAccessPolicy,
+  ) => {
+    setShowShelfDrawer(show);
+    if (show && podcast) {
+      setShelfPodcast(podcast);
+    } else {
+      setShelfPodcast(undefined);
+    }
+  };
+
   const {
     state: { user },
   } = useAuthContext();
@@ -135,6 +152,11 @@ const useHook = ({
       userPermissions: user?.permissions || [],
     });
     setCanDelete(deletePermission);
+    const shelfPermission = checkPermission({
+      requiredPermissions: [permissions.dce.shelf],
+      userPermissions: user?.permissions || [],
+    });
+    setCanShelf(shelfPermission);
   }, [user?.permissions]);
 
   return {
@@ -156,6 +178,10 @@ const useHook = ({
     canEdit,
     canView,
     canDelete,
+    canShelf,
+    showShelfDrawer,
+    shelfPodcast,
+    handleShowShelfDrawer,
     tunedLlmOptions,
     filterForm,
     handleSearch,

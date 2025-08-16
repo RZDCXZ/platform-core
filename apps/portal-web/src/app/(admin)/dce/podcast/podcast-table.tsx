@@ -21,9 +21,11 @@ export function PodcastTable() {
     total,
     canEdit,
     canDelete,
+    canShelf,
     tunedLlmOptions,
     handleUpdate,
     handleDeletePodcast,
+    handleShowShelfDrawer,
     currentTab,
   } = usePodcast();
 
@@ -33,10 +35,20 @@ export function PodcastTable() {
         tunedLlmOptions,
         handleUpdate,
         handleDeletePodcast,
+        handleShowShelfDrawer,
         canEdit,
         canDelete,
+        canShelf,
       }),
-    [tunedLlmOptions, canEdit, canDelete, handleUpdate, handleDeletePodcast],
+    [
+      tunedLlmOptions,
+      canEdit,
+      canDelete,
+      canShelf,
+      handleUpdate,
+      handleDeletePodcast,
+      handleShowShelfDrawer,
+    ],
   );
 
   const columnVisibility = useMemo(() => {

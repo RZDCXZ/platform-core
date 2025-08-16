@@ -7,10 +7,11 @@ import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { type SearchParamsType } from "@/types/search";
 
-import { listAllPodcasts, listAllTunedLlm } from "./action";
+import { listPodcastsWithAccessPolicies, listAllTunedLlm } from "./action";
 import { CreatePodcastModal } from "./create-podcast";
 import { DeletePodcastModal } from "./delete-podcast";
 import { PodcastSearchBar } from "./podcast-search";
+import { PodcastShelf } from "./podcast-shelf";
 import { PodcastTable } from "./podcast-table";
 import { PodcastProvider } from "./use-podcast";
 
@@ -54,7 +55,9 @@ export default async function PodcastPage(props: {
   const searchParams = await props.searchParams;
   const currentTab = (searchParams.tab as string) || "base-info";
 
-  const podcastRes = await listAllPodcasts(toQuery(searchParams));
+  const podcastRes = await listPodcastsWithAccessPolicies(
+    toQuery(searchParams),
+  );
   const tunedLlms = (await listAllTunedLlm({})).data ?? [];
 
   return (
@@ -90,6 +93,7 @@ export default async function PodcastPage(props: {
           <PodcastTable />
           <CreatePodcastModal />
           <DeletePodcastModal />
+          <PodcastShelf />
         </div>
       </PodcastProvider>
     </div>

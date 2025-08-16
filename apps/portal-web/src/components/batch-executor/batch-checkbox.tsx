@@ -9,6 +9,7 @@ import { Loading } from "@/components/loading";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Sheet,
   SheetContent,
@@ -37,6 +38,7 @@ export interface BatchCheckboxProps<T extends BatchCheckboxItem, R>
   onCompleted?: () => void;
   readOnly?: boolean; // 是否只读，true 时不允许执行
   canCheckAll?: boolean; // 是否允许全选
+  multiple?: boolean; // 是否支持多选，false 时使用单选模式
   onSearch?: (keywords: string) => void;
   loading?: boolean;
   submitButtonText?: string;
@@ -57,6 +59,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
   cancelButtonText = "取消",
   readOnly = false,
   canCheckAll = true,
+  multiple = true,
 }: BatchCheckboxProps<T, R>) {
   const [keywords, setKeywords] = useState<string>("");
   const [checkedOptions, setCheckedOptions] = useState<string[]>([]);
@@ -64,9 +67,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
   useEffect(() => {
     // 初始化时设置已选中的选项
     setCheckedOptions(
-      items
-        .filter((item) => item.checked)
-        .map((item) => item.value)
+      items.filter((item) => item.checked).map((item) => item.value),
     );
   }, [items]);
 
@@ -145,7 +146,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
             />
           </div>
 
-          {!readOnly && canCheckAll && (
+          {!readOnly && canCheckAll && multiple && (
             <div className="flex flex-nowrap items-center gap-2 px-4 pt-5">
               <Checkbox
                 className="!ring-0"
@@ -168,44 +169,95 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
             {(loading || processing) && (
               <Loading className="bg-background/60 absolute inset-0 z-50 flex items-center justify-center" />
             )}
-            <div className="flex flex-col gap-6">
-              {items.map((item) => (
-                <div
-                  className="flex flex-nowrap items-center gap-2"
-                  key={item.value}
-                >
-                  <Checkbox
-                    checked={
-                      checkedOptions.findIndex(
-                        (val) => String(val) === String(item.value),
-                      ) >= 0
-                    }
-                    color="primary"
-                    onCheckedChange={(checked) => {
-                      if (readOnly || processing) {
-                        return;
+            {multiple ? (
+              <div className="flex flex-col gap-6">
+                {items.map((item) => (
+                  <div
+                    className="flex flex-nowrap items-center gap-2"
+                    key={item.value}
+                  >
+                    <Checkbox
+                      checked={
+                        checkedOptions.findIndex(
+                          (val) => String(val) === String(item.value),
+                        ) >= 0
                       }
-                      if (checked) {
-                        setCheckedOptions([
-                          ...checkedOptions,
-                          String(item.value),
-                        ]);
-                      } else {
-                        setCheckedOptions(
-                          checkedOptions.filter(
-                            (val) => String(val) !== String(item.value),
-                          ),
-                        );
-                      }
-                    }}
-                    id={`batch-checkbox-${item.value}`}
-                  />
-                  <Label htmlFor={`batch-checkbox-${item.value}`}>
-                    {item.label}
-                  </Label>
-                </div>
-              ))}
-            </div>
+                      color="primary"
+                      onCheckedChange={(checked) => {
+                        if (readOnly || processing) {
+                          return;
+                        }
+                        if (checked) {
+                          setCheckedOptions([
+                            ...checkedOptions,
+                            String(item.value),
+                          ]);
+                        } else {
+                          setCheckedOptions(
+                            checkedOptions.filter(
+                              (val) => String(val) !== String(item.value),
+                            ),
+                          );
+                        }
+                      }}
+                      id={`batch-checkbox-${item.value}`}
+                    />
+                    <Label htmlFor={`batch-checkbox-${item.value}`}>
+                      {item.label}
+                    </Label>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <RadioGroup
+                value={checkedOptions[0] || ""}
+                onValueChange={(value) => {
+                  if (readOnly || processing) {
+                    return;
+                  }
+                  setCheckedOptions(value ? [value] : []);
+                }}
+                className="gap-6"
+              >
+                {items.map((item) => {
+                  const isSelected = checkedOptions[0] === String(item.value);
+
+                  return (
+                    <div
+                      className="flex flex-nowrap items-center gap-2"
+                      key={item.value}
+                    >
+                      <RadioGroupItem
+                        value={String(item.value)}
+                        id={`batch-radio-${item.value}`}
+                      />
+                      <Label
+                        htmlFor={`batch-radio-${item.value}`}
+                        className="flex-1"
+                      >
+                        {item.label}
+                      </Label>
+                      {isSelected && (
+                        <button
+                          type="button"
+                          className="cursor-pointer rounded p-0.5"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            if (!readOnly && !processing) {
+                              setCheckedOptions([]);
+                            }
+                          }}
+                          aria-label="取消选择"
+                        >
+                          <X size={14} className="text-gray-500" />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </RadioGroup>
+            )}
           </div>
           <SheetFooter className="border-border border-t px-5 py-3">
             <div className="flex justify-end gap-2">

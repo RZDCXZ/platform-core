@@ -11,31 +11,39 @@ import {
 } from "@/components/data-table";
 import { EditableCellTimeRangePicker } from "@/components/data-table/editable-cells/editable-cell-time-range-picker";
 import { FilePreview } from "@/components/file-preview";
+import { SmartTagList } from "@/components/smart-tag-list";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
-import type { Podcast } from "@/features/podcast";
+import type { PodcastWithAccessPolicy } from "@/features/podcast";
 import { PresetLabelKey } from "@/features/resource-label";
 
 import { editPodcastSchema, timeRangeSchema } from "./schema";
 
-const columnHelper = createColumnHelper<Podcast>();
+const columnHelper = createColumnHelper<PodcastWithAccessPolicy>();
 
 export const getPodcastColumns = ({
   tunedLlmOptions = [],
   handleUpdate,
   handleDeletePodcast,
+  handleShowShelfDrawer,
   canDelete,
   canEdit,
+  canShelf,
 }: {
   tunedLlmOptions: { label: string; value: string }[];
   handleUpdate: (props: UpdateFieldDto) => void;
   handleDeletePodcast: (podcastId: string, podcastTitle: string) => void;
+  handleShowShelfDrawer: (
+    show: boolean,
+    podcast?: PodcastWithAccessPolicy,
+  ) => void;
   canDelete: boolean;
   canEdit: boolean;
+  canShelf: boolean;
 }) => {
   const columns = [
     columnHelper.accessor("title", {
@@ -179,7 +187,31 @@ export const getPodcastColumns = ({
         />
       ),
     }),
-    ...(canEdit || canDelete
+    columnHelper.display({
+      id: "characters",
+      header: "已上架于角色",
+      meta: { tabs: ["base-info"] },
+      cell: ({ row }) => {
+        if (Array.isArray(row.original.accessPolicies)) {
+          const policies = row.original.accessPolicies;
+          return policies.length > 0 ? (
+            <div className="w-60">
+              <SmartTagList
+                tags={policies.map((item, index) => ({
+                  value: item.id || index,
+                  label: item.character?.name || item.scope,
+                  color: "#00a4da",
+                }))}
+                renderType="tag"
+                className="w-full"
+              />
+            </div>
+          ) : null;
+        }
+        return null;
+      },
+    }),
+    ...(canEdit || canDelete || canShelf
       ? [
           columnHelper.display({
             id: "actions-base",
@@ -188,10 +220,16 @@ export const getPodcastColumns = ({
             meta: { fixed: "right", tabs: ["base-info"] },
             cell: ({ row }) => (
               <div className="inline-flex w-fit space-x-3">
-                {canEdit && (
+                {canShelf && (
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <ShoppingCart className="cursor-pointer" size={16} />
+                      <ShoppingCart
+                        className="cursor-pointer"
+                        size={16}
+                        onClick={() =>
+                          handleShowShelfDrawer(true, row.original)
+                        }
+                      />
                     </TooltipTrigger>
                     <TooltipContent>上架于角色</TooltipContent>
                   </Tooltip>
