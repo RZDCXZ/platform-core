@@ -43,7 +43,6 @@ export const getResourcePolicyColumns = ({
     header: "合作伙伴",
     minSize: 216,
     maxSize: 400,
-    grow: true,
     cell: ({ row }) => {
       const partner = row.original.partner;
       const partnerName = partner?.name || "--";
@@ -71,7 +70,6 @@ export const getResourcePolicyColumns = ({
     header: "资源",
     minSize: 216,
     maxSize: 400,
-    grow: true,
     cell: ({ row }) => {
       const { resource, title } = row.original;
 
