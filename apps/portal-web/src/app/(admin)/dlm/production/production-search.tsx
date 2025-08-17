@@ -11,7 +11,7 @@ function ProductionSearchBar() {
     mfrOptions,
     sellerOptions,
     seriesOptions,
-    productOptions,
+    productSearchOptions,
     reset,
     handleSearch,
   } = useProduction();
@@ -65,7 +65,7 @@ function ProductionSearchBar() {
         <FormCombobox
           control={filterForm.control}
           name="sku"
-          options={productOptions}
+          options={productSearchOptions}
           placeholder="请选择"
           allowClear
           classNames="border-0 p-0"
