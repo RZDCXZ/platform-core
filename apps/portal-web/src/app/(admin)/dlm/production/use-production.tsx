@@ -86,6 +86,11 @@ const useHook = ({
     [products],
   );
 
+  const productSearchOptions = useMemo(
+    () => products.map((item) => ({ label: item.name, value: item.sku })),
+    [products],
+  );
+
   const skuProductMap = useMemo(
     () =>
       products.reduce(
@@ -221,6 +226,7 @@ const useHook = ({
     sellerOptions,
     seriesOptions,
     productOptions,
+    productSearchOptions,
     skuProductMap,
     deviceGenRecords,
     pageSize,

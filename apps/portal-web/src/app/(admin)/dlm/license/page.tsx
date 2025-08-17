@@ -28,7 +28,7 @@ const toQuery = (
     : searchParams.sort;
   return {
     offset,
-    limit,
+    limit: limit || 20, // 默认每页20条
     ...searchParams,
     partnerId,
     sort: (sort as ListLicenseImportRecordQuery["sort"]) || "-createAt", // 默认按创建时间倒序排序
@@ -66,7 +66,7 @@ export default async function LicensePage(props: {
       <LisenceProvider
         licenseRecords={licenseRecordsResp.data?.result || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
-        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         partnerId={partner.id}
         sorting={
           lodash.isArray(searchParams.sort)

@@ -19,7 +19,7 @@ export const toQuery = (
 
   return {
     offset,
-    limit,
+    limit: limit || 20, // 默认每页20条
     sort: (searchParams.sort ??
       "-createAt") as ListDeviceGenRecordsQuery["sort"],
     mfrId: mfrId ? (lodash.isArray(mfrId) ? mfrId : [mfrId]) : mfrIds,

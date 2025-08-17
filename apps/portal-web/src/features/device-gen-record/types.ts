@@ -18,6 +18,7 @@ export interface DeviceGenRecord {
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
+  guaranteeDays?: number;
 }
 
 export interface ListDeviceGenRecordsQuery {
