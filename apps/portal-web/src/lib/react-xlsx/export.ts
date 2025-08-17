@@ -2,7 +2,7 @@
 import { lodash } from "@repo/ts-utils/lodash";
 import { useCallback, useState } from "react";
 
-import { MAX_TABLE_RECORDS } from "src/config";
+// import { MAX_TABLE_RECORDS } from "src/config";
 import { writeXlsx } from "src/lib/xlsx";
 
 export interface ApiResult<T> {
@@ -62,7 +62,8 @@ export const useExport = <K extends object, T extends object = object>(
         if (data) {
           result = result.concat(data);
         }
-        const _total = Math.min(MAX_TABLE_RECORDS, totalCount);
+        // const _total = Math.min(MAX_TABLE_RECORDS, totalCount);
+        const _total = totalCount;
         setProgress(Math.floor((page * pageSize * 100) / _total));
         setTotal(_total);
 
