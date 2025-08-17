@@ -53,10 +53,10 @@ export const getProductionColumns = ({
     minSize: 100,
     maxSize: 200,
   }),
-  // columnHelper.accessor((row) => row.product?.guaranteeDays ?? 0, {
-  //   id: "guaranteeDays",
-  //   header: "保修天数",
-  // }),
+  columnHelper.accessor((row) => row?.guaranteeDays ?? "--", {
+    id: "guaranteeDays",
+    header: "保修天数",
+  }),
   columnHelper.accessor((row) => (row.createAt ? ymdhms(row.createAt) : "--"), {
     id: "createAt",
     header: "生成时间",
