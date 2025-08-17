@@ -133,6 +133,15 @@ export const cookPortalWebsiteConfig = async () => {
       runParams: "/rpc/resource-policy",
       showInList: true,
     },
+    {
+      icon: faker.image.avatar(),
+      name: "消息与推送管理",
+      notes: "Message Push Management",
+      appId: "com.haivivi.message_push_management",
+      appPermId: "hvv.mpm",
+      runParams: "/mpm/message",
+      showInList: true,
+    },
   ];
 
   await upsertPortalAppList({

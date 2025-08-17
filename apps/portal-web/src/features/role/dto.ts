@@ -58,6 +58,10 @@ export const ptAppTextList = [
     value: "hvv.rpc",
     text: "资源访问策略配置",
   },
+  {
+    value: "hvv.mpm",
+    text: "消息与推送管理",
+  },
 ];
 
 /**

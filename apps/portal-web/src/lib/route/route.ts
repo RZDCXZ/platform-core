@@ -488,6 +488,37 @@ export const routes = {
         },
       },
     },
+    // 消息与推送管理
+    mpm: {
+      index: {
+        path: "/mpm/message",
+        permissions: [permissions.mpm.message.view],
+      },
+      message: {
+        index: {
+          path: "/mpm/message",
+          permissions: [permissions.mpm.message.view],
+        },
+        create: {
+          path: "/mpm/message/create",
+          permissions: [permissions.mpm.message.create],
+        },
+        edit: {
+          path: (id: string) => `/mpm/message/${id}/edit`,
+          permissions: [permissions.mpm.message.edit],
+        },
+        delete: {
+          path: (id: string) => `/mpm/message/${id}/delete`,
+          permissions: [permissions.mpm.message.delete],
+        },
+      },
+      deliveryRecord: {
+        index: {
+          path: "/mpm/delivery-record",
+          permissions: [permissions.mpm.deliveryRecord.view],
+        },
+      },
+    },
   },
 };
 

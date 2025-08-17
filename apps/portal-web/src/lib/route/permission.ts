@@ -123,6 +123,18 @@ export const permissions = {
       sync: "rpc:resourcePolicy:sync",
     },
   },
+  // 消息与推送管理
+  mpm: {
+    message: {
+      view: "mpm:message:view",
+      create: "mpm:message:create",
+      edit: "mpm:message:edit",
+      delete: "mpm:message:delete",
+    },
+    deliveryRecord: {
+      view: "mpm:deliveryRecord:view",
+    },
+  },
 };
 
 // 定义权限所需的角色
@@ -283,6 +295,21 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.rpc.resourcePolicy.edit]: ["pt:hvv.rpc:admin"],
   [permissions.rpc.resourcePolicy.delete]: ["pt:hvv.rpc:admin"],
   [permissions.rpc.resourcePolicy.sync]: ["pt:hvv.rpc:admin"],
+
+  // 消息与推送管理
+  [permissions.mpm.message.view]: [
+    "pt:hvv.mpm:admin",
+    "pt:hvv.mpm:editor",
+    "pt:hvv.mpm:viewer",
+  ],
+  [permissions.mpm.message.create]: ["pt:hvv.mpm:admin"],
+  [permissions.mpm.message.edit]: ["pt:hvv.mpm:admin"],
+  [permissions.mpm.message.delete]: ["pt:hvv.mpm:admin"],
+  [permissions.mpm.deliveryRecord.view]: [
+    "pt:hvv.mpm:admin",
+    "pt:hvv.mpm:editor",
+    "pt:hvv.mpm:viewer",
+  ],
 };
 
 // 工具函数：根据角色列表获取权限列表

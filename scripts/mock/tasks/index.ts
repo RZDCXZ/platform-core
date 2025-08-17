@@ -394,14 +394,14 @@ export const taskList: TaskType[] = [
     name: "初始化 PUSH 短信签名",
     handle: cookSMSSignatures,
   },
-  // {
-  //   id: "init-push-messages",
-  //   name: "初始化 PUSH 消息",
-  //   handle: cookPushMessages,
-  // },
-  // {
-  //   id: "init-push-delivery-records",
-  //   name: "初始化 PUSH 投递记录",
-  //   handle: cookDeliveryRecords,
-  // },
+  {
+    id: "init-push-messages",
+    name: "初始化 PUSH 消息",
+    handle: cookPushMessages,
+  },
+  {
+    id: "init-push-delivery-records",
+    name: "初始化 PUSH 投递记录",
+    handle: cookDeliveryRecords,
+  },
 ];
