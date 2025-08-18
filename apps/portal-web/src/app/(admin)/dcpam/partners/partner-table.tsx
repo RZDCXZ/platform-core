@@ -2,7 +2,7 @@
 
 import React from "react";
 
-import { partnerColumns } from "@/app/(admin)/dcpam/partners/partner-columns";
+import { usePartnerColumns } from "@/app/(admin)/dcpam/partners/partner-columns";
 import { PartnerTopicTableToolbar } from "@/app/(admin)/dcpam/partners/partner-topic-table-toolbar.tsx";
 import { usePartners } from "@/app/(admin)/dcpam/partners/use-partners";
 import { NakedCard } from "@/components/card-container";
@@ -21,16 +21,14 @@ function PartnerTable() {
     pageSize,
     total,
     partnerDetail,
-    showPartnerDetail,
     hidePartnerDetail,
-    showDetailDialog
+    showDetailDialog,
   } = usePartners();
 
-  const columns = partnerColumns({ onShowDetail: showPartnerDetail });
+  const columns = usePartnerColumns();
 
   return (
     <>
-
       <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
         <div className="bg-card grow overflow-auto">
           <ControlledDataTable

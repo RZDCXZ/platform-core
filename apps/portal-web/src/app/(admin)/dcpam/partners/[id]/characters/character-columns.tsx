@@ -1,31 +1,35 @@
+"use client";
+
 import { Eye } from "lucide-react";
 
-import { createColumnHelper } from "@/components/data-table";
+import {
+  createColumnHelper,
+  TableActions,
+  type TableAction,
+} from "@/components/data-table";
 import { FilePreview } from "@/components/file-preview";
-import { PermissionGuard } from "@/components/permission-guard";
 import { SmartTagList } from "@/components/smart-tag-list";
 import { TextTruncate } from "@/components/text-truncate";
-import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import type {
-  Character,
-  CharacterWithResourcePolicy,
-} from "@/features/character";
-import { routes } from "@/lib/route";
+import type { CharacterWithResourcePolicy } from "@/features/character";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions, routes } from "@/lib/route";
+
+import { useCharacters } from "./use-characters";
 
 const columnHelper = createColumnHelper<CharacterWithResourcePolicy>();
-interface CharacterColumnsProps {
-  onShowDetail: (character: Character) => void;
-  onSetPolicy?: (character: CharacterWithResourcePolicy) => void;
-  isDisabled?: boolean;
-}
 
-export const getCharacterColumns = ({
-  onShowDetail,
-  onSetPolicy,
-  isDisabled,
-}: CharacterColumnsProps) => [
+export const useCharacterColumns = () => {
+  const {
+    setShowCharacterInfo,
+    setCharacterInfo,
+    showResourcePolicyOperation,
+  } = useCharacters();
+  const { hasPermission: canEdit } = usePermission({
+    requiredPermissions: [permissions.dcpam.edit],
+  });
+
+  return [
     columnHelper.accessor("name", {
       header: "角色",
       meta: {
@@ -82,12 +86,22 @@ export const getCharacterColumns = ({
       meta: {
         fixed: "right",
       },
-      cell: ({ row }) => (
-        <CharacterTableAction
-          character={row.original}
-          onShowDetail={onShowDetail}
-        />
-      ),
+      cell: ({ row }) => {
+        const actions: TableAction<CharacterWithResourcePolicy>[] = [
+          {
+            type: "button",
+            label: "详细信息",
+            icon: Eye,
+            permissions: routes.apps.dcpam.partner.character.view.permission,
+            handler: (character) => {
+              setShowCharacterInfo(true);
+              setCharacterInfo(character);
+            },
+          },
+        ];
+
+        return <TableActions actions={actions} data={row.original} />;
+      },
     }),
     columnHelper.accessor("resourcePolicy", {
       header: "已上架",
@@ -99,49 +113,12 @@ export const getCharacterColumns = ({
         <Switch
           checked={!!row.original.resourcePolicy}
           onCheckedChange={() => {
-            onSetPolicy?.(row.original);
+            showResourcePolicyOperation(row.original);
           }}
-          disabled={isDisabled}
+          disabled={!canEdit}
           className="data-[state=checked]:bg-primary/10 data-[state=checked]:border-primary data-[state=unchecked]:border-foreground/40 [&>span]:data-[state=checked]:bg-primary! [&>span]:data-[state=unchecked]:bg-foreground/40! data-[state=unchecked]:bg-foreground/10 cursor-pointer p-1 [&>span]:size-3"
         />
       ),
     }),
   ];
-
-function CharacterTableAction({
-  character,
-  onShowDetail,
-}: {
-
-  character: Character;
-  onShowDetail: (character: Character) => void;
-}) {
-  return (
-    <div className="inline-flex w-fit space-x-3">
-      <PermissionGuard
-        requiredPermissions={
-          routes.apps.dcpam.partner.character.view.permission
-        }
-      >
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              aria-label="Show character"
-              variant="ghost"
-              size="sm"
-              className="!h-4 !p-0"
-              onClick={(event) => {
-                event.stopPropagation();
-                onShowDetail(character);
-              }}
-            >
-              <Eye className="text-base-content/70" size={16} />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>详细信息</TooltipContent>
-        </Tooltip>
-      </PermissionGuard>
-
-    </div>
-  );
-}
+};
