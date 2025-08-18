@@ -1,0 +1,25 @@
+"use server";
+
+import { push } from "@/lib/sdk";
+import type { IResponsePaginated } from "@/types/actions";
+
+import type { ListMessagesQuery, Message } from "./types";
+
+export async function listMessages(
+  query: ListMessagesQuery = {},
+): Promise<IResponsePaginated<Message>> {
+  const { limit, offset, sort, ...filter } = query;
+  const res = await push.listMessage({
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...filter,
+    },
+  });
+  const _total = res.response.headers.get("x-total-count");
+  return {
+    result: res.data,
+    total: _total !== null ? Number(_total) : 0,
+  };
+}

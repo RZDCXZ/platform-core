@@ -1,0 +1,129 @@
+"use client";
+
+import { format } from "date-fns";
+import { Eye, Edit, Trash2 } from "lucide-react";
+
+import {
+  createColumnHelper,
+  TableActions,
+  type TableAction,
+} from "@/components/data-table";
+import { SmartTagList } from "@/components/smart-tag-list";
+import { TextTruncate } from "@/components/text-truncate";
+import {
+  toMessageStatusText,
+  getRecipientText,
+  getChannelConfigTexts,
+  type Message,
+} from "@/features/message";
+import { permissions } from "@/lib/route";
+
+const columnHelper = createColumnHelper<Message>();
+
+export const useMessageColumns = () => {
+  return [
+    columnHelper.accessor("title", {
+      header: "消息标题",
+      meta: {
+        fixed: "left",
+      },
+      cell: ({ row }) => (
+        <TextTruncate
+          text={row.original.title}
+          lines={1}
+          className="max-w-76"
+        />
+      ),
+    }),
+
+    columnHelper.accessor("channelConfig", {
+      header: "渠道类型",
+      cell: ({ row }) => {
+        const channelTexts = getChannelConfigTexts(row.original.channelConfig);
+        return channelTexts.join(", ");
+      },
+    }),
+
+    columnHelper.accessor("tags", {
+      header: "标签",
+      size: 270,
+      cell: ({ row }) =>
+        row.original.tags && row.original.tags.length > 0 ? (
+          <div className="max-w-96">
+            <SmartTagList
+              tags={row.original.tags.map((tag, index) => ({
+                value: index,
+                label: tag,
+                color: "#2CADE4",
+              }))}
+              renderType="tag"
+              className="w-full"
+            />
+          </div>
+        ) : null,
+    }),
+
+    columnHelper.accessor("createAt", {
+      header: "创建时间",
+      size: 160,
+      cell: ({ row }) =>
+        row.original.createAt
+          ? format(new Date(row.original.createAt), "yyyy-MM-dd HH:mm:ss")
+          : "--",
+    }),
+
+    columnHelper.accessor("messageStatus", {
+      header: "状态",
+      size: 96,
+      cell: ({ row }) => toMessageStatusText(row.original.messageStatus),
+    }),
+
+    columnHelper.accessor("recipient", {
+      header: "收件人",
+      size: 96,
+      cell: ({ row }) => getRecipientText(row.original.recipient),
+    }),
+
+    columnHelper.display({
+      id: "actions",
+      header: "操作",
+      size: 104,
+      meta: {
+        fixed: "right",
+      },
+      cell: ({ row }) => {
+        const actions: TableAction<Message>[] = [
+          {
+            type: "button",
+            label: "编辑",
+            icon: Edit,
+            permissions: [permissions.mpm.message.edit],
+            handler: () => {
+              // TODO: 实现编辑功能
+            },
+          },
+          {
+            type: "button",
+            label: "详细信息",
+            icon: Eye,
+            permissions: [permissions.mpm.message.view],
+            handler: () => {
+              // TODO: 实现详情功能
+            },
+          },
+          {
+            type: "button",
+            label: "删除",
+            icon: Trash2,
+            permissions: [permissions.mpm.message.delete],
+            handler: () => {
+              // TODO: 实现删除功能
+            },
+          },
+        ];
+
+        return <TableActions actions={actions} data={row.original} />;
+      },
+    }),
+  ];
+};

@@ -10,6 +10,9 @@ export const settings = env({
   portal: {
     endpoint: "http://localhost:9531",
   },
+  push: {
+    endpoint: "http://localhost:9532",
+  },
   pal: {
     endpoint: "http://localhost:9529",
     user: {

@@ -14,7 +14,7 @@ const generateChannelConfigAndExtras = (type: string) => {
   const marketSmsEnabled = faker.datatype.boolean();
   const emailEnabled = faker.datatype.boolean();
   const marketEmailEnabled = faker.datatype.boolean();
-  const appPushEnabled = faker.datatype.boolean();
+  const appPushEnabled = type === "JIGUANG";
 
   const channelConfig: any = {};
   const extras: any = {};
