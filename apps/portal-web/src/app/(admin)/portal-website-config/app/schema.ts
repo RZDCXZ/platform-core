@@ -7,7 +7,7 @@ export const portalAppEditSchema = z.object({
   appId: z.string().min(1, "APP ID 不能为空"),
   runParams: z.string().min(1, "Run Params 不能为空"),
   appPermId: z.string().min(1, "APP Permission ID 不能为空"),
-  showInList: z.boolean(),
+  showInList: z.string(),
 });
 
 export type PortalAppEditSchemaType = z.infer<typeof portalAppEditSchema>;

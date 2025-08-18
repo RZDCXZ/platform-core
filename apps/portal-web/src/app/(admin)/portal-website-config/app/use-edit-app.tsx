@@ -38,7 +38,7 @@ const useHook = ({ appList }: HookProp) => {
       appId: "",
       runParams: "",
       appPermId: "",
-      showInList: true,
+      showInList: "true",
     },
   });
 
@@ -66,7 +66,7 @@ const useHook = ({ appList }: HookProp) => {
     const response = await upsertAppList([
       {
         ...data,
-        showInList: data.showInList === true,
+        showInList: data.showInList === "true",
       },
       ...appList,
     ]);
