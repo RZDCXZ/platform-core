@@ -7,7 +7,7 @@ import { stringToSortingState } from "@/helpers/search";
 
 import { CreateProductModal } from "./create-product";
 import { DeleteProductModal } from "./delete-product";
-import { getProductColumns } from "./product-column";
+import { useProductColumns } from "./product-column";
 import { useProduct } from "./use-product";
 
 export function ProductTable() {
@@ -15,21 +15,14 @@ export function ProductTable() {
     products,
     handlePageChange,
     handleSortChange,
-    handleUpdateProduct,
     pageIndex,
     pageSize,
     sorting,
     total,
-    canDelete,
-    showDeleteConfirm,
     canEdit,
   } = useProduct();
 
-  const columns = getProductColumns({
-    handleUpdate: handleUpdateProduct,
-    onDelete: showDeleteConfirm,
-    canDelete,
-  });
+  const columns = useProductColumns();
 
   return (
     <>

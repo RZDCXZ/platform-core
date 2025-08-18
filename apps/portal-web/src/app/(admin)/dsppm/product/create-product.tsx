@@ -1,4 +1,7 @@
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, Loader2, X } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
@@ -11,17 +14,49 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
+import { useToast } from "@/hooks/use-toast";
 
+import { createProductAction } from "./action";
+import { createProductSchema, CreateProductSchemaType } from "./schema";
 import { useProduct } from "./use-product";
 
 export function CreateProductModal() {
   const {
     showCreateModal,
     setShowCreateModal,
-    createForm,
-    handleCreateProduct,
-    isLoading,
   } = useProduct();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const toaster = useToast();
+  const createForm = useForm<CreateProductSchemaType>({
+    resolver: zodResolver(createProductSchema),
+    defaultValues: {
+      name: "",
+      sku: "",
+    },
+  });
+  const {
+    handleSubmit: handleSubmitCreate,
+    reset: resetCreate,
+    setError: setErrorCreate,
+  } = createForm;
+  const handleCreateProduct = handleSubmitCreate(async (data) => {
+    setIsLoading(true);
+    const response = await createProductAction(data);
+    if (response.success) {
+      toaster.success("产品创建成功");
+      resetCreate();
+      setShowCreateModal(false);
+    } else if (response.errors) {
+      Object.entries(response.errors).forEach(([key, value]) => {
+        setErrorCreate(key as keyof CreateProductSchemaType, {
+          message: value,
+        });
+      });
+    } else {
+      toaster.error(response.message || "产品创建失败");
+    }
+    setIsLoading(false);
+  });
   return (
     <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
       <DialogContent className="bg-card gap-0 p-0">
