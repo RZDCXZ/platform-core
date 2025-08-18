@@ -18,12 +18,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { type Character } from "@/features/character";
 import { stringToSortingState } from "@/helpers/search";
-import { usePermission } from "@/hooks/use-permission";
-import { permissions } from "@/lib/route";
 
-import { getCharacterColumnsInSeries } from "./character-columns";
+import { useCharacterColumnsInSeries } from "./character-columns";
 import { CharacterTableToolbar } from "./character-table-toolbar";
 import { useCharactersInSeries } from "./use-characters";
 
@@ -32,9 +29,7 @@ function CharacterTableInSeries() {
     characters,
     showCharacterInfo,
     setShowCharacterInfo,
-    setCharacterInfo,
     characterInfo,
-    showAccessPolicyOperation,
     handlePageChange,
     handleSortChange,
     sorting,
@@ -50,18 +45,7 @@ function CharacterTableInSeries() {
     showBatchShelfDialog,
   } = useCharactersInSeries();
 
-  const { hasPermission } = usePermission({
-    requiredPermissions: [permissions.dcps.edit],
-  });
-
-  const characterColumns = getCharacterColumnsInSeries({
-    onShowDetail: (character: Character) => {
-      setShowCharacterInfo(true);
-      setCharacterInfo(character);
-    },
-    onSetPolicy: hasPermission ? showAccessPolicyOperation : undefined,
-    isDisabled: !hasPermission,
-  });
+  const characterColumns = useCharacterColumnsInSeries();
 
   return (
     <>
@@ -84,11 +68,11 @@ function CharacterTableInSeries() {
         </div>
       </NakedCard>
       <Dialog open={showCharacterInfo} onOpenChange={setShowCharacterInfo}>
-        <DialogContent className="bg-card text-foreground/80 flex max-h-[600px] w-[460px]
-!max-w-none flex-col gap-0 p-0 ">
-          <DialogHeader className="h-13 border-border/40 flex justify-center border-b px-5
-py-4">
-            <DialogTitle className="truncate text-sm">查看角色详细信息</DialogTitle>
+        <DialogContent className="bg-card text-foreground/80 flex max-h-[600px] w-[460px] !max-w-none flex-col gap-0 p-0">
+          <DialogHeader className="h-13 border-border/40 flex justify-center border-b px-5 py-4">
+            <DialogTitle className="truncate text-sm">
+              查看角色详细信息
+            </DialogTitle>
           </DialogHeader>
           <DialogBody>
             <CharacterInfo character={characterInfo} isShowTunedLLM={false} />

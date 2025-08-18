@@ -5,7 +5,7 @@ import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
-import { getSeriesColumns } from "./series-columns";
+import { useSeriesColumns } from "./series-columns";
 import { SeriesTableToolbar } from "./series-table-toolbar";
 import { useSeries } from "./use-series";
 
@@ -18,19 +18,15 @@ function SeriesTable() {
     pageIndex,
     pageSize,
     total,
-    showDeviceSeriesDetail,
     hideDeviceSeriesDetail,
     showDetailDialog,
-    deviceSeriesDetail
+    deviceSeriesDetail,
   } = useSeries();
 
-  const seriesColumns = getSeriesColumns({
-    onShowDetail: showDeviceSeriesDetail,
-  });
+  const seriesColumns = useSeriesColumns();
 
   return (
     <>
-
       <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
         <div className="bg-card grow overflow-auto">
           <ControlledDataTable
