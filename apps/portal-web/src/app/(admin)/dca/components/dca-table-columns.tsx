@@ -1,8 +1,16 @@
+"use client";
+
+import { Eye, FilePen } from "lucide-react";
+import { useCallback } from "react";
 import { z } from "zod";
 
+import { updateDigitalContentDraftAction } from "@/app/(admin)/dca/action";
+import { useDca } from "@/app/(admin)/dca/context";
 import {
   createColumnHelper,
   EditableCellInput,
+  TableActions,
+  type TableAction,
   type UpdateFieldDto,
 } from "@/components/data-table";
 import dayjs from "@/dayjs-config";
@@ -11,8 +19,8 @@ import {
   toDigitalContentDraftStatusText,
   toDigitalContentDraftTypeText,
 } from "@/features/digital-content-draft";
-
-import { DcaTableAction } from "./dca-table-action";
+import { useToast } from "@/hooks/use-toast";
+import { permissions } from "@/lib/route";
 
 const editDigitalContentDraftSchema = z.object({
   title: z.string().min(1, "请输入数字内容名称"),
@@ -20,15 +28,29 @@ const editDigitalContentDraftSchema = z.object({
 
 const columnHelper = createColumnHelper<DigitalContentDraft>();
 
-interface GetColumnsProps {
-  handleUpdateDigitalContentDraft: (props: UpdateFieldDto) => void;
-  showAssignTo?: boolean;
-}
+export const useDcaColumns = () => {
+  const {
+    digitalContentDrafts,
+    showAssignTo,
+    setSelectedDraft,
+    setEditingDraft,
+  } = useDca();
+  const toaster = useToast();
 
-export function getColumns({
-  handleUpdateDigitalContentDraft,
-  showAssignTo = true,
-}: GetColumnsProps) {
+  const handleUpdateDigitalContentDraft = useCallback(
+    async ({ rowIndex, columnId, value }: UpdateFieldDto) => {
+      const digitalContentDraft = digitalContentDrafts[rowIndex];
+      try {
+        await updateDigitalContentDraftAction(digitalContentDraft.id, {
+          [columnId]: value,
+        });
+        toaster.success("数字内容已成功更新");
+      } catch (error) {
+        toaster.error("更新数字内容失败");
+      }
+    },
+    [digitalContentDrafts, toaster],
+  );
   const baseColumns = [
     columnHelper.accessor("title", {
       header: "数字内容名称",
@@ -105,9 +127,27 @@ export function getColumns({
     columnHelper.display({
       id: "actions",
       header: "操作",
-      cell: ({ row }) => <DcaTableAction data={row.original} />,
+      cell: ({ row }) => {
+        const actions: TableAction<DigitalContentDraft>[] = [
+          {
+            type: "button",
+            label: "详情",
+            icon: Eye,
+            handler: (data) => setSelectedDraft(data),
+          },
+          {
+            type: "button",
+            label: "备注",
+            icon: FilePen,
+            permissions: [permissions.dca.edit],
+            handler: (data) => setEditingDraft(data),
+          },
+        ];
+
+        return <TableActions actions={actions} data={row.original} />;
+      },
     }),
   ];
 
   return [...baseColumns, ...assignToColumn, ...finalColumns];
-}
+};

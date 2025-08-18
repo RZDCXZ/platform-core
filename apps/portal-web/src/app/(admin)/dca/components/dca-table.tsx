@@ -1,28 +1,19 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
-
-import { updateDigitalContentDraftAction } from "@/app/(admin)/dca/action";
 import { useDca } from "@/app/(admin)/dca/context";
-import {
-  ControlledDataTable,
-  type UpdateFieldDto,
-} from "@/components/data-table";
+import { ControlledDataTable } from "@/components/data-table";
 import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
 import { usePermission } from "@/hooks/use-permission";
-import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
 import { BatchAssignDialog } from "./batch-assign-dialog";
 import { DcaDetailDrawer } from "./dca-detail-drawer";
-import { getColumns } from "./dca-table-columns";
+import { useDcaColumns } from "./dca-table-columns";
 import { DcaTableToolbar } from "./dca-table-toolbar";
 import { DcaUpdateAnnotation } from "./dca-update-annotation";
 
 export function DcaTable() {
-  const toaster = useToast();
-
   const { hasPermission } = usePermission({
     requiredPermissions: [permissions.dca.edit],
   });
@@ -35,32 +26,9 @@ export function DcaTable() {
     pageSize,
     sorting,
     total,
-    showAssignTo,
   } = useDca();
 
-  const handleUpdateDigitalContentDraft = useCallback(
-    async ({ rowIndex, columnId, value }: UpdateFieldDto) => {
-      const digitalContentDraft = digitalContentDrafts[rowIndex];
-      try {
-        await updateDigitalContentDraftAction(digitalContentDraft.id, {
-          [columnId]: value,
-        });
-        toaster.success("数字内容已成功更新");
-      } catch (error) {
-        toaster.error("更新数字内容失败");
-      }
-    },
-    [digitalContentDrafts, toaster],
-  );
-
-  const columns = useMemo(
-    () =>
-      getColumns({
-        handleUpdateDigitalContentDraft,
-        showAssignTo,
-      }),
-    [handleUpdateDigitalContentDraft, showAssignTo],
-  );
+  const columns = useDcaColumns();
 
   return (
     <>
