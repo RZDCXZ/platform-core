@@ -29,6 +29,7 @@ export function StockItemTableToolbar({ pagination }: StockItemToolbarProps) {
     handleFetchForExport,
     watch,
     series,
+    total,
   } = useStockItem();
   return (
     <div className="bg-card border-border-table flex items-center justify-between border-b-[0.5px] p-4">
@@ -93,6 +94,7 @@ export function StockItemTableToolbar({ pagination }: StockItemToolbarProps) {
                 setExportVisible(true);
               }}
               size="sm"
+              disabled={total === 0}
             >
               <Upload size={20} />
               导出

@@ -119,6 +119,10 @@ const useHook = ({
 
   // 数据导出查询
   const handleFetchForExport = async (query: ListDeviceQuery) => {
+    //跟page一样如果没有设备系列说明没有权限访问任何设备
+    if (!series || series.length === 0) {
+      return { result: [], total: 0 };
+    }
     const res = await listStockItem(query);
     return res.data;
   };
