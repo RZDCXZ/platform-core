@@ -29,14 +29,10 @@ export function ProductionActions({ record }: ProductionActionsProps) {
   };
 
   if (record.status === "DOING") {
-    return <span className="text-muted-foreground">生成中</span>;
+    return null;
   }
 
-  if (record.status === "ERROR") {
-    return <span className="text-destructive">生成失败</span>;
-  }
-
-  if (record.status === "DONE") {
+  if (record.status === "ERROR" || record.status === "DONE") {
     return (
       <div className="inline-flex w-fit gap-3">
         <PermissionGuard
