@@ -18,9 +18,13 @@ import {
 } from "@/features/message";
 import { permissions } from "@/lib/route";
 
+import { useMessages } from "./use-message";
+
 const columnHelper = createColumnHelper<Message>();
 
 export const useMessageColumns = () => {
+  const { showDeleteConfirm } = useMessages();
+
   return [
     columnHelper.accessor("title", {
       header: "消息标题",
@@ -92,6 +96,12 @@ export const useMessageColumns = () => {
         fixed: "right",
       },
       cell: ({ row }) => {
+        const message = row.original;
+        const canDelete =
+          message.messageStatus === "DRAFT" ||
+          message.messageStatus === "FAILED" ||
+          message.messageStatus === "EXPIRED";
+
         const actions: TableAction<Message>[] = [
           {
             type: "button",
@@ -111,16 +121,21 @@ export const useMessageColumns = () => {
               // TODO: 实现详情功能
             },
           },
-          {
+        ];
+
+        // 只在特定状态下添加删除按钮
+        if (canDelete) {
+          actions.push({
             type: "button",
             label: "删除",
             icon: Trash2,
+            className: "text-error/70! hover:bg-error/5!",
             permissions: [permissions.mpm.message.delete],
             handler: () => {
-              // TODO: 实现删除功能
+              showDeleteConfirm(message.id);
             },
-          },
-        ];
+          });
+        }
 
         return <TableActions actions={actions} data={row.original} />;
       },

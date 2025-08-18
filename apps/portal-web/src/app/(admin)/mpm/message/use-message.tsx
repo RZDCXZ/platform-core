@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import type { Message } from "@/features/message";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -19,6 +21,8 @@ const useHook = ({
   sorting,
   total,
 }: HookProp) => {
+  const [toBeDelete, setToBeDelete] = useState<Message>();
+
   const searchList = useSearchList<Record<string, never>>({
     defaultValues: {},
     pageSize,
@@ -26,10 +30,21 @@ const useHook = ({
     sorting,
   });
 
+  const showDeleteConfirm = (id?: Message["id"]) => {
+    if (!id) {
+      setToBeDelete(undefined);
+    } else {
+      const messageToDelete = messages.find((m) => m.id === id);
+      setToBeDelete(messageToDelete);
+    }
+  };
+
   return {
     ...searchList,
     messages,
     total,
+    toBeDelete,
+    showDeleteConfirm,
   };
 };
 

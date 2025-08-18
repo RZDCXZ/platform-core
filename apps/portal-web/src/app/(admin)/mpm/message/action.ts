@@ -1,10 +1,12 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+
 import type { ListMessagesQuery } from "@/features/message";
-import { listMessages } from "@/features/message";
+import { listMessages, deleteMessage } from "@/features/message";
 import { getPortalPushConfig } from "@/features/portal-website-config";
 import { makeAction } from "@/lib/action";
-import { permissions } from "@/lib/route";
+import { permissions, routes } from "@/lib/route";
 
 export const listMessagesAction = makeAction(
   async (query: ListMessagesQuery) => {
@@ -17,6 +19,18 @@ export const listMessagesAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.mpm.message.view],
+    },
+  },
+);
+
+export const deleteMessageAction = makeAction(
+  async (id: string) => {
+    await deleteMessage(id);
+    revalidatePath(routes.apps.mpm.message.index.path, "layout");
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.mpm.message.delete],
     },
   },
 );

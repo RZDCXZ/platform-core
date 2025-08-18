@@ -3,6 +3,8 @@ import {
   Controller,
   Delete,
   Get,
+  HttpCode,
+  HttpStatus,
   NotFoundException,
   Param,
   Patch,
@@ -132,6 +134,7 @@ export class MessageController {
   @ApiConflictResponse({
     description: "Message status invalid for deletion.",
   })
+  @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(":messageId")
   async delete(
     @Param("messageId") messageId: string,

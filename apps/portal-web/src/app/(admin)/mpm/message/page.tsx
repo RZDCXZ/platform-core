@@ -7,6 +7,7 @@ import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listMessagesAction } from "./action";
+import { DeleteMessageModal } from "./delete-message";
 import { MessageTable } from "./message-table";
 import { MessagesProvider } from "./use-message";
 
@@ -62,6 +63,7 @@ async function MessageListPage(props: {
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <MessageTable />
         </div>
+        <DeleteMessageModal />
       </MessagesProvider>
     </div>
   );

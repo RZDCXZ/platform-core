@@ -1,5 +1,5 @@
 {
-  "hash": "3a6bbc5d0d12645c82de381fc989b4a488bc592a0ab5dbf5f6a976187127c4ca",
+  "hash": "9207e0714a4ddd7e9ac9daa1b0a225fe5f617dd400794a1eb8452507a62c7358",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3124,9 +3124,6 @@
           }
         },
         "responses": {
-          "200": {
-            "description": ""
-          },
           "204": {
             "description": "Message deleted successfully."
           },

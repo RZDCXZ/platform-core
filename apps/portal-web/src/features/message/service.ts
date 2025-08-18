@@ -23,3 +23,10 @@ export async function listMessages(
     total: _total !== null ? Number(_total) : 0,
   };
 }
+
+export async function deleteMessage(id: string): Promise<void> {
+  await push.deleteMessage({
+    path: { messageId: id },
+    body: {},
+  });
+}

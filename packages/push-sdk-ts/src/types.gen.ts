@@ -2405,7 +2405,7 @@ export type DeleteMessageData = {
     };
 };
 
-export type DeleteMessageResponse = (unknown | void);
+export type DeleteMessageResponse = (void);
 
 export type DeleteMessageError = (unknown);
 
