@@ -83,6 +83,16 @@ export const routes = {
           permissions: [permissions.portalWebsiteConfig.edit],
         },
       },
+      push: {
+        index: {
+          path: "/portal-website-config/push-config",
+          permissions: [permissions.portalWebsiteConfig.view],
+        },
+        edit: {
+          path: "/portal-website-config/push-config/edit",
+          permissions: [permissions.portalWebsiteConfig.edit],
+        },
+      },
     },
     cdcc: {
       index: {

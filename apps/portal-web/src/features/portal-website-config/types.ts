@@ -54,3 +54,16 @@ export interface PortalApp {
 export interface UpsertPortalAppListDto {
   items: PortalApp[];
 }
+
+export interface PortalPushConfig {
+  id: string;
+  projectId: string;
+  createAt?: Date;
+  updateAt?: Date;
+  createBy?: string;
+  updateBy?: string;
+}
+
+export interface UpsertPortalPushConfigDto {
+  projectId: string;
+}

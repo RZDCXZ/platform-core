@@ -7,6 +7,7 @@ import {
   UpsertPortalAppListDto,
   UpsertPortalBaseInfoDto,
   UpsertPortalMenuDto,
+  UpsertPortalPushConfigDto,
 } from "./dto/upsert.dto";
 import { PortalAd, PortalAdDocument } from "./entities/ad.entity";
 import { PortalAppList, PortalAppListDocument } from "./entities/app.entity";
@@ -20,6 +21,10 @@ import {
   PortalSettingsDocument,
   PortalSettingsKey,
 } from "./entities/portal-settings.entity";
+import {
+  PortalPushConfig,
+  PortalPushConfigDocument,
+} from "./entities/push-config.entity";
 
 @Injectable()
 export class PortalSettingsService {
@@ -34,6 +39,8 @@ export class PortalSettingsService {
     private readonly adModel: Model<PortalAdDocument>,
     @InjectModel(PortalAppList.name)
     private readonly appListModel: Model<PortalAppListDocument>,
+    @InjectModel(PortalPushConfig.name)
+    private readonly pushModel: Model<PortalPushConfigDocument>,
   ) {}
 
   getBaseInfo(): Promise<PortalBaseInfoDocument | null> {
@@ -91,6 +98,22 @@ export class PortalSettingsService {
         upsert: true,
         new: true,
       },
+    );
+  }
+
+  getPushConfig(): Promise<PortalPushConfigDocument | null> {
+    return this.pushModel.findOne({ key: PortalSettingsKey.PUSH_CONFIG });
+  }
+
+  upsertPushConfig(
+    dto: UpsertPortalPushConfigDto,
+  ): Promise<PortalPushConfigDocument> {
+    return this.pushModel.findOneAndUpdate(
+      {
+        key: PortalSettingsKey.PUSH_CONFIG,
+      },
+      dto,
+      { upsert: true, new: true },
     );
   }
 }

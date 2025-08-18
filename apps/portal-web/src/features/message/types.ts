@@ -1,12 +1,13 @@
 export type {
+  ChannelType,
   Message,
   MessageStatus,
-  ChannelType,
 } from "@haivivi/push-sdk-ts-fetch";
 
 export type ListMessagesQuery = {
   limit?: number;
   offset?: number;
+  projectId?: string;
   sort?:
     | "createAt"
     | "-createAt"
