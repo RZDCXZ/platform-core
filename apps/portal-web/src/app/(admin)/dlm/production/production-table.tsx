@@ -9,7 +9,10 @@ import { listDevice } from "@/features/device";
 import { stringToSortingState } from "@/helpers/search";
 
 import { CreateProductionDialog } from "./create-production-dialog";
-import { getProductionColumns, getProductionExportColumns } from "./production-columns";
+import {
+  getProductionColumns,
+  getProductionExportColumns,
+} from "./production-columns";
 import { ProductionTableToolbar } from "./production-table-toolbar";
 import { useProduction } from "./use-production";
 
@@ -61,7 +64,6 @@ export function ProductionTable() {
           filename={`生产管理${dayjs(exportData.createAt).format("YYYY-MM-DD")}.xlsx`}
           onClose={handleCloseExport}
           title="生产管理导出"
-          total={exportData.quantity}
         />
       )}
     </>

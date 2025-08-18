@@ -1,4 +1,4 @@
-import type { DeviceGenRecord } from "./types";
+import type { DeviceGenRecord, DeviceGenRecordStatus } from "./types";
 import type { DeviceGenRecord as BaseDeviceGenRecord } from "@haivivi/pms-sdk-ts-fetch";
 
 /**
@@ -23,4 +23,21 @@ export function toDeviceGenRecord(base: BaseDeviceGenRecord): DeviceGenRecord {
     createBy: base.createBy,
     updateBy: base.updateBy,
   };
+}
+
+const deviceGenRecordStatusOptions: {
+  text: string;
+  value: DeviceGenRecordStatus;
+}[] = [
+  { text: "进行中", value: "DOING" },
+  { text: "已完成", value: "DONE" },
+  { text: "失败", value: "ERROR" },
+];
+
+export function getDeviceGenRecordStatusText(status?: DeviceGenRecordStatus) {
+  const DeviceGenRecordStatus = status ?? "DOING";
+  return (
+    deviceGenRecordStatusOptions.find((option) => option.value === status)
+      ?.text ?? DeviceGenRecordStatus
+  );
 }

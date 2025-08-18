@@ -104,7 +104,7 @@ export function ExportModal<K extends object, T extends object = object>(
   );
 
   const { progress, status, error } = state;
-  const [total, setTotal] = useState(0);
+  const [total, setTotal] = useState(totalProps);
 
   const handleClose = () => {
     onClose();
@@ -147,7 +147,11 @@ export function ExportModal<K extends object, T extends object = object>(
           asChild
         >
           <div>
-            {`本次将导出 ${lodash.min([totalProps || total, MAX_TABLE_RECORDS])} 条记录。`}
+            {total === undefined
+              ? null
+              : total === 0
+                ? "没有可导出的记录。"
+                : `本次将导出 ${lodash.min([total, MAX_TABLE_RECORDS])} 条记录。`}
             <p className="my-2" style={{ color: getColor(status) }}>
               {getTip(status, error)}
             </p>
@@ -164,10 +168,13 @@ export function ExportModal<K extends object, T extends object = object>(
           <AlertDialogAction
             className="h-8 cursor-pointer rounded"
             onClick={handleOk}
-            disabled={[ExportStatus.FETCHING].includes(status)}
+            disabled={[ExportStatus.FETCHING].includes(status) || total === 0}
           >
-            {getLoading(status) && <Loader2 className="mr-2 animate-spin" />}
-            <Check size={16} />
+            {getLoading(status) ? (
+              <Loader2 className="mr-2 animate-spin" />
+            ) : (
+              <Check size={16} />
+            )}
             {getOkText(status)}
           </AlertDialogAction>
           <AlertDialogCancel

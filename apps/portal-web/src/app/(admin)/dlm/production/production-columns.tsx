@@ -2,7 +2,10 @@ import { ymdhms } from "@repo/ts-utils/helpers";
 import { createColumnHelper } from "@tanstack/react-table";
 
 import type { Device } from "@/features/device";
-import { DeviceGenRecord } from "@/features/device-gen-record";
+import {
+  DeviceGenRecord,
+  getDeviceGenRecordStatusText,
+} from "@/features/device-gen-record";
 import { Product } from "@/features/product";
 
 import { ProductionActions } from "./production-actions";
@@ -52,6 +55,11 @@ export const getProductionColumns = ({
     header: "生产数量",
     minSize: 100,
     maxSize: 200,
+  }),
+  columnHelper.accessor((row) => getDeviceGenRecordStatusText(row.status), {
+    id: "status",
+    header: "状态",
+    size: 96,
   }),
   columnHelper.accessor((row) => row?.guaranteeDays ?? "--", {
     id: "guaranteeDays",
