@@ -56,24 +56,86 @@ export class DeviceGenRecordProcessor {
       };
 
       const serials = SerialNumber.generate(cfg, record.quantity);
+      let failedDevices: Array<{sn: string, attempt: number}> = [];
+      let successCount = 0;
+      const maxRetries = 10;
 
       for (let i = 0; i < serials.length; i++) {
-        await this.deviceService.create({
-          name: "BubblePal",
-          eid: nanoid(16),
-          sn: serials[i].crockfordString,
-          mfrId: mfr.id,
-          mfrWeek: record.mfrWeek,
-          sellerId: seller.id,
-          sku: record.sku,
-          genRecordId: record.id,
-          seriesId: series.id,
-          guaranteeDays: record.guaranteeDays,
-        });
+        try {
+          await this.deviceService.create({
+            name: "BubblePal",
+            eid: nanoid(16),
+            sn: serials[i].crockfordString,
+            mfrId: mfr.id,
+            mfrWeek: record.mfrWeek,
+            sellerId: seller.id,
+            sku: record.sku,
+            genRecordId: record.id,
+            seriesId: series.id,
+            guaranteeDays: record.guaranteeDays,
+          });
+          successCount++;
+        } catch (error: any) {
+          if (error.code === 11000) {
+            failedDevices.push({
+              sn: serials[i].crockfordString,
+              attempt: 1
+            });
+          } else {
+            throw error;
+          }
+        }
       }
 
-      record.status = DeviceGenRecordStatus.DONE;
-      job.log(`job finished: ${record.id}`);
+      // 重试
+      let retryCount = 0;
+      while (failedDevices.length > 0 && retryCount < maxRetries) {
+        retryCount++;
+        job.log(`Retry attempt ${retryCount}，remaining devices: ${failedDevices.length}`);
+
+        const newFailedDevices: Array<{sn: string, attempt: number}> = [];
+
+        const retrySerials = SerialNumber.generate(cfg, failedDevices.length);
+
+        for (let i = 0; i < failedDevices.length; i++) {
+          try {
+            await this.deviceService.create({
+              name: "BubblePal",
+              eid: nanoid(16), // 每次重试生成新的EID
+              sn: retrySerials[i].crockfordString, // 每次重试生成新的SN
+              mfrId: mfr.id,
+              mfrWeek: record.mfrWeek,
+              sellerId: seller.id,
+              sku: record.sku,
+              genRecordId: record.id,
+              seriesId: series.id,
+              guaranteeDays: record.guaranteeDays,
+            });
+            successCount++;
+          } catch (error: any) {
+            if (error.code === 11000) {
+              newFailedDevices.push({
+                sn: failedDevices[i].sn,
+                attempt: failedDevices[i].attempt + 1
+              });
+            } else {
+              throw error;
+            }
+          }
+        }
+
+        failedDevices = newFailedDevices;
+      }
+
+      if (failedDevices.length > 0) {
+        record.status = DeviceGenRecordStatus.ERROR;
+        result.success = false;
+        result.message = `Completed with partial failures: ${successCount} succeeded, ${failedDevices.length} failed`;
+        job.log(`Job completed with ${failedDevices.length} failures`);
+      } else {
+        record.status = DeviceGenRecordStatus.DONE;
+        job.log(`job finished: ${record.id}`);
+      }
     } catch (error) {
       console.error(error);
       record.status = DeviceGenRecordStatus.ERROR;
