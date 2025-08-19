@@ -1,7 +1,9 @@
 "use client";
 
-import { Loader2, Check, X } from "lucide-react";
-import React from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Check, Loader2, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 
 import { DuplicateConfirmDialog } from "@/app/(admin)/resources/resource-duplicate-confirm-dialog";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
@@ -16,38 +18,119 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
+import { useToast } from "@/hooks/use-toast";
 
+import { updqateResourceById } from "./action";
+import { editResourceSchema, EditResourceSchemaType } from "./schema";
 import { useResource } from "./use-resource";
 
-interface ResourceEditDialogProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-}
-
-function ResourceEditDialog({ open, onOpenChange }: ResourceEditDialogProps) {
+function ResourceEditDialog() {
   const {
     resourceToEdit,
-    editForm,
-    handleEditResource,
-    isEditLoading,
-    setValueEdit,
     resourceLabelOptions,
-    hideResourceEdit,
-    showEditDuplicateConfirm,
-    handleEditOverwrite,
-    handleEditCancelOverwrite,
+    showEditDialog,
+    setResourceToEdit,
+    setShowEditDialog,
+    partnerId
   } = useResource();
-
-  if (!resourceToEdit || !open) return null;
-
+  const toaster = useToast();
+  const [editPendingData, setEditPendingData] =
+    useState<EditResourceSchemaType | null>(null);
+  const [showEditDuplicateConfirm, setShowEditDuplicateConfirm] =
+    useState(false);
+  const [isEditLoading, setIsEditLoading] = useState<boolean>(false);
   const handleCancel = () => {
     hideResourceEdit();
-    onOpenChange(false);
   };
 
+  // 编辑表单
+  const editForm = useForm<EditResourceSchemaType>({
+    resolver: zodResolver(editResourceSchema),
+    defaultValues: {
+      name: "",
+      url: "",
+      labelIds: [],
+      key: "",
+      contentType: "",
+      partnerId: partnerId || "",
+    },
+  });
+  const {
+    handleSubmit: handleSubmitEdit,
+    setError: setErrorEdit,
+    reset: resetEdit,
+    setValue: setValueEdit,
+  } = editForm;
+  useEffect(() => {
+    if (resourceToEdit) {
+      resetEdit({
+        name: resourceToEdit.name,
+        url: resourceToEdit.url,
+        labelIds: (resourceToEdit.labels || []).map((label) => label.id),
+        key: resourceToEdit.key,
+        contentType: resourceToEdit.contentType || "",
+        partnerId: partnerId,
+      });
+    }
+  }, [resourceToEdit, resetEdit, partnerId]);
+  if (!resourceToEdit || !showEditDialog) return null;
+
+  const hideResourceEdit = () => {
+    setResourceToEdit(null);
+    setShowEditDialog(false);
+    resetEdit();
+    setEditPendingData(null);
+    setShowEditDuplicateConfirm(false);
+  };
+  // 设置编辑表单错误
+  const setEditErrors = (errors: Record<string, string>) => {
+    Object.entries(errors).forEach(([key, value]) => {
+      setErrorEdit(key as keyof EditResourceSchemaType, { message: value });
+    });
+  };
+  // 编辑资源提交
+  const handleEditResource = handleSubmitEdit(async (data) => {
+    if (!resourceToEdit) return;
+    setIsEditLoading(true);
+    const response = await updqateResourceById(resourceToEdit.id, data);
+    if (response.success) {
+      toaster.success("资源已更新");
+      hideResourceEdit();
+    } else if (response.errorCode === "DUPLICATE_PARTNER_KEY") {
+      setEditPendingData(data);
+      setShowEditDuplicateConfirm(true);
+    } else if (response.errors) {
+      setEditErrors(response.errors);
+    } else {
+      toaster.error(response.message || "资源更新失败");
+    }
+    setIsEditLoading(false);
+  });
+  // 编辑覆盖处理
+  const handleEditOverwrite = async () => {
+    if (!editPendingData || !resourceToEdit) return;
+    setIsEditLoading(true);
+    setShowEditDuplicateConfirm(false);
+    const response = await updqateResourceById(resourceToEdit.id, {
+      ...editPendingData,
+      overwrite: true,
+    });
+    if (response.success) {
+      toaster.success("资源覆盖成功");
+      hideResourceEdit();
+    } else {
+      toaster.error(response.message || "资源覆盖失败");
+    }
+    setIsEditLoading(false);
+    setEditPendingData(null);
+  };
+  const handleEditCancelOverwrite = () => {
+    setShowEditDuplicateConfirm(false);
+    setEditPendingData(null);
+  };
   return (
     <>
-      <Dialog open={open} onOpenChange={onOpenChange}>
+      <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
         <DialogContent className="bg-card text-foreground/85 flex h-[528px] w-[460px] !max-w-none flex-col gap-0 overflow-hidden p-0">
           {/* 标题栏 */}
           <DialogHeader className="h-13 border-border/40 flex justify-center border-b px-5 py-4">
@@ -154,7 +237,7 @@ function ResourceEditDialog({ open, onOpenChange }: ResourceEditDialogProps) {
             </Form>
           </div>
         </DialogContent>
-      </Dialog>
+      </Dialog >
 
       <DuplicateConfirmDialog
         open={showEditDuplicateConfirm}

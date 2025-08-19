@@ -1,7 +1,9 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Check, X } from "lucide-react";
-import React from "react";
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
 
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
@@ -14,18 +16,63 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
+import { useToast } from "@/hooks/use-toast";
 
+import { createResourceLabelAction } from "./action";
+import { createResourceLabelSchema, CreateResourceLabelSchemaType } from "./schema";
 import { useResourceLabel } from "./use-resource-label";
 
 export function CreateResourceLabel() {
   const {
     showCreateModal,
     setShowCreateModal,
-    createForm,
-    handleCreateLabel,
-    isLoading,
+    partnerId
   } = useResourceLabel();
-
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const toaster = useToast();
+  const createForm = useForm<CreateResourceLabelSchemaType>({
+    resolver: zodResolver(createResourceLabelSchema),
+    defaultValues: {
+      name: "",
+      key: "",
+      description: "",
+      color: "#2CADE4",
+      partnerId: partnerId || "",
+    },
+  });
+  const {
+    handleSubmit: handleSubmitCreate,
+    setError: setErrorCreate,
+    reset: resetCreate,
+  } = createForm;
+  const handleCreateLabel = handleSubmitCreate(async (data) => {
+    setIsLoading(true);
+    try {
+      const submitData = {
+        ...data,
+        ...(data.color ? {} : { color: undefined }),
+        ...(data.key ? {} : { key: undefined }),
+      };
+      const response = await createResourceLabelAction(submitData);
+      if (response.success && response.data) {
+        toaster.success("标签创建成功");
+        resetCreate();
+        setShowCreateModal(false);
+      } else if (response.errors) {
+        Object.entries(response.errors).forEach(([key, value]) => {
+          setErrorCreate(key as keyof CreateResourceLabelSchemaType, {
+            message: value,
+          });
+        });
+      } else {
+        toaster.error(response.message || "标签创建失败");
+      }
+    } catch {
+      toaster.error("标签创建失败");
+    } finally {
+      setIsLoading(false);
+    }
+  });
   return (
     <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
       <DialogContent className="bg-card gap-0 p-0">
