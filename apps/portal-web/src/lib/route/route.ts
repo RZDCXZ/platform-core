@@ -521,6 +521,14 @@ export const routes = {
           path: (id: string) => `/mpm/message/${id}/delete`,
           permissions: [permissions.mpm.message.delete],
         },
+        appPushDetail: {
+          path: (id: string) => `/mpm/message/${id}/view/app-push`,
+          permissions: [permissions.mpm.message.view],
+        },
+        insiteDetail: {
+          path: (id: string) => `/mpm/message/${id}/view/insite`,
+          permissions: [permissions.mpm.message.view],
+        },
       },
       deliveryRecord: {
         index: {

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import type { ListMessagesQuery } from "@/features/message";
-import { listMessages, deleteMessage } from "@/features/message";
+import { listMessages, deleteMessage, getMessage } from "@/features/message";
 import { getPortalPushConfig } from "@/features/portal-website-config";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -31,6 +31,18 @@ export const deleteMessageAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.mpm.message.delete],
+    },
+  },
+);
+
+export const getMessageAction = makeAction(
+  async (id: string) => {
+    const message = await getMessage(id);
+    return message;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.mpm.message.view],
     },
   },
 );

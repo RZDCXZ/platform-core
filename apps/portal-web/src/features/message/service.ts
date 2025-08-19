@@ -30,3 +30,10 @@ export async function deleteMessage(id: string): Promise<void> {
     body: {},
   });
 }
+
+export async function getMessage(id: string): Promise<Message> {
+  const res = await push.getMessage({
+    path: { messageId: id },
+  });
+  return res.data;
+}

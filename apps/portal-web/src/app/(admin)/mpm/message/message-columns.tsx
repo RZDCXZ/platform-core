@@ -2,6 +2,7 @@
 
 import { format } from "date-fns";
 import { Eye, Edit, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import {
   createColumnHelper,
@@ -16,7 +17,7 @@ import {
   getChannelConfigTexts,
   type Message,
 } from "@/features/message";
-import { permissions } from "@/lib/route";
+import { permissions, routes } from "@/lib/route";
 
 import { useMessages } from "./use-message";
 
@@ -24,6 +25,7 @@ const columnHelper = createColumnHelper<Message>();
 
 export const useMessageColumns = () => {
   const { showDeleteConfirm } = useMessages();
+  const router = useRouter();
 
   return [
     columnHelper.accessor("title", {
@@ -118,7 +120,16 @@ export const useMessageColumns = () => {
             icon: Eye,
             permissions: [permissions.mpm.message.view],
             handler: () => {
-              // TODO: 实现详情功能
+              const firstChannelType = message.channelConfig?.[0]?.channelType;
+              if (firstChannelType === "APPPUSH") {
+                router.push(
+                  routes.apps.mpm.message.appPushDetail.path(message.id),
+                );
+              } else if (firstChannelType === "INSITE") {
+                router.push(
+                  routes.apps.mpm.message.insiteDetail.path(message.id),
+                );
+              }
             },
           },
         ];
