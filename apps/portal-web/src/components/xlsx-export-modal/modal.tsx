@@ -1,8 +1,6 @@
-import { lodash } from "@repo/ts-utils/lodash";
 import { Check, Loader2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { MAX_TABLE_RECORDS } from "src/config";
 import { ExportStatus, useExport } from "src/lib/react-xlsx";
 
 import {
@@ -151,7 +149,7 @@ export function ExportModal<K extends object, T extends object = object>(
               ? null
               : total === 0
                 ? "没有可导出的记录。"
-                : `本次将导出 ${lodash.min([total, MAX_TABLE_RECORDS])} 条记录。`}
+                : `本次将导出 ${total} 条记录。`}
             <p className="my-2" style={{ color: getColor(status) }}>
               {getTip(status, error)}
             </p>
