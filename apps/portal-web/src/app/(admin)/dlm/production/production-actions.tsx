@@ -18,7 +18,12 @@ interface ProductionActionsProps {
 }
 
 export function ProductionActions({ record }: ProductionActionsProps) {
-  const { handleDownload } = useProduction();
+  const { setExportData, setExportVisible } = useProduction();
+
+  const handleDownload = (id: string, createAt: string, quantity: number) => {
+    setExportData({ id, createAt, quantity });
+    setExportVisible(true);
+  };
 
   const handleClick = () => {
     handleDownload(

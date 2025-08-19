@@ -9,8 +9,10 @@ import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listLicenseImportRecordsByPartner } from "./action";
-import { LisenceTable } from "./lisence-table";
-import { LisenceProvider } from "./use-lisence";
+import { LicenseDeleteDialog } from "./license-delete-dialog";
+import { LicenseImportDialog } from "./license-import-dialog";
+import { LicenseTable } from "./license-table";
+import { LicenseProvider } from "./use-license";
 
 import type { Metadata } from "next";
 
@@ -63,7 +65,7 @@ export default async function LicensePage(props: {
         ]}
       />
 
-      <LisenceProvider
+      <LicenseProvider
         licenseRecords={licenseRecordsResp.data?.result || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
@@ -75,8 +77,10 @@ export default async function LicensePage(props: {
         }
         total={licenseRecordsResp.data?.total || 0}
       >
-        <LisenceTable />
-      </LisenceProvider>
+        <LicenseTable />
+        <LicenseImportDialog />
+        <LicenseDeleteDialog />
+      </LicenseProvider>
     </div>
   );
 }

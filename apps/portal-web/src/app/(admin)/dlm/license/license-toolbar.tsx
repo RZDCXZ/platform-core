@@ -8,15 +8,23 @@ import { Button } from "@/components/ui/button";
 import { type LicenseImportRecord } from "@/features/license-import-records";
 import { permissions } from "@/lib/route";
 
-import { useLisence } from "./use-lisence";
+import { useLicense } from "./use-license";
 
-interface LisenceTableToolbarProps {
+interface LicenseTableToolbarProps {
   table?: Table<LicenseImportRecord>;
   pagination?: React.ReactNode;
 }
 
-export function LisenceTableToolbar({ pagination }: LisenceTableToolbarProps) {
-  const { showModal } = useLisence();
+export function LicenseTableToolbar({ pagination }: LicenseTableToolbarProps) {
+  const { setFileUrl, setFileName, setFilePickerVisible, clearError } =
+    useLicense();
+
+  const showModal = () => {
+    setFileUrl("");
+    setFileName("");
+    clearError();
+    setFilePickerVisible(true);
+  };
   return (
     <div className="bg-card border-border flex flex-none justify-start border-b p-4">
       <PermissionGuard requiredPermissions={[permissions.dlm.license.create]}>
