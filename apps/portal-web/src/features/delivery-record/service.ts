@@ -28,3 +28,10 @@ export async function listDeliveryRecord(
     total: _total !== null ? Number(_total) : 0,
   };
 }
+
+export async function getDeliveryRecord(
+  deliveryRecordId: string,
+): Promise<DeliveryRecord> {
+  const res = await push.getDeliveryRecord({ path: { deliveryRecordId } });
+  return toDeliveryRecord(res.data);
+}

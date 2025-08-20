@@ -15,7 +15,7 @@ import {
   toChannelTypeText,
   toDeliveryRecordStatusText,
 } from "@/features/delivery-record/dto";
-import { permissions } from "@/lib/route";
+import { permissions, routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<DeliveryRecord>();
 
@@ -106,11 +106,11 @@ export const useDeliveryRecordColumns = () => {
       cell: ({ row }) => {
         const actions: TableAction<DeliveryRecord>[] = [
           {
-            type: "button",
+            type: "link",
             label: "详细信息",
             icon: Eye,
             permissions: [permissions.mpm.deliveryRecord.view],
-            handler: () => {},
+            href: routes.apps.mpm.deliveryRecord.detail.path(row.original.id),
           },
         ];
 

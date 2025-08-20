@@ -1,7 +1,10 @@
 "use server";
 
 import type { ListDeliveryRecordQuery } from "@/features/delivery-record";
-import { listDeliveryRecord } from "@/features/delivery-record";
+import {
+  getDeliveryRecord,
+  listDeliveryRecord,
+} from "@/features/delivery-record";
 import { getPortalPushConfig } from "@/features/portal-website-config";
 import { makeAction } from "@/lib/action";
 import { permissions } from "@/lib/route";
@@ -17,6 +20,17 @@ export const listDeliveryRecordAction = makeAction(
       ...query,
       projectId: pushConfig.projectId,
     });
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.mpm.deliveryRecord.view],
+    },
+  },
+);
+
+export const getDeliveryRecordAction = makeAction(
+  async (id: string) => {
+    return getDeliveryRecord(id);
   },
   {
     permission: {
