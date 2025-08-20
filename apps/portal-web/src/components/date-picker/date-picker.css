@@ -207,3 +207,17 @@
 .react-datepicker-time__header {
   font-weight: 500;
 }
+
+.react-datepicker__calendar-icon {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Only apply right-side positioning when icon-position-right class is present */
+.icon-position-right .react-datepicker__view-calendar-icon input {
+  padding: 6px 25px 5px 10px;
+}
+
+.icon-position-right .react-datepicker__calendar-icon {
+  right: 0;
+}

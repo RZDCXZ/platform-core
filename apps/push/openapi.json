@@ -1,5 +1,5 @@
 {
-  "hash": "9207e0714a4ddd7e9ac9daa1b0a225fe5f617dd400794a1eb8452507a62c7358",
+  "hash": "bf00145c8412c201cdbc113eb45e488920abf6d1913f4fc8d2a579608e5d6edb",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -6001,6 +6001,14 @@
       "CreateMessageDto": {
         "type": "object",
         "properties": {
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "publish": {
+            "type": "boolean",
+            "description": "是否发送状态"
+          },
           "channelConfig": {
             "type": "array",
             "description": "渠道信息配置",
@@ -6027,13 +6035,15 @@
               ]
             }
           },
-          "projectId": {
+          "expiresAt": {
+            "format": "date-time",
             "type": "string",
-            "description": "项目ID"
+            "description": "消息过期时间"
           },
-          "publish": {
-            "type": "boolean",
-            "description": "是否发送状态"
+          "scheduledAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "计划发送时间，为空则立即发送"
           },
           "title": {
             "type": "string",
@@ -6052,24 +6062,13 @@
             "items": {
               "type": "string"
             }
-          },
-          "expiresAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "消息过期时间"
-          },
-          "scheduledAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "计划发送时间，为空则立即发送"
           }
         },
         "required": [
-          "channelConfig",
           "projectId",
           "publish",
-          "title",
-          "expiresAt"
+          "channelConfig",
+          "title"
         ]
       },
       "MessageStatus": {
@@ -6235,13 +6234,16 @@
           "messageStatus",
           "id",
           "project",
-          "title",
-          "expiresAt"
+          "title"
         ]
       },
       "UpdateMessageDto": {
         "type": "object",
         "properties": {
+          "publish": {
+            "type": "boolean",
+            "description": "是否发送状态"
+          },
           "channelConfig": {
             "type": "array",
             "description": "渠道信息配置",
@@ -6267,10 +6269,6 @@
                 }
               ]
             }
-          },
-          "publish": {
-            "type": "boolean",
-            "description": "是否发送状态"
           },
           "projectId": {
             "type": "string",
@@ -6306,9 +6304,8 @@
           }
         },
         "required": [
-          "channelConfig",
           "publish",
-          "expiresAt"
+          "channelConfig"
         ]
       },
       "SendTestMessageDto": {

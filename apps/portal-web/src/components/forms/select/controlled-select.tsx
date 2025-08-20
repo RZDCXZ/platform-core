@@ -17,6 +17,7 @@ export type ControlledSelectProps = Omit<
 > & {
   options: SelectOption[];
   className?: string;
+  tagColor?: string;
 };
 
 export function ControlledSelect(props: ControlledSelectProps) {
@@ -28,6 +29,7 @@ export function ControlledSelect(props: ControlledSelectProps) {
     onlyNumbers,
     canCreate,
     className,
+    tagColor,
     ...rest
   } = props;
 
@@ -41,6 +43,7 @@ export function ControlledSelect(props: ControlledSelectProps) {
       options={options}
       allowClear={allowClear}
       value={value}
+      tagColor={tagColor}
     />
   );
 }

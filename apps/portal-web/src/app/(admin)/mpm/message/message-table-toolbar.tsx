@@ -2,9 +2,16 @@
 
 import { type Table } from "@tanstack/react-table";
 import { Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { type Message } from "@/features/message";
 import { permissions } from "@/lib/route";
 
@@ -14,23 +21,36 @@ interface MessageTableToolbarProps {
 }
 
 export function MessageTableToolbar({ pagination }: MessageTableToolbarProps) {
-  const handleCreateMessage = () => {
-    // TODO: 实现新建消息功能
+  const router = useRouter();
+
+  const handleCreatePushMessage = () => {
+    router.push("/mpm/message/create/app-push");
+  };
+
+  const handleCreateInsiteMessage = () => {
+    router.push("/mpm/message/create/insite");
   };
 
   return (
     <div className="bg-card border-border-table flex flex-none justify-start border-b-[0.5px] p-4">
       <div className="flex items-center gap-2">
         <PermissionGuard requiredPermissions={[permissions.mpm.message.create]}>
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-8 text-xs"
-            onClick={handleCreateMessage}
-          >
-            <Plus size={16} />
-            <span className="text-xs">新建消息</span>
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="h-8 text-xs">
+                <Plus size={16} />
+                <span className="text-xs">新建消息</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side="right" align="start">
+              <DropdownMenuItem onClick={handleCreatePushMessage}>
+                推送通知
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleCreateInsiteMessage}>
+                应用内消息
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </PermissionGuard>
       </div>
       <div className="ml-auto">{pagination}</div>

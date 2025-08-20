@@ -2,8 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 
-import type { ListMessagesQuery } from "@/features/message";
-import { listMessages, deleteMessage, getMessage } from "@/features/message";
+import { messageErrCodes } from "@/constants";
+import type { CreateMessageDto, ListMessagesQuery } from "@/features/message";
+import {
+  listMessages,
+  getMessage,
+  createMessage,
+  deleteMessage,
+} from "@/features/message";
 import { getPortalPushConfig } from "@/features/portal-website-config";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -20,6 +26,20 @@ export const listMessagesAction = makeAction(
     permission: {
       requiredPermissions: [permissions.mpm.message.view],
     },
+  },
+);
+
+export const createMessageAction = makeAction(
+  async (data: CreateMessageDto) => {
+    const result = await createMessage(data);
+    revalidatePath(routes.apps.mpm.message.index.path, "layout");
+    return result;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.mpm.message.create],
+    },
+    customErrorCodes: messageErrCodes,
   },
 );
 

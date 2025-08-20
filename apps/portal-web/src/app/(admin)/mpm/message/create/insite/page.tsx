@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
+        showBack={true}
         breadCrumbItems={[
           {
             label: "消息与推送管理",

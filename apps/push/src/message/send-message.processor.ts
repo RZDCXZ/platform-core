@@ -167,7 +167,7 @@ export class SendMessageProcessor {
       throw new Error(`Message ${messageId} is not in pending status`);
     }
     //2.当前时间是否大于过期时间
-    if (Date.now() > message.expiresAt.getTime()) {
+    if (message.expiresAt && Date.now() > message.expiresAt.getTime()) {
       await this.messageService.updateStatus(messageId, MessageStatus.EXPIRED);
       throw new Error(`Message ${messageId} has expired`);
     }
@@ -228,7 +228,10 @@ export class SendMessageProcessor {
       throw new Error(error);
     }
     //2.当前时间是否大于过期时间
-    if (Date.now() > deliveryRecord.message.expiresAt.getTime()) {
+    if (
+      deliveryRecord.message.expiresAt &&
+      Date.now() > deliveryRecord.message.expiresAt.getTime()
+    ) {
       const error = `Message ${deliveryRecord.message.id} has expired`;
       deliveryRecord.status = DeliveryRecordStatus.EXPIRED;
       deliveryRecord.errorMessage = error;

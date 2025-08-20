@@ -1,7 +1,10 @@
 export type {
   ChannelType,
+  CreateMessageDto,
   Message,
   MessageStatus,
+  AppMsgChannelConfig,
+  AppActionType,
 } from "@haivivi/push-sdk-ts-fetch";
 
 export type ListMessagesQuery = {

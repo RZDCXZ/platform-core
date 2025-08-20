@@ -19,6 +19,7 @@ registerLocale("zh-CN", zhCN);
 export type DatePickerProps = ReactDatePickerProps & {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 允许任何类型
   onConfirm?: (date: any) => void;
+  iconPosition?: "left" | "right";
 };
 
 export function DatePicker({
@@ -36,6 +37,7 @@ export function DatePicker({
   startDate,
   endDate,
   selectedDates,
+  iconPosition = "left",
   ...props
 }: DatePickerProps) {
   const datePickerRef = useRef<ReactDatePicker>(null);
@@ -160,6 +162,9 @@ export function DatePicker({
         "outline-hidden placeholder:!text-foreground/40 border-border rounded-md border px-3 py-2 text-sm",
         className,
       )}
+      wrapperClassName={
+        iconPosition === "right" ? "icon-position-right" : undefined
+      }
       dateFormat={dateFormat}
       icon={<Calendar />}
       isClearable={isClearable}

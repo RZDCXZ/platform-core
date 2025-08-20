@@ -43,3 +43,50 @@ export const resourcePolicyErrCodes: Record<string, string> = {
   DUPLICATE_SCOPE_LEVEL_SCOPE_RESOURCE_TYPE_RESOURCE: "该资源访问策略已存在",
   DUPLICATE_DISPLAY_ORDER: "重复的展示顺序",
 };
+
+export const messageErrCodes: Record<string, string> = {
+  // Validation errors
+  VALIDATE_FAILED_SCHEDULED_AT: "计划发送时间校验失败，请重新选择时间",
+  VALIDATE_FAILED_EXPIRES_AT: "过期时间校验失败，请重新选择时间",
+  MESSAGE_SCHEDULE_INVALID: "计划发送时间不能为过去时间，请重新选择",
+  MESSAGE_SCHEDULED_BEFORE_NOW: "计划发送时间必须大于当前时间，请重新选择",
+  MESSAGE_EXPIRES_BEFORE_SCHEDULED:
+    "过期时间必须大于计划发送时间，请调整时间设置",
+
+  // Resource not found errors
+  PROJECT_NOT_FOUND: "项目不存在",
+  MESSAGE_NOT_FOUND: "消息不存在",
+  SMS_TEMPLATE_NOT_FOUND: "短信模板不存在",
+  SMS_SIGNATURE_NOT_FOUND: "短信签名不存在",
+  SMS_SIGNATURE_NAME_NOT_FOUND: "短信签名名称不存在",
+  PROVIDER_NOT_FOUND: "服务提供商不存在",
+  RECIPIENT_NOT_FOUND: "接收人不存在",
+
+  // Business logic errors
+  SMS_TEMPLATE_NOT_BELONG_PROJECT: "短信模板不属于该项目，请选择正确的模板",
+  SMS_SIGNATURE_NOT_BELONG_PROJECT: "短信签名不属于该项目，请选择正确的签名",
+  SMS_SIGNATURE_PROVIDER_NOT_MATCH: "短信签名和模板的服务商不匹配，请检查配置",
+  RECIPIENT_NOT_BELONG_PROJECT: "接收人不属于该项目，请检查收件人列表",
+
+  // Status errors
+  MESSAGE_STATUS_NOT_DRAFT: "只能编辑草稿状态的消息",
+  MESSAGE_STATUS_INVALID: "消息状态无效",
+  PROJECT_DELETED: "项目已删除",
+  SMS_SIGNATURE_DELETED: "短信签名已删除",
+  PROVIDER_DELETED: "服务提供商已删除",
+
+  // Send errors
+  NO_PROVIDER_FOUND: "未找到可用的服务提供商，请检查渠道配置",
+  NO_RECIPIENT_FOUND: "未找到有效的接收人，请检查收件人设置",
+  NO_DELIVERY_RECORD_CREATED:
+    "无法创建发送记录，请检查渠道配置和收件人联系方式",
+  APPPUSH_RECIPIENT_INVALID:
+    "接收人无法接收App推送通知，请确保用户已注册设备且配置了推送服务",
+  QUEUE_OPERATION_FAILED: "消息队列操作失败，请稍后重试",
+  SMS_SEND_FAILED: "短信发送失败",
+  EMAIL_SEND_FAILED: "邮件发送失败",
+
+  // Other errors
+  DUPLICATE: "数据重复",
+  RECIPIENT_MISSING_CONTACT_INFO: "接收人缺少必要的联系方式（手机号或邮箱）",
+};

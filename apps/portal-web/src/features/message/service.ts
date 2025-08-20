@@ -3,7 +3,7 @@
 import { push } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
-import type { ListMessagesQuery, Message } from "./types";
+import type { ListMessagesQuery, Message, CreateMessageDto } from "./types";
 
 export async function listMessages(
   query: ListMessagesQuery = {},
@@ -22,6 +22,13 @@ export async function listMessages(
     result: res.data,
     total: _total !== null ? Number(_total) : 0,
   };
+}
+
+export async function createMessage(data: CreateMessageDto): Promise<Message> {
+  const res = await push.createMessage({
+    body: data,
+  });
+  return res.data;
 }
 
 export async function deleteMessage(id: string): Promise<void> {

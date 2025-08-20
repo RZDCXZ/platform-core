@@ -47,6 +47,7 @@ export interface ControlledDatePickerProps {
     wrapper?: string;
     clearButton?: string;
   };
+  "aria-invalid"?: boolean; // 添加错误状态支持
 }
 
 export function ControlledDatePicker(props: ControlledDatePickerProps) {
@@ -60,6 +61,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
     minDate,
     maxDate,
     classNames,
+    "aria-invalid": ariaInvalid,
   } = props;
 
   const [isOpen, setIsOpen] = React.useState(false);
@@ -88,6 +90,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
       className={cn(
         "flex h-8 items-center rounded-lg border-[1px] bg-transparent text-sm",
         disabled && "cursor-not-allowed opacity-50",
+        ariaInvalid && "border-destructive", // 添加错误样式
         classNames?.wrapper,
       )}
     >

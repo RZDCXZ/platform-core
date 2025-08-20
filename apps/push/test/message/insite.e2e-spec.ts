@@ -252,7 +252,7 @@ describe("MessageController INSITE (e2e)", () => {
               // 缺少必需的 title
             },
           ],
-          publish: false,
+          publish: true,
           expiresAt: new Date(Date.now() + 86400000),
         })
         .set("Authorization", `Bearer ${token}`)

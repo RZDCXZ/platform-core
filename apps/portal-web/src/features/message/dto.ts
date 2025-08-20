@@ -1,4 +1,9 @@
-import type { ChannelType, Message, MessageStatus } from "./types";
+import type {
+  AppActionType,
+  ChannelType,
+  Message,
+  MessageStatus,
+} from "./types";
 
 // 消息状态选项
 export const messageStatusOptions: { text: string; value: MessageStatus }[] = [
@@ -51,3 +56,21 @@ export function getChannelConfigTexts(
   }
   return channelConfig.map((config) => toChannelTypeText(config.channelType));
 }
+
+export const appActionTypeUiList: { value: AppActionType; label: string }[] = [
+  { value: "url", label: "应用外链接" },
+  { value: "internal", label: "应用内链接" },
+] as const;
+
+export const recipientUiList: { value: string; label: string }[] = [
+  { value: "all", label: "全体用户" },
+] as const;
+
+export const toRecipient = (value: string) => {
+  switch (value) {
+    case "all":
+      return [];
+    default:
+      return [];
+  }
+};

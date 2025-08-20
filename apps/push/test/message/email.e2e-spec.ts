@@ -726,7 +726,7 @@ describe("MessageController EMAIL (e2e)", () => {
               language: "zh",
             },
           ],
-          publish: false,
+          publish: true,
           expiresAt: new Date(Date.now() + 86400000),
         })
         .set("Authorization", `Bearer ${token}`)

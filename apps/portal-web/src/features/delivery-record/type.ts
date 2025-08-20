@@ -198,7 +198,7 @@ export interface Message {
   tags?: Array<string>;
   recipient?: Array<string>;
   statusSummary?: StatusSummary;
-  expiresAt: Date;
+  expiresAt?: Date;
   scheduledAt?: Date;
   jobId?: string;
 }

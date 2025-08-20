@@ -7,13 +7,14 @@ import {
   components,
   type DropdownIndicatorProps,
   type GroupBase,
-  type InputProps,
   type MultiValueProps,
   type OnChangeValue,
   type OptionsOrGroups,
   type Props as ReactSelectProps,
 } from "react-select";
 import CreatableSelect from "react-select/creatable";
+
+import { Badge } from "@/components/ui/badge";
 
 type ValueType = string | number;
 
@@ -42,6 +43,7 @@ export type SelectElementProps<
   canCreate?: boolean;
   maxTagCount?: number;
   getLabelByValue?: (value: ValueType) => string;
+  tagColor?: string;
 };
 
 export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
@@ -57,6 +59,7 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
     maxTagCount,
     getLabelByValue,
     classNames,
+    tagColor,
     ...props
   } = bProps;
 
@@ -92,7 +95,6 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
       }
     });
     const nValue =
-
       value != undefined
         ? value instanceof Array
           ? value
@@ -137,9 +139,10 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
         {...multiValueProps}
         maxTagCount={maxTagCount}
         totalCount={valueObject.length}
+        tagColor={tagColor}
       />
     ),
-    [maxTagCount, valueObject.length],
+    [maxTagCount, valueObject.length, tagColor],
   );
 
   return (
@@ -167,14 +170,14 @@ export function SelectElement<T = unknown, IsMulti extends boolean = boolean>(
       components={{
         DropdownIndicator,
         ClearIndicator,
-        Input,
         MultiValue: MultiValueComponent,
       }}
       classNames={{
-        control: () => "border-border! border-[0.5px]! bg-transparent!",
+        control: () => "border-border! border-[0.5px]! bg-transparent! ring-0!",
         singleValue: () => "text-foreground!",
         placeholder: () => "text-placeholder!",
         multiValue: () => "text-foreground!",
+        valueContainer: () => "gap-1",
         menu: () => "bg-card! border-border! border-[0.5px]",
         option: () => "hover:bg-sidebar-primary! hover:text-foreground!",
         menuList: () => "text-sm! py-0! overflow-hidden",
@@ -211,43 +214,62 @@ function ClearIndicator<T, IsMulti extends boolean = boolean>(
   );
 }
 
-function Input<T, IsMulti extends boolean = boolean>(
-  props: InputProps<SelectElementOption<T>, IsMulti>,
-) {
-  if (props.hasValue) {
-    return <components.Input {...props} className="w-0! h-0!" />;
-  }
-  return <components.Input {...props} />;
-}
-
 function MultiValue<T, IsMulti extends boolean = boolean>(
   props: MultiValueProps<SelectElementOption<T>, IsMulti> & {
     maxTagCount?: number;
     totalCount: number;
+    tagColor?: string;
   },
 ) {
-  const { maxTagCount, totalCount, index = 0 } = props;
-
-  // 如果没有设置 maxTagCount，使用默认行为
-  if (maxTagCount === undefined) {
-    return <components.MultiValue {...props} />;
-  }
-
-  // 如果当前索引小于 maxTagCount，正常显示
-  if (index < maxTagCount) {
-    return <components.MultiValue {...props} />;
-  }
+  const { maxTagCount, totalCount, index = 0, tagColor } = props;
 
   // 如果当前索引等于 maxTagCount，显示 +N 标签
-  if (index === maxTagCount) {
+  if (maxTagCount !== undefined && index === maxTagCount) {
     const remainingCount = totalCount - maxTagCount;
     return (
-      <div className="text-foreground flex items-center rounded-sm bg-[hsl(0,0%,90%)] px-2 py-1 text-[10px] leading-[10px]">
+      <Badge variant="secondary" className="text-muted-foreground shrink-0">
         +{remainingCount}
-      </div>
+      </Badge>
     );
   }
 
   // 超出 maxTagCount 的项目不显示
-  return null;
+  if (maxTagCount !== undefined && index > maxTagCount) {
+    return null;
+  }
+
+  // 正常标签显示 - 使用与 SmartTagList 一致的 Badge 样式
+  return (
+    <Badge
+      variant="secondary"
+      className="shrink-0 gap-1"
+      style={{
+        color: tagColor,
+        backgroundColor: tagColor ? `${tagColor}1A` : undefined,
+      }}
+    >
+      <span>{props.children}</span>
+      <button
+        type="button"
+        onClick={(e) =>
+          props.removeProps.onClick?.(
+            e as unknown as React.MouseEvent<HTMLDivElement>,
+          )
+        }
+        onMouseDown={(e) =>
+          props.removeProps.onMouseDown?.(
+            e as unknown as React.MouseEvent<HTMLDivElement>,
+          )
+        }
+        onTouchEnd={(e) =>
+          props.removeProps.onTouchEnd?.(
+            e as unknown as React.TouchEvent<HTMLDivElement>,
+          )
+        }
+        className="hover:text-foreground/80 ml-1 transition-colors"
+      >
+        <X className="size-3" />
+      </button>
+    </Badge>
+  );
 }

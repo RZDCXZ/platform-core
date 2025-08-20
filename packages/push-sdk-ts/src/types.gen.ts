@@ -195,10 +195,6 @@ export type platform = 'iOS' | 'Android' | 'HarmonyOS';
 
 export type CreateMessageDto = {
     /**
-     * 渠道信息配置
-     */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
-    /**
      * 项目ID
      */
     projectId: string;
@@ -206,6 +202,18 @@ export type CreateMessageDto = {
      * 是否发送状态
      */
     publish: boolean;
+    /**
+     * 渠道信息配置
+     */
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
+    /**
+     * 消息过期时间
+     */
+    expiresAt?: Date;
+    /**
+     * 计划发送时间，为空则立即发送
+     */
+    scheduledAt?: Date;
     /**
      * 消息标题
      */
@@ -218,14 +226,6 @@ export type CreateMessageDto = {
      * 收件人id集合，为空时给项目下所有的收件人发送消息
      */
     recipient?: Array<(string)>;
-    /**
-     * 消息过期时间
-     */
-    expiresAt: Date;
-    /**
-     * 计划发送时间，为空则立即发送
-     */
-    scheduledAt?: Date;
 };
 
 export type CreateProjectDto = {
@@ -693,7 +693,7 @@ export type Message = {
     /**
      * 消息过期时间
      */
-    expiresAt: Date;
+    expiresAt?: Date;
     /**
      * 计划发送时间，为空则立即发送
      */
@@ -1232,13 +1232,13 @@ export type UpdateDeviceDto = {
 
 export type UpdateMessageDto = {
     /**
-     * 渠道信息配置
-     */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
-    /**
      * 是否发送状态
      */
     publish: boolean;
+    /**
+     * 渠道信息配置
+     */
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
     /**
      * 项目ID
      */
@@ -1246,7 +1246,7 @@ export type UpdateMessageDto = {
     /**
      * 消息过期时间
      */
-    expiresAt: Date;
+    expiresAt?: Date;
     /**
      * 消息标题
      */
