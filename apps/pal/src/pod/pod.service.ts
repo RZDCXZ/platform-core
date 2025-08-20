@@ -8,6 +8,7 @@ import { randomDigits } from "@repo/ts-utils/helpers";
 import { isMongoId } from "class-validator";
 import { Model } from "mongoose";
 
+import { CharacterService } from "src/character";
 import { errCodes } from "src/common";
 import {
   ApprovalStatus,
@@ -34,6 +35,7 @@ export class PodService {
     private readonly virtualDeviceService: VirtualDeviceService,
     @InjectModel(PodMember.name)
     private readonly podMemberModel: Model<PodMemberDocument>,
+    private readonly characterService: CharacterService,
   ) {}
 
   async create(createDto: CreatePodDto): Promise<PodDocument> {
@@ -339,10 +341,31 @@ export class PodService {
       .limit(9)
       .exec();
 
-    // 提取成员头像
-    const memberThumbnail = members
-      .map((member) => member.virtualDevice?.avatar)
-      .filter(Boolean); // 过滤掉空值
+    // 提取成员头像 如果没有虚拟设备头像，尝试使用角色头像
+    const memberThumbnail = await Promise.all(
+      members.map(async (member) => {
+        // 优先使用虚拟设备的头像
+        if (member.virtualDevice?.avatar) {
+          return member.virtualDevice.avatar;
+        }
+
+        // 如果虚拟设备没有头像，但有characterId，则获取角色头像
+        if (member.virtualDevice?.characterId) {
+          try {
+            const character = await this.characterService.get(
+              member.virtualDevice.characterId
+            );
+            if (character?.avatar) {
+              return character.avatar;
+            }
+          } catch (error) {
+            // 如果获取角色失败，继续使用null
+            console.warn(`Failed to get character for virtual device ${member.virtualDevice.id}:`, error);
+          }
+        }
+        return null;
+      })
+    ).then(avatars => avatars.filter(Boolean)); // 过滤掉空值
 
     // 更新 Pod 的 memberThumbnail 字段
     return await this.podModel

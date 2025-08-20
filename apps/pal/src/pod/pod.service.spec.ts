@@ -28,6 +28,15 @@ import { ListPodQuery } from "./dto/list-pod.dto";
 import { UpdatePodDto } from "./dto/update-pod.dto";
 import { Pod, PodSchema, PodType } from "./entities/pod.entity";
 import { PodService } from "./pod.service";
+import { CharacterService } from "../character";
+
+const mockCharacterService = {
+  get: jest.fn().mockResolvedValue({
+    id: new ObjectId().toString(),
+    avatar: "https://picsum.photos/200",
+    name: "Test Character"
+  }),
+};
 
 const mockPod = (ownerId: string): CreatePodDto => ({
   title: "pod title",
@@ -107,6 +116,10 @@ describe("PodService", () => {
               scope: "test-scope",
             }),
           },
+        },
+        {
+          provide: CharacterService,
+          useValue: mockCharacterService,
         },
       ],
     }).compile();

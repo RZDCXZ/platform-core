@@ -10,6 +10,7 @@ import { VirtualDeviceModule } from "src/virtual-device";
 import { Pod, PodSchema } from "./entities/pod.entity";
 import { PodController } from "./pod.controller";
 import { PodService } from "./pod.service";
+import { CharacterModule } from "../character";
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { PodService } from "./pod.service";
     MongooseModule.forFeature([
       { name: PodMember.name, schema: PodMemberSchema },
     ]),
+    CharacterModule,
   ],
   providers: [PodService],
   controllers: [PodController],

@@ -29,6 +29,7 @@ import {
   PodMemberSchema,
 } from "./entities/pod-member.entity";
 import { PodMemberService } from "./pod-member.service";
+import { CharacterService } from "../character";
 
 const mockPodMember = (
   podId: string,
@@ -42,6 +43,14 @@ const mockPodMember = (
   podStatus: ApprovalStatus.PENDING,
   alias: faker.string.alphanumeric(),
 });
+
+const mockCharacterService = {
+  get: jest.fn().mockResolvedValue({
+    id: new ObjectId().toString(),
+    avatar: "https://picsum.photos/200",
+    name: "Test Character"
+  }),
+};
 
 const mockPod = (ownerId: string): CreatePodDto => ({
   title: "pod title",
@@ -121,6 +130,10 @@ describe("PodMemberService", () => {
               scope: "test-scope",
             }),
           },
+        },
+        {
+          provide: CharacterService,
+          useValue: mockCharacterService,
         },
       ],
     }).compile();
