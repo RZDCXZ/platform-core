@@ -11765,6 +11765,10 @@ export type ListPodMembersData = {
          */
         id?: Array<(string)>;
         /**
+         * 邀请人是否存在
+         */
+        inviter_exists?: boolean;
+        /**
          * 邀请人虚拟设备 Id
          */
         inviterId?: string;

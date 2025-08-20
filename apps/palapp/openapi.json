@@ -1,5 +1,5 @@
 {
-  "hash": "7770f55a1c63fa014241a502c7c8ff521e3f15838c39f6dd05ef7a4dae044af5",
+  "hash": "b7f79e1f99e27fa189c086ef1af49a9b41eaaae0ee06dcb00fe37ff114d06493",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -4725,15 +4725,6 @@
             "schema": {
               "format": "date-time",
               "type": "string"
-            }
-          },
-          {
-            "name": "role",
-            "required": false,
-            "in": "query",
-            "description": "用户角色",
-            "schema": {
-              "$ref": "#/components/schemas/MemberRole"
             }
           },
           {
@@ -10488,15 +10479,6 @@
           "settings"
         ]
       },
-      "MemberRole": {
-        "type": "string",
-        "description": "成员角色，默认为 MEMBER",
-        "default": "MEMBER",
-        "enum": [
-          "OWNER",
-          "MEMBER"
-        ]
-      },
       "ListPodsType": {
         "type": "string",
         "enum": [
@@ -10623,6 +10605,15 @@
           "status",
           "owner",
           "settings"
+        ]
+      },
+      "MemberRole": {
+        "type": "string",
+        "description": "成员角色，默认为 MEMBER",
+        "default": "MEMBER",
+        "enum": [
+          "OWNER",
+          "MEMBER"
         ]
       },
       "PalAppPodMember": {

@@ -1,5 +1,5 @@
 {
-  "hash": "edf63aa3fc816273ccc5df66ed8b16c6c552d18d34d12eb586f598abf0c06799",
+  "hash": "1fdff7ea0ce7d8f46bcfda8b2be58d1ec2e8d3335c5d1549cc37573e22db8e1d",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -18997,6 +18997,15 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "inviter_exists",
+            "required": false,
+            "in": "query",
+            "description": "邀请人是否存在",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
