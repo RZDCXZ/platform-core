@@ -27,6 +27,8 @@ const toQuery = (searchParams: SearchParamsType): ListDeliveryRecordQuery => {
     offset,
     limit,
     ...searchParams,
+    // 目前给定一个默认排序 后期如果支持表格可以排序的话 把sort删掉
+    sort: "-createAt",
   };
 };
 

@@ -48,7 +48,7 @@ export function DeliveryRecordMessages({
                       {config.content}
                     </DescriptionItem>
                   )}
-                  {"action" in config && (
+                  {"action" in config && config.action && (
                     <DescriptionItem label="动作">
                       <div className="flex flex-col gap-2">
                         <RadioGroup
@@ -64,9 +64,9 @@ export function DeliveryRecordMessages({
                             <span>应用内链接</span>
                           </div>
                         </RadioGroup>
-                        {"actionContent" in config && (
+                        {"actionContent" in config && config.actionContent && (
                           <Link
-                            href={config.actionContent!}
+                            href={config.actionContent}
                             className="underline underline-offset-2"
                           >
                             {config.actionContent}
