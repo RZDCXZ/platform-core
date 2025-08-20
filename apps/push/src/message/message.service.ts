@@ -642,6 +642,7 @@ export class MessageService {
     } = buildMongooseQuery(queryDto);
     const finalFilter: Record<string, any> = { ...filter };
     delete finalFilter.channelTypes;
+    delete finalFilter.tags;
     const { channelTypes } = queryDto;
     if (Array.isArray(channelTypes) && channelTypes.length > 0) {
       finalFilter.channelConfig = {
@@ -649,6 +650,16 @@ export class MessageService {
           channelType: { $in: channelTypes },
         },
       };
+    }
+    const { tags } = queryDto;
+    if (Array.isArray(tags) && tags.length > 0) {
+      finalFilter.$and = [
+        { tags: { $all: tags } }, // 包含所有指定的标签
+        { tags: { $size: tags.length } }, // 且标签数量与指定数量一致
+      ];
+    } else if (tags && Array.isArray(tags) && tags.length === 0) {
+      // 如果传入空数组，查找没有标签的文档
+      finalFilter.tags = { $size: 0 };
     }
     return this.MessageModel.find(finalFilter)
       .sort(sort)

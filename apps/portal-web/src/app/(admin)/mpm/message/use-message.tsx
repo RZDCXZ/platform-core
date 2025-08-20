@@ -6,6 +6,8 @@ import type { Message } from "@/features/message";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
+import { searchMessageSchema, SearchMessageSchemaType } from "./schema";
+
 interface HookProp {
   messages: Message[];
   total: number;
@@ -23,8 +25,17 @@ const useHook = ({
 }: HookProp) => {
   const [toBeDelete, setToBeDelete] = useState<Message>();
 
-  const searchList = useSearchList<Record<string, never>>({
-    defaultValues: {},
+  const searchList = useSearchList<SearchMessageSchemaType>({
+    defaultValues: {
+      title: "",
+      tags: "",
+      createAt: {
+        start: null,
+        end: null,
+      },
+      messageStatus: [],
+    },
+    schema: searchMessageSchema,
     pageSize,
     pageIndex,
     sorting,

@@ -1,3 +1,5 @@
+import { MessageStatus } from "@haivivi/push-sdk-ts-fetch";
+
 export type {
   ChannelType,
   CreateMessageDto,
@@ -20,4 +22,11 @@ export type ListMessagesQuery = {
     | "-scheduledAt"
     | "expiresAt"
     | "-expiresAt";
+  createAt_gt?: Date;
+  createAt_gte?: Date;
+  createAt_lt?: Date;
+  createAt_lte?: Date;
+  messageStatus?: MessageStatus[];
+  tags?: string[];
+  title?: string;
 };
