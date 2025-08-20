@@ -536,7 +536,7 @@ export const routes = {
           permissions: [permissions.mpm.deliveryRecord.view],
         },
         detail: {
-          path: (id: string) => `/mpm/delivery-record/${id}/detail`,
+          path: (id: string) => `/mpm/delivery-record/${id}`,
           permissions: [permissions.mpm.deliveryRecord.view],
         },
       },

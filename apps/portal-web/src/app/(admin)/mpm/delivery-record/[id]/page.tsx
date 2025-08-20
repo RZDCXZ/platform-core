@@ -37,6 +37,7 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
             active: true,
           },
         ]}
+        showBack={true}
       />
       <NakedCard className="bg-card flex size-full flex-row overflow-hidden">
         <DeliveryRecordInfo deliveryRecord={deliveryRecord} />
