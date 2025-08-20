@@ -21,17 +21,26 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 
-type LanguageSelectProps = Omit<ControlledComboboxProps, "options">
+interface LanguageSelectProps
+  extends Omit<ControlledComboboxProps, "options"> {
+  excludeValues?: string[];
+}
 
-export function LanguageSelect({ ...comboboxProps }: LanguageSelectProps) {
-  // Generate language options using iso-639-1
+export function LanguageSelect({
+  excludeValues = [],
+  ...comboboxProps
+}: LanguageSelectProps) {
+  // Generate language options using iso-639-1, excluding already selected values
   const options = useMemo(
     () =>
-      iso6391.getAllCodes().map((code) => ({
-        value: code,
-        label: iso6391.getNativeName(code),
-      })),
-    [],
+      iso6391
+        .getAllCodes()
+        .filter((code) => !excludeValues.includes(code))
+        .map((code) => ({
+          value: code,
+          label: iso6391.getNativeName(code),
+        })),
+    [excludeValues],
   );
 
   return <ControlledCombobox {...comboboxProps} options={options} />;
@@ -43,6 +52,7 @@ interface FormLanguageSelectProps<T extends FieldValues>
   control: ControllerProps<T>["control"];
   label?: string;
   description?: string;
+  excludeValues?: string[];
 }
 
 export function FormLanguageSelect<T extends FieldValues>({
@@ -50,6 +60,7 @@ export function FormLanguageSelect<T extends FieldValues>({
   control,
   label = "语言",
   description,
+  excludeValues,
   ...languageSelectProps
 }: FormLanguageSelectProps<T>) {
   return (
@@ -64,7 +75,11 @@ export function FormLanguageSelect<T extends FieldValues>({
             </FormLabel>
           ) : null}
           <FormControl>
-            <LanguageSelect {...languageSelectProps} {...field} />
+            <LanguageSelect
+              {...languageSelectProps}
+              excludeValues={excludeValues}
+              {...field}
+            />
           </FormControl>
           {description ? (
             <FormDescription>{description}</FormDescription>

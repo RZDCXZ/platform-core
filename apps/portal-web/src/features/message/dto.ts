@@ -1,3 +1,5 @@
+import { lodash } from "@repo/ts-utils/lodash";
+
 import type {
   AppActionType,
   ChannelType,
@@ -54,7 +56,9 @@ export function getChannelConfigTexts(
   if (!channelConfig || channelConfig.length === 0) {
     return [];
   }
-  return channelConfig.map((config) => toChannelTypeText(config.channelType));
+  return lodash.uniq(
+    channelConfig.map((config) => toChannelTypeText(config.channelType)),
+  );
 }
 
 export const appActionTypeUiList: { value: AppActionType; label: string }[] = [

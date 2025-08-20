@@ -1,7 +1,7 @@
 "use client";
 
-import { Plus } from "lucide-react";
-import { type Control, useFieldArray } from "react-hook-form";
+import { Plus, X } from "lucide-react";
+import { type Control, useFieldArray, useWatch } from "react-hook-form";
 
 import { FormInput } from "@/components/forms/input";
 import { FormNumberInput } from "@/components/forms/number-input";
@@ -17,24 +17,64 @@ interface MessageContentSectionProps {
 }
 
 export function MessageContentSection({ control }: MessageContentSectionProps) {
-  const { fields } = useFieldArray({
+  const { fields, append, remove } = useFieldArray({
     control,
     name: "channelConfig",
   });
+
+  const channelConfigs = useWatch({
+    control,
+    name: "channelConfig",
+  });
+
+  const handleAddLanguage = () => {
+    append({
+      channelType: "APPPUSH",
+      language: "",
+      title: "",
+      content: "",
+      action: undefined,
+      actionContent: "",
+    });
+  };
+
+  const handleRemoveLanguage = (index: number) => {
+    if (fields.length > 1) {
+      remove(index);
+    }
+  };
+
+  const getExcludedLanguages = (currentIndex: number) => {
+    if (!channelConfigs) return [];
+    return channelConfigs
+      .map((config) => config?.language)
+      .filter((lang, index) => lang && index !== currentIndex);
+  };
 
   return (
     <>
       {fields.map((field, index) => (
         <div
           key={field.id}
-          className="border-border flex w-full flex-col items-stretch justify-start gap-3 self-stretch rounded border p-5"
+          className="border-border relative flex w-full flex-col items-stretch justify-start gap-3 self-stretch rounded border p-5"
         >
+          {fields.length > 1 && (
+            <button
+              type="button"
+              onClick={() => handleRemoveLanguage(index)}
+              className="border-foreground bg-background text-foreground absolute -right-1 -top-1 flex h-4 w-4 cursor-pointer items-center justify-center rounded-full border"
+              title="删除语言配置"
+            >
+              <X className="h-3 w-3" />
+            </button>
+          )}
           <FormLanguageSelect
             label="语言"
             name={`channelConfig.${index}.language`}
             control={control}
             searchAble={true}
             classNames="h-9 border-border border-[0.5px] py-2 text-sm"
+            excludeValues={getExcludedLanguages(index)}
           />
           <FormInput
             label="标题"
@@ -91,6 +131,7 @@ export function MessageContentSection({ control }: MessageContentSectionProps) {
         variant="outline"
         size="sm"
         className="w-fit gap-1.5 rounded bg-transparent"
+        onClick={handleAddLanguage}
       >
         <Plus className="size-4" />
         <span className="text-foreground text-xs font-medium">新的语言</span>
