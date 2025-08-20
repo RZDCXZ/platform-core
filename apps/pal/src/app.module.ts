@@ -39,13 +39,15 @@ import { GearCheckInRecordModule } from "./gear-check-in-record/gear-check-in-re
 import { HelloController } from "./hello.controller";
 import { InboxMessageModule } from "./inbox-message";
 import { InvitationModule } from "./invitation";
+import { LabelModule } from "./label/label.module";
 import { MembershipModule } from "./membership";
 import { MqttModule } from "./mqtt";
 import { OrderModule } from "./order";
 import { PaymentModule } from "./payment";
 import { PlanModule } from "./plan";
-import { PodModule } from "./pod/pod.module";
 import { PodMemberModule } from "./pod-member";
+// eslint-disable-next-line import/order -- ignore next line
+import { PodModule } from "./pod/pod.module";
 import { PodcastModule } from "./podcast";
 import { PresetPromptModule } from "./preset-prompt/preset-prompt.module";
 import { PublishMessageModule } from "./publish-message";
@@ -58,9 +60,10 @@ import { TriggerModule } from "./trigger/trigger.module";
 import { TtsModelModule } from "./tts-model";
 import { TunedLLMModule } from "./tuned-llm";
 import { UploaderModule } from "./uploader";
-import { UserModule } from "./user/user.module";
 import { UserCheckInRecordModule } from "./user-check-in-record/user-check-in-record.module";
 import { UserFigurineTokenModule } from "./user-figurine-token";
+// eslint-disable-next-line import/order -- ignore next line
+import { UserModule } from "./user/user.module";
 import { VirtualDeviceModule } from "./virtual-device/virtual-device.module";
 import { VoiceModule } from "./voice";
 @Module({
@@ -131,6 +134,7 @@ import { VoiceModule } from "./voice";
     UserFigurineTokenModule,
     PodModule,
     PodMemberModule,
+    LabelModule,
   ],
   controllers: [HelloController],
   providers: [
