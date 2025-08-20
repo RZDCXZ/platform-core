@@ -5,9 +5,6 @@ import { useState } from "react";
 import { type Partner } from "@/features/partner";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
-import { useToast } from "@/hooks/use-toast";
-
-import { deletePartnerById } from "./action";
 
 interface HookProp {
   partners: Partner[];
@@ -24,7 +21,6 @@ const useHook = ({
   sorting,
   total,
 }: HookProp) => {
-  const toaster = useToast();
   const [partnerToBeDelete, setPartnerToBeDelete] = useState<Partner>();
 
   const searchList = useSearchList({
@@ -42,17 +38,6 @@ const useHook = ({
     }
   };
 
-  const handleDeletePartner = async () => {
-    if (partnerToBeDelete) {
-      const response = await deletePartnerById(partnerToBeDelete.id);
-      if (response.success) {
-        setPartnerToBeDelete(undefined);
-        toaster.success("合作伙伴删除成功");
-        showDeletePartnerConfirmation();
-      }
-    }
-  };
-
   return {
     partners,
     handlePageChange: searchList.handlePageChange,
@@ -62,8 +47,8 @@ const useHook = ({
     pageSize: searchList.pageSize,
     sorting: searchList.sorting,
     partnerToBeDelete,
+    setPartnerToBeDelete,
     showDeletePartnerConfirmation,
-    handleDeletePartner,
   };
 };
 

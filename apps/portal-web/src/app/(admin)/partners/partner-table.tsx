@@ -1,31 +1,17 @@
 "use client";
 
-import { Check, X } from "lucide-react";
-
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 import { stringToSortingState } from "@/helpers/search";
 
-import { getPartnerColumns } from "./partner-columns";
+import { usePartnerColumns } from "./partner-columns";
+import { DeletePartnerModal } from "./partner-delete-dialog";
 import { PartnerTableToolbar } from "./partner-table-toolbar";
 import { usePartners } from "./use-partners";
 
 function PartnerTable() {
   const {
     partners,
-    partnerToBeDelete,
-    handleDeletePartner,
-    showDeletePartnerConfirmation,
     handlePageChange,
     handleSortChange,
     sorting,
@@ -34,9 +20,7 @@ function PartnerTable() {
     total,
   } = usePartners();
 
-  const partnerColumns = getPartnerColumns({
-    onDelete: showDeletePartnerConfirmation,
-  });
+  const partnerColumns = usePartnerColumns();
 
   return (
     <>
@@ -58,37 +42,7 @@ function PartnerTable() {
         </div>
       </NakedCard>
 
-      <AlertDialog open={!!partnerToBeDelete}>
-        <AlertDialogContent className="p-0">
-          <AlertDialogHeader>
-            <AlertDialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
-              确认删除
-            </AlertDialogTitle>
-            <AlertDialogDescription className="px-5 py-3">
-              您即将删除合作伙伴 <b>{partnerToBeDelete?.name}</b>
-              。您确定要继续吗？
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
-            <AlertDialogAction
-              className="rounded-lg"
-              onClick={handleDeletePartner}
-            >
-              <Check size={16} />
-              确认
-            </AlertDialogAction>
-            <AlertDialogCancel
-              className="rounded-lg"
-              onClick={() => {
-                showDeletePartnerConfirmation();
-              }}
-            >
-              <X size={16} />
-              取消
-            </AlertDialogCancel>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <DeletePartnerModal />
     </>
   );
 }
