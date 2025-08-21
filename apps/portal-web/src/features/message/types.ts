@@ -5,7 +5,6 @@ export type {
   CreateMessageDto,
   Message,
   MessageStatus,
-  AppMsgChannelConfig,
   AppActionType,
 } from "@haivivi/push-sdk-ts-fetch";
 

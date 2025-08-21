@@ -2,7 +2,12 @@
 
 import { CircleMinus, Plus } from "lucide-react";
 import { useState } from "react";
-import { type Control, useWatch } from "react-hook-form";
+import {
+  type Control,
+  type FieldValues,
+  type Path,
+  useWatch,
+} from "react-hook-form";
 
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormDateTimePicker } from "@/components/forms/date-picker";
@@ -10,24 +15,27 @@ import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import { recipientUiList } from "@/features/message";
 
-import { CreateMessageSchemaType } from "./schema";
+import type { MessageBasicSchemaType } from "./schema";
 
-interface MessageBasicSectionProps {
-  control: Control<CreateMessageSchemaType>;
+interface MessageBasicSectionProps<
+  TFieldValues extends FieldValues & MessageBasicSchemaType,
+> {
+  control: Control<TFieldValues>;
 }
 
-export function MessageBasicSection({ control }: MessageBasicSectionProps) {
+export function MessageBasicSection<
+  TFieldValues extends FieldValues & MessageBasicSchemaType,
+>({ control }: MessageBasicSectionProps<TFieldValues>) {
   const [showScheduledAt, setShowScheduledAt] = useState(false);
 
   // 监听已创建的标签
   const currentTags = useWatch({
     control,
-    name: "tags",
-    defaultValue: [],
+    name: "tags" as Path<TFieldValues>,
   });
 
   // 将已有标签转换为选项格式
-  const tagOptions = (currentTags || []).map((tag: string) => ({
+  const tagOptions = (currentTags as string[]).map((tag: string) => ({
     value: tag,
     label: tag,
   }));
@@ -37,7 +45,7 @@ export function MessageBasicSection({ control }: MessageBasicSectionProps) {
       <FormInput
         label="消息标题"
         placeholder="请输入"
-        name="title"
+        name={"title" as Path<TFieldValues>}
         control={control}
         classNames={{
           input: "text-sm",
@@ -46,7 +54,7 @@ export function MessageBasicSection({ control }: MessageBasicSectionProps) {
       <FormCombobox
         label="消息标签"
         placeholder="请输入，用回车来创建标签"
-        name="tags"
+        name={"tags" as Path<TFieldValues>}
         control={control}
         options={tagOptions}
         multiple={true}
@@ -58,13 +66,13 @@ export function MessageBasicSection({ control }: MessageBasicSectionProps) {
       <FormDateTimePicker
         label="过期时间"
         placeholder="请选择"
-        name="expiresAt"
+        name={"expiresAt" as Path<TFieldValues>}
         control={control}
       />
       <FormCombobox
         label="收件人"
         placeholder="请选择"
-        name="recipient"
+        name={"recipient" as Path<TFieldValues>}
         control={control}
         options={recipientUiList.map((option) => ({
           value: option.value,
@@ -100,7 +108,7 @@ export function MessageBasicSection({ control }: MessageBasicSectionProps) {
             </button>
           </div>
           <FormDateTimePicker
-            name="scheduledAt"
+            name={"scheduledAt" as Path<TFieldValues>}
             control={control}
             placeholder="请选择"
           />

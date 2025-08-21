@@ -6,13 +6,13 @@ import { useForm } from "react-hook-form";
 
 import { createMessageAction } from "@/app/(admin)/mpm/message/action";
 import { MessageActions } from "@/app/(admin)/mpm/message/create/components/message-actions";
+import { MessageBasicSection } from "@/app/(admin)/mpm/message/create/components/message-basic-section";
 import { MessageFormLayout } from "@/app/(admin)/mpm/message/create/components/message-form-layout";
 import { Form } from "@/components/ui/form";
 import { CreateMessageDto, toRecipient } from "@/features/message";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
 
-import { MessageBasicSection } from "./message-basic-section";
 import { MessageContentSection } from "./message-content-section";
 import { createMessageSchema, CreateMessageSchemaType } from "./schema";
 
