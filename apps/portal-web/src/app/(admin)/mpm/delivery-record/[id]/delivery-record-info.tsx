@@ -67,9 +67,6 @@ export function DeliveryRecordInfo({
             <DescriptionItem label="阅读时间">
               {deliveryRecord.readAt ? ymdhms(deliveryRecord.readAt) : "-"}
             </DescriptionItem>
-            <DescriptionItem label="阅读时间">
-              {deliveryRecord.readAt ? ymdhms(deliveryRecord.readAt) : "-"}
-            </DescriptionItem>
             <DescriptionItem label="收件人">{formatPhone}</DescriptionItem>
           </DescriptionContent>
         </Description>

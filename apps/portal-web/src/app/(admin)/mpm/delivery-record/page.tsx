@@ -5,11 +5,16 @@ import type {
   DeliveryRecord,
   ListDeliveryRecordQuery,
 } from "@/features/delivery-record";
-import { parsePaginationParams } from "@/helpers/search";
+import {
+  parsePaginationParams,
+  parseTimeRange,
+  parseToArray,
+} from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listDeliveryRecordAction } from "./action";
+import { DeliveryRecordSearchBar } from "./delivery-record-search";
 import { DeliveryRecordTable } from "./delivery-record-table";
 import { DeliveryRecordProvider } from "./use-delivery-record";
 
@@ -22,11 +27,20 @@ export const metadata: Metadata = {
 };
 
 const toQuery = (searchParams: SearchParamsType): ListDeliveryRecordQuery => {
+  const { tags: _tags, ...rest } = searchParams;
   const { limit, offset } = parsePaginationParams(searchParams);
+  const timeParams = parseTimeRange(searchParams);
+  const tags = parseToArray(_tags);
+  const restParams = Object.fromEntries(
+    Object.entries(rest).filter(([k]) => !/(\.start|\.end)$/.test(k)),
+  );
+
   return {
+    ...restParams,
     offset,
     limit,
-    ...searchParams,
+    ...timeParams,
+    tags,
     // 目前给定一个默认排序 后期如果支持表格可以排序的话 把sort删掉
     sort: "-createAt",
   };
@@ -69,6 +83,7 @@ async function DeliveryRecordListPage(props: {
         total={deliveryRecordsResp.data?.total || 0}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <DeliveryRecordSearchBar />
           <DeliveryRecordTable />
         </div>
       </DeliveryRecordProvider>

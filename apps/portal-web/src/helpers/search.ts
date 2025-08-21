@@ -1,4 +1,5 @@
 import { lodash } from "@repo/ts-utils/lodash";
+import dayjs from "dayjs";
 import { parse, stringify } from "qs";
 
 import type { SortingState } from "@/components/data-table";
@@ -194,4 +195,47 @@ export function stringToSortingState(sortingStr: string): SortingState {
         desc,
       };
     });
+}
+
+export function parseTimeRange(
+  searchParams: Record<string, string | string[] | undefined>,
+  isCloseInterval = true,
+): Record<string, Date | undefined> {
+  const rangeParams: Record<string, Date | undefined> = {};
+
+  Object.entries(searchParams)
+    .filter(([k]) => /(\.start|\.end)$/.test(k))
+    .forEach(([k, v]) => {
+      const suffix = k.endsWith(".start")
+        ? isCloseInterval
+          ? "_gte"
+          : "_gt"
+        : isCloseInterval
+          ? "_lte"
+          : "_lt";
+      const key = k.split(".")[0] + suffix;
+      const value = Array.isArray(v) ? v[0] : v;
+      rangeParams[key] = value ? dayjs(value).toDate() : undefined;
+    });
+
+  return rangeParams;
+}
+
+export function parseToArray(
+  input: string | string[] | undefined,
+  separator = ",",
+): string[] | undefined {
+  if (!input) return undefined;
+  const array: string[] = [];
+  if (typeof input === "string") {
+    input.split(separator).forEach((item) => {
+      !!item && array.push(item);
+    });
+  }
+  if (Array.isArray(input)) {
+    input.forEach((item) => {
+      typeof item == "string" && !!item && array.push(item);
+    });
+  }
+  return array;
 }

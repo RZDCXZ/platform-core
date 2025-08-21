@@ -24,7 +24,27 @@ const useHook = ({
   total,
 }: HookProp) => {
   const searchList = useSearchList<SearchDeliveryRecordSchemaType>({
-    defaultValues: {},
+    defaultValues: {
+      title_like: "",
+      tags: "",
+      status: [],
+      createAt: {
+        start: null,
+        end: null,
+      },
+      sendAt: {
+        start: null,
+        end: null,
+      },
+      deliveredAt: {
+        start: null,
+        end: null,
+      },
+      readAt: {
+        start: null,
+        end: null,
+      },
+    },
     schema: searchDeliveryRecordSchema,
     pageSize,
     pageIndex,
@@ -43,4 +63,4 @@ const useHook = ({
 
 const [useDeliveryRecord, DeliveryRecordProvider] =
   createHookedContext(useHook);
-export { useDeliveryRecord, DeliveryRecordProvider };
+export { DeliveryRecordProvider, useDeliveryRecord };

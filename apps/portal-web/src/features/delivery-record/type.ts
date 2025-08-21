@@ -64,6 +64,8 @@ export interface ListDeliveryRecordQuery {
   updateAt_lte?: Date;
   userId?: string;
   withDeleted?: boolean;
+  tags?: Array<string>;
+  title_like?: string;
 }
 
 export type DeliveryRecordStatus =

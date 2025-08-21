@@ -1,5 +1,5 @@
 {
-  "hash": "bf00145c8412c201cdbc113eb45e488920abf6d1913f4fc8d2a579608e5d6edb",
+  "hash": "ad9a0d81ce918324c36d956a6a2677e4546d1550054c80971d1a8a2b13182382",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -4351,6 +4351,25 @@
             "schema": {
               "format": "date-time",
               "type": "string"
+            }
+          },
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],

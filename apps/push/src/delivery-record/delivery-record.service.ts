@@ -46,6 +46,20 @@ const changeDto = (dto: CreateDeliveryRecordDto | UpdateDeliveryRecordDto) => {
   };
 };
 
+const buildSortStage = (sort?: string): Record<string, 1 | -1> => {
+  if (!sort) {
+    return { createAt: -1, updateAt: -1 };
+  }
+  const stage: Record<string, 1 | -1> = {};
+  const sortParams = sort.split(" ");
+  for (const param of sortParams) {
+    const key = param.startsWith("-") ? param.slice(1) : param;
+    const num = param.startsWith("-") ? -1 : 1;
+    stage[key] = num;
+  }
+  return stage;
+};
+
 @Injectable()
 export class DeliveryRecordService {
   constructor(
@@ -220,17 +234,92 @@ export class DeliveryRecordService {
   }
 
   count(query: ListDeliveryRecordQuery): Promise<number> {
+    if (query.title_like || query.tags) {
+      return this.countByAggregate(query);
+    }
     const { filter } = buildMongooseQuery(query);
     return this.DeliveryRecordModel.countDocuments(filter).exec();
   }
 
+  countByAggregate(query: ListDeliveryRecordQuery): Promise<number> {
+    const { filter } = buildMongooseQuery(query);
+    const { tags, title, ...rest } = filter;
+    const count = this.DeliveryRecordModel.aggregate([
+      {
+        $lookup: {
+          from: "push_messages",
+          let: { msgId: { $toObjectId: "$message" } },
+          pipeline: [{ $match: { $expr: { $eq: ["$_id", "$$msgId"] } } }],
+          as: "m",
+        },
+      },
+      {
+        $unwind: {
+          path: "$m",
+        },
+      },
+      {
+        $match: {
+          ...rest,
+          ...(title && { "m.title": title }),
+          ...(tags && { "m.tags": tags }),
+        },
+      },
+      { $count: "total" },
+    ]).then((res) => {
+      return res?.[0]?.total ?? 0;
+    });
+    return count;
+  }
+
   list(query: ListDeliveryRecordQuery): Promise<DeliveryRecordDocument[]> {
+    if (query.title_like || query.tags) {
+      return this.aggregate(query);
+    }
     const { limit = 20, sort, offset = 0, filter } = buildMongooseQuery(query);
     return this.DeliveryRecordModel.find(filter)
       .sort(sort)
       .skip(offset)
       .limit(limit)
       .exec();
+  }
+
+  aggregate(query: ListDeliveryRecordQuery): Promise<DeliveryRecordDocument[]> {
+    const { limit = 20, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const { tags, title, ...rest } = filter;
+    return this.DeliveryRecordModel.aggregate([
+      {
+        $lookup: {
+          from: "push_messages",
+          let: { msgId: { $toObjectId: "$message" } },
+          pipeline: [{ $match: { $expr: { $eq: ["$_id", "$$msgId"] } } }],
+          as: "m",
+        },
+      },
+      {
+        $unwind: {
+          path: "$m",
+        },
+      },
+      // 用 m 替换 message 保证输出格式仍然是 DeliveryRecordDocument
+      {
+        $set: { message: "$m" },
+      },
+      // 移除 m
+      {
+        $unset: "m",
+      },
+      {
+        $match: {
+          ...rest,
+          ...(title && { "message.title": title }),
+          ...(tags && { "message.tags": tags }),
+        },
+      },
+      { $sort: buildSortStage(sort) },
+      { $skip: offset },
+      { $limit: limit },
+    ]).exec();
   }
 
   get(deliveryRecordId: string): Promise<DeliveryRecordDocument | null> {

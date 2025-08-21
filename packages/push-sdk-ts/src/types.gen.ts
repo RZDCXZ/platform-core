@@ -2727,6 +2727,8 @@ export type ListDeliveryRecordData = {
          * Delivery record status filter, supports multiple values. Format: status[]=PENDING&status[]=DELIVERED or status=PENDING
          */
         status?: Array<('PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'REVOKED' | 'EXPIRED')>;
+        tags?: Array<(string)>;
+        title_like?: string;
         /**
          * 更新时间大于该时间
          */
