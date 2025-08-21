@@ -55,6 +55,11 @@ export class ListPodMemberQuery extends IntersectionType(
   @Expose({ name: "inviterId" })
   @ApiProperty({ name: "inviterId" })
   "inviter"?: string;
+  /**
+   * 邀请人是否存在
+   */
+  @IsOptional()
+  inviter_exists?: boolean;
 
   /**
    * 用户状态

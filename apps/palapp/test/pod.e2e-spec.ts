@@ -475,6 +475,18 @@ describe("pod (e2e)", () => {
       .set("Accept", "application/json")
       .expect(201);
     const ownerVirtualDevice = createOwnerVdResp.body;
+    //创建另外一个虚拟设备
+    const createMemberVdResp = await request(app.getHttpServer())
+      .post("/virtual-devices")
+      .send({
+        uid: otherUser.id,
+        digitalId: faker.string.uuid(),
+      })
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(201);
+    const memberVirtualDevice = createMemberVdResp.body;
 
     // 创建泡泡屋
     const podData = {
@@ -497,7 +509,14 @@ describe("pod (e2e)", () => {
       .set("Accept", "application/json")
       .expect(201);
     const pod = createPodResp.body;
-
+    // 添加一个成员
+    const joinPodResp = await request(app.getHttpServer())
+      .post(`/virtual-devices/${memberVirtualDevice.id}/pods/${pod.id}/@join`)
+      .set("Authorization", `Bearer ${otherToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+    const member = joinPodResp.body;
     // 测试列出泡泡屋成员
     const listMembersResp = await request(app.getHttpServer())
       .get(`/virtual-devices/${ownerVirtualDevice.id}/pods/${pod.id}/members`)
@@ -508,7 +527,7 @@ describe("pod (e2e)", () => {
     const membersList = listMembersResp.body;
     expect(membersList).toBeDefined();
     expect(Array.isArray(membersList)).toBe(true);
-    expect(membersList).toHaveLength(1);
+    expect(membersList).toHaveLength(2);
 
     const ownerMember = membersList[0];
     expect(ownerMember).toBeDefined();
@@ -550,10 +569,19 @@ describe("pod (e2e)", () => {
       .set("Accept", "application/json");
     expect(getNonExistentMemberResp.status).toBe(404);
 
-    // 测试移除这个成员
+    // 测试移除拥有者成员,拥有者不能删除
     await request(app.getHttpServer())
       .delete(
         `/virtual-devices/${ownerVirtualDevice.id}/pods/${pod.id}/members/${ownerMember.id}`,
+      )
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(412);
+    // 移除另外一个成员
+    await request(app.getHttpServer())
+      .delete(
+        `/virtual-devices/${ownerVirtualDevice.id}/pods/${pod.id}/members/${member.id}`,
       )
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -2245,22 +2273,7 @@ describe("pod (e2e)", () => {
       .expect(200);
 
     const requestedPods = requestedPodsResp.body;
-    expect(requestedPods).toHaveLength(2); // 包含我创建的和主动申请加入的
-
-    // 找到对应的泡泡屋
-    const requestedPodA = requestedPods.find((p) => p.id === podA.id);
-    const requestedPodB = requestedPods.find((p) => p.id === podB.id);
-
-    // 验证 podA - 我创建的泡泡屋（作为群主主动加入）
-    expect(requestedPodA).toBeDefined();
-    expect(requestedPodA.status).toBe(MemberStatusEnum.JOINED);
-    expect(requestedPodA.inviter).toBeFalsy(); // 群主创建，无邀请人
-
-    // 验证 podB - 我主动申请加入的泡泡屋
-    expect(requestedPodB).toBeDefined();
-    expect(requestedPodB.status).toBe(MemberStatusEnum.PENDING_JOIN);
-    expect(requestedPodB.podStatus).toBe(ApprovalStatusEnum.PENDING);
-    expect(requestedPodB.inviter).toBeFalsy(); // 主动申请，无邀请人
+    expect(requestedPods).toHaveLength(1); // 只包含我主动申请加入的
 
     // 验证4: 验证 PodWithMember 结构完整性
     const podWithMember = joinedPods[0];
@@ -2277,19 +2290,5 @@ describe("pod (e2e)", () => {
     expect(podWithMember).toHaveProperty("status");
     expect(podWithMember).toHaveProperty("createAt");
     expect(podWithMember).toHaveProperty("updateAt");
-
-    // 验证5: 测试组合查询（role + status）
-    const ownerJoinedPodsResp = await request(app.getHttpServer())
-      .get(
-        `/virtual-devices/${ownerVirtualDevice.id}/pods?role=OWNER&status=JOINED`,
-      )
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept", "application/json")
-      .expect(200);
-
-    const ownerJoinedPods = ownerJoinedPodsResp.body;
-    expect(ownerJoinedPods).toHaveLength(1);
-    expect(ownerJoinedPods[0].id).toBe(podA.id);
   });
 });

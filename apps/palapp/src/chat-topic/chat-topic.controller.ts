@@ -1,11 +1,15 @@
-import { Controller, Get, Param, Query, Res } from "@nestjs/common";
+import { Controller, Get, Param, Query, Request, Res } from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { Cache } from "@repo/shared-module/common/cache.decorator";
 import { Response } from "express";
+
+import { settings } from "src/config";
 
 import { ChatTopicService } from "./chat-topic.service";
 import { PalAppListChatTopicQuery } from "./dto/list-chat-topic.dto";
@@ -25,8 +29,13 @@ export class ChatTopicController {
     description: "A paged array of chatTopics.",
     type: [PalAppChatTopic],
   })
+  @Cache(true, settings.response.cache.ttl)
   @Get()
-  async list(@Query() query: PalAppListChatTopicQuery, @Res() res: Response) {
+  async list(
+    @Query() query: PalAppListChatTopicQuery,
+    @Request() req: RequestWithPassport,
+    @Res() res: Response,
+  ) {
     const { list, count } = await this.chatTopicService.list(query);
     res.set({ "X-Total-Count": count.toString() }).json(list);
     return list;

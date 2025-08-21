@@ -4323,10 +4323,6 @@ export type ListPodsData = {
          */
         id?: Array<(string)>;
         /**
-         * 用户角色
-         */
-        role?: MemberRole;
-        /**
          * 成员与泡泡屋的关系状态
          */
         status?: ListPodsType;

@@ -6,7 +6,10 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { Cache } from "@repo/shared-module/common/cache.decorator";
 import { Response } from "express";
+
+import { settings } from "src/config";
 
 import { PalAppListVoiceQuery } from "./dto/list-voice.dto";
 import { PalAppVoice } from "./entities/voice.entity";
@@ -26,6 +29,7 @@ export class VoiceController {
     description: "A paged array of voices.",
     type: [PalAppVoice],
   })
+  @Cache(true, settings.response.cache.ttl)
   @Get()
   async list(
     @Query() query: PalAppListVoiceQuery,

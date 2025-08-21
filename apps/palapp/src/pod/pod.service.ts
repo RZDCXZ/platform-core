@@ -19,6 +19,7 @@ import {
   getVirtualDevice,
   updateVirtualDevice,
   getChatTopic,
+  ListPodMembersData,
 } from "@haivivi/pal-sdk-ts-fetch";
 import {
   Injectable,
@@ -68,9 +69,10 @@ export class PodService {
   }
 
   async listPods(virtualDeviceId: string, query: PalAppListPodsQuery) {
-    const queryParams: any = {
-      virtualDeviceId,
-      ...(query.role && { role: [query.role] }),
+    const queryParams: ListPodMembersData = {
+      query: {
+        virtualDeviceId,
+      },
     };
 
     // 根据 ListPodsType 构建不同的查询条件
@@ -78,22 +80,22 @@ export class PodService {
       switch (query.status) {
         case ListPodsType.JOINED:
           // 我加入的：status=JOINED
-          queryParams.status = ["JOINED"];
+          queryParams.query.status = ["JOINED"];
           break;
         case ListPodsType.INVITED:
           // 被邀请的：inviterId != null
-          queryParams.inviterId = { $ne: null };
+          queryParams.query.inviter_exists = true;
+          queryParams.query.role = ["MEMBER"];
           break;
         case ListPodsType.REQUESTED:
           // 我申请的：inviterId == null
-          queryParams.inviterId = null;
+          queryParams.query.inviter_exists = false;
+          queryParams.query.role = ["MEMBER"];
           break;
       }
     }
 
-    const res = await listPodMembers({
-      query: queryParams,
-    });
+    const res = await listPodMembers(queryParams);
 
     const list = res.data.map((podMember) =>
       PalAppPodWithMember.transToInstance(podMember),
@@ -255,7 +257,21 @@ export class PodService {
         ],
       });
     }
-
+    const { data: podMember } = await getPodMember({
+      path: { memberId },
+    });
+    if (podMember.virtualDevice.id == virtualDeviceId) {
+      throw new PreconditionFailedException({
+        code: errCodes.OWNER_CANNOT_DELETE_SELF,
+        message: `Virtual device ${virtualDeviceId} cannot delete itself from pod ${searchCriteria}.`,
+        details: [
+          {
+            field: "virtualDeviceId",
+            message: `Virtual device ${virtualDeviceId} cannot delete itself from pod ${searchCriteria}.`,
+          },
+        ],
+      });
+    }
     await deletePodMember({
       path: { memberId },
     });

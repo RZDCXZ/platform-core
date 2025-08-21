@@ -12,6 +12,8 @@ import { Reflector } from "@nestjs/core";
 import { lodash } from "@repo/ts-utils/lodash";
 import { map, Observable, tap } from "rxjs";
 
+import { CACHE_USE_USER_KEY } from "./cache.decorator";
+
 function compileKey(keyStr: string, data: any) {
   if (!keyStr) return keyStr;
   if (!data) return keyStr;
@@ -104,6 +106,11 @@ export class SetCacheInterceptor extends CacheInterceptor {
       [context.getHandler(), context.getClass()],
     );
 
+    const useUser = this.reflector.get<boolean>(
+      CACHE_USE_USER_KEY,
+      context.getHandler(),
+    );
+
     if (context.getType() === "http") {
       const request = context.switchToHttp().getRequest();
       const { body, params, url, query } = request;
@@ -124,6 +131,11 @@ export class SetCacheInterceptor extends CacheInterceptor {
           ...body,
           ...params,
         });
+
+      // 如果需要使用用户身份，将用户 ID 添加到缓存键中
+      if (useUser && request.user?.subject) {
+        cacheKey += `:user-${request.user.subject}`;
+      }
     }
 
     if (context.getType() === "rpc") {
