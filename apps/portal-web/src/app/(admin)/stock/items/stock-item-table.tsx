@@ -4,7 +4,7 @@ import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
-import { stockItemColumns } from "./stock-item-columns";
+import { useStockItemColumns } from "./stock-item-columns";
 import { StockItemTableToolbar } from "./stock-item-table-toolbar";
 import { useStockItem } from "./use-stock-item";
 
@@ -18,6 +18,8 @@ function StockItemTable() {
     pageIndex,
     sorting,
   } = useStockItem();
+
+  const stockItemColumns = useStockItemColumns();
 
   return (
     <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">

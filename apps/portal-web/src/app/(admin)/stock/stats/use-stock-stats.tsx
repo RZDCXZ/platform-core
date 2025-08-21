@@ -1,17 +1,11 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
-
-import { generateItemsQueryString } from "@/app/(admin)/stock/stats/helper";
 import type { DeviceMfr, DeviceSeller } from "@/features/device";
 import type { DeviceSeries } from "@/features/device-series";
 import type { Reseller } from "@/features/reseller";
 import type { StockTimeline } from "@/features/stock";
-import { generateQueryString, parseAndSetFormValues } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useSearchList } from "@/hooks/use-search-list";
 
 import { stockStatsSearchSchema } from "./schema";
 
@@ -34,19 +28,8 @@ const useHook = ({
   series,
   mfrs,
 }: HookProp) => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const [itemsQueryString, setItemsQueryString] = useState("");
-  const {
-    register,
-    handleSubmit,
-    reset,
-    setValue,
-    watch,
-    getValues,
-    formState,
-  } = useForm<StockStatsSearchSchemaType>({
-    resolver: zodResolver(stockStatsSearchSchema),
+  // 使用 useSearchList 统一管理搜索逻辑 (无分页和排序)
+  const searchList = useSearchList<StockStatsSearchSchemaType>({
     defaultValues: {
       reseller: [],
       sellerNo: [],
@@ -55,36 +38,20 @@ const useHook = ({
       mfrNo: [],
       lotNo: [],
     },
-  });
-  useEffect(() => {
-    parseAndSetFormValues<StockStatsSearchSchemaType>(
-      searchParams,
-      setValue,
-      getValues,
-    );
-    setItemsQueryString(
-      generateItemsQueryString(searchParams, sellers, mfrs, series),
-    );
-  }, [searchParams, setValue, getValues, sellers, mfrs, series]);
-  const handleSearch = handleSubmit((data) => {
-    const queryString = generateQueryString(data);
-    router.push(`?${queryString}`);
+    schema: stockStatsSearchSchema,
+    pageSize: 0, // 无分页
+    pageIndex: 0, // 无分页
+    sorting: undefined, // 无排序
   });
 
   return {
+    ...searchList,
     stats,
     latestState,
     resellers,
-    register,
-    reset,
-    setValue,
-    watch,
-    handleSearch,
     sellers,
     series,
     mfrs,
-    itemsQueryString,
-    formState,
   };
 };
 

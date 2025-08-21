@@ -16,16 +16,9 @@ import { StockItemTextFilter } from "./stock-items.text-filter";
 import { useStockItem } from "./use-stock-item";
 
 function StockItemSearchBar() {
-  const {
-    setValue,
-    resellers,
-    series,
-    reset,
-    watch,
-    handleSearch,
-    sellers,
-    mfrs,
-  } = useStockItem();
+  const { filterForm, resellers, series, reset, handleSearch, sellers, mfrs } =
+    useStockItem();
+  const { setValue, watch } = filterForm;
   const hasValue = Object.values(watch()).some((val) => {
     if (lodash.isArray(val)) {
       return val.length > 0;

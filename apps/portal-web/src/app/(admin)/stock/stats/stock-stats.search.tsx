@@ -9,16 +9,10 @@ import { StockStatsTextFilter } from "./stock-stats.text-filter";
 import { useStockStats } from "./use-stock-stats";
 
 function StockStatsSearchBar() {
-  const {
-    setValue,
-    resellers,
-    reset,
-    watch,
-    handleSearch,
-    sellers,
-    series,
-    mfrs,
-  } = useStockStats();
+  const { filterForm, resellers, reset, handleSearch, sellers, series, mfrs } =
+    useStockStats();
+
+  const { setValue, watch } = filterForm;
 
   const hasValue = Object.values(watch()).some((val) => val.length > 0);
   return (

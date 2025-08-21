@@ -5,9 +5,7 @@ import { useState } from "react";
 import type { Reseller } from "@/features/reseller";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
-import { useToast } from "@/hooks/use-toast";
 
-import { deleteResellerById } from "./action";
 import { searchResellerSchema } from "./schema";
 
 import type { SearchResellerSchemaType } from "./schema";
@@ -27,7 +25,6 @@ const useHook = ({
   sorting,
   total,
 }: HookProp) => {
-  const toaster = useToast();
   const [resellerToBeDelete, setResellerToBeDelete] = useState<Reseller>();
   const [resellerDetail, setResellerDetail] = useState<Reseller | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
@@ -48,15 +45,6 @@ const useHook = ({
     }
   };
 
-  const handleDeleteReseller = async () => {
-    if (resellerToBeDelete) {
-      const response = await deleteResellerById(resellerToBeDelete.id);
-      if (response.success) {
-        showDeleteResellerConfirmation();
-        toaster.success("经销商删除成功");
-      }
-    }
-  };
   const showResellerDetail = (reseller: Reseller) => {
     setResellerDetail(reseller);
     setShowDetailDialog(true);
@@ -69,12 +57,8 @@ const useHook = ({
     ...searchList,
     resellers,
     total,
-    pageIndex,
-    pageSize,
-    sorting,
     resellerToBeDelete,
     showDeleteResellerConfirmation,
-    handleDeleteReseller,
     showResellerDetail,
     resellerDetail,
     showDetailDialog,

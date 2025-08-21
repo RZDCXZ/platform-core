@@ -1,16 +1,18 @@
 import { type Table } from "@tanstack/react-table";
 import dayjs from "dayjs";
 import { LucideFileSymlink, Upload } from "lucide-react";
+import { useState } from "react";
 
+import { listStockItem } from "@/app/(admin)/stock/action";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { ExportModal } from "@/components/xlsx-export-modal";
-import { type Device } from "@/features/device";
+import { type Device, type ListDeviceQuery } from "@/features/device";
 import { permissions, routes } from "@/lib/route";
 
 import { toQuery } from "./helper";
 import { OrderSyncDrawer } from "./order-sync-drawer/order-sync-drawer";
-import { stockItemColumns } from "./stock-item-columns";
+import { useStockItemColumns } from "./stock-item-columns";
 import { UpdateStatus } from "./update-status/update-status";
 import { UpdateStockStatus } from "./update-stock-status/update-stock-status";
 import { useStockItem } from "./use-stock-item";
@@ -20,17 +22,23 @@ interface StockItemToolbarProps {
   pagination?: React.ReactNode;
 }
 export function StockItemTableToolbar({ pagination }: StockItemToolbarProps) {
-  const {
-    exportVisible,
-    setExportVisible,
-    orderSyncDrawerVisible,
-    setOrderSyncDrawerVisible,
-    sorting,
-    handleFetchForExport,
-    watch,
-    series,
-    total,
-  } = useStockItem();
+  const [orderSyncDrawerVisible, setOrderSyncDrawerVisible] = useState(false);
+  const [exportVisible, setExportVisible] = useState(false);
+
+  const { sorting, filterForm, series, total } = useStockItem();
+  const { watch } = filterForm;
+
+  const stockItemColumns = useStockItemColumns();
+
+  // 数据导出查询
+  const handleFetchForExport = async (query: ListDeviceQuery) => {
+    //跟page一样如果没有设备系列说明没有权限访问任何设备
+    if (!series || series.length === 0) {
+      return { result: [], total: 0 };
+    }
+    const res = await listStockItem(query);
+    return res.data;
+  };
   return (
     <div className="bg-card border-border-table flex items-center justify-between border-b-[0.5px] p-4">
       <div className="flex items-center justify-start">
