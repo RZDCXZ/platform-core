@@ -17,8 +17,8 @@ import {
 import { getPartner, updatePartner } from "@/features/partner";
 import type {
   CreateUserDto,
-  UpdateUserDto,
   ListUsersQuery,
+  UpdateUserDto,
 } from "@/features/user";
 import {
   createUser,
@@ -74,7 +74,7 @@ export const deleteUserById = makeAction(
   },
 );
 
-export const updqateUserById = makeAction(
+export const updateUserById = makeAction(
   async (
     id: string,
     dto: Pick<UpdateUserDto, "nickname" | "password" | "email" | "roles">,
@@ -125,7 +125,7 @@ export const deleteNamespaceById = makeAction(
   },
 );
 
-export const updqateNamespaceById = makeAction(
+export const updateNamespaceById = makeAction(
   async (
     id: string,
     dto: Pick<UpdateNamespaceDto, "name" | "registerDefaultRoles">,
@@ -142,7 +142,7 @@ export const updqateNamespaceById = makeAction(
   },
 );
 
-export const crerateNamespaceWithParent = makeAction(
+export const createNamespaceWithParent = makeAction(
   async (
     dto: Pick<
       CreateNamespaceDto,
@@ -184,7 +184,6 @@ export const getwdt = makeAction(
 
 export const updateStoreById = makeAction(
   async (id: string, data) => {
-
     const res = await updatePartner(id, data);
     revalidatePath(routes.apps.partnerProfile.wdt.store.index.path);
     return res;
@@ -197,7 +196,6 @@ export const updateStoreById = makeAction(
 );
 export const updateWarehouseById = makeAction(
   async (id: string, data) => {
-
     const res = await updatePartner(id, data);
     revalidatePath(routes.apps.partnerProfile.wdt.warehouse.index.path);
     return res;

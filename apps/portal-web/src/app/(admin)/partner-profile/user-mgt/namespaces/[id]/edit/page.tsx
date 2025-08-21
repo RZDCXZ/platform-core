@@ -8,7 +8,6 @@ import type { Namespace } from "@/features/namespace";
 import { routes } from "@/lib/route";
 
 import { EditNamespace } from "./edit-namesapce";
-import { EditNamespaceProvider } from "./use-edit-namespace";
 
 import type { Metadata } from "next";
 
@@ -55,9 +54,7 @@ async function EditNamespacePage(props: { params: Promise<{ id: string }> }) {
         ]}
       />
       <div className="mt-5">
-        <EditNamespaceProvider namespace={namespace}>
-          <EditNamespace />
-        </EditNamespaceProvider>
+        <EditNamespace namespace={namespace} />
       </div>
     </div>
   );

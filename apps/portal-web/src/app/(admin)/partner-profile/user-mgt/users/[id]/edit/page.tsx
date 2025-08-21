@@ -11,7 +11,6 @@ import type { User } from "@/features/user";
 import { routes } from "@/lib/route";
 
 import { EditUser } from "./edit-user";
-import { EditUserProvider } from "./use-edit-user";
 
 import type { Metadata } from "next";
 
@@ -57,9 +56,7 @@ async function EditUserPage(props: { params: Promise<{ id: string }> }) {
         },
       ]}
     >
-      <EditUserProvider roles={scope?.registerDefaultRoles || []} user={user}>
-        <EditUser />
-      </EditUserProvider>
+      <EditUser roles={scope?.registerDefaultRoles || []} user={user} />
     </PageContainer>
   );
 }

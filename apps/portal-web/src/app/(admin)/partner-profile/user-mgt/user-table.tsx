@@ -4,7 +4,7 @@ import { ControlledDataTable } from "@/components/data-table";
 import { cn } from "@/lib/utils";
 
 import { usePartnerProfile } from "./use-partner-profile";
-import { getUserColumns } from "./user-columns";
+import { useUserColumns } from "./user-columns";
 import { UserTableToolbar } from "./user-table-toolbar";
 
 interface UserTableProps {
@@ -12,18 +12,10 @@ interface UserTableProps {
 }
 
 function UserTable({ className }: UserTableProps) {
-  const {
-    users,
-    showDeleteUserConfirmation,
-    handlePageChange,
-    pageIndex,
-    pageSize,
-    total,
-  } = usePartnerProfile();
+  const { users, handlePageChange, pageIndex, pageSize, total } =
+    usePartnerProfile();
 
-  const userColumns = getUserColumns({
-    onDelete: showDeleteUserConfirmation,
-  });
+  const userColumns = useUserColumns();
 
   return (
     <div className={cn("flex h-full min-h-0 flex-col", className)}>

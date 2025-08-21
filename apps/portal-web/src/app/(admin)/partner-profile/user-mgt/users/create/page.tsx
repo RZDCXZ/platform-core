@@ -6,7 +6,6 @@ import { PageContainer } from "@/components/page-container";
 import { routes } from "@/lib/route";
 
 import { CreateUser } from "./create-user";
-import { CreateUserProvider } from "./use-create-user";
 
 import type { Metadata } from "next";
 
@@ -45,12 +44,10 @@ async function CreateUserPage(props: {
         },
       ]}
     >
-      <CreateUserProvider
+      <CreateUser
         ns={searchParams.ns}
         roles={scope?.registerDefaultRoles || []}
-      >
-        <CreateUser />
-      </CreateUserProvider>
+      />
     </PageContainer>
   );
 }

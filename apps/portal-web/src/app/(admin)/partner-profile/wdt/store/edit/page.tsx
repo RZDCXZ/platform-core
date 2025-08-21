@@ -5,10 +5,11 @@ import { PageTitle } from "@/components/page-title";
 import type { User } from "@/features/user";
 import { routes } from "@/lib/route";
 
+import { AddStoreDialog } from "./add-store-dialog";
+import { DeleteStoreDialog } from "./delete-store-dialog";
 import { EditPortalStoreList } from "./edit-store";
-import { EditPortalStoreListProvider } from "./use-edit-store";
+import { EditPortalStoreListProvider, ListStore } from "./use-edit-store";
 
-import type { ListStore } from "./use-edit-store";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -59,6 +60,8 @@ async function EditPortalStorelicationPage() {
         storeList={storeList}
       >
         <EditPortalStoreList />
+        <DeleteStoreDialog />
+        <AddStoreDialog />
       </EditPortalStoreListProvider>
     </div>
   );

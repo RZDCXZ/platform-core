@@ -4,10 +4,14 @@ import { PageTitle } from "@/components/page-title";
 import type { User } from "@/features/user";
 import { routes } from "@/lib/route";
 
+import { AddWarehouseDialog } from "./add-warehouse-dialog";
+import { DeleteWarehouseDialog } from "./delete-warehouse-dialog";
 import { EditPortalWarehouseList } from "./edit-warehouse";
-import { EditPortalWarehouseListProvider } from "./use-edit-warehouse";
+import {
+  EditPortalWarehouseListProvider,
+  ListWarehouse,
+} from "./use-edit-warehouse";
 
-import type { ListWarehouse } from "./use-edit-warehouse";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -47,6 +51,8 @@ async function EditPortalWarehouselicationPage() {
 
       <EditPortalWarehouseListProvider id={id} warehouseList={warehouseList}>
         <EditPortalWarehouseList />
+        <DeleteWarehouseDialog />
+        <AddWarehouseDialog />
       </EditPortalWarehouseListProvider>
     </div>
   );
