@@ -3,7 +3,6 @@ import { PageContainer } from "@/components/page-container";
 import { routes } from "@/lib/route";
 
 import { EditPortalAd } from "./edit-ad";
-import { EditPortalAdProvider } from "./use-edit-ad";
 
 import type { Metadata } from "next";
 
@@ -31,9 +30,7 @@ async function EditPortalAdPage() {
       ]}
       contentClassName="bg-transparent"
     >
-      <EditPortalAdProvider images={ad.data?.images || []}>
-        <EditPortalAd />
-      </EditPortalAdProvider>
+      <EditPortalAd images={ad.data?.images || []} />
     </PageContainer>
   );
 }

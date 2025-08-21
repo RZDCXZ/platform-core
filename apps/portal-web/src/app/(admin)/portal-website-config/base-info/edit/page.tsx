@@ -3,7 +3,6 @@ import { PageContainer } from "@/components/page-container";
 import { routes } from "@/lib/route";
 
 import { EditPortalBaseInfo } from "./edit-base-info";
-import { EditPortalBaseInfoProvider } from "./use-edit-base-info";
 
 import type { Metadata } from "next";
 
@@ -32,9 +31,7 @@ async function EditPortalBaseInfoPage() {
       ]}
       contentClassName="bg-transparent"
     >
-      <EditPortalBaseInfoProvider baseInfo={baseInfo}>
-        <EditPortalBaseInfo />
-      </EditPortalBaseInfoProvider>
+      <EditPortalBaseInfo baseInfo={baseInfo} />
     </PageContainer>
   );
 }
