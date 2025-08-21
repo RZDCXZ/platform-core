@@ -1,17 +1,12 @@
 "use client";
 
 import iso6391 from "iso-639-1";
-import { Eye } from "lucide-react";
 import Link from "next/link";
 
-import {
-  Description,
-  DescriptionContent,
-  DescriptionItem,
-} from "@/components/description";
-import { Card } from "@/components/ui/card";
+import { ContentModal } from "@/app/(admin)/mpm/components/content-modal";
+import { ContentRenderer } from "@/app/(admin)/mpm/components/content-renderer";
+import { DescriptionItem } from "@/components/description";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { DeliveryRecord } from "@/features/delivery-record";
 
 interface DeliveryRecordMessagesProps {
@@ -23,64 +18,74 @@ export function DeliveryRecordMessages({
 }: DeliveryRecordMessagesProps) {
   const { message } = deliveryRecord;
   return (
-    <div className="h-full grow">
-      <ScrollArea className="size-full p-5" scrollHideDelay={100}>
-        <div className="flex w-full min-w-full flex-col items-center justify-start gap-5">
-          {message.channelConfig.map((config, index) => (
-            <Card key={index} className="w-full rounded-[4px] p-5">
-              <Description>
-                <DescriptionContent>
-                  <DescriptionItem label="语言">
-                    {iso6391.getNativeName(config.language)}
-                  </DescriptionItem>
-                  <DescriptionItem label="标题">
-                    {"title" in config ? config.title : message.title}
-                  </DescriptionItem>
-                  {"content" in config && (
-                    <DescriptionItem
-                      label={
-                        <div className="flex items-center gap-2">
-                          内容
-                          <Eye size={16} className="text-foreground/80" />
-                        </div>
-                      }
+    <div className="w-2/3 overflow-y-auto p-5 pb-1">
+      {message.channelConfig.map((config, index) => (
+        <div
+          key={index}
+          className="border-border-table mb-4 rounded-lg border-[0.5px] p-4"
+        >
+          <div className="text-sm">
+            <div className="space-y-6">
+              <DescriptionItem label="语言">
+                {iso6391.getNativeName(config.language)}
+              </DescriptionItem>
+              <DescriptionItem label="标题">
+                {"title" in config ? config.title : message.title}
+              </DescriptionItem>
+              {"content" in config && (
+                <DescriptionItem
+                  label={
+                    <div className="flex items-center gap-2">
+                      内容
+                      <ContentModal
+                        content={config.content}
+                        modalTitle="内容详情"
+                      />
+                    </div>
+                  }
+                >
+                  <ContentRenderer content={config.content} />
+                </DescriptionItem>
+              )}
+              {"action" in config && config.action && (
+                <DescriptionItem label="动作">
+                  <div className="flex flex-col gap-2">
+                    <RadioGroup
+                      value={config.action}
+                      className="flex items-center gap-6"
                     >
-                      {config.content}
-                    </DescriptionItem>
-                  )}
-                  {"action" in config && config.action && (
-                    <DescriptionItem label="动作">
-                      <div className="flex flex-col gap-2">
-                        <RadioGroup
-                          value={config.action}
-                          className="flex items-center gap-6"
-                        >
-                          <div className="flex items-center gap-2">
-                            <RadioGroupItem value="url" />
-                            <span>应用外链接</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <RadioGroupItem value="internal" />
-                            <span>应用内链接</span>
-                          </div>
-                        </RadioGroup>
-                        {"actionContent" in config && config.actionContent && (
-                          <Link
-                            href={config.actionContent}
-                            className="underline underline-offset-2"
-                          >
-                            {config.actionContent}
-                          </Link>
-                        )}
+                      <div className="flex items-center gap-2">
+                        <RadioGroupItem value="url" />
+                        <span>应用外链接</span>
                       </div>
-                    </DescriptionItem>
-                  )}
-                </DescriptionContent>
-              </Description>
-            </Card>
-          ))}
+                      <div className="flex items-center gap-2">
+                        <RadioGroupItem value="internal" />
+                        <span>应用内链接</span>
+                      </div>
+                    </RadioGroup>
+                    {"actionContent" in config &&
+                      config.actionContent &&
+                      (config.action === "url" ? (
+                        <Link
+                          href={config.actionContent}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary underline underline-offset-2"
+                        >
+                          {config.actionContent}
+                        </Link>
+                      ) : (
+                        <span className="text-foreground/60 underline">
+                          {config.actionContent}
+                        </span>
+                      ))}
+                  </div>
+                </DescriptionItem>
+              )}
+            </div>
+          </div>
         </div>
-      </ScrollArea>
+      ))}
     </div>
   );
 }

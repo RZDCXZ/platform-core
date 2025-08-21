@@ -1,0 +1,9 @@
+/* 基础容器样式 */
+.prose {
+  color: var(--foreground);
+  white-space: pre-line;
+}
+
+.prose * {
+  margin: 0;
+}

@@ -16,13 +16,23 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
+import { ContentRenderer } from "./content-renderer";
+
 interface DetailModalProps {
-  content: string;
+  content?: string;
+  html?: string;
+  markdown?: string;
   modalTitle: string;
 }
 
-export function ContentModal({ content, modalTitle }: DetailModalProps) {
-  const shouldShow = content && content !== "-";
+export function ContentModal({
+  content,
+  html,
+  markdown,
+  modalTitle,
+}: DetailModalProps) {
+  const hasContent = content || html || markdown;
+  const shouldShow = hasContent && content !== "-";
 
   if (!shouldShow) return null;
 
@@ -48,9 +58,13 @@ export function ContentModal({ content, modalTitle }: DetailModalProps) {
           </AlertDialogCancel>
         </AlertDialogHeader>
         <div className="min-h-0 flex-1 overflow-y-auto p-5">
-          <p className="text-foreground/80 whitespace-pre-wrap break-words text-sm leading-relaxed">
-            {content}
-          </p>
+          <ContentRenderer
+            content={content}
+            html={html}
+            markdown={markdown}
+            className="break-words text-sm"
+            truncate={false}
+          />
         </div>
       </AlertDialogContent>
     </AlertDialog>
