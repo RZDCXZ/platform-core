@@ -9,11 +9,14 @@ import {
   deleteCharacter,
   deleteChatTopic,
 } from "@haivivi/pal-sdk-ts-fetch";
+import { CACHE_MANAGER, CacheModule } from "@nestjs/cache-manager";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
+import memcachedStore from "cache-manager-memcached-store";
+import MemCache from "memcache-pp";
 import { Connection } from "mongoose";
 import request from "supertest";
 
@@ -45,6 +48,17 @@ describe("ChatTopic (e2e)", () => {
         AuthModule,
         AuthClientModule,
         ChatTopicModule,
+        CacheModule.register({
+          isGlobal: true,
+          store: memcachedStore,
+          driver: MemCache,
+          max: 100,
+          ttl: 5,
+          // Store-specific configuration:
+          options: {
+            hosts: [settings.memcached.url],
+          },
+        }),
       ],
       providers: [
         {
@@ -154,6 +168,40 @@ describe("ChatTopic (e2e)", () => {
     // drop the database
     const connection = app.get<Connection>(getConnectionToken()); // 获取连接
     await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
+
+    // 断开 cacheManager
+    const cacheManager = app.get(CACHE_MANAGER);
+    if (cacheManager) {
+      // 清理所有缓存
+      if (cacheManager.reset) {
+        await cacheManager.reset();
+      }
+
+      // 断开连接并等待完成
+      if (cacheManager.store?.getClient) {
+        await new Promise<void>((resolve, reject) => {
+          const timeout = setTimeout(() => {
+            reject(new Error("Cache disconnect timeout"));
+          }, 5000);
+
+          try {
+            cacheManager.store.getClient((_: any, { client }: any) => {
+              if (client && client.disconnect) {
+                client.disconnect();
+              }
+              clearTimeout(timeout);
+              resolve();
+            });
+          } catch (error) {
+            clearTimeout(timeout);
+            resolve(); // 即使失败也继续，避免阻塞测试
+          }
+        }).catch(() => {
+          // 忽略超时错误，继续清理流程
+        });
+      }
+    }
+
     // close app
     await app.close();
   });
@@ -191,4 +239,9 @@ describe("ChatTopic (e2e)", () => {
     expect(chatTopicFounded).toBeDefined();
     expect(JSON.stringify(chatTopicFounded)).toMatch(JSON.stringify(chatTopic));
   });
+
+  afterAll(async () => {
+    // 确保清理所有剩余的定时器
+    jest.clearAllTimers();
+  }, 10000);
 });

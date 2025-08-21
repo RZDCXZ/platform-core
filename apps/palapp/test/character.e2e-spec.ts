@@ -325,10 +325,35 @@ describe("Character (e2e)", () => {
     await connection.db.dropDatabase(); // 使用从 MongooseModule 中获得的连接删除数据库
     // 断开 cacheManager
     const cacheManager = app.get(CACHE_MANAGER);
-    if (cacheManager && cacheManager.store?.getClient) {
-      cacheManager.store.getClient((_: any, { client }: any) => {
-        client.disconnect();
-      });
+    if (cacheManager) {
+      // 清理所有缓存
+      if (cacheManager.reset) {
+        await cacheManager.reset();
+      }
+
+      // 断开连接并等待完成
+      if (cacheManager.store?.getClient) {
+        await new Promise<void>((resolve, reject) => {
+          const timeout = setTimeout(() => {
+            reject(new Error("Cache disconnect timeout"));
+          }, 5000);
+
+          try {
+            cacheManager.store.getClient((_: any, { client }: any) => {
+              if (client && client.disconnect) {
+                client.disconnect();
+              }
+              clearTimeout(timeout);
+              resolve();
+            });
+          } catch (error) {
+            clearTimeout(timeout);
+            resolve(); // 即使失败也继续，避免阻塞测试
+          }
+        }).catch(() => {
+          // 忽略超时错误，继续清理流程
+        });
+      }
     }
     // close app
     await app.close();
@@ -395,4 +420,9 @@ describe("Character (e2e)", () => {
     expect(characterFounded).toBeDefined();
     expect(JSON.stringify(characterFounded)).toMatch(JSON.stringify(character));
   });
+
+  afterAll(async () => {
+    // 确保清理所有剩余的定时器
+    jest.clearAllTimers();
+  }, 10000);
 });

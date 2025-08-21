@@ -15,6 +15,7 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { Cache } from "@repo/shared-module/common/cache.decorator";
 import { SetCacheInterceptor } from "@repo/shared-module/common/cache.interceptor";
 import { Response } from "express";
 
@@ -38,8 +39,7 @@ export class CharacterController {
     description: "A paged array of characters.",
     type: [PalAppCharacter],
   })
-  // @UseInterceptors(SetCacheInterceptor)
-  // @CacheTTL(settings.response.cache.ttl)
+  @Cache(true, settings.response.cache.ttl)
   @Get()
   async list(
     @Query() query: PalAppListCharacterQuery,
