@@ -1,16 +1,20 @@
 "use client";
 
+// eslint-disable-next-line import/order -- ignore next line
+import {
+  attachClosestEdge,
+  Edge,
+  extractClosestEdge,
+} from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
 import {
   draggable,
   dropTargetForElements,
+  ElementDropTargetEventBasePayload,
 } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import { setCustomNativeDragPreview } from "@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview";
-import {
-  attachClosestEdge,
-  extractClosestEdge,
-} from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
 import { GripVertical } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import invariant from "tiny-invariant";
 
 import { TableCell, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
@@ -42,9 +46,7 @@ function TableDraggableRow({
 }: TableDraggableRow) {
   const ref = useRef<HTMLTableRowElement>(null);
   const [isDragging, setIsDragging] = useState(false);
-  const [dragOverEdge, setDragOverEdge] = useState<"top" | "bottom" | null>(
-    null,
-  );
+  const [dragOverEdge, setDragOverEdge] = useState<Edge | null>(null);
   // iconRef 用于拖拽icon
   const iconRef = useRef<HTMLDivElement>(null);
   //行高
@@ -100,6 +102,29 @@ function TableDraggableRow({
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
+
+    function onChange({ source, self }: ElementDropTargetEventBasePayload) {
+      const closestEdge = extractClosestEdge(self.data);
+      const index = Number(id);
+      const sourceIndex = Number(source.data.rowId);
+
+      invariant(typeof sourceIndex === "number");
+
+      const isItemBeforeSource = index < sourceIndex;
+      const isItemAfterSource = index > sourceIndex;
+
+      const isDropIndicatorHidden =
+        (isItemBeforeSource && closestEdge === "bottom") ||
+        (isItemAfterSource && closestEdge === "top");
+
+      if (isDropIndicatorHidden) {
+        setDragOverEdge(null);
+        return;
+      }
+
+      setDragOverEdge(closestEdge);
+    }
+
     const cleanup = dropTargetForElements({
       element,
       canDrop: ({ source }) => source.data.rowId !== id,
@@ -108,22 +133,8 @@ function TableDraggableRow({
           { rowId: id },
           { element, input, allowedEdges: ["top", "bottom"] },
         ),
-      onDragEnter: ({ self }) => {
-        const edge = extractClosestEdge(self.data);
-        if (edge === "top" || edge === "bottom") {
-          setDragOverEdge(edge);
-        } else {
-          setDragOverEdge(null);
-        }
-      },
-      onDrag: ({ self }) => {
-        const edge = extractClosestEdge(self.data);
-        if (edge === "top" || edge === "bottom") {
-          setDragOverEdge(edge);
-        } else {
-          setDragOverEdge(null);
-        }
-      },
+      onDragEnter: onChange,
+      onDrag: onChange,
       onDragLeave: () => setDragOverEdge(null),
       onDrop: ({ source }) => {
         setDragOverEdge(null);
@@ -310,7 +321,7 @@ function TableDraggableRow({
         );
       })}
       {/* 拖拽插入线 */}
-      {dragOverEdge && <DropIndicator edge={dragOverEdge} gap="8px" />}
+      {dragOverEdge && <DropIndicator edge={dragOverEdge} gap="0px" />}
     </TableRow>
   );
 }
