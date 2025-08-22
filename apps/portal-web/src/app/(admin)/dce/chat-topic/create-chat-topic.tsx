@@ -1,6 +1,9 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Check, X } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
@@ -13,20 +16,68 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
+import { useToast } from "@/hooks/use-toast";
 
+import { createChatTopicAction } from "./action";
+import {
+  createChatTopicSchema,
+  type CreateChatTopicSchemaType,
+} from "./schema";
 import { useChatTopic } from "./use-chat-topic";
 
-export function CreateChatTopicModal() {
+interface CreateChatTopicModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function CreateChatTopicModal({
+  open,
+  onOpenChange,
+}: CreateChatTopicModalProps) {
+  const toaster = useToast();
+  const { reset: resetSearch } = useChatTopic();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const createForm = useForm<CreateChatTopicSchemaType>({
+    resolver: zodResolver(createChatTopicSchema),
+    defaultValues: {
+      title: "",
+    },
+  });
+
   const {
-    showCreateModal,
-    setShowCreateModal,
-    createForm,
-    handleCreateChatTopic,
-    isLoading,
-  } = useChatTopic();
+    handleSubmit: handleSubmitCreate,
+    reset: resetCreate,
+    setError: setErrorCreate,
+  } = createForm;
+
+  const handleCreateChatTopic = handleSubmitCreate(async (data) => {
+    setIsLoading(true);
+    try {
+      const response = await createChatTopicAction({
+        ...data,
+      });
+      if (response.success) {
+        toaster.success("聊天主题创建成功");
+        resetCreate();
+        resetSearch();
+        onOpenChange(false);
+      } else if (response.errors) {
+        Object.entries(response.errors).forEach(([key, value]) => {
+          setErrorCreate(key as keyof CreateChatTopicSchemaType, {
+            message: value,
+          });
+        });
+      } else {
+        toaster.error(response.message || "聊天主题创建失败");
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  });
 
   return (
-    <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="bg-card gap-0 p-0">
         <DialogHeader className="border-b-[0.5px] border-[#2222220D] px-5 py-4">
           <DialogTitle className="text-sm font-medium">

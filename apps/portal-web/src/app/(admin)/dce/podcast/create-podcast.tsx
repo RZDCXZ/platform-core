@@ -16,13 +16,23 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
+import { useToast } from "@/hooks/use-toast";
 
 import { createPodcastAction } from "./action";
 import { createPodcastSchema, type CreatePodcastSchemaType } from "./schema";
 import { usePodcast } from "./use-podcast";
 
-export function CreatePodcastModal() {
-  const { showCreateModal, setShowCreateModal, toaster } = usePodcast();
+interface CreatePodcastModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function CreatePodcastModal({
+  open,
+  onOpenChange,
+}: CreatePodcastModalProps) {
+  const toaster = useToast();
+  const { reset: resetSearch } = usePodcast();
   const [isLoading, setIsLoading] = useState(false);
 
   const createForm = useForm<CreatePodcastSchemaType>({
@@ -46,7 +56,8 @@ export function CreatePodcastModal() {
     if (response.success) {
       toaster.success("播客创建成功");
       resetCreate();
-      setShowCreateModal(false);
+      resetSearch();
+      onOpenChange(false);
     } else if (response.errors) {
       Object.entries(response.errors).forEach(([key, value]) => {
         setErrorCreate(key as keyof CreatePodcastSchemaType, {
@@ -60,7 +71,7 @@ export function CreatePodcastModal() {
   });
 
   return (
-    <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="bg-card gap-0 p-0">
         <DialogHeader className="border-b-[0.5px] border-[#2222220D] px-5 py-4">
           <DialogTitle className="text-sm font-medium">新建播客</DialogTitle>

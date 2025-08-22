@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { BatchCheckbox, BatchCheckboxItem } from "@/components/batch-executor";
 import { AccessPolicyListResult } from "@/features/access-policy";
 import { Character } from "@/features/character";
+import { type ChatTopic } from "@/features/chat-topics";
 import { useToast } from "@/hooks/use-toast";
 
 import {
@@ -12,12 +13,21 @@ import {
   fetchAllAccessPolicyByChatTopicAction,
   fetchAllCharactersAction,
 } from "./action";
-import { useChatTopic } from "./use-chat-topic";
 
-export function ChatTopicShelf() {
+interface ChatTopicShelfProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  chatTopic?: ChatTopic;
+  canShelf: boolean;
+}
+
+export function ChatTopicShelf({
+  open,
+  onOpenChange,
+  chatTopic,
+  canShelf,
+}: ChatTopicShelfProps) {
   const toaster = useToast();
-  const { handleShowShelfDrawer, showShelfDrawer, chatTopic, canShelf } =
-    useChatTopic();
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);
   const [policies, setPolicies] = useState<AccessPolicyListResult[]>([]);
@@ -111,20 +121,20 @@ export function ChatTopicShelf() {
    * 初次加载时，获取数据
    */
   useEffect(() => {
-    if (showShelfDrawer) {
+    if (open) {
       fetchAllItems();
     }
-  }, [fetchAllItems, showShelfDrawer]);
+  }, [fetchAllItems, open]);
 
   return (
     <BatchCheckbox
-      open={showShelfDrawer}
+      open={open}
       onCancel={() => {
-        handleShowShelfDrawer(false);
+        onOpenChange(false);
       }}
       onCompleted={() => {
         toaster.success("聊天主题上架成功");
-        handleShowShelfDrawer(false);
+        onOpenChange(false);
       }}
       title="上架于角色"
       items={items}

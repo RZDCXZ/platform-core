@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/tooltip";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { Character } from "@/features/character";
+import { genderOptions, typeOptions } from "@/features/character/dto";
 import { PresetLabelKey } from "@/features/resource-label";
 
 import { AuthorInfoEditCell } from "./author-edit-cell";
@@ -35,8 +36,6 @@ export const getCharacterColumns = ({
   canShelf,
   handleShowShelfDrawer,
   tagOptions,
-  genderOptions,
-  typeOptions,
   tunedLlmOptions = [],
   voiceOptions = [],
   setCharacter,
@@ -50,8 +49,6 @@ export const getCharacterColumns = ({
   canShelf: boolean;
   handleShowShelfDrawer: (open: boolean, character?: Character) => void;
   tagOptions: { label: string; value: string; color: string }[];
-  genderOptions: { label: string; value: string }[];
-  typeOptions: { label: string; value: string }[];
   tunedLlmOptions: { label: string; value: string }[];
   voiceOptions: { label: string; value: string }[];
   setCharacter: (character: Character) => void;

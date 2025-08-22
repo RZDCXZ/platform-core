@@ -2,6 +2,7 @@
 
 import { type Table } from "@tanstack/react-table";
 import { Plus } from "lucide-react";
+import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,7 @@ import { type Character } from "@/features/character";
 import { permissions } from "@/lib/route";
 
 import { CharacterTab } from "./character-tab";
-import { useCharacter } from "./use-character";
+import { CreateCharacterModal } from "./create-character";
 
 interface CharacterTableToolbarProps {
   table?: Table<Character>;
@@ -19,7 +20,7 @@ interface CharacterTableToolbarProps {
 export function CharacterTableToolbar({
   pagination,
 }: CharacterTableToolbarProps) {
-  const { setShowCreateModal } = useCharacter();
+  const [showCreateModal, setShowCreateModal] = useState(false);
 
   return (
     <div className="bg-card border-border-table flex flex-none flex-col border-b-[0.5px]">
@@ -40,6 +41,11 @@ export function CharacterTableToolbar({
       </div>
 
       <CharacterTab />
+
+      <CreateCharacterModal
+        open={showCreateModal}
+        onOpenChange={setShowCreateModal}
+      />
     </div>
   );
 }

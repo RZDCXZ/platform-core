@@ -16,31 +16,31 @@ import {
 import { useToast } from "@/hooks/use-toast";
 
 import { deletePodcastAction } from "./action";
-import { usePodcast } from "./use-podcast";
 
-export function DeletePodcastModal() {
-  const {
-    setShowDeleteModal,
-    deletingPodcast,
-    setDeletingPodcast,
-  } = usePodcast();
+interface DeletePodcastModalProps {
+  podcast?: {
+    id: string;
+    title: string;
+  } | null;
+  onClose: () => void;
+}
+
+export function DeletePodcastModal({
+  podcast,
+  onClose,
+}: DeletePodcastModalProps) {
   const [isDeleting, setIsDeleting] = useState(false);
   const toaster = useToast();
 
-  const handleClose = () => {
-    setShowDeleteModal(false);
-    setDeletingPodcast(null);
-  };
-
   const handleDelete = async () => {
-    if (!deletingPodcast?.id) return;
+    if (!podcast?.id) return;
 
     setIsDeleting(true);
     try {
-      const response = await deletePodcastAction(deletingPodcast.id);
+      const response = await deletePodcastAction(podcast.id);
       if (response.success) {
         toaster.success("播客删除成功");
-        handleClose();
+        onClose();
       } else {
         toaster.error(response.message || "播客删除失败");
       }
@@ -52,7 +52,7 @@ export function DeletePodcastModal() {
   };
 
   return (
-    <AlertDialog open={!!deletingPodcast}>
+    <AlertDialog open={!!podcast}>
       <AlertDialogContent className="bg-card gap-0 p-0">
         <AlertDialogHeader className="border-b-[0.5px] border-[#2222220D] p-5">
           <AlertDialogTitle className="text-sm font-medium">
@@ -60,7 +60,7 @@ export function DeletePodcastModal() {
           </AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogDescription className="text-foreground/100 border-b-[0.5px] border-[#2222220D] p-5">
-          您即将删除播客 <b>{deletingPodcast?.title}</b>。您确定要继续吗？
+          您即将删除播客 <b>{podcast?.title}</b>。您确定要继续吗？
         </AlertDialogDescription>
         <AlertDialogFooter className="gap-3 px-5 py-3">
           <AlertDialogAction
@@ -75,7 +75,7 @@ export function DeletePodcastModal() {
             确定
           </AlertDialogAction>
           <AlertDialogCancel
-            onClick={handleClose}
+            onClick={onClose}
             className="h-[32px] w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
           >
             <X className="size-4" />

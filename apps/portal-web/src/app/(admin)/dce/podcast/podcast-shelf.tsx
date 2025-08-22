@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { BatchCheckbox, BatchCheckboxItem } from "@/components/batch-executor";
 import { AccessPolicyListResult } from "@/features/access-policy";
 import { Character } from "@/features/character";
+import { type PodcastWithAccessPolicy } from "@/features/podcast";
 import { useToast } from "@/hooks/use-toast";
 
 import {
@@ -14,12 +15,21 @@ import {
   fetchAllAccessPolicyByPodcastAction,
   fetchAllCharactersAction,
 } from "./action";
-import { usePodcast } from "./use-podcast";
 
-export function PodcastShelf() {
+interface PodcastShelfProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  podcast?: PodcastWithAccessPolicy;
+  canShelf: boolean;
+}
+
+export function PodcastShelf({
+  open,
+  onOpenChange,
+  podcast,
+  canShelf,
+}: PodcastShelfProps) {
   const toaster = useToast();
-  const { handleShowShelfDrawer, showShelfDrawer, shelfPodcast, canShelf } =
-    usePodcast();
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);
   const [policies, setPolicies] = useState<AccessPolicyListResult[]>([]);
@@ -31,7 +41,7 @@ export function PodcastShelf() {
    */
   const fetchAllItems = useCallback(
     async (keywords?: string): Promise<void> => {
-      if (!shelfPodcast) {
+      if (!podcast) {
         return;
       }
       setLoading(true);
@@ -47,7 +57,7 @@ export function PodcastShelf() {
       // 获取该播客在所有角色下的访问策略
       let policies: AccessPolicyListResult[] = [];
       try {
-        const res = await fetchAllAccessPolicyByPodcastAction(shelfPodcast.id);
+        const res = await fetchAllAccessPolicyByPodcastAction(podcast.id);
         policies = res.data?.result || [];
         setPolicies(policies);
       } catch (error) {
@@ -62,7 +72,7 @@ export function PodcastShelf() {
       setItems(_items);
       setLoading(false);
     },
-    [shelfPodcast],
+    [podcast],
   );
 
   /**
@@ -77,7 +87,7 @@ export function PodcastShelf() {
     index: number,
     checkedOptions: string[],
   ) => {
-    if (!shelfPodcast) {
+    if (!podcast) {
       return;
     }
     const hasAccessPolicy = items.find(
@@ -86,7 +96,7 @@ export function PodcastShelf() {
     if (checkedOptions.includes(item.value) && !hasAccessPolicy) {
       // 创建访问策略
       await createPodcastAccessPolicyForCharacterAction(
-        shelfPodcast.id,
+        podcast.id,
         item.value,
         dayjs().unix() - index / 1000,
       );
@@ -113,20 +123,20 @@ export function PodcastShelf() {
    * 初次加载时，获取数据
    */
   useEffect(() => {
-    if (showShelfDrawer) {
+    if (open) {
       fetchAllItems();
     }
-  }, [fetchAllItems, showShelfDrawer]);
+  }, [fetchAllItems, open]);
 
   return (
     <BatchCheckbox
-      open={showShelfDrawer}
+      open={open}
       onCancel={() => {
-        handleShowShelfDrawer(false);
+        onOpenChange(false);
       }}
       onCompleted={() => {
         toaster.success("播客上架成功");
-        handleShowShelfDrawer(false);
+        onOpenChange(false);
       }}
       title="上架于角色"
       items={items}

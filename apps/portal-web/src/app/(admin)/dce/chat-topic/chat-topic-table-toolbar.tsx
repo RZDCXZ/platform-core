@@ -2,6 +2,7 @@
 
 import { type Table } from "@tanstack/react-table";
 import { Plus } from "lucide-react";
+import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,7 @@ import { type ChatTopic } from "@/features/chat-topics";
 import { permissions } from "@/lib/route";
 
 import { ChatTopicTab } from "./chat-topic-tab";
-import { useChatTopic } from "./use-chat-topic";
+import { CreateChatTopicModal } from "./create-chat-topic";
 
 interface ChatTopicTableToolbarProps {
   table?: Table<ChatTopic>;
@@ -19,7 +20,7 @@ interface ChatTopicTableToolbarProps {
 export function ChatTopicTableToolbar({
   pagination,
 }: ChatTopicTableToolbarProps) {
-  const { setShowCreateModal } = useChatTopic();
+  const [showCreateModal, setShowCreateModal] = useState(false);
 
   return (
     <div className="bg-card border-border-table flex flex-none flex-col border-b-[0.5px]">
@@ -40,6 +41,11 @@ export function ChatTopicTableToolbar({
       </div>
 
       <ChatTopicTab />
+
+      <CreateChatTopicModal
+        open={showCreateModal}
+        onOpenChange={setShowCreateModal}
+      />
     </div>
   );
 }

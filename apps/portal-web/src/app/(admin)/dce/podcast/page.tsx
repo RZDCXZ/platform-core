@@ -8,10 +8,7 @@ import { routes } from "@/lib/route";
 import { type SearchParamsType } from "@/types/search";
 
 import { listPodcastsWithAccessPolicies, listAllTunedLlm } from "./action";
-import { CreatePodcastModal } from "./create-podcast";
-import { DeletePodcastModal } from "./delete-podcast";
 import { PodcastSearchBar } from "./podcast-search";
-import { PodcastShelf } from "./podcast-shelf";
 import { PodcastTable } from "./podcast-table";
 import { PodcastProvider } from "./use-podcast";
 
@@ -91,9 +88,6 @@ export default async function PodcastPage(props: {
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <PodcastSearchBar />
           <PodcastTable />
-          <CreatePodcastModal />
-          <DeletePodcastModal />
-          <PodcastShelf />
         </div>
       </PodcastProvider>
     </div>

@@ -1,12 +1,19 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import { NakedCard } from "@/components/card-container";
-import { ControlledDataTable } from "@/components/data-table";
+import {
+  ControlledDataTable,
+  type UpdateFieldDto,
+} from "@/components/data-table";
+import { type Voice } from "@/features/voice";
 import { stringToSortingState } from "@/helpers/search";
+import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
+import { permissions } from "@/lib/route";
 
-import { CreateVoiceModal } from "./ceate-voice";
+import { updateVoiceAction } from "./action";
 import { DeleteVoiceModal } from "./delete-voice";
 import { useVoice } from "./use-voice";
 import { getVoiceColumns } from "./voice-columns";
@@ -14,6 +21,22 @@ import { VoiceShelf } from "./voice-shelf";
 import { VoiceTableToolbar } from "./voice-table-toolbar";
 
 export function VoiceTable({ currentTab }: { currentTab: string }) {
+  const toaster = useToast();
+
+  // 权限检查
+  const { hasPermission: canDelete } = usePermission({
+    requiredPermissions: [permissions.dce.delete],
+  });
+  const { hasPermission: canEdit } = usePermission({
+    requiredPermissions: [permissions.dce.edit],
+  });
+  const { hasPermission: canView } = usePermission({
+    requiredPermissions: [permissions.dce.view],
+  });
+  const { hasPermission: canShelf } = usePermission({
+    requiredPermissions: [permissions.dce.shelf],
+  });
+
   const {
     voices,
     handlePageChange,
@@ -22,15 +45,47 @@ export function VoiceTable({ currentTab }: { currentTab: string }) {
     pageSize,
     sorting,
     total,
-    canEdit,
-    canView,
-    handleUpdateVoice,
     ttsModelOptions,
-    canDelete,
-    showDeleteConfirm,
-    handleShowShelfDrawer,
-    canShelf,
   } = useVoice();
+
+  const [toBeDeleteVoice, setToBeDeleteVoice] = useState<Voice | undefined>();
+  const [showShelfDrawer, setShowShelfDrawer] = useState(false);
+  const [shelfVoice, setShelfVoice] = useState<Voice | undefined>();
+
+  const handleUpdateVoice = useCallback(
+    async ({ rowIndex, columnId, value }: UpdateFieldDto) => {
+      const voice = voices[rowIndex];
+      try {
+        const response = await updateVoiceAction(voice.id, {
+          [columnId]: value,
+        });
+        if (response.success) {
+          toaster.success("声音列表已更新");
+        } else {
+          toaster.error(response.message || "声音列表更新失败");
+        }
+      } catch {
+        toaster.error("更新失败，请重试");
+      }
+    },
+    [voices, toaster],
+  );
+
+  const showDeleteConfirm = useCallback(
+    (id?: Voice["id"]) => {
+      if (!id) {
+        setToBeDeleteVoice(undefined);
+      } else {
+        setToBeDeleteVoice(voices.find(({ id: cid }) => cid === id));
+      }
+    },
+    [voices],
+  );
+
+  const handleShowShelfDrawer = useCallback((open: boolean, voice?: Voice) => {
+    setShelfVoice(voice);
+    setShowShelfDrawer(open);
+  }, []);
 
   const columns = useMemo(
     () =>
@@ -88,9 +143,16 @@ export function VoiceTable({ currentTab }: { currentTab: string }) {
           />
         </div>
       </NakedCard>
-      <CreateVoiceModal />
-      <DeleteVoiceModal />
-      <VoiceShelf />
+      <DeleteVoiceModal
+        voice={toBeDeleteVoice}
+        onClose={() => setToBeDeleteVoice(undefined)}
+      />
+      <VoiceShelf
+        open={showShelfDrawer}
+        onOpenChange={setShowShelfDrawer}
+        voice={shelfVoice}
+        canShelf={canShelf}
+      />
     </>
   );
 }

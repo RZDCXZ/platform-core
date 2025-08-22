@@ -2,14 +2,15 @@
 
 import { type Table } from "@tanstack/react-table";
 import { Plus } from "lucide-react";
+import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { type Podcast } from "@/features/podcast";
 import { permissions } from "@/lib/route";
 
+import { CreatePodcastModal } from "./create-podcast";
 import { PodcastTab } from "./podcast-tab";
-import { usePodcast } from "./use-podcast";
 
 interface PodcastTableToolbarProps {
   table?: Table<Podcast>;
@@ -17,7 +18,7 @@ interface PodcastTableToolbarProps {
 }
 
 export function PodcastTableToolbar({ pagination }: PodcastTableToolbarProps) {
-  const { setShowCreateModal } = usePodcast();
+  const [showCreateModal, setShowCreateModal] = useState(false);
 
   return (
     <div className="bg-card border-border-table flex flex-none flex-col border-b-[0.5px]">
@@ -38,6 +39,11 @@ export function PodcastTableToolbar({ pagination }: PodcastTableToolbarProps) {
       </div>
 
       <PodcastTab />
+
+      <CreatePodcastModal
+        open={showCreateModal}
+        onOpenChange={setShowCreateModal}
+      />
     </div>
   );
 }
