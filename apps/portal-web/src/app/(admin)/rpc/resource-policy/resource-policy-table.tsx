@@ -2,9 +2,8 @@
 
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
-import { type ResourcePolicy } from "@/features/resource-policy";
 
-import { getResourcePolicyColumns } from "./resource-policy-columns";
+import { useResourcePolicyColumns } from "./resource-policy-columns";
 import { ResourcePolicyTableToolbar } from "./resource-policy-table-toolbar";
 import { SyncDialog } from "./sync-dialog";
 import { useResourcePolicy } from "./use-resource-policy";
@@ -17,28 +16,10 @@ export function ResourcePolicyTable() {
     pageSize,
     handlePageChange,
     showSyncDialog,
-    setShowSyncDialog,
     currentPolicy,
-    setCurrentPolicy,
-    handleDeleteResourcePolicy,
-    handleEditResourcePolicy,
-    canDelete,
-    canEdit,
-    canSync,
   } = useResourcePolicy();
 
-  const resourcePolicyColumns = getResourcePolicyColumns({
-    onShowSyncDialog: (resourcePolicy: ResourcePolicy) => {
-      setCurrentPolicy(resourcePolicy);
-      setShowSyncDialog(true);
-    },
-    onDelete: handleDeleteResourcePolicy,
-    onEdit: handleEditResourcePolicy,
-    canDelete,
-    canEdit,
-    canSync,
-  });
-
+  const resourcePolicyColumns = useResourcePolicyColumns();
   return (
     <>
       <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
