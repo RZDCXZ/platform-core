@@ -39,9 +39,7 @@ export class VoiceController {
     const ns = req.user.ns;
     const { count, list } = await this.voiceService.list(query, ns);
     if (query._count) {
-      res.set({ "X-Total-Count": count.toString() }).json(list);
-    } else {
-      res.json(list);
+      res.set({ "X-Total-Count": count.toString() });
     }
     return list;
   }

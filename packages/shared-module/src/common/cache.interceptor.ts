@@ -1,4 +1,8 @@
-import { CACHE_MANAGER, CacheInterceptor } from "@nestjs/cache-manager";
+import {
+  CACHE_MANAGER,
+  CacheInterceptor,
+  CACHE_TTL_METADATA,
+} from "@nestjs/cache-manager";
 import {
   CACHE_KEY_METADATA,
   CacheStore,
@@ -10,7 +14,8 @@ import {
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
 import { lodash } from "@repo/ts-utils/lodash";
-import { map, Observable, tap } from "rxjs";
+import { Response } from "express";
+import { map, Observable, of, tap } from "rxjs";
 
 import { CACHE_USE_USER_KEY } from "./cache.decorator";
 
@@ -155,5 +160,51 @@ export class SetCacheInterceptor extends CacheInterceptor {
     }
 
     return cacheKey || super.trackBy(context);
+  }
+  async intercept(
+    context: ExecutionContext,
+    next: CallHandler,
+  ): Promise<Observable<any>> {
+    if (context.getType() !== "http") {
+      return super.intercept(context, next);
+    }
+    const res = context.switchToHttp().getResponse<Response>();
+    const key = this.trackBy(context);
+    if (!key) {
+      res.setHeader("X-Cache", "MISS");
+      return next.handle();
+    }
+
+    const cached = await this.cacheManager.get(key);
+
+    if (cached) {
+      if (cached.headers) {
+        for (const [h, v] of Object.entries(cached.headers)) {
+          res.setHeader(h, v as string);
+        }
+      }
+      res.setHeader("X-Cache", "HIT");
+      return of(cached.body);
+    }
+    res.setHeader("X-Cache", "MISS");
+    return next.handle().pipe(
+      tap(async (body) => {
+        const headers: Record<string, string> = {};
+        //缓存指定header
+        const headerKeys = ["X-Total-Count", "Content-Type"];
+        for (const key of headerKeys) {
+          const val = res.getHeader(key);
+          if (val) {
+            headers[key] = String(val);
+          }
+        }
+        const ttl =
+          this.reflector.get<number>(
+            CACHE_TTL_METADATA,
+            context.getHandler(),
+          ) || 60;
+        await this.cacheManager.set(key, { body, headers }, { ttl });
+      }),
+    );
   }
 }
