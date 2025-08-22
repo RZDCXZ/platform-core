@@ -5,7 +5,9 @@ import { BatchCheckbox, BatchCheckboxItem } from "@/components/batch-executor";
 import { AccessPolicyListResult } from "@/features/access-policy";
 import { Character } from "@/features/character";
 import { type Voice } from "@/features/voice";
+import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
+import { permissions } from "@/lib/route";
 
 import {
   createVoiceAccessPolicyForCharacterAction,
@@ -18,16 +20,15 @@ interface VoiceShelfProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   voice?: Voice;
-  canShelf: boolean;
 }
 
-export function VoiceShelf({
-  open,
-  onOpenChange,
-  voice,
-  canShelf,
-}: VoiceShelfProps) {
+export function VoiceShelf({ open, onOpenChange, voice }: VoiceShelfProps) {
   const toaster = useToast();
+
+  // 权限检查
+  const { hasPermission: canShelf } = usePermission({
+    requiredPermissions: [permissions.dce.shelf],
+  });
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);
   const [policies, setPolicies] = useState<AccessPolicyListResult[]>([]);

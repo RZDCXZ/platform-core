@@ -5,7 +5,9 @@ import { BatchCheckbox, BatchCheckboxItem } from "@/components/batch-executor";
 import { AccessPolicyListResult } from "@/features/access-policy";
 import { Character } from "@/features/character";
 import { type ChatTopic } from "@/features/chat-topics";
+import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
+import { permissions } from "@/lib/route";
 
 import {
   createChatTopicAccessPolicyForCharacterAction,
@@ -18,15 +20,17 @@ interface ChatTopicShelfProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   chatTopic?: ChatTopic;
-  canShelf: boolean;
 }
 
 export function ChatTopicShelf({
   open,
   onOpenChange,
   chatTopic,
-  canShelf,
 }: ChatTopicShelfProps) {
+  const { hasPermission: canShelf } = usePermission({
+    requiredPermissions: [permissions.dce.shelf],
+  });
+
   const toaster = useToast();
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);

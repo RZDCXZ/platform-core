@@ -31,8 +31,6 @@ export default async function VoicePage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const currentTab = (searchParams.tab as string) || "base-info";
-
   const voiceRes = await listAllVoices(toQuery(searchParams));
   const ttsModels = (await listAllTTSModels()).data ?? [];
 
@@ -65,7 +63,7 @@ export default async function VoicePage(props: {
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <VoiceSearchBar />
-          <VoiceTable currentTab={currentTab} />
+          <VoiceTable />
         </div>
       </VoiceProvider>
     </div>

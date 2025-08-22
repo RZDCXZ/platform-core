@@ -33,8 +33,6 @@ export default async function ChatTopicPage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const currentTab = (searchParams.tab as string) || "base-info";
-
   const chatTopicRes = await listAllChatTopics(toQuery(searchParams));
   const tunedLlms = (await listAllTunedLlm({})).data ?? [];
 
@@ -68,7 +66,7 @@ export default async function ChatTopicPage(props: {
         <TriggerProvider wwwEndpoint={settings.www.endpoint}>
           <div className="flex grow flex-col gap-y-6 overflow-hidden">
             <ChatTopicSearchBar />
-            <ChatTopicTable currentTab={currentTab} />
+            <ChatTopicTable />
             <TriggerInfoDrawer />
           </div>
         </TriggerProvider>

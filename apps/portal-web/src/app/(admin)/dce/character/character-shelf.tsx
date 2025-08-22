@@ -5,7 +5,9 @@ import { BatchCheckbox, BatchCheckboxItem } from "@/components/batch-executor";
 import { AccessPolicyListResult } from "@/features/access-policy";
 import { type Character } from "@/features/character";
 import { Namespace } from "@/features/namespace";
+import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
+import { permissions } from "@/lib/route";
 
 import {
   createCharacterAccessPolicyForScopeAction,
@@ -18,16 +20,19 @@ interface CharacterShelfProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   character: Character | undefined;
-  canShelf: boolean;
 }
 
 export function CharacterShelf({
   open,
   onOpenChange,
   character,
-  canShelf,
 }: CharacterShelfProps) {
   const toaster = useToast();
+
+  // 权限检查
+  const { hasPermission: canShelf } = usePermission({
+    requiredPermissions: [permissions.dce.shelf],
+  });
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);
   const [policies, setPolicies] = useState<AccessPolicyListResult[]>([]);

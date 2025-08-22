@@ -50,8 +50,6 @@ export default async function PodcastPage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const currentTab = (searchParams.tab as string) || "base-info";
-
   const podcastRes = await listPodcastsWithAccessPolicies(
     toQuery(searchParams),
   );
@@ -83,7 +81,6 @@ export default async function PodcastPage(props: {
         }
         total={podcastRes.data?.total || 0}
         tunedLlms={tunedLlms}
-        currentTab={currentTab}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <PodcastSearchBar />

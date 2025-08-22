@@ -43,7 +43,6 @@ export default async function InfoPage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const currentTab = (searchParams.tab as string) || "base-info";
 
   const tags = (await listAllTags({})).data ?? [];
   const voices = (await listAllVoices({})).data ?? [];
@@ -84,7 +83,7 @@ export default async function InfoPage(props: {
           <FigurineProvider>
             <div className="flex grow flex-col gap-y-6 overflow-hidden">
               <CharacterSearchBar />
-              <CharacterTable currentTab={currentTab} />
+              <CharacterTable />
               <TriggerInfoDrawer />
               <FigurineInfoDrawer />
             </div>

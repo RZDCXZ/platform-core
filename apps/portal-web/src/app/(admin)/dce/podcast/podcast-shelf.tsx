@@ -7,7 +7,9 @@ import { BatchCheckbox, BatchCheckboxItem } from "@/components/batch-executor";
 import { AccessPolicyListResult } from "@/features/access-policy";
 import { Character } from "@/features/character";
 import { type PodcastWithAccessPolicy } from "@/features/podcast";
+import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
+import { permissions } from "@/lib/route";
 
 import {
   createPodcastAccessPolicyForCharacterAction,
@@ -20,16 +22,18 @@ interface PodcastShelfProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   podcast?: PodcastWithAccessPolicy;
-  canShelf: boolean;
 }
 
 export function PodcastShelf({
   open,
   onOpenChange,
   podcast,
-  canShelf,
 }: PodcastShelfProps) {
   const toaster = useToast();
+
+  const { hasPermission: canShelf } = usePermission({
+    requiredPermissions: [permissions.dce.shelf],
+  });
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);
   const [policies, setPolicies] = useState<AccessPolicyListResult[]>([]);
