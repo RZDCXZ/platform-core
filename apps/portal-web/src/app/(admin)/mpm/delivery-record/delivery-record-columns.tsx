@@ -51,7 +51,6 @@ export const useDeliveryRecordColumns = () => {
             tags={tags.map((tag, index) => ({
               value: `${tag}-${index}`,
               label: tag,
-              color: "#2CADE4",
             }))}
             renderType="tag"
             className="w-full"

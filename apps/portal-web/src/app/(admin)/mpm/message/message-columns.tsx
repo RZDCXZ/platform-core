@@ -60,7 +60,6 @@ export const useMessageColumns = () => {
               tags={row.original.tags.map((tag, index) => ({
                 value: index,
                 label: tag,
-                color: "#2CADE4",
               }))}
               renderType="tag"
               className="w-full"

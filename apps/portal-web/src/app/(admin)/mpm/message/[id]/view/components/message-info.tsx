@@ -1,4 +1,4 @@
-import { format } from "date-fns";
+import { ymdhms } from "@repo/ts-utils/helpers";
 
 import { Description, DescriptionItem } from "@/components/description";
 import { Badge } from "@/components/ui/badge";
@@ -31,7 +31,7 @@ export function MessageInfo({ message, title }: MessageInfoProps) {
               {message.tags.map((tag, index) => (
                 <Badge
                   key={index}
-                  className="bg-primary/10 text-primary font-normal"
+                  className="bg-foreground/10 text-foreground rounded-lg px-3 font-normal"
                 >
                   {tag}
                 </Badge>
@@ -45,10 +45,14 @@ export function MessageInfo({ message, title }: MessageInfoProps) {
         </DescriptionItem>
 
         <DescriptionItem label="过期时间">
-          {message.expiresAt
-            ? format(new Date(message.expiresAt), "yyyy-MM-dd HH:mm:ss")
-            : "-"}
+          {message.expiresAt ? ymdhms(message.expiresAt) : "-"}
         </DescriptionItem>
+
+        {message.scheduledAt && (
+          <DescriptionItem label="计划发送时间">
+            {ymdhms(message.scheduledAt)}
+          </DescriptionItem>
+        )}
 
         <DescriptionItem label="收件人">
           {getRecipientText(message.recipient)}

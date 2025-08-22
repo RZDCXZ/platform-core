@@ -33,7 +33,10 @@ export function DeliveryRecordInfo({
           <div className="flex items-center gap-2">
             {deliveryRecord.message.tags?.length
               ? deliveryRecord.message.tags?.map((tag) => (
-                  <Badge key={tag} className="text-primary bg-primary/10">
+                  <Badge
+                    key={tag}
+                    className="text-foreground bg-foreground/10 rounded-lg px-3 font-normal"
+                  >
                     {tag}
                   </Badge>
                 ))
