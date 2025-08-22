@@ -66,15 +66,22 @@ export const appActionTypeUiList: { value: AppActionType; label: string }[] = [
   { value: "internal", label: "应用内链接" },
 ] as const;
 
-export const recipientUiList: { value: string; label: string }[] = [
-  { value: "all", label: "全体用户" },
-] as const;
+export const recipientUiList = [{ value: "all", label: "全体用户" }] as const;
 
-export const toRecipient = (value: string) => {
+export type RecipientValue = (typeof recipientUiList)[number]["value"];
+
+export const toRecipient = (value: string): string[] => {
   switch (value) {
     case "all":
       return [];
     default:
       return [];
   }
+};
+
+export const toRecipientValue = (recipient?: string[]): RecipientValue => {
+  if (!recipient || recipient.length === 0) {
+    return "all";
+  }
+  return "all";
 };

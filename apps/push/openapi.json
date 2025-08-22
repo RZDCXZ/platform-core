@@ -1,5 +1,5 @@
 {
-  "hash": "ad9a0d81ce918324c36d956a6a2677e4546d1550054c80971d1a8a2b13182382",
+  "hash": "7ed0c80dc375b304cb5a69d7d13e2ebb34f41ab669d2530c63d12bdfc0c3df95",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -6296,7 +6296,14 @@
           "expiresAt": {
             "format": "date-time",
             "type": "string",
+            "nullable": true,
             "description": "消息过期时间"
+          },
+          "scheduledAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "计划发送时间，为空则立即发送"
           },
           "title": {
             "type": "string",
@@ -6315,11 +6322,6 @@
             "items": {
               "type": "string"
             }
-          },
-          "scheduledAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "计划发送时间，为空则立即发送"
           }
         },
         "required": [

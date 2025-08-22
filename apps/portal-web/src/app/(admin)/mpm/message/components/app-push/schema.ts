@@ -3,10 +3,10 @@ import { z } from "zod";
 import {
   messageBasicSchema,
   validateBasicMessage,
-} from "@/app/(admin)/mpm/message/create/components/schema";
+} from "@/app/(admin)/mpm/message/components/schema";
 
 // Channel配置schema
-const channelConfigSchema = z.object({
+const appPushChannelConfigSchema = z.object({
   channelType: z.literal("APPPUSH"),
   language: z.string(),
   title: z.string(),
@@ -16,10 +16,10 @@ const channelConfigSchema = z.object({
   actionContent: z.string().optional(),
 });
 
-export const createMessageSchema = messageBasicSchema
+export const createAppPushMessageSchema = messageBasicSchema
   .extend({
     channelConfig: z
-      .array(channelConfigSchema)
+      .array(appPushChannelConfigSchema)
       .min(1, "请至少添加一个语言版本"),
   })
   .superRefine((data, ctx) => {
@@ -27,6 +27,14 @@ export const createMessageSchema = messageBasicSchema
 
     if (data.publish) {
       data.channelConfig.forEach((config, index) => {
+        if (!config.language || config.language.trim().length === 0) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "请选择语言",
+            path: ["channelConfig", index, "language"],
+          });
+        }
+
         if (!config.title || config.title.trim().length === 0) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
@@ -46,4 +54,6 @@ export const createMessageSchema = messageBasicSchema
     }
   });
 
-export type CreateMessageSchemaType = z.infer<typeof createMessageSchema>;
+export type CreateMessageSchemaType = z.infer<
+  typeof createAppPushMessageSchema
+>;

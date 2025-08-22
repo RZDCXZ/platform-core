@@ -53,6 +53,7 @@ export interface ControlledComboboxProps {
   onOpenChange?: (open: boolean) => void; // 下拉框开关状态变化回调
   popoverClassName?: string; // 弹出层样式
   disabled?: boolean; // 是否禁用
+  "aria-invalid"?: boolean; // 添加错误状态支持
 }
 
 export function ControlledCombobox({
@@ -73,6 +74,7 @@ export function ControlledCombobox({
   onOpenChange,
   popoverClassName,
   disabled = false,
+  "aria-invalid": ariaInvalid,
 }: ControlledComboboxProps) {
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
@@ -338,6 +340,7 @@ export function ControlledCombobox({
             "border-foreground/20 flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border-[1px] px-3 py-[7px] text-xs",
             disabled && "cursor-not-allowed opacity-50",
             classNames,
+            ariaInvalid && "border-destructive",
           )}
         >
           <div

@@ -9,6 +9,7 @@ export interface ControlledDateTimePickerProps {
   className?: string;
   showIcon?: boolean;
   iconPosition?: "left" | "right";
+  isClearable?: boolean;
   "aria-invalid"?: boolean; // 添加错误状态支持
 }
 
@@ -20,6 +21,7 @@ export function ControlledDateTimePicker({
   className,
   showIcon = true,
   iconPosition = "right",
+  isClearable = false,
   "aria-invalid": ariaInvalid,
 }: ControlledDateTimePickerProps) {
   const handleConfirm = (date: Date | null) => {
@@ -31,8 +33,8 @@ export function ControlledDateTimePicker({
       className={cn(
         "h-9 w-full cursor-default rounded-lg border-[0.5px] bg-transparent px-3 py-2 text-sm",
         disabled && "cursor-not-allowed opacity-50",
-        ariaInvalid && "border-destructive", // 添加错误样式
         className,
+        ariaInvalid && "border-destructive", // 添加错误样式
       )}
       dateFormat="yyyy-MM-dd HH:mm"
       onConfirm={handleConfirm}
@@ -46,7 +48,7 @@ export function ControlledDateTimePicker({
       disabled={disabled}
       locale="zh-CN"
       timeIntervals={15}
-      isClearable={false}
+      isClearable={isClearable}
     />
   );
 }

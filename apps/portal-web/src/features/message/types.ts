@@ -3,6 +3,7 @@ import { MessageStatus } from "@haivivi/push-sdk-ts-fetch";
 export type {
   ChannelType,
   CreateMessageDto,
+  UpdateMessageDto,
   Message,
   MessageStatus,
   AppActionType,

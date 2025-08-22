@@ -6,6 +6,7 @@ import {
   type Control,
   type FieldValues,
   type Path,
+  useFormContext,
   useWatch,
 } from "react-hook-form";
 
@@ -21,12 +22,17 @@ interface MessageBasicSectionProps<
   TFieldValues extends FieldValues & MessageBasicSchemaType,
 > {
   control: Control<TFieldValues>;
+  initialScheduledAt?: boolean;
 }
 
 export function MessageBasicSection<
   TFieldValues extends FieldValues & MessageBasicSchemaType,
->({ control }: MessageBasicSectionProps<TFieldValues>) {
-  const [showScheduledAt, setShowScheduledAt] = useState(false);
+>({ control, initialScheduledAt }: MessageBasicSectionProps<TFieldValues>) {
+  const [showScheduledAt, setShowScheduledAt] = useState(
+    initialScheduledAt || false,
+  );
+
+  const { resetField } = useFormContext<TFieldValues>();
 
   // 监听已创建的标签
   const currentTags = useWatch({
@@ -68,6 +74,7 @@ export function MessageBasicSection<
         placeholder="请选择"
         name={"expiresAt" as Path<TFieldValues>}
         control={control}
+        isClearable={true}
       />
       <FormCombobox
         label="收件人"
@@ -101,7 +108,13 @@ export function MessageBasicSection<
             </span>
             <button
               type="button"
-              onClick={() => setShowScheduledAt(false)}
+              onClick={() => {
+                setShowScheduledAt(false);
+                resetField("scheduledAt" as Path<TFieldValues>, {
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- clear
+                  defaultValue: null as any,
+                });
+              }}
               className="text-foreground/60 hover:text-foreground/80 cursor-pointer transition-colors"
             >
               <CircleMinus className="h-4 w-4" />
@@ -111,6 +124,7 @@ export function MessageBasicSection<
             name={"scheduledAt" as Path<TFieldValues>}
             control={control}
             placeholder="请选择"
+            isClearable={true}
           />
         </div>
       )}

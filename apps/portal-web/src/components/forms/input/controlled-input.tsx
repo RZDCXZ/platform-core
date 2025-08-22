@@ -58,8 +58,8 @@ export function ControlledInput(props: ControlledInputProps) {
       className={cn(
         "flex h-9 items-center rounded-lg border-[0.5px] bg-transparent px-3 py-2 text-sm",
         disabled && "cursor-not-allowed opacity-50",
-        ariaInvalid && "border-destructive", // 添加错误样式
         classNames?.wrapper,
+        ariaInvalid && "border-destructive", // 添加错误样式
       )}
     >
       {prefix ? (

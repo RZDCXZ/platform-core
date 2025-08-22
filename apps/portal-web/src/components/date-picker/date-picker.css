@@ -196,6 +196,7 @@
   color: #6b7280;
   background-color: transparent;
   font-size: 25px;
+  font-weight: lighter;
 }
 
 /* 日历图标样式 */
@@ -225,4 +226,9 @@
 
 .icon-position-right .react-datepicker__calendar-icon {
   right: 0;
+}
+
+/* 隐藏图标（当清除按钮显示时避免重叠） */
+.icon-hidden .react-datepicker__calendar-icon {
+  display: none;
 }

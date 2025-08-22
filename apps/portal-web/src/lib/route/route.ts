@@ -517,6 +517,14 @@ export const routes = {
           path: (id: string) => `/mpm/message/${id}/edit`,
           permissions: [permissions.mpm.message.edit],
         },
+        appPushEdit: {
+          path: (id: string) => `/mpm/message/${id}/edit/app-push`,
+          permissions: [permissions.mpm.message.edit],
+        },
+        insiteEdit: {
+          path: (id: string) => `/mpm/message/${id}/edit/insite`,
+          permissions: [permissions.mpm.message.edit],
+        },
         delete: {
           path: (id: string) => `/mpm/message/${id}/delete`,
           permissions: [permissions.mpm.message.delete],

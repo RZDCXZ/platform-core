@@ -12,11 +12,13 @@ import { appActionTypeUiList, FormLanguageSelect } from "@/features/message";
 
 import type { CreateInsiteMessageSchemaType } from "./schema";
 
-interface InsiteContentSectionProps {
+interface InsiteMessageContentSectionProps {
   control: Control<CreateInsiteMessageSchemaType>;
 }
 
-export function InsiteContentSection({ control }: InsiteContentSectionProps) {
+export function InsiteMessageContentSection({
+  control,
+}: InsiteMessageContentSectionProps) {
   const { fields, append, remove } = useFieldArray({
     control,
     name: "channelConfig",

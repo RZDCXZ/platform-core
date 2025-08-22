@@ -2,7 +2,7 @@ import { PageTitle } from "@/components/page-title";
 import { getPortalPushConfig } from "@/features/portal-website-config";
 import { routes } from "@/lib/route";
 
-import { InsiteMessageForm } from "./insite-message-form";
+import { InsiteMessageForm } from "./message-form";
 
 import type { Metadata } from "next";
 

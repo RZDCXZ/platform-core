@@ -1246,7 +1246,11 @@ export type UpdateMessageDto = {
     /**
      * 消息过期时间
      */
-    expiresAt?: Date;
+    expiresAt?: (Date) | null;
+    /**
+     * 计划发送时间，为空则立即发送
+     */
+    scheduledAt?: (Date) | null;
     /**
      * 消息标题
      */
@@ -1259,10 +1263,6 @@ export type UpdateMessageDto = {
      * 收件人id集合，为空时给项目下所有的收件人发送消息
      */
     recipient?: Array<(string)>;
-    /**
-     * 计划发送时间，为空则立即发送
-     */
-    scheduledAt?: Date;
 };
 
 export type UpdateProjectDto = {

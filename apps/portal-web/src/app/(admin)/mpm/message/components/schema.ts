@@ -5,9 +5,9 @@ export const messageBasicSchema = z.object({
   publish: z.boolean(),
   title: z.string(),
   tags: z.array(z.string()).optional(),
-  expiresAt: z.date().optional(),
+  expiresAt: z.date().nullable().optional(),
   recipient: z.enum(["all"]),
-  scheduledAt: z.date().optional(),
+  scheduledAt: z.date().nullable().optional(),
 });
 
 export type MessageBasicSchemaType = z.infer<typeof messageBasicSchema>;

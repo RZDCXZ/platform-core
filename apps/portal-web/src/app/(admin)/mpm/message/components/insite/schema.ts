@@ -3,7 +3,7 @@ import { z } from "zod";
 import {
   messageBasicSchema,
   validateBasicMessage,
-} from "@/app/(admin)/mpm/message/create/components/schema";
+} from "@/app/(admin)/mpm/message/components/schema";
 
 // Channel配置schema for INSITE messages
 const insiteChannelConfigSchema = z.object({
@@ -29,6 +29,14 @@ export const createInsiteMessageSchema = messageBasicSchema
 
     if (data.publish) {
       data.channelConfig.forEach((config, index) => {
+        if (!config.language || config.language.trim().length === 0) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "请选择语言",
+            path: ["channelConfig", index, "language"],
+          });
+        }
+
         if (!config.title || config.title.trim().length === 0) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,

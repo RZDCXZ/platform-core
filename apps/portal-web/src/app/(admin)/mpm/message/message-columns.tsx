@@ -104,35 +104,48 @@ export const useMessageColumns = () => {
           message.messageStatus === "FAILED" ||
           message.messageStatus === "EXPIRED";
 
-        const actions: TableAction<Message>[] = [
-          {
+        const actions: TableAction<Message>[] = [];
+
+        // 只有草稿状态的消息才可以编辑
+        if (message.messageStatus === "DRAFT") {
+          actions.push({
             type: "button",
             label: "编辑",
             icon: Edit,
             permissions: [permissions.mpm.message.edit],
             handler: () => {
-              // TODO: 实现编辑功能
-            },
-          },
-          {
-            type: "button",
-            label: "详细信息",
-            icon: Eye,
-            permissions: [permissions.mpm.message.view],
-            handler: () => {
               const firstChannelType = message.channelConfig?.[0]?.channelType;
               if (firstChannelType === "APPPUSH") {
                 router.push(
-                  routes.apps.mpm.message.appPushDetail.path(message.id),
+                  routes.apps.mpm.message.appPushEdit.path(message.id),
                 );
               } else if (firstChannelType === "INSITE") {
                 router.push(
-                  routes.apps.mpm.message.insiteDetail.path(message.id),
+                  routes.apps.mpm.message.insiteEdit.path(message.id),
                 );
               }
             },
+          });
+        }
+
+        actions.push({
+          type: "button",
+          label: "详细信息",
+          icon: Eye,
+          permissions: [permissions.mpm.message.view],
+          handler: () => {
+            const firstChannelType = message.channelConfig?.[0]?.channelType;
+            if (firstChannelType === "APPPUSH") {
+              router.push(
+                routes.apps.mpm.message.appPushDetail.path(message.id),
+              );
+            } else if (firstChannelType === "INSITE") {
+              router.push(
+                routes.apps.mpm.message.insiteDetail.path(message.id),
+              );
+            }
           },
-        ];
+        });
 
         // 只在特定状态下添加删除按钮
         if (canDelete) {

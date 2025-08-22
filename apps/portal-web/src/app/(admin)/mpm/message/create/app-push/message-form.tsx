@@ -5,35 +5,39 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 import { createMessageAction } from "@/app/(admin)/mpm/message/action";
-import { MessageActions } from "@/app/(admin)/mpm/message/create/components/message-actions";
-import { MessageBasicSection } from "@/app/(admin)/mpm/message/create/components/message-basic-section";
-import { MessageFormLayout } from "@/app/(admin)/mpm/message/create/components/message-form-layout";
+import { AppPushMessageContentSection } from "@/app/(admin)/mpm/message/components/app-push/message-content-section";
+import {
+  createAppPushMessageSchema,
+  CreateMessageSchemaType,
+} from "@/app/(admin)/mpm/message/components/app-push/schema";
+import { MessageActions } from "@/app/(admin)/mpm/message/components/message-actions";
+import { MessageBasicSection } from "@/app/(admin)/mpm/message/components/message-basic-section";
+import { MessageFormLayout } from "@/app/(admin)/mpm/message/components/message-form-layout";
 import { Form } from "@/components/ui/form";
 import { CreateMessageDto, toRecipient } from "@/features/message";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
 
-import { MessageContentSection } from "./message-content-section";
-import { createMessageSchema, CreateMessageSchemaType } from "./schema";
-
-interface PushMessageFormProps {
+interface AppPushMessageFormProps {
   projectId?: string;
 }
 
 type CreateMessageFormData = Omit<
   CreateMessageDto,
-  "projectId" | "recipient"
+  "projectId" | "recipient" | "scheduledAt" | "expiresAt"
 > & {
   recipient: string;
   publish: boolean;
+  scheduledAt?: Date | null;
+  expiresAt?: Date | null;
 };
 
-export function PushMessageForm({ projectId }: PushMessageFormProps) {
+export function AppPushMessageForm({ projectId }: AppPushMessageFormProps) {
   const router = useRouter();
   const toaster = useToast();
 
   const form = useForm<CreateMessageSchemaType>({
-    resolver: zodResolver(createMessageSchema),
+    resolver: zodResolver(createAppPushMessageSchema),
     mode: "onSubmit",
     reValidateMode: "onChange",
     defaultValues: {
@@ -70,10 +74,12 @@ export function PushMessageForm({ projectId }: PushMessageFormProps) {
       return;
     }
 
-    const { recipient, ...rest } = data;
+    const { recipient, scheduledAt, expiresAt, ...rest } = data;
     const result = await createMessageAction({
       ...rest,
       recipient: toRecipient(recipient),
+      scheduledAt: scheduledAt ?? undefined,
+      expiresAt: expiresAt ?? undefined,
       projectId,
     });
     if (result.success) {
@@ -82,9 +88,13 @@ export function PushMessageForm({ projectId }: PushMessageFormProps) {
     } else {
       if (result.errors && Object.keys(result.errors).length > 0) {
         Object.entries(result.errors).forEach(([key, message]) => {
-          form.setError(key as keyof CreateMessageSchemaType, {
-            message,
-          });
+          if (key === "channelConfig") {
+            toaster.error(message);
+          } else {
+            form.setError(key as keyof CreateMessageSchemaType, {
+              message,
+            });
+          }
         });
       } else {
         toaster.error(result.message || "推送通知创建失败");
@@ -101,7 +111,7 @@ export function PushMessageForm({ projectId }: PushMessageFormProps) {
       <MessageFormLayout
         title="新建推送通知"
         leftPanel={<MessageBasicSection control={form.control} />}
-        rightPanel={<MessageContentSection control={form.control} />}
+        rightPanel={<AppPushMessageContentSection control={form.control} />}
         actions={
           <MessageActions
             onPublish={handlePublish}

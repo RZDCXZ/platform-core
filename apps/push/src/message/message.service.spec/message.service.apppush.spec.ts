@@ -331,7 +331,7 @@ describe("MessageService - APPPUSH Channel", () => {
         remove: jest.fn(),
       } as any);
 
-      await expect(messageService.public(message)).resolves.not.toThrow();
+      await expect(messageService.publish(message)).resolves.not.toThrow();
     });
 
     it("should handle APPPUSH message with multiple recipients", async () => {
@@ -372,7 +372,7 @@ describe("MessageService - APPPUSH Channel", () => {
         remove: jest.fn(),
       } as any);
 
-      await expect(messageService.public(message)).resolves.not.toThrow();
+      await expect(messageService.publish(message)).resolves.not.toThrow();
     });
 
     it("should handle APPPUSH message with different platforms", async () => {
@@ -407,7 +407,7 @@ describe("MessageService - APPPUSH Channel", () => {
         remove: jest.fn(),
       } as any);
 
-      await expect(messageService.public(message)).resolves.not.toThrow();
+      await expect(messageService.publish(message)).resolves.not.toThrow();
     });
 
     it("should handle APPPUSH message with no active device", async () => {
@@ -440,7 +440,7 @@ describe("MessageService - APPPUSH Channel", () => {
         remove: jest.fn(),
       } as any);
 
-      await expect(messageService.public(message)).resolves.not.toThrow();
+      await expect(messageService.publish(message)).resolves.not.toThrow();
     });
 
     it("should handle APPPUSH message with no provider found", async () => {
@@ -472,7 +472,7 @@ describe("MessageService - APPPUSH Channel", () => {
         remove: jest.fn(),
       } as any);
 
-      await expect(messageService.public(message)).resolves.not.toThrow();
+      await expect(messageService.publish(message)).resolves.not.toThrow();
     });
   });
 });

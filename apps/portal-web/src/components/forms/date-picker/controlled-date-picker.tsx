@@ -90,8 +90,8 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
       className={cn(
         "flex h-8 items-center rounded-lg border-[1px] bg-transparent text-sm",
         disabled && "cursor-not-allowed opacity-50",
-        ariaInvalid && "border-destructive", // 添加错误样式
         classNames?.wrapper,
+        ariaInvalid && "border-destructive", // 添加错误样式
       )}
     >
       <Popover open={isOpen} onOpenChange={setIsOpen}>

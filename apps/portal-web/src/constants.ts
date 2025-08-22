@@ -48,6 +48,7 @@ export const messageErrCodes: Record<string, string> = {
   // Validation errors
   VALIDATE_FAILED_SCHEDULED_AT: "计划发送时间校验失败，请重新选择时间",
   VALIDATE_FAILED_EXPIRES_AT: "过期时间校验失败，请重新选择时间",
+  VALIDATE_FAILED_CHANNEL_CONFIG: "渠道配置校验失败，请检查语言是否重复",
   MESSAGE_SCHEDULE_INVALID: "计划发送时间不能为过去时间，请重新选择",
   MESSAGE_SCHEDULED_BEFORE_NOW: "计划发送时间必须大于当前时间，请重新选择",
   MESSAGE_EXPIRES_BEFORE_SCHEDULED:

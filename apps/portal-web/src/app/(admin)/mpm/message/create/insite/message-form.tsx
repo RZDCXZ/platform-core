@@ -5,19 +5,18 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 import { createMessageAction } from "@/app/(admin)/mpm/message/action";
-import { MessageActions } from "@/app/(admin)/mpm/message/create/components/message-actions";
-import { MessageBasicSection } from "@/app/(admin)/mpm/message/create/components/message-basic-section";
-import { MessageFormLayout } from "@/app/(admin)/mpm/message/create/components/message-form-layout";
+import { InsiteMessageContentSection } from "@/app/(admin)/mpm/message/components/insite/message-content-section";
+import {
+  createInsiteMessageSchema,
+  CreateInsiteMessageSchemaType,
+} from "@/app/(admin)/mpm/message/components/insite/schema";
+import { MessageActions } from "@/app/(admin)/mpm/message/components/message-actions";
+import { MessageBasicSection } from "@/app/(admin)/mpm/message/components/message-basic-section";
+import { MessageFormLayout } from "@/app/(admin)/mpm/message/components/message-form-layout";
 import { Form } from "@/components/ui/form";
 import { CreateMessageDto, toRecipient } from "@/features/message";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
-
-import { InsiteContentSection } from "./insite-content-section";
-import {
-  createInsiteMessageSchema,
-  CreateInsiteMessageSchemaType,
-} from "./schema";
 
 interface InsiteMessageFormProps {
   projectId?: string;
@@ -25,10 +24,12 @@ interface InsiteMessageFormProps {
 
 type CreateInsiteMessageFormData = Omit<
   CreateMessageDto,
-  "projectId" | "recipient"
+  "projectId" | "recipient" | "scheduledAt" | "expiresAt"
 > & {
   recipient: string;
   publish: boolean;
+  scheduledAt?: Date | null;
+  expiresAt?: Date | null;
 };
 
 export function InsiteMessageForm({ projectId }: InsiteMessageFormProps) {
@@ -75,9 +76,11 @@ export function InsiteMessageForm({ projectId }: InsiteMessageFormProps) {
       return;
     }
 
-    const { recipient, ...rest } = data;
+    const { recipient, scheduledAt, expiresAt, ...rest } = data;
     const result = await createMessageAction({
       ...rest,
+      scheduledAt: scheduledAt ?? undefined,
+      expiresAt: expiresAt ?? undefined,
       recipient: toRecipient(recipient),
       projectId,
     });
@@ -87,9 +90,13 @@ export function InsiteMessageForm({ projectId }: InsiteMessageFormProps) {
     } else {
       if (result.errors && Object.keys(result.errors).length > 0) {
         Object.entries(result.errors).forEach(([key, message]) => {
-          form.setError(key as keyof CreateInsiteMessageSchemaType, {
-            message,
-          });
+          if (key === "channelConfig") {
+            toaster.error(message);
+          } else {
+            form.setError(key as keyof CreateInsiteMessageSchemaType, {
+              message,
+            });
+          }
         });
       } else {
         toaster.error(result.message || "应用内消息创建失败");
@@ -106,7 +113,7 @@ export function InsiteMessageForm({ projectId }: InsiteMessageFormProps) {
       <MessageFormLayout
         title="新建应用内消息"
         leftPanel={<MessageBasicSection control={form.control} />}
-        rightPanel={<InsiteContentSection control={form.control} />}
+        rightPanel={<InsiteMessageContentSection control={form.control} />}
         actions={
           <MessageActions
             onPublish={handlePublish}

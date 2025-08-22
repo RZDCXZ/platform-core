@@ -513,11 +513,13 @@ export class MessageService {
   }
 
   async create(createDto: CreateMessageDto): Promise<MessageDocument> {
-    // channelConfig参数验证
-    await this.checkChannelConfig(createDto.project, createDto.channelConfig);
+    if (createDto.publish) {
+      // channelConfig参数验证
+      await this.checkChannelConfig(createDto.project, createDto.channelConfig);
+      // 收件人检查
+      await this.checkRecipient(createDto.project, createDto.recipient);
+    }
 
-    // 收件人检查
-    await this.checkRecipient(createDto.project, createDto.recipient);
     const createdMessage = new this.MessageModel({
       ...createDto,
       messageStatus: createDto.publish
@@ -535,12 +537,12 @@ export class MessageService {
     if (createDto.publish) {
       //发送前检查
       await this.cheeckSendData(message);
-      return this.public(message);
+      return this.publish(message);
     }
     return message;
   }
 
-  async public(message: MessageDocument): Promise<MessageDocument> {
+  async publish(message: MessageDocument): Promise<MessageDocument> {
     let job;
 
     try {
@@ -784,25 +786,51 @@ export class MessageService {
         },
       });
     }
-    // channelConfig参数验证
-    await this.checkChannelConfig(
-      updateDto.project ?? message.project.id,
-      updateDto.channelConfig ?? message.channelConfig,
-    );
-    // 收件人检查
-    await this.checkRecipient(
-      updateDto.project ?? message.project.id,
-      updateDto.recipient,
-    );
+
+    if (updateDto.publish) {
+      // channelConfig参数验证
+      await this.checkChannelConfig(
+        updateDto.project ?? message.project.id,
+        updateDto.channelConfig ?? message.channelConfig,
+      );
+      // 收件人检查
+      await this.checkRecipient(
+        updateDto.project ?? message.project.id,
+        updateDto.recipient,
+      );
+    }
+
+    // 处理 null 值转换为 $unset
+    const updateData: any = { ...updateDto };
+    const unsetData: any = {};
+
+    // 检查需要清空的字段
+    if (updateDto.scheduledAt === null) {
+      delete updateData.scheduledAt;
+      unsetData.scheduledAt = 1;
+    }
+
+    if (updateDto.expiresAt === null) {
+      delete updateData.expiresAt;
+      unsetData.expiresAt = 1;
+    }
+
+    // 构建更新操作
+    const updateOperation: any = {
+      ...updateData,
+      messageStatus: updateDto.publish
+        ? MessageStatus.PENDING
+        : MessageStatus.DRAFT,
+    };
+
+    // 如果有需要 unset 的字段，添加 $unset 操作
+    if (Object.keys(unsetData).length > 0) {
+      updateOperation.$unset = unsetData;
+    }
 
     const newMessage = await this.MessageModel.findByIdAndUpdate(
       messageId,
-      {
-        ...updateDto,
-        messageStatus: updateDto.publish
-          ? MessageStatus.PENDING
-          : MessageStatus.DRAFT,
-      },
+      updateOperation,
       {
         new: true,
       },
@@ -816,7 +844,7 @@ export class MessageService {
     if (updateDto.publish) {
       //发送前检查
       await this.cheeckSendData(newMessage);
-      return this.public(newMessage);
+      return this.publish(newMessage);
     }
     return newMessage;
   }

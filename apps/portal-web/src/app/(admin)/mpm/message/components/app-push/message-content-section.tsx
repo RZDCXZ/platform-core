@@ -12,11 +12,13 @@ import { appActionTypeUiList, FormLanguageSelect } from "@/features/message";
 
 import { CreateMessageSchemaType } from "./schema";
 
-interface MessageContentSectionProps {
+interface AppPushMessageContentSectionProps {
   control: Control<CreateMessageSchemaType>;
 }
 
-export function MessageContentSection({ control }: MessageContentSectionProps) {
+export function AppPushMessageContentSection({
+  control,
+}: AppPushMessageContentSectionProps) {
   const { fields, append, remove } = useFieldArray({
     control,
     name: "channelConfig",

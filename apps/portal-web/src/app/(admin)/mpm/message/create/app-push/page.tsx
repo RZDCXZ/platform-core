@@ -2,7 +2,7 @@ import { PageTitle } from "@/components/page-title";
 import { getPortalPushConfig } from "@/features/portal-website-config";
 import { routes } from "@/lib/route";
 
-import { PushMessageForm } from "./push-message-form";
+import { AppPushMessageForm } from "./message-form";
 
 import type { Metadata } from "next";
 
@@ -33,7 +33,7 @@ export default async function Page() {
         ]}
       />
       <div className="h-full flex-1 overflow-x-auto">
-        <PushMessageForm projectId={pushConfig?.projectId} />
+        <AppPushMessageForm projectId={pushConfig?.projectId} />
       </div>
     </div>
   );

@@ -3,11 +3,16 @@
 import { revalidatePath } from "next/cache";
 
 import { messageErrCodes } from "@/constants";
-import type { CreateMessageDto, ListMessagesQuery } from "@/features/message";
+import type {
+  CreateMessageDto,
+  UpdateMessageDto,
+  ListMessagesQuery,
+} from "@/features/message";
 import {
   listMessages,
   getMessage,
   createMessage,
+  updateMessage,
   deleteMessage,
 } from "@/features/message";
 import { getPortalPushConfig } from "@/features/portal-website-config";
@@ -64,5 +69,19 @@ export const getMessageAction = makeAction(
     permission: {
       requiredPermissions: [permissions.mpm.message.view],
     },
+  },
+);
+
+export const updateMessageAction = makeAction(
+  async (id: string, data: UpdateMessageDto) => {
+    const result = await updateMessage(id, data);
+    revalidatePath(routes.apps.mpm.message.index.path, "layout");
+    return result;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.mpm.message.edit],
+    },
+    customErrorCodes: messageErrCodes,
   },
 );

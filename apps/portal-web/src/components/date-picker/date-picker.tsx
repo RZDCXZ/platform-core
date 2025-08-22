@@ -162,9 +162,13 @@ export function DatePicker({
         "outline-hidden placeholder:!text-foreground/40 border-border rounded-md border px-3 py-2 text-sm",
         className,
       )}
-      wrapperClassName={
-        iconPosition === "right" ? "icon-position-right" : undefined
-      }
+      wrapperClassName={cn(
+        iconPosition === "right" && "icon-position-right",
+        iconPosition === "right" &&
+          isClearable &&
+          (confirmedValue || tempValue) &&
+          "icon-hidden",
+      )}
       dateFormat={dateFormat}
       icon={<Calendar />}
       isClearable={isClearable}
