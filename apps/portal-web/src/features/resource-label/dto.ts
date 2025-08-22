@@ -48,14 +48,14 @@ export enum PresetLabelKey {
   TRIGGER_H200_CHARACTER = "TriggerH200Character",
   TRIGGER_H200_SIGNATURE = "TriggerH200Signature",
   TRIGGER_H200_AUDIO = "TriggerH200Audio",
-  // Figurine related labels
-  FIGURINE_IMAGE = "FigurineImage",
-  FIGURINE_COVER = "FigurineCover",
-  FIGURINE_AVATAR = "FigurineAvatar",
   // Portal settings labels
   PORTAL_LOGO = "PortalLogo",
   PORTAL_AD_IMAGE = "PortalAdImage",
   PORTAL_APP_ICON = "PortalAppIcon",
+  // 小塑像
+  FIGURINE_FORM = "FigurineForm",
+  FIGURINE_COVER = "FigurineCover",
+  FIGURINE_AVATAR = "FigurineAvatar",
 }
 
 export const presetLabels: {
@@ -205,25 +205,6 @@ export const presetLabels: {
     description: "触发器H200页面角色音频",
     color: "00BCFF",
   },
-  // Figurine related labels
-  {
-    name: "小塑像形象",
-    key: PresetLabelKey.FIGURINE_IMAGE,
-    description: "小塑像形象",
-    color: "00BCFF",
-  },
-  {
-    name: "小塑像封面",
-    key: PresetLabelKey.FIGURINE_COVER,
-    description: "小塑像封面",
-    color: "00BCFF",
-  },
-  {
-    name: "小塑像头像",
-    key: PresetLabelKey.FIGURINE_AVATAR,
-    description: "小塑像头像",
-    color: "00BCFF",
-  },
   // Portal settings labels
   {
     name: "Portal图标",
@@ -248,6 +229,25 @@ export const presetLabels: {
     name: "播客封面",
     key: PresetLabelKey.PODCAST_COVER,
     description: "播客封面图片",
+    color: "00BCFF",
+  },
+  // 小塑像
+  {
+    name: "小塑像形象",
+    key: PresetLabelKey.FIGURINE_FORM,
+    description: "小塑像形象",
+    color: "00BCFF",
+  },
+  {
+    name: "小塑像封面",
+    key: PresetLabelKey.FIGURINE_COVER,
+    description: "小塑像封面",
+    color: "00BCFF",
+  },
+  {
+    name: "小塑像头像",
+    key: PresetLabelKey.FIGURINE_AVATAR,
+    description: "小塑像头像",
     color: "00BCFF",
   },
 ];

@@ -52,7 +52,7 @@ export const getFigurineEditColumns = ({
           label: "小塑像形象",
           field: "figure",
           mediaAssets: row.original.figure || {},
-          presetLabelKeys: [PresetLabelKey.FIGURINE_IMAGE],
+          presetLabelKeys: [PresetLabelKey.FIGURINE_FORM],
         },
         {
           label: "封面",

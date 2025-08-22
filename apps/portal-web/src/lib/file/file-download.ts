@@ -1,3 +1,5 @@
+import { toast } from "sonner";
+
 export async function downloadFile(fileName: string, filePath: string) {
   const response = await fetch("/api/download", {
     method: "POST",
@@ -18,9 +20,9 @@ export async function downloadFile(fileName: string, filePath: string) {
     a.remove();
     window.URL.revokeObjectURL(url);
   } else {
-
     const data = await response.json();
-
-    throw new Error(data.error || "下载失败");
+    toast.error("文件下载失败", {
+      description: data.error || "下载失败",
+    });
   }
 }

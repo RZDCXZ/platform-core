@@ -1,8 +1,9 @@
 "use client";
 
+// eslint-disable-next-line import/order -- ignore next line
+import { getReorderDestinationIndex } from "@atlaskit/pragmatic-drag-and-drop-hitbox/util/get-reorder-destination-index";
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import { reorder } from "@atlaskit/pragmatic-drag-and-drop/reorder";
-import { getReorderDestinationIndex } from "@atlaskit/pragmatic-drag-and-drop-hitbox/util/get-reorder-destination-index";
 import { useCallback, useEffect } from "react";
 
 import {
@@ -113,7 +114,7 @@ export function SortList() {
       {items.map((item, index) => (
         <SortListItem
           index={index}
-          item={item}
+          item={{ ...item, index }}
           key={`${index + 1}`}
           position={getItemPosition({
             index,

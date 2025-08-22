@@ -1,15 +1,17 @@
 "use client";
 
-import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
-import {
-  draggable,
-  dropTargetForElements,
-} from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+// eslint-disable-next-line import/order -- ignore next line
 import {
   attachClosestEdge,
   extractClosestEdge,
   type Edge,
 } from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
+import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
+import {
+  draggable,
+  dropTargetForElements,
+  ElementDropTargetEventBasePayload,
+} from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import { ArrowDownToLine, ArrowUpToLine, GripVertical } from "lucide-react";
 import Image from "next/image";
 import {
@@ -28,7 +30,7 @@ import type { ItemPosition } from "./sort-list";
 
 interface SortListItemProps {
   index: number;
-  item: AccessPolicyListResult;
+  item: AccessPolicyListResult & { index: number };
   position: ItemPosition;
   total: number;
   reorderItem: (args: {
@@ -69,10 +71,13 @@ export interface TItemData extends Record<string | symbol, unknown> {
   itemId: AccessPolicyListResult["id"];
 }
 
-export function getItemData(data: AccessPolicyListResult): TItemData {
+export function getItemData(
+  data: AccessPolicyListResult & { index: number },
+): TItemData {
   return {
     [itemDataKey]: true,
     itemId: data.id,
+    index: data.index,
   };
 }
 
@@ -146,6 +151,33 @@ export function SortListItem({
   useEffect(() => {
     const element = ref.current;
     invariant(element);
+
+    function onChange({ source, self }: ElementDropTargetEventBasePayload) {
+      const closestEdge = extractClosestEdge(self.data);
+      const sourceIndex = Number(source.data.index);
+
+      invariant(typeof sourceIndex === "number");
+
+      const isItemBeforeSource = index < sourceIndex;
+      const isItemAfterSource = index > sourceIndex;
+
+      const isDropIndicatorHidden =
+        (isItemBeforeSource && closestEdge === "bottom") ||
+        (isItemAfterSource && closestEdge === "top");
+
+      if (isDropIndicatorHidden) {
+        setState({
+          type: "idle",
+        });
+        return;
+      }
+
+      setState({
+        type: "is-dragging-over",
+        closestEdge,
+      });
+    }
+
     return combine(
       draggable({
         element,
@@ -180,31 +212,8 @@ export function SortListItem({
         getIsSticky() {
           return true;
         },
-        onDragEnter({ self }) {
-          const closestEdge = extractClosestEdge(self.data);
-          setState({
-            type: "is-dragging-over",
-            closestEdge,
-          });
-        },
-        onDrag({ self }) {
-          const closestEdge = extractClosestEdge(self.data);
-
-          // Only need to update react state if nothing has changed.
-          // Prevents re-rendering.
-          setState((current) => {
-            if (
-              current.type === "is-dragging-over" &&
-              current.closestEdge === closestEdge
-            ) {
-              return current;
-            }
-            return {
-              type: "is-dragging-over",
-              closestEdge,
-            };
-          });
-        },
+        onDragEnter: onChange,
+        onDrag: onChange,
         onDragLeave() {
           setState(idle);
         },
@@ -213,7 +222,7 @@ export function SortListItem({
         },
       }),
     );
-  }, [item]);
+  }, [item, index]);
 
   return (
     <div className="relative w-full">
@@ -245,7 +254,7 @@ export function SortListItem({
         </div>
       </div>
       {state.type === "is-dragging-over" && state.closestEdge ? (
-        <DropIndicator edge={state.closestEdge} gap="2px" />
+        <DropIndicator edge={state.closestEdge} gap="0px" />
       ) : null}
     </div>
   );
