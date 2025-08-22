@@ -51,6 +51,10 @@ export enum PresetLabelKey {
   PORTAL_LOGO = "PortalLogo",
   PORTAL_AD_IMAGE = "PortalAdImage",
   PORTAL_APP_ICON = "PortalAppIcon",
+  // 小塑像
+  FIGURINE_FORM = "FigurineForm",
+  FIGURINE_COVER = "FigurineCover",
+  FIGURINE_AVATAR = "FigurineAvatar",
 }
 
 export const presetLabels: {
@@ -96,9 +100,9 @@ export const presetLabels: {
     color: "00BCFF",
   },
   {
-    name: "声音原语音",
+    name: "音色原声",
     key: PresetLabelKey.ORIGINAL_VOICE,
-    description: "声音原语音",
+    description: "音色原声",
     color: "00BCFF",
   },
   {
@@ -217,6 +221,25 @@ export const presetLabels: {
     name: "Portal应用图标",
     key: PresetLabelKey.PORTAL_APP_ICON,
     description: "Portal应用图标",
+    color: "00BCFF",
+  },
+  // 小塑像
+  {
+    name: "小塑像形象",
+    key: PresetLabelKey.FIGURINE_FORM,
+    description: "小塑像形象",
+    color: "00BCFF",
+  },
+  {
+    name: "小塑像封面",
+    key: PresetLabelKey.FIGURINE_COVER,
+    description: "小塑像封面",
+    color: "00BCFF",
+  },
+  {
+    name: "小塑像头像",
+    key: PresetLabelKey.FIGURINE_AVATAR,
+    description: "小塑像头像",
     color: "00BCFF",
   },
 ];
