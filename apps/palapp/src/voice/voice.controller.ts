@@ -34,7 +34,7 @@ export class VoiceController {
   async list(
     @Query() query: PalAppListVoiceQuery,
     @Request() req: RequestWithPassport,
-    @Res() res: Response,
+    @Res({ passthrough: true }) res: Response,
   ) {
     const ns = req.user.ns;
     const { count, list } = await this.voiceService.list(query, ns);
