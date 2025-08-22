@@ -34,7 +34,7 @@ export class ChatTopicController {
   async list(
     @Query() query: PalAppListChatTopicQuery,
     @Request() req: RequestWithPassport,
-    @Res() res: Response,
+    @Res({ passthrough: true }) res: Response,
   ) {
     const { list, count } = await this.chatTopicService.list(query);
     res.set({ "X-Total-Count": count.toString() }).json(list);
