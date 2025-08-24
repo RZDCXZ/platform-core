@@ -1,6 +1,6 @@
 "use client";
 
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { Plus } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -162,7 +162,7 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
           showDeleteNamespaceConfirmation((node.data as Namespace).id);
         }}
         onSelectNode={(nodes) => {
-          if (!lodash.isArray(nodes)) {
+          if (!isArray(nodes)) {
             handleSelectNamespace(nodes.data as Namespace, isCheck);
           }
         }}

@@ -1,6 +1,6 @@
 "use client";
 
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { RotateCcw } from "lucide-react";
 
 import { CheckboxList } from "@/components/checkbox-list";
@@ -20,7 +20,7 @@ function StockItemSearchBar() {
     useStockItem();
   const { setValue, watch } = filterForm;
   const hasValue = Object.values(watch()).some((val) => {
-    if (lodash.isArray(val)) {
+    if (isArray(val)) {
       return val.length > 0;
     }
     return false;

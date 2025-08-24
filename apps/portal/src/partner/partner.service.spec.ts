@@ -1,7 +1,7 @@
 import { faker } from "@faker-js/faker";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import { lodash } from "@repo/ts-utils/lodash";
+import { range } from "lodash";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
@@ -23,10 +23,10 @@ const mockPartner = (name?: string): CreatePartnerDto => ({
   loginEmailDomain: faker.internet.domainName(),
   acl: {
     roles: faker.helpers.arrayElements(
-      lodash.range(10).map(() => faker.internet.domainWord()),
+      range(10).map(() => faker.internet.domainWord()),
     ),
     namespaces: faker.helpers.arrayElements(
-      lodash.range(10).map(() => faker.internet.domainWord()),
+      range(10).map(() => faker.internet.domainWord()),
     ),
   },
   fullName: faker.company.name(),
@@ -101,7 +101,7 @@ describe("PartnerService", () => {
         name: "Test Partner Update name",
         acl: {
           roles: faker.helpers.arrayElements(
-            lodash.range(10).map(() => faker.internet.domainWord()),
+            range(10).map(() => faker.internet.domainWord()),
           ),
         },
       };

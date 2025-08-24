@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isNumber } from "lodash";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { useMemo, useState } from "react";
 
@@ -94,7 +94,7 @@ function ControlledPagination({
           <Button
             key={`${index + 1}`}
             color={current === Number(page) - 1 ? "primary" : undefined}
-            disabled={!lodash.isNumber(page) || disabled}
+            disabled={!isNumber(page) || disabled}
             onClick={() => {
               onPageChange?.(Number(page) - 1, pageSize);
             }}

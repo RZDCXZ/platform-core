@@ -1,5 +1,5 @@
-import { lodash } from "@repo/ts-utils/lodash";
 import dayjs from "dayjs";
+import { isArray } from "lodash";
 import { parse, stringify } from "qs";
 
 import type { SortingState } from "@/components/data-table";
@@ -94,7 +94,7 @@ export function generateQueryString(data: Record<string, any>): string {
   // 过滤数据，删除值为空或为空数组的字段
   const filteredData = Object.fromEntries(
     Object.entries(data).filter(([_, value]) => {
-      if (lodash.isArray(value)) {
+      if (isArray(value)) {
         return value.length > 0; // 只保留非空数组
       }
       if (typeof value === "string") {

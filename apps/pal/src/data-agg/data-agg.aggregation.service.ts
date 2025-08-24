@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import dayjs from "@repo/ts-utils/dayjs";
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { Model } from "mongoose";
 
 import { Character, CharacterDocument } from "src/character";
@@ -86,21 +86,17 @@ export class DataAggAggregationService {
     }
 
     if (userScopes) {
-      hourlyEventMatch["userScope"] = lodash.isArray(userScopes)
+      hourlyEventMatch["userScope"] = isArray(userScopes)
         ? { $in: userScopes }
         : userScopes;
-      gearActiveMatch["userScope"] = lodash.isArray(userScopes)
+      gearActiveMatch["userScope"] = isArray(userScopes)
         ? { $in: userScopes }
         : userScopes;
     }
 
     if (series) {
-      hourlyEventMatch["series"] = lodash.isArray(series)
-        ? { $in: series }
-        : series;
-      gearActiveMatch["series"] = lodash.isArray(series)
-        ? { $in: series }
-        : series;
+      hourlyEventMatch["series"] = isArray(series) ? { $in: series } : series;
+      gearActiveMatch["series"] = isArray(series) ? { $in: series } : series;
     }
 
     return {
@@ -222,7 +218,7 @@ export class DataAggAggregationService {
   async getCharRank(query: CharRankQuery): Promise<CharRankResult[]> {
     const match = {};
     if (query.series) {
-      match["series"] = lodash.isArray(query.series)
+      match["series"] = isArray(query.series)
         ? { $in: query.series }
         : query.series;
     }

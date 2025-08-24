@@ -1,6 +1,6 @@
 import { Injectable, NestMiddleware, NotFoundException } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
+import { set } from "lodash";
 
 import { errCodes } from "../common/err-code";
 import { Provider } from "./entities/provider.entity";
@@ -21,7 +21,7 @@ export class LoadProviderMiddleware implements NestMiddleware {
     if (searchCriteria) {
       try {
         provider = (await this.providerService.get(searchCriteria)) as Provider;
-        lodash.set(req, "state.provider", provider);
+        set(req, "state.provider", provider);
       } catch (error) {
         // 处理查询失败的情况
         console.error("Error loading provider:", error);

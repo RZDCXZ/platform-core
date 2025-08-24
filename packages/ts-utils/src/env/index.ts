@@ -2,9 +2,9 @@ import fs from "fs";
 import path from "path";
 
 import dotenv from "dotenv";
+import { isArray } from "lodash";
 
-import { isBoolean, toBoolean, isNumber, toUpperSnakeCase } from "../helpers";
-import { lodash } from "../lodash";
+import { isBoolean, isNumber, toBoolean, toUpperSnakeCase } from "../helpers";
 
 const appDirectory = fs.realpathSync(process.cwd());
 const resolveApp = (relativePath: string) =>
@@ -15,7 +15,7 @@ dotenv.config({ path: `${pathsDotenv}.${process.env.NODE_ENV}` });
 dotenv.config({ path: `${pathsDotenv}` });
 
 export function env<T = Record<string, any>>(settings: T, base = ""): T {
-  const result: any = lodash.isArray(settings) ? [] : {};
+  const result: any = isArray(settings) ? [] : {};
   for (const key in settings) {
     const envKey = base + toUpperSnakeCase(key);
     result[key] = settings[key];

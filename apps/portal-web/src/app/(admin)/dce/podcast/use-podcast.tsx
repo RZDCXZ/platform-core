@@ -1,6 +1,6 @@
 "use client";
 
-import { lodash } from "@repo/ts-utils/lodash";
+import { set } from "lodash";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -84,7 +84,7 @@ const useHook = ({
       } else {
         // 使用 lodash.set 处理嵌套字段更新
         updatePayload = {};
-        lodash.set(updatePayload, columnId, value);
+        set(updatePayload, columnId, value);
       }
 
       const response = await updatePodcastAction(podcastId, updatePayload);

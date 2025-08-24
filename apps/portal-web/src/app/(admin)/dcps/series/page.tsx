@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { listDeviceSeriesByPolicy } from "@/app/(admin)/dcps/series/action";
@@ -60,9 +60,7 @@ async function SeriesListPage(props: {
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         series={deviceSeriesResp.data?.result || []}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={deviceSeriesResp.data?.total || 0}
       >

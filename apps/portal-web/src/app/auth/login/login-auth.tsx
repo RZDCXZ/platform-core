@@ -1,6 +1,6 @@
 "use client";
 
-import { lodash } from "@repo/ts-utils/lodash";
+import { debounce } from "lodash";
 import { KeyRound, Loader2, LogIn, Mail, XCircle } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useWatch } from "react-hook-form";
@@ -37,9 +37,9 @@ function LoginAuth() {
   });
 
   // 创建防抖的域名查询函数
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- lodash.debounce
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- debounce
   const debouncedGetScope = useCallback(
-    lodash.debounce((email: string) => {
+    debounce((email: string) => {
       getLoginNsKeyByEmailDomain(email)
         .then((newScope) => {
           setValue("scope", newScope || email.split("@")[1]);

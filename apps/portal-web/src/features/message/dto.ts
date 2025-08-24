@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { uniq } from "lodash";
 
 import type {
   AppActionType,
@@ -56,7 +56,7 @@ export function getChannelConfigTexts(
   if (!channelConfig || channelConfig.length === 0) {
     return [];
   }
-  return lodash.uniq(
+  return uniq(
     channelConfig.map((config) => toChannelTypeText(config.channelType)),
   );
 }

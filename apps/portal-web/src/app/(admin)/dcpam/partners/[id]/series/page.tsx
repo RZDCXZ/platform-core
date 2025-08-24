@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import {
   getPartnerScope,
@@ -67,9 +67,7 @@ async function SeriesListPage(props: {
         partnerId={params.id}
         scope={scope}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={seriesResp.data?.total || 0}
       >

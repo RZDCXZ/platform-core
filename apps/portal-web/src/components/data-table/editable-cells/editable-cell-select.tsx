@@ -1,6 +1,6 @@
 "use client";
 
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { useEffect, useState } from "react";
 
 import type {
@@ -108,7 +108,7 @@ export function EditableCellSelect({
   let displayContent: React.ReactNode = null;
 
   if (isMulti && value) {
-    const valueArr = lodash.isArray(value) ? value : [value];
+    const valueArr = isArray(value) ? value : [value];
     const selectedOptionsFromList =
       options?.filter((opt) => valueArr.includes(opt.value)) || [];
     const createdOptions = valueArr

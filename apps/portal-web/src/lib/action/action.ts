@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- 历史遗留问题，暂时忽略 */
 
 import { toUpperSnakeCase } from "@repo/ts-utils/helpers";
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import { errCodes } from "@/constants";
 import { getMyInfo } from "@/features/auth";
@@ -70,7 +70,7 @@ export function makeAction<DataType = void, Args extends unknown[] = any[]>(
           err.code;
       }
 
-      if (lodash.isArray(err.details)) {
+      if (isArray(err.details)) {
         result.errors = result.errors ?? {};
         err.details.forEach((detail: any) => {
           if (detail.message && detail.field) {

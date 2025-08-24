@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { get, isArray, isNil, merge, set } from "lodash";
 import mongoose, { Schema } from "mongoose";
 import mongooseHidden from "mongoose-hidden";
 
@@ -18,7 +18,7 @@ export function helper(schema: Schema): Schema {
 }
 
 function wrapValue(val, isRegex, isNin = false) {
-  if (lodash.isArray(val)) {
+  if (isArray(val)) {
     if (isNin) {
       return { $nin: val.map((i) => wrapValue(i, isRegex)) };
     }
@@ -26,7 +26,7 @@ function wrapValue(val, isRegex, isNin = false) {
     return { $in: val.map((i) => wrapValue(i, isRegex)) };
   }
 
-  if (lodash.isNil(val) || typeof val !== "string") return val;
+  if (isNil(val) || typeof val !== "string") return val;
   val = val.trim();
   if (val && isRegex) {
     // eslint-disable-next-line no-useless-escape -- 历史遗留问题，暂时不删除
@@ -93,14 +93,14 @@ export function buildMongooseQuery(query) {
     match = /(.+)_not_start/.exec(key);
     if (match && match[1]) {
       path = [match[1]];
-      const values = lodash.isArray(val) ? val : [val];
+      const values = isArray(val) ? val : [val];
       val = { $not: new RegExp(`${values.map((v) => `^${v}`).join("|")}`) };
     } else {
       // `_start`
       match = /(.+)_(start)/.exec(key);
       if (match && match[1]) {
         path = [match[1]];
-        const values = lodash.isArray(val) ? val : [val];
+        const values = isArray(val) ? val : [val];
         val = new RegExp(`^(${values.join("|")})`);
       }
     }
@@ -124,7 +124,7 @@ export function buildMongooseQuery(query) {
     if (match && match[1]) {
       isNin = true;
       path = [match[1]];
-      if (!lodash.isArray(val)) val = [val];
+      if (!isArray(val)) val = [val];
     }
 
     if (key === "q") {
@@ -147,7 +147,7 @@ export function buildMongooseQuery(query) {
     }
 
     // 收集字段条件
-    const fieldPath = lodash.isArray(path) ? path.join(".") : path;
+    const fieldPath = isArray(path) ? path.join(".") : path;
     const wrappedValue = wrapValue(val, isRegex, isNin);
 
     if (!fieldConditions[fieldPath]) {
@@ -169,7 +169,7 @@ export function buildMongooseQuery(query) {
       const condition = conditions[0];
       if (condition) {
         const { path, value } = condition;
-        lodash.set(filter, path, value);
+        set(filter, path, value);
       }
     } else {
       // 多个条件，使用 $and 组合
@@ -177,7 +177,7 @@ export function buildMongooseQuery(query) {
 
       conditions.forEach(({ path, value }) => {
         const condition = {};
-        lodash.set(condition, path, value);
+        set(condition, path, value);
         andConditions.push(condition);
       });
 
@@ -193,8 +193,8 @@ export function buildMongooseQuery(query) {
    * 统一在最后处理withDeleted为undefined或false的情况
    * withDeleted=undefined或'false'设置会被onlyDeleted='true'覆盖
    */
-  const withDeleted = lodash.get(raw, "withDeleted");
-  const onlyDeleted = lodash.get(raw, "onlyDeleted");
+  const withDeleted = get(raw, "withDeleted");
+  const onlyDeleted = get(raw, "onlyDeleted");
   if (
     (withDeleted === undefined || withDeleted === "false") &&
     (onlyDeleted === undefined || onlyDeleted === "false")
@@ -282,7 +282,7 @@ export const genAggGroupId = (group: string[] = []) =>
   ([] as string[]).concat(group).reduce((acc, cur: string) => {
     const match = /(.+)_(hour|day|week|month|year)$/.exec(cur);
     if (match && match[1] && match[2]) {
-      return lodash.merge(acc, {
+      return merge(acc, {
         [match[1]]: getDateGroupId(match[1], match[2]),
       });
     }
@@ -307,21 +307,21 @@ export const genAggGroupId = (group: string[] = []) =>
   }, {});
 
 export const transformDate = (query, path) => {
-  const val = lodash.get(query, path);
+  const val = get(query, path);
   if (val) {
-    lodash.set(query, path, new Date(val));
+    set(query, path, new Date(val));
   }
 };
 
 export const transformObjectId = (query, path) => {
-  const val = lodash.get(query, path);
+  const val = get(query, path);
   if (val) {
-    lodash.set(query, path, new mongoose.Types.ObjectId(val));
+    set(query, path, new mongoose.Types.ObjectId(val));
   }
 };
 
 export const genSort = (sort: string | string[]): Record<string, 1 | -1> => {
-  if (lodash.isArray(sort)) {
+  if (isArray(sort)) {
     return (sort as string[]).reduce(
       (acc, cur) => ({
         ...acc,

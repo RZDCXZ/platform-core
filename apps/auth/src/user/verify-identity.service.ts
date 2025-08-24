@@ -3,8 +3,8 @@ import {
   Injectable,
   InternalServerErrorException,
 } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
 import axios from "axios";
+import { get, includes } from "lodash";
 
 import { errCodes } from "src/common";
 import { settings } from "src/config";
@@ -35,18 +35,15 @@ export class VerifyIdentityService {
       },
     );
 
-    if (lodash.get(response.data, "code") === "200") {
-      return lodash.get(response.data, "data.bizCode") === "1";
+    if (get(response.data, "code") === "200") {
+      return get(response.data, "data.bizCode") === "1";
     }
     console.error("Failed to verify identity", {
       params,
       response: response.data || response,
     });
-    if (lodash.get(response.data, "code") === "401") {
-      const field = lodash.includes(
-        lodash.get(response.data, "message", ""),
-        "userName",
-      )
+    if (get(response.data, "code") === "401") {
+      const field = includes(get(response.data, "message", ""), "userName")
         ? "name"
         : "identity";
       throw new BadRequestException({

@@ -24,7 +24,7 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
-import { lodash } from "@repo/ts-utils/lodash";
+import { map, pick } from "lodash";
 
 import { CharacterService } from "src/character";
 import { ChatTopicService } from "src/chat-topic";
@@ -105,7 +105,7 @@ export class VirtualDeviceController {
       payload: {
         virtualDeviceId: data.id,
         virtualDevice: {
-          ...lodash.pick(data, [
+          ...pick(data, [
             "characterId",
             "child",
             "avatar",
@@ -117,7 +117,7 @@ export class VirtualDeviceController {
             "chatSettings",
             "privacySettings",
           ]),
-          presetPromptIds: lodash.map(data.presetPrompts || [], "id"),
+          presetPromptIds: map(data.presetPrompts || [], "id"),
         },
       },
     };
@@ -302,7 +302,7 @@ export class VirtualDeviceController {
         virtualDeviceId: vdUpdated.id,
         updateReq: updateDto,
         virtualDevice: {
-          ...lodash.pick(vdUpdated, [
+          ...pick(vdUpdated, [
             "characterId",
             "child",
             "avatar",
@@ -314,7 +314,7 @@ export class VirtualDeviceController {
             "chatSettings",
             "privacySettings",
           ]),
-          presetPromptIds: lodash.map(vdUpdated.presetPrompts || [], "id"),
+          presetPromptIds: map(vdUpdated.presetPrompts || [], "id"),
         },
         beforeUpdatedVirtualDevice: vdOrigin,
       },

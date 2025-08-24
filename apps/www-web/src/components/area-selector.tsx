@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
-import lodash from "lodash";
+import { cloneDeep, groupBy, orderBy } from "lodash";
 import React, { useEffect, useState } from "react";
 
 import type { Region } from "src/features/auth";
@@ -25,24 +25,24 @@ export function AreaSelector({
   const [search, setSearch] = useState<string>("");
 
   useEffect(() => {
-    let regionList = lodash.cloneDeep(regions);
+    let regionList = cloneDeep(regions);
     if (lang === "zh") {
-      regionList = lodash.orderBy(regions, ["namePinyin"], ["asc"]);
+      regionList = orderBy(regions, ["namePinyin"], ["asc"]);
       if (search) {
         regionList = regionList.filter((item) => item.nameZh.includes(search));
       }
       setRegionGroups(
-        lodash.groupBy(regionList, (item) => item.namePinyin[0].toUpperCase()),
+        groupBy(regionList, (item) => item.namePinyin[0].toUpperCase()),
       );
     } else {
-      regionList = lodash.orderBy(regions, ["nameEn"], ["asc"]);
+      regionList = orderBy(regions, ["nameEn"], ["asc"]);
       if (search) {
         regionList = regionList.filter((item) =>
           item.nameEn.toLowerCase().includes(search.toLowerCase()),
         );
       }
       setRegionGroups(
-        lodash.groupBy(regionList, (item) => item.nameEn[0].toUpperCase()),
+        groupBy(regionList, (item) => item.nameEn[0].toUpperCase()),
       );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题

@@ -14,7 +14,7 @@ import {
   S3Client,
 } from "@aws-sdk/client-s3";
 import { Upload as s3Upload } from "@aws-sdk/lib-storage";
-import { lodash } from "@repo/ts-utils/lodash";
+import { trim } from "lodash";
 
 import { settings } from "@/config";
 
@@ -68,7 +68,7 @@ export const mutiload = async ({
   md5Metadata?: string;
 }): Promise<MutiResult> => {
   const prefix = settings.oss.prefix || "";
-  const fullObjName = [prefix ? lodash.trim(prefix, "/") : null, objName]
+  const fullObjName = [prefix ? trim(prefix, "/") : null, objName]
     .filter(Boolean)
     .join("/");
 
@@ -213,7 +213,7 @@ export const getObject = async (fileUrl: string): Promise<Blob | undefined> => {
     for await (const chunk of response.Body as any) {
       dataChunks.push(chunk);
     }
-    const blob = new Blob(dataChunks, {
+    const blob = new Blob(dataChunks as any, {
       type: response.ContentType ?? "application/octet-stream",
     });
 

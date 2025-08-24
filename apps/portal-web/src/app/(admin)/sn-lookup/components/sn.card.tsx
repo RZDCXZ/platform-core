@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { padStart } from "lodash";
 import { PackageOpen } from "lucide-react";
 import { useMemo } from "react";
 
@@ -40,7 +40,7 @@ function SnCard({ snInfo }: { snInfo?: SnInfo }) {
             <DescriptionItem label="系列/模型">
               {snInfo.seriesNo || "-"}
             </DescriptionItem>
-            <DescriptionItem label="批次">{`${snInfo.year}${lodash.padStart(snInfo.week.toString(), 2, "0")} (${batchDays[0] || ""}-${batchDays[1] || "-"})`}</DescriptionItem>
+            <DescriptionItem label="批次">{`${snInfo.year}${padStart(snInfo.week.toString(), 2, "0")} (${batchDays[0] || ""}-${batchDays[1] || "-"})`}</DescriptionItem>
           </DescriptionContent>
         ) : (
           <div className="text-foreground/60 gap-4.5 min-h-75 flex flex-col items-center justify-center">

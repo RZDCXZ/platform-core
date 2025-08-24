@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { concat } from "lodash";
 import { notFound } from "next/navigation";
 
 import { getLoginUserInfo } from "@/app/action";
@@ -64,7 +64,7 @@ async function PartnerProfilePage(props: {
     toQuery(searchParams, filterNs, showSub),
   );
 
-  const allNamespaces = lodash.concat(scope || [], namespaces);
+  const allNamespaces = concat(scope || [], namespaces);
 
   // 处理排序参数
   let sortParam: string | undefined;

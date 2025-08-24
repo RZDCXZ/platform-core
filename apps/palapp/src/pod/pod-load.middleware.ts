@@ -1,7 +1,7 @@
 import { getPod, getVirtualDevice } from "@haivivi/pal-sdk-ts-fetch";
 import { Injectable, NestMiddleware } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
+import { set } from "lodash";
 
 @Injectable()
 export class LoadPodMiddleware implements NestMiddleware {
@@ -26,7 +26,7 @@ export class LoadPodMiddleware implements NestMiddleware {
         path: { searchCriteria: virtualDeviceId },
       });
 
-      lodash.set(req, "state.virtualDevice", virtualDevice);
+      set(req, "state.virtualDevice", virtualDevice);
     }
 
     if (podId) {
@@ -34,7 +34,7 @@ export class LoadPodMiddleware implements NestMiddleware {
         path: { searchCriteria: podId },
       });
 
-      lodash.set(req, "state.pod", pod);
+      set(req, "state.pod", pod);
     }
 
     next();

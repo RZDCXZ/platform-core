@@ -4,7 +4,7 @@ import {
   Injectable,
   NestInterceptor,
 } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
+import { get } from "lodash";
 import { Observable } from "rxjs";
 
 @Injectable()
@@ -12,7 +12,7 @@ export class ByWhoInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
     const request = context.switchToHttp().getRequest();
 
-    const userId = lodash.get(request, "user.subject");
+    const userId = get(request, "user.subject");
     const urlHasAtSign =
       typeof request.url === "string" && request.url.includes("@");
     if (userId && request.body) {

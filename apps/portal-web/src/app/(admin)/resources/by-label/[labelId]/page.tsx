@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
@@ -39,7 +39,7 @@ const toQuery = (
     partnerId,
     labelIds: [labelId],
     sort: searchParams.sort
-      ? lodash.isArray(searchParams.sort)
+      ? isArray(searchParams.sort)
         ? (searchParams.sort[0] as ListResourceQuery["sort"])
         : (searchParams.sort as ListResourceQuery["sort"])
       : "-createAt",
@@ -100,7 +100,7 @@ async function ResourceByLabelPage(props: {
         resource={resourceResp.data?.result || []}
         sorting={
           searchParams.sort
-            ? lodash.isArray(searchParams.sort)
+            ? isArray(searchParams.sort)
               ? (searchParams.sort[0] as ListResourceQuery["sort"])
               : (searchParams.sort as ListResourceQuery["sort"])
             : "-createAt"

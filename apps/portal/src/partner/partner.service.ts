@@ -2,7 +2,7 @@ import { countNamespaces, getNamespace } from "@haivivi/auth-sdk-ts-fetch";
 import { countDeviceSeries } from "@haivivi/pms-sdk-ts-fetch";
 import { HttpStatus, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { lodash } from "@repo/ts-utils/lodash";
+import { trim } from "lodash";
 import { isValidObjectId, Model } from "mongoose";
 
 import { settings } from "src/config";
@@ -135,9 +135,7 @@ export class PartnerService {
     return roles.every((role) =>
       settings.roles
         .split(",")
-        .filter(
-          (role) => role.startsWith("pt:") || lodash.trim(role) === "biz:user",
-        )
+        .filter((role) => role.startsWith("pt:") || trim(role) === "biz:user")
         .includes(role),
     );
   }

@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import { ListDeviceGenRecordsQuery } from "@/features/device-gen-record";
 import { parsePaginationParams } from "@/helpers/search";
@@ -22,18 +22,18 @@ export const toQuery = (
     limit: limit || 20, // 默认每页20条
     sort: (searchParams.sort ??
       "-createAt") as ListDeviceGenRecordsQuery["sort"],
-    mfrId: mfrId ? (lodash.isArray(mfrId) ? mfrId : [mfrId]) : mfrIds,
+    mfrId: mfrId ? (isArray(mfrId) ? mfrId : [mfrId]) : mfrIds,
     sellerId: sellerId
-      ? lodash.isArray(sellerId)
+      ? isArray(sellerId)
         ? sellerId
         : [sellerId]
       : sellerIds,
     seriesId: seriesId
-      ? lodash.isArray(seriesId)
+      ? isArray(seriesId)
         ? seriesId
         : [seriesId]
       : seriesIds,
-    sku: sku ? (lodash.isArray(sku) ? sku : [sku]) : skus,
+    sku: sku ? (isArray(sku) ? sku : [sku]) : skus,
     ...rest,
   };
 };

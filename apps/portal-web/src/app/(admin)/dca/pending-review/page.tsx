@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import { listDigitalContentDraftsAction } from "@/app/(admin)/dca/action";
 import { DcaSearch } from "@/app/(admin)/dca/components/dca-search";
@@ -92,9 +92,7 @@ export default async function DcdListPage(props: {
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 50}
         assignTo={me.data?.id ?? ""}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={digitalContentDraftRes.data?.total ?? 0}
         defaultStatus={[

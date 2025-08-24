@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
@@ -6,8 +6,8 @@ import {
   listAllMfrs,
   listAllResellers,
   listAllSellers,
-  listStockItem,
   listDeviceSeriesByPolicy,
+  listStockItem,
 } from "@/app/(admin)/stock/action";
 import { PageTitle } from "@/components/page-title";
 import type { Device } from "@/features/device";
@@ -71,9 +71,7 @@ async function StockItemListPage(props: {
         sellers={sellers}
         series={series}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={total}
       >

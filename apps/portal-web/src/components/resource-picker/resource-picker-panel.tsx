@@ -1,6 +1,6 @@
 "use client";
 
-import { lodash } from "@repo/ts-utils/lodash";
+import { trim } from "lodash";
 import { Search, X } from "lucide-react";
 import { ChangeEvent, KeyboardEvent } from "react";
 
@@ -35,7 +35,7 @@ export function ResourcePickerPanel() {
             placeholder="请输入资源名"
             className="h-full rounded-lg border-none shadow-none focus-visible:ring-0"
             onChange={(e: ChangeEvent<HTMLInputElement>) => {
-              setKeywords(lodash.trim(e.target.value));
+              setKeywords(trim(e.target.value));
             }}
             value={keywords}
             onKeyDown={async (e: KeyboardEvent<HTMLInputElement>) => {

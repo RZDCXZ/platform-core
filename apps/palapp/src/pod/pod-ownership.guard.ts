@@ -6,7 +6,7 @@ import {
   UnauthorizedException,
 } from "@nestjs/common";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
-import { lodash } from "@repo/ts-utils/lodash";
+import { get } from "lodash";
 
 import { errCodes } from "../common/err-code";
 
@@ -14,10 +14,7 @@ import { errCodes } from "../common/err-code";
 export class PodOwnershipGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest<RequestWithPassport>();
-    const virtualDevice: VirtualDevice = lodash.get(
-      request,
-      "state.virtualDevice",
-    );
+    const virtualDevice: VirtualDevice = get(request, "state.virtualDevice");
 
     if (!virtualDevice) {
       return true;

@@ -7,7 +7,7 @@ import { getQueueToken } from "@nestjs/bull";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import dayjs from "@repo/ts-utils/dayjs";
-import { lodash } from "@repo/ts-utils/lodash";
+import { chain } from "lodash";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
@@ -240,8 +240,7 @@ describe("DataAggScheduleService", () => {
       start: Date,
       end: Date,
     ) => {
-      const aggregatedData = lodash
-        .chain(deviceLogs)
+      const aggregatedData = chain(deviceLogs)
         .filter(
           (v) =>
             dayjs.utc(v.createAt).diff(start) >= 0 &&

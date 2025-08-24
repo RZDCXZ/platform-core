@@ -1,8 +1,8 @@
 import { fakerZH_CN as faker } from "@faker-js/faker";
 import { createProduct, CreateProductDto } from "@haivivi/pms-sdk-ts-fetch";
-import { lodash } from "@repo/ts-utils/lodash";
-import { settings } from "../../settings";
+import { range } from "lodash";
 import pLimit from "p-limit";
+import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
 const generateRandomString = (length: number): string => {
@@ -19,7 +19,7 @@ const generateRandomString = (length: number): string => {
 };
 
 export const cookProducts = async (count: number = 30) => {
-  const randomProducts: CreateProductDto[] = lodash.range(count).map(() => {
+  const randomProducts: CreateProductDto[] = range(count).map(() => {
     return {
       name: faker.commerce.productName(),
       picture: faker.image.avatar(),
@@ -40,10 +40,12 @@ export const cookProducts = async (count: number = 30) => {
   });
 
   await Promise.all(
-    randomProducts.map((item) => limit(async () =>
-      createProduct({
-        body: item,
-      }),
-    )),
+    randomProducts.map((item) =>
+      limit(async () =>
+        createProduct({
+          body: item,
+        }),
+      ),
+    ),
   );
 };

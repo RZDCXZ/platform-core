@@ -1,6 +1,5 @@
 import dayjs, { Dayjs, ManipulateType } from "dayjs";
-
-import { lodash } from "../lodash";
+import { isNil } from "lodash";
 
 /** Duration defines duration in milliseconds, the default time unit in Javascript. */
 export const enum Duration {
@@ -24,7 +23,7 @@ export const delay = (ms: number) =>
  * @param {Date} date
  */
 export function ymdhms(date: string | Date | number) {
-  if (lodash.isNil(date)) return date;
+  if (isNil(date)) return date;
   if (typeof date === "string" && isNaN(Date.parse(date))) return date;
   return dayjs(date).format("YYYY-MM-DD HH:mm:ss");
 }
@@ -34,7 +33,7 @@ export function ymdhms(date: string | Date | number) {
  * @param {Date} date
  */
 export function ymd(date: string | Date | number) {
-  if (lodash.isNil(date)) return date;
+  if (isNil(date)) return date;
   if (typeof date === "string" && isNaN(Date.parse(date))) return date;
   return dayjs(date).format("YYYY-MM-DD");
 }
@@ -45,7 +44,7 @@ export function ymd(date: string | Date | number) {
  */
 
 export function ym(date: string | Date | number) {
-  if (lodash.isNil(date)) return date;
+  if (isNil(date)) return date;
   if (typeof date === "string" && isNaN(Date.parse(date))) return date;
   return dayjs(date).format("YYYY-MM");
 }
@@ -100,7 +99,7 @@ export const DateFormat = {
  * Returns either the dayjs object or null for invalid dates
  */
 function validateDate(date: DateLike): Dayjs | null {
-  if (lodash.isNil(date)) return null;
+  if (isNil(date)) return null;
   if (typeof date === "string" && isNaN(Date.parse(date))) return null;
   return dayjs(date);
 }

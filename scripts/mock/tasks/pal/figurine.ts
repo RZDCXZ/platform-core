@@ -4,7 +4,7 @@ import {
   CreateFigurineDto,
   listCharacters,
 } from "@haivivi/pal-sdk-ts-fetch";
-import { lodash } from "@repo/ts-utils/lodash";
+import { times } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
@@ -26,65 +26,67 @@ export const cookFigurines = async (count: number = 10) => {
     "https://media.giphy.com/media/xT0xezQGU5xCDJuCPe/giphy.gif",
   ];
   await Promise.all(
-    lodash.times(count).map(() => limit(async () => {
-      const dto: CreateFigurineDto = {
-        characterId: faker.helpers.arrayElement(characters),
-        figure: {
-          image: {
-            mimeType: "image/png",
-            url: faker.image.avatar(),
+    times(count).map(() =>
+      limit(async () => {
+        const dto: CreateFigurineDto = {
+          characterId: faker.helpers.arrayElement(characters),
+          figure: {
+            image: {
+              mimeType: "image/png",
+              url: faker.image.avatar(),
+            },
+            mp4: {
+              mimeType: "video/mp4",
+              url: faker.helpers.arrayElement(mp4),
+            },
+            riv: {
+              mimeType: "application/rive",
+              url: faker.helpers.arrayElement(riv),
+            },
+            gif: {
+              mimeType: "image/gif",
+              url: faker.helpers.arrayElement(gif),
+            },
           },
-          mp4: {
-            mimeType: "video/mp4",
-            url: faker.helpers.arrayElement(mp4),
+          cover: {
+            image: {
+              mimeType: "image/png",
+              url: faker.image.avatar(),
+            },
+            mp4: {
+              mimeType: "video/mp4",
+              url: faker.helpers.arrayElement(mp4),
+            },
+            riv: {
+              mimeType: "application/rive",
+              url: faker.helpers.arrayElement(riv),
+            },
+            gif: {
+              mimeType: "image/gif",
+              url: faker.helpers.arrayElement(gif),
+            },
           },
-          riv: {
-            mimeType: "application/rive",
-            url: faker.helpers.arrayElement(riv),
+          avatar: {
+            image: {
+              mimeType: "image/png",
+              url: faker.image.avatar(),
+            },
+            mp4: {
+              mimeType: "video/mp4",
+              url: faker.helpers.arrayElement(mp4),
+            },
+            riv: {
+              mimeType: "application/rive",
+              url: faker.helpers.arrayElement(riv),
+            },
+            gif: {
+              mimeType: "image/gif",
+              url: faker.helpers.arrayElement(gif),
+            },
           },
-          gif: {
-            mimeType: "image/gif",
-            url: faker.helpers.arrayElement(gif),
-          },
-        },
-        cover: {
-          image: {
-            mimeType: "image/png",
-            url: faker.image.avatar(),
-          },
-          mp4: {
-            mimeType: "video/mp4",
-            url: faker.helpers.arrayElement(mp4),
-          },
-          riv: {
-            mimeType: "application/rive",
-            url: faker.helpers.arrayElement(riv),
-          },
-          gif: {
-            mimeType: "image/gif",
-            url: faker.helpers.arrayElement(gif),
-          },
-        },
-        avatar: {
-          image: {
-            mimeType: "image/png",
-            url: faker.image.avatar(),
-          },
-          mp4: {
-            mimeType: "video/mp4",
-            url: faker.helpers.arrayElement(mp4),
-          },
-          riv: {
-            mimeType: "application/rive",
-            url: faker.helpers.arrayElement(riv),
-          },
-          gif: {
-            mimeType: "image/gif",
-            url: faker.helpers.arrayElement(gif),
-          },
-        },
-      };
-      await createFigurine({ body: dto });
-    })),
+        };
+        await createFigurine({ body: dto });
+      }),
+    ),
   );
 };

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- 历史遗留问题，暂时不处理 */
-import { lodash } from "@repo/ts-utils/lodash";
+import { get, isNil, max } from "lodash";
 import * as XLSX from "xlsx";
 /**
  * accessorKey: 数据在 API 中的路径，支持数组
@@ -17,8 +17,7 @@ export function pickF(
 ) {
   const res: Record<string, any> = {};
   for (const key of paths) {
-
-    res[`${key}`] = lodash.get(obj, key);
+    res[`${key}`] = get(obj, key);
   }
   return res;
 }
@@ -27,9 +26,7 @@ export const getHeaderDeep: (
   cs: Record<string, any>[],
   deep?: number,
 ) => any = (cs: Record<string, any>[], deep = 0) =>
-  lodash.max(
-    cs.map((c) => (c.children ? getHeaderDeep(c.children, deep + 1) : deep)),
-  );
+  max(cs.map((c) => (c.children ? getHeaderDeep(c.children, deep + 1) : deep)));
 
 export const genHeaderCells = (columns: Record<string, any>[] = []) => {
   const flattenCs: Record<string, any>[] = [];
@@ -133,12 +130,10 @@ function rows2Data(
   const accessorKeys = flattenCs
     .map((c) => c.accessorKey || c.key || c.id)
     .filter((val) => Boolean(val));
-  const fills = flattenCs.map((c) => (lodash.isNil(c._fill) ? "" : c._fill));
+  const fills = flattenCs.map((c) => (isNil(c._fill) ? "" : c._fill));
   const data = rows
     .map((r) => pickF(r, accessorKeys))
-    .map((r) =>
-      accessorKeys.map((k, i) => (lodash.isNil(r[k]) ? fills[i] : r[k])),
-    );
+    .map((r) => accessorKeys.map((k, i) => (isNil(r[k]) ? fills[i] : r[k])));
 
   return data;
 }

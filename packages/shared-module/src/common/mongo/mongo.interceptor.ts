@@ -7,7 +7,7 @@ import {
   InternalServerErrorException,
   NestInterceptor,
 } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
+import { isObject } from "lodash";
 import { Observable, throwError } from "rxjs";
 import { catchError } from "rxjs/operators";
 
@@ -41,7 +41,7 @@ export class MongoErrorsInterceptor implements NestInterceptor {
                     details: [
                       {
                         message: err.message,
-                        field: lodash.isObject(err.keyPattern)
+                        field: isObject(err.keyPattern)
                           ? Object.keys(err.keyPattern).join(",")
                           : err.keyPattern,
                       },

@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
 import dayjs from "@/dayjs-config";
@@ -33,9 +33,14 @@ const toQuery = (searchParams: SearchParamsType): ListMessagesQuery => {
   const createAt_lte = createAtEnd ? dayjs(createAtEnd).toDate() : undefined;
   let tags: string[] | undefined;
   if (typeof searchParams.tags === "string") {
-    tags = searchParams.tags.split(",").map(tag => tag.trim()).filter(tag => tag.length > 0);
+    tags = searchParams.tags
+      .split(",")
+      .map((tag) => tag.trim())
+      .filter((tag) => tag.length > 0);
   } else if (Array.isArray(searchParams.tags)) {
-    tags = searchParams.tags.filter((tag): tag is string => typeof tag === "string");
+    tags = searchParams.tags.filter(
+      (tag): tag is string => typeof tag === "string",
+    );
   } else {
     tags = undefined;
   }
@@ -80,9 +85,7 @@ async function MessageListPage(props: {
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={messagesResp.data?.total || 0}
       >

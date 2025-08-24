@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { type Metadata } from "next";
 
 import { PageTitle } from "@/components/page-title";
@@ -7,7 +7,7 @@ import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { type SearchParamsType } from "@/types/search";
 
-import { listPodcastsWithAccessPolicies, listAllTunedLlm } from "./action";
+import { listAllTunedLlm, listPodcastsWithAccessPolicies } from "./action";
 import { PodcastSearchBar } from "./podcast-search";
 import { PodcastTable } from "./podcast-table";
 import { PodcastProvider } from "./use-podcast";
@@ -75,9 +75,7 @@ export default async function PodcastPage(props: {
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={podcastRes.data?.total || 0}
         tunedLlms={tunedLlms}

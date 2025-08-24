@@ -1,6 +1,6 @@
 "use client";
 
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray, trim } from "lodash";
 import { FilterIcon, PlusIcon, XIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
@@ -30,7 +30,7 @@ export function StockItemTextFilter({
   validate,
 }: StockItemTextFilterProps) {
   const normalizedValue = useMemo(
-    () => (lodash.isArray(value) ? value : [value]),
+    () => (isArray(value) ? value : [value]),
     [value],
   );
 
@@ -71,7 +71,7 @@ export function StockItemTextFilter({
             <Button
               color="primary"
               className="rounded-lg"
-              disabled={hasError || !lodash.trim(content)}
+              disabled={hasError || !trim(content)}
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();

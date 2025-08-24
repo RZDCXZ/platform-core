@@ -4,7 +4,7 @@ import {
   CreatePodcastDto,
   listTunedLlm,
 } from "@haivivi/pal-sdk-ts-fetch";
-import { lodash } from "@repo/ts-utils/lodash";
+import { times } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
 
@@ -15,7 +15,7 @@ export const cookPodcasts = async (count: number = 30) => {
   const tunedLLMs = tunedLLMsResp.data.map((d) => d.id);
 
   await Promise.all(
-    lodash.times(count).map(() =>
+    times(count).map(() =>
       limit(async () => {
         const dto: CreatePodcastDto = {
           title: `${faker.word.adjective()}${faker.word.noun()}`,

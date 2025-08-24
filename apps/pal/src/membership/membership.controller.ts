@@ -25,8 +25,8 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { lodash } from "@repo/ts-utils/lodash";
 import { Response } from "express";
+import { times } from "lodash";
 
 import { errCodes } from "src/common";
 import { EXTERNAL_DEVICE_GIFT_CARD } from "src/config/constants";
@@ -307,7 +307,7 @@ export class MembershipController {
     if (plan.type === PlanType.ONE_TIME) {
       const orderIds: string[] = [];
       await Promise.all(
-        lodash.times(deviceGiftCard.campaign.freePlan.quantity, async (num) => {
+        times(deviceGiftCard.campaign.freePlan.quantity, async (num) => {
           const externalId = `${EXTERNAL_DEVICE_GIFT_CARD}/${deviceGiftCard.id}/${num}`;
           const order = await this.orderService.create(
             {

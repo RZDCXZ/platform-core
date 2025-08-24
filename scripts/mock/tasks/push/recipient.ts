@@ -1,7 +1,7 @@
 import { fakerZH_CN as faker } from "@faker-js/faker";
 
 import { createRecipient, listProviders } from "@haivivi/push-sdk-ts-fetch";
-import { lodash } from "@repo/ts-utils/lodash";
+import { uniq } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
 import { getUsersWithToken } from "../index";
@@ -11,9 +11,7 @@ export const cookRecipients = async () => {
   const { data: providers } = await listProviders({
     query: { limit: 1000 },
   });
-  const projectIds = lodash.uniq(
-    providers.map((provider) => provider.project.id),
-  );
+  const projectIds = uniq(providers.map((provider) => provider.project.id));
 
   const users = await getUsersWithToken();
 

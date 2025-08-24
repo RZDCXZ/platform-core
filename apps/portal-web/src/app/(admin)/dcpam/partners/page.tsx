@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import { listAllPartners } from "@/app/(admin)/dcpam/partners/action";
 import { PartnerTable } from "@/app/(admin)/dcpam/partners/partner-table";
@@ -48,9 +48,7 @@ async function PartnerListPage(props: {
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         partners={partnersResp.data?.result || []}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={partnersResp.data?.total || 0}
       >

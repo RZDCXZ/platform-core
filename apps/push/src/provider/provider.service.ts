@@ -5,8 +5,8 @@ import {
   PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { lodash } from "@repo/ts-utils/lodash";
 import { isMongoId } from "class-validator";
+import { isEmpty } from "lodash";
 import { isValidObjectId, Model } from "mongoose";
 
 import { errCodes } from "src/common";
@@ -71,7 +71,7 @@ const buildQueryFilter = (query: ListProviderQuery) => {
     offset = 0,
     filter: _filter,
   } = buildMongooseQuery(rest);
-  const filter = !lodash.isEmpty(orConditions)
+  const filter = !isEmpty(orConditions)
     ? {
         ..._filter,
         $or: orConditions,

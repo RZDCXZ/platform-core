@@ -1,6 +1,6 @@
 import { Injectable, NestMiddleware, NotFoundException } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
+import { set } from "lodash";
 
 import { errCodes } from "src/common/err-code";
 
@@ -18,7 +18,7 @@ export class LoadAgentMiddleware implements NestMiddleware {
     if (agentId) {
       try {
         agent = await this.agentService.get(agentId);
-        lodash.set(req, "state.agent", agent);
+        set(req, "state.agent", agent);
       } catch (error) {
         // 处理查询agent失败的情况
         console.error("Error loading agent:", error);

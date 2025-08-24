@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { lodash } from "@repo/ts-utils/lodash";
+import { uniqBy } from "lodash";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -62,7 +62,7 @@ const useHook = ({
     [namespaces],
   );
   const productOptions = useMemo(() => {
-    const ids = lodash.uniqBy(products, "id").map((product) => ({
+    const ids = uniqBy(products, "id").map((product) => ({
       id: product.id,
       name: product.name,
     }));
@@ -96,7 +96,6 @@ const useHook = ({
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
     Object.entries(errors).forEach(([key, value]: any[]) => {
-
       setError(key, { message: value });
     });
   };

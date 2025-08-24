@@ -23,8 +23,8 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { getScope } from "@repo/ts-utils/helpers";
-import { lodash } from "@repo/ts-utils/lodash";
 import { Request, Response } from "express";
+import { get } from "lodash";
 
 import { errCodes } from "src/common";
 import { NamespaceService } from "src/namespace";
@@ -119,7 +119,7 @@ export class UserController {
   })
   @Get(":userId")
   async get(@Req() request: Request) {
-    return lodash.get(request, "state.user");
+    return get(request, "state.user");
   }
 
   /**
@@ -157,7 +157,7 @@ export class UserController {
     // 验证密码强度
     if (password) {
       const checkScope = getScope(
-        updateNs ? updateNs : lodash.get(request, "state.user.ns"),
+        updateNs ? updateNs : get(request, "state.user.ns"),
       );
       const scope = await this.namespaceService.getByFullPath(checkScope);
       this.namespaceService.passwordValidate(password, scope?.passwordRegExp);

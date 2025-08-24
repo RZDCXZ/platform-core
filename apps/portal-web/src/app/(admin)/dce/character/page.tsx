@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
 import { settings } from "@/config";
@@ -35,7 +35,7 @@ const toQuery = (searchParams: SearchParamsType): ListCharactersQuery => {
     offset,
     limit,
     sort: "-createAt",
-    ...(tagIds && { tagIds: lodash.isArray(tagIds) ? tagIds : [tagIds] }),
+    ...(tagIds && { tagIds: isArray(tagIds) ? tagIds : [tagIds] }),
   };
 };
 
@@ -70,9 +70,7 @@ export default async function InfoPage(props: {
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         tags={tags}
         total={characterRes.data?.total || 0}

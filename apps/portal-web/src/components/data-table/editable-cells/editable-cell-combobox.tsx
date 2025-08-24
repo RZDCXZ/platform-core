@@ -1,7 +1,7 @@
 "use client";
 
-import { lodash } from "@repo/ts-utils/lodash";
 import { cva, type VariantProps } from "class-variance-authority";
+import { isArray } from "lodash";
 import { useEffect, useState } from "react";
 
 import type {
@@ -132,7 +132,7 @@ export function EditableCellCombobox({
   let displayContent: React.ReactNode = null;
 
   if (comboboxProps.multiple && value) {
-    const valueArr = lodash.isArray(value) ? value : [value];
+    const valueArr = isArray(value) ? value : [value];
     const selectedOptionsFromList = comboboxProps.options.filter((opt) =>
       valueArr.includes(opt.value),
     );

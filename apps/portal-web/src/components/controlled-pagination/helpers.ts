@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { times } from "lodash";
 
 export function calculatePagination({
   pageSize,
@@ -59,7 +59,7 @@ export function calculatePagination({
     // 添加末页
     visiblePages.push(totalPages);
   } else {
-    lodash.times(6).map((num) => visiblePages.push(num + 1));
+    times(6).map((num) => visiblePages.push(num + 1));
   }
 
   return {

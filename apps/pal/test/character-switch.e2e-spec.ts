@@ -5,7 +5,7 @@ import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import dayjs from "@repo/ts-utils/dayjs";
-import { lodash } from "@repo/ts-utils/lodash";
+import { omit } from "lodash";
 import { Connection } from "mongoose";
 import request from "supertest";
 
@@ -175,11 +175,9 @@ describe("character-switch (e2e)", () => {
     const vdUpdated = switchCharacterResp.body;
     expect(vdUpdated).toBeDefined();
     expect(
-      JSON.stringify(lodash.omit(vdUpdated, ["updateAt", "characterId"])),
+      JSON.stringify(omit(vdUpdated, ["updateAt", "characterId"])),
     ).toStrictEqual(
-      JSON.stringify(
-        lodash.omit(virtualDevice.toJSON(), ["updateAt", "characterId"]),
-      ),
+      JSON.stringify(omit(virtualDevice.toJSON(), ["updateAt", "characterId"])),
     );
 
     const characterUpdated = await request(app.getHttpServer())

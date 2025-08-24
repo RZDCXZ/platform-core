@@ -1,6 +1,6 @@
 "use client";
 
-import { lodash } from "@repo/ts-utils/lodash";
+import { debounce } from "lodash";
 import { Check, Loader2, Search, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -104,7 +104,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
   // 用 useMemo 确保 debounce 函数不会每次渲染都重新创建
   const debouncedSearch = useMemo(
     () =>
-      lodash.debounce((value: string) => {
+      debounce((value: string) => {
         onSearch?.(value);
       }, 300), // 300ms 延迟
     [onSearch],

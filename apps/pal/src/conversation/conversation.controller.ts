@@ -18,7 +18,7 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { lodash } from "@repo/ts-utils/lodash";
+import { get } from "lodash";
 
 import { errCodes } from "src/common";
 import {
@@ -67,8 +67,8 @@ export class ConversationController {
     ) {
       try {
         const payloadObj = JSON.parse(createDto.payload);
-        const vid = lodash.get(payloadObj, "virtualDeviceId");
-        const durationMilliSec = lodash.get(payloadObj, "durationMilliSec");
+        const vid = get(payloadObj, "virtualDeviceId");
+        const durationMilliSec = get(payloadObj, "durationMilliSec");
         if (vid) {
           await this.virtualDeviceService.updateChatStatistics(
             vid,

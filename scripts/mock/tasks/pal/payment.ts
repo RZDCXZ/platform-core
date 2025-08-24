@@ -6,10 +6,10 @@ import {
   listSubscriptions,
 } from "@haivivi/pal-sdk-ts-fetch";
 
-import { lodash } from "@repo/ts-utils/lodash";
-import { getUsersWithToken } from "../index";;
-import { settings } from "../../settings";
+import { range } from "lodash";
 import pLimit from "p-limit";
+import { settings } from "../../settings";
+import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 
 export const cookPayments = async (count = 30) => {
@@ -21,7 +21,7 @@ export const cookPayments = async (count = 30) => {
   const ordersResp = await listOrders({ query: { _limit: 1000 } });
   const orders = ordersResp.data;
 
-  const randomPayments: CreatePaymentDto[] = lodash.range(count).map((i) => {
+  const randomPayments: CreatePaymentDto[] = range(count).map((i) => {
     const payment: CreatePaymentDto = {
       uid: faker.helpers.arrayElement(users).id,
       txn: faker.finance.accountNumber() + i,

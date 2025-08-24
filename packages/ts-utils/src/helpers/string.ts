@@ -1,7 +1,6 @@
-import { lodash } from "../lodash";
+import { snakeCase, toUpper } from "lodash";
 
-export const toUpperSnakeCase = (str: string) =>
-  lodash.toUpper(lodash.snakeCase(str));
+export const toUpperSnakeCase = (str: string) => toUpper(snakeCase(str));
 
 export const getScope = (ns: string) => {
   let scope = ns;

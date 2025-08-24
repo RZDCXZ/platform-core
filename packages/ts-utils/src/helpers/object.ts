@@ -1,4 +1,4 @@
-import { lodash } from "../lodash";
+import { isNil, isString, mergeWith } from "lodash";
 
 type UnionToIntersection<U> = (U extends any ? (k: U) => void : never) extends (
   k: infer I,
@@ -10,20 +10,18 @@ export function mergeObject<T extends (object | null | undefined)[]>(
   ...objects: T
 ): UnionToIntersection<Exclude<T[number], null | undefined>> {
   const customizer = (objValue: any, srcValue: any): any => {
-    if (lodash.isNil(srcValue)) {
+    if (isNil(srcValue)) {
       return objValue;
     }
-    if (lodash.isString(srcValue) && !srcValue) {
+    if (isString(srcValue) && !srcValue) {
       return objValue;
     }
     return undefined;
   };
 
-  const validObjects = objects.filter(
-    (obj): obj is object => !lodash.isNil(obj),
-  );
+  const validObjects = objects.filter((obj): obj is object => !isNil(obj));
 
-  return lodash.mergeWith({}, ...validObjects, customizer);
+  return mergeWith({}, ...validObjects, customizer);
 }
 
 // 递归移除所有值为null的字段

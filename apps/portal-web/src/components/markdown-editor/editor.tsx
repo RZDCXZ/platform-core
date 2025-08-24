@@ -1,7 +1,7 @@
 "use client";
 
 import { type MDXEditorMethods } from "@mdxeditor/editor";
-import { lodash } from "@repo/ts-utils/lodash";
+import { debounce } from "lodash";
 import dynamic from "next/dynamic";
 import React, { useEffect, useMemo } from "react";
 import { toast } from "sonner";
@@ -74,7 +74,7 @@ export const MarkdownEditor = ({
   // 创建防抖函数
   const debouncedOnChange = useMemo(
     () =>
-      lodash.debounce((markdown: string) => {
+      debounce((markdown: string) => {
         onValueChange?.(markdown);
       }, 300), // 300ms 延迟
     [onValueChange],

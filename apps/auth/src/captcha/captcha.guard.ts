@@ -10,7 +10,7 @@ import {
 import { Reflector } from "@nestjs/core";
 import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { getScope } from "@repo/ts-utils/helpers";
-import { lodash } from "@repo/ts-utils/lodash";
+import { get } from "lodash";
 
 import { errCodes } from "src/common";
 
@@ -38,17 +38,17 @@ export class CaptchaGuard implements CanActivate {
     );
 
     const request = context.switchToHttp().getRequest();
-    const code = lodash.get(request, "body.code");
+    const code = get(request, "body.code");
     const scope =
       scopeSource === CaptchaScopeSource.BODY
-        ? lodash.get(request, "body.scope")
+        ? get(request, "body.scope")
         : getScope((request.user as PassportAuth).ns);
 
     let key: string;
 
     // 如果是用手机号，则需要补齐区号
-    if (lodash.get(request, "body.phone")) {
-      const dialingPrefix = lodash.get(request, "body.dialingPrefix");
+    if (get(request, "body.phone")) {
+      const dialingPrefix = get(request, "body.dialingPrefix");
 
       if (!dialingPrefix) {
         throw new BadRequestException({
@@ -57,10 +57,9 @@ export class CaptchaGuard implements CanActivate {
         });
       }
 
-      key = `${dialingPrefix}${lodash.get(request, "body.phone")}`;
+      key = `${dialingPrefix}${get(request, "body.phone")}`;
     } else {
-      key =
-        lodash.get(request, "body.email") || lodash.get(request, "body.key");
+      key = get(request, "body.email") || get(request, "body.key");
     }
 
     if (!code || !key) {

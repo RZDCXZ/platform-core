@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
@@ -25,7 +25,7 @@ const toQuery = (
   partnerId: string,
 ): ListLicenseImportRecordQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
-  const sort = lodash.isArray(searchParams.sort)
+  const sort = isArray(searchParams.sort)
     ? searchParams.sort[0]
     : searchParams.sort;
   return {
@@ -71,9 +71,7 @@ export default async function LicensePage(props: {
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         partnerId={partner.id}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={licenseRecordsResp.data?.total || 0}
       >

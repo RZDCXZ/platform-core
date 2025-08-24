@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { startsWith } from "lodash";
 
 import defaultAvatar from "@/assets/images/avatars/default-avatar.png";
 import darkLogo from "@/assets/images/logo/logo-blue.png";
@@ -30,9 +30,7 @@ export default async function LandingPage() {
     if (!myInfo?.roles || !app.showInList) {
       return false;
     }
-    return myInfo.roles.some((role) =>
-      lodash.startsWith(role, `pt:${app.appPermId}`),
-    );
+    return myInfo.roles.some((role) => startsWith(role, `pt:${app.appPermId}`));
   });
 
   return (
