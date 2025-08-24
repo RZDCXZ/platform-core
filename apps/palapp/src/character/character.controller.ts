@@ -1,13 +1,4 @@
-import { CacheTTL } from "@nestjs/cache-manager";
-import {
-  Controller,
-  Get,
-  Param,
-  Query,
-  Request,
-  Res,
-  UseInterceptors,
-} from "@nestjs/common";
+import { Controller, Get, Param, Query, Request, Res } from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -16,7 +7,6 @@ import {
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { Cache } from "@repo/shared-module/common/cache.decorator";
-import { SetCacheInterceptor } from "@repo/shared-module/common/cache.interceptor";
 import { Response } from "express";
 
 import { settings } from "src/config";
@@ -61,8 +51,6 @@ export class CharacterController {
     description: "The character with expected id.",
     type: PalAppCharacter,
   })
-  @UseInterceptors(SetCacheInterceptor)
-  @CacheTTL(settings.response.cache.ttl)
   @Get(":characterId")
   async get(@Param("characterId") characterId: string) {
     return await this.characterService.get(characterId);
