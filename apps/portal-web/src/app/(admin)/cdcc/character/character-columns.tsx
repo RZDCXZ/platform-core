@@ -76,7 +76,7 @@ export const useCharacterColumns = () => {
                 tags={chatTopics.map((item: AccessPolicyListResult, index) => ({
                   value: item.id || `${item.title}-${index}`,
                   label: item.title,
-                  color: item.chatTopic?.themeColor ?? "#00a4da",
+                  color: item.chatTopic?.themeColor ?? "#080808",
                 }))}
                 renderType="tag"
                 className="w-full"
