@@ -10,7 +10,7 @@ import {
 } from "react-hook-form";
 
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
-import { FormDateTimePicker } from "@/components/forms/date-picker";
+import { FormDatePicker } from "@/components/forms/date-picker";
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import { recipientUiList, FormMessageTagSelect } from "@/features/message";
@@ -56,12 +56,13 @@ export function MessageBasicSection<
         projectId={projectId}
         classNames="h-9 border-border border-[0.5px] py-2 text-sm"
       />
-      <FormDateTimePicker
+      <FormDatePicker
         label="过期时间"
         placeholder="请选择"
         name={"expiresAt" as Path<TFieldValues>}
         control={control}
-        isClearable={true}
+        allowClear={true}
+        showTime={true}
       />
       <FormCombobox
         label="收件人"
@@ -107,11 +108,12 @@ export function MessageBasicSection<
               <CircleMinus className="h-4 w-4" />
             </button>
           </div>
-          <FormDateTimePicker
+          <FormDatePicker
             name={"scheduledAt" as Path<TFieldValues>}
             control={control}
             placeholder="请选择"
-            isClearable={true}
+            allowClear={true}
+            showTime={true}
           />
         </div>
       )}
