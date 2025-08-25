@@ -24,6 +24,7 @@ import {
   ApiTags,
   ApiExtraModels,
 } from "@nestjs/swagger";
+import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
@@ -32,6 +33,7 @@ import { ProjectGuardModule, WithProjectGuard } from "../project/project.guard";
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageDto } from "./dto/list-message.dto";
 import { SendTestMessageDto } from "./dto/send-test-message.dto";
+import { SuggestTagsDto } from "./dto/suggest-tags.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
   AppMsgChannelConfig,
@@ -86,7 +88,7 @@ export class MessageController {
     type: [Message],
   })
   @Get()
-  async list(@Query() queryDto: ListMessageDto, @Res() res) {
+  async list(@Query() queryDto: ListMessageDto, @Res() res: Response) {
     const messages = await this.messageService.list(queryDto);
     if (queryDto._count) {
       const count = await this.messageService.count(queryDto);
@@ -96,6 +98,26 @@ export class MessageController {
     }
 
     return messages;
+  }
+
+  /**
+   * Get suggested tags
+   */
+  @ApiOperation({ operationId: "suggestTags" })
+  @ApiOkResponse({
+    description: "Get suggested tags list.",
+    type: [String],
+  })
+  @Get("@suggestTags")
+  async suggestTags(@Query() queryDto: SuggestTagsDto, @Res() res: Response) {
+    const tags = await this.messageService.suggestTags(queryDto);
+
+    if (queryDto._count) {
+      const totalCount = await this.messageService.countSuggestTags(queryDto);
+      res.set({ "X-Total-Count": totalCount.toString() }).json(tags);
+    } else {
+      res.json(tags);
+    }
   }
 
   /**

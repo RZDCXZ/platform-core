@@ -110,6 +110,7 @@ export function InsiteMessageEditForm({
           <MessageBasicSection
             control={form.control}
             initialScheduledAt={!!message.scheduledAt}
+            projectId={projectId}
           />
         }
         rightPanel={<InsiteMessageContentSection control={form.control} />}

@@ -9,7 +9,7 @@ import {
 import { InjectModel } from "@nestjs/mongoose";
 import { Queue } from "bull";
 import dayjs from "dayjs";
-import { Model } from "mongoose";
+import { Model, Types } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
@@ -33,6 +33,7 @@ import { SMSTemplateService } from "src/sms-template/sms-template.service";
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageDto } from "./dto/list-message.dto";
 import { SendTestMessageDto } from "./dto/send-test-message.dto";
+import { SuggestTagsDto } from "./dto/suggest-tags.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
   ChannelType,
@@ -974,5 +975,43 @@ export class MessageService {
       },
       { new: true },
     ).exec();
+  }
+
+  async countSuggestTags(queryDto: SuggestTagsDto): Promise<number> {
+    const result = await this.MessageModel.aggregate([
+      // 筛选指定项目的消息
+      { $match: { project: new Types.ObjectId(queryDto.project) } },
+      // 展开 tags 数组
+      { $unwind: "$tags" },
+      // 按 tag 分组
+      { $group: { _id: "$tags" } },
+      // 统计总数
+      { $count: "total" },
+    ]).exec();
+
+    return result.length > 0 ? result[0].total : 0;
+  }
+
+  async suggestTags(queryDto: SuggestTagsDto): Promise<string[]> {
+    const result = await this.MessageModel.aggregate([
+      // 筛选指定项目的消息
+      { $match: { project: new Types.ObjectId(queryDto.project) } },
+      // 展开 tags 数组
+      { $unwind: "$tags" },
+      // 按 tag 分组，获取最后使用时间
+      {
+        $group: {
+          _id: "$tags",
+          lastUsedAt: { $max: "$createAt" },
+        },
+      },
+      // 按最后使用时间倒序排列
+      { $sort: { lastUsedAt: -1 } },
+      // 条件性添加分页阶段
+      ...(queryDto._offset ? [{ $skip: queryDto._offset }] : []),
+      ...(queryDto._limit ? [{ $limit: queryDto._limit }] : []),
+    ]).exec();
+
+    return result.map((item) => item._id);
   }
 }

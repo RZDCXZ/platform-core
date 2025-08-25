@@ -60,3 +60,13 @@ export async function updateMessage(
   });
   return res.data;
 }
+
+export async function suggestMessageTags(projectId: string): Promise<string[]> {
+  const res = await push.suggestTags({
+    query: {
+      projectId,
+      _limit: 1000,
+    },
+  });
+  return res.data;
+}

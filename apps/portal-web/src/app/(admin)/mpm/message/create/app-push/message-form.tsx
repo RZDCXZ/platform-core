@@ -110,7 +110,9 @@ export function AppPushMessageForm({ projectId }: AppPushMessageFormProps) {
     <Form {...form}>
       <MessageFormLayout
         title="新建推送通知"
-        leftPanel={<MessageBasicSection control={form.control} />}
+        leftPanel={
+          <MessageBasicSection control={form.control} projectId={projectId} />
+        }
         rightPanel={<AppPushMessageContentSection control={form.control} />}
         actions={
           <MessageActions

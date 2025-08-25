@@ -1,5 +1,5 @@
 {
-  "hash": "7ed0c80dc375b304cb5a69d7d13e2ebb34f41ab669d2530c63d12bdfc0c3df95",
+  "hash": "98e51591965dbeaa8435ff1d8010398abd6164ecac3df82bdbcf116c23bad4a2",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3044,6 +3044,75 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/Message"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/push/v1/message/@suggestTags": {
+      "get": {
+        "operationId": "suggestTags",
+        "summary": "",
+        "description": "Get suggested tags",
+        "parameters": [
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get suggested tags list.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
                   }
                 }
               }

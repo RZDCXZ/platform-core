@@ -112,7 +112,9 @@ export function InsiteMessageForm({ projectId }: InsiteMessageFormProps) {
     <Form {...form}>
       <MessageFormLayout
         title="新建应用内消息"
-        leftPanel={<MessageBasicSection control={form.control} />}
+        leftPanel={
+          <MessageBasicSection control={form.control} projectId={projectId} />
+        }
         rightPanel={<InsiteMessageContentSection control={form.control} />}
         actions={
           <MessageActions

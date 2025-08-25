@@ -7,14 +7,13 @@ import {
   type FieldValues,
   type Path,
   useFormContext,
-  useWatch,
 } from "react-hook-form";
 
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormDateTimePicker } from "@/components/forms/date-picker";
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
-import { recipientUiList } from "@/features/message";
+import { recipientUiList, FormMessageTagSelect } from "@/features/message";
 
 import type { MessageBasicSchemaType } from "./schema";
 
@@ -23,28 +22,21 @@ interface MessageBasicSectionProps<
 > {
   control: Control<TFieldValues>;
   initialScheduledAt?: boolean;
+  projectId?: string;
 }
 
 export function MessageBasicSection<
   TFieldValues extends FieldValues & MessageBasicSchemaType,
->({ control, initialScheduledAt }: MessageBasicSectionProps<TFieldValues>) {
+>({
+  control,
+  initialScheduledAt,
+  projectId,
+}: MessageBasicSectionProps<TFieldValues>) {
   const [showScheduledAt, setShowScheduledAt] = useState(
     initialScheduledAt || false,
   );
 
   const { resetField } = useFormContext<TFieldValues>();
-
-  // 监听已创建的标签
-  const currentTags = useWatch({
-    control,
-    name: "tags" as Path<TFieldValues>,
-  });
-
-  // 将已有标签转换为选项格式
-  const tagOptions = (currentTags as string[]).map((tag: string) => ({
-    value: tag,
-    label: tag,
-  }));
 
   return (
     <>
@@ -57,16 +49,11 @@ export function MessageBasicSection<
           input: "text-sm",
         }}
       />
-      <FormCombobox
+      <FormMessageTagSelect
         label="消息标签"
-        placeholder="请输入，用回车来创建标签"
         name={"tags" as Path<TFieldValues>}
         control={control}
-        options={tagOptions}
-        multiple={true}
-        createAble={true}
-        searchAble={true}
-        allowClear={true}
+        projectId={projectId}
         classNames="h-9 border-border border-[0.5px] py-2 text-sm"
       />
       <FormDateTimePicker

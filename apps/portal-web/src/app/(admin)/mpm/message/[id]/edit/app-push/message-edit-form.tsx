@@ -111,6 +111,7 @@ export function AppPushMessageEditForm({
           <MessageBasicSection
             control={form.control}
             initialScheduledAt={!!message.scheduledAt}
+            projectId={projectId}
           />
         }
         rightPanel={<AppPushMessageContentSection control={form.control} />}

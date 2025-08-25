@@ -2388,6 +2388,31 @@ export type ListMessageResponse = (Array<Message>);
 
 export type ListMessageError = unknown;
 
+export type SuggestTagsData = {
+    query: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 项目ID
+         */
+        projectId: string;
+    };
+};
+
+export type SuggestTagsResponse = (Array<(string)>);
+
+export type SuggestTagsError = unknown;
+
 export type GetMessageData = {
     path: {
         messageId: string;
