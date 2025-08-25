@@ -1,6 +1,6 @@
 "use client";
 
-import { ymdhms } from "@repo/ts-utils/helpers";
+import { ymdhms } from "@repo/ts-utils/time";
 import { Eye, PenLine, Trash2, Link as LinkIcon } from "lucide-react";
 
 import { createColumnHelper, TableAction, TableActions } from "@/components/data-table";

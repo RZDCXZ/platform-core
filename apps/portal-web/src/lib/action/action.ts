@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- 历史遗留问题，暂时忽略 */
 
-import { toUpperSnakeCase } from "@repo/ts-utils/helpers";
+import { toUpperSnakeCase } from "@repo/ts-utils/string";
 import { isArray } from "lodash";
 
 import { errCodes } from "@/constants";

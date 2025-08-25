@@ -1,7 +1,7 @@
 import { Voice } from "@haivivi/pal-sdk-ts-fetch";
 import { IntersectionType, OmitType } from "@nestjs/swagger";
 import { VoiceBaseDoc } from "@repo/shared-module/voice/entities/voice.entity";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 
 import { MongoEntity } from "src/mongo";
 

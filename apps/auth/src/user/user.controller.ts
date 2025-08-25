@@ -22,7 +22,7 @@ import {
   ApiParam,
   ApiTags,
 } from "@nestjs/swagger";
-import { getScope } from "@repo/ts-utils/helpers";
+import { getScope } from "@repo/ts-utils/string";
 import { Request, Response } from "express";
 import { get } from "lodash";
 

@@ -9,7 +9,7 @@ import {
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
 import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
-import { getScope } from "@repo/ts-utils/helpers";
+import { getScope } from "@repo/ts-utils/string";
 import { get } from "lodash";
 
 import { errCodes } from "src/common";

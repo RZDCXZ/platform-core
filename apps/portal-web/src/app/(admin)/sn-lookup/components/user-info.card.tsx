@@ -1,9 +1,6 @@
 "use client";
-import {
-  getFormattedPhoneNumber,
-  toFriendlyTimeFormat,
-  ymdhms,
-} from "@repo/ts-utils/helpers";
+import { getFormattedPhoneNumber } from "@repo/ts-utils/phone";
+import { toFriendlyTimeFormat, ymdhms } from "@repo/ts-utils/time";
 import { PackageOpen } from "lucide-react";
 import Link from "next/link";
 
@@ -65,7 +62,7 @@ function UserInfoCard({ info }: { info?: AccountSearchUserInfoType }) {
             </DescriptionItem>
             <DescriptionItem label="GTM标签">
               {info?.membership?.gtmLabels &&
-              info.membership.gtmLabels.length ? (
+                info.membership.gtmLabels.length ? (
                 <div className="flex flex-wrap items-center justify-start gap-2">
                   {info.membership.gtmLabels.map((label) => (
                     <Badge key={label} className="text-primary bg-primary/10">

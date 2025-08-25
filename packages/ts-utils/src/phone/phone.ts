@@ -1,3 +1,5 @@
+export const phoneIsCN = (input: string) => input === "+86";
+
 export function maskPhoneNumber(phone?: string) {
   if (!phone) return null;
   const len = phone.length;

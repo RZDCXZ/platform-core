@@ -26,7 +26,8 @@ import {
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { Public } from "@repo/shared-module/common/metadata";
-import { addShortTimeSpan, getScope } from "@repo/ts-utils/helpers";
+import { getScope } from "@repo/ts-utils/string";
+import { addShortTimeSpan } from "@repo/ts-utils/time";
 import dayjs from "dayjs";
 import { get } from "lodash";
 import { nanoid } from "nanoid";

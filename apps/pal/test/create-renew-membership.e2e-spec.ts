@@ -8,7 +8,7 @@ import {
 } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
-import { delay } from "@repo/ts-utils/helpers";
+import { delay } from "@repo/ts-utils/time";
 import { ObjectId } from "mongodb";
 import { Connection, Model } from "mongoose";
 import request from "supertest";

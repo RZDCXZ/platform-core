@@ -1,6 +1,7 @@
 "use client";
 
-import { formatTime, getFormattedPhoneNumber } from "@repo/ts-utils/helpers";
+import { getFormattedPhoneNumber } from "@repo/ts-utils/phone";
+import { formatTime } from "@repo/ts-utils/time";
 import { PackageOpen } from "lucide-react";
 
 import { DeviceGiftCardExtra } from "@/app/(admin)/sn-lookup/action";

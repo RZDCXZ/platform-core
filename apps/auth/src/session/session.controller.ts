@@ -22,7 +22,7 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { addShortTimeSpan } from "@repo/ts-utils/helpers";
+import { addShortTimeSpan } from "@repo/ts-utils/time";
 import dayjs from "dayjs";
 import { Response } from "express";
 

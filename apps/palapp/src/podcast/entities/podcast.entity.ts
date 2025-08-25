@@ -2,7 +2,7 @@ import { Podcast } from "@haivivi/pal-sdk-ts-fetch";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { PodcastBaseDoc } from "@repo/shared-module/podcast/entities/podcast.entity";
 import { TunedLLMBaseDoc } from "@repo/shared-module/tuned-llm/entities/tuned-llm.entity";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { Type } from "class-transformer";
 import { IsOptional } from "class-validator";
 

@@ -7,7 +7,7 @@ import { EventEmitterModule } from "@nestjs/event-emitter";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
-import { delay } from "@repo/ts-utils/helpers";
+import { delay } from "@repo/ts-utils/time";
 import { Connection } from "mongoose";
 import request from "supertest";
 

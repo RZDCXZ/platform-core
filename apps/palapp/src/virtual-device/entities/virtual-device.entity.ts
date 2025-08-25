@@ -22,7 +22,7 @@ import { MITheoryDoc } from "@repo/shared-module/virtual-device/entities/mi-theo
 import { PrivacySettingsDoc } from "@repo/shared-module/virtual-device/entities/privacy-settings.entity";
 import { VdFamilyMemberDoc as PalAppVdFamilyMemberDoc } from "@repo/shared-module/virtual-device/entities/vd-family-member.entity";
 import { VirtualDeviceBaseDoc } from "@repo/shared-module/virtual-device/entities/virtual-device.entity";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { Type } from "class-transformer";
 import {
   IsDefined,

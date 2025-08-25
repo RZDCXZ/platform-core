@@ -4,7 +4,7 @@ import {
   MemberStatus as MemberStatusType,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { IsEnum, IsNotEmpty, IsOptional } from "class-validator";
 
 import { ApprovalStatusEnum, MemberStatusEnum } from "./pod-member.entity";

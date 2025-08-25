@@ -1,6 +1,6 @@
 import { Tag } from "@haivivi/pal-sdk-ts-fetch";
 import { IntersectionType } from "@nestjs/swagger";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { IsHexColor, IsNotEmpty, IsString } from "class-validator";
 
 import { MongoEntity } from "src/mongo";

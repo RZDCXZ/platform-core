@@ -4,7 +4,7 @@ import {
   FeedbackBaseDoc,
   FeedbackType as FeedbackTypeEnum,
 } from "@repo/shared-module/feedback/entities/feedback.entity";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { IsEnum, IsNotEmpty } from "class-validator";
 
 import { MongoEntity } from "src/mongo";

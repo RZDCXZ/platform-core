@@ -1,6 +1,6 @@
 "use client";
 
-import { ymdhms } from "@repo/ts-utils/helpers";
+import { ymdhms } from "@repo/ts-utils/time";
 import { Trash2 } from "lucide-react";
 
 import {

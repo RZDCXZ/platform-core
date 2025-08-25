@@ -1,6 +1,6 @@
 "use client";
 
-import { ymdhms } from "@repo/ts-utils/helpers";
+import { ymdhms } from "@repo/ts-utils/time";
 import React from "react";
 
 import { createColumnHelper } from "@/components/data-table";

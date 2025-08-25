@@ -1,4 +1,4 @@
-import { currencyHelper } from "@repo/ts-utils/helpers";
+import { currencyHelper } from "@repo/ts-utils/currency";
 import { useMemo } from "react";
 import ApexChart from "react-apexcharts";
 

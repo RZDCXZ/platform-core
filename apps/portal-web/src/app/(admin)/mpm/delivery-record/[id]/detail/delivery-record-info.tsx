@@ -1,6 +1,7 @@
 "use client";
 
-import { getFormattedPhoneNumber, ymdhms } from "@repo/ts-utils/helpers";
+import { getFormattedPhoneNumber } from "@repo/ts-utils/phone";
+import { ymdhms } from "@repo/ts-utils/time";
 
 import { Description, DescriptionItem } from "@/components/description";
 import { Badge } from "@/components/ui/badge";

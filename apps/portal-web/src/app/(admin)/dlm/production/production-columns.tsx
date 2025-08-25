@@ -1,4 +1,4 @@
-import { ymdhms } from "@repo/ts-utils/helpers";
+import { ymdhms } from "@repo/ts-utils/time";
 import { createColumnHelper } from "@tanstack/react-table";
 
 import type { Device } from "@/features/device";

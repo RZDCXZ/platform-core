@@ -1,6 +1,7 @@
 "use client";
 
-import { getFormattedPhoneNumber, ymdhms } from "@repo/ts-utils/helpers";
+import { getFormattedPhoneNumber } from "@repo/ts-utils/phone";
+import { ymdhms } from "@repo/ts-utils/time";
 
 import { Description, DescriptionItem } from "@/components/description";
 import { Badge } from "@/components/ui/badge";
@@ -33,13 +34,13 @@ export function DeliveryRecordInfo({
           <div className="flex items-center gap-2">
             {deliveryRecord.message.tags?.length
               ? deliveryRecord.message.tags?.map((tag) => (
-                  <Badge
-                    key={tag}
-                    className="text-foreground bg-foreground/10 rounded-lg px-3 font-normal"
-                  >
-                    {tag}
-                  </Badge>
-                ))
+                <Badge
+                  key={tag}
+                  className="text-foreground bg-foreground/10 rounded-lg px-3 font-normal"
+                >
+                  {tag}
+                </Badge>
+              ))
               : "-"}
           </div>
         </DescriptionItem>

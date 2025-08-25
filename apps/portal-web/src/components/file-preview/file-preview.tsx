@@ -1,6 +1,6 @@
 "use client";
 
-import { copyToClipboard } from "@repo/ts-utils/helpers";
+import { copyToClipboard } from "@repo/ts-utils/copy";
 import { Eye, LinkIcon } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";

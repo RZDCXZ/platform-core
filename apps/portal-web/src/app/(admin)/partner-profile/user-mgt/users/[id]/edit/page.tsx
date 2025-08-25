@@ -1,4 +1,4 @@
-import { toShortMongoId } from "@repo/ts-utils/helpers";
+import { toShortMongoId } from "@repo/ts-utils/string";
 import { notFound } from "next/navigation";
 
 import {

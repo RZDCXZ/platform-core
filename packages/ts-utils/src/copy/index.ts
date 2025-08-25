@@ -1,3 +1,1 @@
-import copy from "copy-to-clipboard";
-
-export { copy };
+export * from "./copy-to-clipboard";

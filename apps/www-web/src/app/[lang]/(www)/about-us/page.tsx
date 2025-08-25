@@ -1,5 +1,5 @@
 import { t } from "@lingui/macro";
-import { mergeObject } from "@repo/ts-utils/helpers";
+import { mergeObject } from "@repo/ts-utils/object";
 import {
   AboutUsContent,
   AboutUsContentMobile,

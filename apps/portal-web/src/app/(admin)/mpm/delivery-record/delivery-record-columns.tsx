@@ -1,6 +1,7 @@
 "use client";
 
-import { maskPhoneNumber, ymdhms } from "@repo/ts-utils/helpers";
+import { maskPhoneNumber } from "@repo/ts-utils/phone";
+import { ymdhms } from "@repo/ts-utils/time";
 import { Eye } from "lucide-react";
 
 import {

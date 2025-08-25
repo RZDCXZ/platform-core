@@ -11,7 +11,7 @@ import {
   MemberRole as MemberRoleEnum,
 } from "@repo/shared-module/pod/entities/enums";
 import { PodMemberDoc as PodMemberBaseDoc } from "@repo/shared-module/pod/entities/pod-member.entity";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { IsEnum, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 
 import { MongoEntity } from "src/mongo";

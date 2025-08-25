@@ -9,7 +9,7 @@ import { DateTimeRange as DateTimeRangeBase } from "@repo/shared-module/common/e
 import { PodType } from "@repo/shared-module/pod/entities/enums";
 import { PodSetting as PodSettingBase } from "@repo/shared-module/pod/entities/pod-setting.entity";
 import { PodBaseDoc } from "@repo/shared-module/pod/entities/pod.entity";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { Type } from "class-transformer";
 import { IsEnum, IsMongoId, IsNotEmpty, ValidateNested } from "class-validator";
 

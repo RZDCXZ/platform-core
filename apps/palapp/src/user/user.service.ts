@@ -13,7 +13,7 @@ import {
   redeemMembershipByCode,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { ForbiddenException, Injectable } from "@nestjs/common";
-import { splitShortTimeSpan } from "@repo/ts-utils/helpers";
+import { splitShortTimeSpan } from "@repo/ts-utils/time";
 import dayjs from "dayjs";
 
 import { errCodes } from "src/common";

@@ -1,4 +1,4 @@
-import { copyToClipboard } from "@repo/ts-utils/helpers";
+import { copyToClipboard } from "@repo/ts-utils/copy";
 import { Copy } from "lucide-react";
 
 import {

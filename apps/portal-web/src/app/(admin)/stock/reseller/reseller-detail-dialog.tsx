@@ -1,6 +1,7 @@
 "use client";
 
-import { copyToClipboard, ymdhms } from "@repo/ts-utils/helpers";
+import { copyToClipboard } from "@repo/ts-utils/copy";
+import { ymdhms } from "@repo/ts-utils/time";
 import { Copy } from "lucide-react";
 
 import {

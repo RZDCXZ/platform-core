@@ -143,7 +143,7 @@ export function formatTime(time: DateLike, format: string): string {
 }
 
 /**
- * 将毫秒数转为“X分X秒X毫秒”字符串
+ * 将毫秒数转为"X分X秒X毫秒"字符串
  * @param ms 毫秒数
  * @returns 例如 "2分3秒456毫秒"
  */

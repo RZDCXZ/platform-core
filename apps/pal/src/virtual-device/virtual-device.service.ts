@@ -11,7 +11,7 @@ import {
 } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
-import { randomDigits } from "@repo/ts-utils/helpers";
+import { randomDigits } from "@repo/ts-utils/random";
 import { isMongoId } from "class-validator";
 import { last } from "lodash";
 import { Model } from "mongoose";

@@ -1,6 +1,7 @@
 "use client";
 
-import { copyToClipboard, msToParts } from "@repo/ts-utils/helpers";
+import { copyToClipboard } from "@repo/ts-utils/copy";
+import { msToParts } from "@repo/ts-utils/time";
 import { Play, Pause, Link } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import WaveSurfer from "wavesurfer.js";

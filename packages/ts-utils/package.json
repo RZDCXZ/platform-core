@@ -11,8 +11,47 @@
   ],
   "typesVersions": {
     "*": {
-      "helpers": [
-        "src/helpers/index.ts"
+      "array": [
+        "src/array/index.ts"
+      ],
+      "assert": [
+        "src/assert/index.ts"
+      ],
+      "currency": [
+        "src/currency/index.ts"
+      ],
+      "date": [
+        "src/date/index.ts"
+      ],
+      "json": [
+        "src/json/index.ts"
+      ],
+      "boolean": [
+        "src/boolean/index.ts"
+      ],
+      "copy": [
+        "src/copy/index.ts"
+      ],
+      "http": [
+        "src/http/index.ts"
+      ],
+      "number": [
+        "src/number/index.ts"
+      ],
+      "random": [
+        "src/random/index.ts"
+      ],
+      "string": [
+        "src/string/index.ts"
+      ],
+      "object": [
+        "src/object/index.ts"
+      ],
+      "time": [
+        "src/time/index.ts"
+      ],
+      "typescript": [
+        "src/typescript/index.ts"
       ],
       "env": [
         "src/env/index.ts"
@@ -41,7 +80,20 @@
     }
   },
   "exports": {
-    "./helpers": "./dist/helpers/index.js",
+    "./array": "./dist/array/index.js",
+    "./assert": "./dist/assert/index.js",
+    "./currency": "./dist/currency/index.js",
+    "./date": "./dist/date/index.js",
+    "./json": "./dist/json/index.js",
+    "./boolean": "./dist/boolean/index.js",
+    "./copy": "./dist/copy/index.js",
+    "./http": "./dist/http/index.js",
+    "./number": "./dist/number/index.js",
+    "./random": "./dist/random/index.js",
+    "./string": "./dist/string/index.js",
+    "./object": "./dist/object/index.js",
+    "./time": "./dist/time/index.js",
+    "./typescript": "./dist/typescript/index.js",
     "./env": "./dist/env/index.js",
     "./env/nextjs": "./dist/env/nextjs.js",
     "./identity": "./dist/identity/index.js",

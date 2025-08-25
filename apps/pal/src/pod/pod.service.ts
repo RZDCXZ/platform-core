@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { randomDigits } from "@repo/ts-utils/helpers";
+import { randomDigits } from "@repo/ts-utils/random";
 import { isMongoId } from "class-validator";
 import { Model } from "mongoose";
 
