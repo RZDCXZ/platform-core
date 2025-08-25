@@ -816,27 +816,7 @@ export type CreateCharacterDto = {
      * 年龄
      */
     age?: number;
-    /**
-     * 动画师
-     */
-    animator: (Person);
-    /**
-     * 头像
-     */
-    avatar: string;
-    /**
-     * 主题颜色
-     */
-    bgColor: string;
-    /**
-     * 设计师
-     */
-    designer: (Person);
     gender?: Gender;
-    /**
-     * 角色介绍
-     */
-    intro: string;
     /**
      * 角色名称
      */
@@ -845,14 +825,6 @@ export type CreateCharacterDto = {
      * 参数
      */
     parameter?: string;
-    /**
-     * 肖像图的 URL
-     */
-    portraitPhotoUrl: string;
-    /**
-     * 提示语
-     */
-    prompt: string;
     /**
      * 背景故事
      */
@@ -889,6 +861,34 @@ export type CreateCharacterDto = {
      * 角色提示词
      */
     characterPrompts?: (CharacterPrompts);
+    /**
+     * 动画师
+     */
+    animator?: (Person);
+    /**
+     * 设计师
+     */
+    designer?: (Person);
+    /**
+     * 头像
+     */
+    avatar?: string;
+    /**
+     * 主题颜色
+     */
+    bgColor?: string;
+    /**
+     * 角色介绍
+     */
+    intro?: string;
+    /**
+     * 肖像图的 URL
+     */
+    portraitPhotoUrl?: string;
+    /**
+     * 提示语
+     */
+    prompt?: string;
     /**
      * 标签
      */
@@ -3309,13 +3309,7 @@ export type Payment = {
 };
 
 export type Person = {
-    /**
-     * 姓名
-     */
     name: string;
-    /**
-     * 头像
-     */
     avatar: string;
 };
 
@@ -4251,27 +4245,7 @@ export type UpdateCharacterDto = {
      * 年龄
      */
     age?: number;
-    /**
-     * 动画师
-     */
-    animator?: (Person);
-    /**
-     * 头像
-     */
-    avatar?: string;
-    /**
-     * 主题颜色
-     */
-    bgColor?: string;
-    /**
-     * 设计师
-     */
-    designer?: (Person);
     gender?: Gender;
-    /**
-     * 角色介绍
-     */
-    intro?: string;
     /**
      * 角色名称
      */
@@ -4280,14 +4254,6 @@ export type UpdateCharacterDto = {
      * 参数
      */
     parameter?: string;
-    /**
-     * 肖像图的 URL
-     */
-    portraitPhotoUrl?: string;
-    /**
-     * 提示语
-     */
-    prompt?: string;
     /**
      * 背景故事
      */
@@ -4325,6 +4291,14 @@ export type UpdateCharacterDto = {
      */
     characterPrompts?: (CharacterPrompts);
     /**
+     * 动画师
+     */
+    animator?: (Person);
+    /**
+     * 设计师
+     */
+    designer?: (Person);
+    /**
      * 设计者姓名
      */
     'designer.name'?: string;
@@ -4340,6 +4314,26 @@ export type UpdateCharacterDto = {
      * 动画作者头像
      */
     'animator.avatar'?: string;
+    /**
+     * 头像
+     */
+    avatar?: string;
+    /**
+     * 主题颜色
+     */
+    bgColor?: string;
+    /**
+     * 角色介绍
+     */
+    intro?: string;
+    /**
+     * 肖像图的 URL
+     */
+    portraitPhotoUrl?: string;
+    /**
+     * 提示语
+     */
+    prompt?: string;
     /**
      * 标签
      */
