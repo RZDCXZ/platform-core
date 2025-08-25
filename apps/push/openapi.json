@@ -6357,7 +6357,8 @@
         },
         "required": [
           "publish",
-          "channelConfig"
+          "channelConfig",
+          "expiresAt"
         ]
       },
       "CreateDeviceDto": {
