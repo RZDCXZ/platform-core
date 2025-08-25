@@ -80,7 +80,7 @@ export const usePodcastColumns = () => {
                     label: "封面",
                     field: "cover",
                     mediaAssets: row.original.mediaAssets?.cover || {},
-                    presetLabelKeys: [PresetLabelKey.PODCAST_COVER],
+                    presetLabelKeys: [PresetLabelKey.PODCASTS_COVER],
                   },
                 ];
 

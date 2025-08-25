@@ -30,7 +30,7 @@ export enum PresetLabelKey {
   ORIGINAL_VOICE = "OriginalVoice",
   CHAT_TOPIC_AVATAR = "ChatTopicAvatar",
   CHAT_TOPIC_COVER = "ChatTopicCover",
-  PODCAST_COVER = "PodcastCover",
+  PODCASTS_COVER = "PodcastsCover",
   // Product related labels
   PRODUCT_FOCUS_ICON = "ProductFocusIcon",
   PRODUCT_ICON = "ProductIcon",
@@ -226,9 +226,9 @@ export const presetLabels: {
   },
   // Podcast related labels
   {
-    name: "播客封面",
-    key: PresetLabelKey.PODCAST_COVER,
-    description: "播客封面图片",
+    name: "播客封面图",
+    key: PresetLabelKey.PODCASTS_COVER,
+    description: "播客封面图",
     color: "#080808",
   },
   // 小塑像
