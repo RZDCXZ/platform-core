@@ -15,8 +15,8 @@ import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
 import { splitShortTimeSpan } from "@repo/ts-utils/helpers";
+import dayjs from "dayjs";
 import { Connection, Types } from "mongoose";
 import request from "supertest";
 

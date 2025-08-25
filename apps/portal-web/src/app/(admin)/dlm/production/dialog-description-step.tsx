@@ -1,11 +1,15 @@
 "use client";
 
-import dayjs from "@repo/ts-utils/dayjs";
-import { X, Check } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 import { Description, DescriptionItem } from "@/components/description";
 import { Button } from "@/components/ui/button";
-import { DialogBody, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+import {
+  DialogBody,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import dayjs from "@/dayjs-config";
 import { convertDateToBatch } from "@/lib/date";
 
 import { CreateProductionSchemaType } from "./schema";
@@ -36,7 +40,7 @@ export function DialogDescriptionStep({
 }: DialogDescriptionStepProps) {
   return (
     <>
-      <DialogBody className="p-0" >
+      <DialogBody className="p-0">
         <DialogDescription className="text-foreground px-5 text-sm">
           {`确认按照以下设置生产${formValues.quantity}个设备吗？`}
         </DialogDescription>
@@ -50,9 +54,9 @@ export function DialogDescriptionStep({
           </DescriptionItem>
           <DescriptionItem label="销售渠道">
             {
-              sellerOptions
-                .find((option) => option.value === formValues.sellerId)
-                ?.label
+              sellerOptions.find(
+                (option) => option.value === formValues.sellerId,
+              )?.label
             }
           </DescriptionItem>
           <DescriptionItem label="创建批次">
@@ -62,22 +66,16 @@ export function DialogDescriptionStep({
           </DescriptionItem>
           <DescriptionItem label="设备系列">
             {
-              seriesOptions
-                .find(
-                  (option) =>
-                    option.value === formValues.seriesId
-                )
-                ?.label
+              seriesOptions.find(
+                (option) => option.value === formValues.seriesId,
+              )?.label
             }
           </DescriptionItem>
           <DescriptionItem label="产品">
             {
-              productOptions
-                .find(
-                  (option) =>
-                    option.value === formValues.productId
-                )
-                ?.label
+              productOptions.find(
+                (option) => option.value === formValues.productId,
+              )?.label
             }
           </DescriptionItem>
         </Description>

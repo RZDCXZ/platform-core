@@ -11,7 +11,6 @@ import { APP_GUARD } from "@nestjs/core";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
-import dayjs from "@repo/ts-utils/dayjs";
 import { Connection } from "mongoose";
 import request from "supertest";
 
@@ -19,6 +18,7 @@ import { AuthModule } from "src/auth";
 import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
+import { dayjs } from "src/lib/dayjs";
 import {
   PalAppPlan,
   PlanChannelEnum,

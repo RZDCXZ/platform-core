@@ -5,7 +5,7 @@ import {
   Injectable,
   InternalServerErrorException,
 } from "@nestjs/common";
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "dayjs";
 import nodemailer from "nodemailer";
 import { ServerClient } from "postmark";
 

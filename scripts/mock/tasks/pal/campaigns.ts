@@ -4,7 +4,7 @@ import {
   CreateCampaignDto,
   listPlans,
 } from "@haivivi/pal-sdk-ts-fetch";
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "dayjs";
 import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";

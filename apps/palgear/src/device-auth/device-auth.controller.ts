@@ -44,9 +44,9 @@ import {
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { Public } from "@repo/shared-module/common/metadata";
-import dayjs from "@repo/ts-utils/dayjs";
 import { plainToInstance } from "class-transformer";
 import { validate } from "class-validator";
+import dayjs from "dayjs";
 import getRawBody from "raw-body";
 
 import { errCodes } from "src/common";

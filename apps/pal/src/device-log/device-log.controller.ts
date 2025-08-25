@@ -20,10 +20,10 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import dayjs from "@repo/ts-utils/dayjs";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
+import { dayjs } from "src/lib/dayjs";
 
 import { DeviceLogBackupService } from "./device-log-backup.service";
 import { DeviceLogService } from "./device-log.service";

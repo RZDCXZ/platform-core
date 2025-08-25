@@ -4,7 +4,7 @@ import {
   CreateSubscriptionDto,
   listPlans,
 } from "@haivivi/pal-sdk-ts-fetch";
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "dayjs";
 
 import { includes, range } from "lodash";
 import pLimit from "p-limit";

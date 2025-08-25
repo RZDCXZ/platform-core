@@ -6,7 +6,6 @@ import {
 import { NotFoundException } from "@nestjs/common";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
@@ -32,6 +31,7 @@ import {
   DeviceSeriesService,
 } from "src/device-series";
 import { CreateDeviceSeriesDto } from "src/device-series/dto/create-device-series.dto";
+import { dayjs } from "src/lib/dayjs";
 import {
   MIITLicense,
   MIITLicenseSchema,

@@ -1,4 +1,4 @@
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "@/dayjs-config";
 
 export const formatBatchDate = (year: number, weeks: number) => {
   const startDay = dayjs()

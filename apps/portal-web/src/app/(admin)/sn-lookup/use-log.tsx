@@ -12,7 +12,7 @@ import {
   SORTING_DESC,
 } from "@/app/(admin)/sn-lookup/constants";
 import type { SortingState } from "@/components/data-table";
-import dayjs from "@/dayjs-config";
+import dayjs, { Dayjs } from "@/dayjs-config";
 import type { DeviceLog, DeviceLogType } from "@/features/device-logs";
 import {
   generateQueryString,
@@ -20,8 +20,6 @@ import {
   stringToSortingState,
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
-
-import type { Dayjs } from "@repo/ts-utils/dayjs";
 
 interface HookProp {
   gearId?: string;

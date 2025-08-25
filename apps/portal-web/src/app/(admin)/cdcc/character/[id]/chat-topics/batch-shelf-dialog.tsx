@@ -1,6 +1,5 @@
 "use client";
 
-import dayjs from "@repo/ts-utils/dayjs";
 import { Check, Loader2, X } from "lucide-react";
 import { useState } from "react";
 
@@ -15,6 +14,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import dayjs from "@/dayjs-config";
 import { ChatTopic } from "@/features/chat-topics";
 import { ShelfStatus } from "@/features/common/shelf";
 

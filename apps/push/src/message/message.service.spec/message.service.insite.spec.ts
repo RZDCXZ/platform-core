@@ -4,7 +4,7 @@ import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import { getQueueToken } from "@nestjs/bull";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "dayjs";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 

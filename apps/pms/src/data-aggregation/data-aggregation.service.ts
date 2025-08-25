@@ -1,6 +1,5 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import dayjs from "@repo/ts-utils/dayjs";
 import { Model } from "mongoose";
 
 import {
@@ -12,6 +11,7 @@ import {
 import { DeviceMfr, DeviceMfrDoc } from "src/device-mfr";
 import { DeviceSeller } from "src/device-seller";
 import { DeviceSeries } from "src/device-series";
+import { dayjs } from "src/lib/dayjs";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateStockSnapshotDto } from "./dto/create-stock-snapshot.dto";

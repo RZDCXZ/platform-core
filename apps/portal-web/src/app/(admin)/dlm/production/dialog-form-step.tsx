@@ -1,7 +1,6 @@
 "use client";
 
-import dayjs from "@repo/ts-utils/dayjs";
-import { X, Check } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { UseFormReturn } from "react-hook-form";
 
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
@@ -10,6 +9,7 @@ import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import { DialogBody, DialogFooter } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
+import dayjs from "@/dayjs-config";
 
 import { CreateProductionSchemaType } from "./schema";
 
@@ -39,7 +39,7 @@ export function DialogFormStep({
 }: DialogFormStepProps) {
   return (
     <>
-      <DialogBody className="p-0" >
+      <DialogBody className="p-0">
         <Form {...form}>
           <form className="space-y-4 px-5">
             <div className="flex flex-col gap-3">

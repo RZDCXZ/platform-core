@@ -11,9 +11,6 @@
   ],
   "typesVersions": {
     "*": {
-      "dayjs": [
-        "src/dayjs/index.ts"
-      ],
       "helpers": [
         "src/helpers/index.ts"
       ],
@@ -45,7 +42,6 @@
   },
   "exports": {
     "./helpers": "./dist/helpers/index.js",
-    "./dayjs": "./dist/dayjs/index.js",
     "./env": "./dist/env/index.js",
     "./env/nextjs": "./dist/env/nextjs.js",
     "./identity": "./dist/identity/index.js",
@@ -55,7 +51,6 @@
     "./excel": "./dist/excel/index.js"
   },
   "dependencies": {
-    "dayjs": "^1.11.11",
     "crypto-js": "^4.2.0",
     "exceljs": "^4.4.0",
     "xlsx": "^0.18.5",

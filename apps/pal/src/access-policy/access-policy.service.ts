@@ -7,13 +7,13 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import dayjs from "@repo/ts-utils/dayjs";
 import { isObjectIdOrHexString, Model } from "mongoose";
 
 import { CharacterService } from "src/character";
 import { ChatTopicService } from "src/chat-topic";
 import { errCodes } from "src/common";
 import { settings } from "src/config";
+import { dayjs } from "src/lib/dayjs";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { PodcastService } from "src/podcast";
 import {

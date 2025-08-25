@@ -109,6 +109,7 @@
     "@haivivi/push-sdk-ts-fetch": "workspace:*",
     "@repo/ts-utils": "workspace:*",
     "lodash": "^4.17.21",
-    "p-limit": "^6.2.0"
+    "p-limit": "^6.2.0",
+    "dayjs": "^1.11.11"
   }
 }

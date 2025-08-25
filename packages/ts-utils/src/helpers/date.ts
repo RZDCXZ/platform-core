@@ -1,4 +1,4 @@
-import dayjs from "../dayjs";
+import dayjs from "dayjs";
 
 type KnownFormats = "DD MM" | "DD MM YYYY" | "DD MMM" | "MMM YYYY";
 

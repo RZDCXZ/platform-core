@@ -1,13 +1,13 @@
 import { listProjectGears } from "@haivivi/aiot-sdk-ts-fetch";
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import dayjs from "@repo/ts-utils/dayjs";
 import { groupBy } from "lodash";
 import { Model } from "mongoose";
 
 import { settings } from "src/config";
 import { DeviceLog, DeviceLogDocument, DeviceLogType } from "src/device-log";
 import { SerialNumber } from "src/device-log/utilities/sn";
+import { dayjs } from "src/lib/dayjs";
 
 import {
   HourlyAggregation,

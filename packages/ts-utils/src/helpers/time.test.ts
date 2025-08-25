@@ -1,4 +1,5 @@
-import dayjs from "../dayjs";
+import dayjs from "dayjs";
+
 import { getFullHoursBetween } from "./time";
 
 describe("getStartOfHour", () => {

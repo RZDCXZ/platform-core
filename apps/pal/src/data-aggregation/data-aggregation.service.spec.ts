@@ -6,7 +6,6 @@ import {
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
 import { chain, uniqWith } from "lodash";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
@@ -22,6 +21,7 @@ import {
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
+import { dayjs } from "src/lib/dayjs";
 import { Tag, TagSchema } from "src/tag";
 import { UserService } from "src/user";
 

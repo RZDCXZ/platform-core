@@ -7,8 +7,8 @@ import {
   PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import dayjs from "@repo/ts-utils/dayjs";
 import { Queue } from "bull";
+import dayjs from "dayjs";
 import { Model } from "mongoose";
 
 import { errCodes } from "src/common";

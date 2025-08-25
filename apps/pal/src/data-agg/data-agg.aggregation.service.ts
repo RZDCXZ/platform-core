@@ -1,10 +1,10 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import dayjs from "@repo/ts-utils/dayjs";
 import { isArray } from "lodash";
 import { Model } from "mongoose";
 
 import { Character, CharacterDocument } from "src/character";
+import { dayjs } from "src/lib/dayjs";
 
 import { CharRankQuery } from "./dto/char-rank.dto";
 import { CharStatsQuery } from "./dto/char-stats.dto";

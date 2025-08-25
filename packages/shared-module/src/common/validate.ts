@@ -1,10 +1,10 @@
-import dayjs from "@repo/ts-utils/dayjs";
 import { checkIdCard } from "@repo/ts-utils/identity";
 import {
   registerDecorator,
   ValidationArguments,
   ValidationOptions,
 } from "class-validator";
+import dayjs from "dayjs";
 
 export function isUserName(value: any): boolean {
   const regex = /^[a-zA-Z0-9][a-zA-Z0-9_.-]{2,63}$/;

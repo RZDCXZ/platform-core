@@ -35,7 +35,7 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "dayjs";
 import { Request, Response } from "express";
 import { get } from "lodash";
 

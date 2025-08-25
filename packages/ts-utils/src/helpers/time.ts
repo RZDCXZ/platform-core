@@ -1,5 +1,7 @@
-import dayjs, { Dayjs, ManipulateType } from "dayjs";
+import dayjs, { Dayjs, extend, ManipulateType } from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
 import { isNil } from "lodash";
+extend(relativeTime);
 
 /** Duration defines duration in milliseconds, the default time unit in Javascript. */
 export const enum Duration {

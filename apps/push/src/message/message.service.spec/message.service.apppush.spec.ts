@@ -4,7 +4,7 @@ import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import { getQueueToken } from "@nestjs/bull";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "dayjs";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
@@ -29,9 +29,9 @@ import {
 import { ProjectService } from "src/project/project.service";
 import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
 import {
-  ProviderType,
   Provider,
   ProviderSchema,
+  ProviderType,
 } from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
 import { CreateRecipientDto } from "src/recipient/dto/create-recipient.dto";

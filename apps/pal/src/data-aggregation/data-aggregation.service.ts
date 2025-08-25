@@ -1,7 +1,6 @@
 import { countProjectGears } from "@haivivi/aiot-sdk-ts-fetch";
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import dayjs from "@repo/ts-utils/dayjs";
 import { Model } from "mongoose";
 
 import {
@@ -10,6 +9,7 @@ import {
 } from "src/character/entities/character.entity";
 import { settings } from "src/config";
 import { DeviceLog, DeviceLogDocument, DeviceLogType } from "src/device-log";
+import { dayjs } from "src/lib/dayjs";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CharacterAggResult } from "./dto/char-agg-result.dto";

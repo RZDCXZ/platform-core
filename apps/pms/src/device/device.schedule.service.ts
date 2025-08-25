@@ -12,14 +12,14 @@ import {
   Warehouse,
 } from "@haivivi/portal-sdk-ts-fetch";
 import { Injectable } from "@nestjs/common";
-import dayjs from "@repo/ts-utils/dayjs";
 import { excelStreamingReader } from "@repo/ts-utils/excel";
+import dayjs from "dayjs";
 
 import { settings } from "src/config";
 import { getObjectStream, headObject, mutiload } from "src/lib/s3";
 
 import { DeviceService } from "./device.service";
-import { OutboundData, InBoundData } from "./dto/sync-erp.dto";
+import { InBoundData, OutboundData } from "./dto/sync-erp.dto";
 import { DeviceStatus, DeviceStockStatus } from "./entities/device.entity";
 
 type ErpSyncValidateResult = {

@@ -1,10 +1,9 @@
 "use client";
 
-import dayjs from "@repo/ts-utils/dayjs";
-
 import { ControlledDataTable } from "@/components/data-table";
 import { Card, CardContent } from "@/components/ui/card";
 import { ExportModal } from "@/components/xlsx-export-modal";
+import dayjs from "@/dayjs-config";
 import { listDevice } from "@/features/device";
 import { stringToSortingState } from "@/helpers/search";
 
