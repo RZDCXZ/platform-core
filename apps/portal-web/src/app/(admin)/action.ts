@@ -18,8 +18,6 @@ import {
 } from "@/features/resource-label";
 import { makeAction } from "@/lib/action";
 
-export const getLoginUserInfo = makeAction(async () => getMyInfo());
-
 export const getPartnerByCurrentUser = makeAction(async () => {
   const currentUser = await getMyInfo();
   const partner = await getPartner(`loginNsKey:${currentUser.scope}`);

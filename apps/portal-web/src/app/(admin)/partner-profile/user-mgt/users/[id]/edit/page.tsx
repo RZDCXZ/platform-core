@@ -5,8 +5,8 @@ import {
   getNamespaceByIdOrNs,
   getUserById,
 } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { getLoginUserInfo } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
+import { getMyInfo } from "@/features/auth";
 import type { User } from "@/features/user";
 import { routes } from "@/lib/route";
 
@@ -29,7 +29,7 @@ async function EditUserPage(props: { params: Promise<{ id: string }> }) {
     notFound();
   }
 
-  const { data: myInfo } = await getLoginUserInfo();
+  const myInfo = await getMyInfo();
   if (!myInfo) {
     return notFound();
   }

@@ -1,8 +1,8 @@
 import { concat } from "lodash";
 import { notFound } from "next/navigation";
 
-import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title";
+import { getMyInfo } from "@/features/auth";
 import type { ListUsersQuery } from "@/features/user";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -43,7 +43,7 @@ async function PartnerProfilePage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const { data: myInfo } = await getLoginUserInfo();
+  const myInfo = await getMyInfo();
   if (!myInfo) {
     return notFound();
   }

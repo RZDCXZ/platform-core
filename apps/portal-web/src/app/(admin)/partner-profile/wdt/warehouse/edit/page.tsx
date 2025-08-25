@@ -1,7 +1,6 @@
 import { getwdt } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title";
-import type { User } from "@/features/user";
+import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
 import { AddWarehouseDialog } from "./add-warehouse-dialog";
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 async function EditPortalWarehouselicationPage() {
-  const { data: user = {} as User } = await getLoginUserInfo();
+  const user = await getMyInfo();
   const { data: result } = await getwdt(user.scope);
 
   const warehouseList: ListWarehouse[] = (

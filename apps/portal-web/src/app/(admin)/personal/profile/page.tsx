@@ -1,9 +1,9 @@
 import { PenLine } from "lucide-react";
 import Link from "next/link";
 
-import { getLoginUserInfo } from "@/app/action";
 import defaultAvatar from "@/assets/images/avatars/default-avatar.png";
 import { PageContainer } from "@/components/page-container";
+import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
 import { UserProfile } from "./user-profile";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 async function ProfilePage() {
-  const { data: myInfo } = await getLoginUserInfo();
+  const myInfo = await getMyInfo();
   return (
     <PageContainer
       breadCrumbItems={[

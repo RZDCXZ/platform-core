@@ -2,8 +2,8 @@ import { toShortMongoId } from "@repo/ts-utils/helpers";
 import { notFound } from "next/navigation";
 
 import { getNamespaceByIdOrNs } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title/page-title";
+import { getMyInfo } from "@/features/auth";
 import type { Namespace } from "@/features/namespace";
 import { routes } from "@/lib/route";
 
@@ -26,7 +26,7 @@ async function EditNamespacePage(props: { params: Promise<{ id: string }> }) {
     notFound();
   }
 
-  const { data: myInfo } = await getLoginUserInfo();
+  const { data: myInfo } = await getMyInfo();
   if (!myInfo) {
     return notFound();
   }

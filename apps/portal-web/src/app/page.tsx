@@ -3,12 +3,12 @@ import { startsWith } from "lodash";
 import defaultAvatar from "@/assets/images/avatars/default-avatar.png";
 import darkLogo from "@/assets/images/logo/logo-blue.png";
 import lightLogo from "@/assets/images/logo/logo.svg";
+import { getMyInfo } from "@/features/auth";
 
 import {
   getAd,
   getAppList,
   getBaseInfo,
-  getLoginUserInfo,
   getMenu,
 } from "./action";
 import { AdCard, AppListCard, Topbar, UserInfoCard } from "./components";
@@ -21,7 +21,7 @@ export const metadata = {
 
 export default async function LandingPage() {
   const { data: baseInfo } = await getBaseInfo();
-  const { data: myInfo } = await getLoginUserInfo();
+  const myInfo = await getMyInfo();
   const { data: menu } = await getMenu();
   const { data: ad } = await getAd();
   const { data: appList } = await getAppList();

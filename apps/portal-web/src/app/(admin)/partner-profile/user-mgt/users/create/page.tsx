@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
 import { getNamespaceByIdOrNs } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { getLoginUserInfo } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
+import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
 import { CreateUser } from "./create-user";
@@ -21,7 +21,7 @@ async function CreateUserPage(props: {
     return notFound();
   }
 
-  const { data: myInfo } = await getLoginUserInfo();
+  const myInfo = await getMyInfo();
   if (!myInfo) {
     return notFound();
   }

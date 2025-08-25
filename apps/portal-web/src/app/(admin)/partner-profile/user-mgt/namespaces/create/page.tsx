@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title/page-title";
+import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
 import { CreateNamespace } from "./create-namesapce";
@@ -19,7 +19,7 @@ async function CreateNamespacePage(props: {
   if (!searchParams.parent) {
     return notFound();
   }
-  const { data: myInfo } = await getLoginUserInfo();
+  const { data: myInfo } = await getMyInfo();
   if (!myInfo) {
     return notFound();
   }

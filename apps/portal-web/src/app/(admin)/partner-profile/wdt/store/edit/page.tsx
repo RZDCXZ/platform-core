@@ -1,8 +1,7 @@
 import { getwdt } from "@/app/(admin)/partner-profile/user-mgt/action";
 import { listResellerByPartner } from "@/app/(admin)/partner-profile/wdt/action";
-import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title";
-import type { User } from "@/features/user";
+import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
 import { AddStoreDialog } from "./add-store-dialog";
@@ -17,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 async function EditPortalStorelicationPage() {
-  const { data: user = {} as User } = await getLoginUserInfo();
+  const user = await getMyInfo();
   const { data: result } = await getwdt(user.scope);
   const storeList: ListStore[] = (
     result?.syncConfigWdtWeiWaiXuLie?.store || []

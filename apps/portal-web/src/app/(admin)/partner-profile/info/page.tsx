@@ -1,8 +1,7 @@
 import { InfoDetail } from "@/app/(admin)/partner-profile/info/info-detail";
 import { getPartnerInfo } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { getLoginUserInfo } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
-import type { User } from "@/features/user";
+import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
 import type { Metadata } from "next";
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PartnerProfileInfoPage() {
-  const { data: user = {} as User } = await getLoginUserInfo();
+  const user = await getMyInfo();
   const { data: result } = await getPartnerInfo(user.scope);
 
   return (

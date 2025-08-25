@@ -1,5 +1,5 @@
-import { getLoginUserInfo } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
+import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
 import { EditUserProfile } from "./edit-user-profile";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 async function EditProfilePage() {
-  const { data: myInfo } = await getLoginUserInfo();
+  const myInfo = await getMyInfo();
 
   return (
     <PageContainer
