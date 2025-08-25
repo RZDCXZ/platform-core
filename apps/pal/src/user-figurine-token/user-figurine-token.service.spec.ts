@@ -35,9 +35,15 @@ import { UserFigurineTokenService } from "./user-figurine-token.service";
 
 const mockCharacter = (name: string, series = []): CreateCharacterDto => ({
   type: CharacterType.IP,
-  animator: { name: "Test character animator" },
+  animator: {
+    name: "Test character animator",
+    avatar: "https://picsum.photos/200",
+  },
   bgColor: "#fff",
-  designer: { name: "Test character designer" },
+  designer: {
+    name: "Test character designer",
+    avatar: "https://picsum.photos/200",
+  },
   avatar: "https://picsum.photos/200",
   name: name,
   gender: Gender.FEMALE,

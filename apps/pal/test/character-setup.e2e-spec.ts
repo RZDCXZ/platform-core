@@ -172,8 +172,8 @@ describe("character-setup (e2e)", () => {
 
     characterIP = await characterService.create({
       avatar: "xxx",
-      designer: { name: "xxx" },
-      animator: { name: "xxx" },
+      designer: { name: "xxx", avatar: "https://picsum.photos/200" },
+      animator: { name: "xxx", avatar: "https://picsum.photos/200" },
       bgColor: "xxx",
       portraitPhotoUrl: "xxx",
       story: "xxx",
@@ -189,8 +189,8 @@ describe("character-setup (e2e)", () => {
 
     characterPreset = await characterService.create({
       avatar: "xxx",
-      designer: { name: "xxx" },
-      animator: { name: "xxx" },
+      designer: { name: "xxx", avatar: "https://picsum.photos/200" },
+      animator: { name: "xxx", avatar: "https://picsum.photos/200" },
       bgColor: "xxx",
       portraitPhotoUrl: "xxx",
       story: "xxx",

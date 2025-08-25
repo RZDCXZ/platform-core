@@ -48,7 +48,7 @@ const mockProvider = (project: string): CreateProviderDto => ({
     ProviderType.NODEMAILER,
     ProviderType.POSTMARK,
   ]),
-  key: faker.string.alphanumeric(),
+  key: faker.string.alphanumeric(8),
   createBy: new ObjectId().toString(),
 });
 

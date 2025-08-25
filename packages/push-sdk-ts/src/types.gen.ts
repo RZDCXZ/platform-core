@@ -971,15 +971,6 @@ export type Recipient = {
     lang?: Array<(string)>;
 };
 
-export type SendTestMessageDto = {
-    providerType: 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
-    configs?: {
-        [key: string]: unknown;
-    };
-};
-
-export type providerType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
-
 export type SMSChannelConfig = {
     /**
      * 是否启用
@@ -2451,16 +2442,6 @@ export type CollectMessageStatusResponse = (Message | {
 });
 
 export type CollectMessageStatusError = (unknown);
-
-export type SendTestMessageData = {
-    body: SendTestMessageDto;
-};
-
-export type SendTestMessageResponse = ({
-    [key: string]: unknown;
-});
-
-export type SendTestMessageError = unknown;
 
 export type RestoreMessageData = {
     path: {

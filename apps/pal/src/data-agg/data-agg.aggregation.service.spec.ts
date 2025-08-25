@@ -42,6 +42,19 @@ const mockCharactersData = () => [
     name: "Test Character 1",
     series: [series1],
     deviceNum: 5,
+    animator: {
+      name: "Test character animator",
+      avatar: "https://picsum.photos/200",
+    },
+    avatar: "https://picsum.photos/200",
+    bgColor: "xxx",
+    designer: {
+      name: "Test character designer",
+      avatar: "https://picsum.photos/200",
+    },
+    intro: "xxx2",
+    portraitPhotoUrl: "xxx3",
+    prompt: "xxx4",
   },
   {
     _id: characterId2,
@@ -49,6 +62,19 @@ const mockCharactersData = () => [
     name: "Test Character 2",
     series: [series1, series2],
     deviceNum: 10,
+    animator: {
+      name: "Test character animator",
+      avatar: "https://picsum.photos/200",
+    },
+    avatar: "https://picsum.photos/200",
+    bgColor: "xxx",
+    designer: {
+      name: "Test character designer",
+      avatar: "https://picsum.photos/200",
+    },
+    intro: "xxx2",
+    portraitPhotoUrl: "xxx3",
+    prompt: "xxx4",
   },
 ];
 

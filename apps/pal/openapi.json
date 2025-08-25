@@ -1,5 +1,5 @@
 {
-  "hash": "1fdff7ea0ce7d8f46bcfda8b2be58d1ec2e8d3335c5d1549cc37573e22db8e1d",
+  "hash": "2fdd151d9ac0b6e251dfe583ae9a059534978c28e4479f287b18c96a9d944e77",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -21283,7 +21283,8 @@
           }
         },
         "required": [
-          "name"
+          "name",
+          "avatar"
         ]
       },
       "Asset": {
@@ -21522,7 +21523,14 @@
         },
         "required": [
           "type",
-          "name"
+          "animator",
+          "avatar",
+          "bgColor",
+          "designer",
+          "intro",
+          "name",
+          "portraitPhotoUrl",
+          "prompt"
         ]
       },
       "Tag": {
@@ -21955,7 +21963,14 @@
         },
         "required": [
           "type",
+          "animator",
+          "avatar",
+          "bgColor",
+          "designer",
+          "intro",
           "name",
+          "portraitPhotoUrl",
+          "prompt",
           "id"
         ]
       },

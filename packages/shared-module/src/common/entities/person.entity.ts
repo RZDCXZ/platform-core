@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { IsNotEmpty, IsString } from "class-validator";
 
 export class Person {
   /**
@@ -17,12 +17,12 @@ export class Person {
   /**
    * 头像
    */
-  @IsOptional()
+  @IsNotEmpty()
   @IsString()
   @ApiProperty({
     type: String,
     description: "头像",
-    required: false,
+    required: true,
   })
-  avatar?: string;
+  avatar!: string;
 }
