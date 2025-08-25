@@ -22,7 +22,6 @@ import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import {
   Provider,
   ProviderStatus,
-  ProviderType,
 } from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
 import { Recipient } from "src/recipient/entities/recipient.entity";
@@ -32,7 +31,6 @@ import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageDto } from "./dto/list-message.dto";
-import { SendTestMessageDto } from "./dto/send-test-message.dto";
 import { SuggestTagsDto } from "./dto/suggest-tags.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
@@ -43,11 +41,6 @@ import {
   MessageStatus,
   SmsMsgChannelConfigBase,
 } from "./entities/message.entity";
-import { JiguangAppSender } from "./integration/app/app-sender-jiguang";
-import { NodeMailerEmailSender } from "./integration/email/email-sender-nodemailer";
-import { PostmarkEmailSender } from "./integration/email/email-sender-postmark";
-import { AliyunSmsSender } from "./integration/sms/sms-sender-aliyun";
-import { HuoshanyunSmsSender } from "./integration/sms/sms-sender-huoshanyun";
 
 @Injectable()
 export class MessageService {
@@ -886,69 +879,6 @@ export class MessageService {
       );
     await message.save();
     return message;
-  }
-  async sendTestMessage(sendTestMessageDto: SendTestMessageDto) {
-    const configs = sendTestMessageDto.configs ?? {};
-    switch (sendTestMessageDto.providerType) {
-      case ProviderType.HUOSHANYUN: {
-        const smsService = new HuoshanyunSmsSender(configs);
-        return await smsService.send(
-          configs["phone"],
-          configs["templateId"],
-          configs["signature"],
-          configs["templateParams"],
-        );
-      }
-      case ProviderType.NODEMAILER: {
-        const emailService = new NodeMailerEmailSender(configs);
-        return await emailService.send(
-          configs["from"],
-          configs["to"],
-          configs["subject"],
-          configs["content"],
-          configs["attachments"],
-          configs["fromName"],
-          configs["replyTo"],
-        );
-      }
-      case ProviderType.POSTMARK: {
-        const emailService = new PostmarkEmailSender(configs);
-        return await emailService.send(
-          configs["from"],
-          configs["to"],
-          configs["subject"],
-          configs["content"],
-          configs["attachments"],
-          configs["fromName"],
-          configs["replyTo"],
-        );
-      }
-      case ProviderType.ALIYUN: {
-        const smsService = new AliyunSmsSender(configs);
-        return await smsService.send(
-          configs["phone"],
-          configs["templateId"],
-          configs["signature"],
-          configs["templateParams"],
-        );
-      }
-      case ProviderType.JIGUANG: {
-        const appService = new JiguangAppSender(configs);
-        return await appService.send(
-          configs["recipient"],
-          configs["title"],
-          configs["content"],
-          configs["badge"],
-          configs["action"],
-          configs["actionContent"],
-        );
-      }
-      default:
-        throw new BadRequestException({
-          code: errCodes.VALIDATE_FAILED,
-          message: `Unsupported provider type: ${sendTestMessageDto.providerType}`,
-        });
-    }
   }
 
   async restore(messageId: string) {

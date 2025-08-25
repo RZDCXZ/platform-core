@@ -1,5 +1,5 @@
 {
-  "hash": "b7f79e1f99e27fa189c086ef1af49a9b41eaaae0ee06dcb00fe37ff114d06493",
+  "hash": "9412ae3d86d6ecfbef5cc3eabe0aaf767e879e13421b2b73994f2a0835c2f8a0",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -7380,7 +7380,8 @@
           }
         },
         "required": [
-          "name"
+          "name",
+          "avatar"
         ]
       },
       "Asset": {
@@ -7768,7 +7769,14 @@
           }
         },
         "required": [
+          "animator",
+          "avatar",
+          "bgColor",
+          "designer",
+          "intro",
           "name",
+          "portraitPhotoUrl",
+          "prompt",
           "type",
           "tags",
           "id"

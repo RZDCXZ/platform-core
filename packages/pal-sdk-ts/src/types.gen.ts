@@ -345,19 +345,19 @@ export type Character = {
     /**
      * 动画师
      */
-    animator?: (Person);
+    animator: (Person);
     /**
      * 头像
      */
-    avatar?: string;
+    avatar: string;
     /**
      * 主题颜色
      */
-    bgColor?: string;
+    bgColor: string;
     /**
      * 设计师
      */
-    designer?: (Person);
+    designer: (Person);
     /**
      * 使用设备数量
      */
@@ -366,7 +366,7 @@ export type Character = {
     /**
      * 角色介绍
      */
-    intro?: string;
+    intro: string;
     /**
      * 角色名称
      */
@@ -378,11 +378,11 @@ export type Character = {
     /**
      * 肖像图的 URL
      */
-    portraitPhotoUrl?: string;
+    portraitPhotoUrl: string;
     /**
      * 提示语
      */
-    prompt?: string;
+    prompt: string;
     /**
      * 背景故事
      */
@@ -819,24 +819,24 @@ export type CreateCharacterDto = {
     /**
      * 动画师
      */
-    animator?: (Person);
+    animator: (Person);
     /**
      * 头像
      */
-    avatar?: string;
+    avatar: string;
     /**
      * 主题颜色
      */
-    bgColor?: string;
+    bgColor: string;
     /**
      * 设计师
      */
-    designer?: (Person);
+    designer: (Person);
     gender?: Gender;
     /**
      * 角色介绍
      */
-    intro?: string;
+    intro: string;
     /**
      * 角色名称
      */
@@ -848,11 +848,11 @@ export type CreateCharacterDto = {
     /**
      * 肖像图的 URL
      */
-    portraitPhotoUrl?: string;
+    portraitPhotoUrl: string;
     /**
      * 提示语
      */
-    prompt?: string;
+    prompt: string;
     /**
      * 背景故事
      */
@@ -3316,7 +3316,7 @@ export type Person = {
     /**
      * 头像
      */
-    avatar?: string;
+    avatar: string;
 };
 
 export type PingResult = {

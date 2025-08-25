@@ -65,9 +65,15 @@ const mockCharacter = (
   tagIds: string[],
 ): CreateCharacterDto => ({
   type,
-  animator: { name: "Test character animator" },
+  animator: {
+    name: "Test character animator",
+    avatar: "https://picsum.photos/200",
+  },
   bgColor: "#fff",
-  designer: { name: "Test character designer" },
+  designer: {
+    name: "Test character designer",
+    avatar: "https://picsum.photos/200",
+  },
   avatar: "https://picsum.photos/200",
   name: name,
   gender: Gender.FEMALE,
@@ -713,6 +719,19 @@ describe("AccessPolicyService", () => {
         name: "character",
         type: CharacterType.IP,
         tagIds: characterTagIds,
+        animator: {
+          name: "Test character animator",
+          avatar: "https://picsum.photos/200",
+        },
+        avatar: "https://picsum.photos/200",
+        bgColor: "xxx",
+        designer: {
+          name: "Test character designer",
+          avatar: "https://picsum.photos/200",
+        },
+        intro: "xxx2",
+        portraitPhotoUrl: "xxx3",
+        prompt: "xxx4",
       });
 
       const accessPolicy = await accessPolicyService.create({

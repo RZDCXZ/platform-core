@@ -146,8 +146,8 @@ describe("device-auth-setup (e2e)", () => {
     });
     const character = await characterService.create({
       avatar: "xxx",
-      designer: { name: "xxx" },
-      animator: { name: "xxx" },
+      designer: { name: "xxx", avatar: "https://picsum.photos/200" },
+      animator: { name: "xxx", avatar: "https://picsum.photos/200" },
       gender: Gender.FEMALE,
       intro: "xxx",
       name: "xxx",
@@ -433,8 +433,8 @@ describe("device-auth-setup (e2e)", () => {
     });
     const character = await characterService.create({
       avatar: "xxx",
-      designer: { name: "xxx" },
-      animator: { name: "xxx" },
+      designer: { name: "xxx", avatar: "https://picsum.photos/200" },
+      animator: { name: "xxx", avatar: "https://picsum.photos/200" },
       gender: Gender.FEMALE,
       intro: "xxx",
       name: "xxx",
@@ -580,8 +580,8 @@ describe("device-auth-setup (e2e)", () => {
     });
     const character = await characterService.create({
       avatar: "xxx",
-      designer: { name: "xxx" },
-      animator: { name: "xxx" },
+      designer: { name: "xxx", avatar: "https://picsum.photos/200" },
+      animator: { name: "xxx", avatar: "https://picsum.photos/200" },
       gender: Gender.FEMALE,
       intro: "xxx",
       name: "xxx",
@@ -704,8 +704,8 @@ describe("device-auth-setup (e2e)", () => {
     });
     const character2 = await characterService.create({
       avatar: "xxx",
-      designer: { name: "xxx" },
-      animator: { name: "xxx" },
+      designer: { name: "xxx", avatar: "https://picsum.photos/200" },
+      animator: { name: "xxx", avatar: "https://picsum.photos/200" },
       gender: Gender.FEMALE,
       intro: "xxx",
       name: "xxx",
