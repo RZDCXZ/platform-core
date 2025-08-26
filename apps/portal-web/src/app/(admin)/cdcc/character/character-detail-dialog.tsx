@@ -119,8 +119,8 @@ function CharacterDetailDialog({
                         <Badge
                           key={`resource-${index + 1}`}
                           style={{
-                            color: tag?.chatTopic?.themeColor ?? "#080808",
-                            backgroundColor: `${tag?.chatTopic?.themeColor ?? "#808080"}1A`,
+                            color: tag?.chatTopic?.themeColor ?? "#171717",
+                            backgroundColor: tag?.chatTopic?.themeColor ? `${tag?.chatTopic?.themeColor}1A` : "#F5F5F5",
                           }}
                           className="flex h-6 items-center gap-1.5 rounded px-3 text-sm leading-tight"
                         >

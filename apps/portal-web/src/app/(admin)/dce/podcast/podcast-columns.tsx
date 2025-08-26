@@ -178,7 +178,6 @@ export const usePodcastColumns = () => {
                   tags={policies.map((item, index) => ({
                     value: item.id || index,
                     label: item.character?.name || item.scope,
-                    color: "#080808",
                   }))}
                   renderType="tag"
                   className="w-full"
