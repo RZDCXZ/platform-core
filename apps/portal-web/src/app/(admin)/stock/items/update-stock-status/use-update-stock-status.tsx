@@ -8,10 +8,7 @@ import {
   inboundDeviceAction,
   outboundDeviceAction,
 } from "@/app/(admin)/stock/action";
-import type {
-  ProcessableItem,
-  SyncStatus,
-} from "@/components/batch-action-modal";
+import type { ProcessableItem, SyncStatus } from "@/components/batch-executor";
 import type { DeviceStockStatusUiItem } from "@/features/device";
 import type { StockTxnOutboundType } from "@/features/stock";
 
@@ -60,8 +57,7 @@ const useUpdateStockStatus = () => {
         key: index,
         outboundType:
           statusToUpdate?.value === "STOCK_OUT"
-            ?
-              data.outboundType!
+            ? data.outboundType!
             : undefined,
         resellerId:
           statusToUpdate?.value === "STOCK_OUT" ? data.resellerId : undefined,

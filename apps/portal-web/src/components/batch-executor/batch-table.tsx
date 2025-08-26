@@ -1,6 +1,5 @@
 "use client";
 
-import dayjs from "dayjs";
 import { BadgeCheck, Loader2, MinusCircle, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -12,12 +11,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import dayjs from "@/dayjs-config";
 
 import {
   BatchExecutorStatus,
   useBatchExecutor,
   type BatchExecutorOptions,
 } from "./use-batch-executor";
+import { useBatchLog } from "./use-batch-log";
 
 // 定义基础类型
 export type SyncStatus = "waiting" | "doing" | "success" | "danger";
@@ -194,7 +195,13 @@ export function BatchTable<
     onProgress,
   });
 
-  const { status, start, reset } = executor;
+  const { status, start, reset, startTime, endTime } = executor;
+
+  // 使用批量日志 hook
+  const { downloadLog } = useBatchLog({
+    title,
+    columns,
+  });
 
   // 使用useMemo优化表格数据
   const tableData = useMemo(() => processedData, [processedData]);
@@ -307,9 +314,9 @@ export function BatchTable<
     setErrorCount(errors);
   }, [processedData]);
 
-  // 下载日志 - 保持按钮但添加 TODO 注释
+  // 下载日志
   const handleDownloadLog = () => {
-    // TODO: 实现日志下载功能
+    downloadLog(processedData, startTime, endTime);
   };
 
   const handleClose = () => {

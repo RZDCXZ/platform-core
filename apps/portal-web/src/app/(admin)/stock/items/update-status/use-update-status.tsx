@@ -5,10 +5,7 @@ import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { updateDeviceStatusAction } from "@/app/(admin)/stock/action";
-import type {
-  ProcessableItem,
-  SyncStatus,
-} from "@/components/batch-action-modal";
+import type { ProcessableItem, SyncStatus } from "@/components/batch-executor";
 import type { DeviceStatusUiItem } from "@/features/device";
 
 import { updateStatusSchema } from "./schema";

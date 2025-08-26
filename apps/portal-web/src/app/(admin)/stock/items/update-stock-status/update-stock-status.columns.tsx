@@ -1,10 +1,10 @@
 "use client";
 
-import type { BatchModalColumn } from "@/components/batch-action-modal";
+import type { BatchTableColumn } from "@/components/batch-executor";
 
 import type { UpdateStockStatusDto } from "./use-update-stock-status";
 
-export const updateStockStatusColumns: BatchModalColumn<UpdateStockStatusDto>[] =
+export const updateStockStatusColumns: BatchTableColumn<UpdateStockStatusDto>[] =
   [
     {
       accessorKey: "sn",

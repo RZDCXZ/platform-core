@@ -30,10 +30,12 @@ export type BatchExecutorReturn<T, R, E = unknown> = {
   progress: number;
   completed: number;
   total: number;
+  startTime?: number;
+  endTime?: number;
 };
 
 export function useBatchExecutor<T, R, E = unknown>(
-  options: BatchExecutorOptions<T, R, E>
+  options: BatchExecutorOptions<T, R, E>,
 ): BatchExecutorReturn<T, R, E> {
   const { items, execute, concurrency = 5, onProgress } = options;
   const [results, setResults] = useState<BatchExecutorItem<T, R>[]>([]);
@@ -43,6 +45,8 @@ export function useBatchExecutor<T, R, E = unknown>(
   const [progress, setProgress] = useState(0);
   const [completed, setCompleted] = useState(0);
   const [total, setTotal] = useState(0);
+  const [startTime, setStartTime] = useState<number | undefined>();
+  const [endTime, setEndTime] = useState<number | undefined>();
 
   const cancelRef = useRef(false);
 
@@ -53,6 +57,8 @@ export function useBatchExecutor<T, R, E = unknown>(
     setCompleted(0);
     setTotal(0);
     setResults([]);
+    setStartTime(undefined);
+    setEndTime(undefined);
   }, []);
 
   const cancel = useCallback(() => {
@@ -60,93 +66,117 @@ export function useBatchExecutor<T, R, E = unknown>(
     setStatus(BatchExecutorStatus.CANCELLED);
   }, []);
 
-  const start = useCallback((extraData?: E) => {
-    if (status === BatchExecutorStatus.RUNNING) return Promise.resolve();
+  const start = useCallback(
+    (extraData?: E) => {
+      if (status === BatchExecutorStatus.RUNNING) return Promise.resolve();
 
-    setStatus(BatchExecutorStatus.RUNNING);
-    setProgress(0);
-    setCompleted(0);
-    setResults([]);
-    cancelRef.current = false;
+      setStatus(BatchExecutorStatus.RUNNING);
+      setProgress(0);
+      setCompleted(0);
+      setResults([]);
+      setEndTime(undefined);
+      cancelRef.current = false;
 
-    const total = items.length;
-    setTotal(total);
-    const results: BatchExecutorItem<T, R>[] = [];
-    let inFlight = 0;
-    let currentIndex = 0;
-    let completed = 0;
+      // 记录开始时间
+      const startTimestamp = new Date().getTime();
+      setStartTime(startTimestamp);
 
-    return new Promise<void>((resolve) => {
-      const runNext = () => {
-        if (cancelRef.current || currentIndex >= total) {
-          if (completed >= total || cancelRef.current) {
-            setStatus(
-              cancelRef.current
-                ? BatchExecutorStatus.CANCELLED
-                : BatchExecutorStatus.COMPLETED,
-            );
-            setResults([...results]);
-            resolve();
-          }
-          return;
-        }
+      const total = items.length;
+      setTotal(total);
+      const results: BatchExecutorItem<T, R>[] = [];
+      let inFlight = 0;
+      let currentIndex = 0;
+      let completed = 0;
 
-        const index = currentIndex++;
-        inFlight++;
-
-        execute(items[index], index, extraData)
-          .then((res) => {
-            results.push({ item: items[index], result: res });
-          })
-          .catch((err) => {
-            results.push({ item: items[index], error: err });
-          })
-          .finally(() => {
-            inFlight--;
-            completed++;
-            const currentProgress = completed / total;
-            setProgress(currentProgress);
-            setCompleted(completed);
-            setResults([...results]);
-            onProgress?.(completed, total);
-
-            if (completed >= total) {
+      return new Promise<void>((resolve) => {
+        const runNext = () => {
+          if (cancelRef.current || currentIndex >= total) {
+            if (completed >= total || cancelRef.current) {
+              // 记录结束时间
+              setEndTime(new Date().getTime());
               setStatus(
                 cancelRef.current
                   ? BatchExecutorStatus.CANCELLED
                   : BatchExecutorStatus.COMPLETED,
               );
+              setResults([...results]);
               resolve();
-            } else if (!cancelRef.current) {
-              runNext();
             }
-          });
+            return;
+          }
 
-        if (
-          inFlight < concurrency &&
-          currentIndex < total &&
-          !cancelRef.current
+          const index = currentIndex++;
+          inFlight++;
+
+          execute(items[index], index, extraData)
+            .then((res) => {
+              results.push({ item: items[index], result: res });
+            })
+            .catch((err) => {
+              results.push({ item: items[index], error: err });
+            })
+            .finally(() => {
+              inFlight--;
+              completed++;
+              const currentProgress = completed / total;
+              setProgress(currentProgress);
+              setCompleted(completed);
+              setResults([...results]);
+              onProgress?.(completed, total);
+
+              if (completed >= total) {
+                // 记录结束时间
+                setEndTime(new Date().getTime());
+                setStatus(
+                  cancelRef.current
+                    ? BatchExecutorStatus.CANCELLED
+                    : BatchExecutorStatus.COMPLETED,
+                );
+                resolve();
+              } else if (!cancelRef.current) {
+                runNext();
+              }
+            });
+
+          if (
+            inFlight < concurrency &&
+            currentIndex < total &&
+            !cancelRef.current
+          ) {
+            runNext();
+          }
+        };
+
+        // Start initial batch
+        for (
+          let i = 0;
+          i < Math.min(concurrency, total) && !cancelRef.current;
+          i++
         ) {
           runNext();
         }
-      };
 
-      // Start initial batch
-      for (
-        let i = 0;
-        i < Math.min(concurrency, total) && !cancelRef.current;
-        i++
-      ) {
-        runNext();
-      }
+        // Handle empty items case
+        if (total === 0) {
+          setEndTime(new Date().getTime());
+          setStatus(BatchExecutorStatus.COMPLETED);
+          resolve();
+        }
+      });
+    },
+    [items, execute, concurrency, onProgress, status],
+  );
 
-      // Handle empty items case
-      if (total === 0) {
-        setStatus(BatchExecutorStatus.COMPLETED);
-        resolve();
-      }
-    });
-  }, [items, execute, concurrency, onProgress, status]);
-
-  return { start, cancel, reset, results, status, progress, completed, total };
+  return {
+    start,
+    cancel,
+    reset,
+    results,
+    status,
+    progress,
+    completed,
+    total,
+    startTime,
+    endTime,
+  };
 }

@@ -8,7 +8,7 @@ import {
   updateDeviceSalesOrder,
   outboundDeviceAction,
 } from "@/app/(admin)/stock/action";
-import type { StatusItem, SyncStatus } from "@/components/batch-action-modal";
+import type { StatusItem, SyncStatus } from "@/components/batch-executor";
 
 // 定义订单数据结构
 export interface OrderData {
