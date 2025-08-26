@@ -4,7 +4,7 @@ import { UploadIcon, Check, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-import { BatchActionModal } from "@/components/batch-action-modal";
+import { BatchTable } from "@/components/batch-executor";
 import { ControlledSelect } from "@/components/forms/select";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,7 +16,7 @@ import {
 import { stockTxnOutboundTypeUiList } from "@/features/stock";
 
 import { columns } from "./modal-table-columns";
-import { type OrderData, useOrderSyncDrawer } from "./use-order-sync-drawer";
+import { useOrderSyncDrawer } from "./use-order-sync-drawer";
 
 interface OrderSyncDrawerProps {
   isOpen: boolean;
@@ -155,12 +155,12 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
         </SheetContent>
       </Sheet>
 
-      <BatchActionModal<OrderData>
+      <BatchTable
         columns={columns}
-        isOpen={showModal}
+        open={showModal}
         onClose={handleModalClose}
-        processItem={processItemLogic}
-        rawData={parsedData}
+        execute={processItemLogic}
+        items={parsedData}
         title="零售数据同步"
       />
     </>

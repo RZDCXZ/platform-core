@@ -6,7 +6,7 @@ import { useState } from "react";
 import { FormProvider } from "react-hook-form";
 
 import { useStockItem } from "@/app/(admin)/stock/items/use-stock-item";
-import { BatchActionModal } from "@/components/batch-action-modal";
+import { BatchTable } from "@/components/batch-executor";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,8 +27,6 @@ import { stockTxnOutboundTypeUiList } from "@/features/stock";
 
 import { updateStockStatusColumns } from "./update-stock-status.columns";
 import { useUpdateStockStatus } from "./use-update-stock-status";
-
-import type { UpdateStockStatusDto } from "./use-update-stock-status";
 
 export function UpdateStockStatus() {
   const [open, setOpen] = useState(false);
@@ -179,14 +177,14 @@ export function UpdateStockStatus() {
           </FormProvider>
         </SheetContent>
       </Sheet>
-      <BatchActionModal<UpdateStockStatusDto>
+      <BatchTable
         columns={updateStockStatusColumns}
-        isOpen={showProcess}
+        open={showProcess}
         onClose={() => {
           setShowProcess(false);
         }}
-        processItem={handleUpdateStatus}
-        rawData={updateDtos}
+        execute={handleUpdateStatus}
+        items={updateDtos}
         title={`设备${statusToUpdate?.actionText}`}
       />
     </>

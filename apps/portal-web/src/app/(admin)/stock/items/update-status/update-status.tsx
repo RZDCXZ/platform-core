@@ -4,7 +4,7 @@ import { Check, SquarePen, X } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
-import { BatchActionModal } from "@/components/batch-action-modal";
+import { BatchTable } from "@/components/batch-executor";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -23,8 +23,6 @@ import { deviceStatusUiList } from "@/features/device";
 
 import { updateStatusColumns } from "./update-status.columns";
 import { useUpdateStatus } from "./use-update-status";
-
-import type { UpdateStatusDto } from "./use-update-status";
 
 export function UpdateStatus() {
   const [open, setOpen] = useState(false);
@@ -137,14 +135,14 @@ export function UpdateStatus() {
           </div>
         </SheetContent>
       </Sheet>
-      <BatchActionModal<UpdateStatusDto>
+      <BatchTable
         columns={updateStatusColumns}
-        isOpen={showProcess}
+        open={showProcess}
         onClose={() => {
           setShowProcess(false);
         }}
-        processItem={handleUpdateStatus}
-        rawData={updateDtos}
+        execute={handleUpdateStatus}
+        items={updateDtos}
         title={`修改销售状态: ${statusToUpdate?.text}`}
       />
     </>
