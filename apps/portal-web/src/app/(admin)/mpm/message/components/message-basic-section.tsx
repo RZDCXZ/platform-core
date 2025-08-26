@@ -54,7 +54,8 @@ export function MessageBasicSection<
         name={"tags" as Path<TFieldValues>}
         control={control}
         projectId={projectId}
-        classNames="h-9 border-border border-[0.5px] py-2 text-sm"
+        maxTagCount={999}
+        classNames="min-h-9 border-border border-[0.5px] py-2 text-sm"
       />
       <FormDatePicker
         label="过期时间"
@@ -63,6 +64,9 @@ export function MessageBasicSection<
         control={control}
         allowClear={true}
         showTime={true}
+        classNames={{
+          wrapper: "h-9 border-border border-[0.5px] py-2 text-sm",
+        }}
       />
       <FormCombobox
         label="收件人"
