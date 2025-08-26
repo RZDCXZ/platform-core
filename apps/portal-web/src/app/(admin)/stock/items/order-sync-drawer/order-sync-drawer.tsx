@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { BatchTable } from "@/components/batch-executor";
-import { ControlledSelect } from "@/components/forms/select";
+import { ControlledCombobox } from "@/components/forms/combobox";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -74,10 +74,9 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
               <form className="flex flex-col gap-4 px-4 pt-5">
                 <div className="flex flex-col gap-2">
                   <div className="text-foreground/60">类型</div>
-                  <ControlledSelect
-                    className="bg-muted"
-                    isDisabled
-                    name="type"
+                  <ControlledCombobox
+                    classNames="bg-muted"
+                    disabled
                     options={selectOptions}
                     value="RETAIL"
                   />
