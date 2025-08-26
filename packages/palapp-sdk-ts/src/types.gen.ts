@@ -342,37 +342,9 @@ export type PalAppCharacter = {
      */
     age?: number;
     /**
-     * 动画师
-     */
-    animator: (Person);
-    /**
-     * 头像
-     */
-    avatar: string;
-    /**
-     * 主题颜色
-     */
-    bgColor: string;
-    /**
-     * 设计师
-     */
-    designer: (Person);
-    /**
-     * 角色介绍
-     */
-    intro: string;
-    /**
      * 角色名称
      */
     name: string;
-    /**
-     * 肖像图的 URL
-     */
-    portraitPhotoUrl: string;
-    /**
-     * 提示语
-     */
-    prompt: string;
     /**
      * 背景故事
      */
@@ -405,6 +377,14 @@ export type PalAppCharacter = {
      * 角色提示词
      */
     characterPrompts?: (CharacterPrompts);
+    /**
+     * 动画师
+     */
+    animator: (Person);
+    /**
+     * 设计师
+     */
+    designer: (Person);
     type: CharacterType;
     gender?: Gender;
     /**
@@ -431,6 +411,26 @@ export type PalAppCharacter = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 头像
+     */
+    avatar: string;
+    /**
+     * 主题颜色
+     */
+    bgColor: string;
+    /**
+     * 角色介绍
+     */
+    intro: string;
+    /**
+     * 肖像图的 URL
+     */
+    portraitPhotoUrl: string;
+    /**
+     * 提示语
+     */
+    prompt: string;
     /**
      * 声音资源
      */

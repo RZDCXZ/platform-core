@@ -1,5 +1,5 @@
 {
-  "hash": "9412ae3d86d6ecfbef5cc3eabe0aaf767e879e13421b2b73994f2a0835c2f8a0",
+  "hash": "97c9127af10b3c4f3baa25e556b7178bcc549cd00bea2b1d1e195cf838d374d9",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -7367,23 +7367,6 @@
           "PRESET"
         ]
       },
-      "Person": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "姓名"
-          },
-          "avatar": {
-            "type": "string",
-            "description": "头像"
-          }
-        },
-        "required": [
-          "name",
-          "avatar"
-        ]
-      },
       "Asset": {
         "type": "object",
         "properties": {
@@ -7495,6 +7478,23 @@
             "description": "电量低提示词"
           }
         }
+      },
+      "Person": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "姓名"
+          },
+          "avatar": {
+            "type": "string",
+            "description": "头像"
+          }
+        },
+        "required": [
+          "name",
+          "avatar"
+        ]
       },
       "Gender": {
         "type": "string",
@@ -7639,46 +7639,9 @@
             "type": "number",
             "description": "年龄"
           },
-          "animator": {
-            "description": "动画师",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Person"
-              }
-            ]
-          },
-          "avatar": {
-            "type": "string",
-            "description": "头像"
-          },
-          "bgColor": {
-            "type": "string",
-            "description": "主题颜色",
-            "example": "#ffffff"
-          },
-          "designer": {
-            "description": "设计师",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Person"
-              }
-            ]
-          },
-          "intro": {
-            "type": "string",
-            "description": "角色介绍"
-          },
           "name": {
             "type": "string",
             "description": "角色名称"
-          },
-          "portraitPhotoUrl": {
-            "type": "string",
-            "description": "肖像图的 URL"
-          },
-          "prompt": {
-            "type": "string",
-            "description": "提示语"
           },
           "story": {
             "type": "string",
@@ -7724,6 +7687,22 @@
               }
             ]
           },
+          "animator": {
+            "description": "动画师",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Person"
+              }
+            ]
+          },
+          "designer": {
+            "description": "设计师",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Person"
+              }
+            ]
+          },
           "type": {
             "$ref": "#/components/schemas/CharacterType"
           },
@@ -7759,6 +7738,26 @@
             "type": "string",
             "description": "Entity updated by who"
           },
+          "avatar": {
+            "type": "string",
+            "description": "头像"
+          },
+          "bgColor": {
+            "type": "string",
+            "description": "主题颜色"
+          },
+          "intro": {
+            "type": "string",
+            "description": "角色介绍"
+          },
+          "portraitPhotoUrl": {
+            "type": "string",
+            "description": "肖像图的 URL"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "提示语"
+          },
           "voice": {
             "description": "声音资源",
             "allOf": [
@@ -7769,17 +7768,17 @@
           }
         },
         "required": [
-          "animator",
-          "avatar",
-          "bgColor",
-          "designer",
-          "intro",
           "name",
-          "portraitPhotoUrl",
-          "prompt",
+          "animator",
+          "designer",
           "type",
           "tags",
-          "id"
+          "id",
+          "avatar",
+          "bgColor",
+          "intro",
+          "portraitPhotoUrl",
+          "prompt"
         ]
       },
       "PalAppVdPermissionType": {
