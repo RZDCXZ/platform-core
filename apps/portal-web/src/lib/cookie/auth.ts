@@ -4,10 +4,13 @@ import { cookies } from "next/headers";
 
 const cookieKey = "__HAIVIVI_PORTAL__AUTHENTICATED__";
 
-export const updateAuthCookie = async (
-  data: { token: string },
-  expires: Date,
-) => {
+interface AuthCookie {
+  token: string;
+  sessionKey: string;
+  tokenExpireAt: Date;
+}
+
+export const updateAuthCookie = async (data: AuthCookie, expires: Date) => {
   if (!data) {
     (await cookies()).delete(cookieKey);
     return;
@@ -23,9 +26,7 @@ export const clearAuthCookie = async () => {
   (await cookies()).delete(cookieKey);
 };
 
-export const getAuthCookie = async (): Promise<
-  { token: string; roles: string[] } | undefined
-> => {
+export const getAuthCookie = async (): Promise<AuthCookie | undefined> => {
   const authCookie = (await cookies()).get(cookieKey);
   if (authCookie) {
     return JSON.parse(authCookie.value);

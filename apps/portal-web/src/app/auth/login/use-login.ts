@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -8,6 +9,7 @@ import { z } from "zod";
 import { getPartnerByScope } from "@/app/action";
 import { useAuthContext } from "@/contexts/auth";
 import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/route";
 
 const useLogin = () => {
   const { login, logout, getLoginNsKeyByEmailDomain } = useAuthContext();
@@ -15,6 +17,8 @@ const useLogin = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [loginFailed, setLoginFailed] = useState(false);
   const [partnerNotFound, setPartnerNotFound] = useState(false);
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
   const loginSchema = z.object({
     email: z.string().min(1, "请输入邮箱地址").email("邮箱地址格式不正确"),
@@ -38,7 +42,6 @@ const useLogin = () => {
   const setErrors = (errors: Record<string, string>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
     Object.entries(errors).forEach(([key, value]: any[]) => {
-
       setError(key, { message: value });
     });
   };
@@ -74,7 +77,7 @@ const useLogin = () => {
       // 所有验证都通过
       toaster.success("登录成功，正在跳转页面");
       // Handle redirection in redirect-if-authed wrapper
-
+      router.replace(searchParams.get("redirectTo") ?? routes.home.index.path);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The error type from the catch block is unknown, so we use 'any' to handle it.
     } catch (e: any) {
       // toaster.error("服务器错误，请联系管理员");
