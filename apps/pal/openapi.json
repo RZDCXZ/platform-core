@@ -21628,6 +21628,22 @@
           "PRESET"
         ]
       },
+      "Person": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "姓名"
+          },
+          "avatar": {
+            "type": "string",
+            "description": "头像"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
       "Asset": {
         "type": "object",
         "properties": {
@@ -21740,21 +21756,6 @@
           }
         }
       },
-      "Person": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "avatar": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "name",
-          "avatar"
-        ]
-      },
       "CreateCharacterDto": {
         "type": "object",
         "properties": {
@@ -21765,8 +21766,37 @@
             "type": "number",
             "description": "年龄"
           },
+          "animator": {
+            "description": "动画师",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Person"
+              }
+            ]
+          },
+          "avatar": {
+            "type": "string",
+            "description": "头像"
+          },
+          "bgColor": {
+            "type": "string",
+            "description": "主题颜色",
+            "example": "#ffffff"
+          },
+          "designer": {
+            "description": "设计师",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Person"
+              }
+            ]
+          },
           "gender": {
             "$ref": "#/components/schemas/Gender"
+          },
+          "intro": {
+            "type": "string",
+            "description": "角色介绍"
           },
           "name": {
             "type": "string",
@@ -21775,6 +21805,14 @@
           "parameter": {
             "type": "string",
             "description": "参数"
+          },
+          "portraitPhotoUrl": {
+            "type": "string",
+            "description": "肖像图的 URL"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "提示语"
           },
           "story": {
             "type": "string",
@@ -21823,42 +21861,6 @@
                 "$ref": "#/components/schemas/CharacterPrompts"
               }
             ]
-          },
-          "animator": {
-            "description": "动画师",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Person"
-              }
-            ]
-          },
-          "designer": {
-            "description": "设计师",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Person"
-              }
-            ]
-          },
-          "avatar": {
-            "type": "string",
-            "description": "头像"
-          },
-          "bgColor": {
-            "type": "string",
-            "description": "主题颜色"
-          },
-          "intro": {
-            "type": "string",
-            "description": "角色介绍"
-          },
-          "portraitPhotoUrl": {
-            "type": "string",
-            "description": "肖像图的 URL"
-          },
-          "prompt": {
-            "type": "string",
-            "description": "提示语"
           },
           "tagIds": {
             "description": "标签",
@@ -22311,14 +22313,7 @@
         },
         "required": [
           "type",
-          "animator",
-          "avatar",
-          "bgColor",
-          "designer",
-          "intro",
           "name",
-          "portraitPhotoUrl",
-          "prompt",
           "id"
         ]
       },
@@ -22332,8 +22327,37 @@
             "type": "number",
             "description": "年龄"
           },
+          "animator": {
+            "description": "动画师",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Person"
+              }
+            ]
+          },
+          "avatar": {
+            "type": "string",
+            "description": "头像"
+          },
+          "bgColor": {
+            "type": "string",
+            "description": "主题颜色",
+            "example": "#ffffff"
+          },
+          "designer": {
+            "description": "设计师",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Person"
+              }
+            ]
+          },
           "gender": {
             "$ref": "#/components/schemas/Gender"
+          },
+          "intro": {
+            "type": "string",
+            "description": "角色介绍"
           },
           "name": {
             "type": "string",
@@ -22342,6 +22366,14 @@
           "parameter": {
             "type": "string",
             "description": "参数"
+          },
+          "portraitPhotoUrl": {
+            "type": "string",
+            "description": "肖像图的 URL"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "提示语"
           },
           "story": {
             "type": "string",
@@ -22391,22 +22423,6 @@
               }
             ]
           },
-          "animator": {
-            "description": "动画师",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Person"
-              }
-            ]
-          },
-          "designer": {
-            "description": "设计师",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Person"
-              }
-            ]
-          },
           "designer.name": {
             "type": "string",
             "description": "设计者姓名"
@@ -22422,26 +22438,6 @@
           "animator.avatar": {
             "type": "string",
             "description": "动画作者头像"
-          },
-          "avatar": {
-            "type": "string",
-            "description": "头像"
-          },
-          "bgColor": {
-            "type": "string",
-            "description": "主题颜色"
-          },
-          "intro": {
-            "type": "string",
-            "description": "角色介绍"
-          },
-          "portraitPhotoUrl": {
-            "type": "string",
-            "description": "肖像图的 URL"
-          },
-          "prompt": {
-            "type": "string",
-            "description": "提示语"
           },
           "tagIds": {
             "description": "标签",

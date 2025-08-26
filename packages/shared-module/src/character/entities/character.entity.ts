@@ -53,27 +53,27 @@ export class CharacterBaseDoc {
   /**
    * 动画师
    */
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({
     type: Person,
     description: "动画师",
-    required: true,
+    required: false,
   })
   @Prop({ type: Person })
-  animator!: Person;
+  animator?: Person;
 
   /**
    * 头像
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @ApiProperty({
     type: String,
     description: "头像",
-    required: true,
+    required: false,
   })
   @Prop()
-  avatar!: string;
+  avatar?: string;
 
   /**
    * 主题颜色
@@ -82,28 +82,28 @@ export class CharacterBaseDoc {
    *
    * @example #ffffff
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsHexColor()
   @ApiProperty({
     type: String,
     description: "主题颜色",
-    required: true,
+    required: false,
     example: "#ffffff",
   })
   @Prop()
-  bgColor!: string;
+  bgColor?: string;
 
   /**
    * 设计师
    */
-  @IsNotEmpty()
+  @IsOptional()
   @ApiProperty({
     type: Person,
     description: "设计师",
-    required: true,
+    required: false,
   })
   @Prop({ type: Person })
-  designer!: Person;
+  designer?: Person;
 
   /**
    * 使用设备数量
@@ -140,15 +140,15 @@ export class CharacterBaseDoc {
   /**
    * 角色介绍
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @ApiProperty({
     type: String,
     description: "角色介绍",
-    required: true,
+    required: false,
   })
   @Prop()
-  intro!: string;
+  intro?: string;
 
   /**
    * 角色名称
@@ -179,28 +179,28 @@ export class CharacterBaseDoc {
   /**
    * 肖像图的 URL
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @ApiProperty({
     type: String,
     description: "肖像图的 URL",
-    required: true,
+    required: false,
   })
   @Prop()
-  portraitPhotoUrl!: string;
+  portraitPhotoUrl?: string;
 
   /**
    * 提示语
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @ApiProperty({
     type: String,
     description: "提示语",
-    required: true,
+    required: false,
   })
   @Prop()
-  prompt!: string;
+  prompt?: string;
 
   /**
    * 背景故事
