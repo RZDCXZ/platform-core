@@ -22,7 +22,6 @@ export const useStockItemColumns = () => {
   return [
     columnHelper.accessor("sn", {
       header: "设备 SN",
-      size: 184,
       meta: {
         fixed: "left",
       },
@@ -32,6 +31,7 @@ export const useStockItemColumns = () => {
       {
         id: "abnormalStates",
         header: "异常状态",
+        maxSize: 400,
         cell: ({ row }) => (
           <SmartTagList
             tags={(row.original.abnormalStates || []).map((item, index) => ({
@@ -58,12 +58,10 @@ export const useStockItemColumns = () => {
     }),
     columnHelper.accessor("mfrWeek", {
       header: "生产批次",
-      size: 88,
     }),
     columnHelper.accessor((row) => toDeviceStatusText(row.status), {
       id: "saleStatus",
       header: "销售状态",
-      size: 88,
     }),
     columnHelper.accessor(
       (row) =>
@@ -73,12 +71,15 @@ export const useStockItemColumns = () => {
       {
         id: "stockStatus",
         header: "库存状态",
-        size: 88,
       },
     ),
     columnHelper.accessor((row) => row.stockState?.reseller?.name, {
       id: "reseller",
       header: "经销商",
+      maxSize: 300,
+      meta: {
+        ellipsis: true,
+      },
     }),
     columnHelper.accessor(
       (row) =>
@@ -87,7 +88,6 @@ export const useStockItemColumns = () => {
         id: "stockState.updateAt",
         header: "库存状态更新时间",
         enableSorting: true,
-        size: 176,
       },
     ),
     columnHelper.accessor(
@@ -96,16 +96,18 @@ export const useStockItemColumns = () => {
         id: "statusUpdateAt",
         header: "销售状态更新时间",
         enableSorting: true,
-        size: 176,
       },
     ),
     columnHelper.accessor("activateIp", {
       header: "激活 IP",
-      size: 160,
     }),
     columnHelper.accessor((row) => row.salesOrderNo?.join(","), {
       id: "salesOrderNo",
       header: "订单号",
+      maxSize: 300,
+      meta: {
+        ellipsis: true,
+      },
     }),
   ];
 };
