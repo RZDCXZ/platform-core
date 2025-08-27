@@ -11917,6 +11917,27 @@ export type ListPodMembersResponse = (Array<PodMember>);
 
 export type ListPodMembersError = unknown;
 
+export type GetRecentInviteListData = {
+    query: {
+        /**
+         * 返回数量限制
+         */
+        _limit?: number;
+        /**
+         * 邀请者的虚拟设备 ID
+         */
+        inviterId: string;
+        /**
+         * Pod ID
+         */
+        podId: string;
+    };
+};
+
+export type GetRecentInviteListResponse = (Array<PodMember>);
+
+export type GetRecentInviteListError = unknown;
+
 export type GetPodMemberData = {
     path: {
         memberId: string;
@@ -14127,6 +14148,15 @@ export const CreatePodMemberResponseTransformer: CreatePodMemberResponseTransfor
 export type ListPodMembersResponseTransformer = (data: any) => Promise<ListPodMembersResponse>;
 
 export const ListPodMembersResponseTransformer: ListPodMembersResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PodMemberModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetRecentInviteListResponseTransformer = (data: any) => Promise<GetRecentInviteListResponse>;
+
+export const GetRecentInviteListResponseTransformer: GetRecentInviteListResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
         data.forEach(PodMemberModelResponseTransformer);
     }

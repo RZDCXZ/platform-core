@@ -26,6 +26,7 @@ import { errCodes } from "src/common";
 
 import { CreatePodMemberDto } from "./dto/create-pod-member.dto";
 import { ListPodMemberQuery } from "./dto/list-pod-member.dto";
+import { RecentInviteListQuery } from "./dto/recent-invite-list.dto";
 import { UpdatePodMemberDto } from "./dto/update-pod-member.dto";
 import { PodMember } from "./entities/pod-member.entity";
 import { PodMemberService } from "./pod-member.service";
@@ -70,6 +71,19 @@ export class PodMemberController {
     }
 
     return data;
+  }
+
+  /**
+   * Get recent invite list
+   */
+  @ApiOperation({ operationId: "getRecentInviteList" })
+  @ApiOkResponse({
+    description: "Recent invited members.",
+    type: [PodMember],
+  })
+  @Get("@recentInviteList")
+  async getRecentInviteList(@Query() query: RecentInviteListQuery) {
+    return await this.podMemberService.getRecentInviteList(query);
   }
 
   /**

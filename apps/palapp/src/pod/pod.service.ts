@@ -20,6 +20,7 @@ import {
   updateVirtualDevice,
   getChatTopic,
   ListPodMembersData,
+  getRecentInviteList,
 } from "@haivivi/pal-sdk-ts-fetch";
 import {
   Injectable,
@@ -707,14 +708,11 @@ export class PodService {
   ) {
     const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
 
-    // 查询该邀请者邀请的成员列表（status = JOINED，最近20条）
-    const { data: recentInvitedMembers } = await listPodMembers({
+    const { data: recentInvitedMembers } = await getRecentInviteList({
       query: {
         podId: pod.id,
         inviterId: virtualDeviceId,
-        status: [MemberStatusEnum.JOINED],
         _limit: 20,
-        _sort: "-updateAt",
       },
     });
 

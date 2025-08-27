@@ -4,7 +4,7 @@ import {
   PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { Model } from "mongoose";
+import { Model, Types } from "mongoose";
 
 import { errCodes } from "src/common";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
@@ -13,6 +13,7 @@ import { VirtualDeviceService } from "src/virtual-device";
 
 import { CreatePodMemberDto } from "./dto/create-pod-member.dto";
 import { ListPodMemberQuery } from "./dto/list-pod-member.dto";
+import { RecentInviteListQuery } from "./dto/recent-invite-list.dto";
 import { UpdatePodMemberDto } from "./dto/update-pod-member.dto";
 import {
   ApprovalStatus,
@@ -310,5 +311,66 @@ export class PodMemberService {
 
     member.podStatus = ApprovalStatus.REJECTED;
     return this.handleApproval(member);
+  }
+
+  /**
+   * 获取最近邀请的成员列表
+   * 排除指定 pod 中的成员，按虚拟设备去重
+   */
+  async getRecentInviteList(
+    query: RecentInviteListQuery,
+  ): Promise<PodMemberDocument[]> {
+    const { podId, inviterId, _limit = 20 } = query;
+
+    // 转换 ID 为 ObjectId
+    const podObjectId = new Types.ObjectId(podId);
+    const inviterObjectId = new Types.ObjectId(inviterId);
+
+    // 步骤1: 获取指定 pod 的所有成员的 virtualDeviceId
+    const podMembers = await this.podMemberModel
+      .find({ pod: podObjectId })
+      .select("virtualDevice")
+      .lean();
+
+    const excludeVirtualDeviceIds = podMembers.map(
+      (m) => new Types.ObjectId(m.virtualDevice.toString()),
+    );
+
+    // 步骤2: 查询该邀请者邀请的成员
+    // - 邀请者是 inviterId
+    // - 状态为 JOINED
+    // - 排除已在 pod 中的虚拟设备
+    // - 按 virtualDevice 去重（使用聚合管道）
+    const recentInvites = await this.podMemberModel.aggregate([
+      {
+        $match: {
+          inviter: inviterObjectId,
+          status: MemberStatus.JOINED,
+          virtualDevice: { $nin: excludeVirtualDeviceIds },
+        },
+      },
+      {
+        $sort: { joinAt: -1 }, // 先按加入时间排序
+      },
+      {
+        $group: {
+          _id: "$virtualDevice", // 按 virtualDevice 分组去重
+          doc: { $first: "$$ROOT" }, // 取每组的第一个（最新的）
+        },
+      },
+      {
+        $replaceRoot: { newRoot: "$doc" }, // 恢复原始文档结构
+      },
+      {
+        $limit: _limit,
+      },
+    ]);
+
+    // 填充关联数据
+    return this.podMemberModel.populate(recentInvites, [
+      { path: "pod" },
+      { path: "virtualDevice" },
+      { path: "inviter" },
+    ]);
   }
 }

@@ -1,5 +1,5 @@
 {
-  "hash": "28682e9ce1bc702ceab76fd76e0ab019c651a9e1dd0cbbb4690ba43bcc7f5255",
+  "hash": "bba5e0001dc58b8dc14fa02a6ab2b41eb040a83b76053df041877df129423226",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -19109,6 +19109,66 @@
         "responses": {
           "200": {
             "description": "A paged array of pod member.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PodMember"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "pod-members"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/pod-members/@recentInviteList": {
+      "get": {
+        "operationId": "getRecentInviteList",
+        "summary": "",
+        "description": "Get recent invite list",
+        "parameters": [
+          {
+            "name": "podId",
+            "required": true,
+            "in": "query",
+            "description": "Pod ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inviterId",
+            "required": true,
+            "in": "query",
+            "description": "邀请者的虚拟设备 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "返回数量限制",
+            "schema": {
+              "default": 20,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recent invited members.",
             "content": {
               "application/json": {
                 "schema": {
