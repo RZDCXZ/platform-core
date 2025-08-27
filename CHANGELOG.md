@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.55.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.55.0...platform-core-v1.55.1) (2025-08-27)
+
+
+### Bug Fixes
+
+* **auth:** update dialingPrefix ([979aaa9](https://github.com/haivivi/platform-core/commit/979aaa97a803ec1a1b9feda49793c521d951ab4a))
+
 ## [1.55.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.54.1...platform-core-v1.55.0) (2025-08-26)
 
 
