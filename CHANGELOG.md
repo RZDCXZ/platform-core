@@ -1,5 +1,51 @@
 # Changelog
 
+## [1.55.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.54.1...platform-core-v1.55.0) (2025-08-26)
+
+
+### Features
+
+* [pal] 实现播客的开放时间查询 ([#943](https://github.com/haivivi/platform-core/issues/943)) ([3571359](https://github.com/haivivi/platform-core/commit/35713593854ecd14b0d27e46603deb4c38630062))
+* [palapp] pod查询列表接口调整 ([#961](https://github.com/haivivi/platform-core/issues/961)) ([2c62695](https://github.com/haivivi/platform-core/commit/2c6269568a96e1226c4289c8a832bcc18a165315))
+* [palapp] 实现切换播客模式和查询详情接口 ([#962](https://github.com/haivivi/platform-core/issues/962)) ([7bf4485](https://github.com/haivivi/platform-core/commit/7bf44856f0c0ecb96f392bbe1b91640dedf7dc5a))
+* [palapp] 实现查询播客列表接口 ([#959](https://github.com/haivivi/platform-core/issues/959)) ([4ee9808](https://github.com/haivivi/platform-core/commit/4ee98083f57b223032124b9d2aa07ebf183fb09d))
+* milestone v24 ([#783](https://github.com/haivivi/platform-core/issues/783)) ([a1bd78c](https://github.com/haivivi/platform-core/commit/a1bd78c159c602242c6e111051032cdb8d45d547))
+* **palapp:** 调整pod查询接口、修复删除成员的bug ([#1003](https://github.com/haivivi/platform-core/issues/1003)) ([aa6964a](https://github.com/haivivi/platform-core/commit/aa6964ae15c1d61e63cd6bf80a2fbb386ac8a989))
+* 下载文件失败的提示 ([#1015](https://github.com/haivivi/platform-core/issues/1015)) ([f891f4c](https://github.com/haivivi/platform-core/commit/f891f4ce4302cd0aa9c73ee9f367f1561e0aeb33))
+* 优化 eslint 和 prettier ([#973](https://github.com/haivivi/platform-core/issues/973)) ([bf1b13b](https://github.com/haivivi/platform-core/commit/bf1b13b762f98daadcc7d3df52dadf473ae68ec2))
+* 实现播客的增删改查接口 ([#939](https://github.com/haivivi/platform-core/issues/939)) ([6c15505](https://github.com/haivivi/platform-core/commit/6c1550532da8bf6818e28f0aa1be094f1677bcce))
+* 实现播客的访问策略 ([#948](https://github.com/haivivi/platform-core/issues/948)) ([63101ba](https://github.com/haivivi/platform-core/commit/63101ba02b3b37e23880c600e7be4945a67ee2f6))
+* 将「设备入网管理」app的角色权限名称改为dlm ([#956](https://github.com/haivivi/platform-core/issues/956)) ([0be3253](https://github.com/haivivi/platform-core/commit/0be32534bbb5af061dfa2673f678429ae5bf4caf))
+* 库存管理-库存设备的导出 ([#976](https://github.com/haivivi/platform-core/issues/976)) ([2f3362c](https://github.com/haivivi/platform-core/commit/2f3362cf3baa93f0d145edf38142335ec393cc80))
+* 手动同步时，删除资源不存在的accesspolicy/resourpolicy ([#957](https://github.com/haivivi/platform-core/issues/957)) ([c6dd8f8](https://github.com/haivivi/platform-core/commit/c6dd8f8152b4c90719a9ff7cf614eff3d13ded91))
+* 按用户身份存储接口数据 ([#1000](https://github.com/haivivi/platform-core/issues/1000)) ([0366f36](https://github.com/haivivi/platform-core/commit/0366f36e48d79eb3e267e880c9febe2a25f4c11a))
+* 标签key的对齐 ([#1013](https://github.com/haivivi/platform-core/issues/1013)) ([ec3c0e7](https://github.com/haivivi/platform-core/commit/ec3c0e758235b3b85a44fa7ba2b730dc40dcfee0))
+* 泡泡屋接口调整、新增头像修改接口 ([#954](https://github.com/haivivi/platform-core/issues/954)) ([de526a7](https://github.com/haivivi/platform-core/commit/de526a7547c1cdfc3a4c61232984adda1ac86cb3))
+* 生产管理 生成失败后依然支持下载 ([#989](https://github.com/haivivi/platform-core/issues/989)) ([418c963](https://github.com/haivivi/platform-core/commit/418c963df2b463fd7eb0fcd5baff0189877107a0))
+* 资源新增 prompts 字段及接口支持 ([#930](https://github.com/haivivi/platform-core/issues/930)) ([f3b8595](https://github.com/haivivi/platform-core/commit/f3b85956329d192dfb6a442be0e775b99317d91b))
+* 重构播客的开放时间存储及查询 ([#951](https://github.com/haivivi/platform-core/issues/951)) ([499dd82](https://github.com/haivivi/platform-core/commit/499dd82e6ff5376587b705aa8974ee7e1a860dad))
+
+
+### Bug Fixes
+
+* [pal] 调整泡泡屋头像逻辑 ([#1004](https://github.com/haivivi/platform-core/issues/1004)) ([db0c62d](https://github.com/haivivi/platform-core/commit/db0c62d8364daf575c607caa689abe88b9651601))
+* [palapp] 修复泡泡屋接口bug ([#955](https://github.com/haivivi/platform-core/issues/955)) ([3c095c5](https://github.com/haivivi/platform-core/commit/3c095c50001b189736cc0e4f1449f8e816330006))
+* portal 设置里新建 APP 时是否上架选项错误 ([#977](https://github.com/haivivi/platform-core/issues/977)) ([d126166](https://github.com/haivivi/platform-core/commit/d12616675b9c4f717103dd2eda1910a73931806d))
+* **portal-web:** change dlm page default page size to 20 ([b56bcbf](https://github.com/haivivi/platform-core/commit/b56bcbfd188d857fa6563abea3f92f940a885377))
+* **portal-web:** export total ([46f0669](https://github.com/haivivi/platform-core/commit/46f06693767038f309aa3d30dc9d0272f7f419cd))
+* **portal-web:** export total limit ([02fc808](https://github.com/haivivi/platform-core/commit/02fc8084ad8cbde947607b79517cd4419e3dcec5))
+* **portal-web:** search device gen record with sku ([380f8d0](https://github.com/haivivi/platform-core/commit/380f8d0a17ee83f756c778c048a9e7c17cedbcb0))
+* **portal-web:** show device gen record guarantee days ([2b80b65](https://github.com/haivivi/platform-core/commit/2b80b6559aa0bbe4c5b52d4a013cd895de064f06))
+* portal-资源库app默认显示50条 ([#952](https://github.com/haivivi/platform-core/issues/952)) ([c093a87](https://github.com/haivivi/platform-core/commit/c093a8728b9badf39b731882cb6aa6e7bef0d068))
+* remove id from DigitalContentsQuery ([3fe3cd3](https://github.com/haivivi/platform-core/commit/3fe3cd332aefc08ff9598639423253b3d68c4e43))
+* 信息检索-未高亮选中左侧的账号 ([#950](https://github.com/haivivi/platform-core/issues/950)) ([c38f48b](https://github.com/haivivi/platform-core/commit/c38f48b3866e8e668d25996ae1393526bc96110d))
+* 修复chat-topics和voices列表接口缓存导致的异常 ([#1020](https://github.com/haivivi/platform-core/issues/1020)) ([6d4a1c0](https://github.com/haivivi/platform-core/commit/6d4a1c0186ff8441b454183454f243dc3bcdc403))
+* 修复缓存导致header丢失的问题 ([#1022](https://github.com/haivivi/platform-core/issues/1022)) ([a492ebd](https://github.com/haivivi/platform-core/commit/a492ebd5c5b059bb254a22a166811eae2a10ad6b))
+* 修复重构导致的接口字段变化 ([#1030](https://github.com/haivivi/platform-core/issues/1030)) ([a62c06e](https://github.com/haivivi/platform-core/commit/a62c06ea35fdbfb3ff099eb3e33dde444429de1c))
+* 修复重构导致的接口字段变化 ([#1035](https://github.com/haivivi/platform-core/issues/1035)) ([6112786](https://github.com/haivivi/platform-core/commit/6112786c906d074be0baf6d5963ec4dce5d8891d))
+* 修正拖拽时排序错乱问题 ([#1012](https://github.com/haivivi/platform-core/issues/1012)) ([da69f0b](https://github.com/haivivi/platform-core/commit/da69f0b0e60e61fdab394dbeddd588d50d52c2aa))
+* 生产管理 随机生成重复的eid/sn后不应中断 ([#978](https://github.com/haivivi/platform-core/issues/978)) ([3049e10](https://github.com/haivivi/platform-core/commit/3049e10375148b7a26af98dcd093341dc4480dc7))
+
 ## [1.54.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.54.0...platform-core-v1.54.1) (2025-08-08)
 
 
