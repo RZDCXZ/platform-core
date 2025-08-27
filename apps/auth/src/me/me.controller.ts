@@ -735,6 +735,7 @@ export class MeController {
   ) {
     const me = await this.userService.findByIdWithPassword(req.user.subject);
     me.phone = updateDto.phone;
+    me.dialingPrefix = updateDto.dialingPrefix;
     await me.save();
     assertUser(me);
     return {
