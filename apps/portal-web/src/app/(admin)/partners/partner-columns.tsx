@@ -16,12 +16,15 @@ export const usePartnerColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "名称",
+      maxSize: 480,
     }),
     columnHelper.accessor("loginNsKey", {
       header: "登录命名空间",
+      maxSize: 480,
     }),
     columnHelper.accessor("loginEmailDomain", {
       header: "登录邮箱域",
+      maxSize: 480,
     }),
     columnHelper.display({
       id: "actions",
