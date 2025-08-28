@@ -51,10 +51,11 @@ export const useDcaColumns = () => {
     },
     [digitalContentDrafts, toaster],
   );
+
   const baseColumns = [
     columnHelper.accessor("title", {
       header: "数字内容名称",
-      size: 200,
+      maxSize: 480,
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="title"
@@ -63,22 +64,21 @@ export const useDcaColumns = () => {
           table={table}
           updateField={handleUpdateDigitalContentDraft}
           value={cell.getValue() || ""}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("audioTrackMetadata.title", {
       header: "文件名称",
-      cell: ({ cell }) => {
-        const fileName = cell.getValue();
-        return <div className="truncate">{fileName || ""}</div>;
-      },
+      maxSize: 480,
     }),
     columnHelper.accessor("audioTrackMetadata.author", {
       header: "作者",
-      cell: ({ cell }) => {
-        const author = cell.getValue();
-        return <div className="truncate">{author || ""}</div>;
-      },
+      maxSize: 480,
     }),
     columnHelper.accessor("type", {
       header: "类型",
@@ -105,6 +105,7 @@ export const useDcaColumns = () => {
         columnHelper.display({
           id: "assignToUser",
           header: "评审人",
+          maxSize: 480,
           cell: ({ row }) => {
             const assignToUser = row.original.assignToUser;
             return (
