@@ -92,10 +92,10 @@ export const useLicenseRecordColumns = () => {
       meta: {
         fixed: "left",
       },
-      size: 400,
+      maxSize: 480,
       cell: ({ row }) => (
         <div
-          className="text-primary inline-flex w-fit cursor-pointer underline"
+          className="text-primary  max-w-full  w-fit cursor-pointer overflow-hidden text-ellipsis underline"
           onClick={() => window.open(row.original.input, "_blank")}
         >
           {row.original.filename}
@@ -104,7 +104,6 @@ export const useLicenseRecordColumns = () => {
     }),
     columnHelper.accessor("status", {
       header: "导入状态",
-      size: 96,
       cell: ({ row }) => {
         const status = row.original.status;
         const statusText = status
@@ -122,7 +121,6 @@ export const useLicenseRecordColumns = () => {
       {
         id: "result",
         header: "绑定结果",
-        size: 200,
       },
     ),
     columnHelper.accessor(
@@ -131,14 +129,12 @@ export const useLicenseRecordColumns = () => {
         id: "createAt",
         header: "绑定时间",
         enableSorting: true,
-        size: 176,
       },
     ),
     ...(canDelete || canDownload
       ? [
           columnHelper.display({
             id: "action",
-            size: 76,
             meta: {
               fixed: "right",
             },

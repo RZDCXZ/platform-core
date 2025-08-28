@@ -26,20 +26,14 @@ export const useProductionColumns = () => {
     columnHelper.accessor((row) => row.mfr.mfrName, {
       id: "mfrName",
       header: "制造商",
-      minSize: 100,
-      maxSize: 200,
     }),
     columnHelper.accessor((row) => row.seller.sellerName, {
       id: "sellerName",
       header: "销售渠道",
-      minSize: 100,
-      maxSize: 200,
     }),
     columnHelper.accessor((row) => row.series.seriesName, {
       id: "seriesName",
       header: "设备系列",
-      minSize: 100,
-      maxSize: 200,
     }),
     columnHelper.accessor((row) => row.mfrWeek, {
       id: "mfrWeek",
@@ -48,19 +42,15 @@ export const useProductionColumns = () => {
     columnHelper.accessor((row) => skuProductMap[row.sku]?.name || row.sku, {
       id: "productName",
       header: "产品",
-      minSize: 100,
-      maxSize: 200,
+      maxSize: 480,
     }),
     columnHelper.accessor((row) => row.quantity, {
       id: "quantity",
       header: "生产数量",
-      minSize: 100,
-      maxSize: 200,
     }),
     columnHelper.accessor((row) => getDeviceGenRecordStatusText(row.status), {
       id: "status",
       header: "状态",
-      size: 96,
     }),
     columnHelper.accessor((row) => row?.guaranteeDays ?? "--", {
       id: "guaranteeDays",
@@ -79,7 +69,6 @@ export const useProductionColumns = () => {
           columnHelper.display({
             id: "actions",
             header: "操作",
-            size: 64,
             meta: { fixed: "right" },
             cell: ({ row }) => <ProductionActions record={row.original} />,
           }),
