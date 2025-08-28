@@ -65,7 +65,7 @@ export function Footer({ lang }: { lang: string }) {
             <div className="space-y-[15px]">
               <div>
                 <Link
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/product`}
                 >
                   {t`产品`}
@@ -73,7 +73,7 @@ export function Footer({ lang }: { lang: string }) {
               </div>
               <div>
                 <Link
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/application`}
                 >
                   {t`应用下载`}
@@ -81,7 +81,7 @@ export function Footer({ lang }: { lang: string }) {
               </div>
               <div>
                 <Link
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/support`}
                 >
                   {t`支持中心`}
@@ -92,7 +92,7 @@ export function Footer({ lang }: { lang: string }) {
             <div className="space-y-[15px]">
               <div>
                 <Link
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/about-us`}
                 >
                   {t`关于我们`}
@@ -100,7 +100,7 @@ export function Footer({ lang }: { lang: string }) {
               </div>
               <div>
                 <Link
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/contact-us`}
                 >
                   {t`联系我们`}
@@ -111,7 +111,7 @@ export function Footer({ lang }: { lang: string }) {
             <div className="space-y-[15px]">
               <div>
                 <Link
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/privacy-policy`}
                   target="_blank"
                 >
@@ -120,7 +120,7 @@ export function Footer({ lang }: { lang: string }) {
               </div>
               <div>
                 <Link
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/user-agreement`}
                   target="_blank"
                 >
@@ -260,7 +260,7 @@ export function FooterMobile({ lang }: { lang: string }) {
             <div className="flex flex-col items-start justify-start space-y-[4px]">
               <div>
                 <a
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/product`}
                 >
                   {t`产品`}
@@ -268,7 +268,7 @@ export function FooterMobile({ lang }: { lang: string }) {
               </div>
               <div>
                 <a
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/application`}
                 >
                   {t`应用下载`}
@@ -276,7 +276,7 @@ export function FooterMobile({ lang }: { lang: string }) {
               </div>
               <div>
                 <a
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/support`}
                 >
                   {t`支持中心`}
@@ -286,7 +286,7 @@ export function FooterMobile({ lang }: { lang: string }) {
             <div className="flex flex-col items-start justify-start space-y-[4px]">
               <div>
                 <a
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/about-us`}
                 >
                   {t`关于我们`}
@@ -294,7 +294,7 @@ export function FooterMobile({ lang }: { lang: string }) {
               </div>
               <div>
                 <a
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/contact-us`}
                 >
                   {t`联系我们`}
@@ -304,7 +304,7 @@ export function FooterMobile({ lang }: { lang: string }) {
             <div className="flex flex-col items-start justify-start space-y-[4px]">
               <div>
                 <a
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/privacy-policy`}
                   rel="noopener"
                   target="_blank"
@@ -314,7 +314,7 @@ export function FooterMobile({ lang }: { lang: string }) {
               </div>
               <div>
                 <a
-                  className="font-light text-white hover:text-[#201F52]!"
+                  className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
                   href={`/${lang}/user-agreement`}
                   rel="noopener"
                   target="_blank"
