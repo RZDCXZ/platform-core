@@ -15,7 +15,7 @@ export function DeliveryRecordSearchBar() {
     {
       label: "消息标题",
       name: "title_like",
-      width: 340,
+      width: 400,
       renderComponent: (
         <FormInput
           control={filterForm.control}
@@ -31,7 +31,7 @@ export function DeliveryRecordSearchBar() {
     {
       label: "标签",
       name: "tags",
-      width: 340,
+      width: 400,
       renderComponent: (
         <FormInput
           control={filterForm.control}
@@ -47,7 +47,7 @@ export function DeliveryRecordSearchBar() {
     {
       label: "状态",
       name: "status",
-      width: 340,
+      width: 400,
       renderComponent: (
         <FormDeliveryRecordStatusSelect
           multiple
@@ -62,9 +62,14 @@ export function DeliveryRecordSearchBar() {
     {
       label: "创建时间",
       name: "createAt",
-      width: 340,
+      width: 400,
       renderComponent: (
-        <FormDateRangePicker name="createAt" control={filterForm.control} />
+        <FormDateRangePicker
+          name="createAt"
+          showTime
+          classNames={searchFormInputClassName}
+          control={filterForm.control}
+        />
       ),
     },
     {
@@ -72,23 +77,38 @@ export function DeliveryRecordSearchBar() {
       name: "sendAt",
       width: 340,
       renderComponent: (
-        <FormDateRangePicker name="sendAt" control={filterForm.control} />
+        <FormDateRangePicker
+          name="sendAt"
+          showTime
+          classNames={searchFormInputClassName}
+          control={filterForm.control}
+        />
       ),
     },
     {
       label: "送达时间",
       name: "deliveredAt",
-      width: 340,
+      width: 400,
       renderComponent: (
-        <FormDateRangePicker name="deliveredAt" control={filterForm.control} />
+        <FormDateRangePicker
+          name="deliveredAt"
+          showTime
+          classNames={searchFormInputClassName}
+          control={filterForm.control}
+        />
       ),
     },
     {
       label: "阅读时间",
       name: "readAt",
-      width: 340,
+      width: 400,
       renderComponent: (
-        <FormDateRangePicker name="readAt" control={filterForm.control} />
+        <FormDateRangePicker
+          name="readAt"
+          showTime
+          classNames={searchFormInputClassName}
+          control={filterForm.control}
+        />
       ),
     },
   ];

@@ -15,7 +15,7 @@ export function MessageSearchBar() {
     {
       label: "消息标题",
       name: "title",
-      width: 340,
+      width: 400,
       renderComponent: (
         <FormInput
           control={filterForm.control}
@@ -31,7 +31,7 @@ export function MessageSearchBar() {
     {
       label: "标签",
       name: "tags",
-      width: 340,
+      width: 400,
       renderComponent: (
         <FormInput
           control={filterForm.control}
@@ -45,18 +45,20 @@ export function MessageSearchBar() {
     {
       label: "创建时间",
       name: "createAt",
-      width: 340,
+      width: 400,
       renderComponent: (
         <FormDateRangePicker
           name="createAt"
+          classNames={searchFormInputClassName}
           control={filterForm.control}
+          showTime
         />
       ),
     },
     {
       label: "状态",
       name: "messageStatus",
-      width: 340,
+      width: 400,
       renderComponent: (
         <FormMessageStatusSelect
           multiple

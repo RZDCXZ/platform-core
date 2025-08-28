@@ -42,8 +42,9 @@ export interface ControlledDatePickerProps {
   minDate?: Date;
   maxDate?: Date;
   showTime?: boolean;
+  showIcon?: boolean;
   classNames?: {
-    button?: string;
+    input?: string;
     popover?: string;
     calendar?: string;
     wrapper?: string;
@@ -63,6 +64,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
     minDate,
     maxDate,
     showTime = false,
+    showIcon = true,
     classNames,
     "aria-invalid": ariaInvalid,
   } = props;
@@ -161,7 +163,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
             className={cn(
               "flex h-full w-full justify-between px-3 font-normal shadow-none hover:bg-transparent",
               !value && "text-muted-foreground",
-              classNames?.button,
+              classNames?.input,
             )}
           >
             {getDisplayValue() ? (
@@ -178,7 +180,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
                 <X className="bg-foreground/10 size-4 cursor-pointer rounded-full opacity-60" />
               </div>
             ) : (
-              <CalendarIcon className="size-4 opacity-60" />
+              showIcon && <CalendarIcon className="size-4 opacity-60" />
             )}
           </Button>
         </PopoverTrigger>
@@ -220,6 +222,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
                   size="sm"
                   onClick={handleConfirm}
                   className="h-7 rounded-lg px-3 text-xs"
+                  disabled={!tempDate}
                 >
                   确认
                 </Button>
