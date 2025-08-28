@@ -135,6 +135,7 @@ const useHook = ({
   };
 
   const onTimeChange = (value: Date | null) => {
+    setCurrentTime(value);
     const datetime = value ? dayjs(value) : undefined;
     resetPagination();
 

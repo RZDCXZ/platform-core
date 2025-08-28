@@ -2309,9 +2309,6 @@ importers:
       react-color:
         specifier: ^2.19.3
         version: 2.19.3(react@19.1.0)
-      react-datepicker:
-        specifier: ^8.2.1
-        version: 8.3.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       react-day-picker:
         specifier: ^9.8.1
         version: 9.8.1(react@19.1.0)
