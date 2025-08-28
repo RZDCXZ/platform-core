@@ -27,15 +27,17 @@ export const useErpSyncColumns = () => {
     columnHelper.display({
       id: "inputFile",
       header: "同步表格",
+      maxSize: 480,
       meta: {
         fixed: "left",
       },
       cell: ({ row }) => (
         <div
-          className="text-primary inline-flex w-fit cursor-pointer underline"
+          className="text-primary w-fit max-w-full cursor-pointer overflow-hidden text-ellipsis underline"
           onClick={() =>
             downloadFile(row.original.filename, row.original.input)
           }
+          title={row.original.filename}
         >
           {row.original.filename}
         </div>
@@ -50,7 +52,6 @@ export const useErpSyncColumns = () => {
     ),
     columnHelper.accessor("status", {
       header: "导入状态",
-      size: 88,
       cell: ({ row }) => {
         const status = row.original.status;
         const statusText = status ? toERPSyncRecordStatusText(status) : "";
@@ -66,7 +67,6 @@ export const useErpSyncColumns = () => {
       {
         id: "result",
         header: "同步结果",
-        size: 200,
       },
     ),
     columnHelper.accessor(
@@ -75,12 +75,10 @@ export const useErpSyncColumns = () => {
         id: "createAt",
         header: "同步时间",
         enableSorting: true,
-        size: 176,
       },
     ),
     columnHelper.accessor("log", {
       header: "日志",
-      size: 88,
       cell: ({ row }) => {
         const log = row.original.log;
         return (
@@ -105,7 +103,6 @@ export const useErpSyncColumns = () => {
     }),
     columnHelper.display({
       id: "action",
-      size: 64,
       meta: {
         fixed: "right",
       },

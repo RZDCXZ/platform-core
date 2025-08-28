@@ -21,14 +21,13 @@ export const useResellerColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "经销商名",
+      maxSize: 480,
       meta: {
         fixed: "left",
       },
-      cell: ({ row }) => <pre>{row.original.name}</pre>,
     }),
     columnHelper.accessor("lastOutboundQty", {
       header: "最近出库数量",
-      size: 120,
     }),
     columnHelper.accessor(
       (row) => (row.lastOutboundAt ? ymdhms(row.lastOutboundAt) : "--"),
@@ -36,17 +35,14 @@ export const useResellerColumns = () => {
         id: "lastOutboundAt",
         header: "最近出库时间",
         enableSorting: true,
-        size: 176,
       },
     ),
     columnHelper.accessor("totalOutboundQty", {
       header: "总出库数量",
-      size: 104,
     }),
     columnHelper.display({
       id: "actions",
       header: "操作",
-      size: 104,
       meta: {
         fixed: "right",
       },

@@ -31,7 +31,7 @@ export const useStockItemColumns = () => {
       {
         id: "abnormalStates",
         header: "异常状态",
-        maxSize: 400,
+        maxSize: 480,
         cell: ({ row }) => (
           <SmartTagList
             tags={(row.original.abnormalStates || []).map((item, index) => ({
@@ -76,10 +76,7 @@ export const useStockItemColumns = () => {
     columnHelper.accessor((row) => row.stockState?.reseller?.name, {
       id: "reseller",
       header: "经销商",
-      maxSize: 300,
-      meta: {
-        ellipsis: true,
-      },
+      maxSize: 480,
     }),
     columnHelper.accessor(
       (row) =>
@@ -104,10 +101,7 @@ export const useStockItemColumns = () => {
     columnHelper.accessor((row) => row.salesOrderNo?.join(","), {
       id: "salesOrderNo",
       header: "订单号",
-      maxSize: 300,
-      meta: {
-        ellipsis: true,
-      },
+      maxSize: 480,
     }),
   ];
 };
