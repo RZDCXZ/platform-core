@@ -13,6 +13,11 @@ import {
   DescriptionTitle,
 } from "@/components/description";
 import { Badge } from "@/components/ui/badge";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { routes } from "@/lib/route";
 
 import { ContentCard } from "./content.card";
@@ -44,16 +49,22 @@ function UserInfoCard({ info }: { info?: AccountSearchUserInfoType }) {
             </DescriptionItem>
             <DescriptionItem label="拥有设备">
               {info.gears && info.gears.length ? (
-                <div>
+                <div className="flex flex-col gap-1">
                   {info.gears.map((gear) => (
-                    <Link
-                      key={gear.id}
-                      className="text-primary"
-                      href={routes.apps.snLookup.sn.baseInfo.path(gear.sn)}
-                      onClick={() => addSnHistory(gear.sn)}
-                    >
-                      {gear.sn}
-                    </Link>
+                    <Tooltip key={gear.id}>
+                      <TooltipTrigger asChild>
+                        <Link
+                          className="text-primary w-fit"
+                          href={routes.apps.snLookup.sn.baseInfo.path(gear.sn)}
+                          onClick={() => addSnHistory(gear.sn)}
+                        >
+                          {gear.sn}
+                        </Link>
+                      </TooltipTrigger>
+                      <TooltipContent align="end" sideOffset={-8}>
+                        查看设备信息
+                      </TooltipContent>
+                    </Tooltip>
                   ))}
                 </div>
               ) : (
@@ -62,7 +73,7 @@ function UserInfoCard({ info }: { info?: AccountSearchUserInfoType }) {
             </DescriptionItem>
             <DescriptionItem label="GTM标签">
               {info?.membership?.gtmLabels &&
-                info.membership.gtmLabels.length ? (
+              info.membership.gtmLabels.length ? (
                 <div className="flex flex-wrap items-center justify-start gap-2">
                   {info.membership.gtmLabels.map((label) => (
                     <Badge key={label} className="text-primary bg-primary/10">
