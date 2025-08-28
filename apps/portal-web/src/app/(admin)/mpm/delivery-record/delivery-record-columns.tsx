@@ -10,7 +10,6 @@ import {
   type TableAction,
 } from "@/components/data-table";
 import { SmartTagList } from "@/components/smart-tag-list";
-import { TextTruncate } from "@/components/text-truncate";
 import type { DeliveryRecord } from "@/features/delivery-record";
 import {
   toChannelTypeText,
@@ -24,18 +23,14 @@ export const useDeliveryRecordColumns = () => {
   return [
     columnHelper.accessor("message.title", {
       header: "消息标题",
-      size: 268,
+      maxSize: 480,
       meta: {
         fixed: "left",
       },
-      cell: ({ row }) => (
-        <TextTruncate text={row.original?.message?.title} lines={1} />
-      ),
     }),
 
     columnHelper.accessor("channelType", {
       header: "渠道类型",
-      size: 96,
       cell: ({ row }) =>
         row.original?.channelType
           ? toChannelTypeText(row.original.channelType)
@@ -44,7 +39,6 @@ export const useDeliveryRecordColumns = () => {
 
     columnHelper.accessor("message.tags", {
       header: "标签",
-      size: 268,
       cell: ({ row }) => {
         const tags = row.original?.message?.tags;
         return tags && Array.isArray(tags) && tags.length > 0 ? (
@@ -64,14 +58,12 @@ export const useDeliveryRecordColumns = () => {
 
     columnHelper.accessor("createAt", {
       header: "创建时间",
-      size: 176,
       cell: ({ row }) =>
         row.original?.createAt ? ymdhms(row.original.createAt) : "--",
     }),
 
     columnHelper.accessor("status", {
       header: "状态",
-      size: 112,
       cell: ({ row }) =>
         row.original?.status
           ? toDeliveryRecordStatusText(row.original.status)
@@ -81,7 +73,6 @@ export const useDeliveryRecordColumns = () => {
     columnHelper.display({
       id: "recipient",
       header: "收件人",
-      size: 112,
       cell: ({ row }) => {
         const recipient = row.original.recipient;
         if (recipient?.phone) {
@@ -99,7 +90,6 @@ export const useDeliveryRecordColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
-      size: 64,
       meta: {
         fixed: "right",
       },

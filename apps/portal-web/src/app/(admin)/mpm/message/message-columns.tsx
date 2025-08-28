@@ -10,7 +10,6 @@ import {
   type TableAction,
 } from "@/components/data-table";
 import { SmartTagList } from "@/components/smart-tag-list";
-import { TextTruncate } from "@/components/text-truncate";
 import {
   toMessageStatusText,
   getRecipientText,
@@ -30,16 +29,10 @@ export const useMessageColumns = () => {
   return [
     columnHelper.accessor("title", {
       header: "消息标题",
+      maxSize: 480,
       meta: {
         fixed: "left",
       },
-      cell: ({ row }) => (
-        <TextTruncate
-          text={row.original.title}
-          lines={1}
-          className="max-w-76"
-        />
-      ),
     }),
 
     columnHelper.accessor("channelConfig", {
@@ -52,25 +45,22 @@ export const useMessageColumns = () => {
 
     columnHelper.accessor("tags", {
       header: "标签",
-      size: 270,
+      maxSize: 480,
       cell: ({ row }) =>
         row.original.tags && row.original.tags.length > 0 ? (
-          <div className="max-w-96">
-            <SmartTagList
-              tags={row.original.tags.map((tag, index) => ({
-                value: index,
-                label: tag,
-              }))}
-              renderType="tag"
-              className="w-full"
-            />
-          </div>
+          <SmartTagList
+            tags={row.original.tags.map((tag, index) => ({
+              value: index,
+              label: tag,
+            }))}
+            renderType="tag"
+            className="w-full"
+          />
         ) : null,
     }),
 
     columnHelper.accessor("createAt", {
       header: "创建时间",
-      size: 160,
       cell: ({ row }) =>
         row.original.createAt
           ? format(new Date(row.original.createAt), "yyyy-MM-dd HH:mm:ss")
@@ -79,20 +69,17 @@ export const useMessageColumns = () => {
 
     columnHelper.accessor("messageStatus", {
       header: "状态",
-      size: 96,
       cell: ({ row }) => toMessageStatusText(row.original.messageStatus),
     }),
 
     columnHelper.accessor("recipient", {
       header: "收件人",
-      size: 96,
       cell: ({ row }) => getRecipientText(row.original.recipient),
     }),
 
     columnHelper.display({
       id: "actions",
       header: "操作",
-      size: 104,
       meta: {
         fixed: "right",
       },
