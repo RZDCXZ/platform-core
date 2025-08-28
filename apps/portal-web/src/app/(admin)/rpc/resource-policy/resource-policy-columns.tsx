@@ -28,8 +28,7 @@ export const useResourcePolicyColumns = () => {
     columnHelper.accessor("partner", {
       id: "partner",
       header: "合作伙伴",
-      minSize: 216,
-      maxSize: 400,
+      maxSize: 480,
       cell: ({ row }) => {
         const partner = row.original.partner;
         const partnerName = partner?.name || "--";
@@ -49,14 +48,12 @@ export const useResourcePolicyColumns = () => {
     }),
     columnHelper.accessor("resourceType", {
       header: "资源类型",
-      size: 88,
       cell: ({ getValue }) => toResourcePolicyResourceTypeText(getValue()),
     }),
     columnHelper.display({
       id: "resource",
       header: "资源",
-      minSize: 216,
-      maxSize: 400,
+      maxSize: 480,
       cell: ({ row }) => {
         const { resource, title } = row.original;
 
@@ -77,20 +74,17 @@ export const useResourcePolicyColumns = () => {
     }),
     columnHelper.accessor("updateAt", {
       header: "更新时间",
-      size: 176,
       cell: ({ getValue }) => {
         const date = getValue();
         return date ? dayjs(date).format("YYYY-MM-DD HH:mm:ss") : "--";
       },
     }),
     columnHelper.accessor("displayOrder", {
-      size: 112,
       header: "展示顺序",
     }),
     ...(canDelete || canEdit || canSync ? [
       columnHelper.display({
         id: "actions",
-        size: 104,
         meta: {
           fixed: "right",
         },
