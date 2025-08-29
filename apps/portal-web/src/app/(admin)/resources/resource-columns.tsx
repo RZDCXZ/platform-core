@@ -3,7 +3,11 @@
 import { ymdhms } from "@repo/ts-utils/time";
 import { Eye, PenLine, Trash2, Link as LinkIcon } from "lucide-react";
 
-import { createColumnHelper, TableAction, TableActions } from "@/components/data-table";
+import {
+  createColumnHelper,
+  TableAction,
+  TableActions,
+} from "@/components/data-table";
 import { FilePreview } from "@/components/file-preview";
 import { SmartTagList } from "@/components/smart-tag-list";
 import { TextTruncate } from "@/components/text-truncate";
@@ -20,12 +24,11 @@ export const useResourceColumns = () => {
     showResourceDetail,
     handleCopyResourceLink,
     showResourceEdit,
-
   } = useResource();
   return [
     columnHelper.accessor("url", {
       header: "资源",
-      size: 216,
+      maxSize: 480,
       meta: {
         fixed: "left",
       },
@@ -45,42 +48,40 @@ export const useResourceColumns = () => {
     columnHelper.accessor("labels", {
       header: "标签",
       cell: ({ row }) => (
-        <div className="max-w-100">
-          <SmartTagList
-            tags={(row.original.labels || []).map((label) => ({
-              value: label.id,
-              label: label.name,
-              color: label.color,
-            }))}
-            renderType="tag"
-            className="w-full"
-          />
-        </div>
+        <SmartTagList
+          tags={(row.original.labels || []).map((label) => ({
+            value: label.id,
+            label: label.name,
+            color: label.color,
+          }))}
+          renderType="tag"
+          preferredWidth={480}
+        />
       ),
     }),
     columnHelper.accessor("contentType", {
       header: "文件类型",
-      size: 160,
-      cell: ({ row }) => (
-        <TextTruncate text={row.original.contentType || ""} />
-      ),
+      cell: ({ row }) => <TextTruncate text={row.original.contentType || ""} />,
     }),
-    columnHelper.accessor((row) => (row.createAt ? ymdhms(row.createAt) : "--"), {
-      id: "createAt",
-      header: "创建时间",
-      size: 160,
-      enableSorting: true,
-    }),
-    columnHelper.accessor((row) => (row.updateAt ? ymdhms(row.updateAt) : "--"), {
-      id: "updateAt",
-      header: "更新时间",
-      size: 160,
-      enableSorting: true,
-    }),
+    columnHelper.accessor(
+      (row) => (row.createAt ? ymdhms(row.createAt) : "--"),
+      {
+        id: "createAt",
+        header: "创建时间",
+        enableSorting: true,
+      },
+    ),
+    columnHelper.accessor(
+      (row) => (row.updateAt ? ymdhms(row.updateAt) : "--"),
+      {
+        id: "updateAt",
+        header: "更新时间",
+        enableSorting: true,
+      },
+    ),
     columnHelper.display({
       id: "actions",
       header: "操作",
-      size: 132,
       meta: {
         fixed: "right",
       },
@@ -122,4 +123,3 @@ export const useResourceColumns = () => {
     }),
   ];
 };
-

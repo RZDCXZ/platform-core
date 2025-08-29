@@ -16,17 +16,16 @@ import type { ResourceLabel } from "@/features/resource-label/types";
 import { useToast } from "@/hooks/use-toast";
 
 import { updateResourceLabelById } from "./action";
-import { CreateResourceLabelSchemaType, editResourceLabelSchema } from "./schema";
+import {
+  CreateResourceLabelSchemaType,
+  editResourceLabelSchema,
+} from "./schema";
 import { useResourceLabel } from "./use-resource-label";
 
 const columnHelper = createColumnHelper<ResourceLabel>();
 
 export const useResourceLabelColumns = () => {
-  const {
-    showDeleteConfirm,
-    canDelete,
-    resourceLabels
-  } = useResourceLabel();
+  const { showDeleteConfirm, canDelete, resourceLabels } = useResourceLabel();
   const toaster = useToast();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   useState<CreateResourceLabelSchemaType | null>(null);
@@ -35,7 +34,6 @@ export const useResourceLabelColumns = () => {
     columnId,
     value,
   }: UpdateFieldDto) => {
-
     const resourceLabel = resourceLabels[rowIndex];
     // 清除当前字段的错误
     setFieldErrors((prev) => {
@@ -67,31 +65,31 @@ export const useResourceLabelColumns = () => {
     } catch (error) {
       toaster.error("更新失败，请重试");
     }
-
   };
   return [
     columnHelper.display({
       id: "tagPreview",
       header: "标签效果",
-      size: 280,
+      meta: {
+        fixed: "left",
+      },
       cell: ({ row }) => (
-        <div className="flex items-center gap-2">
-          <SmartTagList
-            tags={[
-              {
-                value: row.original.id,
-                label: row.original.name,
-                color: row.original.color,
-              },
-            ]}
-            renderType="tag"
-          />
-        </div>
+        <SmartTagList
+          tags={[
+            {
+              value: row.original.id,
+              label: row.original.name,
+              color: row.original.color,
+            },
+          ]}
+          renderType="tag"
+          preferredWidth={480}
+        />
       ),
     }),
     columnHelper.accessor("name", {
       header: "标签名",
-      size: 280,
+      maxSize: 480,
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="name"
@@ -100,12 +98,16 @@ export const useResourceLabelColumns = () => {
           table={table}
           updateField={handleUpdateResourceLabel}
           value={row.original.name}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("key", {
       header: "标签key",
-      size: 280,
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="key"
@@ -115,12 +117,17 @@ export const useResourceLabelColumns = () => {
           updateField={handleUpdateResourceLabel}
           value={row.original.key || ""}
           fieldError={fieldErrors[`${row.index}-key`]}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("description", {
       header: "标签描述",
-      size: 376,
+      maxSize: 480,
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="description"
@@ -129,12 +136,16 @@ export const useResourceLabelColumns = () => {
           table={table}
           updateField={handleUpdateResourceLabel}
           value={row.original.description || ""}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("color", {
       header: "标签颜色",
-      size: 136,
       cell: ({ row, table }) => (
         <EditableCellColorPicker
           columnId="color"
@@ -148,26 +159,28 @@ export const useResourceLabelColumns = () => {
     }),
     ...(canDelete
       ? [
-        columnHelper.display({
-          id: "actions",
-          header: "操作",
-          size: 64,
-          cell: ({ row }) => {
-            const actions: TableAction<ResourceLabel>[] = [
-              {
-                type: "button",
-                label: "删除",
-                icon: Trash2,
-                handler: () => {
-                  showDeleteConfirm(row.original.id);
+          columnHelper.display({
+            id: "actions",
+            header: "操作",
+            meta: {
+              fixed: "right",
+            },
+            cell: ({ row }) => {
+              const actions: TableAction<ResourceLabel>[] = [
+                {
+                  type: "button",
+                  label: "删除",
+                  icon: Trash2,
+                  handler: () => {
+                    showDeleteConfirm(row.original.id);
+                  },
+                  className: "text-error hover:text-error",
                 },
-                className: "text-error hover:text-error",
-              },
-            ];
-            return <TableActions actions={actions} data={row.original} />;
-          },
-        }),
-      ]
+              ];
+              return <TableActions actions={actions} data={row.original} />;
+            },
+          }),
+        ]
       : []),
   ];
 };
