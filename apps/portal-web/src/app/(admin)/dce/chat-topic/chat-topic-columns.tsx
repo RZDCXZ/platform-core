@@ -7,8 +7,8 @@ import { MediaAssetPreview } from "@/app/(admin)/dce/components/media-asset-prev
 import {
   createColumnHelper,
   EditableCellColorPicker,
-  EditableCellInput,
   EditableCellCombobox,
+  EditableCellInput,
   EditableCellTextarea,
   TableActions,
   type TableAction,
@@ -44,11 +44,11 @@ export const useChatTopicColumns = () => {
       columnHelper.accessor("title", {
         id: "title",
         header: "聊天主题标题",
-        size: 200,
         meta: {
           fixed: "left",
           tabs: ["base-info", "tech-info", "trigger-info"],
         },
+        maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="title"
@@ -58,6 +58,11 @@ export const useChatTopicColumns = () => {
             updateField={({ columnId, value }) =>
               handleUpdateChatTopic(row.original.id, columnId, value)
             }
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
             value={cell.getValue()}
           />
         ),
@@ -65,7 +70,7 @@ export const useChatTopicColumns = () => {
       columnHelper.accessor("subtitle", {
         id: "subtitle",
         header: "副标题",
-        size: 420,
+        maxSize: 480,
         meta: { tabs: ["base-info"] },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
@@ -76,6 +81,11 @@ export const useChatTopicColumns = () => {
             updateField={({ columnId, value }) =>
               handleUpdateChatTopic(row.original.id, columnId, value)
             }
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
             value={cell.getValue()}
           />
         ),
@@ -83,7 +93,6 @@ export const useChatTopicColumns = () => {
       columnHelper.accessor("mediaAssets", {
         id: "avatar-preview",
         header: "头像",
-        size: 60,
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
           <MediaAssetPreview assets={row.original.mediaAssets?.avatar} />
@@ -92,7 +101,6 @@ export const useChatTopicColumns = () => {
       columnHelper.accessor("mediaAssets", {
         id: "advertise-avatar-preview",
         header: "广告头像",
-        size: 60,
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
           <MediaAssetPreview
@@ -103,7 +111,6 @@ export const useChatTopicColumns = () => {
       columnHelper.accessor("mediaAssets", {
         id: "cover-preview",
         header: "封面图",
-        size: 60,
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
           <MediaAssetPreview assets={row.original.mediaAssets?.cover} />
@@ -114,7 +121,6 @@ export const useChatTopicColumns = () => {
             columnHelper.accessor("mediaAssets", {
               id: "media-assets",
               header: "多媒体资源",
-              size: 100,
               meta: { tabs: ["base-info"] },
               cell: ({ row, table }) => {
                 const mediaAssets = [
@@ -201,7 +207,6 @@ export const useChatTopicColumns = () => {
       columnHelper.accessor("themeColor", {
         id: "theme-color",
         header: "主题颜色",
-        size: 120,
         meta: { tabs: ["base-info"] },
         cell: ({ row, getValue, table }) => (
           <EditableCellColorPicker
@@ -219,7 +224,6 @@ export const useChatTopicColumns = () => {
       columnHelper.accessor("description", {
         id: "description",
         header: "聊天主题简介",
-        size: 100,
         meta: { tabs: ["base-info"] },
         cell: ({ row, getValue, table }) => (
           <EditableCellTextarea
@@ -238,7 +242,8 @@ export const useChatTopicColumns = () => {
       columnHelper.accessor("tunedLLM", {
         id: "tuned-llm",
         header: "预训练大模型",
-        size: 200,
+        minSize: 400,
+        maxSize: 400,
         meta: { tabs: ["tech-info"] },
         cell: ({ row, table }) => (
           <EditableCellCombobox
@@ -266,7 +271,6 @@ export const useChatTopicColumns = () => {
       columnHelper.accessor("prompt", {
         id: "prompt",
         header: "提示词",
-        size: 100,
         meta: { tabs: ["tech-info"] },
         cell: ({ row, getValue, table }) => (
           <EditableCellTextarea
@@ -285,14 +289,12 @@ export const useChatTopicColumns = () => {
       columnHelper.accessor("triggerCount", {
         id: "trigger-count",
         header: "触发器总数",
-        size: 120,
         meta: { tabs: ["trigger-info"] },
         cell: ({ cell }) => <>{cell.getValue()}</>,
       }),
       columnHelper.display({
         id: "actions",
         header: "操作",
-        size: 76,
         meta: { fixed: "right", tabs: ["base-info"] },
         cell: ({ row }) => {
           const actions: TableAction<ChatTopic>[] = [
@@ -319,7 +321,6 @@ export const useChatTopicColumns = () => {
       columnHelper.display({
         id: "trigger-info-actions",
         header: "操作",
-        size: 120,
         meta: { fixed: "right", tabs: ["trigger-info"] },
         cell: ({ row }) => {
           const actions: TableAction<ChatTopic>[] = [

@@ -7,8 +7,8 @@ import { MediaAssetPreview } from "@/app/(admin)/dce/components/media-asset-prev
 import {
   createColumnHelper,
   EditableCellColorPicker,
-  EditableCellInput,
   EditableCellCombobox,
+  EditableCellInput,
   EditableCellTextarea,
   TableActions,
   type TableAction,
@@ -48,11 +48,11 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("name", {
         id: "name",
         header: "角色名称",
-        size: 160,
         meta: {
           fixed: "left",
           tabs: ["base-info", "tech-info", "trigger-info", "figurine-info"],
         },
+        maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="name"
@@ -63,13 +63,17 @@ export const useCharacterColumns = () => {
               handleUpdateCharacter(row.original.id, columnId, value)
             }
             value={cell.getValue()}
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
           />
         ),
       }),
       columnHelper.accessor("mediaAssets", {
         id: "avatar-preview",
         header: "头像",
-        size: 60,
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
           <MediaAssetPreview assets={row.original.mediaAssets?.avatar} />
@@ -78,7 +82,6 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("mediaAssets", {
         id: "advertise-avatar-preview",
         header: "广告头像",
-        size: 60,
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
           <MediaAssetPreview
@@ -89,7 +92,6 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("mediaAssets", {
         id: "portrait-preview",
         header: "肖像图",
-        size: 60,
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
           <MediaAssetPreview assets={row.original.mediaAssets?.portrait} />
@@ -98,7 +100,6 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("mediaAssets", {
         id: "background-preview",
         header: "背景",
-        size: 60,
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
           <MediaAssetPreview assets={row.original.mediaAssets?.background} />
@@ -109,7 +110,6 @@ export const useCharacterColumns = () => {
             columnHelper.accessor("mediaAssets", {
               id: "media-assets",
               header: "多媒体资源",
-              size: 100,
               meta: { tabs: ["base-info"] },
               cell: ({ row, table }) => {
                 const mediaAssets = [
@@ -201,7 +201,6 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("type", {
         id: "type",
         header: "角色类型",
-        size: 104,
         meta: { tabs: ["base-info"] },
         cell: ({ row, table }) => (
           <EditableCellCombobox
@@ -224,7 +223,6 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("gender", {
         id: "gender",
         header: "角色性别",
-        size: 104,
         meta: { tabs: ["base-info"] },
         cell: ({ row, table }) => (
           <EditableCellCombobox
@@ -248,8 +246,8 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("age", {
         id: "age",
         header: "角色年龄",
-        size: 104,
         meta: { tabs: ["base-info"] },
+        maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="age"
@@ -260,6 +258,11 @@ export const useCharacterColumns = () => {
             updateField={({ columnId, value }) =>
               handleUpdateCharacter(row.original.id, columnId, value)
             }
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
             value={cell.getValue() || ""}
           />
         ),
@@ -267,8 +270,8 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("genderString", {
         id: "gender-string",
         header: "自定义性别",
-        size: 120,
         meta: { tabs: ["base-info"] },
+        maxSize: 120,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="genderString"
@@ -278,6 +281,11 @@ export const useCharacterColumns = () => {
             updateField={({ columnId, value }) =>
               handleUpdateCharacter(row.original.id, columnId, value)
             }
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
             value={cell.getValue() || ""}
           />
         ),
@@ -285,7 +293,7 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("ageString", {
         id: "age-string",
         header: "自定义年龄",
-        size: 120,
+        maxSize: 120,
         meta: { tabs: ["base-info"] },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
@@ -296,6 +304,11 @@ export const useCharacterColumns = () => {
             updateField={({ columnId, value }) =>
               handleUpdateCharacter(row.original.id, columnId, value)
             }
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
             value={cell.getValue() || ""}
           />
         ),
@@ -303,7 +316,7 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("keywords", {
         id: "keywords",
         header: "搜索关键字",
-        size: 160,
+        maxSize: 480,
         meta: { tabs: ["base-info"] },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
@@ -314,6 +327,11 @@ export const useCharacterColumns = () => {
             updateField={({ columnId, value }) =>
               handleUpdateCharacter(row.original.id, columnId, value)
             }
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
             value={cell.getValue() || ""}
           />
         ),
@@ -321,7 +339,8 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("tags", {
         id: "tags",
         header: "角色标签",
-        size: 360,
+        minSize: 400,
+        maxSize: 400,
         meta: { tabs: ["base-info"] },
         cell: ({ row, table }) => (
           <EditableCellCombobox
@@ -353,7 +372,6 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("bgColor", {
         id: "bg-color",
         header: "背景色",
-        size: 136,
         meta: { tabs: ["base-info"] },
         cell: ({ row, getValue, table }) => (
           <EditableCellColorPicker
@@ -371,7 +389,6 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("intro", {
         id: "intro",
         header: "角色介绍",
-        size: 104,
         meta: { tabs: ["base-info"] },
         cell: ({ row, getValue, table }) => (
           <EditableCellTextarea
@@ -390,7 +407,6 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("story", {
         id: "story",
         header: "角色故事",
-        size: 104,
         meta: { tabs: ["base-info"] },
         cell: ({ row, getValue, table }) => (
           <EditableCellTextarea
@@ -409,7 +425,6 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("animator", {
         id: "animator",
         header: "作者信息",
-        size: 104,
         meta: { tabs: ["base-info"] },
         cell: ({ row, table }) => (
           <AuthorInfoEditCell
@@ -424,7 +439,8 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("voice", {
         id: "voice",
         header: "声音资源",
-        size: 320,
+        minSize: 400,
+        maxSize: 400,
         meta: { tabs: ["tech-info"] },
         cell: ({ row, table }) => (
           <EditableCellCombobox
@@ -452,7 +468,6 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("prompt", {
         id: "prompt",
         header: "提示词",
-        size: 120,
         meta: { tabs: ["tech-info"] },
         cell: ({ row, getValue, table }) => (
           <EditableCellTextarea
@@ -471,7 +486,8 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("tunedLLM", {
         id: "tuned-llm",
         header: "预训练大模型",
-        size: 320,
+        minSize: 400,
+        maxSize: 400,
         meta: { tabs: ["tech-info"] },
         cell: ({ row, table }) => (
           <EditableCellCombobox
@@ -499,21 +515,18 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("triggerCount", {
         id: "trigger-count",
         header: "触发器总数",
-        size: 120,
         meta: { tabs: ["trigger-info"] },
         cell: ({ cell }) => <>{cell.getValue()}</>,
       }),
       columnHelper.accessor("figurineCount", {
         id: "figurine-count",
         header: "小塑像总数",
-        size: 120,
         meta: { tabs: ["figurine-info"] },
         cell: ({ cell }) => <>{cell.getValue()}</>,
       }),
       columnHelper.display({
         id: "actions",
         header: "操作",
-        size: 76,
         meta: { fixed: "right", tabs: ["base-info"] },
         cell: ({ row }) => {
           const actions: TableAction<Character>[] = [
@@ -540,7 +553,6 @@ export const useCharacterColumns = () => {
       columnHelper.display({
         id: "trigger-info-actions",
         header: "操作",
-        size: 160,
         meta: { fixed: "right", tabs: ["trigger-info"] },
         cell: ({ row }) => {
           const actions: TableAction<Character>[] = [
@@ -561,7 +573,8 @@ export const useCharacterColumns = () => {
       columnHelper.display({
         id: "figurine-info-actions",
         header: "操作",
-        size: 160,
+        minSize: 120,
+        maxSize: 120,
         meta: { fixed: "right", tabs: ["figurine-info"] },
         cell: ({ row }) => {
           const actions: TableAction<Character>[] = [

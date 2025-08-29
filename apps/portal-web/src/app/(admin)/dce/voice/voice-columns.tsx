@@ -40,8 +40,8 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("name", {
         id: "name",
         header: "声音名称",
-        size: 160,
         meta: { fixed: "left", tabs: ["base-info", "tech-info"] },
+        maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="name"
@@ -51,6 +51,11 @@ export const useVoiceColumns = () => {
             updateField={({ columnId, value }) =>
               handleUpdateVoice(row.original.id, columnId, value)
             }
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
             value={cell.getValue()}
           />
         ),
@@ -58,8 +63,8 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("voicer", {
         id: "voicer",
         header: "声音作者",
-        size: 160,
         meta: { tabs: ["base-info"] },
+        maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="voicer"
@@ -69,6 +74,11 @@ export const useVoiceColumns = () => {
             updateField={({ columnId, value }) =>
               handleUpdateVoice(row.original.id, columnId, value)
             }
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
             value={cell.getValue()}
           />
         ),
@@ -76,7 +86,6 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("avatar", {
         id: "avatar",
         header: "作者头像",
-        size: 100,
         meta: { tabs: ["base-info"] },
         cell: ({ row, table }) => (
           <EditableCellUploadWithResource
@@ -108,7 +117,6 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("showcase", {
         id: "showcase",
         header: "演示文本",
-        size: 200,
         meta: { tabs: ["base-info"] },
         cell: ({ row, getValue, table }) => (
           <EditableCellTextarea
@@ -129,7 +137,6 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("originalVoice", {
         id: "original-voice",
         header: "原语音",
-        size: 100,
         meta: { tabs: ["base-info"] },
         cell: ({ row, table }) => (
           <EditableCellUploadWithResource
@@ -163,7 +170,8 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("ttsModel.name", {
         id: "tts-model",
         header: "声音模型",
-        size: 160,
+        minSize: 400,
+        maxSize: 400,
         meta: { tabs: ["tech-info"] },
         cell: ({ row, table }) => (
           <EditableCellCombobox
@@ -190,7 +198,6 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("showcaseAudio", {
         id: "showcase-audio",
         header: "演示URL",
-        size: 100,
         meta: { tabs: ["tech-info"] },
         cell: ({ row, table }) => (
           <EditableCellUploadWithResource
@@ -223,7 +230,6 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("parameter", {
         id: "parameter",
         header: "参数配置",
-        size: 100,
         meta: { tabs: ["tech-info"] },
         cell: ({ row, getValue, table }) => (
           <EditableCellTextarea
@@ -242,7 +248,6 @@ export const useVoiceColumns = () => {
       columnHelper.display({
         id: "actions",
         header: "操作",
-        size: 76,
         meta: { fixed: "right", tabs: ["base-info"] },
         cell: ({ row }) => {
           const actions: TableAction<Voice>[] = [

@@ -6,8 +6,8 @@ import { useMemo } from "react";
 import { MediaAssetPreview } from "@/app/(admin)/dce/components/media-asset-preview";
 import {
   createColumnHelper,
-  EditableCellInput,
   EditableCellCombobox,
+  EditableCellInput,
   EditableCellTextarea,
   TableActions,
   type TableAction,
@@ -43,7 +43,7 @@ export const usePodcastColumns = () => {
       columnHelper.accessor("title", {
         id: "title",
         header: "播客标题",
-        size: 300,
+        maxSize: 480,
         meta: { fixed: "left", tabs: ["base-info", "tech-info"] },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
@@ -54,6 +54,11 @@ export const usePodcastColumns = () => {
             updateField={({ columnId, value }) =>
               handleUpdate(row.original.id, columnId, value)
             }
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
             value={cell.getValue()}
           />
         ),
@@ -61,7 +66,6 @@ export const usePodcastColumns = () => {
       columnHelper.accessor("mediaAssets", {
         id: "cover-preview",
         header: "封面",
-        size: 60,
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
           <MediaAssetPreview assets={row.original.mediaAssets?.cover} />
@@ -72,7 +76,6 @@ export const usePodcastColumns = () => {
             columnHelper.accessor("mediaAssets", {
               id: "media-assets",
               header: "多媒体资源",
-              size: 100,
               meta: { tabs: ["base-info"] },
               cell: ({ row, table }) => {
                 const mediaAssets = [
@@ -124,7 +127,6 @@ export const usePodcastColumns = () => {
       columnHelper.accessor("settings", {
         id: "open-time",
         header: "开放时间",
-        size: 168,
         meta: { tabs: ["base-info"] },
         cell: ({ row, table }) => (
           <EditableCellTimeRangePicker
@@ -142,14 +144,12 @@ export const usePodcastColumns = () => {
       columnHelper.accessor("virtualDeviceCount", {
         id: "virtual-device-count",
         header: "虚拟设备数量",
-        size: 84,
         meta: { tabs: ["base-info"] },
         cell: ({ cell }) => <div>{cell.getValue() ?? 0}</div>,
       }),
       columnHelper.accessor("description", {
         id: "description",
         header: "播客简介",
-        size: 100,
         meta: { tabs: ["base-info"] },
         cell: ({ row, getValue, table }) => (
           <EditableCellTextarea
@@ -191,7 +191,6 @@ export const usePodcastColumns = () => {
       columnHelper.display({
         id: "actions-base",
         header: "操作",
-        size: 76,
         meta: { fixed: "right", tabs: ["base-info"] },
         cell: ({ row }) => {
           const actions: TableAction<PodcastWithAccessPolicy>[] = [
@@ -219,7 +218,6 @@ export const usePodcastColumns = () => {
       columnHelper.accessor("tunedLLM", {
         id: "tuned-llm",
         header: "预训练大模型",
-        size: 384,
         meta: { tabs: ["tech-info"] },
         cell: ({ row, table }) => (
           <EditableCellCombobox
