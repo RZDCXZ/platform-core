@@ -37,7 +37,7 @@ export class ChatTopicController {
     @Res({ passthrough: true }) res: Response,
   ) {
     const { list, count } = await this.chatTopicService.list(query);
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() });
     return list;
   }
 
