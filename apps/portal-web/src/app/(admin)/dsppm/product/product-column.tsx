@@ -50,7 +50,7 @@ export const useProductColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "产品名",
-      size: 160,
+      maxSize: 480,
       meta: {
         fixed: "left",
       },
@@ -62,17 +62,20 @@ export const useProductColumns = () => {
           table={table}
           updateField={handleUpdateProduct}
           value={row.original.name}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("id", {
       header: "产品 ID",
-      size: 216,
       cell: ({ cell }) => <span>{cell.getValue()}</span>,
     }),
     columnHelper.accessor("model", {
       header: "产品代号",
-      size: 160,
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="model"
@@ -81,12 +84,16 @@ export const useProductColumns = () => {
           table={table}
           updateField={handleUpdateProduct}
           value={row.original.model || ""}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("sku", {
       header: "SKU",
-      size: 160,
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="sku"
@@ -95,12 +102,16 @@ export const useProductColumns = () => {
           table={table}
           updateField={handleUpdateProduct}
           value={row.original.sku}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("barcode", {
       header: "条码",
-      size: 184,
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="barcode"
@@ -109,12 +120,16 @@ export const useProductColumns = () => {
           table={table}
           updateField={handleUpdateProduct}
           value={row.original.barcode || ""}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("picture", {
       header: "缩略图",
-      size: 120,
       cell: ({ row, table }) => (
         <EditableCellUploadWithResource
           allowedResourceTypes={["image", "gif"]}
@@ -140,7 +155,6 @@ export const useProductColumns = () => {
     }),
     columnHelper.accessor("themeCssColor", {
       header: "主题颜色",
-      size: 120,
       cell: ({ row, table }) => (
         <EditableCellColorPicker
           columnId="themeCssColor"
@@ -154,7 +168,7 @@ export const useProductColumns = () => {
     }),
     columnHelper.accessor("capatibilities", {
       header: "功能列表",
-      size: 420,
+      size: 320,
       cell: ({ row, table }) => (
         <EditableCellCombobox
           columnId="capatibilities"
@@ -176,7 +190,6 @@ export const useProductColumns = () => {
     }),
     columnHelper.accessor("guaranteeDays", {
       header: "保修天数",
-      size: 120,
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="guaranteeDays"
@@ -186,12 +199,16 @@ export const useProductColumns = () => {
           table={table}
           updateField={handleUpdateProduct}
           value={row.original.guaranteeDays || ""}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("media", {
       header: "多媒体资源",
-      size: 104,
       cell: ({ row, table }) => {
         const mediaAssets = [
           {
@@ -256,7 +273,6 @@ export const useProductColumns = () => {
         columnHelper.display({
           id: "actions",
           header: "操作",
-          size: 64,
           meta: {
             fixed: "right",
           },
