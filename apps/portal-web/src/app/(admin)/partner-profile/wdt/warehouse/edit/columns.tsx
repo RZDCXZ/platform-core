@@ -65,7 +65,7 @@ export const useEditWarehouseColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "仓库名",
-      size: 300,
+      maxSize: 480,
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="name"
@@ -74,12 +74,17 @@ export const useEditWarehouseColumns = () => {
           table={table}
           updateField={handleUpdateWarehouse}
           value={cell.getValue()}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("type", {
       header: "仓库属性",
-      size: 500,
+      size: 120,
       cell: ({ row, table }) => (
         <EditableCellCombobox
           columnId="type"
@@ -88,8 +93,8 @@ export const useEditWarehouseColumns = () => {
               { label: "普通仓", value: "NORMAL" },
               { label: "售后仓", value: "AFTER_SALE" },
             ],
-            classNames: "w-full w-[500px]!",
             searchAble: false,
+            classNames: "h-[35px] text-sm",
           }}
           rowIndex={row.index}
           schema={wdtWarehouseEditSchema.shape.type}
@@ -102,7 +107,6 @@ export const useEditWarehouseColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
-      size: 1,
       cell: ({ row }) => {
         const actions: TableAction<ListWarehouse>[] = [
           {

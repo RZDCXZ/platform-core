@@ -22,13 +22,15 @@ export const useUserColumns = () => {
   return [
     columnHelper.accessor("nickname", {
       header: "昵称",
+      maxSize: 480,
     }),
     columnHelper.accessor("email", {
       header: "邮箱",
+      maxSize: 480,
     }),
     columnHelper.accessor("roles", {
       header: "许可角色",
-      maxSize: 400,
+      maxSize: 480,
       cell: ({ row }) => (
         <div className="py-4">
           <SmartTagList
@@ -38,6 +40,7 @@ export const useUserColumns = () => {
             }))}
             renderType="tag"
             className="w-full"
+            preferredWidth={480}
           />
         </div>
       ),

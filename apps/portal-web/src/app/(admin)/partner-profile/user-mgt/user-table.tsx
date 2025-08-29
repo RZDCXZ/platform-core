@@ -28,7 +28,7 @@ function UserTable({ className }: UserTableProps) {
           pageIndex={pageIndex}
           pageSize={pageSize}
           total={total}
-          showPagination={true}
+          showPagination={false}
           toolbarComponent={UserTableToolbar}
         />
       </div>

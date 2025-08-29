@@ -57,7 +57,7 @@ export const useEditStoreColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "店铺名",
-      size: 260,
+      maxSize: 480,
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="name"
@@ -66,19 +66,24 @@ export const useEditStoreColumns = () => {
           table={table}
           updateField={handleUpdateStore}
           value={cell.getValue()}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("reseller", {
       header: "经销商",
-      size: 500,
+      size: 480,
       cell: ({ row, table }) => (
         <EditableCellCombobox
           columnId="reseller"
           editorProps={{
             options: resellers,
-            classNames: "w-full w-[500px]!",
             searchAble: true,
+            classNames: "h-[35px] text-sm",
           }}
           rowIndex={row.index}
           schema={wdtStoreEditSchema.shape.reseller}
@@ -90,7 +95,7 @@ export const useEditStoreColumns = () => {
     }),
     columnHelper.accessor("outboundType", {
       header: "销售类型",
-      size: 500,
+      size: 120,
       cell: ({ row, table }) => (
         <EditableCellCombobox
           columnId="outboundType"
@@ -99,7 +104,7 @@ export const useEditStoreColumns = () => {
               { label: "零售", value: "RETAIL" },
               { label: "批发", value: "WHOLESALE" },
             ],
-            classNames: "w-full w-[500px]!",
+            classNames: "h-[35px] text-sm",
             searchAble: false,
           }}
           rowIndex={row.index}
@@ -113,7 +118,6 @@ export const useEditStoreColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
-      size: 1,
       cell: ({ row }) => {
         const actions: TableAction<ListStore>[] = [
           {

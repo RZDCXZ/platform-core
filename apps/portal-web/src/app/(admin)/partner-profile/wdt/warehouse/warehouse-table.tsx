@@ -1,18 +1,21 @@
-import { DataTable } from "@/components/data-table";
+"use client";
+
+import { ControlledDataTable } from "@/components/data-table";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Warehouse } from "@/features/partner";
 
-import { portalWarehouseListColumns } from "./warehouse-columns";
+import { usePortalWarehouseListColumns } from "./warehouse-columns";
 
 interface PartnerTableProps {
   warehouseList: Warehouse[];
 }
 
 function PortalWarehouseListTable({ warehouseList }: PartnerTableProps) {
+  const portalWarehouseListColumns = usePortalWarehouseListColumns();
   return (
     <Card>
       <CardContent>
-        <DataTable
+        <ControlledDataTable
           columns={portalWarehouseListColumns}
           data={warehouseList}
           showPagination={false}
