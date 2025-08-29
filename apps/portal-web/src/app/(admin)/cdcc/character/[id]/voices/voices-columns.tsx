@@ -44,7 +44,6 @@ export const useVoiceColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
-      size: 64,
       meta: {
         fixed: "right",
       },
@@ -64,7 +63,6 @@ export const useVoiceColumns = () => {
     }),
     columnHelper.accessor("accessPolicy", {
       header: "已上架",
-      size: 72,
       meta: {
         fixed: "right",
       },

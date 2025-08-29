@@ -32,6 +32,7 @@ export const useChatTopicColumns = () => {
     }),
     columnHelper.accessor("subtitle", {
       header: "副标题",
+      maxSize: 480,
       cell: ({ row }) => <TextTruncate text={row.original.subtitle || ""} />,
     }),
     columnHelper.accessor("avatarUrl", {
@@ -58,7 +59,6 @@ export const useChatTopicColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
-      size: 64,
       meta: {
         fixed: "right",
       },
@@ -78,7 +78,6 @@ export const useChatTopicColumns = () => {
     }),
     columnHelper.accessor("accessPolicy", {
       header: "已上架",
-      size: 72,
       meta: {
         fixed: "right",
       },

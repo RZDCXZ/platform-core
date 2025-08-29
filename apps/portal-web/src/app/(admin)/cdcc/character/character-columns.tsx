@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircleMore, AudioLines, Eye } from "lucide-react";
+import { AudioLines, Eye, MessageCircleMore } from "lucide-react";
 
 import {
   createColumnHelper,
@@ -39,31 +39,30 @@ export const useCharacterColumns = () => {
 
     columnHelper.accessor("gender", {
       header: "角色性别",
-      size: 88,
       cell: ({ row }) =>
         row.original.gender ? toGenderName(row.original.gender) : "--",
     }),
     columnHelper.accessor("tags", {
       header: "角色标签",
+      maxSize: 480,
       cell: ({ row }) =>
         row.original.tags ? (
-          <div className="w-50">
-            <SmartTagList
-              tags={row.original.tags.map((tag) => ({
-                value: tag.id,
-                label: tag.name,
-                color: tag.color,
-              }))}
-              renderType="tag"
-              className="w-full"
-            />
-          </div>
+          <SmartTagList
+            tags={row.original.tags.map((tag) => ({
+              value: tag.id,
+              label: tag.name,
+              color: tag.color,
+            }))}
+            renderType="tag"
+            preferredWidth={480}
+          />
         ) : null,
     }),
 
     columnHelper.display({
       id: "chatTopics",
       header: "已配置聊天主题",
+      maxSize: 480,
       cell: ({ row }) => {
         if (Array.isArray(row.original.accessPolicy)) {
           const chatTopics = row.original.accessPolicy.filter(
@@ -71,17 +70,15 @@ export const useCharacterColumns = () => {
               item.resourceType === "CHAT_TOPIC",
           );
           return chatTopics.length > 0 ? (
-            <div className="w-50">
-              <SmartTagList
-                tags={chatTopics.map((item: AccessPolicyListResult, index) => ({
-                  value: item.id || `${item.title}-${index}`,
-                  label: item.title,
-                  color: item.chatTopic?.themeColor ?? "",
-                }))}
-                renderType="tag"
-                className="w-full"
-              />
-            </div>
+            <SmartTagList
+              tags={chatTopics.map((item: AccessPolicyListResult, index) => ({
+                value: item.id || `${item.title}-${index}`,
+                label: item.title,
+                color: item.chatTopic?.themeColor ?? "",
+              }))}
+              renderType="tag"
+              preferredWidth={480}
+            />
           ) : null;
         }
         return null;
@@ -90,22 +87,21 @@ export const useCharacterColumns = () => {
     columnHelper.display({
       id: "voices",
       header: "已配置声音",
+      maxSize: 480,
       cell: ({ row }) => {
         if (Array.isArray(row.original.accessPolicy)) {
           const voices = row.original.accessPolicy.filter(
             (item: AccessPolicyListResult) => item.resourceType === "VOICE",
           );
           return voices.length > 0 ? (
-            <div className="w-50">
-              <SmartTagList
-                tags={voices.map((item: AccessPolicyListResult, index) => ({
-                  value: item.id || `${item.title}-${index}`,
-                  label: item.title,
-                }))}
-                renderType="tag"
-                className="w-full"
-              />
-            </div>
+            <SmartTagList
+              tags={voices.map((item: AccessPolicyListResult, index) => ({
+                value: item.id || `${item.title}-${index}`,
+                label: item.title,
+              }))}
+              renderType="tag"
+              preferredWidth={480}
+            />
           ) : null;
         }
         return null;
@@ -114,7 +110,6 @@ export const useCharacterColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
-      size: 104,
       meta: {
         fixed: "right",
       },
