@@ -28,6 +28,7 @@ export const usePortalAppEditColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "APP 名称",
+      maxSize: 480,
       meta: {
         fixed: "left",
       },
@@ -39,6 +40,11 @@ export const usePortalAppEditColumns = () => {
           table={table}
           updateField={handleUpdateField}
           value={cell.getValue()}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
@@ -71,6 +77,7 @@ export const usePortalAppEditColumns = () => {
     }),
     columnHelper.accessor("appId", {
       header: "APP ID",
+      maxSize: 480,
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="appId"
@@ -79,11 +86,17 @@ export const usePortalAppEditColumns = () => {
           table={table}
           updateField={handleUpdateField}
           value={cell.getValue()}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("notes", {
       header: "备注",
+      maxSize: 480,
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="notes"
@@ -92,11 +105,17 @@ export const usePortalAppEditColumns = () => {
           table={table}
           updateField={handleUpdateField}
           value={cell.getValue()}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("runParams", {
       header: "APP Run Params",
+      maxSize: 480,
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="runParams"
@@ -105,6 +124,11 @@ export const usePortalAppEditColumns = () => {
           table={table}
           updateField={handleUpdateField}
           value={cell.getValue()}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
@@ -118,12 +142,16 @@ export const usePortalAppEditColumns = () => {
           table={table}
           updateField={handleUpdateField}
           value={cell.getValue()}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("showInList", {
       header: "上架",
-      size: 64,
       cell: ({ row }) => (
         <Switch
           checked={!!row.original.showInList}
@@ -138,7 +166,6 @@ export const usePortalAppEditColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
-      size: 64,
       meta: {
         fixed: "right",
       },
