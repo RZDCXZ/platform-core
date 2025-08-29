@@ -26,12 +26,10 @@ export const useSeriesColumns = () => {
 
     columnHelper.accessor("seriesNo", {
       header: "系列编号",
-      size: 88,
     }),
     columnHelper.display({
       id: "actions",
       header: "操作",
-      size: 76,
       meta: {
         fixed: "right",
       },
