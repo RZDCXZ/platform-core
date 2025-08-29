@@ -54,7 +54,7 @@ export const useMessageColumns = () => {
               label: tag,
             }))}
             renderType="tag"
-            className="w-full"
+            preferredWidth={480}
           />
         ) : null,
     }),

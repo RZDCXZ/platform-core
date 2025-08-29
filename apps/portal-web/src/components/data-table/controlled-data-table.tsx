@@ -139,18 +139,27 @@ function ControlledDataTable({
   const loadingOverlayContainerRef = useRef<HTMLDivElement>(null);
   const headerRefs = useRef<(HTMLTableCellElement | null)[]>([]);
 
-  const columns = canDrag
-    ? [
-        {
-          id: "drag-handler",
-          header: "",
-          cell: RowDragHandlerCell,
-          size: 36,
-          meta: { fixed: "left" as const },
-        } as const,
-        ...originColumn,
-      ]
-    : originColumn;
+  const columns = (
+    canDrag
+      ? [
+          {
+            id: "drag-handler",
+            header: "",
+            cell: RowDragHandlerCell,
+            size: 36,
+            meta: { fixed: "left" as const },
+          } as const,
+          ...originColumn,
+        ]
+      : originColumn
+  )
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- ignore
+    .map((col: any) => ({
+      ...col,
+      // 如果设置了 size 但没有 minSize/maxSize，则自动设置为相同值
+      minSize: col.minSize ?? col.size,
+      maxSize: col.maxSize ?? col.size,
+    }));
 
   const table = useReactTable({
     data: localData,
@@ -159,7 +168,9 @@ function ControlledDataTable({
     defaultColumn: {
       enableSorting: false,
       sortUndefined: "last",
-      size: undefined, // 去掉默认的150px列宽
+      minSize: 0,
+      size: undefined,
+      maxSize: 480,
     },
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
@@ -305,7 +316,11 @@ function ControlledDataTable({
           entry.target as HTMLTableCellElement,
         );
         if (index >= 0) {
-          widths[index] = entry.contentRect.width;
+          // 使用 getBoundingClientRect 获取实际渲染宽度
+          const actualWidth = (
+            entry.target as HTMLElement
+          ).getBoundingClientRect().width;
+          widths[index] = actualWidth;
         }
       });
 
@@ -671,6 +686,7 @@ function ControlledDataTable({
                       {row.getVisibleCells().map((cell, cellIndex) => {
                         const { size, minSize, maxSize } =
                           cell.column.columnDef;
+
                         const fixedStyles = getFixedColumnStyles(
                           cell.column,
                           cellIndex,

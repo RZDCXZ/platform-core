@@ -20,29 +20,33 @@ export const usePartnerColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "企业名称",
+      maxSize: 480,
       meta: {
         fixed: "left",
       },
     }),
     columnHelper.accessor("fullName", {
       header: "企业全称",
+      maxSize: 480,
     }),
     columnHelper.accessor("loginNsKey", {
       header: "命名空间",
+      maxSize: 480,
     }),
     columnHelper.accessor("loginEmailDomain", {
       header: "登录邮箱域",
+      maxSize: 480,
     }),
     columnHelper.accessor("contactName", {
       header: "企业联系人",
-      size: 160,
+      maxSize: 480,
     }),
     columnHelper.accessor("contactNum", {
       header: "联系方式",
+      maxSize: 480,
     }),
     columnHelper.display({
       id: "actions",
-      size: 104,
       meta: {
         fixed: "right",
       },

@@ -21,6 +21,7 @@ interface SmartTagListProps {
   renderType?: "tag" | "text";
   openDelay?: number;
   closeDelay?: number;
+  preferredWidth?: number;
 }
 
 export function SmartTagList({
@@ -29,11 +30,13 @@ export function SmartTagList({
   renderType = "tag",
   openDelay = 0,
   closeDelay = 100,
+  preferredWidth,
 }: SmartTagListProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState<number>(0);
   const [tagWidths, setTagWidths] = useState<number[]>([]);
   const [isInitialized, setIsInitialized] = useState<boolean>(false);
+  const [idealWidth, setIdealWidth] = useState<number | undefined>(undefined);
   const tagRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   // 监听容器宽度变化
@@ -72,7 +75,21 @@ export function SmartTagList({
     // 获取每个 tag 的实际宽度
     const widths = tagRefs.current.map((el) => el?.offsetWidth || 0);
     setTagWidths(widths);
-  }, [tags, containerWidth]);
+
+    // 计算理想宽度
+    if (
+      preferredWidth &&
+      widths.length === tags.length &&
+      widths.every((w) => w > 0)
+    ) {
+      const gapWidth = 8; // gap-2 = 8px
+      const totalTagsWidth = widths.reduce(
+        (sum, width, index) => sum + width + (index > 0 ? gapWidth : 0),
+        0,
+      );
+      setIdealWidth(Math.min(totalTagsWidth, preferredWidth));
+    }
+  }, [tags, containerWidth, preferredWidth]);
 
   // 计算可见标签
   const { visibleTags, hiddenCount } = (() => {
@@ -148,6 +165,13 @@ export function SmartTagList({
           <div
             ref={containerRef}
             className={`flex h-full w-full items-center gap-2 overflow-hidden ${className}`}
+            style={
+              preferredWidth && idealWidth
+                ? {
+                    minWidth: idealWidth,
+                  }
+                : undefined
+            }
           >
             {/* 用于测量宽度的隐藏元素 */}
             <span className="pointer-events-none invisible absolute h-0 overflow-hidden">
@@ -210,7 +234,9 @@ export function SmartTagList({
         </HoverCardTrigger>
         <HoverCardContent
           className="w-auto overflow-scroll"
-          style={{ width: containerWidth > 0 ? `${containerWidth}px` : "auto" }}
+          style={{
+            width: containerWidth > 0 ? `${containerWidth}px` : "auto",
+          }}
           collisionPadding={32} // 设置碰撞边距为 32px
         >
           <div className="space-y-2">
@@ -249,6 +275,13 @@ export function SmartTagList({
     <div
       ref={containerRef}
       className={`flex h-full w-full items-center gap-2 overflow-hidden ${className}`}
+      style={
+        preferredWidth && idealWidth
+          ? {
+              minWidth: idealWidth,
+            }
+          : undefined
+      }
     >
       {/* 用于测量宽度的隐藏元素 */}
       <span className="pointer-events-none invisible absolute h-0 overflow-hidden">

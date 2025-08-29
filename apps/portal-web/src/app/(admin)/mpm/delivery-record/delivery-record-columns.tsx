@@ -39,6 +39,7 @@ export const useDeliveryRecordColumns = () => {
 
     columnHelper.accessor("message.tags", {
       header: "标签",
+      maxSize: 480,
       cell: ({ row }) => {
         const tags = row.original?.message?.tags;
         return tags && Array.isArray(tags) && tags.length > 0 ? (
@@ -48,7 +49,7 @@ export const useDeliveryRecordColumns = () => {
               label: tag,
             }))}
             renderType="tag"
-            className="w-full"
+            preferredWidth={480}
           />
         ) : (
           "--"

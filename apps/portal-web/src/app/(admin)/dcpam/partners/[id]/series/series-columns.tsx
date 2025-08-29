@@ -25,6 +25,7 @@ export const useSeriesColumns = () => {
   return [
     columnHelper.accessor("seriesName", {
       header: "设备系列名称",
+      maxSize: 480,
       meta: {
         fixed: "left",
       },
@@ -35,7 +36,6 @@ export const useSeriesColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
-      size: 64,
       meta: {
         fixed: "right",
       },
@@ -55,7 +55,6 @@ export const useSeriesColumns = () => {
     }),
     columnHelper.accessor("resourcePolicy", {
       header: "上架",
-      size: 120,
       meta: {
         fixed: "right",
       },

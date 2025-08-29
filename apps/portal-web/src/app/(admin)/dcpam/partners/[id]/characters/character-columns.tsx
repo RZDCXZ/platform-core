@@ -32,6 +32,7 @@ export const useCharacterColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "角色",
+      maxSize: 480,
       meta: {
         fixed: "left",
       },
@@ -50,39 +51,36 @@ export const useCharacterColumns = () => {
     }),
     columnHelper.accessor("tags", {
       header: "角色标签",
+      maxSize: 480,
       cell: ({ row }) => {
         const tags = row.original.tags;
         return tags ? (
-          <div className="w-80">
-            <SmartTagList
-              tags={tags.map((tag) => ({
-                value: tag.id,
-                label: tag.name,
-                color: tag.color,
-              }))}
-              renderType="tag"
-              className="w-full"
-            />
-          </div>
+          <SmartTagList
+            tags={tags.map((tag) => ({
+              value: tag.id,
+              label: tag.name,
+              color: tag.color,
+            }))}
+            renderType="tag"
+            preferredWidth={480}
+          />
         ) : null;
       },
     }),
     columnHelper.accessor("tunedLLM", {
       header: "预训练大模型",
-      cell: ({ row }) => row.original.name,
+      cell: ({ row }) => row.original.tunedLLM?.name,
     }),
     columnHelper.accessor("voice", {
       header: "声音资源",
-      cell: ({ row }) => row.original.name,
+      cell: ({ row }) => row.original.voice?.name,
     }),
     columnHelper.accessor("deviceNum", {
       header: "绑定虚拟设备数",
-      size: 128,
     }),
     columnHelper.display({
       id: "actions",
       header: "操作",
-      size: 64,
       meta: {
         fixed: "right",
       },
@@ -105,7 +103,6 @@ export const useCharacterColumns = () => {
     }),
     columnHelper.accessor("resourcePolicy", {
       header: "已上架",
-      size: 72,
       meta: {
         fixed: "right",
       },
