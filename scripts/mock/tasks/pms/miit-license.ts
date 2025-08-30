@@ -3,9 +3,9 @@ import {
   createMiitLicense,
   CreateMIITLicenseDto,
 } from "@haivivi/pms-sdk-ts-fetch";
-import { lodash } from "@repo/ts-utils/lodash";
-import { settings } from "../../settings";
+import { range } from "lodash";
 import pLimit from "p-limit";
+import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
 const generateIMEI = (): string => {
@@ -29,17 +29,19 @@ const generateModel = (): string => {
 };
 
 export const cookMIITLicenses = async (count = 20) => {
-  const licenses: CreateMIITLicenseDto[] = lodash.range(count).map(() => ({
+  const licenses: CreateMIITLicenseDto[] = range(count).map(() => ({
     imei: generateIMEI(),
     licenseNumber: generateLicenseNumber(),
     model: generateModel(),
   }));
 
   await Promise.all(
-    licenses.map((item) => limit(async () =>
-      createMiitLicense({
-        body: item,
-      }),
-    )),
+    licenses.map((item) =>
+      limit(async () =>
+        createMiitLicense({
+          body: item,
+        }),
+      ),
+    ),
   );
 };

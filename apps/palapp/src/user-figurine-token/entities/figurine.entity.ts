@@ -1,6 +1,6 @@
 import { Figurine } from "@haivivi/pal-sdk-ts-fetch";
 import { IntersectionType } from "@nestjs/swagger";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 
 import { PalAppCharacter } from "src/character";

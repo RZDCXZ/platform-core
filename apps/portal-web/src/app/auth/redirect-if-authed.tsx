@@ -1,29 +1,31 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
-
-import { useAuthContext } from "@/contexts/auth";
-import { routes } from "@/lib/route";
+import { useState } from "react";
 
 import type { ReactNode } from "react";
 
 function RedirectIfAuthed({ children }: { children: ReactNode }) {
-  const { isLoggedIn } = useAuthContext();
+  // const { isLoggedIn } = useAuthContext();
 
-  const searchParams = useSearchParams();
-  const router = useRouter();
+  // const searchParams = useSearchParams();
+  // const router = useRouter();
 
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading] = useState(true);
 
-  useEffect(() => {
-    // Check authentication once when component mounts
-    if (isLoggedIn()) {
-      router.replace(searchParams.get("redirectTo") ?? routes.home.index.path);
-    } else {
-      setIsLoading(false);
-    }
-  }, [isLoggedIn, router, searchParams]);
+  // useEffect(() => {
+  //   isLoggedIn()
+  //     .then((res) => {
+  //       if (res) {
+  //         router.replace(
+  //           searchParams.get("redirectTo") ?? routes.home.index.path,
+  //         );
+  //       }
+  //       setIsLoading(false);
+  //     })
+  //     .catch(() => {
+  //       setIsLoading(false);
+  //     });
+  // }, [isLoggedIn, router, searchParams]);
 
   if (isLoading) {
     return (

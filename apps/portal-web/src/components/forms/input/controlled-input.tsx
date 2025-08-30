@@ -18,6 +18,7 @@ export interface ControlledInputProps
     clearButton?: string;
   };
   value: string; // 受控组件，value 必须是 string 类型
+  "aria-invalid"?: boolean; // 添加错误状态支持
 }
 
 export function ControlledInput(props: ControlledInputProps) {
@@ -29,6 +30,7 @@ export function ControlledInput(props: ControlledInputProps) {
     value = "", // 保证 value 是 string，避免 undefined
     onChange,
     disabled,
+    "aria-invalid": ariaInvalid,
     ...rest
   } = props;
 
@@ -57,6 +59,7 @@ export function ControlledInput(props: ControlledInputProps) {
         "flex h-9 items-center rounded-lg border-[0.5px] bg-transparent px-3 py-2 text-sm",
         disabled && "cursor-not-allowed opacity-50",
         classNames?.wrapper,
+        ariaInvalid && "border-destructive", // 添加错误样式
       )}
     >
       {prefix ? (

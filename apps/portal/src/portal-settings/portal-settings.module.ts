@@ -13,6 +13,10 @@ import {
   PortalSettingsKey,
   PortalSettingsSchema,
 } from "./entities/portal-settings.entity";
+import {
+  PortalPushConfig,
+  PortalPushConfigSchema,
+} from "./entities/push-config.entity";
 import { PortalSettingsController } from "./portal-settings.controller";
 import { PortalSettingsService } from "./portal-settings.service";
 
@@ -42,6 +46,11 @@ import { PortalSettingsService } from "./portal-settings.service";
             name: PortalAppList.name,
             schema: PortalAppLisSchema,
             value: PortalSettingsKey.APP_LIST,
+          },
+          {
+            name: PortalPushConfig.name,
+            schema: PortalPushConfigSchema,
+            value: PortalSettingsKey.PUSH_CONFIG,
           },
         ],
       },

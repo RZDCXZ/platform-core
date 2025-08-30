@@ -4,7 +4,7 @@ import { CharacterMediaAssets } from "@repo/shared-module/character/entities/cha
 import { CharacterBaseDoc } from "@repo/shared-module/character/entities/character.entity";
 import { CharacterType as CharacterTypeEnum } from "@repo/shared-module/character/entities/enums";
 import { Gender as GenderEnum } from "@repo/shared-module/common/entities/enums";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import {
   IsEnum,
   IsMongoId,

@@ -4,8 +4,8 @@ import {
   CreateCampaignDto,
   listPlans,
 } from "@haivivi/pal-sdk-ts-fetch";
-import dayjs from "@repo/ts-utils/dayjs";
-import { lodash } from "@repo/ts-utils/lodash";
+import dayjs from "dayjs";
+import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
@@ -18,7 +18,7 @@ export const cookCampaigns = async (count: number = 30) => {
     },
   });
 
-  const randomDtos: CreateCampaignDto[] = lodash.range(count).map((index) => {
+  const randomDtos: CreateCampaignDto[] = range(count).map((index) => {
     return {
       name: `促销${index + 1}`,
       quantity: faker.number.int({ min: 1, max: 1000 }),
@@ -34,10 +34,12 @@ export const cookCampaigns = async (count: number = 30) => {
   });
 
   await Promise.all(
-    randomDtos.map((item) => limit(async () =>
-      createCampaign({
-        body: item,
-      }),
-    )),
+    randomDtos.map((item) =>
+      limit(async () =>
+        createCampaign({
+          body: item,
+        }),
+      ),
+    ),
   );
 };

@@ -4,7 +4,7 @@ import {
   CreateFigurineCardGenRecordDto,
   listFigurine,
 } from "@haivivi/pal-sdk-ts-fetch";
-import { lodash } from "@repo/ts-utils/lodash";
+import { times } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
@@ -14,13 +14,15 @@ export const cookFigurineCardGenRecords = async (count: number = 10) => {
   const figurines = figurinesResp.data.map((d) => d.id);
 
   await Promise.all(
-    lodash.times(count).map(() => limit(async () => {
-      const dto: CreateFigurineCardGenRecordDto = {
-        figurineId: faker.helpers.arrayElement(figurines),
-        quantity: faker.number.int({ min: 1, max: 10 }),
-        description: faker.lorem.sentence(),
-      };
-      await createFigurineCardGenRecord({ body: dto });
-    })),
+    times(count).map(() =>
+      limit(async () => {
+        const dto: CreateFigurineCardGenRecordDto = {
+          figurineId: faker.helpers.arrayElement(figurines),
+          quantity: faker.number.int({ min: 1, max: 10 }),
+          description: faker.lorem.sentence(),
+        };
+        await createFigurineCardGenRecord({ body: dto });
+      }),
+    ),
   );
 };

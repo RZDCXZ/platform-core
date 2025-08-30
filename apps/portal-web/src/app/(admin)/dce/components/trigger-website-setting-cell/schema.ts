@@ -61,8 +61,8 @@ export const triggerMediaAssetsSchema = z.object({
 
 export const triggerWebsiteSettingsSchema = z
   .object({
-    type: z.enum(["H201", "REDIRECT"]),
-    h201: z
+    type: z.enum(["H200", "REDIRECT"]),
+    h200: z
       .object({
         audioUrl: z.string().optional(),
         buyLink: z.string().optional(),

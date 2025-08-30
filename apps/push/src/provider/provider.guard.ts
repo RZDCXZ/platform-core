@@ -6,7 +6,7 @@ import {
   Injectable,
   UseGuards,
 } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
+import { get } from "lodash";
 
 import { errCodes } from "src/common";
 
@@ -35,10 +35,7 @@ export class ProviderGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
-    const provider: Provider | undefined = lodash.get(
-      request,
-      "state.provider",
-    );
+    const provider: Provider | undefined = get(request, "state.provider");
 
     if (this.options.checkDeleted && provider?.deleteAt) {
       throw new BadRequestException({
@@ -57,7 +54,7 @@ export class ProviderGuard implements CanActivate {
     const errorFields: string[] = [];
     switch (this.options.module) {
       case ProviderGuardModule.SMS_TEMPLATE: {
-        const smsTemplate = lodash.get(request, "state.smsTemplate");
+        const smsTemplate = get(request, "state.smsTemplate");
         if (!request.body.providerId && request.body.projectId) {
           if (smsTemplate?.provider.project.id !== request.body.projectId) {
             errorFields.push("projectId");
@@ -67,7 +64,7 @@ export class ProviderGuard implements CanActivate {
         break;
       }
       case ProviderGuardModule.SMS_SIGNATURE: {
-        const smsSignature = lodash.get(request, "state.smsSignature");
+        const smsSignature = get(request, "state.smsSignature");
         if (!request.body.providerId && request.body.projectId) {
           if (smsSignature?.provider.project.id !== request.body.projectId) {
             errorFields.push("projectId");

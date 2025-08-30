@@ -4,8 +4,8 @@ import { editTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
 import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trigger-website-setting-cell";
 import {
   createColumnHelper,
-  EditableCellInput,
   EditableCellCombobox,
+  EditableCellInput,
   type UpdateFieldDto,
 } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
@@ -15,9 +15,9 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import {
-  type TriggerWebsiteSettings,
   type Trigger,
   type TriggerType,
+  type TriggerWebsiteSettings,
 } from "@/features/trigger";
 
 const columnHelper = createColumnHelper<Trigger>();
@@ -43,7 +43,8 @@ export const getTriggerEditColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "触发器名称",
-    size: 160,
+    minSize: 120,
+    maxSize: 120,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -120,6 +121,7 @@ export const getTriggerEditColumns = ({
         columnHelper.display({
           id: "actions",
           header: "操作",
+          meta: { fixed: "right" },
           size: 50,
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">

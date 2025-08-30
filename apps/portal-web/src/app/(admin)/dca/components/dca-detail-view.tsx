@@ -1,6 +1,6 @@
 "use client";
 
-import { msToParts } from "@repo/ts-utils/helpers";
+import { msToParts } from "@repo/ts-utils/time";
 import dayjs from "dayjs";
 
 import { AudioCropper } from "@/components/audio-cropper";

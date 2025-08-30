@@ -1,14 +1,13 @@
-import { toShortMongoId } from "@repo/ts-utils/helpers";
+import { toShortMongoId } from "@repo/ts-utils/string";
 import { notFound } from "next/navigation";
 
 import { getNamespaceByIdOrNs } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title/page-title";
+import { getMyInfo } from "@/features/auth";
 import type { Namespace } from "@/features/namespace";
 import { routes } from "@/lib/route";
 
 import { EditNamespace } from "./edit-namesapce";
-import { EditNamespaceProvider } from "./use-edit-namespace";
 
 import type { Metadata } from "next";
 
@@ -27,7 +26,7 @@ async function EditNamespacePage(props: { params: Promise<{ id: string }> }) {
     notFound();
   }
 
-  const { data: myInfo } = await getLoginUserInfo();
+  const { data: myInfo } = await getMyInfo();
   if (!myInfo) {
     return notFound();
   }
@@ -55,9 +54,7 @@ async function EditNamespacePage(props: { params: Promise<{ id: string }> }) {
         ]}
       />
       <div className="mt-5">
-        <EditNamespaceProvider namespace={namespace}>
-          <EditNamespace />
-        </EditNamespaceProvider>
+        <EditNamespace namespace={namespace} />
       </div>
     </div>
   );

@@ -35,9 +35,9 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
-import dayjs from "@repo/ts-utils/dayjs";
-import { lodash } from "@repo/ts-utils/lodash";
+import dayjs from "dayjs";
 import { Request, Response } from "express";
+import { get } from "lodash";
 
 import {
   Agent,
@@ -152,7 +152,7 @@ export class ProjectController {
   })
   @Get(":projectSearchCriteria")
   async get(@Req() req: Request) {
-    return lodash.get(req, "state.project");
+    return get(req, "state.project");
   }
 
   /**
@@ -170,7 +170,7 @@ export class ProjectController {
   })
   @Patch(":projectSearchCriteria")
   async update(@Req() req: Request, @Body() updateDto: UpdateProjectDto) {
-    const projectId = lodash.get(req, "state.project.id");
+    const projectId = get(req, "state.project.id");
     return this.projectService.update(projectId, updateDto);
   }
 
@@ -187,7 +187,7 @@ export class ProjectController {
   })
   @Delete(":projectSearchCriteria")
   async delete(@Req() req: Request) {
-    const projectId = lodash.get(req, "state.project.id");
+    const projectId = get(req, "state.project.id");
     await this.projectService.delete(projectId);
   }
 
@@ -206,8 +206,8 @@ export class ProjectController {
   })
   @Post(":projectSearchCriteria/gears")
   async createGear(@Req() req: Request, @Body() createDto: CreateGearDto) {
-    const project = lodash.get(req, "state.project") as Project;
-    const createBy = lodash.get(req, "user.subject");
+    const project = get(req, "state.project") as Project;
+    const createBy = get(req, "user.subject");
     const gear = await this.gearService.create(project.id, createBy, createDto);
     await this.projectService.resetSession(gear, project);
     return gear;
@@ -232,7 +232,7 @@ export class ProjectController {
     @Query() query: ListGearsQuery,
     @Res() res: Response,
   ) {
-    const projectId = lodash.get(req, "state.project.id");
+    const projectId = get(req, "state.project.id");
     const data = await this.gearService.list(projectId, query);
 
     if (query._count) {
@@ -260,7 +260,7 @@ export class ProjectController {
   })
   @Get(":projectSearchCriteria/@countGears")
   async countGears(@Req() req: Request, @Query() query: CountGearsQuery) {
-    const projectId = lodash.get(req, "state.project.id");
+    const projectId = get(req, "state.project.id");
     const count = await this.gearService.count(projectId, query);
 
     return {
@@ -286,7 +286,7 @@ export class ProjectController {
     @Req() req: Request,
     @Query() query: CountGearsQuery,
   ): Promise<GearCountByScopeResult[]> {
-    const projectId = lodash.get(req, "state.project.id");
+    const projectId = get(req, "state.project.id");
     return this.gearService.countGearsByScope(projectId, query);
   }
 
@@ -310,7 +310,7 @@ export class ProjectController {
   })
   @Get(":projectSearchCriteria/gears/:gearSearchCriteria")
   getGear(@Req() req: Request) {
-    return lodash.get(req, "state.gear");
+    return get(req, "state.gear");
   }
 
   /**
@@ -333,8 +333,8 @@ export class ProjectController {
   })
   @Patch(":projectSearchCriteria/gears/:gearSearchCriteria")
   async updateGear(@Req() req: Request, @Body() updateDto: UpdateGearDto) {
-    const project = lodash.get(req, "state.project") as Project;
-    const oldGear = lodash.get(req, "state.gear") as Gear;
+    const project = get(req, "state.project") as Project;
+    const oldGear = get(req, "state.gear") as Gear;
     const { eid, sn } = updateDto;
     const gear = await this.gearService.update(oldGear.id, updateDto);
     if ((eid && eid !== oldGear.eid) || (sn && sn !== oldGear.sn)) {
@@ -361,7 +361,7 @@ export class ProjectController {
   })
   @Delete(":projectSearchCriteria/gears/:gearSearchCriteria")
   async deleteGear(@Req() req: Request) {
-    const gear = lodash.get(req, "state.gear") as Gear;
+    const gear = get(req, "state.gear") as Gear;
     await this.gearService.delete(gear.id);
     const usersRes = await listUsers({
       query: {
@@ -397,7 +397,7 @@ export class ProjectController {
   })
   @Post(":projectSearchCriteria/gears/@getByEid")
   async getGearByEid(@Req() req: Request, @Body() body: GetGearByEidDto) {
-    const project = lodash.get(req, "state.project") as Project;
+    const project = get(req, "state.project") as Project;
     const gearEid = body.eid;
     const gear = await this.gearService.getBySearchCriteria(
       project?.id,
@@ -440,7 +440,7 @@ export class ProjectController {
   })
   @Post(":projectSearchCriteria/gears/@getBySn")
   async getGearBySn(@Req() req: Request, @Body() body: GetGearBySnDto) {
-    const project = lodash.get(req, "state.project") as Project;
+    const project = get(req, "state.project") as Project;
     const gearSn = body.sn;
     const gear = await this.gearService.getBySearchCriteria(
       project?.id,
@@ -488,7 +488,7 @@ export class ProjectController {
   })
   @Get(":projectSearchCriteria/gears/:gearSearchCriteria/state")
   getGearState(@Req() req: Request) {
-    const gear = lodash.get(req, "state.gear") as Gear;
+    const gear = get(req, "state.gear") as Gear;
     return this.gearService.getGearStateResult(gear.id);
   }
 
@@ -512,8 +512,8 @@ export class ProjectController {
   })
   @Post(":projectSearchCriteria/gears/:gearSearchCriteria/@signToken")
   async createSignToken(@Req() req: Request) {
-    const gear = lodash.get(req, "state.gear") as Gear;
-    const project = lodash.get(req, "state.project") as Project;
+    const gear = get(req, "state.gear") as Gear;
+    const project = get(req, "state.project") as Project;
 
     let session: SessionWithToken;
     try {
@@ -565,8 +565,8 @@ export class ProjectController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @Post(":projectSearchCriteria/gears/:gearSearchCriteria/@resetSession")
   async resetSession(@Req() req: Request) {
-    const gear = lodash.get(req, "state.gear") as Gear;
-    const project = lodash.get(req, "state.project") as Project;
+    const gear = get(req, "state.gear") as Gear;
+    const project = get(req, "state.project") as Project;
     await this.projectService.resetSession(gear, project);
   }
 
@@ -585,8 +585,8 @@ export class ProjectController {
   })
   @Post(":projectSearchCriteria/agents/@register")
   registerAgent(@Req() req: Request, @Body() createDto: CreateAgentDto) {
-    const projectId = lodash.get(req, "state.project.id");
-    const createBy = lodash.get(req, "user.subject");
+    const projectId = get(req, "state.project.id");
+    const createBy = get(req, "user.subject");
     return this.agentService.upsert(projectId, createBy, createDto);
   }
 
@@ -609,7 +609,7 @@ export class ProjectController {
     @Query() query: ListAgentQuery,
     @Res() res: Response,
   ) {
-    const projectId = lodash.get(req, "state.project.id");
+    const projectId = get(req, "state.project.id");
     const data = await this.agentService.list(projectId, query);
 
     if (query._count) {
@@ -642,7 +642,7 @@ export class ProjectController {
   })
   @Get(":projectSearchCriteria/agents/:agentId")
   async getAgent(@Req() req: Request) {
-    return lodash.get(req, "state.agent");
+    return get(req, "state.agent");
   }
 
   /**
@@ -714,7 +714,7 @@ export class ProjectController {
   })
   @Post(":projectSearchCriteria/gears/:gearSearchCriteria/@verifyData")
   async verifyData(@Req() req: Request, @Body() body: VerifySignatureDto) {
-    const gear = lodash.get(req, "state.gear") as Gear;
+    const gear = get(req, "state.gear") as Gear;
     const { eid } = gear;
     const { signature, data } = body;
     const serverSignature = crypto

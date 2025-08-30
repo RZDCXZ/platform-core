@@ -1,8 +1,7 @@
 import { Process, Processor } from "@nestjs/bull";
-import dayjs from "@repo/ts-utils/dayjs";
 import { downloadAndParseExcel } from "@repo/ts-utils/excel";
-import { lodash } from "@repo/ts-utils/lodash";
 import { Job } from "bull";
+import { concat } from "lodash";
 
 import { JobResult } from "src/common/job-result";
 import { settings } from "src/config";
@@ -12,6 +11,7 @@ import {
   JOB_DEVICE_BATCH_BOUND,
 } from "src/config/constants";
 import { DeviceService } from "src/device/device.service";
+import { dayjs } from "src/lib/dayjs";
 import { ResellerService } from "src/reseller";
 import {
   StockTxnException,
@@ -147,7 +147,7 @@ export class DeviceBatchBoundProcessor {
           if (result.isValid) {
             validResults.push(result);
           } else {
-            exceptions = lodash.concat(exceptions, result.exceptions);
+            exceptions = concat(exceptions, result.exceptions);
           }
         });
 
@@ -162,7 +162,7 @@ export class DeviceBatchBoundProcessor {
                 stockTxn.notes,
               );
               if (inboundExceptions.length > 0) {
-                exceptions = lodash.concat(exceptions, inboundExceptions);
+                exceptions = concat(exceptions, inboundExceptions);
               } else {
                 success++;
               }
@@ -360,7 +360,7 @@ export class DeviceBatchBoundProcessor {
             if (result.isValid) {
               validResults.push(result);
             } else {
-              exceptions = lodash.concat(exceptions, result.exceptions);
+              exceptions = concat(exceptions, result.exceptions);
             }
           }),
         );
@@ -376,7 +376,7 @@ export class DeviceBatchBoundProcessor {
                 stockTxn.notes,
               );
               if (outboundExceptions.length > 0) {
-                exceptions = lodash.concat(exceptions, outboundExceptions);
+                exceptions = concat(exceptions, outboundExceptions);
               } else {
                 success++;
               }
@@ -418,7 +418,7 @@ export class DeviceBatchBoundProcessor {
                 stockTxnId,
               );
               if (resellerExceptions.length) {
-                exceptions = lodash.concat(exceptions, resellerExceptions);
+                exceptions = concat(exceptions, resellerExceptions);
               }
             } catch (error) {
               console.error(error);

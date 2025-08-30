@@ -1,6 +1,6 @@
 "use client";
 
-import { formatTime } from "@repo/ts-utils/helpers";
+import { formatTime } from "@repo/ts-utils/time";
 import { PackageOpen } from "lucide-react";
 
 import { DeviceGiftCardExtra } from "@/app/(admin)/sn-lookup/action";

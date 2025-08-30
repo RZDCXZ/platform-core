@@ -1,6 +1,6 @@
 "use client";
 
-import { copyToClipboard } from "@repo/ts-utils/helpers";
+import { copyToClipboard } from "@repo/ts-utils/copy";
 import { Copy, PackageOpen } from "lucide-react";
 
 import { Description, DescriptionTitle } from "@/components/description";

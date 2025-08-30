@@ -19,6 +19,7 @@ export const permissions = {
     edit: "dce:edit",
     create: "dce:create",
     delete: "dce:delete",
+    shelf: "dce:shelf", // 上架
   },
   dsppm: {
     view: "dsppm:view",
@@ -112,6 +113,28 @@ export const permissions = {
       download: "dlm:production:download",
     },
   },
+  // 资源访问策略配置
+  rpc: {
+    resourcePolicy: {
+      view: "rpc:resourcePolicy:view",
+      create: "rpc:resourcePolicy:create",
+      edit: "rpc:resourcePolicy:edit",
+      delete: "rpc:resourcePolicy:delete",
+      sync: "rpc:resourcePolicy:sync",
+    },
+  },
+  // 消息与推送管理
+  mpm: {
+    message: {
+      view: "mpm:message:view",
+      create: "mpm:message:create",
+      edit: "mpm:message:edit",
+      delete: "mpm:message:delete",
+    },
+    deliveryRecord: {
+      view: "mpm:deliveryRecord:view",
+    },
+  },
 };
 
 // 定义权限所需的角色
@@ -142,6 +165,7 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.dce.edit]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
   [permissions.dce.create]: ["pt:hvv.dce:admin"],
   [permissions.dce.delete]: ["pt:hvv.dce:admin"],
+  [permissions.dce.shelf]: ["pt:hvv.dce:admin"],
   [permissions.dsppm.view]: [
     "pt:hvv.dsppm:viewer",
     "pt:hvv.dsppm:editor",
@@ -260,6 +284,31 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.dlm.production.download]: [
     "pt:hvv.dlm:admin",
     "pt:hvv.dlm:editor",
+  ],
+  // 资源访问策略配置
+  [permissions.rpc.resourcePolicy.view]: [
+    "pt:hvv.rpc:admin",
+    "pt:hvv.rpc:editor",
+    "pt:hvv.rpc:viewer",
+  ],
+  [permissions.rpc.resourcePolicy.create]: ["pt:hvv.rpc:admin"],
+  [permissions.rpc.resourcePolicy.edit]: ["pt:hvv.rpc:admin"],
+  [permissions.rpc.resourcePolicy.delete]: ["pt:hvv.rpc:admin"],
+  [permissions.rpc.resourcePolicy.sync]: ["pt:hvv.rpc:admin"],
+
+  // 消息与推送管理
+  [permissions.mpm.message.view]: [
+    "pt:hvv.mpm:admin",
+    "pt:hvv.mpm:editor",
+    "pt:hvv.mpm:viewer",
+  ],
+  [permissions.mpm.message.create]: ["pt:hvv.mpm:admin"],
+  [permissions.mpm.message.edit]: ["pt:hvv.mpm:admin"],
+  [permissions.mpm.message.delete]: ["pt:hvv.mpm:admin"],
+  [permissions.mpm.deliveryRecord.view]: [
+    "pt:hvv.mpm:admin",
+    "pt:hvv.mpm:editor",
+    "pt:hvv.mpm:viewer",
   ],
 };
 

@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { parse } from "qs";
 
 import dayjs from "@/dayjs-config";
@@ -23,7 +23,7 @@ export const toStatsQuery = (
   let filtersellerNos: number[] = [];
   let filtermfrNos: number[] = [];
   if (seriesNo) {
-    filterSeriesNos = lodash.isArray(seriesNo)
+    filterSeriesNos = isArray(seriesNo)
       ? seriesNo.map(Number)
       : [Number(seriesNo)];
   }
@@ -33,13 +33,13 @@ export const toStatsQuery = (
   );
 
   if (sellerNo) {
-    filtersellerNos = lodash.isArray(sellerNo)
+    filtersellerNos = isArray(sellerNo)
       ? sellerNo.map(Number)
       : [Number(sellerNo)];
   }
 
   if (mfrNo) {
-    filtermfrNos = lodash.isArray(mfrNo) ? mfrNo.map(Number) : [Number(mfrNo)];
+    filtermfrNos = isArray(mfrNo) ? mfrNo.map(Number) : [Number(mfrNo)];
   }
 
   return {
@@ -79,9 +79,7 @@ export const generateItemsQueryString = (
         if (key === "mfrNo") {
           const mfrIds = mfrs
             .filter((mfr) =>
-              (lodash.isArray(value) ? value : [value]).includes(
-                mfr.mfrNo.toString(),
-              ),
+              (isArray(value) ? value : [value]).includes(mfr.mfrNo.toString()),
             )
             .map((mfr) => mfr.id);
           return ["mfrId", mfrIds];
@@ -89,7 +87,7 @@ export const generateItemsQueryString = (
         if (key === "sellerNo") {
           const sellerIds = sellers
             .filter((seller) =>
-              (lodash.isArray(value) ? value : [value]).includes(
+              (isArray(value) ? value : [value]).includes(
                 seller.sellerNo.toString(),
               ),
             )
@@ -99,7 +97,7 @@ export const generateItemsQueryString = (
         if (key === "seriesNo") {
           const seriesIds = series
             .filter((s) =>
-              (lodash.isArray(value) ? value : [value]).includes(
+              (isArray(value) ? value : [value]).includes(
                 s.seriesNo.toString(),
               ),
             )

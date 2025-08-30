@@ -6,7 +6,7 @@ import { JwtModule } from "@nestjs/jwt";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
-import { lodash } from "@repo/ts-utils/lodash";
+import { startsWith } from "lodash";
 import { Connection } from "mongoose";
 import request from "supertest";
 
@@ -101,7 +101,7 @@ describe("Delete me (e2e)", () => {
     expect(userCleared.phone).toBeUndefined();
     expect(userCleared.dialingPrefix).toBeUndefined();
     expect(userCleared.roles.length).toBe(0);
-    expect(lodash.startsWith(userCleared.username, "deleted_")).toBe(true);
+    expect(startsWith(userCleared.username, "deleted_")).toBe(true);
     expect(userCleared.nickname).toBe("deleted_test@test.com");
 
     sessions = await sessionService.listByUser(user.id);

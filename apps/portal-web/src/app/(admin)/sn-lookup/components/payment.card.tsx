@@ -1,6 +1,6 @@
 "use client";
 
-import { formatTime } from "@repo/ts-utils/helpers";
+import { formatTime } from "@repo/ts-utils/time";
 import { PackageOpen } from "lucide-react";
 
 import type { ColumnDef } from "@/components/data-table";

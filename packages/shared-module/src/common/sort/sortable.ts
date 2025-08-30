@@ -1,5 +1,5 @@
 import { SetMetadata } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
+import { concat, forEach, uniq } from "lodash";
 
 /**
  * 可排序字段在metadata中的key
@@ -19,7 +19,7 @@ export const SortFields = (flelds: string[]) =>
  */
 export const getSortableFields = (target: any): string[] => {
   const fields = Reflect.getMetadata(METADATA_KEY_SORT_FIELDS, target) || [];
-  return lodash.uniq(fields);
+  return uniq(fields);
 };
 
 /**
@@ -29,7 +29,7 @@ export const getSortableFields = (target: any): string[] => {
  */
 export const toSortParams = (sortableFileds: string[]): string[] => {
   const sortParams: string[] = [];
-  lodash.forEach(sortableFileds, (field) => {
+  forEach(sortableFileds, (field) => {
     sortParams.push(field);
     sortParams.push(`-${field}`);
   });
@@ -42,4 +42,4 @@ export const toSortParams = (sortableFileds: string[]): string[] => {
  * @returns string[] 携带排序方向的参数列表
  */
 export const getSortParams = (target: any): string[] =>
-  toSortParams(lodash.concat(["createAt", "updateAt"], getSortableFields(target)));
+  toSortParams(concat(["createAt", "updateAt"], getSortableFields(target)));

@@ -1,20 +1,75 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Save, X } from "lucide-react";
-import React from "react";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import { useForm } from "react-hook-form";
 
+import { updateUserById } from "@/app/(admin)/partner-profile/user-mgt/action";
+import {
+  updateUserSchema,
+  UpdateUserSchemaType,
+} from "@/app/(admin)/partner-profile/user-mgt/schema";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
 import { getRoleText } from "@/features/role";
+import { User } from "@/features/user";
+import { useToast } from "@/hooks/use-toast";
+import { makeErrorSequence } from "@/lib/error";
+import { routes } from "@/lib/route";
 
-import { useEditUser } from "./use-edit-user";
+interface EditUserProps {
+  user: User;
+  roles: string[];
+}
 
-export function EditUser() {
-  const { form, onSubmit, isLoading, roleOptions, handleCancel } =
-    useEditUser();
+export function EditUser({ user, roles }: EditUserProps) {
+  const toaster = useToast();
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const roleOptions = useMemo(
+    () =>
+      roles.map((role) => ({
+        label: getRoleText(role),
+        value: role,
+      })),
+    [roles],
+  );
+
+  const form = useForm<UpdateUserSchemaType>({
+    resolver: zodResolver(updateUserSchema),
+    defaultValues: {
+      nickname: user.nickname || "",
+      roles: user.roles || [],
+      email: user.email || "",
+    },
+  });
+
+  const { handleSubmit, setError } = form;
+
+  const setErrors = makeErrorSequence(setError);
+
+  const onSubmit = handleSubmit(async (data) => {
+    setIsLoading(true);
+    const response = await updateUserById(user.id, data);
+    if (response.success) {
+      toaster.success("用户已更新");
+      router.push(routes.apps.partnerProfile.user.show.path(user.id));
+    } else if (response.errors) {
+      setErrors(response.errors);
+    } else {
+      toaster.error(response.message || "用户更新失败");
+    }
+    setIsLoading(false);
+  });
+
+  const handleCancel = () => {
+    router.back();
+  };
 
   return (
     <div>

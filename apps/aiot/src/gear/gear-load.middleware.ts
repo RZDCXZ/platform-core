@@ -1,6 +1,6 @@
 import { Injectable, NestMiddleware, NotFoundException } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
+import { get, set } from "lodash";
 import { isValidObjectId } from "mongoose";
 
 import { errCodes } from "src/common/err-code";
@@ -17,7 +17,7 @@ export class LoadGearMiddleware implements NestMiddleware {
     const gearSearchCriteria = req.params.gearSearchCriteria;
 
     if (gearSearchCriteria) {
-      const projectId = lodash.get(req, "state.project.id");
+      const projectId = get(req, "state.project.id");
       gear = await this.gearService.getBySearchCriteria(
         projectId,
         gearSearchCriteria,
@@ -34,7 +34,7 @@ export class LoadGearMiddleware implements NestMiddleware {
         } not found.`,
       });
     }
-    lodash.set(req, "state.gear", gear);
+    set(req, "state.gear", gear);
     next();
   }
 }

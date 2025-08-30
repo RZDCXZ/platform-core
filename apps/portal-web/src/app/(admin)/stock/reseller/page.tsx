@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
@@ -63,9 +63,7 @@ async function ResellerListPage(props: {
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         resellers={resellersResp.data?.result || []}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={resellersResp.data?.total || 0}
       >

@@ -2,12 +2,12 @@ import { listProjectGears } from "@haivivi/aiot-sdk-ts-fetch";
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 import { createClient, RedisClientType } from "redis";
 
 import { settings } from "src/config";
+import { dayjs } from "src/lib/dayjs";
 import { mutiload } from "src/lib/s3";
 import { UserService } from "src/user";
 

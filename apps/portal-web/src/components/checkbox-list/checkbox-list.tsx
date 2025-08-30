@@ -2,8 +2,8 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- 遗留问题 */
 
-import { lodash } from "@repo/ts-utils/lodash";
-import { XIcon, PlusIcon, FilterIcon } from "lucide-react";
+import { isArray, map } from "lodash";
+import { FilterIcon, PlusIcon, XIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -37,7 +37,7 @@ export function CheckboxList({
   valueProp = "value",
 }: CheckboxListProps) {
   const normalizedValue = useMemo(
-    () => (lodash.isArray(value) ? value : [value]),
+    () => (isArray(value) ? value : [value]),
     [value],
   );
 
@@ -46,7 +46,7 @@ export function CheckboxList({
     useState<string[]>(normalizedValue);
 
   const onCheckAllChange = (checked: boolean) => {
-    setCheckedOptions(checked ? lodash.map(options, valueProp) : []);
+    setCheckedOptions(checked ? map(options, valueProp) : []);
   };
 
   useEffect(() => {

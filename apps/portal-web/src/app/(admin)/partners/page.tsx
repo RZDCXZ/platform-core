@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
 import type { ListPartnerQuery } from "@/features/partner";
@@ -46,9 +46,7 @@ async function PartnerListPage(props: {
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         partners={partnersResp.data?.result || []}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={partnersResp.data?.total || 0}
       >

@@ -112,8 +112,3 @@ export async function getUser(id: string): Promise<User | undefined> {
   });
   return toUser(res.data);
 }
-
-export async function getMyInfo(): Promise<User | undefined> {
-  const res = await auth.getMyInfo();
-  return toUser(res.data);
-}

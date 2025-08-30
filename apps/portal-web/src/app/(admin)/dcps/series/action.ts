@@ -8,8 +8,6 @@ import type {
 import { listDeviceSeries } from "@/features/device-series";
 import {
   listResourcePolicy,
-  PolicyResourceTypeEnum,
-  PolicyScopeLevelEnum,
   type ResourcePolicyListResult,
 } from "@/features/resource-policy";
 import { makeAction } from "@/lib/action";
@@ -43,8 +41,8 @@ export const listDeviceSeriesByPolicy = makeAction(
       searchFilters.push(`seriesNo:${searchParams.seriesNo}`);
     }
     const policiesRes = await listResourcePolicy({
-      scopes: scope.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
-      resourceType: PolicyResourceTypeEnum.DEVICE_SERIES,
+      scopes: scope.map((v) => `PARTNER:${v}`),
+      resourceType: "DEVICE_SERIES",
       filters:
         searchFilters.length > 0
           ? JSON.stringify({ $all: searchFilters })

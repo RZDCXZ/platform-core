@@ -1,11 +1,11 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import { listDigitalContentDraftsAction } from "@/app/(admin)/dca/action";
 import { DcaSearch } from "@/app/(admin)/dca/components/dca-search";
 import { DcaTable } from "@/app/(admin)/dca/components/dca-table";
 import { DcaProvider } from "@/app/(admin)/dca/context";
-import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title";
+import { getMyInfo } from "@/features/auth";
 import {
   DigitalContentDraftDefaultStatus,
   DigitalContentDraftStatus,
@@ -64,12 +64,12 @@ export default async function DcdListPage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const me = await getLoginUserInfo();
+  const me = await getMyInfo();
 
   // 获取数字内容评审数据
   const digitalContentDraftRes = await listDigitalContentDraftsAction({
     ...toQuery(searchParams),
-    assignTo: me.data?.id ?? "",
+    assignTo: me.id ?? "",
   });
 
   return (
@@ -90,11 +90,9 @@ export default async function DcdListPage(props: {
         digitalContentDrafts={digitalContentDraftRes.data?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 50}
-        assignTo={me.data?.id ?? ""}
+        assignTo={me.id ?? ""}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={digitalContentDraftRes.data?.total ?? 0}
         defaultStatus={[

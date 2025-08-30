@@ -16,17 +16,24 @@ export interface PageTitleProps {
   title?: string | ReactNode;
   otherItems?: ReactNode;
   centerItems?: ReactNode;
+  showBack?: boolean;
 }
 
 export function PageTitle({
   title,
   breadCrumbItems,
   centerItems,
+  showBack = false,
 }: PageTitleProps) {
-  const { setBreadcrumbs } = useTopbarContext();
+  const { setBreadcrumbs, setShowBack } = useTopbarContext();
   useEffect(() => {
     if (breadCrumbItems) setBreadcrumbs(breadCrumbItems);
   }, [breadCrumbItems, setBreadcrumbs]);
+
+  useEffect(() => {
+    setShowBack(showBack);
+    return () => setShowBack(false);
+  }, [showBack, setShowBack]);
 
   // 当title、centerItems任意一个有值时，才渲染div
   if (!title && centerItems === undefined) {

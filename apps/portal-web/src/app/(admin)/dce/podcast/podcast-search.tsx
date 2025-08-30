@@ -1,0 +1,97 @@
+"use client";
+
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
+import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class";
+import { FormTimeRangePicker } from "@/components/forms/time-range-picker";
+import { SearchForm } from "@/components/search-form";
+
+import { usePodcast } from "./use-podcast";
+
+export function PodcastSearchBar() {
+  const { filterForm, reset, handleSearch, tunedLlmOptions } = usePodcast();
+
+  const columns = [
+    {
+      label: "播客标题",
+      name: "title_like",
+      renderComponent: (
+        <FormInput
+          control={filterForm.control}
+          id="title_like"
+          name="title_like"
+          placeholder="请输入"
+          allowClear
+          classNames={searchFormInputClassName}
+        />
+      ),
+    },
+    {
+      label: "播客简介",
+      name: "description_like",
+      renderComponent: (
+        <FormInput
+          control={filterForm.control}
+          id="description_like"
+          name="description_like"
+          placeholder="请输入"
+          allowClear
+          classNames={searchFormInputClassName}
+        />
+      ),
+    },
+    {
+      label: "预训练大模型",
+      name: "tunedLLMId",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="tunedLLMId"
+          options={tunedLlmOptions}
+          placeholder="请选择"
+          allowClear
+          searchAble
+          classNames="border-0 p-0"
+        />
+      ),
+    },
+    {
+      label: "开放时间",
+      name: "openTime",
+      renderComponent: (
+        <FormTimeRangePicker
+          control={filterForm.control}
+          name="openTime"
+          classNames="border-0 p-0"
+        />
+      ),
+    },
+    {
+      label: "上下架状态",
+      name: "status",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="status"
+          options={[
+            { label: "已上架", value: "put" },
+            { label: "未上架", value: "remove" },
+          ]}
+          placeholder="请选择"
+          allowClear
+          classNames="border-0 p-0"
+        />
+      ),
+    },
+  ];
+
+  return (
+    <SearchForm
+      columns={columns}
+      isLoading={false}
+      onReset={reset}
+      onSearch={handleSearch}
+      form={filterForm}
+    />
+  );
+}

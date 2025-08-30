@@ -2,6 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 
+import {
+  createAccessPolicy,
+  deleteAccessPolicy,
+  listAccessPolicies,
+} from "@/features/access-policy";
+import { listCharacters } from "@/features/character";
 import type {
   CreateVoiceDto,
   ListVoiceQuery,
@@ -82,4 +88,87 @@ export const listAllTTSModels = makeAction(
     return res.result;
   },
   { permission: { requiredPermissions: [permissions.dce.view] } },
+);
+
+/**
+ * 获取全部的 角色 列表
+ * @returns Promise 返回 Characters 列表
+ */
+export const fetchAllCharactersAction = makeAction(
+  async (keywords?: string) => {
+    const characters = await listCharacters({
+      limit: 1000,
+      name_like: keywords || undefined,
+    });
+    return characters;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.view],
+    },
+  },
+);
+
+/**
+ * 获取某个声音在所有 角色 下的访问策略
+ * @returns Promise 返回访问策略列表
+ */
+export const fetchAllAccessPolicyByVoiceAction = makeAction(
+  async (voiceId: string) => {
+    const policies = await listAccessPolicies({
+      limit: 1000,
+      count: false,
+      resourceType: "VOICE",
+      resource: voiceId,
+      scopes: ["CHARACTER"],
+    });
+    return policies;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.view],
+    },
+  },
+);
+
+/**
+ * 创建声音的访问策略
+ * @param voiceId - 声音 ID
+ * @param scope - 角色 ID
+ * @param displayOrder - 显示顺序
+ * @returns Promise 返回创建的访问策略
+ */
+export const createVoiceAccessPolicyForCharacterAction = makeAction(
+  async (voiceId: string, scope: string, displayOrder: number) => {
+    const created = await createAccessPolicy({
+      resourceType: "VOICE",
+      resource: voiceId,
+      scopeLevel: "CHARACTER",
+      scope,
+      displayOrder,
+    });
+    return created;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.shelf],
+    },
+  },
+);
+
+/**
+ * 删除声音的访问策略
+ * @param id - 访问策略 ID
+ * @returns Promise 返回删除操作结果
+ */
+export const deleteVoiceAccessPolicyAction = makeAction(
+  async (id: string) => {
+    await deleteAccessPolicy(id);
+    return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.shelf],
+    },
+  },
 );

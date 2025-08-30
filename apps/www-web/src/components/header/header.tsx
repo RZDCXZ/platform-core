@@ -142,23 +142,23 @@ export function Header({ lang, initTextWhite = true }: HeaderProps) {
 
       {showMenu ? (
         <div
-          className="flex w-full flex-col items-center justify-start px-8 py-[44px] text-[30px] font-bold leading-10 text-white"
+          className="flex w-full flex-col items-center justify-start px-8 py-[44px] text-[30px] font-bold leading-10"
           style={{ height: "calc(100% - 60px)" }}
         >
           <a
-            className="flex h-20 w-full shrink-0 items-center justify-center rounded-[20px] hover:bg-[#ffffff] hover:bg-opacity-20 hover:text-white"
+            className="flex h-20 w-full shrink-0 items-center justify-center rounded-[20px] text-white! hover:bg-white! active:bg-white! hover:text-[#2CADE4]! active:text-[#2CADE4]!"
             href={`/${lang}/product`}
           >
             <div>{t`产品`}</div>
           </a>
           <a
-            className="flex h-20 w-full shrink-0 items-center justify-center rounded-[20px] hover:bg-[#ffffff] hover:bg-opacity-20 hover:text-white"
+            className="flex h-20 w-full shrink-0 items-center justify-center rounded-[20px] text-white! hover:bg-white! active:bg-white! hover:text-[#2CADE4]! active:text-[#2CADE4]!"
             href={`/${lang}/application`}
           >
             <div>{t`应用下载`}</div>
           </a>
           <a
-            className="flex h-20 w-full shrink-0 items-center justify-center rounded-[20px] hover:bg-[#ffffff] hover:bg-opacity-20 hover:text-white"
+            className="flex h-20 w-full shrink-0 items-center justify-center rounded-[20px] text-white! hover:bg-white! active:bg-white! hover:text-[#2CADE4]! active:text-[#2CADE4]!"
             href={`/${lang}/support`}
           >
             <div>{t`支持中心`}</div>

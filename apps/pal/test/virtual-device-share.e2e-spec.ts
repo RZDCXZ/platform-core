@@ -4,9 +4,8 @@ import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
-import dayjs from "@repo/ts-utils/dayjs";
-import { delay } from "@repo/ts-utils/helpers";
-import { lodash } from "@repo/ts-utils/lodash";
+import { delay } from "@repo/ts-utils/time";
+import { toPlainObject } from "lodash";
 import { Connection } from "mongoose";
 import request from "supertest";
 
@@ -21,6 +20,7 @@ import {
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
 import { VdInvitationType } from "src/device-log/entities/payload-vd-invitation.entity";
 import { InvitationModule, InvitationStatus } from "src/invitation";
+import { dayjs } from "src/lib/dayjs";
 import { PresetPromptModule } from "src/preset-prompt";
 import { TtsModel, TtsModelModule, TtsModelService } from "src/tts-model";
 import { UserService } from "src/user";
@@ -160,7 +160,7 @@ describe("Virtual device share (e2e)", () => {
       userId: user.id,
       _sort: "-createAt",
     });
-    expect(lodash.toPlainObject(logs[0])).toMatchObject({
+    expect(toPlainObject(logs[0])).toMatchObject({
       userIds: [user.id],
       virtualDeviceIds: [virtualDevice.id],
     });
@@ -278,7 +278,7 @@ describe("Virtual device share (e2e)", () => {
       userIds: [user.id],
       _sort: "-createAt",
     });
-    expect(lodash.toPlainObject(logs[0])).toMatchObject({
+    expect(toPlainObject(logs[0])).toMatchObject({
       userIds: [user.id],
       virtualDeviceIds: [virtualDevice.id],
     });
@@ -304,7 +304,7 @@ describe("Virtual device share (e2e)", () => {
       userId: user.id,
       _sort: "-createAt",
     });
-    expect(lodash.toPlainObject(logs[0])).toMatchObject({
+    expect(toPlainObject(logs[0])).toMatchObject({
       userIds: [user.id],
       virtualDeviceIds: [virtualDevice.id],
     });
@@ -369,7 +369,7 @@ describe("Virtual device share (e2e)", () => {
       userId: user.id,
       _sort: "-createAt",
     });
-    expect(lodash.toPlainObject(logs[0])).toMatchObject({
+    expect(toPlainObject(logs[0])).toMatchObject({
       userIds: [user.id],
       virtualDeviceIds: [virtualDevice.id],
     });
@@ -400,7 +400,7 @@ describe("Virtual device share (e2e)", () => {
       type: [DeviceLogType.VD_INVITATION],
       _sort: "-createAt",
     });
-    expect(lodash.toPlainObject(logs[0])).toMatchObject({
+    expect(toPlainObject(logs[0])).toMatchObject({
       userIds: [virtualDevice.uid],
       virtualDeviceIds: [virtualDevice.id],
     });

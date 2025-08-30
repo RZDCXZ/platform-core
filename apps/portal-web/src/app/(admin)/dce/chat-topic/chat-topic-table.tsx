@@ -1,18 +1,22 @@
 "use client";
 
-import { useMemo } from "react";
-
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route";
 
-import { getChatTopicColumns } from "./chat-topic-columns";
+import { useChatTopicColumns } from "./chat-topic-columns";
+import { ChatTopicShelf } from "./chat-topic-shelf";
 import { ChatTopicTableToolbar } from "./chat-topic-table-toolbar";
-import { CreateChatTopicModal } from "./create-chat-topic";
 import { DeleteChatTopicModal } from "./delete-chat-topic";
 import { useChatTopic } from "./use-chat-topic";
 
-export function ChatTopicTable({ currentTab }: { currentTab: string }) {
+export function ChatTopicTable() {
+  const { hasPermission: canEdit } = usePermission({
+    requiredPermissions: [permissions.dce.edit],
+  });
+
   const {
     chatTopics,
     handlePageChange,
@@ -21,52 +25,14 @@ export function ChatTopicTable({ currentTab }: { currentTab: string }) {
     pageSize,
     sorting,
     total,
-    canEdit,
-    canView,
-    handleUpdateChatTopic,
-    tunedLlmOptions,
-    canDelete,
-    showDeleteConfirm,
-    setChatTopic,
-    setOpenDrawer,
+    toBeDeleteChatTopic,
+    setToBeDeleteChatTopic,
+    showShelfDrawer,
+    setShowShelfDrawer,
+    shelfChatTopic,
   } = useChatTopic();
 
-  const columns = useMemo(
-    () =>
-      getChatTopicColumns({
-        handleUpdate: handleUpdateChatTopic,
-        onDelete: showDeleteConfirm,
-        canDelete,
-        canEdit,
-        canView,
-        tunedLlmOptions,
-        setChatTopic,
-        setOpenDrawer,
-      }),
-    [
-      handleUpdateChatTopic,
-      showDeleteConfirm,
-      canDelete,
-      canEdit,
-      canView,
-      tunedLlmOptions,
-      setChatTopic,
-      setOpenDrawer,
-    ],
-  );
-
-  const columnVisibility = useMemo(() => {
-    const visibility: Record<string, boolean> = {};
-
-    columns.forEach((column) => {
-      if (column.id) {
-        const isVisible = column.meta?.tabs?.includes(currentTab) ?? false;
-        visibility[column.id] = isVisible;
-      }
-    });
-
-    return visibility;
-  }, [columns, currentTab]);
+  const { columns, columnVisibility } = useChatTopicColumns();
 
   return (
     <>
@@ -89,8 +55,15 @@ export function ChatTopicTable({ currentTab }: { currentTab: string }) {
           />
         </div>
       </NakedCard>
-      <CreateChatTopicModal />
-      <DeleteChatTopicModal />
+      <DeleteChatTopicModal
+        chatTopic={toBeDeleteChatTopic}
+        onClose={() => setToBeDeleteChatTopic(undefined)}
+      />
+      <ChatTopicShelf
+        open={showShelfDrawer}
+        onOpenChange={setShowShelfDrawer}
+        chatTopic={shelfChatTopic}
+      />
     </>
   );
 }

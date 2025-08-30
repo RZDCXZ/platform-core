@@ -1,6 +1,6 @@
 "use client";
 
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { Plus } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -16,7 +16,8 @@ import {
 } from "@/components/ui/tooltip";
 import type { Namespace } from "@/features/namespace";
 import { buildTree } from "@/features/namespace/helper";
-import { routes } from "@/lib/route";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions, routes } from "@/lib/route";
 import { cn } from "@/lib/utils";
 
 import { usePartnerProfile } from "./use-partner-profile";
@@ -32,20 +33,52 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
   const {
     myInfo,
     namespaces,
-    handleSelectNamespace,
     selectedNamespace,
     showDeleteNamespaceConfirmation,
-    handleShowNamespace,
-    handleCreateNamespace,
-    canCreate,
-    canDelete,
-    canView,
   } = usePartnerProfile();
   const { scope: myScope } = myInfo;
   const [isCheck, setIsCheck] = useState<boolean>(true);
   const treeData = buildTree(namespaces).find(
     (tree) => tree.data?.ns === myScope,
   )?.children;
+
+  const { hasPermission: canCreate } = usePermission({
+    requiredPermissions:
+      routes.apps.partnerProfile.namespace.create.permissions,
+  });
+
+  const { hasPermission: canView } = usePermission({
+    requiredPermissions: routes.apps.partnerProfile.namespace.show.permissions,
+  });
+
+  const { hasPermission: canDelete } = usePermission({
+    requiredPermissions: [permissions.partnerProfile.delete],
+  });
+
+  const handleSelectNamespace = (ns: Namespace, showSub: boolean) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (showSub) {
+      params.set("nsScope", ns.ns);
+      params.delete("ns");
+    } else {
+      params.set("ns", ns.ns);
+      params.delete("nsScope");
+    }
+
+    router.push(`${pathname}?${params.toString()}`);
+  };
+
+  const handleShowNamespace = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    router.push(routes.apps.partnerProfile.namespace.show.path(id));
+  };
+
+  const handleCreateNamespace = (ns: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    router.push(
+      `${routes.apps.partnerProfile.namespace.create.path}?parent=${ns}`,
+    );
+  };
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
@@ -129,7 +162,7 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
           showDeleteNamespaceConfirmation((node.data as Namespace).id);
         }}
         onSelectNode={(nodes) => {
-          if (!lodash.isArray(nodes)) {
+          if (!isArray(nodes)) {
             handleSelectNamespace(nodes.data as Namespace, isCheck);
           }
         }}

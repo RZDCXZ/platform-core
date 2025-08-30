@@ -523,7 +523,7 @@ describe("MessageController EMAIL (e2e)", () => {
         .set("Authorization", `Bearer ${token}`)
         .set("Content-Type", "application/json")
         .set("Accept", "application/json")
-        .expect(200);
+        .expect(204);
     });
 
     it("should return 404 when message not found", async () => {
@@ -566,7 +566,7 @@ describe("MessageController EMAIL (e2e)", () => {
         .set("Authorization", `Bearer ${token}`)
         .set("Content-Type", "application/json")
         .set("Accept", "application/json")
-        .expect(200);
+        .expect(204);
 
       // 然后恢复消息
       const response = await request(app.getHttpServer())
@@ -726,7 +726,7 @@ describe("MessageController EMAIL (e2e)", () => {
               language: "zh",
             },
           ],
-          publish: false,
+          publish: true,
           expiresAt: new Date(Date.now() + 86400000),
         })
         .set("Authorization", `Bearer ${token}`)

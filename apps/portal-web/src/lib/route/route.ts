@@ -83,6 +83,16 @@ export const routes = {
           permissions: [permissions.portalWebsiteConfig.edit],
         },
       },
+      push: {
+        index: {
+          path: "/portal-website-config/push-config",
+          permissions: [permissions.portalWebsiteConfig.view],
+        },
+        edit: {
+          path: "/portal-website-config/push-config/edit",
+          permissions: [permissions.portalWebsiteConfig.edit],
+        },
+      },
     },
     cdcc: {
       index: {
@@ -136,6 +146,12 @@ export const routes = {
       chatTopic: {
         index: {
           path: "/dce/chat-topic",
+          permissions: [permissions.dce.view],
+        },
+      },
+      podcast: {
+        index: {
+          path: "/dce/podcast",
           permissions: [permissions.dce.view],
         },
       },
@@ -466,6 +482,70 @@ export const routes = {
         index: {
           path: "/dlm/production",
           permissions: [permissions.dlm.production.view],
+        },
+      },
+    },
+    // 资源访问策略配置
+    rpc: {
+      index: {
+        path: "/rpc/resource-policy",
+        permissions: [permissions.rpc.resourcePolicy.view],
+      },
+      resourcePolicy: {
+        index: {
+          path: "/rpc/resource-policy",
+          permissions: [permissions.rpc.resourcePolicy.view],
+        },
+      },
+    },
+    // 消息与推送管理
+    mpm: {
+      index: {
+        path: "/mpm/message",
+        permissions: [permissions.mpm.message.view],
+      },
+      message: {
+        index: {
+          path: "/mpm/message",
+          permissions: [permissions.mpm.message.view],
+        },
+        create: {
+          path: "/mpm/message/create",
+          permissions: [permissions.mpm.message.create],
+        },
+        edit: {
+          path: (id: string) => `/mpm/message/${id}/edit`,
+          permissions: [permissions.mpm.message.edit],
+        },
+        appPushEdit: {
+          path: (id: string) => `/mpm/message/${id}/edit/app-push`,
+          permissions: [permissions.mpm.message.edit],
+        },
+        insiteEdit: {
+          path: (id: string) => `/mpm/message/${id}/edit/insite`,
+          permissions: [permissions.mpm.message.edit],
+        },
+        delete: {
+          path: (id: string) => `/mpm/message/${id}/delete`,
+          permissions: [permissions.mpm.message.delete],
+        },
+        appPushDetail: {
+          path: (id: string) => `/mpm/message/${id}/view/app-push`,
+          permissions: [permissions.mpm.message.view],
+        },
+        insiteDetail: {
+          path: (id: string) => `/mpm/message/${id}/view/insite`,
+          permissions: [permissions.mpm.message.view],
+        },
+      },
+      deliveryRecord: {
+        index: {
+          path: "/mpm/delivery-record",
+          permissions: [permissions.mpm.deliveryRecord.view],
+        },
+        detail: {
+          path: (id: string) => `/mpm/delivery-record/${id}`,
+          permissions: [permissions.mpm.deliveryRecord.view],
         },
       },
     },

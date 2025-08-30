@@ -1,11 +1,11 @@
 "use client";
 
-import type { BatchModalColumn } from "@/components/batch-action-modal";
+import type { BatchTableColumn } from "@/components/batch-executor";
 
 import type { OrderData } from "./use-order-sync-drawer";
 
 // 定义列配置
-export const columns: BatchModalColumn<OrderData>[] = [
+export const columns: BatchTableColumn<OrderData>[] = [
   {
     accessorKey: "salesOrderNo",
     header: "订单号",

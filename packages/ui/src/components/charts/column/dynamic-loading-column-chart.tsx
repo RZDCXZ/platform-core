@@ -1,4 +1,4 @@
-import { toggleItem } from "@repo/ts-utils/helpers";
+import { toggleItem } from "@repo/ts-utils/array";
 import { useMemo, useState } from "react";
 import ApexChart from "react-apexcharts";
 

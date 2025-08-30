@@ -23,8 +23,6 @@ import type {
 import {
   createResourcePolicy,
   listResourcePolicy,
-  PolicyResourceTypeEnum,
-  PolicyScopeLevelEnum,
   type ResourcePolicyListResult,
 } from "@/features/resource-policy";
 import { makeAction } from "@/lib/action";
@@ -51,8 +49,8 @@ export const listResellersInPartners = makeAction(
       searchFilters.push(`name:${searchParams.name_like}`);
     }
     const policiesRes = await listResourcePolicy({
-      scopes: [`${PolicyScopeLevelEnum.PARTNER}:${scope}`],
-      resourceType: PolicyResourceTypeEnum.RESELLER,
+      scopes: [`PARTNER:${scope}`],
+      resourceType: "RESELLER",
       filters:
         searchFilters.length > 0
           ? JSON.stringify({ $all: searchFilters })
@@ -85,8 +83,8 @@ export const createResellerWithBaseInfo = makeAction(
     // 为当前合作伙伴创建经销商访问策略
     if (partner?.id && res.id) {
       await createResourcePolicy({
-        scopeLevel: PolicyScopeLevelEnum.PARTNER,
-        resourceType: PolicyResourceTypeEnum.RESELLER,
+        scopeLevel: "PARTNER",
+        resourceType: "RESELLER",
         scope: partner.id,
         resource: res.id,
         displayOrder: dayjs().unix(), // 使用当前时间戳作为显示顺序

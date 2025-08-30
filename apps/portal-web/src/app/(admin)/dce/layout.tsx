@@ -1,4 +1,4 @@
-import { AudioLines, Bird, MessageCircleMore } from "lucide-react";
+import { AudioLines, Bird, MessageCircleMore, Podcast } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -20,7 +20,6 @@ const menuItems: IMenuItem[] = [
     label: "角色编辑",
     permissions: routes.apps.dce.character.index.permissions,
     url: routes.apps.dce.character.index.path,
-    matchRegex: "/dce/character/:id",
     icon: <Bird size={16} />,
   },
   {
@@ -28,7 +27,6 @@ const menuItems: IMenuItem[] = [
     label: "声音编辑",
     permissions: routes.apps.dce.voice.index.permissions,
     url: routes.apps.dce.voice.index.path,
-    matchRegex: "/dce/voice/:id",
     icon: <AudioLines size={16} />,
   },
   {
@@ -36,8 +34,14 @@ const menuItems: IMenuItem[] = [
     label: "聊天主题编辑",
     permissions: routes.apps.dce.chatTopic.index.permissions,
     url: routes.apps.dce.chatTopic.index.path,
-    matchRegex: "/dce/chat-topic/:id",
     icon: <MessageCircleMore size={16} />,
+  },
+  {
+    key: "dce-podcast",
+    label: "播客编辑",
+    permissions: routes.apps.dce.podcast.index.permissions,
+    url: routes.apps.dce.podcast.index.path,
+    icon: <Podcast size={16} />,
   },
 ];
 

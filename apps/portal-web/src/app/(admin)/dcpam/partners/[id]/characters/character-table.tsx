@@ -1,19 +1,17 @@
 "use client";
 
-import { getCharacterColumns } from "@/app/(admin)/dcpam/partners/[id]/characters/character-columns";
+import { useCharacterColumns } from "@/app/(admin)/dcpam/partners/[id]/characters/character-columns";
 import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { type Character } from "@/features/character";
 import { stringToSortingState } from "@/helpers/search";
-import { usePermission } from "@/hooks/use-permission";
-import { permissions } from "@/lib/route";
 
 import { BatchShelfDialog } from "./batch-shelf-dialog";
 import { CharacterInfo } from "./character-info";
@@ -26,8 +24,6 @@ function CharacterTable() {
     showCharacterInfo,
     setShowCharacterInfo,
     characterInfo,
-    setCharacterInfo,
-    showResourcePolicyOperation,
     handlePageChange,
     handleSortChange,
     sorting,
@@ -38,18 +34,7 @@ function CharacterTable() {
     showBatchShelfDialog,
   } = useCharacters();
 
-  const { hasPermission } = usePermission({
-    requiredPermissions: [permissions.dcpam.edit],
-  });
-
-  const characterColumns = getCharacterColumns({
-    onShowDetail: (character: Character) => {
-      setShowCharacterInfo(true);
-      setCharacterInfo(character);
-    },
-    onSetPolicy: hasPermission ? showResourcePolicyOperation : undefined,
-    isDisabled: !hasPermission,
-  });
+  const characterColumns = useCharacterColumns();
 
   return (
     <>
@@ -73,13 +58,15 @@ function CharacterTable() {
       </NakedCard>
 
       <Dialog open={showCharacterInfo} onOpenChange={setShowCharacterInfo}>
-        <DialogContent className="p-0">
-          <DialogHeader>
-            <DialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
-              角色详情
+        <DialogContent className="bg-card text-foreground/80 flex max-h-[600px] w-[460px] !max-w-none flex-col gap-0 p-0">
+          <DialogHeader className="h-13 border-border/40 flex justify-center border-b px-5 py-4">
+            <DialogTitle className="truncate text-sm">
+              查看角色详细信息
             </DialogTitle>
-            <CharacterInfo character={characterInfo} />
           </DialogHeader>
+          <DialogBody>
+            <CharacterInfo character={characterInfo} isShowTunedLLM={true} />
+          </DialogBody>
         </DialogContent>
       </Dialog>
 

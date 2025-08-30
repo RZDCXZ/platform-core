@@ -1,18 +1,23 @@
 "use client";
 
-import { useMemo } from "react";
-
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route";
 
-import { CreateVoiceModal } from "./ceate-voice";
 import { DeleteVoiceModal } from "./delete-voice";
 import { useVoice } from "./use-voice";
-import { getVoiceColumns } from "./voice-columns";
+import { useVoiceColumns } from "./voice-columns";
+import { VoiceShelf } from "./voice-shelf";
 import { VoiceTableToolbar } from "./voice-table-toolbar";
 
-export function VoiceTable({ currentTab }: { currentTab: string }) {
+export function VoiceTable() {
+  // 权限检查
+  const { hasPermission: canEdit } = usePermission({
+    requiredPermissions: [permissions.dce.edit],
+  });
+
   const {
     voices,
     handlePageChange,
@@ -21,36 +26,14 @@ export function VoiceTable({ currentTab }: { currentTab: string }) {
     pageSize,
     sorting,
     total,
-    canEdit,
-    handleUpdateVoice,
-    ttsModelOptions,
-    canDelete,
-    showDeleteConfirm,
+    toBeDeleteVoice,
+    setToBeDeleteVoice,
+    showShelfDrawer,
+    setShowShelfDrawer,
+    shelfVoice,
   } = useVoice();
 
-  const columns = useMemo(
-    () =>
-      getVoiceColumns({
-        handleUpdate: handleUpdateVoice,
-        onDelete: showDeleteConfirm,
-        canDelete,
-        ttsModelOptions,
-      }),
-    [handleUpdateVoice, showDeleteConfirm, canDelete, ttsModelOptions],
-  );
-
-  const columnVisibility = useMemo(() => {
-    const visibility: Record<string, boolean> = {};
-
-    columns.forEach((column) => {
-      if (column.id) {
-        const isVisible = column.meta?.tabs?.includes(currentTab) ?? false;
-        visibility[column.id] = isVisible;
-      }
-    });
-
-    return visibility;
-  }, [columns, currentTab]);
+  const { columns, columnVisibility } = useVoiceColumns();
 
   return (
     <>
@@ -73,8 +56,15 @@ export function VoiceTable({ currentTab }: { currentTab: string }) {
           />
         </div>
       </NakedCard>
-      <CreateVoiceModal />
-      <DeleteVoiceModal />
+      <DeleteVoiceModal
+        voice={toBeDeleteVoice}
+        onClose={() => setToBeDeleteVoice(undefined)}
+      />
+      <VoiceShelf
+        open={showShelfDrawer}
+        onOpenChange={setShowShelfDrawer}
+        voice={shelfVoice}
+      />
     </>
   );
 }

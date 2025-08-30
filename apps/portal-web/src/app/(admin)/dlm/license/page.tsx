@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
@@ -9,8 +9,10 @@ import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listLicenseImportRecordsByPartner } from "./action";
-import { LisenceTable } from "./lisence-table";
-import { LisenceProvider } from "./use-lisence";
+import { LicenseDeleteDialog } from "./license-delete-dialog";
+import { LicenseImportDialog } from "./license-import-dialog";
+import { LicenseTable } from "./license-table";
+import { LicenseProvider } from "./use-license";
 
 import type { Metadata } from "next";
 
@@ -23,7 +25,7 @@ const toQuery = (
   partnerId: string,
 ): ListLicenseImportRecordQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
-  const sort = lodash.isArray(searchParams.sort)
+  const sort = isArray(searchParams.sort)
     ? searchParams.sort[0]
     : searchParams.sort;
   return {
@@ -63,20 +65,20 @@ export default async function LicensePage(props: {
         ]}
       />
 
-      <LisenceProvider
+      <LicenseProvider
         licenseRecords={licenseRecordsResp.data?.result || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         partnerId={partner.id}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={licenseRecordsResp.data?.total || 0}
       >
-        <LisenceTable />
-      </LisenceProvider>
+        <LicenseTable />
+        <LicenseImportDialog />
+        <LicenseDeleteDialog />
+      </LicenseProvider>
     </div>
   );
 }

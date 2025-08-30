@@ -12,8 +12,8 @@ import { EventEmitterModule } from "@nestjs/event-emitter";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
-import { delay } from "@repo/ts-utils/helpers";
-import { lodash } from "@repo/ts-utils/lodash";
+import { delay } from "@repo/ts-utils/time";
+import { toPlainObject } from "lodash";
 import { Connection } from "mongoose";
 import request from "supertest";
 
@@ -295,7 +295,7 @@ describe("device-auth-setup (e2e)", () => {
       userId: user.id,
       _sort: "-createAt",
     });
-    expect(lodash.toPlainObject(logs[0])).toMatchObject({
+    expect(toPlainObject(logs[0])).toMatchObject({
       userIds: [user.id],
       virtualDeviceIds: [virtualDevice.id],
       gearIds: [deviceAfterUnbind.id],

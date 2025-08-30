@@ -1,6 +1,6 @@
 import { Injectable, NestMiddleware, NotFoundException } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
+import { set } from "lodash";
 
 import { errCodes } from "../common/err-code";
 import { Message } from "./entities/message.entity";
@@ -24,7 +24,7 @@ export class LoadMessageMiddleware implements NestMiddleware {
     if (messageId) {
       try {
         message = (await this.messageService.get(messageId)) as Message;
-        lodash.set(req, "state.message", message);
+        set(req, "state.message", message);
       } catch (error) {
         console.error("Error loading message:", error);
       }

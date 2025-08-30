@@ -4,6 +4,7 @@ import {
   CreateAccessPolicyDto,
   listCharacters,
   listChatTopics,
+  listPodcasts,
   listVirtualDevices,
   listVoices,
 } from "@haivivi/pal-sdk-ts-fetch";
@@ -20,6 +21,7 @@ enum ResourceType {
   VOICE = "VOICE",
   CHAT_TOPIC = "CHAT_TOPIC",
   CHARACTER_FIGURINE = "CHARACTER_FIGURINE",
+  PODCAST = "PODCAST",
 }
 
 enum ScopeLevel {
@@ -48,6 +50,7 @@ const accessPolicyResourceTypeUiList = [
   { value: ResourceType.CHARACTER, text: "角色" },
   { value: ResourceType.CHAT_TOPIC, text: "聊天主题" },
   { value: ResourceType.CHARACTER_FIGURINE, text: "小塑像角色" },
+  { value: ResourceType.PODCAST, text: "播客" },
 ];
 
 const toAccessPolicyResourceTypeText = (resourceType: ResourceType) =>
@@ -72,6 +75,7 @@ export const cookAccessPolicy = async (count: number = 30) => {
     })
   ).data;
   const chatTopics = (await listChatTopics({ query: { _limit: 100 } })).data;
+  const podcasts = (await listPodcasts({ query: { _limit: 100 } })).data;
 
   const uniqueKeys = new Set<string>();
   const accessPolicyDtos: CreateAccessPolicyDto[] = [];
@@ -96,6 +100,8 @@ export const cookAccessPolicy = async (count: number = 30) => {
       resource = faker.helpers.arrayElement(voices).id;
     } else if (resourceType === ResourceType.CHAT_TOPIC) {
       resource = faker.helpers.arrayElement(chatTopics).id;
+    } else if (resourceType === ResourceType.PODCAST) {
+      resource = faker.helpers.arrayElement(podcasts).id;
     }
 
     let scope: string | undefined;
@@ -145,10 +151,19 @@ export const cookAccessPolicy = async (count: number = 30) => {
   }
 
   await Promise.all(
-    accessPolicyDtos.map((item) => limit(async () => {
-      await createAccessPolicy({
-        body: item,
-      });
-    })),
+    accessPolicyDtos.map((item) =>
+      limit(async () => {
+        try {
+          await createAccessPolicy({
+            body: item,
+          });
+        } catch (error) {
+          // Ignore duplicate errors, log others
+          if (error instanceof Error && !error.message.includes("duplicate")) {
+            console.error(`Failed to create access policy: ${error.message}`);
+          }
+        }
+      }),
+    ),
   );
 };

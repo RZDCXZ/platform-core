@@ -40,11 +40,9 @@ export function initService(client: Client, baseUrl: string, token: string) {
   }
 }
 
-
 export async function initAllServices(endpoint?: string) {
-
   // 获取 token
-    const res = await fetch(
+  const res = await fetch(
     `${(endpoint || settings.auth.endpoint).replace(/\/+$/, "")}/auth/v1/me/@refresh`,
     {
       method: "POST",

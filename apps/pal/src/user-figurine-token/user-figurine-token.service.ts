@@ -7,12 +7,12 @@ import {
   PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import dayjs from "@repo/ts-utils/dayjs";
 import { Model } from "mongoose";
 
 import { AccessPolicyService } from "src/access-policy";
 import { errCodes } from "src/common";
 import { Figurine, FigurineDocument, FigurineService } from "src/figurine";
+import { dayjs } from "src/lib/dayjs";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { MembershipService } from "src/membership";
 

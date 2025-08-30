@@ -186,4 +186,12 @@ export class ListDeliveryRecordQuery extends OmitType(QueryDto, ["_sort"]) {
   @IsString()
   @ApiProperty({ enum: sortParams })
   "_sort"?: (typeof sortParams)[number];
+
+  @IsOptional()
+  @IsString()
+  "title_like"?: string;
+
+  @IsOptional()
+  @IsString({ each: true })
+  tags?: string[];
 }

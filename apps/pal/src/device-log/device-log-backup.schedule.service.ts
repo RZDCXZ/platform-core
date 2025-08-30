@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
-import dayjs from "@repo/ts-utils/dayjs";
+
+import { dayjs } from "src/lib/dayjs";
 
 import { DeviceLogBackupService } from "./device-log-backup.service";
 import { DeviceLogBackupStatus } from "./entities/device-log-backup.entity";

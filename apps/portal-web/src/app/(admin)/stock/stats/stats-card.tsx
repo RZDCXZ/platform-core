@@ -2,8 +2,10 @@
 
 import { FileText, X } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
+import { generateItemsQueryString } from "@/app/(admin)/stock/stats/helper";
 import { useStockStats } from "@/app/(admin)/stock/stats/use-stock-stats";
 import AnnotationLineChart from "@/components/charts/annotation-line-chart";
 import {
@@ -143,7 +145,17 @@ function ChartModal({
   linkParamString: string;
 }) {
   const modalRef = useRef<HTMLDialogElement>(null);
-  const { itemsQueryString } = useStockStats();
+  const searchParams = useSearchParams();
+  const [itemsQueryString, setItemsQueryString] = useState("");
+  const { sellers, mfrs, series } = useStockStats();
+
+  // 计算 itemsQueryString
+  useEffect(() => {
+    setItemsQueryString(
+      generateItemsQueryString(searchParams, sellers, mfrs, series),
+    );
+  }, [searchParams, sellers, mfrs, series]);
+
   // 当 open 状态变化时，控制模态框的显示或隐藏
   if (open && modalRef.current && !modalRef.current.open) {
     modalRef.current.showModal();

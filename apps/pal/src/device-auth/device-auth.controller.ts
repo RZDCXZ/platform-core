@@ -23,7 +23,6 @@ import {
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { Public } from "@repo/shared-module/common/metadata";
-import dayjs from "@repo/ts-utils/dayjs";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
@@ -34,6 +33,7 @@ import {
 } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
 import { CreateDeviceLogVdBindingChangedDto } from "src/device-log/dto/create-device-log-vd-binding-changed.dto";
+import { dayjs } from "src/lib/dayjs";
 import { LogRecord, setDeviceLogContext } from "src/lib/log";
 import { VirtualDeviceService } from "src/virtual-device";
 

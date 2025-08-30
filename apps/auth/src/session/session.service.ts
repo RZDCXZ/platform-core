@@ -5,7 +5,7 @@ import {
 } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { InjectModel } from "@nestjs/mongoose";
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "dayjs";
 import { DeleteResult } from "mongodb";
 import { Model } from "mongoose";
 import { nanoid } from "nanoid";

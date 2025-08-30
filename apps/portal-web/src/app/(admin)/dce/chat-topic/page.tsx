@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { type Metadata } from "next";
 
 import { PageTitle } from "@/components/page-title";
@@ -33,8 +33,6 @@ export default async function ChatTopicPage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const currentTab = (searchParams.tab as string) || "base-info";
-
   const chatTopicRes = await listAllChatTopics(toQuery(searchParams));
   const tunedLlms = (await listAllTunedLlm({})).data ?? [];
 
@@ -58,9 +56,7 @@ export default async function ChatTopicPage(props: {
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={chatTopicRes.data?.total || 0}
         tunedLlms={tunedLlms}
@@ -68,7 +64,7 @@ export default async function ChatTopicPage(props: {
         <TriggerProvider wwwEndpoint={settings.www.endpoint}>
           <div className="flex grow flex-col gap-y-6 overflow-hidden">
             <ChatTopicSearchBar />
-            <ChatTopicTable currentTab={currentTab} />
+            <ChatTopicTable />
             <TriggerInfoDrawer />
           </div>
         </TriggerProvider>

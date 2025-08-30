@@ -7,7 +7,7 @@ import {
   UseGuards,
 } from "@nestjs/common";
 import { PassportAuth } from "@repo/shared-module/auth/dto/passport-request.dto";
-import { lodash } from "@repo/ts-utils/lodash";
+import { get, set } from "lodash";
 import { Observable } from "rxjs";
 
 const defaultNsFields = ["query.ns_scope", "query.ns", "params.ns", "body.ns"];
@@ -39,7 +39,7 @@ export class NsGuard implements CanActivate {
     }
 
     const nsShouldGuards = this.nsFields
-      .map((f) => lodash.get(request, f))
+      .map((f) => get(request, f))
       .filter((ns) => ns);
 
     // 获取需要 guard 的 ns
@@ -53,7 +53,7 @@ export class NsGuard implements CanActivate {
     // 如果没有需要 guard 的 ns，自动填充 token 中的 ns 到第一个 field 上
     // 确保获取资源时，默认受 ns 限制
     if (!nsShouldGuards.length) {
-      lodash.set(request, this.nsFields[0], tokenNs);
+      set(request, this.nsFields[0], tokenNs);
     }
 
     return true;

@@ -1,6 +1,5 @@
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
 import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
@@ -13,6 +12,7 @@ import {
 import { DeviceMfr, DeviceMfrSchema } from "src/device-mfr";
 import { DeviceSeller, DeviceSellerSchema } from "src/device-seller";
 import { DeviceSeries, DeviceSeriesSchema } from "src/device-series";
+import { dayjs } from "src/lib/dayjs";
 import { Reseller, ResellerSchema } from "src/reseller";
 import { StockTxn, StockTxnSchema } from "src/stock-txn";
 

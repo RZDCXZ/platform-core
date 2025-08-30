@@ -1,7 +1,6 @@
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
@@ -12,6 +11,7 @@ import {
   CharacterType,
 } from "src/character";
 import { settings } from "src/config";
+import { dayjs } from "src/lib/dayjs";
 import { Tag, TagSchema } from "src/tag";
 
 import { DataAggAggregationService } from "./data-agg.aggregation.service";

@@ -6,8 +6,8 @@ import {
   Logger,
 } from "@nestjs/common";
 import { BaseExceptionFilter } from "@nestjs/core";
-import { lodash } from "@repo/ts-utils/lodash";
 import { Response } from "express";
+import { get } from "lodash";
 
 interface ErrorResponse {
   status: number;
@@ -32,9 +32,9 @@ export class AllExceptionsFilter extends BaseExceptionFilter {
     if (exception instanceof HttpException) {
       const cause = exception.getResponse();
       const status = exception.getStatus();
-      const code = lodash.get(cause, "code", `ERROR_${status}`);
-      const message = lodash.get(cause, "message", exception.message);
-      const details = lodash.get(cause, "details", undefined);
+      const code = get(cause, "code", `ERROR_${status}`);
+      const message = get(cause, "message", exception.message);
+      const details = get(cause, "details", undefined);
 
       errorResponse = {
         status,

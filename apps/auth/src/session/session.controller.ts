@@ -22,8 +22,8 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import dayjs from "@repo/ts-utils/dayjs";
-import { addShortTimeSpan } from "@repo/ts-utils/helpers";
+import { addShortTimeSpan } from "@repo/ts-utils/time";
+import dayjs from "dayjs";
 import { Response } from "express";
 
 import { JwtPayload } from "src/auth";

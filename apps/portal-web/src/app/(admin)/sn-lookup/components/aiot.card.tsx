@@ -1,6 +1,6 @@
 "use client";
 
-import { formatTime, toFriendlyTimeFormat } from "@repo/ts-utils/helpers";
+import { formatTime, toFriendlyTimeFormat } from "@repo/ts-utils/time";
 import { PackageOpen } from "lucide-react";
 
 import {

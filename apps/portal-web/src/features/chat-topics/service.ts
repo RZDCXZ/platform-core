@@ -1,7 +1,6 @@
 "use server";
 
 import { listAccessPolicies } from "@/features/access-policy";
-import { ScopeLevelEnum, ResourceTypeEnum } from "@/features/character/types";
 import { listResourcesWithPolicy } from "@/features/common/policy";
 import { pal } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
@@ -72,17 +71,18 @@ export async function getChatTopic(chatTopicId: string): Promise<ChatTopic> {
 }
 
 export async function listChatTopicsWithAccessPolicy(
-  query: ListChatTopicWithAccessPolicyQuery
+  query: ListChatTopicWithAccessPolicyQuery,
 ): Promise<IResponsePaginated<ChatTopicWithAccessPolicy>> {
   const { scope, status, limit = 20, offset = 0, ...rest } = query;
 
   const result = await listResourcesWithPolicy({
     listResources: () => listChatTopics({ ...rest, limit: 1000, offset: 0 }),
-    listPolicies: () => listAccessPolicies({
-      scopes: scope?.map((v) => `${ScopeLevelEnum.CHARACTER}:${v}`),
-      resourceType: ResourceTypeEnum.CHAT_TOPIC,
-      limit: 1000,
-    }),
+    listPolicies: () =>
+      listAccessPolicies({
+        scopes: scope?.map((v) => `CHARACTER:${v}`),
+        resourceType: "CHAT_TOPIC",
+        limit: 1000,
+      }),
     status,
     limit,
     offset,

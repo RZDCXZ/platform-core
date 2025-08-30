@@ -1,11 +1,8 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { notFound } from "next/navigation";
 
 import { PageTitle } from "@/components/page-title";
-import {
-  ScopeLevelEnum,
-  type ListCharacterByPolicyQuery,
-} from "@/features/character";
+import { type ListCharacterByPolicyQuery } from "@/features/character";
 import { ShelfStatus } from "@/features/common/shelf";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -36,13 +33,13 @@ const toQuery = (
     limit,
     ...searchParams,
     ...(searchParams.tagIds && {
-      tagIds: lodash.isArray(searchParams.tagIds)
+      tagIds: isArray(searchParams.tagIds)
         ? searchParams.tagIds
         : [searchParams.tagIds],
     }),
     scope,
     sort: "displayOrder",
-    scopeLevel: ScopeLevelEnum.USER_SCOPE,
+    scopeLevel: "USER_SCOPE",
   };
 };
 
@@ -92,9 +89,7 @@ async function CharacterListPage(props: {
         seriesNo={String(series.seriesNo)}
         seriesName={series.seriesName}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         tags={tags}
         total={charactersResp.data?.total || 0}

@@ -2,7 +2,7 @@ import { getQueueToken } from "@nestjs/bull";
 import { JwtService } from "@nestjs/jwt";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "dayjs";
 import { connect, Connection, Model } from "mongoose";
 
 import { Role } from "src/common/role.guard";

@@ -1,5 +1,5 @@
 import { PickType } from "@nestjs/swagger";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { IsOptional, IsString } from "class-validator";
 
 import { PalAppUser } from "./user.entity";

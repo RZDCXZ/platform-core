@@ -195,10 +195,6 @@ export type platform = 'iOS' | 'Android' | 'HarmonyOS';
 
 export type CreateMessageDto = {
     /**
-     * 渠道信息配置
-     */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
-    /**
      * 项目ID
      */
     projectId: string;
@@ -206,6 +202,18 @@ export type CreateMessageDto = {
      * 是否发送状态
      */
     publish: boolean;
+    /**
+     * 渠道信息配置
+     */
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
+    /**
+     * 消息过期时间
+     */
+    expiresAt?: Date;
+    /**
+     * 计划发送时间，为空则立即发送
+     */
+    scheduledAt?: Date;
     /**
      * 消息标题
      */
@@ -218,14 +226,6 @@ export type CreateMessageDto = {
      * 收件人id集合，为空时给项目下所有的收件人发送消息
      */
     recipient?: Array<(string)>;
-    /**
-     * 消息过期时间
-     */
-    expiresAt: Date;
-    /**
-     * 计划发送时间，为空则立即发送
-     */
-    scheduledAt?: Date;
 };
 
 export type CreateProjectDto = {
@@ -693,7 +693,7 @@ export type Message = {
     /**
      * 消息过期时间
      */
-    expiresAt: Date;
+    expiresAt?: Date;
     /**
      * 计划发送时间，为空则立即发送
      */
@@ -1223,13 +1223,13 @@ export type UpdateDeviceDto = {
 
 export type UpdateMessageDto = {
     /**
-     * 渠道信息配置
-     */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
-    /**
      * 是否发送状态
      */
     publish: boolean;
+    /**
+     * 渠道信息配置
+     */
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
     /**
      * 项目ID
      */
@@ -1237,7 +1237,11 @@ export type UpdateMessageDto = {
     /**
      * 消息过期时间
      */
-    expiresAt: Date;
+    expiresAt?: (Date) | null;
+    /**
+     * 计划发送时间，为空则立即发送
+     */
+    scheduledAt?: (Date) | null;
     /**
      * 消息标题
      */
@@ -1250,10 +1254,6 @@ export type UpdateMessageDto = {
      * 收件人id集合，为空时给项目下所有的收件人发送消息
      */
     recipient?: Array<(string)>;
-    /**
-     * 计划发送时间，为空则立即发送
-     */
-    scheduledAt?: Date;
 };
 
 export type UpdateProjectDto = {
@@ -2379,6 +2379,31 @@ export type ListMessageResponse = (Array<Message>);
 
 export type ListMessageError = unknown;
 
+export type SuggestTagsData = {
+    query: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 项目ID
+         */
+        projectId: string;
+    };
+};
+
+export type SuggestTagsResponse = (Array<(string)>);
+
+export type SuggestTagsError = unknown;
+
 export type GetMessageData = {
     path: {
         messageId: string;
@@ -2396,7 +2421,7 @@ export type DeleteMessageData = {
     };
 };
 
-export type DeleteMessageResponse = (unknown | void);
+export type DeleteMessageResponse = (void);
 
 export type DeleteMessageError = (unknown);
 
@@ -2708,6 +2733,8 @@ export type ListDeliveryRecordData = {
          * Delivery record status filter, supports multiple values. Format: status[]=PENDING&status[]=DELIVERED or status=PENDING
          */
         status?: Array<('PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' | 'READ' | 'FAILED' | 'REVOKED' | 'EXPIRED')>;
+        tags?: Array<(string)>;
+        title_like?: string;
         /**
          * 更新时间大于该时间
          */

@@ -1,6 +1,6 @@
 "use server";
 
-import { lodash } from "@repo/ts-utils/lodash";
+import { uniq } from "lodash";
 
 import { getMyInfo } from "@/features/auth";
 import { getPartner } from "@/features/partner";
@@ -17,8 +17,6 @@ import {
   toPresetLabels,
 } from "@/features/resource-label";
 import { makeAction } from "@/lib/action";
-
-export const getLoginUserInfo = makeAction(async () => getMyInfo());
 
 export const getPartnerByCurrentUser = makeAction(async () => {
   const currentUser = await getMyInfo();
@@ -52,7 +50,7 @@ export const listPresetResourceLabelByPartner = makeAction(
       limit: 1000,
     });
 
-    const existingKeys = lodash.uniq(existingLabels.map((label) => label.key));
+    const existingKeys = uniq(existingLabels.map((label) => label.key));
     const missingKeys = presetLabelKeys.filter(
       (key) => !existingKeys.includes(key),
     );

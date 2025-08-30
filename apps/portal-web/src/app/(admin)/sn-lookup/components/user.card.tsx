@@ -1,10 +1,7 @@
 "use client";
 
-import {
-  formatTime,
-  getFormattedPhoneNumber,
-  toFriendlyTimeFormat,
-} from "@repo/ts-utils/helpers";
+import { getFormattedPhoneNumber } from "@repo/ts-utils/phone";
+import { formatTime, toFriendlyTimeFormat } from "@repo/ts-utils/time";
 import { PackageOpen } from "lucide-react";
 
 import type { CardsInfo } from "@/app/(admin)/sn-lookup/action";
@@ -49,9 +46,9 @@ function UserCard({
             <DescriptionItem label="注册时间">
               {user?.createAt
                 ? toFriendlyTimeFormat(user.createAt, {
-                    unit: "day",
-                    length: 30,
-                  })
+                  unit: "day",
+                  length: 30,
+                })
                 : "--"}
             </DescriptionItem>
             <DescriptionItem label="手机号">

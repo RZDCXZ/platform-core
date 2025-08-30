@@ -1,5 +1,5 @@
 import { GearStateResult } from "@haivivi/aiot-sdk-ts-fetch";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { Type } from "class-transformer";
 import { IsOptional } from "class-validator";
 

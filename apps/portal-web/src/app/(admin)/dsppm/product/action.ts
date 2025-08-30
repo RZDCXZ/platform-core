@@ -19,8 +19,6 @@ import {
 import {
   listResourcePolicy,
   createResourcePolicy,
-  PolicyResourceTypeEnum,
-  PolicyScopeLevelEnum,
   type ResourcePolicyListResult,
 } from "@/features/resource-policy";
 import { makeAction } from "@/lib/action";
@@ -60,8 +58,8 @@ export const listProductsInPartners = makeAction(
     }
 
     const policiesRes = await listResourcePolicy({
-      scopes: scope.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
-      resourceType: PolicyResourceTypeEnum.PRODUCT,
+      scopes: scope.map((v) => `PARTNER:${v}`),
+      resourceType: "PRODUCT",
       resource: searchParams.id?.toString(),
       filters:
         searchFilters.length > 0
@@ -111,8 +109,8 @@ export const createProductAction = makeAction(
     // 为当前合作伙伴创建产品访问策略
     if (partner?.id && res.id) {
       await createResourcePolicy({
-        scopeLevel: PolicyScopeLevelEnum.PARTNER,
-        resourceType: PolicyResourceTypeEnum.PRODUCT,
+        scopeLevel: "PARTNER",
+        resourceType: "PRODUCT",
         scope: partner.id,
         resource: res.id,
         displayOrder: dayjs().unix(), // 使用当前时间戳作为显示顺序

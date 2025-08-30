@@ -1,6 +1,6 @@
 import { Injectable, NestMiddleware, NotFoundException } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
+import { set } from "lodash";
 
 import { errCodes } from "../common/err-code";
 import { Recipient } from "./entities/recipient.entity";
@@ -21,7 +21,7 @@ export class LoadRecipientMiddleware implements NestMiddleware {
     if (recipientId) {
       try {
         recipient = (await this.recipientService.get(recipientId)) as Recipient;
-        lodash.set(req, "state.recipient", recipient);
+        set(req, "state.recipient", recipient);
       } catch (error) {
         // 处理查询失败的情况
         console.error("Error loading recipient:", error);

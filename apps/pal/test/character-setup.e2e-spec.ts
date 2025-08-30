@@ -9,9 +9,8 @@ import { EventEmitterModule } from "@nestjs/event-emitter";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
-import dayjs from "@repo/ts-utils/dayjs";
-import { delay } from "@repo/ts-utils/helpers";
-import { lodash } from "@repo/ts-utils/lodash";
+import { delay } from "@repo/ts-utils/time";
+import { map, pick } from "lodash";
 import { Connection } from "mongoose";
 import request from "supertest";
 
@@ -31,6 +30,7 @@ import {
   DeviceLogType,
 } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { dayjs } from "src/lib/dayjs";
 import { MembershipModule } from "src/membership";
 import { PresetPromptModule } from "src/preset-prompt";
 import { SubscriptionModule } from "src/subscription";
@@ -257,7 +257,7 @@ describe("character-setup (e2e)", () => {
       JSON.stringify({
         virtualDeviceId: virtualDevice.id,
         virtualDevice: {
-          ...lodash.pick(virtualDevice, [
+          ...pick(virtualDevice, [
             "characterId",
             "child",
             "avatar",
@@ -267,7 +267,7 @@ describe("character-setup (e2e)", () => {
             "story",
             "voidId",
           ]),
-          presetPromptIds: lodash.map(virtualDevice.presetPrompts || [], "id"),
+          presetPromptIds: map(virtualDevice.presetPrompts || [], "id"),
         },
       }),
     );
@@ -307,7 +307,7 @@ describe("character-setup (e2e)", () => {
         virtualDeviceId: virtualDevice.id,
         updateReq: { characterId: characterIP.id },
         virtualDevice: {
-          ...lodash.pick(virtualDevice, [
+          ...pick(virtualDevice, [
             "characterId",
             "child",
             "avatar",
@@ -317,7 +317,7 @@ describe("character-setup (e2e)", () => {
             "story",
             "voidId",
           ]),
-          presetPromptIds: lodash.map(virtualDevice.presetPrompts || [], "id"),
+          presetPromptIds: map(virtualDevice.presetPrompts || [], "id"),
         },
         beforeUpdatedVirtualDevice: createResp.body,
       }),

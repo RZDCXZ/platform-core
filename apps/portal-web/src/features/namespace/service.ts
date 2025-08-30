@@ -46,12 +46,13 @@ export async function listNamespaces(
 export async function listScopes(
   query: ListNamespacesQuery = {},
 ): Promise<IResponsePaginated<Namespace>> {
-  const { limit = 20, offset = 0, sort, ...filter } = query;
+  const { limit = 20, offset = 0, sort, count = true, ...filter } = query;
   const res = await auth.listScopes({
     query: {
       _limit: limit,
       _offset: offset,
       _sort: sort,
+      _count: count,
       ...filter,
     },
   });

@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
 import type { ListChatTopicWithAccessPolicyQuery } from "@/features/chat-topics";
@@ -50,6 +50,7 @@ async function ChatTopicListPage(props: {
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
+        showBack={true}
         breadCrumbItems={[
           {
             label: "角色数字内容配置",
@@ -73,9 +74,7 @@ async function ChatTopicListPage(props: {
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={chatTopicResp.data?.total || 0}
       >

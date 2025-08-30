@@ -7,7 +7,7 @@ import { SearchForm } from "@/components/search-form";
 import { useVoice } from "./use-voice";
 
 export function VoiceSearchBar() {
-  const { filterForm, resetSearch, handleSearch } = useVoice();
+  const { filterForm, reset, handleSearch } = useVoice();
 
   const columns = [
     {
@@ -30,7 +30,7 @@ export function VoiceSearchBar() {
     <SearchForm
       columns={columns}
       isLoading={false}
-      onReset={resetSearch}
+      onReset={reset}
       onSearch={handleSearch}
       form={filterForm}
     />

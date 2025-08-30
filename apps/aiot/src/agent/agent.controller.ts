@@ -6,7 +6,7 @@ import {
   Payload,
 } from "@nestjs/microservices";
 import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "dayjs";
 
 import { settings } from "src/config";
 

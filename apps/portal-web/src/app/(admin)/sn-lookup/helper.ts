@@ -1,4 +1,4 @@
-import { ymdhms } from "@repo/ts-utils/helpers";
+import { ymdhms } from "@repo/ts-utils/time";
 
 import dayjs from "@/dayjs-config";
 import type {

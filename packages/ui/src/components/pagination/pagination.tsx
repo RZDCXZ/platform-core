@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isNumber } from "lodash";
 import { forwardRef, useMemo } from "react";
 
 import { calculatePagination } from "../../helpers";
@@ -78,7 +78,7 @@ const Pagination = forwardRef<HTMLInputElement, PaginationProps>(
               active={current === Number(page) - 1}
               className="ui-join-item"
               color={current === Number(page) - 1 ? "primary" : undefined}
-              disabled={!lodash.isNumber(page) || disabled}
+              disabled={!isNumber(page) || disabled}
               key={`${index + 1}`}
               onClick={() => {
                 onPageChange?.(Number(page) - 1, pageSize);

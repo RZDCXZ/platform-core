@@ -1,6 +1,6 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
 
+import { dayjs } from "src/lib/dayjs";
 import { PlanChannel } from "src/plan";
 
 import {

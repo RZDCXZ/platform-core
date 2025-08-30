@@ -1,6 +1,6 @@
 import { Injectable, NestMiddleware, NotFoundException } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
+import { set } from "lodash";
 
 import { errCodes } from "../common/err-code";
 import { SMSTemplate } from "./entities/sms-template.entity";
@@ -25,7 +25,7 @@ export class LoadSMSTemplateMiddleware implements NestMiddleware {
         smsTemplate = (await this.smsTemplateService.get(
           smsTemplateId,
         )) as SMSTemplate;
-        lodash.set(req, "state.smsTemplate", smsTemplate);
+        set(req, "state.smsTemplate", smsTemplate);
       } catch (error) {
         // 处理查询失败的情况
         console.error("Error loading smsTemplate:", error);

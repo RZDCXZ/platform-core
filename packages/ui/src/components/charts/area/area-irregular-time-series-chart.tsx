@@ -1,4 +1,4 @@
-import { addDays } from "@repo/ts-utils/helpers";
+import { addDays } from "@repo/ts-utils/date";
 import { useMemo } from "react";
 import ApexChart from "react-apexcharts";
 

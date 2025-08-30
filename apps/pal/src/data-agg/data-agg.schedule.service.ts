@@ -1,13 +1,13 @@
 import { listProjectGears } from "@haivivi/aiot-sdk-ts-fetch";
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import dayjs from "@repo/ts-utils/dayjs";
-import { lodash } from "@repo/ts-utils/lodash";
+import { groupBy } from "lodash";
 import { Model } from "mongoose";
 
 import { settings } from "src/config";
 import { DeviceLog, DeviceLogDocument, DeviceLogType } from "src/device-log";
 import { SerialNumber } from "src/device-log/utilities/sn";
+import { dayjs } from "src/lib/dayjs";
 
 import {
   HourlyAggregation,
@@ -240,7 +240,7 @@ export class DataAggScheduleService {
       ...item,
       series: SerialNumber.decodeSn(item.sn).model,
     }));
-    const groupedGears = lodash.groupBy(
+    const groupedGears = groupBy(
       gears,
       (item) => `${item.userScope}_${item.series}`,
     );

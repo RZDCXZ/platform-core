@@ -2,7 +2,7 @@ import { getAppList } from "@/app/(admin)/portal-website-config/action";
 import { PageContainer } from "@/components/page-container";
 import { routes } from "@/lib/route";
 
-import { EditPortalAppList } from "./edit-app";
+import { EditPortalAppList } from "./app-table";
 import { EditPortalAppListProvider } from "./use-edit-app";
 
 import type { Metadata } from "next";

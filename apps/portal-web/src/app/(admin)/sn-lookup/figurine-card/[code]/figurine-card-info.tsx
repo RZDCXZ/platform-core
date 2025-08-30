@@ -1,6 +1,7 @@
 "use client";
 
-import { formatTime, maskPhoneNumber } from "@repo/ts-utils/helpers";
+import { maskPhoneNumber } from "@repo/ts-utils/phone";
+import { formatTime } from "@repo/ts-utils/time";
 
 import { useSnLookup } from "@/app/(admin)/sn-lookup/use-sn-lookup";
 import { NakedCard } from "@/components/card-container";

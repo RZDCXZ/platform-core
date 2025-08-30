@@ -1,30 +1,17 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useSearchParams } from "next/navigation";
+import { useMemo, useState } from "react";
 
-import type { SortingState, UpdateFieldDto } from "@/components/data-table";
-import { useAuthContext } from "@/contexts/auth";
 import type { TtsModel, Voice } from "@/features/voice";
-import {
-  generateQueryString,
-  parseAndSetFormValues,
-  sortingStateToString,
-} from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
-import { checkPermission, permissions } from "@/lib/route";
 
-import {
-  createVoiceAction,
-  deleteVoiceById,
-  updateVoiceAction,
-} from "./action";
-import { createVoiceSchema, searchDceVoiceSchema } from "./schema";
+import { updateVoiceAction } from "./action";
+import { searchDceVoiceSchema } from "./schema";
 
-import type { SearchDceVoiceSchemaType, VoiceCreateSchemaType } from "./schema";
+import type { SearchDceVoiceSchemaType } from "./schema";
 
 interface HookProp {
   voices: Voice[];
@@ -43,14 +30,16 @@ const useHook = ({
   total,
   ttsModels = [],
 }: HookProp) => {
-  const router = useRouter();
-  const toaster = useToast();
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [showCreateModal, setShowCreateModal] = useState(false);
-  const [toBeDelete, setToBeDelete] = useState<Voice>();
-  const [canDelete, setCanDelete] = useState<boolean>(false);
-  const [canEdit, setCanEdit] = useState<boolean>(false);
   const searchParams = useSearchParams();
+
+  // 获取当前标签页
+  const currentTab = searchParams.get("tab") || "base-info";
+  const [voice, setVoice] = useState<Voice | undefined>(undefined);
+  const [toBeDeleteVoice, setToBeDeleteVoice] = useState<Voice | undefined>();
+  const [showShelfDrawer, setShowShelfDrawer] = useState(false);
+  const [shelfVoice, setShelfVoice] = useState<Voice | undefined>();
+
+  const toaster = useToast();
   const ttsModelOptions = useMemo(
     () =>
       ttsModels.map((item) => ({
@@ -60,83 +49,25 @@ const useHook = ({
     [ttsModels],
   );
 
-  const {
-    state: { user },
-  } = useAuthContext();
-
-  useEffect(() => {
-    const deletePermission = checkPermission({
-      requiredPermissions: [permissions.dce.delete],
-      userPermissions: user?.permissions || [],
-    });
-    setCanDelete(deletePermission);
-    const editPermission = checkPermission({
-      requiredPermissions: [permissions.dce.edit],
-      userPermissions: user?.permissions || [],
-    });
-    setCanEdit(editPermission);
-  }, [user?.permissions]);
-  const filterForm = useForm<SearchDceVoiceSchemaType>({
-    resolver: zodResolver(searchDceVoiceSchema),
+  // 使用 useSearchList 管理查询逻辑
+  const searchList = useSearchList<SearchDceVoiceSchemaType>({
     defaultValues: {
       name_like: "",
     },
+    schema: searchDceVoiceSchema,
+    pageSize,
+    pageIndex,
+    sorting,
+    currentTab,
   });
 
-  const {
-    handleSubmit: handleSubmitSearch,
-    reset: resetSearch,
-    setValue,
-    getValues,
-  } = filterForm;
-  useEffect(() => {
-    parseAndSetFormValues<SearchDceVoiceSchemaType>(
-      searchParams,
-      setValue,
-      getValues,
-    );
-  }, [searchParams, setValue, getValues]);
-
-  const handleSearch = handleSubmitSearch((data) => {
-    const queryString = generateQueryString({
-      ...data,
-      pageIndex: 0,
-      pageSize,
-      sort: sorting,
-      tab: searchParams.get("tab") || "base-info",
-    });
-    router.push(`?${queryString}`);
-  });
-
-  const handlePageChange = (index: number, size: number) => {
-    const queryString = generateQueryString({
-      pageIndex: index,
-      pageSize: size,
-      sort: sorting,
-      tab: searchParams.get("tab") || "base-info",
-    });
-    router.push(`?${queryString}`);
-  };
-
-  const handleSortChange = (sortingState: SortingState) => {
-    const queryString = generateQueryString({
-      pageIndex: 0,
-      pageSize,
-      sort: sortingStateToString(sortingState),
-      tab: searchParams.get("tab") || "base-info",
-    });
-    router.push(`?${queryString}`);
-  };
-
-  const handleUpdateVoice = async ({
-    rowIndex,
-    columnId,
-    value,
-  }: UpdateFieldDto) => {
-    setIsLoading(true);
-    const voice = voices[rowIndex];
+  const handleUpdateVoice = async (
+    voiceId: string,
+    columnId: string,
+    value: unknown,
+  ) => {
     try {
-      const response = await updateVoiceAction(voice.id, {
+      const response = await updateVoiceAction(voiceId, {
         [columnId]: value,
       });
       if (response.success) {
@@ -146,91 +77,34 @@ const useHook = ({
       }
     } catch {
       toaster.error("更新失败，请重试");
-    } finally {
-      setIsLoading(false);
     }
   };
 
-  const showDeleteConfirm = (id?: Voice["id"]) => {
-    if (id) {
-      setToBeDelete(voices.find(({ id: cid }) => cid === id));
-    } else {
-      setToBeDelete(undefined);
-    }
+  const showDeleteConfirm = (voice?: Voice) => {
+    setToBeDeleteVoice(voice);
   };
 
-  const handleDelete = async () => {
-    if (toBeDelete) {
-      try {
-        const response = await deleteVoiceById(toBeDelete.id);
-        if (response.success) {
-          toaster.success("声音删除成功");
-          setToBeDelete(undefined);
-        } else {
-          toaster.error(response.message || "声音删除失败");
-        }
-      } catch {
-        toaster.error("删除失败，请重试");
-      } finally {
-        setIsLoading(false);
-      }
-    }
+  const handleShowShelfDrawer = (open: boolean, voice?: Voice) => {
+    setShelfVoice(voice);
+    setShowShelfDrawer(open);
   };
-
-  const form = useForm<VoiceCreateSchemaType>({
-    resolver: zodResolver(createVoiceSchema),
-    defaultValues: {
-      name: "",
-    },
-  });
-
-  const { handleSubmit, setError, reset } = form;
-
-  const setErrors = (errors: Record<string, string>) => {
-    Object.entries(errors).forEach(([key, value]) => {
-      setError(key as keyof VoiceCreateSchemaType, { message: value });
-    });
-  };
-
-  const handleCreateVoice = handleSubmit(async (data) => {
-    setIsLoading(true);
-    const response = await createVoiceAction(data);
-    if (response.success) {
-      toaster.success("声音创建成功");
-      reset();
-      resetSearch();
-      setShowCreateModal(false);
-    } else if (response.errors) {
-      setErrors(response.errors);
-    } else {
-      toaster.error(response.message || "声音创建失败");
-    }
-    setIsLoading(false);
-  });
 
   return {
-    voices,
-    handlePageChange,
-    handleSortChange,
+    ...searchList,
     total,
-    pageIndex,
-    pageSize,
-    sorting,
-    handleUpdateVoice,
-    isLoading,
+    voices,
     ttsModelOptions,
-    showCreateModal,
-    setShowCreateModal,
+    voice,
+    setVoice,
+    currentTab,
+    handleUpdateVoice,
     showDeleteConfirm,
-    handleDelete,
-    canDelete,
-    canEdit,
-    toBeDelete,
-    handleCreateVoice,
-    form,
-    handleSearch,
-    resetSearch,
-    filterForm,
+    handleShowShelfDrawer,
+    toBeDeleteVoice,
+    setToBeDeleteVoice,
+    showShelfDrawer,
+    setShowShelfDrawer,
+    shelfVoice,
   };
 };
 

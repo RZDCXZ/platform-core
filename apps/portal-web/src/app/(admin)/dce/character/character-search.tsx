@@ -4,6 +4,7 @@ import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
+import { genderOptions } from "@/features/character/dto";
 
 import { useCharacter } from "./use-character";
 
@@ -13,7 +14,6 @@ function CharacterSearchBar() {
     reset,
     handleSearch,
     tagOptions,
-    genderOptions,
     voiceOptions,
     tunedLlmOptions,
   } = useCharacter();

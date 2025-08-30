@@ -1,8 +1,8 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { concat } from "lodash";
 import { notFound } from "next/navigation";
 
-import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title";
+import { getMyInfo } from "@/features/auth";
 import type { ListUsersQuery } from "@/features/user";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -13,6 +13,8 @@ import {
   listAllNamespaces,
   listAllUsers,
 } from "./action";
+import { DeleteNamespaceDialog } from "./delete-namespace-dialog";
+import { DeleteUserDialog } from "./delete-user-dialog";
 import { PartnerProfileCard } from "./partner-profile-card";
 import { PartnerProfileProvider } from "./use-partner-profile";
 
@@ -41,7 +43,7 @@ async function PartnerProfilePage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const { data: myInfo } = await getLoginUserInfo();
+  const myInfo = await getMyInfo();
   if (!myInfo) {
     return notFound();
   }
@@ -62,7 +64,7 @@ async function PartnerProfilePage(props: {
     toQuery(searchParams, filterNs, showSub),
   );
 
-  const allNamespaces = lodash.concat(scope || [], namespaces);
+  const allNamespaces = concat(scope || [], namespaces);
 
   // 处理排序参数
   let sortParam: string | undefined;
@@ -104,6 +106,8 @@ async function PartnerProfilePage(props: {
         users={usersResp.data?.result || []}
       >
         <PartnerProfileCard />
+        <DeleteUserDialog />
+        <DeleteNamespaceDialog />
       </PartnerProfileProvider>
     </div>
   );

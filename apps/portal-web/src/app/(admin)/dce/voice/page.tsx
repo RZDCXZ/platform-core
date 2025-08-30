@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
 import type { ListVoiceQuery } from "@/features/voice";
@@ -31,8 +31,6 @@ export default async function VoicePage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const currentTab = (searchParams.tab as string) || "base-info";
-
   const voiceRes = await listAllVoices(toQuery(searchParams));
   const ttsModels = (await listAllTTSModels()).data ?? [];
 
@@ -55,9 +53,7 @@ export default async function VoicePage(props: {
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={voiceRes.data?.total || 0}
         voices={voiceRes.data?.result || []}
@@ -65,7 +61,7 @@ export default async function VoicePage(props: {
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <VoiceSearchBar />
-          <VoiceTable currentTab={currentTab} />
+          <VoiceTable />
         </div>
       </VoiceProvider>
     </div>

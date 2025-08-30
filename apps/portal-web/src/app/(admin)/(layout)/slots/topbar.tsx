@@ -1,6 +1,7 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { ArrowLeft, Menu } from "lucide-react";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 import { ThemeToggleButton } from "@/components/theme-toggle-button";
@@ -27,9 +28,9 @@ interface ITopbarProps {
 
 function Topbar({ className, avatar, name, scope }: ITopbarProps) {
   const { toggleSidebar } = useSidebar();
-  const { breadcrumbs } = useTopbarContext();
+  const { showBack, breadcrumbs } = useTopbarContext();
   const isMobile = useIsMobile();
-
+  const router = useRouter();
   return (
     <div
       className={cn(
@@ -52,6 +53,17 @@ function Topbar({ className, avatar, name, scope }: ITopbarProps) {
         {/* <SearchButton /> */}
         {breadcrumbs.length > 0 && !isMobile && (
           <div className="flex items-center gap-1">
+            {showBack && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className={cn("size-8", className)}
+                onClick={() => router.back()}
+              >
+                <ArrowLeft size={20} />
+                <span className="sr-only">back</span>
+              </Button>
+            )}
             <Breadcrumb className="p-0">
               <BreadcrumbList>
                 {breadcrumbs.map((breadcrumbItem, index) => (

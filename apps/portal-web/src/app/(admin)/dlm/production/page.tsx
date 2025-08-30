@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -10,8 +10,7 @@ import { DeviceSeries } from "@/features/device-series";
 import { Product } from "@/features/product";
 import {
   listResourcePolicy,
-  PolicyResourceTypeEnum,
-  PolicyScopeLevelEnum,
+  ResourcePolicyResourceType,
 } from "@/features/resource-policy";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
@@ -24,11 +23,11 @@ import { ProductionProvider } from "./use-production";
 export const metadata: Metadata = {
   title: "生产管理 - 设备入网管理 - Portal",
 };
-const resourceTypes = [
-  PolicyResourceTypeEnum.DEVICE_MFR,
-  PolicyResourceTypeEnum.DEVICE_SELLER,
-  PolicyResourceTypeEnum.DEVICE_SERIES,
-  PolicyResourceTypeEnum.PRODUCT,
+const resourceTypes: ResourcePolicyResourceType[] = [
+  "DEVICE_MFR",
+  "DEVICE_SELLER",
+  "DEVICE_SERIES",
+  "PRODUCT",
 ];
 
 function extractResources<T, K extends keyof T>(
@@ -51,7 +50,7 @@ export default async function ProductPage(props: {
     resourceTypes.map(async (type) => {
       return (
         await listResourcePolicy({
-          scopes: [`${PolicyScopeLevelEnum.PARTNER}:${partner?.id}`],
+          scopes: [`PARTNER:${partner?.id}`],
           resourceType: type,
           limit: 1000,
           populate: true,
@@ -106,9 +105,7 @@ export default async function ProductPage(props: {
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={total}
       >

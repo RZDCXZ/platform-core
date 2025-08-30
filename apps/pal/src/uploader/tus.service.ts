@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
 import { S3Store } from "@tus/s3-store";
 import { Server } from "@tus/server";
+import { trim } from "lodash";
 
 import { errCodes } from "src/common";
 import { settings } from "src/config";
@@ -49,8 +49,8 @@ export class TusService {
         const prefix = settings.oss.prefix;
 
         const pathSegments = [
-          prefix ? lodash.trim(prefix, "/") : null,
-          dir ? lodash.trim(dir, "/") : null,
+          prefix ? trim(prefix, "/") : null,
+          dir ? trim(dir, "/") : null,
           fileName,
         ];
 

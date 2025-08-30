@@ -1,21 +1,15 @@
 import { ShelfStatus } from "@/features/common/shelf";
 
-import type { Gender, Person } from "@haivivi/pal-sdk-ts-fetch";
+import type {
+  Gender,
+  Person,
+  ScopeLevel,
+  ResourceType,
+  CharacterType,
+} from "@haivivi/pal-sdk-ts-fetch";
 import type { AccessPolicy } from "src/features/access-policy";
 import type { ResourcePolicy } from "src/features/resource-policy";
 import type { Voice } from "src/features/voice";
-
-type CharacterType = "IP" | "PRESET";
-
-type ScopeLevel =
-  | "USER_SCOPE"
-  | "USER"
-  | "VIRTUAL_DEVICE"
-  | "DEVICE_SERIES_CODE"
-  | "DEVICE"
-  | "CHARACTER";
-
-type ResourceType = "CHARACTER" | "VOICE" | "CHAT_TOPIC";
 
 interface Tag {
   name: string;
@@ -39,26 +33,6 @@ interface TunedLLM {
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
-}
-
-enum CharacterTypeEnum {
-  IP = "IP",
-  PRESET = "PRESET",
-}
-
-enum ScopeLevelEnum {
-  USER_SCOPE = "USER_SCOPE",
-  USER = "USER",
-  VIRTUAL_DEVICE = "VIRTUAL_DEVICE",
-  DEVICE_SERIES_CODE = "DEVICE_SERIES_CODE",
-  DEVICE = "DEVICE",
-  CHARACTER = "CHARACTER",
-}
-
-enum ResourceTypeEnum {
-  CHARACTER = "CHARACTER",
-  VOICE = "VOICE",
-  CHAT_TOPIC = "CHAT_TOPIC",
 }
 
 export interface Asset {
@@ -273,5 +247,3 @@ export type {
   TunedLLM,
   UpdateCharacterDto,
 };
-
-export { CharacterTypeEnum, ResourceTypeEnum, ScopeLevelEnum };

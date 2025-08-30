@@ -34,7 +34,7 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
+import { intersection, uniqBy } from "lodash";
 
 import { errCodes } from "src/common";
 import { ResourceRole } from "src/common/resource-role";
@@ -128,9 +128,8 @@ export class VirtualDeviceService {
       },
     } as ListVirtualDevicesData);
 
-    const list = lodash
-      .uniqBy([...ownerVds.data, ...memberVds.data], "id")
-      .map((vd) => {
+    const list = uniqBy([...ownerVds.data, ...memberVds.data], "id").map(
+      (vd) => {
         const { uid: ownerId, familyMembers } = vd;
         if (ownerId === uid) {
           return {
@@ -147,7 +146,8 @@ export class VirtualDeviceService {
           }
         }
         return PalAppVirtualDevice.transToInstance(vd);
-      });
+      },
+    );
 
     const count = list.length;
 
@@ -531,10 +531,8 @@ export class VirtualDeviceService {
   canView(userId: string, vd: PalAppVirtualDevice): PalAppVirtualDevice {
     const roles = this.getRoles(userId, vd);
     if (
-      lodash.intersection(
-        [ResourceRole.OWNER, ResourceRole.FAMILY_MEMBER],
-        roles,
-      ).length > 0
+      intersection([ResourceRole.OWNER, ResourceRole.FAMILY_MEMBER], roles)
+        .length > 0
     ) {
       return vd;
     }

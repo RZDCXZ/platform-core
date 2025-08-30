@@ -1,6 +1,9 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
-import { getPartnerScope, listAllDeviceSeriesWithPolicy } from "@/app/(admin)/dcpam/partners/[id]/series/action.ts";
+import {
+  getPartnerScope,
+  listAllDeviceSeriesWithPolicy,
+} from "@/app/(admin)/dcpam/partners/[id]/series/action.ts";
 import { SeriesTable } from "@/app/(admin)/dcpam/partners/[id]/series/series-table.tsx";
 import SeriesSearchBar from "@/app/(admin)/dcpam/partners/[id]/series/series.search.tsx";
 import { SeriesProvider } from "@/app/(admin)/dcpam/partners/[id]/series/use-series";
@@ -41,6 +44,7 @@ async function SeriesListPage(props: {
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
+        showBack={true}
         breadCrumbItems={[
           {
             label: "企业访问权限管理",
@@ -53,7 +57,7 @@ async function SeriesListPage(props: {
           {
             label: "设备系列上下架",
             active: true,
-          }
+          },
         ]}
       />
       <SeriesProvider
@@ -63,9 +67,7 @@ async function SeriesListPage(props: {
         partnerId={params.id}
         scope={scope}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={seriesResp.data?.total || 0}
       >

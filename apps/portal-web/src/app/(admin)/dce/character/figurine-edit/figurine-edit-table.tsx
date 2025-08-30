@@ -2,14 +2,22 @@
 
 import { useMemo } from "react";
 
-import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { useFigurine } from "@/app/(admin)/dce/character/use-figurine";
 import { ControlledDataTable } from "@/components/data-table";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route";
 
 import { getFigurineEditColumns } from "./figurine-column";
 
 export function FigurineEditTable() {
-  const { canDelete, canEdit } = useCharacter();
+  // 权限检查
+  const { hasPermission: canDelete } = usePermission({
+    requiredPermissions: [permissions.dce.delete],
+  });
+  const { hasPermission: canEdit } = usePermission({
+    requiredPermissions: [permissions.dce.edit],
+  });
+
   const { handleUpdateFigurine, showDeleteConfirm, figurines } = useFigurine();
   const columns = useMemo(
     () =>

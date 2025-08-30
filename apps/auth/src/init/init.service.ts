@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { Cron, CronExpression } from "@nestjs/schedule";
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "dayjs";
 
 import { settings, storage } from "src/config";
 import { NamespaceDocument, NamespaceService } from "src/namespace";

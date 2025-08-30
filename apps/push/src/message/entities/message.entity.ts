@@ -466,13 +466,13 @@ export class MessageDoc extends MongoBaseDoc {
   /**
    * 消息过期时间
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsDate()
   @Type(() => Date)
   @IsAfterDate()
   @IsAfterDate("scheduledAt")
   @Prop()
-  expiresAt!: Date;
+  expiresAt?: Date;
 
   /**
    * 计划发送时间，为空则立即发送

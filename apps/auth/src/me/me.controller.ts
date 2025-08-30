@@ -26,9 +26,10 @@ import {
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { Public } from "@repo/shared-module/common/metadata";
-import dayjs from "@repo/ts-utils/dayjs";
-import { addShortTimeSpan, getScope } from "@repo/ts-utils/helpers";
-import { lodash } from "@repo/ts-utils/lodash";
+import { getScope } from "@repo/ts-utils/string";
+import { addShortTimeSpan } from "@repo/ts-utils/time";
+import dayjs from "dayjs";
+import { get } from "lodash";
 import { nanoid } from "nanoid";
 
 import {
@@ -165,7 +166,7 @@ export class MeController {
     assertUser(me);
     return {
       ...me.toJSON(),
-      hasPassword: Boolean(lodash.get(me, "_password")),
+      hasPassword: Boolean(get(me, "_password")),
     };
   }
 
@@ -187,7 +188,7 @@ export class MeController {
     assertUser(me);
     return {
       ...me.toJSON(),
-      hasPassword: Boolean(lodash.get(me, "_password")),
+      hasPassword: Boolean(get(me, "_password")),
     };
   }
 
@@ -209,7 +210,7 @@ export class MeController {
 
     const { oldPassword, newPassword } = updateDto;
 
-    const hasPassword = Boolean(lodash.get(me, "_password"));
+    const hasPassword = Boolean(get(me, "_password"));
 
     if (!hasPassword) {
       me.password = newPassword;
@@ -436,7 +437,7 @@ export class MeController {
     }
 
     // 获取客户端IP
-    const clientIp = lodash.get(req, "user.clientIp");
+    const clientIp = get(req, "user.clientIp");
 
     // 添加用户登录信息
     if (clientIp) {
@@ -472,9 +473,9 @@ export class MeController {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 历史遗留问题，暂时不删除
     @Body() body: LoginSessionDto,
   ): Promise<SessionWithToken> {
-    const userId = lodash.get(req, "user.subject");
+    const userId = get(req, "user.subject");
 
-    const clientIp = lodash.get(req, "user.clientIp");
+    const clientIp = get(req, "user.clientIp");
     if (clientIp) {
       // 更新最后登录IP
       await this.userService.updateIp(userId, clientIp);
@@ -482,7 +483,7 @@ export class MeController {
 
     const user = await this.userService.findByIdWithPassword(userId);
 
-    return this.sessionForLogon(userId, Boolean(lodash.get(user, "_password")));
+    return this.sessionForLogon(userId, Boolean(get(user, "_password")));
   }
 
   /**
@@ -509,8 +510,8 @@ export class MeController {
     @Request() req: RequestWithPassport,
     @Body() body: LoginSessionByPhoneDto,
   ): Promise<SessionWithToken> {
-    let userId = lodash.get(req, "user.subject");
-    const clientIp = lodash.get(req, "user.clientIp");
+    let userId = get(req, "user.subject");
+    const clientIp = get(req, "user.clientIp");
 
     if (!userId) {
       // 需要创建用户
@@ -550,7 +551,7 @@ export class MeController {
     }
 
     const user = await this.userService.findByIdWithPassword(userId);
-    return this.sessionForLogon(userId, Boolean(lodash.get(user, "_password")));
+    return this.sessionForLogon(userId, Boolean(get(user, "_password")));
   }
 
   /**
@@ -577,8 +578,8 @@ export class MeController {
     @Request() req: RequestWithPassport,
     @Body() body: LoginSessionByEmailDto,
   ): Promise<SessionWithToken> {
-    let userId = lodash.get(req, "user.subject");
-    const clientIp = lodash.get(req, "user.clientIp");
+    let userId = get(req, "user.subject");
+    const clientIp = get(req, "user.clientIp");
 
     if (!userId) {
       // 需要创建用户
@@ -617,7 +618,7 @@ export class MeController {
     }
 
     const user = await this.userService.findByIdWithPassword(userId);
-    return this.sessionForLogon(userId, Boolean(lodash.get(user, "_password")));
+    return this.sessionForLogon(userId, Boolean(get(user, "_password")));
   }
 
   /**
@@ -663,7 +664,7 @@ export class MeController {
       "+86",
       body.scope,
     );
-    const clientIp = lodash.get(req, "user.clientIp");
+    const clientIp = get(req, "user.clientIp");
 
     if (!user) {
       // 需要创建用户
@@ -684,10 +685,7 @@ export class MeController {
     }
 
     user = await this.userService.findByIdWithPassword(user.id);
-    return this.sessionForLogon(
-      user.id,
-      Boolean(lodash.get(user, "_password")),
-    );
+    return this.sessionForLogon(user.id, Boolean(get(user, "_password")));
   }
 
   /**
@@ -712,7 +710,7 @@ export class MeController {
     assertUser(me);
     return {
       ...me.toJSON(),
-      hasPassword: Boolean(lodash.get(me, "_password")),
+      hasPassword: Boolean(get(me, "_password")),
     };
   }
 
@@ -740,7 +738,7 @@ export class MeController {
     assertUser(me);
     return {
       ...me.toJSON(),
-      hasPassword: Boolean(lodash.get(me, "_password")),
+      hasPassword: Boolean(get(me, "_password")),
     };
   }
 
@@ -824,7 +822,7 @@ export class MeController {
     }
 
     // 获取客户端IP并更新用户登录信息
-    const clientIp = lodash.get(req, "user.clientIp");
+    const clientIp = get(req, "user.clientIp");
     if (clientIp) {
       await this.userService.updateIp(session.user.id, clientIp);
     }
@@ -864,7 +862,7 @@ export class MeController {
       tokenExpireAt,
     };
 
-    res.user.hasPassword = Boolean(lodash.get(me, "_password"));
+    res.user.hasPassword = Boolean(get(me, "_password"));
     return res;
   }
 

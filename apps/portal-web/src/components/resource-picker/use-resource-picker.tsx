@@ -1,6 +1,6 @@
 "use client";
 
-import { copyToClipboard } from "@repo/ts-utils/helpers";
+import { copyToClipboard } from "@repo/ts-utils/copy";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 

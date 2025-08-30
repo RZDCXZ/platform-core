@@ -4,12 +4,12 @@ import {
   CreateReportDto,
   listVirtualDevices,
 } from "@haivivi/pal-sdk-ts-fetch";
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "dayjs";
 
-import { lodash } from "@repo/ts-utils/lodash";
-import { getUsersWithToken } from "../index";;
-import { settings } from "../../settings";
+import { random, range } from "lodash";
 import pLimit from "p-limit";
+import { settings } from "../../settings";
+import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 
 export const cookReports = async (count: number = 10) => {
@@ -25,9 +25,9 @@ export const cookReports = async (count: number = 10) => {
   for (const vd of virtuals.filter((item) => item.gearId)) {
     const user = faker.helpers.arrayElement(users);
 
-    const dailyDuration = lodash.range(7).map((i) => ({
+    const dailyDuration = range(7).map((i) => ({
       date: dayjs(start).add(i, "day").toDate(),
-      minutes: lodash.random(100, 300),
+      minutes: random(100, 300),
     }));
     randomReports.push({
       dto: {
@@ -39,7 +39,7 @@ export const cookReports = async (count: number = 10) => {
         summary: faker.helpers
           .arrayElements(
             ["睡眠", "饮食", "运动", "心情", "其他", "爱好"],
-            lodash.random(3, 6),
+            random(3, 6),
           )
           .map((title) => ({
             title,
@@ -52,24 +52,24 @@ export const cookReports = async (count: number = 10) => {
 
         dailyDuration,
         chatMinutes: dailyDuration.reduce((a, b) => a + b.minutes, 0),
-        wordsCount: lodash.random(10, 30),
+        wordsCount: random(10, 30),
         weekOnWeekPercent: parseFloat(
           faker.number.float({ min: -5, max: 10, multipleOf: 0.01 }).toFixed(2),
         ),
         emotionStat: faker.helpers
-          .arrayElements(["Peace", "Blue", "Sad"], lodash.random(2, 3))
+          .arrayElements(["Peace", "Blue", "Sad"], random(2, 3))
           .map((emotion) => ({
             title: emotion,
             content: faker.lorem.sentence(),
-            percent: lodash.random(20, 50),
+            percent: random(20, 50),
             color: faker.color.rgb(),
           })),
-        highlightWord: lodash.range(lodash.random(1, 3)).map(() => ({
+        highlightWord: range(random(1, 3)).map(() => ({
           word: faker.word.sample(),
           unicodeIcon: faker.helpers.arrayElement(["⚽️", "💊", "📖"]),
           iconUrl: faker.image.avatar(),
           color: faker.color.rgb(),
-          percent: lodash.random(20, 50),
+          percent: random(20, 50),
         })),
         status: faker.helpers.arrayElement([
           "CREATED",
@@ -86,9 +86,11 @@ export const cookReports = async (count: number = 10) => {
 
   await Promise.all(
     randomReports.map(({ dto, userId }) =>
-      limit(() => createReport({
-        body: dto,
-      })),
+      limit(() =>
+        createReport({
+          body: dto,
+        }),
+      ),
     ),
   );
 };

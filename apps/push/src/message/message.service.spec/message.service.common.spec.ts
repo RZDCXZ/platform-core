@@ -4,7 +4,7 @@ import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import { getQueueToken } from "@nestjs/bull";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "dayjs";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
@@ -12,6 +12,7 @@ import { settings } from "src/config";
 import { JOB_SEND_MESSAGE } from "src/config/constants";
 import { DeviceService } from "src/device/device.service";
 import { CreateMessageDto } from "src/message/dto/create-message.dto";
+import { SuggestTagsDto } from "src/message/dto/suggest-tags.dto";
 import {
   ChannelType,
   Message,
@@ -28,9 +29,9 @@ import {
 import { ProjectService } from "src/project/project.service";
 import { CreateProviderDto } from "src/provider/dto/create-provider.dto";
 import {
-  ProviderType,
   Provider,
   ProviderSchema,
+  ProviderType,
 } from "src/provider/entities/provider.entity";
 import { ProviderService } from "src/provider/provider.service";
 import { CreateRecipientDto } from "src/recipient/dto/create-recipient.dto";
@@ -102,9 +103,10 @@ const mockMessage = (
   channelConfig: MessageChannelConfig[],
   publish: boolean,
   recipients?: string[],
+  tags?: string[],
 ): CreateMessageDto => ({
   title: faker.lorem.sentence(),
-  tags: [faker.word.noun()],
+  tags: tags || [faker.word.noun()],
   recipient: recipients || [],
   channelConfig,
   expiresAt: dayjs().add(3, "d").toDate(),
@@ -454,6 +456,112 @@ describe("MessageService - Common", () => {
         channelConfigs,
       );
       expect(result).toEqual(channelConfigs[1]);
+    });
+  });
+
+  describe("suggestTags", () => {
+    let project1: Project;
+    let project2: Project;
+    let channelConfig: MessageChannelConfig[];
+
+    beforeEach(async () => {
+      project1 = await projectModel.create(
+        mockProject("suggest-tags-project1-" + Date.now()),
+      );
+      project2 = await projectModel.create(
+        mockProject("suggest-tags-project2-" + Date.now()),
+      );
+      channelConfig = [
+        {
+          channelType: ChannelType.EMAIL,
+          language: "zh",
+          title: "Test Title",
+          content: "Test Content",
+        },
+      ];
+    });
+
+    it("should return tags ordered by last used time (newest first)", async () => {
+      // 创建测试消息，故意设置不同的创建时间
+      const now = new Date();
+      const hour1 = new Date(now.getTime() - 3600000); // 1小时前
+      const hour2 = new Date(now.getTime() - 7200000); // 2小时前
+      const hour3 = new Date(now.getTime() - 10800000); // 3小时前
+
+      // 消息1：包含 tag1, tag2，创建时间最早
+      await messageModel.create({
+        ...mockMessage(project1.id, channelConfig, false, [], ["tag1", "tag2"]),
+        createAt: hour3,
+      });
+
+      // 消息2：包含 tag2, tag3，创建时间中等
+      await messageModel.create({
+        ...mockMessage(project1.id, channelConfig, false, [], ["tag2", "tag3"]),
+        createAt: hour2,
+      });
+
+      // 消息3：包含 tag1，创建时间最新
+      await messageModel.create({
+        ...mockMessage(project1.id, channelConfig, false, [], ["tag1"]),
+        createAt: hour1,
+      });
+
+      // 消息4：无标签，应该不影响结果
+      await messageModel.create({
+        ...mockMessage(project1.id, channelConfig, false, [], []),
+        createAt: now,
+      });
+
+      const queryDto: SuggestTagsDto = { project: project1.id };
+      const result = await messageService.suggestTags(queryDto);
+
+      // 期望结果：tag1最新(hour1), tag2、tag3其次(hour2)
+      expect(result).toEqual(["tag1", "tag2", "tag3"]);
+    });
+
+    it("should filter by project and not return tags from other projects", async () => {
+      // 项目1的消息
+      await messageModel.create({
+        ...mockMessage(
+          project1.id,
+          channelConfig,
+          false,
+          [],
+          ["project1-tag1", "shared-tag"],
+        ),
+      });
+
+      // 项目2的消息
+      await messageModel.create({
+        ...mockMessage(
+          project2.id,
+          channelConfig,
+          false,
+          [],
+          ["project2-tag1", "shared-tag"],
+        ),
+      });
+
+      const queryDto1: SuggestTagsDto = { project: project1.id };
+      const result1 = await messageService.suggestTags(queryDto1);
+
+      const queryDto2: SuggestTagsDto = { project: project2.id };
+      const result2 = await messageService.suggestTags(queryDto2);
+
+      expect(result1).toContain("project1-tag1");
+      expect(result1).toContain("shared-tag");
+      expect(result1).not.toContain("project2-tag1");
+
+      expect(result2).toContain("project2-tag1");
+      expect(result2).toContain("shared-tag");
+      expect(result2).not.toContain("project1-tag1");
+    });
+
+    it("should return empty array when project has no messages with tags", async () => {
+      const queryDto: SuggestTagsDto = { project: project1.id };
+      const result = await messageService.suggestTags(queryDto);
+
+      expect(result).toEqual([]);
     });
   });
 });

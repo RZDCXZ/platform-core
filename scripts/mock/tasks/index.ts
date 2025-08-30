@@ -14,6 +14,7 @@ import { cookJudyHopps } from "./pal/character/judy";
 import { cookPeppaPig } from "./pal/character/peppa-pig";
 import { cookStockExpert } from "./pal/character/stock-expert";
 import { cookChatTopics } from "./pal/chat-topics";
+import { cookPodcasts } from "./pal/podcast";
 import { cookDevices } from "./pms/device";
 import { cookDeviceAuth } from "./pal/device-auth";
 import { cookDeviceGiftCards } from "./pal/device-gift-card";
@@ -209,6 +210,11 @@ export const taskList: TaskType[] = [
     handle: cookChatTopics,
   },
   {
+    id: "init-podcasts",
+    name: "初始化播客",
+    handle: cookPodcasts,
+  },
+  {
     id: "init-figurine",
     name: "初始化小塑像",
     handle: cookFigurines,
@@ -388,14 +394,14 @@ export const taskList: TaskType[] = [
     name: "初始化 PUSH 短信签名",
     handle: cookSMSSignatures,
   },
-  // {
-  //   id: "init-push-messages",
-  //   name: "初始化 PUSH 消息",
-  //   handle: cookPushMessages,
-  // },
-  // {
-  //   id: "init-push-delivery-records",
-  //   name: "初始化 PUSH 投递记录",
-  //   handle: cookDeliveryRecords,
-  // },
+  {
+    id: "init-push-messages",
+    name: "初始化 PUSH 消息",
+    handle: cookPushMessages,
+  },
+  {
+    id: "init-push-delivery-records",
+    name: "初始化 PUSH 投递记录",
+    handle: cookDeliveryRecords,
+  },
 ];

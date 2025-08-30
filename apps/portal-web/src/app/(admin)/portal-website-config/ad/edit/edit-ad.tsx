@@ -1,31 +1,51 @@
 "use client";
 
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Plus, Save, X } from "lucide-react";
-import React, { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import React, { useEffect, useState } from "react";
+import { useFieldArray, useForm } from "react-hook-form";
 
+import { upsertAd } from "@/app/(admin)/portal-website-config/action";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
-import { permissions } from "@/lib/route";
+import { useToast } from "@/hooks/use-toast";
+import { permissions, routes } from "@/lib/route";
 
 import { AdInputItem, isFieldData } from "./ad-input-item";
-import { useEditPortalAd } from "./use-edit-ad";
+import { formSchema, FormSchemaType } from "./schema";
 
-export function EditPortalAd() {
-  const {
-    form,
-    fields,
-    onSubmit,
-    isLoading,
-    control,
-    prepend,
-    remove,
-    move,
-    handleCancel,
-  } = useEditPortalAd();
+interface HookProp {
+  images?: string[];
+}
+export function EditPortalAd({ images }: HookProp) {
+  const toaster = useToast();
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+  const form = useForm<FormSchemaType>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      items: images?.map((image) => ({ image })) || [{ image: "" }],
+    },
+  });
+  const { handleSubmit, setError, control } = form;
 
+  const setErrors = (errors: Record<string, string>) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
+    Object.entries(errors).forEach(([key, value]: any[]) => {
+
+      setError(key, { message: value });
+    });
+  };
+
+  const { fields, remove, move, prepend } =
+    useFieldArray<FormSchemaType>({
+      control,
+      name: "items",
+    });
   useEffect(
     () =>
       monitorForElements({
@@ -34,13 +54,11 @@ export function EditPortalAd() {
         },
         onDrop({ location, source }) {
           const target = location.current.dropTargets[0];
-
           if (!target || !source) {
             return false;
           }
           const sourceData = source.data;
           const targetData = target.data;
-
           const indexOfSource = fields.findIndex(
             (field) => field.id === sourceData.fieldId,
           );
@@ -54,7 +72,28 @@ export function EditPortalAd() {
       }),
     [fields, move],
   );
+  const onSubmit = handleSubmit(async (data) => {
+    setIsLoading(true);
+    try {
+      const response = await upsertAd(
+        data.items.map((item) => item.image), // 直接使用表单中的图片数据
+      );
+      if (response.success) {
+        toaster.success("portal 广告图片已更新");
+        router.push(routes.apps.portalWebsiteConfig.ad.index.path);
+      } else if (response.errors) {
+        setErrors(response.errors);
+      } else {
+        toaster.error(response.message || "portal 广告图片更新失败");
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  });
 
+  const handleCancel = () => {
+    router.back();
+  };
   return (
     <Form {...form}>
       <form onSubmit={onSubmit}>

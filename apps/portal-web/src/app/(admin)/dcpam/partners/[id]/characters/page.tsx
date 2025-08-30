@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import {
   getPartnerScope,
@@ -44,6 +44,7 @@ async function CharacterListPage(props: {
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
+        showBack={true}
         breadCrumbItems={[
           {
             label: "企业访问权限管理",
@@ -66,9 +67,7 @@ async function CharacterListPage(props: {
         partnerId={params.id}
         scope={scope}
         sorting={
-          lodash.isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={charactersResp.data?.total || 0}
       >

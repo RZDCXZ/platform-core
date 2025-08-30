@@ -1,6 +1,6 @@
 import { Injectable, NestMiddleware, NotFoundException } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
+import { set } from "lodash";
 
 import { DeviceService } from "./device.service";
 import { errCodes } from "../common/err-code";
@@ -23,7 +23,7 @@ export class LoadDeviceMiddleware implements NestMiddleware {
     if (deviceId) {
       try {
         device = (await this.deviceService.get(deviceId)) as Device;
-        lodash.set(req, "state.device", device);
+        set(req, "state.device", device);
       } catch (error) {
         // 处理查询失败的情况
         console.error("Error loading device:", error);

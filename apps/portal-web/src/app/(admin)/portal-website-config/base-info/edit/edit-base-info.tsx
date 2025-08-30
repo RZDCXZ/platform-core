@@ -1,21 +1,63 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Save, X } from "lucide-react";
-import React from "react";
+import { useRouter } from "next/navigation";
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
 
+import { upsertBaseInfo } from "@/app/(admin)/portal-website-config/action";
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
 import { FormUploadWithResource } from "@/components/upload-with-resource/form-upload-with-resource";
+import { PortalBaseInfo } from "@/features/portal-website-config";
 import { PresetLabelKey } from "@/features/resource-label";
+import { useToast } from "@/hooks/use-toast";
+import { routes } from "@/lib/route";
 
-import { useEditPortalBaseInfo } from "./use-edit-base-info";
+import { formSchema, FormSchemaType } from "./schema";
+interface HookProp {
+  baseInfo?: PortalBaseInfo | null;
+}
+export function EditPortalBaseInfo({ baseInfo }: HookProp) {
 
-export function EditPortalBaseInfo() {
-  const { form, baseInfo, onSubmit, isLoading, handleCancel } =
-    useEditPortalBaseInfo();
+  const toaster = useToast();
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
 
+  const form = useForm<FormSchemaType>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      logo: baseInfo?.logo || "",
+      contactNum: baseInfo?.contactNum || "",
+      welcomeMessage: baseInfo?.welcomeMessage || "",
+    },
+  });
+  const { handleSubmit, setError } = form;
+  const setErrors = (errors: Record<string, string>) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
+    Object.entries(errors).forEach(([key, value]: any[]) => {
+      setError(key, { message: value });
+    });
+  };
+  const onSubmit = handleSubmit(async (data) => {
+    setIsLoading(true);
+    const response = await upsertBaseInfo(data);
+    if (response.success) {
+      toaster.success("portal 基本信息已更新");
+      router.push(routes.apps.portalWebsiteConfig.baseInfo.index.path);
+    } else if (response.errors) {
+      setErrors(response.errors);
+    } else {
+      toaster.error(response.message || "portal 基本信息更新失败");
+    }
+    setIsLoading(false);
+  });
+  const handleCancel = (): void => {
+    router.back();
+  };
   return (
     <Form {...form}>
       <form onSubmit={onSubmit}>

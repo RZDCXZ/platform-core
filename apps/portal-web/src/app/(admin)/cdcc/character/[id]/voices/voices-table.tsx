@@ -14,20 +14,18 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { stringToSortingState } from "@/helpers/search";
-import { usePermission } from "@/hooks/use-permission";
-import { permissions } from "@/lib/route";
 
 import { BatchShelfDialog } from "./batch-shelf-dialog";
 import { ShelfDialog } from "./shelf-dialog";
 import { SortList } from "./sort-list";
 import { useVoice } from "./use-voices";
-import { getVoiceColumns } from "./voices-columns";
+import { useVoiceColumns } from "./voices-columns";
+import { VoiceDetailDialog } from "./voices-detail-dialog";
 import { VoiceToolbar } from "./voices-toolbar";
 
 function VoiceTable() {
   const {
     voices,
-    showAccessPolicyOperation,
     handlePageChange,
     handleSortChange,
     sorting,
@@ -40,16 +38,12 @@ function VoiceTable() {
     setShowSortVoiceModal,
     handleSetDisplayOrder,
     resetSortList,
+    voiceDetail,
+    showDetailDialog,
+    hideVoiceDetail,
   } = useVoice();
 
-  const { hasPermission } = usePermission({
-    requiredPermissions: [permissions.cdcc.publish],
-  });
-
-  const voiceColumns = getVoiceColumns({
-    onSetPolicy: hasPermission ? showAccessPolicyOperation : undefined,
-    canPublish: hasPermission,
-  });
+  const voiceColumns = useVoiceColumns();
 
   return (
     <>
@@ -114,6 +108,15 @@ function VoiceTable() {
 
       <ShelfDialog open={showShelfDialog} />
       <BatchShelfDialog open={showBatchShelfDialog} />
+      <VoiceDetailDialog
+        voice={voiceDetail}
+        open={showDetailDialog}
+        onOpenChange={(open) => {
+          if (!open) {
+            hideVoiceDetail();
+          }
+        }}
+      />
     </>
   );
 }

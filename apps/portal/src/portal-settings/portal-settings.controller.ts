@@ -13,11 +13,13 @@ import {
   UpsertPortalAppListDto,
   UpsertPortalBaseInfoDto,
   UpsertPortalMenuDto,
+  UpsertPortalPushConfigDto,
 } from "./dto/upsert.dto";
 import { PortalAd } from "./entities/ad.entity";
 import { PortalAppList } from "./entities/app.entity";
 import { PortalBaseInfo } from "./entities/base-info.entity";
 import { PortalMenu } from "./entities/menu.entity";
+import { PortalPushConfig } from "./entities/push-config.entity";
 import { PortalSettingsService } from "./portal-settings.service";
 
 @ApiTags("portal-settings")
@@ -160,5 +162,40 @@ export class PortalSettingsController {
     @Body() dto: UpsertPortalAppListDto,
   ): Promise<PortalAppList> {
     return this.portalSettingsService.upsertAppList(dto);
+  }
+
+  /**
+   * get push
+   */
+  @ApiOperation({ operationId: "getPortalPushConfig" })
+  @ApiOkResponse({
+    description: "The portal push config.",
+    type: PortalPushConfig,
+  })
+  @Get("/push-config")
+  async getPortalPushConfig(): Promise<PortalPushConfig> {
+    const push = await this.portalSettingsService.getPushConfig();
+    if (!push) {
+      throw new NotFoundException({
+        code: errCodes.PORTAL_PUSH_CONFIG_NOT_FOUND,
+        message: "Portal push config not found.",
+      });
+    }
+    return push;
+  }
+
+  /**
+   * Upsert push
+   */
+  @ApiOperation({ operationId: "upsertPortalPushConfig" })
+  @ApiOkResponse({
+    description: "The portal push config upserted.",
+    type: PortalPushConfig,
+  })
+  @Put("/push-config")
+  upsertPortalPushConfig(
+    @Body() dto: UpsertPortalPushConfigDto,
+  ): Promise<PortalPushConfig> {
+    return this.portalSettingsService.upsertPushConfig(dto);
   }
 }

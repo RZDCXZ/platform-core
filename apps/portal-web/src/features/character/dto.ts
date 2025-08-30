@@ -84,3 +84,29 @@ export function toCharacter(character: BaseCharacter): Character {
     updateBy: character.updateBy,
   };
 }
+
+export const genderOptions = [
+  {
+    label: toGenderName("FEMALE"),
+    value: "FEMALE",
+  },
+  {
+    label: toGenderName("MALE"),
+    value: "MALE",
+  },
+  {
+    label: toGenderName("UNKNOWN"),
+    value: "UNKNOWN",
+  },
+];
+
+export const typeOptions = [
+  {
+    label: toTypeName("IP"),
+    value: "IP",
+  },
+  {
+    label: toTypeName("PRESET"),
+    value: "PRESET",
+  },
+];

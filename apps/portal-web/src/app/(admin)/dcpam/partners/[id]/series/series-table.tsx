@@ -1,21 +1,19 @@
 "use client";
 
-import { getDeviceSeriesColumns } from "@/app/(admin)/dcpam/partners/[id]/series/series-columns.tsx";
-import { useSeries } from "@/app/(admin)/dcpam/partners/[id]/series/use-series.tsx";
+import { useSeriesColumns } from "@/app/(admin)/dcpam/partners/[id]/series/series-columns";
+import { useSeries } from "@/app/(admin)/dcpam/partners/[id]/series/use-series";
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
-import { usePermission } from "@/hooks/use-permission";
-import { permissions } from "@/lib/route";
 
 import { BatchShelfDialog } from "./batch-shelf-dialog";
+import { DeviceSeriesDetailDialog } from "./series-detail-dialog";
 import { CharacterToolbar } from "./series-toolbar";
 import { ShelfDialog } from "./shelf-dialog";
 
 function SeriesTable() {
   const {
     deviceSeries,
-    showResourcePolicyOperation,
     handlePageChange,
     handleSortChange,
     sorting,
@@ -24,23 +22,19 @@ function SeriesTable() {
     total,
     showShelfDialog,
     showBatchShelfDialog,
+    hideDeviceSeriesDetail,
+    showDetailDialog,
+    deviceSeriesDetail,
   } = useSeries();
 
-  const { hasPermission } = usePermission({
-    requiredPermissions: [permissions.dcpam.edit],
-  });
-
-  const characterColumns = getDeviceSeriesColumns({
-    onSetPolicy: hasPermission ? showResourcePolicyOperation : undefined,
-    isDisabled: !hasPermission,
-  });
+  const seriesColumns = useSeriesColumns();
 
   return (
     <>
       <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
         <div className="bg-card grow overflow-auto">
           <ControlledDataTable
-            columns={characterColumns}
+            columns={seriesColumns}
             data={deviceSeries}
             loading={false}
             onPageChange={handlePageChange}
@@ -59,6 +53,16 @@ function SeriesTable() {
       <ShelfDialog open={showShelfDialog} />
 
       <BatchShelfDialog open={showBatchShelfDialog} />
+
+      <DeviceSeriesDetailDialog
+        deviceSeries={deviceSeriesDetail}
+        open={showDetailDialog}
+        onOpenChange={(open) => {
+          if (!open) {
+            hideDeviceSeriesDetail();
+          }
+        }}
+      />
     </>
   );
 }

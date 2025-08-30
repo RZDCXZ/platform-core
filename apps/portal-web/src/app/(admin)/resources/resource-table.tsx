@@ -6,31 +6,22 @@ import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
 import { CreateResourceModal } from "./create-resource";
-import { getResourceColumns } from "./resource-columns";
+import { useResourceColumns } from "./resource-columns";
 import { useResource } from "./use-resource";
 
 function ResourceTable() {
   const {
     resource,
-    showDeleteResourceConfirmation,
     handlePageChange,
     handleSortChange,
     sorting,
     pageIndex,
     pageSize,
     total,
-    showResourceDetail,
     initialLabelId,
-    handleCopyResourceLink,
-    showResourceEdit,
   } = useResource();
 
-  const resourceColumns = getResourceColumns({
-    onDelete: showDeleteResourceConfirmation,
-    onShowDetail: showResourceDetail,
-    onCopyLink: handleCopyResourceLink,
-    onEdit: showResourceEdit,
-  });
+  const resourceColumns = useResourceColumns();
   return (
     <>
       <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">

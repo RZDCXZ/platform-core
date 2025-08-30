@@ -8,11 +8,11 @@ import {
   updateUser,
   UpdateUserDto,
 } from "@haivivi/auth-sdk-ts-fetch";
-import { lodash } from "@repo/ts-utils/lodash";
 
+import { range } from "lodash";
+import pLimit from "p-limit";
 import { settings } from "../../settings";
 import { district } from "./district.data";
-import pLimit from "p-limit";
 const limit = pLimit(settings.concurrency);
 const districts = [
   ...Object.keys(district.province_list),
@@ -22,7 +22,7 @@ const districts = [
 
 export const cookUsers = async (count = 30) => {
   await Promise.all(
-    lodash.range(count).map((_) =>
+    range(count).map((_) =>
       limit(async () => {
         const registerDto: RegisterUserByUsernameDto = {
           scope: settings.bubblepal.ns,
@@ -93,7 +93,7 @@ export const cookAdminUsers = async () => {
 
 export const cookEmployee = async (count = 30) => {
   await Promise.all(
-    lodash.range(count).map(() =>
+    range(count).map(() =>
       limit(async () => {
         const dto: CreateUserDto = {
           avatar: faker.image.avatar(),
@@ -139,6 +139,8 @@ export const cookPartnerUsers = async () => {
     "pt:hvv.dsppm:admin",
     "pt:hvv.dca:admin",
     "pt:hvv.dlm:admin",
+    "pt:hvv.rpc:admin",
+    "pt:hvv.mpm:admin",
   ];
   const partnerUsers: CreateUserDto[] = [
     {

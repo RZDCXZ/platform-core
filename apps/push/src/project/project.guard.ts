@@ -6,7 +6,7 @@ import {
   Injectable,
   UseGuards,
 } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
+import { get } from "lodash";
 
 import { errCodes } from "src/common";
 
@@ -36,7 +36,7 @@ export class ProjectGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
-    const project: Project | undefined = lodash.get(request, "state.project");
+    const project: Project | undefined = get(request, "state.project");
 
     if (this.options.checkDeleted && project?.deleteAt) {
       throw new BadRequestException({
@@ -57,12 +57,12 @@ export class ProjectGuard implements CanActivate {
       case ProjectGuardModule.DEVICE: {
         projectId = request.body.projectId;
         if (!projectId) {
-          const device = lodash.get(request, "state.device");
+          const device = get(request, "state.device");
           projectId = device?.project?.id;
         }
 
         if (request.body.providerId) {
-          const provider = lodash.get(request, "state.provider");
+          const provider = get(request, "state.provider");
           if (provider.project.id !== projectId) {
             errorFields.push("providerId");
           }
@@ -73,19 +73,19 @@ export class ProjectGuard implements CanActivate {
       case ProjectGuardModule.SMS_TEMPLATE: {
         projectId = request.body.projectId;
         if (!projectId) {
-          const smsTemplate = lodash.get(request, "state.smsTemplate");
+          const smsTemplate = get(request, "state.smsTemplate");
           projectId = smsTemplate?.project?.id;
         }
 
         if (request.body.providerId) {
-          const provider = lodash.get(request, "state.provider");
+          const provider = get(request, "state.provider");
           if (provider.project.id !== projectId) {
             errorFields.push("providerId");
           }
         }
         // 校验 smsSignature 是否属于 projectId
         if (request.body.smsSignatureId && projectId) {
-          const smsSignature = lodash.get(request, "state.smsSignature");
+          const smsSignature = get(request, "state.smsSignature");
           if (smsSignature?.project?.id !== projectId) {
             errorFields.push("smsSignatureId");
           }
@@ -96,12 +96,12 @@ export class ProjectGuard implements CanActivate {
       case ProjectGuardModule.SMS_SIGNATURE: {
         projectId = request.body.projectId;
         if (!projectId) {
-          const smsSignature = lodash.get(request, "state.smsSignature");
+          const smsSignature = get(request, "state.smsSignature");
           projectId = smsSignature?.project?.id;
         }
 
         if (request.body.providerId) {
-          const provider = lodash.get(request, "state.provider");
+          const provider = get(request, "state.provider");
           if (provider.project.id !== projectId) {
             errorFields.push("providerId");
           }

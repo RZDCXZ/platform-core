@@ -1,13 +1,13 @@
 import { Injectable } from "@nestjs/common";
 import { OnEvent } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
-import dayjs from "@repo/ts-utils/dayjs";
 import { Model } from "mongoose";
 import { customAlphabet } from "nanoid";
 
 import { settings } from "src/config";
 import { MembershipRenewedEvent } from "src/events";
 import { MEMBERSHIP_RENEWED } from "src/events/constants";
+import { dayjs } from "src/lib/dayjs";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { OrderService, OrderStatus } from "src/order";
 import { PaymentDocument, PaymentService } from "src/payment";

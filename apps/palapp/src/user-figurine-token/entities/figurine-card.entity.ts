@@ -1,7 +1,7 @@
 import { FigurineCard } from "@haivivi/pal-sdk-ts-fetch";
 import { Prop, Schema } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { Type } from "class-transformer";
 import {
   IsDate,

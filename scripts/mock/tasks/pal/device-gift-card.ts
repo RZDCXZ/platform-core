@@ -4,7 +4,7 @@ import {
   CreateDeviceGiftCardDto,
   listCampaign,
 } from "@haivivi/pal-sdk-ts-fetch";
-import { lodash } from "@repo/ts-utils/lodash";
+import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
@@ -16,7 +16,7 @@ export const cookDeviceGiftCards = async (count: number = 30) => {
     },
   });
 
-  const randomDtos: CreateDeviceGiftCardDto[] = lodash.range(count).map((_) => {
+  const randomDtos: CreateDeviceGiftCardDto[] = range(count).map((_) => {
     return {
       campaignId: faker.helpers.arrayElement(campaigns).id,
       code: faker.helpers.fromRegExp("DGC[3-9A-Y]{12}"),
@@ -25,14 +25,16 @@ export const cookDeviceGiftCards = async (count: number = 30) => {
   });
 
   await Promise.all(
-    randomDtos.map((item) => limit(async () => {
-      try {
-        createDeviceGiftCard({
-          body: item,
-        });
-      } catch (error) {
-        console.log(error);
-      }
-    }),
-  ));
+    randomDtos.map((item) =>
+      limit(async () => {
+        try {
+          createDeviceGiftCard({
+            body: item,
+          });
+        } catch (error) {
+          console.log(error);
+        }
+      }),
+    ),
+  );
 };

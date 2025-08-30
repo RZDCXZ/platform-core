@@ -1,30 +1,25 @@
-import type { ResourcePolicy } from "./types";
-import type { ResourcePolicy as BaseResourcePolicy } from "@haivivi/portal-sdk-ts-fetch";
+import { ResourcePolicyPopulateFields, type ResourcePolicy } from "./types";
 
-enum ResourcePolicyScopeLevel {
-  PARTNER = "PARTNER",
-}
+import type {
+  ResourcePolicy as BaseResourcePolicy,
+  ResourcePolicyResourceType,
+  ResourcePolicyScopeLevel,
+} from "@haivivi/portal-sdk-ts-fetch";
 
-const ResourcePolicyScopeLevelText = {
-  [ResourcePolicyScopeLevel.PARTNER]: "合作伙伴",
+const ResourcePolicyScopeLevelText: Record<ResourcePolicyScopeLevel, string> = {
+  PARTNER: "合作伙伴",
 };
 
-enum ResourcePolicyResourceType {
-  DEVICE_SERIES = "DEVICE_SERIES",
-  PRODUCT = "PRODUCT",
-  RESELLER = "RESELLER",
-  CHARACTER = "CHARACTER",
-  DEVICE_SELLER = "DEVICE_SELLER",
-  DEVICE_MFR = "DEVICE_MFR",
-}
-
-const ResourcePolicyResourceTypeText = {
-  [ResourcePolicyResourceType.DEVICE_SERIES]: "设备系列",
-  [ResourcePolicyResourceType.PRODUCT]: "产品",
-  [ResourcePolicyResourceType.RESELLER]: "经销商",
-  [ResourcePolicyResourceType.CHARACTER]: "角色",
-  [ResourcePolicyResourceType.DEVICE_SELLER]: "销售渠道",
-  [ResourcePolicyResourceType.DEVICE_MFR]: "制造商",
+const ResourcePolicyResourceTypeText: Record<
+  ResourcePolicyResourceType,
+  string
+> = {
+  DEVICE_SERIES: "设备系列",
+  PRODUCT: "产品",
+  RESELLER: "经销商",
+  CHARACTER: "角色",
+  DEVICE_SELLER: "销售渠道",
+  DEVICE_MFR: "制造商",
 };
 
 export const toResourcePolicyResourceTypeText = (
@@ -36,7 +31,7 @@ export const toResourcePolicyScopeLevelText = (
 ) => ResourcePolicyScopeLevelText[scopeLevel];
 
 export function toResourcePolicy(
-  resourcePolicy: BaseResourcePolicy,
+  resourcePolicy: BaseResourcePolicy & Partial<ResourcePolicyPopulateFields>,
 ): ResourcePolicy {
   return {
     scopeLevel: resourcePolicy.scopeLevel,
@@ -54,5 +49,11 @@ export function toResourcePolicy(
     updateAt: resourcePolicy.updateAt,
     createBy: resourcePolicy.createBy,
     updateBy: resourcePolicy.updateBy,
+    character: resourcePolicy.character,
+    deviceSeries: resourcePolicy.deviceSeries,
+    product: resourcePolicy.product,
+    reseller: resourcePolicy.reseller,
+    deviceSeller: resourcePolicy.deviceSeller,
+    deviceMfr: resourcePolicy.deviceMfr,
   };
 }

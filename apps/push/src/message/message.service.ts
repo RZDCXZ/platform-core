@@ -7,9 +7,9 @@ import {
   PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import dayjs from "@repo/ts-utils/dayjs";
 import { Queue } from "bull";
-import { Model } from "mongoose";
+import dayjs from "dayjs";
+import { Model, Types } from "mongoose";
 
 import { errCodes } from "src/common";
 import { BaseDeleteDto } from "src/common/base-delete.dto";
@@ -31,6 +31,7 @@ import { SMSTemplateService } from "src/sms-template/sms-template.service";
 
 import { CreateMessageDto } from "./dto/create-message.dto";
 import { ListMessageDto } from "./dto/list-message.dto";
+import { SuggestTagsDto } from "./dto/suggest-tags.dto";
 import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
   ChannelType,
@@ -506,11 +507,13 @@ export class MessageService {
   }
 
   async create(createDto: CreateMessageDto): Promise<MessageDocument> {
-    // channelConfig参数验证
-    await this.checkChannelConfig(createDto.project, createDto.channelConfig);
+    if (createDto.publish) {
+      // channelConfig参数验证
+      await this.checkChannelConfig(createDto.project, createDto.channelConfig);
+      // 收件人检查
+      await this.checkRecipient(createDto.project, createDto.recipient);
+    }
 
-    // 收件人检查
-    await this.checkRecipient(createDto.project, createDto.recipient);
     const createdMessage = new this.MessageModel({
       ...createDto,
       messageStatus: createDto.publish
@@ -528,12 +531,12 @@ export class MessageService {
     if (createDto.publish) {
       //发送前检查
       await this.cheeckSendData(message);
-      return this.public(message);
+      return this.publish(message);
     }
     return message;
   }
 
-  async public(message: MessageDocument): Promise<MessageDocument> {
+  async publish(message: MessageDocument): Promise<MessageDocument> {
     let job;
 
     try {
@@ -635,6 +638,7 @@ export class MessageService {
     } = buildMongooseQuery(queryDto);
     const finalFilter: Record<string, any> = { ...filter };
     delete finalFilter.channelTypes;
+    delete finalFilter.tags;
     const { channelTypes } = queryDto;
     if (Array.isArray(channelTypes) && channelTypes.length > 0) {
       finalFilter.channelConfig = {
@@ -642,6 +646,16 @@ export class MessageService {
           channelType: { $in: channelTypes },
         },
       };
+    }
+    const { tags } = queryDto;
+    if (Array.isArray(tags) && tags.length > 0) {
+      finalFilter.$and = [
+        { tags: { $all: tags } }, // 包含所有指定的标签
+        { tags: { $size: tags.length } }, // 且标签数量与指定数量一致
+      ];
+    } else if (tags && Array.isArray(tags) && tags.length === 0) {
+      // 如果传入空数组，查找没有标签的文档
+      finalFilter.tags = { $size: 0 };
     }
     return this.MessageModel.find(finalFilter)
       .sort(sort)
@@ -766,25 +780,51 @@ export class MessageService {
         },
       });
     }
-    // channelConfig参数验证
-    await this.checkChannelConfig(
-      updateDto.project ?? message.project.id,
-      updateDto.channelConfig ?? message.channelConfig,
-    );
-    // 收件人检查
-    await this.checkRecipient(
-      updateDto.project ?? message.project.id,
-      updateDto.recipient,
-    );
+
+    if (updateDto.publish) {
+      // channelConfig参数验证
+      await this.checkChannelConfig(
+        updateDto.project ?? message.project.id,
+        updateDto.channelConfig ?? message.channelConfig,
+      );
+      // 收件人检查
+      await this.checkRecipient(
+        updateDto.project ?? message.project.id,
+        updateDto.recipient,
+      );
+    }
+
+    // 处理 null 值转换为 $unset
+    const updateData: any = { ...updateDto };
+    const unsetData: any = {};
+
+    // 检查需要清空的字段
+    if (updateDto.scheduledAt === null) {
+      delete updateData.scheduledAt;
+      unsetData.scheduledAt = 1;
+    }
+
+    if (updateDto.expiresAt === null) {
+      delete updateData.expiresAt;
+      unsetData.expiresAt = 1;
+    }
+
+    // 构建更新操作
+    const updateOperation: any = {
+      ...updateData,
+      messageStatus: updateDto.publish
+        ? MessageStatus.PENDING
+        : MessageStatus.DRAFT,
+    };
+
+    // 如果有需要 unset 的字段，添加 $unset 操作
+    if (Object.keys(unsetData).length > 0) {
+      updateOperation.$unset = unsetData;
+    }
 
     const newMessage = await this.MessageModel.findByIdAndUpdate(
       messageId,
-      {
-        ...updateDto,
-        messageStatus: updateDto.publish
-          ? MessageStatus.PENDING
-          : MessageStatus.DRAFT,
-      },
+      updateOperation,
       {
         new: true,
       },
@@ -798,7 +838,7 @@ export class MessageService {
     if (updateDto.publish) {
       //发送前检查
       await this.cheeckSendData(newMessage);
-      return this.public(newMessage);
+      return this.publish(newMessage);
     }
     return newMessage;
   }
@@ -865,5 +905,43 @@ export class MessageService {
       },
       { new: true },
     ).exec();
+  }
+
+  async countSuggestTags(queryDto: SuggestTagsDto): Promise<number> {
+    const result = await this.MessageModel.aggregate([
+      // 筛选指定项目的消息
+      { $match: { project: new Types.ObjectId(queryDto.project) } },
+      // 展开 tags 数组
+      { $unwind: "$tags" },
+      // 按 tag 分组
+      { $group: { _id: "$tags" } },
+      // 统计总数
+      { $count: "total" },
+    ]).exec();
+
+    return result.length > 0 ? result[0].total : 0;
+  }
+
+  async suggestTags(queryDto: SuggestTagsDto): Promise<string[]> {
+    const result = await this.MessageModel.aggregate([
+      // 筛选指定项目的消息
+      { $match: { project: new Types.ObjectId(queryDto.project) } },
+      // 展开 tags 数组
+      { $unwind: "$tags" },
+      // 按 tag 分组，获取最后使用时间
+      {
+        $group: {
+          _id: "$tags",
+          lastUsedAt: { $max: "$createAt" },
+        },
+      },
+      // 按最后使用时间倒序排列
+      { $sort: { lastUsedAt: -1 } },
+      // 条件性添加分页阶段
+      ...(queryDto._offset ? [{ $skip: queryDto._offset }] : []),
+      ...(queryDto._limit ? [{ $limit: queryDto._limit }] : []),
+    ]).exec();
+
+    return result.map((item) => item._id);
   }
 }

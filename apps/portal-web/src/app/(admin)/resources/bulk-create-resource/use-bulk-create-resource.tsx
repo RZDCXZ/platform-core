@@ -8,7 +8,6 @@ import {
   createResourceWithBaseInfo,
   createResourceWithLabelMerge
 } from "@/app/(admin)/resources/action";
-import type { UpdateFieldDto } from "@/components/data-table";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
@@ -71,21 +70,21 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
       // 根据是否有初始标签选择不同的创建策略
       const createResp = initialLabelId
         ? await createResourceWithLabelMerge({
-            name: dto.name,
-            url: fileUrl,
-            contentType: dto.contentType,
-            labelIds: [initialLabelId],
-            partnerId: id,
-            key: hash || undefined,
-          })
+          name: dto.name,
+          url: fileUrl,
+          contentType: dto.contentType,
+          labelIds: [initialLabelId],
+          partnerId: id,
+          key: hash || undefined,
+        })
         : await createResourceWithBaseInfo({
-            name: dto.name,
-            url: fileUrl,
-            contentType: dto.contentType,
-            labelIds: [],
-            partnerId: id,
-            key: hash || undefined,
-          });
+          name: dto.name,
+          url: fileUrl,
+          contentType: dto.contentType,
+          labelIds: [],
+          partnerId: id,
+          key: hash || undefined,
+        });
 
       if (createResp.success) {
         updateState(index, ResourceCreationState.SUCCESS);
@@ -168,38 +167,12 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
     }
   };
 
-  const handleUpdateField = ({ rowIndex, columnId, value }: UpdateFieldDto) => {
-    const newList = [...resourcesTobeCreate];
-    const row = newList[rowIndex];
-    const column = columnId as keyof ResourceWithCreationState;
-    const newRow = {
-      ...row,
-      [column]: value,
-      errors: {
-        ...row.errors,
-        [column]: undefined,
-      },
-    };
-    newList[rowIndex] = newRow;
-    setResourcesTobeCreate(newList);
-  };
-
-  const handleRemove = (index: number) => {
-    setResourcesTobeCreate((prevList) => {
-      const newList = [...prevList];
-      newList.splice(index, 1);
-      return newList;
-    });
-  };
-
   return {
     stage,
     setStage,
     isLoading,
     handleCreate,
     retry,
-    handleUpdateField,
-    handleRemove,
     resourcesTobeCreate,
     setResourcesTobeCreate,
   };

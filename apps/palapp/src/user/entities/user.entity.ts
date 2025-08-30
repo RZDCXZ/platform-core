@@ -1,7 +1,7 @@
 import { PalUser } from "@haivivi/pal-sdk-ts-fetch";
 import { IntersectionType, OmitType } from "@nestjs/swagger";
 import { UserBaseDoc } from "@repo/shared-module/user/entities/user.entity";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { IsOptional, IsString } from "class-validator";
 
 import { MongoEntity } from "src/mongo";

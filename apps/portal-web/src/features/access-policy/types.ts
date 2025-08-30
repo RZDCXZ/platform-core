@@ -25,6 +25,7 @@ type ListAccessPolicyQuery = Partial<
   displayOrder_lte?: number;
   populate?: boolean;
   filters?: string;
+  count?: boolean;
 };
 
 type ResourceType =

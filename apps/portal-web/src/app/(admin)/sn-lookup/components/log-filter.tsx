@@ -1,16 +1,15 @@
 "use client";
 
-import { copyToClipboard } from "@repo/ts-utils/helpers";
+import { copyToClipboard } from "@repo/ts-utils/copy";
 import {
   Copy,
   ArrowLeftToLine,
   ArrowRightToLine,
-  CalendarFold,
 } from "lucide-react";
 
 import { useLog } from "@/app/(admin)/sn-lookup/use-log";
-import { DatePicker } from "@/components/date-picker";
 import { ControlledCombobox } from "@/components/forms/combobox";
+import { ControlledDatePicker } from "@/components/forms/date-picker";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -75,14 +74,16 @@ export function LogFilter() {
             上一页
           </Button>
           <div className="mx-2">
-            <DatePicker
-              icon={<CalendarFold className="size-4" />}
-              className="h-[32px] w-[200px]"
-              dateFormat="yyyy-MM-dd HH:mm"
-              onConfirm={onTimeChange}
-              selected={currentTime}
+            <ControlledDatePicker
+              placeholder="请选择日期"
+              allowClear={true}
+              showTime={true}
+              value={currentTime}
+              onChange={onTimeChange}
+              classNames={{
+                input: "h-[32px] w-[200px]",
+              }}
               showIcon
-              showTimeSelect
             />
           </div>
           <Button

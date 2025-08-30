@@ -24,8 +24,8 @@ import {
   ApiParam,
   ApiTags,
 } from "@nestjs/swagger";
-import { lodash } from "@repo/ts-utils/lodash";
 import { Request, Response } from "express";
+import { get } from "lodash";
 
 import { errCodes } from "src/common";
 import { UserService } from "src/user";
@@ -137,7 +137,7 @@ export class NamespaceController {
   })
   @Get("namespaces/:namespaceIdOrNs")
   async get(@Req() request: Request) {
-    return lodash.get(request, "state.namespace");
+    return get(request, "state.namespace");
   }
 
   /**

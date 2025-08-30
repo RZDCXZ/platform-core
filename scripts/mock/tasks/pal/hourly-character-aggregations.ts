@@ -5,9 +5,9 @@ import {
   listCharacters,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { listDeviceSeries } from "@haivivi/pms-sdk-ts-fetch";
-import { lodash } from "@repo/ts-utils/lodash";
-import { settings } from "../../settings";
+import { range } from "lodash";
 import pLimit from "p-limit";
+import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
 export const cookHourlyCharAgg = async (count: number = 30) => {
@@ -16,7 +16,7 @@ export const cookHourlyCharAgg = async (count: number = 30) => {
   const series = await listDeviceSeries({ query: { _limit: 1000 } });
   const seriesNoList = series.data.map((s) => s.seriesNo);
   // 生成HOURLY_EVENT类型的数据
-  const randomHourlyCharAggByTypeHourlyEvent = lodash.range(count).map(() => {
+  const randomHourlyCharAggByTypeHourlyEvent = range(count).map(() => {
     const endTime = faker.date.recent({ days: 1 });
     const startTime = faker.date.recent({ days: 7, refDate: endTime });
     return {
@@ -37,7 +37,7 @@ export const cookHourlyCharAgg = async (count: number = 30) => {
   });
 
   // 生成GEAR_ACTIVE类型的数据
-  const randomHourlyCharAggByTypeGearActive = lodash.range(count).map(() => {
+  const randomHourlyCharAggByTypeGearActive = range(count).map(() => {
     const endTime = faker.date.recent({ days: 1 });
     const startTime = faker.date.recent({ days: 7, refDate: endTime });
     return {

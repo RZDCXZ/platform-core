@@ -1,10 +1,9 @@
 "use client";
 
-import dayjs from "@repo/ts-utils/dayjs";
 import { Check, Loader2, X } from "lucide-react";
 import { useState } from "react";
 
-import { BatchProgressModal } from "@/components/batch-progress-modal";
+import { BatchProgress } from "@/components/batch-executor";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,6 +14,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import dayjs from "@/dayjs-config";
 import { ShelfStatus } from "@/features/common/shelf";
 import { Voice } from "@/features/voice";
 
@@ -27,7 +27,7 @@ interface BatchShelfDialogProps {
 
 export function BatchShelfDialog({ open }: BatchShelfDialogProps) {
   const [loading, setLoading] = useState(false);
-  const [showBatchProgressModal, setShowBatchProgressModal] = useState(false);
+  const [showBatchProgress, setShowBatchProgress] = useState(false);
 
   const {
     operationType,
@@ -43,45 +43,17 @@ export function BatchShelfDialog({ open }: BatchShelfDialogProps) {
 
   const description = `确认将该页声音全部从角色 ${characterName} ${operationName}吗?`;
 
-  // 批量操作执行函数
-  const executeBatchOperation = () => {
-    if (!voices.length || !operationType) {
-      return { items: [], processItem: async () => {} };
-    }
-
-    // 筛选需要处理的声音
-    const voicesToProcess =
-      operationType === ShelfStatus.LIST
-        ? voices.filter((voice) => !voice.accessPolicy)
-        : voices.filter((voice) => voice.accessPolicy);
-    const baseTime = dayjs().unix();
-    return {
-      items: voicesToProcess,
-      processItem: async (item: unknown, index: number) => {
-        const voice = item as Voice;
-        if (operationType === ShelfStatus.LIST) {
-          await createAccessPolicyInVoice(
-            voice,
-            characterId,
-            baseTime - index / 1000,
-          );
-        } else {
-          await deleteAccessPolicyInVoice(voice, characterId);
-        }
-      },
-    };
-  };
+  // 筛选需要处理的声音
+  const voicesToProcess =
+    operationType === ShelfStatus.LIST
+      ? voices.filter((voice) => !voice.accessPolicy)
+      : voices.filter((voice) => voice.accessPolicy);
 
   const handleConfirm = async () => {
-    try {
-      setLoading(true);
-      setShowBatchShelfDialog(false);
-      setShowBatchProgressModal(true);
-    } catch (error) {
-      console.error("操作失败:", error);
-    } finally {
-      setLoading(false);
-    }
+    setLoading(true);
+    setShowBatchShelfDialog(false);
+    setShowBatchProgress(true);
+    setLoading(false);
   };
 
   const handleClose = () => {
@@ -95,7 +67,7 @@ export function BatchShelfDialog({ open }: BatchShelfDialogProps) {
   };
 
   const handleCloseBatchProgress = () => {
-    setShowBatchProgressModal(false);
+    setShowBatchProgress(false);
     closeBatchOperation();
   };
 
@@ -136,13 +108,23 @@ export function BatchShelfDialog({ open }: BatchShelfDialogProps) {
         </AlertDialogContent>
       </AlertDialog>
 
-      <BatchProgressModal
-        open={showBatchProgressModal}
+      <BatchProgress
+        open={showBatchProgress}
         title={`${
           operationType === ShelfStatus.UNLIST ? "声音下架" : "声音上架"
         }进度`}
-        onExecute={executeBatchOperation}
         onClose={handleCloseBatchProgress}
+        items={voicesToProcess}
+        execute={async (item: Voice, index: number) => {
+          const order = dayjs().unix() - index / 1000;
+          if (operationType === ShelfStatus.LIST) {
+            await createAccessPolicyInVoice(item, characterId, order);
+          } else {
+            await deleteAccessPolicyInVoice(item, characterId);
+          }
+        }}
+        concurrency={5}
+        showCancelButton={false}
       />
     </>
   );

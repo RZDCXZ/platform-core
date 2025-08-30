@@ -16,12 +16,14 @@ import {
   useCallback,
   useEffect,
   useImperativeHandle,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
 
 import { ControlledPagination } from "@/components/controlled-pagination";
 import { LoadingOverlay } from "@/components/loading";
+import { TextTruncate } from "@/components/text-truncate";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -60,6 +62,7 @@ declare module "@tanstack/react-table" {
   interface ColumnMeta<TData = unknown, TValue = unknown> {
     fixed?: "left" | "right" | boolean;
     tabs?: string[];
+    ellipsis?: boolean; // 是否启用文本省略，默认 false
   }
 }
 
@@ -131,21 +134,32 @@ function ControlledDataTable({
   const [localData, setLocalData] = useState(data);
   const [dataIds, setDataIds] = useState<string[]>([]);
   const [scrollState, setScrollState] = useState({ left: false, right: false });
+  const [columnWidths, setColumnWidths] = useState<number[]>([]);
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const loadingOverlayContainerRef = useRef<HTMLDivElement>(null);
+  const headerRefs = useRef<(HTMLTableCellElement | null)[]>([]);
 
-  const columns = canDrag
-    ? [
-        {
-          id: "drag-handler",
-          header: "",
-          cell: RowDragHandlerCell,
-          size: 36,
-          meta: { fixed: "left" as const },
-        } as const,
-        ...originColumn,
-      ]
-    : originColumn;
+  const columns = (
+    canDrag
+      ? [
+          {
+            id: "drag-handler",
+            header: "",
+            cell: RowDragHandlerCell,
+            size: 36,
+            meta: { fixed: "left" as const },
+          } as const,
+          ...originColumn,
+        ]
+      : originColumn
+  )
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- ignore
+    .map((col: any) => ({
+      ...col,
+      // 如果设置了 size 但没有 minSize/maxSize，则自动设置为相同值
+      minSize: col.minSize ?? col.size,
+      maxSize: col.maxSize ?? col.size,
+    }));
 
   const table = useReactTable({
     data: localData,
@@ -154,7 +168,9 @@ function ControlledDataTable({
     defaultColumn: {
       enableSorting: false,
       sortUndefined: "last",
-      size: undefined, // 去掉默认的150px列宽
+      minSize: 0,
+      size: undefined,
+      maxSize: 480,
     },
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
@@ -290,6 +306,45 @@ function ControlledDataTable({
     }
   }, [pageIndex]);
 
+  // 监听表头宽度变化，用于计算固定列偏移
+  const columnCount = columns.length;
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver((entries) => {
+      const widths: number[] = [];
+      entries.forEach((entry) => {
+        const index = headerRefs.current.indexOf(
+          entry.target as HTMLTableCellElement,
+        );
+        if (index >= 0) {
+          // 使用 getBoundingClientRect 获取实际渲染宽度
+          const actualWidth = (
+            entry.target as HTMLElement
+          ).getBoundingClientRect().width;
+          widths[index] = actualWidth;
+        }
+      });
+
+      setColumnWidths((prev) => {
+        const newWidths = [...prev];
+        widths.forEach((width, index) => {
+          if (width > 0) {
+            newWidths[index] = width;
+          }
+        });
+        return newWidths;
+      });
+    });
+
+    // 观察所有表头元素
+    headerRefs.current.forEach((ref) => {
+      if (ref) {
+        observer.observe(ref);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [columnCount]);
+
   const RowComponent = canDrag ? TableDraggableRow : TableRow;
   const CellComponent = canDrag ? "div" : TableCell;
 
@@ -308,7 +363,11 @@ function ControlledDataTable({
         header.column.columnDef.meta?.fixed === "left" ||
         header.column.columnDef.meta?.fixed === true;
       if (isFixed) {
-        offset += header.column.columnDef.size ?? 150;
+        // 优先使用实际宽度，否则使用 size
+        const width = columnWidths[i] || header.column.columnDef.size;
+        if (width) {
+          offset += width;
+        }
       } else {
         break;
       }
@@ -329,7 +388,11 @@ function ControlledDataTable({
       const header = headers[i];
       const isFixed = header.column.columnDef.meta?.fixed === "right";
       if (isFixed) {
-        offset += header.column.columnDef.size ?? 150;
+        // 优先使用实际宽度，否则使用 size
+        const width = columnWidths[i] || header.column.columnDef.size;
+        if (width) {
+          offset += width;
+        }
       } else {
         break;
       }
@@ -389,6 +452,44 @@ function ControlledDataTable({
     const fixed = column.columnDef.meta?.fixed;
     if (!fixed) return {};
 
+    // 检查是否可以计算固定列偏移
+    // 需要满足：要么有实际宽度数据，要么所有固定列都有 size 配置
+    const headers = headerGroups[0]?.headers ?? [];
+    let canCalculateOffset = columnWidths.length > 0; // 有实际宽度数据
+
+    if (!canCalculateOffset) {
+      // 检查所有需要的固定列是否都有 size
+      if (fixed === "left" || fixed === true) {
+        // 检查左侧固定列
+        for (let i = 0; i <= headerIndex; i++) {
+          const h = headers[i];
+          const isFixed =
+            h?.column.columnDef.meta?.fixed === "left" ||
+            h?.column.columnDef.meta?.fixed === true;
+          if (isFixed && !h?.column.columnDef.size) {
+            return {}; // 有固定列没有 size，不能应用固定定位
+          }
+        }
+        canCalculateOffset = true;
+      } else if (fixed === "right") {
+        // 检查右侧固定列
+        for (let i = headers.length - 1; i >= headerIndex; i--) {
+          const h = headers[i];
+          if (
+            h?.column.columnDef.meta?.fixed === "right" &&
+            !h?.column.columnDef.size
+          ) {
+            return {}; // 有固定列没有 size，不能应用固定定位
+          }
+        }
+        canCalculateOffset = true;
+      }
+    }
+
+    if (!canCalculateOffset) {
+      return {};
+    }
+
     const styles: React.CSSProperties = {
       position: "sticky",
       zIndex: 1,
@@ -435,7 +536,10 @@ function ControlledDataTable({
             ref={tableContainerRef}
             onScroll={handleScroll}
           >
-            <Table className="rounded-box min-w-full">
+            <Table
+              className="rounded-box min-w-full"
+              style={{ tableLayout: "auto" }}
+            >
               <TableHeader
                 className={cn(
                   "[&_tr]:border-border-table! bg-background sticky top-0 z-10 h-[52px] border-b-[0.5px] [&_tr]:border-none",
@@ -450,6 +554,14 @@ function ControlledDataTable({
                     className="hover:bg-muted-50 bg-inherit"
                   >
                     {headerGroup.headers.map((header, headerIndex) => {
+                      const { size, minSize, maxSize } =
+                        header.column.columnDef;
+                      // 计算表头列宽样式
+                      const headerStyles: React.CSSProperties = {
+                        width: size ? `${size}px` : "fit-content",
+                        ...(minSize && { minWidth: `${minSize}px` }),
+                        ...(maxSize && { maxWidth: `${maxSize}px` }),
+                      };
                       const fixedStyles = getFixedColumnStyles(
                         header.column,
                         headerIndex,
@@ -464,6 +576,9 @@ function ControlledDataTable({
 
                       return (
                         <TableHead
+                          ref={(el) => {
+                            headerRefs.current[headerIndex] = el;
+                          }}
                           key={header.id}
                           className={cn("relative p-4", {
                             "[&::after]:pointer-events-none [&::after]:absolute [&::after]:-right-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":
@@ -472,7 +587,10 @@ function ControlledDataTable({
                               isFixed === "right",
                             "[&::after]:opacity-100": isFixed && showShadow,
                           })}
-                          style={fixedStyles}
+                          style={{
+                            ...headerStyles,
+                            ...fixedStyles,
+                          }}
                         >
                           <span
                             className="text-base-content/80 cursor-pointer text-sm font-medium"
@@ -566,9 +684,8 @@ function ControlledDataTable({
                         : {})}
                     >
                       {row.getVisibleCells().map((cell, cellIndex) => {
-                        const cellWidth = cell.column.columnDef.size
-                          ? `${cell.column.columnDef.size}px`
-                          : undefined;
+                        const { size, minSize, maxSize } =
+                          cell.column.columnDef;
 
                         const fixedStyles = getFixedColumnStyles(
                           cell.column,
@@ -582,13 +699,41 @@ function ControlledDataTable({
                           table.getHeaderGroups(),
                         );
 
+                        // 计算样式
+                        const cellStyles: React.CSSProperties = {
+                          width: size ? `${size}px` : "fit-content",
+                          ...(minSize && { minWidth: `${minSize}px` }),
+                          ...(maxSize && { maxWidth: `${maxSize}px` }),
+                        };
+
+                        // 判断是否为最后一列
+                        const isLastCell =
+                          cellIndex === row.getVisibleCells().length - 1;
+
+                        const cellValue =
+                          typeof cell.column.columnDef.cell === "function"
+                            ? cell.column.columnDef.cell(cell.getContext())
+                            : cell.getValue();
+                        const cellText =
+                          typeof cellValue === "string" ||
+                          typeof cellValue === "number"
+                            ? String(cellValue)
+                            : "";
+                        const ellipsis =
+                          cell.column.columnDef.meta?.ellipsis ??
+                          Boolean(cellText);
+
                         return (
                           <CellComponent
                             className={
                               canDrag
                                 ? "relative size-full"
-                                : cn("relative whitespace-nowrap p-0 pl-4", {
-                                    "pr-4 [&::after]:pointer-events-none [&::after]:absolute [&::after]:-right-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":
+                                : cn("relative p-0", {
+                                    "pr-4":
+                                      isLastCell ||
+                                      isFixed === "left" ||
+                                      isFixed === true,
+                                    "[&::after]:pointer-events-none [&::after]:absolute [&::after]:-right-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":
                                       isFixed === "left" || isFixed === true,
                                     "[&::after]:pointer-events-none [&::after]:absolute [&::after]:-left-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_-8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":
                                       isFixed === "right",
@@ -597,20 +742,29 @@ function ControlledDataTable({
                                   })
                             }
                             key={cell.id}
-                            style={
-                              canDrag
-                                ? {}
-                                : {
-                                    width: cellWidth,
-                                    maxWidth: cellWidth,
-                                    minWidth: cellWidth,
-                                    ...fixedStyles,
-                                  }
-                            }
+                            style={{
+                              ...cellStyles,
+                              ...(canDrag ? {} : fixedStyles),
+                            }}
                           >
-                            {flexRender(
-                              cell.column.columnDef.cell,
-                              cell.getContext(),
+                            {ellipsis && cellText ? (
+                              <TextTruncate
+                                text={cellText}
+                                lines={1}
+                                className="pl-4"
+                              />
+                            ) : (
+                              <div
+                                className={cn(
+                                  "overflow-hidden whitespace-nowrap pl-4",
+                                  ellipsis && "text-ellipsis",
+                                )}
+                              >
+                                {flexRender(
+                                  cell.column.columnDef.cell,
+                                  cell.getContext(),
+                                )}
+                              </div>
                             )}
                           </CellComponent>
                         );

@@ -9,11 +9,7 @@ import {
   listAccessPolicies,
   updateAccessPolicy,
 } from "@/features/access-policy";
-import {
-  getCharacter,
-  ResourceTypeEnum,
-  ScopeLevelEnum,
-} from "@/features/character";
+import { getCharacter } from "@/features/character";
 import {
   listTTSModels,
   listVoicesWithAccessPolicy,
@@ -71,8 +67,8 @@ export const setDisplayOrder = makeAction(
 export const listAccessPoliciesWithVoice = makeAction(
   async (scope: string[]) => {
     const { result: policies } = await listAccessPolicies({
-      scopes: scope.map((v) => `${ScopeLevelEnum.CHARACTER}:${v}`),
-      resourceType: ResourceTypeEnum.VOICE,
+      scopes: scope.map((v) => `CHARACTER:${v}`),
+      resourceType: "VOICE",
       limit: 1000,
       populate: true,
       sort: "-displayOrder",
@@ -89,8 +85,8 @@ export const createAccessPolicyInVoice = makeAction(
     displayOrder?: number,
   ) => {
     await createAccessPolicy({
-      scopeLevel: ScopeLevelEnum.CHARACTER,
-      resourceType: ResourceTypeEnum.VOICE,
+      scopeLevel: "CHARACTER",
+      resourceType: "VOICE",
       scope: characterId,
       resource: voice.id,
       displayOrder: displayOrder ?? dayjs().unix(), // 使用外部传入的 displayOrder 或当前时间

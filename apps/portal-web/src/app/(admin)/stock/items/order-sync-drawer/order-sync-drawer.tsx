@@ -4,8 +4,8 @@ import { UploadIcon, Check, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-import { BatchActionModal } from "@/components/batch-action-modal";
-import { ControlledSelect } from "@/components/forms/select";
+import { BatchTable } from "@/components/batch-executor";
+import { ControlledCombobox } from "@/components/forms/combobox";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -16,7 +16,7 @@ import {
 import { stockTxnOutboundTypeUiList } from "@/features/stock";
 
 import { columns } from "./modal-table-columns";
-import { type OrderData, useOrderSyncDrawer } from "./use-order-sync-drawer";
+import { useOrderSyncDrawer } from "./use-order-sync-drawer";
 
 interface OrderSyncDrawerProps {
   isOpen: boolean;
@@ -74,10 +74,9 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
               <form className="flex flex-col gap-4 px-4 pt-5">
                 <div className="flex flex-col gap-2">
                   <div className="text-foreground/60">类型</div>
-                  <ControlledSelect
-                    className="bg-muted"
-                    isDisabled
-                    name="type"
+                  <ControlledCombobox
+                    classNames="bg-muted"
+                    disabled
                     options={selectOptions}
                     value="RETAIL"
                   />
@@ -155,12 +154,12 @@ export function OrderSyncDrawer({ isOpen, onClose }: OrderSyncDrawerProps) {
         </SheetContent>
       </Sheet>
 
-      <BatchActionModal<OrderData>
+      <BatchTable
         columns={columns}
-        isOpen={showModal}
+        open={showModal}
         onClose={handleModalClose}
-        processItem={processItemLogic}
-        rawData={parsedData}
+        execute={processItemLogic}
+        items={parsedData}
         title="零售数据同步"
       />
     </>

@@ -8,15 +8,16 @@ import { Button } from "@/components/ui/button";
 import { type SyncSource } from "@/features/erp-sync";
 import { routes } from "@/lib/route";
 
-import { useErpSync } from "./use-erp-sync";
-
 interface ErpSyncTableToolbarProps {
   table?: Table<SyncSource>;
   pagination?: React.ReactNode;
+  onShowModal?: () => void;
 }
 
-export function ErpSyncTableToolbar({ pagination }: ErpSyncTableToolbarProps) {
-  const { showModal } = useErpSync();
+export function ErpSyncTableToolbar({
+  pagination,
+  onShowModal,
+}: ErpSyncTableToolbarProps) {
   return (
     <div className="bg-card border-border flex flex-none justify-start border-b p-4">
       <PermissionGuard
@@ -26,7 +27,7 @@ export function ErpSyncTableToolbar({ pagination }: ErpSyncTableToolbarProps) {
           <Button
             className="hidden rounded-lg border text-xs md:flex"
             variant="ghost"
-            onClick={showModal}
+            onClick={onShowModal}
             size="sm"
           >
             <Plus className="size-3.5" />

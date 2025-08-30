@@ -14,6 +14,10 @@ export interface SearchFormColumn {
   name: string;
   /** 表单项组件 */
   renderComponent: React.ReactNode;
+  /** 是否直接渲染组件，不添加标签包装 */
+  asChild?: boolean;
+  /** 列宽度（像素），默认280px */
+  width?: number;
 }
 
 export interface SearchFormProps {
@@ -46,6 +50,9 @@ export function SearchForm({
   onReset,
   form,
 }: SearchFormProps) {
+  // 计算动态列宽度
+  const columnWidth = columns[0]?.width || 280;
+
   return (
     <Form {...form}>
       <form
@@ -56,22 +63,36 @@ export function SearchForm({
       >
         <div className="bg-card border-border flex flex-wrap justify-between gap-2 rounded-lg border-[0.5px] p-5 shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
           {/* 表单项 */}
-          <div className="grid flex-1 grid-cols-[repeat(auto-fill,280px)] items-start gap-3">
-            {columns.map((column) => (
-              <div
-                className="border-border flex w-full items-center gap-2 rounded-lg border-[0.5px] px-3 py-[7px]"
-                key={column.name}
-              >
-                <FormLabel
-                  className="text-foreground/60 shrink-0 truncate text-xs leading-[18px]"
-                  htmlFor={column.name}
+          <div
+            className="grid flex-1 items-start gap-3"
+            style={{
+              gridTemplateColumns: `repeat(auto-fill, ${columnWidth}px)`,
+            }}
+          >
+            {columns.map((column) =>
+              column.asChild ? (
+                <div
+                  key={column.name}
+                  className="border-border flex w-full items-center gap-2 rounded-lg border-[0.5px] px-3 py-[7px]"
                 >
-                  {column.label}
-                </FormLabel>
-                <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
-                <div className="w-full">{column.renderComponent}</div>
-              </div>
-            ))}
+                  {column.renderComponent}
+                </div>
+              ) : (
+                <div
+                  className="border-border flex w-full items-center gap-2 rounded-lg border-[0.5px] px-3 py-[7px]"
+                  key={column.name}
+                >
+                  <FormLabel
+                    className="text-foreground/60 shrink-0 truncate text-xs leading-[18px]"
+                    htmlFor={column.name}
+                  >
+                    {column.label}
+                  </FormLabel>
+                  <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
+                  <div className="w-full">{column.renderComponent}</div>
+                </div>
+              ),
+            )}
           </div>
 
           {/* 查询和重置按钮 */}

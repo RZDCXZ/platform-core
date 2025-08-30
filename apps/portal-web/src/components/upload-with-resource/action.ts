@@ -1,6 +1,6 @@
 "use server";
 
-import { lodash } from "@repo/ts-utils/lodash";
+import { uniq } from "lodash";
 
 import { getMyInfo } from "@/features/auth";
 import { getPartner } from "@/features/partner";
@@ -43,7 +43,7 @@ async function processLabels(
     key: presetLabelKeys,
   });
 
-  const existingKeys = lodash.uniq(existingLabels.map((label) => label.key));
+  const existingKeys = uniq(existingLabels.map((label) => label.key));
   const missingKeys = presetLabelKeys.filter(
     (key) => !existingKeys.includes(key),
   );

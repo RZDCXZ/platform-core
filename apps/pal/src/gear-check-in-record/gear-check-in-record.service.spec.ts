@@ -4,7 +4,7 @@ import { getQueueToken } from "@nestjs/bull";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import { randomDigits } from "@repo/ts-utils/helpers";
+import { randomDigits } from "@repo/ts-utils/random";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 

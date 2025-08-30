@@ -7,9 +7,9 @@ import {
   createMaterial,
   Material,
 } from "@haivivi/pms-sdk-ts-fetch";
-import { lodash } from "@repo/ts-utils/lodash";
-import { settings } from "../../settings";
+import { random, range } from "lodash";
 import pLimit from "p-limit";
+import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
 enum MaterialType {
@@ -59,7 +59,7 @@ enum MaterialTexture {
 }
 
 const cookResources = (count: number = 30): AddMaterialResourceDto[] => {
-  return lodash.range(count).map(
+  return range(count).map(
     (): AddMaterialResourceDto => ({
       name: faker.person.firstName(),
       url: faker.image.url(),
@@ -70,54 +70,60 @@ const cookResources = (count: number = 30): AddMaterialResourceDto[] => {
 export const cookMaterials = async (count = 50) => {
   const materials: Material[] = [];
   await Promise.all(
-    lodash.range(count).map(() => limit(async () => {
-      const archived = Boolean(Math.random() > 0.7);
-      const materialResp = await createMaterial({
-        body: {
-          name: faker.commerce.productMaterial(),
-          picture: faker.image.url(),
-          type: faker.helpers.arrayElement(Object.values(MaterialType)),
-          texture: faker.helpers.arrayElement(Object.values(MaterialTexture)),
-          color: faker.helpers.arrayElement(Object.values(MaterialColor)),
-          week: lodash.random(0, 999),
-          description:
-            "规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述",
-          archived,
-          archiveAt: archived ? faker.date.recent() : undefined,
-        },
-      });
-      materials.push(materialResp.data);
-    })),
+    range(count).map(() =>
+      limit(async () => {
+        const archived = Boolean(Math.random() > 0.7);
+        const materialResp = await createMaterial({
+          body: {
+            name: faker.commerce.productMaterial(),
+            picture: faker.image.url(),
+            type: faker.helpers.arrayElement(Object.values(MaterialType)),
+            texture: faker.helpers.arrayElement(Object.values(MaterialTexture)),
+            color: faker.helpers.arrayElement(Object.values(MaterialColor)),
+            week: random(0, 999),
+            description:
+              "规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述",
+            archived,
+            archiveAt: archived ? faker.date.recent() : undefined,
+          },
+        });
+        materials.push(materialResp.data);
+      }),
+    ),
   );
 
   for (const material of materials) {
     if (Math.random() > 0.5) {
       const bomItems: AddBomDto[] = faker.helpers
-        .arrayElements(materials, lodash.random(1, 20))
+        .arrayElements(materials, random(1, 20))
         .filter((item) => item.id !== material.id)
         .map((item) => ({
           materialId: item.id,
-          quantity: lodash.random(1, 30),
+          quantity: random(1, 30),
         }));
 
       await Promise.all(
-        bomItems.map((doc) => limit(async () =>
-          addMaterialBomItem({
-            path: { materialId: material.id },
-            body: doc,
-          }),
-        )),
+        bomItems.map((doc) =>
+          limit(async () =>
+            addMaterialBomItem({
+              path: { materialId: material.id },
+              body: doc,
+            }),
+          ),
+        ),
       );
     }
 
     if (Math.random() > 0.5) {
       await Promise.all(
-        cookResources(lodash.random(1, 15)).map((doc) => limit(async () =>
-          addMaterialResource({
-            path: { materialId: material.id },
-            body: doc,
-          }),
-        )),
+        cookResources(random(1, 15)).map((doc) =>
+          limit(async () =>
+            addMaterialResource({
+              path: { materialId: material.id },
+              body: doc,
+            }),
+          ),
+        ),
       );
     }
   }

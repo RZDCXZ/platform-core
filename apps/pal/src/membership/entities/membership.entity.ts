@@ -4,7 +4,6 @@ import {
   ApiProperty,
   IntersectionType,
 } from "@nestjs/swagger";
-import dayjs from "@repo/ts-utils/dayjs";
 import { Type } from "class-transformer";
 import {
   IsBoolean,
@@ -18,6 +17,7 @@ import {
 } from "class-validator";
 import { Document } from "mongoose";
 
+import { dayjs } from "src/lib/dayjs";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 

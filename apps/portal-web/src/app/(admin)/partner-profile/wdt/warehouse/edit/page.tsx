@@ -1,13 +1,16 @@
 import { getwdt } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title";
-import type { User } from "@/features/user";
+import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
+import { AddWarehouseDialog } from "./add-warehouse-dialog";
+import { DeleteWarehouseDialog } from "./delete-warehouse-dialog";
 import { EditPortalWarehouseList } from "./edit-warehouse";
-import { EditPortalWarehouseListProvider } from "./use-edit-warehouse";
+import {
+  EditPortalWarehouseListProvider,
+  ListWarehouse,
+} from "./use-edit-warehouse";
 
-import type { ListWarehouse } from "./use-edit-warehouse";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -15,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 async function EditPortalWarehouselicationPage() {
-  const { data: user = {} as User } = await getLoginUserInfo();
+  const user = await getMyInfo();
   const { data: result } = await getwdt(user.scope);
 
   const warehouseList: ListWarehouse[] = (
@@ -47,6 +50,8 @@ async function EditPortalWarehouselicationPage() {
 
       <EditPortalWarehouseListProvider id={id} warehouseList={warehouseList}>
         <EditPortalWarehouseList />
+        <DeleteWarehouseDialog />
+        <AddWarehouseDialog />
       </EditPortalWarehouseListProvider>
     </div>
   );

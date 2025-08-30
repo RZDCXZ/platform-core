@@ -3,7 +3,6 @@ import { PageContainer } from "@/components/page-container";
 import { routes } from "@/lib/route";
 
 import { EditPortalMenu } from "./edit-menu";
-import { EditPortalMenuoProvider } from "./use-edit-menu";
 
 import type { Metadata } from "next";
 
@@ -31,9 +30,7 @@ async function EditPortalMenuPage() {
         },
       ]}
     >
-      <EditPortalMenuoProvider menuItems={menu?.items || []}>
-        <EditPortalMenu />
-      </EditPortalMenuoProvider>
+      <EditPortalMenu menuItems={menu?.items || []} />
     </PageContainer>
   );
 }

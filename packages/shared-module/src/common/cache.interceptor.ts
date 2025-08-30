@@ -1,7 +1,7 @@
 import {
   CACHE_MANAGER,
-  CacheInterceptor,
   CACHE_TTL_METADATA,
+  CacheInterceptor,
 } from "@nestjs/cache-manager";
 import {
   CACHE_KEY_METADATA,
@@ -13,8 +13,8 @@ import {
   NestInterceptor,
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
-import { lodash } from "@repo/ts-utils/lodash";
 import { Response } from "express";
+import { isArray } from "lodash";
 import { map, Observable, of, tap } from "rxjs";
 
 import { CACHE_USE_USER_KEY } from "./cache.decorator";
@@ -22,7 +22,7 @@ import { CACHE_USE_USER_KEY } from "./cache.decorator";
 function compileKey(keyStr: string, data: any) {
   if (!keyStr) return keyStr;
   if (!data) return keyStr;
-  if (lodash.isArray(data)) return keyStr;
+  if (isArray(data)) return keyStr;
   const keys = Object.keys(data);
   let result = keyStr;
 

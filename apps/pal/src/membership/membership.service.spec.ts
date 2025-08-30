@@ -4,7 +4,6 @@ import { getQueueToken } from "@nestjs/bull";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
@@ -16,6 +15,7 @@ import {
   DeviceGiftCardService,
 } from "src/device-gift-card";
 import { MembershipRenewedEvent } from "src/events";
+import { dayjs } from "src/lib/dayjs";
 import { Order, OrderSchema, OrderService, OrderStatus } from "src/order";
 import { Payment, PaymentSchema, PaymentService } from "src/payment";
 import {

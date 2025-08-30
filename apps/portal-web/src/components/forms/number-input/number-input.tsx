@@ -17,7 +17,7 @@ export type NumberInputProps = Omit<
   precision?: number;
   defaultValue?: number;
   value?: number;
-  onChange?: (value: number) => void;
+  onChange?: (value: number | undefined) => void;
   hideControls?: boolean;
   classNames?: {
     input?: string;
@@ -57,6 +57,7 @@ export function NumberInput({
   const handleChange = (val: string) => {
     if (val === "") {
       setInternalValue(null);
+      onChange?.(undefined);
       return;
     }
 
@@ -114,7 +115,7 @@ export function NumberInput({
   return (
     <div
       className={cn("flex items-stretch rounded", classNames?.wrapper, {
-        "bg-gray-200": disabled,
+        "bg-muted": disabled,
       })}
       ref={containerRef}
     >
@@ -122,7 +123,7 @@ export function NumberInput({
       <Input
         {...props}
         className={cn(
-          "outline-hidden ring-0! w-full transition-all focus:outline-0",
+          "outline-hidden ring-0! placeholder:text-placeholder! w-full transition-all focus:outline-0",
           classNames?.input,
         )}
         disabled={disabled}
@@ -138,14 +139,12 @@ export function NumberInput({
       />
       {endIcon}
       {!hideControls && (
-        <div className="flex flex-col border-l border-gray-200">
+        <div className="border-border flex flex-col border-l">
           <Button
             className={cn(
-              "p-0! h-1/2 min-h-0 rounded-none rounded-tr " +
-                "border-0 text-gray-400 hover:bg-gray-50" +
-                "shadow-none hover:text-gray-400",
+              "p-0! text-muted-foreground hover:bg-muted-50 h-1/2 min-h-0 rounded-none rounded-tr border-0 bg-transparent shadow-none",
               {
-                "bg-gray-200!": disabled || (internalValue ?? 0) >= max,
+                "bg-muted!": disabled || (internalValue ?? 0) >= max,
               },
             )}
             disabled={disabled || (internalValue ?? 0) >= max}
@@ -161,11 +160,9 @@ export function NumberInput({
           </Button>
           <Button
             className={cn(
-              "p-0! h-1/2 min-h-0 rounded-none rounded-br " +
-                "border-0 border-t border-gray-200 hover:bg-gray-50" +
-                "shadow-none hover:text-gray-400",
+              "p-0! text-muted-foreground border-border hover:bg-muted-50 h-1/2 min-h-0 rounded-none rounded-br border-0 border-t bg-transparent shadow-none",
               {
-                "bg-gray-200!": disabled || (internalValue ?? 0) <= min,
+                "bg-muted!": disabled || (internalValue ?? 0) <= min,
               },
             )}
             disabled={disabled || (internalValue ?? 0) <= min}

@@ -38,7 +38,7 @@ export function FormRadioGroup<T extends FieldValues>({
       name={name}
       control={control}
       render={({ field }) => (
-        <FormItem className="flex items-center gap-3">
+        <FormItem className="flex flex-col gap-2">
           {label ? (
             <FormLabel className="text-foreground/60 text-sm font-normal leading-5">
               {label}

@@ -1,0 +1,283 @@
+"use client";
+
+import { ShoppingCart, Trash2 } from "lucide-react";
+import { useMemo } from "react";
+
+import { MediaAssetPreview } from "@/app/(admin)/dce/components/media-asset-preview";
+import {
+  createColumnHelper,
+  EditableCellCombobox,
+  EditableCellInput,
+  EditableCellTextarea,
+  TableActions,
+  type TableAction,
+} from "@/components/data-table";
+import { EditableCellTimeRangePicker } from "@/components/data-table/editable-cells/editable-cell-time-range-picker";
+import { SmartTagList } from "@/components/smart-tag-list";
+import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
+import type { PodcastWithAccessPolicy } from "@/features/podcast";
+import { PresetLabelKey } from "@/features/resource-label";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route";
+
+import { editPodcastSchema, timeRangeSchema } from "./schema";
+import { usePodcast } from "./use-podcast";
+
+const columnHelper = createColumnHelper<PodcastWithAccessPolicy>();
+
+export const usePodcastColumns = () => {
+  const {
+    currentTab,
+    handleUpdate,
+    handleDeletePodcast,
+    handleShowShelfDrawer,
+    tunedLlmOptions,
+  } = usePodcast();
+
+  const { hasPermission: canEdit } = usePermission({
+    requiredPermissions: [permissions.dce.edit],
+  });
+
+  const columns = useMemo(
+    () => [
+      columnHelper.accessor("title", {
+        id: "title",
+        header: "播客标题",
+        maxSize: 480,
+        meta: { fixed: "left", tabs: ["base-info", "tech-info"] },
+        cell: ({ cell, row, table }) => (
+          <EditableCellInput
+            columnId="title"
+            rowIndex={row.index}
+            schema={editPodcastSchema.shape.title}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, value)
+            }
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
+            value={cell.getValue()}
+          />
+        ),
+      }),
+      columnHelper.accessor("mediaAssets", {
+        id: "cover-preview",
+        header: "封面",
+        meta: { tabs: ["base-info"] },
+        cell: ({ row }) => (
+          <MediaAssetPreview assets={row.original.mediaAssets?.cover} />
+        ),
+      }),
+      ...(canEdit
+        ? [
+            columnHelper.accessor("mediaAssets", {
+              id: "media-assets",
+              header: "多媒体资源",
+              meta: { tabs: ["base-info"] },
+              cell: ({ row, table }) => {
+                const mediaAssets = [
+                  {
+                    label: "封面",
+                    field: "cover",
+                    mediaAssets: row.original.mediaAssets?.cover || {},
+                    presetLabelKeys: [PresetLabelKey.PODCASTS_COVER],
+                  },
+                ];
+
+                return (
+                  <MediaAssetsEditCell
+                    dir="portal/podcast"
+                    mediaAssets={mediaAssets}
+                    id={row.original.id}
+                    row={row}
+                    table={table}
+                    hideView
+                    onUpdate={(data) => {
+                      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
+                      const norm = (v: any) =>
+                        v == null || v === "" ? null : v;
+                      const coverUrl =
+                        data.mediaAssets?.cover?.gif?.url ||
+                        data.mediaAssets?.cover?.image?.url ||
+                        null;
+
+                      const oldCoverUrl =
+                        row.original.mediaAssets?.cover?.gif?.url ||
+                        row.original.mediaAssets?.cover?.image?.url ||
+                        null;
+
+                      const updateData: Record<string, unknown> = {
+                        mediaAssets: data.mediaAssets,
+                      };
+
+                      if (norm(coverUrl) !== norm(oldCoverUrl)) {
+                        updateData.coverImageUrl = coverUrl;
+                      }
+                      handleUpdate(row.original.id, "_batch", updateData);
+                    }}
+                  />
+                );
+              },
+            }),
+          ]
+        : []),
+      columnHelper.accessor("settings", {
+        id: "open-time",
+        header: "开放时间",
+        meta: { tabs: ["base-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellTimeRangePicker
+            columnId="settings.openTime"
+            rowIndex={row.index}
+            schema={timeRangeSchema.optional()}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, value)
+            }
+            value={row.original.settings?.openTime}
+          />
+        ),
+      }),
+      columnHelper.accessor("virtualDeviceCount", {
+        id: "virtual-device-count",
+        header: "虚拟设备数量",
+        meta: { tabs: ["base-info"] },
+        cell: ({ cell }) => <div>{cell.getValue() ?? 0}</div>,
+      }),
+      columnHelper.accessor("description", {
+        id: "description",
+        header: "播客简介",
+        meta: { tabs: ["base-info"] },
+        cell: ({ row, getValue, table }) => (
+          <EditableCellTextarea
+            columnId="description"
+            rowIndex={row.index}
+            schema={editPodcastSchema.shape.description}
+            title="播客简介"
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, value)
+            }
+            value={getValue()}
+          />
+        ),
+      }),
+      columnHelper.display({
+        id: "characters",
+        header: "已上架于角色",
+        meta: { tabs: ["base-info"] },
+        cell: ({ row }) => {
+          if (Array.isArray(row.original.accessPolicies)) {
+            const policies = row.original.accessPolicies;
+            return policies.length > 0 ? (
+              <div className="w-60">
+                <SmartTagList
+                  tags={policies.map((item, index) => ({
+                    value: item.id || index,
+                    label: item.character?.name || item.scope,
+                  }))}
+                  renderType="tag"
+                  className="w-full"
+                />
+              </div>
+            ) : null;
+          }
+          return null;
+        },
+      }),
+      columnHelper.display({
+        id: "actions-base",
+        header: "操作",
+        meta: { fixed: "right", tabs: ["base-info"] },
+        cell: ({ row }) => {
+          const actions: TableAction<PodcastWithAccessPolicy>[] = [
+            {
+              type: "button",
+              label: "上架于角色",
+              icon: ShoppingCart,
+              permissions: [permissions.dce.shelf],
+              handler: (podcast: PodcastWithAccessPolicy) =>
+                handleShowShelfDrawer(true, podcast),
+            },
+            {
+              type: "button",
+              label: "删除",
+              icon: Trash2,
+              className: "text-error/70! hover:bg-error/5!",
+              permissions: [permissions.dce.delete],
+              handler: (podcast: PodcastWithAccessPolicy) =>
+                handleDeletePodcast(podcast),
+            },
+          ];
+          return <TableActions actions={actions} data={row.original} />;
+        },
+      }),
+      columnHelper.accessor("tunedLLM", {
+        id: "tuned-llm",
+        header: "预训练大模型",
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="tunedLLMId"
+            dataFieldName="tunedLLM"
+            editorProps={{
+              options: tunedLlmOptions,
+              classNames: "w-full text-sm",
+              placeholder: "请选择预训练大模型",
+              searchAble: true,
+            }}
+            rowIndex={row.index}
+            schema={editPodcastSchema.shape.tunedLLMId}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, value)
+            }
+            valueTransformForTable={(value: unknown) =>
+              value ? { id: value } : null
+            }
+            value={row.original.tunedLLM?.id}
+          />
+        ),
+      }),
+      columnHelper.accessor("prompt", {
+        id: "prompt",
+        header: "提示词",
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row, getValue, table }) => (
+          <EditableCellTextarea
+            columnId="prompt"
+            rowIndex={row.index}
+            schema={editPodcastSchema.shape.prompt}
+            title="提示词"
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, value)
+            }
+            value={getValue()}
+          />
+        ),
+      }),
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- intended
+    [tunedLlmOptions, canEdit],
+  );
+
+  const columnVisibility = useMemo(() => {
+    const visibility: Record<string, boolean> = {};
+
+    columns.forEach((column) => {
+      if (column.id) {
+        const isVisible =
+          column.meta?.tabs?.includes(currentTab || "") ?? false;
+        visibility[column.id] = isVisible;
+      }
+    });
+
+    return visibility;
+  }, [columns, currentTab]);
+
+  return { columns, columnVisibility };
+};

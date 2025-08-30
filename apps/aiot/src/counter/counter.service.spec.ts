@@ -1,6 +1,6 @@
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import { lodash } from "@repo/ts-utils/lodash";
+import { range } from "lodash";
 import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
@@ -66,11 +66,9 @@ describe("CounterService", () => {
 
     it("should increment a counter", async () => {
       await Promise.all(
-        lodash
-          .range(100)
-          .map(async () =>
-            counterService.incrementCounter({ name: "model-name" }),
-          ),
+        range(100).map(async () =>
+          counterService.incrementCounter({ name: "model-name" }),
+        ),
       );
       const count = await counterService.incrementCounter({
         name: "model-name",

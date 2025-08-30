@@ -8,8 +8,7 @@ import {
 } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
-import dayjs from "@repo/ts-utils/dayjs";
-import { delay } from "@repo/ts-utils/helpers";
+import { delay } from "@repo/ts-utils/time";
 import { ObjectId } from "mongodb";
 import { Connection, Model } from "mongoose";
 import request from "supertest";
@@ -19,6 +18,7 @@ import { settings } from "src/config";
 import { DeviceLogModule } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
 import { SubscriptionCreatedRenewedEvent } from "src/events";
+import { dayjs } from "src/lib/dayjs";
 import { MembershipModule, MembershipService } from "src/membership";
 import { OrderModule, OrderService } from "src/order";
 import {

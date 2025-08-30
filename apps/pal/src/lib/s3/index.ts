@@ -10,7 +10,7 @@ import {
   S3Client,
 } from "@aws-sdk/client-s3";
 import { Upload as s3Upload } from "@aws-sdk/lib-storage";
-import { lodash } from "@repo/ts-utils/lodash";
+import { trim } from "lodash";
 
 import { settings } from "src/config";
 
@@ -81,7 +81,7 @@ export const mutiload = async ({
   md5?: string;
 }): Promise<MutiResult> => {
   const prefix = settings.oss.prefix || "";
-  const fullObjName = [prefix ? lodash.trim(prefix, "/") : null, objName]
+  const fullObjName = [prefix ? trim(prefix, "/") : null, objName]
     .filter(Boolean)
     .join("/");
   try {
@@ -195,7 +195,7 @@ export const getObject = async (fileUrl: string): Promise<Buffer> => {
   try {
     const command = new GetObjectCommand({
       Bucket: bucket,
-      Key: lodash.trim(key, "/"),
+      Key: trim(key, "/"),
     });
 
     const response = await client.send(command);

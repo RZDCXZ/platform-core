@@ -6,7 +6,7 @@ import {
   Injectable,
   UseGuards,
 } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
+import { get } from "lodash";
 
 import { errCodes } from "src/common";
 
@@ -22,7 +22,7 @@ export class SMSSignatureGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
-    const smsSignature: SMSSignature | undefined = lodash.get(
+    const smsSignature: SMSSignature | undefined = get(
       request,
       "state.smsSignature",
     );

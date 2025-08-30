@@ -26,6 +26,7 @@ interface SearchListOption<T extends FieldValues> {
   pageSize: number;
   pageIndex: number;
   sorting?: string;
+  currentTab?: string; // 当前选中的标签页
 }
 
 interface SearchListReturn<T extends FieldValues> {
@@ -45,6 +46,7 @@ export function useSearchList<T extends FieldValues>({
   pageSize,
   pageIndex,
   sorting,
+  currentTab,
 }: SearchListOption<T>): SearchListReturn<T> {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -71,6 +73,7 @@ export function useSearchList<T extends FieldValues>({
       pageIndex: 0,
       pageSize,
       sort: sorting,
+      tab: currentTab,
     });
     router.push(`?${queryString}`);
   });
@@ -81,6 +84,7 @@ export function useSearchList<T extends FieldValues>({
       pageIndex: index,
       pageSize: size,
       sort: sorting,
+      tab: currentTab,
     });
     router.push(`?${queryString}`);
   };
@@ -91,6 +95,7 @@ export function useSearchList<T extends FieldValues>({
       pageIndex: 0,
       pageSize,
       sort: sortingStateToString(sortingState),
+      tab: currentTab,
     });
     router.push(`?${queryString}`);
   };

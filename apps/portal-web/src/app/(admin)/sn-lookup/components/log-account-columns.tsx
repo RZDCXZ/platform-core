@@ -1,6 +1,6 @@
 "use client";
 
-import { ymdhms } from "@repo/ts-utils/helpers";
+import { ymdhms } from "@repo/ts-utils/time";
 
 import { createColumnHelper } from "@/components/data-table";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";

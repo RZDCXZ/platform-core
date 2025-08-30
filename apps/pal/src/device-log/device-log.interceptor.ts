@@ -5,7 +5,7 @@ import {
   NestInterceptor,
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
-import { lodash } from "@repo/ts-utils/lodash";
+import { get } from "lodash";
 import { Observable, map as rxjsMap, tap } from "rxjs";
 
 import { LogRecordOptions, METADATA_KEY_DEVICE_LOG_TYPE } from "src/lib/log";
@@ -22,8 +22,8 @@ export class DeviceLogInterceptor implements NestInterceptor {
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
     const request = context.switchToHttp().getRequest();
-    const userId = lodash.get(request, "user.subject");
-    const roles = lodash.get(request, "user.roles");
+    const userId = get(request, "user.subject");
+    const roles = get(request, "user.roles");
     const logRecordOptions = this.reflector.get<LogRecordOptions>(
       METADATA_KEY_DEVICE_LOG_TYPE,
       context.getHandler(),

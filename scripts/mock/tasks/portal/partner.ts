@@ -16,6 +16,10 @@ export const cookPartner = async (count = 30) => {
     "pt:hvv.dce:admin",
     "pt:hvv.cdcc:admin",
     "pt:hvv.dsppm:admin",
+    "pt:hvv.dca:admin",
+    "pt:hvv.dlm:admin",
+    "pt:hvv.rpc:admin",
+    "pt:hvv.mpm:admin",
   ];
   const randomPartner: CreatePartnerDto[] = [
     {
@@ -101,8 +105,10 @@ export const cookPartner = async (count = 30) => {
   ];
 
   await Promise.all(
-    randomPartner.map((item) => limit(async () => {
-      await createPartner({ body: item });
-    })),
+    randomPartner.map((item) =>
+      limit(async () => {
+        await createPartner({ body: item });
+      }),
+    ),
   );
 };

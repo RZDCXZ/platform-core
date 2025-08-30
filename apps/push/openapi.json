@@ -1,5 +1,5 @@
 {
-  "hash": "70c34463b25ac9d32e837fbc7dc5bb53597329afdc5e7f8312643f79adeb57d1",
+  "hash": "318c91169b87ed958bbc7b5291e411451a805ecea39f60939a71c6111c5a45d9",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -3060,6 +3060,75 @@
         ]
       }
     },
+    "/push/v1/message/@suggestTags": {
+      "get": {
+        "operationId": "suggestTags",
+        "summary": "",
+        "description": "Get suggested tags",
+        "parameters": [
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "query",
+            "description": "项目ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get suggested tags list.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/push/v1/message/{messageId}": {
       "get": {
         "operationId": "getMessage",
@@ -3124,9 +3193,6 @@
           }
         },
         "responses": {
-          "200": {
-            "description": ""
-          },
           "204": {
             "description": "Message deleted successfully."
           },
@@ -4316,6 +4382,25 @@
             "schema": {
               "format": "date-time",
               "type": "string"
+            }
+          },
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -5966,6 +6051,14 @@
       "CreateMessageDto": {
         "type": "object",
         "properties": {
+          "projectId": {
+            "type": "string",
+            "description": "项目ID"
+          },
+          "publish": {
+            "type": "boolean",
+            "description": "是否发送状态"
+          },
           "channelConfig": {
             "type": "array",
             "description": "渠道信息配置",
@@ -5992,13 +6085,15 @@
               ]
             }
           },
-          "projectId": {
+          "expiresAt": {
+            "format": "date-time",
             "type": "string",
-            "description": "项目ID"
+            "description": "消息过期时间"
           },
-          "publish": {
-            "type": "boolean",
-            "description": "是否发送状态"
+          "scheduledAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "计划发送时间，为空则立即发送"
           },
           "title": {
             "type": "string",
@@ -6017,24 +6112,13 @@
             "items": {
               "type": "string"
             }
-          },
-          "expiresAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "消息过期时间"
-          },
-          "scheduledAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "计划发送时间，为空则立即发送"
           }
         },
         "required": [
-          "channelConfig",
           "projectId",
           "publish",
-          "title",
-          "expiresAt"
+          "channelConfig",
+          "title"
         ]
       },
       "MessageStatus": {
@@ -6200,13 +6284,16 @@
           "messageStatus",
           "id",
           "project",
-          "title",
-          "expiresAt"
+          "title"
         ]
       },
       "UpdateMessageDto": {
         "type": "object",
         "properties": {
+          "publish": {
+            "type": "boolean",
+            "description": "是否发送状态"
+          },
           "channelConfig": {
             "type": "array",
             "description": "渠道信息配置",
@@ -6233,10 +6320,6 @@
               ]
             }
           },
-          "publish": {
-            "type": "boolean",
-            "description": "是否发送状态"
-          },
           "projectId": {
             "type": "string",
             "description": "项目ID"
@@ -6244,7 +6327,14 @@
           "expiresAt": {
             "format": "date-time",
             "type": "string",
+            "nullable": true,
             "description": "消息过期时间"
+          },
+          "scheduledAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "计划发送时间，为空则立即发送"
           },
           "title": {
             "type": "string",
@@ -6263,17 +6353,11 @@
             "items": {
               "type": "string"
             }
-          },
-          "scheduledAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "计划发送时间，为空则立即发送"
           }
         },
         "required": [
-          "channelConfig",
           "publish",
-          "expiresAt"
+          "channelConfig"
         ]
       },
       "CreateDeviceDto": {

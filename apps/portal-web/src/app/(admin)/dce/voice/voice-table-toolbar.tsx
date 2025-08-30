@@ -2,13 +2,14 @@
 
 import { type Table } from "@tanstack/react-table";
 import { Plus } from "lucide-react";
+import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { type Voice } from "@/features/voice";
 import { permissions } from "@/lib/route";
 
-import { useVoice } from "./use-voice";
+import { CreateVoiceModal } from "./create-voice";
 import { VoiceTab } from "./voice-tab";
 
 interface VoiceTableToolbarProps {
@@ -17,7 +18,7 @@ interface VoiceTableToolbarProps {
 }
 
 export function VoiceTableToolbar({ pagination }: VoiceTableToolbarProps) {
-  const { setShowCreateModal } = useVoice();
+  const [showCreateModal, setShowCreateModal] = useState(false);
 
   return (
     <div className="bg-card border-border-table flex flex-none flex-col border-b-[0.5px]">
@@ -39,6 +40,11 @@ export function VoiceTableToolbar({ pagination }: VoiceTableToolbarProps) {
       </div>
 
       <VoiceTab />
+
+      <CreateVoiceModal
+        open={showCreateModal}
+        onOpenChange={setShowCreateModal}
+      />
     </div>
   );
 }

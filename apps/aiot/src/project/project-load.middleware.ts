@@ -1,6 +1,6 @@
 import { Injectable, NestMiddleware, NotFoundException } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
+import { set } from "lodash";
 import { isValidObjectId } from "mongoose";
 
 import { errCodes } from "../common/err-code";
@@ -18,7 +18,7 @@ export class LoadProjectMiddleware implements NestMiddleware {
     if (projectSearchCriteria) {
       try {
         project = await this.projectService.get(projectSearchCriteria);
-        lodash.set(req, "state.project", project);
+        set(req, "state.project", project);
       } catch (error) {
         // 处理查询项目失败的情况
         console.error("Error loading project:", error);

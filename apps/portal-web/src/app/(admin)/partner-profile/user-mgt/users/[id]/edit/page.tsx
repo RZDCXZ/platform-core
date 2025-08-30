@@ -1,17 +1,16 @@
-import { toShortMongoId } from "@repo/ts-utils/helpers";
+import { toShortMongoId } from "@repo/ts-utils/string";
 import { notFound } from "next/navigation";
 
 import {
   getNamespaceByIdOrNs,
   getUserById,
 } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { getLoginUserInfo } from "@/app/action";
 import { PageContainer } from "@/components/page-container";
+import { getMyInfo } from "@/features/auth";
 import type { User } from "@/features/user";
 import { routes } from "@/lib/route";
 
 import { EditUser } from "./edit-user";
-import { EditUserProvider } from "./use-edit-user";
 
 import type { Metadata } from "next";
 
@@ -30,7 +29,7 @@ async function EditUserPage(props: { params: Promise<{ id: string }> }) {
     notFound();
   }
 
-  const { data: myInfo } = await getLoginUserInfo();
+  const myInfo = await getMyInfo();
   if (!myInfo) {
     return notFound();
   }
@@ -57,9 +56,7 @@ async function EditUserPage(props: { params: Promise<{ id: string }> }) {
         },
       ]}
     >
-      <EditUserProvider roles={scope?.registerDefaultRoles || []} user={user}>
-        <EditUser />
-      </EditUserProvider>
+      <EditUser roles={scope?.registerDefaultRoles || []} user={user} />
     </PageContainer>
   );
 }

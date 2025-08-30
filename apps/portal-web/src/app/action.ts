@@ -1,6 +1,5 @@
 "use server";
 
-import { getMyInfo } from "@/features/auth";
 import { getPartner } from "@/features/partner";
 import {
   getPortalAd,
@@ -11,8 +10,6 @@ import {
 import { makeAction } from "@/lib/action";
 
 export const getBaseInfo = makeAction(async () => getPortalBaseInfo());
-
-export const getLoginUserInfo = makeAction(async () => getMyInfo());
 
 export const getMenu = makeAction(async () => getPortalMenu());
 

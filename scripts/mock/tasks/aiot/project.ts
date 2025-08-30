@@ -6,10 +6,10 @@ import {
   registerProjectAgent,
 } from "@haivivi/aiot-sdk-ts-fetch";
 import { listDevices } from "@haivivi/pms-sdk-ts-fetch";
-import { lodash } from "@repo/ts-utils/lodash";
-import { getUsersWithToken } from "../index";
+import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 
 export const cookProjects = async (count: number = 11) => {
@@ -21,7 +21,7 @@ export const cookProjects = async (count: number = 11) => {
   const usedDeviceEids = new Set<string>();
 
   await Promise.all(
-    lodash.range(count).map((_) =>
+    range(count).map((_) =>
       limit(async () => {
         const user = faker.helpers.arrayElement(users);
         const res = await createProject({

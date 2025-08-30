@@ -1357,7 +1357,65 @@ describe("pod (e2e)", () => {
     expect(joinedMember).toBeDefined();
     expect(joinedMember.status).toBe(MemberStatusEnum.JOINED);
 
-    // 步骤3: 验证最近邀请列表包含该成员
+    // 步骤3: 创建第二个泡泡屋用于测试跨pod邀请记录
+    const podCData = {
+      title: faker.company.name(),
+      type: PodTypeEnum.CHAT,
+      settings: {
+        requireApproval: false,
+        openTime: {
+          start: "09:00",
+          end: "21:00",
+        },
+      },
+    };
+
+    const createPodCResp = await request(app.getHttpServer())
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/pods`)
+      .send(podCData)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(201);
+    const podC = createPodCResp.body;
+
+    // 创建第四个用户用于podC的邀请
+    const createFourthUserResp = await request(app.getHttpServer())
+      .post("/virtual-devices")
+      .send({
+        uid: thirdUser.id,
+        digitalId: faker.string.uuid(),
+      })
+      .set("Authorization", `Bearer ${thirdToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(201);
+    const fourthVirtualDevice = createFourthUserResp.body;
+
+    // ownerVirtualDevice 邀请第四个用户到 podC
+    const inviteToPodCResp = await request(app.getHttpServer())
+      .post(
+        `/virtual-devices/${ownerVirtualDevice.id}/pods/${podC.id}/@inviteByDigitalId`,
+      )
+      .send({
+        digitalId: fourthVirtualDevice.digitalId,
+      })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    // 第四个用户接受邀请
+    await request(app.getHttpServer())
+      .post(
+        `/virtual-devices/${fourthVirtualDevice.id}/pods/${podC.id}/@accept`,
+      )
+      .set("Authorization", `Bearer ${thirdToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    // 步骤4: 验证最近邀请列表（从pod调用，应该返回其他pod的邀请记录）
     const recentInviteListResp = await request(app.getHttpServer())
       .get(
         `/virtual-devices/${ownerVirtualDevice.id}/pods/${pod.id}/@recentInviteList`,
@@ -1370,8 +1428,9 @@ describe("pod (e2e)", () => {
     const recentInviteList = recentInviteListResp.body;
     expect(recentInviteList).toBeDefined();
     expect(Array.isArray(recentInviteList)).toBe(true);
+    // 应该只包含podC的邀请，不包含当前pod的邀请
     expect(recentInviteList).toHaveLength(1);
-    expect(recentInviteList[0].virtualDevice?.id).toBe(inviteeVirtualDevice.id);
+    expect(recentInviteList[0].virtualDevice?.id).toBe(fourthVirtualDevice.id);
     expect(recentInviteList[0].inviter?.id).toBe(ownerVirtualDevice.id);
     expect(recentInviteList[0].status).toBe(MemberStatusEnum.JOINED);
 
@@ -1536,7 +1595,65 @@ describe("pod (e2e)", () => {
     expect(rejectedRecord.status).toBe(MemberStatusEnum.NOT_JOINED);
     expect(rejectedRecord.userStatus).toBe(ApprovalStatusEnum.REJECTED);
 
-    // 验证最近邀请列表不包含拒绝的成员（只包含JOINED状态的）
+    // 创建第二个泡泡屋用于测试跨pod邀请记录
+    const podBData = {
+      title: faker.company.name(),
+      type: PodTypeEnum.CHAT,
+      settings: {
+        requireApproval: false,
+        openTime: {
+          start: "09:00",
+          end: "21:00",
+        },
+      },
+    };
+
+    const createPodBResp = await request(app.getHttpServer())
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/pods`)
+      .send(podBData)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(201);
+    const podB = createPodBResp.body;
+
+    // 创建另一个用户用于podB的邀请
+    const createAnotherUserResp = await request(app.getHttpServer())
+      .post("/virtual-devices")
+      .send({
+        uid: thirdUser.id,
+        digitalId: faker.string.uuid(),
+      })
+      .set("Authorization", `Bearer ${thirdToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(201);
+    const anotherVirtualDevice = createAnotherUserResp.body;
+
+    // ownerVirtualDevice 邀请另一个用户到 podB 并接受
+    await request(app.getHttpServer())
+      .post(
+        `/virtual-devices/${ownerVirtualDevice.id}/pods/${podB.id}/@inviteByDigitalId`,
+      )
+      .send({
+        digitalId: anotherVirtualDevice.digitalId,
+      })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    // 用户接受邀请
+    await request(app.getHttpServer())
+      .post(
+        `/virtual-devices/${anotherVirtualDevice.id}/pods/${podB.id}/@accept`,
+      )
+      .set("Authorization", `Bearer ${thirdToken}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    // 验证最近邀请列表（应该包含podB的邀请记录，不包含当前pod的拒绝记录）
     const recentInviteListResp = await request(app.getHttpServer())
       .get(
         `/virtual-devices/${ownerVirtualDevice.id}/pods/${pod.id}/@recentInviteList`,
@@ -1547,7 +1664,11 @@ describe("pod (e2e)", () => {
       .expect(200);
 
     const recentInviteList = recentInviteListResp.body;
-    expect(recentInviteList).toHaveLength(0); // 拒绝的邀请不在最近邀请列表中
+    // 应该包含podB的邀请记录，不包含当前pod被拒绝的邀请
+    expect(recentInviteList).toHaveLength(1);
+    expect(recentInviteList[0].virtualDevice?.id).toBe(anotherVirtualDevice.id);
+    expect(recentInviteList[0].inviter?.id).toBe(ownerVirtualDevice.id);
+    expect(recentInviteList[0].status).toBe(MemberStatusEnum.JOINED);
   });
 
   it("cancel invitation workflow", async () => {

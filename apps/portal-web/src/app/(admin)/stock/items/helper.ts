@@ -1,4 +1,4 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray } from "lodash";
 
 import type {
   DeviceSeries,
@@ -15,7 +15,7 @@ export const toQuery = (
   const { stockStatus, stockReseller, seriesId, ...rest } = searchParams;
   let filterSeriesIds: string[] = [];
   if (seriesId) {
-    filterSeriesIds = lodash.isArray(seriesId) ? seriesId : [seriesId];
+    filterSeriesIds = isArray(seriesId) ? seriesId : [seriesId];
   }
   const allSeriesIds = allSeries.map((item) => item.id);
   const validSeriesIds = allSeriesIds.filter((id) =>
@@ -27,14 +27,14 @@ export const toQuery = (
     limit,
     ...(stockStatus
       ? {
-          "stockState.status": lodash.isArray(stockStatus)
+          "stockState.status": isArray(stockStatus)
             ? (stockStatus as DeviceStockStatus[])
             : ([stockStatus] as DeviceStockStatus[]),
         }
       : {}),
     ...(stockReseller
       ? {
-          "stockState.reseller": lodash.isArray(stockReseller)
+          "stockState.reseller": isArray(stockReseller)
             ? stockReseller
             : [stockReseller],
         }

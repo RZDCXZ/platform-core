@@ -14,7 +14,7 @@ const generateChannelConfigAndExtras = (type: string) => {
   const marketSmsEnabled = faker.datatype.boolean();
   const emailEnabled = faker.datatype.boolean();
   const marketEmailEnabled = faker.datatype.boolean();
-  const appPushEnabled = faker.datatype.boolean();
+  const appPushEnabled = type === "JIGUANG";
 
   const channelConfig: any = {};
   const extras: any = {};
@@ -148,8 +148,32 @@ export const cookPushProviders = async (count: number = 20) => {
     query: { limit: 1000 },
   });
   const projectIds = projects.map((project) => project.id);
-  await Promise.all(
-    Array.from({ length: count }).map(() => limit(async () => {
+  // 确保每个项目都有JIGUANG类型的provider（支持APPPUSH）
+  const ensureJiguangProviders = projectIds.map((projectId) =>
+    limit(async () => {
+      const dto: CreateProviderDto = {
+        type: "JIGUANG",
+        status: "ENABLED", // 确保启用状态
+        projectId,
+        name: `${faker.company.name()} JIGUANG`,
+        key: faker.string.uuid(),
+        ...generateChannelConfigAndExtras("JIGUANG"),
+        contact: {
+          name: faker.person.fullName(),
+          phone: faker.phone.number(),
+          email: faker.internet.email(),
+          website: faker.internet.url(),
+          notes: faker.lorem.sentence(),
+        },
+      };
+      await createProvider({ body: dto });
+    }),
+  );
+
+  // 生成其余的随机provider
+  const remainingCount = Math.max(0, count - projectIds.length);
+  const randomProviders = Array.from({ length: remainingCount }).map(() =>
+    limit(async () => {
       const type = faker.helpers.arrayElement([
         "HUOSHANYUN",
         "ALIYUN",
@@ -173,6 +197,8 @@ export const cookPushProviders = async (count: number = 20) => {
         },
       };
       await createProvider({ body: dto });
-    })),
+    }),
   );
+
+  await Promise.all([...ensureJiguangProviders, ...randomProviders]);
 };

@@ -1,6 +1,8 @@
 /*** Tailwind CSS Presets ***/
 @import "tailwindcss";
 
+@plugin "@tailwindcss/typography";
+
 @custom-variant dark (&:is(class *));
 
 @theme inline {

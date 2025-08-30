@@ -1,6 +1,6 @@
 "use client";
 
-import { lodash } from "@repo/ts-utils/lodash";
+import { isArray, trim } from "lodash";
 import { useRouter, useSearchParams } from "next/navigation";
 import { parse } from "qs";
 import { useEffect, useMemo, useState } from "react";
@@ -12,7 +12,7 @@ import {
   SORTING_DESC,
 } from "@/app/(admin)/sn-lookup/constants";
 import type { SortingState } from "@/components/data-table";
-import dayjs from "@/dayjs-config";
+import dayjs, { Dayjs } from "@/dayjs-config";
 import type { DeviceLog, DeviceLogType } from "@/features/device-logs";
 import {
   generateQueryString,
@@ -20,8 +20,6 @@ import {
   stringToSortingState,
 } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";
-
-import type { Dayjs } from "@repo/ts-utils/dayjs";
 
 interface HookProp {
   gearId?: string;
@@ -69,10 +67,7 @@ const useHook = ({
   });
 
   const logs = useMemo(
-    () =>
-      deviceLogs.length > pageSize
-        ? deviceLogs.slice(0, -1)
-        : deviceLogs,
+    () => (deviceLogs.length > pageSize ? deviceLogs.slice(0, -1) : deviceLogs),
     [deviceLogs, pageSize],
   );
 
@@ -101,9 +96,7 @@ const useHook = ({
 
     sort && setSorting(stringToSortingState(sort as string));
     type &&
-      setSelectedTypes(
-        (lodash.isArray(type) ? type : [type]) as DeviceLogType[],
-      );
+      setSelectedTypes((isArray(type) ? type : [type]) as DeviceLogType[]);
     size && setPageSize(Number(size));
   }, [searchParams]);
 
@@ -142,6 +135,7 @@ const useHook = ({
   };
 
   const onTimeChange = (value: Date | null) => {
+    setCurrentTime(value);
     const datetime = value ? dayjs(value) : undefined;
     resetPagination();
 
@@ -198,7 +192,7 @@ const useHook = ({
   };
 
   const generateLogUrl = () => {
-    const baseUrl = `${lodash.trim(adminWebEndpoint, "/")}/pal/logs/device-log-timeline`;
+    const baseUrl = `${trim(adminWebEndpoint, "/")}/pal/logs/device-log-timeline`;
     const params: Record<string, string | string[]> = {};
 
     // 添加排序参数

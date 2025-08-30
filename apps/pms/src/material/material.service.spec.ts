@@ -1,6 +1,6 @@
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import { lodash } from "@repo/ts-utils/lodash";
+import { range } from "lodash";
 import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
@@ -196,7 +196,7 @@ describe("MaterialService", () => {
 
     it("should throw exception while over weekly limit", async () => {
       await Promise.all(
-        lodash.range(999).map(async () =>
+        range(999).map(async () =>
           materialService.generateCode({
             type: MaterialType.AA,
             texture: MaterialTexture.AAA,

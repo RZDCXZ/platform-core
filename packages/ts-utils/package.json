@@ -11,14 +11,47 @@
   ],
   "typesVersions": {
     "*": {
-      "dayjs": [
-        "src/dayjs/index.ts"
+      "array": [
+        "src/array/index.ts"
       ],
-      "lodash": [
-        "src/lodash/index.ts"
+      "assert": [
+        "src/assert/index.ts"
       ],
-      "helpers": [
-        "src/helpers/index.ts"
+      "currency": [
+        "src/currency/index.ts"
+      ],
+      "date": [
+        "src/date/index.ts"
+      ],
+      "json": [
+        "src/json/index.ts"
+      ],
+      "boolean": [
+        "src/boolean/index.ts"
+      ],
+      "copy": [
+        "src/copy/index.ts"
+      ],
+      "http": [
+        "src/http/index.ts"
+      ],
+      "number": [
+        "src/number/index.ts"
+      ],
+      "random": [
+        "src/random/index.ts"
+      ],
+      "string": [
+        "src/string/index.ts"
+      ],
+      "object": [
+        "src/object/index.ts"
+      ],
+      "time": [
+        "src/time/index.ts"
+      ],
+      "typescript": [
+        "src/typescript/index.ts"
       ],
       "env": [
         "src/env/index.ts"
@@ -47,9 +80,20 @@
     }
   },
   "exports": {
-    "./helpers": "./dist/helpers/index.js",
-    "./lodash": "./dist/lodash/index.js",
-    "./dayjs": "./dist/dayjs/index.js",
+    "./array": "./dist/array/index.js",
+    "./assert": "./dist/assert/index.js",
+    "./currency": "./dist/currency/index.js",
+    "./date": "./dist/date/index.js",
+    "./json": "./dist/json/index.js",
+    "./boolean": "./dist/boolean/index.js",
+    "./copy": "./dist/copy/index.js",
+    "./http": "./dist/http/index.js",
+    "./number": "./dist/number/index.js",
+    "./random": "./dist/random/index.js",
+    "./string": "./dist/string/index.js",
+    "./object": "./dist/object/index.js",
+    "./time": "./dist/time/index.js",
+    "./typescript": "./dist/typescript/index.js",
     "./env": "./dist/env/index.js",
     "./env/nextjs": "./dist/env/nextjs.js",
     "./identity": "./dist/identity/index.js",
@@ -59,8 +103,6 @@
     "./excel": "./dist/excel/index.js"
   },
   "dependencies": {
-    "dayjs": "^1.11.11",
-    "lodash": "^4.17.21",
     "crypto-js": "^4.2.0",
     "exceljs": "^4.4.0",
     "xlsx": "^0.18.5",
@@ -77,7 +119,6 @@
     "typescript": "5.5.4",
     "@types/crypto-js": "^4.2.2",
     "@types/jest": "^29.5.14",
-    "@types/lodash": "^4.17.0",
     "jest": "^29.7.0",
     "ts-jest": "^29.2.5"
   }

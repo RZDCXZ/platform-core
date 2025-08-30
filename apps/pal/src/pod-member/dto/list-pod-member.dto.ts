@@ -4,6 +4,7 @@ import {
   IntersectionType,
   OmitType,
 } from "@nestjs/swagger";
+import { toArray } from "@repo/shared-module/common/transforms";
 import { Expose, Transform, Type } from "class-transformer";
 import {
   IsArray,
@@ -74,7 +75,7 @@ export class ListPodMemberQuery extends IntersectionType(
     isArray: true,
     example: ["PENDING", "APPROVED"],
   })
-  @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
+  @Transform(toArray)
   "userStatus"?: ApprovalStatus[];
 
   /**
@@ -90,7 +91,7 @@ export class ListPodMemberQuery extends IntersectionType(
     isArray: true,
     example: ["PENDING", "APPROVED"],
   })
-  @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
+  @Transform(toArray)
   "podStatus"?: ApprovalStatus[];
 
   /**
@@ -106,7 +107,7 @@ export class ListPodMemberQuery extends IntersectionType(
     isArray: true,
     example: ["PENDING_JOIN", "JOINED"],
   })
-  @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
+  @Transform(toArray)
   "status"?: MemberStatus[];
 
   /**
@@ -122,7 +123,7 @@ export class ListPodMemberQuery extends IntersectionType(
     isArray: true,
     example: ["OWNER", "MEMBER"],
   })
-  @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
+  @Transform(toArray)
   "role"?: MemberRole[];
 
   /**

@@ -1,6 +1,6 @@
 import { Injectable, NestMiddleware, NotFoundException } from "@nestjs/common";
-import { lodash } from "@repo/ts-utils/lodash";
 import { NextFunction, Request, Response } from "express";
+import { set } from "lodash";
 
 import { errCodes } from "src/common/err-code";
 
@@ -17,7 +17,7 @@ export class LoadUserMiddleware implements NestMiddleware {
     if (userId) {
       try {
         user = await this.userService.get(userId);
-        lodash.set(req, "state.user", user);
+        set(req, "state.user", user);
       } catch (error) {
         // 处理查询用户失败的情况
         console.error("Error loading user:", error);

@@ -1,18 +1,23 @@
 "use client";
 
-import { useMemo } from "react";
-
 import { ControlledDataTable } from "@/components/data-table";
 import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route";
 
-import { getCharacterColumns } from "./character-columns";
+import { useCharacterColumns } from "./character-columns";
+import { CharacterShelf } from "./character-shelf";
 import { CharacterTableToolbar } from "./character-table-toolbar";
-import { CreateCharacterModal } from "./create-character";
 import { DeleteCharacterModal } from "./delete-character";
 import { useCharacter } from "./use-character";
 
-export function CharacterTable({ currentTab }: { currentTab: string }) {
+export function CharacterTable() {
+  // 权限检查
+  const { hasPermission: canEdit } = usePermission({
+    requiredPermissions: [permissions.dce.edit],
+  });
+
   const {
     characters,
     handlePageChange,
@@ -21,64 +26,14 @@ export function CharacterTable({ currentTab }: { currentTab: string }) {
     pageSize,
     sorting,
     total,
-    canEdit,
-    canView,
-    showDeleteConfirm,
-    canDelete,
-    handleUpdateCharacter,
-    tagOptions,
-    genderOptions,
-    typeOptions,
-    tunedLlmOptions,
-    voiceOptions,
-    setCharacter,
-    setOpenDrawer,
+    toBeDeleteCharacter,
+    setToBeDeleteCharacter,
+    showShelfDrawer,
+    setShowShelfDrawer,
+    shelfCharacter,
   } = useCharacter();
 
-  const columns = useMemo(
-    () =>
-      getCharacterColumns({
-        handleUpdate: handleUpdateCharacter,
-        tagOptions,
-        canDelete,
-        canEdit,
-        canView,
-        onDelete: showDeleteConfirm,
-        genderOptions,
-        typeOptions,
-        tunedLlmOptions,
-        voiceOptions,
-        setCharacter,
-        setOpenDrawer,
-      }),
-    [
-      canDelete,
-      canEdit,
-      canView,
-      handleUpdateCharacter,
-      showDeleteConfirm,
-      tagOptions,
-      genderOptions,
-      typeOptions,
-      tunedLlmOptions,
-      voiceOptions,
-      setCharacter,
-      setOpenDrawer,
-    ],
-  );
-
-  const columnVisibility = useMemo(() => {
-    const visibility: Record<string, boolean> = {};
-
-    columns.forEach((column) => {
-      if (column.id) {
-        const isVisible = column.meta?.tabs?.includes(currentTab) ?? false;
-        visibility[column.id] = isVisible;
-      }
-    });
-
-    return visibility;
-  }, [columns, currentTab]);
+  const { columns, columnVisibility } = useCharacterColumns();
 
   return (
     <>
@@ -103,8 +58,15 @@ export function CharacterTable({ currentTab }: { currentTab: string }) {
           </div>
         </CardContent>
       </Card>
-      <CreateCharacterModal />
-      <DeleteCharacterModal />
+      <DeleteCharacterModal
+        character={toBeDeleteCharacter}
+        onClose={() => setToBeDeleteCharacter(undefined)}
+      />
+      <CharacterShelf
+        open={showShelfDrawer}
+        onOpenChange={setShowShelfDrawer}
+        character={shelfCharacter}
+      />
     </>
   );
 }

@@ -11,9 +11,9 @@ import {
 } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
-import { randomDigits } from "@repo/ts-utils/helpers";
-import { lodash } from "@repo/ts-utils/lodash";
+import { randomDigits } from "@repo/ts-utils/random";
 import { isMongoId } from "class-validator";
+import { last } from "lodash";
 import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
@@ -372,7 +372,7 @@ export class VirtualDeviceService {
         { new: true },
       )
       .exec();
-    return lodash.last(virtualDevice?.familyMembers);
+    return last(virtualDevice?.familyMembers);
   }
 
   /**

@@ -1,4 +1,4 @@
-import { addDays, minusMonths } from "@repo/ts-utils/helpers";
+import { addDays, minusMonths } from "@repo/ts-utils/date";
 import { Meta, StoryObj } from "@storybook/react";
 import { useMemo } from "react";
 import AreaIrregularTimeSeriesChart, {

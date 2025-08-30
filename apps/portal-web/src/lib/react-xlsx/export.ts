@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- 历史遗留问题，暂时忽略 */
-import { lodash } from "@repo/ts-utils/lodash";
+import { get, set } from "lodash";
 import { useCallback, useState } from "react";
 
 // import { MAX_TABLE_RECORDS } from "src/config";
@@ -96,11 +96,11 @@ export const useExport = <K extends object, T extends object = object>(
             if (col.accessorFn) {
               value = col.accessorFn(row);
             } else if (col.accessorKey) {
-              value = lodash.get(row, col.accessorKey);
+              value = get(row, col.accessorKey);
             }
 
             if (value !== undefined) {
-              lodash.set(record, col.id || col.accessorKey, value);
+              set(record, col.id || col.accessorKey, value);
             }
           }
 

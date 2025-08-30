@@ -1,10 +1,10 @@
 import { fakerZH_CN as faker } from "@faker-js/faker";
 import { createFeedback, CreateFeedbackDto } from "@haivivi/pal-sdk-ts-fetch";
 
-import { lodash } from "@repo/ts-utils/lodash";
-import { getUsersWithToken } from "../index";;
+import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 
 enum FeedbackType {
@@ -15,9 +15,8 @@ enum FeedbackType {
 export const cookFeedbacks = async () => {
   const users = await getUsersWithToken();
 
-  const feedbacks: { dto: CreateFeedbackDto; userId: string }[] = lodash
-    .range(50)
-    .map(() => {
+  const feedbacks: { dto: CreateFeedbackDto; userId: string }[] = range(50).map(
+    () => {
       const user = faker.helpers.arrayElement(users);
       const type = faker.helpers.arrayElement(Object.values(FeedbackType));
       let feedbackData;
@@ -43,18 +42,21 @@ export const cookFeedbacks = async () => {
         dto: feedbackData,
         userId: user.id,
       };
-    });
+    },
+  );
 
   await Promise.all(
-    feedbacks.map(({ dto, userId }) => limit(async () =>
-      setTimeout(
-        () => {
-          createFeedback({
-            body: dto,
-          });
-        },
-        faker.number.int({ min: 1000, max: 5000 }),
+    feedbacks.map(({ dto, userId }) =>
+      limit(async () =>
+        setTimeout(
+          () => {
+            createFeedback({
+              body: dto,
+            });
+          },
+          faker.number.int({ min: 1000, max: 5000 }),
+        ),
       ),
-    )),
+    ),
   );
 };

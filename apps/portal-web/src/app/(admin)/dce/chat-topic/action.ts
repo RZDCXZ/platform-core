@@ -3,8 +3,13 @@
 import { revalidatePath } from "next/cache";
 
 import { triggerErrCodes } from "@/constants";
+import {
+  createAccessPolicy,
+  deleteAccessPolicy,
+  listAccessPolicies,
+} from "@/features/access-policy/service";
 import type { ListTunedLlmQuery } from "@/features/character";
-import { listTunedLlm } from "@/features/character";
+import { listCharacters, listTunedLlm } from "@/features/character";
 import type {
   CreateChatTopicDto,
   ListChatTopicQuery,
@@ -135,5 +140,88 @@ export const createTriggerAction = makeAction(
       requiredPermissions: [permissions.dce.create],
     },
     customErrorCodes: triggerErrCodes,
+  },
+);
+
+/**
+ * 获取全部的 角色 列表
+ * @returns Promise 返回 Characters 列表
+ */
+export const fetchAllCharactersAction = makeAction(
+  async (keywords?: string) => {
+    const characters = await listCharacters({
+      limit: 1000,
+      name_like: keywords || undefined,
+    });
+    return characters;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.view],
+    },
+  },
+);
+
+/**
+ * 获取某个聊天主题在所有 角色 下的访问策略
+ * @returns Promise 返回访问策略列表
+ */
+export const fetchAllAccessPolicyByChatTopicAction = makeAction(
+  async (chatTopicId: string) => {
+    const policies = await listAccessPolicies({
+      limit: 1000,
+      count: false,
+      resourceType: "CHAT_TOPIC",
+      resource: chatTopicId,
+      scopes: ["CHARACTER"],
+    });
+    return policies;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.view],
+    },
+  },
+);
+
+/**
+ * 创建聊天主题的访问策略
+ * @param chatTopicId - 聊天主题 ID
+ * @param scope - 角色 ID
+ * @param displayOrder - 显示顺序
+ * @returns Promise 返回创建的访问策略
+ */
+export const createChatTopicAccessPolicyForCharacterAction = makeAction(
+  async (chatTopicId: string, scope: string, displayOrder: number) => {
+    const created = await createAccessPolicy({
+      resourceType: "CHAT_TOPIC",
+      resource: chatTopicId,
+      scopeLevel: "CHARACTER",
+      scope,
+      displayOrder,
+    });
+    return created;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.shelf],
+    },
+  },
+);
+
+/**
+ * 删除聊天主题的访问策略
+ * @param id - 访问策略 ID
+ * @returns Promise 返回删除操作结果
+ */
+export const deleteChatTopicAccessPolicyAction = makeAction(
+  async (id: string) => {
+    await deleteAccessPolicy(id);
+    return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.shelf],
+    },
   },
 );

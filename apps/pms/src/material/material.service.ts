@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { lodash } from "@repo/ts-utils/lodash";
+import { last, padStart } from "lodash";
 import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
@@ -117,8 +117,8 @@ export class MaterialService {
       });
     }
     const version = "YW1";
-    const weekStr = lodash.padStart(week.toString(), 3, "0");
-    const counterStr = lodash.padStart(counter.toString(), 3, "0");
+    const weekStr = padStart(week.toString(), 3, "0");
+    const counterStr = padStart(counter.toString(), 3, "0");
     return `${version}-${type}${texture}${color}-${weekStr}${counterStr}`;
   }
 
@@ -160,7 +160,7 @@ export class MaterialService {
         { new: true },
       )
       .exec();
-    return lodash.last(material?.bom);
+    return last(material?.bom);
   }
 
   async updateBomItem(
@@ -224,7 +224,7 @@ export class MaterialService {
         { new: true },
       )
       .exec();
-    return lodash.last(material?.resources);
+    return last(material?.resources);
   }
 
   /**

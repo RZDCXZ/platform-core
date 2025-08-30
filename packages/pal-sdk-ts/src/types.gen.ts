@@ -1275,6 +1275,21 @@ export type CreateInvitationDto = {
     createBy?: string;
 };
 
+export type CreateLabelDto = {
+    /**
+     * 标签名称
+     */
+    name: string;
+    /**
+     * 标签颜色
+     */
+    color: string;
+    /**
+     * 标签描述
+     */
+    description?: string;
+};
+
 export type CreateMembershipDto = {
     /**
      * 用户 Id
@@ -2889,6 +2904,41 @@ export type JungTheory = {
     calculationState?: string;
 };
 
+export type Label = {
+    /**
+     * 标签名称
+     */
+    name: string;
+    /**
+     * 标签颜色
+     */
+    color: string;
+    /**
+     * 标签描述
+     */
+    description?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
 export type MediaAssets = {
     /**
      * 图片
@@ -4427,6 +4477,21 @@ export type UpdateInvitationDto = {
      * 邀请人ID
      */
     createBy?: string;
+};
+
+export type UpdateLabelDto = {
+    /**
+     * 标签名称
+     */
+    name?: string;
+    /**
+     * 标签颜色
+     */
+    color?: string;
+    /**
+     * 标签描述
+     */
+    description?: string;
 };
 
 export type UpdateMembershipDto = {
@@ -9883,6 +9948,7 @@ export type ListPodcastsData = {
          * 标题 模糊查询
          */
         title_like?: string;
+        tunedLLMId?: string;
         /**
          * 更新时间大于该时间
          */
@@ -11851,6 +11917,27 @@ export type ListPodMembersResponse = (Array<PodMember>);
 
 export type ListPodMembersError = unknown;
 
+export type GetRecentInviteListData = {
+    query: {
+        /**
+         * 返回数量限制
+         */
+        _limit?: number;
+        /**
+         * 邀请者的虚拟设备 ID
+         */
+        inviterId: string;
+        /**
+         * Pod ID
+         */
+        podId: string;
+    };
+};
+
+export type GetRecentInviteListResponse = (Array<PodMember>);
+
+export type GetRecentInviteListError = unknown;
+
 export type GetPodMemberData = {
     path: {
         memberId: string;
@@ -11929,6 +12016,122 @@ export type PodRejectPodMemberResponse = (PodMember | {
 });
 
 export type PodRejectPodMemberError = unknown;
+
+export type CreateLabelData = {
+    body: CreateLabelDto;
+};
+
+export type CreateLabelResponse = (Label);
+
+export type CreateLabelError = unknown;
+
+export type ListLabelsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 标签颜色
+         */
+        color?: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 描述 模糊查询
+         */
+        description_like?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 标签名称
+         */
+        name?: string;
+        /**
+         * 名称 模糊查询
+         */
+        name_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListLabelsResponse = (Array<Label>);
+
+export type ListLabelsError = unknown;
+
+export type GetLabelData = {
+    path: {
+        labelId: string;
+    };
+};
+
+export type GetLabelResponse = (Label);
+
+export type GetLabelError = unknown;
+
+export type UpdateLabelData = {
+    body: UpdateLabelDto;
+    path: {
+        labelId: string;
+    };
+};
+
+export type UpdateLabelResponse = (Label);
+
+export type UpdateLabelError = unknown;
+
+export type DeleteLabelData = {
+    path: {
+        labelId: string;
+    };
+};
+
+export type DeleteLabelResponse = (void);
+
+export type DeleteLabelError = unknown;
 
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
@@ -13951,6 +14154,15 @@ export const ListPodMembersResponseTransformer: ListPodMembersResponseTransforme
     return data;
 };
 
+export type GetRecentInviteListResponseTransformer = (data: any) => Promise<GetRecentInviteListResponse>;
+
+export const GetRecentInviteListResponseTransformer: GetRecentInviteListResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PodMemberModelResponseTransformer);
+    }
+    return data;
+};
+
 export type GetPodMemberResponseTransformer = (data: any) => Promise<GetPodMemberResponse>;
 
 export const GetPodMemberResponseTransformer: GetPodMemberResponseTransformer = async (data) => {
@@ -13962,5 +14174,47 @@ export type UpdatePodMemberResponseTransformer = (data: any) => Promise<UpdatePo
 
 export const UpdatePodMemberResponseTransformer: UpdatePodMemberResponseTransformer = async (data) => {
     PodMemberModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateLabelResponseTransformer = (data: any) => Promise<CreateLabelResponse>;
+
+export type LabelModelResponseTransformer = (data: any) => Label;
+
+export const LabelModelResponseTransformer: LabelModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateLabelResponseTransformer: CreateLabelResponseTransformer = async (data) => {
+    LabelModelResponseTransformer(data);
+    return data;
+};
+
+export type ListLabelsResponseTransformer = (data: any) => Promise<ListLabelsResponse>;
+
+export const ListLabelsResponseTransformer: ListLabelsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(LabelModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetLabelResponseTransformer = (data: any) => Promise<GetLabelResponse>;
+
+export const GetLabelResponseTransformer: GetLabelResponseTransformer = async (data) => {
+    LabelModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateLabelResponseTransformer = (data: any) => Promise<UpdateLabelResponse>;
+
+export const UpdateLabelResponseTransformer: UpdateLabelResponseTransformer = async (data) => {
+    LabelModelResponseTransformer(data);
     return data;
 };

@@ -1,10 +1,10 @@
 "use client";
 
+import { getFormattedPhoneNumber } from "@repo/ts-utils/phone";
 import {
   formatTime,
-  getFormattedPhoneNumber,
   toFriendlyTimeFormat,
-} from "@repo/ts-utils/helpers";
+} from "@repo/ts-utils/time";
 import { X } from "lucide-react";
 import { useState } from "react";
 
@@ -93,9 +93,9 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                       <DescriptionItem label="注册时间">
                         {userInfo.user?.createAt
                           ? toFriendlyTimeFormat(userInfo.user.createAt, {
-                              unit: "day",
-                              length: 30,
-                            })
+                            unit: "day",
+                            length: 30,
+                          })
                           : "--"}
                       </DescriptionItem>
                       <DescriptionItem label="手机号">
@@ -141,26 +141,26 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                       </DescriptionItem>
                       <DescriptionItem label="GTM标签">
                         {userInfo.membership?.gtmLabels &&
-                        userInfo.membership.gtmLabels.length > 0
+                          userInfo.membership.gtmLabels.length > 0
                           ? userInfo.membership.gtmLabels.map(
-                              (label: string) => (
-                                <Badge
-                                  className="bg-primary/10 text-primary rounded-lg border-none px-3 py-1 text-sm"
-                                  key={label}
-                                  variant="outline"
-                                >
-                                  {label}
-                                </Badge>
-                              ),
-                            )
+                            (label: string) => (
+                              <Badge
+                                className="bg-primary/10 text-primary rounded-lg border-none px-3 py-1 text-sm"
+                                key={label}
+                                variant="outline"
+                              >
+                                {label}
+                              </Badge>
+                            ),
+                          )
                           : "--"}
                       </DescriptionItem>
                       <DescriptionItem label="会员有效期">
                         {userInfo.membership?.expireAt
                           ? formatTime(
-                              userInfo.membership.expireAt,
-                              "YYYY-MM-DD HH:mm:ss",
-                            )
+                            userInfo.membership.expireAt,
+                            "YYYY-MM-DD HH:mm:ss",
+                          )
                           : "--"}
                       </DescriptionItem>
                       <DescriptionItem label="注册 IP">

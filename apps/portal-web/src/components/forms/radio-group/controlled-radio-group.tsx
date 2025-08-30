@@ -54,7 +54,9 @@ export function ControlledRadioGroup({
                 className="cursor-pointer"
               />
             </FormControl>
-            <FormLabel className={cn("cursor-pointer", classNames?.label)}>
+            <FormLabel
+              className={cn("cursor-pointer font-normal", classNames?.label)}
+            >
               {l}
             </FormLabel>
           </FormItem>

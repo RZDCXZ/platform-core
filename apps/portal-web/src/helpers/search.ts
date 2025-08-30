@@ -1,4 +1,5 @@
-import { lodash } from "@repo/ts-utils/lodash";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
 import { parse, stringify } from "qs";
 
 import type { SortingState } from "@/components/data-table";
@@ -18,6 +19,7 @@ export function parseAndSetFormValues<TSchema>(
 ) {
   const parsedParams = parse(searchParams.toString(), {
     ignoreQueryPrefix: true,
+    allowDots: true, // 允许解析嵌套对象
   });
 
   // 获取表单值
@@ -26,26 +28,50 @@ export function parseAndSetFormValues<TSchema>(
   Object.keys(formValues as Record<string, unknown>).forEach((key) => {
     const typedKey = key as keyof TSchema;
     const defaultValue = formValues[typedKey];
+
     // 如果 parsedParams 中存在该字段，则更新表单值
     if (key in parsedParams) {
       const value = parsedParams[key];
-      let newValue: string[] | undefined;
-      if (Array.isArray(value)) {
-        newValue = value.filter((v): v is string => typeof v === "string");
-      } else if (typeof value === "string") {
-        newValue = [value];
-      } else {
-        newValue = undefined;
+
+      // 处理对象类型（如 openTime）
+      if (
+        typeof value === "object" &&
+        !Array.isArray(value) &&
+        value !== null
+      ) {
+        setValue(typedKey, value);
       }
-      if (Array.isArray(defaultValue)) {
+      // 处理数组类型
+      else if (Array.isArray(defaultValue)) {
+        let newValue: string[] | undefined;
+        if (Array.isArray(value)) {
+          newValue = value.filter((v): v is string => typeof v === "string");
+        } else if (typeof value === "string") {
+          newValue = [value];
+        } else {
+          newValue = undefined;
+        }
         setValue(typedKey, newValue ?? []);
-      } else {
+      }
+      // 处理字符串类型
+      else {
+        let newValue: string[] | undefined;
+        if (Array.isArray(value)) {
+          newValue = value.filter((v): v is string => typeof v === "string");
+        } else if (typeof value === "string") {
+          newValue = [value];
+        } else {
+          newValue = undefined;
+        }
         setValue(typedKey, newValue?.[0] ?? undefined);
       }
     } else {
       // 如果 parsedParams 中不存在该字段，则清空表单值
       if (Array.isArray(defaultValue)) {
         setValue(typedKey, []);
+      } else if (typeof defaultValue === "object" && defaultValue !== null) {
+        // 对象类型，重置为默认值
+        setValue(typedKey, defaultValue);
       } else {
         setValue(typedKey, "");
       }
@@ -68,7 +94,7 @@ export function generateQueryString(data: Record<string, any>): string {
   // 过滤数据，删除值为空或为空数组的字段
   const filteredData = Object.fromEntries(
     Object.entries(data).filter(([_, value]) => {
-      if (lodash.isArray(value)) {
+      if (isArray(value)) {
         return value.length > 0; // 只保留非空数组
       }
       if (typeof value === "string") {
@@ -169,4 +195,47 @@ export function stringToSortingState(sortingStr: string): SortingState {
         desc,
       };
     });
+}
+
+export function parseTimeRange(
+  searchParams: Record<string, string | string[] | undefined>,
+  isCloseInterval = true,
+): Record<string, Date | undefined> {
+  const rangeParams: Record<string, Date | undefined> = {};
+
+  Object.entries(searchParams)
+    .filter(([k]) => /(\.start|\.end)$/.test(k))
+    .forEach(([k, v]) => {
+      const suffix = k.endsWith(".start")
+        ? isCloseInterval
+          ? "_gte"
+          : "_gt"
+        : isCloseInterval
+          ? "_lte"
+          : "_lt";
+      const key = k.split(".")[0] + suffix;
+      const value = Array.isArray(v) ? v[0] : v;
+      rangeParams[key] = value ? dayjs(value).toDate() : undefined;
+    });
+
+  return rangeParams;
+}
+
+export function parseToArray(
+  input: string | string[] | undefined,
+  separator = ",",
+): string[] | undefined {
+  if (!input) return undefined;
+  const array: string[] = [];
+  if (typeof input === "string") {
+    input.split(separator).forEach((item) => {
+      !!item && array.push(item);
+    });
+  }
+  if (Array.isArray(input)) {
+    input.forEach((item) => {
+      typeof item == "string" && !!item && array.push(item);
+    });
+  }
+  return array;
 }

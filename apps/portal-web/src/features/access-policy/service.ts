@@ -19,12 +19,13 @@ import type {
 export async function listAccessPolicies(
   query: ListAccessPolicyQuery = {},
 ): Promise<IResponsePaginated<AccessPolicyListResult>> {
-  const { limit = 20, offset = 0, sort, ...rest } = query;
+  const { limit = 20, offset = 0, sort, count = true, ...rest } = query;
   const res = await pal.listAccessPolicy({
     query: {
       _limit: limit,
       _offset: offset,
       _sort: sort,
+      _count: count,
       ...rest,
     },
   });

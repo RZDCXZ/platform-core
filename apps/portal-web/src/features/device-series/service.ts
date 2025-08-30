@@ -5,8 +5,6 @@ import { pms } from "src/lib/sdk";
 import { listResourcesWithPolicy } from "@/features/common/policy";
 import {
   listResourcePolicy,
-  PolicyResourceTypeEnum,
-  PolicyScopeLevelEnum,
 } from "@/features/resource-policy";
 import type { IResponsePaginated } from "@/types/actions";
 
@@ -16,7 +14,7 @@ import type {
   DeviceSeries,
   ListDeviceSeriesQuery,
   ListDeviceSeriesWithResourcePolicyQuery,
-  DeviceSeriesWithResourcePolicy
+  DeviceSeriesWithResourcePolicy,
 } from "./types";
 
 /**
@@ -60,17 +58,18 @@ export async function getDeviceSeries(
 }
 
 export async function listDeviceSeriesWithResourcePolicy(
-  query: ListDeviceSeriesWithResourcePolicyQuery
+  query: ListDeviceSeriesWithResourcePolicyQuery,
 ): Promise<IResponsePaginated<DeviceSeriesWithResourcePolicy>> {
   const { scope, status, limit = 20, offset = 0, ...rest } = query;
 
   const result = await listResourcesWithPolicy({
     listResources: () => listDeviceSeries({ ...rest, limit: 1000, offset: 0 }),
-    listPolicies: () => listResourcePolicy({
-      scopes: scope?.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
-      resourceType: PolicyResourceTypeEnum.DEVICE_SERIES,
-      limit: 1000,
-    }),
+    listPolicies: () =>
+      listResourcePolicy({
+        scopes: scope?.map((v) => `PARTNER:${v}`),
+        resourceType: "DEVICE_SERIES",
+        limit: 1000,
+      }),
     status,
     limit,
     offset,

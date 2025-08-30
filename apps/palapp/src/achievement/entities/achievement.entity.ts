@@ -1,7 +1,7 @@
 import { Achievement } from "@haivivi/pal-sdk-ts-fetch";
 import { IntersectionType } from "@nestjs/swagger";
 import { AchievementBaseDoc } from "@repo/shared-module/achievement/entities/achievement.entity";
-import { removeUndefinedProperties } from "@repo/ts-utils/helpers";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { Type } from "class-transformer";
 import { IsMongoId, IsNotEmpty } from "class-validator";
 

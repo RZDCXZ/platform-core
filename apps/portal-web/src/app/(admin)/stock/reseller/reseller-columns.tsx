@@ -1,145 +1,78 @@
 "use client";
 
-import { ymdhms } from "@repo/ts-utils/helpers";
+import { ymdhms } from "@repo/ts-utils/time";
 import { Eye, PenLine, Trash2 } from "lucide-react";
-import Link from "next/link";
 
-import { createColumnHelper } from "@/components/data-table";
-import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+  createColumnHelper,
+  TableAction,
+  TableActions,
+} from "@/components/data-table";
 import type { Reseller } from "@/features/reseller";
 import { permissions, routes } from "@/lib/route";
 
+import { useReseller } from "./use-reseller";
+
 const columnHelper = createColumnHelper<Reseller>();
 
-export const getResellerColumns = ({
-  onDelete,
-}: {
-  onDelete: (id: string) => void;
-}) => [
-  columnHelper.accessor("name", {
-    header: "经销商名",
-    meta: {
-      fixed: "left",
-    },
-    cell: ({ row }) => <pre>{row.original.name}</pre>,
-  }),
-  columnHelper.accessor("id", {
-    header: "经销商 ID",
-    size: 216,
-  }),
-  columnHelper.accessor("lastOutboundQty", {
-    header: "最近出库数量",
-    size: 120,
-  }),
-  columnHelper.accessor(
-    (row) => (row.lastOutboundAt ? ymdhms(row.lastOutboundAt) : "--"),
-    {
-      id: "lastOutboundAt",
-      header: "最近出库时间",
-      enableSorting: true,
-      size: 176,
-    },
-  ),
-  columnHelper.accessor("totalOutboundQty", {
-    header: "总出库数量",
-    size: 104,
-  }),
-  columnHelper.display({
-    id: "actions",
-    header: "操作",
-    size: 104,
-    meta: {
-      fixed: "right",
-    },
-    cell: ({ row }) => (
-      <ResellerTableAction id={row.original.id} onDelete={onDelete} />
+export const useResellerColumns = () => {
+  const { showDeleteResellerConfirmation, showResellerDetail } = useReseller();
+
+  return [
+    columnHelper.accessor("name", {
+      header: "经销商名",
+      maxSize: 480,
+      meta: {
+        fixed: "left",
+      },
+    }),
+    columnHelper.accessor("lastOutboundQty", {
+      header: "最近出库数量",
+    }),
+    columnHelper.accessor(
+      (row) => (row.lastOutboundAt ? ymdhms(row.lastOutboundAt) : "--"),
+      {
+        id: "lastOutboundAt",
+        header: "最近出库时间",
+        enableSorting: true,
+      },
     ),
-  }),
-];
-
-function ResellerTableAction({
-  onDelete,
-  id,
-}: {
-  onDelete: (id: string) => void;
-  id: string;
-}) {
-  return (
-    <div className="inline-flex w-fit space-x-3">
-      <PermissionGuard
-        requiredPermissions={routes.apps.stock.reseller.edit.permissions}
-      >
-        <Link
-          aria-label="Edit reseller link"
-          href={routes.apps.stock.reseller.edit.path(id)}
-          onClick={(event) => {
-            event.stopPropagation();
-          }}
-        >
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                aria-label="Edit reseller"
-                variant="ghost"
-                size="sm"
-                className="!h-4 !p-0"
-              >
-                <PenLine className="text-base-content/70" size={16} />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>编辑</TooltipContent>
-          </Tooltip>
-        </Link>
-      </PermissionGuard>
-
-      <PermissionGuard
-        requiredPermissions={routes.apps.stock.reseller.show.permissions}
-      >
-        <Link
-          aria-label="Show reseller link"
-          href={routes.apps.stock.reseller.show.path(id)}
-        >
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                aria-label="Show reseller"
-                variant="ghost"
-                size="sm"
-                className="!h-4 !p-0"
-              >
-                <Eye className="text-base-content/70" size={16} />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>查看</TooltipContent>
-          </Tooltip>
-        </Link>
-      </PermissionGuard>
-
-      <PermissionGuard requiredPermissions={[permissions.reseller.delete]}>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              aria-label="Delete reseller"
-              className="text-error/70! hover:bg-error/5! !h-4 !p-0"
-              variant="ghost"
-              onClick={(event) => {
-                event.stopPropagation();
-                onDelete(id);
-              }}
-              size="sm"
-            >
-              <Trash2 size={16} />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>删除</TooltipContent>
-        </Tooltip>
-      </PermissionGuard>
-    </div>
-  );
-}
+    columnHelper.accessor("totalOutboundQty", {
+      header: "总出库数量",
+    }),
+    columnHelper.display({
+      id: "actions",
+      header: "操作",
+      meta: {
+        fixed: "right",
+      },
+      cell: ({ row }) => {
+        const actions: TableAction<Reseller>[] = [
+          {
+            type: "link",
+            label: "编辑",
+            icon: PenLine,
+            href: routes.apps.stock.reseller.edit.path(row.original.id),
+            permissions: routes.apps.stock.reseller.edit.permissions,
+          },
+          {
+            type: "button",
+            label: "详细信息",
+            icon: Eye,
+            handler: () => showResellerDetail(row.original),
+            permissions: routes.apps.stock.reseller.show.permissions,
+          },
+          {
+            type: "button",
+            label: "删除",
+            icon: Trash2,
+            handler: () => showDeleteResellerConfirmation(row.original.id),
+            permissions: [permissions.reseller.delete],
+            className: "text-error/70! hover:bg-error/5!",
+          },
+        ];
+        return <TableActions actions={actions} data={row.original} />;
+      },
+    }),
+  ];
+};

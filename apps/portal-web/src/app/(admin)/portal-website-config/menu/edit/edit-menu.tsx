@@ -1,27 +1,66 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, X, Loader2, Save, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useFieldArray, useFormContext } from "react-hook-form";
+import { useState } from "react";
+import { useFieldArray, useForm, useFormContext } from "react-hook-form";
 
+import { upsertMenu } from "@/app/(admin)/portal-website-config/action";
 import { FormInput } from "@/components/forms/input";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
+import { PortalMenuItem } from "@/features/portal-website-config";
+import { useToast } from "@/hooks/use-toast";
 import { permissions, routes } from "@/lib/route";
 
-import { useEditPortalMenu } from "./use-edit-menu";
-
-export function EditPortalMenu() {
-  const { onSubmit, isLoading, formMethods } = useEditPortalMenu();
+import { menuformSchema, MenuFormSchemaType } from "./schema";
+interface HookProp {
+  menuItems?: PortalMenuItem[];
+}
+export function EditPortalMenu({ menuItems }: HookProp) {
   const router = useRouter();
-  const { control } = formMethods;
+  const toaster = useToast();
+  const [isLoading, setIsLoading] = useState(false);
+  const formMethods = useForm<MenuFormSchemaType>({
+    resolver: zodResolver(menuformSchema),
+    defaultValues: {
+      items: menuItems || [
+        {
+          title: "",
+          url: "",
+          children: [],
+        },
+      ],
+    },
+  });
+  const { control, handleSubmit, setError } = formMethods;
   const { fields, append, remove } = useFieldArray({
     control,
     name: "items",
   });
 
+  const setErrors = (errors: Record<string, string>) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
+    Object.entries(errors).forEach(([key, value]: any[]) => {
+      setError(key, { message: value });
+    });
+  };
+  const onSubmit = handleSubmit(async (data) => {
+    setIsLoading(true);
+    const response = await upsertMenu(data.items);
+    if (response.success) {
+      toaster.success("portal 菜单已更新");
+      router.push(routes.apps.portalWebsiteConfig.menu.index.path);
+    } else if (response.errors) {
+      setErrors(response.errors);
+    } else {
+      toaster.error(response.message || "portal 菜单更新失败");
+    }
+    setIsLoading(false);
+  });
   return (
     <Form {...formMethods}>
       <form onSubmit={onSubmit}>

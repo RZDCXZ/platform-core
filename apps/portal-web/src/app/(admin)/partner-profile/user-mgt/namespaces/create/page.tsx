@@ -1,11 +1,10 @@
 import { notFound } from "next/navigation";
 
-import { getLoginUserInfo } from "@/app/action";
 import { PageTitle } from "@/components/page-title/page-title";
+import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
 import { CreateNamespace } from "./create-namesapce";
-import { CreateNamespaceProvider } from "./use-create-namespace";
 
 import type { Metadata } from "next";
 
@@ -20,7 +19,7 @@ async function CreateNamespacePage(props: {
   if (!searchParams.parent) {
     return notFound();
   }
-  const { data: myInfo } = await getLoginUserInfo();
+  const { data: myInfo } = await getMyInfo();
   if (!myInfo) {
     return notFound();
   }
@@ -44,9 +43,7 @@ async function CreateNamespacePage(props: {
         ]}
       />
       <div className="mt-5">
-        <CreateNamespaceProvider parent={searchParams.parent}>
-          <CreateNamespace />
-        </CreateNamespaceProvider>
+        <CreateNamespace parent={searchParams.parent} />
       </div>
     </div>
   );

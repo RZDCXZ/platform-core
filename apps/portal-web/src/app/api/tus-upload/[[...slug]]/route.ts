@@ -1,16 +1,16 @@
 import crypto from "crypto";
 
-import { lodash } from "@repo/ts-utils/lodash";
 import { S3Store } from "@tus/s3-store";
 import { Server } from "@tus/server";
+import { trim } from "lodash";
 
 import { settings } from "src/config";
 import {
   getFileNameUUID,
   getFileSuffix,
   getObject,
-  setObjectMetadata,
   getObjectMetadata,
+  setObjectMetadata,
 } from "src/lib/s3";
 
 async function handleHashFile(
@@ -64,8 +64,8 @@ const tusServer = new Server({
       getFileNameUUID() + (originalname ? getFileSuffix(originalname) : "");
     const prefix = settings.oss.prefix;
     const pathSegments = [
-      prefix ? lodash.trim(prefix, "/") : null,
-      dir ? lodash.trim(dir, "/") : null,
+      prefix ? trim(prefix, "/") : null,
+      dir ? trim(dir, "/") : null,
       fileName,
     ];
     return pathSegments.filter(Boolean).join("/");
@@ -81,7 +81,6 @@ const tusServer = new Server({
   onUploadCreate: (_req, upload) => {
     const metadata = upload.metadata;
     if (!metadata?.filename) {
-
       throw {
         status_code: 400,
         headers: {

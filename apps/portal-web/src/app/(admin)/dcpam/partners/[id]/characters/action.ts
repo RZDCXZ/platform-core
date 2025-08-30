@@ -9,14 +9,16 @@ import type {
   ListTagsQuery,
   ListTunedLlmQuery,
 } from "@/features/character";
-import { listCharactersWithResourcePolicy, listTags, listTunedLlm } from "@/features/character";
+import {
+  listCharactersWithResourcePolicy,
+  listTags,
+  listTunedLlm,
+} from "@/features/character";
 import { ShelfStatus } from "@/features/common/shelf";
 import { getPartner } from "@/features/partner";
 import {
   createResourcePolicy,
   deleteResourcePolicy,
-  PolicyResourceTypeEnum,
-  PolicyScopeLevelEnum,
 } from "@/features/resource-policy";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -60,8 +62,8 @@ export const setResourcePolicy = makeAction(
       await deleteResourcePolicy(character.resourcePolicy.id);
     } else {
       await createResourcePolicy({
-        scopeLevel: PolicyScopeLevelEnum.PARTNER,
-        resourceType: PolicyResourceTypeEnum.CHARACTER,
+        scopeLevel: "PARTNER",
+        resourceType: "CHARACTER",
         scope: partnerId,
         resource: character.id,
         displayOrder: dayjs().unix() + (index || 0),
@@ -87,8 +89,8 @@ export const setAllResourcePolicies = makeAction(
       await Promise.all(
         characters.map(async (character, index) =>
           createResourcePolicy({
-            scopeLevel: PolicyScopeLevelEnum.PARTNER,
-            resourceType: PolicyResourceTypeEnum.CHARACTER,
+            scopeLevel: "PARTNER",
+            resourceType: "CHARACTER",
             scope: partnerId,
             resource: character.id,
             displayOrder: dayjs().unix() + index, // 确保 displayOrder 在本次操作中不重复
@@ -116,8 +118,8 @@ export const createResourcePolicyAction = makeAction(
     index?: number,
   ) => {
     await createResourcePolicy({
-      scopeLevel: PolicyScopeLevelEnum.PARTNER,
-      resourceType: PolicyResourceTypeEnum.CHARACTER,
+      scopeLevel: "PARTNER",
+      resourceType: "CHARACTER",
       scope: partnerId,
       resource: character.id,
       displayOrder: dayjs().unix() + (index || 0),
@@ -147,8 +149,8 @@ export const batchCreateResourcePolicyAction = makeAction(
     await Promise.all(
       unlistedCharacters.map(async (character, index) =>
         createResourcePolicy({
-          scopeLevel: PolicyScopeLevelEnum.PARTNER,
-          resourceType: PolicyResourceTypeEnum.CHARACTER,
+          scopeLevel: "PARTNER",
+          resourceType: "CHARACTER",
           scope: partnerId,
           resource: character.id,
           displayOrder: dayjs().unix() + index,
@@ -168,9 +170,10 @@ export const batchDeleteResourcePolicyAction = makeAction(
     );
 
     await Promise.all(
-      listedCharacters.map(async (character) =>
-        character.resourcePolicy &&
-        deleteResourcePolicy(character.resourcePolicy.id),
+      listedCharacters.map(
+        async (character) =>
+          character.resourcePolicy &&
+          deleteResourcePolicy(character.resourcePolicy.id),
       ),
     );
 

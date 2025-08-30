@@ -6,10 +6,10 @@ import {
   listVirtualDevices,
 } from "@haivivi/pal-sdk-ts-fetch";
 
-import { lodash } from "@repo/ts-utils/lodash";
-import { getUsersWithToken } from "../index";;
+import { includes, range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 
 export const cookAchievementProgress = async () => {
@@ -26,11 +26,11 @@ export const cookAchievementProgress = async () => {
   const users = await getUsersWithToken();
   let arr: string[] = [];
   const progress: { dto: CreateAchievementProgressDto; userId: string }[] =
-    lodash.range(50).map(() => {
+    range(50).map(() => {
       let achievement = faker.helpers.arrayElement(achievements);
       let virtualDevice = faker.helpers.arrayElement(virtualDevices);
 
-      while (lodash.includes(arr, `${achievement.id}-${virtualDevice.id}`)) {
+      while (includes(arr, `${achievement.id}-${virtualDevice.id}`)) {
         achievement = faker.helpers.arrayElement(achievements);
         virtualDevice = faker.helpers.arrayElement(virtualDevices);
       }
@@ -54,16 +54,18 @@ export const cookAchievementProgress = async () => {
     });
 
   await Promise.all(
-    progress.map((progress) => limit(async () => {
-      const { dto } = progress;
-      setTimeout(
-        () => {
-          createAchievementProgress({
-            body: dto,
-          });
-        },
-        faker.number.int({ min: 1000, max: 5000 }),
-      );
-    })),
+    progress.map((progress) =>
+      limit(async () => {
+        const { dto } = progress;
+        setTimeout(
+          () => {
+            createAchievementProgress({
+              body: dto,
+            });
+          },
+          faker.number.int({ min: 1000, max: 5000 }),
+        );
+      }),
+    ),
   );
 };

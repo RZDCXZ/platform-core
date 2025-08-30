@@ -6,8 +6,7 @@ import {
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
-import { lodash } from "@repo/ts-utils/lodash";
+import { chain, uniqWith } from "lodash";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
@@ -22,6 +21,7 @@ import {
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
+import { dayjs } from "src/lib/dayjs";
 import { Tag, TagSchema } from "src/tag";
 import { UserService } from "src/user";
 
@@ -616,7 +616,7 @@ xdescribe("DataAggregationService", () => {
 
       const [min, max] = [200, 300];
 
-      const characterData = lodash.uniqWith(
+      const characterData = uniqWith(
         Array.from({
           length: faker.number.int({
             min,
@@ -671,7 +671,7 @@ xdescribe("DataAggregationService", () => {
           dayjs(a.startTime).diff(b.startTime) === 0 &&
           a.characterId === b.characterId,
       );
-      const gearData = lodash.uniqWith(
+      const gearData = uniqWith(
         Array.from({
           length: faker.number.int({
             min,
@@ -724,8 +724,7 @@ xdescribe("DataAggregationService", () => {
       },
       by: "d" | "h" = "d",
     ) => {
-      const aggCharacterData = lodash
-        .chain(characterData)
+      const aggCharacterData = chain(characterData)
         .filter((v) => {
           if (
             startTime &&
@@ -762,8 +761,7 @@ xdescribe("DataAggregationService", () => {
           conversationCount: v.reduce((a, c) => a + c.conversationCount, 0),
         }))
         .value();
-      const aggGearData = lodash
-        .chain(gearData)
+      const aggGearData = chain(gearData)
         .filter((v) => {
           if (
             endTime &&

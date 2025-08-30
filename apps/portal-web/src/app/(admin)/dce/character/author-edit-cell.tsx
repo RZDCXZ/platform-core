@@ -19,9 +19,10 @@ import { Form } from "@/components/ui/form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
 import type { Character } from "@/features/character";
 import { PresetLabelKey } from "@/features/resource-label";
+import { useToast } from "@/hooks/use-toast";
 
+import { updateCharacterAction } from "./action";
 import { editCharacterAuthorInfoSchema } from "./schema";
-import { useCharacter } from "./use-character";
 
 import type { EditCharacterAuthorInfoSchemaType } from "./schema";
 
@@ -96,7 +97,31 @@ export function AuthorInfoEditCell({
     },
   });
   const { control, reset, handleSubmit, formState } = form;
-  const { handleUpdateCharacterAuthorInfo } = useCharacter();
+  const toaster = useToast();
+
+  const handleUpdateCharacterAuthorInfo = async ({
+    id,
+    designer,
+    animator,
+  }: {
+    id: Character["id"];
+    designer?: Character["designer"];
+    animator?: Character["animator"];
+  }) => {
+    try {
+      const response = await updateCharacterAction(id, {
+        designer,
+        animator,
+      });
+      if (response.success) {
+        toaster.success("角色列表更新成功");
+      } else {
+        toaster.error(response.message || "角色列表更新失败");
+      }
+    } catch {
+      toaster.error("更新失败，请重试");
+    }
+  };
 
   const handleUpdate = handleSubmit(async (data) => {
     // 先更新本地表格数据

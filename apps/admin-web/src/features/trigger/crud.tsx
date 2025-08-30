@@ -35,7 +35,7 @@ export const triggerUiList = [
 export const toTriggerText = (source) => triggerUiList.find((item) => item.value === source)?.text;
 
 export const triggerWebsiteTypeUiList = [
-  { value: TriggerWebsiteType.H201, text: 'h201 专属页面' },
+  { value: TriggerWebsiteType.H201, text: 'h200 专属页面' },
   { value: TriggerWebsiteType.REDIRECT, text: '自定义跳转页面' },
 ];
 export const toTriggerWebsiteTypeText = (type) => triggerWebsiteTypeUiList.find((item) => item.value === type)?.text;

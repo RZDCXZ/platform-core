@@ -1,5 +1,5 @@
 const { BATCH_SIZE } = require("./lib/constants");
-const { randomDigits } = require("@repo/ts-utils/helpers");
+const { randomDigits } = require("@repo/ts-utils/random");
 
 module.exports = {
   async up(db) {

@@ -1,6 +1,17 @@
+import type { Character } from "@haivivi/pal-sdk-ts-fetch";
+import type {
+  DeviceSeries,
+  Product,
+  Reseller,
+  DeviceSeller,
+  DeviceMfr,
+} from "@haivivi/pms-sdk-ts-fetch";
 import type {
   CreateResourcePolicyDto,
+  Partner,
   ResourcePolicyListResult,
+  ResourcePolicyResourceType,
+  ResourcePolicyScopeLevel,
   UpdateResourcePolicyDto,
 } from "@haivivi/portal-sdk-ts-fetch";
 
@@ -24,33 +35,24 @@ type ListResourcePolicyQuery = Partial<
   displayOrder_lt?: number;
   displayOrder_lte?: number;
   populate?: boolean;
+  scopePopulate?: boolean;
   filters?: string;
 };
 
-type ResourcePolicyResourceType =
-  | "DEVICE_SERIES"
-  | "PRODUCT"
-  | "RESELLER"
-  | "CHARACTER"
-  | "DEVICE_SELLER"
-  | "DEVICE_MFR";
+// 定义通用对象类型，表示从 SDK 返回的类型
+type PopulateObject = { [key: string]: unknown };
 
-type ResourcePolicyScopeLevel = "PARTNER";
-
-enum PolicyScopeLevelEnum {
-  PARTNER = "PARTNER",
+// 定义 populate 字段的扩展类型
+export interface ResourcePolicyPopulateFields {
+  character?: Character | PopulateObject;
+  deviceSeries?: DeviceSeries | PopulateObject;
+  product?: Product | PopulateObject;
+  reseller?: Reseller | PopulateObject;
+  deviceSeller?: DeviceSeller | PopulateObject;
+  deviceMfr?: DeviceMfr | PopulateObject;
 }
 
-enum PolicyResourceTypeEnum {
-  DEVICE_SERIES = "DEVICE_SERIES",
-  PRODUCT = "PRODUCT",
-  RESELLER = "RESELLER",
-  CHARACTER = "CHARACTER",
-  DEVICE_SELLER = "DEVICE_SELLER",
-  DEVICE_MFR = "DEVICE_MFR",
-}
-
-interface ResourcePolicy {
+interface ResourcePolicy extends ResourcePolicyPopulateFields {
   scopeLevel: ResourcePolicyScopeLevel;
   resourceType: ResourcePolicyResourceType;
   displayName: string;
@@ -66,6 +68,7 @@ interface ResourcePolicy {
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
+  partner?: Partner;
 }
 
 export type {
@@ -77,5 +80,3 @@ export type {
   ResourcePolicyScopeLevel,
   UpdateResourcePolicyDto,
 };
-
-export { PolicyResourceTypeEnum, PolicyScopeLevelEnum };

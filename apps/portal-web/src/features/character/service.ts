@@ -5,16 +5,11 @@ import type { AccessPolicy } from "@/features/access-policy";
 import { listAccessPolicies } from "@/features/access-policy";
 import { listResourcesWithPolicy } from "@/features/common/policy";
 import { ShelfStatus } from "@/features/common/shelf";
-import {
-  listResourcePolicy,
-  PolicyResourceTypeEnum,
-  PolicyScopeLevelEnum,
-} from "@/features/resource-policy";
+import { listResourcePolicy } from "@/features/resource-policy";
 import { pal } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toCharacter, toTag, toTunedLLM } from "./dto";
-import { ResourceTypeEnum, ScopeLevelEnum } from "./types";
 
 import type {
   Character,
@@ -142,8 +137,8 @@ export async function listCharacterByPolicy(query: ListCharacterByPolicyQuery) {
   //根据资源访问策略取得角色
   const policies = await listResourcePolicy({
     ...q,
-    scopes: scope.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
-    resourceType: PolicyResourceTypeEnum.CHARACTER,
+    scopes: scope.map((v) => `PARTNER:${v}`),
+    resourceType: "CHARACTER",
     populate: true,
     limit,
     offset,
@@ -168,8 +163,8 @@ export async function listCharactersWithResourcePolicy(
     listResources: () => listCharacters({ ...rest, limit: 1000, offset: 0 }),
     listPolicies: () =>
       listResourcePolicy({
-        scopes: scope?.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
-        resourceType: PolicyResourceTypeEnum.CHARACTER,
+        scopes: scope?.map((v) => `PARTNER:${v}`),
+        resourceType: "CHARACTER",
         limit: 1000,
       }),
     status,
@@ -196,7 +191,7 @@ export async function listCharactersWithAccessPolicy(
   const [charactersRes, policiesRes] = await Promise.all([
     listCharacters({ ...rest, limit: 1000, offset: 0 }),
     listAccessPolicies({
-      scopes: scope?.map((v) => `${ScopeLevelEnum.CHARACTER}:${v}`),
+      scopes: scope?.map((v) => `CHARACTER:${v}`),
       populate: true,
       sort: "displayOrder",
       limit: 1000,
@@ -269,8 +264,8 @@ export async function listCharacterInSeriesWithAccessPolicy(
     // 获取访问策略列表
     listPolicies: () =>
       listAccessPolicies({
-        scopes: scope.map((v) => `${ScopeLevelEnum.DEVICE_SERIES_CODE}:${v}`),
-        resourceType: ResourceTypeEnum.CHARACTER,
+        scopes: scope.map((v) => `DEVICE_SERIES_CODE:${v}`),
+        resourceType: "CHARACTER",
         limit: 1000,
         populate: false,
       }),

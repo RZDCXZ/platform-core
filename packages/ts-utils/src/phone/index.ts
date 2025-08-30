@@ -1,1 +1,1 @@
-export const phoneIsCN = (input: string) => input === "+86";
+export * from "./phone";

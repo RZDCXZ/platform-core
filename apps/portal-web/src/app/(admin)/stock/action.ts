@@ -13,8 +13,6 @@ import { listDeviceSeries, type DeviceSeries } from "@/features/device-series";
 import { listReseller } from "@/features/reseller";
 import {
   listResourcePolicy,
-  PolicyResourceTypeEnum,
-  PolicyScopeLevelEnum,
   type ResourcePolicyListResult,
 } from "@/features/resource-policy";
 import {
@@ -118,8 +116,8 @@ export const listDeviceSeriesByPolicy = makeAction(
     const offset = 0;
 
     const policiesRes = await listResourcePolicy({
-      scopes: partnerIds.map((v) => `${PolicyScopeLevelEnum.PARTNER}:${v}`),
-      resourceType: PolicyResourceTypeEnum.DEVICE_SERIES,
+      scopes: partnerIds.map((v) => `PARTNER:${v}`),
+      resourceType: "DEVICE_SERIES",
       populate: true,
       limit: 1000,
       offset,

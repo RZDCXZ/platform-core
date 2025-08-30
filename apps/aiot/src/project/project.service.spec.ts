@@ -1,6 +1,6 @@
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import dayjs from "@repo/ts-utils/dayjs";
+import dayjs from "dayjs";
 import { connect, Connection, Model, Query, Types } from "mongoose";
 import { createClient, RedisClientType } from "redis";
 
@@ -11,6 +11,7 @@ import { Gear, GearSchema, GearService } from "src/gear";
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { Project, ProjectSchema } from "./entities/project.entity";
 import { ProjectService } from "./project.service";
+
 const { host } = settings.redis;
 const mockProject: CreateProjectDto = {
   name: "mock",

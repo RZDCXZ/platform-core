@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { ShelfStatus } from "@/features/common/shelf";
-import type { DeviceSeriesWithResourcePolicy } from "@/features/device-series";
+import type { DeviceSeries, DeviceSeriesWithResourcePolicy } from "@/features/device-series";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
@@ -34,6 +34,9 @@ const useHook = ({
   const [operationType, setOperationType] = useState<ShelfStatus>();
 
   const [showBatchShelfDialog, setShowBatchShelfDialog] = useState(false);
+  const [deviceSeriesDetail, setDeviceSeriesDetail] =
+    useState<DeviceSeries | null>(null);
+  const [showDetailDialog, setShowDetailDialog] = useState(false);
 
   const showResourcePolicyOperation = (
     deviceSeries?: DeviceSeriesWithResourcePolicy,
@@ -72,7 +75,14 @@ const useHook = ({
     setShowBatchShelfDialog(false);
     setOperationType(undefined);
   };
-
+  const showDeviceSeriesDetail = (deviceSeries: DeviceSeries) => {
+    setDeviceSeriesDetail(deviceSeries);
+    setShowDetailDialog(true);
+  };
+  const hideDeviceSeriesDetail = () => {
+    setDeviceSeriesDetail(null);
+    setShowDetailDialog(false);
+  };
   return {
     ...searchList,
     scope,
@@ -90,6 +100,10 @@ const useHook = ({
     setShelfDeviceSeries,
     showBatchShelfDialog,
     setShowBatchShelfDialog,
+    showDeviceSeriesDetail,
+    hideDeviceSeriesDetail,
+    showDetailDialog,
+    deviceSeriesDetail
   };
 };
 

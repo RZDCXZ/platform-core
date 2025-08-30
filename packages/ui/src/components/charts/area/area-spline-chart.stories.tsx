@@ -1,4 +1,4 @@
-import { getPastMonths } from "@repo/ts-utils/helpers";
+import { getPastMonths } from "@repo/ts-utils/date";
 import { Meta, StoryObj } from "@storybook/react";
 import AreaSplineChart, { AreaSplineChartProps } from "./area-spline-chart";
 

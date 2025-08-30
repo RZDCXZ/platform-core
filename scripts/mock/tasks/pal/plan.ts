@@ -5,9 +5,9 @@ import {
   PlanChannel,
   PlanChannelItem,
 } from "@haivivi/pal-sdk-ts-fetch";
-import { lodash } from "@repo/ts-utils/lodash";
-import { settings } from "../../settings";
+import { random, range } from "lodash";
 import pLimit from "p-limit";
+import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
 const cookChannels = (): PlanChannelItem[] => {
@@ -21,16 +21,14 @@ const cookChannels = (): PlanChannelItem[] => {
     "DEVICE_FIRST_BIND",
   ].filter((c) => c !== "DEVICE_FIRST_BIND");
 
-  return faker.helpers
-    .arrayElements(channels, lodash.random(1, 3))
-    .map((item) => ({
-      channel: item as PlanChannel,
-      config: faker.finance.accountNumber(),
-    }));
+  return faker.helpers.arrayElements(channels, random(1, 3)).map((item) => ({
+    channel: item as PlanChannel,
+    config: faker.finance.accountNumber(),
+  }));
 };
 
 export const cookPlans = async (count = 30) => {
-  const randomModels: CreatePlanDto[] = lodash.range(count).map((index) => {
+  const randomModels: CreatePlanDto[] = range(count).map((index) => {
     return {
       name: `套餐${index + 1}`,
       channelItems: cookChannels(),
