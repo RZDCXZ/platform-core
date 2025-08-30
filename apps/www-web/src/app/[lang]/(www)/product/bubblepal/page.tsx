@@ -47,7 +47,7 @@ export async function generateMetadata(props: {
   };
 }
 
-export default async function ProductPage(props: ComponentProps) {
+export default async function Page(props: ComponentProps) {
   const params = await props.params;
 
   const { lang } = params;
