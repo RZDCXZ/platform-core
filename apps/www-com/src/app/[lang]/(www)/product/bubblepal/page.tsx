@@ -1,5 +1,4 @@
 import { mergeObject } from "@repo/ts-utils/object";
-import { Header } from "src/components/header";
 import {
   ProductCharacter,
   ProductCharacterMobile,
@@ -19,7 +18,8 @@ import {
   ProductSpecificationMobile,
   ProductStory,
   ProductStoryMobile,
-} from "src/components/product-banners";
+} from "src/app/[lang]/(www)/product/bubblepal/components";
+import { Header } from "src/components/header";
 import ShopNowButton from "src/components/shop-now";
 import { settings } from "src/config";
 import { getDictionary } from "src/dictionaries";
