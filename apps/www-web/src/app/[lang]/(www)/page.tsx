@@ -1,5 +1,4 @@
 import { mergeObject } from "@repo/ts-utils/object";
-import { Header } from "src/components/header";
 import {
   HomeApplication,
   HomeApplicationWithMobile,
@@ -13,7 +12,8 @@ import {
   HomeSubscribeWithMobile,
   HomeSubstriptionDialog,
   HomeWelcome,
-} from "src/components/home-banners";
+} from "src/app/[lang]/(www)/components";
+import { Header } from "src/components/header";
 import { settings } from "src/config";
 import { createLeads, type CreateLeadsDto } from "src/features/pms";
 
