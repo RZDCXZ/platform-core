@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/palgear-sdk-ts-fetch",
-  "version": "1.55.1",
+  "version": "1.55.2",
   "description": "haivivi palgear sdk ts",
   "source": "src/index.ts",
   "main": "dist/index.js",

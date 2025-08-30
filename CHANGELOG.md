@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.55.2](https://github.com/haivivi/platform-core/compare/platform-core-v1.55.1...platform-core-v1.55.2) (2025-08-29)
+
+
+### Bug Fixes
+
+* **palapp:** 修复bug ([#1070](https://github.com/haivivi/platform-core/issues/1070)) ([d2f3f2b](https://github.com/haivivi/platform-core/commit/d2f3f2b8e23eed8cfecc680d79586089b55c5a6e))
+
 ## [1.55.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.55.0...platform-core-v1.55.1) (2025-08-27)
 
 
