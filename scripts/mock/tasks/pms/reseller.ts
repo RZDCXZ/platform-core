@@ -10,7 +10,7 @@ import pLimit from "p-limit";
 import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
-export const cookResellers = async (count = 30) => {
+export const cookResellers = async (count: number = 100) => {
   const devicesResp = await listDevices({ query: { _limit: 1000 } });
 
   const randomModels: CreateResellerDto[] = range(count).map(() => {

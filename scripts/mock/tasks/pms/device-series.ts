@@ -34,20 +34,16 @@ export const cookDeviceSeries = async () => {
       bu: "zhaohong",
     },
     {
-      seriesName: "Series kikyoo33",
-      bu: "kikyoo33",
-    },
-    {
       seriesName: "Series johnyin415",
       bu: "johnyin415",
     },
     {
-      seriesName: "Series helloworldhc",
-      bu: "helloworldhc",
+      seriesName: "Series orenna",
+      bu: "orenna",
     },
     {
-      seriesName: "Series zixu",
-      bu: "zixu",
+      seriesName: "Series yxr",
+      bu: "yxr",
     },
     {
       seriesName: "Series 1",

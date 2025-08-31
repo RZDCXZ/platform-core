@@ -20,7 +20,7 @@ const districts = [
   ...Object.keys(district.county_list),
 ];
 
-export const cookUsers = async (count = 30) => {
+export const cookUsers = async (count: number = 100) => {
   await Promise.all(
     range(count).map((_) =>
       limit(async () => {
@@ -190,15 +190,6 @@ export const cookPartnerUsers = async () => {
     },
     {
       avatar: faker.image.avatar(),
-      username: "kikyoo33",
-      password: "Hai12345",
-      nickname: "kikyoo33",
-      ns: "kikyoo33",
-      email: "test@kikyoo33.com",
-      roles,
-    },
-    {
-      avatar: faker.image.avatar(),
       username: "johnyin415",
       password: "Hai12345",
       nickname: "johnyin415",
@@ -208,20 +199,20 @@ export const cookPartnerUsers = async () => {
     },
     {
       avatar: faker.image.avatar(),
-      username: "helloworldhc",
+      username: "orenna",
       password: "Hai12345",
-      nickname: "helloworldhc",
-      ns: "helloworldhc",
-      email: "test@helloworldhc.com",
+      nickname: "orenna",
+      ns: "orenna",
+      email: "test@orenna.com",
       roles,
     },
     {
       avatar: faker.image.avatar(),
-      username: "zixu",
+      username: "yxr",
       password: "Hai12345",
-      nickname: "zixu",
-      ns: "zixu",
-      email: "test@zixu.com",
+      nickname: "yxr",
+      ns: "yxr",
+      email: "test@yxr.com",
       roles,
     },
   ];

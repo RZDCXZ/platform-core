@@ -12,7 +12,7 @@ import { settings } from "../../settings";
 import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 
-export const cookAchievementProgress = async () => {
+export const cookAchievementProgress = async (count: number = 100) => {
   const virtualDevicesResp = await listVirtualDevices({
     query: { _limit: 1000 },
   });
@@ -26,7 +26,7 @@ export const cookAchievementProgress = async () => {
   const users = await getUsersWithToken();
   let arr: string[] = [];
   const progress: { dto: CreateAchievementProgressDto; userId: string }[] =
-    range(50).map(() => {
+    range(count).map(() => {
       let achievement = faker.helpers.arrayElement(achievements);
       let virtualDevice = faker.helpers.arrayElement(virtualDevices);
 

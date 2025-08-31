@@ -58,7 +58,7 @@ enum MaterialTexture {
   STK = "STK",
 }
 
-const cookResources = (count: number = 30): AddMaterialResourceDto[] => {
+const cookResources = (count: number = 100): AddMaterialResourceDto[] => {
   return range(count).map(
     (): AddMaterialResourceDto => ({
       name: faker.person.firstName(),

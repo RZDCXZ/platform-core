@@ -48,7 +48,7 @@ const LONG_TITLES = [
   "亲爱的用户，感谢您一直以来对我们产品的支持和信任，为了更好地服务用户，我们即将推出全新版本，包含界面优化、功能增强、性能提升等多项改进",
 ];
 
-export const cookPushMessages = async (count: number = 50) => {
+export const cookPushMessages = async (count: number = 100) => {
   const { data: providers } = await listProviders({
     query: { limit: 1000 },
   });

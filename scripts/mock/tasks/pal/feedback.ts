@@ -12,10 +12,10 @@ enum FeedbackType {
   ABUSE_REPORT = "ABUSE_REPORT",
 }
 
-export const cookFeedbacks = async () => {
+export const cookFeedbacks = async (count: number = 100) => {
   const users = await getUsersWithToken();
 
-  const feedbacks: { dto: CreateFeedbackDto; userId: string }[] = range(50).map(
+  const feedbacks: { dto: CreateFeedbackDto; userId: string }[] = range(count).map(
     () => {
       const user = faker.helpers.arrayElement(users);
       const type = faker.helpers.arrayElement(Object.values(FeedbackType));

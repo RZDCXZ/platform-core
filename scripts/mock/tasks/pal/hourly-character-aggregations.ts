@@ -10,7 +10,7 @@ import pLimit from "p-limit";
 import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
-export const cookHourlyCharAgg = async (count: number = 30) => {
+export const cookHourlyCharAgg = async (count: number = 100) => {
   const characters = await listCharacters({});
   const characterIds = characters.data.map((c) => c.id);
   const series = await listDeviceSeries({ query: { _limit: 1000 } });

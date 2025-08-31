@@ -108,7 +108,7 @@ const generateStatusBasedData = (status: string) => {
   return baseData;
 };
 
-export const cookDeliveryRecords = async (count: number = 20) => {
+export const cookDeliveryRecords = async (count: number = 100) => {
   const { data: messages } = await listMessage({ query: { limit: 1000 } });
   const totalMessages = messages.length;
 

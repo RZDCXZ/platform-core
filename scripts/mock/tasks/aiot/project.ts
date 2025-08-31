@@ -12,7 +12,7 @@ import { settings } from "../../settings";
 import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 
-export const cookProjects = async (count: number = 11) => {
+export const cookProjects = async (count: number = 100) => {
   const users = await getUsersWithToken();
   const devicesResp = await listDevices({ query: { _limit: 1000 } });
   const devices = devicesResp.data;

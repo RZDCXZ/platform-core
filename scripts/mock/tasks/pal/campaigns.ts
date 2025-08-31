@@ -10,7 +10,7 @@ import pLimit from "p-limit";
 import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
-export const cookCampaigns = async (count: number = 30) => {
+export const cookCampaigns = async (count: number = 100) => {
   const { data: plans } = await listPlans({
     query: {
       channels: ["DEVICE_GIFT_CARD"],

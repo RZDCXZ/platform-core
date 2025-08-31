@@ -18,7 +18,7 @@ function generateMockLyrics(paragraphCount = 3, linesPerParagraph = 4): string {
   }
   return paragraphs.join("\n\n");
 }
-export const cookDigitalContentDraft = async (count: number = 20) => {
+export const cookDigitalContentDraft = async (count: number = 100) => {
   const durationMillisec = faker.number.int({ min: 0, max: 300000 });
   const cutPrefixMillisec = faker.number.int({
     min: 0,

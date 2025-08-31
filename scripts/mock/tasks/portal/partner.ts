@@ -3,7 +3,7 @@ import { settings } from "../../settings";
 import pLimit from "p-limit";
 const limit = pLimit(settings.concurrency);
 
-export const cookPartner = async (count = 30) => {
+export const cookPartner = async (count: number = 100) => {
   const roles = [
     "pt:hvv.pwc:admin",
     "pt:hvv.pm:admin",
@@ -71,14 +71,6 @@ export const cookPartner = async (count = 30) => {
       },
     },
     {
-      name: "合作伙伴-kikyoo33",
-      loginNsKey: "kikyoo33",
-      loginEmailDomain: "kikyoo33.com",
-      acl: {
-        roles,
-      },
-    },
-    {
       name: "合作伙伴-johnyin415",
       loginNsKey: "johnyin415",
       loginEmailDomain: "johnyin415.com",
@@ -87,17 +79,17 @@ export const cookPartner = async (count = 30) => {
       },
     },
     {
-      name: "合作伙伴-helloworldhc",
-      loginNsKey: "helloworldhc",
-      loginEmailDomain: "helloworldhc.com",
+      name: "合作伙伴-orenna",
+      loginNsKey: "orenna",
+      loginEmailDomain: "orenna.com",
       acl: {
         roles,
       },
     },
     {
-      name: "合作伙伴-zixu",
-      loginNsKey: "zixu",
-      loginEmailDomain: "zixu.com",
+      name: "合作伙伴-yxr",
+      loginNsKey: "yxr",
+      loginEmailDomain: "yxr.com",
       acl: {
         roles,
       },

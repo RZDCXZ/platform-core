@@ -7,7 +7,7 @@ import { settings } from "../../settings";
 import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 
-export const cookRecipients = async () => {
+export const cookRecipients = async (count: number = 100) => {
   const { data: providers } = await listProviders({
     query: { limit: 1000 },
   });
@@ -20,7 +20,7 @@ export const cookRecipients = async () => {
       limit(async () => {
         const pickedUsers = faker.helpers.arrayElements(users, {
           min: 1,
-          max: 10,
+          max: count,
         });
         for (const user of pickedUsers) {
           await createRecipient({

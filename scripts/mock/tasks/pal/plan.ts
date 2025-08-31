@@ -27,7 +27,7 @@ const cookChannels = (): PlanChannelItem[] => {
   }));
 };
 
-export const cookPlans = async (count = 30) => {
+export const cookPlans = async (count: number = 100) => {
   const randomModels: CreatePlanDto[] = range(count).map((index) => {
     return {
       name: `套餐${index + 1}`,

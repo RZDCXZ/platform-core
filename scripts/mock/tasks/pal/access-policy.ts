@@ -57,7 +57,7 @@ const toAccessPolicyResourceTypeText = (resourceType: ResourceType) =>
   accessPolicyResourceTypeUiList.find((item) => item.value === resourceType)
     ?.text;
 
-export const cookAccessPolicy = async (count: number = 30) => {
+export const cookAccessPolicy = async (count: number = 100) => {
   const users = await getUsersWithToken();
   const charactors = (await listCharacters({ query: { _limit: 100 } })).data;
   const voices = (await listVoices({ query: { _limit: 100 } })).data;

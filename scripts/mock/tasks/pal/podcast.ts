@@ -10,7 +10,7 @@ import { settings } from "../../settings";
 
 const limit = pLimit(settings.concurrency);
 
-export const cookPodcasts = async (count: number = 30) => {
+export const cookPodcasts = async (count: number = 100) => {
   const tunedLLMsResp = await listTunedLlm({ query: { _limit: 10 } });
   const tunedLLMs = tunedLLMsResp.data.map((d) => d.id);
 

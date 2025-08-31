@@ -10,7 +10,7 @@ import pLimit from "p-limit";
 import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
-export const cookUserFigurineTokens = async (count: number = 10) => {
+export const cookUserFigurineTokens = async (count: number = 100) => {
   const figurinesResp = await listFigurine({ query: { _limit: 1000 } });
   const figurines = figurinesResp.data.map((d) => d.id);
   const usersResp = await listUsers({ query: { _limit: 1000 } });

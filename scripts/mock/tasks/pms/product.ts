@@ -18,7 +18,7 @@ const generateRandomString = (length: number): string => {
   return randomString;
 };
 
-export const cookProducts = async (count: number = 30) => {
+export const cookProducts = async (count: number = 100) => {
   const randomProducts: CreateProductDto[] = range(count).map(() => {
     return {
       name: faker.commerce.productName(),

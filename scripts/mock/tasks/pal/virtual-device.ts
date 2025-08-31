@@ -35,7 +35,7 @@ const relationships = [
   "阿姨",
 ];
 
-export const cookVirtualDevices = async (count: number = 30) => {
+export const cookVirtualDevices = async (count: number = 100) => {
   const users = await getUsersWithToken();
 
   const charactersResp = await listCharacters({ query: { _limit: 1000 } });

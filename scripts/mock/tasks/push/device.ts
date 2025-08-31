@@ -10,7 +10,7 @@ import pLimit from "p-limit";
 import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
-export const cookPushDevices = async (count: number = 30) => {
+export const cookPushDevices = async (count: number = 100) => {
   times(count).map(async (num) => {
     const { data: provider } = await listProviders({
       query: { limit: 1, offset: num },

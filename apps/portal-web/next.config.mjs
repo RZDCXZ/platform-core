@@ -3,7 +3,7 @@
 const nextConfig = {
   output: "standalone",
   reactStrictMode: true,
-  transpilePackages: ["@repo/ui", "next-mdx-remote"],
+  transpilePackages: ["next-mdx-remote"],
   images: {
     remotePatterns: [
       {

@@ -21,7 +21,7 @@ import { settings } from "../../settings";
 import pLimit from "p-limit";
 const limit = pLimit(settings.concurrency);
 
-async function createMultipleDeviceGenRecords(count: number = 10) {
+async function createMultipleDeviceGenRecords(count: number = 100) {
   const deviceMfrsResp = await listDeviceMfrs({ query: { _limit: 1000 } });
   const deviceMfrs = deviceMfrsResp.data;
 
@@ -126,7 +126,7 @@ async function createMultipleDeviceGenRecords(count: number = 10) {
         mfrId: mfr.id,
         mfrWeek: `${faker.number.int({ min: 2024, max: 2028 })}${faker.number.int({ min: 1, max: 52 })}`,
         sku: faker.string.alphanumeric(10),
-        quantity: faker.number.int({ min: 1, max: 10 }),
+        quantity: faker.number.int({ min: 1, max: count }),
       },
     });
     const recordId = createRecordResponse.data.id;
@@ -150,13 +150,13 @@ async function createMultipleDeviceGenRecords(count: number = 10) {
     return recordId; // Return the record ID or any other info you want to track
   }
 
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < 15; i++) {
     await createDeviceGenRecord();
   }
 }
 
-export const cookDevices = async (count: number = 30) => {
-  await createMultipleDeviceGenRecords(5);
+export const cookDevices = async (count: number = 100) => {
+  await createMultipleDeviceGenRecords(count);
 
   const deviceDevicesResp = await listDevices({ query: { _limit: 1000 } });
   const tempDevices = deviceDevicesResp.data;

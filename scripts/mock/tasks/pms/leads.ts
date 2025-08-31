@@ -5,7 +5,7 @@ import pLimit from "p-limit";
 import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
-export const cookLeads = async (count = 50) => {
+export const cookLeads = async (count: number = 100) => {
   const randomModels: CreateLeadsDto[] = range(count).map(() => {
     return {
       email: faker.internet.email(),

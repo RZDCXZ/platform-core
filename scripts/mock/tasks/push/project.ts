@@ -4,7 +4,7 @@ import { settings } from "../../settings";
 import pLimit from "p-limit";
 const limit = pLimit(settings.concurrency);
 
-export const cookPushProjects = async (count: number = 10) => {
+export const cookPushProjects = async (count: number = 100) => {
   await Promise.all(
     Array.from({ length: count }).map(() => limit(async () => {
       const dto: CreateProjectDto = {

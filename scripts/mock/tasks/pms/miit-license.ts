@@ -28,7 +28,7 @@ const generateModel = (): string => {
   return `${brand}-${number}`;
 };
 
-export const cookMIITLicenses = async (count = 20) => {
+export const cookMIITLicenses = async (count: number = 100) => {
   const licenses: CreateMIITLicenseDto[] = range(count).map(() => ({
     imei: generateIMEI(),
     licenseNumber: generateLicenseNumber(),

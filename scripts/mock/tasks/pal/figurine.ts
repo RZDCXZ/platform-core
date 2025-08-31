@@ -9,7 +9,7 @@ import pLimit from "p-limit";
 import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
-export const cookFigurines = async (count: number = 10) => {
+export const cookFigurines = async (count: number = 100) => {
   const charactersResp = await listCharacters({ query: { _limit: 1000 } });
   const characters = charactersResp.data.map((d) => d.id);
   const riv = [

@@ -12,7 +12,7 @@ import { settings } from "../../settings";
 import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 
-export const cookReports = async (count: number = 10) => {
+export const cookReports = async (count: number = 100) => {
   const users = await getUsersWithToken();
   const virtualDevicesResp = await listVirtualDevices({
     query: {

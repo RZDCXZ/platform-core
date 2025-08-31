@@ -61,6 +61,7 @@ import {
 } from "./auth/user";
 import { cookUserFigurineTokens } from "./pal/user-figurine-token";
 import { cookVirtualDevices } from "./pal/virtual-device";
+import { cookCharacters } from "./pal/character/character";
 
 type PalUserWithToken = PalUser & {
   token?: string;
@@ -202,7 +203,8 @@ export const taskList: TaskType[] = [
         cookStockExpert(),
         cookDingGuaGua(),
       ]);
-    },
+      await cookCharacters();
+    }
   },
   {
     id: "init-chat-topics",

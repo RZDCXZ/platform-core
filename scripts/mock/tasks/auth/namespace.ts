@@ -79,20 +79,16 @@ export const cookNamespaces = async () => {
       key: "zhaohong",
     },
     {
-      name: "kikyoo33",
-      key: "kikyoo33",
-    },
-    {
       name: "johnyin415",
       key: "johnyin415",
     },
     {
-      name: "helloworldhc",
-      key: "helloworldhc",
+      name: "orenna",
+      key: "orenna",
     },
     {
-      name: "zixu",
-      key: "zixu",
+      name: "yxr",
+      key: "yxr",
     },
   ];
 

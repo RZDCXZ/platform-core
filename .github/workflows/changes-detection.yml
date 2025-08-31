@@ -80,7 +80,6 @@ jobs:
         id: changed-files-yaml
         uses: tj-actions/changed-files@v46
         with:
-          # base_sha: ${{ steps.determine-base.outputs.base_sha }}
           files_yaml: |
             aiot:
               - 'apps/aiot/**'
@@ -108,16 +107,9 @@ jobs:
               - 'packages/push-sdk-ts/**'
             www_com:
               - 'apps/www-com/**'
-              - 'packages/i18n/**'
-              - 'packages/ui/**'
             www_web:
               - 'apps/www-web/**'
-              - 'packages/i18n/**'
-              - 'packages/ui/**'
             admin_web:
               - 'apps/admin-web/**'
             portal_web:
               - 'apps/portal-web/**'
-              - 'packages/ui/**'
-            ui:
-              - 'packages/ui/**'

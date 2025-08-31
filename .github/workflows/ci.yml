@@ -17,7 +17,7 @@ concurrency:
 env:
   DEPLOY: platform-core-${{ github.event.pull_request.number }}
   PLAYBOOK: playbooks/sites/haivivi/deploy.yaml
-  CLUSTER_DIR: ~/Workspace/36node-cluster
+  CLUSTER_DIR: ~/Workspace
 
 jobs:
   changes-detection:
@@ -189,17 +189,6 @@ jobs:
       dockerfile_path: ./apps/portal-web/Dockerfile
     secrets: inherit
 
-  # storybook:
-  #   needs: [changes-detection, test]
-  #   if: ${{ needs.changes-detection.outputs.ui == 'true' && needs.test.result != 'failure' }}
-  #   uses: ./.github/workflows/ci-app.yml
-  #   with:
-  #     app_name: ui
-  #     tag_name: storybook_tag
-  #     docker_image: haivivi-storybook
-  #     dockerfile_path: packages/ui/.storybook/Dockerfile
-  #   secrets: inherit
-
   deploy:
     needs: [
         aiot,
@@ -214,7 +203,6 @@ jobs:
         www-com,
         admin-web,
         portal-web,
-        # storybook,
         test,
       ]
     if: |
@@ -293,11 +281,16 @@ jobs:
           port: ${{ secrets.DEPLOY_PORT }}
           script: |
             cd ${{ env.CLUSTER_DIR }}
-            source .envrc
+            # 检查 haivivi-cluster 目录是否存在，不存在则克隆
+            if [ ! -d "haivivi-cluster" ]; then
+              git clone ${{ secrets.CLUSTER_REPO }} haivivi-cluster
+            fi
+            cd haivivi-cluster
+            git checkout ${{ secrets.CLUSTER_BRANCH }}
             EXPORT_COMMANDS=$(echo '${{ toJson(env) }}' | jq -r 'to_entries | .[] | "export \(.key)=\(.value)"')
             echo "$EXPORT_COMMANDS"
             eval "$EXPORT_COMMANDS"
-            ansible-playbook ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag.outputs.tag }} deploy=${{ env.DEPLOY }}"
+            ansible-playbook -i inventories/z-aliyun-stage ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag.outputs.tag }} deploy=${{ env.DEPLOY }}"
 
       - name: Assemble Endpoint
         id: assemble_endpoint
@@ -319,7 +312,6 @@ jobs:
           ENDPOINT="${ENDPOINT}<br>🌐 WWW Web: http://www.haivivi-${{ env.DEPLOY }}.36node.com"
           ENDPOINT="${ENDPOINT}<br>🌐 WWW Com: http://www-com.haivivi-${{ env.DEPLOY }}.36node.com"
           ENDPOINT="${ENDPOINT}<br>🌐 Portal Web: http://portal.haivivi-${{ env.DEPLOY }}.36node.com"
-          # ENDPOINT="${ENDPOINT}<br>🌐 Storybook: http://storybook.haivivi-${{ env.DEPLOY }}.36node.com"
 
           echo "endpoint=$ENDPOINT" >> $GITHUB_OUTPUT
 
@@ -344,59 +336,13 @@ jobs:
           port: ${{ secrets.DEPLOY_PORT }}
           script: |
             cd ${{ env.CLUSTER_DIR }}
-            source .envrc
-            ansible-playbook ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag.outputs.tag }}"
-
-  # check-mock-cache:
-  #   needs: [deploy]
-  #   if: |
-  #     always() &&
-  #     github.event_name == 'pull_request' && 
-  #     needs.deploy.result == 'success'
-  #   runs-on: mock-env
-  #   outputs:
-  #     should-run: ${{ steps.check.outputs.should-run }}
-  #   steps:
-  #     - name: Check mock cache
-  #       id: cache-check
-  #       uses: actions/cache/restore@v4
-  #       with:
-  #         path: .github/mock-cache
-  #         key: mock-pr-${{ github.event.pull_request.number }}
-      
-  #     - name: Set output and prepare cache
-  #       id: check
-  #       run: |
-  #         if [[ "${{ steps.cache-check.outputs.cache-hit }}" == "true" ]]; then
-  #           echo "should-run=false" >> $GITHUB_OUTPUT
-  #           echo "✅ Mock already executed for PR #${{ github.event.pull_request.number }}, skipping..."
-  #           echo "## Mock Status" >> $GITHUB_STEP_SUMMARY
-  #           echo "✅ Mock data already generated for this PR." >> $GITHUB_STEP_SUMMARY
-  #         else
-  #           echo "should-run=true" >> $GITHUB_OUTPUT
-  #           echo "📦 Mock not yet executed for PR #${{ github.event.pull_request.number }}, will run..."
-  #           # Create cache marker for first run
-  #           mkdir -p .github/mock-cache
-  #           echo "Mock scheduled for PR #${{ github.event.pull_request.number }} at $(date)" > .github/mock-cache/marker.txt
-  #         fi
-      
-  #     - name: Save cache for first run
-  #       if: steps.check.outputs.should-run == 'true'
-  #       uses: actions/cache/save@v4
-  #       with:
-  #         path: .github/mock-cache
-  #         key: mock-pr-${{ github.event.pull_request.number }}
-
-  # mock:
-  #   needs: [check-mock-cache, deploy]
-  #   if: |
-  #     always() &&
-  #     needs.check-mock-cache.outputs.should-run == 'true'
-  #   uses: ./.github/workflows/mock.yml
-  #   with:
-  #     endpoint: ${{ needs.deploy.outputs.api_endpoint }}
-  #     clear: false
-  #   secrets: inherit
+            # 检查 haivivi-cluster 目录是否存在，不存在则克隆
+            if [ ! -d "haivivi-cluster" ]; then
+              git clone ${{ secrets.CLUSTER_REPO }} haivivi-cluster
+            fi
+            cd haivivi-cluster
+            git checkout ${{ secrets.CLUSTER_BRANCH }}
+            ansible-playbook -i inventories/z-aliyun-stage ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag.outputs.tag }}"
 
   notify-deploy:
     needs: [deploy]

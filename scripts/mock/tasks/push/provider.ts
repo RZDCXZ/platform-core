@@ -143,7 +143,7 @@ const generateChannelConfigAndExtras = (type: string) => {
     extras: JSON.stringify(extras),
   };
 };
-export const cookPushProviders = async (count: number = 20) => {
+export const cookPushProviders = async (count: number = 100) => {
   const { data: projects } = await listProject({
     query: { limit: 1000 },
   });

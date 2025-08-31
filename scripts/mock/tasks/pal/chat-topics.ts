@@ -9,7 +9,7 @@ import pLimit from "p-limit";
 import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
-export const cookChatTopics = async (count: number = 30) => {
+export const cookChatTopics = async (count: number = 100) => {
   const tunedLLMsResp = await listTunedLlm({ query: { _limit: 10 } });
   const tunedLLMs = tunedLLMsResp.data.map((d) => d.id);
   await Promise.all(

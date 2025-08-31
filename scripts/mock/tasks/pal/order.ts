@@ -11,7 +11,7 @@ import { settings } from "../../settings";
 import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 
-export const cookOrders = async (count: number = 30) => {
+export const cookOrders = async (count: number = 100) => {
   const users = await getUsersWithToken();
   const plansResp = await listPlans({ query: { _limit: 1000 } });
   const plans = plansResp.data;

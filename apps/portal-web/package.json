@@ -8,9 +8,6 @@
     "lint": "next lint --max-warnings 0",
     "start": "next start",
     "type-check": "tsc --noEmit",
-    "cypress": "cypress open",
-    "e2e": "start-server-and-test dev http://localhost:3000 \"cypress open --e2e\"",
-    "e2e:headless": "start-server-and-test dev http://localhost:3000 \"cypress run --e2e\"",
     "shadcn:add": "pnpm dlx shadcn@latest add"
   },
   "dependencies": {
@@ -116,11 +113,9 @@
     "@types/qs": "^6.9.8",
     "@types/react": "19.1.4",
     "@types/react-dom": "19.1.5",
-    "cypress": "^14.0.3",
     "eslint": "^9.31.0",
     "eslint-config-next": "15.3.2",
     "eslint-import-resolver-typescript": "^4.3.4",
-    "eslint-plugin-cypress": "^4.1.0",
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-jsx-a11y": "^6.10.0",
     "eslint-plugin-react": "^7.37.5",

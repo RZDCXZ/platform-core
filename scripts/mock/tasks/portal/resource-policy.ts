@@ -37,7 +37,7 @@ const toResourcePolicyResourceTypeText = (
   resourcePolicyResourceTypeUiList.find((item) => item.value === resourceType)
     ?.text;
 
-export const cookResourcePolicy = async (count: number = 30) => {
+export const cookResourcePolicy = async (count: number = 100) => {
   const characters = (await listCharacters({ query: { _limit: 100 } })).data;
   const deviceSeries = (await listDeviceSeries({ query: { _limit: 100 } }))
     .data;
