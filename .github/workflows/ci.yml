@@ -287,6 +287,7 @@ jobs:
             fi
             cd haivivi-cluster
             git checkout ${{ secrets.CLUSTER_BRANCH }}
+            git pull
             EXPORT_COMMANDS=$(echo '${{ toJson(env) }}' | jq -r 'to_entries | .[] | "export \(.key)=\(.value)"')
             echo "$EXPORT_COMMANDS"
             eval "$EXPORT_COMMANDS"
@@ -342,6 +343,7 @@ jobs:
             fi
             cd haivivi-cluster
             git checkout ${{ secrets.CLUSTER_BRANCH }}
+            git pull
             ansible-playbook -i inventories/z-aliyun-stage ${{ env.PLAYBOOK }} -e "${{ steps.assemble_tag.outputs.tag }}"
 
   notify-deploy:
