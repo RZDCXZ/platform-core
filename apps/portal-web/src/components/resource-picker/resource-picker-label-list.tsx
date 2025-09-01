@@ -25,7 +25,7 @@ export function ResourcePickerLabelList() {
               {labels.map((label, index) => (
                 <div
                   key={index}
-                  className={`h-7 w-full rounded-[4px] ${selectedLabelId === label.id ? "bg-[#F4F4F5]" : "bg-transparent"} cursor-pointer overflow-hidden text-ellipsis px-2 py-1 text-sm leading-5`}
+                  className={`h-7 w-full rounded-[4px] ${selectedLabelId === label.id ? "bg-primary text-primary-foreground" : "bg-transparent"} cursor-pointer overflow-hidden text-ellipsis px-2 py-1 text-sm leading-5`}
                   onClick={async () => {
                     await handleChangeLabel(
                       selectedLabelId === label.id ? undefined : label.id,
