@@ -14,6 +14,7 @@ export const toTrigger = (trigger: BaseTrigger): Trigger => ({
   target: trigger.target,
   description: trigger.description,
   websiteSettings: mapWebsiteSettings(trigger.websiteSettings),
+  triggerPrompts: trigger.triggerPrompts,
   createAt: trigger.createAt,
   updateAt: trigger.updateAt,
   createBy: trigger.createBy,

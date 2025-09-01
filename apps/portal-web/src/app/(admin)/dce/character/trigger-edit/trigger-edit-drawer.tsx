@@ -40,7 +40,7 @@ export default function TriggerInfoDrawer() {
           setOpenDrawer(false);
         }}
       >
-        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[666px] rounded-none pb-4">
+        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[891px] rounded-none pb-4">
           <SheetHeader className="px-6">
             <SheetTitle className="text-sm font-medium">{`${character?.name} 的触发器`}</SheetTitle>
           </SheetHeader>

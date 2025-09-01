@@ -1,6 +1,7 @@
 import { Trash2 } from "lucide-react";
 
 import { editTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
+import {TriggerPromptsEditCell} from "@/app/(admin)/dce/components/trigger-prompts-edit-cell/trigger-prompts-edit-cell";
 import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trigger-website-setting-cell";
 import {
   createColumnHelper,
@@ -43,8 +44,7 @@ export const getTriggerEditColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "触发器名称",
-    minSize: 120,
-    maxSize: 120,
+    maxSize: 320,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -53,12 +53,16 @@ export const getTriggerEditColumns = ({
         table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
+        editorProps={{
+          classNames: {
+            input: "field-sizing-content",
+          },
+        }}
       />
     ),
   }),
   columnHelper.accessor("websiteSettings", {
     header: "触发弹出页内容",
-    size: 100,
     cell: ({ row, table }) => (
       <TriggerWebsiteSettingEditCell
         setting={row.original.websiteSettings}
@@ -68,9 +72,21 @@ export const getTriggerEditColumns = ({
       />
     ),
   }),
+  columnHelper.accessor("triggerPrompts", {
+    id: "triggerPrompts",
+    header: "触发器提示词",
+    cell: ({ row, table }) => (
+      <TriggerPromptsEditCell
+        triggerPrompts={row.original.triggerPrompts}
+        id={row.original.id}
+        row={row}
+        table={table}
+      />
+    ),
+  }),
   columnHelper.accessor("key", {
     header: "*唯一 KEY",
-    size: 160,
+    maxSize: 320,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="key"
@@ -79,12 +95,16 @@ export const getTriggerEditColumns = ({
         table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
+        editorProps={{
+          classNames: {
+            input: "field-sizing-content",
+          },
+        }}
       />
     ),
   }),
   columnHelper.accessor("type", {
     header: "*触发器类型",
-    size: 120,
     cell: ({ row, cell, table }) => (
       <EditableCellCombobox
         columnId="type"
@@ -104,7 +124,7 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("description", {
     header: "触发器描述",
-    size: 160,
+    maxSize: 320,
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="description"
@@ -113,6 +133,11 @@ export const getTriggerEditColumns = ({
         table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
+        editorProps={{
+          classNames: {
+            input: "field-sizing-content",
+          },
+        }}
       />
     ),
   }),
@@ -122,7 +147,6 @@ export const getTriggerEditColumns = ({
           id: "actions",
           header: "操作",
           meta: { fixed: "right" },
-          size: 50,
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Tooltip>
