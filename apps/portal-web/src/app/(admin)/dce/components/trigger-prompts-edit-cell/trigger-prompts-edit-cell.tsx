@@ -109,15 +109,17 @@ export function TriggerPromptsEditCell({
         return formState.isValid;
       }}
       classNames={{
-        viewContent: "min-w-[460px]! max-w-[460]! min-h-[240] w-auto!",
-        editContent: "min-w-[460px]! max-w-[460]! min-h-[240]! w-auto!",
+        viewContent: "min-w-[460px]! max-w-[460]! min-h-[240]! w-auto!",
+        editContent: "min-w-[460px]! max-w-[460]! min-h-[240]! w-auto! overflow-visible",
       }}
       renderEdit={() => (
         <div className="flex flex-col gap-3 p-5">
            <Form {...form}>
             <FormTextarea
               className={cn(
-                  "focus:outline-0! ring-0! w-full border p-2",
+                "focus:outline-0! ring-0! w-full border p-2",
+                "resize-vertical overflow-y-auto",
+                "max-h-[calc(90vh-240px)]",
               )}
               key={`${formKey}-hello`} // 强制重置
               label="欢迎语提示词"

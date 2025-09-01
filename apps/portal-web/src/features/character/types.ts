@@ -55,6 +55,13 @@ export interface CharacterMediaAssets {
   background?: MediaAssets;
 }
 
+export interface CharacterPrompts {
+  hello?: string;
+  redeem?: string;
+  wakeUp?: string;
+  lowBattery?: string;
+}
+
 interface Character {
   type: CharacterType;
   gender?: Gender;
@@ -69,6 +76,7 @@ interface Character {
   parameter?: string;
   portraitPhotoUrl?: string;
   prompt?: string;
+  characterPrompts?: CharacterPrompts;
   story?: string;
   tags?: Tag[];
   tunedLLM?: TunedLLM;
@@ -138,6 +146,7 @@ interface CreateCharacterDto
   parameter?: string;
   portraitPhotoUrl?: string;
   prompt?: string;
+  characterPrompts?: CharacterPrompts;
   story?: string;
   displayOrder?: number;
 }

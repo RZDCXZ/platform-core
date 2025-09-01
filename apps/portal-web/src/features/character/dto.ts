@@ -64,6 +64,7 @@ export function toCharacter(character: BaseCharacter): Character {
     parameter: character.parameter,
     portraitPhotoUrl: character.portraitPhotoUrl,
     prompt: character.prompt,
+    characterPrompts: character.characterPrompts,
     story: character.story,
     tags: character.tags?.map(toTag),
     tunedLLM: character.tunedLLM,

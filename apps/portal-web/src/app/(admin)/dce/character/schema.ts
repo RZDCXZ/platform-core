@@ -63,6 +63,13 @@ export const listTriggersQuerySchema = z.object({
   key: z.string().optional(),
 });
 
+export const editCharacterPromptsSchema = z.object({
+  hello: z.string().optional(),
+  redeem: z.string().optional(),
+  wakeUp: z.string().optional(),
+  lowBattery: z.string().optional(),
+});
+
 export type SearchDceCharacterSchemaType = z.infer<
   typeof searchDceCharacterSchema
 >;
@@ -91,3 +98,6 @@ export const editFigurineInfoSchema = z.object({
 });
 
 export type EditFigurineInfoSchemaType = z.infer<typeof editFigurineInfoSchema>;
+export type EditCharacterPromptsSchemaType = z.infer<
+  typeof editCharacterPromptsSchema
+>;

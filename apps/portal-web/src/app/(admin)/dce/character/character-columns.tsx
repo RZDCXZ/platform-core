@@ -3,6 +3,7 @@
 import { Eye, ShoppingCart, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
+import {CharacterPromptsEditCell} from "@/app/(admin)/dce/character/character-prompts-edit-cell.tsx";
 import { MediaAssetPreview } from "@/app/(admin)/dce/components/media-asset-preview";
 import {
   createColumnHelper,
@@ -479,6 +480,19 @@ export const useCharacterColumns = () => {
               handleUpdateCharacter(row.original.id, columnId, value)
             }
             value={getValue()}
+            table={table}
+          />
+        ),
+      }),
+      columnHelper.accessor("characterPrompts", {
+        id: "characterPrompts",
+        header: "交互提示词",
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row, table }) => (
+          <CharacterPromptsEditCell
+            characterPrompts={row.original.characterPrompts}
+            id={row.original.id}
+            row={row}
             table={table}
           />
         ),
