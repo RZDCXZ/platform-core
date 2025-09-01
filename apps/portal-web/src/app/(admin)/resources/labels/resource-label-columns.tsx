@@ -74,20 +74,18 @@ export const useResourceLabelColumns = () => {
         fixed: "left",
       },
       cell: ({ row }) => (
-        <div className="dark:bg-white dark:p-1">
-          <SmartTagList
-            tags={[
-              {
-                value: row.original.id,
-                label: row.original.name,
-                color: row.original.color,
-              },
-            ]}
-            renderType="tag"
-            preferredWidth={480}
-          />
-        </div>
-
+        <SmartTagList
+          tags={[
+            {
+              value: row.original.id,
+              label: row.original.name,
+              color: row.original.color,
+            },
+          ]}
+          renderType="tag"
+          preferredWidth={480}
+          className="dark:bg-white dark:p-1"
+        />
       ),
     }),
     columnHelper.accessor("name", {
