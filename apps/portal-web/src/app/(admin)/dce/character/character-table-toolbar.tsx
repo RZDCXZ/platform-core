@@ -1,9 +1,10 @@
 "use client";
 
 import { type Table } from "@tanstack/react-table";
-import { Plus } from "lucide-react";
+import { Plus, Tag } from "lucide-react";
 import { useState } from "react";
 
+import { LabelManageDialog } from "@/app/(admin)/dce/components/label";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { type Character } from "@/features/character";
@@ -11,7 +12,6 @@ import { permissions } from "@/lib/route";
 
 import { CharacterTab } from "./character-tab";
 import { CreateCharacterModal } from "./create-character";
-
 interface CharacterTableToolbarProps {
   table?: Table<Character>;
   pagination?: React.ReactNode;
@@ -21,10 +21,11 @@ export function CharacterTableToolbar({
   pagination,
 }: CharacterTableToolbarProps) {
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showLabelDialog, setShowLabelDialog] = useState(false);
 
   return (
     <div className="bg-card border-border-table flex flex-none flex-col border-b-[0.5px]">
-      <div className="flex justify-start p-4">
+      <div className="flex justify-start gap-3 p-4">
         <PermissionGuard requiredPermissions={[permissions.dce.create]}>
           <Button
             className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
@@ -37,6 +38,18 @@ export function CharacterTableToolbar({
             新增角色
           </Button>
         </PermissionGuard>
+        <PermissionGuard requiredPermissions={[permissions.dce.view]}>
+          <Button
+            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            onClick={() => {
+              setShowLabelDialog(true);
+            }}
+            variant="outline"
+          >
+            <Tag size={16} />
+            管理label
+          </Button>
+        </PermissionGuard>
         <div className="ml-auto">{pagination}</div>
       </div>
 
@@ -45,6 +58,11 @@ export function CharacterTableToolbar({
       <CreateCharacterModal
         open={showCreateModal}
         onOpenChange={setShowCreateModal}
+      />
+
+      <LabelManageDialog
+        open={showLabelDialog}
+        onOpenChange={setShowLabelDialog}
       />
     </div>
   );

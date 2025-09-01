@@ -53,10 +53,14 @@ export default async function ChatTopicPage(props: {
 
       <ChatTopicProvider
         chatTopics={chatTopicRes.data?.result ?? []}
-        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+        pageIndex={
+          searchParams.pageIndex ? Number(searchParams.pageIndex) : 0
+        }
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
-          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
+          isArray(searchParams.sort)
+            ? searchParams.sort[0]
+            : searchParams.sort
         }
         total={chatTopicRes.data?.total || 0}
         tunedLlms={tunedLlms}

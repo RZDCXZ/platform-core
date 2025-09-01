@@ -50,10 +50,14 @@ export default async function VoicePage(props: {
       />
 
       <VoiceProvider
-        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+        pageIndex={
+          searchParams.pageIndex ? Number(searchParams.pageIndex) : 0
+        }
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
-          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
+          isArray(searchParams.sort)
+            ? searchParams.sort[0]
+            : searchParams.sort
         }
         total={voiceRes.data?.total || 0}
         voices={voiceRes.data?.result || []}

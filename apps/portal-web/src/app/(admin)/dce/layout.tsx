@@ -2,6 +2,7 @@ import { AudioLines, Bird, MessageCircleMore, Podcast } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
+import { LabelProvider } from "@/app/(admin)/dce/components/label";
 import { routes } from "@/lib/route";
 import { type IMenuItem } from "@/types/layout/admin";
 export const dynamic = "force-dynamic";
@@ -48,7 +49,7 @@ const menuItems: IMenuItem[] = [
 export default function DceLayout({ children }: AppLayoutLayoutProps) {
   return (
     <AdminLayout leftbar={<MenuList menuItems={menuItems} />}>
-      {children}
+      <LabelProvider>{children}</LabelProvider>
     </AdminLayout>
   );
 }

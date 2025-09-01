@@ -62,6 +62,7 @@ import {
 import { cookUserFigurineTokens } from "./pal/user-figurine-token";
 import { cookVirtualDevices } from "./pal/virtual-device";
 import { cookCharacters } from "./pal/character/character";
+import { cookLabels } from "./pal/label";
 
 type PalUserWithToken = PalUser & {
   token?: string;
@@ -204,7 +205,7 @@ export const taskList: TaskType[] = [
         cookDingGuaGua(),
       ]);
       await cookCharacters();
-    }
+    },
   },
   {
     id: "init-chat-topics",
@@ -215,6 +216,11 @@ export const taskList: TaskType[] = [
     id: "init-podcasts",
     name: "初始化播客",
     handle: cookPodcasts,
+  },
+  {
+    id: "init-labels",
+    name: "初始化labels",
+    handle: cookLabels,
   },
   {
     id: "init-figurine",
