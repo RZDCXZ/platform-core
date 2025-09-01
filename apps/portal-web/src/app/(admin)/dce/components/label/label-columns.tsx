@@ -31,7 +31,7 @@ export const useLabelColumns = () => {
       columnHelper.accessor("name", {
         id: "name",
         header: "Label名",
-        size: 184,
+        maxSize: 184,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="name"
@@ -54,7 +54,7 @@ export const useLabelColumns = () => {
       columnHelper.accessor("description", {
         id: "description",
         header: "描述",
-        size: 190,
+        maxSize: 190,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="description"
@@ -77,7 +77,7 @@ export const useLabelColumns = () => {
       columnHelper.accessor("color", {
         id: "color",
         header: "颜色",
-        size: 144,
+        maxSize: 144,
         cell: ({ cell, row, table }) => (
           <EditableCellColorPicker
             columnId="color"

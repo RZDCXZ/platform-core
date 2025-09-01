@@ -66,7 +66,7 @@ export function LabelManageDialog({
           </DialogTitle>
         </DialogHeader>
 
-        <div className="flex-1 overflow-x-auto overflow-y-hidden">
+        <div className="flex justify-start">
           <PermissionGuard requiredPermissions={[permissions.dce.create]}>
             <Button
               variant="outline"
@@ -78,6 +78,8 @@ export function LabelManageDialog({
               新增label
             </Button>
           </PermissionGuard>
+        </div>
+        <div className="flex-1 overflow-x-auto overflow-y-hidden">
           <ControlledDataTable
             data={labels}
             columns={columns}
