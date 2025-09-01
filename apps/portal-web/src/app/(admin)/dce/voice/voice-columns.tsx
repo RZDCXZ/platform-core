@@ -19,6 +19,7 @@ import { permissions } from "@/lib/route";
 
 import { editVoiceSchema } from "./schema";
 import { useVoice } from "./use-voice";
+import { VoicePromptsInfoEditCell } from "./voice-prompts-edit-cell";
 
 const columnHelper = createColumnHelper<Voice>();
 
@@ -241,6 +242,20 @@ export const useVoiceColumns = () => {
               handleUpdateVoice(row.original.id, columnId, value)
             }
             value={getValue()}
+            table={table}
+          />
+        ),
+      }),
+
+      columnHelper.accessor("voicePrompts", {
+        id: "voicePrompts",
+        header: "声音提示词",
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row, table }) => (
+          <VoicePromptsInfoEditCell
+            voicePrompts={row.original.voicePrompts}
+            id={row.original.id}
+            row={row}
             table={table}
           />
         ),

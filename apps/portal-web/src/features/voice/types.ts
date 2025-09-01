@@ -12,6 +12,9 @@ export interface TtsModel {
   createBy?: string;
   updateBy?: string;
 }
+export interface VoicePrompts {
+  hello?: string;
+}
 export interface Voice {
   showcaseAudioWaveSamples?: number[];
   avatar?: string;
@@ -27,6 +30,7 @@ export interface Voice {
   id: string;
   createAt?: Date;
   updateAt?: Date;
+  voicePrompts?: VoicePrompts;
 }
 export interface ListVoiceQuery {
   limit?: number;
@@ -61,6 +65,7 @@ export interface CreateVoiceDto {
   displayOrder?: number;
   originalVoice?: string;
   showcaseAudioDurationMilliSec?: number;
+  voicePrompts?: VoicePrompts;
 }
 
 export type UpdateVoiceDto = Partial<CreateVoiceDto>;

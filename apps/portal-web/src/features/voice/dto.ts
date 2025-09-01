@@ -20,6 +20,7 @@ export function toVoice(voice: BaseVoice): Voice {
     id: voice.id,
     createAt: voice.createAt,
     updateAt: voice.updateAt,
+    voicePrompts: voice.voicePrompts,
   };
 }
 
