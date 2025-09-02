@@ -29,7 +29,7 @@ export function CharacterPromptsView({
 }) {
   return (
     <Description>
-      <DescriptionContent className="flex flex-col gap-6 p-5">
+      <DescriptionContent className="flex flex-col gap-6 p-5 max-h-[calc(90vh-240px)] overflow-y-auto">
         <DescriptionItem key="1" label="欢迎语提示词">
           <div className="whitespace-pre-line">
             {characterPrompts?.hello || "--"}
@@ -127,7 +127,7 @@ export function CharacterPromptsEditCell({
         return formState.isValid;
       }}
       classNames={{
-        viewContent: "min-w-[460px]! max-w-[460]! min-h-[240] w-auto!",
+        viewContent: "min-w-[460px]! max-w-[460]! min-h-[240]! w-auto! overflow-visible",
         editContent: "min-w-[460px]! max-w-[460]! min-h-[240]! w-auto!",
       }}
       renderEdit={() => (
