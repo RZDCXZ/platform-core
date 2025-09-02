@@ -13,6 +13,7 @@ import { Loading } from "@/components/loading";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -50,23 +51,25 @@ export function IpModal({ isOpen, onClose, ipInfo }: IpModalProps) {
         <DialogHeader className="border-border border-b px-5 py-4">
           <DialogTitle className="text-foreground/80 text-sm">详情</DialogTitle>
         </DialogHeader>
-        <Description>
-          <DescriptionContent className="flex flex-col gap-6 px-5 pb-5">
-            {ipInfo ? (
-              Object.entries(ipInfo).map(([key, value]) => (
-                <DescriptionItem key={key} label={key}>
-                  {typeof value === "object"
-                    ? JSON.stringify(value)
-                    : String(value)}
-                </DescriptionItem>
-              ))
-            ) : (
-              <div className="flex h-full items-center justify-center">
-                <Loading />
-              </div>
-            )}
-          </DescriptionContent>
-        </Description>
+        <DialogBody className="p-0">
+          <Description>
+            <DescriptionContent className="flex flex-col gap-6 px-5 pb-5">
+              {ipInfo ? (
+                Object.entries(ipInfo).map(([key, value]) => (
+                  <DescriptionItem key={key} label={key}>
+                    {typeof value === "object"
+                      ? JSON.stringify(value)
+                      : String(value)}
+                  </DescriptionItem>
+                ))
+              ) : (
+                <div className="flex h-full items-center justify-center">
+                  <Loading />
+                </div>
+              )}
+            </DescriptionContent>
+          </Description>
+        </DialogBody>
         <DialogFooter className="border-border border-t px-5 py-3">
           <Button
             variant="outline"

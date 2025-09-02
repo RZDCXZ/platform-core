@@ -9,6 +9,7 @@ import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -80,15 +81,17 @@ export function CreateResourceLabel() {
           <DialogTitle className="text-sm font-medium">新建标签</DialogTitle>
         </DialogHeader>
         <Form {...createForm}>
-          <form onSubmit={handleCreateLabel}>
-            <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
-              <FormInput
-                control={createForm.control}
-                name="name"
-                placeholder="请输入"
-                label="标签名"
-              />
-            </div>
+          <form onSubmit={handleCreateLabel} className="contents">
+            <DialogBody>
+              <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
+                <FormInput
+                  control={createForm.control}
+                  name="name"
+                  placeholder="请输入"
+                  label="标签名"
+                />
+              </div>
+            </DialogBody>
             <DialogFooter className="gap-3 px-5 py-3">
               <Button
                 color="primary"

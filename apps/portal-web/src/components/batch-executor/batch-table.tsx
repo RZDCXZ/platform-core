@@ -7,6 +7,7 @@ import { type ColumnDef, DataTable } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogHeader,
   DialogTitle,
@@ -335,31 +336,35 @@ export function BatchTable<
             {title}
           </DialogTitle>
         </DialogHeader>
-        <div className="border-border flex shrink-0 items-center justify-between border-b px-5 py-2">
-          <div className="text-foreground/80 text-sm font-semibold">
-            <span className="font-medium">已完成</span> {finishCount}/
-            {processedData.length} <span className="font-medium">失败</span>{" "}
-            {errorCount}
+        <DialogBody className="p-0">
+          <div className="border-border flex shrink-0 items-center justify-between border-b px-5 py-2">
+            <div className="text-foreground/80 text-sm font-semibold">
+              <span className="font-medium">已完成</span> {finishCount}/
+              {processedData.length} <span className="font-medium">失败</span>{" "}
+              {errorCount}
+            </div>
+            <Button
+              className="underline"
+              disabled={
+                finishCount !== processedData.length ||
+                processedData.length === 0
+              }
+              onClick={handleDownloadLog}
+              size="sm"
+              variant="link"
+            >
+              点击下载日志
+            </Button>
           </div>
-          <Button
-            className="underline"
-            disabled={
-              finishCount !== processedData.length || processedData.length === 0
-            }
-            onClick={handleDownloadLog}
-            size="sm"
-            variant="link"
-          >
-            点击下载日志
-          </Button>
-        </div>
-        <div className="flex-1 overflow-auto">
-          <DataTable
-            columns={processedColumns}
-            data={tableData}
-            showPagination={false}
-          />
-        </div>
+          <div className="flex-1 overflow-auto">
+            <DataTable
+              columns={processedColumns}
+              data={tableData}
+              showPagination={false}
+            />
+          </div>
+        </DialogBody>
+
       </DialogContent>
     </Dialog>
   );

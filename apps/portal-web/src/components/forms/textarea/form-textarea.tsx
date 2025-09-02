@@ -56,6 +56,7 @@ export function FormTextarea<T extends FieldValues>({
                 }
                 field.onBlur();
               }}
+              className="resize-vertical overflow-y-auto max-h-[calc(90vh-240px)]"
             />
           </FormControl>
           {description ? (

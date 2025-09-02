@@ -7,6 +7,7 @@ import { type TableType } from "@/components/data-table/types";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -81,8 +82,10 @@ export function EditableCellCustomForm({
                 >
                   {title}
                 </DialogTitle>
-                {renderView()}
               </DialogHeader>
+              <DialogBody className="p-0">
+                  {renderView()}
+                </DialogBody>
             </DialogContent>
           </Dialog>
         )}
@@ -127,7 +130,8 @@ export function EditableCellCustomForm({
             >
               {title}
             </DialogTitle>
-            <form
+          </DialogHeader>
+                      <form
               onSubmit={async (e) => {
                 setIsLoading(true);
                 e.preventDefault();
@@ -140,36 +144,38 @@ export function EditableCellCustomForm({
                 });
                 setIsLoading(false);
               }}
+              className="contents"
             >
-              {renderEdit()}
-              <DialogFooter className="border-border border-t-[0.5px] px-5 pt-3">
-                <Button
-                  data-cy="delete-confirmation"
-                  size="sm"
-                  type="submit"
-                  className="gap-[6px] rounded-lg"
-                >
-                  {isLoading ? (
-                    <Loader2 className="animate-spin" size={16} />
-                  ) : (
-                    <Check size={16} />
-                  )}
-                  确定
-                </Button>
-                <DialogClose asChild>
+              <DialogBody className="p-0">
+                {renderEdit()}
+              </DialogBody>
+                <DialogFooter className="border-border border-t-[0.5px] px-5 pt-3">
                   <Button
-                    data-cy="delete-confirmation-cancel"
+                    data-cy="delete-confirmation"
                     size="sm"
-                    variant="outline"
+                    type="submit"
                     className="gap-[6px] rounded-lg"
                   >
-                    <X size={16} />
-                    取消
+                    {isLoading ? (
+                      <Loader2 className="animate-spin" size={16} />
+                    ) : (
+                      <Check size={16} />
+                    )}
+                    确定
                   </Button>
-                </DialogClose>
-              </DialogFooter>
+                  <DialogClose asChild>
+                    <Button
+                      data-cy="delete-confirmation-cancel"
+                      size="sm"
+                      variant="outline"
+                      className="gap-[6px] rounded-lg"
+                    >
+                      <X size={16} />
+                      取消
+                    </Button>
+                  </DialogClose>
+                </DialogFooter>
             </form>
-          </DialogHeader>
         </DialogContent>
       </Dialog>
     </div>

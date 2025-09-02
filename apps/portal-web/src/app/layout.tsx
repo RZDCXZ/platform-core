@@ -8,6 +8,8 @@ import { ThemeProvider } from "@/components/theme";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AccessControl } from "@/contexts/access-control";
 import { AuthContextProvider } from "@/contexts/auth";
+import { refreshSession, SessionWithToken } from "@/features/auth";
+import { getAuthCookie } from "@/lib/cookie/auth";
 
 export const metadata: Metadata = {
   title: {
@@ -29,10 +31,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: Readonly<{
+export default async function RootLayout({ children }: Readonly<{
   children: React.ReactNode;
 }>) {
   const primary = "oklch(var(--p))";
+    const authCookie = await getAuthCookie();
+    let session: SessionWithToken | null = null;
+    if (authCookie) {
+      session = await refreshSession(authCookie.sessionKey);
+    }
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -47,7 +54,7 @@ export default function RootLayout({ children }: Readonly<{
           enableSystem
           disableTransitionOnChange
         >
-          <AuthContextProvider>
+          <AuthContextProvider session={session}>
             <AccessControl>
               <TooltipProvider>{children}</TooltipProvider>
             </AccessControl>

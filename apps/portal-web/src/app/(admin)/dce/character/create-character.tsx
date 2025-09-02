@@ -8,6 +8,7 @@ import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -79,29 +80,31 @@ export function CreateCharacterModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-card gap-0 p-0">
+      <DialogContent className="bg-card gap-0 p-0 flex flex-col">
         <DialogHeader className="border-b-[0.5px] border-[#2222220D] px-5 py-4">
           <DialogTitle className="text-sm font-medium">新建角色</DialogTitle>
         </DialogHeader>
         <Form {...createForm}>
-          <form onSubmit={handleCreateCharacter}>
-            <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
-              <FormInput
-                name="name"
-                label="角色名"
-                control={createForm.control}
-                placeholder="请输入"
-              />
-              <FormCombobox
-                label="角色类型"
-                control={createForm.control}
-                name="type"
-                options={typeOptions}
-                placeholder="请选择"
-                allowClear
-                placeholderClassName="text-sm"
-              />
-            </div>
+          <form onSubmit={handleCreateCharacter} className="contents">
+            <DialogBody className="p-0">
+              <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
+                <FormInput
+                  name="name"
+                  label="角色名"
+                  control={createForm.control}
+                  placeholder="请输入"
+                />
+                <FormCombobox
+                  label="角色类型"
+                  control={createForm.control}
+                  name="type"
+                  options={typeOptions}
+                  placeholder="请选择"
+                  allowClear
+                  placeholderClassName="text-sm"
+                />
+              </div>
+            </DialogBody>
             <DialogFooter className="gap-3 px-5 py-3">
               <Button
                 color="primary"

@@ -9,6 +9,7 @@ import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -77,16 +78,17 @@ export function CreatePodcastModal({
           <DialogTitle className="text-sm font-medium">新建播客</DialogTitle>
         </DialogHeader>
         <Form {...createForm}>
-          <form onSubmit={handleCreatePodcast}>
-            <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
-              <FormInput
-                name="title"
-                label="播客标题"
-                control={createForm.control}
-                placeholder="请输入"
-              />
-            </div>
-
+          <form onSubmit={handleCreatePodcast} className="contents">
+            <DialogBody className="p-0">
+              <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
+                <FormInput
+                  name="title"
+                  label="播客标题"
+                  control={createForm.control}
+                  placeholder="请输入"
+                />
+              </div>
+            </DialogBody>
             <DialogFooter className="gap-3 px-5 py-3">
               <Button
                 color="primary"

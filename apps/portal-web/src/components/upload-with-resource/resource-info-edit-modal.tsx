@@ -9,6 +9,7 @@ import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -60,29 +61,31 @@ export function ResourceInfoEditModal({
   return (
     <Dialog open onOpenChange={onClose}>
       <DialogContent className="p-0">
+        <DialogHeader className="">
+          <DialogTitle className="border-border border-b-[0.5px] px-5 py-4 text-sm font-medium leading-5">
+            完善该文件信息
+          </DialogTitle>
+        </DialogHeader>
         <Form {...form}>
-          <form onSubmit={handleClick}>
-            <DialogHeader className="">
-              <DialogTitle className="border-border border-b-[0.5px] px-5 py-4 text-sm font-medium leading-5">
-                完善该文件信息
-              </DialogTitle>
-            </DialogHeader>
-            <div className="space-y-5 p-5">
-              <FormInput
-                control={control}
-                id="mimeType"
-                name="mimeType"
-                placeholder="请输入"
-                label="文件类型"
-              />
-              <FormInput
-                control={control}
-                id="settings"
-                name="settings"
-                placeholder="请输入"
-                label="settings"
-              />
-            </div>
+          <form onSubmit={handleClick} className="contents">
+            <DialogBody className="p-0">
+              <div className="space-y-5 p-5">
+                <FormInput
+                  control={control}
+                  id="mimeType"
+                  name="mimeType"
+                  placeholder="请输入"
+                  label="文件类型"
+                />
+                <FormInput
+                  control={control}
+                  id="settings"
+                  name="settings"
+                  placeholder="请输入"
+                  label="settings"
+                />
+              </div>
+            </DialogBody>
             <DialogFooter className="border-border border-t px-5 py-3">
               <Button
                 color="primary"

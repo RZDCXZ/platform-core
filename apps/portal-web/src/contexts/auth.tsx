@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 import { updatePersonalPassword } from "@/app/(admin)/personal/password/action";
 import { updateUserProfile } from "@/app/(admin)/personal/profile/edit/action";
@@ -35,7 +36,7 @@ interface IAuthState {
   };
 }
 
-const useHook = () => {
+const useHook = ({session}: { session: SessionWithToken | null }) => {
   const router = useRouter();
   const pathName = usePathname();
   const [state, setState] = useLocalStorage<IAuthState>(
@@ -159,6 +160,13 @@ const useHook = () => {
     password: string;
     confirmPassword: string;
   }) => resetPasswordAction(data);
+
+  useEffect(() => {
+    if (session) {
+      updateStateWithSession(session);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- 这里只需要执行一次，不需要依赖 session
+  }, []);
 
   return {
     state,

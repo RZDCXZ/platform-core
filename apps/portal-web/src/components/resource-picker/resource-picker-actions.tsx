@@ -10,7 +10,7 @@ import { useResourcePicker } from "./use-resource-picker";
 export function ResourcePickerActions() {
   const { selectResource, onSelcted, modalRef } = useResourcePicker();
   return (
-    <div className="flex h-8 w-full items-center justify-end gap-3">
+    <div className="flex h-8 w-full items-center justify-end gap-3 absolute bottom-4 right-4">
       <Button
         data-cy="delete-confirmation"
         size="sm"
