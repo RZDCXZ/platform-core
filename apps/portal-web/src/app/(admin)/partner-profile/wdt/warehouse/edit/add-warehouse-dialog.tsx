@@ -8,6 +8,7 @@ import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -69,27 +70,29 @@ export function AddWarehouseDialog() {
           <DialogTitle className="text-sm font-normal">新增仓库</DialogTitle>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={handleCreateWarehouse}>
-            <div className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
-              <FormInput
-                control={form.control}
-                name="name"
-                placeholder="仓库名"
-                label="仓库名"
-              />
-              <FormCombobox
-                control={form.control}
-                name="type"
-                options={[
-                  { label: "普通仓", value: "NORMAL" },
-                  { label: "售后仓", value: "AFTER_SALE" },
-                ]}
-                placeholder="仓库属性"
-                label="仓库属性"
-                allowClear
-                placeholderClassName="text-sm"
-              />
-            </div>
+          <form onSubmit={handleCreateWarehouse} className="contents">
+            <DialogBody className="p-0">
+              <div className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
+                <FormInput
+                  control={form.control}
+                  name="name"
+                  placeholder="仓库名"
+                  label="仓库名"
+                />
+                <FormCombobox
+                  control={form.control}
+                  name="type"
+                  options={[
+                    { label: "普通仓", value: "NORMAL" },
+                    { label: "售后仓", value: "AFTER_SALE" },
+                  ]}
+                  placeholder="仓库属性"
+                  label="仓库属性"
+                  allowClear
+                  placeholderClassName="text-sm"
+                />
+              </div>
+            </DialogBody>
             <DialogFooter className="gap-3 px-5 py-3">
               <Button
                 color="primary"

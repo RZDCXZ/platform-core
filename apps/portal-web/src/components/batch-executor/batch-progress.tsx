@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -88,26 +89,26 @@ export function BatchProgress<T, R>({
             {title}
           </DialogTitle>
         </DialogHeader>
+        <DialogBody className="p-0">
+          <div className="h-25 space-y-3 p-5">
+            <Progress
+              value={progressPercent}
+              className="w-full"
+            />
 
-        <div className="h-25 space-y-3 p-5">
-          <Progress
-            value={progressPercent}
-            className="w-full"
-          />
-
-          <div className="text-muted-foreground text-sm">
-            {showSuccessCount ? (
-              <span>
-                操作{processing ? "中" : "完成"}：{success}/{total}
-              </span>
-            ) : (
-              <span>
-                进度：{completed}/{total}
-              </span>
-            )}
+            <div className="text-muted-foreground text-sm">
+              {showSuccessCount ? (
+                <span>
+                  操作{processing ? "中" : "完成"}：{success}/{total}
+                </span>
+              ) : (
+                <span>
+                  进度：{completed}/{total}
+                </span>
+              )}
+            </div>
           </div>
-        </div>
-
+        </DialogBody>
         <DialogFooter className="border-border border-t px-5 py-3">
           <div className="flex gap-2">
             {showCancelButton && processing && (

@@ -8,6 +8,7 @@ import { FileUpload, UploadFile } from "@/components/file-upload";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -134,9 +135,9 @@ export function LicenseImportDialog() {
             选择文件
           </DialogTitle>
         </DialogHeader>
-
-        <div className="px-5">
-          <div className="mb-4 flex justify-start">
+        <DialogBody className="p-0">
+          <div className="px-5">
+            <div className="mb-4 flex justify-start">
             <Button
               variant="outline"
               size="sm"
@@ -173,7 +174,7 @@ export function LicenseImportDialog() {
             />
           ) : null}
         </div>
-
+        </DialogBody>
         <DialogFooter className="border-border border-t px-5 py-3">
           <Button
             className="rounded-lg"

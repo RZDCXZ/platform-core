@@ -2,6 +2,7 @@
 
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogHeader,
   DialogTitle,
@@ -23,16 +24,18 @@ export function ResourcePickerDialog() {
             从资源库选择
           </DialogTitle>
         </DialogHeader>
-        <div className="flex w-full">
-          <div className="border-separator w-[300px] shrink-0 space-y-6 border-r p-5">
-            <ResourcePickerLabelList />
-            <ResourcePickerPreview />
+        <DialogBody className="p-0">
+          <div className="flex w-full">
+            <div className="border-separator w-[300px] shrink-0 space-y-6 border-r p-5">
+              <ResourcePickerLabelList />
+              <ResourcePickerPreview />
+            </div>
+            <div className="flex w-full grow flex-col items-center justify-start space-y-6 p-5 relative">
+              <ResourcePickerPanel />
+              <ResourcePickerActions />
+            </div>
           </div>
-          <div className="flex w-full grow flex-col items-center justify-start space-y-6 p-5">
-            <ResourcePickerPanel />
-            <ResourcePickerActions />
-          </div>
-        </div>
+        </DialogBody>
       </DialogContent>
     </Dialog>
   );

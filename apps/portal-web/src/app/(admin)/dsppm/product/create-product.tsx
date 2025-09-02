@@ -7,6 +7,7 @@ import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -64,21 +65,23 @@ export function CreateProductModal() {
           <DialogTitle className="text-sm font-medium">创建产品</DialogTitle>
         </DialogHeader>
         <Form {...createForm}>
-          <form onSubmit={handleCreateProduct}>
-            <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
-              <FormInput
-                label="产品名称"
-                name="name"
-                placeholder="产品名称"
-                control={createForm.control}
-              />
-              <FormInput
-                label="SKU"
-                name="sku"
-                placeholder="SKU"
-                control={createForm.control}
-              />
-            </div>
+          <form onSubmit={handleCreateProduct} className="contents">
+            <DialogBody className="p-0">
+              <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
+                <FormInput
+                  label="产品名称"
+                  name="name"
+                  placeholder="产品名称"
+                  control={createForm.control}
+                />
+                <FormInput
+                  label="SKU"
+                  name="sku"
+                  placeholder="SKU"
+                  control={createForm.control}
+                />
+              </div>
+            </DialogBody>
             <DialogFooter className="gap-3 px-5 py-3">
               <Button
                 color="primary"

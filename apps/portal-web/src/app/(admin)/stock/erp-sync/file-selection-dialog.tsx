@@ -9,6 +9,7 @@ import { ControlledCombobox } from "@/components/forms/combobox";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -155,61 +156,62 @@ export function FileSelectionDialog({
             选择文件
           </DialogTitle>
         </DialogHeader>
-
-        <div className="border-border mx-auto mt-2 flex h-8 w-full max-w-[342px] items-center gap-2 rounded-lg border pl-3">
-          <label
-            className="text-foreground/60 shrink-0 truncate text-xs leading-[18px]"
-            htmlFor="template"
-          >
-            表格模板
-          </label>
-          <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
-          <div className="h-full w-full overflow-hidden">
-            <ControlledCombobox
-              classNames="text-foreground/80 border-0 shadow-none hover:bg-transparent pr-3! pl-0.5!"
-              onChange={(value) => {
-                if (typeof value === "string" || typeof value === "number") {
-                  const selectedValue = value as SyncSource;
-                  const selectedTemplate = erpSyncTemplateUiList.find(
-                    (item) => item.value === selectedValue,
-                  );
-                  if (selectedTemplate) {
-                    setSyncTemplateOption(selectedTemplate);
-                  }
-                }
-              }}
-              options={templateOptions}
-              value={syncTemplateOption.value}
-            />
-          </div>
-        </div>
-        <div className="px-5">
-          {open ? (
-            <FileUpload
-              accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-              uploadInputClassName="h-42"
-              uploadItemClassName="border-border border-dashed border-2 h-42"
-              dir="portal/erp-sync"
-              fileFilter={(file) => handleValidateFile(file)}
-              maxFiles={1}
-              mode="drag"
-              multiple={false}
-              errorInfo={
-                errorFile || errorMessage
-                  ? {
-                      name: errorFile?.name || "",
-                      message: errorMessage || "",
+        <DialogBody className="p-0">
+          <div className="border-border mx-auto mt-2 flex h-8 w-full max-w-[342px] items-center gap-2 rounded-lg border pl-3">
+            <label
+              className="text-foreground/60 shrink-0 truncate text-xs leading-[18px]"
+              htmlFor="template"
+            >
+              表格模板
+            </label>
+            <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
+            <div className="h-full w-full overflow-hidden">
+              <ControlledCombobox
+                classNames="text-foreground/80 border-0 shadow-none hover:bg-transparent pr-3! pl-0.5!"
+                onChange={(value) => {
+                  if (typeof value === "string" || typeof value === "number") {
+                    const selectedValue = value as SyncSource;
+                    const selectedTemplate = erpSyncTemplateUiList.find(
+                      (item) => item.value === selectedValue,
+                    );
+                    if (selectedTemplate) {
+                      setSyncTemplateOption(selectedTemplate);
                     }
-                  : null
-              }
-              onClearError={clearError}
-              onUploadDone={(files) => {
-                // console.log("files", files);
-                handleProcessFile(files);
-              }}
-            />
-          ) : null}
-        </div>
+                  }
+                }}
+                options={templateOptions}
+                value={syncTemplateOption.value}
+              />
+            </div>
+          </div>
+          <div className="px-5">
+            {open ? (
+              <FileUpload
+                accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                uploadInputClassName="h-42"
+                uploadItemClassName="border-border border-dashed border-2 h-42"
+                dir="portal/erp-sync"
+                fileFilter={(file) => handleValidateFile(file)}
+                maxFiles={1}
+                mode="drag"
+                multiple={false}
+                errorInfo={
+                  errorFile || errorMessage
+                    ? {
+                        name: errorFile?.name || "",
+                        message: errorMessage || "",
+                      }
+                    : null
+                }
+                onClearError={clearError}
+                onUploadDone={(files) => {
+                  // console.log("files", files);
+                  handleProcessFile(files);
+                }}
+              />
+            ) : null}
+          </div>
+        </DialogBody>
         <DialogFooter className="border-border border-t px-5 py-3">
           <Button
             className="rounded-lg"

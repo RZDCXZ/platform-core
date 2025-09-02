@@ -7,6 +7,7 @@ import { ControlledDataTable } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -79,8 +80,10 @@ function ChatTopicTable() {
             <DialogTitle className="border-separate border-b-[0.5px] px-5 py-4 text-sm">
               上架聊天主题排序
             </DialogTitle>
-            <SortList />
           </DialogHeader>
+          <DialogBody className="p-0">
+            <SortList />
+          </DialogBody>
           <DialogFooter className="border-separate gap-3 border-t-[0.5px] px-5 py-3">
             <Button
               type="button"

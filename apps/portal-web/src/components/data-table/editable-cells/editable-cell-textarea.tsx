@@ -11,6 +11,7 @@ import { type TextareaProps } from "@/components/forms/textarea";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -104,7 +105,9 @@ export function EditableCellTextarea({
                 <DialogHeader>
                   <DialogTitle>{title}</DialogTitle>
                 </DialogHeader>
-                <div className="whitespace-pre-line break-words">{value}</div>
+                <DialogBody className="p-0">
+                  <div className="whitespace-pre-line break-words">{value}</div>
+                </DialogBody>
               </DialogContent>
             </Dialog>
             {!disableEdit && (

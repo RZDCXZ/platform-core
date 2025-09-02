@@ -9,6 +9,7 @@ import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -84,15 +85,17 @@ export function CreateVoiceModal({
           <DialogTitle className="text-sm font-normal">创建声音</DialogTitle>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={handleCreateVoice}>
-            <div className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
-              <FormInput
-                name="name"
-                placeholder="请输入"
-                label="声音名称"
-                control={form.control}
-              />
-            </div>
+          <form onSubmit={handleCreateVoice} className="contents">
+            <DialogBody className="p-0">
+              <div className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
+                  <FormInput
+                    name="name"
+                    placeholder="请输入"
+                    label="声音名称"
+                  control={form.control}
+                />
+              </div>
+            </DialogBody>
             <DialogFooter className="gap-3 px-5 py-3">
               <Button
                 color="primary"

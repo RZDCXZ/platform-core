@@ -110,7 +110,6 @@ export function CreateProductionDialog({ open }: CreateProductionDialogProps) {
             创建生产计划
           </DialogTitle>
         </DialogHeader>
-
         {step === "form" ? (
           <DialogFormStep
             form={createForm}
