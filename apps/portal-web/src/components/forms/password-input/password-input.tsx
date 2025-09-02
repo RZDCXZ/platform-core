@@ -40,9 +40,16 @@ export function PasswordInput(props: PasswordInputProps) {
   const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // 自动去除前后空格
-    e.target.value = e.target.value.trim();
     onChange?.(e);
+  };
+
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    // 失去焦点时自动去除前后空格
+    const trimmedValue = e.target.value.trim();
+    if (trimmedValue !== e.target.value) {
+      e.target.value = trimmedValue;
+      onChange?.(e);
+    }
   };
 
   return (
@@ -60,6 +67,7 @@ export function PasswordInput(props: PasswordInputProps) {
         type={showPassword ? "text" : "password"}
         value={value}
         onChange={handleChange}
+        onBlur={handleBlur}
         disabled={disabled}
         className={cn(
           "outline-hidden placeholder:text-placeholder! flex-1 border-0 bg-transparent p-0 text-sm leading-5 shadow-none placeholder:text-sm focus-visible:ring-0",

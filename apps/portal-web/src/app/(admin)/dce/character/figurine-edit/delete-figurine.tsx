@@ -17,7 +17,7 @@ export function DeleteFigurineModal() {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>确认删除</AlertDialogTitle>
-          <AlertDialogDescription>
+          <AlertDialogDescription className="break-all">
             您即将删除小塑像 <b>{toBeDelete?.name}</b>。您确定要继续吗？
           </AlertDialogDescription>
         </AlertDialogHeader>

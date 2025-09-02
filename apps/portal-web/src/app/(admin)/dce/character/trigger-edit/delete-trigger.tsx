@@ -17,7 +17,7 @@ export function DeleteTriggerModal() {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>确认删除</AlertDialogTitle>
-          <AlertDialogDescription>
+          <AlertDialogDescription className="break-all">
             您即将删除触发器 <b>{toBeDelete?.description}</b>。您确定要继续吗？
           </AlertDialogDescription>
         </AlertDialogHeader>

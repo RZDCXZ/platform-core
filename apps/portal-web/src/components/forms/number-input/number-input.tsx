@@ -131,8 +131,7 @@ export function NumberInput({
         min={min}
         onBlur={handleBlur}
         onChange={(e) => {
-          // 自动去除前后空格
-          handleChange(e.target.value.trim());
+          handleChange(e.target.value);
         }}
         step={step}
         value={internalValue === null ? "" : String(internalValue)}
