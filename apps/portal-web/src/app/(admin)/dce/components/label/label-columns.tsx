@@ -23,7 +23,7 @@ export const useLabelColumns = () => {
   const { handleUpdateLabel, showDeleteConfirm } = useLabel();
 
   const { hasPermission: canDelete } = usePermission({
-    requiredPermissions: [permissions.dce.deleteLabel],
+    requiredPermissions: [permissions.dce.label.delete],
   });
 
   const columns = useMemo(
@@ -39,7 +39,7 @@ export const useLabelColumns = () => {
             table={table}
             schema={editLabelSchema.shape.name}
             updateField={({ columnId, value }) =>
-              handleUpdateLabel({ columnId, value, rowIndex: row.index })
+              handleUpdateLabel(row.original.id, columnId, value)
             }
             value={cell.getValue()}
             editorProps={{
@@ -62,7 +62,7 @@ export const useLabelColumns = () => {
             table={table}
             schema={editLabelSchema.shape.description}
             updateField={({ columnId, value }) =>
-              handleUpdateLabel({ columnId, value, rowIndex: row.index })
+              handleUpdateLabel(row.original.id, columnId, value)
             }
             value={cell.getValue() || ""}
             editorProps={{
@@ -85,7 +85,7 @@ export const useLabelColumns = () => {
             table={table}
             schema={editLabelSchema.shape.color}
             updateField={({ columnId, value }) =>
-              handleUpdateLabel({ columnId, value, rowIndex: row.index })
+              handleUpdateLabel(row.original.id, columnId, value)
             }
             value={cell.getValue()}
           />
@@ -106,8 +106,10 @@ export const useLabelColumns = () => {
                     label: "删除",
                     icon: Trash2,
                     className: "text-error/70!",
-                    permissions: [permissions.dce.deleteLabel],
-                    handler: (label: Label) => showDeleteConfirm(label),
+                    permissions: [permissions.dce.label.delete],
+                    handler: (label: Label) => {
+                      showDeleteConfirm(label);
+                    },
                   },
                 ];
                 return <TableActions actions={actions} data={row.original} />;
@@ -116,7 +118,7 @@ export const useLabelColumns = () => {
           ]
         : []),
     ],
-    [showDeleteConfirm, handleUpdateLabel, canDelete],
+    [handleUpdateLabel, showDeleteConfirm, canDelete],
   );
 
   return { columns };

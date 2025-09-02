@@ -2,24 +2,50 @@
 
 import { useState } from "react";
 
-import type { UpdateFieldDto } from "@/components/data-table";
-import { Label } from "@/features/label";
+import type { Label } from "@/features/label/type";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useToast } from "@/hooks/use-toast";
 
-const useHook = () => {
-  const [showDialog, setShowDialog] = useState(false);
+import { updateLabelAction } from "./action";
+
+interface UseLabelProps {
+  labels: Label[];
+}
+
+const useHook = ({ labels }: UseLabelProps) => {
+  const toaster = useToast();
+  const [showCreateModal, setShowCreateModal] = useState(false);
   const [toBeDeleteLabel, setToBeDeleteLabel] = useState<Label | undefined>();
-  const handleUpdateLabel = (params: UpdateFieldDto) => {
-    // eslint-disable-next-line no-console -- TODO: 实现更新功能
-    console.log(params);
+  const handleUpdateLabel = async (
+    id: string,
+    columnId: string,
+    value: unknown,
+  ) => {
+    try {
+      const response = await updateLabelAction(id, {
+        [columnId]: value,
+      });
+      if (response.success) {
+        toaster.success("Label列表更新成功");
+      } else if (response.errors) {
+        const errorMessages = Object.values(response.errors);
+        const errorMessage = errorMessages[0] || "Label列表更新失败";
+        toaster.error(errorMessage);
+      } else {
+        toaster.error(response.message || "Label列表更新失败");
+      }
+    } catch {
+      toaster.error("更新失败，请重试");
+    }
   };
   const showDeleteConfirm = (label?: Label) => {
     setToBeDeleteLabel(label);
   };
 
   return {
-    showDialog,
-    setShowDialog,
+    labels,
+    showCreateModal,
+    setShowCreateModal,
     handleUpdateLabel,
     toBeDeleteLabel,
     setToBeDeleteLabel,

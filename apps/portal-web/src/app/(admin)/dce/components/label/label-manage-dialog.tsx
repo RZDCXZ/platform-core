@@ -1,11 +1,7 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { ControlledDataTable } from "@/components/data-table";
-import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -13,13 +9,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import type { Label } from "@/features/label";
-import { usePermission } from "@/hooks/use-permission";
-import { permissions } from "@/lib/route";
 
 import { listLabelsAction } from "./action";
-import { DeleteLabelModal } from "./delete-label";
-import { useLabelColumns } from "./label-columns";
-import { useLabel } from "./use-label";
+import { LabelTable } from "./label-table";
+import { LabelProvider } from "./use-label";
 
 interface LabelManageDialogProps {
   open: boolean;
@@ -33,15 +26,10 @@ export function LabelManageDialog({
   const [labels, setLabels] = useState<Label[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const { hasPermission: canEdit } = usePermission({
-    requiredPermissions: [permissions.dce.edit],
-  });
-  const { toBeDeleteLabel, setToBeDeleteLabel } = useLabel();
-  const { columns } = useLabelColumns();
   const fetchLabels = async () => {
     setLoading(true);
     try {
-      const result = await listLabelsAction({});
+      const result = await listLabelsAction({ sort: "-createAt" });
       if (result.success && result.data) {
         setLabels(result.data);
       }
@@ -52,18 +40,15 @@ export function LabelManageDialog({
     }
   };
 
+  const handleRefresh = () => {
+    fetchLabels();
+  };
+
   useEffect(() => {
     if (open && labels.length === 0) {
       fetchLabels();
     }
   }, [open, labels.length]);
-
-  const handleClose = (shouldRefresh = false) => {
-    setToBeDeleteLabel(undefined);
-    if (shouldRefresh) {
-      fetchLabels(); // 只在删除成功时刷新
-    }
-  };
 
   return (
     <>
@@ -75,36 +60,15 @@ export function LabelManageDialog({
             </DialogTitle>
           </DialogHeader>
 
-          <div className="flex justify-start">
-            <PermissionGuard requiredPermissions={[permissions.dce.create]}>
-              <Button
-                variant="outline"
-                size="sm"
-                className="m-4 text-xs font-normal"
-                onClick={() => {}}
-              >
-                <Plus />
-                新增label
-              </Button>
-            </PermissionGuard>
-          </div>
-          <div className="flex-1 overflow-x-auto overflow-y-hidden">
-            <ControlledDataTable
-              data={labels}
-              columns={columns}
-              showPagination={false}
-              tableScroll={true}
-              context={{ disableEdit: !canEdit }}
+          <LabelProvider labels={labels}>
+            <LabelTable
+              labels={labels}
               loading={loading}
+              onRefresh={handleRefresh}
             />
-          </div>
+          </LabelProvider>
         </DialogContent>
       </Dialog>
-      <DeleteLabelModal
-        label={toBeDeleteLabel}
-        onClose={() => handleClose(false)}
-        onDeleteSuccess={() => handleClose(true)}
-      />
     </>
   );
 }

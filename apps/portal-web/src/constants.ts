@@ -22,6 +22,10 @@ export const resourceLabelErrCodes: Record<string, string> = {
   DUPLICATE_PARTNER_KEY: "标签 key 重复",
 };
 
+export const labelErrCodes: Record<string, string> = {
+  DUPLICATE_NAME: "Label名不可重复",
+};
+
 export const userErrCodes: Record<string, string> = {
   WEAK_PASSWORD_PASSWORD: "密码不符合规则",
   WEAK_PASSWORD_NEW_PASSWORD: "密码不符合规则",

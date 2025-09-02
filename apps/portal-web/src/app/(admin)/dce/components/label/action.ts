@@ -1,9 +1,21 @@
 "use server";
 
-import { deleteLabel, listLabels } from "@/features/label";
-import type { ListLabelQuery } from "@/features/label";
+import { revalidatePath } from "next/cache";
+
+import { labelErrCodes } from "@/constants";
+import {
+  listLabels,
+  createLabel,
+  updateLabel,
+  deleteLabel,
+} from "@/features/label";
+import type {
+  ListLabelQuery,
+  CreateLabelDto,
+  UpdateLabelDto,
+} from "@/features/label";
 import { makeAction } from "@/lib/action";
-import { permissions } from "@/lib/route";
+import { permissions, routes } from "@/lib/route";
 
 export const listLabelsAction = makeAction(
   async (query: ListLabelQuery = {}) => {
@@ -13,16 +25,42 @@ export const listLabelsAction = makeAction(
     });
     return res.result;
   },
-  { permission: { requiredPermissions: [permissions.dce.view] } },
+  { permission: { requiredPermissions: [permissions.dce.label.view] } },
+);
+
+export const createLabelAction = makeAction(
+  async (label: CreateLabelDto) => {
+    const res = await createLabel(label);
+    revalidatePath(routes.apps.dce.index.path, "layout");
+    return res;
+  },
+  {
+    permission: { requiredPermissions: [permissions.dce.label.create] },
+    customErrorCodes: labelErrCodes,
+  },
+);
+
+export const updateLabelAction = makeAction(
+  async (id: string, label: UpdateLabelDto) => {
+    const res = await updateLabel(id, label);
+    revalidatePath(routes.apps.dce.index.path, "layout");
+    return res;
+  },
+  {
+    permission: { requiredPermissions: [permissions.dce.label.edit] },
+    customErrorCodes: labelErrCodes,
+  },
 );
 
 export const deleteLabelAction = makeAction(
   async (id: string) => {
     await deleteLabel(id);
+    revalidatePath(routes.apps.dce.index.path, "layout");
+    return { success: true };
   },
   {
     permission: {
-      requiredPermissions: [permissions.dce.deleteLabel],
+      requiredPermissions: [permissions.dce.label.delete],
     },
   },
 );

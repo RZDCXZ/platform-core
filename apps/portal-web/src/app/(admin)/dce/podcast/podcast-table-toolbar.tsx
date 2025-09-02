@@ -37,7 +37,7 @@ export function PodcastTableToolbar({ pagination }: PodcastTableToolbarProps) {
             新增播客
           </Button>
         </PermissionGuard>
-        <PermissionGuard requiredPermissions={[permissions.dce.view]}>
+        <PermissionGuard requiredPermissions={[permissions.dce.label.view]}>
           <Button
             className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
             onClick={() => {

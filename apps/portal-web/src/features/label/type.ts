@@ -28,3 +28,15 @@ export interface Label {
   createBy?: string;
   updateBy?: string;
 }
+
+export interface CreateLabelDto {
+  name: string;
+  color: string;
+  description?: string;
+}
+
+export interface UpdateLabelDto {
+  name?: string;
+  color?: string;
+  description?: string;
+}

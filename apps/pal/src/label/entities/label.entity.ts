@@ -14,7 +14,7 @@ export class LabelDoc {
   @IsNotEmpty()
   @IsString()
   @ApiProperty({ type: String, description: "标签名称", required: true })
-  @Prop()
+  @Prop({ unique: true })
   name!: string;
 
   /**
