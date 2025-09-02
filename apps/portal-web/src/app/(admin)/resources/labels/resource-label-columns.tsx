@@ -84,7 +84,6 @@ export const useResourceLabelColumns = () => {
           ]}
           renderType="tag"
           preferredWidth={480}
-          className="dark:bg-white dark:p-1"
         />
       ),
     }),

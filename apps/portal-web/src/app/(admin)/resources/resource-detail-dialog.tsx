@@ -105,7 +105,7 @@ function ResourceDetailDialog({
             <Description>
               <DescriptionContent>
                 <DescriptionItem label="标签">
-                  <div className="flex flex-wrap gap-2 dark:bg-white dark:p-1">
+                  <div className="flex flex-wrap gap-2">
                     {resource.labels?.length ? (
                       resource.labels.map((label, index) => (
                         <Badge
