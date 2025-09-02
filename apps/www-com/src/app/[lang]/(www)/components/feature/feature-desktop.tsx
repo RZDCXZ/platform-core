@@ -1,0 +1,147 @@
+"use client";
+
+import { t } from "@lingui/macro";
+import Image from "next/image";
+
+import { useEffect, useState } from "react";
+import MagicWords from "src/components/magic-words";
+import { useWindowSizeContext } from "src/contexts";
+
+import { FeatureCard } from "./feature-card";
+
+interface HomeFeatureWithWebProps {
+  lang: string;
+  imageUrls?: string[];
+}
+
+export function HomeFeatureWithWeb({
+  lang,
+  imageUrls,
+}: HomeFeatureWithWebProps) {
+  const { scale } = useWindowSizeContext();
+  const [lastHeight, setLastHeight] = useState(860);
+  useEffect(() => {
+    setLastHeight(860 * (scale || 1));
+  }, [scale]);
+  return (
+    <div className="customDesktop:block hidden mt-[180px]"
+      style={{ height: `calc(${lastHeight}px)` }}>
+      <div className="size-full overflow-x-hidden">
+        <div
+          className="flex size-full flex-col items-center justify-start"
+          style={{ scale, transformOrigin: "top" }}
+        >
+          {lang === "en" ? (
+            <>
+              <MagicWords
+                className="flex items-center justify-center font-bold"
+                delay={0.05}
+                fontSize={54}
+                fromColor="black"
+                lineHeight={66}
+                text="与你一同"
+              />
+              <MagicWords
+                className="mb-12 flex items-center justify-center font-bold"
+                delay={0.05}
+                fontSize={54}
+                fromColor="black"
+                lineHeight={66}
+                text="踏上这场 AI 奇旅"
+                totalDelay={0.9}
+              />
+            </>
+          ) : (
+            <MagicWords
+              className="mb-12 flex flex-wrap items-center justify-center font-bold"
+              delay={0.05}
+              fontSize={54}
+              fromColor="black"
+              lineHeight={66}
+              text="与你一同踏上这场 AI 奇旅"
+            />
+          )}
+
+          <div className="flex w-full items-center justify-center">
+            <div className="w-24" />
+            <div className="flex h-[640px] w-full items-center justify-center space-x-6">
+              <div className="h-[640px] w-[384px] shrink-0">
+                <div className="flex size-full flex-col items-center justify-between">
+                  <div className="h-[232px] w-[384px]">
+                    <FeatureCard
+                      lang={lang}
+                      context={t`地球的伙伴，\n光之奇旅即刻程！\n一起探索和平与正义\n的力量吧！`}
+                      backgroundColorClass="bg-[#FCF0B9]"
+                      textColorClass="text-[#AC5F3B]"
+                      textPositionClass={
+                        lang === "zh"
+                          ? "leading-[18px] -right-[4%] top-1/2 w-[56.25%] -translate-y-12 text-[14px]"
+                          : "right-[8%] top-1/2 w-[56.25%] -translate-y-16"
+                      }
+                      imagePositionClass="absolute -left-[22%] bottom-0"
+                      imageSrc="/assets/home-feature/einstein.gif"
+                      iconSrc="/assets/home-feature/comet.svg"
+                    />
+                  </div>
+                  <div className="group size-[384px] overflow-hidden rounded-[20px]">
+                    <Image
+                      alt="bg2"
+                      className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
+                      height={384}
+                      src={imageUrls?.[0] || "/assets/video-cover-2.png"}
+                      width={384}
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="group h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px]">
+                <Image
+                  alt="bg1"
+                  className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
+                  height={640}
+                  src={imageUrls?.[1] || "/assets/video-cover-1.png"}
+                  width={384}
+                />
+              </div>
+              <div className="group h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px]">
+                <Image
+                  alt="bg5"
+                  className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
+                  height={640}
+                  src={imageUrls?.[2] || "/assets/video-cover-5.png"}
+                  width={384}
+                />
+              </div>
+              <div className="h-[640px] w-[384px] shrink-0">
+                <div className="flex size-full flex-col items-center justify-between">
+                  <div className="group size-[384px] overflow-hidden rounded-[20px]">
+                    <Image
+                      alt="bg3"
+                      className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
+                      height={384}
+                      src={imageUrls?.[3] || "/assets/video-cover-3.png"}
+                      width={384}
+                    />
+                  </div>
+                  <div className="h-[232px] w-[384px]">
+                    <FeatureCard
+                      lang={lang}
+                      context={t`我会守护你的\n每一个奇思妙想， \n来我的发明空间\n见证超多妙趣脑洞！`}
+                      backgroundColorClass="bg-[#C9E5FF]"
+                      textColorClass="text-[#007FBF]"
+                      textPositionClass="absolute left-[12%] top-1/2 w-[56.25%] -translate-y-[72px]"
+                      imagePositionClass="absolute -right-[20%] bottom-0"
+                      imageSrc="/assets/home-feature/monkey.gif"
+                      imageTransformClass="-scale-x-100"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="w-24" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

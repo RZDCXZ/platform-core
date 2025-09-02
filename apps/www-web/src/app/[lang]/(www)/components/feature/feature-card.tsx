@@ -1,0 +1,123 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+
+interface FeatureCardProps {
+  lang: string;
+  context: string;
+  backgroundColorClass: string;
+  textColorClass: string;
+  textPositionClass: string;
+  imagePositionClass: string;
+  imageSrc: string;
+  imageTransformClass?: string;
+  iconSrc?: string;
+}
+
+interface ContextProps {
+  context: string;
+  lang: string;
+  hover: boolean;
+}
+
+function Context({ context, lang = "en", hover }: ContextProps) {
+  const [displayedText, setDisplayedText] = useState(context);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isMoving, setIsMoving] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (currentIndex < context.length && isMoving) {
+        setDisplayedText((prevText) => prevText + context[currentIndex]);
+        setCurrentIndex((prevIndex) => prevIndex + 1);
+      } else {
+        clearInterval(interval);
+      }
+    }, 100); // 每100毫秒显示一个字符
+
+    return () => {
+      clearInterval(interval);
+    }; // 清除interval以防止内存泄漏
+  }, [context, currentIndex, isMoving]);
+
+  useEffect(() => {
+    if (hover) {
+      setIsMoving(false);
+      setDisplayedText("");
+      setCurrentIndex(0);
+      setIsMoving(true);
+    }
+  }, [hover]);
+
+  return (
+    <div className="size-full">
+      <p
+        className={`text-[150%] ${lang === "en" ? "italic" : ""} whitespace-pre-line text-start leading-[150%]`}
+      >
+        {displayedText}
+      </p>
+    </div>
+  );
+}
+
+export function FeatureCard({
+  lang,
+  context,
+  backgroundColorClass,
+  textColorClass,
+  textPositionClass,
+  imagePositionClass,
+  imageSrc,
+  imageTransformClass,
+  iconSrc,
+}: FeatureCardProps) {
+  const [isHover, setIsHover] = useState(false);
+
+  return (
+    <div
+      className="relative size-full"
+      onMouseEnter={() => setIsHover(true)}
+      onMouseLeave={() => setIsHover(false)}
+    >
+      <div className={`absolute inset-0 z-0 rounded-[20px] ${backgroundColorClass}`} />
+
+      {/* Icon (optional) */}
+      {iconSrc && (
+        <div className={"absolute right-[10%] top-0 aspect-square w-[30%] -translate-y-1/2"}>
+          <Image
+            alt="quote"
+            className="size-full"
+            height={68}
+            src={iconSrc as string}
+            width={68}
+          />
+        </div>
+      )}
+
+      {/* Text Content */}
+      <div className={`absolute z-10 ${textColorClass} ${textPositionClass}`}>
+        <Context
+          context={context}
+          hover={isHover}
+          lang={lang}
+        />
+      </div>
+
+      {/* Character Image */}
+      <div className={`aspect-5/4 ${imagePositionClass} z-10 h-[90%] overflow-hidden`}>
+        <div className={`absolute left-0 top-0 h-[140%] w-full ${imageTransformClass || ""}`}>
+          <Image
+            alt="feature-image"
+            fill
+            src={imageSrc}
+            style={{
+              objectFit: "cover",
+              objectPosition: "center",
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

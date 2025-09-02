@@ -4,10 +4,10 @@ import {
   HomeApplicationWithMobile,
   HomeCommentWithMobile,
   HomeCommentWithWeb,
+  HomeFeatureWithMobile,
+  HomeFeatureWithWeb,
   HomeHero,
   HomeHeroWithMobile,
-  HomeIntroductory,
-  HomeIntroductoryWithMobile,
   HomeSubscribe,
   HomeSubscribeWithMobile,
   HomeSubstriptionDialog,
@@ -196,8 +196,14 @@ export default async function IndexPage(props: IndexPageProps) {
       <HomeHero lang={lang} videoUrl={mergeHomePage.hero.videoUrl} />
       <HomeHeroWithMobile lang={lang} videoUrl={mergeHomePage.hero.videoUrl} />
 
-      <HomeIntroductory feature={mergeHomePage.feature} lang={lang} />
-      <HomeIntroductoryWithMobile feature={mergeHomePage.feature} lang={lang} />
+      <HomeFeatureWithWeb
+        imageUrls={mergeHomePage.feature?.imageWebUrls}
+        lang={lang}
+      />
+      <HomeFeatureWithMobile
+        imageUrls={mergeHomePage.feature?.imageMobileUrls}
+        lang={lang}
+      />
 
       <HomeApplication app={mergeHomePage.app} lang={lang} />
       <HomeApplicationWithMobile app={mergeHomePage.app} lang={lang} />

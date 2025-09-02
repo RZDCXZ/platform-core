@@ -23,7 +23,7 @@ msgstr "(GMT+8) Monday to Friday, 10:00-18:30"
 msgid "108 KENG LEE ROAD #03-01 KENG LEE VIEW SINGAPORE"
 msgstr "108 KENG LEE ROAD #03-01 KENG LEE VIEW SINGAPORE"
 
-#: src/components/home-banners/application/index.tsx:109
+#: src/app/[lang]/(www)/components/application/index.tsx:109
 msgid ""
 "Haivivi Pal 应用中拥有许多用户创造出的经典角色，\n"
 " 每个被创建的角色都有着独特的个性，\n"
@@ -41,11 +41,11 @@ msgstr ""
 msgid "Haivivi 跃然创新 - 官方网站"
 msgstr "Haivivi Offical"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:165
-#: src/components/home-banners/subscription-dialog/index.tsx:263
-#: src/components/home-banners/subscribe/index.tsx:59
-#: src/components/home-banners/subscribe/index.tsx:157
-#: src/components/home-banners/subscribe/index.tsx:166
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:165
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:263
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:59
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:157
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:166
 msgid "交个朋友吧!"
 msgstr "Let’s be friends!"
 
@@ -94,13 +94,13 @@ msgstr "About us"
 msgid "关于我们 - Haivivi 跃然创新"
 msgstr "About US - Haivivi Official"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:227
-#: src/components/home-banners/subscription-dialog/index.tsx:329
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:227
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:329
 msgid "关闭"
 msgstr "Close"
 
-#: src/components/home-banners/application/index.tsx:116
-#: src/components/home-banners/application/index.tsx:226
+#: src/app/[lang]/(www)/components/application/index.tsx:116
+#: src/app/[lang]/(www)/components/application/index.tsx:226
 msgid "前往下载"
 msgstr "Download HAIVIVI PAL"
 
@@ -125,20 +125,6 @@ msgstr ""
 "Waving Hello to\n"
 "Every Vivid Life"
 
-#: src/components/home-banners/feature/index.tsx:129
-msgid ""
-"嗨，伙伴！\n"
-"好久不见你啦，\n"
-"让我们\n"
-"一起跳进泥坑\n"
-"玩游戏吧！"
-msgstr ""
-"Hi buddy!\n"
-"Ride my\n"
-"somersault cloud!\n"
-"Let’s see what\n"
-"lies ahead!"
-
 #: src/components/store-button.tsx:28
 msgid "在线商店"
 msgstr "STORE"
@@ -147,6 +133,18 @@ msgstr "STORE"
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:37
 msgid "地址"
 msgstr "Address"
+
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:73
+msgid ""
+"地球的伙伴，\n"
+"光之奇旅即刻程！\n"
+"一起探索和平与正义\n"
+"的力量吧！"
+msgstr ""
+"地球的伙伴，\n"
+"光之奇旅即刻程！\n"
+"一起探索和平与正义\n"
+"的力量吧！"
 
 #: src/components/application-banner/cards/index.tsx:16
 msgid "多重角色"
@@ -177,10 +175,10 @@ msgstr "Application"
 msgid "应用下载 - Haivivi 跃然创新"
 msgstr "Application - Haivivi Official"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:220
-#: src/components/home-banners/subscription-dialog/index.tsx:322
-#: src/components/home-banners/subscribe/index.tsx:101
-#: src/components/home-banners/subscribe/index.tsx:218
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:220
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:322
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:101
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:218
 msgid "感谢你对 Haivivi 的关注和支持"
 msgstr "Thank you for your attention and support."
 
@@ -188,6 +186,18 @@ msgstr "Thank you for your attention and support."
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:56
 msgid "成为经销商"
 msgstr "Dealer Inquiries"
+
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:132
+msgid ""
+"我会守护你的\n"
+"每一个奇思妙想， \n"
+"来我的发明空间\n"
+"见证超多妙趣脑洞！"
+msgstr ""
+"我会守护你的\n"
+"每一个奇思妙想， \n"
+"来我的发明空间\n"
+"见证超多妙趣脑洞！"
 
 #: src/components/contact-us-banner/contact-us-mobile/index.tsx:102
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:110
@@ -245,20 +255,20 @@ msgstr ""
 " yet it seems to have forgotten the joy\n"
 " that companionship brings."
 
-#: src/components/home-banners/introductory/index.tsx:68
-#: src/components/home-banners/introductory/index.tsx:132
-#: src/components/home-banners/introductory/index.tsx:196
-#: src/components/home-banners/introductory/index.tsx:641
-#: src/components/home-banners/introductory/index.tsx:656
-#: src/components/home-banners/hero/index.tsx:149
-#: src/components/home-banners/hero/index.tsx:268
+#: src/app/[lang]/(www)/components/introductory/index.tsx:68
+#: src/app/[lang]/(www)/components/introductory/index.tsx:132
+#: src/app/[lang]/(www)/components/introductory/index.tsx:196
+#: src/app/[lang]/(www)/components/introductory/index.tsx:641
+#: src/app/[lang]/(www)/components/introductory/index.tsx:656
+#: src/app/[lang]/(www)/components/hero/index.tsx:149
+#: src/app/[lang]/(www)/components/hero/index.tsx:268
 msgid "立即购买"
 msgstr "Shop Now"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:171
-#: src/components/home-banners/subscription-dialog/index.tsx:266
-#: src/components/home-banners/subscribe/index.tsx:63
-#: src/components/home-banners/subscribe/index.tsx:173
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:171
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:266
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:63
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:173
 msgid "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 msgstr "Be the first to hear about exclusive HAIVIVI offers and our latest updates！"
 
@@ -279,26 +289,26 @@ msgstr ""
 "Haivivi is a toy company dedicated\n"
 "to creating new experiential products."
 
-#: src/components/home-banners/subscription-dialog/index.tsx:270
-#: src/components/home-banners/subscribe/index.tsx:37
-#: src/components/home-banners/subscribe/index.tsx:44
-#: src/components/home-banners/subscribe/index.tsx:108
-#: src/components/home-banners/subscribe/index.tsx:115
-#: src/components/home-banners/subscribe/index.tsx:179
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:270
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:37
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:44
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:108
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:115
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:179
 msgid "订阅"
 msgstr "Subscribe"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:185
-#: src/components/home-banners/subscription-dialog/index.tsx:287
-#: src/components/home-banners/subscribe/index.tsx:75
-#: src/components/home-banners/subscribe/index.tsx:192
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:185
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:287
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:75
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:192
 msgid "订阅 HAIVIVI"
 msgstr "Join HAIVIVI joyful club"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:210
-#: src/components/home-banners/subscription-dialog/index.tsx:312
-#: src/components/home-banners/subscribe/index.tsx:96
-#: src/components/home-banners/subscribe/index.tsx:213
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:210
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:312
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:96
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:213
 msgid "订阅成功"
 msgstr "Succeed!"
 
@@ -310,10 +320,10 @@ msgstr "Update on every week"
 msgid "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 msgstr "Haivivi is a toy company dedicated to creating new experiential products."
 
-#: src/components/home-banners/subscription-dialog/index.tsx:178
-#: src/components/home-banners/subscription-dialog/index.tsx:280
-#: src/components/home-banners/subscribe/index.tsx:68
-#: src/components/home-banners/subscribe/index.tsx:187
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:178
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:280
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:68
+#: src/app/[lang]/(www)/components/subscribe/index.tsx:187
 msgid "输入你的 Email"
 msgstr "Enter your email"
 
@@ -361,11 +371,3 @@ msgstr "Privacy Policy"
 #: src/components/application-banner/cards/index.tsx:21
 msgid "随时关注情绪健康"
 msgstr "Diverse dialogue experiences"
-
-#: src/components/home-banners/feature/index.tsx:92
-msgid ""
-"黑洞呀，就像一\n"
-"个超级吸尘器，\n"
-"能够吸入其附近\n"
-"的任何东西！"
-msgstr "A black hole is like a super vacuum cleaner, capable of sucking up anything in its vicinity!"

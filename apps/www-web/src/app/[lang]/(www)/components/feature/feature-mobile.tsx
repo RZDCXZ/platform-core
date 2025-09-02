@@ -1,0 +1,110 @@
+"use client";
+
+import Autoplay from "embla-carousel-autoplay";
+import useEmblaCarousel from "embla-carousel-react";
+import Image from "next/image";
+import MagicWords from "src/components/magic-words";
+
+import { useDotButton } from "../comment/embla-carousel-dot-buttons";
+
+interface HomeFeatureWithMobileProps {
+  lang: string;
+  imageUrls?: string[];
+}
+
+export function HomeFeatureWithMobile({
+  lang,
+  imageUrls,
+}: HomeFeatureWithMobileProps) {
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    { loop: true, align: "center" },
+    [Autoplay({ playOnInit: true, delay: 3000 })],
+  );
+  const { selectedIndex, scrollSnaps } = useDotButton(emblaApi);
+
+  return (
+    <div className="custom-em customMobile:block relative hidden size-full overflow-hidden mt-16 mb-17">
+      <div className="mb-6 flex w-full flex-col justify-center">
+        {lang === "en" ? (
+          <>
+            <MagicWords
+              className="flex items-center justify-center font-bold"
+              delay={0.05}
+              fontSize={1.2}
+              fromColor="black"
+              lineHeight={1.5}
+              text="与你一同"
+              unit="em"
+            />
+            <MagicWords
+              className="flex items-center justify-center font-bold"
+              delay={0.05}
+              fontSize={1.2}
+              fromColor="black"
+              lineHeight={1.5}
+              text="踏上这场 AI 奇旅"
+              totalDelay={0.9}
+              unit="em"
+            />
+          </>
+        ) : (
+          <>
+            <MagicWords
+              className="flex flex-wrap items-center justify-center font-bold"
+              delay={0.05}
+              fontSize={30}
+              fromColor="black"
+              lineHeight={40}
+              text="与你一同"
+            />
+            <MagicWords
+              className="flex flex-wrap items-center justify-center font-bold"
+              delay={0.05}
+              fontSize={30}
+              fromColor="black"
+              lineHeight={40}
+              text="踏上这场 AI 奇旅"
+              totalDelay={0.4}
+            />
+          </>
+        )}
+      </div>
+      <section className="embla">
+        <div className="embla__viewport overflow-hidden" ref={emblaRef}>
+          <div
+            className={`embla__container flex w-full ${lang === "en" ? "font-poppins" : "font-noto"}`}
+          >
+            {(imageUrls || [
+              "/assets/mobile-home/feature-1.png",
+              "/assets/mobile-home/feature-2.png",
+              "/assets/mobile-home/feature-3.png",
+              "/assets/mobile-home/feature-4.png"
+            ]).map((imageUrl, index) => (
+              <div
+                className="embla_slide relative h-[21em] w-[18em] min-w-0 flex-none"
+                key={index}
+              >
+                <Image
+                  alt={`feature-${index + 1}`}
+                  className="rounded-[0.8em] p-[0.5em]"
+                  fill
+                  src={imageUrl}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="embla__controls">
+          <div className="embla__dots">
+            {scrollSnaps.map((_, index) => (
+              <div
+                className={`embla__dot ${index === selectedIndex ? "embla__dot--selected rounded-lg!" : ""}`}
+                key={`${index + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
