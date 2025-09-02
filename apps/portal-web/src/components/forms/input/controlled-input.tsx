@@ -29,15 +29,25 @@ export function ControlledInput(props: ControlledInputProps) {
     classNames,
     value = "", // 保证 value 是 string，避免 undefined
     onChange,
+    onBlur: externalOnBlur,
     disabled,
     "aria-invalid": ariaInvalid,
     ...rest
   } = props;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // 自动去除前后空格
-    e.target.value = e.target.value.trim();
     onChange?.(e);
+  };
+
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    // 失去焦点时自动去除前后空格
+    const trimmedValue = e.target.value.trim();
+    if (trimmedValue !== e.target.value) {
+      e.target.value = trimmedValue;
+      onChange?.(e);
+    }
+    // 调用外部传入的 onBlur 事件
+    externalOnBlur?.(e);
   };
 
   const handleClear = (e: React.MouseEvent) => {
@@ -66,14 +76,15 @@ export function ControlledInput(props: ControlledInputProps) {
         <span className="text-muted-foreground mr-2">{prefix}</span>
       ) : null}
       <Input
+        {...rest}
         value={value}
         onChange={handleChange}
+        onBlur={handleBlur}
         disabled={disabled}
         className={cn(
           "outline-hidden placeholder:text-placeholder! flex-1 border-0 p-0 shadow-none focus-visible:ring-0",
           classNames?.input,
         )}
-        {...rest}
       />
       {allowClear && !!value && !disabled ? (
         <button

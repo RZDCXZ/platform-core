@@ -46,13 +46,14 @@ export function FormTextarea<T extends FieldValues>({
             <Textarea
               {...textareaProps}
               {...field}
-              // 使用 onBlur 而不是 onChange, 避免输入不了空格
               onBlur={(e) => {
                 // 失去焦点时自动去除前后空格，但保留换行符
-                e.target.value = e.target.value
+                const trimmedValue = e.target.value
                   .replace(/^[ \t]+/, "")
                   .replace(/[ \t]+$/, "");
-                field.onChange(e);
+                if (trimmedValue !== e.target.value) {
+                  field.onChange(trimmedValue);
+                }
                 field.onBlur();
               }}
             />

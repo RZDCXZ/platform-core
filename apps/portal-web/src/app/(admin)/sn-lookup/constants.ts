@@ -12,4 +12,4 @@ export const SORTING_ASC: SortingState = [
     desc: false,
   },
 ];
-export const PAGE_SIZE = 10;
+export const PAGE_SIZE = 20;

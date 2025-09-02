@@ -55,8 +55,9 @@ export function DeleteCharacterModal({
             确认删除
           </AlertDialogTitle>
         </AlertDialogHeader>
-        <AlertDialogDescription className="text-foreground/100 border-b-[0.5px] border-[#2222220D] p-5">
-          您即将删除角色 <b>{character?.name}</b>。您确定要继续吗？
+        <AlertDialogDescription className="text-foreground/100 break-all border-b-[0.5px] border-[#2222220D] p-5">
+          您即将删除角色 <b>{character?.name}</b>
+          。您确定要继续吗？
         </AlertDialogDescription>
         <AlertDialogFooter className="gap-3 px-5 py-3">
           <AlertDialogAction

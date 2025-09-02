@@ -393,9 +393,10 @@ export function ControlledCombobox({
               placeholder="搜索选项..."
               className="placeholder:text-muted-foreground!"
               value={searchValue}
-              onValueChange={(inputValue) => {
-                // 自动去除前后空格
-                setSearchValue(inputValue.trim());
+              onValueChange={setSearchValue}
+              onBlur={() => {
+                // 失去焦点时自动去除前后空格
+                setSearchValue(searchValue.trim());
               }}
             />
           ) : null}

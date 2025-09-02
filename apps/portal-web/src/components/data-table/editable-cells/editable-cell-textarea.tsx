@@ -104,7 +104,7 @@ export function EditableCellTextarea({
                 <DialogHeader>
                   <DialogTitle>{title}</DialogTitle>
                 </DialogHeader>
-                <div className="whitespace-pre-line">{value}</div>
+                <div className="whitespace-pre-line break-words">{value}</div>
               </DialogContent>
             </Dialog>
             {!disableEdit && (
@@ -154,7 +154,10 @@ export function EditableCellTextarea({
               className,
             )}
             onChange={(e) => {
-              // 自动去除前后空格，但保留换行符
+              setValue(e.target.value);
+            }}
+            onBlur={(e) => {
+              // 失去焦点时自动去除前后空格，但保留换行符
               const trimmedValue = e.target.value
                 .replace(/^[ \t]+/, "")
                 .replace(/[ \t]+$/, "");

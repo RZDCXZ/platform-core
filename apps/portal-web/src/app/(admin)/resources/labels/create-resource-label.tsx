@@ -36,7 +36,7 @@ export function CreateResourceLabel() {
       name: "",
       key: "",
       description: "",
-      color: "#171717",
+      color: "#8c8c8c",
       partnerId: partnerId || "",
     },
   });
