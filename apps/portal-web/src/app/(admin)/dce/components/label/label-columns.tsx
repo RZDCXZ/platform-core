@@ -20,10 +20,10 @@ import { useLabel } from "./use-label";
 const columnHelper = createColumnHelper<Label>();
 
 export const useLabelColumns = () => {
-  const { handleUpdateLabel } = useLabel();
+  const { handleUpdateLabel, showDeleteConfirm } = useLabel();
 
   const { hasPermission: canDelete } = usePermission({
-    requiredPermissions: [permissions.dce.delete],
+    requiredPermissions: [permissions.dce.deleteLabel],
   });
 
   const columns = useMemo(
@@ -106,10 +106,8 @@ export const useLabelColumns = () => {
                     label: "删除",
                     icon: Trash2,
                     className: "text-error/70!",
-                    permissions: [permissions.dce.delete],
-                    handler: (_label: Label) => {
-                      // TODO: 实现删除功能
-                    },
+                    permissions: [permissions.dce.deleteLabel],
+                    handler: (label: Label) => showDeleteConfirm(label),
                   },
                 ];
                 return <TableActions actions={actions} data={row.original} />;
@@ -118,7 +116,7 @@ export const useLabelColumns = () => {
           ]
         : []),
     ],
-    [handleUpdateLabel, canDelete],
+    [showDeleteConfirm, handleUpdateLabel, canDelete],
   );
 
   return { columns };

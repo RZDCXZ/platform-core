@@ -22,3 +22,12 @@ export async function listLabels(
     total: _total !== null ? Number(_total) : 0,
   };
 }
+
+export async function deleteLabel(id: string): Promise<void> {
+  const res = await pal.deleteLabel({
+    path: {
+      labelId: id,
+    },
+  });
+  return res.data;
+}

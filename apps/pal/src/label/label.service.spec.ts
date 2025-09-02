@@ -1,8 +1,21 @@
+import { EventEmitter2 } from "@nestjs/event-emitter";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { connect, Connection, Model } from "mongoose";
 
+import { CharacterService } from "src/character/character.service";
+import {
+  Character,
+  CharacterSchema,
+} from "src/character/entities/character.entity";
+import {
+  ChatTopic,
+  ChatTopicSchema,
+} from "src/chat-topic/entities/chat-topic.entity";
 import { settings } from "src/config";
+import { Podcast, PodcastSchema } from "src/podcast";
+import { Voice, VoiceSchema } from "src/voice/entities/voice.entity";
+import { VoiceService } from "src/voice/voice.service";
 
 import { CreateLabelDto } from "./dto/create-label.dto";
 import { Label, LabelSchema } from "./entities/label.entity";
@@ -19,11 +32,25 @@ describe("LabelService", () => {
   let labelService: LabelService;
   let mongoConnection: Connection;
   let labelModel: Model<Label>;
+  let characterModel: Model<Character>;
+  let voiceModel: Model<Voice>;
+  let podcastModel: Model<Podcast>;
+  let chatTopicModel: Model<ChatTopic>;
+  let eventEmitter: EventEmitter2;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
     labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
-
+    characterModel = mongoConnection.model<Character>(
+      Character.name,
+      CharacterSchema,
+    );
+    voiceModel = mongoConnection.model<Voice>(Voice.name, VoiceSchema);
+    podcastModel = mongoConnection.model<Podcast>(Podcast.name, PodcastSchema);
+    chatTopicModel = mongoConnection.model<ChatTopic>(
+      ChatTopic.name,
+      ChatTopicSchema,
+    );
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         LabelService,
@@ -31,10 +58,33 @@ describe("LabelService", () => {
           provide: getModelToken(Label.name),
           useValue: labelModel,
         },
+        CharacterService,
+        {
+          provide: getModelToken(Character.name),
+          useValue: characterModel,
+        },
+        VoiceService,
+        {
+          provide: getModelToken(Voice.name),
+          useValue: voiceModel,
+        },
+        {
+          provide: getModelToken(ChatTopic.name),
+          useValue: chatTopicModel,
+        },
+        {
+          provide: getModelToken(Podcast.name),
+          useValue: podcastModel,
+        },
+        {
+          provide: EventEmitter2,
+          useValue: new EventEmitter2(),
+        },
       ],
     }).compile();
 
     labelService = module.get<LabelService>(LabelService);
+    eventEmitter = module.get<EventEmitter2>(EventEmitter2);
   });
 
   afterAll(async () => {
@@ -53,6 +103,10 @@ describe("LabelService", () => {
 
   it("should be defined", () => {
     expect(labelService).toBeDefined();
+    expect(characterModel).toBeDefined();
+    expect(voiceModel).toBeDefined();
+    expect(podcastModel).toBeDefined();
+    expect(chatTopicModel).toBeDefined();
   });
 
   it("should connect to mongo", () => {

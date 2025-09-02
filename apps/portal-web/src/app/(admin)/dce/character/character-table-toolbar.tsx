@@ -2,6 +2,7 @@
 
 import { type Table } from "@tanstack/react-table";
 import { Plus, Tag } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { LabelManageDialog } from "@/app/(admin)/dce/components/label";
@@ -20,9 +21,15 @@ interface CharacterTableToolbarProps {
 export function CharacterTableToolbar({
   pagination,
 }: CharacterTableToolbarProps) {
+  const router = useRouter();
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showLabelDialog, setShowLabelDialog] = useState(false);
-
+  const handleLabelDialogChange = (open: boolean) => {
+    setShowLabelDialog(open);
+    if (!open) {
+      router.refresh();
+    }
+  };
   return (
     <div className="bg-card border-border-table flex flex-none flex-col border-b-[0.5px]">
       <div className="flex justify-start gap-3 p-4">
@@ -62,7 +69,7 @@ export function CharacterTableToolbar({
 
       <LabelManageDialog
         open={showLabelDialog}
-        onOpenChange={setShowLabelDialog}
+        onOpenChange={handleLabelDialogChange}
       />
     </div>
   );
