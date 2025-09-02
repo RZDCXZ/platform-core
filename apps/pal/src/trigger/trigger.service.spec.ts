@@ -14,6 +14,7 @@ import { CreateCharacterDto } from "src/character/dto/create-character.dto";
 import { ChatTopic, ChatTopicSchema, ChatTopicService } from "src/chat-topic";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
+import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { Tag, TagSchema, TagService } from "src/tag";
 import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 import { Voice, VoiceSchema, VoiceService } from "src/voice";
@@ -52,6 +53,7 @@ describe("TriggerService", () => {
   let tunedLLMModel: Model<TunedLLM>;
   let tagModel: Model<Tag>;
   let chatTopicModel: Model<ChatTopic>;
+  let labelModel: Model<Label>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -70,6 +72,7 @@ describe("TriggerService", () => {
       ChatTopic.name,
       ChatTopicSchema,
     );
+    labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
 
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
@@ -103,6 +106,10 @@ describe("TriggerService", () => {
         {
           provide: getModelToken(ChatTopic.name),
           useValue: chatTopicModel,
+        },
+        {
+          provide: getModelToken(Label.name),
+          useValue: labelModel,
         },
       ],
     }).compile();

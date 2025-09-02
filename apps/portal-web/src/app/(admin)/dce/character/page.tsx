@@ -1,5 +1,6 @@
 import { isArray } from "lodash";
 
+import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
 import { PageTitle } from "@/components/page-title";
 import { settings } from "@/config";
 import { type ListCharactersQuery } from "@/features/character";
@@ -45,6 +46,7 @@ export default async function InfoPage(props: {
   const searchParams = await props.searchParams;
 
   const tags = (await listAllTags({})).data ?? [];
+  const labels = (await listLabelsAction({sort: "-createAt"})).data ?? [];
   const voices = (await listAllVoices({})).data ?? [];
   const tunedLlms = (await listAllTunedLlm({})).data ?? [];
 
@@ -77,6 +79,7 @@ export default async function InfoPage(props: {
             : searchParams.sort
         }
         tags={tags}
+        labels={labels}
         total={characterRes.data?.total || 0}
         tunedLlms={tunedLlms}
         voices={voices}

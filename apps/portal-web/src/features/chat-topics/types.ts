@@ -1,6 +1,7 @@
 import type { AccessPolicy } from "@/features/access-policy";
 import { type ListCharactersQuery } from "@/features/character";
 import { ShelfStatus } from "@/features/common/shelf";
+import { Label } from "@/features/label";
 
 export interface TunedLLM {
   secrets: string;
@@ -47,6 +48,7 @@ export interface ChatTopic {
   mediaAssets?: ChatTopicMediaAssets;
   themeColor?: string;
   triggerCount?: number;
+  labels?: Label[];
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -72,6 +74,7 @@ export interface CreateChatTopicDto {
   description?: string;
   virtualDeviceCount?: number;
   prompt?: string;
+  labelIds?: string[];
 }
 export interface UpdateChatTopicDto {
   avatarUrl?: string;
@@ -82,6 +85,7 @@ export interface UpdateChatTopicDto {
   virtualDeviceCount?: number;
   prompt?: string;
   tunedLLMId?: string;
+  labelIds?: string[];
 }
 export interface ListChatTopicWithAccessPolicyQuery extends ListChatTopicQuery {
   scope?: string[];

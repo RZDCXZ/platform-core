@@ -32,6 +32,7 @@ export const usePodcastColumns = () => {
     handleDeletePodcast,
     handleShowShelfDrawer,
     tunedLlmOptions,
+    labelOptions,
   } = usePodcast();
 
   const { hasPermission: canEdit } = usePermission({
@@ -124,6 +125,38 @@ export const usePodcastColumns = () => {
             }),
           ]
         : []),
+      columnHelper.accessor("labels", {
+        id: "labels",
+        header: "Label",
+        size: 400,
+        meta: { tabs: ["base-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="labelIds"
+            editorProps={{
+              options: labelOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择label",
+              searchAble: true,
+            }}
+            dataFieldName="labels"
+            rowIndex={row.index}
+            schema={editPodcastSchema.shape.labelIds}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, value)
+            }
+            value={row.original.labels?.map((label) => label.id) || []}
+            valueTransformForTable={(value: unknown) => {
+              if (Array.isArray(value)) {
+                return value.map((id: unknown) => ({ id }));
+              }
+              return value;
+            }}
+          />
+        ),
+      }),
       columnHelper.accessor("settings", {
         id: "open-time",
         header: "开放时间",
@@ -262,7 +295,7 @@ export const usePodcastColumns = () => {
       }),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intended
-    [tunedLlmOptions, canEdit],
+    [tunedLlmOptions, labelOptions, canEdit],
   );
 
   const columnVisibility = useMemo(() => {

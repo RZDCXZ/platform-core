@@ -21,7 +21,7 @@ import { VoiceDoc } from "../entities/voice.entity";
 
 const sortParams = getSortParams(VoiceDoc);
 export class ListVoiceQuery extends IntersectionType(
-  PickType(UpdateVoiceDto, ["name", "ttsModelId", "voicer"] as const),
+  PickType(UpdateVoiceDto, ["name", "ttsModelId", "voicer", "labelIds"] as const),
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**

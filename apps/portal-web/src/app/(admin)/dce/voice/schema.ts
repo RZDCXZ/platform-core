@@ -11,6 +11,7 @@ export const editVoiceSchema = z.object({
   originalVoice: z.string().optional(),
   ttsModelId: z.string().optional(),
   parameter: z.string().optional(),
+  labelIds: z.array(z.string()).optional(),
 });
 
 export const createVoiceSchema = z.object({

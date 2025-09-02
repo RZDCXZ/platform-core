@@ -459,6 +459,10 @@ export type Character = {
      * 声音资源
      */
     voice?: (Voice);
+    /**
+     * label
+     */
+    labels?: Array<Label>;
 };
 
 export type CharacterMediaAssets = {
@@ -652,6 +656,10 @@ export type ChatTopic = {
      * 触发器总数
      */
     triggerCount?: number;
+    /**
+     * label
+     */
+    labels?: Array<Label>;
 };
 
 export type ChatTopicMediaAssets = {
@@ -901,6 +909,10 @@ export type CreateCharacterDto = {
      * 声音资源Id
      */
     voiceId?: string;
+    /**
+     * labels
+     */
+    labelIds?: Array<(string)>;
 };
 
 export type CreateChatTopicDto = {
@@ -908,6 +920,10 @@ export type CreateChatTopicDto = {
      * 聊天主题的LLM Id
      */
     tunedLLMId?: string;
+    /**
+     * labels
+     */
+    labelIds?: Array<(string)>;
     /**
      * 聊天主题头像
      */
@@ -1507,6 +1523,14 @@ export type CreatePodcastDto = {
      */
     virtualDeviceCount?: number;
     tunedLLMId?: string;
+    /**
+     * labels
+     */
+    labelIds?: Array<(string)>;
+    /**
+     * label
+     */
+    labels?: Array<Label>;
 };
 
 export type CreatePodDto = {
@@ -1901,6 +1925,10 @@ export type CreateVoiceDto = {
      * 声音模型Id
      */
     ttsModelId?: string;
+    /**
+     * labels
+     */
+    labelIds?: Array<(string)>;
 };
 
 export type DailyDurationDoc = {
@@ -3495,6 +3523,10 @@ export type Podcast = {
      * 使用的大模型
      */
     tunedLLM?: (TunedLLM);
+    /**
+     * label
+     */
+    labels?: Array<Label>;
 };
 
 export type PodcastMediaAssets = {
@@ -4352,6 +4384,10 @@ export type UpdateCharacterDto = {
      * 声音资源Id
      */
     voiceId?: string;
+    /**
+     * labels
+     */
+    labelIds?: Array<(string)>;
 };
 
 export type UpdateChatTopicDto = {
@@ -4395,6 +4431,10 @@ export type UpdateChatTopicDto = {
      * 聊天主题的LLM Id
      */
     tunedLLMId?: string;
+    /**
+     * labels
+     */
+    labelIds?: Array<(string)>;
 };
 
 export type UpdateDeviceGiftCardDto = {
@@ -4727,6 +4767,14 @@ export type UpdatePodcastDto = {
      */
     virtualDeviceCount?: number;
     tunedLLMId?: string;
+    /**
+     * label
+     */
+    labels?: Array<Label>;
+    /**
+     * labels
+     */
+    labelIds?: Array<(string)>;
 };
 
 export type UpdatePodDto = {
@@ -5182,6 +5230,10 @@ export type UpdateVoiceDto = {
      * 声音模型Id
      */
     ttsModelId?: string;
+    /**
+     * labels
+     */
+    labelIds?: Array<(string)>;
 };
 
 export type UploadFile = {
@@ -5714,6 +5766,10 @@ export type Voice = {
      * 声音模型
      */
     ttsModel?: (TtsModel);
+    /**
+     * label
+     */
+    labels?: Array<Label>;
 };
 
 export type VoicePrompts = {
@@ -6893,6 +6949,10 @@ export type ListCharactersData = {
          */
         keywords_like?: string;
         /**
+         * labels
+         */
+        labelIds?: Array<(string)>;
+        /**
          * 角色名称
          */
         name?: string;
@@ -7918,6 +7978,10 @@ export type ListChatTopicsData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * labels
+         */
+        labelIds?: Array<(string)>;
         /**
          * 副标题 模糊查询
          */
@@ -9804,6 +9868,10 @@ export type ListVoicesData = {
          */
         id?: Array<(string)>;
         /**
+         * labels
+         */
+        labelIds?: Array<(string)>;
+        /**
          * 声音名称
          */
         name?: string;
@@ -9939,6 +10007,10 @@ export type ListPodcastsData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * labels
+         */
+        labelIds?: Array<(string)>;
         openTime?: DateTimeRange;
         /**
          * 播客名称
@@ -12429,6 +12501,18 @@ export const TagModelResponseTransformer: TagModelResponseTransformer = data => 
     return data;
 };
 
+export type LabelModelResponseTransformer = (data: any) => Label;
+
+export const LabelModelResponseTransformer: LabelModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
 export const CharacterModelResponseTransformer: CharacterModelResponseTransformer = data => {
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
@@ -12438,6 +12522,9 @@ export const CharacterModelResponseTransformer: CharacterModelResponseTransforme
     }
     if (Array.isArray(data?.tags)) {
         data.tags.forEach(TagModelResponseTransformer);
+    }
+    if (Array.isArray(data?.labels)) {
+        data.labels.forEach(LabelModelResponseTransformer);
     }
     return data;
 };
@@ -12801,6 +12888,9 @@ export const ChatTopicModelResponseTransformer: ChatTopicModelResponseTransforme
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (Array.isArray(data?.labels)) {
+        data.labels.forEach(LabelModelResponseTransformer);
     }
     return data;
 };
@@ -13435,6 +13525,9 @@ export const VoiceModelResponseTransformer: VoiceModelResponseTransformer = data
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
     }
+    if (Array.isArray(data?.labels)) {
+        data.labels.forEach(LabelModelResponseTransformer);
+    }
     return data;
 };
 
@@ -13476,6 +13569,9 @@ export const PodcastModelResponseTransformer: PodcastModelResponseTransformer = 
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (Array.isArray(data?.labels)) {
+        data.labels.forEach(LabelModelResponseTransformer);
     }
     return data;
 };
@@ -14178,18 +14274,6 @@ export const UpdatePodMemberResponseTransformer: UpdatePodMemberResponseTransfor
 };
 
 export type CreateLabelResponseTransformer = (data: any) => Promise<CreateLabelResponse>;
-
-export type LabelModelResponseTransformer = (data: any) => Label;
-
-export const LabelModelResponseTransformer: LabelModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    return data;
-};
 
 export const CreateLabelResponseTransformer: CreateLabelResponseTransformer = async (data) => {
     LabelModelResponseTransformer(data);

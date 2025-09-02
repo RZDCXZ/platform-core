@@ -11,6 +11,7 @@ import {
   CharacterType,
 } from "src/character";
 import { settings } from "src/config";
+import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { dayjs } from "src/lib/dayjs";
 import { Tag, TagSchema } from "src/tag";
 
@@ -224,6 +225,7 @@ describe("DataAggAggregationService", () => {
   let hourlyAggregationModel: Model<HourlyAggregation>;
   let characterModel: Model<Character>;
   let tagModel: Model<Tag>;
+  let labelModel: Model<Label>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -236,6 +238,7 @@ describe("DataAggAggregationService", () => {
       CharacterSchema,
     );
     tagModel = mongoConnection.model<Tag>(Tag.name, TagSchema);
+    labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -261,6 +264,10 @@ describe("DataAggAggregationService", () => {
         {
           provide: getModelToken(Tag.name),
           useValue: tagModel,
+        },
+        {
+          provide: getModelToken(Label.name),
+          useValue: labelModel,
         },
         EventEmitter2,
       ],

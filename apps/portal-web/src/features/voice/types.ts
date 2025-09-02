@@ -1,5 +1,6 @@
 import type { AccessPolicy } from "@/features/access-policy";
 import { ShelfStatus } from "@/features/common/shelf";
+import { Label } from "@/features/label";
 export interface TtsModel {
   secrets: string;
   name: string;
@@ -27,6 +28,7 @@ export interface Voice {
   displayOrder?: number;
   originalVoice?: string;
   showcaseAudioDurationMilliSec?: number;
+  labels?: Label[];
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -66,6 +68,7 @@ export interface CreateVoiceDto {
   originalVoice?: string;
   showcaseAudioDurationMilliSec?: number;
   voicePrompts?: VoicePrompts;
+  labelIds?: string[];
 }
 
 export type UpdateVoiceDto = Partial<CreateVoiceDto>;

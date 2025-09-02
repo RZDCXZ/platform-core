@@ -16,6 +16,7 @@ import { CreateCharacterDto } from "src/character/dto/create-character.dto";
 import { ChatTopic, ChatTopicSchema, ChatTopicService } from "src/chat-topic";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
+import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { Order, OrderDocument, OrderSchema, OrderService } from "src/order";
 import { Plan, PlanSchema, PlanService } from "src/plan";
 import { Podcast, PodcastSchema, PodcastService } from "src/podcast";
@@ -117,6 +118,7 @@ describe("AccessPolicyService", () => {
   let chatTopicModel: Model<ChatTopic>;
   let podcastModel: Model<Podcast>;
   let userFigurineTokenModel: Model<UserFigurineToken>;
+  let labelModel: Model<Label>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -158,6 +160,7 @@ describe("AccessPolicyService", () => {
       UserFigurineToken.name,
       UserFigurineTokenSchema,
     );
+    labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
 
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
@@ -219,6 +222,10 @@ describe("AccessPolicyService", () => {
         {
           provide: getModelToken(Podcast.name),
           useValue: podcastModel,
+        },
+        {
+          provide: getModelToken(Label.name),
+          useValue: labelModel,
         },
       ],
     }).compile();

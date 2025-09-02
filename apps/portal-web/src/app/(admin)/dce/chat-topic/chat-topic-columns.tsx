@@ -31,6 +31,7 @@ export const useChatTopicColumns = () => {
     showDeleteConfirm,
     handleShowShelfDrawer,
     tunedLlmOptions,
+    labelOptions,
     setChatTopic,
     setOpenDrawer,
   } = useChatTopic();
@@ -221,6 +222,38 @@ export const useChatTopicColumns = () => {
           />
         ),
       }),
+      columnHelper.accessor("labels", {
+        id: "labels",
+        header: "Label",
+        size: 400,
+        meta: { tabs: ["base-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="labelIds"
+            editorProps={{
+              options: labelOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择label",
+              searchAble: true,
+            }}
+            dataFieldName="labels"
+            rowIndex={row.index}
+            schema={editChatTopicSchema.shape.labelIds}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateChatTopic(row.original.id, columnId, value)
+            }
+            value={row.original.labels?.map((label) => label.id) || []}
+            valueTransformForTable={(value: unknown) => {
+              if (Array.isArray(value)) {
+                return value.map((id: unknown) => ({ id }));
+              }
+              return value;
+            }}
+          />
+        ),
+      }),
       columnHelper.accessor("description", {
         id: "description",
         header: "聊天主题简介",
@@ -340,7 +373,7 @@ export const useChatTopicColumns = () => {
       }),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 函数不依赖外部状态，虽然每次重新创建但逻辑相同
-    [tunedLlmOptions, canEdit],
+    [tunedLlmOptions, tunedLlmOptions, canEdit],
   );
 
   const columnVisibility = useMemo(() => {

@@ -1,4 +1,5 @@
 import { ShelfStatus } from "@/features/common/shelf";
+import { Label } from "@/features/label";
 
 import type {
   Gender,
@@ -90,6 +91,7 @@ interface Character {
   genderString?: string;
   triggerCount?: number;
   figurineCount?: number;
+  labels?: Label[];
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -149,6 +151,7 @@ interface CreateCharacterDto
   characterPrompts?: CharacterPrompts;
   story?: string;
   displayOrder?: number;
+  labelIds?: string[];
 }
 
 interface UpdateCharacterDto extends Omit<CreateCharacterDto, "type" | "name"> {

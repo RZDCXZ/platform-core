@@ -32,6 +32,7 @@ import {
   DeviceLogType,
 } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { LabelModule } from "src/label/label.module";
 import { PresetPromptModule } from "src/preset-prompt";
 import { TagModule } from "src/tag";
 import { TtsModelModule, TtsModelService } from "src/tts-model";
@@ -74,6 +75,7 @@ describe("device-auth-setup (e2e)", () => {
         TagModule,
         PresetPromptModule,
         DeviceAuthModule,
+        LabelModule,
       ],
       providers: [
         {

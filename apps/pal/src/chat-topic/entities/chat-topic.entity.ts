@@ -9,10 +9,11 @@ import {
   IsOptional,
   IsString,
 } from "class-validator";
-import { Document } from "mongoose";
+import { Document, SchemaTypes} from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
 import { MediaAssets } from "src/common/media-assets.entity";
+import { Label } from "src/label/entities/label.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 import { TunedLLM } from "src/tuned-llm";
@@ -133,6 +134,22 @@ export class ChatTopicDoc {
   @Type(() => Number)
   @Prop({ default: 0 })
   triggerCount?: number;
+
+  /**
+   * label
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  @Prop({
+    type: [
+      {
+        type: SchemaTypes.ObjectId,
+        ref: Label.name,
+        autopopulate: true,
+      },
+    ],
+  })
+  labels?: Label[];
 }
 
 export const ChatTopicSchema = helper(

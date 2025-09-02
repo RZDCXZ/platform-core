@@ -23,6 +23,7 @@ import { ChatTopicService } from "./chat-topic.service";
 import { CreateChatTopicDto } from "./dto/create-chat-topic.dto";
 import { UpdateChatTopicDto } from "./dto/update-chat-topic.dto";
 import { ChatTopic, ChatTopicSchema } from "./entities/chat-topic.entity";
+import { Label, LabelSchema } from "../label/entities/label.entity";
 
 const mockChatTopic = (
   title: string,
@@ -82,6 +83,7 @@ describe("ChatTopicService", () => {
   let mongoConnection: Connection;
   let chatTopicModel: Model<ChatTopic>;
   let tunedLLMModel: Model<TunedLLM>;
+  let labelModel: Model<Label>;
   let eventEmitter: EventEmitter2;
   let chatTopicListener: ChatTopicListener;
 
@@ -95,6 +97,8 @@ describe("ChatTopicService", () => {
       TunedLLM.name,
       TunedLLMSchema,
     );
+    labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
+
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
       providers: [
@@ -108,6 +112,10 @@ describe("ChatTopicService", () => {
         {
           provide: getModelToken(TunedLLM.name),
           useValue: tunedLLMModel,
+        },
+        {
+          provide: getModelToken(Label.name),
+          useValue: labelModel,
         },
         {
           provide: "MQTT_CLIENT",
@@ -149,6 +157,7 @@ describe("ChatTopicService", () => {
 
   it("should be defined", () => {
     expect(chatTopicModel).toBeDefined();
+    expect(labelModel).toBeDefined();
   });
 
   it("should connect to mongo", () => {

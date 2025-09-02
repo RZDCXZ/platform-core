@@ -5,6 +5,7 @@ import { IsMongoId, IsOptional, IsString } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
+import { Label } from "src/label/entities/label.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
@@ -56,6 +57,22 @@ export class CharacterDoc extends CharacterBaseDoc {
     autopopulate: true,
   })
   voice?: Voice;
+
+  /**
+   * label
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  @Prop({
+    type: [
+      {
+        type: SchemaTypes.ObjectId,
+        ref: Label.name,
+        autopopulate: true,
+      },
+    ],
+  })
+  labels?: Label[];
 }
 
 export const CharacterSchema = helper(

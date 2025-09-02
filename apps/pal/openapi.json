@@ -1,5 +1,5 @@
 {
-  "hash": "bba5e0001dc58b8dc14fa02a6ab2b41eb040a83b76053df041877df129423226",
+  "hash": "225b3af136357c3b082866182e597a197e6433da6c5f70f43ff82b0e18778a8a",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -3635,6 +3635,18 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "labelIds",
+            "required": false,
+            "in": "query",
+            "description": "labels",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -6680,6 +6692,18 @@
             "description": "聊天主题的LLM Id",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "labelIds",
+            "required": false,
+            "in": "query",
+            "description": "labels",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -12402,6 +12426,18 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "labelIds",
+            "required": false,
+            "in": "query",
+            "description": "labels",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -12794,6 +12830,18 @@
             "description": "虚拟设备数量小于等于",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "labelIds",
+            "required": false,
+            "in": "query",
+            "description": "labels",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -21936,6 +21984,13 @@
           "voiceId": {
             "type": "string",
             "description": "声音资源Id"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -22110,6 +22165,51 @@
           "parameter"
         ]
       },
+      "Label": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "标签名称"
+          },
+          "color": {
+            "type": "string",
+            "description": "标签颜色",
+            "example": "#ffffff"
+          },
+          "description": {
+            "type": "string",
+            "description": "标签描述"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "color",
+          "id"
+        ]
+      },
       "Voice": {
         "type": "object",
         "properties": {
@@ -22196,6 +22296,13 @@
                 "$ref": "#/components/schemas/TtsModel"
               }
             ]
+          },
+          "labels": {
+            "description": "label",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
           }
         },
         "required": [
@@ -22369,6 +22476,13 @@
                 "$ref": "#/components/schemas/Voice"
               }
             ]
+          },
+          "labels": {
+            "description": "label",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
           }
         },
         "required": [
@@ -22513,6 +22627,13 @@
           "voiceId": {
             "type": "string",
             "description": "声音资源Id"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -23618,6 +23739,13 @@
             "type": "string",
             "description": "聊天主题的LLM Id"
           },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "avatarUrl": {
             "type": "string",
             "description": "聊天主题头像"
@@ -23739,6 +23867,13 @@
           "triggerCount": {
             "type": "number",
             "description": "触发器总数"
+          },
+          "labels": {
+            "description": "label",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
           }
         },
         "required": [
@@ -23792,6 +23927,13 @@
           "tunedLLMId": {
             "type": "string",
             "description": "聊天主题的LLM Id"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -25791,6 +25933,13 @@
           "ttsModelId": {
             "type": "string",
             "description": "声音模型Id"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -25857,6 +26006,13 @@
           "ttsModelId": {
             "type": "string",
             "description": "声音模型Id"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -25923,6 +26079,20 @@
           },
           "tunedLLMId": {
             "type": "string"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "labels": {
+            "description": "label",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
           }
         },
         "required": [
@@ -25993,6 +26163,13 @@
                 "$ref": "#/components/schemas/TunedLLM"
               }
             ]
+          },
+          "labels": {
+            "description": "label",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
           }
         },
         "required": [
@@ -26037,6 +26214,20 @@
           },
           "tunedLLMId": {
             "type": "string"
+          },
+          "labels": {
+            "description": "label",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -28463,51 +28654,6 @@
         "required": [
           "name",
           "color"
-        ]
-      },
-      "Label": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "标签名称"
-          },
-          "color": {
-            "type": "string",
-            "description": "标签颜色",
-            "example": "#ffffff"
-          },
-          "description": {
-            "type": "string",
-            "description": "标签描述"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "name",
-          "color",
-          "id"
         ]
       },
       "UpdateLabelDto": {

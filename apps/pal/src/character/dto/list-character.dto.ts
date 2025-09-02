@@ -25,6 +25,7 @@ export class ListCharacterQuery extends IntersectionType(
     "name",
     "gender",
     "keywords",
+    "labelIds",
   ] as const),
   OmitType(QueryDto, ["_sort"]),
 ) {

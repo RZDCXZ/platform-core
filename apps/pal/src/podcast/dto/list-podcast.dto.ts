@@ -22,7 +22,12 @@ import { PodcastDoc } from "../entities/podcast.entity";
 
 const sortParams = getSortParams(PodcastDoc);
 export class ListPodcastQuery extends IntersectionType(
-  PickType(UpdatePodcastDto, ["title", "description", "tunedLLM"] as const),
+  PickType(UpdatePodcastDto, [
+    "title",
+    "description",
+    "tunedLLM",
+    "labelIds",
+  ] as const),
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**

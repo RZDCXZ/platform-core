@@ -7,6 +7,7 @@ import { settings } from "src/config";
 import { CreatePodcastDto } from "./dto/create-podcast.dto";
 import { Podcast, PodcastSchema } from "./entities/podcast.entity";
 import { PodcastService } from "./podcast.service";
+import { Label, LabelSchema } from "../label/entities/label.entity";
 
 const mockPodcast = (title: string): CreatePodcastDto => ({
   title: title,
@@ -21,10 +22,12 @@ describe("podcastService", () => {
   let podcastService: PodcastService;
   let mongoConnection: Connection;
   let podcastModel: Model<Podcast>;
+  let labelModel: Model<Label>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
     podcastModel = mongoConnection.model<Podcast>(Podcast.name, PodcastSchema);
+    labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -32,6 +35,10 @@ describe("podcastService", () => {
         {
           provide: getModelToken(Podcast.name),
           useValue: podcastModel,
+        },
+        {
+          provide: getModelToken(Label.name),
+          useValue: labelModel,
         },
       ],
     }).compile();
@@ -57,6 +64,7 @@ describe("podcastService", () => {
 
   it("should be defined", () => {
     expect(podcastModel).toBeDefined();
+    expect(labelModel).toBeDefined();
   });
 
   it("should connect to mongo", () => {

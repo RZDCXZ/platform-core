@@ -1,5 +1,6 @@
 import { isArray } from "lodash";
 
+import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
 import { PageTitle } from "@/components/page-title";
 import type { ListVoiceQuery } from "@/features/voice";
 import { parsePaginationParams } from "@/helpers/search";
@@ -33,6 +34,7 @@ export default async function VoicePage(props: {
   const searchParams = await props.searchParams;
   const voiceRes = await listAllVoices(toQuery(searchParams));
   const ttsModels = (await listAllTTSModels()).data ?? [];
+  const labels = (await listLabelsAction({sort: "-createAt"})).data ?? [];
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -62,6 +64,7 @@ export default async function VoicePage(props: {
         total={voiceRes.data?.total || 0}
         voices={voiceRes.data?.result || []}
         ttsModels={ttsModels}
+        labels={labels}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <VoiceSearchBar />

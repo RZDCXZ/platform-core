@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { type Character, type Tag, type TunedLLM } from "@/features/character";
+import type { Label } from "@/features/label";
 import type { Voice } from "@/features/voice";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -21,6 +22,7 @@ interface HookProp {
   total: number;
   voices?: Voice[];
   tags?: Tag[];
+  labels?: Label[];
   tunedLlms?: TunedLLM[];
   characters: Character[];
 }
@@ -32,6 +34,7 @@ const useHook = ({
   total,
   voices = [],
   tags = [],
+  labels = [],
   tunedLlms = [],
   characters,
 }: HookProp) => {
@@ -66,6 +69,16 @@ const useHook = ({
         color: item.color,
       })),
     [tags],
+  );
+
+  const labelOptions = useMemo(
+    () =>
+      labels.map((item) => ({
+        label: item.name,
+        value: item.id,
+        color: item.color,
+      })),
+    [labels],
   );
 
   const tunedLlmOptions = useMemo(
@@ -130,6 +143,7 @@ const useHook = ({
     total,
     voiceOptions,
     tagOptions,
+    labelOptions,
     tunedLlmOptions,
     characters,
     character,

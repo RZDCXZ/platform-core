@@ -23,10 +23,11 @@ import { ChatTopic, ChatTopicDocument } from "./entities/chat-topic.entity";
 const changeDto = (
   obj: CreateChatTopicDto | UpdateChatTopicDto | ListChatTopicQuery,
 ) => {
-  const { tunedLLMId, ...rest } = obj;
+  const { tunedLLMId, labelIds, ...rest } = obj;
   return {
     ...rest,
     ...(tunedLLMId && { tunedLLM: tunedLLMId }),
+    ...(labelIds && { labels: labelIds }),
   };
 };
 

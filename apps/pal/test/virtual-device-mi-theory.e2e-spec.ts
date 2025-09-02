@@ -18,6 +18,8 @@ import {
   DeviceLogType,
 } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { Label } from "src/label/entities/label.entity";
+import { LabelModule } from "src/label/label.module";
 import { dayjs } from "src/lib/dayjs";
 import { PresetPromptModule } from "src/preset-prompt";
 import { TtsModel, TtsModelModule, TtsModelService } from "src/tts-model";
@@ -51,6 +53,7 @@ describe("virtual device multiple intelligence theory (e2e)", () => {
         VoiceModule,
         EventEmitterModule.forRoot(),
         PresetPromptModule,
+        LabelModule,
       ],
       providers: [
         {

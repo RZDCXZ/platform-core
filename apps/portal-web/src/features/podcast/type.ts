@@ -1,3 +1,5 @@
+import { Label } from "@/features/label";
+
 import { AccessPolicyListResult } from "../access-policy";
 import { TunedLLM } from "../character";
 
@@ -63,6 +65,7 @@ export interface Podcast {
   settings?: PodcastSetting;
   prompt?: string;
   virtualDeviceCount?: number;
+  labels?: Label[];
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -83,6 +86,7 @@ export interface CreatePodcastDto {
   prompt?: string;
   virtualDeviceCount?: number;
   tunedLLMId?: string;
+  labelIds?: string[];
 }
 
 export interface UpdatePodcastDto {
@@ -93,4 +97,5 @@ export interface UpdatePodcastDto {
   prompt?: string;
   virtualDeviceCount?: number;
   tunedLLMId?: string;
+  labelIds?: string[];
 }

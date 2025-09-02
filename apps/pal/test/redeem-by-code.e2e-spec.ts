@@ -27,6 +27,7 @@ import {
 } from "src/device-gift-card";
 import { DeviceLogModule } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { LabelModule } from "src/label/label.module";
 import { MembershipModule } from "src/membership";
 import { RedeemByCodeDto } from "src/membership/dto/redeem-by-code.dto";
 import {
@@ -168,6 +169,7 @@ describe("redeem by code (e2e)", () => {
         TagModule,
         PresetPromptModule,
         SubscriptionModule,
+        LabelModule,
       ],
       providers: [
         {

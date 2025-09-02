@@ -15,7 +15,10 @@ import { ChatTopicDoc } from "../entities/chat-topic.entity";
 
 const sortParams = getSortParams(ChatTopicDoc);
 export class ListChatTopicQuery extends IntersectionType(
-  PickType(UpdateChatTopicDto, ["tunedLLMId"] as const),
+  PickType(UpdateChatTopicDto, [
+    "tunedLLMId",
+    "labelIds",
+  ] as const),
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**

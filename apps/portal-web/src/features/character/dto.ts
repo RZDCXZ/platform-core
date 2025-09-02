@@ -1,3 +1,5 @@
+import { toLabel } from "../label";
+
 import type { Character, Gender, Tag, TunedLLM } from "./types";
 import type {
   Character as BaseCharacter,
@@ -67,6 +69,7 @@ export function toCharacter(character: BaseCharacter): Character {
     characterPrompts: character.characterPrompts,
     story: character.story,
     tags: character.tags?.map(toTag),
+    labels: character.labels?.map(toLabel),
     tunedLLM: character.tunedLLM,
     voice: character.voice,
     displayOrder: character.displayOrder,

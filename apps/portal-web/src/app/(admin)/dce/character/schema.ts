@@ -27,6 +27,7 @@ export const editCharacterSchema = z.object({
   gender: z.enum(["MALE", "FEMALE", "UNKNOWN"]).optional(),
   keywords: z.string().optional(),
   tagIds: z.array(z.string()).optional(),
+  labelIds: z.array(z.string()).optional(),
   bgColor: z.string().optional(),
   intro: z.string().optional(),
   story: z.string().optional(),

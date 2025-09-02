@@ -11,6 +11,16 @@ import { ListPodcastQuery } from "./dto/list-podcast.dto";
 import { UpdatePodcastDto } from "./dto/update-podcast.dto";
 import { Podcast, PodcastDocument } from "./entities/podcast.entity";
 
+const changeDto = (obj:
+  CreatePodcastDto | UpdatePodcastDto | ListPodcastQuery
+) => {
+  const { labelIds, ...rest } = obj;
+  return {
+    ...rest,
+    ...(labelIds && { labels: labelIds }),
+  };
+};
+
 @Injectable()
 export class PodcastService {
   constructor(
@@ -118,7 +128,8 @@ export class PodcastService {
 
   async create(createDto: CreatePodcastDto) {
     const dto = this.processOpenTimeMinutes(createDto);
-    const createdPodcast = new this.PodcastModel(dto);
+    const labelDto = changeDto(dto);
+    const createdPodcast = new this.PodcastModel(labelDto);
     return await createdPodcast.save();
   }
 
@@ -153,7 +164,8 @@ export class PodcastService {
     updateDto: UpdatePodcastDto,
   ): Promise<PodcastDocument> {
     const dto = this.processOpenTimeMinutes(updateDto);
-    return await this.PodcastModel.findByIdAndUpdate(id, dto, {
+    const labelDto = changeDto(dto);
+    return await this.PodcastModel.findByIdAndUpdate(id, labelDto, {
       new: true,
     }).exec();
   }

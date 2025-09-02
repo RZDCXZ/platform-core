@@ -34,6 +34,7 @@ export const useCharacterColumns = () => {
     showDeleteConfirm,
     handleShowShelfDrawer,
     tagOptions,
+    labelOptions,
     tunedLlmOptions,
     voiceOptions,
     setCharacter,
@@ -311,6 +312,38 @@ export const useCharacterColumns = () => {
               },
             }}
             value={cell.getValue() || ""}
+          />
+        ),
+      }),
+      columnHelper.accessor("labels", {
+        id: "labels",
+        header: "Label",
+        size: 400,
+        meta: { tabs: ["base-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="labelIds"
+            editorProps={{
+              options: labelOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择label",
+              searchAble: true,
+            }}
+            dataFieldName="labels"
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.labelIds}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacter(row.original.id, columnId, value)
+            }
+            value={row.original.labels?.map((label) => label.id) || []}
+            valueTransformForTable={(value: unknown) => {
+              if (Array.isArray(value)) {
+                return value.map((id: unknown) => ({ id }));
+              }
+              return value;
+            }}
           />
         ),
       }),
@@ -608,7 +641,7 @@ export const useCharacterColumns = () => {
       }),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intended
-    [tagOptions, tunedLlmOptions, voiceOptions, canEdit],
+    [tagOptions, labelOptions, tunedLlmOptions, voiceOptions, canEdit],
   );
 
   const columnVisibility = useMemo(() => {

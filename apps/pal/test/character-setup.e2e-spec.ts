@@ -30,6 +30,7 @@ import {
   DeviceLogType,
 } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { LabelModule } from "src/label/label.module";
 import { dayjs } from "src/lib/dayjs";
 import { MembershipModule } from "src/membership";
 import { PresetPromptModule } from "src/preset-prompt";
@@ -86,6 +87,7 @@ describe("character-setup (e2e)", () => {
         MembershipModule,
         DeviceLogModule,
         SubscriptionModule,
+        LabelModule,
       ],
       providers: [
         {
