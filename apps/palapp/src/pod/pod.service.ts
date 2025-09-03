@@ -113,7 +113,10 @@ export class PodService {
     return { list };
   }
 
-  async getPod(virtualDeviceId, searchCriteria: string) {
+  async getPod(
+    virtualDeviceId: string,
+    searchCriteria: string,
+  ): Promise<PalAppPodWithMember> {
     const { data: pod } = await getPod({
       path: { searchCriteria },
     });
@@ -138,7 +141,9 @@ export class PodService {
       });
     }
 
-    return PalAppPod.transToInstance(pod);
+    const podMember = podMembers[0];
+
+    return PalAppPodWithMember.transToInstance(podMember);
   }
 
   async updatePod(
@@ -146,7 +151,10 @@ export class PodService {
     searchCriteria: string,
     updateDto: PalAppUpdatePodDto,
   ) {
-    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
+    const pod: PalAppPodWithMember = await this.getPod(
+      virtualDeviceId,
+      searchCriteria,
+    );
 
     if (pod.owner.id !== virtualDeviceId) {
       throw new UnauthorizedException({
@@ -174,7 +182,10 @@ export class PodService {
   }
 
   async deletePod(virtualDeviceId: string, searchCriteria: string) {
-    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
+    const pod: PalAppPodWithMember = await this.getPod(
+      virtualDeviceId,
+      searchCriteria,
+    );
 
     if (pod.owner.id !== virtualDeviceId) {
       throw new UnauthorizedException({
@@ -195,7 +206,10 @@ export class PodService {
   }
 
   async leavePod(virtualDeviceId: string, searchCriteria: string) {
-    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
+    const pod: PalAppPodWithMember = await this.getPod(
+      virtualDeviceId,
+      searchCriteria,
+    );
 
     const { data: podMembers } = await listPodMembers({
       query: {
@@ -244,7 +258,10 @@ export class PodService {
     searchCriteria: string,
     memberId: string,
   ) {
-    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
+    const pod: PalAppPodWithMember = await this.getPod(
+      virtualDeviceId,
+      searchCriteria,
+    );
 
     if (pod.owner.id !== virtualDeviceId) {
       throw new UnauthorizedException({
@@ -283,14 +300,20 @@ export class PodService {
     searchCriteria: string,
     query: PalAppListPodMembersQuery,
   ) {
-    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
+    const pod: PalAppPodWithMember = await this.getPod(
+      virtualDeviceId,
+      searchCriteria,
+    );
+
+    const { userStatus, podStatus, status, ...rest } = query;
 
     const res = await listPodMembers({
       query: {
         podId: pod.id,
-        ...(query.userStatus && { userStatus: [query.userStatus] }),
-        ...(query.podStatus && { podStatus: [query.podStatus] }),
-        ...(query.status && { status: [query.status] }),
+        ...rest,
+        ...(userStatus && { userStatus: [userStatus] }),
+        ...(podStatus && { podStatus: [podStatus] }),
+        ...(status && { status: [status] }),
       },
     });
 
@@ -314,7 +337,10 @@ export class PodService {
     searchCriteria: string,
     memberId: string,
   ) {
-    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
+    const pod: PalAppPodWithMember = await this.getPod(
+      virtualDeviceId,
+      searchCriteria,
+    );
 
     const { data: podMember } = await getPodMember({
       path: { memberId },
@@ -341,7 +367,10 @@ export class PodService {
     searchCriteria: string,
     setPodOwnerDto: PalAppSetPodOwnerDto,
   ) {
-    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
+    const pod: PalAppPodWithMember = await this.getPod(
+      virtualDeviceId,
+      searchCriteria,
+    );
 
     if (pod.owner.id !== virtualDeviceId) {
       throw new UnauthorizedException({
