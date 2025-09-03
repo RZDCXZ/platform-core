@@ -1,6 +1,6 @@
 "use server";
 
-import { intersection } from "lodash";
+import { intersection, isArray } from "lodash";
 import { revalidatePath } from "next/cache";
 
 import { triggerErrCodes } from "@/constants";
@@ -197,38 +197,44 @@ export const listAllCharacters = makeAction(
           !!character.mediaAssets?.portrait &&
           !!character.prompt,
       };
-
       // 过滤条件
       const isMatch =
         (
           searchShelfByChatTopics.length === 0 ||
           intersection(
             charData.shelfByChatTopics.map((item) => item.value),
-            searchShelfByChatTopics
+            isArray(searchShelfByChatTopics)
+              ? searchShelfByChatTopics
+              : [searchShelfByChatTopics]
           ).length > 0
         ) &&
         (
           searchShelfByVoices.length === 0 ||
           intersection(
             charData.shelfByVoices.map((item) => item.value),
-            searchShelfByVoices
+            isArray(searchShelfByVoices)
+              ? searchShelfByVoices
+              : [searchShelfByVoices]
           ).length > 0
         ) &&
         (
           searchShelfToDeviceSeries.length === 0 ||
           intersection(
             charData.shelfToDeviceSeries.map((item) => item.value),
-            searchShelfToDeviceSeries
+            isArray(searchShelfToDeviceSeries)
+              ? searchShelfToDeviceSeries
+              : [searchShelfToDeviceSeries]
           ).length > 0
         ) &&
         (
           searchShelfToScopes.length === 0 ||
           intersection(
             charData.shelfToScopes.map((item) => item.value),
-            searchShelfToScopes
+            isArray(searchShelfToScopes)
+              ? searchShelfToScopes
+              : [searchShelfToScopes]
           ).length > 0
         );
-
       if (isMatch) {
         total++;
         // 只 push 分页范围内的
