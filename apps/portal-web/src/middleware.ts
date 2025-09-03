@@ -52,6 +52,7 @@ export const config = {
      * 2. /_next/static (静态文件)
      * 3. /_next/image (图片文件)
      * 4. /favicon.ico (浏览器图标)
+     * 5. /api/auth/* (登录相关接口)
      */
     "/((?!api/auth|auth|_next/static|_next/image|favicon-light.svg|favicon-dark.svg).*)",
   ],
