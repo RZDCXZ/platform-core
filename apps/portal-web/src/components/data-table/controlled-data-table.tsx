@@ -756,8 +756,8 @@ function ControlledDataTable({
                             ) : (
                               <div
                                 className={cn(
-                                  "overflow-hidden whitespace-nowrap pl-4",
-                                  ellipsis && "text-ellipsis",
+                                  "whitespace-nowrap pl-4",
+                                  ellipsis && "overflow-hidden text-ellipsis",
                                 )}
                               >
                                 {flexRender(
