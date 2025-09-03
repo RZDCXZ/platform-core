@@ -1,5 +1,6 @@
 "use client";
 
+import { Alignment, Fit, Layout, useRive } from "@rive-app/react-canvas";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -53,7 +54,7 @@ function Context({ context, lang = "en", hover }: ContextProps) {
   return (
     <div className="size-full">
       <p
-        className={`text-[150%] ${lang === "en" ? "italic" : ""} whitespace-pre-line text-start leading-[150%]`}
+        className={`text-[150%] ${lang === "en" ? "italic" : ""} whitespace-pre-line text-start leading-[128%]`}
       >
         {displayedText}
       </p>
@@ -84,7 +85,7 @@ export function FeatureCard({
 
       {/* Icon (optional) */}
       {iconSrc && (
-        <div className={"absolute right-[10%] top-0 aspect-square w-[30%] -translate-y-1/2"}>
+        <div className={"absolute right-[16%] top-0 aspect-square w-[28%] -translate-y-15"}>
           <Image
             alt="quote"
             className="size-full"
@@ -106,18 +107,24 @@ export function FeatureCard({
 
       {/* Character Image */}
       <div className={`aspect-5/4 ${imagePositionClass} z-10 h-[90%] overflow-hidden`}>
-        <div className={`absolute left-0 top-0 h-[140%] w-full ${imageTransformClass || ""}`}>
-          <Image
-            alt="feature-image"
-            fill
-            src={imageSrc}
-            style={{
-              objectFit: "cover",
-              objectPosition: "center",
-            }}
-          />
+        <div className={`absolute left-0 bottom-0 h-[114%] w-full ${imageTransformClass || ""}`}>
+          <RiveAnimation src={imageSrc} />
         </div>
       </div>
     </div>
+  );
+}
+function RiveAnimation({ src }: { src: string }) {
+  const { RiveComponent } = useRive({
+    src,
+    autoplay: true,
+    layout: new Layout({
+      fit: Fit.Contain,
+      alignment: Alignment.Center,
+    }),
+  });
+
+  return (
+    <RiveComponent className="h-full w-full" />
   );
 }

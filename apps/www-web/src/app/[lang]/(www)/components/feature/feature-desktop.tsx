@@ -71,16 +71,16 @@ export function HomeFeatureWithWeb({
                   <div className="h-[232px] w-[384px]">
                     <FeatureCard
                       lang={lang}
-                      context={t`地球的伙伴，\n光之奇旅即刻程！\n一起探索和平与正义\n的力量吧！`}
-                      backgroundColorClass="bg-[#FCF0B9]"
+                      context={t`地球的伙伴，\n光之奇旅即刻程 ！\n一起探索和平与正义\n的力量吧 ！`}
+                      backgroundColorClass="bg-[#FFF4BB]"
                       textColorClass="text-[#AC5F3B]"
                       textPositionClass={
                         lang === "zh"
-                          ? "leading-[18px] -right-[4%] top-1/2 w-[56.25%] -translate-y-12 text-[14px]"
-                          : "right-[8%] top-1/2 w-[56.25%] -translate-y-16"
+                          ? "leading-[18px] -right-[0%] top-1/2 w-[56.25%] -translate-y-11 text-[14px]"
+                          : "right-[-2%] top-1/2 w-[56.25%] -translate-y-11"
                       }
-                      imagePositionClass="absolute -left-[22%] bottom-0"
-                      imageSrc="/assets/home-feature/einstein.gif"
+                      imagePositionClass="absolute -left-[28%] bottom-0"
+                      imageSrc="/assets/home-feature/dagga.riv"
                       iconSrc="/assets/home-feature/comet.svg"
                     />
                   </div>
@@ -127,13 +127,12 @@ export function HomeFeatureWithWeb({
                   <div className="h-[232px] w-[384px]">
                     <FeatureCard
                       lang={lang}
-                      context={t`我会守护你的\n每一个奇思妙想， \n来我的发明空间\n见证超多妙趣脑洞！`}
-                      backgroundColorClass="bg-[#C9E5FF]"
+                      context={t`我会守护你的\n每一个奇思妙想， \n来我的发明空间\n见证超多妙趣脑洞 ！`}
+                      backgroundColorClass="bg-[#B3E8FF]"
                       textColorClass="text-[#007FBF]"
-                      textPositionClass="absolute left-[12%] top-1/2 w-[56.25%] -translate-y-[72px]"
-                      imagePositionClass="absolute -right-[20%] bottom-0"
-                      imageSrc="/assets/home-feature/monkey.gif"
-                      imageTransformClass="-scale-x-100"
+                      textPositionClass="absolute left-[8%] top-1/2 w-[56.25%] -translate-y-[48px]"
+                      imagePositionClass="absolute -right-[11%] bottom-0"
+                      imageSrc="/assets/home-feature/bubble.riv"
                     />
                   </div>
                 </div>

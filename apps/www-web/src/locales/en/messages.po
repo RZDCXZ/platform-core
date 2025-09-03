@@ -141,14 +141,14 @@ msgstr ""
 #: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:74
 msgid ""
 "地球的伙伴，\n"
-"光之奇旅即刻程！\n"
+"光之奇旅即刻程 ！\n"
 "一起探索和平与正义\n"
-"的力量吧！"
+"的力量吧 ！"
 msgstr ""
 "地球的伙伴，\n"
-"光之奇旅即刻程！\n"
+"光之奇旅即刻程 ！\n"
 "一起探索和平与正义\n"
-"的力量吧！"
+"的力量吧 ！"
 
 #: src/components/application-banner/cards/index.tsx:16
 msgid "多重角色"
@@ -191,17 +191,17 @@ msgstr "Thank you for your attention and support."
 msgid "成为经销商"
 msgstr "Dealer Inquiries"
 
-#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:133
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:130
 msgid ""
 "我会守护你的\n"
 "每一个奇思妙想， \n"
 "来我的发明空间\n"
-"见证超多妙趣脑洞！"
+"见证超多妙趣脑洞 ！"
 msgstr ""
 "我会守护你的\n"
 "每一个奇思妙想， \n"
 "来我的发明空间\n"
-"见证超多妙趣脑洞！"
+"见证超多妙趣脑洞 ！"
 
 #: src/components/footer/footer.tsx:416
 msgid "扫码关注"
