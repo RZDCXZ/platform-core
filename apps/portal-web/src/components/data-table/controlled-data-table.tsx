@@ -519,7 +519,12 @@ function ControlledDataTable({
   return (
     <div className={cn("flex h-full flex-col", className)}>
       {DataTableToolbar ? (
-        <DataTableToolbar table={table} pagination={paginationComponent} />
+        <div className="overflow-x-auto">
+          <DataTableToolbar
+            table={table}
+            pagination={paginationComponent}
+          />
+        </div>
       ) : null}
       <div
         className="flex min-h-0 flex-1 flex-col"
