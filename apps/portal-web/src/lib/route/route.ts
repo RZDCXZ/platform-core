@@ -132,6 +132,10 @@ export const routes = {
           path: "/dce/character/figurine-info",
           permissions: [permissions.dce.view],
         },
+        configInfo: {
+          path: "/dce/character/config-info",
+          permissions: [permissions.dce.view],
+        },
       },
       voice: {
         index: {

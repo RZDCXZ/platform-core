@@ -24,20 +24,25 @@ import { permissions } from "@/lib/route";
 
 import { AuthorInfoEditCell } from "./author-edit-cell";
 import { editCharacterSchema } from "./schema";
+import { CharacterWithExpandInfo } from "./types";
 import { useCharacter } from "./use-character";
 
-const columnHelper = createColumnHelper<Character>();
+const columnHelper = createColumnHelper<CharacterWithExpandInfo>();
 
 export const useCharacterColumns = () => {
   const {
     currentTab,
     handleUpdateCharacter,
+    handleUpdateCharacterWithAccessPolicy,
     showDeleteConfirm,
     handleShowShelfDrawer,
     tagOptions,
     labelOptions,
     tunedLlmOptions,
     voiceOptions,
+    chatTopicOptions,
+    deviceSeriesOptions,
+    scopesOptions,
     setCharacter,
     setOpenDrawer,
   } = useCharacter();
@@ -53,7 +58,7 @@ export const useCharacterColumns = () => {
         header: "角色名称",
         meta: {
           fixed: "left",
-          tabs: ["base-info", "tech-info", "trigger-info", "figurine-info"],
+          tabs: ["base-info", "tech-info", "trigger-info", "figurine-info", "config-info"],
         },
         maxSize: 480,
         cell: ({ cell, row, table }) => (
@@ -594,6 +599,166 @@ export const useCharacterColumns = () => {
         header: "小塑像总数",
         meta: { tabs: ["figurine-info"] },
         cell: ({ cell }) => <>{cell.getValue()}</>,
+      }),
+      columnHelper.accessor("shelfToScopes", {
+        id: "shelfToScopes",
+        header: "已上架于 APP",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfToScopes"
+            editorProps={{
+              options: scopesOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择 APP",
+              searchAble: true,
+            }}
+            dataFieldName="shelfToScopes"
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.shelfToScopes}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacterWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={row.original.shelfToScopes.map(item => item.value) || []}
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+            canEdit={row.original.canShelf}
+          />
+        ),
+      }),
+      columnHelper.accessor("shelfToDeviceSeries", {
+        id: "shelfToDeviceSeries",
+        header: "已上架于设备系列",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfToDeviceSeries"
+            editorProps={{
+              options: deviceSeriesOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择设备系列",
+              searchAble: true,
+            }}
+            dataFieldName="shelfToDeviceSeries"
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.shelfToDeviceSeries}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacterWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={
+              row.original.shelfToDeviceSeries.map(item => item.value) || []
+            }
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+            canEdit={row.original.canShelf}
+          />
+        ),
+      }),
+      columnHelper.accessor("shelfByVoices", {
+        id: "shelfByVoices",
+        header: "已配置声音",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfByVoices"
+            editorProps={{
+              options: voiceOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择声音",
+              searchAble: true,
+            }}
+            dataFieldName="shelfByVoices"
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.shelfByVoices}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacterWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={row.original.shelfByVoices.map(item => item.value) || []}
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+          />
+        ),
+      }),
+      columnHelper.accessor("shelfByChatTopics", {
+        id: "shelfByChatTopics",
+        header: "已配置聊天主题",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfByChatTopics"
+            editorProps={{
+              options: chatTopicOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择聊天主题",
+              searchAble: true,
+            }}
+            dataFieldName="shelfByChatTopics"
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.shelfByChatTopics}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacterWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={row.original.shelfByChatTopics.map(item => item.value) || []}
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+          />
+        ),
       }),
       columnHelper.display({
         id: "actions",

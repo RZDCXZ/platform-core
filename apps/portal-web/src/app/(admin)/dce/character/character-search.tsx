@@ -15,6 +15,9 @@ function CharacterSearchBar() {
     handleSearch,
     tagOptions,
     voiceOptions,
+    scopesOptions,
+    chatTopicOptions,
+    deviceSeriesOptions,
     tunedLlmOptions,
     labelOptions,
   } = useCharacter();
@@ -104,8 +107,72 @@ function CharacterSearchBar() {
           options={labelOptions}
           multiple
           searchAble
-          placeholder="请选择Label"
+          placeholder="请选择 Label"
           allowClear
+          classNames="border-0 p-0"
+        />
+      ),
+    },
+    {
+      label: "已上架于 APP",
+      name: "searchShelfToScopes",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="searchShelfToScopes"
+          options={scopesOptions}
+          placeholder="请选择"
+          allowClear
+          searchAble
+          classNames="border-0 p-0"
+          multiple
+        />
+      ),
+    },
+    {
+      label: "已上架于设备系列",
+      name: "searchShelfToDeviceSeries",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="searchShelfToDeviceSeries"
+          options={deviceSeriesOptions}
+          placeholder="请选择"
+          allowClear
+          searchAble
+          classNames="border-0 p-0"
+          multiple
+        />
+      ),
+    },
+    {
+      label: "已配置声音",
+      name: "searchShelfByVoices",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="searchShelfByVoices"
+          options={voiceOptions}
+          placeholder="请选择"
+          allowClear
+          searchAble
+          classNames="border-0 p-0"
+          multiple
+        />
+      ),
+    },
+    {
+      label: "已配置聊天主题",
+      name: "searchShelfByChatTopics",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="searchShelfByChatTopics"
+          options={chatTopicOptions}
+          multiple
+          placeholder="请选择"
+          allowClear
+          searchAble
           classNames="border-0 p-0"
         />
       ),

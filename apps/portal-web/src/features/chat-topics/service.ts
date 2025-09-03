@@ -19,12 +19,13 @@ import type {
 export async function listChatTopics(
   query: ListChatTopicQuery = {},
 ): Promise<IResponsePaginated<ChatTopic>> {
-  const { limit, offset, sort, ...filter } = query;
+  const { limit, offset, sort, count = true, ...filter } = query;
   const res = await pal.listChatTopics({
     query: {
       _limit: limit,
       _offset: offset,
       _sort: sort,
+      _count: count,
       ...filter,
     },
   });

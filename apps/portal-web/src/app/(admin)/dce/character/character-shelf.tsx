@@ -52,7 +52,7 @@ export function CharacterShelf({
       let scopes: Namespace[] = [];
       try {
         const res = await fetchAllScopesAction(keywords);
-        scopes = res.data?.result || [];
+        scopes = res.data || [];
       } catch (error) {
         console.error("获取 Scope 列表失败", error);
       }

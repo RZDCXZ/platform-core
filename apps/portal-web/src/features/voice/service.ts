@@ -20,12 +20,13 @@ import type {
 export async function listVoices(
   query: ListVoiceQuery = {},
 ): Promise<IResponsePaginated<Voice>> {
-  const { limit, offset, sort, ...filter } = query;
+  const { limit, offset, sort, count = true, ...filter } = query;
   const res = await pal.listVoices({
     query: {
       _limit: limit,
       _offset: offset,
       _sort: sort,
+      _count: count,
       ...filter,
     },
   });

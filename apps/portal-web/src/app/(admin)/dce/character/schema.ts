@@ -7,6 +7,10 @@ export const searchDceCharacterSchema = z.object({
   tunedLLMId: z.string().optional(),
   voiceId: z.string().optional(),
   name_like: z.string().optional(),
+  searchShelfToScopes: z.array(z.string()).optional(),
+  searchShelfToDeviceSeries: z.array(z.string()).optional(),
+  searchShelfByVoices: z.array(z.string()).optional(),
+  searchShelfByChatTopics: z.array(z.string()).optional(),
 });
 
 export const createCharacterSchema = z.object({
@@ -37,6 +41,10 @@ export const editCharacterSchema = z.object({
   prompt: z.string().optional(),
   triggerCount: z.number().optional(),
   figurineCount: z.number().optional(),
+  shelfToScopes: z.array(z.string()).optional(),
+  shelfToDeviceSeries: z.array(z.string()).optional(),
+  shelfByVoices: z.array(z.string()).optional(),
+  shelfByChatTopics: z.array(z.string()).optional(),
 });
 
 export const editCharacterAuthorInfoSchema = z.object({
