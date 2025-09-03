@@ -31,7 +31,6 @@ export const listLabelsAction = makeAction(
 export const createLabelAction = makeAction(
   async (label: CreateLabelDto) => {
     const res = await createLabel(label);
-    revalidatePath(routes.apps.dce.index.path, "layout");
     return res;
   },
   {

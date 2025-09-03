@@ -5,7 +5,8 @@ import { useLog } from "@/app/(admin)/sn-lookup/use-log";
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 function LogAccountTable() {
-  const { logs, handlePageChange, onSortingChange, sorting } = useLog();
+  const { logs, handlePageChange, onSortingChange, sorting, pageIndex } =
+    useLog();
 
   const logColumns = getLogAccountColumns();
 
@@ -17,7 +18,7 @@ function LogAccountTable() {
         loading={false}
         onPageChange={handlePageChange}
         onSortChange={onSortingChange}
-        pageIndex={0}
+        pageIndex={pageIndex}
         pageSize={10}
         showPagination={false}
         sorting={sorting}

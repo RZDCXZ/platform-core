@@ -177,9 +177,9 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.dce:editor",
     "pt:hvv.dce:viewer",
   ],
-  [permissions.dce.label.create]: ["pt:hvv.dce:admin"],
+  [permissions.dce.label.create]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
   [permissions.dce.label.edit]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
-  [permissions.dce.label.delete]: ["pt:hvv.dce:admin"],
+  [permissions.dce.label.delete]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
   [permissions.dsppm.view]: [
     "pt:hvv.dsppm:viewer",
     "pt:hvv.dsppm:editor",

@@ -7,7 +7,8 @@ import { ControlledDataTable } from "@/components/data-table";
 import { getLogColumns } from "./log-columns";
 
 function LogTable() {
-  const { logs, handlePageChange, onSortingChange, sorting } = useLog();
+  const { logs, handlePageChange, onSortingChange, sorting, pageIndex } =
+    useLog();
   const logColumns = getLogColumns();
 
   return (
@@ -18,7 +19,7 @@ function LogTable() {
         loading={false}
         onPageChange={handlePageChange}
         onSortChange={onSortingChange}
-        pageIndex={0}
+        pageIndex={pageIndex}
         pageSize={10}
         showPagination={false}
         sorting={sorting}

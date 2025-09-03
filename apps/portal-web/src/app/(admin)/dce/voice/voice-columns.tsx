@@ -3,6 +3,7 @@
 import { ShoppingCart, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
+import { createLabelAction } from "@/app/(admin)/dce/components/label/action";
 import {
   createColumnHelper,
   EditableCellCombobox,
@@ -128,8 +129,28 @@ export const useVoiceColumns = () => {
               options: labelOptions,
               classNames: "w-full",
               multiple: true,
-              placeholder: "请选择label",
+              placeholder: "请选择或创建Label",
               searchAble: true,
+              createAble: true,
+              onCreateOption: async (inputValue) => {
+                // 创建新label的逻辑
+                const newLabel = await createLabelAction({
+                  name: inputValue.trim(),
+                  color: "#8c8c8c",
+                });
+                //把新Label添加到labelOptions中
+                labelOptions.push({
+                  value: newLabel.data?.id ?? "",
+                  label: newLabel.data?.name ?? "",
+                  color: newLabel.data?.color ?? "#8c8c8c",
+                });
+                // 返回
+                return {
+                  value: newLabel.data?.id ?? "",
+                  label: newLabel.data?.name ?? "",
+                  color: newLabel.data?.color ?? "#8c8c8c",
+                };
+              },
             }}
             dataFieldName="labels"
             rowIndex={row.index}
