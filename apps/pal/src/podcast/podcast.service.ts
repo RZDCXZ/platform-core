@@ -11,8 +11,8 @@ import { ListPodcastQuery } from "./dto/list-podcast.dto";
 import { UpdatePodcastDto } from "./dto/update-podcast.dto";
 import { Podcast, PodcastDocument } from "./entities/podcast.entity";
 
-const changeDto = (obj:
-  CreatePodcastDto | UpdatePodcastDto | ListPodcastQuery
+const changeDto = (
+  obj: CreatePodcastDto | UpdatePodcastDto | ListPodcastQuery,
 ) => {
   const { labelIds, ...rest } = obj;
   return {
@@ -135,7 +135,7 @@ export class PodcastService {
 
   count(query: ListPodcastQuery): Promise<number> {
     const { openTime, ...rest } = query;
-    const { filter } = buildMongooseQuery(rest);
+    const { filter } = buildMongooseQuery(changeDto(rest));
 
     const mergedFilter = this.mergeOpenTimeFilter(filter, openTime);
 
@@ -144,7 +144,12 @@ export class PodcastService {
 
   list(query: ListPodcastQuery): Promise<PodcastDocument[]> {
     const { openTime, ...rest } = query;
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(rest);
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeDto(rest));
 
     const mergedFilter = this.mergeOpenTimeFilter(filter, openTime);
 

@@ -3,6 +3,7 @@ import { z } from "zod";
 export const searchDceChatTopicSchema = z.object({
   title_like: z.string().optional(),
   tunedLLMId: z.string().optional(),
+  labelIds: z.array(z.string()).optional(),
 });
 
 export const createChatTopicSchema = z.object({

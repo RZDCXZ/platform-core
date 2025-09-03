@@ -64,6 +64,7 @@ export interface ListChatTopicQuery {
   subtitle_like?: string;
   title_like?: string;
   tunedLLMId?: string;
+  labelIds?: string[];
 }
 export interface CreateChatTopicDto {
   tunedLLMId?: string;

@@ -45,10 +45,10 @@ export function LabelManageDialog({
   };
 
   useEffect(() => {
-    if (open && labels.length === 0) {
+    if (open) {
       fetchLabels();
     }
-  }, [open, labels.length]);
+  }, [open]);
 
   return (
     <>

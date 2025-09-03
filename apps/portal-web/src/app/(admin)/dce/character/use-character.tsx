@@ -97,6 +97,7 @@ const useHook = ({
       tunedLLMId: "",
       gender: "",
       tagIds: [],
+      labelIds: [],
       name_like: "",
     },
     schema: searchDceCharacterSchema,

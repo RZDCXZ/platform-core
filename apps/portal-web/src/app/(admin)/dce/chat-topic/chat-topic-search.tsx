@@ -8,7 +8,13 @@ import { SearchForm } from "@/components/search-form";
 import { useChatTopic } from "./use-chat-topic";
 
 export function ChatTopicSearchBar() {
-  const { filterForm, reset, handleSearch, tunedLlmOptions } = useChatTopic();
+  const {
+    filterForm,
+    reset,
+    handleSearch,
+    tunedLlmOptions,
+    labelOptions,
+  } = useChatTopic();
 
   const columns = [
     {
@@ -36,6 +42,22 @@ export function ChatTopicSearchBar() {
           placeholder="请选择"
           allowClear
           searchAble
+          classNames="border-0 p-0"
+        />
+      ),
+    },
+    {
+      label: "Label",
+      name: "labelIds",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="labelIds"
+          options={labelOptions}
+          multiple
+          searchAble
+          placeholder="请选择Label"
+          allowClear
           classNames="border-0 p-0"
         />
       ),

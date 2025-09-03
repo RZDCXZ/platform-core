@@ -52,6 +52,7 @@ const useHook = ({
       title_like: "",
       description_like: "",
       tunedLLMId: "",
+      labelIds: [],
       openTime: {
         start: "",
         end: "",

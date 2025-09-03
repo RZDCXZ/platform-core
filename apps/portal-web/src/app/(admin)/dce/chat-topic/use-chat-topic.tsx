@@ -72,6 +72,7 @@ const useHook = ({
     defaultValues: {
       title_like: "",
       tunedLLMId: "",
+      labelIds: [],
     },
     schema: searchDceChatTopicSchema,
     pageSize,

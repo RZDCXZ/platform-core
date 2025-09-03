@@ -1,6 +1,7 @@
 import { z } from "zod";
 export const searchDceVoiceSchema = z.object({
   name_like: z.string().optional(),
+  labelIds: z.array(z.string()).optional(),
 });
 export const editVoiceSchema = z.object({
   name: z.string().min(1, "请输入声音名称"),

@@ -143,10 +143,13 @@ export const usePodcastColumns = () => {
               createAble: true,
               onCreateOption: async (inputValue) => {
                 // 创建新label的逻辑
-                const newLabel = await createLabelAction({
-                  name: inputValue.trim(),
-                  color: "#8c8c8c",
-                });
+                const newLabel = await createLabelAction(
+                  {
+                    name: inputValue.trim(),
+                    color: "#8c8c8c",
+                  },
+                  false, // 为了保证交互，不调用这里的revalidatePath，而是通过updateLabelAction的revalidatePath确保labelOptions的同步
+                );
                 //把新Label添加到labelOptions中
                 labelOptions.push({
                   value: newLabel.data?.id ?? "",

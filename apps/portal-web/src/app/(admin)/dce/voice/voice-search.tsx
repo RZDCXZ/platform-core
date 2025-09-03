@@ -1,5 +1,6 @@
 "use client";
 
+import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
@@ -7,7 +8,7 @@ import { SearchForm } from "@/components/search-form";
 import { useVoice } from "./use-voice";
 
 export function VoiceSearchBar() {
-  const { filterForm, reset, handleSearch } = useVoice();
+  const { filterForm, reset, handleSearch, labelOptions } = useVoice();
 
   const columns = [
     {
@@ -21,6 +22,22 @@ export function VoiceSearchBar() {
           placeholder="请输入"
           allowClear
           classNames={searchFormInputClassName}
+        />
+      ),
+    },
+    {
+      label: "Label",
+      name: "labelIds",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="labelIds"
+          options={labelOptions}
+          multiple
+          searchAble
+          placeholder="请选择Label"
+          allowClear
+          classNames="border-0 p-0"
         />
       ),
     },

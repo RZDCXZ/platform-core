@@ -66,6 +66,7 @@ const useHook = ({
   const searchList = useSearchList<SearchDceVoiceSchemaType>({
     defaultValues: {
       name_like: "",
+      labelIds: [],
     },
     schema: searchDceVoiceSchema,
     pageSize,

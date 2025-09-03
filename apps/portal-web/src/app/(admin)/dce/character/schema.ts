@@ -3,6 +3,7 @@ import { z } from "zod";
 export const searchDceCharacterSchema = z.object({
   gender: z.string().optional(),
   tagIds: z.array(z.string()).optional(),
+  labelIds: z.array(z.string()).optional(),
   tunedLLMId: z.string().optional(),
   voiceId: z.string().optional(),
   name_like: z.string().optional(),

@@ -1,3 +1,5 @@
+"use server";
+
 import { pal } from "@/lib/sdk";
 import { IResponsePaginated } from "@/types/actions";
 

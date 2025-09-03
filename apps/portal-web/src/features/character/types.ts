@@ -130,6 +130,7 @@ interface ListCharactersQuery {
   keywords?: string;
   limit?: number;
   offset?: number;
+  labelIds?: string[];
 }
 
 interface CreateCharacterDto

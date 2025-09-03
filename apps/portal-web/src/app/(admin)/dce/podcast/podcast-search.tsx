@@ -9,7 +9,13 @@ import { SearchForm } from "@/components/search-form";
 import { usePodcast } from "./use-podcast";
 
 export function PodcastSearchBar() {
-  const { filterForm, reset, handleSearch, tunedLlmOptions } = usePodcast();
+  const {
+    filterForm,
+    reset,
+    handleSearch,
+    tunedLlmOptions,
+    labelOptions,
+  } = usePodcast();
 
   const columns = [
     {
@@ -78,6 +84,22 @@ export function PodcastSearchBar() {
             { label: "未上架", value: "remove" },
           ]}
           placeholder="请选择"
+          allowClear
+          classNames="border-0 p-0"
+        />
+      ),
+    },
+    {
+      label: "Label",
+      name: "labelIds",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="labelIds"
+          options={labelOptions}
+          multiple
+          searchAble
+          placeholder="请选择Label"
           allowClear
           classNames="border-0 p-0"
         />

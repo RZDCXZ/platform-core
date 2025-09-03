@@ -16,6 +16,7 @@ function CharacterSearchBar() {
     tagOptions,
     voiceOptions,
     tunedLlmOptions,
+    labelOptions,
   } = useCharacter();
 
   const columns = [
@@ -89,6 +90,22 @@ function CharacterSearchBar() {
           placeholder="请选择"
           allowClear
           searchAble
+          classNames="border-0 p-0"
+        />
+      ),
+    },
+    {
+      label: "Label",
+      name: "labelIds",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="labelIds"
+          options={labelOptions}
+          multiple
+          searchAble
+          placeholder="请选择Label"
+          allowClear
           classNames="border-0 p-0"
         />
       ),

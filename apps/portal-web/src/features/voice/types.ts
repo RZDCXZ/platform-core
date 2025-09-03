@@ -54,6 +54,7 @@ export interface ListVoiceQuery {
   showcaseAudio_exists?: boolean;
   ttsModelId?: string;
   voicer?: string;
+  labelIds?: string[];
 }
 export interface CreateVoiceDto {
   showcaseAudioWaveSamples?: number[];
