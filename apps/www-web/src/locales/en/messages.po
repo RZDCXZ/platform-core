@@ -13,6 +13,14 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/app/[lang]/(www)/product/cocomate/components/application/application-mobile.tsx:17
+msgid "HAIVIVI PAL APP"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/application/application-desktop.tsx:18
+msgid "HAIVIVI PAL APP 常伴常新"
+msgstr ""
+
 #: src/app/[lang]/(www)/components/application/index.tsx:109
 msgid ""
 "Haivivi Pal 应用中拥有许多用户创造出的经典角色，\n"
@@ -20,11 +28,6 @@ msgid ""
 "并伴随着有趣的故事待你探索。\n"
 "此外，你还可以自由的捏出属于你自己的角色哦。"
 msgstr ""
-"Bubblepal supports multiple classic characters, \n"
-"each transforming in appearance and \n"
-" accompanied by unique stories. Additionally, \n"
-" you have the freedom to create and define your \n"
-"own characters."
 
 #: src/components/footer/footer.tsx:419
 msgid "Haivivi 官方微信公众号"
@@ -167,6 +170,10 @@ msgstr "Customer service"
 msgid "对话报告"
 msgstr "Growth Report"
 
+#: src/app/[lang]/(www)/product/cocomate/components/application/application-mobile.tsx:25
+msgid "常伴常新"
+msgstr ""
+
 #: src/components/header/header.tsx:72
 #: src/components/header/header.tsx:158
 #: src/components/footer/footer.tsx:79
@@ -224,6 +231,14 @@ msgstr "Promotion of cooperation"
 msgid "支持中心"
 msgstr "Support"
 
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:17
+msgid "智能交互体验"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:18
+msgid "智能交互体验 轻松唤醒好朋友"
+msgstr ""
+
 #: src/components/footer/footer.tsx:383
 msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）"
 msgstr ""
@@ -264,7 +279,7 @@ msgstr ""
 #: src/app/[lang]/(www)/components/introductory/index.tsx:654
 #: src/app/[lang]/(www)/components/introductory/index.tsx:669
 msgid "立即购买"
-msgstr ""
+msgstr "Shop Now"
 
 #: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:171
 #: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:265
@@ -316,9 +331,23 @@ msgstr "Succeed!"
 msgid "记录和总结对话主题"
 msgstr "Update on every week"
 
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:31
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:24
+msgid "语音智能感应，无需触碰，一声呼唤立即现身"
+msgstr ""
+
 #: src/components/about-us-banner/about-us-title/desktop-title.tsx:50
 msgid "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 msgstr "Haivivi is a toy company dedicated to creating new experiential products."
+
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:25
+msgid "轻松唤醒好朋友"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:33
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:26
+msgid "轻轻摇一摇，心意一动，即刻唤醒 AI 好伙伴"
+msgstr ""
 
 #: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:178
 #: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:279

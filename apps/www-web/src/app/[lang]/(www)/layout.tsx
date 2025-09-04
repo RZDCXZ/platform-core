@@ -17,6 +17,7 @@ import type { Metadata, Viewport } from "next";
 
 import "animate.css";
 import "../../globals.css";
+import "@fontsource/noto-sans-sc/700.css";
 
 // get metadata from dynamic
 // 子页面可以复写这个函数实现不同页面不同的meta信息

@@ -13,6 +13,7 @@
     "i18n:compile": "lingui compile --typescript"
   },
   "dependencies": {
+    "@fontsource/noto-sans-sc": "^5.2.6",
     "@formatjs/intl-localematcher": "^0.5.4",
     "@haivivi/auth-sdk-ts-fetch": "workspace:*",
     "@haivivi/pal-sdk-ts-fetch": "workspace:*",
