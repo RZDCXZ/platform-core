@@ -22,8 +22,16 @@ import { Form } from "@/components/ui/form";
 import { FormPartnerSelect } from "@/features/partner/react";
 import { FormResourceSelect } from "@/features/resource-policy/react";
 
-import { createResourcePolicyAction, updateResourcePolicyAction } from "./action";
-import { createResourcePolicySchema, CreateResourcePolicySchemaType, editResourcePolicySchema, EditResourcePolicySchemaType } from "./schema";
+import {
+  createResourcePolicyAction,
+  updateResourcePolicyAction,
+} from "./action";
+import {
+  createResourcePolicySchema,
+  CreateResourcePolicySchemaType,
+  editResourcePolicySchema,
+  EditResourcePolicySchemaType,
+} from "./schema";
 import { useResourcePolicy } from "./use-resource-policy";
 
 export function CreateResourcePolicyModal() {
@@ -128,7 +136,7 @@ export function CreateResourcePolicyModal() {
     const { ...updateData } = data;
     const response = await updateResourcePolicyAction(
       currentPolicy.id,
-      updateData
+      updateData,
     );
     if (response.success) {
       toaster.success("资源访问策略更新成功");
@@ -162,13 +170,13 @@ export function CreateResourcePolicyModal() {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="bg-card gap-0 p-0 w-[460px]">
+      <DialogContent className="bg-card w-[460px] gap-0 p-0">
         <DialogHeader className="border-b-[0.5px] border-[#2222220D] px-5 py-4">
           <DialogTitle className="text-sm font-medium">{title}</DialogTitle>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={handleSubmit} className="contents" >
-            <DialogBody className="p-0" >
+          <form onSubmit={handleSubmit} className="contents">
+            <DialogBody className="p-0">
               <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
                 <FormInput
                   name="title"
@@ -222,7 +230,7 @@ export function CreateResourcePolicyModal() {
                   control={form.control}
                   dir="portal/resource-policy"
                   defaultFiles={
-                    currentPolicy?.thumbnail
+                    isEditMode && currentPolicy?.thumbnail
                       ? [currentPolicy.thumbnail]
                       : []
                   }
