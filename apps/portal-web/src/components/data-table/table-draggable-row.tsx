@@ -279,7 +279,6 @@ function TableDraggableRow({
         const isDragHandlerColumn = column?.id === "drag-handler";
 
         const cellClassName = cn("relative whitespace-nowrap p-0", {
-          "pl-4": !isDragHandlerColumn,
           "pr-4 [&::after]:pointer-events-none [&::after]:absolute [&::after]:-right-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":
             (isFixed === "left" || isFixed === true) && !isDragHandlerColumn,
           "[&::after]:pointer-events-none [&::after]:absolute [&::after]:-left-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_-8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":

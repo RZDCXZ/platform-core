@@ -9,11 +9,11 @@ export const MediaAssetPreview = ({ assets }: MediaAssetPreviewProps) => {
   const asset = assets?.riv || assets?.mp4 || assets?.gif || assets?.image;
 
   return (
-    <div className="flex items-center justify-center">
+    <div className="flex items-center justify-start">
       {asset?.url ? (
         <FilePreview file={asset.url} className="rounded" />
       ) : (
-        <div className="text-foreground/35 flex size-[44px] items-center justify-center">
+        <div className="text-foreground/35 flex size-[44px] items-center justify-start">
           无
         </div>
       )}
