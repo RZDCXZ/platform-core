@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, ShoppingCart, Trash2 } from "lucide-react";
+import { Eye, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
 import { CharacterPromptsEditCell } from "@/app/(admin)/dce/character/character-prompts-edit-cell.tsx";
@@ -35,7 +35,7 @@ export const useCharacterColumns = () => {
     handleUpdateCharacter,
     handleUpdateCharacterWithAccessPolicy,
     showDeleteConfirm,
-    handleShowShelfDrawer,
+    // handleShowShelfDrawer,
     tagOptions,
     labelOptions,
     tunedLlmOptions,
@@ -766,14 +766,14 @@ export const useCharacterColumns = () => {
         meta: { fixed: "right", tabs: ["base-info"] },
         cell: ({ row }) => {
           const actions: TableAction<Character>[] = [
-            {
-              type: "button",
-              label: "上架于 APP",
-              icon: ShoppingCart,
-              permissions: [permissions.dce.shelf],
-              handler: (character: Character) =>
-                handleShowShelfDrawer(true, character),
-            },
+            // {
+            //   type: "button",
+            //   label: "上架于 APP",
+            //   icon: ShoppingCart,
+            //   permissions: [permissions.dce.shelf],
+            //   handler: (character: Character) =>
+            //     handleShowShelfDrawer(true, character),
+            // },
             {
               type: "button",
               label: "删除",
