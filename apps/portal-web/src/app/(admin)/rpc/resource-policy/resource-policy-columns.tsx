@@ -2,7 +2,11 @@
 
 import { PenLine, RefreshCcw, Trash2 } from "lucide-react";
 
-import { createColumnHelper, TableAction, TableActions } from "@/components/data-table";
+import {
+  createColumnHelper,
+  TableAction,
+  TableActions,
+} from "@/components/data-table";
 import TextTruncate from "@/components/text-truncate/text-truncate";
 import dayjs from "@/dayjs-config";
 import {
@@ -55,11 +59,25 @@ export const useResourcePolicyColumns = () => {
       header: "资源",
       maxSize: 480,
       cell: ({ row }) => {
-        const { resource, title } = row.original;
-
-        const resourceName = title || "--";
+        const {
+          resource,
+          character,
+          deviceSeries,
+          product,
+          reseller,
+          deviceSeller,
+          deviceMfr,
+        } = row.original;
+        const resourceName = String(
+          character?.name ||
+            deviceSeries?.seriesName ||
+            product?.name ||
+            reseller?.name ||
+            deviceSeller?.sellerName ||
+            deviceMfr?.mfrName ||
+            "--",
+        );
         const resourceId = resource ? `(${resource})` : "--";
-
         return (
           <div className="flex flex-col">
             <TextTruncate text={resourceName} lines={1} />
@@ -82,48 +100,50 @@ export const useResourcePolicyColumns = () => {
     columnHelper.accessor("displayOrder", {
       header: "展示顺序",
     }),
-    ...(canDelete || canEdit || canSync ? [
-      columnHelper.display({
-        id: "actions",
-        meta: {
-          fixed: "right",
-        },
-        header: "操作",
-        cell: ({ row }) => {
-          const actions: TableAction<ResourcePolicy>[] = [];
-          canEdit &&
-            actions.push({
-              type: "button",
-              label: "编辑",
-              icon: PenLine,
-              handler: handleEditResourcePolicy,
-            });
-          canSync &&
-            actions.push({
-              type: "button",
-              label: "同步",
-              icon: RefreshCcw,
-              handler: () => {
-                setCurrentPolicy(row.original);
-                setShowSyncDialog(true);
-              },
-            });
-          canDelete &&
-            actions.push({
-              type: "button",
-              label: "删除",
-              icon: Trash2,
-              handler: () => {
-                handleDeleteResourcePolicy(
-                  row.original.id,
-                  row.original.displayName,
-                );
-              },
-              className: "text-error hover:text-error",
-            });
-          return <TableActions actions={actions} data={row.original} />;
-        },
-      })] : [])
+    ...(canDelete || canEdit || canSync
+      ? [
+          columnHelper.display({
+            id: "actions",
+            meta: {
+              fixed: "right",
+            },
+            header: "操作",
+            cell: ({ row }) => {
+              const actions: TableAction<ResourcePolicy>[] = [];
+              canEdit &&
+                actions.push({
+                  type: "button",
+                  label: "编辑",
+                  icon: PenLine,
+                  handler: handleEditResourcePolicy,
+                });
+              canSync &&
+                actions.push({
+                  type: "button",
+                  label: "同步",
+                  icon: RefreshCcw,
+                  handler: () => {
+                    setCurrentPolicy(row.original);
+                    setShowSyncDialog(true);
+                  },
+                });
+              canDelete &&
+                actions.push({
+                  type: "button",
+                  label: "删除",
+                  icon: Trash2,
+                  handler: () => {
+                    handleDeleteResourcePolicy(
+                      row.original.id,
+                      row.original.displayName,
+                    );
+                  },
+                  className: "text-error hover:text-error",
+                });
+              return <TableActions actions={actions} data={row.original} />;
+            },
+          }),
+        ]
+      : []),
   ];
 };
-

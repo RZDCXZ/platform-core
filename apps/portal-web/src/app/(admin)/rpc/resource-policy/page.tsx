@@ -33,6 +33,7 @@ const toQuery = (searchParams: SearchParamsType): ListResourcePolicyQuery => {
     offset,
     limit,
     scopePopulate: true, // 启用合作伙伴信息填充
+    populate: true, // 启用资源信息填充
     scopes: scope ? [`PARTNER:${scope as string}`] : undefined,
     ...rest,
   };
