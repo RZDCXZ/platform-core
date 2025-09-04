@@ -126,11 +126,25 @@ export class PodMemberService {
   }
 
   async delete(id: string) {
-    const member = await this.podMemberModel.findByIdAndDelete(id).exec();
+    // 先获取（自动填充）再删除，保证可用到稳定的 pod/virtualDevice 结构
+    const member = await this.get(id);
+
     if (member) {
-      await this.podService.updateMemberCount(member.pod.id);
-      await this.podService.updateMemberThumbnail(member.pod.id);
+      const memberPodId: string = member.pod.id;
+      const memberVdId: string = member.virtualDevice.id;
+
+      // 删除成员记录
+      await this.podMemberModel.deleteOne({ _id: id }).exec();
+
+      const vd = await this.virtualDeviceService.get(memberVdId);
+      if (vd.podId === memberPodId) {
+        await this.virtualDeviceService.update(memberVdId, { podId: null });
+      }
+
+      await this.podService.updateMemberCount(memberPodId);
+      await this.podService.updateMemberThumbnail(memberPodId);
     }
+
     return member;
   }
 

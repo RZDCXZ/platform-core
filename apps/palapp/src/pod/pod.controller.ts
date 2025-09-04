@@ -90,7 +90,7 @@ export class PodController {
   @ApiOperation({ operationId: "getPod" })
   @ApiOkResponse({
     description: "The pod has been successfully retrieved.",
-    type: PalAppPod,
+    type: PalAppPodWithMember,
   })
   @Get("pods/:searchCriteria")
   getDetail(
