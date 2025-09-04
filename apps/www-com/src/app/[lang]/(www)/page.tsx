@@ -1,20 +1,20 @@
 import { mergeObject } from "@repo/ts-utils/object";
+import { Header } from "src/components/header";
 import {
   HomeApplication,
   HomeApplicationWithMobile,
   HomeCommentWithMobile,
   HomeCommentWithWeb,
-  HomeFeatureWithMobile,
-  HomeFeatureWithWeb,
   // HomeFeature,
   HomeHero,
   HomeHeroWithMobile,
+  HomeIntroductory,
+  HomeIntroductoryWithMobile,
   HomeSubscribe,
   HomeSubscribeWithMobile,
   HomeSubstriptionDialog,
   HomeWelcome,
-} from "src/app/[lang]/(www)/components";
-import { Header } from "src/components/header";
+} from "src/components/home-banners";
 import { settings } from "src/config";
 import { createLeads, type CreateLeadsDto } from "src/features/pms";
 
@@ -197,14 +197,8 @@ export default async function IndexPage(props: IndexPageProps) {
       <HomeHero lang={lang} videoUrl={mergeHomePage.hero.videoUrl} />
       <HomeHeroWithMobile lang={lang} videoUrl={mergeHomePage.hero.videoUrl} />
 
-      <HomeFeatureWithWeb
-        imageUrls={mergeHomePage.feature?.imageWebUrls}
-        lang={lang}
-      />
-      <HomeFeatureWithMobile
-        imageUrls={mergeHomePage.feature?.imageMobileUrls}
-        lang={lang}
-      />
+      <HomeIntroductory feature={mergeHomePage.feature} lang={lang} />
+      <HomeIntroductoryWithMobile feature={mergeHomePage.feature} lang={lang} />
 
       {/* <HomeFeature dict={dict} lang={lang} /> */}
 

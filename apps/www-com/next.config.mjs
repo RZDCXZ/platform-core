@@ -37,11 +37,6 @@ const nextConfig = {
         destination: "/application",
         permanent: false, // 如果这是一个永久重定向，请设置为 true
       },
-      {
-        source: "/product",
-        destination: "/product/bubblepal",
-        permanent: false, // 如果这是一个永久重定向，请设置为 true
-      },
     ];
   },
   experimental: {

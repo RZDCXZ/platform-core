@@ -46,13 +46,13 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
             style={
               lang === "en"
                 ? {
-                  top: "calc(50vh - 400px)",
-                  left: "60%",
-                }
+                    top: "calc(50vh - 400px)",
+                    left: "60%",
+                  }
                 : {
-                  top: "calc(50vh - 400px)",
-                  left: "63%",
-                }
+                    top: "calc(50vh - 400px)",
+                    left: "63%",
+                  }
             }
           >
             <div className="absolute left-0 top-0 z-10 w-[376px]">
@@ -110,13 +110,13 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
             style={
               lang === "en"
                 ? {
-                  top: "calc(50vh - 150px)",
-                  left: "23%",
-                }
+                    top: "calc(50vh - 150px)",
+                    left: "23%",
+                  }
                 : {
-                  top: "calc(50vh - 160px)",
-                  left: "24%",
-                }
+                    top: "calc(50vh - 160px)",
+                    left: "24%",
+                  }
             }
           >
             <div className="absolute right-0 top-0 z-10 w-[367px]">
@@ -174,13 +174,13 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
             style={
               lang === "en"
                 ? {
-                  top: "calc(50vh - 60px)",
-                  left: "53%",
-                }
+                    top: "calc(50vh - 60px)",
+                    left: "53%",
+                  }
                 : {
-                  top: "calc(50vh - 100px)",
-                  left: "56%",
-                }
+                    top: "calc(50vh - 100px)",
+                    left: "56%",
+                  }
             }
           >
             <div className="absolute left-0 top-0 z-10 h-full w-[606px]">
