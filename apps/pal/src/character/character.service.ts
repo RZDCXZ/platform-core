@@ -8,7 +8,16 @@ import {
   EVENT_CHARACTER_DELETED,
   EVENT_CHARACTER_UPDATED,
 } from "src/config/constants";
+import {
+  Figurine,
+  FigurineDocument,
+} from "src/figurine/entities/figurine.entity";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import {
+  Trigger,
+  TriggerDocument,
+  TriggerType,
+} from "src/trigger/entities/trigger.entity";
 
 import {
   CharacterCreatedEvent,
@@ -49,6 +58,10 @@ export class CharacterService {
     private readonly eventEmitter: EventEmitter2,
     @InjectModel(Character.name)
     private readonly characterModel: Model<CharacterDocument>,
+    @InjectModel(Trigger.name)
+    private readonly triggerModel: Model<TriggerDocument>,
+    @InjectModel(Figurine.name)
+    private readonly figurineModel: Model<FigurineDocument>,
   ) {}
 
   async create(createDto: CreateCharacterDto) {
@@ -129,25 +142,48 @@ export class CharacterService {
 
   /**
    * 更新触发器数量
-   * @param id
-   * @param count
+   * 重新统计角色关联的所有触发器数量并更新
+   * @param id 角色ID
    * @returns
    */
-  updateTriggerCount(id: string, count: number) {
+  async updateTriggerCount(id: string) {
+    // 统计与该角色关联的触发器数量
+    const triggerCount = await this.triggerModel
+      .countDocuments({
+        target: id,
+        type: {
+          $in: [
+            TriggerType.CHARACTER,
+            TriggerType.CHARACTER_AD,
+            TriggerType.CHARACTER_SKIN,
+          ],
+        },
+      })
+      .exec();
+
+    // 更新角色的触发器数量
     return this.characterModel
-      .findByIdAndUpdate(id, { $inc: { triggerCount: count } }, { new: true })
+      .findByIdAndUpdate(id, { $set: { triggerCount } }, { new: true })
       .exec();
   }
 
   /**
    * 更新小塑像数量
-   * @param id
-   * @param count
+   * 重新统计角色关联的所有小塑像数量并更新
+   * @param id 角色ID
    * @returns
    */
-  updateFigurineCount(id: string, count: number) {
+  async updateFigurineCount(id: string) {
+    // 统计与该角色关联的小塑像数量
+    const figurineCount = await this.figurineModel
+      .countDocuments({
+        character: id,
+      })
+      .exec();
+
+    // 更新角色的小塑像数量
     return this.characterModel
-      .findByIdAndUpdate(id, { $inc: { figurineCount: count } }, { new: true })
+      .findByIdAndUpdate(id, { $set: { figurineCount } }, { new: true })
       .exec();
   }
 }

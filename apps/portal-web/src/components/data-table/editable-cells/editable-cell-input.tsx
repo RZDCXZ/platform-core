@@ -14,6 +14,7 @@ import {
   NumberInput,
   type NumberInputProps,
 } from "@/components/forms/number-input";
+import { TextTruncate } from "@/components/text-truncate";
 import { cn } from "@/lib/utils";
 
 import { useFieldValidator } from "./use-field-validator";
@@ -151,7 +152,7 @@ export function EditableCellInput({
             setIsEditing(true);
           }}
         >
-          <span className="truncate">{String(value)}</span>
+          <TextTruncate text={String(value)} lines={1} />
         </div>
       )}
       {displayError ? (

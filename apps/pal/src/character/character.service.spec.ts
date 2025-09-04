@@ -12,8 +12,13 @@ import {
   EVENT_CHARACTER_DELETED,
   EVENT_CHARACTER_UPDATED,
 } from "src/config/constants";
+import {
+  Figurine,
+  FigurineSchema,
+} from "src/figurine/entities/figurine.entity";
 import { MqttService } from "src/mqtt/mqtt.service";
 import { Tag, TagSchema, TagService } from "src/tag";
+import { Trigger, TriggerSchema } from "src/trigger/entities/trigger.entity";
 import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 import { Voice, VoiceSchema, VoiceService } from "src/voice";
 
@@ -123,6 +128,8 @@ describe("CharacterService", () => {
   let tunedLLMModel: Model<TunedLLM>;
   let tagModel: Model<Tag>;
   let labelModel: Model<Label>;
+  let triggerModel: Model<Trigger>;
+  let figurineModel: Model<Figurine>;
   let eventEmitter: EventEmitter2;
   let characterListener: CharacterListener;
 
@@ -140,6 +147,11 @@ describe("CharacterService", () => {
     );
     tagModel = mongoConnection.model<Tag>(Tag.name, TagSchema);
     labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
+    triggerModel = mongoConnection.model<Trigger>(Trigger.name, TriggerSchema);
+    figurineModel = mongoConnection.model<Figurine>(
+      Figurine.name,
+      FigurineSchema,
+    );
 
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
@@ -168,6 +180,14 @@ describe("CharacterService", () => {
         {
           provide: getModelToken(Label.name),
           useValue: labelModel,
+        },
+        {
+          provide: getModelToken(Trigger.name),
+          useValue: triggerModel,
+        },
+        {
+          provide: getModelToken(Figurine.name),
+          useValue: figurineModel,
         },
         {
           provide: "MQTT_CLIENT",

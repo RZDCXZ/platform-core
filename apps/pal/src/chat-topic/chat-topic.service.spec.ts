@@ -11,6 +11,7 @@ import {
   EVENT_CHAT_TOPIC_UPDATED,
 } from "src/config/constants";
 import { MqttService } from "src/mqtt/mqtt.service";
+import { Trigger, TriggerSchema } from "src/trigger/entities/trigger.entity";
 import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 
 import {
@@ -84,6 +85,7 @@ describe("ChatTopicService", () => {
   let chatTopicModel: Model<ChatTopic>;
   let tunedLLMModel: Model<TunedLLM>;
   let labelModel: Model<Label>;
+  let triggerModel: Model<Trigger>;
   let eventEmitter: EventEmitter2;
   let chatTopicListener: ChatTopicListener;
 
@@ -99,6 +101,7 @@ describe("ChatTopicService", () => {
     );
     labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
 
+    triggerModel = mongoConnection.model<Trigger>(Trigger.name, TriggerSchema);
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
       providers: [
@@ -116,6 +119,10 @@ describe("ChatTopicService", () => {
         {
           provide: getModelToken(Label.name),
           useValue: labelModel,
+        },
+        {
+          provide: getModelToken(Trigger.name),
+          useValue: triggerModel,
         },
         {
           provide: "MQTT_CLIENT",

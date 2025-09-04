@@ -275,6 +275,7 @@ export const usePodcastColumns = () => {
       columnHelper.accessor("tunedLLM", {
         id: "tuned-llm",
         header: "预训练大模型",
+        size: 400,
         meta: { tabs: ["tech-info"] },
         cell: ({ row, table }) => (
           <EditableCellCombobox

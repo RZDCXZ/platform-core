@@ -4,7 +4,7 @@ import { IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { Character } from "src/character";
+import { Character } from "src/character/entities/character.entity";
 import { MediaAssets } from "src/common/media-assets.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoBaseDoc, MongoEntity } from "src/mongo";

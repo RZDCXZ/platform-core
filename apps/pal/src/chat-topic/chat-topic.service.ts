@@ -9,6 +9,11 @@ import {
   EVENT_CHAT_TOPIC_UPDATED,
 } from "src/config/constants";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import {
+  Trigger,
+  TriggerDocument,
+  TriggerType,
+} from "src/trigger/entities/trigger.entity";
 
 import {
   ChatTopicCreatedEvent,
@@ -37,6 +42,8 @@ export class ChatTopicService {
     private readonly eventEmitter: EventEmitter2,
     @InjectModel(ChatTopic.name)
     private readonly chatTopicModel: Model<ChatTopicDocument>,
+    @InjectModel(Trigger.name)
+    private readonly triggerModel: Model<TriggerDocument>,
   ) {}
 
   async create(createDto: CreateChatTopicDto) {
@@ -110,9 +117,24 @@ export class ChatTopicService {
       .exec();
   }
 
-  updateTriggerCount(id: string, count: number) {
+  /**
+   * 更新触发器数量
+   * 重新统计聊天主题关联的所有触发器数量并更新
+   * @param id 聊天主题ID
+   * @returns
+   */
+  async updateTriggerCount(id: string) {
+    // 统计与该聊天主题关联的触发器数量
+    const triggerCount = await this.triggerModel
+      .countDocuments({
+        target: id,
+        type: TriggerType.CHAT_TOPIC,
+      })
+      .exec();
+
+    // 更新聊天主题的触发器数量
     return this.chatTopicModel
-      .findByIdAndUpdate(id, { $inc: { triggerCount: count } }, { new: true })
+      .findByIdAndUpdate(id, { $set: { triggerCount } }, { new: true })
       .exec();
   }
 }
