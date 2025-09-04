@@ -17,7 +17,7 @@ msgstr ""
 msgid "Haivivi Pal APP"
 msgstr "Haivivi Pal APP"
 
-#: src/app/[lang]/(www)/product/cocomate/components/application/application-mobile.tsx:18
+#: src/app/[lang]/(www)/product/cocomate/components/application/application-mobile.tsx:20
 msgid "HAIVIVI PAL APP"
 msgstr "HAIVIVI PAL APP"
 
@@ -25,7 +25,7 @@ msgstr "HAIVIVI PAL APP"
 msgid "Haivivi Pal APP 乐趣加码"
 msgstr "Haivivi Pal APP 乐趣加码"
 
-#: src/app/[lang]/(www)/product/cocomate/components/application/application-desktop.tsx:19
+#: src/app/[lang]/(www)/product/cocomate/components/application/application-desktop.tsx:21
 msgid "HAIVIVI PAL APP 常伴常新"
 msgstr "HAIVIVI PAL APP 常伴常新"
 
@@ -70,6 +70,11 @@ msgstr "产品"
 msgid "全天候情绪陪伴"
 msgstr "全天候情绪陪伴"
 
+#: src/app/[lang]/(www)/product/cocomate/components/certification/certification-mobile.tsx:20
+#: src/app/[lang]/(www)/product/cocomate/components/certification/certification-desktop.tsx:21
+msgid "全球认证"
+msgstr "全球认证"
+
 #: src/components/about-us-banner/about-us-content/mobile-content.tsx:42
 #: src/components/about-us-banner/about-us-content/desktop-content.tsx:120
 msgid ""
@@ -106,6 +111,11 @@ msgstr "关闭"
 #: src/app/[lang]/(www)/components/application/application-desktop.tsx:34
 msgid "前往下载"
 msgstr "前往下载"
+
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:34
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-desktop.tsx:27
+msgid "可水洗，不怕脏，尽情开玩"
+msgstr "可水洗，不怕脏，尽情开玩"
 
 #: src/components/application-banner/introduce/index.tsx:148
 msgid ""
@@ -170,7 +180,7 @@ msgstr "客户服务"
 msgid "对话报告"
 msgstr "对话报告"
 
-#: src/app/[lang]/(www)/product/cocomate/components/application/application-mobile.tsx:27
+#: src/app/[lang]/(www)/product/cocomate/components/application/application-mobile.tsx:29
 msgid "常伴常新"
 msgstr "常伴常新"
 
@@ -210,6 +220,10 @@ msgstr ""
 "来我的发明空间\n"
 "见证超多妙趣脑洞 ！"
 
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:28
+msgid "才能与你更亲近"
+msgstr "才能与你更亲近"
+
 #: src/components/footer/footer.tsx:416
 msgid "扫码关注"
 msgstr "扫码关注"
@@ -231,13 +245,21 @@ msgstr "推广合作"
 msgid "支持中心"
 msgstr "支持中心"
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:18
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:20
 msgid "智能交互体验"
 msgstr "智能交互体验"
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:19
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:21
 msgid "智能交互体验 轻松唤醒好朋友"
 msgstr "智能交互体验 轻松唤醒好朋友"
+
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:20
+msgid "更柔软"
+msgstr "更柔软"
+
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-desktop.tsx:21
+msgid "更柔软，才能与你更亲近"
+msgstr "更柔软，才能与你更亲近"
 
 #: src/components/footer/footer.tsx:383
 msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）"
@@ -319,8 +341,8 @@ msgstr "订阅成功"
 msgid "记录和总结对话主题"
 msgstr "记录和总结对话主题"
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:32
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:25
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:34
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:27
 msgid "语音智能感应，无需触碰，一声呼唤立即现身"
 msgstr "语音智能感应，无需触碰，一声呼唤立即现身"
 
@@ -328,12 +350,12 @@ msgstr "语音智能感应，无需触碰，一声呼唤立即现身"
 msgid "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 msgstr "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:26
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:28
 msgid "轻松唤醒好朋友"
 msgstr "轻松唤醒好朋友"
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:34
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:27
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:36
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:29
 msgid "轻轻摇一摇，心意一动，即刻唤醒 AI 好伙伴"
 msgstr "轻轻摇一摇，心意一动，即刻唤醒 AI 好伙伴"
 

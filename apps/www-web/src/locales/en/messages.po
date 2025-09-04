@@ -17,7 +17,7 @@ msgstr ""
 msgid "Haivivi Pal APP"
 msgstr ""
 
-#: src/app/[lang]/(www)/product/cocomate/components/application/application-mobile.tsx:18
+#: src/app/[lang]/(www)/product/cocomate/components/application/application-mobile.tsx:20
 msgid "HAIVIVI PAL APP"
 msgstr ""
 
@@ -25,7 +25,7 @@ msgstr ""
 msgid "Haivivi Pal APP 乐趣加码"
 msgstr ""
 
-#: src/app/[lang]/(www)/product/cocomate/components/application/application-desktop.tsx:19
+#: src/app/[lang]/(www)/product/cocomate/components/application/application-desktop.tsx:21
 msgid "HAIVIVI PAL APP 常伴常新"
 msgstr ""
 
@@ -70,6 +70,11 @@ msgstr "Product"
 msgid "全天候情绪陪伴"
 msgstr "Guarding safety at all times."
 
+#: src/app/[lang]/(www)/product/cocomate/components/certification/certification-mobile.tsx:20
+#: src/app/[lang]/(www)/product/cocomate/components/certification/certification-desktop.tsx:21
+msgid "全球认证"
+msgstr ""
+
 #: src/components/about-us-banner/about-us-content/mobile-content.tsx:42
 #: src/components/about-us-banner/about-us-content/desktop-content.tsx:120
 msgid ""
@@ -108,6 +113,11 @@ msgstr "Close"
 #: src/app/[lang]/(www)/components/application/application-desktop.tsx:34
 msgid "前往下载"
 msgstr "Download HAIVIVI PAL"
+
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:34
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-desktop.tsx:27
+msgid "可水洗，不怕脏，尽情开玩"
+msgstr ""
 
 #: src/components/application-banner/introduce/index.tsx:148
 msgid ""
@@ -174,7 +184,7 @@ msgstr "Customer service"
 msgid "对话报告"
 msgstr "Growth Report"
 
-#: src/app/[lang]/(www)/product/cocomate/components/application/application-mobile.tsx:27
+#: src/app/[lang]/(www)/product/cocomate/components/application/application-mobile.tsx:29
 msgid "常伴常新"
 msgstr ""
 
@@ -214,6 +224,10 @@ msgstr ""
 "来我的发明空间\n"
 "见证超多妙趣脑洞 ！"
 
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:28
+msgid "才能与你更亲近"
+msgstr ""
+
 #: src/components/footer/footer.tsx:416
 msgid "扫码关注"
 msgstr "Scan the QR code to"
@@ -235,12 +249,20 @@ msgstr "Promotion of cooperation"
 msgid "支持中心"
 msgstr "Support"
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:18
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:20
 msgid "智能交互体验"
 msgstr ""
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:19
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:21
 msgid "智能交互体验 轻松唤醒好朋友"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:20
+msgid "更柔软"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-desktop.tsx:21
+msgid "更柔软，才能与你更亲近"
 msgstr ""
 
 #: src/components/footer/footer.tsx:383
@@ -335,8 +357,8 @@ msgstr "Succeed!"
 msgid "记录和总结对话主题"
 msgstr "Update on every week"
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:32
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:25
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:34
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:27
 msgid "语音智能感应，无需触碰，一声呼唤立即现身"
 msgstr ""
 
@@ -344,12 +366,12 @@ msgstr ""
 msgid "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 msgstr "Haivivi is a toy company dedicated to creating new experiential products."
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:26
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:28
 msgid "轻松唤醒好朋友"
 msgstr ""
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:34
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:27
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:36
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:29
 msgid "轻轻摇一摇，心意一动，即刻唤醒 AI 好伙伴"
 msgstr ""
 
