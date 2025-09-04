@@ -13,7 +13,9 @@ import {
   ChatTopicSchema,
 } from "src/chat-topic/entities/chat-topic.entity";
 import { settings } from "src/config";
+import { Figurine, FigurineSchema } from "src/figurine";
 import { Podcast, PodcastSchema } from "src/podcast";
+import { Trigger, TriggerSchema } from "src/trigger/entities/trigger.entity";
 import { Voice, VoiceSchema } from "src/voice/entities/voice.entity";
 import { VoiceService } from "src/voice/voice.service";
 
@@ -36,6 +38,8 @@ describe("LabelService", () => {
   let voiceModel: Model<Voice>;
   let podcastModel: Model<Podcast>;
   let chatTopicModel: Model<ChatTopic>;
+  let triggerModel: Model<Trigger>;
+  let figurineModel: Model<Figurine>;
   let eventEmitter: EventEmitter2;
 
   beforeAll(async () => {
@@ -50,6 +54,14 @@ describe("LabelService", () => {
     chatTopicModel = mongoConnection.model<ChatTopic>(
       ChatTopic.name,
       ChatTopicSchema,
+    );
+    triggerModel = mongoConnection.model<Trigger>(
+      Trigger.name,
+      TriggerSchema,
+    );
+    figurineModel = mongoConnection.model<Figurine>(
+      Figurine.name,
+      FigurineSchema,
     );
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -71,6 +83,14 @@ describe("LabelService", () => {
         {
           provide: getModelToken(ChatTopic.name),
           useValue: chatTopicModel,
+        },
+        {
+          provide: getModelToken(Trigger.name),
+          useValue: triggerModel,
+        },
+        {
+          provide: getModelToken(Figurine.name),
+          useValue: figurineModel,
         },
         {
           provide: getModelToken(Podcast.name),
