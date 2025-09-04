@@ -68,9 +68,9 @@ export class TriggerService {
       createDto.type === TriggerType.CHARACTER_AD ||
       createDto.type === TriggerType.CHARACTER_SKIN
     ) {
-      await this.characterService.updateTriggerCount(createDto.target, 1);
+      await this.characterService.updateTriggerCount(createDto.target);
     } else if (createDto.type === TriggerType.CHAT_TOPIC) {
-      await this.chatTopicService.updateTriggerCount(createDto.target, 1);
+      await this.chatTopicService.updateTriggerCount(createDto.target);
     }
     return trigger;
   }
@@ -113,9 +113,16 @@ export class TriggerService {
   ): Promise<TriggerDocument> {
     await this.checkTarget(updateDto.type, updateDto.target);
 
+    // 先获取原始触发器数据
+    const originalTrigger = await this.get(searchCriteria);
+    if (!originalTrigger) {
+      return null;
+    }
+
+    let updatedTrigger: TriggerDocument;
     // 检查是否是有效的 MongoDB ObjectId
     if (isValidObjectId(searchCriteria)) {
-      return this.triggerModel
+      updatedTrigger = await this.triggerModel
         .findByIdAndUpdate(searchCriteria, updateDto, {
           new: true,
         })
@@ -126,15 +133,47 @@ export class TriggerService {
       if (parts.length === 2) {
         const [prop, value] = parts;
         const query = { [prop as string]: value }; // 构造查询条件
-        return this.triggerModel
+        updatedTrigger = await this.triggerModel
           .findOneAndUpdate(query, updateDto, {
             new: true,
           })
           .exec();
       }
     }
-    // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
-    return Promise.resolve(null);
+
+    if (!updatedTrigger) {
+      return null;
+    }
+
+    // 检查 target 或 type 是否发生了变化
+    const targetChanged = originalTrigger.target !== updatedTrigger.target;
+    const typeChanged = originalTrigger.type !== updatedTrigger.type;
+
+    if (targetChanged || typeChanged) {
+      // 更新原始 target 的计数
+      if (
+        originalTrigger.type === TriggerType.CHARACTER ||
+        originalTrigger.type === TriggerType.CHARACTER_AD ||
+        originalTrigger.type === TriggerType.CHARACTER_SKIN
+      ) {
+        await this.characterService.updateTriggerCount(originalTrigger.target);
+      } else if (originalTrigger.type === TriggerType.CHAT_TOPIC) {
+        await this.chatTopicService.updateTriggerCount(originalTrigger.target);
+      }
+
+      // 更新新的 target 的计数
+      if (
+        updatedTrigger.type === TriggerType.CHARACTER ||
+        updatedTrigger.type === TriggerType.CHARACTER_AD ||
+        updatedTrigger.type === TriggerType.CHARACTER_SKIN
+      ) {
+        await this.characterService.updateTriggerCount(updatedTrigger.target);
+      } else if (updatedTrigger.type === TriggerType.CHAT_TOPIC) {
+        await this.chatTopicService.updateTriggerCount(updatedTrigger.target);
+      }
+    }
+
+    return updatedTrigger;
   }
 
   async delete(searchCriteria: string) {
@@ -164,9 +203,9 @@ export class TriggerService {
       trigger.type === TriggerType.CHARACTER_AD ||
       trigger.type === TriggerType.CHARACTER_SKIN
     ) {
-      await this.characterService.updateTriggerCount(trigger.target, -1);
+      await this.characterService.updateTriggerCount(trigger.target);
     } else if (trigger.type === TriggerType.CHAT_TOPIC) {
-      await this.chatTopicService.updateTriggerCount(trigger.target, -1);
+      await this.chatTopicService.updateTriggerCount(trigger.target);
     }
     return trigger;
   }

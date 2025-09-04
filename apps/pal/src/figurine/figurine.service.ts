@@ -38,7 +38,7 @@ export class FigurineService {
     });
     //创建小塑像
     const figurine = await createdFigurine.save();
-    await this.characterService.updateFigurineCount(character.id, 1);
+    await this.characterService.updateFigurineCount(character.id);
 
     return figurine;
   }
@@ -98,12 +98,24 @@ export class FigurineService {
    * 删除小塑像
    * 删除小塑像时会更新角色的小塑像数量
    * @param id
-   * @param count
    * @returns
    */
   async delete(id: string) {
-    const figurine = await this.figurineModel.findByIdAndDelete(id).exec();
-    await this.characterService.updateFigurineCount(figurine.character.id, -1);
+    // 先获取完整的小塑像数据（确保 character 字段被自动填充）
+    const figurine = await this.get(id);
+    if (!figurine) {
+      return null;
+    }
+
+    // 保存角色 ID
+    const characterId = figurine.character.id;
+
+    // 删除小塑像
+    await this.figurineModel.deleteOne({ _id: id }).exec();
+
+    // 更新角色的小塑像数量
+    await this.characterService.updateFigurineCount(characterId);
+
     return figurine;
   }
 }

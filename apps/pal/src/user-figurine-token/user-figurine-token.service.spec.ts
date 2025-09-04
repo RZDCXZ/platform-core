@@ -21,6 +21,7 @@ import { Figurine, FigurineSchema, FigurineService } from "src/figurine";
 import { CreateFigurineDto } from "src/figurine/dto/create-figurine.dto";
 import { MembershipService } from "src/membership";
 import { Tag, TagSchema, TagService } from "src/tag";
+import { Trigger, TriggerSchema } from "src/trigger/entities/trigger.entity";
 import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 import { UserService } from "src/user/user.service";
 import { Voice, VoiceSchema, VoiceService } from "src/voice";
@@ -105,6 +106,7 @@ describe("UserFigurineTokenService", () => {
   let tunedLLMModel: Model<TunedLLM>;
   let tagModel: Model<Tag>;
   let chatTopicModel: Model<ChatTopic>;
+  let triggerModel: Model<Trigger>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -130,6 +132,7 @@ describe("UserFigurineTokenService", () => {
       ChatTopic.name,
       ChatTopicSchema,
     );
+    triggerModel = mongoConnection.model<Trigger>(Trigger.name, TriggerSchema);
 
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
@@ -169,6 +172,10 @@ describe("UserFigurineTokenService", () => {
         {
           provide: getModelToken(ChatTopic.name),
           useValue: chatTopicModel,
+        },
+        {
+          provide: getModelToken(Trigger.name),
+          useValue: triggerModel,
         },
         {
           provide: MembershipService,

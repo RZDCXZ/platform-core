@@ -16,6 +16,7 @@ import { ChatTopic, ChatTopicSchema, ChatTopicService } from "src/chat-topic";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import { Tag, TagSchema, TagService } from "src/tag";
+import { Trigger, TriggerSchema } from "src/trigger/entities/trigger.entity";
 import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 import { Voice, VoiceSchema, VoiceService } from "src/voice";
 
@@ -128,6 +129,7 @@ describe("FigurineService", () => {
   let voiceModel: Model<Voice>;
   let tunedLLMModel: Model<TunedLLM>;
   let tagModel: Model<Tag>;
+  let triggerModel: Model<Trigger>;
   let chatTopicModel: Model<ChatTopic>;
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -145,6 +147,7 @@ describe("FigurineService", () => {
       TunedLLMSchema,
     );
     tagModel = mongoConnection.model<Tag>(Tag.name, TagSchema);
+    triggerModel = mongoConnection.model<Trigger>(Trigger.name, TriggerSchema);
     chatTopicModel = mongoConnection.model<ChatTopic>(
       ChatTopic.name,
       ChatTopicSchema,
@@ -176,6 +179,10 @@ describe("FigurineService", () => {
         {
           provide: getModelToken(Tag.name),
           useValue: tagModel,
+        },
+        {
+          provide: getModelToken(Trigger.name),
+          useValue: triggerModel,
         },
         ChatTopicService,
         {

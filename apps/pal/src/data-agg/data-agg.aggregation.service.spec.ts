@@ -11,8 +11,13 @@ import {
   CharacterType,
 } from "src/character";
 import { settings } from "src/config";
+import {
+  Figurine,
+  FigurineSchema,
+} from "src/figurine/entities/figurine.entity";
 import { dayjs } from "src/lib/dayjs";
 import { Tag, TagSchema } from "src/tag";
+import { Trigger, TriggerSchema } from "src/trigger/entities/trigger.entity";
 
 import { DataAggAggregationService } from "./data-agg.aggregation.service";
 import { DataAggService } from "./data-agg.service";
@@ -224,6 +229,8 @@ describe("DataAggAggregationService", () => {
   let hourlyAggregationModel: Model<HourlyAggregation>;
   let characterModel: Model<Character>;
   let tagModel: Model<Tag>;
+  let triggerModel: Model<Trigger>;
+  let figurineModel: Model<Figurine>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -236,6 +243,11 @@ describe("DataAggAggregationService", () => {
       CharacterSchema,
     );
     tagModel = mongoConnection.model<Tag>(Tag.name, TagSchema);
+    triggerModel = mongoConnection.model<Trigger>(Trigger.name, TriggerSchema);
+    figurineModel = mongoConnection.model<Figurine>(
+      Figurine.name,
+      FigurineSchema,
+    );
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -261,6 +273,14 @@ describe("DataAggAggregationService", () => {
         {
           provide: getModelToken(Tag.name),
           useValue: tagModel,
+        },
+        {
+          provide: getModelToken(Trigger.name),
+          useValue: triggerModel,
+        },
+        {
+          provide: getModelToken(Figurine.name),
+          useValue: figurineModel,
         },
         EventEmitter2,
       ],

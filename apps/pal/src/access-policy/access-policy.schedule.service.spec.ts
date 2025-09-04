@@ -17,10 +17,15 @@ import { CreateCharacterDto } from "src/character/dto/create-character.dto";
 import { ChatTopic, ChatTopicSchema, ChatTopicService } from "src/chat-topic";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
+import {
+  Figurine,
+  FigurineSchema,
+} from "src/figurine/entities/figurine.entity";
 import { Order, OrderDocument, OrderSchema, OrderService } from "src/order";
 import { Plan, PlanSchema, PlanService } from "src/plan";
 import { Podcast, PodcastSchema, PodcastService } from "src/podcast";
 import { TagService, Tag, TagSchema } from "src/tag";
+import { Trigger, TriggerSchema } from "src/trigger/entities/trigger.entity";
 import { TunedLLMService, TunedLLM, TunedLLMSchema } from "src/tuned-llm";
 import { UserService } from "src/user";
 import {
@@ -95,6 +100,8 @@ describe("AccessPolicyScheduleService", () => {
   let chatTopicModel: Model<ChatTopic>;
   let podcastModel: Model<Podcast>;
   let userFigurineTokenModel: Model<UserFigurineToken>;
+  let triggerModel: Model<Trigger>;
+  let figurineModel: Model<Figurine>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -126,6 +133,11 @@ describe("AccessPolicyScheduleService", () => {
     userFigurineTokenModel = mongoConnection.model<UserFigurineToken>(
       UserFigurineToken.name,
       UserFigurineTokenSchema,
+    );
+    triggerModel = mongoConnection.model<Trigger>(Trigger.name, TriggerSchema);
+    figurineModel = mongoConnection.model<Figurine>(
+      Figurine.name,
+      FigurineSchema,
     );
 
     const module: TestingModule = await Test.createTestingModule({
@@ -192,6 +204,14 @@ describe("AccessPolicyScheduleService", () => {
         {
           provide: getModelToken(Podcast.name),
           useValue: podcastModel,
+        },
+        {
+          provide: getModelToken(Trigger.name),
+          useValue: triggerModel,
+        },
+        {
+          provide: getModelToken(Figurine.name),
+          useValue: figurineModel,
         },
       ],
     }).compile();
