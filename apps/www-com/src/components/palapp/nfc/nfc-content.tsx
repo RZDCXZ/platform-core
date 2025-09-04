@@ -18,7 +18,7 @@ export default function NFCContent({
 }: NFCContentProps) {
   return (
     <div className="flex flex-col items-center justify-center">
-      <div className="flex flex-col items-center justify-center px-6 pb-8 pt-6">
+      <div className="[@media(min-aspect-ratio:430/816)]:p-0 flex flex-col items-center justify-center p-6 pb-8">
         {character ? (
           <div className="h-65 w-65 relative">
             <MediaDisplay assets={character} className="h-full w-full" />
@@ -46,13 +46,13 @@ export default function NFCContent({
               />
               {lang === "zh" ? "AI 互动玩具" : ""}
             </p>
-            <p className="absolute left-0 right-0 bottom-0 flex h-6 flex-row items-center justify-center text-center leading-6">
+            <p className="absolute bottom-0 left-0 right-0 flex h-6 flex-row items-center justify-center text-center leading-6">
               {lang === "zh" ? "快乐互动随时开启" : "Fun interactions anytime"}
             </p>
           </div>
         </div>
       </div>
-      <div className="flex flex-col items-center justify-center gap-2 px-6 pb-8 pt-4">
+      <div className="[@media(min-aspect-ratio:430/816)]:gap-0 flex flex-col items-center justify-center gap-2 px-6 pb-8 pt-4">
         {signature ? (
           <>
             <p className="text-center text-xl font-medium leading-6 text-black">

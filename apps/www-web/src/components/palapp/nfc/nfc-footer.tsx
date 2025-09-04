@@ -17,7 +17,7 @@ export default function NFCFooter({ lang, buyLink }: NFCFooterProps) {
 
   return (
     <div
-      className="absolute bottom-0 left-0 right-0 z-30 flex w-full min-w-[320px] flex-col items-center justify-center gap-6 p-6"
+      className="[@media(min-aspect-ratio:430/816)]:pb-4 pointer-events-none absolute bottom-0 left-0 right-0 z-30 flex w-full min-w-[320px] flex-col items-center justify-center gap-6 p-6"
       style={{
         background:
           "linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, #FFF 15.31%)",
@@ -26,7 +26,7 @@ export default function NFCFooter({ lang, buyLink }: NFCFooterProps) {
       <Link
         href={buyLink ?? "#"}
         onClick={handleLinkClick}
-        className="inline-flex h-16 w-full max-w-[1280px] items-center justify-center rounded-full bg-[#50B9FA] text-xl font-medium !text-white hover:!text-white active:!text-white"
+        className="pointer-events-auto inline-flex h-16 w-full max-w-[1280px] items-center justify-center rounded-full bg-[#50B9FA] text-xl font-medium !text-white hover:!text-white active:!text-white"
       >
         {lang === "zh" ? "Hai！一起玩耍吧！" : "Hai! Let's play Together!"}
       </Link>
