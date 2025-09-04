@@ -2,7 +2,6 @@
 
 @config "../../tailwind.config.ts";
 
-
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -189,7 +188,7 @@
       --background-end-rgb: 0, 0, 0;
     }
   }
-  
+
   @supports (height: 100dvh) {
     :root {
       --viewport-height: 100dvh;
@@ -213,7 +212,7 @@
 
   --color-appblue: var(--appblue);
 
-    /* 
+  /* 
     适配 Haivivi 官网的断点，参考 https://tailwindcss.com/docs/responsive-design
     --breakpoint-*: initial 移除 tailwindcss 默认的断点
     --breakpoint-sm: 26.938rem; 适配屏幕宽度 >=431px
@@ -232,7 +231,7 @@
   --breakpoint-sm: 26.938rem;
   --breakpoint-md: 52.563rem;
   --breakpoint-lg: 120.063rem;
-  
+
   --breakpoint-mobile: 45rem;
   --breakpoint-tablet: 60rem;
   --breakpoint-desktop: 120rem;
@@ -315,4 +314,14 @@ select {
 
 .md-custom-center {
   text-align: center;
+}
+
+/* 隐藏所有滚动条但保留滚动功能 */
+::-webkit-scrollbar {
+  display: none !important;
+}
+
+html {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
 }
