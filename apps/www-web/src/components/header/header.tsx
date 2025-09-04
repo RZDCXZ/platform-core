@@ -28,7 +28,7 @@ export function Header({ lang, initTextWhite = true }: HeaderProps) {
 
   return (
     <header
-      className={`fixed left-0 top-0 z-50 w-full transition-all duration-200 ${initTextWhite ? "text-white" : "text-black"} `}
+      className={`pointer-events-none fixed left-0 top-0 z-50 w-full transition-all duration-200 ${initTextWhite ? "text-white" : "text-black"} `}
     >
       <DesktopHeader
         lang={lang}

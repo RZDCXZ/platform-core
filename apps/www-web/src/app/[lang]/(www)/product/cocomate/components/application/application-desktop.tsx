@@ -1,4 +1,6 @@
-import { t } from "@lingui/core/macro";
+"use client";
+
+import { t } from "@lingui/macro";
 import Image from "next/image";
 import MagicWords from "src/components/magic-words";
 

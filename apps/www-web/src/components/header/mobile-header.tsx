@@ -21,7 +21,7 @@ export function MobileHeader({
   return (
     <div className="flex h-screen w-full flex-col items-center justify-start">
       <div
-        className="block w-full shrink-0 px-8 py-[20px] md:hidden"
+        className="pointer-events-auto block w-full shrink-0 px-8 py-[20px] md:hidden"
         style={{
           backgroundColor: showMenu ? "#2CADE4" : backgroundColor,
         }}
@@ -73,7 +73,7 @@ export function MobileHeader({
         </div>
       </div>
       {showMenu ? (
-        <div className="flex w-full grow flex-col items-center justify-start bg-[#2CADE4] px-8 py-[44px] text-[30px] font-bold leading-10 md:hidden">
+        <div className="pointer-events-auto flex w-full grow flex-col items-center justify-start bg-[#2CADE4] px-8 py-[44px] text-[30px] font-bold leading-10 md:hidden">
           <Disclosure>
             {({ open }) => (
               <div

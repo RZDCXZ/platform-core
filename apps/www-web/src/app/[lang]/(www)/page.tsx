@@ -1,7 +1,6 @@
 import { mergeObject } from "@repo/ts-utils/object";
 import {
-  HomeApplication,
-  HomeApplicationWithMobile,
+  ApplicationBanner,
   HomeCommentWithMobile,
   HomeCommentWithWeb,
   HomeFeatureWithMobile,
@@ -205,8 +204,7 @@ export default async function IndexPage(props: IndexPageProps) {
         lang={lang}
       />
 
-      <HomeApplication app={mergeHomePage.app} lang={lang} />
-      <HomeApplicationWithMobile app={mergeHomePage.app} lang={lang} />
+      <ApplicationBanner />
 
       <HomeCommentWithWeb comments={mergeHomePage.comments} lang={lang} />
       <HomeCommentWithMobile comments={mergeHomePage.comments} lang={lang} />

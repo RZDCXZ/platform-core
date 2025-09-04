@@ -20,7 +20,7 @@ export function DesktopHeader({
   const backgroundColor = `rgba(255, 255, 255, ${_opacity})`;
   return (
     <div
-      className="hidden w-full md:flex md:flex-col md:items-center md:justify-center"
+      className="pointer-events-auto hidden w-full md:flex md:flex-col md:items-center md:justify-center"
       style={{ backgroundColor }}
     >
       <div className="flex w-full items-center justify-center">
