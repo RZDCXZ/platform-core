@@ -79,7 +79,7 @@ export function HomeFeatureWithWeb({
                           ? "leading-[18px] -right-[0%] top-1/2 w-[56.25%] -translate-y-11 text-[14px]"
                           : "right-[-2%] top-1/2 w-[56.25%] -translate-y-11"
                       }
-                      imagePositionClass="absolute -left-[28%] bottom-0"
+                      imagePositionClass="absolute -left-[26%] bottom-0"
                       imageSrc="/assets/home-feature/dagga.riv"
                       iconSrc="/assets/home-feature/comet.svg"
                     />
@@ -130,8 +130,8 @@ export function HomeFeatureWithWeb({
                       context={t`我会守护你的\n每一个奇思妙想， \n来我的发明空间\n见证超多妙趣脑洞 ！`}
                       backgroundColorClass="bg-[#B3E8FF]"
                       textColorClass="text-[#007FBF]"
-                      textPositionClass="absolute left-[8%] top-1/2 w-[56.25%] -translate-y-[48px]"
-                      imagePositionClass="absolute -right-[11%] bottom-0"
+                      textPositionClass="absolute left-[9%] top-1/2 w-[56.25%] -translate-y-[48px]"
+                      imagePositionClass="absolute -right-[14%] !bottom-[-1.5px]"
                       imageSrc="/assets/home-feature/bubble.riv"
                     />
                   </div>

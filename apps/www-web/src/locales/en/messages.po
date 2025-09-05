@@ -42,11 +42,6 @@ msgstr "Haivivi Offical"
 msgid "乐趣加码"
 msgstr ""
 
-#: src/app/[lang]/(www)/components/hero/index.tsx:150
-#: src/app/[lang]/(www)/components/hero/index.tsx:267
-msgid "了解更多"
-msgstr "Learn More"
-
 #: src/components/footer/footer.tsx:422
 msgid "二维码"
 msgstr "Qr Code"
@@ -304,6 +299,10 @@ msgstr ""
 #: src/app/[lang]/(www)/components/introductory/index.tsx:208
 #: src/app/[lang]/(www)/components/introductory/index.tsx:654
 #: src/app/[lang]/(www)/components/introductory/index.tsx:669
+#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:26
+#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:41
+#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:45
+#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:59
 msgid "立即购买"
 msgstr "Shop Now"
 
