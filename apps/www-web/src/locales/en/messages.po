@@ -13,6 +13,36 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:93
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:93
+msgid "*CocoMate 内置 4G 数据卡，4G 网络仅支持中国境内使用（不含香港、澳门及台湾地区）。"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:55
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:55
+msgid "100%可回收纸盒及可降解甘蔗渣纸塑"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:43
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:43
+msgid "152*94.5*222mm"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:60
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:60
+msgid "165g"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:70
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:70
+msgid "3000mAh"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:37
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:37
+msgid "75*75*99.5mm"
+msgstr ""
+
 #: src/app/[lang]/(www)/components/application/application-mobile.tsx:24
 msgid "Haivivi Pal APP"
 msgstr ""
@@ -61,6 +91,21 @@ msgstr "Let’s be friends!"
 msgid "产品"
 msgstr "Product"
 
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:35
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:35
+msgid "产品尺寸"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:47
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:47
+msgid "产品材质"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:59
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:59
+msgid "产品重量"
+msgstr ""
+
 #: src/components/application-banner/cards/index.tsx:15
 msgid "全天候情绪陪伴"
 msgstr "Guarding safety at all times."
@@ -104,10 +149,30 @@ msgstr "About US - Haivivi Official"
 msgid "关闭"
 msgstr "Close"
 
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:94
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:94
+msgid "具体需根据当地运营商网络和业务部署情况确定是否支持。"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:65
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:65
+msgid "内置锂离子电池"
+msgstr ""
+
 #: src/app/[lang]/(www)/components/application/application-mobile.tsx:49
 #: src/app/[lang]/(www)/components/application/application-desktop.tsx:34
 msgid "前往下载"
 msgstr "Download HAIVIVI PAL"
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:41
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:41
+msgid "包装尺寸"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:53
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:53
+msgid "包装材质"
+msgstr ""
 
 #: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:34
 #: src/app/[lang]/(www)/product/cocomate/components/safety/safety-desktop.tsx:27
@@ -237,12 +302,22 @@ msgstr "Investment intention"
 msgid "推广合作"
 msgstr "Promotion of cooperation"
 
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:87
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:87
+msgid "支持 4G 蜂窝移动数据*及 2.4G 无线网络"
+msgstr ""
+
 #: src/components/header/mobile-header.tsx:145
 #: src/components/header/desktop-header.tsx:96
 #: src/components/footer/footer.tsx:87
 #: src/components/footer/footer.tsx:282
 msgid "支持中心"
 msgstr "Support"
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:22
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:22
+msgid "智能 AI 陪伴玩具"
+msgstr ""
 
 #: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:20
 msgid "智能交互体验"
@@ -283,6 +358,21 @@ msgstr ""
 msgid "用户协议"
 msgstr "User agreement"
 
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:63
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:63
+msgid "电池信息"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:69
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:69
+msgid "电池容量"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:73
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:73
+msgid "硬件控制"
+msgstr ""
+
 #: src/components/about-us-banner/about-us-content/mobile-content.tsx:38
 #: src/components/about-us-banner/about-us-content/desktop-content.tsx:70
 msgid ""
@@ -312,6 +402,11 @@ msgstr "Shop Now"
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:173
 msgid "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 msgstr "Be the first to hear about exclusive HAIVIVI offers and our latest updates！"
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:49
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:49
+msgid "经 FDA 认证的食品级硅胶 & ABS"
+msgstr ""
 
 #: src/components/footer/footer.tsx:106
 #: src/components/footer/footer.tsx:300
@@ -380,6 +475,11 @@ msgstr ""
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:187
 msgid "输入你的 Email"
 msgstr "Enter your email"
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:85
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:85
+msgid "连接环境"
+msgstr ""
 
 #: src/components/application-banner/download/index.tsx:148
 msgid ""

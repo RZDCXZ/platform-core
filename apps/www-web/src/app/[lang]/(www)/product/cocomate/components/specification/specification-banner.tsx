@@ -1,7 +1,11 @@
+import { SpecificationDesktop } from "./specification-desktop";
+import { SpecificationMobile } from "./specification-mobile";
+
 export function SpecificationBanner() {
   return (
-    <div className="relative">
-      <h1 className="text-5xl font-bold">Cocomate Specification Banner</h1>
-    </div>
+    <>
+      <SpecificationDesktop />
+      <SpecificationMobile />
+    </>
   );
 }
