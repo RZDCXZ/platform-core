@@ -4,11 +4,10 @@ import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 import { useRef } from "react";
+import { useDotButton } from "src/components/carousel";
 import MagicWords from "src/components/magic-words";
 import useOnScreen from "src/hooks/use-on-screen";
 import { getCardData } from "./comment-data";
-
-import { useDotButton } from "./embla-carousel-dot-buttons";
 
 import type { HomeComment } from "src/features/pms";
 
@@ -85,7 +84,7 @@ export function HomeCommentWithMobile({
   }
 
   return (
-    <div className="sm:hidden block ">
+    <div className="block sm:hidden">
       <div className="flex h-[60vh] flex-col items-center justify-start overflow-hidden bg-white">
         <div className="mb-[1.5em] text-center font-bold">
           {lang === "en" ? (
@@ -164,16 +163,16 @@ export function HomeCommentWithMobile({
             >
               {comments
                 ? comments.map((item, index) =>
-                  CommentCardWithMobile({
-                    type: item.type,
-                    name: item.name,
-                    content: item.content,
-                    imageUrl: item.imageUrl,
-                    imageCircle: item.imageCircle,
-                    index,
-                    selected: index === selectedIndex,
-                  }),
-                )
+                    CommentCardWithMobile({
+                      type: item.type,
+                      name: item.name,
+                      content: item.content,
+                      imageUrl: item.imageUrl,
+                      imageCircle: item.imageCircle,
+                      index,
+                      selected: index === selectedIndex,
+                    }),
+                  )
                 : null}
             </div>
           </div>

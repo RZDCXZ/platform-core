@@ -3,16 +3,15 @@
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import MagicWords from "src/components/magic-words";
-import { useWindowSizeContext } from "src/contexts";
-import useOnScreen from "src/hooks/use-on-screen";
-import { getCardData } from "./comment-data";
-
 import {
   NextButton,
   PrevButton,
   usePrevNextButtons,
-} from "./embla-carousel-arrow-auttons";
+} from "src/components/carousel";
+import MagicWords from "src/components/magic-words";
+import { useWindowSizeContext } from "src/contexts";
+import useOnScreen from "src/hooks/use-on-screen";
+import { getCardData } from "./comment-data";
 
 import type { HomeComment } from "src/features/pms";
 
@@ -121,7 +120,7 @@ export function HomeCommentWithWeb({
 
   return (
     <div
-      className="sm:block hidden overflow-hidden"
+      className="hidden overflow-hidden sm:block"
       style={{ height: bannerHeight }}
     >
       <div
@@ -206,21 +205,21 @@ export function HomeCommentWithWeb({
             >
               {comments
                 ? comments.map((item, index) =>
-                  CommentCard({
-                    type: item.type,
-                    name: item.name,
-                    content: item.content,
-                    imageUrl: item.imageUrl,
-                    imageCircle: item.imageCircle,
-                    index,
-                    selected: index === selectedIndex,
-                  }),
-                )
+                    CommentCard({
+                      type: item.type,
+                      name: item.name,
+                      content: item.content,
+                      imageUrl: item.imageUrl,
+                      imageCircle: item.imageCircle,
+                      index,
+                      selected: index === selectedIndex,
+                    }),
+                  )
                 : null}
             </div>
           </div>
 
-          <div className="embla__controls mt-4 ml-[890px]">
+          <div className="embla__controls ml-[890px] mt-4">
             <div className="embla__buttons flex w-full justify-center">
               <div className="mx-[15px] flex w-[429px] justify-center">
                 <PrevButton

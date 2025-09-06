@@ -1,0 +1,68 @@
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes blink {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes zoomIn {
+  0% {
+    width: calc(var(--banner-scale) * var(--init-dot-size));
+    background-color: #d0d0d1;
+  }
+  100% {
+    width: calc(var(--banner-scale) * var(--init-dot-size) * 2);
+    background-color: #2cade4;
+  }
+}
+@keyframes zoomOut {
+  0% {
+    width: calc(var(--banner-scale) * var(--init-dot-size) * 2);
+    background-color: #2cade4;
+  }
+  100% {
+    width: calc(var(--banner-scale) * var(--init-dot-size));
+    background-color: #d0d0d1;
+  }
+}
+
+.fade-out {
+  animation: fadeOut 0.5s forwards;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s forwards;
+}
+
+.blink {
+  animation: blink 2s linear forwards;
+}
+
+.zoom-in {
+  animation: zoomIn 0.5s forwards;
+}
+
+.zoom-out {
+  animation: zoomOut 0.5s forwards;
+}

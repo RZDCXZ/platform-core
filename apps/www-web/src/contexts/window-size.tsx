@@ -58,7 +58,8 @@ export function WindowSizeProvider({ children }: WindowSizeProviderProps) {
         document.getElementById("product-page") ||
         document.getElementById("about-page") ||
         document.getElementById("application-page") ||
-        document.getElementById("contact-us-page")
+        document.getElementById("contact-us-page") ||
+        document.getElementById("cocomate-character")
       ) {
         setScale(parseFloat((width / MOBILE_MAX_WIDTH).toFixed(2)));
       } else if (document.getElementById("terms-service-page")) {

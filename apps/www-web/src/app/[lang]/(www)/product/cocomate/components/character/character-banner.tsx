@@ -1,7 +1,14 @@
+import { CharacterContextProvider } from "./character-context";
+import { CharacterDesktop } from "./character-desktop";
+import { CharacterMobile } from "./character-mobile";
+
 export function CharacterBanner() {
   return (
-    <div className="relative">
-      <h1 className="text-5xl font-bold">Cocomate Character Banner</h1>
-    </div>
+    <>
+      <CharacterContextProvider>
+        <CharacterDesktop />
+        <CharacterMobile />
+      </CharacterContextProvider>
+    </>
   );
 }

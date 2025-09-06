@@ -3,9 +3,8 @@
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
+import { useDotButton } from "src/components/carousel";
 import MagicWords from "src/components/magic-words";
-
-import { useDotButton } from "../comment/embla-carousel-dot-buttons";
 
 interface HomeFeatureWithMobileProps {
   lang: string;
@@ -23,7 +22,7 @@ export function HomeFeatureWithMobile({
   const { selectedIndex, scrollSnaps } = useDotButton(emblaApi);
 
   return (
-    <div className="custom-em customMobile:block relative hidden size-full overflow-hidden mt-16 mb-17">
+    <div className="custom-em customMobile:block mb-17 relative mt-16 hidden size-full overflow-hidden">
       <div className="mb-6 flex w-full flex-col justify-center">
         {lang === "en" ? (
           <>
@@ -74,12 +73,14 @@ export function HomeFeatureWithMobile({
           <div
             className={`embla__container flex w-full ${lang === "en" ? "font-poppins" : "font-noto"}`}
           >
-            {(imageUrls || [
-              "/assets/mobile-home/feature-1.png",
-              "/assets/mobile-home/feature-2.png",
-              "/assets/mobile-home/feature-3.png",
-              "/assets/mobile-home/feature-4.png"
-            ]).map((imageUrl, index) => (
+            {(
+              imageUrls || [
+                "/assets/mobile-home/feature-1.png",
+                "/assets/mobile-home/feature-2.png",
+                "/assets/mobile-home/feature-3.png",
+                "/assets/mobile-home/feature-4.png",
+              ]
+            ).map((imageUrl, index) => (
               <div
                 className="embla_slide relative h-[21em] w-[18em] min-w-0 flex-none"
                 key={index}
