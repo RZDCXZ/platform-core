@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:52
+msgid "*CocoMate 内置 4G SIM 卡，仅支持中国大陆地区 4G 信号（不含香港、澳门、台湾）。"
+msgstr "*CocoMate 内置 4G SIM 卡，仅支持中国大陆地区 4G 信号（不含香港、澳门、台湾）。"
+
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:93
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:93
 msgid "*CocoMate 内置 4G 数据卡，4G 网络仅支持中国境内使用（不含香港、澳门及台湾地区）。"
@@ -32,6 +36,10 @@ msgstr "152*94.5*222mm"
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:60
 msgid "165g"
 msgstr "165g"
+
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:38
+msgid "2.4G Wifi + 4G 蜂窝网络*，解锁更多使用场景"
+msgstr "2.4G Wifi + 4G 蜂窝网络*，解锁更多使用场景"
 
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:70
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:70
@@ -72,6 +80,10 @@ msgstr "Haivivi 跃然创新 - 官方网站"
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:32
 msgid "一触即发"
 msgstr "一触即发"
+
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:22
+msgid "一起去探索更辽阔的世界"
+msgstr "一起去探索更辽阔的世界"
 
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:37
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:39
@@ -375,6 +387,10 @@ msgstr "本网站直接或间接向消费者推销商品或者服务的商业宣
 msgid "查看视频"
 msgstr "查看视频"
 
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:31
+msgid "灵感时刻在线"
+msgstr "灵感时刻在线"
+
 #: src/components/footer/footer.tsx:127
 #: src/components/footer/footer.tsx:322
 msgid "用户协议"
@@ -403,6 +419,10 @@ msgid ""
 msgstr ""
 "科技的持续进步帮我们高效解决了太多问题，\n"
 "却似乎遗忘了陪伴所带来的乐趣。"
+
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:53
+msgid "移动数据网络使用，需根据当地运营商网络和业务部署情况确定是否支持。"
+msgstr "移动数据网络使用，需根据当地运营商网络和业务部署情况确定是否支持。"
 
 #: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:51
 #: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:54

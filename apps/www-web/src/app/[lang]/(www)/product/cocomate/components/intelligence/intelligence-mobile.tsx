@@ -23,6 +23,7 @@ export function IntelligenceMobile() {
           delay={0.05}
           fontSize={1}
           fromColor="black"
+          fontFamily="Noto Sans SC"
           lineHeight={40 / 30}
           unit="em"
           text={t`轻松唤醒好朋友`}

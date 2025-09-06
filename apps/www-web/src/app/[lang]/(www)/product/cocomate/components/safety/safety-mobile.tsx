@@ -23,6 +23,7 @@ export function SafetyMobile() {
           delay={0.05}
           fontSize={1}
           fromColor="black"
+          fontFamily="Noto Sans SC"
           lineHeight={40 / 30}
           unit="em"
           text={t`才能与你更亲近`}

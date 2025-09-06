@@ -1,7 +1,57 @@
+"use client";
+
+import { t } from "@lingui/macro";
+import Image from "next/image";
+import MagicWords from "src/components/magic-words";
+import { NetworkAnimation } from "./network-animation";
+
 export function NetworkDesktop() {
+  const imageUrl = "/assets/cocomate/network-desktop-zh.png";
+
   return (
-    <div className="hidden lg:block">
-      <h1 className="text-4xl font-bold">Cocomate Network Desktop</h1>
+    <div className="mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center py-[min(6.25vw,120px)] sm:flex">
+      <div className="text-bold mb-[min(0.83vw,16px)] text-black">
+        <div className="text-[min(2.81vw,54px)] leading-[min(3.44vw,66px)]">
+          <MagicWords
+            delay={0.05}
+            fontSize={1}
+            fromColor="black"
+            fontFamily="Noto Sans SC"
+            lineHeight={66 / 54}
+            unit="em"
+            text={t`一起去探索更辽阔的世界`}
+          />
+          <MagicWords
+            delay={0.05}
+            fontSize={1}
+            fromColor="black"
+            fontFamily="Noto Sans SC"
+            lineHeight={66 / 54}
+            unit="em"
+            text={t`灵感时刻在线`}
+            totalDelay={0.45}
+          />
+        </div>
+      </div>
+
+      <div className="mb-[min(3.96vw,76px)] text-center text-[min(1.25vw,24px)] font-normal leading-[1.75] text-black">
+        {t`2.4G Wifi + 4G 蜂窝网络*，解锁更多使用场景`}
+      </div>
+
+      <Image
+        alt="network"
+        className="h-[min(14.06vw,270px)] w-[min(50.52vw,970px)]"
+        height={270}
+        src={imageUrl}
+        width={970}
+      />
+
+      <NetworkAnimation className="mt-[min(2.60vw,50px)] h-[min(8.96vw,172px)] w-[min(52.19vw,1002px)]" />
+
+      <div className="mt-[min(3.49vw,67px)] text-center text-[min(0.63vw,12px)] font-normal leading-normal text-[#989898]">
+        {t`*CocoMate 内置 4G SIM 卡，仅支持中国大陆地区 4G 信号（不含香港、澳门、台湾）。`}
+        {t`移动数据网络使用，需根据当地运营商网络和业务部署情况确定是否支持。`}
+      </div>
     </div>
   );
 }

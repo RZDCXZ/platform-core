@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:52
+msgid "*CocoMate 内置 4G SIM 卡，仅支持中国大陆地区 4G 信号（不含香港、澳门、台湾）。"
+msgstr ""
+
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:93
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:93
 msgid "*CocoMate 内置 4G 数据卡，4G 网络仅支持中国境内使用（不含香港、澳门及台湾地区）。"
@@ -31,6 +35,10 @@ msgstr ""
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:60
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:60
 msgid "165g"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:38
+msgid "2.4G Wifi + 4G 蜂窝网络*，解锁更多使用场景"
 msgstr ""
 
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:70
@@ -71,6 +79,10 @@ msgstr "Haivivi Offical"
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:30
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:32
 msgid "一触即发"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:22
+msgid "一起去探索更辽阔的世界"
 msgstr ""
 
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:37
@@ -387,6 +399,10 @@ msgstr ""
 msgid "查看视频"
 msgstr ""
 
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:31
+msgid "灵感时刻在线"
+msgstr ""
+
 #: src/components/footer/footer.tsx:127
 #: src/components/footer/footer.tsx:322
 msgid "用户协议"
@@ -417,6 +433,10 @@ msgstr ""
 " has helped us solve many problems efficiently,\n"
 " yet it seems to have forgotten the joy\n"
 " that companionship brings."
+
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:53
+msgid "移动数据网络使用，需根据当地运营商网络和业务部署情况确定是否支持。"
+msgstr ""
 
 #: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:51
 #: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:54
