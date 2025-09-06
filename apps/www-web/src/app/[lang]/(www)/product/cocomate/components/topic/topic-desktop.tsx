@@ -1,7 +1,47 @@
+"use client";
+
+import { t } from "@lingui/macro";
+import MagicWords from "src/components/magic-words";
+
 export function TopicDesktop() {
   return (
-    <div className="hidden lg:block">
-      <h1 className="text-4xl font-bold">Cocomate Topic Desktop</h1>
+    <div className="hidden w-full bg-[#D1ECF6] sm:block">
+      <div className="mx-auto flex h-[min(45.31vw,870px)] w-full max-w-[1920px] flex-col items-start justify-start bg-[url('/assets/cocomate/topic-desktop-bg.jpg')] bg-cover bg-center bg-no-repeat pl-[min(23.80vw,455px)] pt-[min(22.97vw,441px)]">
+        <div className="text-bold text-white">
+          <div className="text-[min(6.25vw,120px)] leading-[1.28]">
+            <MagicWords
+              delay={0.05}
+              fontSize={1}
+              fromColor="white"
+              fontFamily={'"Muyao-Softbrush", "Muyao"'}
+              lineHeight={1.28}
+              unit="em"
+              text={t`主题世界`}
+              marginX="-0.275_0,-0.283_0,-0.283_0,-0.275_0"
+              className="flex w-full items-center justify-start font-normal"
+            />
+          </div>
+          <div className="-mt-[min(2.86vw,55px)] text-[min(6.25vw,120px)] leading-[1.28]">
+            <MagicWords
+              delay={0.05}
+              fontSize={1}
+              fromColor="white"
+              fontFamily={'"Muyao-Softbrush", "Muyao"'}
+              lineHeight={1.22}
+              unit="em"
+              text={t`一触即发`}
+              totalDelay={0.45}
+              marginX="0.4_0,-0.283_0,-0.283_0,-0.275_0"
+              className="flex w-full items-center justify-center font-normal"
+            />
+          </div>
+          <div className="font-noto -mt-[min(1.25vw,24px)] justify-start text-[min(1.25vw,24px)] font-normal leading-[1.75] text-white [text-shadow:_6px_6px_4px_rgb(0_0_0_/_0.25)]">
+            {t`不知道聊什么？主题卡给你思路`}
+            <br />
+            {t`拓宽想象力的边界，和你永远有得聊`}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -17,6 +17,8 @@ import type { Metadata, Viewport } from "next";
 
 import "animate.css";
 import "../../globals.css";
+import "@fontsource/noto-sans-sc/400.css";
+import "@fontsource/noto-sans-sc/500.css";
 import "@fontsource/noto-sans-sc/700.css";
 
 // get metadata from dynamic

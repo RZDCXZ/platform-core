@@ -58,6 +58,36 @@ export default function MagicWords({
     ? { fontSize: fontSize + unit, lineHeight: lineHeight + unit }
     : { fontSize: fontSize + unit, height: fontSize * 1.5 + unit };
 
+  // 解析 marginX 参数
+  const parseMarginX = () => {
+    if (marginX.includes(",")) {
+      const margins = marginX.split(",").map((m) => m.trim());
+      // 只有数量完全一致时才使用分别的值，否则全部为 0
+      if (margins.length === length) {
+        return margins.map((margin) => {
+          if (margin.includes("_")) {
+            const [left, right] = margin.split("_");
+            return { left: left.trim(), right: right.trim() };
+          } else {
+            return { left: margin, right: margin };
+          }
+        });
+      } else {
+        return Array(length).fill({ left: "0", right: "0" });
+      }
+    } else {
+      // 单一值，所有字符使用相同的值
+      if (marginX.includes("_")) {
+        const [left, right] = marginX.split("_");
+        return Array(length).fill({ left: left.trim(), right: right.trim() });
+      } else {
+        return Array(length).fill({ left: marginX, right: marginX });
+      }
+    }
+  };
+
+  const marginValues = parseMarginX();
+
   useEffect(() => {
     if (isVisible) {
       setIsShowOnce(true);
@@ -111,8 +141,8 @@ export default function MagicWords({
             <div
               style={{
                 ...spanStyle,
-                marginLeft: marginX + unit,
-                marginRight: marginX + unit,
+                marginLeft: marginValues[index].left + unit,
+                marginRight: marginValues[index].right + unit,
               }}
             >
               {char}

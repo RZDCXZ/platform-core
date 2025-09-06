@@ -63,10 +63,25 @@ msgstr ""
 msgid "Haivivi 官方微信公众号"
 msgstr "follow Haivivi on WeChat"
 
-#: src/app/[lang]/(www)/layout.tsx:32
-#: src/app/[lang]/(www)/layout.tsx:33
+#: src/app/[lang]/(www)/layout.tsx:34
+#: src/app/[lang]/(www)/layout.tsx:35
 msgid "Haivivi 跃然创新 - 官方网站"
 msgstr "Haivivi Offical"
+
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:30
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:32
+msgid "一触即发"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:37
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:39
+msgid "不知道聊什么？主题卡给你思路"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:17
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:19
+msgid "主题世界"
+msgstr ""
 
 #: src/app/[lang]/(www)/components/application/application-mobile.tsx:32
 msgid "乐趣加码"
@@ -260,6 +275,11 @@ msgstr "Application"
 msgid "应用下载 - Haivivi 跃然创新"
 msgstr "Application - Haivivi Official"
 
+#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-mobile.tsx:17
+#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-desktop.tsx:19
+msgid "开口即聊"
+msgstr ""
+
 #: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:220
 #: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:321
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:101
@@ -296,6 +316,11 @@ msgstr "Scan the QR code to"
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:129
 msgid "投资意向"
 msgstr "Investment intention"
+
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:39
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:41
+msgid "拓宽想象力的边界，和你永远有得聊"
+msgstr ""
 
 #: src/components/contact-us-banner/contact-us-mobile/index.tsx:72
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:93
@@ -402,6 +427,11 @@ msgstr "Shop Now"
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:173
 msgid "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 msgstr "Be the first to hear about exclusive HAIVIVI offers and our latest updates！"
+
+#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-mobile.tsx:30
+#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-desktop.tsx:32
+msgid "紧随你的节奏"
+msgstr ""
 
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:49
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:49
