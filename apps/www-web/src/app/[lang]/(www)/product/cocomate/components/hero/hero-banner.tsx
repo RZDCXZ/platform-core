@@ -1,7 +1,11 @@
+import { HeroDesktop } from "./hero-desktop";
+import { HeroMobile } from "./hero-mobile";
+
 export function HeroBanner() {
   return (
-    <div className="relative">
-      <h1 className="text-5xl font-bold">Cocomate Hero Banner</h1>
-    </div>
+    <>
+      <HeroDesktop />
+      <HeroMobile />
+    </>
   );
 }

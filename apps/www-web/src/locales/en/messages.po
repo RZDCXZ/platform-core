@@ -55,7 +55,7 @@ msgstr ""
 msgid "Haivivi Pal APP 乐趣加码"
 msgstr ""
 
-#: src/app/[lang]/(www)/product/cocomate/components/application/application-desktop.tsx:21
+#: src/app/[lang]/(www)/product/cocomate/components/application/application-desktop.tsx:22
 msgid "HAIVIVI PAL APP 常伴常新"
 msgstr ""
 
@@ -246,6 +246,11 @@ msgstr ""
 msgid "多重角色"
 msgstr "Multi-character"
 
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:33
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:36
+msgid "奇思妙想不设限"
+msgstr ""
+
 #: src/components/application-banner/cards/index.tsx:22
 msgid "安全预警"
 msgstr "Emergency Alert"
@@ -378,6 +383,10 @@ msgstr ""
 "(excluding product information such as packaging,\n"
 "specifications, after-sales guarantees, etc.)."
 
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:43
+msgid "查看视频"
+msgstr ""
+
 #: src/components/footer/footer.tsx:127
 #: src/components/footer/footer.tsx:322
 msgid "用户协议"
@@ -409,6 +418,8 @@ msgstr ""
 " yet it seems to have forgotten the joy\n"
 " that companionship brings."
 
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:51
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:54
 #: src/app/[lang]/(www)/components/introductory/index.tsx:72
 #: src/app/[lang]/(www)/components/introductory/index.tsx:140
 #: src/app/[lang]/(www)/components/introductory/index.tsx:208
@@ -454,6 +465,10 @@ msgid "致力于打造全新游戏体验的玩具公司"
 msgstr ""
 "Haivivi is a toy company dedicated\n"
 "to creating new experiential products."
+
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:40
+msgid "观看视频"
+msgstr ""
 
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:37
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:44

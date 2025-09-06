@@ -8,28 +8,30 @@ export function ApplicationDesktop() {
   const imageUrl = "/assets/cocomate/application-desktop-zh.png";
 
   return (
-    <div className="mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center bg-gradient-to-b from-[#eff9ff] to-[#fffbe0] pb-0 pt-[min(6.25vw,120px)] sm:flex">
-      <div className="text-bold text-black">
-        <div className="text-[min(2.81vw,54px)] leading-[min(3.44vw,66px)]">
-          <MagicWords
-            delay={0.05}
-            fontSize={1}
-            fromColor="black"
-            fontFamily="Noto Sans SC"
-            lineHeight={66 / 54}
-            unit="em"
-            text={t`HAIVIVI PAL APP 常伴常新`}
-          />
+    <div className="hidden w-full bg-gradient-to-b from-[#eff9ff] to-[#fffbe0] sm:block">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center justify-center pb-0 pt-[min(6.25vw,120px)]">
+        <div className="text-bold text-black">
+          <div className="text-[min(2.81vw,54px)] leading-[min(3.44vw,66px)]">
+            <MagicWords
+              delay={0.05}
+              fontSize={1}
+              fromColor="black"
+              fontFamily="Noto Sans SC"
+              lineHeight={66 / 54}
+              unit="em"
+              text={t`HAIVIVI PAL APP 常伴常新`}
+            />
+          </div>
         </div>
-      </div>
 
-      <Image
-        alt="application"
-        className="h-[min(31.04vw,596px)] w-[min(52.5vw,1008px)]"
-        height={596}
-        src={imageUrl}
-        width={1008}
-      />
+        <Image
+          alt="application"
+          className="h-[min(31.04vw,596px)] w-[min(52.5vw,1008px)]"
+          height={596}
+          src={imageUrl}
+          width={1008}
+        />
+      </div>
     </div>
   );
 }
