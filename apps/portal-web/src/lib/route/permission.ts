@@ -141,6 +141,45 @@ export const permissions = {
       view: "mpm:deliveryRecord:view",
     },
   },
+  // 官网配置
+  owc: {
+    home: {
+      view: "owc:home:view",
+      edit: "owc:home:edit",
+    },
+    bubblepal: {
+      view: "owc:bubblepal:view",
+      edit: "owc:bubblepal:edit",
+    },
+    cocomate: {
+      view: "owc:cocomate:view",
+      edit: "owc:cocomate:edit",
+    },
+    application: {
+      view: "owc:application:view",
+      edit: "owc:application:edit",
+    },
+    aboutUs: {
+      view: "owc:aboutUs:view",
+      edit: "owc:aboutUs:edit",
+    },
+    support: {
+      view: "owc:support:view",
+      edit: "owc:support:edit",
+    },
+    shop: {
+      view: "owc:shop:view",
+      edit: "owc:shop:edit",
+    },
+    policy: {
+      view: "owc:policy:view",
+      edit: "owc:policy:edit",
+    },
+    document: {
+      view: "owc:document:view",
+      edit: "owc:document:edit",
+    },
+  }
 };
 
 // 定义权限所需的角色
@@ -324,6 +363,27 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.mpm:editor",
     "pt:hvv.mpm:viewer",
   ],
+  // 官网配置
+  [permissions.owc.home.view]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor", "pt:hvv.owc:viewer"],
+  [permissions.owc.home.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.bubblepal.view]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor", "pt:hvv.owc:viewer"],
+  [permissions.owc.bubblepal.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.cocomate.view]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor", "pt:hvv.owc:viewer"],
+  [permissions.owc.cocomate.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.application.view]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor", "pt:hvv.owc:viewer"],
+  [permissions.owc.application.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.aboutUs.view]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor", "pt:hvv.owc:viewer"],
+  [permissions.owc.aboutUs.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.support.view]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor", "pt:hvv.owc:viewer"],
+  [permissions.owc.support.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.shop.view]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor", "pt:hvv.owc:viewer"],
+  [permissions.owc.shop.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.policy.view]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor", "pt:hvv.owc:viewer"],
+  [permissions.owc.policy.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.document.view]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor", "pt:hvv.owc:viewer"],
+  [permissions.owc.document.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.support.view]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor", "pt:hvv.owc:viewer"],
+  [permissions.owc.support.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
 };
 
 // 工具函数：根据角色列表获取权限列表

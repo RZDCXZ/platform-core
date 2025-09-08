@@ -142,6 +142,15 @@ export const cookPortalWebsiteConfig = async () => {
       runParams: "/mpm/message",
       showInList: true,
     },
+    {
+      icon: faker.image.avatar(),
+      name: "官网配置",
+      notes: "Official-Website Config",
+      appId: "com.haivivi.official_website_config",
+      appPermId: "hvv.owc",
+      runParams: "/owc/home",
+      showInList: true,
+    },
   ];
 
   await upsertPortalAppList({
