@@ -1,4 +1,4 @@
-import {LayoutDashboard, Layers, Store, DatabaseBackup, Import} from "lucide-react";
+import { LayoutDashboard, Layers, Store, DatabaseBackup, Import } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -40,11 +40,18 @@ const menuItems: IMenuItem[] = [
     icon: <Import className="size-4" />,
     children: [
       {
+        key: "stock-wdt-store",
+        label: "店铺",
+        url: routes.apps.stock.wdt.store.index.path,
+        permissions: routes.apps.stock.wdt.store.index.permissions,
+
+      },
+      {
         key: "stock-wdt-warehouse",
         label: "仓库",
         url: routes.apps.stock.wdt.warehouse.index.path,
         permissions: routes.apps.stock.wdt.warehouse.index.permissions,
-      },
+      }
     ],
   },
   {

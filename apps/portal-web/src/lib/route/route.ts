@@ -346,6 +346,12 @@ export const routes = {
             permissions: [permissions.wdt.view],
           },
         },
+        store: {
+          index: {
+            path: "/stock/wdt/store",
+            permissions: [permissions.wdt.view],
+          },
+        },
       },
       erpSync: {
         index: {
