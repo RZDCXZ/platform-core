@@ -456,6 +456,10 @@ export type Character = {
      */
     tunedLLM?: (TunedLLM);
     /**
+     * 预训练大模型(备用)
+     */
+    tunedLLMIdBackup?: (TunedLLM);
+    /**
      * 声音资源
      */
     voice?: (Voice);
@@ -905,6 +909,10 @@ export type CreateCharacterDto = {
      * 预训练模型Id
      */
     tunedLLMId?: string;
+    /**
+     * 备用预训练模型Id
+     */
+    tunedLLMIdBackupId?: string;
     /**
      * 声音资源Id
      */
@@ -4381,6 +4389,10 @@ export type UpdateCharacterDto = {
      */
     tunedLLMId?: string;
     /**
+     * 备用预训练模型Id
+     */
+    tunedLLMIdBackupId?: string;
+    /**
      * 声音资源Id
      */
     voiceId?: string;
@@ -6985,6 +6997,10 @@ export type ListCharactersData = {
          */
         tunedLLMId_ne?: string;
         /**
+         * 备用预训练模型Id
+         */
+        tunedLLMIdBackupId?: string;
+        /**
          * 类型
          */
         type?: CharacterType;
@@ -7049,6 +7065,16 @@ export type DeleteCharacterData = {
 export type DeleteCharacterResponse = (void);
 
 export type DeleteCharacterError = unknown;
+
+export type SwitchTunedLlmData = {
+    path: {
+        characterId: string;
+    };
+};
+
+export type SwitchTunedLlmResponse = (void);
+
+export type SwitchTunedLlmError = unknown;
 
 export type CreatePresetPromptData = {
     body: CreatePresetPromptDto;

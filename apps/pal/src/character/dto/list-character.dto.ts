@@ -20,6 +20,7 @@ export class ListCharacterQuery extends IntersectionType(
     "type",
     "tagIds",
     "tunedLLMId",
+    "tunedLLMIdBackupId",
     "voiceId",
     "series",
     "name",

@@ -1,8 +1,9 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
+import { errCodes } from "src/common";
 import {
   EVENT_CHARACTER_CREATED,
   EVENT_CHARACTER_DELETED,
@@ -32,10 +33,12 @@ import { Character, CharacterDocument } from "./entities/character.entity";
 const changeDto = (
   obj: CreateCharacterDto | UpdateCharacterDto | ListCharacterQuery,
 ) => {
-  const { tunedLLMId, voiceId, tagIds, labelIds, ...rest } = obj;
+  const { tunedLLMId, tunedLLMIdBackupId, voiceId, tagIds, labelIds, ...rest } =
+    obj;
   return {
     ...rest,
     ...(tunedLLMId && { tunedLLM: tunedLLMId }),
+    ...(tunedLLMIdBackupId && { tunedLLMIdBackup: tunedLLMIdBackupId }),
     ...(voiceId && { voice: voiceId }),
     ...(tagIds && { tags: tagIds }),
     ...(labelIds && { labels: labelIds }),
@@ -184,6 +187,39 @@ export class CharacterService {
     // 更新角色的小塑像数量
     return this.characterModel
       .findByIdAndUpdate(id, { $set: { figurineCount } }, { new: true })
+      .exec();
+  }
+
+  async switchTunedLLM(characterId: string) {
+    const character = await this.get(characterId);
+    if (!character)
+      throw new NotFoundException({
+        code: errCodes.CHARACTER_NOT_FOUND,
+        message: `Character ${characterId} not found.`,
+        details: [
+          {
+            field: "characterId",
+            message: `Character ${characterId} not found.`,
+          },
+        ],
+      });
+
+    // 当tunedLLMIdBackup 为空时不进行操作
+    if (!character.tunedLLMIdBackup || character.tunedLLMIdBackup === null)
+      return;
+
+    // 交换模型和备用模型字段
+    return this.characterModel
+      .findByIdAndUpdate(
+        characterId,
+        {
+          $set: {
+            tunedLLM: character.tunedLLMIdBackup,
+            tunedLLMIdBackup: character.tunedLLM,
+          },
+        },
+        { new: true },
+      )
       .exec();
   }
 }

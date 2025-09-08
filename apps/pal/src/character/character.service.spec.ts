@@ -54,6 +54,7 @@ const mockCharacter = (name: string, series = []): CreateCharacterDto => ({
   intro: "Test character intro",
   voiceId: new ObjectId().toString(),
   tunedLLMId: new ObjectId().toString(),
+  tunedLLMIdBackupId: new ObjectId().toString(),
   prompt: "Test preset prompts",
   parameter: "Test Character parameter",
   portraitPhotoUrl: "https://picsum.photos/200",
@@ -260,12 +261,13 @@ describe("CharacterService", () => {
       const character = await characterService.create(toBeCreated);
       expect(character).toBeDefined();
 
-      const { voiceId, tunedLLMId, ...rest } = toBeCreated;
+      const { voiceId, tunedLLMId, tunedLLMIdBackupId, ...rest } = toBeCreated;
       delete rest.tagIds;
       expect(character).toMatchObject({
         ...rest,
         voice: await voiceService.get(voiceId),
         tunedLLM: await tunedLLMService.get(tunedLLMId),
+        tunedLLMIdBackup: await tunedLLMService.get(tunedLLMIdBackupId),
         tags: [tag.toJSON()],
       });
       expect(emitSpy).toHaveBeenCalledWith(
@@ -292,13 +294,14 @@ describe("CharacterService", () => {
 
       const updated = await characterService.update(character.id, updateDoc);
       expect(updated).toBeDefined();
-      const { voiceId, tunedLLMId, ...rest } = toBeCreated;
+      const { voiceId, tunedLLMId, tunedLLMIdBackupId, ...rest } = toBeCreated;
       delete rest.tagIds;
 
       expect(character).toMatchObject({
         ...rest,
         voice: await voiceService.get(voiceId),
         tunedLLM: await tunedLLMService.get(tunedLLMId),
+        tunedLLMIdBackup: await tunedLLMService.get(tunedLLMIdBackupId),
       });
       expect(emitSpy).toHaveBeenCalledWith(
         EVENT_CHARACTER_UPDATED,
@@ -424,12 +427,13 @@ describe("CharacterService", () => {
       const character = await characterService.create(toBeCreated);
       const found = await characterService.get(character.id);
       expect(found).toBeDefined();
-      const { voiceId, tunedLLMId, ...rest } = toBeCreated;
+      const { voiceId, tunedLLMId, tunedLLMIdBackupId, ...rest } = toBeCreated;
       delete rest.tagIds;
       expect(found).toMatchObject({
         ...rest,
         voice: await voiceService.get(voiceId),
         tunedLLM: await tunedLLMService.get(tunedLLMId),
+        tunedLLMIdBackup: await tunedLLMService.get(tunedLLMIdBackupId),
       });
     });
   });
@@ -455,12 +459,13 @@ describe("CharacterService", () => {
         expect.any(CharacterDeletedEvent),
       );
 
-      const { voiceId, tunedLLMId, ...rest } = toBeCreated;
+      const { voiceId, tunedLLMId, tunedLLMIdBackupId, ...rest } = toBeCreated;
       delete rest.tagIds;
       expect(deleted).toMatchObject({
         ...rest,
         voice: await voiceService.get(voiceId),
         tunedLLM: await tunedLLMService.get(tunedLLMId),
+        tunedLLMIdBackup: await tunedLLMService.get(tunedLLMIdBackupId),
       });
     });
   });
@@ -472,6 +477,17 @@ describe("CharacterService", () => {
       const updated = await characterService.updateDeviceNum(character.id, 10);
       expect(updated).toBeDefined();
       expect(updated.deviceNum).toBe(10);
+    });
+  });
+
+  describe("switchTunedLLM", () => {
+    it("should switch tuned LLM", async () => {
+      const toBeCreated = mockCharacter("switchTunedLLM");
+      const character = await characterService.create(toBeCreated);
+      const updated = await characterService.switchTunedLLM(character.id);
+      const found = await characterService.get(character.id);
+      expect(character.tunedLLM).toBe(found.tunedLLMIdBackup);
+      expect(character.tunedLLMIdBackup).toBe(found.tunedLLM);
     });
   });
 });
