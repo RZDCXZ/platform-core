@@ -1,5 +1,5 @@
 {
-  "hash": "bba5e0001dc58b8dc14fa02a6ab2b41eb040a83b76053df041877df129423226",
+  "hash": "c2316d63df50b2499bf39f0e28082a11780dc439e94428824899f6aab2f694e4",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -3628,6 +3628,15 @@
             }
           },
           {
+            "name": "tunedLLMIdBackupId",
+            "required": false,
+            "in": "query",
+            "description": "备用预训练模型Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "voiceId",
             "required": false,
             "in": "query",
@@ -3747,6 +3756,36 @@
         "operationId": "deleteCharacter",
         "summary": "",
         "description": "Delete character",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "characters"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/characters/{characterId}/@switchTunedLLM": {
+      "post": {
+        "operationId": "switchTunedLLM",
+        "summary": "",
+        "description": "switchTunedLLM",
         "parameters": [
           {
             "name": "characterId",
@@ -21933,6 +21972,10 @@
             "type": "string",
             "description": "预训练模型Id"
           },
+          "tunedLLMIdBackupId": {
+            "type": "string",
+            "description": "备用预训练模型Id"
+          },
           "voiceId": {
             "type": "string",
             "description": "声音资源Id"
@@ -22362,6 +22405,14 @@
               }
             ]
           },
+          "tunedLLMIdBackup": {
+            "description": "预训练大模型(备用)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TunedLLM"
+              }
+            ]
+          },
           "voice": {
             "description": "声音资源",
             "allOf": [
@@ -22509,6 +22560,10 @@
           "tunedLLMId": {
             "type": "string",
             "description": "预训练模型Id"
+          },
+          "tunedLLMIdBackupId": {
+            "type": "string",
+            "description": "备用预训练模型Id"
           },
           "voiceId": {
             "type": "string",

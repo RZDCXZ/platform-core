@@ -137,4 +137,15 @@ export class CharacterController {
   async delete(@Param("characterId") characterId: string) {
     await this.characterService.delete(characterId);
   }
+
+  /**
+   * switchTunedLLM
+   */
+  @ApiOperation({ operationId: "switchTunedLLM" })
+  @ApiNoContentResponse({ description: "No content." })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post(":characterId/@switchTunedLLM")
+  async switchTunedLLM(@Param("characterId") characterId: string) {
+    await this.characterService.switchTunedLLM(characterId);
+  }
 }
