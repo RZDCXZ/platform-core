@@ -1,8 +1,11 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, Loader2, X } from "lucide-react";
+import {useState} from "react";
+import { useForm } from "react-hook-form";
 
-import { updateWarehouseById } from "@/app/(admin)/partner-profile/user-mgt/action";
+import { updateWarehouseById } from "@/app/(admin)/stock/wdt/warehouse/action";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
@@ -17,23 +20,34 @@ import {
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
+import { makeErrorSequence } from "@/lib/error";
 
-import { useEditPortalWarehouseList } from "./use-edit-warehouse";
+import { wdtWarehouseSchema, WdtWarehouseSchemaType } from "./schema";
+import { useWdtWarehouse } from "./use-warehouse";
 
-export function AddWarehouseDialog() {
-  const toaster = useToast();
+export function CreateWarehouseDialog() {
   const {
-    isLoading,
-    setIsLoading,
-    handleSubmit,
     warehouseList,
     id,
-    form,
     showCreateModal,
     setShowCreateModal,
-    reset,
-    setErrors,
-  } = useEditPortalWarehouseList();
+  } = useWdtWarehouse();
+
+  const toaster = useToast();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const form = useForm<WdtWarehouseSchemaType>({
+    resolver: zodResolver(wdtWarehouseSchema),
+    defaultValues: {
+      type: "",
+      name: "",
+    },
+  });
+
+  const {
+    handleSubmit,
+    setError,
+  } = form;
 
   const handleCreateWarehouse = handleSubmit(async (data) => {
     setIsLoading(true);
@@ -44,16 +58,18 @@ export function AddWarehouseDialog() {
     };
     const response = await updateWarehouseById(id, transformedData);
     if (response.success) {
-      toaster.success("仓库管理列表创建成功");
+      toaster.success("仓库创建成功");
       setShowCreateModal(false);
-      reset();
     } else if (response.errors) {
       setErrors(response.errors);
     } else {
-      toaster.error(response.message || "仓库管理列表创建失败");
+      toaster.error(response.message || "仓库创建失败");
     }
+    form.reset();
     setIsLoading(false);
   });
+
+ const setErrors = makeErrorSequence(setError);
 
   return (
     <Dialog
@@ -67,7 +83,7 @@ export function AddWarehouseDialog() {
     >
       <DialogContent className="bg-card gap-0 p-0">
         <DialogHeader className="border-border border-b-[0.5px] px-5 py-4">
-          <DialogTitle className="text-sm font-normal">新增仓库</DialogTitle>
+          <DialogTitle className="text-sm font-normal">新建仓库</DialogTitle>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={handleCreateWarehouse} className="contents">

@@ -1,8 +1,9 @@
 "use client";
 
 import { Check, Loader2, X } from "lucide-react";
+import {useState} from "react";
 
-import { updateWarehouseById } from "@/app/(admin)/partner-profile/user-mgt/action";
+import { updateWarehouseById } from "@/app/(admin)/stock/wdt/warehouse/action";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,19 +16,17 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
 
-import { useEditPortalWarehouseList } from "./use-edit-warehouse";
+import { useWdtWarehouse } from "./use-warehouse";
 
 export function DeleteWarehouseDialog() {
   const {
     showDeleteConfirmation,
     toBeDelete,
-    isLoading,
     warehouseList,
-    setIsLoading,
     id,
-  } = useEditPortalWarehouseList();
+  } = useWdtWarehouse();
   const toaster = useToast();
-
+  const [isLoading, setIsLoading] = useState(false);
   const handleDelete = async () => {
     if (toBeDelete) {
       const transformedData = {

@@ -14,7 +14,7 @@ import {
   listNamespaces,
   updateNamespace,
 } from "@/features/namespace";
-import { getPartner, updatePartner } from "@/features/partner";
+import { getPartner } from "@/features/partner";
 import type {
   CreateUserDto,
   ListUsersQuery,
@@ -169,40 +169,6 @@ export const getNamespaceByIdOrNs = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.partnerProfile.view],
-    },
-  },
-);
-
-export const getwdt = makeAction(
-  async (scope: string) => getPartner(`loginNsKey:${scope}`),
-  {
-    permission: {
-      requiredPermissions: [permissions.wdt.view],
-    },
-  },
-);
-
-export const updateStoreById = makeAction(
-  async (id: string, data) => {
-    const res = await updatePartner(id, data);
-    revalidatePath(routes.apps.partnerProfile.wdt.store.index.path);
-    return res;
-  },
-  {
-    permission: {
-      requiredPermissions: [permissions.wdt.edit],
-    },
-  },
-);
-export const updateWarehouseById = makeAction(
-  async (id: string, data) => {
-    const res = await updatePartner(id, data);
-    revalidatePath(routes.apps.partnerProfile.wdt.warehouse.index.path);
-    return res;
-  },
-  {
-    permission: {
-      requiredPermissions: [permissions.wdt.edit],
     },
   },
 );

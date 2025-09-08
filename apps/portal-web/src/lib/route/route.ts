@@ -253,28 +253,6 @@ export const routes = {
           permissions: [permissions.partnerProfile.edit],
         },
       },
-      wdt: {
-        warehouse: {
-          index: {
-            path: "/partner-profile/wdt/warehouse",
-            permissions: [permissions.wdt.view],
-          },
-          edit: {
-            path: "/partner-profile/wdt/warehouse/edit",
-            permissions: [permissions.wdt.edit],
-          },
-        },
-        store: {
-          index: {
-            path: "/partner-profile/wdt/store",
-            permissions: [permissions.wdt.view],
-          },
-          edit: {
-            path: "/partner-profile/wdt/store/edit",
-            permissions: [permissions.wdt.edit],
-          },
-        },
-      },
     },
     partner: {
       index: {
@@ -367,6 +345,14 @@ export const routes = {
         edit: {
           path: (id: string) => `/stock/reseller/${id}/edit`,
           permissions: [permissions.reseller.edit],
+        },
+      },
+      wdt: {
+        warehouse: {
+          index: {
+            path: "/stock/wdt/warehouse",
+            permissions: [permissions.wdt.view],
+          },
         },
       },
       erpSync: {

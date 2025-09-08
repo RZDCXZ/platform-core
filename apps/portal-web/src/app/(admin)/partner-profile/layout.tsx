@@ -1,4 +1,4 @@
-import { BookText, BookUser, Import } from "lucide-react";
+import { BookText, BookUser } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -26,25 +26,6 @@ const menuItems: IMenuItem[] = [
     url: routes.apps.partnerProfile.user.view.path,
     permissions: routes.apps.partnerProfile.index.permissions,
     icon: <BookUser className="size-4" />,
-  },
-  {
-    key: "partner-profile-wdt",
-    label: "「 旺店通委外序列 」 导入配置",
-    icon: <Import className="size-4" />,
-    children: [
-      {
-        key: "partner-profile-wdt-warehouse",
-        label: "仓库管理",
-        url: routes.apps.partnerProfile.wdt.warehouse.index.path,
-        permissions: routes.apps.partnerProfile.wdt.warehouse.index.permissions,
-      },
-      {
-        key: "partner-profile-wdt-store",
-        label: "店铺管理",
-        url: routes.apps.partnerProfile.wdt.store.index.path,
-        permissions: routes.apps.partnerProfile.wdt.store.index.permissions,
-      },
-    ],
   },
 ];
 

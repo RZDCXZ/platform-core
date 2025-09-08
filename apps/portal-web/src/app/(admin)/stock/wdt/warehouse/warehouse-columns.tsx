@@ -2,7 +2,7 @@
 
 import { Trash2 } from "lucide-react";
 
-import { updateWarehouseById } from "@/app/(admin)/partner-profile/user-mgt/action";
+import { updateWarehouseById } from "@/app/(admin)/stock/wdt/warehouse/action";
 import {
   createColumnHelper,
   EditableCellCombobox,
@@ -14,26 +14,28 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
-import { wdtWarehouseEditSchema } from "./schema";
+import { wdtWarehouseSchema } from "./schema";
 import {
-  useEditPortalWarehouseList,
+  useWdtWarehouse,
   type ListWarehouse,
-} from "./use-edit-warehouse";
+} from "./use-warehouse";
 
 const columnHelper = createColumnHelper<ListWarehouse>();
 
-export const useEditWarehouseColumns = () => {
-  const { showDeleteConfirmation, setIsLoading, warehouseList, id } =
-    useEditPortalWarehouseList();
+export const useWdtWarehouseColumns = () => {
+  const {
+    showDeleteConfirmation,
+    warehouseList,
+    id,
+    canDelete,
+  } =
+    useWdtWarehouse();
   const toaster = useToast();
-
   const handleUpdateWarehouse = async ({
     rowIndex,
     columnId,
     value,
   }: UpdateFieldDto) => {
-    setIsLoading(true);
-
     const warehouseToUpdate = warehouseList[rowIndex];
     // 创建一个新的仓库对象，其中 columnId 的值被更新为 value
     const updatedWarehouse = {
@@ -52,13 +54,13 @@ export const useEditWarehouseColumns = () => {
     };
     try {
       const response = await updateWarehouseById(id, transformedData);
-      if (!response.success) {
-        toaster.error(response.message || "仓库管理列表更新失败");
+      if (response.success) {
+        toaster.success("仓库更新成功");
+      } else {
+        toaster.error(response.message || "仓库更新失败");
       }
     } catch {
       toaster.error("更新失败，请重试");
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -70,7 +72,7 @@ export const useEditWarehouseColumns = () => {
         <EditableCellInput
           columnId="name"
           rowIndex={row.index}
-          schema={wdtWarehouseEditSchema.shape.name}
+          schema={wdtWarehouseSchema.shape.name}
           table={table}
           updateField={handleUpdateWarehouse}
           value={cell.getValue()}
@@ -97,29 +99,33 @@ export const useEditWarehouseColumns = () => {
             classNames: "h-[35px] text-sm",
           }}
           rowIndex={row.index}
-          schema={wdtWarehouseEditSchema.shape.type}
+          schema={wdtWarehouseSchema.shape.type}
           table={table}
           updateField={handleUpdateWarehouse}
           value={row.original.type}
         />
       ),
     }),
-    columnHelper.display({
-      id: "actions",
-      header: "操作",
-      cell: ({ row }) => {
-        const actions: TableAction<ListWarehouse>[] = [
-          {
-            type: "button",
-            label: "删除",
-            icon: Trash2,
-            className: "text-error/70! hover:bg-error/20!",
-            permissions: [permissions.partnerProfile.delete],
-            handler: (warehouse) => showDeleteConfirmation(warehouse.id),
+    ...(canDelete
+      ? [
+        columnHelper.display({
+          id: "actions",
+          header: "操作",
+          cell: ({ row }) => {
+            const actions: TableAction<ListWarehouse>[] = [
+              {
+                type: "button",
+                label: "删除",
+                icon: Trash2,
+                className: "text-error/70! hover:bg-error/20!",
+                permissions: [permissions.wdt.delete],
+                handler: (warehouse) => showDeleteConfirmation(warehouse.id),
+              },
+            ];
+            return <TableActions actions={actions} data={row.original} />;
           },
-        ];
-        return <TableActions actions={actions} data={row.original} />;
-      },
-    }),
+        }),
+      ]
+      : []),
   ];
 };
