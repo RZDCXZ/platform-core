@@ -2,7 +2,7 @@
 
 import { cva, type VariantProps } from "class-variance-authority";
 import { isArray } from "lodash";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 import type {
   EditableCellProps,
@@ -75,6 +75,8 @@ export function EditableCellCombobox({
 }: EditableCellComboboxProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [popoverOpened, setPopoverOpened] = useState(false);
   const disableEdit = table.options.meta?.context.disableEdit;
 
   const { validateAndUpdate, error, reset } = useFieldValidator({
@@ -117,6 +119,34 @@ export function EditableCellCombobox({
   useEffect(() => {
     setValue(initialValue);
   }, [initialValue]);
+
+  // 监听点击外部事件
+  useEffect(() => {
+    if (!isEditing) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      // 检查是否点击在组件外部
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node) &&
+        // 检查是否点击在 Popover 内容上（Radix UI 的 Popover 内容）
+        !document
+          .querySelector("[data-radix-popper-content-wrapper]")
+          ?.contains(event.target as Node)
+      ) {
+        validateAndUpdate(value);
+      }
+    };
+
+    // 只在 Popover 未打开时监听点击事件
+    if (!popoverOpened) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isEditing, popoverOpened, value, validateAndUpdate]);
 
   const comboboxProps: ControlledComboboxProps = {
     classNames: "",
@@ -168,52 +198,40 @@ export function EditableCellCombobox({
   return (
     <div className="relative size-full">
       {!disableEdit && isEditing ? (
-        <ControlledCombobox
-          {...comboboxProps}
-          validateCreateValue={editorProps?.validateCreateValue}
-          classNames={cn(
-            // 应用 cva 样式变体
-            editableCellComboboxVariants({
-              state: error ? "error" : "default",
-            }),
-            comboboxProps.classNames,
-          )}
-          onChange={(v) => {
-            setValue(v);
-            // 在多选模式下立即验证，单选模式下等待手动关闭
-            if (!comboboxProps.multiple) {
-              validateAndUpdate(v);
-            }
-          }}
-          onOpenChange={(open) => {
-            // 当下拉框关闭时，触发验证更新
-            if (!open) {
-              validateAndUpdate(value);
-            }
-          }}
-          value={value as ControlledComboboxProps["value"]}
-        />
+        <div ref={containerRef}>
+          <ControlledCombobox
+            {...comboboxProps}
+            validateCreateValue={editorProps?.validateCreateValue}
+            classNames={cn(
+              // 应用 cva 样式变体
+              editableCellComboboxVariants({
+                state: error ? "error" : "default",
+              }),
+              comboboxProps.classNames,
+            )}
+            onChange={(v) => {
+              setValue(v);
+              // 在单选模式下立即验证，多选模式下等待手动关闭
+              if (!comboboxProps.multiple) {
+                validateAndUpdate(v);
+              }
+            }}
+            onOpenChange={(open) => {
+              setPopoverOpened(open);
+              // 当下拉框关闭时，触发验证更新
+              if (!open && popoverOpened) {
+                validateAndUpdate(value);
+              }
+            }}
+            value={value as ControlledComboboxProps["value"]}
+          />
+        </div>
       ) : (
         <div
           className={`relative min-h-[35px] w-full border border-transparent px-3 ${!disableEdit && "hover:border-border hover:cursor-pointer"} flex flex-wrap items-center gap-2 rounded-[4px]`}
           onClick={() => {
             reset();
             setIsEditing(true);
-          }}
-          onBlur={() => {
-            if (isEditing) {
-              validateAndUpdate(value);
-            }
-          }}
-          onKeyDown={(e: React.KeyboardEvent) => {
-            if (e.key === "Enter" && isEditing) {
-              e.preventDefault();
-              validateAndUpdate(value);
-            }
-            if (e.key === "Escape" && isEditing) {
-              setIsEditing(false);
-              setValue(initialValue);
-            }
           }}
         >
           {displayContent}
