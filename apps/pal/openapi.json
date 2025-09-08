@@ -1,5 +1,5 @@
 {
-  "hash": "225b3af136357c3b082866182e597a197e6433da6c5f70f43ff82b0e18778a8a",
+  "hash": "4a7afff2354d56eeddcfd79df4e5ebda9333259567638e9a396e5e2121f89d9b",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -20,7 +20,9 @@
             }
           }
         },
-        "tags": ["health"]
+        "tags": [
+          "health"
+        ]
       }
     },
     "/pal/v1/achievement-types": {
@@ -51,7 +53,9 @@
             }
           }
         },
-        "tags": ["achievement-types"],
+        "tags": [
+          "achievement-types"
+        ],
         "security": [
           {
             "bearer": []
@@ -234,7 +238,9 @@
             }
           }
         },
-        "tags": ["achievement-types"],
+        "tags": [
+          "achievement-types"
+        ],
         "security": [
           {
             "bearer": []
@@ -269,7 +275,9 @@
             }
           }
         },
-        "tags": ["achievement-types"],
+        "tags": [
+          "achievement-types"
+        ],
         "security": [
           {
             "bearer": []
@@ -312,7 +320,9 @@
             }
           }
         },
-        "tags": ["achievement-types"],
+        "tags": [
+          "achievement-types"
+        ],
         "security": [
           {
             "bearer": []
@@ -338,7 +348,9 @@
             "description": "No content."
           }
         },
-        "tags": ["achievement-types"],
+        "tags": [
+          "achievement-types"
+        ],
         "security": [
           {
             "bearer": []
@@ -374,7 +386,9 @@
             }
           }
         },
-        "tags": ["achievements"],
+        "tags": [
+          "achievements"
+        ],
         "security": [
           {
             "bearer": []
@@ -655,7 +669,9 @@
             }
           }
         },
-        "tags": ["achievements"],
+        "tags": [
+          "achievements"
+        ],
         "security": [
           {
             "bearer": []
@@ -690,7 +706,9 @@
             }
           }
         },
-        "tags": ["achievements"],
+        "tags": [
+          "achievements"
+        ],
         "security": [
           {
             "bearer": []
@@ -733,7 +751,9 @@
             }
           }
         },
-        "tags": ["achievements"],
+        "tags": [
+          "achievements"
+        ],
         "security": [
           {
             "bearer": []
@@ -759,7 +779,9 @@
             "description": "No content."
           }
         },
-        "tags": ["achievements"],
+        "tags": [
+          "achievements"
+        ],
         "security": [
           {
             "bearer": []
@@ -1065,7 +1087,9 @@
             }
           }
         },
-        "tags": ["achievements"],
+        "tags": [
+          "achievements"
+        ],
         "security": [
           {
             "bearer": []
@@ -1101,7 +1125,9 @@
             }
           }
         },
-        "tags": ["achievement-progresses"],
+        "tags": [
+          "achievement-progresses"
+        ],
         "security": [
           {
             "bearer": []
@@ -1247,7 +1273,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -1327,7 +1358,9 @@
             }
           }
         },
-        "tags": ["achievement-progresses"],
+        "tags": [
+          "achievement-progresses"
+        ],
         "security": [
           {
             "bearer": []
@@ -1362,7 +1395,9 @@
             }
           }
         },
-        "tags": ["achievement-progresses"],
+        "tags": [
+          "achievement-progresses"
+        ],
         "security": [
           {
             "bearer": []
@@ -1405,7 +1440,9 @@
             }
           }
         },
-        "tags": ["achievement-progresses"],
+        "tags": [
+          "achievement-progresses"
+        ],
         "security": [
           {
             "bearer": []
@@ -1431,7 +1468,9 @@
             "description": "No content."
           }
         },
-        "tags": ["achievement-progresses"],
+        "tags": [
+          "achievement-progresses"
+        ],
         "security": [
           {
             "bearer": []
@@ -1466,7 +1505,9 @@
             }
           }
         },
-        "tags": ["achievement-progresses"],
+        "tags": [
+          "achievement-progresses"
+        ],
         "security": [
           {
             "bearer": []
@@ -1502,7 +1543,9 @@
             }
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -1649,7 +1692,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -1837,7 +1885,9 @@
             }
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -1865,7 +1915,9 @@
             "description": "No content."
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -1898,7 +1950,9 @@
             }
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -2225,7 +2279,9 @@
             }
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -2261,7 +2317,9 @@
             }
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -2417,7 +2475,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -2596,7 +2659,9 @@
             }
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -2625,7 +2690,9 @@
             "description": "No content."
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -2668,7 +2735,9 @@
             }
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -2706,7 +2775,9 @@
             }
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -2741,7 +2812,9 @@
             }
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -2767,7 +2840,9 @@
             "description": "No content."
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -2786,7 +2861,9 @@
             "description": "No content."
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -2821,7 +2898,9 @@
             }
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -2876,7 +2955,9 @@
             }
           }
         },
-        "tags": ["device-logs"],
+        "tags": [
+          "device-logs"
+        ],
         "security": [
           {
             "bearer": []
@@ -2912,7 +2993,9 @@
             }
           }
         },
-        "tags": ["users"],
+        "tags": [
+          "users"
+        ],
         "security": [
           {
             "bearer": []
@@ -3008,7 +3091,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -3074,7 +3162,9 @@
             }
           }
         },
-        "tags": ["users"],
+        "tags": [
+          "users"
+        ],
         "security": [
           {
             "bearer": []
@@ -3109,7 +3199,9 @@
             }
           }
         },
-        "tags": ["users"],
+        "tags": [
+          "users"
+        ],
         "security": [
           {
             "bearer": []
@@ -3152,7 +3244,9 @@
             }
           }
         },
-        "tags": ["users"],
+        "tags": [
+          "users"
+        ],
         "security": [
           {
             "bearer": []
@@ -3178,7 +3272,9 @@
             "description": "No content."
           }
         },
-        "tags": ["users"],
+        "tags": [
+          "users"
+        ],
         "security": [
           {
             "bearer": []
@@ -3214,7 +3310,9 @@
             }
           }
         },
-        "tags": ["characters"],
+        "tags": [
+          "characters"
+        ],
         "security": [
           {
             "bearer": []
@@ -3575,7 +3673,9 @@
             }
           }
         },
-        "tags": ["characters"],
+        "tags": [
+          "characters"
+        ],
         "security": [
           {
             "bearer": []
@@ -3610,7 +3710,9 @@
             }
           }
         },
-        "tags": ["characters"],
+        "tags": [
+          "characters"
+        ],
         "security": [
           {
             "bearer": []
@@ -3653,7 +3755,9 @@
             }
           }
         },
-        "tags": ["characters"],
+        "tags": [
+          "characters"
+        ],
         "security": [
           {
             "bearer": []
@@ -3679,7 +3783,9 @@
             "description": "No content."
           }
         },
-        "tags": ["characters"],
+        "tags": [
+          "characters"
+        ],
         "security": [
           {
             "bearer": []
@@ -3707,7 +3813,9 @@
             "description": "No content."
           }
         },
-        "tags": ["characters"],
+        "tags": [
+          "characters"
+        ],
         "security": [
           {
             "bearer": []
@@ -3743,7 +3851,9 @@
             }
           }
         },
-        "tags": ["preset-prompts"],
+        "tags": [
+          "preset-prompts"
+        ],
         "security": [
           {
             "bearer": []
@@ -3982,7 +4092,9 @@
             }
           }
         },
-        "tags": ["preset-prompts"],
+        "tags": [
+          "preset-prompts"
+        ],
         "security": [
           {
             "bearer": []
@@ -4017,7 +4129,9 @@
             }
           }
         },
-        "tags": ["preset-prompts"],
+        "tags": [
+          "preset-prompts"
+        ],
         "security": [
           {
             "bearer": []
@@ -4060,7 +4174,9 @@
             }
           }
         },
-        "tags": ["preset-prompts"],
+        "tags": [
+          "preset-prompts"
+        ],
         "security": [
           {
             "bearer": []
@@ -4086,7 +4202,9 @@
             "description": "No content."
           }
         },
-        "tags": ["preset-prompts"],
+        "tags": [
+          "preset-prompts"
+        ],
         "security": [
           {
             "bearer": []
@@ -4122,7 +4240,9 @@
             }
           }
         },
-        "tags": ["conversations"],
+        "tags": [
+          "conversations"
+        ],
         "security": [
           {
             "bearer": []
@@ -4438,7 +4558,9 @@
             }
           }
         },
-        "tags": ["conversations"],
+        "tags": [
+          "conversations"
+        ],
         "security": [
           {
             "bearer": []
@@ -4473,7 +4595,9 @@
             }
           }
         },
-        "tags": ["conversations"],
+        "tags": [
+          "conversations"
+        ],
         "security": [
           {
             "bearer": []
@@ -4499,7 +4623,9 @@
             "description": "No content."
           }
         },
-        "tags": ["conversations"],
+        "tags": [
+          "conversations"
+        ],
         "security": [
           {
             "bearer": []
@@ -4542,7 +4668,9 @@
             }
           }
         },
-        "tags": ["conversations"],
+        "tags": [
+          "conversations"
+        ],
         "security": [
           {
             "bearer": []
@@ -4578,7 +4706,9 @@
             }
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -4779,7 +4909,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -4829,7 +4964,9 @@
             }
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5051,7 +5188,9 @@
             }
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5086,7 +5225,9 @@
             }
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5121,7 +5262,9 @@
             }
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5166,7 +5309,9 @@
             }
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5192,7 +5337,9 @@
             "description": "No content."
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5237,7 +5384,9 @@
             }
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5282,7 +5431,9 @@
             }
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5327,7 +5478,9 @@
             }
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5365,7 +5518,9 @@
             }
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5418,7 +5573,9 @@
             }
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5452,7 +5609,9 @@
             "description": "No content."
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5507,7 +5666,9 @@
             }
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5538,7 +5699,9 @@
             "description": "No content."
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5576,7 +5739,9 @@
             }
           }
         },
-        "tags": ["virtual-devices"],
+        "tags": [
+          "virtual-devices"
+        ],
         "security": [
           {
             "bearer": []
@@ -5612,7 +5777,9 @@
             }
           }
         },
-        "tags": ["orders"],
+        "tags": [
+          "orders"
+        ],
         "security": [
           {
             "bearer": []
@@ -5639,7 +5806,12 @@
             "in": "query",
             "description": "订单状态",
             "schema": {
-              "enum": ["CREATED", "UNPAID", "COMPLETED", "CANCELLED"],
+              "enum": [
+                "CREATED",
+                "UNPAID",
+                "COMPLETED",
+                "CANCELLED"
+              ],
               "type": "string"
             }
           },
@@ -5757,7 +5929,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -5862,7 +6039,9 @@
             }
           }
         },
-        "tags": ["orders"],
+        "tags": [
+          "orders"
+        ],
         "security": [
           {
             "bearer": []
@@ -5897,7 +6076,9 @@
             }
           }
         },
-        "tags": ["orders"],
+        "tags": [
+          "orders"
+        ],
         "security": [
           {
             "bearer": []
@@ -5940,7 +6121,9 @@
             }
           }
         },
-        "tags": ["orders"],
+        "tags": [
+          "orders"
+        ],
         "security": [
           {
             "bearer": []
@@ -5966,7 +6149,9 @@
             "description": "No content."
           }
         },
-        "tags": ["orders"],
+        "tags": [
+          "orders"
+        ],
         "security": [
           {
             "bearer": []
@@ -6002,7 +6187,9 @@
             }
           }
         },
-        "tags": ["plans"],
+        "tags": [
+          "plans"
+        ],
         "security": [
           {
             "bearer": []
@@ -6158,7 +6345,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -6208,7 +6400,9 @@
             }
           }
         },
-        "tags": ["plans"],
+        "tags": [
+          "plans"
+        ],
         "security": [
           {
             "bearer": []
@@ -6243,7 +6437,9 @@
             }
           }
         },
-        "tags": ["plans"],
+        "tags": [
+          "plans"
+        ],
         "security": [
           {
             "bearer": []
@@ -6286,7 +6482,9 @@
             }
           }
         },
-        "tags": ["plans"],
+        "tags": [
+          "plans"
+        ],
         "security": [
           {
             "bearer": []
@@ -6312,7 +6510,9 @@
             "description": "No content."
           }
         },
-        "tags": ["plans"],
+        "tags": [
+          "plans"
+        ],
         "security": [
           {
             "bearer": []
@@ -6348,7 +6548,9 @@
             }
           }
         },
-        "tags": ["chat-topics"],
+        "tags": [
+          "chat-topics"
+        ],
         "security": [
           {
             "bearer": []
@@ -6486,7 +6688,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -6554,7 +6761,9 @@
             }
           }
         },
-        "tags": ["chat-topics"],
+        "tags": [
+          "chat-topics"
+        ],
         "security": [
           {
             "bearer": []
@@ -6589,7 +6798,9 @@
             }
           }
         },
-        "tags": ["chat-topics"],
+        "tags": [
+          "chat-topics"
+        ],
         "security": [
           {
             "bearer": []
@@ -6632,7 +6843,9 @@
             }
           }
         },
-        "tags": ["chat-topics"],
+        "tags": [
+          "chat-topics"
+        ],
         "security": [
           {
             "bearer": []
@@ -6658,7 +6871,9 @@
             "description": "No content."
           }
         },
-        "tags": ["chat-topics"],
+        "tags": [
+          "chat-topics"
+        ],
         "security": [
           {
             "bearer": []
@@ -6704,7 +6919,9 @@
             }
           }
         },
-        "tags": ["device-auth"],
+        "tags": [
+          "device-auth"
+        ],
         "security": [
           {
             "bearer": []
@@ -6750,7 +6967,9 @@
             }
           }
         },
-        "tags": ["device-auth"]
+        "tags": [
+          "device-auth"
+        ]
       }
     },
     "/pal/v1/device-auth/ping": {
@@ -6779,7 +6998,9 @@
             }
           }
         },
-        "tags": ["device-auth"]
+        "tags": [
+          "device-auth"
+        ]
       }
     },
     "/pal/v1/inbox-messages": {
@@ -6920,7 +7141,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -6975,7 +7201,9 @@
             }
           }
         },
-        "tags": ["inbox-messages"],
+        "tags": [
+          "inbox-messages"
+        ],
         "security": [
           {
             "bearer": []
@@ -7010,7 +7238,9 @@
             }
           }
         },
-        "tags": ["inbox-messages"],
+        "tags": [
+          "inbox-messages"
+        ],
         "security": [
           {
             "bearer": []
@@ -7055,7 +7285,9 @@
             }
           }
         },
-        "tags": ["inbox-messages"],
+        "tags": [
+          "inbox-messages"
+        ],
         "security": [
           {
             "bearer": []
@@ -7091,7 +7323,9 @@
             }
           }
         },
-        "tags": ["memberships"],
+        "tags": [
+          "memberships"
+        ],
         "security": [
           {
             "bearer": []
@@ -7229,7 +7463,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -7303,7 +7542,9 @@
             }
           }
         },
-        "tags": ["memberships"],
+        "tags": [
+          "memberships"
+        ],
         "security": [
           {
             "bearer": []
@@ -7338,7 +7579,9 @@
             }
           }
         },
-        "tags": ["memberships"],
+        "tags": [
+          "memberships"
+        ],
         "security": [
           {
             "bearer": []
@@ -7381,7 +7624,9 @@
             }
           }
         },
-        "tags": ["memberships"],
+        "tags": [
+          "memberships"
+        ],
         "security": [
           {
             "bearer": []
@@ -7407,7 +7652,9 @@
             "description": "No content."
           }
         },
-        "tags": ["memberships"],
+        "tags": [
+          "memberships"
+        ],
         "security": [
           {
             "bearer": []
@@ -7443,7 +7690,9 @@
             }
           }
         },
-        "tags": ["memberships"],
+        "tags": [
+          "memberships"
+        ],
         "security": [
           {
             "bearer": []
@@ -7479,7 +7728,9 @@
             }
           }
         },
-        "tags": ["memberships"],
+        "tags": [
+          "memberships"
+        ],
         "security": [
           {
             "bearer": []
@@ -7524,7 +7775,9 @@
             }
           }
         },
-        "tags": ["memberships"],
+        "tags": [
+          "memberships"
+        ],
         "security": [
           {
             "bearer": []
@@ -7569,7 +7822,9 @@
             }
           }
         },
-        "tags": ["memberships"],
+        "tags": [
+          "memberships"
+        ],
         "security": [
           {
             "bearer": []
@@ -7605,7 +7860,9 @@
             }
           }
         },
-        "tags": ["subscriptions"],
+        "tags": [
+          "subscriptions"
+        ],
         "security": [
           {
             "bearer": []
@@ -7761,7 +8018,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -7857,7 +8119,9 @@
             }
           }
         },
-        "tags": ["subscriptions"],
+        "tags": [
+          "subscriptions"
+        ],
         "security": [
           {
             "bearer": []
@@ -7892,7 +8156,9 @@
             }
           }
         },
-        "tags": ["subscriptions"],
+        "tags": [
+          "subscriptions"
+        ],
         "security": [
           {
             "bearer": []
@@ -7935,7 +8201,9 @@
             }
           }
         },
-        "tags": ["subscriptions"],
+        "tags": [
+          "subscriptions"
+        ],
         "security": [
           {
             "bearer": []
@@ -7961,7 +8229,9 @@
             "description": "No content."
           }
         },
-        "tags": ["subscriptions"],
+        "tags": [
+          "subscriptions"
+        ],
         "security": [
           {
             "bearer": []
@@ -7997,7 +8267,9 @@
             }
           }
         },
-        "tags": ["device-gift-cards"],
+        "tags": [
+          "device-gift-cards"
+        ],
         "security": [
           {
             "bearer": []
@@ -8135,7 +8407,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -8328,7 +8605,9 @@
             }
           }
         },
-        "tags": ["device-gift-cards"],
+        "tags": [
+          "device-gift-cards"
+        ],
         "security": [
           {
             "bearer": []
@@ -8363,7 +8642,9 @@
             }
           }
         },
-        "tags": ["device-gift-cards"],
+        "tags": [
+          "device-gift-cards"
+        ],
         "security": [
           {
             "bearer": []
@@ -8406,7 +8687,9 @@
             }
           }
         },
-        "tags": ["device-gift-cards"],
+        "tags": [
+          "device-gift-cards"
+        ],
         "security": [
           {
             "bearer": []
@@ -8432,7 +8715,9 @@
             "description": "No content."
           }
         },
-        "tags": ["device-gift-cards"],
+        "tags": [
+          "device-gift-cards"
+        ],
         "security": [
           {
             "bearer": []
@@ -8468,7 +8753,9 @@
             }
           }
         },
-        "tags": ["campaigns"],
+        "tags": [
+          "campaigns"
+        ],
         "security": [
           {
             "bearer": []
@@ -8671,7 +8958,9 @@
             }
           }
         },
-        "tags": ["campaigns"],
+        "tags": [
+          "campaigns"
+        ],
         "security": [
           {
             "bearer": []
@@ -8706,7 +8995,9 @@
             }
           }
         },
-        "tags": ["campaigns"],
+        "tags": [
+          "campaigns"
+        ],
         "security": [
           {
             "bearer": []
@@ -8749,7 +9040,9 @@
             }
           }
         },
-        "tags": ["campaigns"],
+        "tags": [
+          "campaigns"
+        ],
         "security": [
           {
             "bearer": []
@@ -8775,7 +9068,9 @@
             "description": "No content."
           }
         },
-        "tags": ["campaigns"],
+        "tags": [
+          "campaigns"
+        ],
         "security": [
           {
             "bearer": []
@@ -8811,7 +9106,9 @@
             }
           }
         },
-        "tags": ["payments"],
+        "tags": [
+          "payments"
+        ],
         "security": [
           {
             "bearer": []
@@ -8958,7 +9255,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -9161,7 +9463,9 @@
             }
           }
         },
-        "tags": ["payments"],
+        "tags": [
+          "payments"
+        ],
         "security": [
           {
             "bearer": []
@@ -9196,7 +9500,9 @@
             }
           }
         },
-        "tags": ["payments"],
+        "tags": [
+          "payments"
+        ],
         "security": [
           {
             "bearer": []
@@ -9239,7 +9545,9 @@
             }
           }
         },
-        "tags": ["payments"],
+        "tags": [
+          "payments"
+        ],
         "security": [
           {
             "bearer": []
@@ -9265,7 +9573,9 @@
             "description": "No content."
           }
         },
-        "tags": ["payments"],
+        "tags": [
+          "payments"
+        ],
         "security": [
           {
             "bearer": []
@@ -9301,7 +9611,9 @@
             }
           }
         },
-        "tags": ["gear-check-in-records"],
+        "tags": [
+          "gear-check-in-records"
+        ],
         "security": [
           {
             "bearer": []
@@ -9550,7 +9862,9 @@
             }
           }
         },
-        "tags": ["gear-check-in-records"],
+        "tags": [
+          "gear-check-in-records"
+        ],
         "security": [
           {
             "bearer": []
@@ -9585,7 +9899,9 @@
             }
           }
         },
-        "tags": ["gear-check-in-records"],
+        "tags": [
+          "gear-check-in-records"
+        ],
         "security": [
           {
             "bearer": []
@@ -9618,7 +9934,9 @@
             }
           }
         },
-        "tags": ["gear-check-in-records"],
+        "tags": [
+          "gear-check-in-records"
+        ],
         "security": [
           {
             "bearer": []
@@ -9654,7 +9972,9 @@
             }
           }
         },
-        "tags": ["user-check-in-records"],
+        "tags": [
+          "user-check-in-records"
+        ],
         "security": [
           {
             "bearer": []
@@ -9885,7 +10205,9 @@
             }
           }
         },
-        "tags": ["user-check-in-records"],
+        "tags": [
+          "user-check-in-records"
+        ],
         "security": [
           {
             "bearer": []
@@ -9920,7 +10242,9 @@
             }
           }
         },
-        "tags": ["user-check-in-records"],
+        "tags": [
+          "user-check-in-records"
+        ],
         "security": [
           {
             "bearer": []
@@ -9953,7 +10277,9 @@
             }
           }
         },
-        "tags": ["user-check-in-records"],
+        "tags": [
+          "user-check-in-records"
+        ],
         "security": [
           {
             "bearer": []
@@ -9989,7 +10315,9 @@
             }
           }
         },
-        "tags": ["publish-messages"],
+        "tags": [
+          "publish-messages"
+        ],
         "security": [
           {
             "bearer": []
@@ -10136,7 +10464,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -10174,7 +10507,9 @@
             }
           }
         },
-        "tags": ["publish-messages"],
+        "tags": [
+          "publish-messages"
+        ],
         "security": [
           {
             "bearer": []
@@ -10209,7 +10544,9 @@
             }
           }
         },
-        "tags": ["publish-messages"],
+        "tags": [
+          "publish-messages"
+        ],
         "security": [
           {
             "bearer": []
@@ -10245,7 +10582,9 @@
             }
           }
         },
-        "tags": ["reports"],
+        "tags": [
+          "reports"
+        ],
         "security": [
           {
             "bearer": []
@@ -10581,7 +10920,9 @@
             }
           }
         },
-        "tags": ["reports"],
+        "tags": [
+          "reports"
+        ],
         "security": [
           {
             "bearer": []
@@ -10616,7 +10957,9 @@
             }
           }
         },
-        "tags": ["reports"],
+        "tags": [
+          "reports"
+        ],
         "security": [
           {
             "bearer": []
@@ -10659,7 +11002,9 @@
             }
           }
         },
-        "tags": ["reports"],
+        "tags": [
+          "reports"
+        ],
         "security": [
           {
             "bearer": []
@@ -10685,7 +11030,9 @@
             "description": "No content."
           }
         },
-        "tags": ["reports"],
+        "tags": [
+          "reports"
+        ],
         "security": [
           {
             "bearer": []
@@ -10730,7 +11077,9 @@
             }
           }
         },
-        "tags": ["reports"],
+        "tags": [
+          "reports"
+        ],
         "security": [
           {
             "bearer": []
@@ -10766,7 +11115,9 @@
             }
           }
         },
-        "tags": ["tags"],
+        "tags": [
+          "tags"
+        ],
         "security": [
           {
             "bearer": []
@@ -10904,7 +11255,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -10955,7 +11311,9 @@
             }
           }
         },
-        "tags": ["tags"],
+        "tags": [
+          "tags"
+        ],
         "security": [
           {
             "bearer": []
@@ -10990,7 +11348,9 @@
             }
           }
         },
-        "tags": ["tags"],
+        "tags": [
+          "tags"
+        ],
         "security": [
           {
             "bearer": []
@@ -11033,7 +11393,9 @@
             }
           }
         },
-        "tags": ["tags"],
+        "tags": [
+          "tags"
+        ],
         "security": [
           {
             "bearer": []
@@ -11059,7 +11421,9 @@
             "description": "No content."
           }
         },
-        "tags": ["tags"],
+        "tags": [
+          "tags"
+        ],
         "security": [
           {
             "bearer": []
@@ -11095,7 +11459,9 @@
             }
           }
         },
-        "tags": ["tts-models"],
+        "tags": [
+          "tts-models"
+        ],
         "security": [
           {
             "bearer": []
@@ -11233,7 +11599,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -11271,7 +11642,9 @@
             }
           }
         },
-        "tags": ["tts-models"],
+        "tags": [
+          "tts-models"
+        ],
         "security": [
           {
             "bearer": []
@@ -11306,7 +11679,9 @@
             }
           }
         },
-        "tags": ["tts-models"],
+        "tags": [
+          "tts-models"
+        ],
         "security": [
           {
             "bearer": []
@@ -11349,7 +11724,9 @@
             }
           }
         },
-        "tags": ["tts-models"],
+        "tags": [
+          "tts-models"
+        ],
         "security": [
           {
             "bearer": []
@@ -11375,7 +11752,9 @@
             "description": "No content."
           }
         },
-        "tags": ["tts-models"],
+        "tags": [
+          "tts-models"
+        ],
         "security": [
           {
             "bearer": []
@@ -11410,7 +11789,9 @@
             }
           }
         },
-        "tags": ["tts-models"],
+        "tags": [
+          "tts-models"
+        ],
         "security": [
           {
             "bearer": []
@@ -11446,7 +11827,9 @@
             }
           }
         },
-        "tags": ["tuned-llms"],
+        "tags": [
+          "tuned-llms"
+        ],
         "security": [
           {
             "bearer": []
@@ -11593,7 +11976,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -11622,7 +12010,9 @@
             }
           }
         },
-        "tags": ["tuned-llms"],
+        "tags": [
+          "tuned-llms"
+        ],
         "security": [
           {
             "bearer": []
@@ -11657,7 +12047,9 @@
             }
           }
         },
-        "tags": ["tuned-llms"],
+        "tags": [
+          "tuned-llms"
+        ],
         "security": [
           {
             "bearer": []
@@ -11702,7 +12094,9 @@
             }
           }
         },
-        "tags": ["tuned-llms"],
+        "tags": [
+          "tuned-llms"
+        ],
         "security": [
           {
             "bearer": []
@@ -11728,7 +12122,9 @@
             "description": "No content."
           }
         },
-        "tags": ["tuned-llms"],
+        "tags": [
+          "tuned-llms"
+        ],
         "security": [
           {
             "bearer": []
@@ -11763,7 +12159,9 @@
             }
           }
         },
-        "tags": ["tuned-llms"],
+        "tags": [
+          "tuned-llms"
+        ],
         "security": [
           {
             "bearer": []
@@ -11798,7 +12196,9 @@
             }
           }
         },
-        "tags": ["upload-file"],
+        "tags": [
+          "upload-file"
+        ],
         "security": [
           {
             "bearer": []
@@ -11834,7 +12234,9 @@
             }
           }
         },
-        "tags": ["voices"],
+        "tags": [
+          "voices"
+        ],
         "security": [
           {
             "bearer": []
@@ -12092,7 +12494,9 @@
             }
           }
         },
-        "tags": ["voices"],
+        "tags": [
+          "voices"
+        ],
         "security": [
           {
             "bearer": []
@@ -12127,7 +12531,9 @@
             }
           }
         },
-        "tags": ["voices"],
+        "tags": [
+          "voices"
+        ],
         "security": [
           {
             "bearer": []
@@ -12170,7 +12576,9 @@
             }
           }
         },
-        "tags": ["voices"],
+        "tags": [
+          "voices"
+        ],
         "security": [
           {
             "bearer": []
@@ -12196,7 +12604,9 @@
             "description": "No content."
           }
         },
-        "tags": ["voices"],
+        "tags": [
+          "voices"
+        ],
         "security": [
           {
             "bearer": []
@@ -12232,7 +12642,9 @@
             }
           }
         },
-        "tags": ["podcasts"],
+        "tags": [
+          "podcasts"
+        ],
         "security": [
           {
             "bearer": []
@@ -12396,7 +12808,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -12492,7 +12909,9 @@
             }
           }
         },
-        "tags": ["podcasts"],
+        "tags": [
+          "podcasts"
+        ],
         "security": [
           {
             "bearer": []
@@ -12527,7 +12946,9 @@
             }
           }
         },
-        "tags": ["podcasts"],
+        "tags": [
+          "podcasts"
+        ],
         "security": [
           {
             "bearer": []
@@ -12570,7 +12991,9 @@
             }
           }
         },
-        "tags": ["podcasts"],
+        "tags": [
+          "podcasts"
+        ],
         "security": [
           {
             "bearer": []
@@ -12596,7 +13019,9 @@
             "description": "No content."
           }
         },
-        "tags": ["podcasts"],
+        "tags": [
+          "podcasts"
+        ],
         "security": [
           {
             "bearer": []
@@ -12632,7 +13057,9 @@
             }
           }
         },
-        "tags": ["discount-order-tickets"],
+        "tags": [
+          "discount-order-tickets"
+        ],
         "security": [
           {
             "bearer": []
@@ -12758,7 +13185,11 @@
             "in": "query",
             "description": "状态",
             "schema": {
-              "enum": ["PENDING", "APPROVED", "REJECTED"],
+              "enum": [
+                "PENDING",
+                "APPROVED",
+                "REJECTED"
+              ],
               "type": "string"
             }
           },
@@ -12768,7 +13199,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -12831,7 +13267,9 @@
             }
           }
         },
-        "tags": ["discount-order-tickets"],
+        "tags": [
+          "discount-order-tickets"
+        ],
         "security": [
           {
             "bearer": []
@@ -12866,7 +13304,9 @@
             }
           }
         },
-        "tags": ["discount-order-tickets"],
+        "tags": [
+          "discount-order-tickets"
+        ],
         "security": [
           {
             "bearer": []
@@ -12909,7 +13349,9 @@
             }
           }
         },
-        "tags": ["discount-order-tickets"],
+        "tags": [
+          "discount-order-tickets"
+        ],
         "security": [
           {
             "bearer": []
@@ -12935,7 +13377,9 @@
             "description": "No content."
           }
         },
-        "tags": ["discount-order-tickets"],
+        "tags": [
+          "discount-order-tickets"
+        ],
         "security": [
           {
             "bearer": []
@@ -12980,7 +13424,9 @@
             }
           }
         },
-        "tags": ["discount-order-tickets"],
+        "tags": [
+          "discount-order-tickets"
+        ],
         "security": [
           {
             "bearer": []
@@ -13025,7 +13471,9 @@
             }
           }
         },
-        "tags": ["discount-order-tickets"],
+        "tags": [
+          "discount-order-tickets"
+        ],
         "security": [
           {
             "bearer": []
@@ -13070,7 +13518,9 @@
             }
           }
         },
-        "tags": ["discount-order-tickets"],
+        "tags": [
+          "discount-order-tickets"
+        ],
         "security": [
           {
             "bearer": []
@@ -13106,7 +13556,9 @@
             }
           }
         },
-        "tags": ["invitations"],
+        "tags": [
+          "invitations"
+        ],
         "security": [
           {
             "bearer": []
@@ -13253,7 +13705,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -13290,7 +13747,9 @@
             }
           }
         },
-        "tags": ["invitations"],
+        "tags": [
+          "invitations"
+        ],
         "security": [
           {
             "bearer": []
@@ -13325,7 +13784,9 @@
             }
           }
         },
-        "tags": ["invitations"],
+        "tags": [
+          "invitations"
+        ],
         "security": [
           {
             "bearer": []
@@ -13368,7 +13829,9 @@
             }
           }
         },
-        "tags": ["invitations"],
+        "tags": [
+          "invitations"
+        ],
         "security": [
           {
             "bearer": []
@@ -13394,7 +13857,9 @@
             "description": "No content."
           }
         },
-        "tags": ["invitations"],
+        "tags": [
+          "invitations"
+        ],
         "security": [
           {
             "bearer": []
@@ -13439,7 +13904,9 @@
             }
           }
         },
-        "tags": ["invitations"],
+        "tags": [
+          "invitations"
+        ],
         "security": [
           {
             "bearer": []
@@ -13484,7 +13951,9 @@
             }
           }
         },
-        "tags": ["invitations"],
+        "tags": [
+          "invitations"
+        ],
         "security": [
           {
             "bearer": []
@@ -13520,7 +13989,9 @@
             }
           }
         },
-        "tags": ["feedbacks"],
+        "tags": [
+          "feedbacks"
+        ],
         "security": [
           {
             "bearer": []
@@ -13683,7 +14154,12 @@
             "required": false,
             "in": "query",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           }
@@ -13703,7 +14179,9 @@
             }
           }
         },
-        "tags": ["feedbacks"],
+        "tags": [
+          "feedbacks"
+        ],
         "security": [
           {
             "bearer": []
@@ -13738,7 +14216,9 @@
             }
           }
         },
-        "tags": ["feedbacks"],
+        "tags": [
+          "feedbacks"
+        ],
         "security": [
           {
             "bearer": []
@@ -13781,7 +14261,9 @@
             }
           }
         },
-        "tags": ["feedbacks"],
+        "tags": [
+          "feedbacks"
+        ],
         "security": [
           {
             "bearer": []
@@ -13807,7 +14289,9 @@
             "description": "No content."
           }
         },
-        "tags": ["feedbacks"],
+        "tags": [
+          "feedbacks"
+        ],
         "security": [
           {
             "bearer": []
@@ -13843,7 +14327,9 @@
             }
           }
         },
-        "tags": ["dgc-gen-records"],
+        "tags": [
+          "dgc-gen-records"
+        ],
         "security": [
           {
             "bearer": []
@@ -13989,7 +14475,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -14030,7 +14521,9 @@
             }
           }
         },
-        "tags": ["dgc-gen-records"],
+        "tags": [
+          "dgc-gen-records"
+        ],
         "security": [
           {
             "bearer": []
@@ -14065,7 +14558,9 @@
             }
           }
         },
-        "tags": ["dgc-gen-records"],
+        "tags": [
+          "dgc-gen-records"
+        ],
         "security": [
           {
             "bearer": []
@@ -14108,7 +14603,9 @@
             }
           }
         },
-        "tags": ["dgc-gen-records"],
+        "tags": [
+          "dgc-gen-records"
+        ],
         "security": [
           {
             "bearer": []
@@ -14134,7 +14631,9 @@
             "description": "The dgc generation record has been successfully deleted."
           }
         },
-        "tags": ["dgc-gen-records"],
+        "tags": [
+          "dgc-gen-records"
+        ],
         "security": [
           {
             "bearer": []
@@ -14170,7 +14669,9 @@
             }
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -14308,7 +14809,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           }
@@ -14328,7 +14834,9 @@
             }
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -14347,7 +14855,9 @@
             "description": "No content."
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -14401,7 +14911,9 @@
             }
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -14430,7 +14942,9 @@
             }
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -14492,7 +15006,9 @@
             }
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -14546,7 +15062,9 @@
             }
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -14582,7 +15100,9 @@
             }
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -14720,7 +15240,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           }
@@ -14740,7 +15265,9 @@
             }
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -14759,7 +15286,9 @@
             "description": "No content."
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -14851,7 +15380,9 @@
             }
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -14892,7 +15423,9 @@
             }
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -14984,7 +15517,9 @@
             }
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -15076,7 +15611,9 @@
             }
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -15168,7 +15705,9 @@
             }
           }
         },
-        "tags": ["data-aggregations"],
+        "tags": [
+          "data-aggregations"
+        ],
         "security": [
           {
             "bearer": []
@@ -15204,7 +15743,9 @@
             }
           }
         },
-        "tags": ["access-policies"],
+        "tags": [
+          "access-policies"
+        ],
         "security": [
           {
             "bearer": []
@@ -15462,7 +16003,9 @@
             }
           }
         },
-        "tags": ["access-policies"],
+        "tags": [
+          "access-policies"
+        ],
         "security": [
           {
             "bearer": []
@@ -15497,7 +16040,9 @@
             }
           }
         },
-        "tags": ["access-policies"],
+        "tags": [
+          "access-policies"
+        ],
         "security": [
           {
             "bearer": []
@@ -15540,7 +16085,9 @@
             }
           }
         },
-        "tags": ["access-policies"],
+        "tags": [
+          "access-policies"
+        ],
         "security": [
           {
             "bearer": []
@@ -15566,7 +16113,9 @@
             "description": "No content."
           }
         },
-        "tags": ["access-policies"],
+        "tags": [
+          "access-policies"
+        ],
         "security": [
           {
             "bearer": []
@@ -15594,7 +16143,9 @@
             "description": "No content."
           }
         },
-        "tags": ["access-policies"],
+        "tags": [
+          "access-policies"
+        ],
         "security": [
           {
             "bearer": []
@@ -15640,7 +16191,9 @@
             }
           }
         },
-        "tags": ["access-policies"],
+        "tags": [
+          "access-policies"
+        ],
         "security": [
           {
             "bearer": []
@@ -15676,7 +16229,9 @@
             }
           }
         },
-        "tags": ["user-figurine-tokens"],
+        "tags": [
+          "user-figurine-tokens"
+        ],
         "security": [
           {
             "bearer": []
@@ -16030,7 +16585,9 @@
             }
           }
         },
-        "tags": ["user-figurine-tokens"],
+        "tags": [
+          "user-figurine-tokens"
+        ],
         "security": [
           {
             "bearer": []
@@ -16065,7 +16622,9 @@
             }
           }
         },
-        "tags": ["user-figurine-tokens"],
+        "tags": [
+          "user-figurine-tokens"
+        ],
         "security": [
           {
             "bearer": []
@@ -16108,7 +16667,9 @@
             }
           }
         },
-        "tags": ["user-figurine-tokens"],
+        "tags": [
+          "user-figurine-tokens"
+        ],
         "security": [
           {
             "bearer": []
@@ -16134,7 +16695,9 @@
             "description": "No content."
           }
         },
-        "tags": ["user-figurine-tokens"],
+        "tags": [
+          "user-figurine-tokens"
+        ],
         "security": [
           {
             "bearer": []
@@ -16179,7 +16742,9 @@
             }
           }
         },
-        "tags": ["user-figurine-tokens"],
+        "tags": [
+          "user-figurine-tokens"
+        ],
         "security": [
           {
             "bearer": []
@@ -16234,7 +16799,9 @@
             }
           }
         },
-        "tags": ["user-figurine-tokens"],
+        "tags": [
+          "user-figurine-tokens"
+        ],
         "security": [
           {
             "bearer": []
@@ -16279,7 +16846,9 @@
             }
           }
         },
-        "tags": ["user-figurine-tokens"],
+        "tags": [
+          "user-figurine-tokens"
+        ],
         "security": [
           {
             "bearer": []
@@ -16324,7 +16893,9 @@
             }
           }
         },
-        "tags": ["user-figurine-tokens"],
+        "tags": [
+          "user-figurine-tokens"
+        ],
         "security": [
           {
             "bearer": []
@@ -16369,7 +16940,9 @@
             }
           }
         },
-        "tags": ["user-figurine-tokens"],
+        "tags": [
+          "user-figurine-tokens"
+        ],
         "security": [
           {
             "bearer": []
@@ -16405,7 +16978,9 @@
             }
           }
         },
-        "tags": ["figurines"],
+        "tags": [
+          "figurines"
+        ],
         "security": [
           {
             "bearer": []
@@ -16543,7 +17118,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -16581,7 +17161,9 @@
             }
           }
         },
-        "tags": ["figurines"],
+        "tags": [
+          "figurines"
+        ],
         "security": [
           {
             "bearer": []
@@ -16616,7 +17198,9 @@
             }
           }
         },
-        "tags": ["figurines"],
+        "tags": [
+          "figurines"
+        ],
         "security": [
           {
             "bearer": []
@@ -16659,7 +17243,9 @@
             }
           }
         },
-        "tags": ["figurines"],
+        "tags": [
+          "figurines"
+        ],
         "security": [
           {
             "bearer": []
@@ -16685,7 +17271,9 @@
             "description": "No content."
           }
         },
-        "tags": ["figurines"],
+        "tags": [
+          "figurines"
+        ],
         "security": [
           {
             "bearer": []
@@ -16721,7 +17309,9 @@
             }
           }
         },
-        "tags": ["figurineCards"],
+        "tags": [
+          "figurineCards"
+        ],
         "security": [
           {
             "bearer": []
@@ -16859,7 +17449,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -16933,7 +17528,9 @@
             }
           }
         },
-        "tags": ["figurineCards"],
+        "tags": [
+          "figurineCards"
+        ],
         "security": [
           {
             "bearer": []
@@ -16968,7 +17565,9 @@
             }
           }
         },
-        "tags": ["figurineCards"],
+        "tags": [
+          "figurineCards"
+        ],
         "security": [
           {
             "bearer": []
@@ -16994,7 +17593,9 @@
             "description": "No content."
           }
         },
-        "tags": ["figurineCards"],
+        "tags": [
+          "figurineCards"
+        ],
         "security": [
           {
             "bearer": []
@@ -17039,7 +17640,9 @@
             }
           }
         },
-        "tags": ["figurineCards"],
+        "tags": [
+          "figurineCards"
+        ],
         "security": [
           {
             "bearer": []
@@ -17075,7 +17678,9 @@
             }
           }
         },
-        "tags": ["triggers"],
+        "tags": [
+          "triggers"
+        ],
         "security": [
           {
             "bearer": []
@@ -17225,7 +17830,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -17281,7 +17891,9 @@
             }
           }
         },
-        "tags": ["triggers"],
+        "tags": [
+          "triggers"
+        ],
         "security": [
           {
             "bearer": []
@@ -17316,7 +17928,9 @@
             }
           }
         },
-        "tags": ["triggers"],
+        "tags": [
+          "triggers"
+        ],
         "security": [
           {
             "bearer": []
@@ -17359,7 +17973,9 @@
             }
           }
         },
-        "tags": ["triggers"],
+        "tags": [
+          "triggers"
+        ],
         "security": [
           {
             "bearer": []
@@ -17385,7 +18001,9 @@
             "description": "No content."
           }
         },
-        "tags": ["triggers"],
+        "tags": [
+          "triggers"
+        ],
         "security": [
           {
             "bearer": []
@@ -17421,7 +18039,9 @@
             }
           }
         },
-        "tags": ["FigurineCardGenRecords"],
+        "tags": [
+          "FigurineCardGenRecords"
+        ],
         "security": [
           {
             "bearer": []
@@ -17568,7 +18188,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -17615,7 +18240,9 @@
             }
           }
         },
-        "tags": ["FigurineCardGenRecords"],
+        "tags": [
+          "FigurineCardGenRecords"
+        ],
         "security": [
           {
             "bearer": []
@@ -17650,7 +18277,9 @@
             }
           }
         },
-        "tags": ["FigurineCardGenRecords"],
+        "tags": [
+          "FigurineCardGenRecords"
+        ],
         "security": [
           {
             "bearer": []
@@ -17676,7 +18305,9 @@
             "description": "No content."
           }
         },
-        "tags": ["FigurineCardGenRecords"],
+        "tags": [
+          "FigurineCardGenRecords"
+        ],
         "security": [
           {
             "bearer": []
@@ -17712,7 +18343,9 @@
             }
           }
         },
-        "tags": ["pods"],
+        "tags": [
+          "pods"
+        ],
         "security": [
           {
             "bearer": []
@@ -17853,7 +18486,10 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["INTERCOM", "CHAT"]
+                "enum": [
+                  "INTERCOM",
+                  "CHAT"
+                ]
               }
             }
           },
@@ -17872,7 +18508,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -17946,7 +18587,9 @@
             }
           }
         },
-        "tags": ["pods"],
+        "tags": [
+          "pods"
+        ],
         "security": [
           {
             "bearer": []
@@ -17981,7 +18624,9 @@
             }
           }
         },
-        "tags": ["pods"],
+        "tags": [
+          "pods"
+        ],
         "security": [
           {
             "bearer": []
@@ -18024,7 +18669,9 @@
             }
           }
         },
-        "tags": ["pods"],
+        "tags": [
+          "pods"
+        ],
         "security": [
           {
             "bearer": []
@@ -18050,7 +18697,9 @@
             "description": "No content."
           }
         },
-        "tags": ["pods"],
+        "tags": [
+          "pods"
+        ],
         "security": [
           {
             "bearer": []
@@ -18101,7 +18750,9 @@
             "description": "New owner is already the pod owner, no change needed"
           }
         },
-        "tags": ["pods"],
+        "tags": [
+          "pods"
+        ],
         "security": [
           {
             "bearer": []
@@ -18146,7 +18797,9 @@
             }
           }
         },
-        "tags": ["pods"],
+        "tags": [
+          "pods"
+        ],
         "security": [
           {
             "bearer": []
@@ -18182,7 +18835,9 @@
             }
           }
         },
-        "tags": ["pod-members"],
+        "tags": [
+          "pod-members"
+        ],
         "security": [
           {
             "bearer": []
@@ -18346,12 +19001,19 @@
             "required": false,
             "in": "query",
             "description": "用户状态筛选，支持多个值。格式: userStatus[]=PENDING&userStatus[]=APPROVED 或 userStatus=PENDING",
-            "example": ["PENDING", "APPROVED"],
+            "example": [
+              "PENDING",
+              "APPROVED"
+            ],
             "schema": {
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["PENDING", "APPROVED", "REJECTED"]
+                "enum": [
+                  "PENDING",
+                  "APPROVED",
+                  "REJECTED"
+                ]
               }
             }
           },
@@ -18360,12 +19022,19 @@
             "required": false,
             "in": "query",
             "description": "泡泡屋状态筛选，支持多个值。格式: podStatus[]=PENDING&podStatus[]=APPROVED 或 podStatus=PENDING",
-            "example": ["PENDING", "APPROVED"],
+            "example": [
+              "PENDING",
+              "APPROVED"
+            ],
             "schema": {
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["PENDING", "APPROVED", "REJECTED"]
+                "enum": [
+                  "PENDING",
+                  "APPROVED",
+                  "REJECTED"
+                ]
               }
             }
           },
@@ -18374,12 +19043,19 @@
             "required": false,
             "in": "query",
             "description": "成员状态筛选，支持多个值。格式: status[]=PENDING_JOIN&status[]=JOINED 或 status=PENDING_JOIN",
-            "example": ["PENDING_JOIN", "JOINED"],
+            "example": [
+              "PENDING_JOIN",
+              "JOINED"
+            ],
             "schema": {
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["PENDING_JOIN", "JOINED", "NOT_JOINED"]
+                "enum": [
+                  "PENDING_JOIN",
+                  "JOINED",
+                  "NOT_JOINED"
+                ]
               }
             }
           },
@@ -18388,12 +19064,18 @@
             "required": false,
             "in": "query",
             "description": "成员角色筛选，支持多个值。格式: role[]=OWNER&role[]=MEMBER 或 role=OWNER",
-            "example": ["OWNER", "MEMBER"],
+            "example": [
+              "OWNER",
+              "MEMBER"
+            ],
             "schema": {
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["OWNER", "MEMBER"]
+                "enum": [
+                  "OWNER",
+                  "MEMBER"
+                ]
               }
             }
           },
@@ -18403,7 +19085,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -18521,7 +19208,9 @@
             }
           }
         },
-        "tags": ["pod-members"],
+        "tags": [
+          "pod-members"
+        ],
         "security": [
           {
             "bearer": []
@@ -18579,7 +19268,9 @@
             }
           }
         },
-        "tags": ["pod-members"],
+        "tags": [
+          "pod-members"
+        ],
         "security": [
           {
             "bearer": []
@@ -18614,7 +19305,9 @@
             }
           }
         },
-        "tags": ["pod-members"],
+        "tags": [
+          "pod-members"
+        ],
         "security": [
           {
             "bearer": []
@@ -18657,7 +19350,9 @@
             }
           }
         },
-        "tags": ["pod-members"],
+        "tags": [
+          "pod-members"
+        ],
         "security": [
           {
             "bearer": []
@@ -18683,7 +19378,9 @@
             "description": "No content."
           }
         },
-        "tags": ["pod-members"],
+        "tags": [
+          "pod-members"
+        ],
         "security": [
           {
             "bearer": []
@@ -18728,7 +19425,9 @@
             }
           }
         },
-        "tags": ["pod-members"],
+        "tags": [
+          "pod-members"
+        ],
         "security": [
           {
             "bearer": []
@@ -18773,7 +19472,9 @@
             }
           }
         },
-        "tags": ["pod-members"],
+        "tags": [
+          "pod-members"
+        ],
         "security": [
           {
             "bearer": []
@@ -18818,7 +19519,9 @@
             }
           }
         },
-        "tags": ["pod-members"],
+        "tags": [
+          "pod-members"
+        ],
         "security": [
           {
             "bearer": []
@@ -18863,7 +19566,9 @@
             }
           }
         },
-        "tags": ["pod-members"],
+        "tags": [
+          "pod-members"
+        ],
         "security": [
           {
             "bearer": []
@@ -18899,7 +19604,9 @@
             }
           }
         },
-        "tags": ["labels"],
+        "tags": [
+          "labels"
+        ],
         "security": [
           {
             "bearer": []
@@ -19056,7 +19763,12 @@
             "in": "query",
             "description": "排序参数",
             "schema": {
-              "enum": ["createAt", "-createAt", "updateAt", "-updateAt"],
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
               "type": "string"
             }
           },
@@ -19094,7 +19806,9 @@
             }
           }
         },
-        "tags": ["labels"],
+        "tags": [
+          "labels"
+        ],
         "security": [
           {
             "bearer": []
@@ -19129,7 +19843,9 @@
             }
           }
         },
-        "tags": ["labels"],
+        "tags": [
+          "labels"
+        ],
         "security": [
           {
             "bearer": []
@@ -19172,7 +19888,9 @@
             }
           }
         },
-        "tags": ["labels"],
+        "tags": [
+          "labels"
+        ],
         "security": [
           {
             "bearer": []
@@ -19198,7 +19916,9 @@
             "description": "No content."
           }
         },
-        "tags": ["labels"],
+        "tags": [
+          "labels"
+        ],
         "security": [
           {
             "bearer": []
@@ -19231,7 +19951,9 @@
             "type": "string"
           }
         },
-        "required": ["message"]
+        "required": [
+          "message"
+        ]
       },
       "CreateAchievementTypeDto": {
         "type": "object",
@@ -19245,7 +19967,9 @@
             "description": "展示顺序"
           }
         },
-        "required": ["name"]
+        "required": [
+          "name"
+        ]
       },
       "AchievementType": {
         "type": "object",
@@ -19281,7 +20005,10 @@
             "description": "Entity updated by who"
           }
         },
-        "required": ["name", "id"]
+        "required": [
+          "name",
+          "id"
+        ]
       },
       "UpdateAchievementTypeDto": {
         "type": "object",
@@ -19458,7 +20185,9 @@
           "group": {
             "type": "string",
             "description": "The group by clause",
-            "enum": ["achievementType"]
+            "enum": [
+              "achievementType"
+            ]
           }
         }
       },
@@ -19473,12 +20202,18 @@
             "description": "统计数量"
           }
         },
-        "required": ["count"]
+        "required": [
+          "count"
+        ]
       },
       "ProgressStatus": {
         "type": "string",
         "description": "状态",
-        "enum": ["UNFINISHED", "FINISHED", "SEALED"]
+        "enum": [
+          "UNFINISHED",
+          "FINISHED",
+          "SEALED"
+        ]
       },
       "CreateAchievementProgressDto": {
         "type": "object",
@@ -19515,7 +20250,11 @@
       "Gender": {
         "type": "string",
         "description": "角色性别",
-        "enum": ["MALE", "FEMALE", "UNKNOWN"]
+        "enum": [
+          "MALE",
+          "FEMALE",
+          "UNKNOWN"
+        ]
       },
       "Child": {
         "type": "object",
@@ -19616,7 +20355,12 @@
             "description": "Entity updated by who"
           }
         },
-        "required": ["uid", "joinAt", "lastVisitAt", "id"]
+        "required": [
+          "uid",
+          "joinAt",
+          "lastVisitAt",
+          "id"
+        ]
       },
       "MITheory": {
         "type": "object",
@@ -19817,7 +20561,11 @@
             "type": "number"
           }
         },
-        "required": ["id", "title", "prompt"]
+        "required": [
+          "id",
+          "title",
+          "prompt"
+        ]
       },
       "ChatSettings": {
         "type": "object",
@@ -20066,7 +20814,12 @@
             ]
           }
         },
-        "required": ["uid", "digitalId", "id", "presetPrompts"]
+        "required": [
+          "uid",
+          "digitalId",
+          "id",
+          "presetPrompts"
+        ]
       },
       "AchievementProgress": {
         "type": "object",
@@ -20174,7 +20927,11 @@
       "DeviceLogSource": {
         "type": "string",
         "description": "来源",
-        "enum": ["USER", "AIOT", "SYSTEM"]
+        "enum": [
+          "USER",
+          "AIOT",
+          "SYSTEM"
+        ]
       },
       "DeviceLogType": {
         "type": "string",
@@ -20287,7 +21044,11 @@
             }
           }
         },
-        "required": ["source", "type", "userId"]
+        "required": [
+          "source",
+          "type",
+          "userId"
+        ]
       },
       "Moderation": {
         "type": "object",
@@ -20296,7 +21057,9 @@
             "type": "boolean"
           }
         },
-        "required": ["flagged"]
+        "required": [
+          "flagged"
+        ]
       },
       "DeviceLog": {
         "type": "object",
@@ -20420,11 +21183,19 @@
             }
           }
         },
-        "required": ["source", "type", "id", "userId"]
+        "required": [
+          "source",
+          "type",
+          "id",
+          "userId"
+        ]
       },
       "Sort": {
         "type": "string",
-        "enum": ["-createAt", "createAt"]
+        "enum": [
+          "-createAt",
+          "createAt"
+        ]
       },
       "CreateDeviceLogBackupDto": {
         "type": "object",
@@ -20504,7 +21275,10 @@
       "DeviceLogBackupStatus": {
         "type": "string",
         "description": "状态",
-        "enum": ["OPEN", "CLOSE"]
+        "enum": [
+          "OPEN",
+          "CLOSE"
+        ]
       },
       "DateTimeRange": {
         "type": "object",
@@ -20532,7 +21306,10 @@
             "example": 1425
           }
         },
-        "required": ["start", "end"]
+        "required": [
+          "start",
+          "end"
+        ]
       },
       "DeviceLogBackup": {
         "type": "object",
@@ -20792,7 +21569,9 @@
             "description": "姓名"
           }
         },
-        "required": ["ns"]
+        "required": [
+          "ns"
+        ]
       },
       "PalUser": {
         "type": "object",
@@ -20900,7 +21679,11 @@
             "description": "姓名"
           }
         },
-        "required": ["scope", "ns", "id"]
+        "required": [
+          "scope",
+          "ns",
+          "id"
+        ]
       },
       "UpdatePalUserDto": {
         "type": "object",
@@ -20987,7 +21770,10 @@
       "CharacterType": {
         "type": "string",
         "description": "类型",
-        "enum": ["IP", "PRESET"]
+        "enum": [
+          "IP",
+          "PRESET"
+        ]
       },
       "Person": {
         "type": "object",
@@ -21001,7 +21787,9 @@
             "description": "头像"
           }
         },
-        "required": ["name"]
+        "required": [
+          "name"
+        ]
       },
       "Asset": {
         "type": "object",
@@ -21248,7 +22036,10 @@
             }
           }
         },
-        "required": ["type", "name"]
+        "required": [
+          "type",
+          "name"
+        ]
       },
       "Tag": {
         "type": "object",
@@ -21285,7 +22076,11 @@
             "example": "#ffffff"
           }
         },
-        "required": ["id", "name", "color"]
+        "required": [
+          "id",
+          "name",
+          "color"
+        ]
       },
       "TunedLLM": {
         "type": "object",
@@ -21404,7 +22199,14 @@
             "description": "配置参数"
           }
         },
-        "required": ["secrets", "id", "name", "vendor", "driver", "parameter"]
+        "required": [
+          "secrets",
+          "id",
+          "name",
+          "vendor",
+          "driver",
+          "parameter"
+        ]
       },
       "Label": {
         "type": "object",
@@ -21445,7 +22247,11 @@
             "description": "Entity updated by who"
           }
         },
-        "required": ["name", "color", "id"]
+        "required": [
+          "name",
+          "color",
+          "id"
+        ]
       },
       "Voice": {
         "type": "object",
@@ -21542,7 +22348,10 @@
             }
           }
         },
-        "required": ["name", "id"]
+        "required": [
+          "name",
+          "id"
+        ]
       },
       "Character": {
         "type": "object",
@@ -21727,7 +22536,11 @@
             }
           }
         },
-        "required": ["type", "name", "id"]
+        "required": [
+          "type",
+          "name",
+          "id"
+        ]
       },
       "UpdateCharacterDto": {
         "type": "object",
@@ -21898,7 +22711,10 @@
             "type": "number"
           }
         },
-        "required": ["title", "prompt"]
+        "required": [
+          "title",
+          "prompt"
+        ]
       },
       "UpdatePresetPromptDto": {
         "type": "object",
@@ -22015,7 +22831,10 @@
             }
           }
         },
-        "required": ["type", "userId"]
+        "required": [
+          "type",
+          "userId"
+        ]
       },
       "CreateVirtualDeviceDto": {
         "type": "object",
@@ -22096,7 +22915,9 @@
             ]
           }
         },
-        "required": ["uid"]
+        "required": [
+          "uid"
+        ]
       },
       "VirtualDeviceCountResult": {
         "type": "object",
@@ -22105,7 +22926,9 @@
             "type": "number"
           }
         },
-        "required": ["count"]
+        "required": [
+          "count"
+        ]
       },
       "UpdateVirtualDeviceDto": {
         "type": "object",
@@ -22356,7 +23179,9 @@
             "description": "gear eid"
           }
         },
-        "required": ["eid"]
+        "required": [
+          "eid"
+        ]
       },
       "DeviceAuth": {
         "type": "object",
@@ -22378,7 +23203,12 @@
             "description": "token 过期时间\n\nunix 时间戳，单位秒"
           }
         },
-        "required": ["keyId", "key", "token", "expiryUnixSec"]
+        "required": [
+          "keyId",
+          "key",
+          "token",
+          "expiryUnixSec"
+        ]
       },
       "VirtualDeviceWithChar": {
         "type": "object",
@@ -22560,7 +23390,12 @@
             ]
           }
         },
-        "required": ["uid", "digitalId", "id", "presetPrompts"]
+        "required": [
+          "uid",
+          "digitalId",
+          "id",
+          "presetPrompts"
+        ]
       },
       "PlanChannel": {
         "type": "string",
@@ -22603,22 +23438,38 @@
             "description": "套餐ID"
           }
         },
-        "required": ["channel", "uid", "planId"]
+        "required": [
+          "channel",
+          "uid",
+          "planId"
+        ]
       },
       "OrderStatus": {
         "type": "string",
         "description": "订单状态",
-        "enum": ["CREATED", "UNPAID", "COMPLETED", "CANCELLED"]
+        "enum": [
+          "CREATED",
+          "UNPAID",
+          "COMPLETED",
+          "CANCELLED"
+        ]
       },
       "PlanType": {
         "type": "string",
         "description": "套餐属性",
-        "enum": ["ONE_TIME", "SUBSCRIPTION"]
+        "enum": [
+          "ONE_TIME",
+          "SUBSCRIPTION"
+        ]
       },
       "PlanPeriod": {
         "type": "string",
         "description": "时长",
-        "enum": ["MONTH", "QUARTER", "YEAR"]
+        "enum": [
+          "MONTH",
+          "QUARTER",
+          "YEAR"
+        ]
       },
       "PlanChannelItem": {
         "type": "object",
@@ -22631,7 +23482,10 @@
             "description": "应用信息"
           }
         },
-        "required": ["channel", "config"]
+        "required": [
+          "channel",
+          "config"
+        ]
       },
       "Plan": {
         "type": "object",
@@ -22773,7 +23627,14 @@
             "description": "套餐ID"
           }
         },
-        "required": ["channel", "status", "id", "uid", "plan", "planId"]
+        "required": [
+          "channel",
+          "status",
+          "id",
+          "uid",
+          "plan",
+          "planId"
+        ]
       },
       "UpdateOrderDto": {
         "type": "object",
@@ -22783,7 +23644,12 @@
           },
           "status": {
             "description": "订单状态",
-            "enum": ["CREATED", "UNPAID", "COMPLETED", "CANCELLED"],
+            "enum": [
+              "CREATED",
+              "UNPAID",
+              "COMPLETED",
+              "CANCELLED"
+            ],
             "type": "string"
           },
           "uid": {
@@ -22846,7 +23712,13 @@
             "description": "启用首购优惠"
           }
         },
-        "required": ["type", "period", "name", "channelItems", "discountPrice"]
+        "required": [
+          "type",
+          "period",
+          "name",
+          "channelItems",
+          "discountPrice"
+        ]
       },
       "UpdatePlanDto": {
         "type": "object",
@@ -22970,7 +23842,9 @@
             "description": "主题颜色"
           }
         },
-        "required": ["title"]
+        "required": [
+          "title"
+        ]
       },
       "ChatTopic": {
         "type": "object",
@@ -23057,7 +23931,10 @@
             }
           }
         },
-        "required": ["id", "title"]
+        "required": [
+          "id",
+          "title"
+        ]
       },
       "UpdateChatTopicDto": {
         "type": "object",
@@ -23127,7 +24004,10 @@
             "description": "设备 eid"
           }
         },
-        "required": ["vid", "eid"]
+        "required": [
+          "vid",
+          "eid"
+        ]
       },
       "RefreshTokenDto": {
         "type": "object",
@@ -23137,7 +24017,9 @@
             "description": "授权 key"
           }
         },
-        "required": ["key"]
+        "required": [
+          "key"
+        ]
       },
       "PingResult": {
         "type": "object",
@@ -23155,12 +24037,19 @@
             "format": "epoch-millis"
           }
         },
-        "required": ["timestamp", "recv_at", "send_at"]
+        "required": [
+          "timestamp",
+          "recv_at",
+          "send_at"
+        ]
       },
       "InboxMessageStatus": {
         "type": "string",
         "description": "状态",
-        "enum": ["READ", "UNREAD"]
+        "enum": [
+          "READ",
+          "UNREAD"
+        ]
       },
       "MessageType": {
         "type": "string",
@@ -23178,11 +24067,21 @@
       "PublishMessageStatus": {
         "type": "string",
         "description": "状态",
-        "enum": ["CREATED", "DELIVERING", "DELIVERED"]
+        "enum": [
+          "CREATED",
+          "DELIVERING",
+          "DELIVERED"
+        ]
       },
       "MessageResourceType": {
         "type": "string",
-        "enum": ["REPORT", "ACHIEVEMENT", "CHARACTER", "VOICE", "DEVICE"]
+        "enum": [
+          "REPORT",
+          "ACHIEVEMENT",
+          "CHARACTER",
+          "VOICE",
+          "DEVICE"
+        ]
       },
       "MessageResource": {
         "type": "object",
@@ -23194,7 +24093,10 @@
             "type": "string"
           }
         },
-        "required": ["type", "id"]
+        "required": [
+          "type",
+          "id"
+        ]
       },
       "PublishMessage": {
         "type": "object",
@@ -23270,7 +24172,13 @@
             "description": "相关链接"
           }
         },
-        "required": ["type", "status", "id", "title", "subtitle"]
+        "required": [
+          "type",
+          "status",
+          "id",
+          "title",
+          "subtitle"
+        ]
       },
       "InboxMessage": {
         "type": "object",
@@ -23370,7 +24278,9 @@
             "description": "积分余额"
           }
         },
-        "required": ["uid"]
+        "required": [
+          "uid"
+        ]
       },
       "Membership": {
         "type": "object",
@@ -23430,7 +24340,12 @@
             "description": "积分余额"
           }
         },
-        "required": ["active", "id", "expireAt", "uid"]
+        "required": [
+          "active",
+          "id",
+          "expireAt",
+          "uid"
+        ]
       },
       "GetMembershipByUserDto": {
         "type": "object",
@@ -23440,7 +24355,9 @@
             "description": "用户 Id"
           }
         },
-        "required": ["uid"]
+        "required": [
+          "uid"
+        ]
       },
       "UpdateMembershipDto": {
         "type": "object",
@@ -23474,7 +24391,10 @@
             "description": "礼品卡 code"
           }
         },
-        "required": ["uid", "code"]
+        "required": [
+          "uid",
+          "code"
+        ]
       },
       "FreePlanDoc": {
         "type": "object",
@@ -23487,7 +24407,10 @@
             "description": "数量"
           }
         },
-        "required": ["id", "quantity"]
+        "required": [
+          "id",
+          "quantity"
+        ]
       },
       "Campaign": {
         "type": "object",
@@ -23538,7 +24461,12 @@
             ]
           }
         },
-        "required": ["id", "name", "expireAt", "freePlan"]
+        "required": [
+          "id",
+          "name",
+          "expireAt",
+          "freePlan"
+        ]
       },
       "RedeemByCodeResult": {
         "type": "object",
@@ -23552,12 +24480,18 @@
             ]
           }
         },
-        "required": ["campaign"]
+        "required": [
+          "campaign"
+        ]
       },
       "PointUpdateType": {
         "type": "string",
         "description": "类型",
-        "enum": ["USER_CHECK_IN", "GEAR_CHECK_IN", "ADJUST"]
+        "enum": [
+          "USER_CHECK_IN",
+          "GEAR_CHECK_IN",
+          "ADJUST"
+        ]
       },
       "UpdatePointDto": {
         "type": "object",
@@ -23578,7 +24512,10 @@
             "description": "设备打卡记录 id"
           }
         },
-        "required": ["type", "amount"]
+        "required": [
+          "type",
+          "amount"
+        ]
       },
       "CreateSubscriptionDto": {
         "type": "object",
@@ -23620,12 +24557,20 @@
             "description": "externalId 唯一"
           }
         },
-        "required": ["channel", "planId", "uid"]
+        "required": [
+          "channel",
+          "planId",
+          "uid"
+        ]
       },
       "SubscriptionStatus": {
         "type": "string",
         "description": "续订状态",
-        "enum": ["CREATED", "VALID", "CANCELLED"]
+        "enum": [
+          "CREATED",
+          "VALID",
+          "CANCELLED"
+        ]
       },
       "Subscription": {
         "type": "object",
@@ -23700,7 +24645,13 @@
             "description": "externalId 唯一"
           }
         },
-        "required": ["status", "channel", "id", "uid", "plan"]
+        "required": [
+          "status",
+          "channel",
+          "id",
+          "uid",
+          "plan"
+        ]
       },
       "UpdateSubscriptionDto": {
         "type": "object",
@@ -23765,7 +24716,10 @@
             }
           }
         },
-        "required": ["campaignId", "code"]
+        "required": [
+          "campaignId",
+          "code"
+        ]
       },
       "DeviceGiftCard": {
         "type": "object",
@@ -23857,7 +24811,13 @@
             "description": "订阅 ID"
           }
         },
-        "required": ["id", "campaign", "code", "expireAt", "virtualDevice"]
+        "required": [
+          "id",
+          "campaign",
+          "code",
+          "expireAt",
+          "virtualDevice"
+        ]
       },
       "UpdateDeviceGiftCardDto": {
         "type": "object",
@@ -23909,7 +24869,12 @@
             "description": "促销过期时间"
           }
         },
-        "required": ["quantity", "planId", "name", "expireAt"]
+        "required": [
+          "quantity",
+          "planId",
+          "name",
+          "expireAt"
+        ]
       },
       "UpdateCampaignDto": {
         "type": "object",
@@ -23992,7 +24957,13 @@
             "description": "取得回执时间"
           }
         },
-        "required": ["uid", "txn", "externalId", "purchaseAt", "amount"]
+        "required": [
+          "uid",
+          "txn",
+          "externalId",
+          "purchaseAt",
+          "amount"
+        ]
       },
       "Payment": {
         "type": "object",
@@ -24156,7 +25127,10 @@
       "GearCheckInType": {
         "type": "string",
         "description": "类型",
-        "enum": ["DAILY_FIRST_CHAT", "DAILY_CHAT_30MIN"]
+        "enum": [
+          "DAILY_FIRST_CHAT",
+          "DAILY_CHAT_30MIN"
+        ]
       },
       "CreateGearCheckInRecordDto": {
         "type": "object",
@@ -24182,7 +25156,11 @@
             "description": "打卡IP"
           }
         },
-        "required": ["type", "gearId", "checkInAt"]
+        "required": [
+          "type",
+          "gearId",
+          "checkInAt"
+        ]
       },
       "GearCheckInRecord": {
         "type": "object",
@@ -24254,7 +25232,9 @@
       "UserCheckInRecordType": {
         "type": "string",
         "description": "类型",
-        "enum": ["DAILY_APP_CHECK_IN"]
+        "enum": [
+          "DAILY_APP_CHECK_IN"
+        ]
       },
       "CreateUserCheckInRecordDto": {
         "type": "object",
@@ -24280,7 +25260,11 @@
             "description": "打卡IP"
           }
         },
-        "required": ["type", "userId", "checkInAt"]
+        "required": [
+          "type",
+          "userId",
+          "checkInAt"
+        ]
       },
       "UserCheckInRecord": {
         "type": "object",
@@ -24332,7 +25316,12 @@
             "description": "打卡IP"
           }
         },
-        "required": ["type", "id", "userId", "checkInAt"]
+        "required": [
+          "type",
+          "id",
+          "userId",
+          "checkInAt"
+        ]
       },
       "CreatePublishMessageDto": {
         "type": "object",
@@ -24375,12 +25364,21 @@
             "description": "相关链接"
           }
         },
-        "required": ["type", "title", "subtitle"]
+        "required": [
+          "type",
+          "title",
+          "subtitle"
+        ]
       },
       "ReportStatus": {
         "type": "string",
         "description": "状态",
-        "enum": ["CREATED", "GENERATED", "SKIPPED", "RELEASED"]
+        "enum": [
+          "CREATED",
+          "GENERATED",
+          "SKIPPED",
+          "RELEASED"
+        ]
       },
       "ContentDoc": {
         "type": "object",
@@ -24395,7 +25393,11 @@
             "type": "string"
           }
         },
-        "required": ["title", "content", "color"]
+        "required": [
+          "title",
+          "content",
+          "color"
+        ]
       },
       "DailyDurationDoc": {
         "type": "object",
@@ -24409,7 +25411,10 @@
             "description": "时长(分钟)"
           }
         },
-        "required": ["date", "minutes"]
+        "required": [
+          "date",
+          "minutes"
+        ]
       },
       "EmotionStatDoc": {
         "type": "object",
@@ -24427,7 +25432,12 @@
             "type": "string"
           }
         },
-        "required": ["title", "content", "percent", "color"]
+        "required": [
+          "title",
+          "content",
+          "percent",
+          "color"
+        ]
       },
       "HighlightWordDoc": {
         "type": "object",
@@ -24448,7 +25458,13 @@
             "type": "number"
           }
         },
-        "required": ["word", "unicodeIcon", "iconUrl", "color", "percent"]
+        "required": [
+          "word",
+          "unicodeIcon",
+          "iconUrl",
+          "color",
+          "percent"
+        ]
       },
       "CreateReportDto": {
         "type": "object",
@@ -24516,7 +25532,11 @@
             "type": "number"
           }
         },
-        "required": ["virtualDeviceId", "title", "subtitle"]
+        "required": [
+          "virtualDeviceId",
+          "title",
+          "subtitle"
+        ]
       },
       "Report": {
         "type": "object",
@@ -24619,7 +25639,12 @@
             "type": "number"
           }
         },
-        "required": ["id", "title", "subtitle", "virtualDevice"]
+        "required": [
+          "id",
+          "title",
+          "subtitle",
+          "virtualDevice"
+        ]
       },
       "UpdateReportDto": {
         "type": "object",
@@ -24698,7 +25723,10 @@
             "example": "#ffffff"
           }
         },
-        "required": ["name", "color"]
+        "required": [
+          "name",
+          "color"
+        ]
       },
       "UpdateTagDto": {
         "type": "object",
@@ -24739,7 +25767,13 @@
             "description": "配置参数"
           }
         },
-        "required": ["secrets", "name", "vendor", "driver", "parameter"]
+        "required": [
+          "secrets",
+          "name",
+          "vendor",
+          "driver",
+          "parameter"
+        ]
       },
       "UpdateTtsModelDto": {
         "type": "object",
@@ -24774,7 +25808,9 @@
             "type": "string"
           }
         },
-        "required": ["secrets"]
+        "required": [
+          "secrets"
+        ]
       },
       "CreateTunedLLMDto": {
         "type": "object",
@@ -24805,7 +25841,14 @@
             "description": "敏感数据"
           }
         },
-        "required": ["name", "key", "llm", "driver", "parameter", "secrets"]
+        "required": [
+          "name",
+          "key",
+          "llm",
+          "driver",
+          "parameter",
+          "secrets"
+        ]
       },
       "UpdateTunedLLMDto": {
         "type": "object",
@@ -24844,7 +25887,9 @@
             "type": "string"
           }
         },
-        "required": ["secrets"]
+        "required": [
+          "secrets"
+        ]
       },
       "UploadFileDto": {
         "type": "object",
@@ -24859,7 +25904,9 @@
             "description": "存储目录"
           }
         },
-        "required": ["file"]
+        "required": [
+          "file"
+        ]
       },
       "UploadFile": {
         "type": "object",
@@ -24877,7 +25924,9 @@
             "description": "地址, 例如\n\n`https://oss.aliyun.com/uploads/2020/01/01/xxx.jpg`"
           }
         },
-        "required": ["url"]
+        "required": [
+          "url"
+        ]
       },
       "CreateVoiceDto": {
         "type": "object",
@@ -24948,7 +25997,9 @@
             }
           }
         },
-        "required": ["name"]
+        "required": [
+          "name"
+        ]
       },
       "UpdateVoiceDto": {
         "type": "object",
@@ -25099,7 +26150,9 @@
             }
           }
         },
-        "required": ["title"]
+        "required": [
+          "title"
+        ]
       },
       "Podcast": {
         "type": "object",
@@ -25174,7 +26227,10 @@
             }
           }
         },
-        "required": ["title", "id"]
+        "required": [
+          "title",
+          "id"
+        ]
       },
       "UpdatePodcastDto": {
         "type": "object",
@@ -25271,12 +26327,21 @@
       "DOTStatus": {
         "type": "string",
         "description": "状态",
-        "enum": ["PENDING", "APPROVED", "REJECTED"]
+        "enum": [
+          "PENDING",
+          "APPROVED",
+          "REJECTED"
+        ]
       },
       "DOTOperationAction": {
         "type": "string",
         "description": "动作",
-        "enum": ["SUBMIT", "APPROVE", "REJECT", "REOPEN"]
+        "enum": [
+          "SUBMIT",
+          "APPROVE",
+          "REJECT",
+          "REOPEN"
+        ]
       },
       "DOTOperationItem": {
         "type": "object",
@@ -25298,7 +26363,10 @@
             "description": "说明"
           }
         },
-        "required": ["action", "operatorId"]
+        "required": [
+          "action",
+          "operatorId"
+        ]
       },
       "DiscountOrderTicket": {
         "type": "object",
@@ -25424,11 +26492,17 @@
             "description": "邀请人ID"
           }
         },
-        "required": ["virtualDeviceId"]
+        "required": [
+          "virtualDeviceId"
+        ]
       },
       "InvitationStatus": {
         "type": "string",
-        "enum": ["PENDING", "ACCEPTED", "REJECTED"]
+        "enum": [
+          "PENDING",
+          "ACCEPTED",
+          "REJECTED"
+        ]
       },
       "Invitation": {
         "type": "object",
@@ -25476,7 +26550,13 @@
             "description": "用户 scope"
           }
         },
-        "required": ["virtualDeviceId", "code", "status", "expireAt", "id"]
+        "required": [
+          "virtualDeviceId",
+          "code",
+          "status",
+          "expireAt",
+          "id"
+        ]
       },
       "UpdateInvitationDto": {
         "type": "object",
@@ -25514,7 +26594,10 @@
             "description": "邀请码"
           }
         },
-        "required": ["uid", "code"]
+        "required": [
+          "uid",
+          "code"
+        ]
       },
       "RejectInvitationDto": {
         "type": "object",
@@ -25524,11 +26607,16 @@
             "description": "邀请码"
           }
         },
-        "required": ["code"]
+        "required": [
+          "code"
+        ]
       },
       "FeedbackType": {
         "type": "string",
-        "enum": ["APP_WISH_LIST", "ABUSE_REPORT"]
+        "enum": [
+          "APP_WISH_LIST",
+          "ABUSE_REPORT"
+        ]
       },
       "CreateFeedbackDto": {
         "type": "object",
@@ -25544,7 +26632,11 @@
             "type": "string"
           }
         },
-        "required": ["type", "uid", "content"]
+        "required": [
+          "type",
+          "uid",
+          "content"
+        ]
       },
       "Feedback": {
         "type": "object",
@@ -25586,7 +26678,12 @@
             "description": "Entity updated by who"
           }
         },
-        "required": ["type", "uid", "content", "id"]
+        "required": [
+          "type",
+          "uid",
+          "content",
+          "id"
+        ]
       },
       "UpdateFeedbackDto": {
         "type": "object",
@@ -25622,11 +26719,18 @@
             "description": "生成数量"
           }
         },
-        "required": ["campaignId", "quantity"]
+        "required": [
+          "campaignId",
+          "quantity"
+        ]
       },
       "DgcGenRecordStatus": {
         "type": "string",
-        "enum": ["DOING", "DONE", "ERROR"]
+        "enum": [
+          "DOING",
+          "DONE",
+          "ERROR"
+        ]
       },
       "DgcGenRecord": {
         "type": "object",
@@ -25676,7 +26780,11 @@
             "description": "生成数量"
           }
         },
-        "required": ["id", "campaign", "quantity"]
+        "required": [
+          "id",
+          "campaign",
+          "quantity"
+        ]
       },
       "UpdateDgcGenRecordDto": {
         "type": "object",
@@ -25700,7 +26808,10 @@
       },
       "HourlyCharAggType": {
         "type": "string",
-        "enum": ["CHARACTER_EVENT", "GEAR_ACTIVE"]
+        "enum": [
+          "CHARACTER_EVENT",
+          "GEAR_ACTIVE"
+        ]
       },
       "CreateHourlyCharAggDto": {
         "type": "object",
@@ -25741,7 +26852,11 @@
             "type": "number"
           }
         },
-        "required": ["type", "startTime", "endTime"]
+        "required": [
+          "type",
+          "startTime",
+          "endTime"
+        ]
       },
       "HourlyCharAgg": {
         "type": "object",
@@ -25804,7 +26919,12 @@
             "type": "number"
           }
         },
-        "required": ["type", "id", "startTime", "endTime"]
+        "required": [
+          "type",
+          "id",
+          "startTime",
+          "endTime"
+        ]
       },
       "CharDailyRankAggResult": {
         "type": "object",
@@ -25948,7 +27068,10 @@
       },
       "HourlyAggregationType": {
         "type": "string",
-        "enum": ["HOURLY_EVENT", "GEAR_ACTIVE"]
+        "enum": [
+          "HOURLY_EVENT",
+          "GEAR_ACTIVE"
+        ]
       },
       "CreateHourlyAggregationDto": {
         "type": "object",
@@ -25998,7 +27121,11 @@
             "type": "number"
           }
         },
-        "required": ["type", "startTime", "endTime"]
+        "required": [
+          "type",
+          "startTime",
+          "endTime"
+        ]
       },
       "HourlyAggregation": {
         "type": "object",
@@ -26070,7 +27197,12 @@
             "type": "number"
           }
         },
-        "required": ["type", "id", "startTime", "endTime"]
+        "required": [
+          "type",
+          "id",
+          "startTime",
+          "endTime"
+        ]
       },
       "CharStatsResult": {
         "type": "object",
@@ -26518,7 +27650,9 @@
             "type": "string"
           }
         },
-        "required": ["uid"]
+        "required": [
+          "uid"
+        ]
       },
       "RebuildAccessPoliciesResult": {
         "type": "object",
@@ -26527,7 +27661,9 @@
             "type": "number"
           }
         },
-        "required": ["count"]
+        "required": [
+          "count"
+        ]
       },
       "CreateUserFigurineTokenDto": {
         "type": "object",
@@ -26545,7 +27681,10 @@
             "description": "拥有者userId"
           }
         },
-        "required": ["figurineId", "owner"]
+        "required": [
+          "figurineId",
+          "owner"
+        ]
       },
       "Figurine": {
         "type": "object",
@@ -26609,7 +27748,10 @@
             "description": "小塑像名称"
           }
         },
-        "required": ["id", "character"]
+        "required": [
+          "id",
+          "character"
+        ]
       },
       "FigurineCard": {
         "type": "object",
@@ -26666,7 +27808,11 @@
             "description": "UFT ID"
           }
         },
-        "required": ["id", "figurine", "code"]
+        "required": [
+          "id",
+          "figurine",
+          "code"
+        ]
       },
       "UserFigurineToken": {
         "type": "object",
@@ -26790,7 +27936,9 @@
             "type": "string"
           }
         },
-        "required": ["palId"]
+        "required": [
+          "palId"
+        ]
       },
       "CreateFigurineDto": {
         "type": "object",
@@ -26828,7 +27976,9 @@
             "description": "小塑像名称"
           }
         },
-        "required": ["characterId"]
+        "required": [
+          "characterId"
+        ]
       },
       "UpdateFigurineDto": {
         "type": "object",
@@ -26875,7 +28025,10 @@
             "description": "兑换码"
           }
         },
-        "required": ["figurineId", "code"]
+        "required": [
+          "figurineId",
+          "code"
+        ]
       },
       "RedeemFigurineCardDto": {
         "type": "object",
@@ -26885,7 +28038,9 @@
             "description": "兑换用户ID"
           }
         },
-        "required": ["uId"]
+        "required": [
+          "uId"
+        ]
       },
       "TriggerType": {
         "type": "string",
@@ -26901,7 +28056,10 @@
       "TriggerWebsiteType": {
         "type": "string",
         "description": "跳转类型",
-        "enum": ["H201", "REDIRECT"]
+        "enum": [
+          "H201",
+          "REDIRECT"
+        ]
       },
       "H201TriggerWebsite": {
         "type": "object",
@@ -26946,7 +28104,9 @@
             "description": "跳转链接"
           }
         },
-        "required": ["type"]
+        "required": [
+          "type"
+        ]
       },
       "TriggerPrompts": {
         "type": "object",
@@ -26996,7 +28156,11 @@
             ]
           }
         },
-        "required": ["type", "key", "target"]
+        "required": [
+          "type",
+          "key",
+          "target"
+        ]
       },
       "Trigger": {
         "type": "object",
@@ -27059,7 +28223,12 @@
             ]
           }
         },
-        "required": ["type", "id", "key", "target"]
+        "required": [
+          "type",
+          "id",
+          "key",
+          "target"
+        ]
       },
       "UpdateTriggerDto": {
         "type": "object",
@@ -27117,12 +28286,19 @@
             "description": "描述"
           }
         },
-        "required": ["figurineId", "quantity"]
+        "required": [
+          "figurineId",
+          "quantity"
+        ]
       },
       "FigurineCardGenRecordStatus": {
         "type": "string",
         "description": "生成状态",
-        "enum": ["DOING", "DONE", "ERROR"]
+        "enum": [
+          "DOING",
+          "DONE",
+          "ERROR"
+        ]
       },
       "FigurineCardGenRecord": {
         "type": "object",
@@ -27169,12 +28345,19 @@
             "description": "描述"
           }
         },
-        "required": ["id", "figurine", "quantity"]
+        "required": [
+          "id",
+          "figurine",
+          "quantity"
+        ]
       },
       "PodType": {
         "type": "string",
         "description": "泡泡屋类型",
-        "enum": ["INTERCOM", "CHAT"]
+        "enum": [
+          "INTERCOM",
+          "CHAT"
+        ]
       },
       "PodSetting": {
         "type": "object",
@@ -27192,7 +28375,9 @@
             ]
           }
         },
-        "required": ["requireApproval"]
+        "required": [
+          "requireApproval"
+        ]
       },
       "CreatePodDto": {
         "type": "object",
@@ -27216,7 +28401,12 @@
             "type": "string"
           }
         },
-        "required": ["title", "type", "settings", "ownerId"]
+        "required": [
+          "title",
+          "type",
+          "settings",
+          "ownerId"
+        ]
       },
       "Pod": {
         "type": "object",
@@ -27248,7 +28438,10 @@
           },
           "memberThumbnail": {
             "description": "存储当前泡泡屋内按照加入顺序的前9个人的头像地址",
-            "example": ["https://xxx", "https://xxxx"],
+            "example": [
+              "https://xxx",
+              "https://xxxx"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -27314,7 +28507,11 @@
             ]
           }
         },
-        "required": ["title", "type", "settings"]
+        "required": [
+          "title",
+          "type",
+          "settings"
+        ]
       },
       "SetOwnerDto": {
         "type": "object",
@@ -27324,12 +28521,18 @@
             "description": "新的拥有者 ID"
           }
         },
-        "required": ["ownerId"]
+        "required": [
+          "ownerId"
+        ]
       },
       "ApprovalStatus": {
         "type": "string",
         "description": "泡泡屋状态",
-        "enum": ["PENDING", "APPROVED", "REJECTED"]
+        "enum": [
+          "PENDING",
+          "APPROVED",
+          "REJECTED"
+        ]
       },
       "CreatePodMemberDto": {
         "type": "object",
@@ -27357,18 +28560,30 @@
             "description": "邀请人虚拟设备 Id"
           }
         },
-        "required": ["userStatus", "podStatus", "podId", "virtualDeviceId"]
+        "required": [
+          "userStatus",
+          "podStatus",
+          "podId",
+          "virtualDeviceId"
+        ]
       },
       "MemberStatus": {
         "type": "string",
         "description": "成员状态",
-        "enum": ["PENDING_JOIN", "JOINED", "NOT_JOINED"]
+        "enum": [
+          "PENDING_JOIN",
+          "JOINED",
+          "NOT_JOINED"
+        ]
       },
       "MemberRole": {
         "type": "string",
         "description": "成员角色，默认为 MEMBER",
         "default": "MEMBER",
-        "enum": ["OWNER", "MEMBER"]
+        "enum": [
+          "OWNER",
+          "MEMBER"
+        ]
       },
       "PodMember": {
         "type": "object",
@@ -27491,7 +28706,10 @@
             "description": "标签描述"
           }
         },
-        "required": ["name", "color"]
+        "required": [
+          "name",
+          "color"
+        ]
       },
       "UpdateLabelDto": {
         "type": "object",
