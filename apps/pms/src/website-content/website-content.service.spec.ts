@@ -101,9 +101,14 @@ const mockFaqPage = (): UpsertFaqPageDto => ({
 });
 
 const mockHomePage = (): UpsertHomePageDto => ({
-  hero: {
-    videoUrl: faker.image.url(),
-  },
+  hero: [
+    {
+      order: 1,
+      bgVideoWebUrl: faker.image.url(),
+      bgImgMobileUrl: faker.image.url(),
+      videoUrl: faker.image.url(),
+    },
+  ],
   feature: {
     imageWebUrls: [faker.image.url()],
   },
@@ -347,7 +352,7 @@ describe("WebsiteContentService", () => {
     it("should get a home page", async () => {
       let chnPage = await websiteContentService.getHomePage("chn");
       expect(chnPage.langCode).toEqual("chn");
-      expect(chnPage.hero).toBeUndefined();
+      expect(chnPage.hero).toEqual([]);
 
       const dto = mockHomePage();
       await websiteContentService.upsertHomePage("chn", dto);
@@ -366,7 +371,7 @@ describe("WebsiteContentService", () => {
       expect(chnPage.langCode).toEqual("chn");
       expect(chnPage).toMatchObject(dto);
 
-      dto.hero.videoUrl = "test";
+      dto.hero[0].videoUrl = "test";
       await websiteContentService.upsertHomePage("chn", dto);
       chnPage = await websiteContentService.getHomePage("chn");
       expect(chnPage.langCode).toEqual("chn");

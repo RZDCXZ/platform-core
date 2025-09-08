@@ -1,5 +1,5 @@
 {
-  "hash": "41f23e289f9b19c86f5c02f0dc2ebe8539826b4fd400cdce0219362741e0c09d",
+  "hash": "040afcfdc72ed03fb20e3b5c10666d890ca865af93491929fd459871917b07bc",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -10696,6 +10696,15 @@
       "HomeHero": {
         "type": "object",
         "properties": {
+          "order": {
+            "type": "number"
+          },
+          "bgVideoWebUrl": {
+            "type": "string"
+          },
+          "bgImgMobileUrl": {
+            "type": "string"
+          },
           "videoUrl": {
             "type": "string"
           }
@@ -10781,7 +10790,10 @@
             "description": "Entity updated by who"
           },
           "hero": {
-            "$ref": "#/components/schemas/HomeHero"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeHero"
+            }
           },
           "feature": {
             "$ref": "#/components/schemas/HomeFeature"
@@ -10808,7 +10820,10 @@
         "type": "object",
         "properties": {
           "hero": {
-            "$ref": "#/components/schemas/HomeHero"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeHero"
+            }
           },
           "feature": {
             "$ref": "#/components/schemas/HomeFeature"

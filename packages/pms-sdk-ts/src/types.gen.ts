@@ -840,6 +840,9 @@ export type HomeFeature = {
 };
 
 export type HomeHero = {
+    order?: number;
+    bgVideoWebUrl?: string;
+    bgImgMobileUrl?: string;
     videoUrl?: string;
 };
 
@@ -864,7 +867,7 @@ export type HomePage = {
      * Entity updated by who
      */
     updateBy?: string;
-    hero?: HomeHero;
+    hero?: Array<HomeHero>;
     feature?: HomeFeature;
     app?: HomeApp;
     comments?: Array<HomeComment>;
@@ -1919,7 +1922,7 @@ export type UpsertGiztoyApplicationPageDto = {
 };
 
 export type UpsertHomePageDto = {
-    hero?: HomeHero;
+    hero?: Array<HomeHero>;
     feature?: HomeFeature;
     app?: HomeApp;
     comments?: Array<HomeComment>;
