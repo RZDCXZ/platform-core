@@ -334,17 +334,9 @@ export const routes = {
           path: "/stock/reseller",
           permissions: [permissions.reseller.view],
         },
-        create: {
-          path: "/stock/reseller/create",
-          permissions: [permissions.reseller.create],
-        },
         show: {
           path: (id: string) => `/stock/reseller/${id}`,
           permissions: [permissions.reseller.view],
-        },
-        edit: {
-          path: (id: string) => `/stock/reseller/${id}/edit`,
-          permissions: [permissions.reseller.edit],
         },
       },
       wdt: {
