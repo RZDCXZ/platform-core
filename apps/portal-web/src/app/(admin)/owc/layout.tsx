@@ -35,6 +35,13 @@ const menuItems: IMenuItem[] = [
     icon: <Image size={16} />,
   },
   {
+    key: "owc-application",
+    label: "应用下载",
+    url: routes.apps.owc.application.path,
+    permissions: routes.apps.owc.application.permissions,
+    icon: <Image size={16} />,
+  },
+  {
     key: "owc-about-us",
     label: "关于我们",
     url: routes.apps.owc.aboutUs.path,
