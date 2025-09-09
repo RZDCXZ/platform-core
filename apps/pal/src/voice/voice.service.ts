@@ -1,8 +1,9 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
+import { errCodes } from "src/common";
 import {
   EVENT_VOICE_CREATED,
   EVENT_VOICE_DELETED,
@@ -21,10 +22,11 @@ import {
 } from "./voice.events";
 
 const changeDto = (obj: CreateVoiceDto | UpdateVoiceDto | ListVoiceQuery) => {
-  const { ttsModelId, labelIds, ...rest } = obj;
+  const { ttsModelId, ttsModelIdBackupId, labelIds, ...rest } = obj;
   return {
     ...rest,
     ...(ttsModelId && { ttsModel: ttsModelId }),
+    ...(ttsModelIdBackupId && { ttsModelIdBackup: ttsModelIdBackupId }),
     ...(labelIds && { labels: labelIds }),
   };
 };
@@ -100,5 +102,40 @@ export class VoiceService {
     this.eventEmitter.emit(EVENT_VOICE_DELETED, new VoiceDeletedEvent(id));
 
     return result;
+  }
+
+  /**
+   * 交换字段TtsModel
+   * @param voiceId 声音ID
+   * @returns
+   */
+  async switchTtsModel(voiceId: string) {
+    const voice = await this.get(voiceId);
+    if (!voice)
+      throw new NotFoundException({
+        code: errCodes.VOICE_NOT_FOUND,
+        message: `Voice ${voiceId} not found.`,
+        details: [
+          {
+            field: "voiceId",
+            message: `Voice ${voiceId} not found.`,
+          },
+        ],
+      });
+
+    // 当ttsModelIdBackup 为空时不进行操作
+    if (!voice.ttsModelIdBackup || voice.ttsModelIdBackup === null) return;
+
+    // 交换模型和备用模型字段
+    return this.VoiceModel.findByIdAndUpdate(
+      voiceId,
+      {
+        $set: {
+          ttsModel: voice.ttsModelIdBackup,
+          ttsModelIdBackup: voice.ttsModel,
+        },
+      },
+      { new: true },
+    ).exec();
   }
 }

@@ -1,5 +1,5 @@
 {
-  "hash": "97c9127af10b3c4f3baa25e556b7178bcc549cd00bea2b1d1e195cf838d374d9",
+  "hash": "1fe0410822341aced9dd50edf000cc415eeec12da373436f5b0a83b5df3ea0e3",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -4791,7 +4791,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PalAppPod"
+                  "$ref": "#/components/schemas/PalAppPodWithMember"
                 }
               }
             }

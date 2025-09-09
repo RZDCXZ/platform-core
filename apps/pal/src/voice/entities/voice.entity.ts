@@ -24,7 +24,17 @@ export class VoiceDoc extends VoiceBaseDoc {
     autopopulate: true,
   })
   ttsModel?: TtsModel;
-
+  /**
+   * 声音模型(备用)
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Prop({
+    type: String,
+    ref: TtsModel.name,
+    autopopulate: true,
+  })
+  ttsModelIdBackup?: TtsModel;
   /**
    * label
    */

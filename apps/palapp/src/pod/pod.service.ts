@@ -70,15 +70,18 @@ export class PodService {
   }
 
   async listPods(virtualDeviceId: string, query: PalAppListPodsQuery) {
+    const { status, ...rest } = query;
+
     const queryParams: ListPodMembersData = {
       query: {
         virtualDeviceId,
+        ...rest,
       },
     };
 
     // 根据 ListPodsType 构建不同的查询条件
-    if (query.status) {
-      switch (query.status) {
+    if (status) {
+      switch (status) {
         case ListPodsType.JOINED:
           // 我加入的：status=JOINED
           queryParams.query.status = ["JOINED"];

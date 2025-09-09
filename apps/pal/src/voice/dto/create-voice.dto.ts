@@ -5,6 +5,7 @@ import { VoiceDoc } from "../entities/voice.entity";
 
 export class CreateVoiceDto extends OmitType(VoiceDoc, [
   "ttsModel",
+  "ttsModelIdBackup",
   "labels",
 ] as const) {
   /**
@@ -13,6 +14,12 @@ export class CreateVoiceDto extends OmitType(VoiceDoc, [
   @IsOptional()
   @IsMongoId()
   ttsModelId?: string;
+  /**
+   * 声音模型(备用)Id
+   */
+  @IsOptional()
+  @IsMongoId()
+  ttsModelIdBackupId?: string;
 
   /**
    * labels

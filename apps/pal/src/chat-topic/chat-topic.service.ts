@@ -1,8 +1,9 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
+import { errCodes } from "src/common";
 import {
   EVENT_CHAT_TOPIC_CREATED,
   EVENT_CHAT_TOPIC_DELETED,
@@ -28,10 +29,11 @@ import { ChatTopic, ChatTopicDocument } from "./entities/chat-topic.entity";
 const changeDto = (
   obj: CreateChatTopicDto | UpdateChatTopicDto | ListChatTopicQuery,
 ) => {
-  const { tunedLLMId, labelIds, ...rest } = obj;
+  const { tunedLLMId, tunedLLMIdBackupId, labelIds, ...rest } = obj;
   return {
     ...rest,
     ...(tunedLLMId && { tunedLLM: tunedLLMId }),
+    ...(tunedLLMIdBackupId && { tunedLLMIdBackup: tunedLLMIdBackupId }),
     ...(labelIds && { labels: labelIds }),
   };
 };
@@ -135,6 +137,43 @@ export class ChatTopicService {
     // 更新聊天主题的触发器数量
     return this.chatTopicModel
       .findByIdAndUpdate(id, { $set: { triggerCount } }, { new: true })
+      .exec();
+  }
+  /**
+   * 交换字段tunedLLMId
+   * @param chatTopicId 聊天主题ID
+   * @returns
+   */
+  async switchTunedLLM(chatTopicId: string) {
+    const chatTopic = await this.get(chatTopicId);
+    if (!chatTopic)
+      throw new NotFoundException({
+        code: errCodes.CHAT_TOPIC_NOT_FOUND,
+        message: `ChatTopic ${chatTopicId} not found.`,
+        details: [
+          {
+            field: "chatTopicId",
+            message: `ChatTopic ${chatTopicId} not found.`,
+          },
+        ],
+      });
+
+    // 当tunedLLMIdBackup 为空时不进行操作
+    if (!chatTopic.tunedLLMIdBackup || chatTopic.tunedLLMIdBackup === null)
+      return;
+
+    // 交换模型和备用模型字段
+    return this.chatTopicModel
+      .findByIdAndUpdate(
+        chatTopicId,
+        {
+          $set: {
+            tunedLLM: chatTopic.tunedLLMIdBackup,
+            tunedLLMIdBackup: chatTopic.tunedLLM,
+          },
+        },
+        { new: true },
+      )
       .exec();
   }
 }

@@ -37,6 +37,7 @@ const mockChatTopic = (
   description: "description",
   prompt: "Test chatTopic prompt",
   tunedLLMId: tunedLLMId || new ObjectId().toString(),
+  tunedLLMIdBackupId: new ObjectId().toString(),
   themeColor: "#00ff00",
   mediaAssets: {
     avatar: {
@@ -184,10 +185,11 @@ describe("ChatTopicService", () => {
 
       const chatTopic = await chatTopicService.create(toBeCreated);
       expect(chatTopic).toBeDefined();
-      const { tunedLLMId, ...rest } = toBeCreated;
+      const { tunedLLMId, tunedLLMIdBackupId, ...rest } = toBeCreated;
       expect(chatTopic).toMatchObject({
         ...rest,
         tunedLLM: await tunedLLMService.get(tunedLLMId),
+        tunedLLMIdBackup: await tunedLLMService.get(tunedLLMIdBackupId),
       });
       expect(emitSpy).toHaveBeenCalledWith(
         EVENT_CHAT_TOPIC_CREATED,
@@ -213,10 +215,11 @@ describe("ChatTopicService", () => {
 
       const updated = await chatTopicService.update(chatTopic.id, updateDoc);
       expect(updated).toBeDefined();
-      const { tunedLLMId, ...rest } = toBeCreated;
+      const { tunedLLMId, tunedLLMIdBackupId, ...rest } = toBeCreated;
       expect(updated).toMatchObject({
         ...rest,
         tunedLLM: await tunedLLMService.get(tunedLLMId),
+        tunedLLMIdBackup: await tunedLLMService.get(tunedLLMIdBackupId),
         ...updateDoc,
       });
       expect(emitSpy).toHaveBeenCalledWith(
@@ -257,10 +260,11 @@ describe("ChatTopicService", () => {
       const chatTopic = await chatTopicService.create(toBeCreated);
       const found = await chatTopicService.get(chatTopic.id);
       expect(found).toBeDefined();
-      const { tunedLLMId, ...rest } = toBeCreated;
+      const { tunedLLMId, tunedLLMIdBackupId, ...rest } = toBeCreated;
       expect(found).toMatchObject({
         ...rest,
         tunedLLM: await tunedLLMService.get(tunedLLMId),
+        tunedLLMIdBackup: await tunedLLMService.get(tunedLLMIdBackupId),
       });
     });
   });
@@ -278,10 +282,11 @@ describe("ChatTopicService", () => {
 
       const deleted = await chatTopicService.delete(chatTopic.id);
       expect(deleted).toBeDefined();
-      const { tunedLLMId, ...rest } = toBeCreated;
+      const { tunedLLMId, tunedLLMIdBackupId, ...rest } = toBeCreated;
       expect(deleted).toMatchObject({
         ...rest,
         tunedLLM: await tunedLLMService.get(tunedLLMId),
+        tunedLLMIdBackup: await tunedLLMService.get(tunedLLMIdBackupId),
       });
       expect(emitSpy).toHaveBeenCalledWith(
         EVENT_CHAT_TOPIC_DELETED,
@@ -290,6 +295,16 @@ describe("ChatTopicService", () => {
       expect(handleDeletedSpy).toHaveBeenCalledWith(
         expect.any(ChatTopicDeletedEvent),
       );
+    });
+  });
+  describe("chatTopicSwitchTunedLLM", () => {
+    it("should switch tuned LLM", async () => {
+      const toBeCreated = mockChatTopic("switchTunedLLM");
+      const chatTopic = await chatTopicService.create(toBeCreated);
+      const updated = await chatTopicService.switchTunedLLM(chatTopic.id);
+      const found = await chatTopicService.get(chatTopic.id);
+      expect(chatTopic.tunedLLM).toBe(found.tunedLLMIdBackup);
+      expect(chatTopic.tunedLLMIdBackup).toBe(found.tunedLLM);
     });
   });
 });
