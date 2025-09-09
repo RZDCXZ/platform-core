@@ -4356,7 +4356,7 @@ export type GetPodData = {
     };
 };
 
-export type GetPodResponse = (PalAppPod);
+export type GetPodResponse = (PalAppPodWithMember);
 
 export type GetPodError = unknown;
 
@@ -5722,7 +5722,7 @@ export const ListPodsResponseTransformer: ListPodsResponseTransformer = async (d
 export type GetPodResponseTransformer = (data: any) => Promise<GetPodResponse>;
 
 export const GetPodResponseTransformer: GetPodResponseTransformer = async (data) => {
-    PalAppPodModelResponseTransformer(data);
+    PalAppPodWithMemberModelResponseTransformer(data);
     return data;
 };
 
