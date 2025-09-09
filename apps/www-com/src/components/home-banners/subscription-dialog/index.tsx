@@ -3,7 +3,7 @@
 import { Dialog, Transition } from "@headlessui/react";
 import { t } from "@lingui/macro";
 import Image from "next/image";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { SubscribeForm } from "src/components/subscription";
 import { DESKTOP_MID_WIDTH, MOBILE_MAX_WIDTH } from "src/config";
 import { useSubscribe, useWindowSizeContext } from "src/contexts";
@@ -28,9 +28,10 @@ export function HomeSubstriptionDialog({
   lang,
   doPost,
 }: HomeSubstriptionDialogProps) {
-  const { isPrompt, setIsPrompt } = useSubscribe();
+  const { setIsPrompt } = useSubscribe();
   const [isShow, setIsShow] = useState(false);
   const [isRegister, setIsRegister] = useState(false);
+  const hasClosedRef = useRef(false);
 
   const [scale, setScale] = useState(1);
 
@@ -49,7 +50,7 @@ export function HomeSubstriptionDialog({
   }, [width]);
 
   useEffect(() => {
-    if (isPrompt || isRegister || isShow) return;
+    if (hasClosedRef.current) return;
     const timeout = setTimeout(() => {
       const email = localStorage.getItem("subscribe");
       if (email) {
@@ -63,13 +64,12 @@ export function HomeSubstriptionDialog({
     return () => {
       clearTimeout(timeout);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题
-  }, [isPrompt, isShow, isRegister]);
+  }, [setIsPrompt]); // 只在组件挂载时执行一次
 
   const handleClose = () => {
     setIsShow(false);
-
     setIsPrompt(true);
+    hasClosedRef.current = true;
   };
 
   return (
