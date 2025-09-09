@@ -17,4 +17,13 @@ export class CreatePodcastDto extends PickType(PodcastDoc, [
   @Expose({ name: "tunedLLMId" })
   @ApiProperty({ name: "tunedLLMId" })
   tunedLLM?: string;
+
+  /**
+   * 播客的LLM备用
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Expose({ name: "tunedLLMIdBackupId" })
+  @ApiProperty({ name: "tunedLLMIdBackupId" })
+  tunedLLMIdBackup?: string;
 }

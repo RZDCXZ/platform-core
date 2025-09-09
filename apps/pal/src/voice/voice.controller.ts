@@ -134,4 +134,15 @@ export class VoiceController {
   async delete(@Param("voiceId") voiceId: string) {
     await this.voiceService.delete(voiceId);
   }
+
+  /**
+   * switchTunedLLM
+   */
+  @ApiOperation({ operationId: "voiceSwitchTtsModel" })
+  @ApiNoContentResponse({ description: "No content." })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post(":voiceId/@switchTtsModel")
+  async switchTtsModel(@Param("voiceId") voiceId: string) {
+    await this.voiceService.switchTtsModel(voiceId);
+  }
 }

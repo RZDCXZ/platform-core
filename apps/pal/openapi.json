@@ -1,5 +1,5 @@
 {
-  "hash": "c2316d63df50b2499bf39f0e28082a11780dc439e94428824899f6aab2f694e4",
+  "hash": "0cc2bbe25e4636718843667275401bf3ec911d8efb4c05ee6b30d0a022b5cadc",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -6720,6 +6720,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "tunedLLMIdBackupId",
+            "required": false,
+            "in": "query",
+            "description": "聊天主题的LLM备用Id",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6832,6 +6841,36 @@
         "operationId": "deleteChatTopic",
         "summary": "",
         "description": "Delete chatTopic",
+        "parameters": [
+          {
+            "name": "chatTopicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "chat-topics"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/chat-topics/{chatTopicId}/@switchTunedLLM": {
+      "post": {
+        "operationId": "chatTopicSwitchTunedLLM",
+        "summary": "",
+        "description": "switchTunedLLM",
         "parameters": [
           {
             "name": "chatTopicId",
@@ -12441,6 +12480,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "ttsModelIdBackupId",
+            "required": false,
+            "in": "query",
+            "description": "声音模型(备用)Id",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -12578,6 +12626,36 @@
         ]
       }
     },
+    "/pal/v1/voices/{voiceId}/@switchTtsModel": {
+      "post": {
+        "operationId": "voiceSwitchTtsModel",
+        "summary": "",
+        "description": "switchTunedLLM",
+        "parameters": [
+          {
+            "name": "voiceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "voices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pal/v1/podcasts": {
       "post": {
         "operationId": "createPodcast",
@@ -12642,6 +12720,15 @@
             "name": "tunedLLMId",
             "required": false,
             "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tunedLLMIdBackupId",
+            "required": false,
+            "in": "query",
+            "description": "播客的LLM备用",
             "schema": {
               "type": "string"
             }
@@ -12956,6 +13043,36 @@
         "operationId": "deletePodcast",
         "summary": "",
         "description": "Delete Podcast",
+        "parameters": [
+          {
+            "name": "podcastId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "podcasts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/podcasts/{podcastId}/@switchTunedLLM": {
+      "post": {
+        "operationId": "podcastSwitchTunedLLM",
+        "summary": "",
+        "description": "switchTunedLLM",
         "parameters": [
           {
             "name": "podcastId",
@@ -22239,6 +22356,14 @@
                 "$ref": "#/components/schemas/TtsModel"
               }
             ]
+          },
+          "ttsModelIdBackup": {
+            "description": "声音模型(备用)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TtsModel"
+              }
+            ]
           }
         },
         "required": [
@@ -23673,6 +23798,10 @@
             "type": "string",
             "description": "聊天主题的LLM Id"
           },
+          "tunedLLMIdBackupId": {
+            "type": "string",
+            "description": "聊天主题的LLM备用Id"
+          },
           "avatarUrl": {
             "type": "string",
             "description": "聊天主题头像"
@@ -23779,6 +23908,14 @@
               }
             ]
           },
+          "tunedLLMIdBackup": {
+            "description": "聊天主题的LLM(备用)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TunedLLM"
+              }
+            ]
+          },
           "mediaAssets": {
             "description": "媒体资源",
             "allOf": [
@@ -23847,6 +23984,10 @@
           "tunedLLMId": {
             "type": "string",
             "description": "聊天主题的LLM Id"
+          },
+          "tunedLLMIdBackupId": {
+            "type": "string",
+            "description": "聊天主题的LLM备用Id"
           }
         }
       },
@@ -25846,6 +25987,10 @@
           "ttsModelId": {
             "type": "string",
             "description": "声音模型Id"
+          },
+          "ttsModelIdBackupId": {
+            "type": "string",
+            "description": "声音模型(备用)Id"
           }
         },
         "required": [
@@ -25912,6 +26057,10 @@
           "ttsModelId": {
             "type": "string",
             "description": "声音模型Id"
+          },
+          "ttsModelIdBackupId": {
+            "type": "string",
+            "description": "声音模型(备用)Id"
           }
         }
       },
@@ -25978,6 +26127,10 @@
           },
           "tunedLLMId": {
             "type": "string"
+          },
+          "tunedLLMIdBackupId": {
+            "type": "string",
+            "description": "播客的LLM备用"
           }
         },
         "required": [
@@ -26048,6 +26201,14 @@
                 "$ref": "#/components/schemas/TunedLLM"
               }
             ]
+          },
+          "tunedLLMIdBackup": {
+            "description": "大模型(备用)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TunedLLM"
+              }
+            ]
           }
         },
         "required": [
@@ -26092,6 +26253,10 @@
           },
           "tunedLLMId": {
             "type": "string"
+          },
+          "tunedLLMIdBackupId": {
+            "type": "string",
+            "description": "播客的LLM备用"
           }
         }
       },

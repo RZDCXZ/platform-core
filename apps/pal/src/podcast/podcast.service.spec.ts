@@ -1,8 +1,10 @@
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
+import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 
 import { CreatePodcastDto } from "./dto/create-podcast.dto";
 import { Podcast, PodcastSchema } from "./entities/podcast.entity";
@@ -13,19 +15,26 @@ const mockPodcast = (title: string): CreatePodcastDto => ({
   description: "Test podcast description",
   prompt: "Test podcast prompt",
   virtualDeviceCount: 0,
+  tunedLLM: new ObjectId().toString(),
+  tunedLLMIdBackup: new ObjectId().toString(),
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-podcast-test`;
 
 describe("podcastService", () => {
   let podcastService: PodcastService;
+  let tunedLLMService: TunedLLMService;
   let mongoConnection: Connection;
   let podcastModel: Model<Podcast>;
+  let tunedLLMModel: Model<TunedLLM>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
     podcastModel = mongoConnection.model<Podcast>(Podcast.name, PodcastSchema);
-
+    tunedLLMModel = mongoConnection.model<TunedLLM>(
+      TunedLLM.name,
+      TunedLLMSchema,
+    );
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         PodcastService,
@@ -33,12 +42,18 @@ describe("podcastService", () => {
           provide: getModelToken(Podcast.name),
           useValue: podcastModel,
         },
+        TunedLLMService,
+        {
+          provide: getModelToken(TunedLLM.name),
+          useValue: tunedLLMModel,
+        },
       ],
     }).compile();
 
     await module.init();
 
     podcastService = module.get<PodcastService>(PodcastService);
+    tunedLLMService = module.get<TunedLLMService>(TunedLLMService);
   });
 
   afterAll(async () => {
@@ -179,6 +194,16 @@ describe("podcastService", () => {
       });
       expect(podcasts).toBeDefined();
       expect(podcasts).toHaveLength(2);
+    });
+  });
+  describe("podcastSwitchTunedLLM", () => {
+    it("should switch tuned LLM", async () => {
+      const toBeCreated = mockPodcast("switchTunedLLM");
+      const podcast = await podcastService.create(toBeCreated);
+      const updated = await podcastService.switchTunedLLM(podcast.id);
+      const found = await podcastService.get(podcast.id);
+      expect(podcast.tunedLLM).toBe(found.tunedLLMIdBackup);
+      expect(podcast.tunedLLMIdBackup).toBe(found.tunedLLM);
     });
   });
 });

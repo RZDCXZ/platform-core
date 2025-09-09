@@ -111,6 +111,18 @@ export class ChatTopicDoc {
   tunedLLM?: TunedLLM;
 
   /**
+   * 聊天主题的LLM(备用)
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Prop({
+    type: String,
+    ref: TunedLLM.name,
+    autopopulate: true,
+  })
+  tunedLLMIdBackup?: TunedLLM;
+
+  /**
    * 媒体资源
    */
   @IsOptional()

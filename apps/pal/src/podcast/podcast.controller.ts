@@ -146,4 +146,14 @@ export class PodcastController {
   async delete(@Param("podcastId") podcastId: string) {
     await this.podcastService.delete(podcastId);
   }
+  /**
+   * switchTunedLLM
+   */
+  @ApiOperation({ operationId: "podcastSwitchTunedLLM" })
+  @ApiNoContentResponse({ description: "No content." })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post(":podcastId/@switchTunedLLM")
+  async switchTunedLLM(@Param("podcastId") podcastId: string) {
+    await this.podcastService.switchTunedLLM(podcastId);
+  }
 }

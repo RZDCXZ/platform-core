@@ -645,6 +645,10 @@ export type ChatTopic = {
      */
     tunedLLM?: (TunedLLM);
     /**
+     * 聊天主题的LLM(备用)
+     */
+    tunedLLMIdBackup?: (TunedLLM);
+    /**
      * 媒体资源
      */
     mediaAssets?: (ChatTopicMediaAssets);
@@ -916,6 +920,10 @@ export type CreateChatTopicDto = {
      * 聊天主题的LLM Id
      */
     tunedLLMId?: string;
+    /**
+     * 聊天主题的LLM备用Id
+     */
+    tunedLLMIdBackupId?: string;
     /**
      * 聊天主题头像
      */
@@ -1515,6 +1523,10 @@ export type CreatePodcastDto = {
      */
     virtualDeviceCount?: number;
     tunedLLMId?: string;
+    /**
+     * 播客的LLM备用
+     */
+    tunedLLMIdBackupId?: string;
 };
 
 export type CreatePodDto = {
@@ -1909,6 +1921,10 @@ export type CreateVoiceDto = {
      * 声音模型Id
      */
     ttsModelId?: string;
+    /**
+     * 声音模型(备用)Id
+     */
+    ttsModelIdBackupId?: string;
 };
 
 export type DailyDurationDoc = {
@@ -3503,6 +3519,10 @@ export type Podcast = {
      * 使用的大模型
      */
     tunedLLM?: (TunedLLM);
+    /**
+     * 大模型(备用)
+     */
+    tunedLLMIdBackup?: (TunedLLM);
 };
 
 export type PodcastMediaAssets = {
@@ -4407,6 +4427,10 @@ export type UpdateChatTopicDto = {
      * 聊天主题的LLM Id
      */
     tunedLLMId?: string;
+    /**
+     * 聊天主题的LLM备用Id
+     */
+    tunedLLMIdBackupId?: string;
 };
 
 export type UpdateDeviceGiftCardDto = {
@@ -4739,6 +4763,10 @@ export type UpdatePodcastDto = {
      */
     virtualDeviceCount?: number;
     tunedLLMId?: string;
+    /**
+     * 播客的LLM备用
+     */
+    tunedLLMIdBackupId?: string;
 };
 
 export type UpdatePodDto = {
@@ -5194,6 +5222,10 @@ export type UpdateVoiceDto = {
      * 声音模型Id
      */
     ttsModelId?: string;
+    /**
+     * 声音模型(备用)Id
+     */
+    ttsModelIdBackupId?: string;
 };
 
 export type UploadFile = {
@@ -5726,6 +5758,10 @@ export type Voice = {
      * 声音模型
      */
     ttsModel?: (TtsModel);
+    /**
+     * 声音模型(备用)
+     */
+    ttsModelIdBackup?: (TtsModel);
 };
 
 export type VoicePrompts = {
@@ -7957,6 +7993,10 @@ export type ListChatTopicsData = {
          */
         tunedLLMId?: string;
         /**
+         * 聊天主题的LLM备用Id
+         */
+        tunedLLMIdBackupId?: string;
+        /**
          * 更新时间大于该时间
          */
         updateAt_gt?: Date;
@@ -8009,6 +8049,16 @@ export type DeleteChatTopicData = {
 export type DeleteChatTopicResponse = (void);
 
 export type DeleteChatTopicError = unknown;
+
+export type ChatTopicSwitchTunedLlmData = {
+    path: {
+        chatTopicId: string;
+    };
+};
+
+export type ChatTopicSwitchTunedLlmResponse = (void);
+
+export type ChatTopicSwitchTunedLlmError = unknown;
 
 export type SetupDeviceAuthData = {
     body: SetupDeviceDto;
@@ -9854,6 +9904,10 @@ export type ListVoicesData = {
          */
         ttsModelId?: string;
         /**
+         * 声音模型(备用)Id
+         */
+        ttsModelIdBackupId?: string;
+        /**
          * 更新时间大于该时间
          */
         updateAt_gt?: Date;
@@ -9910,6 +9964,16 @@ export type DeleteVoiceData = {
 export type DeleteVoiceResponse = (void);
 
 export type DeleteVoiceError = unknown;
+
+export type VoiceSwitchTtsModelData = {
+    path: {
+        voiceId: string;
+    };
+};
+
+export type VoiceSwitchTtsModelResponse = (void);
+
+export type VoiceSwitchTtsModelError = unknown;
 
 export type CreatePodcastData = {
     body: CreatePodcastDto;
@@ -9975,6 +10039,10 @@ export type ListPodcastsData = {
          */
         title_like?: string;
         tunedLLMId?: string;
+        /**
+         * 播客的LLM备用
+         */
+        tunedLLMIdBackupId?: string;
         /**
          * 更新时间大于该时间
          */
@@ -10044,6 +10112,16 @@ export type DeletePodcastData = {
 export type DeletePodcastResponse = (void);
 
 export type DeletePodcastError = unknown;
+
+export type PodcastSwitchTunedLlmData = {
+    path: {
+        podcastId: string;
+    };
+};
+
+export type PodcastSwitchTunedLlmResponse = (void);
+
+export type PodcastSwitchTunedLlmError = unknown;
 
 export type CreateDiscountOrderTicketData = {
     body: CreateDiscountOrderTicketDto;

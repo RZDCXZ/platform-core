@@ -137,4 +137,15 @@ export class ChatTopicController {
   async delete(@Param("chatTopicId") chatTopicId: string) {
     await this.chatTopicService.delete(chatTopicId);
   }
+
+  /**
+   * switchTunedLLM
+   */
+  @ApiOperation({ operationId: "chatTopicSwitchTunedLLM" })
+  @ApiNoContentResponse({ description: "No content." })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post(":chatTopicId/@switchTunedLLM")
+  async switchTunedLLM(@Param("chatTopicId") chatTopicId: string) {
+    await this.chatTopicService.switchTunedLLM(chatTopicId);
+  }
 }

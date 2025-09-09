@@ -22,6 +22,17 @@ export class PodcastDoc extends PodcastBaseDoc {
     autopopulate: true,
   })
   tunedLLM?: TunedLLM;
+  /**
+   * 大模型(备用)
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Prop({
+    type: String,
+    ref: TunedLLM.name,
+    autopopulate: true,
+  })
+  tunedLLMIdBackup?: TunedLLM;
 }
 
 export const PodcastSchema = helper(SchemaFactory.createForClass(PodcastDoc));

@@ -1,9 +1,10 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { DateTimeRange } from "@repo/shared-module/common/entities/datetime-range.entity";
 import { timeStringToMinutes } from "@repo/ts-utils/time";
 import { Model } from "mongoose";
 
+import { errCodes } from "src/common";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreatePodcastDto } from "./dto/create-podcast.dto";
@@ -160,5 +161,40 @@ export class PodcastService {
 
   async delete(id: string) {
     return await this.PodcastModel.findByIdAndDelete(id).exec();
+  }
+
+  /**
+   * 交换字段tunedLLMId
+   * @param podcastId 播客ID
+   * @returns
+   */
+  async switchTunedLLM(podcastId: string) {
+    const podcast = await this.get(podcastId);
+    if (!podcast)
+      throw new NotFoundException({
+        code: errCodes.PODCAST_NOT_FOUND,
+        message: `Podcast ${podcastId} not found.`,
+        details: [
+          {
+            field: "podcastId",
+            message: `Podcast ${podcastId} not found.`,
+          },
+        ],
+      });
+
+    // 当tunedLLMIdBackup 为空时不进行操作
+    if (!podcast.tunedLLMIdBackup || podcast.tunedLLMIdBackup === null) return;
+
+    // 交换模型和备用模型字段
+    return this.PodcastModel.findByIdAndUpdate(
+      podcastId,
+      {
+        $set: {
+          tunedLLM: podcast.tunedLLMIdBackup,
+          tunedLLMIdBackup: podcast.tunedLLM,
+        },
+      },
+      { new: true },
+    ).exec();
   }
 }
