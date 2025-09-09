@@ -1,0 +1,49 @@
+"use client";
+
+import { Check, Eye, Send } from "lucide-react";
+
+import { NakedCard } from "@/components/card-container";
+import { Button } from "@/components/ui/button";
+import { LanguageSelector } from "@/features/website-content/react/language-selector";
+
+interface OWCToolbarProps {
+  language: string;
+  onLanguageChange: (lang: string) => void;
+}
+
+export function OWCToolbar({ language, onLanguageChange }: OWCToolbarProps) {
+  return (
+    <NakedCard className="flex h-14 flex-row items-center justify-between !px-5 !py-3">
+      <div className="flex items-center justify-center gap-6">
+        <LanguageSelector value={language} onChange={onLanguageChange} />
+        <span className="text-secondary-foreground/35 text-sm">
+          切换语言前，请先保存当前语言设置
+        </span>
+      </div>
+      <div className="flex items-center justify-center gap-3">
+        <div className="flex items-center justify-center">
+          <Button
+            type="button"
+            variant="ghost"
+            className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
+          >
+            <Check size={16} className="text-foreground" />
+            保存
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
+          >
+            <Eye size={16} className="text-foreground" />
+            预览
+          </Button>
+        </div>
+        <Button className="h-8 gap-1.5 rounded-lg px-3">
+          <Send size={16} />
+          保存并发布
+        </Button>
+      </div>
+    </NakedCard>
+  );
+}

@@ -200,6 +200,8 @@ export default function InitializedMDXEditor({
                         <Separator />
                         <ListsToggle />
                         <Separator />
+                        <CenterButton />
+                        <Separator />
                         <BlockTypeSelect />
                         <Separator />
                         <CreateLink />
@@ -209,8 +211,6 @@ export default function InitializedMDXEditor({
                         <InsertThematicBreak />
                         <Separator />
                         <InsertCodeBlock />
-                        <Separator />
-                        <CenterButton />
                       </>
                     ),
                   },
