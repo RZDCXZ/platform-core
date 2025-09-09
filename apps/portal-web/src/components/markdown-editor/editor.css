@@ -328,38 +328,23 @@
 }
 
 .prose-editor {
-  --tw-prose-body: #374151;
-  --tw-prose-headings: #111827;
-  --tw-prose-lead: #4b5563;
-  --tw-prose-links: #111827;
-  --tw-prose-bold: #111827;
-  --tw-prose-counters: #6b7280;
-  --tw-prose-bullets: #d1d5db;
-  --tw-prose-hr: #e5e7eb;
-  --tw-prose-quotes: #111827;
-  --tw-prose-quote-borders: #e5e7eb;
-  --tw-prose-captions: #6b7280;
-  --tw-prose-code: #111827;
-  --tw-prose-pre-code: #e5e7eb;
-  --tw-prose-pre-bg: #1f2937;
-  --tw-prose-th-borders: #d1d5db;
-  --tw-prose-td-borders: #e5e7eb;
-  --tw-prose-invert-body: #d1d5db;
-  --tw-prose-invert-headings: #fff;
-  --tw-prose-invert-lead: #9ca3af;
-  --tw-prose-invert-links: #fff;
-  --tw-prose-invert-bold: #fff;
-  --tw-prose-invert-counters: #9ca3af;
-  --tw-prose-invert-bullets: #4b5563;
-  --tw-prose-invert-hr: #374151;
-  --tw-prose-invert-quotes: #f3f4f6;
-  --tw-prose-invert-quote-borders: #374151;
-  --tw-prose-invert-captions: #9ca3af;
-  --tw-prose-invert-code: #fff;
-  --tw-prose-invert-pre-code: #d1d5db;
-  --tw-prose-invert-pre-bg: rgba(0, 0, 0, 0.5);
-  --tw-prose-invert-th-borders: #4b5563;
-  --tw-prose-invert-td-borders: #374151;
+  /* 亮色模式 */
+  --tw-prose-body: var(--card-foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--primary);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--border);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--muted-foreground);
+  --tw-prose-pre-bg: var(--muted);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
   font-size: 1rem;
   line-height: 1.75;
 }
@@ -599,4 +584,83 @@
 
 .prose-sm .contains-task-list li input[type='checkbox'] {
   transform: translate(0, 6px);
+}
+
+/* MDX Editor 工具栏暗色模式适配 */
+.dark .mdxeditor .mdxeditor-toolbar {
+  background-color: var(--muted);
+  border-color: var(--border);
+}
+
+.dark .mdxeditor button,
+.dark .mdxeditor-toolbar button {
+  color: var(--foreground) !important;
+  background-color: var(--muted) !important;
+  border-color: var(--border) !important;
+}
+
+.dark .mdxeditor button:hover,
+.dark .mdxeditor-toolbar button:hover,
+.dark .mdxeditor button[data-state="on"],
+.dark .mdxeditor button[aria-pressed="true"],
+.dark .mdxeditor-toolbar button[data-state="on"],
+.dark .mdxeditor-toolbar button[aria-pressed="true"] {
+  background-color: hsl(0 0% 35%) !important;
+  color: hsl(0 0% 98%) !important;
+  border-color: hsl(0 0% 35%) !important;
+}
+
+.dark .mdxeditor button svg,
+.dark .mdxeditor button span {
+  color: inherit !important;
+}
+
+/* 工具栏下拉菜单 */
+.dark .mdxeditor-popup-container,
+.dark [class*='popupContainer'] {
+  background-color: var(--popover) !important;
+  border-color: var(--border) !important;
+  color: var(--popover-foreground) !important;
+}
+
+.dark .mdxeditor-popup-container .mdxeditor-select-content,
+.dark [class*='popupContainer'] [class*='selectContent'] {
+  background-color: var(--popover) !important;
+  border-color: var(--border) !important;
+}
+
+.dark .mdxeditor-popup-container .mdxeditor-select-item,
+.dark [class*='popupContainer'] [class*='selectItem'],
+.dark [class*='popupContainer'] [role='option'],
+.dark [class*='popupContainer'] [data-radix-collection-item] {
+  color: var(--popover-foreground) !important;
+  background-color: transparent !important;
+}
+
+.dark .mdxeditor-popup-container .mdxeditor-select-item:hover,
+.dark [class*='popupContainer'] [class*='selectItem']:hover,
+.dark [class*='popupContainer'] [role='option']:hover,
+.dark [class*='popupContainer'] [data-radix-collection-item]:hover,
+.dark .mdxeditor-popup-container .mdxeditor-select-item[data-highlighted],
+.dark [class*='popupContainer'] [class*='selectItem'][data-highlighted],
+.dark [class*='popupContainer'] [role='option'][data-highlighted],
+.dark [class*='popupContainer'] [data-radix-collection-item][data-highlighted],
+.dark [class*='popupContainer'] [data-state='checked'] {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+/* 居中块暗色模式适配 */
+.dark .mdx-center-block > div {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+}
+
+.dark .cm-scroller {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+}
+
+.dark .cm-activeLineGutter {
+  background-color: hsl(0 0% 35%) !important;
 }
