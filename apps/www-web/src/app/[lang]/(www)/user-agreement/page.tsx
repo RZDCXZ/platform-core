@@ -49,7 +49,7 @@ async function getMarkdownContent(lang: string) {
   const apiData = await getUserAgreementData(lang);
 
   let content;
-  if (apiData?.markdownContent.content) {
+  if (apiData?.markdownContent?.content) {
     // 如果接口返回了内容，直接使用接口数据
     content = apiData.markdownContent.content;
   } else {
