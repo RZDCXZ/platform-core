@@ -1,5 +1,5 @@
 {
-  "hash": "318c91169b87ed958bbc7b5291e411451a805ecea39f60939a71c6111c5a45d9",
+  "hash": "5191ec4cca08ca591134875ffe7c5542c626b2ab799712caeba80aaf9b35320d",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -2880,6 +2880,15 @@
                 "expiresAt",
                 "-expiresAt"
               ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "description": "消息标题，支持模糊查询",
+            "schema": {
               "type": "string"
             }
           },

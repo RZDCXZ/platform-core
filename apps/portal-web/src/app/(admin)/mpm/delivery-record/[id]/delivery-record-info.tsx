@@ -4,7 +4,6 @@ import { getFormattedPhoneNumber } from "@repo/ts-utils/phone";
 import { ymdhms } from "@repo/ts-utils/time";
 
 import { Description, DescriptionItem } from "@/components/description";
-import { Badge } from "@/components/ui/badge";
 import {
   DeliveryRecord,
   toDeliveryRecordStatusText,
@@ -30,20 +29,6 @@ export function DeliveryRecordInfo({
         <DescriptionItem label="消息标题">
           {deliveryRecord.message.title}
         </DescriptionItem>
-        <DescriptionItem label="消息标签">
-          <div className="flex items-center gap-2">
-            {deliveryRecord.message.tags?.length
-              ? deliveryRecord.message.tags?.map((tag) => (
-                <Badge
-                  key={tag}
-                  className="text-foreground bg-foreground/10 rounded-lg px-3 font-normal"
-                >
-                  {tag}
-                </Badge>
-              ))
-              : "-"}
-          </div>
-        </DescriptionItem>
         <DescriptionItem label="渠道类型">
           {toChannelTypeText(deliveryRecord.channelType)}
         </DescriptionItem>
@@ -55,11 +40,6 @@ export function DeliveryRecordInfo({
         </DescriptionItem>
         <DescriptionItem label="发送时间">
           {deliveryRecord.sendAt ? ymdhms(deliveryRecord.sendAt) : "-"}
-        </DescriptionItem>
-        <DescriptionItem label="送达时间">
-          {deliveryRecord.deliveredAt
-            ? ymdhms(deliveryRecord.deliveredAt)
-            : "-"}
         </DescriptionItem>
         <DescriptionItem label="收件人">{formatPhone}</DescriptionItem>
       </Description>

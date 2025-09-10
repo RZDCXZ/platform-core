@@ -14,13 +14,13 @@ export function MessageSearchBar() {
   const columns = [
     {
       label: "消息标题",
-      name: "title",
+      name: "title_like",
       width: 400,
       renderComponent: (
         <FormInput
           control={filterForm.control}
-          id="title"
-          name="title"
+          id="title_like"
+          name="title_like"
           placeholder="请输入"
           allowClear
           classNames={searchFormInputClassName}

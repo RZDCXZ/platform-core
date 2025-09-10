@@ -29,4 +29,5 @@ export type ListMessagesQuery = {
   messageStatus?: MessageStatus[];
   tags?: string[];
   title?: string;
+  title_like?: string;
 };

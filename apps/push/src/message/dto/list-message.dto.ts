@@ -49,6 +49,14 @@ export class ListMessageDto extends IntersectionType(
   @IsOptional()
   @IsString()
   title?: string;
+
+  /**
+   * 消息标题（模糊查询）
+   */
+  @IsOptional()
+  @IsString()
+  @ApiPropertyOptional({ description: "消息标题，支持模糊查询" })
+  title_like?: string;
   /**
    * 标签
    */
