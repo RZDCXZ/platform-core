@@ -1,6 +1,11 @@
-import { ProductDetailPage as BaseType } from "@haivivi/pms-sdk-ts-fetch";
+import {
+  ProductDetailPage as BaseType,
+  UpsertProductDetailPageDto,
+} from "@haivivi/pms-sdk-ts-fetch";
 
 import { ProductDetailPage } from "./types";
+
+export type { UpsertProductDetailPageDto };
 
 export function toProductDetailPage(data: BaseType): ProductDetailPage {
   return {

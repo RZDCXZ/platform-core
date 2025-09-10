@@ -1,10 +1,10 @@
 import { Metadata } from "next";
 
 import { PageTitle } from "@/components/page-title";
+import { getProductDetailPage } from "@/features/website-content/service";
 import { routes } from "@/lib/route";
 
-import { BubblePalContent } from "./bubblepal-content";
-import { BubblePalToolbar } from "./bubblepal-toolbar";
+import { BubblepalForm } from "./bubblepal-form";
 import { BubblePalProvider } from "./use-bubblepal";
 
 export const dynamic = "force-dynamic";
@@ -14,8 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
+  const data = await getProductDetailPage("zh");
+
   return (
-    <BubblePalProvider>
+    <BubblePalProvider data={data}>
       <div className="mt-6 flex h-[calc(100vh-192px)] flex-col gap-y-6 overflow-hidden">
         <PageTitle
           breadCrumbItems={[
@@ -29,8 +31,7 @@ export default async function Page() {
             },
           ]}
         />
-        <BubblePalToolbar />
-        <BubblePalContent />
+        <BubblepalForm />
       </div>
     </BubblePalProvider>
   );

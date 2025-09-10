@@ -32,7 +32,7 @@ export function FormUpload<T extends FieldValues>({
   control,
   label,
   description,
-  defaultFiles = [],
+  defaultFiles,
   onUploadResult,
   ...rest
 }: FormUploadProps<T>) {
@@ -50,7 +50,14 @@ export function FormUpload<T extends FieldValues>({
           <FormControl>
             <FileUpload
               {...rest}
-              defaultFiles={defaultFiles}
+              defaultFiles={
+                defaultFiles ??
+                (field.value
+                  ? rest.multiple || (rest.maxFiles ?? 1) > 1
+                    ? field.value // 多文件模式，field.value 已经是数组
+                    : [field.value] // 单文件模式，需要包装成数组
+                  : [])
+              }
               onUploadDone={(files) => {
                 const result =
                   rest.multiple || (rest.maxFiles ?? 1) > 1

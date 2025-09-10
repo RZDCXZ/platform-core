@@ -9,9 +9,14 @@ import { LanguageSelector } from "@/features/website-content/react/language-sele
 interface OWCToolbarProps {
   language: string;
   onLanguageChange: (lang: string) => void;
+  onSave?: () => void | Promise<void>;
 }
 
-export function OWCToolbar({ language, onLanguageChange }: OWCToolbarProps) {
+export function OWCToolbar({
+  language,
+  onLanguageChange,
+  onSave,
+}: OWCToolbarProps) {
   return (
     <NakedCard className="flex h-14 flex-row items-center justify-between !px-5 !py-3">
       <div className="flex items-center justify-center gap-6">
@@ -26,6 +31,7 @@ export function OWCToolbar({ language, onLanguageChange }: OWCToolbarProps) {
             type="button"
             variant="ghost"
             className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
+            onClick={onSave}
           >
             <Check size={16} className="text-foreground" />
             保存

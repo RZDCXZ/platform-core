@@ -5,17 +5,12 @@ import {
   OWCContentType,
 } from "@/app/(admin)/owc/components/owc-content";
 
-import { useBubblePal } from "./use-bubblepal";
-
-function BubblePalVideo() {
-  const { language } = useBubblePal();
-  return <span>弹窗播放视频-语言: {language}</span>;
-}
-
-const content: OWCContentType[] = [
-  { key: "video", title: "弹窗播放视频", children: <BubblePalVideo /> },
-];
+import { BubblePalVideo } from "./bubblepal-video";
 
 export function BubblePalContent() {
+  const content: OWCContentType[] = [
+    { key: "video", title: "弹窗播放视频", children: <BubblePalVideo /> },
+  ];
+
   return <OWCContent content={content} />;
 }
