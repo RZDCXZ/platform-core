@@ -8,8 +8,8 @@ import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
 export const upsertProductDetailPageAction = makeAction(
-  async (dto: UpsertProductDetailPageDto) => {
-    const result = await upsertProductDetailPage("zh", dto);
+  async (langCode: string, dto: UpsertProductDetailPageDto) => {
+    const result = await upsertProductDetailPage(langCode, dto);
     revalidatePath(routes.apps.owc.bubblepal.path);
     return result;
   },

@@ -2,9 +2,9 @@ import { pms } from "@/lib/sdk";
 
 import { toProductDetailPage, type UpsertProductDetailPageDto } from "./dto";
 
-export async function getProductDetailPage(langCode: string) {
-  const res = await pms.getProductDetailContent({ path: { langCode } });
-  return toProductDetailPage(res.data);
+export async function getProductDetailPageList() {
+  const res = await pms.listProductDetailContents();
+  return (res.data || []).map((item) => toProductDetailPage(item));
 }
 
 export async function upsertProductDetailPage(

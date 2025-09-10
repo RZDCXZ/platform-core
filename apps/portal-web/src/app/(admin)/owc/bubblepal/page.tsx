@@ -1,7 +1,8 @@
 import { Metadata } from "next";
 
 import { PageTitle } from "@/components/page-title";
-import { getProductDetailPage } from "@/features/website-content/service";
+import { getProductDetailPageList } from "@/features/website-content/service";
+import { ProductDetailPage } from "@/features/website-content/types";
 import { routes } from "@/lib/route";
 
 import { BubblepalForm } from "./bubblepal-form";
@@ -14,7 +15,17 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-  const data = await getProductDetailPage("zh");
+  // 获取所有语言的数据列表
+  const list = await getProductDetailPageList();
+
+  // 直接从 list 构建数据对象
+  const data = list.reduce(
+    (acc, page) => {
+      acc[page.langCode] = page;
+      return acc;
+    },
+    {} as Record<string, ProductDetailPage>,
+  );
 
   return (
     <BubblePalProvider data={data}>

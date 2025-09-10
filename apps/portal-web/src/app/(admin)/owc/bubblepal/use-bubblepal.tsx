@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useForm } from "react-hook-form";
 
 import { ProductDetailPage } from "@/features/website-content/types";
@@ -9,25 +9,83 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { type ProductDetailPageSchemaType } from "./schema";
 
 interface HookProp {
-  data: ProductDetailPage;
+  data: Record<string, ProductDetailPage>;
 }
 
 const useHook = ({ data }: HookProp) => {
   const [language, setLanguage] = useState<string>("zh");
-  const handleLanguageChange = (lang: string) => {
-    setLanguage(lang);
-  };
+  const [showLanguageChangeDialog, setShowLanguageChangeDialog] =
+    useState(false);
+  const [pendingLanguage, setPendingLanguage] = useState<string | null>(null);
+
+  const currentData = data[language];
 
   const form = useForm<ProductDetailPageSchemaType>({
     defaultValues: {
-      videoUrl: data.hero?.videoUrl || "",
+      videoUrl: currentData?.hero?.videoUrl || "",
     },
   });
+
+  const { formState, reset } = form;
+
+  const switchLanguage = useCallback(
+    (newLang: string) => {
+      const newData = data[newLang];
+      reset({
+        videoUrl: newData?.hero?.videoUrl || "",
+      });
+      setLanguage(newLang);
+    },
+    [data, reset],
+  );
+
+  const handleLanguageChange = useCallback(
+    (lang: string) => {
+      const newLang = lang;
+
+      if (newLang === language) return;
+
+      if (formState.isDirty) {
+        setPendingLanguage(newLang);
+        setShowLanguageChangeDialog(true);
+      } else {
+        switchLanguage(newLang);
+      }
+    },
+    [language, formState.isDirty, switchLanguage],
+  );
+
+  const handleCancelSwitch = useCallback(() => {
+    setPendingLanguage(null);
+    setShowLanguageChangeDialog(false);
+  }, []);
+
+  const handleDiscardChangesAndSwitch = useCallback(() => {
+    if (pendingLanguage) {
+      switchLanguage(pendingLanguage);
+      setPendingLanguage(null);
+      setShowLanguageChangeDialog(false);
+    }
+  }, [pendingLanguage, switchLanguage]);
+
+  const handleSaveAndSwitch = useCallback(() => {
+    if (pendingLanguage) {
+      switchLanguage(pendingLanguage);
+      setPendingLanguage(null);
+      setShowLanguageChangeDialog(false);
+    }
+  }, [pendingLanguage, switchLanguage]);
 
   return {
     language,
     handleLanguageChange,
     form,
+    showLanguageChangeDialog,
+    setShowLanguageChangeDialog,
+    handleCancelSwitch,
+    handleDiscardChangesAndSwitch,
+    handleSaveAndSwitch,
+    switchLanguage,
   };
 };
 

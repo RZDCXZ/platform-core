@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, Eye, Send } from "lucide-react";
+import { Check, Eye, Send, Loader2 } from "lucide-react";
+import { useState } from "react";
 
 import { NakedCard } from "@/components/card-container";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,19 @@ export function OWCToolbar({
   onLanguageChange,
   onSave,
 }: OWCToolbarProps) {
+  const [isSaving, setIsSaving] = useState(false);
+
+  const handleSave = async () => {
+    if (!onSave) return;
+
+    setIsSaving(true);
+    try {
+      await onSave();
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   return (
     <NakedCard className="flex h-14 flex-row items-center justify-between !px-5 !py-3">
       <div className="flex items-center justify-center gap-6">
@@ -31,21 +45,29 @@ export function OWCToolbar({
             type="button"
             variant="ghost"
             className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
-            onClick={onSave}
+            onClick={handleSave}
+            disabled={isSaving}
           >
-            <Check size={16} className="text-foreground" />
-            保存
+            <>
+              {isSaving ? (
+                <Loader2 size={16} className="mr-1.5 animate-spin" />
+              ) : (
+                <Check size={16} className="text-foreground" />
+              )}
+              保存
+            </>
           </Button>
           <Button
             type="button"
             variant="ghost"
             className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
+            disabled={isSaving}
           >
             <Eye size={16} className="text-foreground" />
             预览
           </Button>
         </div>
-        <Button className="h-8 gap-1.5 rounded-lg px-3">
+        <Button className="h-8 gap-1.5 rounded-lg px-3" disabled={isSaving}>
           <Send size={16} />
           保存并发布
         </Button>
