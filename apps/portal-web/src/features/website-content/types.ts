@@ -26,3 +26,23 @@ export type Shop = {
   officialUrl?: string;
   officialQr?: string;
 };
+
+export type FaqItem = {
+  question?: string;
+  answer?: string;
+}
+
+export type FaqSection = {
+  title?: string;
+  items?: FaqItem[];
+};
+
+export type FaqPage = {
+  id: string;
+  createAt?: Date;
+  updateAt?: Date;
+  createBy?: string;
+  updateBy?: string;
+  content?: FaqSection[];
+  langCode: string;
+}

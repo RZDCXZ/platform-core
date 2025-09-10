@@ -1,13 +1,15 @@
 import {
   ProductDetailPage as BaseType,
+  FaqPage as BaseFaqPage,
   UpsertProductDetailPageDto,
   Shop as BaseShopType,
   UpsertShopDto,
+  UpsertFaqPageDto,
 } from "@haivivi/pms-sdk-ts-fetch";
 
-import { ProductDetailPage, Shop } from "./types";
+import { FaqPage, ProductDetailPage, Shop } from "./types";
 
-export type { UpsertProductDetailPageDto, UpsertShopDto };
+export type { UpsertProductDetailPageDto, UpsertShopDto, UpsertFaqPageDto };
 
 export function toProductDetailPage(data: BaseType): ProductDetailPage {
   return {
@@ -31,6 +33,18 @@ export function toShop(data: BaseShopType): Shop {
     tikTokQr: data.tikTokQr,
     officialUrl: data.officialUrl,
     officialQr: data.officialQr,
+    createAt: data.createAt,
+    updateAt: data.updateAt,
+    createBy: data.createBy,
+    updateBy: data.updateBy,
+  };
+}
+
+export function toFaqPage(data: BaseFaqPage): FaqPage {
+  return {
+    id: data.id,
+    content: data.content,
+    langCode: data.langCode,
     createAt: data.createAt,
     updateAt: data.updateAt,
     createBy: data.createBy,

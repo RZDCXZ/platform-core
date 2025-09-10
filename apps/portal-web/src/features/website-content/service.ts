@@ -1,11 +1,14 @@
 import { pms } from "@/lib/sdk";
 
 import {
+  toFaqPage,
   toProductDetailPage,
-  type UpsertProductDetailPageDto,
   toShop,
-  type UpsertShopDto,
-} from "./dto";
+  UpsertFaqPageDto,
+  UpsertProductDetailPageDto,
+  UpsertShopDto
+} from "./dto.ts";
+import { FaqPage } from "./types";
 
 export async function getProductDetailPageList() {
   const res = await pms.listProductDetailContents();
@@ -34,4 +37,29 @@ export async function upsertShop(langCode: string, data: UpsertShopDto) {
     body: data,
   });
   return toShop(res.data);
+}
+
+export async function listFaqContents() {
+  const res = await pms.listFaqContents();
+  return (res.data || []).map((item) => toFaqPage(item));
+}
+
+export async function getFaqContent(langCode: string): Promise<FaqPage> {
+  const res = await pms.getFaqContent({
+    path: {
+      langCode: langCode,
+    },
+  });
+  return toFaqPage(res.data);
+}
+
+export async function upsertFaqContent(
+  langCode: string,
+  data: UpsertFaqPageDto,
+): Promise<FaqPage> {
+  const res = await pms.upsertFaqContent({
+    path: { langCode },
+    body: data,
+  });
+  return toFaqPage(res.data);
 }
