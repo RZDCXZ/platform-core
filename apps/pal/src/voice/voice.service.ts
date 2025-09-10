@@ -79,6 +79,10 @@ export class VoiceService {
       updateData["$unset"] = { showcaseAudio: "" }; // 使用 `$unset` 移除 `showcaseAudio` 字段
       delete (updateData.$set as any).showcaseAudio; // 删除原始的 `showcaseAudio` 字段以避免冲突
     }
+    if (updateDto.ttsModelIdBackupId === null) {
+      updateData["$unset"] = { ttsModelIdBackup: "" };
+      delete (updateData.$set as any).ttsModelIdBackup;
+    }
     const updatedVoice = await this.VoiceModel.findByIdAndUpdate(
       id,
       updateData,

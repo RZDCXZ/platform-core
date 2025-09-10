@@ -153,7 +153,11 @@ export class PodcastService {
     id: string,
     updateDto: UpdatePodcastDto,
   ): Promise<PodcastDocument> {
-    const dto = this.processOpenTimeMinutes(updateDto);
+    const dto = { $set: this.processOpenTimeMinutes(updateDto) };
+    if (updateDto.tunedLLMIdBackup === null) {
+      dto["$unset"] = { tunedLLMIdBackup: "" };
+      delete (dto.$set as any).tunedLLMIdBackup;
+    }
     return await this.PodcastModel.findByIdAndUpdate(id, dto, {
       new: true,
     }).exec();

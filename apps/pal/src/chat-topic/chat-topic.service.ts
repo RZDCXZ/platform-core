@@ -87,8 +87,13 @@ export class ChatTopicService {
     id: string,
     updateDto: UpdateChatTopicDto,
   ): Promise<ChatTopicDocument> {
+    const updateData: any = { $set: changeDto(updateDto) };
+    if (updateDto.tunedLLMIdBackupId === null) {
+      updateData["$unset"] = { tunedLLMIdBackup: "" };
+      delete (updateData.$set as any).tunedLLMIdBackup;
+    }
     const updatedChatTopic = await this.chatTopicModel
-      .findByIdAndUpdate(id, changeDto(updateDto), {
+      .findByIdAndUpdate(id, updateData, {
         new: true,
       })
       .exec();
