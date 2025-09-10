@@ -1,6 +1,11 @@
 import { pms } from "@/lib/sdk";
 
-import { toProductDetailPage, type UpsertProductDetailPageDto } from "./dto";
+import {
+  toProductDetailPage,
+  type UpsertProductDetailPageDto,
+  toShop,
+  type UpsertShopDto,
+} from "./dto";
 
 export async function getProductDetailPageList() {
   const res = await pms.listProductDetailContents();
@@ -16,4 +21,17 @@ export async function upsertProductDetailPage(
     body: data,
   });
   return toProductDetailPage(res.data);
+}
+
+export async function getShopList() {
+  const res = await pms.listShops();
+  return (res.data || []).map((item) => toShop(item));
+}
+
+export async function upsertShop(langCode: string, data: UpsertShopDto) {
+  const res = await pms.upsertShop({
+    path: { langCode },
+    body: data,
+  });
+  return toShop(res.data);
 }
