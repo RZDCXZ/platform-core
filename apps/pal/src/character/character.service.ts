@@ -108,8 +108,13 @@ export class CharacterService {
     id: string,
     updateDto: UpdateCharacterDto,
   ): Promise<CharacterDocument> {
+    const updateData: any = { $set: changeDto(updateDto) };
+    if (updateDto.tunedLLMIdBackupId === null) {
+      updateData["$unset"] = { tunedLLMIdBackup: "" };
+      delete (updateData.$set as any).tunedLLMIdBackup;
+    }
     const updatedCharacter = await this.characterModel
-      .findByIdAndUpdate(id, changeDto(updateDto), { new: true })
+      .findByIdAndUpdate(id, updateData, { new: true })
       .exec();
 
     this.eventEmitter.emit(
