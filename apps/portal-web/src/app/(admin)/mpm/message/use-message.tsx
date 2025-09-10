@@ -27,7 +27,7 @@ const useHook = ({
 
   const searchList = useSearchList<SearchMessageSchemaType>({
     defaultValues: {
-      title: "",
+      title_like: "",
       tags: "",
       createAt: {
         start: null,

@@ -2353,6 +2353,10 @@ export type ListMessageData = {
          */
         title?: string;
         /**
+         * 消息标题，支持模糊查询
+         */
+        title_like?: string;
+        /**
          * 更新时间大于该时间
          */
         updateAt_gt?: Date;
