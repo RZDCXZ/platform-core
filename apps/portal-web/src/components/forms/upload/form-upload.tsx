@@ -17,6 +17,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { cn } from "@/lib/utils";
 
 export interface FormUploadProps<T extends FieldValues>
   extends Omit<FileUploadProps, "value" | "onChange"> {
@@ -26,6 +27,7 @@ export interface FormUploadProps<T extends FieldValues>
   description?: string;
   defaultFiles?: (UploadFile | string)[];
   onUploadResult?: (files: UploadFile[]) => void;
+  labelClassName?: string;
 }
 export function FormUpload<T extends FieldValues>({
   name,
@@ -34,6 +36,7 @@ export function FormUpload<T extends FieldValues>({
   description,
   defaultFiles,
   onUploadResult,
+  labelClassName,
   ...rest
 }: FormUploadProps<T>) {
   return (
@@ -43,7 +46,7 @@ export function FormUpload<T extends FieldValues>({
       render={({ field }) => (
         <FormItem>
           {label ? (
-            <FormLabel className="text-foreground/60 text-sm font-normal leading-5">
+            <FormLabel className={cn(labelClassName, "text-foreground/60 text-sm font-normal leading-5")}>
               {label}
             </FormLabel>
           ) : null}

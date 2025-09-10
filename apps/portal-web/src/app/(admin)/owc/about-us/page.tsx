@@ -1,3 +1,46 @@
-export default function Page() {
-  return <div>About Us Page</div>;
+import { Metadata } from "next";
+
+import { PageTitle } from "@/components/page-title";
+import { listAboutUsContents } from "@/features/website-content/about-us/service";
+import { AboutUsPage } from "@/features/website-content/about-us/types";
+import { routes } from "@/lib/route";
+
+import { AboutUsForm } from "./about-us-form";
+import { AboutUsProvider } from "./use-about-us";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "官网配置 - 关于我们 - Portal",
+};
+
+export default async function Page() {
+  // 获取所有语言的数据列表
+  const list = await listAboutUsContents();
+  const data = list.reduce(
+    (acc, page) => {
+      acc[page.langCode] = page;
+      return acc;
+    },
+    {} as Record<string, AboutUsPage>,
+  );
+  return (
+    <AboutUsProvider data={data}>
+      <div className="mt-6 flex h-[calc(100vh-192px)] flex-col gap-y-6 overflow-hidden">
+        <PageTitle
+          breadCrumbItems={[
+            {
+              label: "官网配置",
+              path: routes.apps.owc.index.path,
+            },
+            {
+              label: "关于我们",
+              active: true,
+            },
+          ]}
+        />
+        <AboutUsForm />
+      </div>
+    </AboutUsProvider>
+  );
 }
