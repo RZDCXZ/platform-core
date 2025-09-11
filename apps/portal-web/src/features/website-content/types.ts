@@ -1,3 +1,5 @@
+import { MarkdownContent } from "../document";
+
 export type WebsiteContentStatus = "DRAFT" | "PUBLISHED";
 
 export type ProductDetail = {
@@ -13,6 +15,20 @@ export type ProductDetailPage = {
   hero?: ProductDetail;
   langCode: string;
   status: WebsiteContentStatus;
+};
+
+export type UpsertPrivacyPolicyPageDto = {
+  markdownContentId?: string;
+};
+
+export type PrivacyPolicyPage = {
+  id: string;
+  createAt?: Date;
+  updateAt?: Date;
+  createBy?: string;
+  updateBy?: string;
+  langCode: string;
+  markdownContent: MarkdownContent;
 };
 
 export type Shop = {
@@ -34,7 +50,7 @@ export type Shop = {
 export type FaqItem = {
   question?: string;
   answer?: string;
-}
+};
 
 export type FaqSection = {
   title?: string;
@@ -50,7 +66,7 @@ export type FaqPage = {
   content?: FaqSection[];
   langCode: string;
   status: WebsiteContentStatus;
-}
+};
 
 export type Cocomate = {
   videoUrl?: string;
@@ -64,4 +80,18 @@ export type CocomatePage = {
   updateBy?: string;
   hero?: Cocomate;
   langCode: string;
+};
+
+export type UpsertUserAgreementPageDto = {
+  markdownContentId?: string;
+};
+
+export type UserAgreementPage = {
+  id: string;
+  createAt?: Date;
+  updateAt?: Date;
+  createBy?: string;
+  updateBy?: string;
+  langCode: string;
+  markdownContent: MarkdownContent;
 };

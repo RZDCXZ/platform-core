@@ -308,7 +308,12 @@ export class WebsiteContentService {
     dto: UpsertPrivacyPolicyPageDto,
   ): Promise<PrivacyPolicyPageDocument> {
     const { markdownContentId, ...restDto } = dto;
-    const processedDto = { markdownContent: markdownContentId, ...restDto };
+
+    // 如果 markdownContentId 为空，则删除该字段；否则设置该字段
+    const processedDto = markdownContentId
+      ? { markdownContent: markdownContentId, ...restDto }
+      : { $unset: { markdownContent: "" }, ...restDto };
+
     return this.upsertWebsiteContent(
       this.privacyPolicyPageModel,
       WebsiteContentKey.PRIVACY_POLICY,
@@ -344,7 +349,12 @@ export class WebsiteContentService {
     dto: UpsertUserAgreementPageDto,
   ): Promise<UserAgreementPageDocument> {
     const { markdownContentId, ...restDto } = dto;
-    const processedDto = { markdownContent: markdownContentId, ...restDto };
+
+    // 如果 markdownContentId 为空，则删除该字段；否则设置该字段
+    const processedDto = markdownContentId
+      ? { markdownContent: markdownContentId, ...restDto }
+      : { $unset: { markdownContent: "" }, ...restDto };
+
     return this.upsertWebsiteContent(
       this.userAgreementPageModel,
       WebsiteContentKey.USER_AGREEMENT,
@@ -482,25 +492,28 @@ export class WebsiteContentService {
     model: Model<T>,
     key: WebsiteContentKey,
     langCode: string,
-    dto: UpsertWebsiteContentDto,
+    dto: UpsertWebsiteContentDto & { $unset?: Record<string, any> },
   ) {
-    const { publish = false, ...dataDto } = dto;
+    const { publish = false, $unset, ...dataDto } = dto;
 
     const status = publish
       ? WebsiteContentStatus.PUBLISHED
       : WebsiteContentStatus.DRAFT;
 
-    // 统一的 upsert 逻辑
+    // 构建更新操作
+    const updateOp = {
+      $set: {
+        ...dataDto,
+        key,
+        langCode,
+        status,
+      },
+      ...($unset ? { $unset } : {}),
+    };
+
     const result = await model.findOneAndUpdate(
       { key, langCode, status },
-      {
-        $set: {
-          ...dataDto,
-          key,
-          langCode,
-          status,
-        },
-      },
+      updateOp,
       { upsert: true, new: true },
     );
 

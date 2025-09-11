@@ -1,3 +1,79 @@
-export default function Page() {
-  return <div>Policy Page</div>;
+import { Metadata } from "next";
+
+import { PageTitle } from "@/components/page-title";
+import {
+  PrivacyPolicyPage,
+  UserAgreementPage,
+} from "@/features/website-content/types";
+import { routes } from "@/lib/route";
+
+import {
+  listDocumentAction,
+  listPrivacyPolicyContentsAction,
+  listUserAgreementContentsAction,
+} from "./action";
+import { PolicyForm } from "./policy-form";
+import { PolicyProvider } from "./use-policy";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "官网配置 - 协议设置 - Portal",
+};
+
+export default async function Page() {
+  const [documentsResult, privacyPolicyResult, userAgreementResult] =
+    await Promise.all([
+      listDocumentAction({ limit: 1000 }),
+      listPrivacyPolicyContentsAction(),
+      listUserAgreementContentsAction(),
+    ]);
+
+  const documents = documentsResult.success
+    ? documentsResult.data?.result || []
+    : [];
+
+  const privacyPolicyData = privacyPolicyResult.success
+    ? (privacyPolicyResult.data || []).reduce(
+        (acc, page) => {
+          acc[page.langCode] = page;
+          return acc;
+        },
+        {} as Record<string, PrivacyPolicyPage>,
+      )
+    : {};
+
+  const userAgreementData = userAgreementResult.success
+    ? (userAgreementResult.data || []).reduce(
+        (acc, page) => {
+          acc[page.langCode] = page;
+          return acc;
+        },
+        {} as Record<string, UserAgreementPage>,
+      )
+    : {};
+
+  return (
+    <PolicyProvider
+      documents={documents}
+      privacyPolicyData={privacyPolicyData}
+      userAgreementData={userAgreementData}
+    >
+      <div className="mt-6 flex h-[calc(100vh-192px)] flex-col gap-y-6 overflow-hidden">
+        <PageTitle
+          breadCrumbItems={[
+            {
+              label: "官网配置",
+              path: routes.apps.owc.index.path,
+            },
+            {
+              label: "协议设置",
+              active: true,
+            },
+          ]}
+        />
+        <PolicyForm />
+      </div>
+    </PolicyProvider>
+  );
 }

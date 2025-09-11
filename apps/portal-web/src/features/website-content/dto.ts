@@ -8,10 +8,19 @@ import {
   CocomatePage as BaseCocomatePage,
   UpsertShopDto,
   UpsertFaqPageDto,
+  PrivacyPolicyPage as BasePrivacyPolicyPage,
+  UserAgreementPage as BaseUserAgreementPage,
   UpsertCocomatePageDto,
 } from "@haivivi/pms-sdk-ts-fetch";
 
-import { CocomatePage, FaqPage, ProductDetailPage, Shop } from "./types";
+import {
+  CocomatePage,
+  FaqPage,
+  PrivacyPolicyPage,
+  ProductDetailPage,
+  Shop,
+  UserAgreementPage,
+} from "./types";
 
 export type {
   UpsertProductDetailPageDto,
@@ -61,6 +70,34 @@ export function toFaqPage(data: BaseFaqPage): FaqPage {
     updateAt: data.updateAt,
     createBy: data.createBy,
     updateBy: data.updateBy,
+  };
+}
+
+export function toPrivacyPolicyPage(
+  privacyPolicyPage: BasePrivacyPolicyPage,
+): PrivacyPolicyPage {
+  return {
+    id: privacyPolicyPage.id,
+    createAt: privacyPolicyPage.createAt,
+    updateAt: privacyPolicyPage.updateAt,
+    createBy: privacyPolicyPage.createBy,
+    updateBy: privacyPolicyPage.updateBy,
+    langCode: privacyPolicyPage.langCode,
+    markdownContent: privacyPolicyPage.markdownContent,
+  };
+}
+
+export function toUserAgreementPage(
+  userAgreementPage: BaseUserAgreementPage,
+): UserAgreementPage {
+  return {
+    id: userAgreementPage.id,
+    createAt: userAgreementPage.createAt,
+    updateAt: userAgreementPage.updateAt,
+    createBy: userAgreementPage.createBy,
+    updateBy: userAgreementPage.updateBy,
+    langCode: userAgreementPage.langCode,
+    markdownContent: userAgreementPage.markdownContent,
   };
 }
 

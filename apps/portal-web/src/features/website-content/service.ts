@@ -5,14 +5,20 @@ import { pms } from "@/lib/sdk";
 import {
   toCocomatePage,
   toFaqPage,
+  toPrivacyPolicyPage,
   toProductDetailPage,
   toShop,
+  toUserAgreementPage,
   UpsertCocomatePageDto,
   UpsertFaqPageDto,
   UpsertProductDetailPageDto,
-  UpsertShopDto,
-} from "./dto.ts";
-import { FaqPage } from "./types";
+  type UpsertShopDto,
+} from "./dto";
+import {
+  FaqPage,
+  UpsertPrivacyPolicyPageDto,
+  UpsertUserAgreementPageDto,
+} from "./types";
 
 export async function getProductDetailPageList() {
   const res = await pms.listProductDetailContents();
@@ -66,6 +72,38 @@ export async function upsertFaqContent(
     body: data,
   });
   return toFaqPage(res.data);
+}
+
+export async function upsertPrivacyPolicyContent(
+  langCode: string,
+  data: UpsertPrivacyPolicyPageDto,
+) {
+  const res = await pms.upsertPrivacyPolicyContent({
+    path: { langCode },
+    body: data,
+  });
+  return toPrivacyPolicyPage(res.data);
+}
+
+export async function upsertUserAgreementContent(
+  langCode: string,
+  data: UpsertUserAgreementPageDto,
+) {
+  const res = await pms.upsertUserAgreementContent({
+    path: { langCode },
+    body: data,
+  });
+  return toUserAgreementPage(res.data);
+}
+
+export async function listPrivacyPolicyContents() {
+  const res = await pms.listPrivacyPolicyContents();
+  return (res.data || []).map((item) => toPrivacyPolicyPage(item));
+}
+
+export async function listUserAgreementContents() {
+  const res = await pms.listUserAgreementContents();
+  return (res.data || []).map((item) => toUserAgreementPage(item));
 }
 
 export async function listCocomateContents() {
