@@ -35,11 +35,10 @@ export function FaqToolbar() {
     }
   };
 
-  const onSave = () => { void handleSave(); };
-  const onSaveAndSwitch = () => {
-    void handleSave().then(() => {
-      handleSaveAndSwitch();
-    });
+  const onSave = () => handleSave();
+  const onSaveAndSwitch = async () => {
+    await handleSave();
+    handleSaveAndSwitch();
   };
 
   return (

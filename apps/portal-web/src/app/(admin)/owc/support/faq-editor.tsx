@@ -1,6 +1,6 @@
 "use client";
 
-import { PenLine, Trash2 } from "lucide-react";
+import { PenLine, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/tooltip";
 
 import { FaqFormDialog } from "./faq-form-dialog";
+import { FaqItem } from "./faq-item";
 import { useSupport } from "./use-support";
 
 export function FaqEditor() {
@@ -25,6 +26,9 @@ export function FaqEditor() {
     handleTitleChange,
     saveSection,
     deleteSection,
+    addFaqItem,
+    updateFaqItem,
+    deleteFaqItem,
   } = useSupport();
 
   const [editNameDialogOpen, setEditNameDialogOpen] = useState(false);
@@ -55,9 +59,11 @@ export function FaqEditor() {
   return (
     <>
       <div className="flex h-full flex-col">
-        <div className="border-border mb-3 flex items-center justify-between border-b-[0.5px] p-4">
+        <div className="border-border mb-3 flex items-center justify-between border-b-[0.5px] p-3">
           <div className="flex items-center gap-3">
-            <h2 className="font-medium">基本信息</h2>
+            <h2 className="font-medium">
+              {currentSection.title || "基本信息"}
+            </h2>
             <Tooltip>
               <TooltipTrigger asChild>
                 <PenLine
@@ -74,7 +80,7 @@ export function FaqEditor() {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <PopoverTrigger asChild>
-                    <Trash2 className="text-error size-4 cursor-pointer"/>
+                    <Trash2 className="text-error size-4 cursor-pointer" />
                   </PopoverTrigger>
                 </TooltipTrigger>
                 <TooltipContent>删除</TooltipContent>
@@ -108,11 +114,28 @@ export function FaqEditor() {
                 </div>
               </PopoverContent>
             </Popover>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Plus
+                  onClick={() => addFaqItem()}
+                  className="size-4 cursor-pointer"
+                />
+              </TooltipTrigger>
+              <TooltipContent>添加FAQ</TooltipContent>
+            </Tooltip>
           </div>
         </div>
 
-        <div className="flex-1 overflow-hidden">
-          FAQ
+        <div className="-m-3 flex-1 space-y-3 overflow-auto p-3">
+          {(currentSection.items || []).map((item, index) => (
+            <FaqItem
+              key={index}
+              item={item}
+              index={index}
+              onUpdate={updateFaqItem}
+              onDelete={deleteFaqItem}
+            />
+          ))}
         </div>
       </div>
 

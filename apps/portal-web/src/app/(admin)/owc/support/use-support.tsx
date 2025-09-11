@@ -3,7 +3,7 @@
 import { useState, useCallback, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
-import { FaqPage, FaqSection } from "@/features/website-content/types";
+import { FaqPage, FaqSection, FaqItem } from "@/features/website-content/types";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
 import { type SupportFormSchemaType } from "./schema";
@@ -14,8 +14,8 @@ interface HookProp {
 
 const useHook = ({ data }: HookProp) => {
   const [language, setLanguage] = useState<string>("zh");
-  const [showLanguageChangeDialog, setShowLanguageChangeDialog]
-    = useState(false);
+  const [showLanguageChangeDialog, setShowLanguageChangeDialog] =
+    useState(false);
   const [pendingLanguage, setPendingLanguage] = useState<string | null>(null);
   const [isContentChanged, setIsContentChanged] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -23,14 +23,15 @@ const useHook = ({ data }: HookProp) => {
   const currentData = data[language];
   const initialSections = useMemo(
     () => currentData?.content || [],
-    [currentData]
+    [currentData],
   );
   const [sections, setSections] = useState<FaqSection[]>(initialSections);
 
   // 获取第一个分类作为当前选中分类
   const firstSection = sections.length > 0 ? sections[0] : null;
-  const [currentSection, setCurrentSection]
-    = useState<FaqSection | null>(firstSection);
+  const [currentSection, setCurrentSection] = useState<FaqSection | null>(
+    firstSection,
+  );
 
   // 表单用于编辑当前分类的标题
   const form = useForm<SupportFormSchemaType>({
@@ -97,27 +98,33 @@ const useHook = ({ data }: HookProp) => {
   }, [pendingLanguage, switchLanguage]);
 
   // 选择分类
-  const selectSection = useCallback((section: FaqSection) => {
-    setCurrentSection(section);
-    reset({
-      title: section?.title || "",
-    });
-  }, [reset]);
+  const selectSection = useCallback(
+    (section: FaqSection) => {
+      setCurrentSection(section);
+      reset({
+        title: section?.title || "",
+      });
+    },
+    [reset],
+  );
 
   // 添加分类（追加到当前语言的 content 数组）
-  const createSection = useCallback(async (title: string) => {
-    try {
-      setIsLoading(true);
-      const newSection: FaqSection = { title, items: [] };
-      const nextSections = [...sections, newSection];
-      setSections(nextSections);
-      selectSection(newSection);
-      setIsContentChanged(true);
-      return true;
-    } finally {
-      setIsLoading(false);
-    }
-  }, [sections, selectSection]);
+  const createSection = useCallback(
+    async (title: string) => {
+      try {
+        setIsLoading(true);
+        const newSection: FaqSection = { title, items: [] };
+        const nextSections = [...sections, newSection];
+        setSections(nextSections);
+        selectSection(newSection);
+        setIsContentChanged(true);
+        return true;
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [sections, selectSection],
+  );
 
   // 保存当前分类标题
   const saveSection = useCallback(async () => {
@@ -129,7 +136,7 @@ const useHook = ({ data }: HookProp) => {
       const currentIndex = sections.indexOf(currentSection);
       const updatedSection: FaqSection = {
         ...currentSection,
-        title: updatedTitle
+        title: updatedTitle,
       };
       const nextSections = sections.map((s, i) =>
         i === currentIndex ? updatedSection : s,
@@ -147,32 +154,111 @@ const useHook = ({ data }: HookProp) => {
   }, [currentSection, sections, form]);
 
   // 删除分类
-  const deleteSection = useCallback(async (section: FaqSection) => {
-    try {
-      setIsLoading(true);
-      const nextSections = sections.filter((s) => s !== section);
-      setSections(nextSections);
+  const deleteSection = useCallback(
+    async (section: FaqSection) => {
+      try {
+        setIsLoading(true);
+        const nextSections = sections.filter((s) => s !== section);
+        setSections(nextSections);
 
-      if (currentSection === section) {
-        if (nextSections.length > 0) {
-          selectSection(nextSections[0]);
-        } else {
-          setCurrentSection(null);
-          reset({ title: "" });
+        if (currentSection === section) {
+          if (nextSections.length > 0) {
+            selectSection(nextSections[0]);
+          } else {
+            setCurrentSection(null);
+            reset({ title: "" });
+          }
         }
+        setIsContentChanged(true);
+        return true;
+      } finally {
+        setIsLoading(false);
       }
-      setIsContentChanged(true);
-      return true;
-    } finally {
-      setIsLoading(false);
-    }
-  }, [sections, currentSection, reset, selectSection]);
+    },
+    [sections, currentSection, reset, selectSection],
+  );
 
   // 处理标题变化
-  const handleTitleChange = useCallback((title: string) => {
-    form.setValue("title", title, { shouldDirty: true });
+  const handleTitleChange = useCallback(
+    (title: string) => {
+      form.setValue("title", title, { shouldDirty: true });
+      setIsContentChanged(true);
+    },
+    [form],
+  );
+
+  // 添加FAQ项
+  const addFaqItem = useCallback(() => {
+    if (!currentSection) return;
+
+    const newItem: FaqItem = {
+      question: "点击输入问题文本…",
+      answer: "点击输入回答文本…",
+    };
+
+    const updatedSection: FaqSection = {
+      ...currentSection,
+      items: [...(currentSection.items || []), newItem],
+    };
+
+    const currentIndex = sections.indexOf(currentSection);
+    const nextSections = sections.map((s, i) =>
+      i === currentIndex ? updatedSection : s,
+    );
+
+    setSections(nextSections);
+    setCurrentSection(updatedSection);
     setIsContentChanged(true);
-  }, [form]);
+  }, [currentSection, sections]);
+
+  // 更新FAQ项
+  const updateFaqItem = useCallback(
+    (updatedItem: FaqItem, index: number) => {
+      if (!currentSection || !currentSection.items) return;
+
+      const updatedItems = [...currentSection.items];
+      updatedItems[index] = updatedItem;
+
+      const updatedSection: FaqSection = {
+        ...currentSection,
+        items: updatedItems,
+      };
+
+      const currentIndex = sections.indexOf(currentSection);
+      const nextSections = sections.map((s, i) =>
+        i === currentIndex ? updatedSection : s,
+      );
+
+      setSections(nextSections);
+      setCurrentSection(updatedSection);
+      setIsContentChanged(true);
+    },
+    [currentSection, sections],
+  );
+
+  // 删除FAQ项
+  const deleteFaqItem = useCallback(
+    (index: number) => {
+      if (!currentSection || !currentSection.items) return;
+
+      const updatedItems = currentSection.items.filter((_, i) => i !== index);
+
+      const updatedSection: FaqSection = {
+        ...currentSection,
+        items: updatedItems,
+      };
+
+      const currentIndex = sections.indexOf(currentSection);
+      const nextSections = sections.map((s, i) =>
+        i === currentIndex ? updatedSection : s,
+      );
+
+      setSections(nextSections);
+      setCurrentSection(updatedSection);
+      setIsContentChanged(true);
+    },
+    [currentSection, sections],
+  );
 
   // 外部显式标记“已保存”，用于保存按钮成功后调用
   const markSaved = useCallback(() => {
@@ -202,6 +288,9 @@ const useHook = ({ data }: HookProp) => {
     saveSection,
     deleteSection,
     handleTitleChange,
+    addFaqItem,
+    updateFaqItem,
+    deleteFaqItem,
     markSaved,
   };
 };

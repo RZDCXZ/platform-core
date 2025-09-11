@@ -21,7 +21,7 @@ export default async function Page() {
 
   return (
     <DocumentProvider documents={documents}>
-      <div className="flex h-[calc(100vh-144px)] flex-col overflow-hidden">
+      <div className="flex h-[calc(100vh-112px)] flex-col overflow-hidden">
         <PageTitle
           breadCrumbItems={[
             {
