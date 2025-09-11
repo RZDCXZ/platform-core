@@ -49,6 +49,7 @@ export type FaqPage = {
   updateBy?: string;
   content?: FaqSection[];
   langCode: string;
+  status: WebsiteContentStatus;
 }
 
 export type Cocomate = {

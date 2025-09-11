@@ -56,6 +56,7 @@ export function toFaqPage(data: BaseFaqPage): FaqPage {
     id: data.id,
     content: data.content,
     langCode: data.langCode,
+    status: data.status,
     createAt: data.createAt,
     updateAt: data.updateAt,
     createBy: data.createBy,

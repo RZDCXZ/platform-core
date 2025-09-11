@@ -35,6 +35,20 @@ export function FaqToolbar() {
     }
   };
 
+  const handlePublish = async () => {
+    const result = await upsertSupportAction(language, {
+      content: sections,
+      publish: true,
+    });
+    if (result.success) {
+      toast.success("「支持中心」发布成功！");
+      reset();
+      markSaved();
+    } else {
+      toast.error(result.message || "发布失败");
+    }
+  };
+
   const onSave = () => handleSave();
   const onSaveAndSwitch = async () => {
     await handleSave();
@@ -47,6 +61,7 @@ export function FaqToolbar() {
         language={language}
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
+        onPublish={handlePublish}
       />
 
       <LanguageSwitchDialog
