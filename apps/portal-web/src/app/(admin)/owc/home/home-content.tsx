@@ -5,16 +5,12 @@ import {
   OWCContentType,
 } from "@/app/(admin)/owc/components/owc-content";
 
+import HomeSceneAssets from "./home-scene-assets";
 import { useHome } from "./use-home";
 
 function BannerConfig() {
   const { language } = useHome();
   return <span>banner-语言: {language}</span>;
-}
-
-function AssetsConfig() {
-  const { language } = useHome();
-  return <span>使用场景素材-语言: {language}</span>;
 }
 
 function CommentsConfig() {
@@ -24,7 +20,7 @@ function CommentsConfig() {
 
 const content: OWCContentType[] = [
   { key: "banner", title: "banner", children: <BannerConfig /> },
-  { key: "assets", title: "使用场景素材", children: <AssetsConfig /> },
+  { key: "assets", title: "使用场景素材", children: <HomeSceneAssets /> },
   { key: "comments", title: "用户评价", children: <CommentsConfig /> },
 ];
 

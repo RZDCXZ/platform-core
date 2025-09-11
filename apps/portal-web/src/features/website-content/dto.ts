@@ -1,6 +1,8 @@
 import {
   ProductDetailPage as BaseType,
   FaqPage as BaseFaqPage,
+  HomePage,
+  UpsertHomePageDto,
   UpsertProductDetailPageDto,
   Shop as BaseShopType,
   CocomatePage as BaseCocomatePage,
@@ -70,3 +72,5 @@ export function toCocomatePage(data: BaseCocomatePage): CocomatePage {
     updateBy: data.updateBy,
   };
 }
+export type { HomePage };
+export type { UpsertHomePageDto };

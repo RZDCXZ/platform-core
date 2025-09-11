@@ -1,12 +1,60 @@
 "use client";
 
+import { LanguageSwitchDialog } from "@/app/(admin)/owc/components/language-switch-dialog";
 import { OWCToolbar } from "@/app/(admin)/owc/components/owc-toolbar";
+import { useToast } from "@/hooks/use-toast";
 
+import { upsertHomePageAction } from "./action";
+import { HomePageSchemaType } from "./schema";
 import { useHome } from "./use-home";
 
 export function HomeToolbar() {
-  const { language, handleLanguageChange } = useHome();
+  const toast = useToast();
+  const {
+    language,
+    handleLanguageChange,
+    form: { handleSubmit, reset },
+    showLanguageChangeDialog,
+    setShowLanguageChangeDialog,
+    handleCancelSwitch,
+    handleDiscardChangesAndSwitch,
+    handleSaveAndSwitch,
+  } = useHome();
+  const handleSave = async (
+    values: HomePageSchemaType,
+    afterSave?: () => void,
+  ) => {
+    const result = await upsertHomePageAction(language, {
+      feature: values.feature,
+    });
+    if (result.success) {
+      toast.success("「首页-使用场景素材」保存成功！");
+      reset(values);
+      afterSave?.();
+    } else {
+      toast.error(result.message || "保存失败");
+    }
+    return result;
+  };
+  const onSave = handleSubmit((values) => handleSave(values));
+  const onSaveAndSwitch = handleSubmit((values) =>
+    handleSave(values, handleSaveAndSwitch),
+  );
   return (
-    <OWCToolbar language={language} onLanguageChange={handleLanguageChange} />
+    <>
+      <OWCToolbar
+        language={language}
+        onLanguageChange={handleLanguageChange}
+        onSave={onSave}
+      />
+
+      <LanguageSwitchDialog
+        open={showLanguageChangeDialog}
+        onOpenChange={setShowLanguageChangeDialog}
+        onCancel={handleCancelSwitch}
+        onDiscardChanges={handleDiscardChangesAndSwitch}
+        onSaveAndSwitch={onSaveAndSwitch}
+      />
+    </>
   );
 }

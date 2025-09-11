@@ -1,3 +1,5 @@
+import { HomePage, UpsertHomePageDto } from "@haivivi/pms-sdk-ts-fetch";
+
 import { pms } from "@/lib/sdk";
 
 import {
@@ -8,7 +10,7 @@ import {
   UpsertCocomatePageDto,
   UpsertFaqPageDto,
   UpsertProductDetailPageDto,
-  UpsertShopDto
+  UpsertShopDto,
 } from "./dto.ts";
 import { FaqPage } from "./types";
 
@@ -80,4 +82,19 @@ export async function upsertCocomatePage(
     body: data,
   });
   return toCocomatePage(res.data);
+}
+
+export async function getHomeContent(): Promise<HomePage[]> {
+  const res = await pms.listHomeContents();
+  return res.data;
+}
+export async function upsertHomePage(
+  langCode: string,
+  data: UpsertHomePageDto,
+) {
+  const res = await pms.upsertHomeContent({
+    path: { langCode },
+    body: data,
+  });
+  return res.data;
 }

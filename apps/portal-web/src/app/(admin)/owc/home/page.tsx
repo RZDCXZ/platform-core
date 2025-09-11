@@ -1,10 +1,10 @@
 import { Metadata } from "next";
 
 import { PageTitle } from "@/components/page-title";
+import { getHomeContent, HomePage } from "@/features/website-content";
 import { routes } from "@/lib/route";
 
-import { HomeContent } from "./home-content";
-import { HomeToolbar } from "./home-toolbar";
+import { HomeForm } from "./home-form";
 import { HomeProvider } from "./use-home";
 
 export const dynamic = "force-dynamic";
@@ -14,8 +14,18 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
+  // 获取所有语言的数据列表
+  const list = await getHomeContent();
+  // 直接从 list 构建数据对象
+  const data = list.reduce(
+    (acc, page) => {
+      acc[page.langCode] = page;
+      return acc;
+    },
+    {} as Record<string, HomePage>,
+  );
   return (
-    <HomeProvider>
+    <HomeProvider data={data}>
       <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6 overflow-hidden">
         <PageTitle
           breadCrumbItems={[
@@ -24,13 +34,12 @@ export default async function Page() {
               path: routes.apps.owc.index.path,
             },
             {
-              label: "BubblePal 产品详情",
+              label: "首页",
               active: true,
             },
           ]}
         />
-        <HomeToolbar />
-        <HomeContent />
+        <HomeForm />
       </div>
     </HomeProvider>
   );
