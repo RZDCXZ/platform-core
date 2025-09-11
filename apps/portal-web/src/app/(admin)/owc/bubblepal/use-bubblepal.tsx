@@ -10,9 +10,10 @@ import { type ProductDetailPageSchemaType } from "./schema";
 
 interface HookProp {
   data: Record<string, ProductDetailPage>;
+  wwwEndpoint: string;
 }
 
-const useHook = ({ data }: HookProp) => {
+const useHook = ({ data, wwwEndpoint }: HookProp) => {
   const [language, setLanguage] = useState<string>("zh");
   const [showLanguageChangeDialog, setShowLanguageChangeDialog] =
     useState(false);
@@ -86,6 +87,7 @@ const useHook = ({ data }: HookProp) => {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     switchLanguage,
+    wwwEndpoint,
   };
 };
 

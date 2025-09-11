@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Eye, Send, Loader2 } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 
 import { NakedCard } from "@/components/card-container";
@@ -12,6 +13,7 @@ interface OWCToolbarProps {
   onLanguageChange: (lang: string) => void;
   onSave?: () => void | Promise<void>;
   onPublish?: () => void | Promise<void>;
+  previewUrl?: string;
 }
 
 export function OWCToolbar({
@@ -19,6 +21,7 @@ export function OWCToolbar({
   onLanguageChange,
   onSave,
   onPublish,
+  previewUrl,
 }: OWCToolbarProps) {
   const [isSaving, setIsSaving] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
@@ -71,15 +74,21 @@ export function OWCToolbar({
               保存
             </>
           </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
-            disabled={isSaving || isPublishing}
+          <Link
+            href={previewUrl || "#"}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <Eye size={16} className="text-foreground" />
-            预览
-          </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
+              disabled={isSaving || isPublishing || !previewUrl}
+            >
+              <Eye size={16} className="text-foreground" />
+              预览
+            </Button>
+          </Link>
         </div>
         <Button
           className="h-8 gap-1.5 rounded-lg px-3"

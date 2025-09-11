@@ -13,4 +13,5 @@ export type {
   ProductDetailPage,
   Shop,
   UserAgreementPage,
+  WebsiteContentStatus,
 } from "@haivivi/pms-sdk-ts-fetch";

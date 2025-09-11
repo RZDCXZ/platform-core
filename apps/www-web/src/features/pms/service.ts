@@ -1,4 +1,5 @@
 import { pms } from "src/lib/sdk";
+import { WebsiteContentStatus } from "./types";
 
 export const getHomeContent = async (lang: string) => {
   const res = await pms.getHomeContent({ path: { langCode: lang } });
@@ -72,8 +73,14 @@ export const getPrivacyPolicyContent = async (lang: string) => {
   return res.data;
 };
 
-export const getProductDetailContent = async (lang: string) => {
-  const res = await pms.getProductDetailContent({ path: { langCode: lang } });
+export const getProductDetailContent = async (
+  lang: string,
+  status: WebsiteContentStatus = "PUBLISHED",
+) => {
+  const res = await pms.getProductDetailContent({
+    path: { langCode: lang },
+    query: { status },
+  });
 
   if (res.response.status !== 200) {
     throw new Error("Failed to get product detail data");

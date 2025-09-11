@@ -32,6 +32,9 @@ interface ComponentProps {
   params: Promise<{
     lang: string;
   }>;
+  searchParams: Promise<{
+    preview?: string;
+  }>;
 }
 
 export async function generateMetadata(props: {
@@ -49,12 +52,18 @@ export async function generateMetadata(props: {
 
 export default async function ProductPage(props: ComponentProps) {
   const params = await props.params;
+  const searchParams = await props.searchParams;
 
   const { lang } = params;
+  const isPreview = searchParams.preview !== undefined;
+  const status = isPreview ? "DRAFT" : "PUBLISHED";
 
   const dict = await getDictionary(lang);
-  const productPrimary = await getProductData(lang);
-  const productSecondary = await getProductData(lang === "zh" ? "en" : "zh");
+  const productPrimary = await getProductData(lang, status);
+  const productSecondary = await getProductData(
+    lang === "zh" ? "en" : "zh",
+    status,
+  );
   const domain = settings.static.endpoint;
   const productDefault = {
     hero: {
