@@ -15,7 +15,7 @@ export interface SlideItem {
   ctaText?: string;
   mobileTitleLinesEn?: string[];
   mobileTitleLinesZh?: string[];
-  mobileLogo?: string;
+  logo?: string;
   videoSrc?: string;
   href?: string;
   dialogVideoUrl?: string;

@@ -162,9 +162,9 @@ export default async function IndexPage(props: IndexPageProps) {
           ],
     feature: {
       imageMobileUrls: [
-        "/assets/mobile-home/feature-1.png",
         "/assets/mobile-home/feature-2.png",
         "/assets/mobile-home/feature-3.png",
+        "/assets/mobile-home/feature-1.png",
         "/assets/mobile-home/feature-4.png",
       ],
       imageWebUrls: [

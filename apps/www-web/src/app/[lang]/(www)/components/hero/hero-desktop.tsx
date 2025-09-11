@@ -39,9 +39,23 @@ export function HeroDesktop({ lang, videoUrl }: HeroDesktopProps) {
   const slideItems: SlideItem[] = [
     {
       id: 1,
+      background: "/assets/hero-banner2-bg.png",
+      titleEn: ["奇思妙想不设限"],
+      titleZh: ["奇思妙想不设限"],
+      logo: "/assets/cocomate.png",
+      ctaText: t`立即购买`,
+      videoSrc: "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v26/portal/resources/1757552506479_96c10314.mp4",
+      href: lang === "zh" ? "/zh/product/cocomate" : "/en/product/cocomate",
+      dialogVideoUrl: (lang === "zh"
+        ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"
+        : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4")
+    },
+    {
+      id: 2,
       background: "/assets/hero-banner-bg.svg",
-      titleEn: ["Unlocking", "the future of PLAY"],
-      titleZh: ["点亮每一颗", "闪耀梦想的心"],
+      titleEn: ["回应每一个奇思妙想"],
+      titleZh: ["回应每一个奇思妙想"],
+      logo: "/assets/bubblepal.png",
       ctaText: t`立即购买`,
       videoSrc: `${domain}/public/assets/videos/bubblepal_tvc_2405_s4.webm`,
       href: lang === "zh" ? "/zh/product/bubblepal" : "/en/product/bubblepal",
@@ -50,18 +64,6 @@ export function HeroDesktop({ lang, videoUrl }: HeroDesktopProps) {
           ? `${domain}/public/assets/videos/bubblepal_tvc_2405_zh.webm`
           : `${domain}/public/assets/videos/bubblepal_tvc_2405_en.webm`
       )
-    },
-    {
-      id: 2,
-      background: "/assets/hero-banner2-bg.png",
-      titleEn: ["端到端 AI 玩具", "奇思妙想不设限"],
-      titleZh: ["端到端 AI 玩具", "奇思妙想不设限"],
-      ctaText: t`立即购买`,
-      videoSrc: "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756972985652_13c431ad.webm",
-      href: lang === "zh" ? "/zh/product/cocomate" : "/en/product/cocomate",
-      dialogVideoUrl: (lang === "zh"
-        ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"
-        : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4")
     },
   ];
 
@@ -91,15 +93,13 @@ export function HeroDesktop({ lang, videoUrl }: HeroDesktopProps) {
           >
 
             {lang === "en" ? (
-              <div className="desktop:text-[70px] desktop:leading-[70px] text-start text-[36px] font-bold italic leading-[36px] text-white">
-                <MagicWords
-                  className="flex justify-start"
-                  delay={0.05}
-                  fontSize={96}
-                  fromColor="white"
-                  lineHeight={114}
-                  showOnce
-                  text={item.titleEn?.[0] || ""}
+              <div className="desktop:text-[70px] desktop:leading-[70px] text-start text-[36px] font-bold italic leading-[36px] text-white space-y-4">
+                <Image
+                  alt="button"
+                  width={400}
+                  height={64}
+                  className="ml-2"
+                  src={item.logo || ""}
                 />
                 <div className="flex items-center justify-start gap-8">
                   <MagicWords
@@ -109,12 +109,12 @@ export function HeroDesktop({ lang, videoUrl }: HeroDesktopProps) {
                     fromColor="white"
                     lineHeight={114}
                     showOnce
-                    text={item.titleEn?.[1] || ""}
+                    text={item.titleEn?.[0] || ""}
                     totalDelay={0.5}
                   />
                   <VideoDialog url={item.dialogVideoUrl || ""}>
                     <div
-                      className="animate__animated animate__fadeInUp ml-10 flex h-[84px] w-[120px] items-center justify-center rounded-[50px] border-[3px] border-white opacity-0 hover:bg-white hover:text-[#2CADE4]"
+                      className="animate__animated animate__fadeInUp ml-1 flex h-[84px] w-[120px] items-center justify-center rounded-[50px] border-[3px] border-white opacity-0 hover:bg-white hover:text-[#2CADE4]"
                       style={{ animationDelay: "1.95s" }}
                     >
                       <PlayIcon height={45} width={45} />
@@ -123,15 +123,13 @@ export function HeroDesktop({ lang, videoUrl }: HeroDesktopProps) {
                 </div>
               </div>
             ) : (
-              <div className="text-start text-[64px] font-bold leading-[64px] text-white">
-                <MagicWords
-                  className="flex justify-start"
-                  delay={0.05}
-                  fontSize={96}
-                  fromColor="white"
-                  lineHeight={114}
-                  showOnce
-                  text={item.titleZh?.[0] || ""}
+              <div className="text-start text-[64px] font-bold leading-[64px] text-white space-y-4">
+                <Image
+                  alt="button"
+                  width={400}
+                  height={64}
+                  className="ml-2"
+                  src={item.logo || ""}
                 />
                 <div className="flex items-center justify-start gap-[10px]">
                   <MagicWords
@@ -141,12 +139,12 @@ export function HeroDesktop({ lang, videoUrl }: HeroDesktopProps) {
                     fromColor="white"
                     lineHeight={114}
                     showOnce
-                    text={item.titleZh?.[1] || ""}
+                    text={item.titleZh?.[0] || ""}
                     totalDelay={0.3}
                   />
                   <VideoDialog url={item.dialogVideoUrl || ""}>
                     <div
-                      className="animate__animated animate__fadeInUp ml-10 flex h-[84px] w-[120px] items-center justify-center rounded-[50px] border-[3px] border-white opacity-0 hover:bg-white hover:text-[#2CADE4]"
+                      className="animate__animated animate__fadeInUp ml-1 flex h-[84px] w-[120px] items-center justify-center rounded-[50px] border-[3px] border-white opacity-0 hover:bg-white hover:text-[#2CADE4]"
                       style={{ animationDelay: "1.15s" }}
                     >
                       <PlayIcon height={45} width={45} />

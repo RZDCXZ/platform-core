@@ -77,7 +77,7 @@ export function MobileHeader({
           <Disclosure>
             {({ open }) => (
               <div
-                className={`w-full shrink-0 rounded-[20px] py-5 ${open && "bg-white/20"} px-6`}
+                className={`w-full shrink-0 rounded-[20px] pt-5 pb-6 ${open && "bg-white/20"} px-6`}
               >
                 <Disclosure.Button className="text-white! flex w-full cursor-pointer items-center justify-between">
                   <span>{t`产品`}</span>
@@ -93,7 +93,23 @@ export function MobileHeader({
                   leaveFrom="transform scale-100 opacity-100"
                   leaveTo="transform scale-95 opacity-0"
                 >
-                  <Disclosure.Panel className="mt-4 grid h-[184px] w-full grid-cols-2 gap-[14px] pb-1">
+                  <Disclosure.Panel className="mt-4 grid h-[184px] w-full grid-cols-2 gap-[14px]">
+                    <a
+                      href={`/${lang}/product/cocomate`}
+                      className="flex h-full items-center justify-center rounded-lg bg-white/20 p-4"
+                    >
+                      <div className="flex size-full flex-col items-center justify-center gap-2">
+                        <Image
+                          width={120}
+                          height={120}
+                          src="/assets/product-icon/coco-mate-mobile.png"
+                          alt="CocoMate"
+                        />
+                        <span className="text-center text-base font-normal text-white">
+                          CocoMate
+                        </span>
+                      </div>
+                    </a>
                     <a
                       href={`/${lang}/product/bubblepal`}
                       className="flex h-full items-center justify-center rounded-lg bg-white/20 p-4"
@@ -107,22 +123,6 @@ export function MobileHeader({
                         />
                         <span className="text-center text-base font-normal text-white">
                           BubblePal
-                        </span>
-                      </div>
-                    </a>
-                    <a
-                      href={`/${lang}/product/cocomate`}
-                      className="flex h-full items-center justify-center rounded-lg bg-white/20 p-4"
-                    >
-                      <div className="flex size-full flex-col items-center justify-center gap-2">
-                        <Image
-                          width={120}
-                          height={120}
-                          src="/assets/product-icon/coco-mate.png"
-                          alt="CocoMate"
-                        />
-                        <span className="text-center text-base font-normal text-white">
-                          CocoMate
                         </span>
                       </div>
                     </a>

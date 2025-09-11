@@ -5,7 +5,8 @@ import Image from "next/image";
 
 import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
-import { useWindowSizeContext } from "src/contexts";
+import MouseMoveImageContainer from "src/components/mouse-move-image-container";
+import { useShopDialog, useWindowSizeContext } from "src/contexts";
 
 import { FeatureCard } from "./feature-card";
 
@@ -19,6 +20,7 @@ export function HomeFeatureWithWeb({
   imageUrls,
 }: HomeFeatureWithWebProps) {
   const { scale } = useWindowSizeContext();
+  const { setIsShow: setShopDialogShow } = useShopDialog();
   const [lastHeight, setLastHeight] = useState(860);
   useEffect(() => {
     setLastHeight(860 * (scale || 1));
@@ -95,7 +97,7 @@ export function HomeFeatureWithWeb({
                   </div>
                 </div>
               </div>
-              <div className="group h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px]">
+              <div className="group h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px] relative">
                 <Image
                   alt="bg1"
                   className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
@@ -103,8 +105,22 @@ export function HomeFeatureWithWeb({
                   src={imageUrls?.[1] || "/assets/video-cover-1.png"}
                   width={384}
                 />
+                <MouseMoveImageContainer
+                  onClick={() => setShopDialogShow(true)}>
+                  <Image
+                    alt="点击了解"
+                    className="z-30 cursor-pointer select-none"
+                    height={120}
+                    src={
+                      lang === "en"
+                        ? "/assets/learn-more-zh.png"
+                        : "/assets/learn-more-zh.png"
+                    }
+                    width={120}
+                  />
+                </MouseMoveImageContainer>
               </div>
-              <div className="group h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px]">
+              <div className="group h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px] relative">
                 <Image
                   alt="bg5"
                   className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
@@ -112,6 +128,20 @@ export function HomeFeatureWithWeb({
                   src={imageUrls?.[2] || "/assets/video-cover-5.png"}
                   width={384}
                 />
+                <MouseMoveImageContainer
+                  onClick={() => setShopDialogShow(true)}>
+                  <Image
+                    alt="点击了解"
+                    className="z-30 cursor-pointer select-none"
+                    height={120}
+                    src={
+                      lang === "en"
+                        ? "/assets/learn-more-zh.png"
+                        : "/assets/learn-more-zh.png"
+                    }
+                    width={120}
+                  />
+                </MouseMoveImageContainer>
               </div>
               <div className="h-[640px] w-[384px] shrink-0">
                 <div className="flex size-full flex-col items-center justify-between">

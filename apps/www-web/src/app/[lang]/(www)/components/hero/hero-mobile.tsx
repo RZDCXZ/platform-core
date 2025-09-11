@@ -19,8 +19,21 @@ export function HeroMobile({ lang, videoUrl }: HeroMobileProps) {
   const mobileItems: SlideItem[] = [
     {
       id: 1,
+      background: "/assets/hero-banner2-bg-mobile.png",
+      logo: "/assets/cocomate.png",
+      mobileTitleLinesEn: ["端到端 AI 玩具", "奇思妙想", "不设限"],
+      mobileTitleLinesZh: ["端到端 AI 玩具", "奇思妙想不设限"],
+      ctaText: t`立即购买`,
+      href: lang === "zh" ? "/zh/product/cocomate" : "/en/product/cocomate",
+      dialogVideoUrl: (lang === "zh"
+        ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"
+        : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"),
+      isShowImg: true,
+    },
+    {
+      id: 2,
       background: "/assets/hero-banner-bg-mobile.png",
-      mobileLogo: "/assets/bubblepal.png",
+      logo: "/assets/bubblepal.png",
       mobileTitleLinesEn: ["Unlocking", "the future of", "PLAY"],
       mobileTitleLinesZh: ["点亮每一颗", "闪耀梦想的心"],
       ctaText: t`立即购买`,
@@ -31,19 +44,6 @@ export function HeroMobile({ lang, videoUrl }: HeroMobileProps) {
           : `${domain}/public/assets/videos/bubblepal_tvc_2405_en.webm`
       ),
       isShowImg: false,
-    },
-    {
-      id: 2,
-      background: "/assets/hero-banner2-bg-mobile.png",
-      mobileLogo: "/assets/cocomate.png",
-      mobileTitleLinesEn: ["端到端 AI 玩具", "奇思妙想", "不设限"],
-      mobileTitleLinesZh: ["端到端 AI 玩具", "奇思妙想不设限"],
-      ctaText: t`立即购买`,
-      href: lang === "zh" ? "/zh/product/cocomate" : "/en/product/cocomate",
-      dialogVideoUrl: (lang === "zh"
-        ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"
-        : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"),
-      isShowImg: true,
     },
   ];
 
@@ -68,7 +68,7 @@ export function HeroMobile({ lang, videoUrl }: HeroMobileProps) {
               alt="button"
               width={162}
               height={28}
-              src={item.mobileLogo || ""}
+              src={item.logo || ""}
             />
           </div>
           {lang === "en" ? (

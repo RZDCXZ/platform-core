@@ -37,6 +37,7 @@ msgstr ""
 msgid "165g"
 msgstr ""
 
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-mobile.tsx:36
 #: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:38
 msgid "2.4G Wifi + 4G 蜂窝网络*，解锁更多使用场景"
 msgstr ""
@@ -81,6 +82,7 @@ msgstr "Haivivi Offical"
 msgid "一触即发"
 msgstr ""
 
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-mobile.tsx:21
 #: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:22
 msgid "一起去探索更辽阔的世界"
 msgstr ""
@@ -95,7 +97,7 @@ msgstr ""
 msgid "主题世界"
 msgstr ""
 
-#: src/app/[lang]/(www)/components/application/application-mobile.tsx:32
+#: src/app/[lang]/(www)/components/application/application-mobile.tsx:33
 msgid "乐趣加码"
 msgstr ""
 
@@ -103,8 +105,8 @@ msgstr ""
 msgid "二维码"
 msgstr "Qr Code"
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:165
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:262
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:164
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:261
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:59
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:157
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:166
@@ -171,8 +173,8 @@ msgstr "About us"
 msgid "关于我们 - Haivivi 跃然创新"
 msgstr "About US - Haivivi Official"
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:227
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:328
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:226
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:327
 msgid "关闭"
 msgstr "Close"
 
@@ -186,7 +188,7 @@ msgstr ""
 msgid "内置锂离子电池"
 msgstr ""
 
-#: src/app/[lang]/(www)/components/application/application-mobile.tsx:49
+#: src/app/[lang]/(www)/components/application/application-mobile.tsx:50
 #: src/app/[lang]/(www)/components/application/application-desktop.tsx:34
 msgid "前往下载"
 msgstr "Download HAIVIVI PAL"
@@ -201,7 +203,7 @@ msgstr ""
 msgid "包装材质"
 msgstr ""
 
-#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:34
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:35
 #: src/app/[lang]/(www)/product/cocomate/components/safety/safety-desktop.tsx:27
 msgid "可水洗，不怕脏，尽情开玩"
 msgstr ""
@@ -242,7 +244,7 @@ msgstr ""
 "Time: (GMT+8) Monday to Friday, 10:00-18:30 \n"
 "Phone: 400-081-7878"
 
-#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:74
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:76
 msgid ""
 "地球的伙伴，\n"
 "光之奇旅即刻程 ！\n"
@@ -297,8 +299,8 @@ msgstr "Application - Haivivi Official"
 msgid "开口即聊"
 msgstr ""
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:220
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:321
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:219
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:320
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:101
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:218
 msgid "感谢你对 Haivivi 的关注和支持"
@@ -309,7 +311,7 @@ msgstr "Thank you for your attention and support."
 msgid "成为经销商"
 msgstr "Dealer Inquiries"
 
-#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:130
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:160
 msgid ""
 "我会守护你的\n"
 "每一个奇思妙想， \n"
@@ -321,7 +323,7 @@ msgstr ""
 "来我的发明空间\n"
 "见证超多妙趣脑洞 ！"
 
-#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:28
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:29
 msgid "才能与你更亲近"
 msgstr ""
 
@@ -399,6 +401,7 @@ msgstr ""
 msgid "查看视频"
 msgstr ""
 
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-mobile.tsx:30
 #: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:31
 msgid "灵感时刻在线"
 msgstr ""
@@ -446,14 +449,14 @@ msgstr ""
 #: src/app/[lang]/(www)/components/introductory/index.tsx:654
 #: src/app/[lang]/(www)/components/introductory/index.tsx:669
 #: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:26
-#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:41
-#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:45
+#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:39
+#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:46
 #: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:59
 msgid "立即购买"
 msgstr "Shop Now"
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:171
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:265
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:170
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:264
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:63
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:173
 msgid "第一时间了解 HAIVIVI 独家优惠和最新动态！"
@@ -498,15 +501,15 @@ msgstr ""
 msgid "订阅"
 msgstr "Subscribe"
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:185
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:286
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:184
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:285
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:75
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:192
 msgid "订阅 HAIVIVI"
 msgstr "Join HAIVIVI joyful club"
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:210
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:311
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:209
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:310
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:96
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:213
 msgid "订阅成功"
@@ -516,7 +519,7 @@ msgstr "Succeed!"
 msgid "记录和总结对话主题"
 msgstr "Update on every week"
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:34
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:35
 #: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:27
 msgid "语音智能感应，无需触碰，一声呼唤立即现身"
 msgstr ""
@@ -525,17 +528,17 @@ msgstr ""
 msgid "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 msgstr "Haivivi is a toy company dedicated to creating new experiential products."
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:28
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:29
 msgid "轻松唤醒好朋友"
 msgstr ""
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:36
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:37
 #: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:29
 msgid "轻轻摇一摇，心意一动，即刻唤醒 AI 好伙伴"
 msgstr ""
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:178
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:279
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:177
+#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:278
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:68
 #: src/app/[lang]/(www)/components/subscribe/index.tsx:187
 msgid "输入你的 Email"
