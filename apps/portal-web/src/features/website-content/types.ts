@@ -46,3 +46,17 @@ export type FaqPage = {
   content?: FaqSection[];
   langCode: string;
 }
+
+export type Cocomate = {
+  videoUrl?: string;
+};
+
+export type CocomatePage = {
+  id: string;
+  createAt?: Date;
+  updateAt?: Date;
+  createBy?: string;
+  updateBy?: string;
+  hero?: Cocomate;
+  langCode: string;
+};

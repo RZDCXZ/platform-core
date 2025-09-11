@@ -4,7 +4,7 @@ import { Model } from "mongoose";
 
 import {
   UpsertAboutUsPageDto,
-  UpsertApplicationPageDto,
+  UpsertApplicationPageDto, UpsertCocomatePageDto,
   UpsertFaqPageDto,
   UpsertGiztoyApplicationPageDto,
   UpsertHomePageDto,
@@ -21,6 +21,10 @@ import {
   ApplicationPage,
   ApplicationPageDocument,
 } from "./entities/application-page.entity";
+import {
+  CocomatePage,
+  CocomatePageDocument
+} from "./entities/cocomate-page.entity";
 import { FaqPage, FaqPageDocument } from "./entities/faq-page.entity";
 import {
   GiztoyApplicationPage,
@@ -61,6 +65,8 @@ export class WebsiteContentService {
     private readonly homePageModel: Model<HomePageDocument>,
     @InjectModel(ProductDetailPage.name)
     private readonly productDetailPageModel: Model<ProductDetailPageDocument>,
+    @InjectModel(CocomatePage.name)
+    private readonly cocomatePageModel: Model<CocomatePageDocument>,
     @InjectModel(PrivacyPolicyPage.name)
     private readonly privacyPolicyPageModel: Model<PrivacyPolicyPageDocument>,
     @InjectModel(UserAgreementPage.name)
@@ -264,6 +270,48 @@ export class WebsiteContentService {
     return this.productDetailPageModel.findOneAndUpdate(
       {
         key: WebsiteContentKey.PRODUCT_DETAIL,
+        langCode,
+      },
+      {
+        langCode,
+        ...dto,
+      },
+      {
+        upsert: true,
+        new: true,
+      },
+    );
+  }
+
+  listCocomatePage(): Promise<CocomatePageDocument[]> {
+    return this.cocomatePageModel
+      .find({ key: WebsiteContentKey.COCOMATE })
+      .exec();
+  }
+
+  getCocomatePage(langCode: string): Promise<CocomatePageDocument> {
+    return this.cocomatePageModel.findOneAndUpdate(
+      {
+        key: WebsiteContentKey.COCOMATE,
+        langCode,
+      },
+      {
+        $setOnInsert: { langCode },
+      },
+      {
+        upsert: true,
+        new: true,
+      },
+    );
+  }
+
+  upsertCocomatePage(
+    langCode: string,
+    dto: UpsertCocomatePageDto,
+  ): Promise<CocomatePageDocument> {
+    return this.cocomatePageModel.findOneAndUpdate(
+      {
+        key: WebsiteContentKey.COCOMATE,
         langCode,
       },
       {

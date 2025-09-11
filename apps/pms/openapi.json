@@ -1,5 +1,5 @@
 {
-  "hash": "040afcfdc72ed03fb20e3b5c10666d890ca865af93491929fd459871917b07bc",
+  "hash": "cbcb4979bbd83ea54be677bd233118706b6c4743f47ef59f8bd72ab8d859b541",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -6599,6 +6599,119 @@
         ]
       }
     },
+    "/pms/v1/website-content/cocomate-page": {
+      "get": {
+        "operationId": "listCocomateContents",
+        "summary": "",
+        "description": "List cocomate contents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "A paged array of cocomate contents.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CocomatePage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "website-content"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/website-content/cocomate-page/{langCode}": {
+      "get": {
+        "operationId": "getCocomateContent",
+        "summary": "",
+        "description": "get website content cocomate page",
+        "parameters": [
+          {
+            "name": "langCode",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The website content cocomate page.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CocomatePage"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "website-content"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "upsertCocomateContent",
+        "summary": "",
+        "description": "Upsert website content cocomate page",
+        "parameters": [
+          {
+            "name": "langCode",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertCocomatePageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The website content cocomate page upserted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CocomatePage"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "website-content"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pms/v1/website-content/privacy-policy-page": {
       "get": {
         "operationId": "listPrivacyPolicyContents",
@@ -10889,6 +11002,59 @@
         "properties": {
           "hero": {
             "$ref": "#/components/schemas/ProductDetail"
+          }
+        }
+      },
+      "Cocomate": {
+        "type": "object",
+        "properties": {
+          "videoUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "CocomatePage": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "hero": {
+            "$ref": "#/components/schemas/Cocomate"
+          },
+          "langCode": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "langCode"
+        ]
+      },
+      "UpsertCocomatePageDto": {
+        "type": "object",
+        "properties": {
+          "hero": {
+            "$ref": "#/components/schemas/Cocomate"
           }
         }
       },

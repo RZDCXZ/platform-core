@@ -3,6 +3,7 @@ import { IsMongoId, IsOptional } from "class-validator";
 
 import { AboutUsPageDoc } from "../entities/about-us-page.entity";
 import { ApplicationPageDoc } from "../entities/application-page.entity";
+import {CocomatePageDoc} from "../entities/cocomate-page.entity";
 import { FaqPageDoc } from "../entities/faq-page.entity";
 import { GiztoyApplicationPageDoc } from "../entities/giztoy-application-page.entity";
 import { HomePageDoc } from "../entities/home-page.entity";
@@ -18,6 +19,9 @@ export class UpsertApplicationPageDto extends OmitType(ApplicationPageDoc, [
 export class UpsertFaqPageDto extends OmitType(FaqPageDoc, ["langCode"]) {}
 export class UpsertHomePageDto extends OmitType(HomePageDoc, ["langCode"]) {}
 export class UpsertProductDetailPageDto extends OmitType(ProductDetailPageDoc, [
+  "langCode",
+]) {}
+export class UpsertCocomatePageDto extends OmitType(CocomatePageDoc, [
   "langCode",
 ]) {}
 export class UpsertPrivacyPolicyPageDto {

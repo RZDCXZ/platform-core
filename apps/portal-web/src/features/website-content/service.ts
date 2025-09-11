@@ -1,9 +1,11 @@
 import { pms } from "@/lib/sdk";
 
 import {
+  toCocomatePage,
   toFaqPage,
   toProductDetailPage,
   toShop,
+  UpsertCocomatePageDto,
   UpsertFaqPageDto,
   UpsertProductDetailPageDto,
   UpsertShopDto
@@ -62,4 +64,20 @@ export async function upsertFaqContent(
     body: data,
   });
   return toFaqPage(res.data);
+}
+
+export async function listCocomateContents() {
+  const res = await pms.listCocomateContents();
+  return (res.data || []).map((item) => toCocomatePage(item));
+}
+
+export async function upsertCocomatePage(
+  langCode: string,
+  data: UpsertCocomatePageDto,
+) {
+  const res = await pms.upsertCocomateContent({
+    path: { langCode },
+    body: data,
+  });
+  return toCocomatePage(res.data);
 }

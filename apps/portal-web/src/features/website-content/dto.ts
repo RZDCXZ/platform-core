@@ -3,13 +3,20 @@ import {
   FaqPage as BaseFaqPage,
   UpsertProductDetailPageDto,
   Shop as BaseShopType,
+  CocomatePage as BaseCocomatePage,
   UpsertShopDto,
   UpsertFaqPageDto,
+  UpsertCocomatePageDto,
 } from "@haivivi/pms-sdk-ts-fetch";
 
-import { FaqPage, ProductDetailPage, Shop } from "./types";
+import { CocomatePage, FaqPage, ProductDetailPage, Shop } from "./types";
 
-export type { UpsertProductDetailPageDto, UpsertShopDto, UpsertFaqPageDto };
+export type {
+  UpsertProductDetailPageDto,
+  UpsertShopDto,
+  UpsertFaqPageDto,
+  UpsertCocomatePageDto,
+};
 
 export function toProductDetailPage(data: BaseType): ProductDetailPage {
   return {
@@ -44,6 +51,18 @@ export function toFaqPage(data: BaseFaqPage): FaqPage {
   return {
     id: data.id,
     content: data.content,
+    langCode: data.langCode,
+    createAt: data.createAt,
+    updateAt: data.updateAt,
+    createBy: data.createBy,
+    updateBy: data.updateBy,
+  };
+}
+
+export function toCocomatePage(data: BaseCocomatePage): CocomatePage {
+  return {
+    id: data.id,
+    hero: data.hero,
     langCode: data.langCode,
     createAt: data.createAt,
     updateAt: data.updateAt,

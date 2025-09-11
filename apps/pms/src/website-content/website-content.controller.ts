@@ -9,7 +9,7 @@ import { Public } from "@repo/shared-module/common/metadata";
 
 import {
   UpsertAboutUsPageDto,
-  UpsertApplicationPageDto,
+  UpsertApplicationPageDto, UpsertCocomatePageDto,
   UpsertFaqPageDto,
   UpsertGiztoyApplicationPageDto,
   UpsertHomePageDto,
@@ -20,6 +20,7 @@ import {
 } from "./dto/upsert.dto";
 import { AboutUsPage } from "./entities/about-us-page.entity";
 import { ApplicationPage } from "./entities/application-page.entity";
+import { CocomatePage } from "./entities/cocomate-page.entity";
 import { FaqPage } from "./entities/faq-page.entity";
 import { GiztoyApplicationPage } from "./entities/giztoy-application-page.entity";
 import { HomePage } from "./entities/home-page.entity";
@@ -257,6 +258,52 @@ export class WebsiteContentController {
     @Body() dto: UpsertProductDetailPageDto,
   ): Promise<ProductDetailPage> {
     return this.websiteContentService.upsertProductDetailPage(langCode, dto);
+  }
+
+  /**
+   * List cocomate contents
+   */
+  @ApiOperation({ operationId: "listCocomateContents" })
+  @ApiOkResponse({
+    description: "A paged array of cocomate contents.",
+    type: [CocomatePage],
+  })
+  @Public()
+  @Get("/cocomate-page")
+  async listCocomateContents(): Promise<CocomatePage[]> {
+    return this.websiteContentService.listCocomatePage();
+  }
+
+  /**
+   * get website content cocomate page
+   */
+  @ApiOperation({ operationId: "getCocomateContent" })
+  @ApiOkResponse({
+    description: "The website content cocomate page.",
+    type: CocomatePage,
+  })
+  @Public()
+  @Get("/cocomate-page/:langCode")
+  getCocomatePage(
+    @Param("langCode") langCode: string,
+  ): Promise<CocomatePage> {
+    return this.websiteContentService.getCocomatePage(langCode);
+  }
+
+  /**
+   * Upsert website content cocomate page
+   */
+  @ApiOperation({ operationId: "upsertCocomateContent" })
+  @ApiOkResponse({
+    description: "The website content cocomate page upserted.",
+    type: CocomatePage,
+  })
+  @Put("/cocomate-page/:langCode")
+  upsertCocomatePage(
+    @Param("langCode") langCode: string,
+    @Body() dto: UpsertCocomatePageDto,
+  ): Promise<CocomatePage> {
+    return this.websiteContentService.upsertCocomatePage(langCode, dto);
   }
 
   /**

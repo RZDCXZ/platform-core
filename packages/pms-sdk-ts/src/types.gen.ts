@@ -196,6 +196,35 @@ export type BomItem = {
     quantity: number;
 };
 
+export type Cocomate = {
+    videoUrl?: string;
+};
+
+export type CocomatePage = {
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    hero?: Cocomate;
+    langCode: string;
+};
+
 export type CreateDeviceDto = {
     seriesId?: string;
     sellerId?: string;
@@ -1903,6 +1932,10 @@ export type UpsertApplicationPageDto = {
      * 配图
      */
     image?: (ApplicationImage);
+};
+
+export type UpsertCocomatePageDto = {
+    hero?: Cocomate;
 };
 
 export type UpsertFaqPageDto = {
@@ -4009,6 +4042,31 @@ export type UpsertProductDetailContentResponse = (ProductDetailPage);
 
 export type UpsertProductDetailContentError = unknown;
 
+export type ListCocomateContentsResponse = (Array<CocomatePage>);
+
+export type ListCocomateContentsError = unknown;
+
+export type GetCocomateContentData = {
+    path: {
+        langCode: string;
+    };
+};
+
+export type GetCocomateContentResponse = (CocomatePage);
+
+export type GetCocomateContentError = unknown;
+
+export type UpsertCocomateContentData = {
+    body: UpsertCocomatePageDto;
+    path: {
+        langCode: string;
+    };
+};
+
+export type UpsertCocomateContentResponse = (CocomatePage);
+
+export type UpsertCocomateContentError = unknown;
+
 export type ListPrivacyPolicyContentsResponse = (Array<PrivacyPolicyPage>);
 
 export type ListPrivacyPolicyContentsError = unknown;
@@ -5137,6 +5195,41 @@ export type UpsertProductDetailContentResponseTransformer = (data: any) => Promi
 
 export const UpsertProductDetailContentResponseTransformer: UpsertProductDetailContentResponseTransformer = async (data) => {
     ProductDetailPageModelResponseTransformer(data);
+    return data;
+};
+
+export type ListCocomateContentsResponseTransformer = (data: any) => Promise<ListCocomateContentsResponse>;
+
+export type CocomatePageModelResponseTransformer = (data: any) => CocomatePage;
+
+export const CocomatePageModelResponseTransformer: CocomatePageModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const ListCocomateContentsResponseTransformer: ListCocomateContentsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(CocomatePageModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetCocomateContentResponseTransformer = (data: any) => Promise<GetCocomateContentResponse>;
+
+export const GetCocomateContentResponseTransformer: GetCocomateContentResponseTransformer = async (data) => {
+    CocomatePageModelResponseTransformer(data);
+    return data;
+};
+
+export type UpsertCocomateContentResponseTransformer = (data: any) => Promise<UpsertCocomateContentResponse>;
+
+export const UpsertCocomateContentResponseTransformer: UpsertCocomateContentResponseTransformer = async (data) => {
+    CocomatePageModelResponseTransformer(data);
     return data;
 };
 

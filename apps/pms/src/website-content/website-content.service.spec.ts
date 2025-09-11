@@ -19,6 +19,7 @@ import {
 import {
   UpsertAboutUsPageDto,
   UpsertApplicationPageDto,
+  UpsertCocomatePageDto,
   UpsertFaqPageDto,
   UpsertGiztoyApplicationPageDto,
   UpsertHomePageDto,
@@ -35,6 +36,10 @@ import {
   ApplicationPage,
   ApplicationPageSchema,
 } from "./entities/application-page.entity";
+import {
+  CocomatePage,
+  CocomatePageSchema
+} from "./entities/cocomate-page.entity";
 import { FaqPage, FaqPageSchema } from "./entities/faq-page.entity";
 import {
   GiztoyApplicationPage,
@@ -194,6 +199,11 @@ describe("WebsiteContentService", () => {
                 name: ProductDetailPage.name,
                 schema: ProductDetailPageSchema,
                 value: WebsiteContentKey.PRODUCT_DETAIL,
+              },
+              {
+                name: CocomatePage.name,
+                schema: CocomatePageSchema,
+                value: WebsiteContentKey.COCOMATE,
               },
               {
                 name: PrivacyPolicyPage.name,
