@@ -54,7 +54,7 @@ const CenterDirectiveDescriptor: DirectiveDescriptor = {
   hasChildren: true,
   Editor: () => {
     return (
-      <div className="mdx-center-block text-center">
+      <div className="mdx-center-block border text-center">
         <NestedLexicalEditor<ContainerDirective>
           block
           getContent={(node) => node.children}
