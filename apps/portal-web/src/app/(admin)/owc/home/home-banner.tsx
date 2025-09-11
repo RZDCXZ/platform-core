@@ -19,13 +19,11 @@ const Banner: React.FC<{
   return (
     <Card className="w-full rounded py-0">
       <CardHeader className="h-13 flex items-center border-b py-4">
-        <CardTitle className="font-['PingFang_SC'] text-sm font-medium text-neutral-800/80">
-          {config.label}
-        </CardTitle>
+        <CardTitle className="text-sm font-medium">{config.label}</CardTitle>
       </CardHeader>
 
       <CardContent className="pb-5">
-        <p className="text-sm font-normal leading-tight text-neutral-800/60">
+        <p className="text-sm font-normal leading-tight">
           网页端Banner视频（建议尺寸 2560*1353）
         </p>
         <FormUpload
@@ -42,7 +40,7 @@ const Banner: React.FC<{
           uploadItemClassName="w-38 h-20 rounded"
           fileThumbnailClassName="w-38 h-20 rounded"
         />
-        <p className="text-sm font-normal leading-tight text-neutral-800/60">
+        <p className="text-sm font-normal leading-tight">
           移动端Banner图片（建议尺寸 430*818）
         </p>
         <FormUpload
@@ -59,9 +57,7 @@ const Banner: React.FC<{
           uploadItemClassName="h-38 w-20 rounded"
           fileThumbnailClassName="h-38 w-20 rounded"
         />
-        <p className="text-sm font-normal leading-tight text-neutral-800/60">
-          播放视频
-        </p>
+        <p className="text-sm font-normal leading-tight">播放视频</p>
         <FormUpload
           className="pb-3 pt-2"
           name={`hero.${config.index}.videoUrl`}

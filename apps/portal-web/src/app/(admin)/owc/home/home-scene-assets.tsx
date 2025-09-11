@@ -24,13 +24,11 @@ const ImageUploadGroup: React.FC<{
   return (
     <Card className="w-full rounded py-0">
       <CardHeader className="h-13 flex items-center border-b py-4">
-        <CardTitle className="font-['PingFang_SC'] text-sm font-medium text-neutral-800/80">
-          {config.label}
-        </CardTitle>
+        <CardTitle className="text-sm font-medium">{config.label}</CardTitle>
       </CardHeader>
 
       <CardContent className="pb-5">
-        <p className="text-sm font-normal text-neutral-800/60">{config.hint}</p>
+        <p className="text-sm font-normal">{config.hint}</p>
 
         <div className="mt-2 flex flex-wrap gap-2">
           {Array.from({ length: config.count }).map((_, i) => {
