@@ -1,3 +1,5 @@
+import { WebsiteContentStatus } from "../types";
+
 export type ApplicationQr = {
   download?: string;
   downloadUrl?: string;
@@ -30,4 +32,5 @@ export type ApplicationPage = {
   material?: ApplicationMaterial;
   image?: ApplicationImage;
   langCode: string;
+  status: WebsiteContentStatus;
 };

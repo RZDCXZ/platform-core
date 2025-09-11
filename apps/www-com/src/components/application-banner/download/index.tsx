@@ -163,7 +163,6 @@ export default function ApplicationDownload({
                     className="fill-[#2CADE4]"
                     height={104}
                     src={
-                      applicationData?.qr?.downloadUrl ||
                       applicationData?.qr?.download ||
                       "https://static.haivivi.cn/bubblepal/1720102742740_4c7e7dd6.jpeg"
                     }
@@ -332,7 +331,6 @@ export function ApplicationDownloadMobile({
                 className="fill-[#2CADE4]"
                 height={104}
                 src={
-                  applicationData?.qr?.downloadUrl ||
                   applicationData?.qr?.download ||
                   "https://static.haivivi.cn/bubblepal/1720102742740_4c7e7dd6.jpeg"
                 }

@@ -40,6 +40,7 @@ export default function ApplicationDownload({
   if (!iosUrl) {
     iosUrl = "https://apps.apple.com/cn/app/haivivi-pal/id6503329273";
   }
+
   return (
     <div
       className="customMobile:hidden w-full overflow-hidden text-black"
@@ -163,7 +164,6 @@ export default function ApplicationDownload({
                     className="fill-[#2CADE4]"
                     height={104}
                     src={
-                      applicationData?.qr?.downloadUrl ||
                       applicationData?.qr?.download ||
                       "https://static.haivivi.cn/bubblepal/1719553802278_60b1034c.png"
                     }
@@ -333,7 +333,6 @@ export function ApplicationDownloadMobile({
                 className="fill-[#2CADE4]"
                 height={104}
                 src={
-                  applicationData?.qr?.downloadUrl ||
                   applicationData?.qr?.download ||
                   "https://static.haivivi.cn/bubblepal/1719553802278_60b1034c.png"
                 }

@@ -14,6 +14,7 @@ export function toApplicationPage(data: BaseApplicationPage): ApplicationPage {
     download: data.download,
     material: data.material,
     image: data.image,
+    status: data.status,
     langCode: data.langCode,
     createAt: data.createAt,
     updateAt: data.updateAt,

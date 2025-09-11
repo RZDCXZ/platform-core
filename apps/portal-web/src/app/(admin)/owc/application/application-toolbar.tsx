@@ -2,11 +2,38 @@
 
 import { LanguageSwitchDialog } from "@/app/(admin)/owc/components/language-switch-dialog";
 import { OWCToolbar } from "@/app/(admin)/owc/components/owc-toolbar";
+import type { UpsertApplicationPageDto } from "@/features/website-content/application/dto";
 import { useToast } from "@/hooks/use-toast";
 
 import { upsertApplicationAction } from "./action";
 import { ApplicationPageSchemaType } from "./schema";
 import { useApplication } from "./use-application";
+
+function buildUpsertDto(
+  values: ApplicationPageSchemaType,
+): UpsertApplicationPageDto {
+  const dto: UpsertApplicationPageDto = {
+    qr: {
+      download: values.download || "",
+      downloadUrl: values.downloadUrl || "",
+    },
+    download: {
+      androidUrl: values.androidUrl || "",
+      iosUrl: values.iosUrl || "",
+    },
+    material: {
+      appImageWebUrl: values.appImageWebUrl || "",
+      appImageMobileUrl: values.appImageMobileUrl || "",
+    },
+    image: {
+      progressImageWebUrl: values.progressImageWebUrl || "",
+      progressImageMobileUrl: values.progressImageMobileUrl || "",
+      conversationImageWebUrl: values.conversationImageWebUrl || "",
+      conversationImageMobileUrl: values.conversationImageMobileUrl || "",
+    },
+  };
+  return dto;
+}
 
 export function ApplicationToolbar() {
   const {
@@ -25,26 +52,10 @@ export function ApplicationToolbar() {
     values: ApplicationPageSchemaType,
     afterSave?: () => void,
   ) => {
-    const result = await upsertApplicationAction(language, {
-      qr: {
-        download: values.download || "",
-        downloadUrl: values.downloadUrl || "",
-      },
-      download: {
-        androidUrl: values.androidUrl || "",
-        iosUrl: values.iosUrl || "",
-      },
-      material: {
-        appImageWebUrl: values.appImageWebUrl || "",
-        appImageMobileUrl: values.appImageMobileUrl || "",
-      },
-      image: {
-        progressImageWebUrl: values.progressImageWebUrl || "",
-        progressImageMobileUrl: values.progressImageMobileUrl || "",
-        conversationImageWebUrl: values.conversationImageWebUrl || "",
-        conversationImageMobileUrl: values.conversationImageMobileUrl || "",
-      },
-    });
+    const result = await upsertApplicationAction(
+      language,
+      buildUpsertDto(values),
+    );
     if (result.success) {
       toast.success("保存成功！");
       reset(values);
@@ -54,18 +65,30 @@ export function ApplicationToolbar() {
     }
     return result;
   };
-
+  const handlePublish = async (values: ApplicationPageSchemaType,) => {
+    const result = await upsertApplicationAction(
+      language,
+      { ...buildUpsertDto(values), publish: true },
+    );
+    if (result.success) {
+      toast.success("「应用下载」发布成功！");
+      reset(values);
+    } else {
+      toast.error(result.message || "发布失败");
+    }
+  };
   const onSave = handleSubmit((values) => handleSave(values));
   const onSaveAndSwitch = handleSubmit((values) =>
     handleSave(values, handleSaveAndSwitch),
   );
-
+  const onPublish = handleSubmit((values) => handlePublish(values));
   return (
     <>
       <OWCToolbar
         language={language}
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
+        onPublish={onPublish}
       />
 
       <LanguageSwitchDialog
