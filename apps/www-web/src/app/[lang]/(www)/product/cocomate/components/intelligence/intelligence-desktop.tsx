@@ -4,8 +4,11 @@ import { t } from "@lingui/macro";
 import Image from "next/image";
 import MagicWords from "src/components/magic-words";
 
-export function IntelligenceDesktop() {
-  const imageUrl = "/assets/cocomate/intelligence-desktop-zh.png";
+export function IntelligenceDesktop({ lang }: { lang: string }) {
+  const imageUrl =
+    lang === "zh"
+      ? "/assets/cocomate/intelligence-desktop-zh.png"
+      : "/assets/cocomate/intelligence-desktop-en.png";
 
   return (
     <div className="mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center py-[min(6.25vw,120px)] sm:flex">
@@ -23,7 +26,7 @@ export function IntelligenceDesktop() {
         </div>
       </div>
 
-      <div className="mb-[min(2.08vw,40px)] text-center text-[min(1.25vw,24px)] font-normal leading-[1.75] text-black">
+      <div className="mb-[min(2.08vw,40px)] text-center text-[min(1.25vw,24px)] font-light leading-[1.75] text-black">
         {t`语音智能感应，无需触碰，一声呼唤立即现身`}
         <br />
         {t`轻轻摇一摇，心意一动，即刻唤醒 AI 好伙伴`}

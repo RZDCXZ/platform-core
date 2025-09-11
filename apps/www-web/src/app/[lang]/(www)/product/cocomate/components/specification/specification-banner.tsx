@@ -1,11 +1,11 @@
 import { SpecificationDesktop } from "./specification-desktop";
 import { SpecificationMobile } from "./specification-mobile";
 
-export function SpecificationBanner() {
+export function SpecificationBanner({ lang }: { lang: string }) {
   return (
     <>
-      <SpecificationDesktop />
-      <SpecificationMobile />
+      <SpecificationDesktop lang={lang} />
+      <SpecificationMobile lang={lang} />
     </>
   );
 }

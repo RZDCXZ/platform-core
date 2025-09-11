@@ -1,12 +1,36 @@
 "use client";
-
 import { t } from "@lingui/macro";
+import Image from "next/image";
 import MagicWords from "src/components/magic-words";
+import MouseMoveImageContainer from "src/components/mouse-move-image-container";
+import { useShopDialog } from "src/contexts";
+import { cn } from "src/lib/utils";
 
-export function ChatDesktop() {
+export function ChatDesktop({ lang }: { lang: string }) {
+  const { setIsShow, isShow } = useShopDialog();
   return (
-    <div className="hidden w-full bg-[#9E8058] sm:block">
+    <div className="relative hidden w-full bg-[#9E8058] sm:block">
       <div className="mx-auto flex h-[min(45.31vw,870px)] w-full max-w-[1920px] flex-col items-start justify-start bg-[url('/assets/cocomate/chat-desktop-zh.jpg')] bg-cover bg-center bg-no-repeat pl-[min(23.80vw,457px)] pt-[min(6.09vw,117px)]">
+        <div className="absolute left-0 top-0 size-full">
+          <MouseMoveImageContainer
+            onClick={() => {
+              setIsShow(true);
+            }}
+          >
+            <Image
+              alt="View More"
+              className={cn("z-30 cursor-pointer", { hidden: isShow })}
+              height={120}
+              src={
+                lang === "en"
+                  ? "/assets/view-more-en.svg"
+                  : "/assets/view-more-zh.svg"
+              }
+              width={120}
+            />
+          </MouseMoveImageContainer>
+        </div>
+
         <div className="text-bold text-white">
           <div className="text-[min(6.25vw,120px)] leading-[1.28]">
             <MagicWords

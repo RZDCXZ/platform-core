@@ -3,11 +3,14 @@
 import { t } from "@lingui/macro";
 import Image from "next/image";
 import MagicWords from "src/components/magic-words";
+import MouseMoveImageContainer from "src/components/mouse-move-image-container";
+import { useShopDialog } from "src/contexts";
+import { cn } from "src/lib/utils";
 import { NetworkAnimation } from "./network-animation";
 
-export function NetworkDesktop() {
+export function NetworkDesktop({ lang }: { lang: string }) {
   const imageUrl = "/assets/cocomate/network-desktop-zh.png";
-
+  const { setIsShow, isShow } = useShopDialog();
   return (
     <div className="mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center py-[min(6.25vw,120px)] sm:flex">
       <div className="text-bold mb-[min(0.83vw,16px)] text-black">
@@ -34,17 +37,37 @@ export function NetworkDesktop() {
         </div>
       </div>
 
-      <div className="mb-[min(3.96vw,76px)] text-center text-[min(1.25vw,24px)] font-normal leading-[1.75] text-black">
-        {t`2.4G Wifi + 4G 蜂窝网络*，解锁更多使用场景`}
+      <div className="mb-[min(3.96vw,76px)] text-center text-[min(1.25vw,24px)] font-light leading-[1.75] text-black">
+        {t`Wi-Fi + 4G 蜂窝网络*，解锁更多使用场景`}
       </div>
-
-      <Image
-        alt="network"
-        className="h-[min(14.06vw,270px)] w-[min(50.52vw,970px)]"
-        height={270}
-        src={imageUrl}
-        width={970}
-      />
+      <div className="relative h-[min(14.06vw,270px)] w-[min(50.52vw,970px)]">
+        <div className="absolute left-0 top-0 h-[min(26.04vw,500px)] w-full">
+          <MouseMoveImageContainer
+            onClick={() => {
+              setIsShow(true);
+            }}
+          >
+            <Image
+              alt="View More"
+              className={cn("z-30 cursor-pointer", { hidden: isShow })}
+              height={120}
+              src={
+                lang === "en"
+                  ? "/assets/view-more-en.svg"
+                  : "/assets/view-more-zh.svg"
+              }
+              width={120}
+            />
+          </MouseMoveImageContainer>
+        </div>
+        <Image
+          alt="network"
+          className="size-full"
+          height={270}
+          src={imageUrl}
+          width={970}
+        />
+      </div>
 
       <NetworkAnimation className="mt-[min(2.60vw,50px)] h-[min(8.96vw,172px)] w-[min(52.19vw,1002px)]" />
 

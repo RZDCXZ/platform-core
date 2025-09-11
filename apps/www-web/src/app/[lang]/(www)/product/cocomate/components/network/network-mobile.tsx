@@ -32,8 +32,8 @@ export function NetworkMobile() {
         />
       </div>
 
-      <div className="mb-[min(6.98vw,30px)] text-center text-[min(3.72vw,16px)] font-normal leading-normal text-black">
-        {t`2.4G Wifi + 4G 蜂窝网络*，解锁更多使用场景`}
+      <div className="mb-[min(6.98vw,30px)] text-center text-[min(3.72vw,16px)] font-light leading-normal text-black">
+        {t`Wi-Fi + 4G 蜂窝网络*，解锁更多使用场景`}
       </div>
 
       <Image

@@ -25,14 +25,14 @@ export default async function Page(props: ComponentProps) {
       <Header initTextWhite={false} lang={lang} />
       <HeroBanner />
       <CharacterBanner />
-      <ChatBanner />
-      <NetworkBanner />
-      <TopicBanner />
-      <IntelligenceBanner />
+      <ChatBanner lang={lang} />
+      <NetworkBanner lang={lang} />
+      <TopicBanner lang={lang} />
+      <IntelligenceBanner lang={lang} />
       <ApplicationBanner />
       <SafetyBanner />
       <CertificationBanner />
-      <SpecificationBanner />
+      <SpecificationBanner lang={lang} />
     </div>
   );
 }

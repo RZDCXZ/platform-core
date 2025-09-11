@@ -33,7 +33,7 @@ export function HeroDesktop() {
                 fontFamily="Noto Sans SC"
                 lineHeight={48 / 32}
                 unit="em"
-                text={t`奇思妙想不设限`}
+                text={t`全球首款端到端 AI 互动玩具`}
               />
             </div>
           </div>

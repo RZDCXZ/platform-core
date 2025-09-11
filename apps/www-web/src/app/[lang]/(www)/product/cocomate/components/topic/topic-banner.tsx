@@ -1,10 +1,10 @@
 import { TopicDesktop } from "./topic-desktop";
 import { TopicMobile } from "./topic-mobile";
 
-export function TopicBanner() {
+export function TopicBanner({ lang }: { lang: string }) {
   return (
     <>
-      <TopicDesktop />
+      <TopicDesktop lang={lang} />
       <TopicMobile />
     </>
   );

@@ -33,7 +33,7 @@ export function TopicMobile() {
           className="flex w-full items-center justify-start font-normal"
         />
       </div>
-      <div className="font-noto -mt-[min(2.79vw,12px)] text-center text-[min(3.72vw,16px)] font-normal leading-[1.5] text-black">
+      <div className="font-noto -mt-[min(2.79vw,12px)] text-center text-[min(3.72vw,16px)] font-light leading-[1.5] text-black">
         {t`不知道聊什么？主题卡给你思路`}
         <br />
         {t`拓宽想象力的边界，和你永远有得聊`}

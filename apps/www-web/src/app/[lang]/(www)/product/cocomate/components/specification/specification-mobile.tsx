@@ -3,10 +3,11 @@
 import { t } from "@lingui/macro";
 import Image from "next/image";
 
-export function SpecificationMobile() {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- temporary ignore this
+export function SpecificationMobile({ lang }: { lang: string }) {
   const cocomateUrl = "/assets/cocomate/cocomate.png";
   const toyUrl = "/assets/cocomate/toy.png";
-  const imageUrl = "/assets/cocomate/specification-mobile-zh.png";
+  const imageUrl = "/assets/cocomate/specification-mobile-zh.svg";
 
   return (
     <div className="mt-[min(1.86vw,8px)] flex w-full flex-col items-center justify-center py-[min(18.6vw,80px)] sm:hidden">
@@ -18,7 +19,7 @@ export function SpecificationMobile() {
         width={157}
       />
 
-      <div className="mb-[min(3.72vw,16px)] mt-[min(1.86vw,8px)] text-center text-[min(3.72vw,16px)] font-normal leading-normal text-black">
+      <div className="mb-[min(3.72vw,16px)] mt-[min(1.86vw,8px)] text-center text-[min(3.72vw,16px)] font-light leading-normal text-black">
         {t`智能 AI 陪伴玩具`}
       </div>
 

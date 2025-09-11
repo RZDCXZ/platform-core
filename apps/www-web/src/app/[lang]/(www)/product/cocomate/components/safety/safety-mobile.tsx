@@ -31,7 +31,7 @@ export function SafetyMobile() {
         />
       </div>
 
-      <div className="mb-[min(5.58vw,24px)] text-center text-[min(3.72vw,16px)] font-normal leading-normal text-black">
+      <div className="mb-[min(5.58vw,24px)] text-center text-[min(3.72vw,16px)] font-light leading-normal text-black">
         {t`可水洗，不怕脏，尽情开玩`}
       </div>
 

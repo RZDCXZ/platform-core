@@ -1,4 +1,5 @@
 "use client";
+import { t } from "@lingui/core/macro";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { CSSProperties, ReactNode, useEffect, useState } from "react";
@@ -58,7 +59,6 @@ export function CharacterDesktop() {
     handleClickDot,
     screenWidth,
     handleInteractive,
-    mouseVisible,
     scrollProgress,
   } = useCharacterContext();
 
@@ -99,15 +99,9 @@ export function CharacterDesktop() {
             lineHeight={66 * (scale || 1)}
             text="一机解锁 多重角色宇宙"
           />
-          <MagicWords
-            className="flex w-full items-center justify-center font-normal"
-            delay={0.05}
-            fontSize={24 * (scale || 1)}
-            fromColor="black"
-            lineHeight={42 * (scale || 1)}
-            text="一台 CocoMate，也是一把通往多元 IP 宇宙的万能钥匙"
-            totalDelay={0.5}
-          />
+          <div className="mb-[min(3.96vw,76px)] text-center text-[min(1.25vw,24px)] font-light leading-[1.75] text-black">
+            {t`一台 CocoMate，也是一把通往多元 IP 宇宙的万能钥匙`}
+          </div>
         </div>
         <div className="relative w-[200%] grow">
           <div
@@ -155,20 +149,14 @@ export function CharacterDesktop() {
           <PrevButton
             onClick={handleClickPrev}
             disabled={false}
-            className={cn(
-              "absolute left-1/3 top-1/2 z-50 -translate-y-1/2 opacity-0",
-              mouseVisible ? "fade-in" : "fade-out",
-            )}
+            className={cn("absolute left-1/3 top-1/2 z-50 -translate-y-1/2")}
             style={{ scale, transformOrigin: "center" }}
             svg={prevButtonSvg}
           />
           <NextButton
             onClick={handleClickNext}
             disabled={false}
-            className={cn(
-              "absolute right-1/3 top-1/2 z-50 -translate-y-1/2 opacity-0",
-              mouseVisible ? "fade-in" : "fade-out",
-            )}
+            className={cn("absolute right-1/3 top-1/2 z-50 -translate-y-1/2")}
             style={{ scale, transformOrigin: "center" }}
             svg={nextButtonSvg}
           />

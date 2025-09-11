@@ -1,10 +1,10 @@
 import { NetworkDesktop } from "./network-desktop";
 import { NetworkMobile } from "./network-mobile";
 
-export function NetworkBanner() {
+export function NetworkBanner({ lang }: { lang: string }) {
   return (
     <>
-      <NetworkDesktop />
+      <NetworkDesktop lang={lang} />
       <NetworkMobile />
     </>
   );

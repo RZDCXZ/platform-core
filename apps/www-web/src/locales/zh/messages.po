@@ -13,42 +13,37 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:52
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:75
 msgid "*CocoMate 内置 4G SIM 卡，仅支持中国大陆地区 4G 信号（不含香港、澳门、台湾）。"
 msgstr "*CocoMate 内置 4G SIM 卡，仅支持中国大陆地区 4G 信号（不含香港、澳门、台湾）。"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:93
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:93
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:94
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:172
 msgid "*CocoMate 内置 4G 数据卡，4G 网络仅支持中国境内使用（不含香港、澳门及台湾地区）。"
 msgstr "*CocoMate 内置 4G 数据卡，4G 网络仅支持中国境内使用（不含香港、澳门及台湾地区）。"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:55
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:55
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:56
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:95
 msgid "100%可回收纸盒及可降解甘蔗渣纸塑"
 msgstr "100%可回收纸盒及可降解甘蔗渣纸塑"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:43
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:43
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:44
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:65
 msgid "152*94.5*222mm"
 msgstr "152*94.5*222mm"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:60
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:60
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:61
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:109
 msgid "165g"
 msgstr "165g"
 
-#: src/app/[lang]/(www)/product/cocomate/components/network/network-mobile.tsx:36
-#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:38
-msgid "2.4G Wifi + 4G 蜂窝网络*，解锁更多使用场景"
-msgstr "2.4G Wifi + 4G 蜂窝网络*，解锁更多使用场景"
-
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:70
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:70
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:71
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:137
 msgid "3000mAh"
 msgstr "3000mAh"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:37
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:37
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:38
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:50
 msgid "75*75*99.5mm"
 msgstr "75*75*99.5mm"
 
@@ -77,29 +72,46 @@ msgstr "Haivivi 官方微信公众号"
 msgid "Haivivi 跃然创新 - 官方网站"
 msgstr "Haivivi 跃然创新 - 官方网站"
 
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-mobile.tsx:36
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:41
+msgid "Wi-Fi + 4G 蜂窝网络*，解锁更多使用场景"
+msgstr "Wi-Fi + 4G 蜂窝网络*，解锁更多使用场景"
+
+#: src/app/[lang]/(www)/product/cocomate/components/character/character-mobile.tsx:108
+msgid "一台 CocoMate"
+msgstr "一台 CocoMate"
+
+#: src/app/[lang]/(www)/product/cocomate/components/character/character-desktop.tsx:103
+msgid "一台 CocoMate，也是一把通往多元 IP 宇宙的万能钥匙"
+msgstr "一台 CocoMate，也是一把通往多元 IP 宇宙的万能钥匙"
+
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:30
-#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:32
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:56
 msgid "一触即发"
 msgstr "一触即发"
 
 #: src/app/[lang]/(www)/product/cocomate/components/network/network-mobile.tsx:21
-#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:22
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:25
 msgid "一起去探索更辽阔的世界"
 msgstr "一起去探索更辽阔的世界"
 
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:37
-#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:39
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:63
 msgid "不知道聊什么？主题卡给你思路"
 msgstr "不知道聊什么？主题卡给你思路"
 
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:17
-#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:19
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:43
 msgid "主题世界"
 msgstr "主题世界"
 
 #: src/app/[lang]/(www)/components/application/application-mobile.tsx:33
 msgid "乐趣加码"
 msgstr "乐趣加码"
+
+#: src/app/[lang]/(www)/product/cocomate/components/character/character-mobile.tsx:111
+msgid "也是一把通往多元 IP 宇宙的万能钥匙"
+msgstr "也是一把通往多元 IP 宇宙的万能钥匙"
 
 #: src/components/footer/footer.tsx:422
 msgid "二维码"
@@ -120,18 +132,18 @@ msgstr "交个朋友吧!"
 msgid "产品"
 msgstr "产品"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:35
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:35
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:36
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:43
 msgid "产品尺寸"
 msgstr "产品尺寸"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:47
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:47
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:48
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:73
 msgid "产品材质"
 msgstr "产品材质"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:59
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:59
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:60
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:103
 msgid "产品重量"
 msgstr "产品重量"
 
@@ -143,6 +155,11 @@ msgstr "全天候情绪陪伴"
 #: src/app/[lang]/(www)/product/cocomate/components/certification/certification-desktop.tsx:21
 msgid "全球认证"
 msgstr "全球认证"
+
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:33
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:36
+msgid "全球首款端到端 AI 互动玩具"
+msgstr "全球首款端到端 AI 互动玩具"
 
 #: src/components/about-us-banner/about-us-content/mobile-content.tsx:42
 #: src/components/about-us-banner/about-us-content/desktop-content.tsx:120
@@ -176,13 +193,13 @@ msgstr "关于我们 - Haivivi 跃然创新"
 msgid "关闭"
 msgstr "关闭"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:94
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:94
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:95
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:173
 msgid "具体需根据当地运营商网络和业务部署情况确定是否支持。"
 msgstr "具体需根据当地运营商网络和业务部署情况确定是否支持。"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:65
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:65
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:66
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:123
 msgid "内置锂离子电池"
 msgstr "内置锂离子电池"
 
@@ -191,13 +208,13 @@ msgstr "内置锂离子电池"
 msgid "前往下载"
 msgstr "前往下载"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:41
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:41
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:42
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:58
 msgid "包装尺寸"
 msgstr "包装尺寸"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:53
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:53
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:54
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:88
 msgid "包装材质"
 msgstr "包装材质"
 
@@ -256,11 +273,6 @@ msgstr ""
 msgid "多重角色"
 msgstr "多重角色"
 
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:33
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:36
-msgid "奇思妙想不设限"
-msgstr "奇思妙想不设限"
-
 #: src/components/application-banner/cards/index.tsx:22
 msgid "安全预警"
 msgstr "安全预警"
@@ -291,7 +303,7 @@ msgid "应用下载 - Haivivi 跃然创新"
 msgstr "应用下载 - Haivivi 跃然创新"
 
 #: src/app/[lang]/(www)/product/cocomate/components/chat/chat-mobile.tsx:17
-#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-desktop.tsx:19
+#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-desktop.tsx:43
 msgid "开口即聊"
 msgstr "开口即聊"
 
@@ -333,7 +345,7 @@ msgid "投资意向"
 msgstr "投资意向"
 
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:39
-#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:41
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:65
 msgid "拓宽想象力的边界，和你永远有得聊"
 msgstr "拓宽想象力的边界，和你永远有得聊"
 
@@ -342,8 +354,8 @@ msgstr "拓宽想象力的边界，和你永远有得聊"
 msgid "推广合作"
 msgstr "推广合作"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:87
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:87
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:88
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:166
 msgid "支持 4G 蜂窝移动数据*及 2.4G 无线网络"
 msgstr "支持 4G 蜂窝移动数据*及 2.4G 无线网络"
 
@@ -354,16 +366,16 @@ msgstr "支持 4G 蜂窝移动数据*及 2.4G 无线网络"
 msgid "支持中心"
 msgstr "支持中心"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:22
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:22
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:23
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:26
 msgid "智能 AI 陪伴玩具"
 msgstr "智能 AI 陪伴玩具"
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:20
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:21
 msgid "智能交互体验"
 msgstr "智能交互体验"
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:21
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:24
 msgid "智能交互体验 轻松唤醒好朋友"
 msgstr "智能交互体验 轻松唤醒好朋友"
 
@@ -390,7 +402,7 @@ msgid "查看视频"
 msgstr "查看视频"
 
 #: src/app/[lang]/(www)/product/cocomate/components/network/network-mobile.tsx:30
-#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:31
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:34
 msgid "灵感时刻在线"
 msgstr "灵感时刻在线"
 
@@ -399,18 +411,18 @@ msgstr "灵感时刻在线"
 msgid "用户协议"
 msgstr "用户协议"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:63
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:63
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:64
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:116
 msgid "电池信息"
 msgstr "电池信息"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:69
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:69
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:70
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:131
 msgid "电池容量"
 msgstr "电池容量"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:73
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:73
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:74
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:147
 msgid "硬件控制"
 msgstr "硬件控制"
 
@@ -423,7 +435,7 @@ msgstr ""
 "科技的持续进步帮我们高效解决了太多问题，\n"
 "却似乎遗忘了陪伴所带来的乐趣。"
 
-#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:53
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:76
 msgid "移动数据网络使用，需根据当地运营商网络和业务部署情况确定是否支持。"
 msgstr "移动数据网络使用，需根据当地运营商网络和业务部署情况确定是否支持。"
 
@@ -449,12 +461,12 @@ msgid "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 msgstr "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 
 #: src/app/[lang]/(www)/product/cocomate/components/chat/chat-mobile.tsx:30
-#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-desktop.tsx:32
+#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-desktop.tsx:56
 msgid "紧随你的节奏"
 msgstr "紧随你的节奏"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:49
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:49
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:50
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:80
 msgid "经 FDA 认证的食品级硅胶 & ABS"
 msgstr "经 FDA 认证的食品级硅胶 & ABS"
 
@@ -503,8 +515,8 @@ msgstr "订阅成功"
 msgid "记录和总结对话主题"
 msgstr "记录和总结对话主题"
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:35
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:27
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:36
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:30
 msgid "语音智能感应，无需触碰，一声呼唤立即现身"
 msgstr "语音智能感应，无需触碰，一声呼唤立即现身"
 
@@ -512,12 +524,12 @@ msgstr "语音智能感应，无需触碰，一声呼唤立即现身"
 msgid "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 msgstr "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:29
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:30
 msgid "轻松唤醒好朋友"
 msgstr "轻松唤醒好朋友"
 
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:37
-#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:29
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:38
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:32
 msgid "轻轻摇一摇，心意一动，即刻唤醒 AI 好伙伴"
 msgstr "轻轻摇一摇，心意一动，即刻唤醒 AI 好伙伴"
 
@@ -528,8 +540,8 @@ msgstr "轻轻摇一摇，心意一动，即刻唤醒 AI 好伙伴"
 msgid "输入你的 Email"
 msgstr "输入你的 Email"
 
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:85
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:85
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:86
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:164
 msgid "连接环境"
 msgstr "连接环境"
 

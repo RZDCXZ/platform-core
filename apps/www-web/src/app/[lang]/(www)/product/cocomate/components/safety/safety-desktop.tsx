@@ -23,7 +23,7 @@ export function SafetyDesktop() {
         </div>
       </div>
 
-      <div className="mb-[min(2.08vw,40px)] text-center text-[min(1.25vw,24px)] font-normal leading-[1.75] text-black">
+      <div className="mb-[min(2.08vw,40px)] text-center text-[min(1.25vw,24px)] font-light leading-[1.75] text-black">
         {t`可水洗，不怕脏，尽情开玩`}
       </div>
 

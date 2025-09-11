@@ -1,4 +1,5 @@
 "use client";
+import { t } from "@lingui/macro";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { CSSProperties, ReactNode, useEffect, useState } from "react";
@@ -59,7 +60,6 @@ export function CharacterMobile() {
     screenWidth,
     handleClickDot,
     handleInteractive,
-    mouseVisible,
     scrollProgress,
   } = useCharacterContext();
 
@@ -104,25 +104,11 @@ export function CharacterMobile() {
               totalDelay={0.2}
             />
           </div>
-          <div className="flex flex-col items-center justify-center">
-            <MagicWords
-              className="flex w-full items-center justify-center font-normal"
-              delay={0.05}
-              fontSize={16 * (scale || 1)}
-              fromColor="black"
-              lineHeight={24 * (scale || 1)}
-              text="一台 CocoMate"
-              totalDelay={0.5}
-            />
-            <MagicWords
-              className="flex w-full items-center justify-center font-normal"
-              delay={0.05}
-              fontSize={16 * (scale || 1)}
-              fromColor="black"
-              lineHeight={24 * (scale || 1)}
-              text="也是一把通往多元 IP 宇宙的万能钥匙"
-              totalDelay={1}
-            />
+          <div className="text-center text-[min(3.72vw,16px)] font-light leading-normal text-black">
+            {t`一台 CocoMate`}
+          </div>
+          <div className="text-center text-[min(3.72vw,16px)] font-light leading-normal text-black">
+            {t`也是一把通往多元 IP 宇宙的万能钥匙`}
           </div>
         </div>
         <div className="relative mb-[calc(var(--banner-scale)_*_16px)] w-full grow">
@@ -172,8 +158,7 @@ export function CharacterMobile() {
             onClick={handleClickPrev}
             disabled={false}
             className={cn(
-              "top-2/5 absolute left-[5%] z-50 size-[60px] -translate-y-1/2 opacity-0",
-              mouseVisible ? "fade-in" : "fade-out",
+              "top-2/5 absolute left-[5%] z-50 size-[60px] -translate-y-1/2",
             )}
             style={{
               scale: ((scale || 1) * 8) / 15,
@@ -185,8 +170,7 @@ export function CharacterMobile() {
             onClick={handleClickNext}
             disabled={false}
             className={cn(
-              "top-2/5 absolute right-[5%] z-50 size-[60px] -translate-y-1/2 opacity-0",
-              mouseVisible ? "fade-in" : "fade-out",
+              "top-2/5 absolute right-[5%] z-50 size-[60px] -translate-y-1/2",
             )}
             style={{
               scale: ((scale || 1) * 8) / 15,

@@ -4,7 +4,8 @@ import { t } from "@lingui/macro";
 import Image from "next/image";
 import MagicWords from "src/components/magic-words";
 
-export function IntelligenceMobile() {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- temporary ignore this
+export function IntelligenceMobile({ lang }: { lang: string }) {
   const imageUrl = "/assets/cocomate/intelligence-mobile-zh.png";
 
   return (
@@ -31,7 +32,7 @@ export function IntelligenceMobile() {
         />
       </div>
 
-      <div className="mb-[min(5.58vw,24px)] text-center text-[min(3.72vw,16px)] font-normal leading-normal text-black">
+      <div className="mb-[min(5.58vw,24px)] text-center text-[min(3.72vw,16px)] font-light leading-normal text-black">
         {t`语音智能感应，无需触碰，一声呼唤立即现身`}
         <br />
         {t`轻轻摇一摇，心意一动，即刻唤醒 AI 好伙伴`}

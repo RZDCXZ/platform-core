@@ -1,12 +1,36 @@
 "use client";
 
 import { t } from "@lingui/macro";
+import Image from "next/image";
 import MagicWords from "src/components/magic-words";
+import MouseMoveImageContainer from "src/components/mouse-move-image-container";
+import { useShopDialog } from "src/contexts";
+import { cn } from "src/lib/utils";
 
-export function TopicDesktop() {
+export function TopicDesktop({ lang }: { lang: string }) {
+  const { setIsShow, isShow } = useShopDialog();
   return (
-    <div className="hidden w-full bg-[#D1ECF6] sm:block">
+    <div className="relative hidden w-full bg-[#D1ECF6] sm:block">
       <div className="mx-auto flex h-[min(45.31vw,870px)] w-full max-w-[1920px] flex-col items-start justify-start bg-[url('/assets/cocomate/topic-desktop-bg.jpg')] bg-cover bg-center bg-no-repeat pl-[min(23.80vw,455px)] pt-[min(22.97vw,441px)]">
+        <div className="absolute left-0 top-0 size-full">
+          <MouseMoveImageContainer
+            onClick={() => {
+              setIsShow(true);
+            }}
+          >
+            <Image
+              alt="View More"
+              className={cn("z-30 cursor-pointer", { hidden: isShow })}
+              height={120}
+              src={
+                lang === "en"
+                  ? "/assets/view-more-en.svg"
+                  : "/assets/view-more-zh.svg"
+              }
+              width={120}
+            />
+          </MouseMoveImageContainer>
+        </div>
         <div className="text-bold text-white">
           <div className="text-[min(6.25vw,120px)] leading-[1.28]">
             <MagicWords
@@ -35,7 +59,7 @@ export function TopicDesktop() {
               className="flex w-full items-center justify-center font-normal"
             />
           </div>
-          <div className="font-noto -mt-[min(1.25vw,24px)] justify-start text-[min(1.25vw,24px)] font-normal leading-[1.75] text-white [text-shadow:_6px_6px_4px_rgb(0_0_0_/_0.25)]">
+          <div className="font-noto -mt-[min(1.25vw,24px)] justify-start text-[min(1.25vw,24px)] font-light leading-[1.75] text-white [text-shadow:_6px_6px_4px_rgb(0_0_0_/_0.25)]">
             {t`不知道聊什么？主题卡给你思路`}
             <br />
             {t`拓宽想象力的边界，和你永远有得聊`}
