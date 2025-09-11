@@ -29,7 +29,7 @@ export default async function Page() {
 
   return (
     <ApplicationProvider data={data}>
-      <div className="flex h-[calc(100vh-192px)] flex-col gap-y-6 overflow-hidden">
+      <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6 overflow-hidden">
         <PageTitle
           breadCrumbItems={[
             {

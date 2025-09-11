@@ -25,6 +25,13 @@ const useHook = ({ data }: HookProp) => {
       download: currentData?.qr?.download || "",
       androidUrl: currentData?.download?.androidUrl || "",
       iosUrl: currentData?.download?.iosUrl || "",
+      // 图片素材默认值
+      appImageWebUrl: currentData?.material?.appImageWebUrl || "",
+      appImageMobileUrl: currentData?.material?.appImageMobileUrl || "",
+      progressImageWebUrl: currentData?.image?.progressImageWebUrl || "",
+      progressImageMobileUrl: currentData?.image?.progressImageMobileUrl || "",
+      conversationImageWebUrl: currentData?.image?.conversationImageWebUrl || "",
+      conversationImageMobileUrl: currentData?.image?.conversationImageMobileUrl || "",
     },
   });
 
@@ -37,6 +44,13 @@ const useHook = ({ data }: HookProp) => {
         download: newData?.qr?.download || "",
         androidUrl: newData?.download?.androidUrl || "",
         iosUrl: newData?.download?.iosUrl || "",
+        // 图片素材数据
+        appImageWebUrl: newData?.material?.appImageWebUrl || "",
+        appImageMobileUrl: newData?.material?.appImageMobileUrl || "",
+        progressImageWebUrl: newData?.image?.progressImageWebUrl || "",
+        progressImageMobileUrl: newData?.image?.progressImageMobileUrl || "",
+        conversationImageWebUrl: newData?.image?.conversationImageWebUrl || "",
+        conversationImageMobileUrl: newData?.image?.conversationImageMobileUrl || "",
       });
       setLanguage(newLang);
     },

@@ -34,9 +34,19 @@ export function ApplicationToolbar() {
         androidUrl: values.androidUrl || "",
         iosUrl: values.iosUrl || "",
       },
+      material: {
+        appImageWebUrl: values.appImageWebUrl || "",
+        appImageMobileUrl: values.appImageMobileUrl || "",
+      },
+      image: {
+        progressImageWebUrl: values.progressImageWebUrl || "",
+        progressImageMobileUrl: values.progressImageMobileUrl || "",
+        conversationImageWebUrl: values.conversationImageWebUrl || "",
+        conversationImageMobileUrl: values.conversationImageMobileUrl || "",
+      },
     });
     if (result.success) {
-      toast.success("「下载地址」保存成功！");
+      toast.success("保存成功！");
       reset(values);
       afterSave?.();
     } else {
