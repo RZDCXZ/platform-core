@@ -37,6 +37,7 @@ export function toShop(data: BaseShopType): Shop {
   return {
     id: data.id,
     langCode: data.langCode,
+    status: data.status,
     tmallUrl: data.tmallUrl,
     tmallQr: data.tmallQr,
     tikTokCommand: data.tikTokCommand,

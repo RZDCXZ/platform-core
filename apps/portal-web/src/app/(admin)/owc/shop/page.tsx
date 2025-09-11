@@ -21,7 +21,10 @@ export default async function Page() {
   // 直接从 list 构建数据对象
   const data = list.reduce(
     (acc, shop) => {
-      acc[shop.langCode] = shop;
+      // 如果当前语言没有数据，或者新数据是 DRAFT 状态，则设置/覆盖
+      if (!acc[shop.langCode] || shop.status === "DRAFT") {
+        acc[shop.langCode] = shop;
+      }
       return acc;
     },
     {} as Record<string, Shop>,

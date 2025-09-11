@@ -28,6 +28,7 @@ export type Shop = {
   tikTokQr?: string;
   officialUrl?: string;
   officialQr?: string;
+  status: WebsiteContentStatus;
 };
 
 export type FaqItem = {

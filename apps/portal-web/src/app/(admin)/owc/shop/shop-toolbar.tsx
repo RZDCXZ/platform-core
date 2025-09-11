@@ -44,6 +44,25 @@ export function ShopToolbar() {
   const onSaveAndSwitch = handleSubmit((values) =>
     handleSave(values, handleSaveAndSwitch),
   );
+  const handlePublish = async (values: ShopSchemaType) => {
+    const result = await upsertShopAction(language, {
+      tmallUrl: values.tmallUrl || "",
+      tmallQr: values.tmallQr || "",
+      tikTokCommand: values.tikTokCommand || "",
+      tikTokQr: values.tikTokQr || "",
+      officialUrl: values.officialUrl || "",
+      officialQr: values.officialQr || "",
+      publish: true,
+    });
+    if (result.success) {
+      toast.success("「Shop 链接」发布成功！");
+      reset(values);
+    } else {
+      toast.error(result.message || "发布失败");
+    }
+    return result;
+  };
+  const onPublish = handleSubmit((values) => handlePublish(values));
 
   return (
     <>
@@ -51,6 +70,7 @@ export function ShopToolbar() {
         language={language}
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
+        onPublish={onPublish}
       />
 
       <LanguageSwitchDialog
