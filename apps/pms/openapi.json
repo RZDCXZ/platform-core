@@ -1,5 +1,5 @@
 {
-  "hash": "c251e8dd9d5d9964c151b0b94c60d86a5a29216f5f97a7ed91e4d850962f51b9",
+  "hash": "568040036a9440982775cc2e1035cba62714f1a16b491b2d3528e15d998017ac",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -11016,9 +11016,6 @@
       "HomeHero": {
         "type": "object",
         "properties": {
-          "order": {
-            "type": "number"
-          },
           "bgVideoWebUrl": {
             "type": "string"
           },

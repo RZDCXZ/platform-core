@@ -889,7 +889,6 @@ export type HomeFeature = {
 };
 
 export type HomeHero = {
-    order?: number;
     bgVideoWebUrl?: string;
     bgImgMobileUrl?: string;
     videoUrl?: string;

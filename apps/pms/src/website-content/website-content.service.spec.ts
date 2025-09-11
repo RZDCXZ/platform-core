@@ -38,7 +38,7 @@ import {
 } from "./entities/application-page.entity";
 import {
   CocomatePage,
-  CocomatePageSchema
+  CocomatePageSchema,
 } from "./entities/cocomate-page.entity";
 import { FaqPage, FaqPageSchema } from "./entities/faq-page.entity";
 import {
@@ -109,7 +109,6 @@ const mockFaqPage = (): UpsertFaqPageDto => ({
 const mockHomePage = (): UpsertHomePageDto => ({
   hero: [
     {
-      order: 1,
       bgVideoWebUrl: faker.image.url(),
       bgImgMobileUrl: faker.image.url(),
       videoUrl: faker.image.url(),
