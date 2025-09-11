@@ -1,10 +1,12 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
-import { IsArray, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { IsArray, IsOptional, IsString } from "class-validator";
 import { Document } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
+
+import { BaseWebsiteContentDoc } from "./website-content.entity";
 
 // 单条问答
 @Schema({ _id: false })
@@ -42,16 +44,11 @@ export class FaqSection extends FaqSectionDoc {}
 
 // FAQ 内容
 @Schema({ strict: false })
-export class FaqPageDoc {
+export class FaqPageDoc extends BaseWebsiteContentDoc {
   @IsOptional()
   @IsArray()
   @Prop({ type: [FaqSectionSchema] })
   content?: FaqSection[];
-
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  langCode: string;
 }
 
 export const FaqPageSchema = helper(SchemaFactory.createForClass(FaqPageDoc));

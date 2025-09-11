@@ -1,5 +1,5 @@
 {
-  "hash": "cbcb4979bbd83ea54be677bd233118706b6c4743f47ef59f8bd72ab8d859b541",
+  "hash": "c251e8dd9d5d9964c151b0b94c60d86a5a29216f5f97a7ed91e4d850962f51b9",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -6039,7 +6039,17 @@
         "operationId": "listAboutUsContents",
         "summary": "",
         "description": "List about us contents",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A paged array of about us contents.",
@@ -6077,6 +6087,15 @@
             "in": "path",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
             }
           }
         ],
@@ -6152,7 +6171,17 @@
         "operationId": "listApplicationContents",
         "summary": "",
         "description": "List application contents",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A paged array of application contents.",
@@ -6190,6 +6219,15 @@
             "in": "path",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
             }
           }
         ],
@@ -6265,7 +6303,17 @@
         "operationId": "listFaqContents",
         "summary": "",
         "description": "List faq contents",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A paged array of faq contents.",
@@ -6303,6 +6351,15 @@
             "in": "path",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
             }
           }
         ],
@@ -6378,7 +6435,17 @@
         "operationId": "listHomeContents",
         "summary": "",
         "description": "List home contents",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A paged array of home contents.",
@@ -6416,6 +6483,15 @@
             "in": "path",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
             }
           }
         ],
@@ -6491,7 +6567,17 @@
         "operationId": "listProductDetailContents",
         "summary": "",
         "description": "List product detail contents",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A paged array of product detail contents.",
@@ -6529,6 +6615,15 @@
             "in": "path",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
             }
           }
         ],
@@ -6717,7 +6812,17 @@
         "operationId": "listPrivacyPolicyContents",
         "summary": "",
         "description": "List privacy policy contents",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A paged array of privacy policy contents.",
@@ -6755,6 +6860,15 @@
             "in": "path",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
             }
           }
         ],
@@ -6830,7 +6944,17 @@
         "operationId": "listUserAgreementContents",
         "summary": "",
         "description": "List user agreement contents",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A paged array of user agreement contents.",
@@ -6868,6 +6992,15 @@
             "in": "path",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
             }
           }
         ],
@@ -6943,7 +7076,17 @@
         "operationId": "listShops",
         "summary": "",
         "description": "List shops",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A paged array of shops.",
@@ -6981,6 +7124,15 @@
             "in": "path",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
             }
           }
         ],
@@ -7056,7 +7208,17 @@
         "operationId": "listGiztoyApplicationContents",
         "summary": "",
         "description": "List giztoy application contents",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A paged array of giztoy application contents.",
@@ -7094,6 +7256,15 @@
             "in": "path",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
             }
           }
         ],
@@ -10499,6 +10670,15 @@
           }
         }
       },
+      "WebsiteContentStatus": {
+        "type": "string",
+        "description": "内容状态",
+        "default": "PUBLISHED",
+        "enum": [
+          "DRAFT",
+          "PUBLISHED"
+        ]
+      },
       "AboutUsImage": {
         "type": "object",
         "properties": {
@@ -10515,6 +10695,9 @@
       "AboutUsPage": {
         "type": "object",
         "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WebsiteContentStatus"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -10537,6 +10720,10 @@
             "type": "string",
             "description": "Entity updated by who"
           },
+          "langCode": {
+            "type": "string",
+            "description": "语言编码"
+          },
           "image": {
             "description": "配图",
             "allOf": [
@@ -10544,12 +10731,10 @@
                 "$ref": "#/components/schemas/AboutUsImage"
               }
             ]
-          },
-          "langCode": {
-            "type": "string"
           }
         },
         "required": [
+          "status",
           "id",
           "langCode"
         ]
@@ -10557,6 +10742,10 @@
       "UpsertAboutUsPageDto": {
         "type": "object",
         "properties": {
+          "publish": {
+            "type": "boolean",
+            "description": "是否发布内容"
+          },
           "image": {
             "description": "配图",
             "allOf": [
@@ -10630,6 +10819,9 @@
       "ApplicationPage": {
         "type": "object",
         "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WebsiteContentStatus"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -10651,6 +10843,10 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
+          },
+          "langCode": {
+            "type": "string",
+            "description": "语言编码"
           },
           "qr": {
             "description": "扫描二维码",
@@ -10683,12 +10879,10 @@
                 "$ref": "#/components/schemas/ApplicationImage"
               }
             ]
-          },
-          "langCode": {
-            "type": "string"
           }
         },
         "required": [
+          "status",
           "id",
           "langCode"
         ]
@@ -10696,6 +10890,10 @@
       "UpsertApplicationPageDto": {
         "type": "object",
         "properties": {
+          "publish": {
+            "type": "boolean",
+            "description": "是否发布内容"
+          },
           "qr": {
             "description": "扫描二维码",
             "allOf": [
@@ -10758,6 +10956,9 @@
       "FaqPage": {
         "type": "object",
         "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WebsiteContentStatus"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -10780,17 +10981,19 @@
             "type": "string",
             "description": "Entity updated by who"
           },
+          "langCode": {
+            "type": "string",
+            "description": "语言编码"
+          },
           "content": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/FaqSection"
             }
-          },
-          "langCode": {
-            "type": "string"
           }
         },
         "required": [
+          "status",
           "id",
           "langCode"
         ]
@@ -10798,6 +11001,10 @@
       "UpsertFaqPageDto": {
         "type": "object",
         "properties": {
+          "publish": {
+            "type": "boolean",
+            "description": "是否发布内容"
+          },
           "content": {
             "type": "array",
             "items": {
@@ -10880,6 +11087,9 @@
       "HomePage": {
         "type": "object",
         "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WebsiteContentStatus"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -10902,6 +11112,10 @@
             "type": "string",
             "description": "Entity updated by who"
           },
+          "langCode": {
+            "type": "string",
+            "description": "语言编码"
+          },
           "hero": {
             "type": "array",
             "items": {
@@ -10919,12 +11133,10 @@
             "items": {
               "$ref": "#/components/schemas/HomeComment"
             }
-          },
-          "langCode": {
-            "type": "string"
           }
         },
         "required": [
+          "status",
           "id",
           "langCode"
         ]
@@ -10932,6 +11144,10 @@
       "UpsertHomePageDto": {
         "type": "object",
         "properties": {
+          "publish": {
+            "type": "boolean",
+            "description": "是否发布内容"
+          },
           "hero": {
             "type": "array",
             "items": {
@@ -10963,6 +11179,9 @@
       "ProductDetailPage": {
         "type": "object",
         "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WebsiteContentStatus"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -10985,14 +11204,16 @@
             "type": "string",
             "description": "Entity updated by who"
           },
+          "langCode": {
+            "type": "string",
+            "description": "语言编码"
+          },
           "hero": {
             "$ref": "#/components/schemas/ProductDetail"
-          },
-          "langCode": {
-            "type": "string"
           }
         },
         "required": [
+          "status",
           "id",
           "langCode"
         ]
@@ -11000,6 +11221,10 @@
       "UpsertProductDetailPageDto": {
         "type": "object",
         "properties": {
+          "publish": {
+            "type": "boolean",
+            "description": "是否发布内容"
+          },
           "hero": {
             "$ref": "#/components/schemas/ProductDetail"
           }
@@ -11016,6 +11241,9 @@
       "CocomatePage": {
         "type": "object",
         "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WebsiteContentStatus"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -11038,14 +11266,16 @@
             "type": "string",
             "description": "Entity updated by who"
           },
+          "langCode": {
+            "type": "string",
+            "description": "语言编码"
+          },
           "hero": {
             "$ref": "#/components/schemas/Cocomate"
-          },
-          "langCode": {
-            "type": "string"
           }
         },
         "required": [
+          "status",
           "id",
           "langCode"
         ]
@@ -11053,6 +11283,10 @@
       "UpsertCocomatePageDto": {
         "type": "object",
         "properties": {
+          "publish": {
+            "type": "boolean",
+            "description": "是否发布内容"
+          },
           "hero": {
             "$ref": "#/components/schemas/Cocomate"
           }
@@ -11101,6 +11335,9 @@
       "PrivacyPolicyPage": {
         "type": "object",
         "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WebsiteContentStatus"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -11124,13 +11361,15 @@
             "description": "Entity updated by who"
           },
           "langCode": {
-            "type": "string"
+            "type": "string",
+            "description": "语言编码"
           },
           "markdownContent": {
             "$ref": "#/components/schemas/MarkdownContent"
           }
         },
         "required": [
+          "status",
           "id",
           "langCode",
           "markdownContent"
@@ -11139,6 +11378,10 @@
       "UpsertPrivacyPolicyPageDto": {
         "type": "object",
         "properties": {
+          "publish": {
+            "type": "boolean",
+            "description": "是否发布内容"
+          },
           "markdownContentId": {
             "type": "string"
           }
@@ -11147,6 +11390,9 @@
       "UserAgreementPage": {
         "type": "object",
         "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WebsiteContentStatus"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -11170,13 +11416,15 @@
             "description": "Entity updated by who"
           },
           "langCode": {
-            "type": "string"
+            "type": "string",
+            "description": "语言编码"
           },
           "markdownContent": {
             "$ref": "#/components/schemas/MarkdownContent"
           }
         },
         "required": [
+          "status",
           "id",
           "langCode",
           "markdownContent"
@@ -11185,6 +11433,10 @@
       "UpsertUserAgreementPageDto": {
         "type": "object",
         "properties": {
+          "publish": {
+            "type": "boolean",
+            "description": "是否发布内容"
+          },
           "markdownContentId": {
             "type": "string"
           }
@@ -11193,6 +11445,9 @@
       "Shop": {
         "type": "object",
         "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WebsiteContentStatus"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -11245,6 +11500,7 @@
           }
         },
         "required": [
+          "status",
           "id",
           "langCode"
         ]
@@ -11252,6 +11508,10 @@
       "UpsertShopDto": {
         "type": "object",
         "properties": {
+          "publish": {
+            "type": "boolean",
+            "description": "是否发布内容"
+          },
           "tmallUrl": {
             "type": "string",
             "description": "天猫商店链接"
@@ -11281,6 +11541,9 @@
       "GiztoyApplicationPage": {
         "type": "object",
         "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WebsiteContentStatus"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -11303,6 +11566,10 @@
             "type": "string",
             "description": "Entity updated by who"
           },
+          "langCode": {
+            "type": "string",
+            "description": "语言编码"
+          },
           "qr": {
             "description": "扫描二维码",
             "allOf": [
@@ -11321,12 +11588,10 @@
           },
           "slogan": {
             "type": "string"
-          },
-          "langCode": {
-            "type": "string"
           }
         },
         "required": [
+          "status",
           "id",
           "langCode"
         ]
@@ -11334,6 +11599,10 @@
       "UpsertGiztoyApplicationPageDto": {
         "type": "object",
         "properties": {
+          "publish": {
+            "type": "boolean",
+            "description": "是否发布内容"
+          },
           "qr": {
             "description": "扫描二维码",
             "allOf": [

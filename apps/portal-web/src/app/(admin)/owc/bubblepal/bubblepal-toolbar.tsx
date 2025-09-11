@@ -38,10 +38,25 @@ export function BubblePalToolbar() {
     return result;
   };
 
+  const handlePublish = async (values: ProductDetailPageSchemaType) => {
+    const result = await upsertProductDetailPageAction(language, {
+      hero: { videoUrl: values.videoUrl || "" },
+      publish: true,
+    });
+    if (result.success) {
+      toast.success("「BubblePal产品详情」发布成功！");
+      reset(values); // 重置脏数据状态
+    } else {
+      toast.error(result.message || "发布失败");
+    }
+    return result;
+  };
+
   const onSave = handleSubmit((values) => handleSave(values));
   const onSaveAndSwitch = handleSubmit((values) =>
     handleSave(values, handleSaveAndSwitch),
   );
+  const onPublish = handleSubmit((values) => handlePublish(values));
 
   return (
     <>
@@ -49,6 +64,7 @@ export function BubblePalToolbar() {
         language={language}
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
+        onPublish={onPublish}
       />
 
       <LanguageSwitchDialog

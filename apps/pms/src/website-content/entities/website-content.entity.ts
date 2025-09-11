@@ -1,10 +1,39 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
-import { IsEnum, IsNotEmpty } from "class-validator";
+import { IsEnum, IsNotEmpty, IsString } from "class-validator";
 import { Document } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
+
+export enum WebsiteContentStatus {
+  DRAFT = "DRAFT",
+  PUBLISHED = "PUBLISHED",
+}
+
+@Schema()
+export class BaseWebsiteContentDoc {
+  /**
+   * 内容状态
+   */
+  @IsNotEmpty()
+  @IsEnum(WebsiteContentStatus)
+  @ApiProperty({
+    enum: WebsiteContentStatus,
+    enumName: "WebsiteContentStatus",
+    default: WebsiteContentStatus.PUBLISHED,
+  })
+  @Prop({ default: WebsiteContentStatus.PUBLISHED, enum: WebsiteContentStatus })
+  status: WebsiteContentStatus;
+
+  /**
+   * 语言编码
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  langCode: string;
+}
 
 export enum WebsiteContentKey {
   ABOUT_US = "ABOUT_US",

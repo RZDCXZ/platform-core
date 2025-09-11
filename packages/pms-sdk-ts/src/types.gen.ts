@@ -12,6 +12,7 @@ export type AboutUsImage = {
 };
 
 export type AboutUsPage = {
+    status: WebsiteContentStatus;
     /**
      * Entity id
      */
@@ -33,10 +34,13 @@ export type AboutUsPage = {
      */
     updateBy?: string;
     /**
+     * 语言编码
+     */
+    langCode: string;
+    /**
      * 配图
      */
     image?: (AboutUsImage);
-    langCode: string;
 };
 
 export type AddBomDto = {
@@ -115,6 +119,7 @@ export type ApplicationMaterial = {
 };
 
 export type ApplicationPage = {
+    status: WebsiteContentStatus;
     /**
      * Entity id
      */
@@ -136,6 +141,10 @@ export type ApplicationPage = {
      */
     updateBy?: string;
     /**
+     * 语言编码
+     */
+    langCode: string;
+    /**
      * 扫描二维码
      */
     qr?: (ApplicationQr);
@@ -151,7 +160,6 @@ export type ApplicationPage = {
      * 配图
      */
     image?: (ApplicationImage);
-    langCode: string;
 };
 
 export type ApplicationQr = {
@@ -201,6 +209,7 @@ export type Cocomate = {
 };
 
 export type CocomatePage = {
+    status: WebsiteContentStatus;
     /**
      * Entity id
      */
@@ -221,8 +230,11 @@ export type CocomatePage = {
      * Entity updated by who
      */
     updateBy?: string;
-    hero?: Cocomate;
+    /**
+     * 语言编码
+     */
     langCode: string;
+    hero?: Cocomate;
 };
 
 export type CreateDeviceDto = {
@@ -776,6 +788,7 @@ export type FaqItem = {
 };
 
 export type FaqPage = {
+    status: WebsiteContentStatus;
     /**
      * Entity id
      */
@@ -796,8 +809,11 @@ export type FaqPage = {
      * Entity updated by who
      */
     updateBy?: string;
-    content?: Array<FaqSection>;
+    /**
+     * 语言编码
+     */
     langCode: string;
+    content?: Array<FaqSection>;
 };
 
 export type FaqSection = {
@@ -814,6 +830,7 @@ export type GetDeviceBySn = {
 };
 
 export type GiztoyApplicationPage = {
+    status: WebsiteContentStatus;
     /**
      * Entity id
      */
@@ -835,6 +852,10 @@ export type GiztoyApplicationPage = {
      */
     updateBy?: string;
     /**
+     * 语言编码
+     */
+    langCode: string;
+    /**
      * 扫描二维码
      */
     qr?: (ApplicationQr);
@@ -843,7 +864,6 @@ export type GiztoyApplicationPage = {
      */
     download?: (ApplicationDownload);
     slogan?: string;
-    langCode: string;
 };
 
 export type HealthCheckResult = {
@@ -876,6 +896,7 @@ export type HomeHero = {
 };
 
 export type HomePage = {
+    status: WebsiteContentStatus;
     /**
      * Entity id
      */
@@ -896,11 +917,14 @@ export type HomePage = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 语言编码
+     */
+    langCode: string;
     hero?: Array<HomeHero>;
     feature?: HomeFeature;
     app?: HomeApp;
     comments?: Array<HomeComment>;
-    langCode: string;
 };
 
 export type ImportMIITLicenseDto = {
@@ -1145,6 +1169,7 @@ export type OutboundDeviceDto = {
 };
 
 export type PrivacyPolicyPage = {
+    status: WebsiteContentStatus;
     /**
      * Entity id
      */
@@ -1165,6 +1190,9 @@ export type PrivacyPolicyPage = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 语言编码
+     */
     langCode: string;
     markdownContent: MarkdownContent;
 };
@@ -1249,6 +1277,7 @@ export type ProductDetail = {
 };
 
 export type ProductDetailPage = {
+    status: WebsiteContentStatus;
     /**
      * Entity id
      */
@@ -1269,8 +1298,11 @@ export type ProductDetailPage = {
      * Entity updated by who
      */
     updateBy?: string;
-    hero?: ProductDetail;
+    /**
+     * 语言编码
+     */
     langCode: string;
+    hero?: ProductDetail;
 };
 
 export type ProductMediaAssets = {
@@ -1374,6 +1406,7 @@ export type Reseller = {
 };
 
 export type Shop = {
+    status: WebsiteContentStatus;
     /**
      * Entity id
      */
@@ -1910,12 +1943,20 @@ export type UpdateStockSnapshotDto = {
 
 export type UpsertAboutUsPageDto = {
     /**
+     * 是否发布内容
+     */
+    publish?: boolean;
+    /**
      * 配图
      */
     image?: (AboutUsImage);
 };
 
 export type UpsertApplicationPageDto = {
+    /**
+     * 是否发布内容
+     */
+    publish?: boolean;
     /**
      * 扫描二维码
      */
@@ -1935,14 +1976,26 @@ export type UpsertApplicationPageDto = {
 };
 
 export type UpsertCocomatePageDto = {
+    /**
+     * 是否发布内容
+     */
+    publish?: boolean;
     hero?: Cocomate;
 };
 
 export type UpsertFaqPageDto = {
+    /**
+     * 是否发布内容
+     */
+    publish?: boolean;
     content?: Array<FaqSection>;
 };
 
 export type UpsertGiztoyApplicationPageDto = {
+    /**
+     * 是否发布内容
+     */
+    publish?: boolean;
     /**
      * 扫描二维码
      */
@@ -1955,6 +2008,10 @@ export type UpsertGiztoyApplicationPageDto = {
 };
 
 export type UpsertHomePageDto = {
+    /**
+     * 是否发布内容
+     */
+    publish?: boolean;
     hero?: Array<HomeHero>;
     feature?: HomeFeature;
     app?: HomeApp;
@@ -1977,14 +2034,26 @@ export type UpsertMaterialDto = {
 };
 
 export type UpsertPrivacyPolicyPageDto = {
+    /**
+     * 是否发布内容
+     */
+    publish?: boolean;
     markdownContentId?: string;
 };
 
 export type UpsertProductDetailPageDto = {
+    /**
+     * 是否发布内容
+     */
+    publish?: boolean;
     hero?: ProductDetail;
 };
 
 export type UpsertShopDto = {
+    /**
+     * 是否发布内容
+     */
+    publish?: boolean;
     /**
      * 天猫商店链接
      */
@@ -2012,10 +2081,15 @@ export type UpsertShopDto = {
 };
 
 export type UpsertUserAgreementPageDto = {
+    /**
+     * 是否发布内容
+     */
+    publish?: boolean;
     markdownContentId?: string;
 };
 
 export type UserAgreementPage = {
+    status: WebsiteContentStatus;
     /**
      * Entity id
      */
@@ -2036,9 +2110,17 @@ export type UserAgreementPage = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * 语言编码
+     */
     langCode: string;
     markdownContent: MarkdownContent;
 };
+
+/**
+ * 内容状态
+ */
+export type WebsiteContentStatus = 'DRAFT' | 'PUBLISHED';
 
 export type HelloResponse = (HealthCheckResult);
 
@@ -3917,6 +3999,15 @@ export type DeleteProductResponse = (void);
 
 export type DeleteProductError = unknown;
 
+export type ListAboutUsContentsData = {
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
+    };
+};
+
 export type ListAboutUsContentsResponse = (Array<AboutUsPage>);
 
 export type ListAboutUsContentsError = unknown;
@@ -3924,6 +4015,12 @@ export type ListAboutUsContentsError = unknown;
 export type GetAboutUsContentData = {
     path: {
         langCode: string;
+    };
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
     };
 };
 
@@ -3942,6 +4039,15 @@ export type UpsertAboutUsContentResponse = (AboutUsPage);
 
 export type UpsertAboutUsContentError = unknown;
 
+export type ListApplicationContentsData = {
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
+    };
+};
+
 export type ListApplicationContentsResponse = (Array<ApplicationPage>);
 
 export type ListApplicationContentsError = unknown;
@@ -3949,6 +4055,12 @@ export type ListApplicationContentsError = unknown;
 export type GetApplicationContentData = {
     path: {
         langCode: string;
+    };
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
     };
 };
 
@@ -3967,6 +4079,15 @@ export type UpsertApplicationContentResponse = (ApplicationPage);
 
 export type UpsertApplicationContentError = unknown;
 
+export type ListFaqContentsData = {
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
+    };
+};
+
 export type ListFaqContentsResponse = (Array<FaqPage>);
 
 export type ListFaqContentsError = unknown;
@@ -3974,6 +4095,12 @@ export type ListFaqContentsError = unknown;
 export type GetFaqContentData = {
     path: {
         langCode: string;
+    };
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
     };
 };
 
@@ -3992,6 +4119,15 @@ export type UpsertFaqContentResponse = (FaqPage);
 
 export type UpsertFaqContentError = unknown;
 
+export type ListHomeContentsData = {
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
+    };
+};
+
 export type ListHomeContentsResponse = (Array<HomePage>);
 
 export type ListHomeContentsError = unknown;
@@ -3999,6 +4135,12 @@ export type ListHomeContentsError = unknown;
 export type GetHomeContentData = {
     path: {
         langCode: string;
+    };
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
     };
 };
 
@@ -4017,6 +4159,15 @@ export type UpsertHomeContentResponse = (HomePage);
 
 export type UpsertHomeContentError = unknown;
 
+export type ListProductDetailContentsData = {
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
+    };
+};
+
 export type ListProductDetailContentsResponse = (Array<ProductDetailPage>);
 
 export type ListProductDetailContentsError = unknown;
@@ -4024,6 +4175,12 @@ export type ListProductDetailContentsError = unknown;
 export type GetProductDetailContentData = {
     path: {
         langCode: string;
+    };
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
     };
 };
 
@@ -4067,6 +4224,15 @@ export type UpsertCocomateContentResponse = (CocomatePage);
 
 export type UpsertCocomateContentError = unknown;
 
+export type ListPrivacyPolicyContentsData = {
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
+    };
+};
+
 export type ListPrivacyPolicyContentsResponse = (Array<PrivacyPolicyPage>);
 
 export type ListPrivacyPolicyContentsError = unknown;
@@ -4074,6 +4240,12 @@ export type ListPrivacyPolicyContentsError = unknown;
 export type GetPrivacyPolicyContentData = {
     path: {
         langCode: string;
+    };
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
     };
 };
 
@@ -4092,6 +4264,15 @@ export type UpsertPrivacyPolicyContentResponse = (PrivacyPolicyPage);
 
 export type UpsertPrivacyPolicyContentError = unknown;
 
+export type ListUserAgreementContentsData = {
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
+    };
+};
+
 export type ListUserAgreementContentsResponse = (Array<UserAgreementPage>);
 
 export type ListUserAgreementContentsError = unknown;
@@ -4099,6 +4280,12 @@ export type ListUserAgreementContentsError = unknown;
 export type GetUserAgreementContentData = {
     path: {
         langCode: string;
+    };
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
     };
 };
 
@@ -4117,6 +4304,15 @@ export type UpsertUserAgreementContentResponse = (UserAgreementPage);
 
 export type UpsertUserAgreementContentError = unknown;
 
+export type ListShopsData = {
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
+    };
+};
+
 export type ListShopsResponse = (Array<Shop>);
 
 export type ListShopsError = unknown;
@@ -4124,6 +4320,12 @@ export type ListShopsError = unknown;
 export type GetShopData = {
     path: {
         langCode: string;
+    };
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
     };
 };
 
@@ -4142,6 +4344,15 @@ export type UpsertShopResponse = (Shop);
 
 export type UpsertShopError = unknown;
 
+export type ListGiztoyApplicationContentsData = {
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
+    };
+};
+
 export type ListGiztoyApplicationContentsResponse = (Array<GiztoyApplicationPage>);
 
 export type ListGiztoyApplicationContentsError = unknown;
@@ -4149,6 +4360,12 @@ export type ListGiztoyApplicationContentsError = unknown;
 export type GetGiztoyApplicationContentData = {
     path: {
         langCode: string;
+    };
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
     };
 };
 

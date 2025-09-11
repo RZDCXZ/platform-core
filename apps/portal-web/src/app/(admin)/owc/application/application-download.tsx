@@ -23,6 +23,7 @@ export function ApplicationDownload() {
         uploadItemPreviewClassName="w-23 h-25 rounded"
         uploadItemClassName="w-23 h-25 rounded"
         fileThumbnailClassName="w-23 h-25 rounded"
+        overlayClassName="w-23 h-25 rounded"
       />
       <FormInput
         name="androidUrl"

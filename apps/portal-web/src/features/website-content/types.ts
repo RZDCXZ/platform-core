@@ -1,3 +1,5 @@
+export type WebsiteContentStatus = "DRAFT" | "PUBLISHED";
+
 export type ProductDetail = {
   videoUrl?: string;
 };
@@ -10,6 +12,7 @@ export type ProductDetailPage = {
   updateBy?: string;
   hero?: ProductDetail;
   langCode: string;
+  status: WebsiteContentStatus;
 };
 
 export type Shop = {

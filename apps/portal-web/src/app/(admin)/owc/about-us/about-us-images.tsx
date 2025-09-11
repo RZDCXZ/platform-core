@@ -33,6 +33,7 @@ export function AboutUsImages() {
           uploadItemPreviewClassName="w-[216px] h-[80px] rounded"
           uploadItemClassName="w-[216px] h-[80px] rounded"
           fileThumbnailClassName="w-[216px] h-[80px] rounded"
+          overlayClassName="w-[216px] h-[80px] rounded"
         />
 
       </NakedCard>
@@ -56,6 +57,7 @@ export function AboutUsImages() {
           uploadItemPreviewClassName="w-[80px] h-[83px] rounded"
           uploadItemClassName="w-[80px] h-[83px] rounded"
           fileThumbnailClassName="w-[80px] h-[83px] rounded"
+          overlayClassName="w-[80px] h-[83px] rounded"
         />
 
       </NakedCard>

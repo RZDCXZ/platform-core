@@ -11,14 +11,17 @@ interface OWCToolbarProps {
   language: string;
   onLanguageChange: (lang: string) => void;
   onSave?: () => void | Promise<void>;
+  onPublish?: () => void | Promise<void>;
 }
 
 export function OWCToolbar({
   language,
   onLanguageChange,
   onSave,
+  onPublish,
 }: OWCToolbarProps) {
   const [isSaving, setIsSaving] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
 
   const handleSave = async () => {
     if (!onSave) return;
@@ -28,6 +31,17 @@ export function OWCToolbar({
       await onSave();
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const handlePublish = async () => {
+    if (!onPublish) return;
+
+    setIsPublishing(true);
+    try {
+      await onPublish();
+    } finally {
+      setIsPublishing(false);
     }
   };
 
@@ -46,7 +60,7 @@ export function OWCToolbar({
             variant="ghost"
             className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
             onClick={handleSave}
-            disabled={isSaving}
+            disabled={isSaving || isPublishing}
           >
             <>
               {isSaving ? (
@@ -61,14 +75,22 @@ export function OWCToolbar({
             type="button"
             variant="ghost"
             className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
-            disabled={isSaving}
+            disabled={isSaving || isPublishing}
           >
             <Eye size={16} className="text-foreground" />
             预览
           </Button>
         </div>
-        <Button className="h-8 gap-1.5 rounded-lg px-3" disabled={isSaving}>
-          <Send size={16} />
+        <Button
+          className="h-8 gap-1.5 rounded-lg px-3"
+          disabled={isSaving || isPublishing}
+          onClick={handlePublish}
+        >
+          {isPublishing ? (
+            <Loader2 size={16} className="mr-1.5 animate-spin" />
+          ) : (
+            <Send size={16} />
+          )}
           保存并发布
         </Button>
       </div>

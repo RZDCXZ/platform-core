@@ -1,17 +1,13 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import {
-  IsArray,
-  IsNotEmpty,
-  IsNumber,
-  IsOptional,
-  IsString,
-} from "class-validator";
+import { IsArray, IsNumber, IsOptional, IsString } from "class-validator";
 import { Document } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
+
+import { BaseWebsiteContentDoc } from "./website-content.entity";
 
 @Schema({ _id: false })
 export class HomeHeroDoc {
@@ -101,7 +97,7 @@ export const HomeCommentSchema = SchemaFactory.createForClass(HomeCommentDoc);
 export class HomeComment extends HomeCommentDoc {}
 
 @Schema()
-export class HomePageDoc {
+export class HomePageDoc extends BaseWebsiteContentDoc {
   @IsOptional()
   @IsArray()
   @Type(() => HomeHero)
@@ -122,11 +118,6 @@ export class HomePageDoc {
   @IsArray()
   @Prop({ type: [HomeCommentSchema] })
   comments?: HomeComment[];
-
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  langCode: string;
 }
 export const HomePageSchema = helper(SchemaFactory.createForClass(HomePageDoc));
 export class HomePage extends IntersectionType(HomePageDoc, MongoEntity) {}

@@ -27,10 +27,11 @@ export function ShopLinks() {
         dir="shop"
         listType="media"
         maxFiles={1}
-        uploadInputClassName="w-23 h-25 rounded"
-        uploadItemPreviewClassName="w-23 h-25 rounded"
-        uploadItemClassName="w-23 h-25 rounded"
-        fileThumbnailClassName="w-23 h-25 rounded"
+        uploadInputClassName="w-[80px] h-[87px] rounded"
+        uploadItemPreviewClassName="w-[80px] h-[87px] rounded"
+        uploadItemClassName="w-[80px] h-[87px] rounded"
+        fileThumbnailClassName="w-[80px] h-[87px] rounded"
+        overlayClassName="w-[80px] h-[87px] rounded"
       />
       <FormUpload
         name="tikTokQr"
@@ -41,10 +42,11 @@ export function ShopLinks() {
         dir="shop"
         listType="media"
         maxFiles={1}
-        uploadInputClassName="w-23 h-25 rounded"
-        uploadItemPreviewClassName="w-23 h-25 rounded"
-        uploadItemClassName="w-23 h-25 rounded"
-        fileThumbnailClassName="w-23 h-25 rounded"
+        uploadInputClassName="w-[80px] h-[87px] rounded"
+        uploadItemPreviewClassName="w-[80px] h-[87px] rounded"
+        uploadItemClassName="w-[80px] h-[87px] rounded"
+        fileThumbnailClassName="w-[80px] h-[87px] rounded"
+        overlayClassName="w-[80px] h-[87px] rounded"
       />
       <FormTextarea
         name="tikTokCommand"
@@ -63,10 +65,11 @@ export function ShopLinks() {
         dir="shop"
         listType="media"
         maxFiles={1}
-        uploadInputClassName="w-23 h-25 rounded"
-        uploadItemPreviewClassName="w-23 h-25 rounded"
-        uploadItemClassName="w-23 h-25 rounded"
-        fileThumbnailClassName="w-23 h-25 rounded"
+        uploadInputClassName="w-[80px] h-[87px] rounded"
+        uploadItemPreviewClassName="w-[80px] h-[87px] rounded"
+        uploadItemClassName="w-[80px] h-[87px] rounded"
+        fileThumbnailClassName="w-[80px] h-[87px] rounded"
+        overlayClassName="w-[80px] h-[87px] rounded"
       />
       <FormInput
         name="officialUrl"

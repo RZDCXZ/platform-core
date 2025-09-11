@@ -21,6 +21,7 @@ export function BubblePalVideo() {
       uploadItemPreviewClassName="w-36 h-20 rounded"
       uploadItemClassName="w-36 h-20 rounded"
       fileThumbnailClassName="w-36 h-20 rounded"
+      overlayClassName="w-36 h-20 rounded"
     />
   );
 }

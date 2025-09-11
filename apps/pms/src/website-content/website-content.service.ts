@@ -1,10 +1,12 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { Model } from "mongoose";
+import { Document, Model } from "mongoose";
 
+import { ListWebsiteContentQuery } from "./dto/list.query";
 import {
   UpsertAboutUsPageDto,
-  UpsertApplicationPageDto, UpsertCocomatePageDto,
+  UpsertApplicationPageDto,
+  UpsertCocomatePageDto,
   UpsertFaqPageDto,
   UpsertGiztoyApplicationPageDto,
   UpsertHomePageDto,
@@ -12,6 +14,7 @@ import {
   UpsertProductDetailPageDto,
   UpsertShopDto,
   UpsertUserAgreementPageDto,
+  UpsertWebsiteContentDto,
 } from "./dto/upsert.dto";
 import {
   AboutUsPage,
@@ -23,7 +26,7 @@ import {
 } from "./entities/application-page.entity";
 import {
   CocomatePage,
-  CocomatePageDocument
+  CocomatePageDocument,
 } from "./entities/cocomate-page.entity";
 import { FaqPage, FaqPageDocument } from "./entities/faq-page.entity";
 import {
@@ -45,6 +48,7 @@ import {
   UserAgreementPageDocument,
 } from "./entities/user-agreement-page.entity";
 import {
+  WebsiteContentStatus,
   WebsiteContent,
   WebsiteContentDocument,
   WebsiteContentKey,
@@ -77,25 +81,25 @@ export class WebsiteContentService {
     private readonly giztoyApplicationPageModel: Model<GiztoyApplicationPageDocument>,
   ) {}
 
-  listAboutUsPage(): Promise<AboutUsPageDocument[]> {
-    return this.aboutUsPageModel
-      .find({ key: WebsiteContentKey.ABOUT_US })
-      .exec();
+  listAboutUsPage(
+    query?: ListWebsiteContentQuery,
+  ): Promise<AboutUsPageDocument[]> {
+    return this.listWebsiteContent(
+      this.aboutUsPageModel,
+      WebsiteContentKey.ABOUT_US,
+      query,
+    );
   }
 
-  getAboutUsPage(langCode: string): Promise<AboutUsPageDocument> {
-    return this.aboutUsPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.ABOUT_US,
-        langCode,
-      },
-      {
-        $setOnInsert: { langCode },
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+  getAboutUsPage(
+    langCode: string,
+    query?: ListWebsiteContentQuery,
+  ): Promise<AboutUsPageDocument> {
+    return this.getWebsiteContent(
+      this.aboutUsPageModel,
+      WebsiteContentKey.ABOUT_US,
+      langCode,
+      query,
     );
   }
 
@@ -103,41 +107,33 @@ export class WebsiteContentService {
     langCode: string,
     dto: UpsertAboutUsPageDto,
   ): Promise<AboutUsPageDocument> {
-    return this.aboutUsPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.ABOUT_US,
-        langCode,
-      },
-      {
-        langCode,
-        ...dto,
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+    return this.upsertWebsiteContent(
+      this.aboutUsPageModel,
+      WebsiteContentKey.ABOUT_US,
+      langCode,
+      dto,
     );
   }
 
-  listApplicationPage(): Promise<ApplicationPageDocument[]> {
-    return this.applicationPageModel
-      .find({ key: WebsiteContentKey.APPLICATION })
-      .exec();
+  listApplicationPage(
+    query?: ListWebsiteContentQuery,
+  ): Promise<ApplicationPageDocument[]> {
+    return this.listWebsiteContent(
+      this.applicationPageModel,
+      WebsiteContentKey.APPLICATION,
+      query,
+    );
   }
 
-  getApplicationPage(langCode: string): Promise<ApplicationPageDocument> {
-    return this.applicationPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.APPLICATION,
-        langCode,
-      },
-      {
-        $setOnInsert: { langCode },
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+  getApplicationPage(
+    langCode: string,
+    query?: ListWebsiteContentQuery,
+  ): Promise<ApplicationPageDocument> {
+    return this.getWebsiteContent(
+      this.applicationPageModel,
+      WebsiteContentKey.APPLICATION,
+      langCode,
+      query,
     );
   }
 
@@ -145,39 +141,31 @@ export class WebsiteContentService {
     langCode: string,
     dto: UpsertApplicationPageDto,
   ): Promise<ApplicationPageDocument> {
-    return this.applicationPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.APPLICATION,
-        langCode,
-      },
-      {
-        langCode,
-        ...dto,
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+    return this.upsertWebsiteContent(
+      this.applicationPageModel,
+      WebsiteContentKey.APPLICATION,
+      langCode,
+      dto,
     );
   }
 
-  listFaqPage(): Promise<FaqPageDocument[]> {
-    return this.faqPageModel.find({ key: WebsiteContentKey.FAQ }).exec();
+  listFaqPage(query?: ListWebsiteContentQuery): Promise<FaqPageDocument[]> {
+    return this.listWebsiteContent(
+      this.faqPageModel,
+      WebsiteContentKey.FAQ,
+      query,
+    );
   }
 
-  getFaqPage(langCode: string): Promise<FaqPageDocument> {
-    return this.faqPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.FAQ,
-        langCode,
-      },
-      {
-        $setOnInsert: { langCode },
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+  getFaqPage(
+    langCode: string,
+    query?: ListWebsiteContentQuery,
+  ): Promise<FaqPageDocument> {
+    return this.getWebsiteContent(
+      this.faqPageModel,
+      WebsiteContentKey.FAQ,
+      langCode,
+      query,
     );
   }
 
@@ -185,39 +173,31 @@ export class WebsiteContentService {
     langCode: string,
     dto: UpsertFaqPageDto,
   ): Promise<FaqPageDocument> {
-    return this.faqPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.FAQ,
-        langCode,
-      },
-      {
-        langCode,
-        ...dto,
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+    return this.upsertWebsiteContent(
+      this.faqPageModel,
+      WebsiteContentKey.FAQ,
+      langCode,
+      dto,
     );
   }
 
-  listHomePage(): Promise<HomePageDocument[]> {
-    return this.homePageModel.find({ key: WebsiteContentKey.HOME }).exec();
+  listHomePage(query?: ListWebsiteContentQuery): Promise<HomePageDocument[]> {
+    return this.listWebsiteContent(
+      this.homePageModel,
+      WebsiteContentKey.HOME,
+      query,
+    );
   }
 
-  getHomePage(langCode: string): Promise<HomePageDocument> {
-    return this.homePageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.HOME,
-        langCode,
-      },
-      {
-        $setOnInsert: { langCode },
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+  getHomePage(
+    langCode: string,
+    query?: ListWebsiteContentQuery,
+  ): Promise<HomePageDocument> {
+    return this.getWebsiteContent(
+      this.homePageModel,
+      WebsiteContentKey.HOME,
+      langCode,
+      query,
     );
   }
 
@@ -225,41 +205,33 @@ export class WebsiteContentService {
     langCode: string,
     dto: UpsertHomePageDto,
   ): Promise<HomePageDocument> {
-    return this.homePageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.HOME,
-        langCode,
-      },
-      {
-        langCode,
-        ...dto,
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+    return this.upsertWebsiteContent(
+      this.homePageModel,
+      WebsiteContentKey.HOME,
+      langCode,
+      dto,
     );
   }
 
-  listProductDetailPage(): Promise<ProductDetailPageDocument[]> {
-    return this.productDetailPageModel
-      .find({ key: WebsiteContentKey.PRODUCT_DETAIL })
-      .exec();
+  listProductDetailPage(
+    query?: ListWebsiteContentQuery,
+  ): Promise<ProductDetailPageDocument[]> {
+    return this.listWebsiteContent(
+      this.productDetailPageModel,
+      WebsiteContentKey.PRODUCT_DETAIL,
+      query,
+    );
   }
 
-  getProductDetailPage(langCode: string): Promise<ProductDetailPageDocument> {
-    return this.productDetailPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.PRODUCT_DETAIL,
-        langCode,
-      },
-      {
-        $setOnInsert: { langCode },
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+  getProductDetailPage(
+    langCode: string,
+    query?: ListWebsiteContentQuery,
+  ): Promise<ProductDetailPageDocument> {
+    return this.getWebsiteContent(
+      this.productDetailPageModel,
+      WebsiteContentKey.PRODUCT_DETAIL,
+      langCode,
+      query,
     );
   }
 
@@ -267,41 +239,33 @@ export class WebsiteContentService {
     langCode: string,
     dto: UpsertProductDetailPageDto,
   ): Promise<ProductDetailPageDocument> {
-    return this.productDetailPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.PRODUCT_DETAIL,
-        langCode,
-      },
-      {
-        langCode,
-        ...dto,
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+    return this.upsertWebsiteContent(
+      this.productDetailPageModel,
+      WebsiteContentKey.PRODUCT_DETAIL,
+      langCode,
+      dto,
     );
   }
 
-  listCocomatePage(): Promise<CocomatePageDocument[]> {
-    return this.cocomatePageModel
-      .find({ key: WebsiteContentKey.COCOMATE })
-      .exec();
+  listCocomatePage(
+    query?: ListWebsiteContentQuery,
+  ): Promise<CocomatePageDocument[]> {
+    return this.listWebsiteContent(
+      this.cocomatePageModel,
+      WebsiteContentKey.COCOMATE,
+      query,
+    );
   }
 
-  getCocomatePage(langCode: string): Promise<CocomatePageDocument> {
-    return this.cocomatePageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.COCOMATE,
-        langCode,
-      },
-      {
-        $setOnInsert: { langCode },
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+  getCocomatePage(
+    langCode: string,
+    query?: ListWebsiteContentQuery,
+  ): Promise<CocomatePageDocument> {
+    return this.getWebsiteContent(
+      this.cocomatePageModel,
+      WebsiteContentKey.COCOMATE,
+      langCode,
+      query,
     );
   }
 
@@ -309,41 +273,33 @@ export class WebsiteContentService {
     langCode: string,
     dto: UpsertCocomatePageDto,
   ): Promise<CocomatePageDocument> {
-    return this.cocomatePageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.COCOMATE,
-        langCode,
-      },
-      {
-        langCode,
-        ...dto,
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+    return this.upsertWebsiteContent(
+      this.cocomatePageModel,
+      WebsiteContentKey.COCOMATE,
+      langCode,
+      dto,
     );
   }
 
-  listPrivacyPolicyPage(): Promise<PrivacyPolicyPageDocument[]> {
-    return this.privacyPolicyPageModel
-      .find({ key: WebsiteContentKey.PRIVACY_POLICY })
-      .exec();
+  listPrivacyPolicyPage(
+    query?: ListWebsiteContentQuery,
+  ): Promise<PrivacyPolicyPageDocument[]> {
+    return this.listWebsiteContent(
+      this.privacyPolicyPageModel,
+      WebsiteContentKey.PRIVACY_POLICY,
+      query,
+    );
   }
 
-  getPrivacyPolicyPage(langCode: string): Promise<PrivacyPolicyPageDocument> {
-    return this.privacyPolicyPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.PRIVACY_POLICY,
-        langCode,
-      },
-      {
-        $setOnInsert: { langCode },
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+  getPrivacyPolicyPage(
+    langCode: string,
+    query?: ListWebsiteContentQuery,
+  ): Promise<PrivacyPolicyPageDocument> {
+    return this.getWebsiteContent(
+      this.privacyPolicyPageModel,
+      WebsiteContentKey.PRIVACY_POLICY,
+      langCode,
+      query,
     );
   }
 
@@ -351,43 +307,35 @@ export class WebsiteContentService {
     langCode: string,
     dto: UpsertPrivacyPolicyPageDto,
   ): Promise<PrivacyPolicyPageDocument> {
-    const { markdownContentId } = dto;
-
-    return this.privacyPolicyPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.PRIVACY_POLICY,
-        langCode,
-      },
-      {
-        langCode,
-        markdownContent: markdownContentId,
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+    const { markdownContentId, ...restDto } = dto;
+    const processedDto = { markdownContent: markdownContentId, ...restDto };
+    return this.upsertWebsiteContent(
+      this.privacyPolicyPageModel,
+      WebsiteContentKey.PRIVACY_POLICY,
+      langCode,
+      processedDto,
     );
   }
 
-  listUserAgreementPage(): Promise<UserAgreementPageDocument[]> {
-    return this.userAgreementPageModel
-      .find({ key: WebsiteContentKey.USER_AGREEMENT })
-      .exec();
+  listUserAgreementPage(
+    query?: ListWebsiteContentQuery,
+  ): Promise<UserAgreementPageDocument[]> {
+    return this.listWebsiteContent(
+      this.userAgreementPageModel,
+      WebsiteContentKey.USER_AGREEMENT,
+      query,
+    );
   }
 
-  getUserAgreementPage(langCode: string): Promise<UserAgreementPageDocument> {
-    return this.userAgreementPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.USER_AGREEMENT,
-        langCode,
-      },
-      {
-        $setOnInsert: { langCode },
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+  getUserAgreementPage(
+    langCode: string,
+    query?: ListWebsiteContentQuery,
+  ): Promise<UserAgreementPageDocument> {
+    return this.getWebsiteContent(
+      this.userAgreementPageModel,
+      WebsiteContentKey.USER_AGREEMENT,
+      langCode,
+      query,
     );
   }
 
@@ -395,101 +343,176 @@ export class WebsiteContentService {
     langCode: string,
     dto: UpsertUserAgreementPageDto,
   ): Promise<UserAgreementPageDocument> {
-    const { markdownContentId } = dto;
-    return this.userAgreementPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.USER_AGREEMENT,
-        langCode,
-      },
-      {
-        langCode,
-        markdownContent: markdownContentId,
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+    const { markdownContentId, ...restDto } = dto;
+    const processedDto = { markdownContent: markdownContentId, ...restDto };
+    return this.upsertWebsiteContent(
+      this.userAgreementPageModel,
+      WebsiteContentKey.USER_AGREEMENT,
+      langCode,
+      processedDto,
     );
   }
 
-  listShops(): Promise<ShopDocument[]> {
-    return this.shopModel.find({ key: WebsiteContentKey.SHOP }).exec();
+  listShops(query?: ListWebsiteContentQuery): Promise<ShopDocument[]> {
+    return this.listWebsiteContent(
+      this.shopModel,
+      WebsiteContentKey.SHOP,
+      query,
+    );
   }
 
-  getShop(langCode: string): Promise<ShopDocument> {
-    return this.shopModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.SHOP,
-        langCode,
-      },
-      {
-        $setOnInsert: { langCode },
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+  getShop(
+    langCode: string,
+    query?: ListWebsiteContentQuery,
+  ): Promise<ShopDocument> {
+    return this.getWebsiteContent(
+      this.shopModel,
+      WebsiteContentKey.SHOP,
+      langCode,
+      query,
     );
   }
 
   upsertShop(langCode: string, dto: UpsertShopDto): Promise<ShopDocument> {
-    return this.shopModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.SHOP,
-        langCode,
-      },
-      {
-        langCode,
-        ...dto,
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+    return this.upsertWebsiteContent(
+      this.shopModel,
+      WebsiteContentKey.SHOP,
+      langCode,
+      dto,
     );
   }
 
-  listGiztoyApplicationPage(): Promise<GiztoyApplicationPageDocument[]> {
-    return this.giztoyApplicationPageModel
-      .find({ key: WebsiteContentKey.GIZTOY_APPLICATION })
-      .exec();
+  listGiztoyApplicationPage(
+    query?: ListWebsiteContentQuery,
+  ): Promise<GiztoyApplicationPageDocument[]> {
+    return this.listWebsiteContent(
+      this.giztoyApplicationPageModel,
+      WebsiteContentKey.GIZTOY_APPLICATION,
+      query,
+    );
   }
 
   getGiztoyApplicationPage(
     langCode: string,
+    query?: ListWebsiteContentQuery,
   ): Promise<GiztoyApplicationPageDocument> {
-    return this.giztoyApplicationPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.GIZTOY_APPLICATION,
-        langCode,
-      },
-      {
-        $setOnInsert: { langCode },
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+    return this.getWebsiteContent(
+      this.giztoyApplicationPageModel,
+      WebsiteContentKey.GIZTOY_APPLICATION,
+      langCode,
+      query,
     );
   }
 
   upsertGiztoyApplicationPage(
     langCode: string,
     dto: UpsertGiztoyApplicationPageDto,
-  ): Promise<ApplicationPageDocument> {
-    return this.giztoyApplicationPageModel.findOneAndUpdate(
-      {
-        key: WebsiteContentKey.GIZTOY_APPLICATION,
-        langCode,
-      },
-      {
-        langCode,
-        ...dto,
-      },
-      {
-        upsert: true,
-        new: true,
-      },
+  ): Promise<GiztoyApplicationPageDocument> {
+    return this.upsertWebsiteContent(
+      this.giztoyApplicationPageModel,
+      WebsiteContentKey.GIZTOY_APPLICATION,
+      langCode,
+      dto,
     );
+  }
+
+  /**
+   * 通用列表查询方法
+   */
+  private listWebsiteContent<T extends Document>(
+    model: Model<T>,
+    key: WebsiteContentKey,
+    queryDto?: ListWebsiteContentQuery,
+  ) {
+    const { status } = queryDto ?? {};
+    const query = {
+      key,
+      ...(status ? { status } : {}),
+    };
+    return model.find(query).exec();
+  }
+
+  /**
+   * 通用获取内容方法
+   */
+  private async getWebsiteContent<T extends Document>(
+    model: Model<T>,
+    key: WebsiteContentKey,
+    langCode: string,
+    queryDto?: ListWebsiteContentQuery,
+  ) {
+    const { status = WebsiteContentStatus.PUBLISHED } = queryDto ?? {};
+    if (status === WebsiteContentStatus.DRAFT) {
+      // 先查找已发布内容作为草稿模板（排除系统字段）
+      const published = await model
+        .findOne({
+          key,
+          langCode,
+          status: WebsiteContentStatus.PUBLISHED,
+        })
+        .select("-_id -createAt -updateAt -createBy -updateBy -__v")
+        .lean();
+
+      // 使用 findOneAndUpdate 实现 upsert
+      const draft = await model.findOneAndUpdate(
+        { key, langCode, status: WebsiteContentStatus.DRAFT },
+        {
+          $setOnInsert: published
+            ? { ...published, status: WebsiteContentStatus.DRAFT }
+            : { key, langCode, status: WebsiteContentStatus.DRAFT },
+        },
+        { new: true, upsert: true },
+      );
+
+      return draft;
+    }
+
+    // 返回已发布内容，如果不存在则返回null
+    return model.findOne({
+      key,
+      langCode,
+      status: WebsiteContentStatus.PUBLISHED,
+    });
+  }
+
+  /**
+   * 通用更新内容方法
+   */
+  private async upsertWebsiteContent<T extends Document>(
+    model: Model<T>,
+    key: WebsiteContentKey,
+    langCode: string,
+    dto: UpsertWebsiteContentDto,
+  ) {
+    const { publish = false, ...dataDto } = dto;
+
+    const status = publish
+      ? WebsiteContentStatus.PUBLISHED
+      : WebsiteContentStatus.DRAFT;
+
+    // 统一的 upsert 逻辑
+    const result = await model.findOneAndUpdate(
+      { key, langCode, status },
+      {
+        $set: {
+          ...dataDto,
+          key,
+          langCode,
+          status,
+        },
+      },
+      { upsert: true, new: true },
+    );
+
+    if (publish) {
+      // 发布时清理所有草稿
+      await model.deleteMany({
+        key,
+        langCode,
+        status: WebsiteContentStatus.DRAFT,
+      });
+    }
+
+    return result;
   }
 }

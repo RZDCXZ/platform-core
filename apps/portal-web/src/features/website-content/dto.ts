@@ -25,6 +25,7 @@ export function toProductDetailPage(data: BaseType): ProductDetailPage {
     id: data.id,
     hero: data.hero,
     langCode: data.langCode,
+    status: data.status,
     createAt: data.createAt,
     updateAt: data.updateAt,
     createBy: data.createBy,

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Put } from "@nestjs/common";
+import { Body, Controller, Get, Param, Put, Query } from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -7,6 +7,7 @@ import {
 } from "@nestjs/swagger";
 import { Public } from "@repo/shared-module/common/metadata";
 
+import { ListWebsiteContentQuery } from "./dto/list.query";
 import {
   UpsertAboutUsPageDto,
   UpsertApplicationPageDto, UpsertCocomatePageDto,
@@ -46,8 +47,10 @@ export class WebsiteContentController {
   })
   @Public()
   @Get("/about-us-page")
-  listAboutUsContents(): Promise<AboutUsPage[]> {
-    return this.websiteContentService.listAboutUsPage();
+  listAboutUsContents(
+    @Query() query: ListWebsiteContentQuery,
+  ): Promise<AboutUsPage[]> {
+    return this.websiteContentService.listAboutUsPage(query);
   }
 
   /**
@@ -60,8 +63,11 @@ export class WebsiteContentController {
   })
   @Public()
   @Get("/about-us-page/:langCode")
-  getAboutUsPage(@Param("langCode") langCode: string): Promise<AboutUsPage> {
-    return this.websiteContentService.getAboutUsPage(langCode);
+  getAboutUsPage(
+    @Param("langCode") langCode: string,
+    @Query() query: ListWebsiteContentQuery,
+  ): Promise<AboutUsPage> {
+    return this.websiteContentService.getAboutUsPage(langCode, query);
   }
 
   /**
@@ -90,8 +96,10 @@ export class WebsiteContentController {
   })
   @Public()
   @Get("/application-page")
-  listApplicationContents(): Promise<ApplicationPage[]> {
-    return this.websiteContentService.listApplicationPage();
+  listApplicationContents(
+    @Query() query: ListWebsiteContentQuery,
+  ): Promise<ApplicationPage[]> {
+    return this.websiteContentService.listApplicationPage(query);
   }
 
   /**
@@ -106,8 +114,9 @@ export class WebsiteContentController {
   @Get("/application-page/:langCode")
   getApplicationPage(
     @Param("langCode") langCode: string,
+    @Query() query: ListWebsiteContentQuery,
   ): Promise<ApplicationPage> {
-    return this.websiteContentService.getApplicationPage(langCode);
+    return this.websiteContentService.getApplicationPage(langCode, query);
   }
 
   /**
@@ -136,8 +145,8 @@ export class WebsiteContentController {
   })
   @Public()
   @Get("/faq-page")
-  listFaqContents(): Promise<FaqPage[]> {
-    return this.websiteContentService.listFaqPage();
+  listFaqContents(@Query() query: ListWebsiteContentQuery): Promise<FaqPage[]> {
+    return this.websiteContentService.listFaqPage(query);
   }
 
   /**
@@ -150,8 +159,11 @@ export class WebsiteContentController {
   })
   @Public()
   @Get("/faq-page/:langCode")
-  getFaqPage(@Param("langCode") langCode: string): Promise<FaqPage> {
-    return this.websiteContentService.getFaqPage(langCode);
+  getFaqPage(
+    @Param("langCode") langCode: string,
+    @Query() query: ListWebsiteContentQuery,
+  ): Promise<FaqPage> {
+    return this.websiteContentService.getFaqPage(langCode, query);
   }
 
   /**
@@ -180,8 +192,10 @@ export class WebsiteContentController {
   })
   @Public()
   @Get("/home-page")
-  listHomeContents(): Promise<HomePage[]> {
-    return this.websiteContentService.listHomePage();
+  listHomeContents(
+    @Query() query: ListWebsiteContentQuery,
+  ): Promise<HomePage[]> {
+    return this.websiteContentService.listHomePage(query);
   }
 
   /**
@@ -194,8 +208,11 @@ export class WebsiteContentController {
   })
   @Public()
   @Get("/home-page/:langCode")
-  getHomePage(@Param("langCode") langCode: string): Promise<HomePage> {
-    return this.websiteContentService.getHomePage(langCode);
+  getHomePage(
+    @Param("langCode") langCode: string,
+    @Query() query: ListWebsiteContentQuery,
+  ): Promise<HomePage> {
+    return this.websiteContentService.getHomePage(langCode, query);
   }
 
   /**
@@ -224,8 +241,10 @@ export class WebsiteContentController {
   })
   @Public()
   @Get("/product-detail-page")
-  async listProductDetailContents(): Promise<ProductDetailPage[]> {
-    return this.websiteContentService.listProductDetailPage();
+  async listProductDetailContents(
+    @Query() query: ListWebsiteContentQuery,
+  ): Promise<ProductDetailPage[]> {
+    return this.websiteContentService.listProductDetailPage(query);
   }
 
   /**
@@ -240,8 +259,9 @@ export class WebsiteContentController {
   @Get("/product-detail-page/:langCode")
   getProductDetailPage(
     @Param("langCode") langCode: string,
+    @Query() query: ListWebsiteContentQuery,
   ): Promise<ProductDetailPage> {
-    return this.websiteContentService.getProductDetailPage(langCode);
+    return this.websiteContentService.getProductDetailPage(langCode, query);
   }
 
   /**
@@ -316,8 +336,10 @@ export class WebsiteContentController {
   })
   @Public()
   @Get("/privacy-policy-page")
-  listPrivacyPolicyContents(): Promise<PrivacyPolicyPage[]> {
-    return this.websiteContentService.listPrivacyPolicyPage();
+  listPrivacyPolicyContents(
+    @Query() query: ListWebsiteContentQuery,
+  ): Promise<PrivacyPolicyPage[]> {
+    return this.websiteContentService.listPrivacyPolicyPage(query);
   }
 
   /**
@@ -332,8 +354,9 @@ export class WebsiteContentController {
   @Get("/privacy-policy-page/:langCode")
   getPrivacyPolicyPage(
     @Param("langCode") langCode: string,
+    @Query() query: ListWebsiteContentQuery,
   ): Promise<PrivacyPolicyPage> {
-    return this.websiteContentService.getPrivacyPolicyPage(langCode);
+    return this.websiteContentService.getPrivacyPolicyPage(langCode, query);
   }
 
   /**
@@ -362,8 +385,10 @@ export class WebsiteContentController {
   })
   @Public()
   @Get("/user-agreement-page")
-  listUserAgreementContents(): Promise<UserAgreementPage[]> {
-    return this.websiteContentService.listUserAgreementPage();
+  listUserAgreementContents(
+    @Query() query: ListWebsiteContentQuery,
+  ): Promise<UserAgreementPage[]> {
+    return this.websiteContentService.listUserAgreementPage(query);
   }
 
   /**
@@ -378,8 +403,9 @@ export class WebsiteContentController {
   @Get("/user-agreement-page/:langCode")
   getUserAgreementPage(
     @Param("langCode") langCode: string,
+    @Query() query: ListWebsiteContentQuery,
   ): Promise<UserAgreementPage> {
-    return this.websiteContentService.getUserAgreementPage(langCode);
+    return this.websiteContentService.getUserAgreementPage(langCode, query);
   }
 
   /**
@@ -408,8 +434,8 @@ export class WebsiteContentController {
   })
   @Public()
   @Get("/shop")
-  listShops(): Promise<Shop[]> {
-    return this.websiteContentService.listShops();
+  listShops(@Query() query: ListWebsiteContentQuery): Promise<Shop[]> {
+    return this.websiteContentService.listShops(query);
   }
 
   /**
@@ -422,8 +448,11 @@ export class WebsiteContentController {
   })
   @Public()
   @Get("/shop/:langCode")
-  getShop(@Param("langCode") langCode: string): Promise<Shop> {
-    return this.websiteContentService.getShop(langCode);
+  getShop(
+    @Param("langCode") langCode: string,
+    @Query() query: ListWebsiteContentQuery,
+  ): Promise<Shop> {
+    return this.websiteContentService.getShop(langCode, query);
   }
 
   /**
@@ -452,8 +481,10 @@ export class WebsiteContentController {
   })
   @Public()
   @Get("/giztoy-application-page")
-  listGiztoyApplicationContents(): Promise<GiztoyApplicationPage[]> {
-    return this.websiteContentService.listGiztoyApplicationPage();
+  listGiztoyApplicationContents(
+    @Query() query: ListWebsiteContentQuery,
+  ): Promise<GiztoyApplicationPage[]> {
+    return this.websiteContentService.listGiztoyApplicationPage(query);
   }
 
   /**
@@ -468,8 +499,9 @@ export class WebsiteContentController {
   @Get("/giztoy-application-page/:langCode")
   getGiztoyApplicationPage(
     @Param("langCode") langCode: string,
+    @Query() query: ListWebsiteContentQuery,
   ): Promise<GiztoyApplicationPage> {
-    return this.websiteContentService.getGiztoyApplicationPage(langCode);
+    return this.websiteContentService.getGiztoyApplicationPage(langCode, query);
   }
 
   /**

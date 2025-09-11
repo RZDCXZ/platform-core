@@ -53,7 +53,7 @@ export function FaqItem({ item, index, onUpdate, onDelete }: FaqItemProps) {
           <Tooltip>
             <TooltipTrigger asChild>
               <PopoverTrigger asChild>
-                <XCircle className="absolute -right-2 -top-2 h-5 w-5 cursor-pointer text-gray-900" />
+                <XCircle className="absolute -right-2 -top-2 h-5 w-5 cursor-pointer text-foreground" />
               </PopoverTrigger>
             </TooltipTrigger>
             <TooltipContent>删除</TooltipContent>
