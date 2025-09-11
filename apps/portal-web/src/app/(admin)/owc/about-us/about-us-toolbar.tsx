@@ -28,7 +28,7 @@ export function AboutUsToolbar() {
       image: {
         webUrl: values.webUrl || "",
         mobileUrl: values.mobileUrl || "",
-      }
+      },
     });
     if (result.success) {
       toast.success("「关于我们」保存成功！");
@@ -39,16 +39,36 @@ export function AboutUsToolbar() {
     }
     return result;
   };
+
+  const handlePublish = async (values: AboutUsPageSchemaType) => {
+    const result = await upsertAboutUsPageAction(language, {
+      image: {
+        webUrl: values.webUrl || "",
+        mobileUrl: values.mobileUrl || "",
+      },
+      publish: true,
+    });
+    if (result.success) {
+      toast.success("「关于我们」发布成功！");
+      reset(values);
+    } else {
+      toast.error(result.message || "发布失败");
+    }
+    return result;
+  };
+
   const onSave = handleSubmit((values) => handleSave(values));
   const onSaveAndSwitch = handleSubmit((values) =>
     handleSave(values, handleSaveAndSwitch),
   );
+  const onPublish = handleSubmit((values) => handlePublish(values));
   return (
     <>
       <OWCToolbar
         language={language}
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
+        onPublish={onPublish}
       />
       <LanguageSwitchDialog
         open={showLanguageChangeDialog}
@@ -58,6 +78,5 @@ export function AboutUsToolbar() {
         onSaveAndSwitch={onSaveAndSwitch}
       />
     </>
-
   );
 }

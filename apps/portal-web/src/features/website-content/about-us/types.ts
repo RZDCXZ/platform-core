@@ -1,3 +1,5 @@
+import { WebsiteContentStatus } from "../types";
+
 export type AboutUsImage = {
   webUrl?: string;
   mobileUrl?: string;
@@ -11,4 +13,5 @@ export type AboutUsPage = {
   updateBy?: string;
   image?: AboutUsImage;
   langCode: string;
+  status: WebsiteContentStatus;
 };

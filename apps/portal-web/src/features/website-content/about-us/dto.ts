@@ -12,6 +12,7 @@ export function toAboutUsPage(data: BaseAboutUsPage): AboutUsPage {
     id: data.id,
     image: data.image,
     langCode: data.langCode,
+    status: data.status,
     createAt: data.createAt,
     updateAt: data.updateAt,
     createBy: data.createBy,
