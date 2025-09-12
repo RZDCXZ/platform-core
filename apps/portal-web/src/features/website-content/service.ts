@@ -13,12 +13,10 @@ import {
   UpsertFaqPageDto,
   UpsertProductDetailPageDto,
   type UpsertShopDto,
-} from "./dto";
-import {
-  FaqPage,
   UpsertPrivacyPolicyPageDto,
   UpsertUserAgreementPageDto,
-} from "./types";
+} from "./dto";
+import { FaqPage } from "./types";
 
 export async function getProductDetailPageList() {
   const res = await pms.listProductDetailContents();

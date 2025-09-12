@@ -12,6 +12,8 @@ import {
   UpsertHomePageDto,
   UpsertProductDetailPageDto,
   UpsertShopDto,
+  UpsertPrivacyPolicyPageDto,
+  UpsertUserAgreementPageDto,
 } from "@haivivi/pms-sdk-ts-fetch";
 
 import {
@@ -28,6 +30,8 @@ export type {
   UpsertFaqPageDto,
   UpsertProductDetailPageDto,
   UpsertShopDto,
+  UpsertPrivacyPolicyPageDto,
+  UpsertUserAgreementPageDto,
 };
 
 export function toProductDetailPage(data: BaseType): ProductDetailPage {
@@ -84,6 +88,7 @@ export function toPrivacyPolicyPage(
     createBy: privacyPolicyPage.createBy,
     updateBy: privacyPolicyPage.updateBy,
     langCode: privacyPolicyPage.langCode,
+    status: privacyPolicyPage.status,
     markdownContent: privacyPolicyPage.markdownContent,
   };
 }
@@ -98,6 +103,7 @@ export function toUserAgreementPage(
     createBy: userAgreementPage.createBy,
     updateBy: userAgreementPage.updateBy,
     langCode: userAgreementPage.langCode,
+    status: userAgreementPage.status,
     markdownContent: userAgreementPage.markdownContent,
   };
 }

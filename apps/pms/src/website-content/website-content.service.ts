@@ -312,7 +312,7 @@ export class WebsiteContentService {
     // 如果 markdownContentId 为空，则删除该字段；否则设置该字段
     const processedDto = markdownContentId
       ? { markdownContent: markdownContentId, ...restDto }
-      : { $unset: { markdownContent: "" }, ...restDto };
+      : { $unset: { markdownContent: true }, ...restDto };
 
     return this.upsertWebsiteContent(
       this.privacyPolicyPageModel,
@@ -353,7 +353,7 @@ export class WebsiteContentService {
     // 如果 markdownContentId 为空，则删除该字段；否则设置该字段
     const processedDto = markdownContentId
       ? { markdownContent: markdownContentId, ...restDto }
-      : { $unset: { markdownContent: "" }, ...restDto };
+      : { $unset: { markdownContent: true }, ...restDto };
 
     return this.upsertWebsiteContent(
       this.userAgreementPageModel,

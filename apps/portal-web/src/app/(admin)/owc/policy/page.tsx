@@ -35,22 +35,27 @@ export default async function Page() {
 
   const privacyPolicyData = privacyPolicyResult.success
     ? (privacyPolicyResult.data || []).reduce(
-        (acc, page) => {
+      (acc, page) => {
+        // 如果当前语言没有数据，或者新数据是 DRAFT 状态，则设置/覆盖
+        if (!acc[page.langCode] || page.status === "DRAFT") {
           acc[page.langCode] = page;
-          return acc;
-        },
-        {} as Record<string, PrivacyPolicyPage>,
-      )
+        }
+        return acc;
+      },
+      {} as Record<string, PrivacyPolicyPage>,
+    )
     : {};
 
   const userAgreementData = userAgreementResult.success
     ? (userAgreementResult.data || []).reduce(
-        (acc, page) => {
+      (acc, page) => {
+        if (!acc[page.langCode] || page.status === "DRAFT") {
           acc[page.langCode] = page;
-          return acc;
-        },
-        {} as Record<string, UserAgreementPage>,
-      )
+        }
+        return acc;
+      },
+      {} as Record<string, UserAgreementPage>,
+    )
     : {};
 
   return (
@@ -59,7 +64,7 @@ export default async function Page() {
       privacyPolicyData={privacyPolicyData}
       userAgreementData={userAgreementData}
     >
-      <div className="mt-6 flex h-[calc(100vh-192px)] flex-col gap-y-6 overflow-hidden">
+      <div className="flex h-[calc(100vh-192px)] flex-col gap-y-6 overflow-hidden">
         <PageTitle
           breadCrumbItems={[
             {

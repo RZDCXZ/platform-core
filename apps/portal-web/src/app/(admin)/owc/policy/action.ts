@@ -10,12 +10,10 @@ import {
   listPrivacyPolicyContents,
   listUserAgreementContents,
   upsertPrivacyPolicyContent,
-  upsertUserAgreementContent,
-} from "@/features/website-content";
-import {
   UpsertPrivacyPolicyPageDto,
+  upsertUserAgreementContent,
   UpsertUserAgreementPageDto,
-} from "@/features/website-content/types";
+} from "@/features/website-content";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 

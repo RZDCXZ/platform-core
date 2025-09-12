@@ -52,18 +52,45 @@ export function PolicyToolbar() {
       return { success: false, message };
     }
   };
-
+  const handlePublish = async (values: PolicyPageSchemaType) => {
+    try {
+      const privacyResult = await upsertPrivacyPolicyAction(language, {
+        markdownContentId: values.privacyPolicyContentId || undefined,
+        publish: true,
+      });
+      if (!privacyResult.success) {
+        toast.error(privacyResult.message || "隐私政策发布失败");
+        return privacyResult;
+      }
+      const agreementResult = await upsertUserAgreementAction(language, {
+        markdownContentId: values.userAgreementContentId || undefined,
+        publish: true,
+      });
+      if (!agreementResult.success) {
+        toast.error(agreementResult.message || "用户协议发布失败");
+        return agreementResult;
+      }
+      toast.success("「协议设置」发布成功！");
+      reset(values);
+      return { success: true };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "发布失败";
+      toast.error(message);
+      return { success: false, message };
+    }
+  };
   const onSave = handleSubmit((values) => handleSave(values));
   const onSaveAndSwitch = handleSubmit((values) =>
     handleSave(values, handleSaveAndSwitch),
   );
-
+  const onPublish = handleSubmit((values) => handlePublish(values));
   return (
     <>
       <OWCToolbar
         language={language}
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
+        onPublish={onPublish}
       />
 
       <LanguageSwitchDialog

@@ -17,10 +17,6 @@ export type ProductDetailPage = {
   status: WebsiteContentStatus;
 };
 
-export type UpsertPrivacyPolicyPageDto = {
-  markdownContentId?: string;
-};
-
 export type PrivacyPolicyPage = {
   id: string;
   createAt?: Date;
@@ -28,6 +24,7 @@ export type PrivacyPolicyPage = {
   createBy?: string;
   updateBy?: string;
   langCode: string;
+  status: WebsiteContentStatus;
   markdownContent: MarkdownContent;
 };
 
@@ -82,10 +79,6 @@ export type CocomatePage = {
   langCode: string;
 };
 
-export type UpsertUserAgreementPageDto = {
-  markdownContentId?: string;
-};
-
 export type UserAgreementPage = {
   id: string;
   createAt?: Date;
@@ -94,4 +87,5 @@ export type UserAgreementPage = {
   updateBy?: string;
   langCode: string;
   markdownContent: MarkdownContent;
+  status: WebsiteContentStatus;
 };
