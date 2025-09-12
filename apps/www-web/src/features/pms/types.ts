@@ -7,6 +7,7 @@ export type {
   GiztoyApplicationPage,
   HomeApp,
   HomeComment,
+  HomeHero,
   HomeFeature,
   HomePage,
   PrivacyPolicyPage,

@@ -174,12 +174,36 @@ export default async function IndexPage(props: IndexPageProps) {
         "/assets/video-cover-3.png",
       ],
     },
-    hero: {
-      videoUrl:
-        lang === "zh"
-          ? `${domain}/public/assets/videos/bubblepal_tvc_2405_zh.webm`
-          : `${domain}/public/assets/videos/bubblepal_tvc_2405_en.webm`,
-    },
+    hero: [
+      {
+        bgVideoWebUrl:
+          lang === "zh"
+            ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v26/portal/resources/1757552506479_96c10314.mp4"
+            : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v26/portal/resources/1757552506479_96c10314.mp4",
+        bgImgMobileUrl:
+          lang === "zh"
+            ? "/assets/hero-banner2-bg-mobile.png"
+            : "/assets/hero-banner2-bg-mobile.png",
+        videoUrl:
+          lang === "zh"
+            ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"
+            : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4",
+      },
+      {
+        bgVideoWebUrl:
+          lang === "zh"
+            ? `${domain}/public/assets/videos/bubblepal_tvc_2405_s4.webm`
+            : `${domain}/public/assets/videos/bubblepal_tvc_2405_s4.webm`,
+        bgImgMobileUrl:
+          lang === "zh"
+            ? "/assets/hero-banner-bg-mobile.png"
+            : "/assets/hero-banner-bg-mobile.png",
+        videoUrl:
+          lang === "zh"
+            ? `${domain}/public/assets/videos/bubblepal_tvc_2405_zh.webm`
+            : `${domain}/public/assets/videos/bubblepal_tvc_2405_en.webm`,
+      },
+    ],
   };
   const mergeHomePage = mergeObject(
     homePageDefault,
@@ -191,7 +215,7 @@ export default async function IndexPage(props: IndexPageProps) {
       <HomeWelcome />
       <Header lang={lang} />
 
-      <Hero lang={lang} videoUrl={mergeHomePage.hero.videoUrl} />
+      <Hero lang={lang} hero={mergeHomePage.hero} />
 
       <HomeFeatureWithWeb
         imageUrls={mergeHomePage.feature?.imageWebUrls}

@@ -30,7 +30,7 @@ export function HomeToolbar() {
       ...(values.comments ? { comments: values.comments } : {}),
     });
     if (result.success) {
-      toast.success("「首页-使用场景素材」保存成功！");
+      toast.success("「首页」保存成功！");
       reset(values);
       afterSave?.();
     } else {
@@ -38,16 +38,35 @@ export function HomeToolbar() {
     }
     return result;
   };
+
+  const handlePublish = async (values: HomePageSchemaType) => {
+    const result = await upsertHomePageAction(language, {
+      ...(values.feature ? { feature: values.feature } : {}),
+      ...(values.hero ? { hero: values.hero } : {}),
+      ...(values.comments ? { comments: values.comments } : {}),
+      publish: true,
+    });
+    if (result.success) {
+      toast.success("「首页」发布成功！");
+      reset(values);
+    } else {
+      toast.error(result.message || "发布失败");
+    }
+    return result;
+  };
+
   const onSave = handleSubmit((values) => handleSave(values));
   const onSaveAndSwitch = handleSubmit((values) =>
     handleSave(values, handleSaveAndSwitch),
   );
+  const onPublish = handleSubmit((values) => handlePublish(values));
   return (
     <>
       <OWCToolbar
         language={language}
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
+        onPublish={onPublish}
       />
 
       <LanguageSwitchDialog
