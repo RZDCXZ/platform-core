@@ -161,8 +161,17 @@ export function SpecificationDesktop({ lang }: { lang: string }) {
           </div>
         </div>
         <div className="flex h-[min(3.33vw,64px)] items-center bg-[#F5F6F8]">
-          <span className="pl-[min(2.08vw,40px)] font-bold">{t`连接环境`}</span>
-          <span className="pl-[min(3.13vw,60px)] font-light">
+          <span
+            className={cn("pl-[min(2.08vw,40px)] font-bold", {
+              "min-w-[min(12.5vw,240px)]": lang === "en",
+            })}
+          >{t`连接环境`}</span>
+          <span
+            className={cn(
+              "pl-[min(3.13vw,60px)] font-light",
+              lang === "en" && "pl-[min(0.83vw,16px)]",
+            )}
+          >
             {t`支持 4G 蜂窝移动数据*及 2.4G 无线网络`}
           </span>
         </div>
