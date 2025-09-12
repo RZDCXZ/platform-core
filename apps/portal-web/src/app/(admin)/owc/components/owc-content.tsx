@@ -17,14 +17,22 @@ interface OWCContentProps {
   content: OWCContentType[];
   menuClassName?: string;
   detailClassName?: string;
+  selected?: OWCContentType;
+  onSelectedChange?: (selected: OWCContentType) => void;
 }
 
 export function OWCContent({
   content,
   menuClassName,
   detailClassName,
+  selected: externalSelected,
+  onSelectedChange,
 }: OWCContentProps) {
-  const [selected, setSelected] = useState<OWCContentType>(content[0]);
+  const [internalSelected, setInternalSelected] = useState<OWCContentType>(
+    content[0],
+  );
+  const selected = externalSelected || internalSelected;
+  const setSelected = onSelectedChange || setInternalSelected;
   return (
     <div className="w-full grow overflow-hidden">
       <NakedCard className="max-h-full w-full flex-row items-stretch overflow-hidden">

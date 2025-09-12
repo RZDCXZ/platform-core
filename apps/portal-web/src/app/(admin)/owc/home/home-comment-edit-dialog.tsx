@@ -39,7 +39,7 @@ export function HomeEditCommentDialog() {
       <DialogContent className="bg-card w-[460px] gap-0 p-0">
         <DialogHeader className="border-b-[0.5px] border-[#2222220D] px-5 py-4">
           <DialogTitle className="text-sm font-medium">
-            {currentEditComment !== undefined ? "添加用户评价" : "编辑用户评价"}
+            {currentEditComment !== undefined ? "编辑用户评价" : "添加用户评价"}
           </DialogTitle>
         </DialogHeader>
         <DialogBody className="p-0">

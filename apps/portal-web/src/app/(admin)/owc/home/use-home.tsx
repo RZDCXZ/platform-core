@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useCallback, useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 
+import { OWCContentType } from "@/app/(admin)/owc/components/owc-content";
 import { HomeComment, HomePage } from "@/features/website-content/dto";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
@@ -31,6 +32,7 @@ const getDefaultValues = (page?: HomePage): HomePageSchemaType => ({
 
 const useHook = ({ data }: HookProp) => {
   const [language, setLanguage] = useState<string>("zh");
+  const [selectedContent, setSelectedContent] = useState<OWCContentType>({ key: "banner", title: "banner" });
   const [showLanguageChangeDialog, setShowLanguageChangeDialog] =
     useState(false);
   const [pendingLanguage, setPendingLanguage] = useState<string | null>(null);
@@ -39,13 +41,19 @@ const useHook = ({ data }: HookProp) => {
   const [currentEditComment, setCurrentEditComment] = useState<
     HomeComment | undefined
   >(undefined);
+  const [currentEditIndex, setCurrentEditIndex] = useState<number | null>(null);
 
   const form = useForm<HomePageSchemaType>({
     defaultValues: getDefaultValues(data[language]),
   });
 
   const { formState, reset, control } = form;
-  const { fields: commentFields, append: appendComment } = useFieldArray({
+  const {
+    fields: commentFields,
+    append: appendComment,
+    remove: removeComment,
+    update: updateComment,
+  } = useFieldArray({
     control,
     name: "comments",
   });
@@ -101,11 +109,31 @@ const useHook = ({ data }: HookProp) => {
       imageUrl: "",
       imageCircle: false,
     });
+    setCurrentEditComment(undefined);
+    setCurrentEditIndex(null);
     setShowCommentEditDialog(true);
+  };
+
+  const handleEditComment = (index: number, comment: HomeComment) => {
+    commentForm.reset({
+      type: comment.type,
+      name: comment.name,
+      content: comment.content,
+      imageUrl: comment.imageUrl,
+      imageCircle: comment.imageCircle,
+    });
+    setCurrentEditComment(comment);
+    setCurrentEditIndex(index);
+    setShowCommentEditDialog(true);
+  };
+
+  const handleDeleteComment = (index: number) => {
+    removeComment(index);
   };
 
   const handleCancelEditComment = () => {
     setCurrentEditComment(undefined);
+    setCurrentEditIndex(null);
     setShowCommentEditDialog(false);
   };
 
@@ -113,9 +141,17 @@ const useHook = ({ data }: HookProp) => {
     const isValid = await commentForm.trigger();
     if (!isValid) return;
     const values = commentForm.getValues();
-    appendComment(values);
+
+    if (currentEditIndex !== null) {
+      // 编辑模式：更新现有评价
+      updateComment(currentEditIndex, values);
+    } else {
+      // 新增模式：添加新评价
+      appendComment(values);
+    }
 
     setCurrentEditComment(undefined);
+    setCurrentEditIndex(null);
     setShowCommentEditDialog(false);
   };
 
@@ -130,12 +166,17 @@ const useHook = ({ data }: HookProp) => {
     handleSaveAndSwitch: confirmSwitch,
     showLanguageChangeDialog,
     setShowLanguageChangeDialog,
+    selectedContent,
+    setSelectedContent,
     showCommentEditDialog,
     setShowCommentEditDialog,
     handleAddComment,
+    handleEditComment,
+    handleDeleteComment,
     handleCancelEditComment,
     handleSaveEditComment,
     currentEditComment,
+    currentEditIndex,
     commentFields,
     commentForm,
   };

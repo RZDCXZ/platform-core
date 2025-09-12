@@ -27,6 +27,7 @@ export default async function Page() {
     },
     {} as Record<string, HomePage>,
   );
+
   return (
     <HomeProvider data={data}>
       <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6 overflow-hidden">

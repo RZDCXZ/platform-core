@@ -19,6 +19,7 @@ export function HomeToolbar() {
     handleCancelSwitch,
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
+    selectedContent,
   } = useHome();
   const handleSave = async (
     values: HomePageSchemaType,
@@ -30,7 +31,8 @@ export function HomeToolbar() {
       ...(values.comments ? { comments: values.comments } : {}),
     });
     if (result.success) {
-      toast.success("「首页」保存成功！");
+      const currentPageName = selectedContent.title;
+      toast.success(`「首页-${currentPageName}」保存成功！`);
       reset(values);
       afterSave?.();
     } else {
