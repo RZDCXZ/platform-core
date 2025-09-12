@@ -66,7 +66,7 @@ export function BubblePalToolbar() {
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
         onPublish={onPublish}
-        previewUrl={`${wwwEndpoint}/product?preview`}
+        previewUrl={`${wwwEndpoint}/${language}/product?preview`}
       />
 
       <LanguageSwitchDialog

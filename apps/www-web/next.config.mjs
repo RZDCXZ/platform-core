@@ -47,6 +47,16 @@ const nextConfig = {
         destination: "/product/bubblepal",
         permanent: false, // 如果这是一个永久重定向，请设置为 true
       },
+      {
+        source: "/zh/product",
+        destination: "/zh/product/bubblepal",
+        permanent: false, // 如果这是一个永久重定向，请设置为 true
+      },
+      {
+        source: "/en/product",
+        destination: "/en/product/bubblepal",
+        permanent: false, // 如果这是一个永久重定向，请设置为 true
+      },
     ];
   },
   experimental: {
