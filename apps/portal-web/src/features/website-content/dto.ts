@@ -1,16 +1,17 @@
 import {
-  ProductDetailPage as BaseType,
+  CocomatePage as BaseCocomatePage,
   FaqPage as BaseFaqPage,
+  PrivacyPolicyPage as BasePrivacyPolicyPage,
+  Shop as BaseShopType,
+  ProductDetailPage as BaseType,
+  UserAgreementPage as BaseUserAgreementPage,
+  HomeComment,
   HomePage,
+  UpsertCocomatePageDto,
+  UpsertFaqPageDto,
   UpsertHomePageDto,
   UpsertProductDetailPageDto,
-  Shop as BaseShopType,
-  CocomatePage as BaseCocomatePage,
   UpsertShopDto,
-  UpsertFaqPageDto,
-  PrivacyPolicyPage as BasePrivacyPolicyPage,
-  UserAgreementPage as BaseUserAgreementPage,
-  UpsertCocomatePageDto,
 } from "@haivivi/pms-sdk-ts-fetch";
 
 import {
@@ -23,10 +24,10 @@ import {
 } from "./types";
 
 export type {
+  UpsertCocomatePageDto,
+  UpsertFaqPageDto,
   UpsertProductDetailPageDto,
   UpsertShopDto,
-  UpsertFaqPageDto,
-  UpsertCocomatePageDto,
 };
 
 export function toProductDetailPage(data: BaseType): ProductDetailPage {
@@ -112,5 +113,4 @@ export function toCocomatePage(data: BaseCocomatePage): CocomatePage {
     updateBy: data.updateBy,
   };
 }
-export type { HomePage };
-export type { UpsertHomePageDto };
+export type { HomeComment, HomePage, UpsertHomePageDto };

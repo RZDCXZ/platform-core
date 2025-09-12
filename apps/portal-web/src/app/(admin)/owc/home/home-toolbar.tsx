@@ -27,6 +27,7 @@ export function HomeToolbar() {
     const result = await upsertHomePageAction(language, {
       ...(values.feature ? { feature: values.feature } : {}),
       ...(values.hero ? { hero: values.hero } : {}),
+      ...(values.comments ? { comments: values.comments } : {}),
     });
     if (result.success) {
       toast.success("「首页-使用场景素材」保存成功！");

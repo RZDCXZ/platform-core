@@ -545,7 +545,7 @@ msgstr "输入你的 Email"
 msgid "连接环境"
 msgstr "连接环境"
 
-#: src/components/application-banner/download/index.tsx:148
+#: src/components/application-banner/download/index.tsx:149
 msgid ""
 "通过 Haivivi Pal 应用程序，\n"
 "用户可以通过切换角色，赋予玩偶百变性格；\n"

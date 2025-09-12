@@ -1,12 +1,17 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useCallback, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 
-import { HomePage } from "@/features/website-content/dto";
+import { HomeComment, HomePage } from "@/features/website-content/dto";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
-import { HomePageSchemaType } from "./schema";
+import {
+  homeCommentSchema,
+  HomeCommentSchemaType,
+  HomePageSchemaType,
+} from "./schema";
 
 interface HookProp {
   data: Record<string, HomePage>;
@@ -21,6 +26,7 @@ const getDefaultValues = (page?: HomePage): HomePageSchemaType => ({
     { bgImgMobileUrl: "", videoUrl: "", bgVideoWebUrl: "" },
     { bgImgMobileUrl: "", videoUrl: "", bgVideoWebUrl: "" },
   ],
+  comments: page?.comments ?? [],
 });
 
 const useHook = ({ data }: HookProp) => {
@@ -28,12 +34,26 @@ const useHook = ({ data }: HookProp) => {
   const [showLanguageChangeDialog, setShowLanguageChangeDialog] =
     useState(false);
   const [pendingLanguage, setPendingLanguage] = useState<string | null>(null);
+  const [showCommentEditDialog, setShowCommentEditDialog] =
+    useState<boolean>(false);
+  const [currentEditComment, setCurrentEditComment] = useState<
+    HomeComment | undefined
+  >(undefined);
 
   const form = useForm<HomePageSchemaType>({
     defaultValues: getDefaultValues(data[language]),
   });
 
-  const { formState, reset } = form;
+  const { formState, reset, control } = form;
+  const { fields: commentFields, append: appendComment } = useFieldArray({
+    control,
+    name: "comments",
+  });
+
+  const commentForm = useForm<HomeCommentSchemaType>({
+    defaultValues: {},
+    resolver: zodResolver(homeCommentSchema),
+  });
 
   // 切换语言
   const switchLanguage = useCallback(
@@ -73,6 +93,32 @@ const useHook = ({ data }: HookProp) => {
     }
   }, [pendingLanguage, switchLanguage]);
 
+  const handleAddComment = () => {
+    commentForm.reset({
+      type: "",
+      name: "",
+      content: "",
+      imageUrl: "",
+      imageCircle: false,
+    });
+    setShowCommentEditDialog(true);
+  };
+
+  const handleCancelEditComment = () => {
+    setCurrentEditComment(undefined);
+    setShowCommentEditDialog(false);
+  };
+
+  const handleSaveEditComment = async () => {
+    const isValid = await commentForm.trigger();
+    if (!isValid) return;
+    const values = commentForm.getValues();
+    appendComment(values);
+
+    setCurrentEditComment(undefined);
+    setShowCommentEditDialog(false);
+  };
+
   return {
     language,
     currentData: data[language],
@@ -84,6 +130,14 @@ const useHook = ({ data }: HookProp) => {
     handleSaveAndSwitch: confirmSwitch,
     showLanguageChangeDialog,
     setShowLanguageChangeDialog,
+    showCommentEditDialog,
+    setShowCommentEditDialog,
+    handleAddComment,
+    handleCancelEditComment,
+    handleSaveEditComment,
+    currentEditComment,
+    commentFields,
+    commentForm,
   };
 };
 
