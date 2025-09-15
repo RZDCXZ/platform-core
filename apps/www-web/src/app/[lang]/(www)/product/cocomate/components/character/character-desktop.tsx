@@ -103,7 +103,7 @@ export function CharacterDesktop() {
             {t`一台 CocoMate，也是一把通往多元 IP 宇宙的万能钥匙`}
           </div>
         </div>
-        <div className="relative w-[200%] grow">
+        <div className="relative w-[150%] grow">
           <div
             className="relative z-20 size-full"
             ref={
@@ -160,7 +160,7 @@ export function CharacterDesktop() {
             style={{ scale, transformOrigin: "center" }}
             svg={nextButtonSvg}
           />
-          <div className="absolute left-1/2 top-[103%] flex -translate-x-1/2 items-center justify-center gap-[calc(var(--banner-scale)_*_6px)]">
+          <div className="absolute left-1/2 top-[110%] flex -translate-x-1/2 items-center justify-center gap-[calc(var(--banner-scale)_*_6px)]">
             {carouselData.map((_, index) => (
               <button
                 key={index}

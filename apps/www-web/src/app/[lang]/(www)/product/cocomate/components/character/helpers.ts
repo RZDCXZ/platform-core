@@ -45,15 +45,27 @@ const hotspots = calcHotspot();
 export function calcImageOpacity(index: number, progress: number): number {
   const hotspot = hotspots[index];
   const rate1 = 0.8 / (hotspots[0].highlightUpper - hotspots[0].middle);
-  const rate2 = 0.2 / (hotspots[0].end - hotspots[0].highlightUpper);
+  // const rate2 = 0.2 / (hotspots[0].end - hotspots[0].highlightUpper);
   if (progress === 0 || progress === 1) {
     return 1;
   }
-  if (progress < hotspot.highlightLower && progress >= hotspot.start) {
-    return (progress - hotspot.start) * rate2;
+  if (
+    progress < hotspot.highlightLower &&
+    progress >=
+      (index === 0
+        ? (hotspots.at(-1)?.highlightUpper ?? 0)
+        : hotspots[index - 1].highlightUpper)
+  ) {
+    return 0.2;
   }
-  if (progress < hotspot.end && progress >= hotspot.highlightUpper) {
-    return (hotspot.end - progress) * rate2;
+  if (
+    progress <
+      (index === hotspots.length - 1
+        ? hotspots[0].highlightLower
+        : hotspots[index + 1].highlightLower) &&
+    progress >= hotspot.highlightUpper
+  ) {
+    return 0.2;
   }
   if (
     progress < (hotspot.middle === 0 ? 1 : hotspot.middle) &&
