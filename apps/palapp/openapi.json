@@ -1,5 +1,5 @@
 {
-  "hash": "535571f73fa3c5dddef59d6a3fcf96125d1c20f9af1486a5e9e91e84107434d8",
+  "hash": "e1965a8663b324805109ffd81d8bbc29ff0b01f78e4fe176a0db320b381b77ca",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -2613,7 +2613,7 @@
           },
           {
             "name": "characterId",
-            "required": true,
+            "required": false,
             "in": "query",
             "description": "角色ID",
             "schema": {
@@ -7153,7 +7153,7 @@
           },
           {
             "name": "characterId",
-            "required": true,
+            "required": false,
             "in": "query",
             "description": "角色ID",
             "schema": {

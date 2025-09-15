@@ -207,24 +207,27 @@ describe("ChatTopic (e2e)", () => {
   });
 
   it("List chatTopics", async () => {
-    // 获取聊天主题列表 无characterId过滤
+    // 获取聊天主题列表 无characterId过滤（用户范围内的聊天主题）
     let listChatTopicsResp = await request(app.getHttpServer())
       .get("/chat-topics")
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
-      .expect(400);
+      .expect(200);
+    const userScopeChatTopicList = listChatTopicsResp.body;
+    expect(userScopeChatTopicList).toBeDefined();
+    expect(Array.isArray(userScopeChatTopicList)).toBe(true);
 
-    // 获取聊天主题列表 characterId=character.id过滤
+    // 获取聊天主题列表 characterId=character.id过滤（特定角色的聊天主题）
     listChatTopicsResp = await request(app.getHttpServer())
       .get(`/chat-topics?characterId=${character.id}`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200);
-    const chatTopicList = listChatTopicsResp.body;
-    expect(chatTopicList).toBeDefined();
-    expect(chatTopicList.length).toBe(1);
+    const characterScopeChatTopicList = listChatTopicsResp.body;
+    expect(characterScopeChatTopicList).toBeDefined();
+    expect(characterScopeChatTopicList.length).toBe(1);
   });
 
   it("Get chatTopic", async () => {

@@ -36,7 +36,8 @@ export class ChatTopicController {
     @Request() req: RequestWithPassport,
     @Res({ passthrough: true }) res: Response,
   ) {
-    const { list, count } = await this.chatTopicService.list(query);
+    const scope = req.user.ns.split("/")[0];
+    const { list, count } = await this.chatTopicService.list(query, scope);
     res.set({ "X-Total-Count": count.toString() });
     return list;
   }

@@ -343,7 +343,7 @@ export const playPodcast = <ThrowOnError extends boolean = true>(options: Option
 /**
  * List chatTopics
  */
-export const getChatTopics = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<GetChatTopicsData, ThrowOnError>) => {
+export const getChatTopics = <ThrowOnError extends boolean = true>(options?: OptionsLegacyParser<GetChatTopicsData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetChatTopicsResponse, GetChatTopicsError, ThrowOnError>({
         ...options,
         url: '/palapp/v1/chat-topics',
@@ -985,7 +985,7 @@ export const getUftLogFromBackup = <ThrowOnError extends boolean = true>(options
 /**
  * List podcasts
  */
-export const listPodcasts = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<ListPodcastsData, ThrowOnError>) => {
+export const listPodcasts = <ThrowOnError extends boolean = true>(options?: OptionsLegacyParser<ListPodcastsData, ThrowOnError>) => {
     return (options?.client ?? client).get<ListPodcastsResponse, ListPodcastsError, ThrowOnError>({
         ...options,
         url: '/palapp/v1/podcasts',

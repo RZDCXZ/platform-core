@@ -3544,7 +3544,7 @@ export type PlayPodcastResponse = (PalAppVirtualDevice);
 export type PlayPodcastError = unknown;
 
 export type GetChatTopicsData = {
-    query: {
+    query?: {
         /**
          * 是否查询总数
          */
@@ -3561,7 +3561,7 @@ export type GetChatTopicsData = {
         /**
          * 角色ID
          */
-        characterId: string;
+        characterId?: string;
         /**
          * 创建时间大于该时间
          */
@@ -4936,7 +4936,7 @@ export type GetUftLogFromBackupResponse = (PalAppUFTLog);
 export type GetUftLogFromBackupError = unknown;
 
 export type ListPodcastsData = {
-    query: {
+    query?: {
         /**
          * 是否查询总数
          */
@@ -4953,7 +4953,7 @@ export type ListPodcastsData = {
         /**
          * 角色ID
          */
-        characterId: string;
+        characterId?: string;
         /**
          * 创建时间大于该时间
          */
