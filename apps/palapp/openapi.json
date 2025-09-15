@@ -1,5 +1,5 @@
 {
-  "hash": "1fe0410822341aced9dd50edf000cc415eeec12da373436f5b0a83b5df3ea0e3",
+  "hash": "535571f73fa3c5dddef59d6a3fcf96125d1c20f9af1486a5e9e91e84107434d8",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -4745,7 +4745,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/PalAppPodWithMember"
+                    "$ref": "#/components/schemas/PalAppPod"
                   }
                 }
               }
@@ -4791,7 +4791,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PalAppPodWithMember"
+                  "$ref": "#/components/schemas/PalAppPod"
                 }
               }
             }
@@ -10406,6 +10406,24 @@
           "settings"
         ]
       },
+      "ApprovalStatus": {
+        "type": "string",
+        "description": "泡泡屋状态",
+        "enum": [
+          "PENDING",
+          "APPROVED",
+          "REJECTED"
+        ]
+      },
+      "MemberStatus": {
+        "type": "string",
+        "description": "成员状态",
+        "enum": [
+          "PENDING_JOIN",
+          "JOINED",
+          "NOT_JOINED"
+        ]
+      },
       "PalAppPod": {
         "type": "object",
         "properties": {
@@ -10434,137 +10452,6 @@
               "type": "string"
             }
           },
-          "type": {
-            "$ref": "#/components/schemas/PodType"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
-          "owner": {
-            "description": "拥有者 ID",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PalAppVirtualDevice"
-              }
-            ]
-          },
-          "settings": {
-            "description": "泡泡屋设置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PalAppPodSetting"
-              }
-            ]
-          }
-        },
-        "required": [
-          "digitalId",
-          "title",
-          "memberCount",
-          "type",
-          "id",
-          "owner",
-          "settings"
-        ]
-      },
-      "ListPodsType": {
-        "type": "string",
-        "enum": [
-          "JOINED",
-          "INVITED",
-          "REQUESTED"
-        ]
-      },
-      "ApprovalStatus": {
-        "type": "string",
-        "description": "泡泡屋状态",
-        "enum": [
-          "PENDING",
-          "APPROVED",
-          "REJECTED"
-        ]
-      },
-      "MemberStatus": {
-        "type": "string",
-        "description": "成员状态",
-        "enum": [
-          "PENDING_JOIN",
-          "JOINED",
-          "NOT_JOINED"
-        ]
-      },
-      "PalAppPodWithMember": {
-        "type": "object",
-        "properties": {
-          "digitalId": {
-            "type": "string",
-            "description": "泡泡屋编号"
-          },
-          "title": {
-            "type": "string",
-            "description": "泡泡屋名称"
-          },
-          "memberCount": {
-            "type": "number",
-            "description": "已加入的成员数量",
-            "minimum": 1,
-            "default": 1
-          },
-          "memberThumbnail": {
-            "description": "存储当前泡泡屋内按照加入顺序的前9个人的头像地址",
-            "example": [
-              "https://xxx",
-              "https://xxxx"
-            ],
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "type": {
-            "$ref": "#/components/schemas/PodType"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
           "userStatus": {
             "$ref": "#/components/schemas/ApprovalStatus"
           },
@@ -10584,6 +10471,36 @@
             "type": "string",
             "description": "拒绝时间"
           },
+          "sendAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "发送时间"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PodType"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
           "owner": {
             "description": "拥有者 ID",
             "allOf": [
@@ -10605,13 +10522,21 @@
           "digitalId",
           "title",
           "memberCount",
-          "type",
-          "id",
           "userStatus",
           "podStatus",
           "status",
+          "type",
+          "id",
           "owner",
           "settings"
+        ]
+      },
+      "ListPodsType": {
+        "type": "string",
+        "enum": [
+          "JOINED",
+          "INVITED",
+          "REQUESTED"
         ]
       },
       "MemberRole": {

@@ -1496,6 +1496,21 @@ export type PalAppPod = {
      * 存储当前泡泡屋内按照加入顺序的前9个人的头像地址
      */
     memberThumbnail?: Array<(string)>;
+    userStatus: ApprovalStatus;
+    podStatus: ApprovalStatus;
+    status: MemberStatus;
+    /**
+     * 接收时间
+     */
+    joinAt?: Date;
+    /**
+     * 拒绝时间
+     */
+    rejectAt?: Date;
+    /**
+     * 发送时间
+     */
+    sendAt?: Date;
     type: PodType;
     /**
      * Entity id
@@ -1635,65 +1650,6 @@ export type PalAppPodSetting = {
      */
     requireApproval: boolean;
     openTime?: PalAppDateTimeRange;
-};
-
-export type PalAppPodWithMember = {
-    /**
-     * 泡泡屋编号
-     */
-    digitalId: string;
-    /**
-     * 泡泡屋名称
-     */
-    title: string;
-    /**
-     * 已加入的成员数量
-     */
-    memberCount: number;
-    /**
-     * 存储当前泡泡屋内按照加入顺序的前9个人的头像地址
-     */
-    memberThumbnail?: Array<(string)>;
-    type: PodType;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    userStatus: ApprovalStatus;
-    podStatus: ApprovalStatus;
-    status: MemberStatus;
-    /**
-     * 接收时间
-     */
-    joinAt?: Date;
-    /**
-     * 拒绝时间
-     */
-    rejectAt?: Date;
-    /**
-     * 拥有者 ID
-     */
-    owner: (PalAppVirtualDevice);
-    /**
-     * 泡泡屋设置
-     */
-    settings: (PalAppPodSetting);
 };
 
 export type PalAppPointBalanceChange = {
@@ -4345,7 +4301,7 @@ export type ListPodsData = {
     };
 };
 
-export type ListPodsResponse = (Array<PalAppPodWithMember>);
+export type ListPodsResponse = (Array<PalAppPod>);
 
 export type ListPodsError = unknown;
 
@@ -4356,7 +4312,7 @@ export type GetPodData = {
     };
 };
 
-export type GetPodResponse = (PalAppPodWithMember);
+export type GetPodResponse = (PalAppPod);
 
 export type GetPodError = unknown;
 
@@ -5678,6 +5634,15 @@ export type CreatePodResponseTransformer = (data: any) => Promise<CreatePodRespo
 export type PalAppPodModelResponseTransformer = (data: any) => PalAppPod;
 
 export const PalAppPodModelResponseTransformer: PalAppPodModelResponseTransformer = data => {
+    if (data?.joinAt) {
+        data.joinAt = new Date(data.joinAt);
+    }
+    if (data?.rejectAt) {
+        data.rejectAt = new Date(data.rejectAt);
+    }
+    if (data?.sendAt) {
+        data.sendAt = new Date(data.sendAt);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
@@ -5694,27 +5659,9 @@ export const CreatePodResponseTransformer: CreatePodResponseTransformer = async 
 
 export type ListPodsResponseTransformer = (data: any) => Promise<ListPodsResponse>;
 
-export type PalAppPodWithMemberModelResponseTransformer = (data: any) => PalAppPodWithMember;
-
-export const PalAppPodWithMemberModelResponseTransformer: PalAppPodWithMemberModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.joinAt) {
-        data.joinAt = new Date(data.joinAt);
-    }
-    if (data?.rejectAt) {
-        data.rejectAt = new Date(data.rejectAt);
-    }
-    return data;
-};
-
 export const ListPodsResponseTransformer: ListPodsResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
-        data.forEach(PalAppPodWithMemberModelResponseTransformer);
+        data.forEach(PalAppPodModelResponseTransformer);
     }
     return data;
 };
@@ -5722,7 +5669,7 @@ export const ListPodsResponseTransformer: ListPodsResponseTransformer = async (d
 export type GetPodResponseTransformer = (data: any) => Promise<GetPodResponse>;
 
 export const GetPodResponseTransformer: GetPodResponseTransformer = async (data) => {
-    PalAppPodWithMemberModelResponseTransformer(data);
+    PalAppPodModelResponseTransformer(data);
     return data;
 };
 

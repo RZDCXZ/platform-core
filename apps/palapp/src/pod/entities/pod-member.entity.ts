@@ -1,14 +1,14 @@
 import {
-  PodMember as PodMemberType,
   ApprovalStatus as ApprovalStatusType,
-  MemberStatus as MemberStatusType,
   MemberRole as MemberRoleType,
+  MemberStatus as MemberStatusType,
+  PodMember as PodMemberType,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
 import {
   ApprovalStatus as ApprovalStatusEnum,
-  MemberStatus as MemberStatusEnum,
   MemberRole as MemberRoleEnum,
+  MemberStatus as MemberStatusEnum,
 } from "@repo/shared-module/pod/entities/enums";
 import { PodMemberDoc as PodMemberBaseDoc } from "@repo/shared-module/pod/entities/pod-member.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
@@ -19,7 +19,7 @@ import { PalAppVirtualDevice } from "src/virtual-device/entities/virtual-device.
 
 import { PalAppPod } from "./pod.entity";
 
-export { ApprovalStatusEnum, MemberStatusEnum, MemberRoleEnum };
+export { ApprovalStatusEnum, MemberRoleEnum, MemberStatusEnum };
 
 export class PalAppPodMemberDoc extends OmitType(PodMemberBaseDoc, [
   "userStatus",
@@ -112,9 +112,8 @@ export class PalAppPodMember extends IntersectionType(
     palAppPodMember.createAt = podMember.createAt;
     palAppPodMember.createBy = podMember.createBy;
     palAppPodMember.id = podMember.id;
-    palAppPodMember.pod = podMember.pod
-      ? PalAppPod.transToInstance(podMember.pod)
-      : undefined;
+    palAppPodMember.pod = PalAppPod.transToInstance(podMember);
+
     palAppPodMember.virtualDevice = podMember.virtualDevice
       ? PalAppVirtualDevice.transToInstance(podMember.virtualDevice)
       : undefined;

@@ -34,7 +34,6 @@ import { PalAppSwitchToPodChatModeDto } from "./dto/switch-to-pod-chat-mode.dto"
 import { PalAppUpdatePodMemberAliasDto } from "./dto/update-pod-member-alias.dto";
 import { PalAppUpdatePodDto } from "./dto/update-pod.dto";
 import { PalAppPodMember } from "./entities/pod-member.entity";
-import { PalAppPodWithMember } from "./entities/pod-with-member.entity";
 import { PalAppPod } from "./entities/pod.entity";
 import { PodOwnershipGuard } from "./pod-ownership.guard";
 import { PodService } from "./pod.service";
@@ -68,7 +67,7 @@ export class PodController {
   @ApiOperation({ operationId: "listPods" })
   @ApiOkResponse({
     description: "The pods have been successfully retrieved.",
-    type: [PalAppPodWithMember],
+    type: [PalAppPod],
   })
   @Get("pods")
   async list(
@@ -90,7 +89,7 @@ export class PodController {
   @ApiOperation({ operationId: "getPod" })
   @ApiOkResponse({
     description: "The pod has been successfully retrieved.",
-    type: PalAppPodWithMember,
+    type: PalAppPod,
   })
   @Get("pods/:searchCriteria")
   getDetail(
