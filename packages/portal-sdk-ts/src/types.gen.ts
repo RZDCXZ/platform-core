@@ -59,6 +59,7 @@ export type AudioTrackMetadata = {
 };
 
 export type CreateDigitalContentDraftDto = {
+    status?: DigitalContentDraftStatus;
     type: DigitalContentDraftType;
     /**
      * 数字内容名称
@@ -270,7 +271,7 @@ export type DigitalContentDraft = {
 /**
  * 状态
  */
-export type DigitalContentDraftStatus = 'PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED';
+export type DigitalContentDraftStatus = 'PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED' | 'STORED';
 
 /**
  * 类型
@@ -1823,7 +1824,7 @@ export type ListDigitalContentDraftData = {
         /**
          * 状态筛选，支持多个值。格式: status[]=PENDING&status[]=ASSIGNED 或 status=ASSIGNED
          */
-        status?: Array<('PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED' | 'EMTPY')>;
+        status?: Array<('PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED' | 'STORED' | 'EMTPY')>;
         /**
          * 数字内容名称
          */

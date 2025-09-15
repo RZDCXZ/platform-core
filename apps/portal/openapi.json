@@ -1,5 +1,5 @@
 {
-  "hash": "7ea1eb353f8432c1f4f8665b80ec830b58e4bddfe228039560a87bea254e753a",
+  "hash": "2903949659b5bd739067f51f5118122b95a96ca293e918a6e7f5bbb04653a4ea",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -2429,6 +2429,7 @@
                   "ASSIGNED",
                   "REJECTED",
                   "APPROVED",
+                  "STORED",
                   "EMTPY"
                 ]
               }
@@ -4336,6 +4337,17 @@
           }
         }
       },
+      "DigitalContentDraftStatus": {
+        "type": "string",
+        "description": "状态",
+        "enum": [
+          "PENDING",
+          "ASSIGNED",
+          "REJECTED",
+          "APPROVED",
+          "STORED"
+        ]
+      },
       "DigitalContentDraftType": {
         "type": "string",
         "description": "类型",
@@ -4391,6 +4403,9 @@
       "CreateDigitalContentDraftDto": {
         "type": "object",
         "properties": {
+          "status": {
+            "$ref": "#/components/schemas/DigitalContentDraftStatus"
+          },
           "type": {
             "$ref": "#/components/schemas/DigitalContentDraftType"
           },
@@ -4414,16 +4429,6 @@
         "required": [
           "type",
           "url"
-        ]
-      },
-      "DigitalContentDraftStatus": {
-        "type": "string",
-        "description": "状态",
-        "enum": [
-          "PENDING",
-          "ASSIGNED",
-          "REJECTED",
-          "APPROVED"
         ]
       },
       "DigitalContentDraft": {
