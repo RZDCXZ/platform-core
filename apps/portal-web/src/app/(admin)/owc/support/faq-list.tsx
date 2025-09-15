@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
 import { FaqFormDialog } from "./faq-form-dialog";
+import { SortList } from "./sort-list";
 import { useSupport } from "./use-support";
 
 export function FaqList() {
@@ -14,6 +15,7 @@ export function FaqList() {
     selectSection,
     isLoading,
     createSection,
+    setSections,
   } = useSupport();
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
@@ -32,28 +34,20 @@ export function FaqList() {
 
       {/* 分类列表 */}
       <div className="flex-1 overflow-auto">
-        <div>
-          {sections.map((section, index) => (
-            <Button
-              key={index}
-              type="button"
-              onClick={() => selectSection(section)}
-              variant="ghost"
-              className={`h-8 w-full justify-start px-2 py-1.5 font-normal ${
-                currentSection === section ? "bg-sidebar-accent" : ""
-              }`}
-              disabled={isLoading}
-            >
-              <span className="truncate">{section.title}</span>
-            </Button>
-          ))}
-
-          {sections.length === 0 && (
-            <div className="text-muted-foreground flex items-center justify-center py-8">
-              <span className="text-sm">暂无分类</span>
-            </div>
-          )}
-        </div>
+        {sections.length === 0 ? (
+          <div className="text-muted-foreground flex items-center justify-center py-8">
+            <span className="text-sm">暂无分类</span>
+          </div>
+        ) : (
+          <SortList
+            items={sections}
+            onItemsChange={setSections}
+            currentItem={currentSection}
+            onSelectItem={selectSection}
+            isLoading={isLoading}
+            dragId="sections"
+          />
+        )}
       </div>
 
       <FaqFormDialog

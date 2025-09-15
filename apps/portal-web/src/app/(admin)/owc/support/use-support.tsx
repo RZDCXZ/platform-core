@@ -272,6 +272,7 @@ const useHook = ({ data }: HookProp) => {
   return {
     language,
     sections,
+    setSections,
     currentSection,
     isContentChanged,
     isLoading,
