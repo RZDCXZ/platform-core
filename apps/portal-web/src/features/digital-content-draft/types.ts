@@ -7,7 +7,8 @@ export type DigitalContentDraftStatus =
   | "PENDING"
   | "ASSIGNED"
   | "REJECTED"
-  | "APPROVED";
+  | "APPROVED"
+  | "STORED";
 /**
  * 类型
  */
