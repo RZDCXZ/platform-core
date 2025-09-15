@@ -26,7 +26,7 @@ async function EditNamespacePage(props: { params: Promise<{ id: string }> }) {
     notFound();
   }
 
-  const { data: myInfo } = await getMyInfo();
+  const myInfo = await getMyInfo();
   if (!myInfo) {
     return notFound();
   }
