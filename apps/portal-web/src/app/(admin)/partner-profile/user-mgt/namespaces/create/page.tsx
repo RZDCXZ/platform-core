@@ -19,7 +19,7 @@ async function CreateNamespacePage(props: {
   if (!searchParams.parent) {
     return notFound();
   }
-  const { data: myInfo } = await getMyInfo();
+  const myInfo = await getMyInfo();
   if (!myInfo) {
     return notFound();
   }
