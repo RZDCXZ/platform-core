@@ -92,7 +92,16 @@ export function SortList<T>({
         return false;
       }
       const sourceData = source.data as { itemId: string };
-      const targetData = target.data as { itemId: string; closestEdge: string };
+      const targetData = target.data as {
+        itemId: string;
+        closestEdge: string;
+        shouldShowIndicator?: boolean;
+      };
+
+      // 检查是否应该显示指示线，如果不显示则不更新数据
+      if (targetData.shouldShowIndicator === false) {
+        return false;
+      }
 
       // 使用索引作为唯一标识符，避免相同title导致的查找问题
       const startIndex = parseInt(sourceData.itemId as string, 10);

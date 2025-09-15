@@ -68,17 +68,20 @@ export interface TItemData extends Record<string | symbol, unknown> {
   [itemDataKey]: true;
   itemId: string;
   dragId?: string;
+  shouldShowIndicator?: boolean;
 }
 
 export function getItemData<T>(
   data: T & { index: number },
   dragId?: string,
+  shouldShowIndicator?: boolean,
 ): TItemData {
   return {
     [itemDataKey]: true,
     itemId: data.index.toString(),
     index: data.index,
     dragId,
+    shouldShowIndicator,
   };
 }
 
@@ -154,8 +157,25 @@ export function SortListItem<T>({
           return isItemData(source.data) &&
             (source.data as TItemData).dragId === dragId;
         },
-        getData({ input }) {
-          const data = getItemData(item, dragId);
+        getData({ input, source }) {
+          const closestEdge = extractClosestEdge(
+            attachClosestEdge({}, {
+              element,
+              input,
+              allowedEdges: ["top", "bottom"],
+            })
+          );
+          const sourceIndex = Number(source.data?.index);
+
+          const isItemBeforeSource = index < sourceIndex;
+          const isItemAfterSource = index > sourceIndex;
+
+          const shouldShowIndicator = !(
+            (isItemBeforeSource && closestEdge === "bottom") ||
+            (isItemAfterSource && closestEdge === "top")
+          );
+
+          const data = getItemData(item, dragId, shouldShowIndicator);
           return attachClosestEdge(data, {
             element,
             input,
@@ -207,10 +227,8 @@ export function SortListItem<T>({
         </div>
       </div>
       {state.type === "is-dragging-over" && state.closestEdge ? (
-        <div className={`absolute left-0 right-0 z-10 ${state.closestEdge === "top" ? "-top-1" : "top-full"}`}>
-          <div className="relative left-[6px] right-0">
-            <DropIndicator edge={state.closestEdge} gap="0px" />
-          </div>
+        <div className={`absolute left-[6px] right-0 z-10 ${state.closestEdge === "top" ? "-top-1" : "top-full"}`}>
+          <DropIndicator edge={state.closestEdge} gap="0px" />
         </div>
       ) : null}
     </div>
