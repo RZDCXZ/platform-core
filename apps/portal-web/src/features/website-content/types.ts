@@ -77,6 +77,7 @@ export type CocomatePage = {
   updateBy?: string;
   hero?: Cocomate;
   langCode: string;
+  status: WebsiteContentStatus;
 };
 
 export type UserAgreementPage = {

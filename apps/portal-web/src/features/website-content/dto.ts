@@ -113,6 +113,7 @@ export function toCocomatePage(data: BaseCocomatePage): CocomatePage {
     id: data.id,
     hero: data.hero,
     langCode: data.langCode,
+    status: data.status,
     createAt: data.createAt,
     updateAt: data.updateAt,
     createBy: data.createBy,

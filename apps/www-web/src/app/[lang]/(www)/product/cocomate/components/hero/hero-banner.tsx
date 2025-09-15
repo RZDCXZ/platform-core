@@ -1,11 +1,16 @@
 import { HeroDesktop } from "./hero-desktop";
 import { HeroMobile } from "./hero-mobile";
 
-export function HeroBanner() {
+interface ComponentProps {
+  lang: string;
+  videoUrl?: string;
+}
+
+export function HeroBanner({ lang, videoUrl }: ComponentProps) {
   return (
     <>
-      <HeroDesktop />
-      <HeroMobile />
+      <HeroDesktop lang={lang} videoUrl={videoUrl} />
+      <HeroMobile lang={lang} videoUrl={videoUrl} />
     </>
   );
 }

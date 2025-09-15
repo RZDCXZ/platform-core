@@ -7,11 +7,19 @@ import MagicWords from "src/components/magic-words";
 import { VideoDialog } from "src/components/video-dialog";
 import { useShopDialog } from "src/contexts";
 
-export function HeroDesktop() {
+interface ComponentProps {
+  lang: string;
+  videoUrl?: string;
+}
+
+export function HeroDesktop({ videoUrl }: ComponentProps) {
   const { setIsShow } = useShopDialog();
   const cocomateUrl = "/assets/cocomate/cocomate.png";
-  const videoUrl =
-    "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4";
+  let defaultVideoUrl = videoUrl;
+  if (!defaultVideoUrl) {
+    defaultVideoUrl =
+      "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4";
+  }
 
   return (
     <div className="hidden w-full bg-[#F0FAFF] sm:block">
@@ -38,7 +46,7 @@ export function HeroDesktop() {
             </div>
           </div>
           <div className="flex flex-row justify-between gap-[min(0.83vw,16px)]">
-            <VideoDialog url={videoUrl}>
+            <VideoDialog url={defaultVideoUrl || ""}>
               <div className="flex h-[min(4.17vw,80px)] min-w-[min(13.75vw,264px)] cursor-pointer flex-nowrap items-center justify-center gap-[min(0.34vw,6.5px)] text-nowrap rounded-full bg-black px-[1em] text-[min(1.67vw,32px)] font-bold text-white hover:text-[#2cade4] active:text-[#2cade4]">
                 {t`查看视频`}
                 <PlayCircleIcon className="h-[min(2.08vw,40px)]" />

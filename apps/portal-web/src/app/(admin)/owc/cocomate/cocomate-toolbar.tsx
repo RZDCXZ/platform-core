@@ -43,12 +43,28 @@ export function CocomateToolbar() {
     handleSave(values, handleSaveAndSwitch),
   );
 
+  const handlePublish = async (values: CocomatePageSchemaType) => {
+    const result = await upsertCocomatePageAction(language, {
+      hero: { videoUrl: values.videoUrl || "" },
+      publish: true,
+    });
+    if (result.success) {
+      toast.success("「Cocomate产品详情」发布成功！");
+      reset(values);
+    } else {
+      toast.error(result.message || "发布失败");
+    }
+    return result;
+  };
+  const onPublish = handleSubmit((values) => handlePublish(values));
+
   return (
     <>
       <OWCToolbar
         language={language}
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
+        onPublish={onPublish}
       />
 
       <LanguageSwitchDialog
