@@ -1,25 +1,31 @@
-import { SupportContent, SupportContentWithMobile } from "./support-content";
-import { SupportTitle, SupportTitleWithMobile } from "./support-title";
+import { SupportContentWithDesktop } from "./support-content/desktop-content";
+import { SupportContentWithMobile } from "./support-content/mobile-content";
+import { SupportTitleWithDesktop } from "./support-title/desktop-title";
+import { SupportTitleWithMobile } from "./support-title/mobile-title";
 
-import type { FaqSection } from "src/features/pms";
+import type { FaqSection } from "src/features/support";
 
 interface ComponentProps {
   lang: string;
   dict: any;
-  supportData: FaqSection[];
+  supportContent?: FaqSection[];
 }
 
 export default function SupportBanner({
   lang,
   dict,
-  supportData,
+  supportContent,
 }: ComponentProps) {
   return (
     <div className="custom-em flex w-full justify-center text-[20px]">
       <div className="customDesktop:contents hidden">
         <div className="flex size-full flex-col items-center justify-center">
-          <SupportTitle dict={dict} lang={lang} />
-          <SupportContent dict={dict} lang={lang} supportData={supportData} />
+          <SupportTitleWithDesktop dict={dict} lang={lang} />
+          <SupportContentWithDesktop
+            dict={dict}
+            lang={lang}
+            supportContent={supportContent}
+          />
         </div>
       </div>
 
@@ -27,9 +33,9 @@ export default function SupportBanner({
         <div className="flex size-full flex-col items-center justify-center">
           <SupportTitleWithMobile dict={dict} lang={lang} />
           <SupportContentWithMobile
-            dict={dict}
+            dict={dict as any}
             lang={lang}
-            supportData={supportData}
+            supportContent={supportContent}
           />
         </div>
       </div>

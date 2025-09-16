@@ -79,16 +79,6 @@ export const getProductDetailContent = async (
   return res.data;
 };
 
-export const getFaqContent = async (lang: string) => {
-  const res = await pms.getFaqContent({ path: { langCode: lang } });
-
-  if (res.response.status !== 200) {
-    throw new Error("Failed to get faq data");
-  }
-
-  return res.data;
-};
-
 export const getUserAgreementContent = async (lang: string) => {
   const res = await pms.getUserAgreementContent({ path: { langCode: lang } });
 

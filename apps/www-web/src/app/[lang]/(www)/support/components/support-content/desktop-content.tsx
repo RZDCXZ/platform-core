@@ -2,15 +2,14 @@
 
 import { Disclosure, Transition } from "@headlessui/react";
 import { MinusIcon, PlusIcon } from "@heroicons/react/24/outline";
-import { ChevronDownIcon } from "@heroicons/react/24/solid";
 
 import type { CSSProperties } from "react";
-import type { FaqItem, FaqSection } from "src/features/pms";
+import type { FaqItem, FaqSection } from "src/features/support";
 
 interface ComponentProps {
   lang: string;
   dict: any;
-  supportData: FaqSection[];
+  supportContent?: FaqSection[];
 }
 
 function FaqContainer({
@@ -85,69 +84,11 @@ function FaqContainer({
   );
 }
 
-function FaqContainerWithMobile({
+export function SupportContentWithDesktop({
   lang,
-  title,
-  faqs,
-  style,
-}: {
-  lang: string;
-  title: string;
-  faqs: FaqItem[];
-  style: CSSProperties;
-}) {
-  return (
-    <Disclosure
-      as="div"
-      className="animate__animated animate__fadeInUp relative z-[40] mt-2 w-full rounded-[1em] bg-[#F9F9F9] p-6"
-      style={style}
-    >
-      {({ open }) => (
-        <>
-          <Disclosure.Button className="group flex w-full items-center justify-between">
-            <span className="w-4/5 text-left text-[0.9em] font-bold leading-[1.3em]">
-              {title}
-            </span>
-            <ChevronDownIcon className={`size-5 ${open && "rotate-180"}`} />
-          </Disclosure.Button>
-          <Transition
-            enter="transition duration-100 ease-out"
-            enterFrom="transform scale-y-0 opacity-0"
-            enterTo="transform scale-y-100 opacity-100"
-            leave="transition duration-75 ease-out"
-            leaveFrom="transform scale-y-100 opacity-100"
-            leaveTo="transform scale-y-0 opacity-0"
-          >
-            <Disclosure.Panel className="mt-5">
-              {faqs.map((faq, index) => (
-                <div key={`${index + 1}`}>
-                  <div className="flex items-center justify-start text-[#2CADE4]">
-                    <div className="size-2 rounded-full bg-[#2CADE4]" />
-                    <div className="w-2" />
-                    <div className="text-[0.7em] font-semibold leading-[1.5em]">
-                      {faq.question}
-                    </div>
-                  </div>
-                  <div className="h-2" />
-                  <div>
-                    <pre
-                      className={`${lang === "en" ? "font-poppins" : "font-sans"} w-full text-wrap text-[0.7em] font-normal leading-[1.5em]`}
-                    >
-                      {faq.answer}
-                    </pre>
-                    {index < faqs.length && <div className="h-4" />}
-                  </div>
-                </div>
-              ))}
-            </Disclosure.Panel>
-          </Transition>
-        </>
-      )}
-    </Disclosure>
-  );
-}
-
-export function SupportContent({ lang, dict, supportData }: ComponentProps) {
+  dict,
+  supportContent
+}: ComponentProps) {
   return (
     <div className="flex w-full items-center justify-center bg-white text-black">
       <div className="flex w-[32em] flex-col items-center justify-center">
@@ -159,14 +100,12 @@ export function SupportContent({ lang, dict, supportData }: ComponentProps) {
           {dict["Support faqs"]}
         </div>
         <div className="h-2" />
-        {supportData.map((faqs, index) => (
+        {supportContent?.map((faqs, index) => (
           <FaqContainer
-
             faqs={faqs.items!}
             key={faqs.title}
             lang={lang}
             style={{ animationDelay: `${1000 + (index + 1) * 500}ms` }}
-
             title={faqs.title!}
           />
         ))}
@@ -176,23 +115,3 @@ export function SupportContent({ lang, dict, supportData }: ComponentProps) {
   );
 }
 
-export function SupportContentWithMobile({
-  lang,
-  supportData,
-}: ComponentProps) {
-  return (
-    <div className="relative z-[35] flex w-[19.2em] flex-col items-center justify-center bg-white pb-8 text-black">
-      {supportData.map((faqs, index) => (
-        <FaqContainerWithMobile
-
-          faqs={faqs.items!}
-          key={faqs.title}
-          lang={lang}
-          style={{ animationDelay: `${1000 + (index + 1) * 500}ms` }}
-
-          title={faqs.title!}
-        />
-      ))}
-    </div>
-  );
-}
