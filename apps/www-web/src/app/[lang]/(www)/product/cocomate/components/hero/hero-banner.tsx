@@ -1,16 +1,16 @@
+import { CocomateHero } from "src/features/product/cocomate/type";
 import { HeroDesktop } from "./hero-desktop";
 import { HeroMobile } from "./hero-mobile";
 
-interface ComponentProps {
-  lang: string;
-  videoUrl?: string;
+interface HeroBannerProps {
+  hero?: CocomateHero;
 }
 
-export function HeroBanner({ lang, videoUrl }: ComponentProps) {
+export function HeroBanner({ hero }: HeroBannerProps) {
   return (
     <>
-      <HeroDesktop lang={lang} videoUrl={videoUrl} />
-      <HeroMobile lang={lang} videoUrl={videoUrl} />
+      <HeroDesktop hero={hero} />
+      <HeroMobile hero={hero} />
     </>
   );
 }

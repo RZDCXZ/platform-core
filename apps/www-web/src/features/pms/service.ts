@@ -98,17 +98,3 @@ export const getUserAgreementContent = async (lang: string) => {
 
   return res.data;
 };
-
-export const getCocomateContent = async (
-  lang: string,
-) => {
-  const res = await pms.getCocomateContent({
-    path: { langCode: lang },
-  });
-
-  if (res.response.status !== 200) {
-    throw new Error("Failed to get cocomate detail data");
-  }
-
-  return res.data;
-};

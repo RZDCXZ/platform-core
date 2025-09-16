@@ -6,21 +6,13 @@ import Image from "next/image";
 import MagicWords from "src/components/magic-words";
 import { VideoDialog } from "src/components/video-dialog";
 import { useShopDialog } from "src/contexts";
-
-interface ComponentProps {
-  lang: string;
-  videoUrl?: string;
+import { CocomateHero } from "src/features/product/cocomate/type";
+interface HeroBannerProps {
+  hero?: CocomateHero;
 }
-
-export function HeroMobile({ videoUrl }: ComponentProps) {
+export function HeroMobile({ hero }: HeroBannerProps) {
   const { setIsShow } = useShopDialog();
   const cocomateUrl = "/assets/cocomate/cocomate.png";
-  let defaultVideoUrl = videoUrl;
-  if (!defaultVideoUrl) {
-    defaultVideoUrl =
-      "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4";
-  }
-
   return (
     <div className="flex h-[min(187.21vw,805px)] w-full flex-col items-center justify-center bg-[url('/assets/cocomate/hero-mobile-bg.png')] bg-cover bg-center bg-no-repeat pt-[min(112.79vw,485px)] sm:hidden">
       <Image
@@ -43,7 +35,7 @@ export function HeroMobile({ videoUrl }: ComponentProps) {
         />
       </div>
       <div className="flex flex-row justify-between gap-[min(1.86vw,8px)]">
-        <VideoDialog url={defaultVideoUrl || ""}>
+        <VideoDialog url={hero?.videoUrl || ""}>
           <div className="flex h-[min(13.02vw,56px)] min-w-[min(42.56vw,183px)] cursor-pointer flex-nowrap items-center justify-center gap-[min(0.93vw,4px)] text-nowrap rounded-full bg-black px-[1em] text-[min(4.65vw,20px)] font-bold text-white hover:text-[#2cade4] active:text-[#2cade4]">
             {t`观看视频`}
             <PlayCircleIcon className="h-[min(6.51vw,28px)]" />

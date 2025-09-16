@@ -1,6 +1,5 @@
-import { mergeObject } from "@repo/ts-utils/object";
 import { Header } from "src/components/header";
-import { getCocomateData } from "./action";
+import { getCocomateContent } from "src/features/product/cocomate";
 import { ApplicationBanner } from "./components/application";
 import { CertificationBanner } from "./components/certification";
 import { CharacterBanner } from "./components/character";
@@ -23,24 +22,11 @@ export default async function Page(props: ComponentProps) {
 
   const { lang } = params;
 
-  const cocomatePrimary = await getCocomateData(lang);
-  const cocomateSecondary = await getCocomateData(
-    lang === "zh" ? "en" : "zh",
-  );
-  const cocomateDefault = {
-    hero: {
-      videoUrl: "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4",
-    },
-  };
-  const mergeCocomate = mergeObject(
-    cocomateDefault,
-    cocomateSecondary,
-    cocomatePrimary,
-  );
+  const cocomateContent = await getCocomateContent(lang);
   return (
     <div>
       <Header initTextWhite={false} lang={lang} />
-      <HeroBanner lang={lang} videoUrl={mergeCocomate.hero.videoUrl} />
+      <HeroBanner hero={cocomateContent?.hero} />
       <CharacterBanner />
       <ChatBanner lang={lang} />
       <NetworkBanner lang={lang} />
