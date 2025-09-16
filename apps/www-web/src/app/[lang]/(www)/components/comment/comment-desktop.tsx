@@ -10,11 +10,9 @@ import {
 } from "src/components/carousel";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
+import { HomeComment } from "src/features/home";
 import useOnScreen from "src/hooks/use-on-screen";
 import { LANGUAGES, useLang } from "src/lib/i18n";
-import { getCardData } from "./comment-data";
-
-import type { HomeComment } from "src/features/pms";
 
 function CommentCard({
   content,
@@ -69,11 +67,7 @@ function CommentCard({
   );
 }
 
-export function HomeCommentWithWeb({
-  comments,
-}: {
-  comments?: HomeComment[];
-}) {
+export function HomeCommentWithWeb({ comments }: { comments?: HomeComment[] }) {
   const lang = useLang();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
@@ -113,10 +107,6 @@ export function HomeCommentWithWeb({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 历史遗留问题
   }, [emblaApi]);
-
-  if (!comments?.length) {
-    comments = getCardData(lang);
-  }
 
   return (
     <div
@@ -205,16 +195,16 @@ export function HomeCommentWithWeb({
             >
               {comments
                 ? comments.map((item, index) =>
-                  CommentCard({
-                    type: item.type,
-                    name: item.name,
-                    content: item.content,
-                    imageUrl: item.imageUrl,
-                    imageCircle: item.imageCircle,
-                    index,
-                    selected: index === selectedIndex,
-                  }),
-                )
+                    CommentCard({
+                      type: item.type,
+                      name: item.name,
+                      content: item.content,
+                      imageUrl: item.imageUrl,
+                      imageCircle: item.imageCircle,
+                      index,
+                      selected: index === selectedIndex,
+                    }),
+                  )
                 : null}
             </div>
           </div>

@@ -7,14 +7,13 @@ import { useDotButton } from "src/components/carousel";
 import MagicWords from "src/components/magic-words";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 
-interface HomeFeatureWithMobileProps {
+interface HomeFeatureMobileProps {
   imageUrls?: string[];
 }
 
-export function HomeFeatureWithMobile({
-  imageUrls,
-}: HomeFeatureWithMobileProps) {
+export function HomeFeatureMobile({ imageUrls }: HomeFeatureMobileProps) {
   const lang = useLang();
+
   const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, align: "center" },
     [Autoplay({ playOnInit: true, delay: 3000 })],

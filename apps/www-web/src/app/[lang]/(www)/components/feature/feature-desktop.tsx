@@ -11,14 +11,13 @@ import { useShopDialog, useWindowSizeContext } from "src/contexts";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 import { FeatureCard } from "./feature-card";
 
-interface HomeFeatureWithWebProps {
+interface HomeFeatureDesktopProps {
   imageUrls?: string[];
 }
 
-export function HomeFeatureWithWeb({
-  imageUrls,
-}: HomeFeatureWithWebProps) {
+export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
   const lang = useLang();
+
   const { scale } = useWindowSizeContext();
   const { setIsShow: setShopDialogShow } = useShopDialog();
   const [lastHeight, setLastHeight] = useState(860);
@@ -26,7 +25,8 @@ export function HomeFeatureWithWeb({
     setLastHeight(860 * (scale || 1));
   }, [scale]);
   return (
-    <div className="customDesktop:block hidden mt-[180px]"
+    <div
+      className="customDesktop:block mt-[180px] hidden"
       style={{ height: `calc(${lastHeight}px)` }}
     >
       <div className="size-full overflow-x-hidden">
@@ -96,7 +96,7 @@ export function HomeFeatureWithWeb({
                   </div>
                 </div>
               </div>
-              <div className="group h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px] relative">
+              <div className="group relative h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px]">
                 <Image
                   alt="bg1"
                   className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
@@ -105,7 +105,8 @@ export function HomeFeatureWithWeb({
                   width={384}
                 />
                 <MouseMoveImageContainer
-                  onClick={() => setShopDialogShow(true)}>
+                  onClick={() => setShopDialogShow(true)}
+                >
                   <Image
                     alt="点击了解"
                     className="z-30 cursor-pointer select-none"
@@ -119,7 +120,7 @@ export function HomeFeatureWithWeb({
                   />
                 </MouseMoveImageContainer>
               </div>
-              <div className="group h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px] relative">
+              <div className="group relative h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px]">
                 <Image
                   alt="bg5"
                   className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
@@ -128,7 +129,8 @@ export function HomeFeatureWithWeb({
                   width={384}
                 />
                 <MouseMoveImageContainer
-                  onClick={() => setShopDialogShow(true)}>
+                  onClick={() => setShopDialogShow(true)}
+                >
                   <Image
                     alt="点击了解"
                     className="z-30 cursor-pointer select-none"

@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/next-script-for-ga -- 这里是为了嵌入 google 追踪等代码 */
 import { t } from "@lingui/macro";
-import { mergeObject } from "@repo/ts-utils/object";
 import Script from "next/script";
 import { Footer, FooterMobile } from "src/components/footer";
 import { ShopShopDialog } from "src/components/shop-dialog";
@@ -9,9 +8,9 @@ import {
   SubscribeStoreProvider,
   WindowSizeProvider,
 } from "src/contexts";
-import { I18nProvider, LANGUAGES, switchLang } from "src/lib/i18n";
 
-import { getShopQrCodeUrl } from "./action";
+import { getShop, labelImgList } from "src/features/home";
+import { I18nProvider, switchLang } from "src/lib/i18n";
 
 import type { Metadata, Viewport } from "next";
 
@@ -52,42 +51,21 @@ export default async function RootLayout(props: {
 
   const { children } = props;
 
-  // 获取当前语言和其他语言的shop数据
-  const shopPrimary = await getShopQrCodeUrl(lang);
-  const shopSecondary = await getShopQrCodeUrl(
-    lang === LANGUAGES.ZH ? LANGUAGES.EN : LANGUAGES.ZH);
-
-  // 默认数据
-  const shopDefault = {
-    tmallQr: "/assets/qr-image/tmall-qr.svg",
-    tikTokQr: "/assets/qr-image/tiktok-qr.png",
-    officialQr: "/assets/qr-image/haivivi-qr.svg",
-    tmallUrl: "https://haivivi.tmall.com",
-    tikTokCommand:
-      "3-:/l 12/09 m@d.aA 【{0}】\n有很多很赞的宝贝，快来看看吧！\n︽︽WTae28F9FO8︽︽长按鍑淛此条消息，da👐ÞÒúýĭń搜索",
-    officialUrl:
-      "https://shop142032483.youzan.com/v2/showcase/homepage?kdt_id=141840315&scan=3&from=kdt&shopAutoEnter=1",
-  };
-
-  // 合并数据：当前语言 > 其他语言 > 默认数据
-  const mergeShop = mergeObject(shopDefault, shopSecondary, shopPrimary);
+  const shopData = await getShop(lang);
 
   // pc二维码列表
-  const qrList = [mergeShop.tmallQr, mergeShop.tikTokQr, mergeShop.officialQr];
+  const qrList = [
+    shopData?.tmallQr,
+    shopData?.tikTokQr,
+    shopData?.officialQr,
+  ].filter((item): item is string => Boolean(item));
 
   // 移动端链接列表
   const linkList = [
-    mergeShop.tmallUrl,
-    mergeShop.tikTokCommand,
-    mergeShop.officialUrl,
-  ];
-
-  // 移动端标签图片列表
-  const labelImgList = [
-    "/assets/shop-labels/tmall.png",
-    "/assets/shop-labels/tiktok.png",
-    "/assets/shop-labels/haivivi.png",
-  ];
+    shopData?.tmallUrl,
+    shopData?.tikTokCommand,
+    shopData?.officialUrl,
+  ].filter((item): item is string => Boolean(item));
 
   return (
     <html lang={lang}>

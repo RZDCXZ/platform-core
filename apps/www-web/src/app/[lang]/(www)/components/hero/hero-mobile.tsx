@@ -6,9 +6,9 @@ import Image from "next/image";
 import MagicWords from "src/components/magic-words";
 import { VideoDialog } from "src/components/video-dialog";
 import { settings } from "src/config";
+import { HomeHero } from "src/features/home";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 import { Slide, SlideItem } from "./slide";
-import type { HomeHero } from "src/features/pms";
 
 interface HeroMobileProps {
   hero?: HomeHero[];
@@ -27,7 +27,8 @@ export function HeroMobile({ hero }: HeroMobileProps) {
       mobileTitleLinesEn: ["端到端 AI 玩具", "奇思妙想", "不设限"],
       mobileTitleLinesZh: ["端到端 AI 玩具", "奇思妙想不设限"],
       ctaText: t`立即购买`,
-      href: lang === LANGUAGES.ZH ? "/zh/product/cocomate" : "/en/product/cocomate",
+      href:
+        lang === LANGUAGES.ZH ? "/zh/product/cocomate" : "/en/product/cocomate",
       dialogVideoUrl:
         hero?.[0]?.videoUrl ||
         (lang === LANGUAGES.ZH
@@ -43,7 +44,10 @@ export function HeroMobile({ hero }: HeroMobileProps) {
       mobileTitleLinesEn: ["Unlocking", "the future of", "PLAY"],
       mobileTitleLinesZh: ["点亮每一颗", "闪耀梦想的心"],
       ctaText: t`立即购买`,
-      href: lang === LANGUAGES.ZH ? "/zh/product/bubblepal" : "/en/product/bubblepal",
+      href:
+        lang === LANGUAGES.ZH
+          ? "/zh/product/bubblepal"
+          : "/en/product/bubblepal",
       dialogVideoUrl:
         hero?.[1]?.videoUrl ||
         (lang === LANGUAGES.ZH

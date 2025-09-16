@@ -8,9 +8,9 @@ import MagicWords from "src/components/magic-words";
 import { VideoDialog } from "src/components/video-dialog";
 import { MOBILE_MAX_WIDTH, settings } from "src/config";
 import { useWindowSizeContext } from "src/contexts";
+import { HomeHero } from "src/features/home";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 import { Slide, SlideItem } from "./slide";
-import type { HomeHero } from "src/features/pms";
 
 interface HeroDesktopProps {
   hero?: HomeHero[];
@@ -48,7 +48,8 @@ export function HeroDesktop({ hero }: HeroDesktopProps) {
       videoSrc:
         hero?.[0]?.bgVideoWebUrl ||
         "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v26/portal/resources/1757552506479_96c10314.mp4",
-      href: lang === LANGUAGES.ZH ? "/zh/product/cocomate" : "/en/product/cocomate",
+      href:
+        lang === LANGUAGES.ZH ? "/zh/product/cocomate" : "/en/product/cocomate",
       dialogVideoUrl:
         hero?.[0]?.videoUrl ||
         (lang === LANGUAGES.ZH
@@ -65,7 +66,10 @@ export function HeroDesktop({ hero }: HeroDesktopProps) {
       videoSrc:
         hero?.[1]?.bgVideoWebUrl ||
         `${domain}/public/assets/videos/bubblepal_tvc_2405_s4.webm`,
-      href: lang === LANGUAGES.ZH ? "/zh/product/bubblepal" : "/en/product/bubblepal",
+      href:
+        lang === LANGUAGES.ZH
+          ? "/zh/product/bubblepal"
+          : "/en/product/bubblepal",
       dialogVideoUrl:
         hero?.[1]?.videoUrl ||
         (lang === LANGUAGES.ZH

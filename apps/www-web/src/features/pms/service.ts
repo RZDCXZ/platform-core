@@ -1,36 +1,6 @@
 import { pms } from "src/lib/sdk";
 import { WebsiteContentStatus } from "./types";
 
-export const getHomeContent = async (lang: string) => {
-  const res = await pms.getHomeContent({ path: { langCode: lang } });
-
-  if (res.response.status !== 200) {
-    throw new Error("Failed to get home page data");
-  }
-
-  return res.data;
-};
-
-export const getShop = async (lang: string) => {
-  const res = await pms.getShop({ path: { langCode: lang } });
-
-  if (res.response.status !== 200) {
-    throw new Error("Failed to get shop data");
-  }
-
-  return res.data;
-};
-
-export const createLeads = async (req: pms.CreateLeadsData) => {
-  const res = await pms.createLeads(req);
-
-  if (res.response.status !== 201) {
-    throw new Error("Failed to create leads");
-  }
-
-  return res.data;
-};
-
 export const getGiztoyApplicationContent = async (lang: string) => {
   const res = await pms.getGiztoyApplicationContent({
     path: { langCode: lang },

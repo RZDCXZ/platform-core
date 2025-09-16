@@ -67,8 +67,8 @@ msgstr ""
 msgid "Haivivi 官方微信公众号"
 msgstr "follow Haivivi on WeChat"
 
+#: src/app/[lang]/(www)/layout.tsx:33
 #: src/app/[lang]/(www)/layout.tsx:34
-#: src/app/[lang]/(www)/layout.tsx:35
 msgid "Haivivi 跃然创新 - 官方网站"
 msgstr "Haivivi Offical"
 
@@ -117,11 +117,11 @@ msgstr ""
 msgid "二维码"
 msgstr "Qr Code"
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:160
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:256
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:60
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:158
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:167
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:44
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:52
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:46
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:55
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:59
 msgid "交个朋友吧!"
 msgstr "Let’s be friends!"
 
@@ -190,8 +190,8 @@ msgstr "About us"
 msgid "关于我们 - Haivivi 跃然创新"
 msgstr "About US - Haivivi Official"
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:221
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:321
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:109
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:113
 msgid "关闭"
 msgstr "Close"
 
@@ -311,10 +311,10 @@ msgstr "Application - Haivivi Official"
 msgid "开口即聊"
 msgstr ""
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:214
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:314
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:101
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:218
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:102
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:106
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:106
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:100
 msgid "感谢你对 Haivivi 的关注和支持"
 msgstr "Thank you for your attention and support."
 
@@ -323,7 +323,7 @@ msgstr "Thank you for your attention and support."
 msgid "成为经销商"
 msgstr "Dealer Inquiries"
 
-#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:158
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:160
 msgid ""
 "我会守护你的\n"
 "每一个奇思妙想， \n"
@@ -455,22 +455,22 @@ msgstr ""
 
 #: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:51
 #: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:56
-#: src/app/[lang]/(www)/components/introductory/index.tsx:73
-#: src/app/[lang]/(www)/components/introductory/index.tsx:141
-#: src/app/[lang]/(www)/components/introductory/index.tsx:209
-#: src/app/[lang]/(www)/components/introductory/index.tsx:655
-#: src/app/[lang]/(www)/components/introductory/index.tsx:670
+#: src/app/[lang]/(www)/components/introductory/introductory-mobile.tsx:254
+#: src/app/[lang]/(www)/components/introductory/introductory-mobile.tsx:269
+#: src/app/[lang]/(www)/components/introductory/introductory-desktop.tsx:75
+#: src/app/[lang]/(www)/components/introductory/introductory-desktop.tsx:143
+#: src/app/[lang]/(www)/components/introductory/introductory-desktop.tsx:211
 #: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:29
-#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:45
+#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:46
 #: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:47
-#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:64
+#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:65
 msgid "立即购买"
 msgstr "Shop Now"
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:166
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:259
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:64
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:174
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:47
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:58
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:62
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:63
 msgid "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 msgstr "Be the first to hear about exclusive HAIVIVI offers and our latest updates！"
 
@@ -505,25 +505,25 @@ msgstr ""
 msgid "观看视频"
 msgstr ""
 
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:38
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:45
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:108
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:115
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:180
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:68
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:37
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:44
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:107
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:114
 msgid "订阅"
 msgstr "Subscribe"
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:179
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:279
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:75
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:192
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:67
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:71
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:80
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:74
 msgid "订阅 HAIVIVI"
 msgstr "Join HAIVIVI joyful club"
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:204
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:304
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:96
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:213
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:92
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:96
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:101
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:95
 msgid "订阅成功"
 msgstr "Succeed!"
 
@@ -549,10 +549,10 @@ msgstr ""
 msgid "轻轻摇一摇，心意一动，即刻唤醒 AI 好伙伴"
 msgstr ""
 
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:173
-#: src/app/[lang]/(www)/components/subscription-dialog/index.tsx:273
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:69
-#: src/app/[lang]/(www)/components/subscribe/index.tsx:188
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:61
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:65
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:76
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:68
 msgid "输入你的 Email"
 msgstr "Enter your email"
 

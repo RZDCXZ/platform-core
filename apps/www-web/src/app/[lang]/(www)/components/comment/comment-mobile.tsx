@@ -6,11 +6,9 @@ import Image from "next/image";
 import { useRef } from "react";
 import { useDotButton } from "src/components/carousel";
 import MagicWords from "src/components/magic-words";
+import { HomeComment } from "src/features/home";
 import useOnScreen from "src/hooks/use-on-screen";
 import { LANGUAGES, useLang } from "src/lib/i18n";
-import { getCardData } from "./comment-data";
-
-import type { HomeComment } from "src/features/pms";
 
 function CommentCardWithMobile({
   content,
@@ -78,10 +76,6 @@ export function HomeCommentWithMobile({
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible] = useOnScreen(ref);
   const { selectedIndex, scrollSnaps } = useDotButton(emblaApi);
-
-  if (!comments?.length) {
-    comments = getCardData(lang);
-  }
 
   return (
     <div className="block sm:hidden">
@@ -163,16 +157,16 @@ export function HomeCommentWithMobile({
             >
               {comments
                 ? comments.map((item, index) =>
-                  CommentCardWithMobile({
-                    type: item.type,
-                    name: item.name,
-                    content: item.content,
-                    imageUrl: item.imageUrl,
-                    imageCircle: item.imageCircle,
-                    index,
-                    selected: index === selectedIndex,
-                  }),
-                )
+                    CommentCardWithMobile({
+                      type: item.type,
+                      name: item.name,
+                      content: item.content,
+                      imageUrl: item.imageUrl,
+                      imageCircle: item.imageCircle,
+                      index,
+                      selected: index === selectedIndex,
+                    }),
+                  )
                 : null}
             </div>
           </div>
