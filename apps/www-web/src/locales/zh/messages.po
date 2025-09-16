@@ -387,6 +387,10 @@ msgstr "更柔软"
 msgid "更柔软，才能与你更亲近"
 msgstr "更柔软，才能与你更亲近"
 
+#: src/features/privacy-policy/dto.ts:29
+msgid "服务条款"
+msgstr "服务条款"
+
 #: src/components/footer/footer.tsx:389
 msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）"
 msgstr "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）"

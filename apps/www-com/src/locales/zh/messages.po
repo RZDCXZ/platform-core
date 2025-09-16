@@ -206,6 +206,10 @@ msgstr "支持中心"
 msgid "时间"
 msgstr "时间"
 
+#: src/features/privacy-policy/dto.ts:29
+msgid "服务条款"
+msgstr "服务条款"
+
 #: src/components/footer/footer.tsx:189
 #: src/components/footer/footer.tsx:373
 msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于\"广告\" （包装及参数、售后保障等商品信息除外）"

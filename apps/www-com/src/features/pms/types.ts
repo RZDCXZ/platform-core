@@ -7,9 +7,7 @@ export type {
   HomeComment,
   HomeFeature,
   HomePage,
-  PrivacyPolicyPage,
   ProductDetailPage,
   Shop,
-  UserAgreementPage,
   WebsiteContentStatus,
 } from "@haivivi/pms-sdk-ts-fetch";
