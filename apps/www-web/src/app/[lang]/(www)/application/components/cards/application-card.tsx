@@ -1,6 +1,5 @@
 import { t } from "@lingui/macro";
 import { LANGUAGES, useLang } from "src/lib/i18n";
-
 export default function ApplicationCards() {
   return (
     <div className="flex w-full flex-col items-center justify-center bg-white text-black">

@@ -31,16 +31,6 @@ export const createLeads = async (req: pms.CreateLeadsData) => {
   return res.data;
 };
 
-export const getApplicationContent = async (lang: string) => {
-  const res = await pms.getApplicationContent({ path: { langCode: lang } });
-
-  if (res.response.status !== 200) {
-    throw new Error("Failed to get application data");
-  }
-
-  return res.data;
-};
-
 export const getGiztoyApplicationContent = async (lang: string) => {
   const res = await pms.getGiztoyApplicationContent({
     path: { langCode: lang },

@@ -1,7 +1,5 @@
 export type {
   AboutUsPage,
-  ApplicationImage,
-  ApplicationPage,
   FaqItem,
   FaqSection,
   GiztoyApplicationPage,

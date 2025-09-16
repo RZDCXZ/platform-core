@@ -56,7 +56,7 @@ msgstr "Let’s be friends!"
 msgid "产品"
 msgstr "Product"
 
-#: src/components/application-banner/cards/index.tsx:11
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:11
 msgid "全天候情绪陪伴"
 msgstr "Guarding safety at all times."
 
@@ -104,7 +104,7 @@ msgstr "Close"
 msgid "前往下载"
 msgstr "Download HAIVIVI PAL"
 
-#: src/components/application-banner/introduce/index.tsx:149
+#: src/app/[lang]/(www)/application/components/introduce/desktop-application-introduce.tsx:150
 msgid ""
 "同步用户当前的情绪状态，\n"
 "可以更好的捕捉用户对于不同话题的喜爱或者厌恶程度。\n"
@@ -148,11 +148,11 @@ msgstr "STORE"
 msgid "地址"
 msgstr "Address"
 
-#: src/components/application-banner/cards/index.tsx:12
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:12
 msgid "多重角色"
 msgstr "Multi-character"
 
-#: src/components/application-banner/cards/index.tsx:17
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:17
 msgid "安全预警"
 msgstr "Emergency Alert"
 
@@ -161,7 +161,7 @@ msgstr "Emergency Alert"
 msgid "客户服务"
 msgstr "Customer service"
 
-#: src/components/application-banner/cards/index.tsx:22
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:22
 msgid "对话报告"
 msgstr "Growth Report"
 
@@ -172,8 +172,8 @@ msgstr "Growth Report"
 msgid "应用下载"
 msgstr "Application"
 
-#: src/app/[lang]/(www)/application/page.tsx:30
-#: src/app/[lang]/(www)/application/page.tsx:31
+#: src/app/[lang]/(www)/application/page.tsx:24
+#: src/app/[lang]/(www)/application/page.tsx:25
 msgid "应用下载 - Haivivi 跃然创新"
 msgstr "Application - Haivivi Official"
 
@@ -302,7 +302,7 @@ msgstr "Join HAIVIVI joyful club"
 msgid "订阅成功"
 msgstr "Succeed!"
 
-#: src/components/application-banner/cards/index.tsx:21
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:21
 msgid "记录和总结对话主题"
 msgstr "Update on every week"
 
@@ -317,7 +317,7 @@ msgstr "Haivivi is a toy company dedicated to creating new experiential products
 msgid "输入你的 Email"
 msgstr "Enter your email"
 
-#: src/components/application-banner/download/index.tsx:148
+#: src/app/[lang]/(www)/application/components/download/desktop-application-download.tsx:138
 msgid ""
 "通过 Haivivi Pal 应用程序，\n"
 "用户可以通过切换角色，赋予玩偶百变性格；\n"
@@ -330,7 +330,7 @@ msgstr ""
 "users can also view reports to stay updated\n"
 "on conversation topics and emotional changes."
 
-#: src/components/application-banner/introduce/index.tsx:70
+#: src/app/[lang]/(www)/application/components/introduce/desktop-application-introduce.tsx:71
 msgid ""
 "通过聊天分析用户的对话记录，\n"
 "智能输出报告，帮助用户全面了解他们的沟通情况，\n"
@@ -358,7 +358,7 @@ msgstr ""
 msgid "隐私政策"
 msgstr "Privacy Policy"
 
-#: src/components/application-banner/cards/index.tsx:16
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:16
 msgid "随时关注情绪健康"
 msgstr "Diverse dialogue experiences"
 

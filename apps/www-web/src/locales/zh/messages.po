@@ -147,7 +147,7 @@ msgstr "产品材质"
 msgid "产品重量"
 msgstr "产品重量"
 
-#: src/components/application-banner/cards/index.tsx:11
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:10
 msgid "全天候情绪陪伴"
 msgstr "全天候情绪陪伴"
 
@@ -223,7 +223,7 @@ msgstr "包装材质"
 msgid "可水洗，不怕脏，尽情开玩"
 msgstr "可水洗，不怕脏，尽情开玩"
 
-#: src/components/application-banner/introduce/index.tsx:149
+#: src/app/[lang]/(www)/application/components/introduce/desktop-application-introduce.tsx:150
 msgid ""
 "同步用户当前的情绪状态，\n"
 "可以更好的捕捉用户对于不同话题的喜爱或者厌恶程度。\n"
@@ -269,11 +269,11 @@ msgstr ""
 "一起探索和平与正义\n"
 "的力量吧 ！"
 
-#: src/components/application-banner/cards/index.tsx:12
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:11
 msgid "多重角色"
 msgstr "多重角色"
 
-#: src/components/application-banner/cards/index.tsx:17
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:16
 msgid "安全预警"
 msgstr "安全预警"
 
@@ -282,7 +282,7 @@ msgstr "安全预警"
 msgid "客户服务"
 msgstr "客户服务"
 
-#: src/components/application-banner/cards/index.tsx:22
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:21
 msgid "对话报告"
 msgstr "对话报告"
 
@@ -297,8 +297,8 @@ msgstr "常伴常新"
 msgid "应用下载"
 msgstr "应用下载"
 
-#: src/app/[lang]/(www)/application/page.tsx:30
-#: src/app/[lang]/(www)/application/page.tsx:31
+#: src/app/[lang]/(www)/application/page.tsx:24
+#: src/app/[lang]/(www)/application/page.tsx:25
 msgid "应用下载 - Haivivi 跃然创新"
 msgstr "应用下载 - Haivivi 跃然创新"
 
@@ -511,7 +511,7 @@ msgstr "订阅 HAIVIVI"
 msgid "订阅成功"
 msgstr "订阅成功"
 
-#: src/components/application-banner/cards/index.tsx:21
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:20
 msgid "记录和总结对话主题"
 msgstr "记录和总结对话主题"
 
@@ -545,7 +545,7 @@ msgstr "输入你的 Email"
 msgid "连接环境"
 msgstr "连接环境"
 
-#: src/components/application-banner/download/index.tsx:149
+#: src/app/[lang]/(www)/application/components/download/desktop-application-download.tsx:138
 msgid ""
 "通过 Haivivi Pal 应用程序，\n"
 "用户可以通过切换角色，赋予玩偶百变性格；\n"
@@ -557,7 +557,7 @@ msgstr ""
 "支持个性化自定义角色，输入对话预期，让体验更有趣；\n"
 "查看对话日志，随时了解对话主题及情绪变化。"
 
-#: src/components/application-banner/introduce/index.tsx:70
+#: src/app/[lang]/(www)/application/components/introduce/desktop-application-introduce.tsx:71
 msgid ""
 "通过聊天分析用户的对话记录，\n"
 "智能输出报告，帮助用户全面了解他们的沟通情况，\n"
@@ -583,6 +583,6 @@ msgstr ""
 msgid "隐私政策"
 msgstr "隐私政策"
 
-#: src/components/application-banner/cards/index.tsx:16
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:15
 msgid "随时关注情绪健康"
 msgstr "随时关注情绪健康"
