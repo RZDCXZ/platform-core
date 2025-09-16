@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { LANGUAGES } from "src/lib/i18n";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
 interface ComponentProps {
-  lang?: string;
   className?: string;
 }
 
-export function ShopNow({ lang, className }: ComponentProps) {
+export function ShopNow({ className }: ComponentProps) {
+  const lang = useLang();
   if (lang === LANGUAGES.ZH) {
     <div className="rounded-full bg-black">
       <div>立即</div>

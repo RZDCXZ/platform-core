@@ -1,32 +1,19 @@
-import { mergeObject } from "@repo/ts-utils/object";
 import {
-  ProductCharacter,
-  ProductCharacterMobile,
-  ProductConversation,
-  ProductConversationMobile,
-  ProductHero,
-  ProductHeroMobile,
-  ProductKnowledge,
-  ProductKnowledgeMobile,
-  ProductMoment,
-  ProductMomentMobile,
-  ProductProgress,
-  ProductProgressMobile,
-  ProductSafety,
-  ProductSafetyMobile,
-  ProductSpecification,
-  ProductSpecificationMobile,
-  ProductStory,
-  ProductStoryMobile,
+  ProductKnowledgeBanner,
+  ProductHeroBanner,
+  ProductConversationBanner,
+  ProductCharacterBanner,
+  ProductMomentBanner,
+  ProductStoryBanner,
+  ProductProgressBanner,
+  ProductSafetyBanner,
+  ProductSpecificationBanner,
 } from "src/app/[lang]/(www)/product/bubblepal/components";
 import { Header } from "src/components/header";
 import ShopNowButton from "src/components/shop-now";
-import { settings } from "src/config";
 import { getDictionary } from "src/dictionaries";
 
-import { LANGUAGES } from "src/lib/i18n";
-import { getProductData } from "./action";
-
+import { getBubblepalContent } from "src/features/product/bubblepal";
 import type { Metadata } from "next";
 
 interface ComponentProps {
@@ -60,55 +47,30 @@ export default async function Page(props: ComponentProps) {
   const status = isPreview ? "DRAFT" : "PUBLISHED";
 
   const dict = await getDictionary(lang);
-  const productPrimary = await getProductData(lang, status);
-  const productSecondary = await getProductData(
-    lang === LANGUAGES.ZH ? LANGUAGES.EN : LANGUAGES.ZH,
-    status,
-  );
-  const domain = settings.static.endpoint;
-  const productDefault = {
-    hero: {
-      videoUrl:
-        lang === LANGUAGES.ZH
-          ? `${domain}/public/assets/videos/bubblepal_tvc_2405_s3_zh.webm`
-          : `${domain}/public/assets/videos/bubblepal_tvc_2405_s3_en.webm`,
-    },
-  };
-  const mergeProduct = mergeObject(
-    productDefault,
-    productSecondary,
-    productPrimary,
-  );
+
+  const bubblepalContent = await getBubblepalContent(lang, status);
+
   return (
     <div className="flex flex-col items-center justify-start" id="product-page">
       <Header initTextWhite={false} />
 
-      <ProductHero videoUrl={mergeProduct.hero.videoUrl} />
-      <ProductHeroMobile videoUrl={mergeProduct.hero.videoUrl} />
+      <ProductHeroBanner videoUrl={bubblepalContent?.hero?.videoUrl} />
 
-      <ProductConversation />
-      <ProductConversationMobile />
+      <ProductConversationBanner />
 
-      <ProductCharacter />
-      <ProductCharacterMobile />
+      <ProductCharacterBanner />
 
-      <ProductKnowledge dict={dict} />
-      <ProductKnowledgeMobile />
+      <ProductKnowledgeBanner dict={dict} />
 
-      <ProductStory dict={dict} />
-      <ProductStoryMobile dict={dict} />
+      <ProductStoryBanner dict={dict} />
 
-      <ProductMoment dict={dict} />
-      <ProductMomentMobile />
+      <ProductMomentBanner dict={dict} />
 
-      <ProductProgress dict={dict} />
-      <ProductProgressMobile />
+      <ProductProgressBanner dict={dict} />
 
-      <ProductSafety dict={dict} />
-      <ProductSafetyMobile dict={dict} />
+      <ProductSafetyBanner dict={dict} />
 
-      <ProductSpecification dict={dict} />
-      <ProductSpecificationMobile dict={dict} />
+      <ProductSpecificationBanner dict={dict} />
 
       <ShopNowButton />
     </div>
