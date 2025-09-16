@@ -1,5 +1,43 @@
 # Changelog
 
+## [1.56.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.55.2...platform-core-v1.56.0) (2025-09-15)
+
+
+### Features
+
+* [pal] 角色添加备用模型字段 ([#1121](https://github.com/haivivi/platform-core/issues/1121)) ([0d98608](https://github.com/haivivi/platform-core/commit/0d98608a37ebd827bdbd8d4519315461107ba486))
+* editable cell tooltip ([#1105](https://github.com/haivivi/platform-core/issues/1105)) ([c03bbc0](https://github.com/haivivi/platform-core/commit/c03bbc0e8dad910cbcd298366a5232a7e6b48da1))
+* justify start ([#1103](https://github.com/haivivi/platform-core/issues/1103)) ([bc92654](https://github.com/haivivi/platform-core/commit/bc926546557dac2b7a1f88b1d93274baccff9949))
+* milestone v25 ([0726f87](https://github.com/haivivi/platform-core/commit/0726f87cf7a99064a81ab4441b7ea73313b6bab6))
+* pal聊天主题添加备用模型字段 ([#1123](https://github.com/haivivi/platform-core/issues/1123)) ([dd59de8](https://github.com/haivivi/platform-core/commit/dd59de8d7b97797a4cad1e909d662294ee218c8b))
+* 泡泡屋相关接口调整 ([#1094](https://github.com/haivivi/platform-core/issues/1094)) ([4a5a45a](https://github.com/haivivi/platform-core/commit/4a5a45a388936aaeb74715527a9dbaa15a1014ca))
+* 消息的模糊查询、投递记录查看相关优化 ([#1131](https://github.com/haivivi/platform-core/issues/1131)) ([d5943da](https://github.com/haivivi/platform-core/commit/d5943da5cf94c525e7c2fb4742014005bb2996b0))
+* 调整角色的小塑像和触发器数量更新逻辑 ([#1101](https://github.com/haivivi/platform-core/issues/1101)) ([1fc3f7b](https://github.com/haivivi/platform-core/commit/1fc3f7b0729baad002c4053b89cfaf6344663859))
+
+
+### Bug Fixes
+
+* [palapp] 修复pod 列表接口bug ([#1126](https://github.com/haivivi/platform-core/issues/1126)) ([4ba670f](https://github.com/haivivi/platform-core/commit/4ba670fcf51a7ebe355e0c7105a9ed07155856bd))
+* default tag color ([057501c](https://github.com/haivivi/platform-core/commit/057501c33f05381d2823097e3105a6c9214b3a97))
+* **pal:** 修复角色、聊天主题、播客、声音备用模型不能置空的问题 ([#1134](https://github.com/haivivi/platform-core/issues/1134)) ([f4d3563](https://github.com/haivivi/platform-core/commit/f4d3563a84087688f0de0514171ea098e5677029))
+* **portal-web:** dialog content overflow ([976fd70](https://github.com/haivivi/platform-core/commit/976fd70239ba6e48e89542536e23b00bd45decae))
+* **portal-web:** get current login user ([66f0a45](https://github.com/haivivi/platform-core/commit/66f0a45487298fe77240c5e08ed31c3db0236451))
+* **portal-web:** refresh user token ([ffd0008](https://github.com/haivivi/platform-core/commit/ffd0008e085b0472470589311a463404012594ca))
+* **portal-web:** trigger column size ([8d76ea6](https://github.com/haivivi/platform-core/commit/8d76ea61d3f23102f93e808d305bb1a18fe07341))
+* SN检索结果页的日志每页条数 ([#1081](https://github.com/haivivi/platform-core/issues/1081)) ([e48b19c](https://github.com/haivivi/platform-core/commit/e48b19cf6ff68be95e0be740602854ee75cba9ee))
+* tag coloe ([8aee5b2](https://github.com/haivivi/platform-core/commit/8aee5b2a41d1aa45229c62641a160cb92dad6f21))
+* tag color ([1880bda](https://github.com/haivivi/platform-core/commit/1880bda53105743892384a13d11d90d25eb12e96))
+* trim space ([#1084](https://github.com/haivivi/platform-core/issues/1084)) ([ab452ca](https://github.com/haivivi/platform-core/commit/ab452caa64c9e2d7a0b828890cc23fcc97c5ef0b))
+* **www-web:** i18n ([e28a4d2](https://github.com/haivivi/platform-core/commit/e28a4d21803392fdd505abce4060f6772c3de2e0))
+* 官网中关闭订阅窗口后，不应继续定时弹出 ([#1125](https://github.com/haivivi/platform-core/issues/1125)) ([0f6aef7](https://github.com/haivivi/platform-core/commit/0f6aef7698ff96f4985d3cee5b8a59308e808adb))
+* 官网无法查看本地文件中的隐私协议 ([#1128](https://github.com/haivivi/platform-core/issues/1128)) ([21d3a7c](https://github.com/haivivi/platform-core/commit/21d3a7caf18fd519f7001f7b7fa86349e83ac306))
+* 播客预训练大模型编辑到保存时选择框抖动 ([#1104](https://github.com/haivivi/platform-core/issues/1104)) ([42e26fa](https://github.com/haivivi/platform-core/commit/42e26facfa98ecdc1acd80394de5b0aea82e215a))
+* 编辑RPC标题后保存，资源列展示了新改的标题 ([#1106](https://github.com/haivivi/platform-core/issues/1106)) ([809c902](https://github.com/haivivi/platform-core/commit/809c902edeab9c3e1a8b80112cde9061d3fd4bbd))
+* 编辑资源访问策略后再新建时会出现图片缓存 ([#1102](https://github.com/haivivi/platform-core/issues/1102)) ([8a69784](https://github.com/haivivi/platform-core/commit/8a697841325023a28cffc9406c685145c48d325c))
+* 行内编辑标签中删除标签的问题 ([#1122](https://github.com/haivivi/platform-core/issues/1122)) ([2e4c02f](https://github.com/haivivi/platform-core/commit/2e4c02f1c8564c1cc326de3e0d96b368b857f5ff))
+* 表格在窄屏下的显示问题 ([#1093](https://github.com/haivivi/platform-core/issues/1093)) ([c16c999](https://github.com/haivivi/platform-core/commit/c16c999840990ac39ebddfaed05d92280766f979))
+* 颜色选择器失效 ([#1092](https://github.com/haivivi/platform-core/issues/1092)) ([bb6a577](https://github.com/haivivi/platform-core/commit/bb6a577f13fd44c2d5cc2b86ab64fda7e2be6536))
+
 ## [1.55.2](https://github.com/haivivi/platform-core/compare/platform-core-v1.55.1...platform-core-v1.55.2) (2025-08-29)
 
 
