@@ -162,7 +162,7 @@ export type HighlightWordDoc = {
  */
 export type InvitationStatus = 'PENDING' | 'ACCEPTED' | 'REJECTED';
 
-export type ListPodsType = 'JOINED' | 'INVITED' | 'REQUESTED';
+export type ListPodsType = 'JOINED' | 'INVITED' | 'REQUESTED' | 'PENDING';
 
 export type MediaAssets = {
     /**
@@ -4484,7 +4484,6 @@ export type LeavePodError = unknown;
 export type UpdatePodMemberAliasData = {
     body: PalAppUpdatePodMemberAliasDto;
     path: {
-        memberId: string;
         searchCriteria: string;
         virtualDeviceId: string;
     };

@@ -22,6 +22,7 @@ import {
   updateVirtualDevice,
 } from "@haivivi/pal-sdk-ts-fetch";
 import {
+  ForbiddenException,
   Injectable,
   NotFoundException,
   PreconditionFailedException,
@@ -103,6 +104,10 @@ export class PodService {
           queryParams.query.inviter_exists = false;
           queryParams.query.role = ["MEMBER"];
           break;
+        case ListPodsType.PENDING:
+          // 待处理的：status=PENDING_JOIN
+          queryParams.query.status = ["PENDING_JOIN"];
+          break;
       }
     }
 
@@ -123,10 +128,10 @@ export class PodService {
     return { list };
   }
 
-  async getPod(
+  async getOriginalPodMember(
     virtualDeviceId: string,
     searchCriteria: string,
-  ): Promise<PalAppPod> {
+  ): Promise<PodMember> {
     const { data: pod } = await getPod({
       path: { searchCriteria },
     });
@@ -151,7 +156,17 @@ export class PodService {
       });
     }
 
-    const podMember = podMembers[0];
+    return podMembers[0];
+  }
+
+  async getPod(
+    virtualDeviceId: string,
+    searchCriteria: string,
+  ): Promise<PalAppPod> {
+    const podMember = await this.getOriginalPodMember(
+      virtualDeviceId,
+      searchCriteria,
+    );
 
     return PalAppPod.transToInstance(podMember);
   }
@@ -308,6 +323,18 @@ export class PodService {
     query: PalAppListPodMembersQuery,
   ) {
     const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
+    if (pod.status !== MemberStatusEnum.JOINED) {
+      throw new ForbiddenException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_JOIN,
+        message: `Virtual device ${virtualDeviceId} has not joined pod ${searchCriteria}.`,
+        details: [
+          {
+            field: "virtualDeviceId",
+            message: `Virtual device ${virtualDeviceId} has not joined pod ${searchCriteria}.`,
+          },
+        ],
+      });
+    }
 
     const { userStatus, podStatus, status, ...rest } = query;
 
@@ -342,6 +369,19 @@ export class PodService {
     memberId: string,
   ) {
     const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
+
+    if (pod.status !== MemberStatusEnum.JOINED) {
+      throw new ForbiddenException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_JOIN,
+        message: `Virtual device ${virtualDeviceId} has not joined pod ${searchCriteria}.`,
+        details: [
+          {
+            field: "virtualDeviceId",
+            message: `Virtual device ${virtualDeviceId} has not joined pod ${searchCriteria}.`,
+          },
+        ],
+      });
+    }
 
     const { data: podMember } = await getPodMember({
       path: { memberId },
@@ -410,13 +450,11 @@ export class PodService {
   async updatePodMemberAlias(
     virtualDeviceId: string,
     searchCriteria: string,
-    memberId: string,
     updateAliasDto: PalAppUpdatePodMemberAliasDto,
   ) {
-    const podMember: PalAppPodMember = await this.getPodMember(
+    const podMember = await this.getOriginalPodMember(
       virtualDeviceId,
       searchCriteria,
-      memberId,
     );
 
     if (virtualDeviceId !== podMember.virtualDevice.id) {
@@ -433,7 +471,7 @@ export class PodService {
     }
 
     const { data: updatedMember } = await updatePodMember({
-      path: { memberId },
+      path: { memberId: podMember.id },
       body: {
         userStatus: podMember.userStatus,
         podStatus: podMember.podStatus,
@@ -762,11 +800,11 @@ export class PodService {
     searchCriteria: string,
     memberId: string,
   ) {
-    const podMember: PalAppPodMember = await this.getPodMember(
-      virtualDeviceId,
-      searchCriteria,
-      memberId,
-    );
+    await getPod({ path: { searchCriteria } });
+
+    const { data: podMember } = await getPodMember({
+      path: { memberId },
+    });
 
     if (podMember.inviter?.id !== virtualDeviceId) {
       throw new PreconditionFailedException({

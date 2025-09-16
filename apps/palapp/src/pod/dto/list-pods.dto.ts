@@ -3,7 +3,7 @@ import {
   IntersectionType,
   OmitType,
 } from "@nestjs/swagger";
-import { IsOptional, IsEnum } from "class-validator";
+import { IsEnum, IsOptional } from "class-validator";
 
 import { QueryDto } from "src/common";
 
@@ -22,6 +22,11 @@ export enum ListPodsType {
    * 我申请的
    */
   REQUESTED = "REQUESTED",
+
+  /**
+   * 待处理的
+   */
+  PENDING = "PENDING",
 }
 
 export class PalAppListPodsQuery extends IntersectionType(

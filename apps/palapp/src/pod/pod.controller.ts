@@ -270,17 +270,15 @@ export class PodController {
     type: PalAppPodMember,
   })
   @HttpCode(HttpStatus.OK)
-  @Post("pods/:searchCriteria/members/:memberId/@alias")
+  @Post("pods/:searchCriteria/members/@alias")
   updateMemberAlias(
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Param("searchCriteria") searchCriteria: string,
-    @Param("memberId") memberId: string,
     @Body() updateAliasDto: PalAppUpdatePodMemberAliasDto,
   ) {
     return this.podService.updatePodMemberAlias(
       virtualDeviceId,
       searchCriteria,
-      memberId,
       updateAliasDto,
     );
   }

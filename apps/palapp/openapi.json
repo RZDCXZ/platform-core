@@ -1,5 +1,5 @@
 {
-  "hash": "e1965a8663b324805109ffd81d8bbc29ff0b01f78e4fe176a0db320b381b77ca",
+  "hash": "293451f8619db03af305d12e8900f2f188825bf55f0f54c21b301a5ba376d4a0",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -5367,7 +5367,7 @@
         ]
       }
     },
-    "/palapp/v1/virtual-devices/{virtualDeviceId}/pods/{searchCriteria}/members/{memberId}/@alias": {
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/pods/{searchCriteria}/members/@alias": {
       "post": {
         "operationId": "updatePodMemberAlias",
         "summary": "",
@@ -5383,14 +5383,6 @@
           },
           {
             "name": "searchCriteria",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "memberId",
             "required": true,
             "in": "path",
             "schema": {
@@ -10536,7 +10528,8 @@
         "enum": [
           "JOINED",
           "INVITED",
-          "REQUESTED"
+          "REQUESTED",
+          "PENDING"
         ]
       },
       "MemberRole": {
