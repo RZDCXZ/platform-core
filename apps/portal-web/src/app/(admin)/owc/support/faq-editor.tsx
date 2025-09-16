@@ -1,7 +1,7 @@
 "use client";
 
 import { PenLine, Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -14,14 +14,19 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { type FaqSection } from "@/features/website-content/types";
 
 import { FaqFormDialog } from "./faq-form-dialog";
 import { FaqItem } from "./faq-item";
+import { SortList } from "./sort-list";
 import { useSupport } from "./use-support";
 
 export function FaqEditor() {
   const {
     currentSection,
+    sections,
+    setSections,
+    selectSection,
     isLoading,
     handleTitleChange,
     saveSection,
@@ -33,6 +38,24 @@ export function FaqEditor() {
 
   const [editNameDialogOpen, setEditNameDialogOpen] = useState(false);
   const [deletePopoverOpen, setDeletePopoverOpen] = useState(false);
+  // 处理FAQ项目重排序
+  const handleItemsReorder = useCallback(
+    (reorderedItems: NonNullable<typeof currentSection>["items"]) => {
+      if (!currentSection || !reorderedItems) return;
+      // 直接更新整个items数组以反映新的顺序
+      const updatedSection: FaqSection = {
+        ...currentSection,
+        items: reorderedItems,
+      };
+      const currentIndex = sections.indexOf(currentSection);
+      const nextSections = sections.map((s, i) =>
+        i === currentIndex ? updatedSection : s,
+      );
+      setSections(nextSections);
+      selectSection(updatedSection);
+    },
+    [currentSection, sections, setSections, selectSection],
+  );
 
   // 没有选择分类时的显示
   if (!currentSection) {
@@ -126,16 +149,23 @@ export function FaqEditor() {
           </div>
         </div>
 
-        <div className="-m-3 flex-1 space-y-3 overflow-auto p-3">
-          {(currentSection.items || []).map((item, index) => (
-            <FaqItem
-              key={index}
-              item={item}
-              index={index}
-              onUpdate={updateFaqItem}
-              onDelete={deleteFaqItem}
-            />
-          ))}
+        <div className="-m-4 flex-1 overflow-auto px-2">
+          <SortList
+            items={currentSection.items || []}
+            onItemsChange={handleItemsReorder}
+            isLoading={isLoading}
+            dragId="faq-item"
+            showDragHandle={false}
+            itemClassName="hover:bg-transparent"
+            renderItem={(item, index) => (
+              <FaqItem
+                item={item}
+                index={index}
+                onUpdate={updateFaqItem}
+                onDelete={deleteFaqItem}
+              />
+            )}
+          />
         </div>
       </div>
 

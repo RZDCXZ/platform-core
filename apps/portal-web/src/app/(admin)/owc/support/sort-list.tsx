@@ -32,6 +32,10 @@ interface SortListProps<T> {
   dragId?: string;
   /** 列表容器的CSS类名 */
   className?: string;
+  /** 是否显示拖拽手柄 */
+  showDragHandle?: boolean;
+  /** 项目容器的CSS类名 */
+  itemClassName?: string;
 }
 
 export function SortList<T>({
@@ -43,6 +47,8 @@ export function SortList<T>({
   renderItem,
   dragId = "default",
   className = "",
+  showDragHandle = true,
+  itemClassName = "",
 }: SortListProps<T>) {
   const reorderItem = useCallback(
     ({
@@ -158,6 +164,8 @@ export function SortList<T>({
           isLoading={isLoading}
           renderItem={renderItem}
           dragId={dragId}
+          showDragHandle={showDragHandle}
+          itemClassName={itemClassName}
         />
       ))}
     </div>

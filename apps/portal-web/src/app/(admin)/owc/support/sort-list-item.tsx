@@ -36,6 +36,8 @@ interface SortListItemProps<T> {
   }) => void;
   renderItem?: (item: T, index: number) => ReactNode;
   dragId?: string;
+  showDragHandle?: boolean;
+  itemClassName?: string;
 }
 
 type ItemState =
@@ -98,6 +100,8 @@ export function SortListItem<T>({
   onSelect,
   renderItem,
   dragId,
+  showDragHandle = true,
+  itemClassName = "",
 }: SortListItemProps<T>) {
   const ref = useRef<HTMLDivElement>(null);
   const dragHandleRef = useRef<HTMLDivElement>(null);
@@ -202,12 +206,14 @@ export function SortListItem<T>({
       <div
         className={`group flex w-full items-center justify-between gap-2 rounded-md p-2 hover:bg-black/10 ${stateStyles[state.type] ?? ""
           } ${isSelected ? "bg-sidebar-accent" : ""
-          }`}
+          } ${itemClassName}`}
         ref={ref}
       >
-        <div className="shrink-0 cursor-grab" ref={dragHandleRef}>
-          <GripVertical size={16} />
-        </div>
+        {showDragHandle && (
+          <div className="shrink-0 cursor-grab" ref={dragHandleRef}>
+            <GripVertical size={16} />
+          </div>
+        )}
         <div
           className="flex grow items-center cursor-pointer"
           onClick={onSelect}

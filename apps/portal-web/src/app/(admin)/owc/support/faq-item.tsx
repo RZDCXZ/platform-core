@@ -1,6 +1,6 @@
 "use client";
 
-import { XCircle } from "lucide-react";
+import { GripVertical, XCircle } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -44,10 +44,14 @@ export function FaqItem({ item, index, onUpdate, onDelete }: FaqItemProps) {
 
   return (
     <Card
-      className="relative cursor-default rounded p-4 shadow-none"
+      className="group relative cursor-default w-full rounded p-4 shadow-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => !deletePopoverOpen && setIsHovered(false)}
     >
+      {/* 拖拽图标 */}
+      <div className="absolute left-4 top-1/2 -translate-y-1/2 cursor-grab    ">
+        <GripVertical size={16} />
+      </div>
       {isHovered && (
         <Popover open={deletePopoverOpen} onOpenChange={setDeletePopoverOpen}>
           <Tooltip>
@@ -83,7 +87,7 @@ export function FaqItem({ item, index, onUpdate, onDelete }: FaqItemProps) {
         </Popover>
       )}
 
-      <div className="space-y-3">
+      <div className="space-y-3 pl-10">
         <Textarea
           value={item.question || ""}
           onChange={(e) => handleQuestionChange(e.target.value)}
