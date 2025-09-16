@@ -45,8 +45,10 @@ export function ApplicationToolbar() {
     handleCancelSwitch,
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
+    previewEndpoint,
   } = useApplication();
   const toast = useToast();
+  const previewUrl = `${previewEndpoint}/${language}/application?preview`;
 
   const handleSave = async (
     values: ApplicationPageSchemaType,
@@ -65,11 +67,11 @@ export function ApplicationToolbar() {
     }
     return result;
   };
-  const handlePublish = async (values: ApplicationPageSchemaType,) => {
-    const result = await upsertApplicationAction(
-      language,
-      { ...buildUpsertDto(values), publish: true },
-    );
+  const handlePublish = async (values: ApplicationPageSchemaType) => {
+    const result = await upsertApplicationAction(language, {
+      ...buildUpsertDto(values),
+      publish: true,
+    });
     if (result.success) {
       toast.success("「应用下载」发布成功！");
       reset(values);
@@ -89,6 +91,7 @@ export function ApplicationToolbar() {
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
         onPublish={onPublish}
+        previewUrl={previewUrl}
       />
 
       <LanguageSwitchDialog

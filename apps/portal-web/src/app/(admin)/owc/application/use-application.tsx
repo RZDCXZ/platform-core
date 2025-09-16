@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { ApplicationPage } from "@/features/website-content/application/types";
@@ -10,9 +10,10 @@ import { type ApplicationPageSchemaType } from "./schema";
 
 interface HookProp {
   data: Record<string, ApplicationPage>;
+  previewEndpoint: string;
 }
 
-const useHook = ({ data }: HookProp) => {
+const useHook = ({ data, previewEndpoint }: HookProp) => {
   const [language, setLanguage] = useState<string>("zh");
   const [showLanguageChangeDialog, setShowLanguageChangeDialog] =
     useState(false);
@@ -30,8 +31,10 @@ const useHook = ({ data }: HookProp) => {
       appImageMobileUrl: currentData?.material?.appImageMobileUrl || "",
       progressImageWebUrl: currentData?.image?.progressImageWebUrl || "",
       progressImageMobileUrl: currentData?.image?.progressImageMobileUrl || "",
-      conversationImageWebUrl: currentData?.image?.conversationImageWebUrl || "",
-      conversationImageMobileUrl: currentData?.image?.conversationImageMobileUrl || "",
+      conversationImageWebUrl:
+        currentData?.image?.conversationImageWebUrl || "",
+      conversationImageMobileUrl:
+        currentData?.image?.conversationImageMobileUrl || "",
     },
   });
 
@@ -50,7 +53,8 @@ const useHook = ({ data }: HookProp) => {
         progressImageWebUrl: newData?.image?.progressImageWebUrl || "",
         progressImageMobileUrl: newData?.image?.progressImageMobileUrl || "",
         conversationImageWebUrl: newData?.image?.conversationImageWebUrl || "",
-        conversationImageMobileUrl: newData?.image?.conversationImageMobileUrl || "",
+        conversationImageMobileUrl:
+          newData?.image?.conversationImageMobileUrl || "",
       });
       setLanguage(newLang);
     },
@@ -104,6 +108,7 @@ const useHook = ({ data }: HookProp) => {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     switchLanguage,
+    previewEndpoint,
   };
 };
 
