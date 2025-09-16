@@ -4,27 +4,28 @@ import { t } from "@lingui/macro";
 import Image from "next/image";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
 interface ComponentProps {
-  lang: string;
   imageUrl?: string;
 }
 
-export function AboutUsTitleMobile({ lang, imageUrl }: ComponentProps) {
+export function AboutUsTitleMobile({ imageUrl }: ComponentProps) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const title = t`关于我们`;
-  const titleFontSize = lang === "en" ? 32 : 30;
+  const titleFontSize = lang === LANGUAGES.EN ? 32 : 30;
   const subTitle =
-    lang === "en"
+    lang === LANGUAGES.EN
       ? t`致力于打造全新游戏体验的玩具公司`.split("\n")
       : [t`致力于打造全新游戏体验的玩具公司`];
-  const subTitleFontSize = lang === "en" ? 14 : 16;
-  const subLeading = lang === "en" ? "leading-[20px]" : "leading-[24px]";
+  const subTitleFontSize = lang === LANGUAGES.EN ? 14 : 16;
+  const subLeading = lang === LANGUAGES.EN ? "leading-[20px]" : "leading-[24px]";
   return (
     <div className="customDesktop:hidden flex w-full flex-col items-center justify-start bg-white text-black">
       <div className="h-[124px]" />
       <div
-        className={`font-bold leading-[40px] ${lang === "en" ? "text-[50px]" : "text-[40px]"} `}
+        className={`font-bold leading-[40px] ${lang === LANGUAGES.EN ? "text-[50px]" : "text-[40px]"} `}
         style={{ scale, transformOrigin: "center" }}
       >
         <MagicWords
@@ -39,7 +40,7 @@ export function AboutUsTitleMobile({ lang, imageUrl }: ComponentProps) {
       </div>
       <div className="h-2" />
       <div
-        className={`w-full text-center text-[16px] leading-[20px] ${lang === "en" ? "font-light" : ""} `}
+        className={`w-full text-center text-[16px] leading-[20px] ${lang === LANGUAGES.EN ? "font-light" : ""} `}
         style={{ scale, animationDelay: "500ms" }}
       >
         {subTitle.map((line) => (

@@ -2,18 +2,18 @@ import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
 import { NextResponse } from "next/server";
 
+import { LANGUAGES } from "./lib/i18n";
 import type { NextRequest } from "next/server";
 
-const locales = ["en", "zh"];
+const locales = [LANGUAGES.EN, LANGUAGES.ZH];
 
 const getLocale = (request: NextRequest) => {
   const headers = new Headers(request.headers);
 
   const languages = new Negotiator({
     headers: { "accept-language": headers.get("accept-language") },
-
   } as any).languages();
-  const defaultLocale = "en";
+  const defaultLocale = LANGUAGES.EN;
   return match(languages, locales, defaultLocale);
 };
 

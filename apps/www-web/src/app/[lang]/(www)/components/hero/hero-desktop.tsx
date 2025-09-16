@@ -8,15 +8,16 @@ import MagicWords from "src/components/magic-words";
 import { VideoDialog } from "src/components/video-dialog";
 import { MOBILE_MAX_WIDTH, settings } from "src/config";
 import { useWindowSizeContext } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { Slide, SlideItem } from "./slide";
 import type { HomeHero } from "src/features/pms";
 
 interface HeroDesktopProps {
-  lang?: string;
   hero?: HomeHero[];
 }
 
-export function HeroDesktop({ lang, hero }: HeroDesktopProps) {
+export function HeroDesktop({ hero }: HeroDesktopProps) {
+  const lang = useLang();
   const [scale, setScale] = useState(1);
   const domain = settings.static.endpoint;
   const [loadVideo, setLoadVideo] = useState(false);
@@ -47,10 +48,10 @@ export function HeroDesktop({ lang, hero }: HeroDesktopProps) {
       videoSrc:
         hero?.[0]?.bgVideoWebUrl ||
         "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v26/portal/resources/1757552506479_96c10314.mp4",
-      href: lang === "zh" ? "/zh/product/cocomate" : "/en/product/cocomate",
+      href: lang === LANGUAGES.ZH ? "/zh/product/cocomate" : "/en/product/cocomate",
       dialogVideoUrl:
         hero?.[0]?.videoUrl ||
-        (lang === "zh"
+        (lang === LANGUAGES.ZH
           ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"
           : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"),
     },
@@ -64,10 +65,10 @@ export function HeroDesktop({ lang, hero }: HeroDesktopProps) {
       videoSrc:
         hero?.[1]?.bgVideoWebUrl ||
         `${domain}/public/assets/videos/bubblepal_tvc_2405_s4.webm`,
-      href: lang === "zh" ? "/zh/product/bubblepal" : "/en/product/bubblepal",
+      href: lang === LANGUAGES.ZH ? "/zh/product/bubblepal" : "/en/product/bubblepal",
       dialogVideoUrl:
         hero?.[1]?.videoUrl ||
-        (lang === "zh"
+        (lang === LANGUAGES.ZH
           ? `${domain}/public/assets/videos/bubblepal_tvc_2405_zh.webm`
           : `${domain}/public/assets/videos/bubblepal_tvc_2405_en.webm`),
     },
@@ -99,7 +100,7 @@ export function HeroDesktop({ lang, hero }: HeroDesktopProps) {
               transformOrigin: "bottom left",
             }}
           >
-            {lang === "en" ? (
+            {lang === LANGUAGES.EN ? (
               <div className="desktop:text-[70px] desktop:leading-[70px] space-y-4 text-start text-[36px] font-bold italic leading-[36px] text-white">
                 <Image
                   alt="button"
@@ -163,7 +164,7 @@ export function HeroDesktop({ lang, hero }: HeroDesktopProps) {
 
             <a className="mt-[20px] block" href={item.href}>
               <div
-                className={`${lang === "zh" ? "w-[233px]" : "w-[250px]"} flex h-[96px] items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]`}
+                className={`${lang === LANGUAGES.ZH ? "w-[233px]" : "w-[250px]"} flex h-[96px] items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]`}
               >
                 <div className="w-4" />
                 <p className="text-[32px] font-bold leading-[48px] text-white">

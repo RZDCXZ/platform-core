@@ -62,7 +62,6 @@ export default async function InvitationPage(props: ComponentProps) {
       <Invitation
         dict={dict}
         invitation={invitation}
-        lang={lang}
         onAccept={handleAccept}
         regions={regions}
       />

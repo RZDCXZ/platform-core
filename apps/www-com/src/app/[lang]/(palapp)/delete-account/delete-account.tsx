@@ -11,13 +11,11 @@ import type { LoginData } from "../actions";
 import type { Region } from "src/features/auth";
 
 interface DeleteAccountProps {
-  lang: string;
   dict: any;
   regions: Region[];
 }
 
 export default function DeleteAccount({
-  lang,
   dict,
   regions,
 }: DeleteAccountProps) {
@@ -61,7 +59,6 @@ export default function DeleteAccount({
         />
         <PalappLogin
           dict={dict}
-          lang={lang}
           onLogin={onLogin}
           regions={regions}
         />

@@ -4,8 +4,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
-export function ProductProgress({ dict, lang }: { dict: any; lang: string }) {
+export function ProductProgress({ dict }: { dict: any }) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
 
   const [bannerHeight, setBannerHeight] = useState(800);
@@ -22,7 +24,7 @@ export function ProductProgress({ dict, lang }: { dict: any; lang: string }) {
         className="flex size-full flex-col items-center justify-start"
         style={{ scale, transformOrigin: "top" }}
       >
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <>
             <div className="h-[95px] shrink-0" />
 
@@ -67,7 +69,7 @@ export function ProductProgress({ dict, lang }: { dict: any; lang: string }) {
         <div className="h-[30px] min-h-[16px]" />
         <div className="flex items-center justify-center">
           <div className="relative h-[128px] w-[460px] bg-[url('/assets/product-progress/bottom-left.svg')] bg-cover bg-center bg-no-repeat pl-[140px]">
-            {lang === "en" ? (
+            {lang === LANGUAGES.EN ? (
               <pre className="font-poppins flex h-full flex-col items-start justify-center text-left text-[16px] font-light leading-[20px] text-black">
                 {dict["Product Progress desc 1"]}
               </pre>
@@ -78,7 +80,7 @@ export function ProductProgress({ dict, lang }: { dict: any; lang: string }) {
             )}
           </div>
           <div className="relative ml-[20px] h-[128px] w-[460px] bg-[url('/assets/product-progress/bottom-right.svg')] bg-cover bg-center bg-no-repeat pl-[140px]">
-            {lang === "en" ? (
+            {lang === LANGUAGES.EN ? (
               <pre className="font-poppins flex h-full flex-col items-start justify-center text-left text-[16px] font-light leading-[20px] text-black">
                 {dict["Product Progress desc 2"]}
               </pre>
@@ -95,7 +97,8 @@ export function ProductProgress({ dict, lang }: { dict: any; lang: string }) {
   );
 }
 
-export function ProductProgressMobile({ lang }: { dict: any; lang: string }) {
+export function ProductProgressMobile() {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(712);
   useEffect(() => {
@@ -111,7 +114,7 @@ export function ProductProgressMobile({ lang }: { dict: any; lang: string }) {
         style={{ scale, transformOrigin: "top" }}
       >
         <div className="h-16 shrink-0" />
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <>
             <MagicWords
               delay={0.05}
@@ -141,7 +144,7 @@ export function ProductProgressMobile({ lang }: { dict: any; lang: string }) {
 
         <div className="h-6 shrink-0" />
         <div
-          className={`flex h-[560px] w-[380px] shrink-0 flex-col items-center justify-end space-y-6 rounded-[20px] bg-[url('/assets/product-progress-mobile-banner-bg.png')] bg-cover bg-center bg-no-repeat pb-9 ${lang === "en" ? "text-[11px] leading-[16px]" : "text-[12px] leading-[18px]"}`}
+          className={`flex h-[560px] w-[380px] shrink-0 flex-col items-center justify-end space-y-6 rounded-[20px] bg-[url('/assets/product-progress-mobile-banner-bg.png')] bg-cover bg-center bg-no-repeat pb-9 ${lang === LANGUAGES.EN ? "text-[11px] leading-[16px]" : "text-[12px] leading-[18px]"}`}
         >
           <div className="flex h-[56px] w-full items-center justify-start px-8 font-light text-white">
             <Image
@@ -152,7 +155,7 @@ export function ProductProgressMobile({ lang }: { dict: any; lang: string }) {
               width={56}
             />
             <div className="w-4 shrink-0" />
-            {lang === "zh" ? (
+            {lang === LANGUAGES.ZH ? (
               <div>
                 <div>通过应用程序</div>
                 <div>可以看到孩子的成长报告与成就勋章</div>
@@ -174,7 +177,7 @@ export function ProductProgressMobile({ lang }: { dict: any; lang: string }) {
               width={56}
             />
             <div className="w-4 shrink-0" />
-            {lang === "zh" ? (
+            {lang === LANGUAGES.ZH ? (
               <div>
                 <div>实时的情绪“晴雨表”</div>
                 <div>当发生紧急事态时监护者可以及时发掘干预</div>

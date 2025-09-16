@@ -11,6 +11,7 @@ import {
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 import useOnScreen from "src/hooks/use-on-screen";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { getCardData } from "./comment-data";
 
 import type { HomeComment } from "src/features/pms";
@@ -69,12 +70,11 @@ function CommentCard({
 }
 
 export function HomeCommentWithWeb({
-  lang,
   comments,
 }: {
-  lang: string;
   comments?: HomeComment[];
 }) {
+  const lang = useLang();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "center",
@@ -128,7 +128,7 @@ export function HomeCommentWithWeb({
         style={{ scale, transformOrigin: "top" }}
       >
         <div className="mb-[45px] max-w-[675px] text-center text-[60px] font-bold leading-[1.3em] text-black">
-          {lang === "en" ? (
+          {lang === LANGUAGES.EN ? (
             <>
               <MagicWords
                 delay={0.05}
@@ -201,20 +201,20 @@ export function HomeCommentWithWeb({
             ref={emblaRef}
           >
             <div
-              className={`embla__container flex ${lang === "en" ? "font-poppins" : "font-noto"}`}
+              className={`embla__container flex ${lang === LANGUAGES.EN ? "font-poppins" : "font-noto"}`}
             >
               {comments
                 ? comments.map((item, index) =>
-                    CommentCard({
-                      type: item.type,
-                      name: item.name,
-                      content: item.content,
-                      imageUrl: item.imageUrl,
-                      imageCircle: item.imageCircle,
-                      index,
-                      selected: index === selectedIndex,
-                    }),
-                  )
+                  CommentCard({
+                    type: item.type,
+                    name: item.name,
+                    content: item.content,
+                    imageUrl: item.imageUrl,
+                    imageCircle: item.imageCircle,
+                    index,
+                    selected: index === selectedIndex,
+                  }),
+                )
                 : null}
             </div>
           </div>

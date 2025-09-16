@@ -24,6 +24,7 @@ import ShopNowButton from "src/components/shop-now";
 import { settings } from "src/config";
 import { getDictionary } from "src/dictionaries";
 
+import { LANGUAGES } from "src/lib/i18n";
 import { getProductData } from "./action";
 
 import type { Metadata } from "next";
@@ -61,14 +62,14 @@ export default async function Page(props: ComponentProps) {
   const dict = await getDictionary(lang);
   const productPrimary = await getProductData(lang, status);
   const productSecondary = await getProductData(
-    lang === "zh" ? "en" : "zh",
+    lang === LANGUAGES.ZH ? LANGUAGES.EN : LANGUAGES.ZH,
     status,
   );
   const domain = settings.static.endpoint;
   const productDefault = {
     hero: {
       videoUrl:
-        lang === "zh"
+        lang === LANGUAGES.ZH
           ? `${domain}/public/assets/videos/bubblepal_tvc_2405_s3_zh.webm`
           : `${domain}/public/assets/videos/bubblepal_tvc_2405_s3_en.webm`,
     },
@@ -80,36 +81,36 @@ export default async function Page(props: ComponentProps) {
   );
   return (
     <div className="flex flex-col items-center justify-start" id="product-page">
-      <Header initTextWhite={false} lang={lang} />
+      <Header initTextWhite={false} />
 
-      <ProductHero lang={lang} videoUrl={mergeProduct.hero.videoUrl} />
-      <ProductHeroMobile lang={lang} videoUrl={mergeProduct.hero.videoUrl} />
+      <ProductHero videoUrl={mergeProduct.hero.videoUrl} />
+      <ProductHeroMobile videoUrl={mergeProduct.hero.videoUrl} />
 
-      <ProductConversation dict={dict} lang={lang} />
-      <ProductConversationMobile dict={dict} lang={lang} />
+      <ProductConversation />
+      <ProductConversationMobile />
 
-      <ProductCharacter lang={lang} />
-      <ProductCharacterMobile lang={lang} />
+      <ProductCharacter />
+      <ProductCharacterMobile />
 
-      <ProductKnowledge dict={dict} lang={lang} />
-      <ProductKnowledgeMobile dict={dict} lang={lang} />
+      <ProductKnowledge dict={dict} />
+      <ProductKnowledgeMobile />
 
-      <ProductStory dict={dict} lang={lang} />
-      <ProductStoryMobile dict={dict} lang={lang} />
+      <ProductStory dict={dict} />
+      <ProductStoryMobile dict={dict} />
 
-      <ProductMoment dict={dict} lang={lang} />
-      <ProductMomentMobile dict={dict} lang={lang} />
+      <ProductMoment dict={dict} />
+      <ProductMomentMobile />
 
-      <ProductProgress dict={dict} lang={lang} />
-      <ProductProgressMobile dict={dict} lang={lang} />
+      <ProductProgress dict={dict} />
+      <ProductProgressMobile />
 
-      <ProductSafety dict={dict} lang={lang} />
-      <ProductSafetyMobile dict={dict} lang={lang} />
+      <ProductSafety dict={dict} />
+      <ProductSafetyMobile dict={dict} />
 
-      <ProductSpecification dict={dict} lang={lang} />
-      <ProductSpecificationMobile dict={dict} lang={lang} />
+      <ProductSpecification dict={dict} />
+      <ProductSpecificationMobile dict={dict} />
 
-      <ShopNowButton lang={lang} />
+      <ShopNowButton />
     </div>
   );
 }

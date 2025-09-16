@@ -8,13 +8,14 @@ import MagicWords from "src/components/magic-words";
 import { VideoDialog } from "src/components/video-dialog";
 import { MOBILE_MAX_WIDTH, settings, SHOP_URL } from "src/config";
 import { useWindowSizeContext } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
 interface HomeHeroProps {
-  lang?: string;
   videoUrl?: string;
 }
 
-export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
+export function HomeHero({ videoUrl }: HomeHeroProps) {
+  const lang = useLang();
   const [scale, setScale] = useState(1);
   const domain = settings.static.endpoint;
   const [loadVideo, setLoadVideo] = useState(false);
@@ -44,7 +45,7 @@ export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
   if (!videoUrl) {
 
     videoUrl =
-      lang === "zh"
+      lang === LANGUAGES.ZH
         ? `${domain}/public/assets/videos/bubblepal_tvc_2405_zh.webm`
         : `${domain}/public/assets/videos/bubblepal_tvc_2405_en.webm`;
   }
@@ -73,7 +74,7 @@ export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
             }}
           >
             <VideoDialog url={videoUrl || ""}>
-              {lang === "en" ? (
+              {lang === LANGUAGES.EN ? (
                 <div className="desktop:text-[70px] desktop:leading-[70px] text-start text-[36px] font-bold italic leading-[36px] text-white">
                   <MagicWords
                     className="flex justify-start"
@@ -143,7 +144,7 @@ export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
               target="_blank"
             >
               <div
-                className={`${lang === "zh" ? "w-[158px]" : "w-[180px]"} flex h-[60px] items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]`}
+                className={`${lang === LANGUAGES.ZH ? "w-[158px]" : "w-[180px]"} flex h-[60px] items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]`}
               >
                 <div className="w-4" />
                 <p className="text-[20px] font-bold leading-[22px] text-white">{t`立即购买`}</p>
@@ -164,7 +165,8 @@ export function HomeHero({ lang, videoUrl }: HomeHeroProps) {
   );
 }
 
-export function HomeHeroWithMobile({ lang, videoUrl }: HomeHeroProps) {
+export function HomeHeroWithMobile({ videoUrl }: HomeHeroProps) {
+  const lang = useLang();
   const domain = settings.static.endpoint;
 
   return (
@@ -183,7 +185,7 @@ export function HomeHeroWithMobile({ lang, videoUrl }: HomeHeroProps) {
 
       <div className="absolute inset-0 z-20 flex items-center justify-start">
         <div className="flex size-full flex-col justify-end">
-          {lang === "en" ? (
+          {lang === LANGUAGES.EN ? (
             <VideoDialog
               url={
                 videoUrl ||
@@ -253,7 +255,7 @@ export function HomeHeroWithMobile({ lang, videoUrl }: HomeHeroProps) {
               />
             </div>
           )}
-          {lang === "zh" && <div className="h-8 shrink-0" />}
+          {lang === LANGUAGES.ZH && <div className="h-8 shrink-0" />}
           <div className="flex h-16 w-full items-center justify-center space-x-2">
             <a
               className="flex justify-center"
@@ -262,7 +264,7 @@ export function HomeHeroWithMobile({ lang, videoUrl }: HomeHeroProps) {
               target="_blank"
             >
               <div
-                className={` ${lang === "zh" ? "w-[144px]" : "mt-4 w-[9em]"} flex h-16 items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]`}
+                className={` ${lang === LANGUAGES.ZH ? "w-[144px]" : "mt-4 w-[9em]"} flex h-16 items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]`}
               >
                 <div className="w-4" />
                 <p className="text-[1em] font-bold leading-[2em] text-white">{t`立即购买`}</p>
@@ -275,7 +277,7 @@ export function HomeHeroWithMobile({ lang, videoUrl }: HomeHeroProps) {
                 </div>
               </div>
             </a>
-            {lang === "zh" ? (
+            {lang === LANGUAGES.ZH ? (
               <VideoDialog
                 url={
                   videoUrl ||

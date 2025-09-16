@@ -19,7 +19,6 @@ type LoginFormMode = "phone" | "email";
 
 interface PalappLoginProps {
   dict: any;
-  lang: string;
   initialMode?: LoginFormMode;
   onLogin: (data: LoginData) => void;
   regions: Region[];

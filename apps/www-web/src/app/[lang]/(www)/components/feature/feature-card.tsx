@@ -3,9 +3,9 @@
 import { Alignment, Fit, Layout, useRive } from "@rive-app/react-canvas";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
 interface FeatureCardProps {
-  lang: string;
   context: string;
   backgroundColorClass: string;
   textColorClass: string;
@@ -18,11 +18,11 @@ interface FeatureCardProps {
 
 interface ContextProps {
   context: string;
-  lang: string;
   hover: boolean;
 }
 
-function Context({ context, lang = "en", hover }: ContextProps) {
+function Context({ context, hover }: ContextProps) {
+  const lang = useLang();
   const [displayedText, setDisplayedText] = useState(context);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMoving, setIsMoving] = useState(false);
@@ -54,7 +54,7 @@ function Context({ context, lang = "en", hover }: ContextProps) {
   return (
     <div className="size-full">
       <p
-        className={`text-[150%] ${lang === "en" ? "italic" : ""} whitespace-pre-line text-start leading-[128%]`}
+        className={`text-[150%] ${lang === LANGUAGES.EN ? "italic" : ""} whitespace-pre-line text-start leading-[128%]`}
       >
         {displayedText}
       </p>
@@ -63,7 +63,6 @@ function Context({ context, lang = "en", hover }: ContextProps) {
 }
 
 export function FeatureCard({
-  lang,
   context,
   backgroundColorClass,
   textColorClass,
@@ -101,7 +100,6 @@ export function FeatureCard({
         <Context
           context={context}
           hover={isHover}
-          lang={lang}
         />
       </div>
 

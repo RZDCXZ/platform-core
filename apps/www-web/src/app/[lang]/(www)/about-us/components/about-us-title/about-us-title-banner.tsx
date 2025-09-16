@@ -3,15 +3,14 @@ import { AboutUsTitleDesktop } from "./desktop-title";
 import { AboutUsTitleMobile } from "./mobile-title";
 
 interface ComponentProps {
-  lang: string;
   image?: AboutUsImage;
 }
 
-export function AboutUsTitleBanner({ lang, image }: ComponentProps) {
+export function AboutUsTitleBanner({ image }: ComponentProps) {
   return (
     <>
-      <AboutUsTitleDesktop lang={lang} imageUrl={image?.webUrl} />
-      <AboutUsTitleMobile lang={lang} imageUrl={image?.mobileUrl} />
+      <AboutUsTitleDesktop imageUrl={image?.webUrl} />
+      <AboutUsTitleMobile imageUrl={image?.mobileUrl} />
     </>
   );
 }

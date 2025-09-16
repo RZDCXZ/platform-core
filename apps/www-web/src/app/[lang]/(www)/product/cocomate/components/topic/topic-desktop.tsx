@@ -5,9 +5,11 @@ import Image from "next/image";
 import MagicWords from "src/components/magic-words";
 import MouseMoveImageContainer from "src/components/mouse-move-image-container";
 import { useShopDialog } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { cn } from "src/lib/utils";
 
-export function TopicDesktop({ lang }: { lang: string }) {
+export function TopicDesktop() {
+  const lang = useLang();
   const { setIsShow, isShow } = useShopDialog();
   return (
     <div className="relative hidden w-full bg-[#D1ECF6] sm:block">
@@ -23,7 +25,7 @@ export function TopicDesktop({ lang }: { lang: string }) {
               className={cn("z-30 cursor-pointer", { hidden: isShow })}
               height={120}
               src={
-                lang === "en"
+                lang === LANGUAGES.EN
                   ? "/assets/view-more-en.svg"
                   : "/assets/view-more-zh.svg"
               }

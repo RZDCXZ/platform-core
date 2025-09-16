@@ -8,17 +8,17 @@ import MagicWords from "src/components/magic-words";
 import MouseMoveImageContainer from "src/components/mouse-move-image-container";
 import { useShopDialog, useWindowSizeContext } from "src/contexts";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { FeatureCard } from "./feature-card";
 
 interface HomeFeatureWithWebProps {
-  lang: string;
   imageUrls?: string[];
 }
 
 export function HomeFeatureWithWeb({
-  lang,
   imageUrls,
 }: HomeFeatureWithWebProps) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const { setIsShow: setShopDialogShow } = useShopDialog();
   const [lastHeight, setLastHeight] = useState(860);
@@ -34,7 +34,7 @@ export function HomeFeatureWithWeb({
           className="flex size-full flex-col items-center justify-start"
           style={{ scale, transformOrigin: "top" }}
         >
-          {lang === "en" ? (
+          {lang === LANGUAGES.EN ? (
             <>
               <MagicWords
                 className="flex items-center justify-center font-bold"
@@ -72,12 +72,11 @@ export function HomeFeatureWithWeb({
                 <div className="flex size-full flex-col items-center justify-between">
                   <div className="h-[232px] w-[384px]">
                     <FeatureCard
-                      lang={lang}
                       context={t`地球的伙伴，\n光之奇旅即刻程 ！\n一起探索和平与正义\n的力量吧 ！`}
                       backgroundColorClass="bg-[#FFF4BB]"
                       textColorClass="text-[#AC5F3B]"
                       textPositionClass={
-                        lang === "zh"
+                        lang === LANGUAGES.ZH
                           ? "leading-[18px] -right-[0%] top-1/2 w-[56.25%] -translate-y-11 text-[14px]"
                           : "right-[-2%] top-1/2 w-[56.25%] -translate-y-11"
                       }
@@ -112,7 +111,7 @@ export function HomeFeatureWithWeb({
                     className="z-30 cursor-pointer select-none"
                     height={120}
                     src={
-                      lang === "en"
+                      lang === LANGUAGES.EN
                         ? "/assets/learn-more-zh.png"
                         : "/assets/learn-more-zh.png"
                     }
@@ -135,7 +134,7 @@ export function HomeFeatureWithWeb({
                     className="z-30 cursor-pointer select-none"
                     height={120}
                     src={
-                      lang === "en"
+                      lang === LANGUAGES.EN
                         ? "/assets/learn-more-zh.png"
                         : "/assets/learn-more-zh.png"
                     }
@@ -156,7 +155,6 @@ export function HomeFeatureWithWeb({
                   </div>
                   <div className="h-[232px] w-[384px]">
                     <FeatureCard
-                      lang={lang}
                       context={t`我会守护你的\n每一个奇思妙想， \n来我的发明空间\n见证超多妙趣脑洞 ！`}
                       backgroundColorClass="bg-[#B3E8FF]"
                       textColorClass="text-[#007FBF]"

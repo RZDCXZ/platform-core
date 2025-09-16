@@ -5,8 +5,10 @@ import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import MouseMoveImageContainer from "src/components/mouse-move-image-container";
 import { useShopDialog, useWindowSizeContext } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
-export function ProductMoment({ dict, lang }: { dict: any; lang: string }) {
+export function ProductMoment({ dict }: { dict: any }) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const { setIsShow } = useShopDialog();
   const [bannerHeight, setBannerHeight] = useState(870);
@@ -31,7 +33,7 @@ export function ProductMoment({ dict, lang }: { dict: any; lang: string }) {
             className="z-30 cursor-pointer"
             height={120}
             src={
-              lang === "en"
+              lang === LANGUAGES.EN
                 ? "/assets/shop-now-en.svg"
                 : "/assets/shop-now-zh.svg"
             }
@@ -44,9 +46,9 @@ export function ProductMoment({ dict, lang }: { dict: any; lang: string }) {
         style={{ scale, transformOrigin: "bottom center" }}
       >
         <div
-          className={`flex h-full w-[1616px] shrink-0 flex-col items-start justify-end ${lang === "zh" ? "h-[270px]" : "h-[310px]"}`}
+          className={`flex h-full w-[1616px] shrink-0 flex-col items-start justify-end ${lang === LANGUAGES.ZH ? "h-[270px]" : "h-[310px]"}`}
         >
-          {lang === "en" ? (
+          {lang === LANGUAGES.EN ? (
             <>
               <div className="text-black">
                 <MagicWords
@@ -144,7 +146,8 @@ export function ProductMoment({ dict, lang }: { dict: any; lang: string }) {
   );
 }
 
-export function ProductMomentMobile({ lang }: { dict: any; lang: string }) {
+export function ProductMomentMobile() {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(670);
   useEffect(() => {
@@ -156,10 +159,10 @@ export function ProductMomentMobile({ lang }: { dict: any; lang: string }) {
       style={{ height: bannerHeight }}
     >
       <div
-        className={`flex size-full flex-col items-center justify-start font-normal text-black ${lang === "en" ? "text-[13px] font-light leading-[18px]" : "text-base leading-6"}`}
+        className={`flex size-full flex-col items-center justify-start font-normal text-black ${lang === LANGUAGES.EN ? "text-[13px] font-light leading-[18px]" : "text-base leading-6"}`}
         style={{ scale, transformOrigin: "top" }}
       >
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <>
             <div className="h-12 shrink-0" />
             <MagicWords

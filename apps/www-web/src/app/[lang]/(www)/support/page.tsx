@@ -1,5 +1,6 @@
 import { Header } from "src/components/header";
 import { getDictionary } from "src/dictionaries";
+
 import { getFaqContent } from "src/features/support";
 import SupportBanner from "./components";
 
@@ -34,11 +35,10 @@ export default async function Page(props: ComponentProps) {
 
   return (
     <div className="min-h-screen w-full overflow-hidden">
-      <Header initTextWhite={false} lang={lang} />
+      <Header initTextWhite={false} />
 
       <SupportBanner
         dict={dict}
-        lang={lang}
         supportContent={supportContent?.content}
       />
     </div>

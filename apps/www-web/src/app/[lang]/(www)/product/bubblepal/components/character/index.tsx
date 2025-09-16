@@ -4,13 +4,12 @@ import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import CharacterCarousel from "./characters-carousel";
 import { imageList } from "./data";
 
-interface ComponentProps {
-  lang?: string;
-}
-export function ProductCharacter({ lang }: ComponentProps) {
+export function ProductCharacter() {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
 
   const [bannerHeight, setBannerHeight] = useState(892);
@@ -30,7 +29,7 @@ export function ProductCharacter({ lang }: ComponentProps) {
       >
         <div className="h-4" />
 
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <>
             <div>
               <MagicWords
@@ -137,7 +136,8 @@ export function ProductCharacter({ lang }: ComponentProps) {
   );
 }
 
-export function ProductCharacterMobile({ lang }: ComponentProps) {
+export function ProductCharacterMobile() {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(586);
   useEffect(() => {
@@ -152,7 +152,7 @@ export function ProductCharacterMobile({ lang }: ComponentProps) {
         className="flex size-full flex-col items-center justify-start text-[13px] font-light leading-[18px] text-black"
         style={{ scale, transformOrigin: "center" }}
       >
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <>
             {" "}
             <MagicWords

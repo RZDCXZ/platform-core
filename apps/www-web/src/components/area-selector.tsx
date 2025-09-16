@@ -4,6 +4,7 @@ import { ArrowLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 import { cloneDeep, groupBy, orderBy } from "lodash";
 import React, { useEffect, useState } from "react";
 
+import { LANGUAGES } from "src/lib/i18n";
 import type { Region } from "src/features/auth";
 
 interface ComponentProps {
@@ -26,7 +27,7 @@ export function AreaSelector({
 
   useEffect(() => {
     let regionList = cloneDeep(regions);
-    if (lang === "zh") {
+    if (lang === LANGUAGES.ZH) {
       regionList = orderBy(regions, ["namePinyin"], ["asc"]);
       if (search) {
         regionList = regionList.filter((item) => item.nameZh.includes(search));
@@ -96,7 +97,7 @@ export function AreaSelector({
                   }}
                 >
                   <div className="grow">
-                    {lang === "zh" ? region.nameZh : region.nameEn}
+                    {lang === LANGUAGES.ZH ? region.nameZh : region.nameEn}
                   </div>
                   <div>{region.dialingPrefix}</div>
                 </div>

@@ -7,9 +7,11 @@ import { useEffect, useState } from "react";
 import { SHOP_URL } from "src/config";
 import useElementPosition from "src/hooks/use-element-position";
 
+import { useLang } from "src/lib/i18n";
 import { Language } from "../language";
 
-export function Footer({ lang }: { lang: string }) {
+export function Footer() {
+  const lang = useLang();
   const { ref, position } = useElementPosition();
   const { top } = position;
   const [bgHeight, setBgHeight] = useState(0);
@@ -188,14 +190,15 @@ export function Footer({ lang }: { lang: string }) {
               </div>
             </div>
           </div>
-          <Language footer lang={lang} />
+          <Language footer />
         </div>
       </div>
     </footer>
   );
 }
 
-export function FooterMobile({ lang }: { lang: string }) {
+export function FooterMobile() {
+  const lang = useLang();
   const { ref, position } = useElementPosition();
   const { top } = position;
   const [bgHeight, setBgHeight] = useState(0);

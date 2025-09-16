@@ -3,13 +3,11 @@ import { SupportContentWithDesktop } from "./desktop-content";
 import { SupportContentWithMobile } from "./mobile-content";
 
 interface ComponentProps {
-  lang: string;
   dict: any;
   supportContent?: FaqSection[];
 }
 
 export function SupportContentBanner({
-  lang,
   dict,
   supportContent,
 }: ComponentProps) {
@@ -17,12 +15,10 @@ export function SupportContentBanner({
     <>
       <SupportContentWithDesktop
         dict={dict}
-        lang={lang}
         supportContent={supportContent}
       />
       <SupportContentWithMobile
         dict={dict}
-        lang={lang}
         supportContent={supportContent}
       />
     </>

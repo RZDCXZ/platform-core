@@ -8,7 +8,6 @@ export default function StoreButton({
   showText = true,
   inMenu = false,
 }: {
-  lang: string;
   showText?: boolean;
   inMenu?: boolean;
 }) {

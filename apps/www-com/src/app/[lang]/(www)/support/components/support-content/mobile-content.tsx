@@ -3,26 +3,25 @@
 import { Disclosure, Transition } from "@headlessui/react";
 import { ChevronDownIcon } from "@heroicons/react/24/solid";
 
+import { useLang } from "src/lib/i18n";
 import type { CSSProperties } from "react";
 import type { FaqItem, FaqSection } from "src/features/support";
 
 interface ComponentProps {
-  lang: string;
   dict: any;
   supportContent?: FaqSection[];
 }
 
 function FaqContainerWithMobile({
-  lang,
   title,
   faqs,
   style,
 }: {
-  lang: string;
   title: string;
   faqs: FaqItem[];
   style: CSSProperties;
 }) {
+  const lang = useLang();
   return (
     <Disclosure
       as="div"
@@ -75,7 +74,6 @@ function FaqContainerWithMobile({
 }
 
 export function SupportContentWithMobile({
-  lang,
   supportContent,
 }: ComponentProps) {
   return (
@@ -84,7 +82,6 @@ export function SupportContentWithMobile({
         <FaqContainerWithMobile
           faqs={faqs.items!}
           key={faqs.title}
-          lang={lang}
           style={{ animationDelay: `${1000 + (index + 1) * 500}ms` }}
 
           title={faqs.title!}

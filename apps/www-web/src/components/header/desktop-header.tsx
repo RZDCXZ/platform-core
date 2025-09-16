@@ -1,23 +1,23 @@
 import { t } from "@lingui/macro";
 import Image from "next/image";
 import { useState } from "react";
+import { useLang } from "src/lib/i18n";
 import { Language } from "../language";
 import StoreButton from "../store-button";
 
 interface DesktopHeaderProps {
-  lang: string;
   initTextWhite: boolean;
   opacity: number;
 }
 
 export function DesktopHeader({
-  lang,
   initTextWhite,
   opacity: _opacity,
 }: DesktopHeaderProps) {
   const [isShowProducts, setIsShowProducts] = useState<boolean>(false);
   const opacity = isShowProducts ? 1 : _opacity;
   const backgroundColor = `rgba(255, 255, 255, ${_opacity})`;
+  const lang = useLang();
   return (
     <div
       className="pointer-events-auto hidden w-full md:flex md:flex-col md:items-center md:justify-center"
@@ -98,10 +98,9 @@ export function DesktopHeader({
               </div>
             </div>
             <div className="flex space-x-[24px]">
-              <StoreButton lang={lang} />
+              <StoreButton />
               <Language
                 className="hidden text-[13px] md:block"
-                lang={lang}
                 whiteIcon={opacity < 1 && initTextWhite}
               />
             </div>

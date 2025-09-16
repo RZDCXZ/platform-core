@@ -6,6 +6,7 @@ import markdownContainer from "markdown-it-container";
 import { Header } from "src/components/header";
 import MdBanner from "src/components/md-banner";
 import { getDictionary } from "src/dictionaries";
+import { LANGUAGES } from "src/lib/i18n";
 import { replaceLink } from "src/lib/md";
 
 import { getUserAgreementData } from "./action";
@@ -55,7 +56,7 @@ async function getMarkdownContent(lang: string) {
   } else {
     // 如果接口没有返回内容，则读取本地文件
     const fileName =
-      lang === "en" ? "UserAgreement-en.md" : "UserAgreement-ch.md";
+      lang === LANGUAGES.EN ? "UserAgreement-en.md" : "UserAgreement-ch.md";
     const filePath = path.join(process.cwd(), "public", "md", fileName);
     content = fs.readFileSync(filePath, "utf8");
   }
@@ -77,7 +78,7 @@ export default async function Page(props: ComponentProps) {
 
   return (
     <div className="custom-em flex justify-center bg-white py-16 text-black">
-      <Header initTextWhite={false} lang={lang} />
+      <Header initTextWhite={false} />
       <MdBanner content={htmlContent} />
     </div>
   );

@@ -9,7 +9,6 @@ interface ComponentProps {
 }
 
 export function SupportContentBanner({
-  lang,
   dict,
   supportContent,
 }: ComponentProps) {
@@ -17,12 +16,10 @@ export function SupportContentBanner({
     <>
       <SupportContentWithDesktop
         dict={dict}
-        lang={lang}
         supportContent={supportContent}
       />
       <SupportContentWithMobile
         dict={dict}
-        lang={lang}
         supportContent={supportContent}
       />
     </>

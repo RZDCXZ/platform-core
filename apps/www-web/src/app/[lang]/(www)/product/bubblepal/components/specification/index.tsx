@@ -3,13 +3,14 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useWindowSizeContext } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
 interface ComponentProps {
   dict: any;
-  lang: string;
 }
 
-export function ProductSpecification({ dict, lang }: ComponentProps) {
+export function ProductSpecification({ dict }: ComponentProps) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
 
   const [bannerHeight, setBannerHeight] = useState(1300);
@@ -71,10 +72,10 @@ export function ProductSpecification({ dict, lang }: ComponentProps) {
         <div className="h-12 shrink-0" />
 
         <table
-          className={`table-fixed ${lang === "en" ? "w-[872px]" : "w-[634px]"}`}
+          className={`table-fixed ${lang === LANGUAGES.EN ? "w-[872px]" : "w-[634px]"}`}
         >
           <colgroup>
-            <col className={lang === "en" ? "w-[240px]" : "w-[138px]"} />
+            <col className={lang === LANGUAGES.EN ? "w-[240px]" : "w-[138px]"} />
             <col />
           </colgroup>
           <tbody>
@@ -160,7 +161,7 @@ export function ProductSpecification({ dict, lang }: ComponentProps) {
               <td className="text-base font-bold leading-[48px]" />
               <td className="text-base font-light leading-[48px]">
                 <div className="h-4" />
-                {lang === "en" ? (
+                {lang === LANGUAGES.EN ? (
                   <Image
                     alt="introduce"
                     height={140}
@@ -205,7 +206,7 @@ export function ProductSpecification({ dict, lang }: ComponentProps) {
                   <span>
                     {
                       dict[
-                        "Product Specification Operating temperature content"
+                      "Product Specification Operating temperature content"
                       ]
                     }
                   </span>
@@ -214,7 +215,7 @@ export function ProductSpecification({ dict, lang }: ComponentProps) {
                   <span className="font-bold">
                     {
                       dict[
-                        "Product Specification Non-operating storage temperature"
+                      "Product Specification Non-operating storage temperature"
                       ]
                     }
                     :{" "}
@@ -222,7 +223,7 @@ export function ProductSpecification({ dict, lang }: ComponentProps) {
                   <span>
                     {
                       dict[
-                        "Product Specification Non-operating storage temperature content"
+                      "Product Specification Non-operating storage temperature content"
                       ]
                     }
                   </span>
@@ -256,7 +257,7 @@ export function ProductSpecification({ dict, lang }: ComponentProps) {
                 <span>
                   {
                     dict[
-                      "Product Specification Contents of the package content"
+                    "Product Specification Contents of the package content"
                     ]
                   }
                 </span>
@@ -271,7 +272,8 @@ export function ProductSpecification({ dict, lang }: ComponentProps) {
   );
 }
 
-export function ProductSpecificationMobile({ dict, lang }: ComponentProps) {
+export function ProductSpecificationMobile({ dict }: ComponentProps) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(1440);
   useEffect(() => {
@@ -295,7 +297,7 @@ export function ProductSpecificationMobile({ dict, lang }: ComponentProps) {
         />
         <div className="h-2 shrink-0" />
         <div className="text-base font-normal leading-6">
-          {lang === "en" ? "AI companion toy" : "智能AI陪伴玩具"}
+          {lang === LANGUAGES.EN ? "AI companion toy" : "智能AI陪伴玩具"}
         </div>
         <div className="h-6 shrink-0" />
         <div className="h-[465px] w-[380px] overflow-hidden rounded-[20px]">
@@ -310,7 +312,7 @@ export function ProductSpecificationMobile({ dict, lang }: ComponentProps) {
         <div className="h-6 shrink-0" />
         <table className="h-[769px] w-[382px] table-fixed">
           <colgroup>
-            <col className={lang === "en" ? "w-[168px]" : "w-20"} />
+            <col className={lang === LANGUAGES.EN ? "w-[168px]" : "w-20"} />
             <col />
           </colgroup>
           <tbody>
@@ -394,10 +396,10 @@ export function ProductSpecificationMobile({ dict, lang }: ComponentProps) {
             </tr>
             <tr className="bg-white">
               <td className="pl-2 align-top text-[12px] font-bold leading-9">
-                {lang === "en" ? "Hardware control" : "使用说明"}
+                {lang === LANGUAGES.EN ? "Hardware control" : "使用说明"}
               </td>
               <td className="text-[12px] font-light leading-9">
-                {lang === "en" ? (
+                {lang === LANGUAGES.EN ? (
                   <Image
                     alt="introduce"
                     height={214}
@@ -417,7 +419,7 @@ export function ProductSpecificationMobile({ dict, lang }: ComponentProps) {
             <tr className="h-9 bg-[#F5F6F8]">
               <td className="text-[12px] font-bold leading-9">
                 <span className="pl-2">
-                  {lang === "en"
+                  {lang === LANGUAGES.EN
                     ? "Connect environment"
                     : dict["Product Specification Connection environment"]}
                 </span>
@@ -431,7 +433,7 @@ export function ProductSpecificationMobile({ dict, lang }: ComponentProps) {
             <tr className="h-9 bg-white align-top">
               <td className="text-[12px] font-bold leading-9">
                 <div className="pl-2">
-                  {lang === "en"
+                  {lang === LANGUAGES.EN
                     ? "Operate environment"
                     : dict["Product Specification Operating environment"]}
                 </div>
@@ -440,14 +442,14 @@ export function ProductSpecificationMobile({ dict, lang }: ComponentProps) {
                 <div className="h-2" />
                 <div>
                   <div className="font-bold">
-                    {lang === "en"
+                    {lang === LANGUAGES.EN
                       ? "Operating temperature:"
                       : dict["Product Specification Operating temperature"]}
                   </div>
                   <div>
                     {
                       dict[
-                        "Product Specification Operating temperature content"
+                      "Product Specification Operating temperature content"
                       ]
                     }
                   </div>
@@ -455,16 +457,16 @@ export function ProductSpecificationMobile({ dict, lang }: ComponentProps) {
                 <div className="h-2" />
                 <div>
                   <div className="font-bold">
-                    {lang === "en"
+                    {lang === LANGUAGES.EN
                       ? "Non-operating storage temperature:"
                       : dict[
-                          "Product Specification Non-operating storage temperature"
-                        ]}
+                      "Product Specification Non-operating storage temperature"
+                      ]}
                   </div>
                   <div>
                     {
                       dict[
-                        "Product Specification Non-operating storage temperature content"
+                      "Product Specification Non-operating storage temperature content"
                       ]
                     }
                   </div>
@@ -493,7 +495,7 @@ export function ProductSpecificationMobile({ dict, lang }: ComponentProps) {
             <tr className="h-9 bg-[#F5F6F8]">
               <td className="align-top text-[12px] font-bold leading-9">
                 <span className="pl-2">
-                  {lang === "en"
+                  {lang === LANGUAGES.EN
                     ? "Package Contents"
                     : dict["Product Specification Contents of the package"]}
                 </span>
@@ -502,7 +504,7 @@ export function ProductSpecificationMobile({ dict, lang }: ComponentProps) {
                 <span>
                   {
                     dict[
-                      "Product Specification Contents of the package content"
+                    "Product Specification Contents of the package content"
                     ]
                   }
                 </span>

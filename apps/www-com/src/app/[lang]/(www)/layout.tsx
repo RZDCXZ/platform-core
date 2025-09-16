@@ -74,10 +74,11 @@ export default async function RootLayout(props: {
         <WindowSizeProvider>
           <I18nProvider lang={lang}>
             <SubscribeStoreProvider>{children}</SubscribeStoreProvider>
+            <Footer />
+            <FooterMobile />
           </I18nProvider>
         </WindowSizeProvider>
-        <Footer lang={lang} />
-        <FooterMobile lang={lang} />
+
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-ESDH6QP1R5"

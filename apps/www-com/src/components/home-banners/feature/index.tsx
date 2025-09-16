@@ -8,22 +8,21 @@ import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { useDotButton } from "../comment/embla-carousel-dot-buttons";
 
 interface HomeFeatureProps {
-  lang: string;
   imageUrls?: string[];
 }
 
 function Context({
   context,
-  lang = "en",
   hover,
 }: {
   context: string;
-  lang: string;
   hover: boolean;
 }) {
+  const lang = useLang();
   const [displayedText, setDisplayedText] = useState(context);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMoving, setIsMoving] = useState(false);
@@ -55,7 +54,7 @@ function Context({
   return (
     <div className="size-full">
       <p
-        className={`text-[150%] ${lang === "en" ? "italic" : ""} whitespace-pre-line text-start leading-[150%]`}
+        className={`text-[150%] ${lang === LANGUAGES.EN ? "italic" : ""} whitespace-pre-line text-start leading-[150%]`}
       >
         {displayedText}
       </p>
@@ -63,7 +62,8 @@ function Context({
   );
 }
 
-function EinCard({ lang }: { lang: string }) {
+function EinCard() {
+  const lang = useLang();
   const [isHover, setIsHover] = useState(false);
   return (
     <div
@@ -86,12 +86,11 @@ function EinCard({ lang }: { lang: string }) {
         />
       </div>
       <div
-        className={`absolute z-10 text-[#007FBF] ${lang === "zh" ? "leaing-[18px] -right-[4%] top-1/2 w-[56.25%] -translate-y-12 text-[14px]" : "right-[8%] top-1/2 w-[56.25%] -translate-y-16"} `}
+        className={`absolute z-10 text-[#007FBF] ${lang === LANGUAGES.ZH ? "leaing-[18px] -right-[4%] top-1/2 w-[56.25%] -translate-y-12 text-[14px]" : "right-[8%] top-1/2 w-[56.25%] -translate-y-16"} `}
       >
         <Context
           context={t`黑洞呀，就像一\n个超级吸尘器，\n能够吸入其附近\n的任何东西！`}
           hover={isHover}
-          lang={lang}
         />
       </div>
       <div className="aspect-5/4 absolute -left-[22%] bottom-0 z-10 h-[90%] overflow-hidden">
@@ -111,7 +110,7 @@ function EinCard({ lang }: { lang: string }) {
   );
 }
 
-function PeppaCard({ lang }: { lang: string }) {
+function PeppaCard() {
   const [isHover, setIsHover] = useState(false);
   return (
     <div
@@ -128,7 +127,6 @@ function PeppaCard({ lang }: { lang: string }) {
         <Context
           context={t`嗨，伙伴！\n好久不见你啦，\n让我们\n一起跳进泥坑\n玩游戏吧！`}
           hover={isHover}
-          lang={lang}
         />
       </div>
       <div className="aspect-5/4 absolute -right-[20%] bottom-0 z-10 h-[90%] overflow-hidden">
@@ -148,9 +146,9 @@ function PeppaCard({ lang }: { lang: string }) {
   );
 }
 
-export function HomeFeatureWithWeb({ lang, imageUrls }: HomeFeatureProps) {
+export function HomeFeatureWithWeb({ imageUrls }: HomeFeatureProps) {
   const { scale } = useWindowSizeContext();
-
+  const lang = useLang();
   return (
     <div className="customDesktop:block hidden">
       <div className="size-full overflow-x-hidden">
@@ -158,7 +156,7 @@ export function HomeFeatureWithWeb({ lang, imageUrls }: HomeFeatureProps) {
           className="flex size-full flex-col items-center justify-start"
           style={{ scale, transformOrigin: "top" }}
         >
-          {lang === "en" ? (
+          {lang === LANGUAGES.EN ? (
             <>
               <MagicWords
                 className="flex items-center justify-center font-bold"
@@ -195,7 +193,7 @@ export function HomeFeatureWithWeb({ lang, imageUrls }: HomeFeatureProps) {
               <div className="h-[640px] w-[384px] shrink-0">
                 <div className="flex size-full flex-col items-center justify-between">
                   <div className="h-[232px] w-[384px]">
-                    <EinCard lang={lang} />
+                    <EinCard />
                   </div>
                   <div className="group size-[384px] overflow-hidden rounded-[20px]">
                     <Image
@@ -238,7 +236,7 @@ export function HomeFeatureWithWeb({ lang, imageUrls }: HomeFeatureProps) {
                     />
                   </div>
                   <div className="h-[232px] w-[384px]">
-                    <PeppaCard lang={lang} />
+                    <PeppaCard />
                   </div>
                 </div>
               </div>
@@ -251,7 +249,8 @@ export function HomeFeatureWithWeb({ lang, imageUrls }: HomeFeatureProps) {
   );
 }
 
-export function HomeFeatureWithMobile({ lang, imageUrls }: HomeFeatureProps) {
+export function HomeFeatureWithMobile({ imageUrls }: HomeFeatureProps) {
+  const lang = useLang();
   const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, align: "center" },
     [Autoplay({ playOnInit: true, delay: 3000 })],
@@ -261,7 +260,7 @@ export function HomeFeatureWithMobile({ lang, imageUrls }: HomeFeatureProps) {
   return (
     <div className="custom-em customMobile:block relative hidden size-full overflow-hidden">
       <div className="mb-6 flex w-full flex-col justify-center">
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <>
             <MagicWords
               className="flex items-center justify-center font-bold"
@@ -308,7 +307,7 @@ export function HomeFeatureWithMobile({ lang, imageUrls }: HomeFeatureProps) {
       <section className="embla">
         <div className="embla__viewport overflow-hidden" ref={emblaRef}>
           <div
-            className={`embla__container flex w-full ${lang === "en" ? "font-poppins" : "font-noto"}`}
+            className={`embla__container flex w-full ${lang === LANGUAGES.EN ? "font-poppins" : "font-noto"}`}
           >
             <div
               className="embla_slide relative h-[21em] w-[18em] min-w-0 flex-none"

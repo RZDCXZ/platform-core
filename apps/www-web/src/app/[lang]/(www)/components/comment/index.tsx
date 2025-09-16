@@ -6,16 +6,14 @@ import { HomeCommentWithMobile } from "./comment-mobile";
 import type { HomeComment } from "src/features/pms";
 
 export function Comment({
-  lang,
   comments,
 }: {
-  lang: string;
   comments?: HomeComment[];
 }) {
   return (
     <>
-      <HomeCommentWithWeb lang={lang} comments={comments} />
-      <HomeCommentWithMobile lang={lang} comments={comments} />
+      <HomeCommentWithWeb comments={comments} />
+      <HomeCommentWithMobile comments={comments} />
     </>
   );
 }

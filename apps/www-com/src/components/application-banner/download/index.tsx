@@ -7,19 +7,19 @@ import { ExternalLink } from "src/components/external-link";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import ApplicationCards from "../cards";
 
 import type { ApplicationPage } from "src/features/pms";
 
 interface ComponentProps {
-  lang: string;
   applicationData?: ApplicationPage | null;
 }
 
 export default function ApplicationDownload({
-  lang,
   applicationData,
 }: ComponentProps) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(1500);
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function ApplicationDownload({
   let appImageWebUrl = applicationData?.material?.appImageWebUrl;
   if (!appImageWebUrl) {
     appImageWebUrl =
-      lang === "en"
+      lang === LANGUAGES.EN
         ? "/assets/application/phone.svg"
         : "/assets/application/phone-zh.svg";
   }
@@ -100,7 +100,7 @@ export default function ApplicationDownload({
             />
           </div>
           <div className="absolute bottom-[220px] left-[252px] z-10 flex flex-col items-start justify-start">
-            {lang === "en" ? (
+            {lang === LANGUAGES.EN ? (
               <>
                 <MagicWords
                   className="flex justify-start font-bold"
@@ -143,7 +143,7 @@ export default function ApplicationDownload({
             )}
             <div className="h-[18px]" />
             <pre
-              className={`${lang === "en" ? "font-poppins leading-9" : "font-sans leading-[42px]"} text-[24px] font-light`}
+              className={`${lang === LANGUAGES.EN ? "font-poppins leading-9" : "font-sans leading-[42px]"} text-[24px] font-light`}
             >
               {t`通过 Haivivi Pal 应用程序，\n用户可以通过切换角色，赋予玩偶百变性格；\n支持个性化自定义角色，输入对话预期，让体验更有趣；\n查看对话日志，随时了解对话主题及情绪变化。`}
             </pre>
@@ -208,16 +208,16 @@ export default function ApplicationDownload({
             </div>
           </div>
         </div>
-        <ApplicationCards lang={lang} />
+        <ApplicationCards />
       </div>
     </div>
   );
 }
 
 export function ApplicationDownloadMobile({
-  lang,
   applicationData,
 }: ComponentProps) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(1040);
   useEffect(() => {
@@ -226,7 +226,7 @@ export function ApplicationDownloadMobile({
   let appImageMobileUrl = applicationData?.material?.appImageMobileUrl;
   if (!appImageMobileUrl) {
     appImageMobileUrl =
-      lang === "en"
+      lang === LANGUAGES.EN
         ? "/assets/application/phone-en-mobile.png"
         : "/assets/application/phone-zh-mobile.png";
   }
@@ -258,7 +258,7 @@ export function ApplicationDownloadMobile({
           />
         </div>
         <div className="h-[52px] shrink-0" />
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <>
             <MagicWords
               className="flex justify-center font-bold"
@@ -300,7 +300,7 @@ export function ApplicationDownloadMobile({
           </>
         )}
         <div className="h-4 shrink-0" />
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <div className="text-nowrap text-center text-sm leading-5">
             <p>Through the Haivivi Pal app,</p>
             <p>Users can switch roles</p>
@@ -383,7 +383,7 @@ export function ApplicationDownloadMobile({
         </div>
         <div className="h-8 shrink-0" />
         <div className="flex h-[112px] w-full shrink-0 items-center justify-center">
-          {lang === "en" ? (
+          {lang === LANGUAGES.EN ? (
             <Image
               alt="card"
               height={112}

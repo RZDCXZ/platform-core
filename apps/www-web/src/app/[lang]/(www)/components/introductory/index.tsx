@@ -8,6 +8,7 @@ import MouseMoveImageContainer from "src/components/mouse-move-image-container";
 import { useShopDialog, useWindowSizeContext } from "src/contexts";
 import useOnScreen from "src/hooks/use-on-screen";
 
+import { LANGUAGES } from "src/lib/i18n";
 import { HomeFeatureWithMobile, HomeFeatureWithWeb } from "../feature";
 import styles from "./introductory.module.css";
 
@@ -44,7 +45,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
           <div
             className={`absolute z-10 h-[282px] w-[376px] overflow-visible opacity-0 ${see ? "animate__animated animate__fadeInUp" : ""} inset-0`}
             style={
-              lang === "en"
+              lang === LANGUAGES.EN
                 ? {
                   top: "calc(50vh - 400px)",
                   left: "60%",
@@ -73,7 +74,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                   className="z-30 cursor-pointer"
                   height={120}
                   src={
-                    lang === "en"
+                    lang === LANGUAGES.EN
                       ? "/assets/shop-now-en.svg"
                       : "/assets/shop-now-zh.svg"
                   }
@@ -112,7 +113,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
           <div
             className={`absolute z-10 h-[249px] w-[367px] overflow-visible opacity-0 ${see ? "animate__animated animate__fadeInUp" : ""} inset-0`}
             style={
-              lang === "en"
+              lang === LANGUAGES.EN
                 ? {
                   top: "calc(50vh - 150px)",
                   left: "23%",
@@ -141,7 +142,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                   className="z-30 cursor-pointer"
                   height={120}
                   src={
-                    lang === "en"
+                    lang === LANGUAGES.EN
                       ? "/assets/shop-now-en.svg"
                       : "/assets/shop-now-zh.svg"
                   }
@@ -180,7 +181,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
           <div
             className={`absolute z-10 h-[636px] w-[606px] overflow-visible opacity-0 ${see ? "animate__animated animate__fadeInUp" : ""} inset-0`}
             style={
-              lang === "en"
+              lang === LANGUAGES.EN
                 ? {
                   top: "calc(50vh - 60px)",
                   left: "53%",
@@ -209,7 +210,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
                   className="z-30 cursor-pointer"
                   height={120}
                   src={
-                    lang === "en"
+                    lang === LANGUAGES.EN
                       ? "/assets/shop-now-en.svg"
                       : "/assets/shop-now-zh.svg"
                   }
@@ -254,7 +255,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
           </div>
           <div className="absolute left-1/2 flex h-screen w-full -translate-x-1/2 flex-col items-center justify-center">
             <div>
-              {lang === "en" ? (
+              {lang === LANGUAGES.EN ? (
                 <>
                   <MagicWords
                     className="flex items-center justify-center font-medium"
@@ -408,7 +409,7 @@ export function HomeIntroductory({ lang, feature }: HomeIntroductoryProps) {
         className="absolute left-0 top-[100vh] z-10 w-full"
         style={{ height: lastHeight }}
       >
-        <HomeFeatureWithWeb imageUrls={feature?.imageWebUrls} lang={lang} />
+        <HomeFeatureWithWeb imageUrls={feature?.imageWebUrls} />
       </div>
     </div>
   );
@@ -481,7 +482,7 @@ export function HomeIntroductoryWithMobile({
           </div>
           <div className="absolute left-1/2 z-20 flex h-screen w-full -translate-x-1/2 flex-col items-center justify-center">
             <div>
-              {lang === "en" ? (
+              {lang === LANGUAGES.EN ? (
                 <>
                   <MagicWords
                     className="flex items-center justify-center font-medium"
@@ -643,7 +644,7 @@ export function HomeIntroductoryWithMobile({
             </div>
             <div className="h-6" />
             <div className="flex h-[56px] w-32 items-center justify-center rounded-full bg-black">
-              {lang === "en" ? (
+              {lang === LANGUAGES.EN ? (
                 <div
                   className="h-[28px] w-[93px]"
                   onClick={() => {
@@ -682,7 +683,6 @@ export function HomeIntroductoryWithMobile({
       <div className="absolute left-0 top-[100vh] z-10 h-[70vh] w-full">
         <HomeFeatureWithMobile
           imageUrls={feature?.imageMobileUrls}
-          lang={lang}
         />
       </div>
     </div>

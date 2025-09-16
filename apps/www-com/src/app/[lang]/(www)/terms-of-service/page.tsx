@@ -4,6 +4,7 @@ import path from "node:path";
 import MarkdownIt from "markdown-it";
 import { Header } from "src/components/header";
 import MdPage from "src/components/md-page";
+import { LANGUAGES } from "src/lib/i18n";
 import { replaceLink } from "src/lib/md";
 
 interface ComponentProps {
@@ -14,7 +15,7 @@ interface ComponentProps {
 
 function getMarkdownContent(lang: string) {
   const fileName =
-    lang === "en" ? "TermsofService-en.md" : "TermsofService-ch.md";
+    lang === LANGUAGES.EN ? "TermsofService-en.md" : "TermsofService-ch.md";
   const filePath = path.join(process.cwd(), "public", "md", fileName);
   const fileContent = fs.readFileSync(filePath, "utf8");
 
@@ -35,7 +36,7 @@ export default async function Page(props: ComponentProps) {
   );
   return (
     <div className="bg-white py-16 text-black" id="terms-service-page">
-      <Header initTextWhite={false} lang={lang} />
+      <Header initTextWhite={false} />
       <MdPage content={htmlContent} />
     </div>
   );

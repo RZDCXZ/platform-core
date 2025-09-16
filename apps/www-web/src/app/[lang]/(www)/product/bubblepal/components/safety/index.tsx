@@ -7,8 +7,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
-export function ProductSafety({ dict, lang }: { dict: any; lang: string }) {
+export function ProductSafety({ dict }: { dict: any }) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
 
   const [bannerHeight, setBannerHeight] = useState(560);
@@ -35,7 +37,7 @@ export function ProductSafety({ dict, lang }: { dict: any; lang: string }) {
             />
           </div>
           <div className="ml-[80px] flex flex-col items-start justify-center overflow-hidden bg-white text-center font-semibold text-black">
-            {lang === "en" ? (
+            {lang === LANGUAGES.EN ? (
               <>
                 <div>
                   <MagicWords
@@ -111,11 +113,10 @@ export function ProductSafety({ dict, lang }: { dict: any; lang: string }) {
 
 export function ProductSafetyMobile({
   dict,
-  lang,
 }: {
   dict: any;
-  lang: string;
 }) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(660);
   useEffect(() => {
@@ -131,7 +132,7 @@ export function ProductSafetyMobile({
         style={{ scale, transformOrigin: "top" }}
       >
         <div className="h-[60px] shrink-0" />
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <>
             <MagicWords
               delay={0.05}

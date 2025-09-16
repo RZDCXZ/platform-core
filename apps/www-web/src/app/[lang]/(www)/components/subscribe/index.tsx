@@ -7,14 +7,15 @@ import MagicWords from "src/components/magic-words";
 import { SubscribeForm } from "src/components/subscription";
 import { useWindowSizeContext } from "src/contexts";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import type { CreateLeadsDto } from "src/features/pms";
 
 interface HomeSubscribeProps {
-  lang: string;
   doPost: (body: CreateLeadsDto) => Promise<boolean>;
 }
 
-export function HomeSubscribe({ lang, doPost }: HomeSubscribeProps) {
+export function HomeSubscribe({ doPost }: HomeSubscribeProps) {
+  const lang = useLang();
   const [isRegister, setIsRegister] = useState(false);
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(708);
@@ -67,7 +68,6 @@ export function HomeSubscribe({ lang, doPost }: HomeSubscribeProps) {
               doPost={doPost}
               emailPlaceholder={t`输入你的 Email`}
               fontSize="24px"
-              lang={lang}
               lineHeight="36px"
               onSuccess={() => {
                 setIsRegister(true);
@@ -96,7 +96,7 @@ export function HomeSubscribe({ lang, doPost }: HomeSubscribeProps) {
             <div className="text-[32px] font-bold leading-[40px]">{t`订阅成功`}</div>
             <div className="h-[2px]" />
             <div
-              className={`${lang === "en" ? "font-light" : "font-normal"} text-base leading-6`}
+              className={`${lang === LANGUAGES.EN ? "font-light" : "font-normal"} text-base leading-6`}
             >
               {t`感谢你对 Haivivi 的关注和支持`}
             </div>
@@ -124,8 +124,9 @@ export function HomeSubscribe({ lang, doPost }: HomeSubscribeProps) {
   );
 }
 
-export function HomeSubscribeWithMobile({ lang, doPost }: HomeSubscribeProps) {
+export function HomeSubscribeWithMobile({ doPost }: HomeSubscribeProps) {
   const [isRegister, setIsRegister] = useState(false);
+  const lang = useLang();
   return (
     <div className="custom-em customMobile:block hidden">
       <div
@@ -148,7 +149,7 @@ export function HomeSubscribeWithMobile({ lang, doPost }: HomeSubscribeProps) {
         {!isRegister && (
           <div className="z-10 flex w-full flex-col items-center justify-center text-center">
             <div className="mb-[0.5em] font-bold">
-              {lang === "en" ? (
+              {lang === LANGUAGES.EN ? (
                 <MagicWords
                   delay={0.05}
                   fontSize={1.2}
@@ -168,7 +169,7 @@ export function HomeSubscribeWithMobile({ lang, doPost }: HomeSubscribeProps) {
               )}
             </div>
             <div
-              className={`w-full text-[0.7em] font-light leading-[1.5em] text-black ${lang === "en" && "max-w-[80%]"} `}
+              className={`w-full text-[0.7em] font-light leading-[1.5em] text-black ${lang === LANGUAGES.EN && "max-w-[80%]"} `}
             >
               {t`第一时间了解 HAIVIVI 独家优惠和最新动态！`}
             </div>
@@ -185,7 +186,6 @@ export function HomeSubscribeWithMobile({ lang, doPost }: HomeSubscribeProps) {
               className="w-full text-center"
               doPost={doPost}
               emailPlaceholder={t`输入你的 Email`}
-              lang={lang}
               onSuccess={() => {
                 setIsRegister(true);
               }}
@@ -213,7 +213,7 @@ export function HomeSubscribeWithMobile({ lang, doPost }: HomeSubscribeProps) {
             <div className="text-[1.2em] font-bold leading-[1.5em]">{t`订阅成功`}</div>
             <div className="h-[0.1em]" />
             <div
-              className={`${lang === "en" ? "font-light" : "font-normal"} text-base leading-6`}
+              className={`${lang === LANGUAGES.EN ? "font-light" : "font-normal"} text-base leading-6`}
             >
               {t`感谢你对 Haivivi 的关注和支持`}
             </div>

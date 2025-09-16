@@ -33,11 +33,9 @@ export default async function Page(props: ComponentProps) {
   const supportContent = await getFaqContent(lang, dict);
   return (
     <div className="min-h-screen w-full overflow-hidden">
-      <Header initTextWhite={false} lang={lang} />
-
+      <Header initTextWhite={false} />
       <SupportBanner
         dict={dict}
-        lang={lang}
         supportContent={supportContent?.content}
       />
     </div>

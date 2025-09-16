@@ -9,7 +9,7 @@ import {
   SubscribeStoreProvider,
   WindowSizeProvider,
 } from "src/contexts";
-import { I18nProvider, switchLang } from "src/lib/i18n";
+import { I18nProvider, LANGUAGES, switchLang } from "src/lib/i18n";
 
 import { getShopQrCodeUrl } from "./action";
 
@@ -54,7 +54,8 @@ export default async function RootLayout(props: {
 
   // 获取当前语言和其他语言的shop数据
   const shopPrimary = await getShopQrCodeUrl(lang);
-  const shopSecondary = await getShopQrCodeUrl(lang === "zh" ? "en" : "zh");
+  const shopSecondary = await getShopQrCodeUrl(
+    lang === LANGUAGES.ZH ? LANGUAGES.EN : LANGUAGES.ZH);
 
   // 默认数据
   const shopDefault = {
@@ -113,12 +114,12 @@ export default async function RootLayout(props: {
                   linkList={linkList}
                   qrImgList={qrList}
                 />
+                <Footer />
+                <FooterMobile />
               </ShopDialogProvider>
             </SubscribeStoreProvider>
           </I18nProvider>
         </WindowSizeProvider>
-        <Footer lang={lang} />
-        <FooterMobile lang={lang} />
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-ESDH6QP1R5"

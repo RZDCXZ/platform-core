@@ -6,16 +6,17 @@ import Image from "next/image";
 import { useState } from "react";
 import { SHOP_URL } from "src/config";
 
+import { useLang } from "src/lib/i18n";
 import LangInMenu from "../lang-in-menu";
 import { Language } from "../language";
 import StoreButton from "../store-button";
 
 interface HeaderProps {
-  lang: string;
   initTextWhite?: boolean;
 }
 
-export function Header({ lang, initTextWhite = true }: HeaderProps) {
+export function Header({ initTextWhite = true }: HeaderProps) {
+  const lang = useLang();
   const [showMenu, setShowMenu] = useState(false);
   const scroll = useScroll(
     typeof window !== "undefined" ? window.document : null,
@@ -75,10 +76,9 @@ export function Header({ lang, initTextWhite = true }: HeaderProps) {
                 </div>
               </div>
               <div className="flex space-x-[24px]">
-                <StoreButton lang={lang} />
+                <StoreButton />
                 <Language
                   className="slim:block hidden text-[13px]"
-                  lang={lang}
                   whiteIcon={opacity < 1 && initTextWhite}
                 />
               </div>
@@ -130,7 +130,7 @@ export function Header({ lang, initTextWhite = true }: HeaderProps) {
             </a>
           </div>
           <div className="flex items-center justify-end">
-            <StoreButton inMenu={showMenu} lang={lang} showText={false} />
+            <StoreButton inMenu={showMenu} showText={false} />
           </div>
         </div>
       </div>
@@ -161,7 +161,7 @@ export function Header({ lang, initTextWhite = true }: HeaderProps) {
             <div>{t`支持中心`}</div>
           </a>
           <div className="grow" />
-          <LangInMenu lang={lang} />
+          <LangInMenu />
         </div>
       ) : null}
     </div>

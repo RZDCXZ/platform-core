@@ -2,13 +2,15 @@
 
 import { t } from "@lingui/macro";
 import Image from "next/image";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { cn } from "src/lib/utils";
 
-export function SpecificationDesktop({ lang }: { lang: string }) {
+export function SpecificationDesktop() {
+  const lang = useLang();
   const cocomateUrl = "/assets/cocomate/cocomate.png";
   const toyUrl = "/assets/cocomate/toy.png";
   const imageUrl =
-    lang === "zh"
+    lang === LANGUAGES.ZH
       ? "/assets/cocomate/specification-desktop-zh.svg"
       : "/assets/cocomate/specification-desktop-en.svg";
 
@@ -38,13 +40,13 @@ export function SpecificationDesktop({ lang }: { lang: string }) {
         <div className="flex h-[min(3.33vw,64px)] items-center bg-[#F5F6F8]">
           <span
             className={cn("pl-[min(2.08vw,40px)] font-bold", {
-              "min-w-[min(12.5vw,240px)]": lang === "en",
+              "min-w-[min(12.5vw,240px)]": lang === LANGUAGES.EN,
             })}
           >{t`产品尺寸`}</span>
           <span
             className={cn(
               "pl-[min(3.13vw,60px)] font-light",
-              lang === "en" && "pl-[min(0.83vw,16px)]",
+              lang === LANGUAGES.EN && "pl-[min(0.83vw,16px)]",
             )}
           >
             {t`75*75*99.5mm`}
@@ -53,13 +55,13 @@ export function SpecificationDesktop({ lang }: { lang: string }) {
         <div className="flex h-[min(3.33vw,64px)] items-center bg-white">
           <span
             className={cn("pl-[min(2.08vw,40px)] font-bold", {
-              "min-w-[min(12.5vw,240px)]": lang === "en",
+              "min-w-[min(12.5vw,240px)]": lang === LANGUAGES.EN,
             })}
           >{t`包装尺寸`}</span>
           <span
             className={cn(
               "pl-[min(3.13vw,60px)] font-light",
-              lang === "en" && "pl-[min(0.83vw,16px)]",
+              lang === LANGUAGES.EN && "pl-[min(0.83vw,16px)]",
             )}
           >
             {t`152*94.5*222mm`}
@@ -68,13 +70,13 @@ export function SpecificationDesktop({ lang }: { lang: string }) {
         <div className="flex h-[min(3.33vw,64px)] items-center bg-[#F5F6F8]">
           <span
             className={cn("pl-[min(2.08vw,40px)] font-bold", {
-              "min-w-[min(12.5vw,240px)]": lang === "en",
+              "min-w-[min(12.5vw,240px)]": lang === LANGUAGES.EN,
             })}
           >{t`产品材质`}</span>
           <span
             className={cn(
               "pl-[min(3.13vw,60px)] font-light",
-              lang === "en" && "pl-[min(0.83vw,16px)]",
+              lang === LANGUAGES.EN && "pl-[min(0.83vw,16px)]",
             )}
           >
             {t`经 FDA 认证的食品级硅胶 & ABS`}
@@ -83,13 +85,13 @@ export function SpecificationDesktop({ lang }: { lang: string }) {
         <div className="flex h-[min(3.33vw,64px)] items-center bg-white">
           <span
             className={cn("pl-[min(2.08vw,40px)] font-bold", {
-              "min-w-[min(12.5vw,240px)]": lang === "en",
+              "min-w-[min(12.5vw,240px)]": lang === LANGUAGES.EN,
             })}
           >{t`包装材质`}</span>
           <span
             className={cn(
               "pl-[min(3.13vw,60px)] font-light",
-              lang === "en" && "pl-[min(0.83vw,16px)]",
+              lang === LANGUAGES.EN && "pl-[min(0.83vw,16px)]",
             )}
           >
             {t`100%可回收纸盒及可降解甘蔗渣纸塑`}
@@ -98,26 +100,26 @@ export function SpecificationDesktop({ lang }: { lang: string }) {
         <div className="flex h-[min(3.33vw,64px)] items-center bg-[#F5F6F8]">
           <span
             className={cn("pl-[min(2.08vw,40px)] font-bold", {
-              "min-w-[min(12.5vw,240px)]": lang === "en",
+              "min-w-[min(12.5vw,240px)]": lang === LANGUAGES.EN,
             })}
           >{t`产品重量`}</span>
           <span
             className={cn(
               "pl-[min(3.13vw,60px)] font-light",
-              lang === "en" && "pl-[min(0.83vw,16px)]",
+              lang === LANGUAGES.EN && "pl-[min(0.83vw,16px)]",
             )}
           >{t`165g`}</span>
         </div>
         <div className="flex h-[min(3.33vw,64px)] items-center bg-white">
           <span
             className={cn("pl-[min(2.08vw,40px)] font-bold", {
-              "min-w-[min(12.5vw,240px)]": lang === "en",
+              "min-w-[min(12.5vw,240px)]": lang === LANGUAGES.EN,
             })}
           >{t`电池信息`}</span>
           <span
             className={cn(
               "pl-[min(3.13vw,60px)] font-light",
-              lang === "en" && "pl-[min(0.83vw,16px)]",
+              lang === LANGUAGES.EN && "pl-[min(0.83vw,16px)]",
             )}
           >
             {t`内置锂离子电池`}
@@ -126,13 +128,13 @@ export function SpecificationDesktop({ lang }: { lang: string }) {
         <div className="flex h-[min(3.33vw,64px)] items-center bg-[#F5F6F8]">
           <span
             className={cn("pl-[min(2.08vw,40px)] font-bold", {
-              "min-w-[min(12.5vw,240px)]": lang === "en",
+              "min-w-[min(12.5vw,240px)]": lang === LANGUAGES.EN,
             })}
           >{t`电池容量`}</span>
           <span
             className={cn(
               "pl-[min(3.13vw,60px)] font-light",
-              lang === "en" && "pl-[min(0.83vw,16px)]",
+              lang === LANGUAGES.EN && "pl-[min(0.83vw,16px)]",
             )}
           >{t`3000mAh`}</span>
         </div>
@@ -141,14 +143,14 @@ export function SpecificationDesktop({ lang }: { lang: string }) {
             className={cn(
               "pl-[min(2.08vw,40px)] pt-[min(1.04vw,20px)] font-bold",
               {
-                "min-w-[min(12.5vw,240px)]": lang === "en",
+                "min-w-[min(12.5vw,240px)]": lang === LANGUAGES.EN,
               },
             )}
           >{t`硬件控制`}</span>
           <div
             className={cn(
               "pb-[min(2.08vw,40px)] pl-[min(3.13vw,60px)] pt-[min(1.72vw,33px)]",
-              lang === "en" && "pl-[min(0.83vw,16px)]",
+              lang === LANGUAGES.EN && "pl-[min(0.83vw,16px)]",
             )}
           >
             <Image
@@ -163,13 +165,13 @@ export function SpecificationDesktop({ lang }: { lang: string }) {
         <div className="flex h-[min(3.33vw,64px)] items-center bg-[#F5F6F8]">
           <span
             className={cn("pl-[min(2.08vw,40px)] font-bold", {
-              "min-w-[min(12.5vw,240px)]": lang === "en",
+              "min-w-[min(12.5vw,240px)]": lang === LANGUAGES.EN,
             })}
           >{t`连接环境`}</span>
           <span
             className={cn(
               "pl-[min(3.13vw,60px)] font-light",
-              lang === "en" && "pl-[min(0.83vw,16px)]",
+              lang === LANGUAGES.EN && "pl-[min(0.83vw,16px)]",
             )}
           >
             {t`支持 4G 蜂窝移动数据*及 2.4G 无线网络`}

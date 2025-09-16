@@ -5,18 +5,19 @@ import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { ContextGrid, WaveButton } from "./animations";
 import styles from "./story.module.css";
 
 interface ComponentProps {
-  lang: string;
   dict: any;
 }
 const delay = (ms: number) =>
   new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
-export function ProductStory({ lang, dict }: ComponentProps) {
+export function ProductStory({ dict }: ComponentProps) {
+  const lang = useLang();
   const [tab1, setTab1] = useState(false);
   const [tab2, setTab2] = useState(false);
   const [slide1, setSlide1] = useState(false);
@@ -54,7 +55,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
       setSlide1(true);
       await delay(500);
       setMoving1(true);
-      lang === "en" ? await delay(4500) : await delay(3000);
+      lang === LANGUAGES.EN ? await delay(4500) : await delay(3000);
       setFadeOut1(true);
       await delay(1000);
       setTab1(false);
@@ -63,13 +64,13 @@ export function ProductStory({ lang, dict }: ComponentProps) {
       setSlide2(true);
       await delay(500);
       setMoving2(true);
-      lang === "en" ? await delay(6000) : await delay(3000);
+      lang === LANGUAGES.EN ? await delay(6000) : await delay(3000);
       setSlide4(true);
       await delay(200);
       setSlide3(true);
       await delay(500);
       setMoving3(true);
-      if (lang === "en") {
+      if (lang === LANGUAGES.EN) {
         await delay(7800);
         setTab2(false);
         await delay(200);
@@ -78,7 +79,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
       }
       setSlide4(true);
       setFadeOut2(true);
-      if (lang === "zh") {
+      if (lang === LANGUAGES.ZH) {
         await delay(300);
         setTab2(false);
       }
@@ -89,7 +90,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
       async () => {
         await runAnimationSequence();
       },
-      lang === "en" ? 23200 : 13200,
+      lang === LANGUAGES.EN ? 23200 : 13200,
     );
 
     return () => {
@@ -124,7 +125,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
             width={1191}
           />
         </div>
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <div className="flex flex-col items-center justify-center">
             <div className="flex items-center justify-center">
               <MagicWords
@@ -223,7 +224,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
             }}
           >
             <ContextGrid
-              className={`absolute left-16 top-[62px] text-[24px] leading-[32px] ${lang === "en" ? "font-loveya" : "font-kaisei left-12"}`}
+              className={`absolute left-16 top-[62px] text-[24px] leading-[32px] ${lang === LANGUAGES.EN ? "font-loveya" : "font-kaisei left-12"}`}
               context={dict["Product Stories Dialog 1"]}
               isMoving={moving1}
             />
@@ -237,7 +238,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
             }}
           >
             <ContextGrid
-              className={`absolute ${lang === "zh" ? "left-[120px] top-[42px]" : "left-[120px] top-[34px]"} text-[24px] leading-[32px] ${lang === "en" ? "font-loveya" : "font-kaisei"}`}
+              className={`absolute ${lang === LANGUAGES.ZH ? "left-[120px] top-[42px]" : "left-[120px] top-[34px]"} text-[24px] leading-[32px] ${lang === LANGUAGES.EN ? "font-loveya" : "font-kaisei"}`}
               context={dict["Product Stories Dialog 2"]}
               isMoving={moving2}
             />
@@ -251,7 +252,7 @@ export function ProductStory({ lang, dict }: ComponentProps) {
             }}
           >
             <ContextGrid
-              className={`absolute left-10 ${lang === "zh" ? "left-14 top-[40px]" : "top-8"} text-[24px] leading-[32px] ${lang === "en" ? "font-loveya" : "font-kaisei"}`}
+              className={`absolute left-10 ${lang === LANGUAGES.ZH ? "left-14 top-[40px]" : "top-8"} text-[24px] leading-[32px] ${lang === LANGUAGES.EN ? "font-loveya" : "font-kaisei"}`}
               context={dict["Product Stories Dialog 3"]}
               isMoving={moving3}
             />
@@ -264,7 +265,8 @@ export function ProductStory({ lang, dict }: ComponentProps) {
   );
 }
 
-export function ProductStoryMobile({ lang, dict }: ComponentProps) {
+export function ProductStoryMobile({ dict }: ComponentProps) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(732);
 
@@ -301,7 +303,7 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
       setPop3(true);
       await delay(200);
       setMoving1(true);
-      lang === "en" ? await delay(4500) : await delay(3000);
+      lang === LANGUAGES.EN ? await delay(4500) : await delay(3000);
       await delay(1000);
       setMoving1(false);
       setTab1(false);
@@ -317,12 +319,12 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
       setPop6(true);
       await delay(200);
       setMoving2(true);
-      lang === "en" ? await delay(6000) : await delay(3000);
+      lang === LANGUAGES.EN ? await delay(6000) : await delay(3000);
       await delay(1000);
       setMoving2(false);
       await delay(200);
       setMoving3(true);
-      lang === "en" ? await delay(7800) : await delay(4000);
+      lang === LANGUAGES.EN ? await delay(7800) : await delay(4000);
       setTab2(false);
       setPop4(false);
       setPop5(false);
@@ -335,7 +337,7 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
       async () => {
         await runAnimationSequence();
       },
-      lang === "en" ? 23000 : 14000,
+      lang === LANGUAGES.EN ? 23000 : 14000,
     );
 
     return () => {
@@ -357,7 +359,7 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
         style={{ scale, transformOrigin: "top" }}
       >
         <div className="h-16 shrink-0" />
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <>
             <div className="flex h-14 w-full items-end justify-center">
               <MagicWords
@@ -455,9 +457,9 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
             className={`absolute left-1/2 top-[55px] -translate-x-1/2 ${moving1 ? "opacity-100" : "opacity-0"}`}
           >
             <ContextGrid
-              className={`${lang === "en" ? "font-loveya" : "font-kaisei"} text-base leading-5 text-white`}
+              className={`${lang === LANGUAGES.EN ? "font-loveya" : "font-kaisei"} text-base leading-5 text-white`}
               context={
-                lang === "en"
+                lang === LANGUAGES.EN
                   ? "Can we tell a story\nabout space exploration\ntonight?"
                   : dict["Product Stories Dialog 1"]
               }
@@ -468,9 +470,9 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
             className={`absolute left-1/2 top-9 -translate-x-1/2 ${moving2 ? "opacity-100" : "opacity-0"}`}
           >
             <ContextGrid
-              className={`${lang === "en" ? "font-loveya" : "font-kaisei"} text-base leading-5 text-white`}
+              className={`${lang === LANGUAGES.EN ? "font-loveya" : "font-kaisei"} text-base leading-5 text-white`}
               context={
-                lang === "en"
+                lang === LANGUAGES.EN
                   ? 'Of course!\nIn the far outer space,\nthere is a mysterious planet\ncalled the "Valley of Stars".'
                   : dict["Product Stories Dialog 2"]
               }
@@ -481,9 +483,9 @@ export function ProductStoryMobile({ lang, dict }: ComponentProps) {
             className={`absolute left-1/2 top-9 -translate-x-1/2 ${moving3 ? "opacity-100" : "opacity-0"}`}
           >
             <ContextGrid
-              className={`${lang === "en" ? "font-loveya" : "font-kaisei"} text-base leading-5 text-white`}
+              className={`${lang === LANGUAGES.EN ? "font-loveya" : "font-kaisei"} text-base leading-5 text-white`}
               context={
-                lang === "en"
+                lang === LANGUAGES.EN
                   ? "On this planet,\nthere is a special kind of\nstarlight flower that glows at night,\nilluminating the entire planet."
                   : dict["Product Stories Dialog 3"]
               }

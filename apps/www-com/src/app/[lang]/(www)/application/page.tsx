@@ -7,7 +7,7 @@ import ApplicationIntroduce, {
   ApplicationIntroduceMobile,
 } from "src/components/application-banner/introduce";
 import { Header } from "src/components/header";
-import { switchLang } from "src/lib/i18n";
+import { LANGUAGES, switchLang } from "src/lib/i18n";
 
 import { getApplicationData } from "./action";
 
@@ -39,7 +39,7 @@ export default async function ApplicationPage(props: ComponentProps) {
 
   const applicationPrimary = await getApplicationData(lang);
   const applicationSecondary = await getApplicationData(
-    lang === "zh" ? "en" : "zh",
+    lang === LANGUAGES.ZH ? LANGUAGES.EN : LANGUAGES.ZH,
   );
   const applicationDefault = {
     download: {
@@ -54,11 +54,11 @@ export default async function ApplicationPage(props: ComponentProps) {
     },
     material: {
       appImageMobileUrl:
-        lang === "en"
+        lang === LANGUAGES.EN
           ? "/assets/application/phone-en-mobile.png"
           : "/assets/application/phone-zh-mobile.png",
       appImageWebUrl:
-        lang === "en"
+        lang === LANGUAGES.EN
           ? "/assets/application/phone.svg"
           : "/assets/application/phone-zh.svg",
     },
@@ -74,16 +74,15 @@ export default async function ApplicationPage(props: ComponentProps) {
   );
   return (
     <div className="w-full overflow-hidden" id="application-page">
-      <Header initTextWhite={false} lang={lang} />
+      <Header initTextWhite={false} />
 
-      <ApplicationDownload applicationData={mergeApplication} lang={lang} />
+      <ApplicationDownload applicationData={mergeApplication} />
       <ApplicationDownloadMobile
         applicationData={mergeApplication}
-        lang={lang}
       />
 
-      <ApplicationIntroduce images={mergeApplication.image} lang={lang} />
-      <ApplicationIntroduceMobile images={mergeApplication.image} lang={lang} />
+      <ApplicationIntroduce images={mergeApplication.image} />
+      <ApplicationIntroduceMobile images={mergeApplication.image} />
     </div>
   );
 }

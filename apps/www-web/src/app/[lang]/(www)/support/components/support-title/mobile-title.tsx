@@ -1,5 +1,4 @@
 interface ComponentProps {
-  lang: string;
   dict: any;
 }
 

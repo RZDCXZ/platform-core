@@ -7,13 +7,11 @@ import MouseMoveImageContainer from "src/components/mouse-move-image-container";
 import { useWindowSizeContext } from "src/contexts";
 import useElementPosition from "src/hooks/use-element-position";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import styles from "./conversation.module.css";
 
-interface ComponentProps {
-  lang: string;
-  dict: any;
-}
-export function ProductConversation({ lang }: ComponentProps) {
+export function ProductConversation() {
+  const lang = useLang();
   const { ref, position } = useElementPosition();
   const { top } = position;
   const childRef = useRef<HTMLDivElement | null>(null);
@@ -76,7 +74,7 @@ export function ProductConversation({ lang }: ComponentProps) {
                 className="z-30 cursor-pointer"
                 height={120}
                 src={
-                  lang === "en"
+                  lang === LANGUAGES.EN
                     ? "/assets/shop-now-en.svg"
                     : "/assets/shop-now-zh.svg"
                 }
@@ -91,7 +89,7 @@ export function ProductConversation({ lang }: ComponentProps) {
             ref={childRef}
           >
             <div className="h-[72px]" />
-            {lang === "en" ? (
+            {lang === LANGUAGES.EN ? (
               <div className="relative flex h-[768px] w-[600px] flex-col items-center justify-start">
                 <Image
                   alt="magic-wand"
@@ -173,7 +171,7 @@ export function ProductConversation({ lang }: ComponentProps) {
               className={`relative w-full grow opacity-0 ${isBounce ? "animate__animated animate__fadeIn" : "opacity-0"}`}
               style={{ animationDelay: "300ms" }}
             >
-              {lang === "en" ? (
+              {lang === LANGUAGES.EN ? (
                 <div className="absolute left-1/2 top-1/2 -translate-x-[746px] -translate-y-[268px]">
                   <MagicWords
                     className="flex items-center justify-start font-bold"
@@ -220,7 +218,7 @@ export function ProductConversation({ lang }: ComponentProps) {
                   className={` ${isBounce ? styles.bounce : ""} size-full`}
                   height={206}
                   src={
-                    lang === "en"
+                    lang === LANGUAGES.EN
                       ? "/assets/conversation-1-en.svg"
                       : "/assets/conversation-1-zh.svg"
                   }
@@ -234,7 +232,7 @@ export function ProductConversation({ lang }: ComponentProps) {
                   className={`${isBounce ? styles.bounce : ""} size-full`}
                   height={292}
                   src={
-                    lang === "en"
+                    lang === LANGUAGES.EN
                       ? "/assets/conversation-2-en.svg"
                       : "/assets/conversation-2-zh.svg"
                   }
@@ -247,7 +245,7 @@ export function ProductConversation({ lang }: ComponentProps) {
                   className={` ${isBounce ? styles.bounce : ""} size-full`}
                   height={185}
                   src={
-                    lang === "en"
+                    lang === LANGUAGES.EN
                       ? "/assets/conversation-3-en.svg"
                       : "/assets/conversation-3-zh.svg"
                   }
@@ -263,7 +261,8 @@ export function ProductConversation({ lang }: ComponentProps) {
   );
 }
 
-export function ProductConversationMobile({ lang }: ComponentProps) {
+export function ProductConversationMobile() {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(492);
   useEffect(() => {
@@ -285,7 +284,7 @@ export function ProductConversationMobile({ lang }: ComponentProps) {
           style={{ scale, transformOrigin: "center" }}
         />
 
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <div className="absolute -top-1 left-0 z-10 flex w-full flex-col items-center justify-start">
             <div className="flex size-full items-end justify-center">
               <Image

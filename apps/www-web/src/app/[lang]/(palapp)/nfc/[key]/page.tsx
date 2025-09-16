@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 export default async function NFCPage(props: NFCPageProps) {
   const params = await props.params;
 
-  const { lang, key } = params;
+  const { key } = params;
 
   const res = await getTrigger(key);
   if (!res?.data.websiteSettings) {
@@ -82,10 +82,9 @@ export default async function NFCPage(props: NFCPageProps) {
               character={character}
               signature={signature}
               audioUrl={audioUrl}
-              lang={lang}
             />
           </div>
-          <NFCFooter lang={lang} buyLink={buyLink} />
+          <NFCFooter buyLink={buyLink} />
         </div>
       </AudioProvider>
     </div>

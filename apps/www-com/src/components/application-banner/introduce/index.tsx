@@ -6,14 +6,15 @@ import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import type { ApplicationImage } from "src/features/pms";
 
 interface ComponentProps {
-  lang: string;
   images?: ApplicationImage;
 }
 
-export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
+export default function ApplicationIntroduce({ images }: ComponentProps) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(1194);
   useEffect(() => {
@@ -32,7 +33,7 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
         <div className="h-6 shrink-0" />
         <div className="flex h-[450px] w-[1416px] items-center justify-start">
           <div className="flex h-full w-[660px] shrink-0 flex-col items-end justify-center">
-            {lang === "zh" ? (
+            {lang === LANGUAGES.ZH ? (
               <MagicWords
                 className="flex w-full items-start justify-start font-bold"
                 delay={0.05}
@@ -64,7 +65,7 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
             )}
             <div className="h-6 shrink-0" />
             <pre
-              className={`${lang === "en" ? "font-poppins font-light" : "font-sans font-normal"} w-full text-start text-[24px] leading-[36px]`}
+              className={`${lang === LANGUAGES.EN ? "font-poppins font-light" : "font-sans font-normal"} w-full text-start text-[24px] leading-[36px]`}
             >
               {t`通过聊天分析用户的对话记录，\n智能输出报告，帮助用户全面了解他们的沟通情况，\n用户可以更清晰地跟踪和评估他们的对话及互动，\n同时留下珍贵的回忆记录。`}
             </pre>
@@ -111,7 +112,7 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
           </div>
           <div className="w-[160px] shrink-0" />
           <div className="flex h-[300px] w-[394px] flex-col items-end justify-center">
-            {lang === "zh" ? (
+            {lang === LANGUAGES.ZH ? (
               <MagicWords
                 className="flex w-full items-start justify-start font-bold"
                 delay={0.05}
@@ -143,7 +144,7 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
             )}
             <div className="h-6 shrink-0" />
             <pre
-              className={`${lang === "en" ? "font-poppins font-light" : "font-sans font-normal"} w-full text-start text-[24px] leading-[36px]`}
+              className={`${lang === LANGUAGES.EN ? "font-poppins font-light" : "font-sans font-normal"} w-full text-start text-[24px] leading-[36px]`}
             >
               {t`同步用户当前的情绪状态，\n可以更好的捕捉用户对于不同话题的喜爱或者厌恶程度。\n了解自己的情绪及对话体验。`}
             </pre>
@@ -155,7 +156,8 @@ export default function ApplicationIntroduce({ lang, images }: ComponentProps) {
   );
 }
 
-export function ApplicationIntroduceMobile({ lang, images }: ComponentProps) {
+export function ApplicationIntroduceMobile({ images }: ComponentProps) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(1196);
   useEffect(() => {
@@ -172,7 +174,7 @@ export function ApplicationIntroduceMobile({ lang, images }: ComponentProps) {
         style={{ scale, transformOrigin: "top" }}
       >
         <div className="h-12 shrink-0" />
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <MagicWords
             delay={0.05}
             fontSize={18}
@@ -191,9 +193,9 @@ export function ApplicationIntroduceMobile({ lang, images }: ComponentProps) {
         )}
         <div className="h-2 shrink-0" />
         <div
-          className={`text-center text-black ${lang === "en" ? "text-sm leading-5" : "text-base leading-6"} text-nowrap`}
+          className={`text-center text-black ${lang === LANGUAGES.EN ? "text-sm leading-5" : "text-base leading-6"} text-nowrap`}
         >
-          {lang === "en" ? (
+          {lang === LANGUAGES.EN ? (
             <>
               <p>By analyzing conversations, </p>
               <p>we intelligently generate reports</p>
@@ -238,7 +240,7 @@ export function ApplicationIntroduceMobile({ lang, images }: ComponentProps) {
           />
         </div>
         <div className="h-12 shrink-0" />
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <MagicWords
             delay={0.05}
             fontSize={18}
@@ -257,9 +259,9 @@ export function ApplicationIntroduceMobile({ lang, images }: ComponentProps) {
         )}
         <div className="h-2 shrink-0" />
         <div
-          className={`text-center text-black ${lang === "en" ? "text-sm leading-5" : "text-base leading-6"} text-nowrap`}
+          className={`text-center text-black ${lang === LANGUAGES.EN ? "text-sm leading-5" : "text-base leading-6"} text-nowrap`}
         >
-          {lang === "en" ? (
+          {lang === LANGUAGES.EN ? (
             <>
               <p>Synchronize the user's current emotional state,</p>
               <p>which can better capture the user's likes or dislikes</p>

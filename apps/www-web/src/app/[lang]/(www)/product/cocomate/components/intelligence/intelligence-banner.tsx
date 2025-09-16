@@ -1,11 +1,11 @@
 import { IntelligenceDesktop } from "./intelligence-desktop";
 import { IntelligenceMobile } from "./intelligence-mobile";
 
-export function IntelligenceBanner({ lang }: { lang: string }) {
+export function IntelligenceBanner() {
   return (
     <>
-      <IntelligenceDesktop lang={lang} />
-      <IntelligenceMobile lang={lang} />
+      <IntelligenceDesktop />
+      <IntelligenceMobile />
     </>
   );
 }

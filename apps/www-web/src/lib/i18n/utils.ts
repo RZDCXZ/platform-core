@@ -4,15 +4,21 @@ import { i18n as i18nCore } from "@lingui/core";
 import { messages as messagesEn } from "../../locales/en/messages";
 import { messages as messagesZh } from "../../locales/zh/messages";
 
+// 语言码常量定义
+export const LANGUAGES = {
+  ZH: "zh",
+  EN: "en",
+} as const;
+
 export const langs = [
   {
     label: "中文",
-    value: "zh",
+    value: LANGUAGES.ZH,
     messages: messagesZh,
   },
   {
     label: "English",
-    value: "en",
+    value: LANGUAGES.EN,
     messages: messagesEn,
   },
 ];

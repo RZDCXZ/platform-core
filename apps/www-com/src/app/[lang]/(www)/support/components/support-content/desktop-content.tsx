@@ -3,26 +3,26 @@
 import { Disclosure, Transition } from "@headlessui/react";
 import { MinusIcon, PlusIcon } from "@heroicons/react/24/outline";
 
+import { useLang } from "src/lib/i18n";
 import type { CSSProperties } from "react";
 import type { FaqItem, FaqSection } from "src/features/support";
 
 interface ComponentProps {
-  lang: string;
+
   dict: any;
   supportContent?: FaqSection[];
 }
 
 function FaqContainer({
-  lang,
   title,
   faqs,
   style,
 }: {
-  lang: string;
   title: string;
   faqs: FaqItem[];
   style: CSSProperties;
 }) {
+  const lang = useLang();
   return (
     <Disclosure
       as="div"
@@ -85,7 +85,6 @@ function FaqContainer({
 }
 
 export function SupportContentWithDesktop({
-  lang,
   dict,
   supportContent,
 }: ComponentProps) {
@@ -104,9 +103,7 @@ export function SupportContentWithDesktop({
           <FaqContainer
             faqs={faqs.items!}
             key={faqs.title}
-            lang={lang}
             style={{ animationDelay: `${1000 + (index + 1) * 500}ms` }}
-
             title={faqs.title!}
           />
         ))}

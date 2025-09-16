@@ -5,8 +5,10 @@ import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import MouseMoveImageContainer from "src/components/mouse-move-image-container";
 import { useShopDialog, useWindowSizeContext } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
-export function ProductKnowledge({ dict, lang }: { dict: any; lang: string }) {
+export function ProductKnowledge({ dict }: { dict: any }) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const { setIsShow } = useShopDialog();
   const [bannerHeight, setBannerHeight] = useState(870);
@@ -32,7 +34,7 @@ export function ProductKnowledge({ dict, lang }: { dict: any; lang: string }) {
               className="z-30 cursor-pointer"
               height={120}
               src={
-                lang === "en"
+                lang === LANGUAGES.EN
                   ? "/assets/shop-now-en.svg"
                   : "/assets/shop-now-zh.svg"
               }
@@ -45,9 +47,9 @@ export function ProductKnowledge({ dict, lang }: { dict: any; lang: string }) {
           style={{ scale, transformOrigin: "bottom center" }}
         >
           <div
-            className={`flex w-[1616px] flex-col ${lang === "zh" ? "h-[279px]" : "h-[310px]"}`}
+            className={`flex w-[1616px] flex-col ${lang === LANGUAGES.ZH ? "h-[279px]" : "h-[310px]"}`}
           >
-            {lang === "zh" ? (
+            {lang === LANGUAGES.ZH ? (
               <div>
                 <MagicWords
                   className="flex w-full items-center justify-start font-normal"
@@ -94,7 +96,7 @@ export function ProductKnowledge({ dict, lang }: { dict: any; lang: string }) {
                 />
               </div>
             )}
-            {lang === "zh" ? (
+            {lang === LANGUAGES.ZH ? (
               <span className="font-poppins mt-[17px] text-2xl font-light leading-9 text-white">
                 {dict["Product Knowledge desc"]}
               </span>
@@ -111,7 +113,8 @@ export function ProductKnowledge({ dict, lang }: { dict: any; lang: string }) {
   );
 }
 
-export function ProductKnowledgeMobile({ lang }: { dict: any; lang: string }) {
+export function ProductKnowledgeMobile() {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(670);
   useEffect(() => {
@@ -127,7 +130,7 @@ export function ProductKnowledgeMobile({ lang }: { dict: any; lang: string }) {
         style={{ scale, transformOrigin: "top" }}
       >
         <div className="h-12" />
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <>
             <MagicWords
               delay={0.05}

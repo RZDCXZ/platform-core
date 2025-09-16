@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { InvitationRelationship } from "src/components/palapp/invitation-relationship";
 import { PalappLogin } from "src/components/palapp/login";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { InvitationComplete } from "./invitation-complete";
 
 import type { LoginData } from "src/app/[lang]/(palapp)/actions";
@@ -17,7 +18,6 @@ import type {
 interface InvitationProps {
   dict: any;
   invitation: PalAppInvitation;
-  lang: string;
   onAccept: (
     authToken: string,
     req: AcceptInviteVdFamilyMemberRequest,
@@ -29,9 +29,9 @@ export function Invitation({
   dict,
   invitation,
   onAccept,
-  lang,
   regions,
 }: InvitationProps) {
+  const lang = useLang();
   const [stage, setStage] = useState<"login" | "relationship" | "complete">(
     "login",
   );
@@ -78,7 +78,7 @@ export function Invitation({
               <span className="text-[#94CBFF]">{vdChildName}</span>
             ) : null}
             {vdChildName ? (
-              <span className={lang === "en" ? "text-[#94CBFF]" : ""}>
+              <span className={lang === LANGUAGES.EN ? "text-[#94CBFF]" : ""}>
                 {dict["'s"]}
               </span>
             ) : null}
@@ -87,7 +87,6 @@ export function Invitation({
         </div>
         <PalappLogin
           dict={dict}
-          lang={lang}
           onLogin={onLogin}
           regions={regions}
         />
@@ -99,7 +98,6 @@ export function Invitation({
       <InvitationRelationship
         dict={dict}
         invitation={invitation}
-        lang={lang}
         onAccept={handleAccept}
         onBack={() => {
           setStage("login");

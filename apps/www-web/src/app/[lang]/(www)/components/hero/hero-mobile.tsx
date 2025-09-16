@@ -6,15 +6,16 @@ import Image from "next/image";
 import MagicWords from "src/components/magic-words";
 import { VideoDialog } from "src/components/video-dialog";
 import { settings } from "src/config";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { Slide, SlideItem } from "./slide";
 import type { HomeHero } from "src/features/pms";
 
 interface HeroMobileProps {
-  lang?: string;
   hero?: HomeHero[];
 }
 
-export function HeroMobile({ lang, hero }: HeroMobileProps) {
+export function HeroMobile({ hero }: HeroMobileProps) {
+  const lang = useLang();
   const domain = settings.static.endpoint;
 
   const mobileItems: SlideItem[] = [
@@ -26,10 +27,10 @@ export function HeroMobile({ lang, hero }: HeroMobileProps) {
       mobileTitleLinesEn: ["端到端 AI 玩具", "奇思妙想", "不设限"],
       mobileTitleLinesZh: ["端到端 AI 玩具", "奇思妙想不设限"],
       ctaText: t`立即购买`,
-      href: lang === "zh" ? "/zh/product/cocomate" : "/en/product/cocomate",
+      href: lang === LANGUAGES.ZH ? "/zh/product/cocomate" : "/en/product/cocomate",
       dialogVideoUrl:
         hero?.[0]?.videoUrl ||
-        (lang === "zh"
+        (lang === LANGUAGES.ZH
           ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"
           : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"),
       isShowImg: true,
@@ -42,10 +43,10 @@ export function HeroMobile({ lang, hero }: HeroMobileProps) {
       mobileTitleLinesEn: ["Unlocking", "the future of", "PLAY"],
       mobileTitleLinesZh: ["点亮每一颗", "闪耀梦想的心"],
       ctaText: t`立即购买`,
-      href: lang === "zh" ? "/zh/product/bubblepal" : "/en/product/bubblepal",
+      href: lang === LANGUAGES.ZH ? "/zh/product/bubblepal" : "/en/product/bubblepal",
       dialogVideoUrl:
         hero?.[1]?.videoUrl ||
-        (lang === "zh"
+        (lang === LANGUAGES.ZH
           ? `${domain}/public/assets/videos/bubblepal_tvc_2405_zh.webm`
           : `${domain}/public/assets/videos/bubblepal_tvc_2405_en.webm`),
       isShowImg: false,
@@ -74,7 +75,7 @@ export function HeroMobile({ lang, hero }: HeroMobileProps) {
           <div className="mb-5 flex justify-center">
             <Image alt="button" width={162} height={28} src={item.logo || ""} />
           </div>
-          {lang === "en" ? (
+          {lang === LANGUAGES.EN ? (
             <div className="desktop:text-[70px] desktop:leading-[70px] text-center text-[36px] font-bold italic leading-[36px] text-white">
               <MagicWords
                 className="flex justify-center"
@@ -139,11 +140,11 @@ export function HeroMobile({ lang, hero }: HeroMobileProps) {
               />
             </div>
           )}
-          {lang === "zh" && <div className="h-7 shrink-0" />}
+          {lang === LANGUAGES.ZH && <div className="h-7 shrink-0" />}
           <div className="flex h-16 w-full items-center justify-center space-x-2">
             <a className="flex justify-center" href={item.href}>
               <div
-                className={` ${lang === "zh" ? "w-[144px]" : "mt-4 w-[9em]"} flex h-16 items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]`}
+                className={` ${lang === LANGUAGES.ZH ? "w-[144px]" : "mt-4 w-[9em]"} flex h-16 items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]`}
               >
                 <div className="w-4" />
                 <p className="text-[20px] font-bold leading-[2em] text-white">
@@ -158,7 +159,7 @@ export function HeroMobile({ lang, hero }: HeroMobileProps) {
                 </div>
               </div>
             </a>
-            {lang === "zh" ? (
+            {lang === LANGUAGES.ZH ? (
               <VideoDialog url={item.dialogVideoUrl || ""}>
                 <div className="flex h-16 w-[144px] items-center justify-center space-x-1 rounded-full border-2 border-white text-[20px] font-bold">
                   <p>观看视频</p>

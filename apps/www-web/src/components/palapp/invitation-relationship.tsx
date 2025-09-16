@@ -5,6 +5,7 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { RelationshipSelect } from "src/components/palapp/relationship-select";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import type {
   AcceptInviteVdFamilyMemberData as AcceptInviteVdFamilyMemberRequest,
   FamilyMemberRelationship as PalAppFamilyMemberRelationship,
@@ -13,7 +14,6 @@ import type {
 
 interface InvitationLoginProps {
   dict: any;
-  lang: string;
   invitation: PalAppInvitation;
   onAccept: (body: AcceptInviteVdFamilyMemberRequest) => Promise<boolean>;
   onBack: () => void;
@@ -24,8 +24,8 @@ export function InvitationRelationship({
   invitation,
   onAccept,
   onBack,
-  lang,
 }: InvitationLoginProps) {
+  const lang = useLang();
   const [relationship, setRelationship] =
     useState<PalAppFamilyMemberRelationship>();
   const { id, code, vdChildName, virtualDeviceId } = invitation;
@@ -47,10 +47,10 @@ export function InvitationRelationship({
         </div>
         <div className="mb-[31px] mt-[16px] flex items-start justify-between px-[16px]">
           <div className="w-[280px] text-[28px] font-bold leading-[34px]">
-            {lang === "en" && (
+            {lang === LANGUAGES.EN && (
               <div>{`What is your relationship to ${vdChildName || "this child"}?`}</div>
             )}
-            {lang === "zh" && (
+            {lang === LANGUAGES.ZH && (
               <div>{`你和${vdChildName || "他/她"}是什么关系？`}</div>
             )}
           </div>

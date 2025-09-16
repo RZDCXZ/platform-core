@@ -3,10 +3,12 @@
 import { t } from "@lingui/macro";
 import Image from "next/image";
 import MagicWords from "src/components/magic-words";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
-export function IntelligenceDesktop({ lang }: { lang: string }) {
+export function IntelligenceDesktop() {
+  const lang = useLang();
   const imageUrl =
-    lang === "zh"
+    lang === LANGUAGES.ZH
       ? "/assets/cocomate/intelligence-desktop-zh.png"
       : "/assets/cocomate/intelligence-desktop-en.png";
 

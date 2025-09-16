@@ -5,16 +5,16 @@ import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 import { useDotButton } from "src/components/carousel";
 import MagicWords from "src/components/magic-words";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
 interface HomeFeatureWithMobileProps {
-  lang: string;
   imageUrls?: string[];
 }
 
 export function HomeFeatureWithMobile({
-  lang,
   imageUrls,
 }: HomeFeatureWithMobileProps) {
+  const lang = useLang();
   const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, align: "center" },
     [Autoplay({ playOnInit: true, delay: 3000 })],
@@ -24,7 +24,7 @@ export function HomeFeatureWithMobile({
   return (
     <div className="custom-em customMobile:block mb-17 relative mt-16 hidden size-full overflow-hidden">
       <div className="mb-6 flex w-full flex-col justify-center">
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <>
             <MagicWords
               className="flex items-center justify-center font-bold"
@@ -71,7 +71,7 @@ export function HomeFeatureWithMobile({
       <section className="embla">
         <div className="embla__viewport overflow-hidden" ref={emblaRef}>
           <div
-            className={`embla__container flex w-full ${lang === "en" ? "font-poppins" : "font-noto"}`}
+            className={`embla__container flex w-full ${lang === LANGUAGES.EN ? "font-poppins" : "font-noto"}`}
           >
             {(
               imageUrls || [

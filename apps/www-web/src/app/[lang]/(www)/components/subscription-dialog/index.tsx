@@ -8,15 +8,14 @@ import { SubscribeForm } from "src/components/subscription";
 import { DESKTOP_MID_WIDTH, MOBILE_MAX_WIDTH } from "src/config";
 import { useSubscribe, useWindowSizeContext } from "src/contexts";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import type { CreateLeadsDto } from "src/features/pms";
 
 interface HomeSubstriptionDialogProps {
-  lang: string;
   doPost: (body: CreateLeadsDto) => Promise<boolean>;
 }
 
 interface ItemProps {
-  lang: string;
   doPost: (body: CreateLeadsDto) => Promise<boolean>;
   isRegister: boolean;
   setIsRegister: (value: boolean) => void;
@@ -25,7 +24,6 @@ interface ItemProps {
 }
 
 export function HomeSubstriptionDialog({
-  lang,
   doPost,
 }: HomeSubstriptionDialogProps) {
   const { setIsPrompt } = useSubscribe();
@@ -105,7 +103,6 @@ export function HomeSubstriptionDialog({
                   doPost={doPost}
                   handleClose={handleClose}
                   isRegister={isRegister}
-                  lang={lang}
                   scale={scale}
                   setIsRegister={setIsRegister}
                 />
@@ -114,7 +111,6 @@ export function HomeSubstriptionDialog({
                   doPost={doPost}
                   handleClose={handleClose}
                   isRegister={isRegister}
-                  lang={lang}
                   scale={scale}
                   setIsRegister={setIsRegister}
                 />
@@ -128,13 +124,13 @@ export function HomeSubstriptionDialog({
 }
 
 export function HomeSubstriptionDialogItem({
-  lang,
   doPost,
   isRegister,
   setIsRegister,
   handleClose,
   scale,
 }: ItemProps) {
+  const lang = useLang();
   return (
     <Dialog.Panel
       className="relative block h-[400px] w-[720px] overflow-hidden rounded-2xl bg-white text-black shadow-xl transition-all"
@@ -159,25 +155,24 @@ export function HomeSubstriptionDialogItem({
           <>
             <div className="h-6" />
             <Dialog.Title
-              className={`font-bold ${lang === "en" ? "text-[36px] leading-[44px]" : "text-[32px] leading-[48px]"}`}
+              className={`font-bold ${lang === LANGUAGES.EN ? "text-[36px] leading-[44px]" : "text-[32px] leading-[48px]"}`}
             >
               {t`交个朋友吧!`}
             </Dialog.Title>
             <div className="h-2" />
             <div
-              className={`w-[384px] text-center text-base leading-6 ${lang === "en" ? "font-poppins text-[16px] font-light leading-[24px]" : "font-sans text-[20px] font-normal leading-[26px]"}`}
+              className={`w-[384px] text-center text-base leading-6 ${lang === LANGUAGES.EN ? "font-poppins text-[16px] font-light leading-[24px]" : "font-sans text-[20px] font-normal leading-[26px]"}`}
             >
               {t`第一时间了解 HAIVIVI 独家优惠和最新动态！`}
             </div>
             <div className="h-6" />
             <SubscribeForm
-              className={`text-center ${lang === "en" ? "h-[148px] w-[380px]" : "h-[116px] w-[320px]"} `}
+              className={`text-center ${lang === LANGUAGES.EN ? "h-[148px] w-[380px]" : "h-[116px] w-[320px]"} `}
               dialog
               doPost={doPost}
               emailPlaceholder={t`输入你的 Email`}
-              fontSize={lang === "en" ? "16px" : "20px"}
-              lang={lang}
-              lineHeight={lang === "en" ? "24px" : "26px"}
+              fontSize={lang === LANGUAGES.EN ? "16px" : "20px"}
+              lineHeight={lang === LANGUAGES.EN ? "24px" : "26px"}
               onSuccess={() => {
                 setIsRegister(true);
               }}
@@ -204,14 +199,14 @@ export function HomeSubstriptionDialogItem({
             </div>
             <div className="h-6" />
             <div
-              className={`${lang === "en" ? "text-[36px] leading-[44px]" : "text-[32px] leading-[48px]"} font-bold`}
+              className={`${lang === LANGUAGES.EN ? "text-[36px] leading-[44px]" : "text-[32px] leading-[48px]"} font-bold`}
             >
               {t`订阅成功`}
             </div>
             <div className="h-2" />
             <div
               className={
-                lang === "en"
+                lang === LANGUAGES.EN
                   ? "text-[16px] font-light leading-[24px]"
                   : "text-[20px] font-normal leading-[26px]"
               }
@@ -220,7 +215,7 @@ export function HomeSubstriptionDialogItem({
             </div>
             <div className="h-6" />
             <button
-              className={`flex h-[54px] w-[320px] items-center justify-center rounded-[10px] bg-[#2CADE4] text-white ${lang === "en" ? "text-[16px] leading-[24px]" : "text-[20px] leading-[26px]"}`}
+              className={`flex h-[54px] w-[320px] items-center justify-center rounded-[10px] bg-[#2CADE4] text-white ${lang === LANGUAGES.EN ? "text-[16px] leading-[24px]" : "text-[20px] leading-[26px]"}`}
               onClick={handleClose}
             >
               {t`关闭`}
@@ -233,16 +228,16 @@ export function HomeSubstriptionDialogItem({
 }
 
 export function HomeSubstriptionDialogItemWithMobile({
-  lang,
   doPost,
   isRegister,
   setIsRegister,
   handleClose,
   scale,
 }: ItemProps) {
+  const lang = useLang();
   return (
     <Dialog.Panel
-      className={`block w-[360px] overflow-hidden rounded-2xl bg-white text-black shadow-xl transition-all ${isRegister ? "h-[400px]" : lang === "en" ? "h-[505px]" : "h-[492px]"} relative`}
+      className={`block w-[360px] overflow-hidden rounded-2xl bg-white text-black shadow-xl transition-all ${isRegister ? "h-[400px]" : lang === LANGUAGES.EN ? "h-[505px]" : "h-[492px]"} relative`}
       style={{ scale, transformOrigin: "center" }}
     >
       <div className="absolute left-1/2 top-1/2 z-10 flex size-full -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-start p-6">
@@ -277,7 +272,6 @@ export function HomeSubstriptionDialogItemWithMobile({
               doPost={doPost}
               emailPlaceholder={t`输入你的 Email`}
               fontSize="14px"
-              lang={lang}
               lineHeight="18px"
               onSuccess={() => {
                 setIsRegister(true);
@@ -305,14 +299,14 @@ export function HomeSubstriptionDialogItemWithMobile({
             </div>
             <div className="h-6" />
             <div
-              className={`${lang === "en" ? "text-[36px] leading-[44px]" : "text-[32px] leading-[48px]"} font-bold`}
+              className={`${lang === LANGUAGES.EN ? "text-[36px] leading-[44px]" : "text-[32px] leading-[48px]"} font-bold`}
             >
               {t`订阅成功`}
             </div>
             <div className="h-2" />
             <div
               className={
-                lang === "en"
+                lang === LANGUAGES.EN
                   ? "text-[16px] font-light leading-[24px]"
                   : "text-[20px] font-normal leading-[26px]"
               }
@@ -321,7 +315,7 @@ export function HomeSubstriptionDialogItemWithMobile({
             </div>
             <div className="h-6" />
             <button
-              className={`flex h-[54px] w-[320px] items-center justify-center rounded-[10px] bg-[#2CADE4] text-white ${lang === "en" ? "text-[16px] leading-[24px]" : "text-[20px] leading-[26px]"}`}
+              className={`flex h-[54px] w-[320px] items-center justify-center rounded-[10px] bg-[#2CADE4] text-white ${lang === LANGUAGES.EN ? "text-[16px] leading-[24px]" : "text-[20px] leading-[26px]"}`}
               onClick={handleClose}
             >
               {t`关闭`}

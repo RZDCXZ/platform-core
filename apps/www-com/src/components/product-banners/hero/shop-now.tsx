@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LANGUAGES } from "src/lib/i18n";
 
 interface ComponentProps {
   lang?: string;
@@ -6,7 +7,7 @@ interface ComponentProps {
 }
 
 export function ShopNow({ lang, className }: ComponentProps) {
-  if (lang === "zh") {
+  if (lang === LANGUAGES.ZH) {
     <div className="rounded-full bg-black">
       <div>立即</div>
       <div>购买</div>
@@ -16,7 +17,7 @@ export function ShopNow({ lang, className }: ComponentProps) {
   return (
     <Link className={className} href="https://shops.haivivi.com/">
       <div className="flex h-[80px] w-[80px] flex-col items-center justify-center rounded-full bg-black">
-        {lang === "zh" ? (
+        {lang === LANGUAGES.ZH ? (
           <>
             <div>立即</div>
             <div>购买</div>

@@ -4,8 +4,7 @@ import { t } from "@lingui/macro";
 import Image from "next/image";
 import MagicWords from "src/components/magic-words";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- temporary ignore this
-export function IntelligenceMobile({ lang }: { lang: string }) {
+export function IntelligenceMobile() {
   const imageUrl = "/assets/cocomate/intelligence-mobile-zh.png";
 
   return (

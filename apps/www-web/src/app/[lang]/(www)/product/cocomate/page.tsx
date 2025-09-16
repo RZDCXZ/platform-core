@@ -25,17 +25,17 @@ export default async function Page(props: ComponentProps) {
   const cocomateContent = await getCocomateContent(lang);
   return (
     <div>
-      <Header initTextWhite={false} lang={lang} />
+      <Header initTextWhite={false} />
       <HeroBanner hero={cocomateContent?.hero} />
       <CharacterBanner />
-      <ChatBanner lang={lang} />
-      <NetworkBanner lang={lang} />
-      <TopicBanner lang={lang} />
-      <IntelligenceBanner lang={lang} />
+      <ChatBanner />
+      <NetworkBanner />
+      <TopicBanner />
+      <IntelligenceBanner />
       <ApplicationBanner />
       <SafetyBanner />
       <CertificationBanner />
-      <SpecificationBanner lang={lang} />
+      <SpecificationBanner />
     </div>
   );
 }

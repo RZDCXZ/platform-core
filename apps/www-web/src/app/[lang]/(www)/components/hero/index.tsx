@@ -7,16 +7,15 @@ import { HeroMobile } from "./hero-mobile";
 import type { HomeHero } from "src/features/pms";
 
 interface HeroProps {
-  lang: string;
   hero?: HomeHero[];
 }
-export function Hero({ lang, hero }: HeroProps) {
+export function Hero({ hero }: HeroProps) {
   const { width } = useWindowSizeContext();
   const isMobile = width !== undefined && width <= MOBILE_MAX_WIDTH;
 
   return isMobile ? (
-    <HeroMobile lang={lang} hero={hero} />
+    <HeroMobile hero={hero} />
   ) : (
-    <HeroDesktop lang={lang} hero={hero} />
+    <HeroDesktop hero={hero} />
   );
 }

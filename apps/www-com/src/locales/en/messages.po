@@ -13,17 +13,17 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/contact-us-banner/contact-us-mobile/index.tsx:125
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:123
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:39
 msgid "(GMT+8) 周一至周五， 10:00-18:30"
 msgstr "(GMT+8) Monday to Friday, 10:00-18:30"
 
-#: src/components/contact-us-banner/contact-us-mobile/index.tsx:118
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:116
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:37
 msgid "108 KENG LEE ROAD #03-01 KENG LEE VIEW SINGAPORE"
 msgstr "108 KENG LEE ROAD #03-01 KENG LEE VIEW SINGAPORE"
 
-#: src/components/home-banners/application/index.tsx:109
+#: src/components/home-banners/application/index.tsx:110
 msgid ""
 "Haivivi Pal 应用中拥有许多用户创造出的经典角色，\n"
 " 每个被创建的角色都有着独特的个性，\n"
@@ -41,32 +41,32 @@ msgstr ""
 msgid "Haivivi 跃然创新 - 官方网站"
 msgstr "Haivivi Offical"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:165
-#: src/components/home-banners/subscription-dialog/index.tsx:263
-#: src/components/home-banners/subscribe/index.tsx:59
-#: src/components/home-banners/subscribe/index.tsx:157
-#: src/components/home-banners/subscribe/index.tsx:166
+#: src/components/home-banners/subscription-dialog/index.tsx:161
+#: src/components/home-banners/subscription-dialog/index.tsx:258
+#: src/components/home-banners/subscribe/index.tsx:60
+#: src/components/home-banners/subscribe/index.tsx:158
+#: src/components/home-banners/subscribe/index.tsx:167
 msgid "交个朋友吧!"
 msgstr "Let’s be friends!"
 
-#: src/components/header/header.tsx:61
+#: src/components/header/header.tsx:62
 #: src/components/header/header.tsx:149
-#: src/components/footer/footer.tsx:61
-#: src/components/footer/footer.tsx:236
+#: src/components/footer/footer.tsx:63
+#: src/components/footer/footer.tsx:239
 msgid "产品"
 msgstr "Product"
 
-#: src/components/application-banner/cards/index.tsx:15
+#: src/components/application-banner/cards/index.tsx:11
 msgid "全天候情绪陪伴"
 msgstr "Guarding safety at all times."
 
-#: src/components/contact-us-banner/contact-us-mobile/index.tsx:111
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:109
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:28
 msgid "公司总部"
 msgstr "Headquarters"
 
-#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:42
-#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:120
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:40
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:118
 msgid ""
 "六年之后，正如 HAIVIVI 的名字，\n"
 "公司希望通过新科技打造独特而又美好的玩具产品，\n"
@@ -82,10 +82,10 @@ msgstr ""
 "their imagination, and ultimately reach emotional\n"
 "resonance deep in their hearts."
 
-#: src/components/footer/footer.tsx:88
-#: src/components/footer/footer.tsx:262
-#: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:15
-#: src/app/[lang]/(www)/about-us/components/about-us-title/desktop-title.tsx:39
+#: src/components/footer/footer.tsx:90
+#: src/components/footer/footer.tsx:265
+#: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:16
+#: src/app/[lang]/(www)/about-us/components/about-us-title/desktop-title.tsx:40
 msgid "关于我们"
 msgstr "About us"
 
@@ -94,17 +94,17 @@ msgstr "About us"
 msgid "关于我们 - Haivivi 跃然创新"
 msgstr "About US - Haivivi Official"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:227
-#: src/components/home-banners/subscription-dialog/index.tsx:329
+#: src/components/home-banners/subscription-dialog/index.tsx:222
+#: src/components/home-banners/subscription-dialog/index.tsx:323
 msgid "关闭"
 msgstr "Close"
 
-#: src/components/home-banners/application/index.tsx:116
-#: src/components/home-banners/application/index.tsx:226
+#: src/components/home-banners/application/index.tsx:117
+#: src/components/home-banners/application/index.tsx:228
 msgid "前往下载"
 msgstr "Download HAIVIVI PAL"
 
-#: src/components/application-banner/introduce/index.tsx:148
+#: src/components/application-banner/introduce/index.tsx:149
 msgid ""
 "同步用户当前的情绪状态，\n"
 "可以更好的捕捉用户对于不同话题的喜爱或者厌恶程度。\n"
@@ -116,8 +116,8 @@ msgstr ""
 "Understand one's own emotions\n"
 "and conversation experiences."
 
-#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:35
-#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:26
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:33
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:24
 msgid ""
 "向每一个鲜艳的生命\n"
 "招手问好"
@@ -125,7 +125,7 @@ msgstr ""
 "Waving Hello to\n"
 "Every Vivid Life"
 
-#: src/components/home-banners/feature/index.tsx:129
+#: src/components/home-banners/feature/index.tsx:128
 msgid ""
 "嗨，伙伴！\n"
 "好久不见你啦，\n"
@@ -139,36 +139,36 @@ msgstr ""
 "Let’s see what\n"
 "lies ahead!"
 
-#: src/components/store-button.tsx:28
+#: src/components/store-button.tsx:27
 msgid "在线商店"
 msgstr "STORE"
 
-#: src/components/contact-us-banner/contact-us-mobile/index.tsx:115
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:113
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:37
 msgid "地址"
 msgstr "Address"
 
-#: src/components/application-banner/cards/index.tsx:16
+#: src/components/application-banner/cards/index.tsx:12
 msgid "多重角色"
 msgstr "Multi-character"
 
-#: src/components/application-banner/cards/index.tsx:22
+#: src/components/application-banner/cards/index.tsx:17
 msgid "安全预警"
 msgstr "Emergency Alert"
 
-#: src/components/contact-us-banner/contact-us-mobile/index.tsx:87
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:85
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:92
 msgid "客户服务"
 msgstr "Customer service"
 
-#: src/components/application-banner/cards/index.tsx:28
+#: src/components/application-banner/cards/index.tsx:22
 msgid "对话报告"
 msgstr "Growth Report"
 
-#: src/components/header/header.tsx:67
+#: src/components/header/header.tsx:68
 #: src/components/header/header.tsx:155
-#: src/components/footer/footer.tsx:69
-#: src/components/footer/footer.tsx:244
+#: src/components/footer/footer.tsx:71
+#: src/components/footer/footer.tsx:247
 msgid "应用下载"
 msgstr "Application"
 
@@ -177,42 +177,42 @@ msgstr "Application"
 msgid "应用下载 - Haivivi 跃然创新"
 msgstr "Application - Haivivi Official"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:220
-#: src/components/home-banners/subscription-dialog/index.tsx:322
+#: src/components/home-banners/subscription-dialog/index.tsx:215
+#: src/components/home-banners/subscription-dialog/index.tsx:316
 #: src/components/home-banners/subscribe/index.tsx:101
 #: src/components/home-banners/subscribe/index.tsx:218
 msgid "感谢你对 Haivivi 的关注和支持"
 msgstr "Thank you for your attention and support."
 
-#: src/components/contact-us-banner/contact-us-mobile/index.tsx:57
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:55
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:56
 msgid "成为经销商"
 msgstr "Dealer Inquiries"
 
-#: src/components/contact-us-banner/contact-us-mobile/index.tsx:102
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:100
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:110
 msgid "投资意向"
 msgstr "Investment intention"
 
-#: src/components/contact-us-banner/contact-us-mobile/index.tsx:72
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:70
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:74
 msgid "推广合作"
 msgstr "Promotion of cooperation"
 
-#: src/components/header/header.tsx:73
+#: src/components/header/header.tsx:74
 #: src/components/header/header.tsx:161
-#: src/components/footer/footer.tsx:77
-#: src/components/footer/footer.tsx:252
+#: src/components/footer/footer.tsx:79
+#: src/components/footer/footer.tsx:255
 msgid "支持中心"
 msgstr "Support"
 
-#: src/components/contact-us-banner/contact-us-mobile/index.tsx:122
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:120
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:39
 msgid "时间"
 msgstr "Time"
 
-#: src/components/footer/footer.tsx:187
-#: src/components/footer/footer.tsx:370
+#: src/components/footer/footer.tsx:189
+#: src/components/footer/footer.tsx:373
 msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于\"广告\" （包装及参数、售后保障等商品信息除外）"
 msgstr ""
 "Any direct or indirect promotion of goods or services to consumers\n"
@@ -220,8 +220,8 @@ msgstr ""
 "(excluding product information such as packaging,\n"
 "specifications, after-sales guarantees, etc.)."
 
-#: src/components/footer/footer.tsx:184
-#: src/components/footer/footer.tsx:367
+#: src/components/footer/footer.tsx:186
+#: src/components/footer/footer.tsx:370
 msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于\"广告\"（包装及参数、售后保障等商品信息除外）"
 msgstr ""
 "Any direct or indirect promotion of goods or services to consumers\n"
@@ -229,13 +229,13 @@ msgstr ""
 "(excluding product information such as packaging,\n"
 "specifications, after-sales guarantees, etc.)."
 
-#: src/components/footer/footer.tsx:117
-#: src/components/footer/footer.tsx:292
+#: src/components/footer/footer.tsx:119
+#: src/components/footer/footer.tsx:295
 msgid "用户协议"
 msgstr "User agreement"
 
-#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:38
-#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:70
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:36
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:68
 msgid ""
 "科技的持续进步帮我们高效解决了太多问题，\n"
 "却似乎遗忘了陪伴所带来的乐趣。"
@@ -245,75 +245,75 @@ msgstr ""
 " yet it seems to have forgotten the joy\n"
 " that companionship brings."
 
-#: src/components/home-banners/introductory/index.tsx:68
-#: src/components/home-banners/introductory/index.tsx:132
-#: src/components/home-banners/introductory/index.tsx:196
-#: src/components/home-banners/introductory/index.tsx:641
-#: src/components/home-banners/introductory/index.tsx:656
-#: src/components/home-banners/hero/index.tsx:149
-#: src/components/home-banners/hero/index.tsx:268
+#: src/components/home-banners/introductory/index.tsx:69
+#: src/components/home-banners/introductory/index.tsx:133
+#: src/components/home-banners/introductory/index.tsx:197
+#: src/components/home-banners/introductory/index.tsx:642
+#: src/components/home-banners/introductory/index.tsx:657
+#: src/components/home-banners/hero/index.tsx:150
+#: src/components/home-banners/hero/index.tsx:270
 msgid "立即购买"
 msgstr "Shop Now"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:171
-#: src/components/home-banners/subscription-dialog/index.tsx:266
-#: src/components/home-banners/subscribe/index.tsx:63
-#: src/components/home-banners/subscribe/index.tsx:173
+#: src/components/home-banners/subscription-dialog/index.tsx:167
+#: src/components/home-banners/subscription-dialog/index.tsx:261
+#: src/components/home-banners/subscribe/index.tsx:64
+#: src/components/home-banners/subscribe/index.tsx:174
 msgid "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 msgstr "Be the first to hear about exclusive HAIVIVI offers and our latest updates！"
 
-#: src/components/footer/footer.tsx:96
-#: src/components/footer/footer.tsx:270
+#: src/components/footer/footer.tsx:98
+#: src/components/footer/footer.tsx:273
 msgid "联系我们"
 msgstr "Contact us"
 
-#: src/app/[lang]/(www)/contact-us/page.tsx:25
-#: src/app/[lang]/(www)/contact-us/page.tsx:26
+#: src/app/[lang]/(www)/contact-us/page.tsx:19
+#: src/app/[lang]/(www)/contact-us/page.tsx:20
 msgid "联系我们 - Haivivi 跃然创新"
 msgstr "Contact - Haivivi Official"
 
-#: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:19
 #: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:20
+#: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:21
 msgid "致力于打造全新游戏体验的玩具公司"
 msgstr ""
 "Haivivi is a toy company dedicated\n"
 "to creating new experiential products."
 
-#: src/components/home-banners/subscription-dialog/index.tsx:270
-#: src/components/home-banners/subscribe/index.tsx:37
-#: src/components/home-banners/subscribe/index.tsx:44
+#: src/components/home-banners/subscription-dialog/index.tsx:265
+#: src/components/home-banners/subscribe/index.tsx:38
+#: src/components/home-banners/subscribe/index.tsx:45
 #: src/components/home-banners/subscribe/index.tsx:108
 #: src/components/home-banners/subscribe/index.tsx:115
-#: src/components/home-banners/subscribe/index.tsx:179
+#: src/components/home-banners/subscribe/index.tsx:180
 msgid "订阅"
 msgstr "Subscribe"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:185
-#: src/components/home-banners/subscription-dialog/index.tsx:287
+#: src/components/home-banners/subscription-dialog/index.tsx:180
+#: src/components/home-banners/subscription-dialog/index.tsx:281
 #: src/components/home-banners/subscribe/index.tsx:75
 #: src/components/home-banners/subscribe/index.tsx:192
 msgid "订阅 HAIVIVI"
 msgstr "Join HAIVIVI joyful club"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:210
-#: src/components/home-banners/subscription-dialog/index.tsx:312
+#: src/components/home-banners/subscription-dialog/index.tsx:205
+#: src/components/home-banners/subscription-dialog/index.tsx:306
 #: src/components/home-banners/subscribe/index.tsx:96
 #: src/components/home-banners/subscribe/index.tsx:213
 msgid "订阅成功"
 msgstr "Succeed!"
 
-#: src/components/application-banner/cards/index.tsx:27
+#: src/components/application-banner/cards/index.tsx:21
 msgid "记录和总结对话主题"
 msgstr "Update on every week"
 
-#: src/app/[lang]/(www)/about-us/components/about-us-title/desktop-title.tsx:50
+#: src/app/[lang]/(www)/about-us/components/about-us-title/desktop-title.tsx:51
 msgid "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 msgstr "Haivivi is a toy company dedicated to creating new experiential products."
 
-#: src/components/home-banners/subscription-dialog/index.tsx:178
-#: src/components/home-banners/subscription-dialog/index.tsx:280
-#: src/components/home-banners/subscribe/index.tsx:68
-#: src/components/home-banners/subscribe/index.tsx:187
+#: src/components/home-banners/subscription-dialog/index.tsx:174
+#: src/components/home-banners/subscription-dialog/index.tsx:275
+#: src/components/home-banners/subscribe/index.tsx:69
+#: src/components/home-banners/subscribe/index.tsx:188
 msgid "输入你的 Email"
 msgstr "Enter your email"
 
@@ -330,7 +330,7 @@ msgstr ""
 "users can also view reports to stay updated\n"
 "on conversation topics and emotional changes."
 
-#: src/components/application-banner/introduce/index.tsx:69
+#: src/components/application-banner/introduce/index.tsx:70
 msgid ""
 "通过聊天分析用户的对话记录，\n"
 "智能输出报告，帮助用户全面了解他们的沟通情况，\n"
@@ -344,8 +344,8 @@ msgstr ""
 "This enables them to track their interactions \n"
 "while preserving precious memories."
 
-#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:33
-#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:24
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:31
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:22
 msgid ""
 "陪伴是\n"
 "最好的答案"
@@ -353,12 +353,12 @@ msgstr ""
 "Companionship\n"
 "is the best answer"
 
-#: src/components/footer/footer.tsx:108
-#: src/components/footer/footer.tsx:282
+#: src/components/footer/footer.tsx:110
+#: src/components/footer/footer.tsx:285
 msgid "隐私政策"
 msgstr "Privacy Policy"
 
-#: src/components/application-banner/cards/index.tsx:21
+#: src/components/application-banner/cards/index.tsx:16
 msgid "随时关注情绪健康"
 msgstr "Diverse dialogue experiences"
 

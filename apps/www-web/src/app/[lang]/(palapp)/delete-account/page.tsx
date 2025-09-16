@@ -20,7 +20,7 @@ export default async function DeleteAccountPage(props: ComponentProps) {
 
   return (
     <div id="delete-account-page" className="h-full w-full max-w-[480px] p-6">
-      <DeleteAccount dict={dict} lang={lang} regions={regions} />
+      <DeleteAccount dict={dict} regions={regions} />
     </div>
   );
 }

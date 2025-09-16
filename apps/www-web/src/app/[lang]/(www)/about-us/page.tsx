@@ -35,9 +35,9 @@ export default async function Page(props: ComponentProps) {
 
   return (
     <div className="w-full overflow-hidden" id="about-page">
-      <Header initTextWhite={false} lang={lang} />
-      <AboutUsTitleBanner lang={lang} image={aboutUsContent?.image} />
-      <AboutUsContentBanner lang={lang} />
+      <Header initTextWhite={false} />
+      <AboutUsTitleBanner image={aboutUsContent?.image} />
+      <AboutUsContentBanner />
     </div>
   );
 }

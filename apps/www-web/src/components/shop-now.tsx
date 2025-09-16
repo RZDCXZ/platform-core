@@ -4,12 +4,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useWindowScroll } from "react-use";
 import { useShopDialog } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
-interface ComponentProps {
-  lang: string;
-}
-
-function ShopNowButton({ lang }: ComponentProps) {
+function ShopNowButton() {
+  const lang = useLang();
   const { y } = useWindowScroll();
   const [isShow, setIsShow] = useState(false);
   const { setIsShow: setShowDialog } = useShopDialog();
@@ -32,7 +30,7 @@ function ShopNowButton({ lang }: ComponentProps) {
             className="h-[30px] w-[80px]"
             height={30}
             src={
-              lang === "en"
+              lang === LANGUAGES.EN
                 ? "/assets/art-fonts-svg/shop-now-en.svg"
                 : "/assets/art-fonts-svg/shop-now-zh.svg"
             }

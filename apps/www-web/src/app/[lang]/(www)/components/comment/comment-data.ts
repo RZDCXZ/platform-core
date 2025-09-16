@@ -1,3 +1,5 @@
+import { LANGUAGES } from "src/lib/i18n";
+
 export const getCardData = (lang: string) => {
   const cardData = {
     en: [
@@ -96,5 +98,6 @@ export const getCardData = (lang: string) => {
       },
     ],
   };
-  return cardData[lang === "zh" ? "zh" : "en"];
+  const langKey = lang === LANGUAGES.ZH ? LANGUAGES.ZH : LANGUAGES.EN;
+  return cardData[langKey as keyof typeof cardData];
 };

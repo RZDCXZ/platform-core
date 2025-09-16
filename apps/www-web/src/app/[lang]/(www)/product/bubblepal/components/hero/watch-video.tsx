@@ -1,14 +1,16 @@
+import { LANGUAGES, useLang } from "src/lib/i18n";
+
 interface ComponentProps {
-  lang?: string;
   className?: string;
   iconSize?: number;
 }
 
-export function WatchVideo({ lang, className, iconSize }: ComponentProps) {
+export function WatchVideo({ className, iconSize }: ComponentProps) {
+  const lang = useLang();
   const clsN = `bg-black rounded-full flex items-center justify-center hover:text-[#2cade4] group ${className}`;
   return (
     <div className={clsN}>
-      {lang === "zh" ? "观看视频" : "Watch video"}
+      {lang === LANGUAGES.ZH ? "观看视频" : "Watch video"}
       <svg
         className="ml-[8px] stroke-white group-hover:stroke-[#2cade4]"
         fill="none"

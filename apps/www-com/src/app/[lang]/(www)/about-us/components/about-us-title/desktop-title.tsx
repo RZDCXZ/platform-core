@@ -4,19 +4,20 @@ import { t } from "@lingui/macro";
 import Image from "next/image";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
 interface ComponentProps {
-  lang: string;
   imageUrl?: string;
 }
 
-export function AboutUsTitleDesktop({ lang, imageUrl }: ComponentProps) {
+export function AboutUsTitleDesktop({ imageUrl }: ComponentProps) {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
-  const mt1 = lang === "en" ? 24 : 32;
+  const mt1 = lang === LANGUAGES.EN ? 24 : 32;
   const mt2 = 48;
-  const subLeading = lang === "en" ? "leading-[36px]" : "leading-[42px]";
-  const titleFontSize = lang === "en" ? 75 : 54;
-  const titleLeading = lang === "en" ? 81 : 66;
+  const subLeading = lang === LANGUAGES.EN ? "leading-[36px]" : "leading-[42px]";
+  const titleFontSize = lang === LANGUAGES.EN ? 75 : 54;
+  const titleLeading = lang === LANGUAGES.EN ? 81 : 66;
 
   return (
     <div className="customMobile:hidden flex w-full flex-col items-center justify-start bg-white text-black">
@@ -25,7 +26,7 @@ export function AboutUsTitleDesktop({ lang, imageUrl }: ComponentProps) {
         style={{ scale }}
       >
         <div
-          className={`font-bold ${lang === "en" ? "text-[75px]" : "text-[54px]"}`}
+          className={`font-bold ${lang === LANGUAGES.EN ? "text-[75px]" : "text-[54px]"}`}
           style={{
             paddingTop: 124 * (scale || 1),
           }}
@@ -42,7 +43,7 @@ export function AboutUsTitleDesktop({ lang, imageUrl }: ComponentProps) {
         </div>
 
         <div
-          className={`w-full text-center text-[24px] ${lang === "en" ? "font-light" : ""} ${subLeading}`}
+          className={`w-full text-center text-[24px] ${lang === LANGUAGES.EN ? "font-light" : ""} ${subLeading}`}
           style={{
             paddingTop: mt1,
           }}
@@ -59,7 +60,7 @@ export function AboutUsTitleDesktop({ lang, imageUrl }: ComponentProps) {
         style={{
           animationDelay: "1s",
           padding: `0 ${150 * (scale || 1)}px`,
-          transform: `translateY(-${(lang === "en" ? 120 : 100) * (1 - (scale || 1))}px)`,
+          transform: `translateY(-${(lang === LANGUAGES.EN ? 120 : 100) * (1 - (scale || 1))}px)`,
           paddingTop: mt2 * (scale || 1),
         }}
         width={1920}

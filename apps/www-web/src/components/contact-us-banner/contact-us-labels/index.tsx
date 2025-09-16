@@ -4,12 +4,10 @@ import { t } from "@lingui/macro";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useWindowSizeContext } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
-interface ComponentProps {
-  lang: string;
-}
-
-export function ContactUsLabels({ lang }: ComponentProps) {
+export function ContactUsLabels() {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(844);
   useEffect(() => {
@@ -28,7 +26,7 @@ export function ContactUsLabels({ lang }: ComponentProps) {
         <div className="flex h-[204px] w-[1474px] shrink-0 items-center justify-start bg-[url('/assets/contact-us/address-zh.svg')] bg-cover bg-center bg-no-repeat">
           <div className="w-24 shrink-0" />
           <div className="flex flex-col items-start justify-center text-black">
-            {lang === "en" ? (
+            {lang === LANGUAGES.EN ? (
               <>
                 <p className="text-[32px] font-bold leading-[48px]">
                   Headquarters

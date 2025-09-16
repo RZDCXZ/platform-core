@@ -8,6 +8,7 @@ import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 import useOnScreen from "src/hooks/use-on-screen";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import {
   NextButton,
   PrevButton,
@@ -115,7 +116,7 @@ const getCardData = (lang: string) => {
       },
     ],
   };
-  return cardData[lang === "zh" ? "zh" : "en"];
+  return cardData[lang === LANGUAGES.ZH ? LANGUAGES.ZH : LANGUAGES.EN];
 };
 
 function CommentCard({
@@ -172,12 +173,11 @@ function CommentCard({
 }
 
 export function HomeCommentWithWeb({
-  lang,
   comments,
 }: {
-  lang: string;
   comments?: HomeComment[];
 }) {
+  const lang = useLang();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "center",
@@ -232,7 +232,7 @@ export function HomeCommentWithWeb({
         style={{ scale, transformOrigin: "top" }}
       >
         <div className="mb-[45px] max-w-[675px] text-center text-[60px] font-bold leading-[1.3em] text-black">
-          {lang === "en" ? (
+          {lang === LANGUAGES.EN ? (
             <>
               <MagicWords
                 delay={0.05}
@@ -305,21 +305,21 @@ export function HomeCommentWithWeb({
             ref={emblaRef}
           >
             <div
-              className={`embla__container flex ${lang === "en" ? "font-poppins" : "font-noto"}`}
+              className={`embla__container flex ${lang === LANGUAGES.EN ? "font-poppins" : "font-noto"}`}
             >
               {comments
                 ? comments.map((item, index) =>
-                    // const userTitle = dict[`Home comment banner user type ${item.type}`];
-                    CommentCard({
-                      type: item.type,
-                      name: item.name,
-                      content: item.content,
-                      imageUrl: item.imageUrl,
-                      imageCircle: item.imageCircle,
-                      index,
-                      selected: index === selectedIndex,
-                    }),
-                  )
+                  // const userTitle = dict[`Home comment banner user type ${item.type}`];
+                  CommentCard({
+                    type: item.type,
+                    name: item.name,
+                    content: item.content,
+                    imageUrl: item.imageUrl,
+                    imageCircle: item.imageCircle,
+                    index,
+                    selected: index === selectedIndex,
+                  }),
+                )
                 : null}
             </div>
           </div>
@@ -405,12 +405,11 @@ function CommentCardWithMobile({
 }
 
 export function HomeCommentWithMobile({
-  lang,
   comments,
 }: {
-  lang: string;
   comments?: HomeComment[];
 }) {
+  const lang = useLang();
   const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, align: "center" },
     [Autoplay({ playOnInit: true, delay: 3000 })],
@@ -426,7 +425,7 @@ export function HomeCommentWithMobile({
     <div className="custom-em customMobile:block hidden">
       <div className="flex h-[60vh] flex-col items-center justify-start overflow-hidden bg-white">
         <div className="mb-[1.5em] text-center font-bold">
-          {lang === "en" ? (
+          {lang === LANGUAGES.EN ? (
             <>
               <MagicWords
                 delay={0.05}
@@ -498,21 +497,21 @@ export function HomeCommentWithMobile({
         <section className="embla w-full">
           <div className="embla__viewport overflow-hidden" ref={emblaRef}>
             <div
-              className={`embla__container flex w-full ${lang === "en" ? "font-poppins" : "font-noto"}`}
+              className={`embla__container flex w-full ${lang === LANGUAGES.EN ? "font-poppins" : "font-noto"}`}
             >
               {comments
                 ? comments.map((item, index) =>
-                    // const userTitle = dict[`Home comment banner user type ${item.type}`];
-                    CommentCardWithMobile({
-                      type: item.type,
-                      name: item.name,
-                      content: item.content,
-                      imageUrl: item.imageUrl,
-                      imageCircle: item.imageCircle,
-                      index,
-                      selected: index === selectedIndex,
-                    }),
-                  )
+                  // const userTitle = dict[`Home comment banner user type ${item.type}`];
+                  CommentCardWithMobile({
+                    type: item.type,
+                    name: item.name,
+                    content: item.content,
+                    imageUrl: item.imageUrl,
+                    imageCircle: item.imageCircle,
+                    index,
+                    selected: index === selectedIndex,
+                  }),
+                )
                 : null}
             </div>
           </div>

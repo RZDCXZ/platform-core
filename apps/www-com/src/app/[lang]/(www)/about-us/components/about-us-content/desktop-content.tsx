@@ -5,12 +5,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useWindowSize } from "react-use";
 import MagicWords from "src/components/magic-words";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
-interface ComponentProps {
-  lang: string;
-}
-
-export function AboutUsContentDesktop({ lang }: ComponentProps) {
+export function AboutUsContentDesktop() {
+  const lang = useLang();
   const { width } = useWindowSize();
   const [scale, setScale] = useState(1);
 
@@ -24,15 +22,15 @@ export function AboutUsContentDesktop({ lang }: ComponentProps) {
   const paragraph1 = t`陪伴是\n最好的答案`.split("\n");
 
   const paragraph2 = t`向每一个鲜艳的生命\n招手问好`.split("\n");
-  const contentLineHeight = lang === "en" ? 36 : 42;
+  const contentLineHeight = lang === LANGUAGES.EN ? 36 : 42;
   const topMargin =
-    lang === "en" ? Math.floor(156 * scale) : Math.floor(178 * scale);
+    lang === LANGUAGES.EN ? Math.floor(156 * scale) : Math.floor(178 * scale);
   const bottomMargin = Math.floor(240 * scale);
-  const padding = lang === "en" ? 264 : 292;
-  const yGap = lang === "en" ? "gap-y-[156px]" : "gap-y-[178px]";
-  const xGapClass = lang === "en" ? "gap-x-[120px]" : "gap-x-[189px]";
+  const padding = lang === LANGUAGES.EN ? 264 : 292;
+  const yGap = lang === LANGUAGES.EN ? "gap-y-[156px]" : "gap-y-[178px]";
+  const xGapClass = lang === LANGUAGES.EN ? "gap-x-[120px]" : "gap-x-[189px]";
   const xGap = 189;
-  const titleFontSize = lang === "en" ? 33 : 32;
+  const titleFontSize = lang === LANGUAGES.EN ? 33 : 32;
 
   return (
     <div className="customMobile:hidden flex flex-col items-center justify-center bg-white text-black">
@@ -44,7 +42,7 @@ export function AboutUsContentDesktop({ lang }: ComponentProps) {
         <div className="flex items-start justify-center">
           <div className="w-full" style={{ animationDelay: "1.5s" }}>
             <pre
-              className={`text-[32px] font-bold leading-[40px] ${lang === "en" ? "font-poppins" : "font-sans"} `}
+              className={`text-[32px] font-bold leading-[40px] ${lang === LANGUAGES.EN ? "font-poppins" : "font-sans"} `}
             >
               {paragraph1.map((line, index) => (
                 <MagicWords
@@ -61,7 +59,7 @@ export function AboutUsContentDesktop({ lang }: ComponentProps) {
             </pre>
             <div className="h-[24px]" />
             <pre
-              className={`leading-[36px] ${lang === "en" ? "font-poppins font-light" : "font-sans"}`}
+              className={`leading-[36px] ${lang === LANGUAGES.EN ? "font-poppins font-light" : "font-sans"}`}
               style={{
                 fontSize: 24 * scale,
                 lineHeight: `${contentLineHeight * scale}px`,
@@ -94,7 +92,7 @@ export function AboutUsContentDesktop({ lang }: ComponentProps) {
         <div className="flex items-start justify-center">
           <div className="" style={{ animationDelay: "1.5s" }}>
             <pre
-              className={`text-[32px] font-bold leading-[40px] ${lang === "en" ? "font-poppins" : "font-sans"} `}
+              className={`text-[32px] font-bold leading-[40px] ${lang === LANGUAGES.EN ? "font-poppins" : "font-sans"} `}
             >
               {paragraph2.map((line, index) => (
                 <MagicWords
@@ -111,7 +109,7 @@ export function AboutUsContentDesktop({ lang }: ComponentProps) {
             </pre>
             <div className="h-[24px]" />
             <pre
-              className={`text-[24px] leading-[36px] ${lang === "en" ? "font-poppins font-light" : "font-sans"}`}
+              className={`text-[24px] leading-[36px] ${lang === LANGUAGES.EN ? "font-poppins font-light" : "font-sans"}`}
               style={{
                 fontSize: 24 * scale,
                 lineHeight: `${contentLineHeight * scale}px`,

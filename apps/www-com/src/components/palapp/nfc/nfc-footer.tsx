@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useAudio } from "src/contexts/audio-context";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
 interface NFCFooterProps {
-  lang: string;
   buyLink?: string;
 }
 
-export default function NFCFooter({ lang, buyLink }: NFCFooterProps) {
+export default function NFCFooter({ buyLink }: NFCFooterProps) {
+  const lang = useLang();
   const { pauseAudio } = useAudio();
 
   const handleLinkClick = () => {
@@ -28,7 +29,7 @@ export default function NFCFooter({ lang, buyLink }: NFCFooterProps) {
         onClick={handleLinkClick}
         className="pointer-events-auto inline-flex h-16 w-full max-w-[1280px] items-center justify-center rounded-full bg-[#50B9FA] text-xl font-medium !text-white hover:!text-white active:!text-white"
       >
-        {lang === "zh" ? "Hai！一起玩耍吧！" : "Hai! Let's play Together!"}
+        {lang === LANGUAGES.ZH ? "Hai！一起玩耍吧！" : "Hai! Let's play Together!"}
       </Link>
       <p className="text-center text-xs font-normal leading-none text-neutral-400">
         Copyright © HAIVIVI All Rights Reserved.

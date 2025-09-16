@@ -6,14 +6,15 @@ import { VideoDialog } from "src/components/video-dialog";
 import { settings, SHOP_URL } from "src/config";
 import { useWindowSizeContext } from "src/contexts";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { WatchVideo } from "./watch-video";
 
 interface ComponentProps {
-  lang: string;
   videoUrl?: string;
 }
 
-export function ProductHero({ lang, videoUrl }: ComponentProps) {
+export function ProductHero({ videoUrl }: ComponentProps) {
+  const lang = useLang();
   const domain = settings.static.endpoint;
   // const [isPlayingVideo, setIsPlayingVideo] = useState(false);
   // const handelVideoEnd = () => setIsPlayingVideo(false);
@@ -21,7 +22,7 @@ export function ProductHero({ lang, videoUrl }: ComponentProps) {
   let defaultVideoUrl = videoUrl;
   if (!defaultVideoUrl) {
     defaultVideoUrl =
-      lang === "zh"
+      lang === LANGUAGES.ZH
         ? `${domain}/public/assets/videos/bubblepal_tvc_2405_s3_zh.webm`
         : `${domain}/public/assets/videos/bubblepal_tvc_2405_s3_en.webm`;
   }
@@ -51,7 +52,7 @@ export function ProductHero({ lang, videoUrl }: ComponentProps) {
               src="/assets/home-product-hero-banner-text.svg"
               width={281}
             />
-            {lang === "en" ? (
+            {lang === LANGUAGES.EN ? (
               <MagicWords
                 fontFamily="Caveat"
                 fontSize={135}
@@ -79,7 +80,6 @@ export function ProductHero({ lang, videoUrl }: ComponentProps) {
               <VideoDialog url={defaultVideoUrl || ""}>
                 <WatchVideo
                   className="h-[80px] w-[264px] text-[22px] leading-8"
-                  lang={lang}
                 />
               </VideoDialog>
             </div>
@@ -89,7 +89,7 @@ export function ProductHero({ lang, videoUrl }: ComponentProps) {
                 window.open(SHOP_URL, "_blank");
               }}
             >
-              {lang === "en" ? (
+              {lang === LANGUAGES.EN ? (
                 <Image
                   alt="shop-now"
                   height={42}
@@ -142,13 +142,14 @@ export function ProductHero({ lang, videoUrl }: ComponentProps) {
   );
 }
 
-export function ProductHeroMobile({ lang, videoUrl }: ComponentProps) {
+export function ProductHeroMobile({ videoUrl }: ComponentProps) {
+  const lang = useLang();
   const domain = settings.static.endpoint;
   const { scale } = useWindowSizeContext();
   let defaultVideoUrl = videoUrl;
   if (!defaultVideoUrl) {
     defaultVideoUrl =
-      lang === "zh"
+      lang === LANGUAGES.ZH
         ? `${domain}/public/assets/videos/bubblepal_tvc_2405_s3_zh.webm`
         : `${domain}/public/assets/videos/bubblepal_tvc_2405_s3_en.webm`;
   }
@@ -168,9 +169,9 @@ export function ProductHeroMobile({ lang, videoUrl }: ComponentProps) {
             />
             <div className="h-8" />
             <div
-              className={`${lang === "en" ? "font-caveat" : "font-muyao"} text-start text-[56px] leading-[56px] text-black`}
+              className={`${lang === LANGUAGES.EN ? "font-caveat" : "font-muyao"} text-start text-[56px] leading-[56px] text-black`}
             >
-              {lang === "zh" ? (
+              {lang === LANGUAGES.ZH ? (
                 <>
                   <div className="tracking-[-12px]">回应每一个</div>
                   <div className="-ml-2 mt-6 text-[100px] tracking-[-24px]">
@@ -189,13 +190,12 @@ export function ProductHeroMobile({ lang, videoUrl }: ComponentProps) {
             <div className="flex h-[58px] w-full items-center justify-start space-x-2">
               <VideoDialog url={defaultVideoUrl || ""}>
                 <WatchVideo
-                  className={`h-[56px] w-[183px] ${lang === "zh" ? "text-[20px] leading-[30px]" : "text-[17px] leading-[22px]"}`}
+                  className={`h-[56px] w-[183px] ${lang === LANGUAGES.ZH ? "text-[20px] leading-[30px]" : "text-[17px] leading-[22px]"}`}
                   iconSize={28}
-                  lang={lang}
                 />
               </VideoDialog>
               <div className="flex h-[56px] w-32 items-center justify-center rounded-full bg-black">
-                {lang === "en" ? (
+                {lang === LANGUAGES.EN ? (
                   <div
                     className="h-[28px] w-[93px]"
                     onClick={() => {

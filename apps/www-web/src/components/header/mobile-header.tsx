@@ -3,21 +3,21 @@ import { ChevronDownIcon } from "@heroicons/react/24/solid";
 import { t } from "@lingui/macro";
 import Image from "next/image";
 import { useState } from "react";
+import { useLang } from "src/lib/i18n";
 import LangInMenu from "../lang-in-menu";
 import StoreButton from "../store-button";
 
 interface MobileHeaderProps {
-  lang: string;
   initTextWhite: boolean;
   opacity: number;
 }
 export function MobileHeader({
-  lang,
   initTextWhite,
   opacity,
 }: MobileHeaderProps) {
   const [showMenu, setShowMenu] = useState(false);
   const backgroundColor = `rgba(255, 255, 255, ${opacity})`;
+  const lang = useLang();
   return (
     <div className="flex h-screen w-full flex-col items-center justify-start">
       <div
@@ -68,7 +68,7 @@ export function MobileHeader({
             </a>
           </div>
           <div className="flex items-center justify-end">
-            <StoreButton inMenu={showMenu} lang={lang} showText={false} />
+            <StoreButton inMenu={showMenu} showText={false} />
           </div>
         </div>
       </div>
@@ -145,7 +145,7 @@ export function MobileHeader({
             <div>{t`支持中心`}</div>
           </a>
           <div className="grow" />
-          <LangInMenu lang={lang} />
+          <LangInMenu />
         </div>
       ) : null}
     </div>

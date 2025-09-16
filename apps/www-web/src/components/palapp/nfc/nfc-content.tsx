@@ -2,20 +2,20 @@ import Image from "next/image";
 import AudioPlayer from "src/components/audio-player/audio-player";
 import MediaDisplay from "src/components/media-display/media-display";
 import { type MediaAssets } from "src/features/pal";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
 interface NFCContentProps {
   character?: MediaAssets;
   signature?: MediaAssets;
   audioUrl?: string;
-  lang: string;
 }
 
 export default function NFCContent({
   character,
   signature,
   audioUrl,
-  lang,
 }: NFCContentProps) {
+  const lang = useLang();
   return (
     <div className="flex flex-col items-center justify-center">
       <div className="[@media(min-aspect-ratio:430/816)]:p-0 flex flex-col items-center justify-center p-6 pb-8">
@@ -36,7 +36,7 @@ export default function NFCContent({
           </div>
           <div className="w-58 absolute left-4 top-4 z-20 flex h-12 text-center text-base font-normal text-black">
             <p className="absolute left-0 right-0 top-0 flex h-6 flex-row items-center justify-center gap-1 text-center leading-6">
-              {lang === "zh" ? "搭配" : "Pair with"}
+              {lang === LANGUAGES.ZH ? "搭配" : "Pair with"}
               <Image
                 src="/assets/nfc/nfc-coco-mate.svg"
                 alt="CocoMate"
@@ -44,10 +44,10 @@ export default function NFCContent({
                 height={16}
                 className="h-4 w-auto"
               />
-              {lang === "zh" ? "AI 互动玩具" : ""}
+              {lang === LANGUAGES.ZH ? "AI 互动玩具" : ""}
             </p>
             <p className="absolute bottom-0 left-0 right-0 flex h-6 flex-row items-center justify-center text-center leading-6">
-              {lang === "zh" ? "快乐互动随时开启" : "Fun interactions anytime"}
+              {lang === LANGUAGES.ZH ? "快乐互动随时开启" : "Fun interactions anytime"}
             </p>
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function NFCContent({
         {signature ? (
           <>
             <p className="text-center text-xl font-medium leading-6 text-black">
-              {lang === "zh" ? "你好呀，我是" : "HELLO, I AM"}
+              {lang === LANGUAGES.ZH ? "你好呀，我是" : "HELLO, I AM"}
             </p>
             <div className="w-65 relative h-20">
               <MediaDisplay assets={signature} className="h-full w-full" />

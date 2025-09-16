@@ -3,8 +3,7 @@
 import { t } from "@lingui/macro";
 import Image from "next/image";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- temporary ignore this
-export function SpecificationMobile({ lang }: { lang: string }) {
+export function SpecificationMobile() {
   const cocomateUrl = "/assets/cocomate/cocomate.png";
   const toyUrl = "/assets/cocomate/toy.png";
   const imageUrl = "/assets/cocomate/specification-mobile-zh.svg";
