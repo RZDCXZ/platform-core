@@ -10,6 +10,9 @@ interface ComponentProps {
   params: Promise<{
     lang: string;
   }>;
+  searchParams: Promise<{
+    preview?: string;
+  }>;
 }
 
 export async function generateMetadata(props: {
@@ -27,20 +30,20 @@ export async function generateMetadata(props: {
 
 export default async function Page(props: ComponentProps) {
   const params = await props.params;
+  const searchParams = await props.searchParams;
 
   const { lang } = params;
+  const isPreview = searchParams.preview !== undefined;
+  const status = isPreview ? "DRAFT" : "PUBLISHED";
 
   const dict = await getDictionary(lang);
-  const supportContent = await getFaqContent(lang, dict);
+  const supportContent = await getFaqContent(lang, dict, status);
 
   return (
     <div className="min-h-screen w-full overflow-hidden">
       <Header initTextWhite={false} />
 
-      <SupportBanner
-        dict={dict}
-        supportContent={supportContent?.content}
-      />
+      <SupportBanner dict={dict} supportContent={supportContent?.content} />
     </div>
   );
 }

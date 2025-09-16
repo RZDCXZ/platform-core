@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 
 import { PageTitle } from "@/components/page-title";
+import { settings } from "@/config";
 import { listFaqContents } from "@/features/website-content/service";
 import { FaqPage } from "@/features/website-content/types";
 import { routes } from "@/lib/route";
@@ -32,7 +33,7 @@ export default async function Page() {
   );
 
   return (
-    <SupportProvider data={data}>
+    <SupportProvider data={data} wwwEndpoint={settings.www.endpoint}>
       <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6 overflow-hidden">
         <PageTitle
           breadCrumbItems={[
