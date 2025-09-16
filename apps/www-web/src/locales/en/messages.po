@@ -18,7 +18,7 @@ msgid "*CocoMate 内置 4G SIM 卡，仅支持中国大陆地区 4G 信号（不
 msgstr ""
 
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:94
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:172
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:181
 msgid "*CocoMate 内置 4G 数据卡，4G 网络仅支持中国境内使用（不含香港、澳门及台湾地区）。"
 msgstr ""
 
@@ -156,13 +156,13 @@ msgstr "Guarding safety at all times."
 msgid "全球认证"
 msgstr ""
 
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:33
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:36
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:41
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:44
 msgid "全球首款端到端 AI 互动玩具"
 msgstr ""
 
-#: src/components/about-us-banner/about-us-content/mobile-content.tsx:42
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:120
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:42
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:120
 msgid ""
 "六年之后，正如 HAIVIVI 的名字，\n"
 "公司希望通过新科技打造独特而又美好的玩具产品，\n"
@@ -180,13 +180,13 @@ msgstr ""
 
 #: src/components/footer/footer.tsx:98
 #: src/components/footer/footer.tsx:292
-#: src/components/about-us-banner/about-us-title/mobile-title.tsx:15
-#: src/components/about-us-banner/about-us-title/desktop-title.tsx:39
+#: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:15
+#: src/app/[lang]/(www)/about-us/components/about-us-title/desktop-title.tsx:39
 msgid "关于我们"
 msgstr "About us"
 
-#: src/app/[lang]/(www)/about-us/page.tsx:31
-#: src/app/[lang]/(www)/about-us/page.tsx:32
+#: src/app/[lang]/(www)/about-us/page.tsx:24
+#: src/app/[lang]/(www)/about-us/page.tsx:25
 msgid "关于我们 - Haivivi 跃然创新"
 msgstr "About US - Haivivi Official"
 
@@ -196,7 +196,7 @@ msgid "关闭"
 msgstr "Close"
 
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:95
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:173
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:182
 msgid "具体需根据当地运营商网络和业务部署情况确定是否支持。"
 msgstr ""
 
@@ -237,8 +237,8 @@ msgstr ""
 "Understand one's own emotions\n"
 "and conversation experiences."
 
-#: src/components/about-us-banner/about-us-content/mobile-content.tsx:35
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:26
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:35
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:26
 msgid ""
 "向每一个鲜艳的生命\n"
 "招手问好"
@@ -359,7 +359,7 @@ msgid "推广合作"
 msgstr "Promotion of cooperation"
 
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:88
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:166
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:175
 msgid "支持 4G 蜂窝移动数据*及 2.4G 无线网络"
 msgstr ""
 
@@ -409,7 +409,7 @@ msgstr ""
 "(excluding product information such as packaging,\n"
 "specifications, after-sales guarantees, etc.)."
 
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:43
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:51
 msgid "查看视频"
 msgstr ""
 
@@ -438,8 +438,8 @@ msgstr ""
 msgid "硬件控制"
 msgstr ""
 
-#: src/components/about-us-banner/about-us-content/mobile-content.tsx:38
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:70
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:38
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:70
 msgid ""
 "科技的持续进步帮我们高效解决了太多问题，\n"
 "却似乎遗忘了陪伴所带来的乐趣。"
@@ -453,17 +453,17 @@ msgstr ""
 msgid "移动数据网络使用，需根据当地运营商网络和业务部署情况确定是否支持。"
 msgstr ""
 
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:51
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:54
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:59
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:62
 #: src/app/[lang]/(www)/components/introductory/index.tsx:72
 #: src/app/[lang]/(www)/components/introductory/index.tsx:140
 #: src/app/[lang]/(www)/components/introductory/index.tsx:208
 #: src/app/[lang]/(www)/components/introductory/index.tsx:654
 #: src/app/[lang]/(www)/components/introductory/index.tsx:669
-#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:26
-#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:39
+#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:28
+#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:44
 #: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:46
-#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:59
+#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:63
 msgid "立即购买"
 msgstr "Shop Now"
 
@@ -494,14 +494,14 @@ msgstr "Contact us"
 msgid "联系我们 - Haivivi 跃然创新"
 msgstr "Contact - Haivivi Official"
 
-#: src/components/about-us-banner/about-us-title/mobile-title.tsx:19
-#: src/components/about-us-banner/about-us-title/mobile-title.tsx:20
+#: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:19
+#: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:20
 msgid "致力于打造全新游戏体验的玩具公司"
 msgstr ""
 "Haivivi is a toy company dedicated\n"
 "to creating new experiential products."
 
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:40
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:48
 msgid "观看视频"
 msgstr ""
 
@@ -536,7 +536,7 @@ msgstr "Update on every week"
 msgid "语音智能感应，无需触碰，一声呼唤立即现身"
 msgstr ""
 
-#: src/components/about-us-banner/about-us-title/desktop-title.tsx:50
+#: src/app/[lang]/(www)/about-us/components/about-us-title/desktop-title.tsx:50
 msgid "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 msgstr "Haivivi is a toy company dedicated to creating new experiential products."
 
@@ -557,7 +557,7 @@ msgid "输入你的 Email"
 msgstr "Enter your email"
 
 #: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:86
-#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:164
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:168
 msgid "连接环境"
 msgstr ""
 
@@ -588,8 +588,8 @@ msgstr ""
 "This enables them to track their interactions \n"
 "while preserving precious memories."
 
-#: src/components/about-us-banner/about-us-content/mobile-content.tsx:33
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:24
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:33
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:24
 msgid ""
 "陪伴是\n"
 "最好的答案"

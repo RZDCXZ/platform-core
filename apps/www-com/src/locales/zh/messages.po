@@ -64,8 +64,8 @@ msgstr "全天候情绪陪伴"
 msgid "公司总部"
 msgstr "公司总部"
 
-#: src/components/about-us-banner/about-us-content/mobile-content.tsx:42
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:119
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:42
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:120
 msgid ""
 "六年之后，正如 HAIVIVI 的名字，\n"
 "公司希望通过新科技打造独特而又美好的玩具产品，\n"
@@ -81,13 +81,13 @@ msgstr ""
 
 #: src/components/footer/footer.tsx:88
 #: src/components/footer/footer.tsx:262
-#: src/components/about-us-banner/about-us-title/mobile-title.tsx:15
-#: src/components/about-us-banner/about-us-title/desktop-title.tsx:14
+#: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:15
+#: src/app/[lang]/(www)/about-us/components/about-us-title/desktop-title.tsx:39
 msgid "关于我们"
 msgstr "关于我们"
 
-#: src/app/[lang]/(www)/about-us/page.tsx:31
-#: src/app/[lang]/(www)/about-us/page.tsx:32
+#: src/app/[lang]/(www)/about-us/page.tsx:25
+#: src/app/[lang]/(www)/about-us/page.tsx:26
 msgid "关于我们 - Haivivi 跃然创新"
 msgstr "关于我们 - Haivivi 跃然创新"
 
@@ -111,8 +111,8 @@ msgstr ""
 "可以更好的捕捉用户对于不同话题的喜爱或者厌恶程度。\n"
 "了解自己的情绪及对话体验。"
 
-#: src/components/about-us-banner/about-us-content/mobile-content.tsx:35
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:25
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:35
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:26
 msgid ""
 "向每一个鲜艳的生命\n"
 "招手问好"
@@ -221,8 +221,8 @@ msgstr "本网站直接或间接向消费者推销商品或者服务的商业宣
 msgid "用户协议"
 msgstr "用户协议"
 
-#: src/components/about-us-banner/about-us-content/mobile-content.tsx:38
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:69
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:38
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:70
 msgid ""
 "科技的持续进步帮我们高效解决了太多问题，\n"
 "却似乎遗忘了陪伴所带来的乐趣。"
@@ -257,8 +257,8 @@ msgstr "联系我们"
 msgid "联系我们 - Haivivi 跃然创新"
 msgstr "联系我们 - Haivivi 跃然创新"
 
-#: src/components/about-us-banner/about-us-title/mobile-title.tsx:19
-#: src/components/about-us-banner/about-us-title/mobile-title.tsx:20
+#: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:19
+#: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:20
 msgid "致力于打造全新游戏体验的玩具公司"
 msgstr "致力于打造全新游戏体验的玩具公司"
 
@@ -289,7 +289,7 @@ msgstr "订阅成功"
 msgid "记录和总结对话主题"
 msgstr "记录和总结对话主题"
 
-#: src/components/about-us-banner/about-us-title/desktop-title.tsx:51
+#: src/app/[lang]/(www)/about-us/components/about-us-title/desktop-title.tsx:50
 msgid "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 msgstr "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 
@@ -324,8 +324,8 @@ msgstr ""
 "用户可以更清晰地跟踪和评估他们的对话及互动，\n"
 "同时留下珍贵的回忆记录。"
 
-#: src/components/about-us-banner/about-us-content/mobile-content.tsx:33
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:24
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:33
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:24
 msgid ""
 "陪伴是\n"
 "最好的答案"

@@ -71,8 +71,11 @@ export function AboutUsContentMobile({ lang }: ComponentProps) {
             <div
               className={`${lang === "en" ? "font-poppins font-light" : "font-sans"} text-nowrap text-center`}
             >
-              {content1.map((line) => (
-                <div key={line} style={{ fontSize, lineHeight: leading }}>
+              {content1.map((line, index) => (
+                <div
+                  key={`${index + 1}`}
+                  style={{ fontSize, lineHeight: leading }}
+                >
                   {line}
                 </div>
               ))}
@@ -112,8 +115,8 @@ export function AboutUsContentMobile({ lang }: ComponentProps) {
             <div
               className={`text-[15px] leading-[24px] ${lang === "en" ? "font-poppins font-light" : "font-sans"} text-nowrap text-center`}
             >
-              {content2.map((line) => (
-                <div key={line} style={{ fontSize }}>
+              {content2.map((line, index) => (
+                <div key={`${index + 1}`} style={{ fontSize }}>
                   {line}
                 </div>
               ))}

@@ -10,7 +10,7 @@ interface ComponentProps {
   lang: string;
 }
 
-export function AboutUsContent({ lang }: ComponentProps) {
+export function AboutUsContentDesktop({ lang }: ComponentProps) {
   const { width } = useWindowSize();
   const [scale, setScale] = useState(1);
 
@@ -22,6 +22,7 @@ export function AboutUsContent({ lang }: ComponentProps) {
   }, [width]);
 
   const paragraph1 = t`陪伴是\n最好的答案`.split("\n");
+
   const paragraph2 = t`向每一个鲜艳的生命\n招手问好`.split("\n");
   const contentLineHeight = lang === "en" ? 36 : 42;
   const topMargin =

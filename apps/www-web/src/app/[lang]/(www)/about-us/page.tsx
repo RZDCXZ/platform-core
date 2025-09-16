@@ -1,17 +1,10 @@
 import { t } from "@lingui/macro";
-import { mergeObject } from "@repo/ts-utils/object";
-import {
-  AboutUsContent,
-  AboutUsContentMobile,
-} from "src/components/about-us-banner/about-us-content";
-import {
-  AboutUsTitle,
-  AboutUsTitleMobile,
-} from "src/components/about-us-banner/about-us-title";
 import { Header } from "src/components/header";
+import { getAboutUsContent } from "src/features/about-us";
 import { switchLang } from "src/lib/i18n";
 
-import { getAboutUsData } from "./action";
+import { AboutUsContentBanner } from "./components/about-us-content";
+import { AboutUsTitleBanner } from "./components/about-us-title";
 
 import type { Metadata } from "next";
 
@@ -38,28 +31,13 @@ export default async function Page(props: ComponentProps) {
 
   const { lang } = params;
 
-  const aboutUsPrimary = await getAboutUsData(lang);
-  const aboutUsSecondary = await getAboutUsData(lang === "zh" ? "en" : "zh");
-  const aboutUsDefault = {
-    image: {
-      mobileUrl: "/assets/about-us/about-us-main.svg",
-    },
-  };
-  const mergeHomePage = mergeObject(
-    aboutUsDefault,
-    aboutUsSecondary,
-    aboutUsPrimary,
-  );
+  const aboutUsContent = await getAboutUsContent(lang);
+
   return (
     <div className="w-full overflow-hidden" id="about-page">
       <Header initTextWhite={false} lang={lang} />
-      <AboutUsTitle imageUrl={mergeHomePage.image.webUrl} lang={lang} />
-      <AboutUsTitleMobile
-        imageUrl={mergeHomePage.image.mobileUrl}
-        lang={lang}
-      />
-      <AboutUsContent lang={lang} />
-      <AboutUsContentMobile lang={lang} />
+      <AboutUsTitleBanner lang={lang} image={aboutUsContent?.image} />
+      <AboutUsContentBanner lang={lang} />
     </div>
   );
 }

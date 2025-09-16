@@ -10,8 +10,7 @@ interface ComponentProps {
   imageUrl?: string;
 }
 
-export function AboutUsTitle({ lang, imageUrl }: ComponentProps) {
-  const title = t`关于我们`;
+export function AboutUsTitleDesktop({ lang, imageUrl }: ComponentProps) {
   const { scale } = useWindowSizeContext();
   const mt1 = lang === "en" ? 24 : 32;
   const mt2 = 48;
@@ -37,7 +36,7 @@ export function AboutUsTitle({ lang, imageUrl }: ComponentProps) {
             fontSize={titleFontSize}
             fromColor="black"
             lineHeight={titleLeading}
-            text={title}
+            text={t`关于我们`}
             totalDelay={0}
           />
         </div>

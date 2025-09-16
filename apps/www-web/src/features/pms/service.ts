@@ -31,16 +31,6 @@ export const createLeads = async (req: pms.CreateLeadsData) => {
   return res.data;
 };
 
-export const getAboutUsContent = async (lang: string) => {
-  const res = await pms.getAboutUsContent({ path: { langCode: lang } });
-
-  if (res.response.status !== 200) {
-    throw new Error("Failed to get about us data");
-  }
-
-  return res.data;
-};
-
 export const getApplicationContent = async (lang: string) => {
   const res = await pms.getApplicationContent({ path: { langCode: lang } });
 

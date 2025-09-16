@@ -10,7 +10,7 @@ interface ComponentProps {
   lang: string;
 }
 
-export function AboutUsContent({ lang }: ComponentProps) {
+export function AboutUsContentDesktop({ lang }: ComponentProps) {
   const { width } = useWindowSize();
   const [scale, setScale] = useState(1);
 

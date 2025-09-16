@@ -10,7 +10,7 @@ interface ComponentProps {
   imageUrl?: string;
 }
 
-export function AboutUsTitle({ lang, imageUrl }: ComponentProps) {
+export function AboutUsTitleDesktop({ lang, imageUrl }: ComponentProps) {
   const { scale } = useWindowSizeContext();
   const mt1 = lang === "en" ? 24 : 32;
   const mt2 = 48;
