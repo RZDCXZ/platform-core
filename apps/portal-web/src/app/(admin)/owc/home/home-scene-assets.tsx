@@ -53,6 +53,7 @@ const ImageUploadGroup: React.FC<{
                   uploadItemPreviewClassName={uploadClasses}
                   uploadItemClassName={uploadClasses}
                   fileThumbnailClassName={uploadClasses}
+                  overlayClassName={uploadClasses}
                 />
               </div>
             );

@@ -39,6 +39,7 @@ const Banner: React.FC<{
           uploadItemPreviewClassName="w-38 h-20 rounded"
           uploadItemClassName="w-38 h-20 rounded"
           fileThumbnailClassName="w-38 h-20 rounded"
+          overlayClassName="w-38 h-20 rounded"
         />
         <p className="text-sm font-normal leading-tight">
           移动端Banner图片（建议尺寸 430*818）
@@ -56,6 +57,7 @@ const Banner: React.FC<{
           uploadItemPreviewClassName="h-38 w-20 rounded"
           uploadItemClassName="h-38 w-20 rounded"
           fileThumbnailClassName="h-38 w-20 rounded"
+          overlayClassName="h-38 w-20 rounded"
         />
         <p className="text-sm font-normal leading-tight">播放视频</p>
         <FormUpload
@@ -71,6 +73,7 @@ const Banner: React.FC<{
           uploadItemPreviewClassName="w-38 h-20 rounded"
           uploadItemClassName="w-38 h-20 rounded"
           fileThumbnailClassName="w-38 h-20 rounded"
+          overlayClassName="w-38 h-20 rounded"
         />
       </CardContent>
     </Card>

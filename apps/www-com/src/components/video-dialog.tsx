@@ -139,7 +139,7 @@ export function VideoDialog({ url, children }: ComponentProps) {
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <Dialog.Panel className="max-h-5xl relative flex max-w-5xl bg-black transition-all">
+                <Dialog.Panel className=" relative flex  bg-black transition-all  max-h-[80vh] max-w-[80vw] overflow-hidden ">
                   <div
                     className="absolute right-[4px] top-[4px] z-30 flex cursor-pointer justify-end"
                     onClick={closeModal}
@@ -153,7 +153,7 @@ export function VideoDialog({ url, children }: ComponentProps) {
                   </div>
                   {url && (
                     <div
-                      className="relative"
+                      className="relative w-full h-full"
                       onClick={
                         !useVideoControls ? showControlsTemporarily : undefined
                       }
@@ -173,6 +173,7 @@ export function VideoDialog({ url, children }: ComponentProps) {
                         onCanPlay={handleVideoCanPlay}
                         onPlay={handlePlay}
                         onPause={handlePause}
+                        className="w-full h-full object-contain"
                       />
 
                       {!useVideoControls && (
