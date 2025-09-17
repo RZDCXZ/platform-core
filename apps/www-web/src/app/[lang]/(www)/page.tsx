@@ -19,6 +19,9 @@ interface IndexPageProps {
   params: Promise<{
     lang: string;
   }>;
+  searchParams: Promise<{
+    preview?: string;
+  }>;
 }
 
 async function submitForm(body: CreateLeadsDto) {
@@ -35,10 +38,13 @@ async function submitForm(body: CreateLeadsDto) {
 
 export default async function IndexPage(props: IndexPageProps) {
   const params = await props.params;
+  const searchParams = await props.searchParams;
 
+  const isPreview = searchParams.preview !== undefined;
+  const status = isPreview ? "DRAFT" : "PUBLISHED";
   const { lang } = params;
 
-  const homePageContent = await getHomeContent(lang);
+  const homePageContent = await getHomeContent(lang, status);
 
   return (
     <div id="home-banner">

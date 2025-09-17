@@ -20,7 +20,9 @@ export function HomeToolbar() {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     selectedContent,
+    previewEndpoint
   } = useHome();
+  const previewUrl = `${previewEndpoint}/${language}?preview`;
   const handleSave = async (
     values: HomePageSchemaType,
     afterSave?: () => void,
@@ -69,6 +71,7 @@ export function HomeToolbar() {
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
         onPublish={onPublish}
+        previewUrl={previewUrl}
       />
 
       <LanguageSwitchDialog

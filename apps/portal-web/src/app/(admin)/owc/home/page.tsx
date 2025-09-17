@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 
 import { PageTitle } from "@/components/page-title";
+import { settings } from "@/config";
 import { getHomeContent, HomePage } from "@/features/website-content";
 import { routes } from "@/lib/route";
 
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 export default async function Page() {
   // 获取所有语言的数据列表
   const list = await getHomeContent();
+  const previewEndpoint = settings.www.endpoint;
   // 直接从 list 构建数据对象
   const data = list.reduce(
     (acc, page) => {
@@ -29,7 +31,7 @@ export default async function Page() {
   );
 
   return (
-    <HomeProvider data={data}>
+    <HomeProvider data={data} previewEndpoint={previewEndpoint}>
       <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6 overflow-hidden">
         <PageTitle
           breadCrumbItems={[

@@ -16,6 +16,7 @@ import {
 
 interface HookProp {
   data: Record<string, HomePage>;
+  previewEndpoint: string;
 }
 
 const getDefaultValues = (page?: HomePage): HomePageSchemaType => ({
@@ -30,7 +31,7 @@ const getDefaultValues = (page?: HomePage): HomePageSchemaType => ({
   comments: page?.comments ?? [],
 });
 
-const useHook = ({ data }: HookProp) => {
+const useHook = ({ data, previewEndpoint }: HookProp) => {
   const [language, setLanguage] = useState<string>("zh");
   const [selectedContent, setSelectedContent] = useState<OWCContentType>({ key: "banner", title: "banner" });
   const [showLanguageChangeDialog, setShowLanguageChangeDialog] =
@@ -179,6 +180,7 @@ const useHook = ({ data }: HookProp) => {
     currentEditIndex,
     commentFields,
     commentForm,
+    previewEndpoint
   };
 };
 
