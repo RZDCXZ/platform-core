@@ -6,7 +6,18 @@ import { useState } from "react";
 
 import { NakedCard } from "@/components/card-container";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { LanguageSelector } from "@/features/website-content/react/language-selector";
+
+interface PreviewItem {
+  label: string;
+  url: string;
+}
 
 interface OWCToolbarProps {
   language: string;
@@ -14,6 +25,7 @@ interface OWCToolbarProps {
   onSave?: () => void | Promise<void>;
   onPublish?: () => void | Promise<void>;
   previewUrl?: string;
+  previewList?: PreviewItem[];
 }
 
 export function OWCToolbar({
@@ -22,6 +34,7 @@ export function OWCToolbar({
   onSave,
   onPublish,
   previewUrl,
+  previewList,
 }: OWCToolbarProps) {
   const [isSaving, setIsSaving] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
@@ -74,21 +87,51 @@ export function OWCToolbar({
               保存
             </>
           </Button>
-          <Link
-            href={previewUrl || "#"}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button
-              type="button"
-              variant="ghost"
-              className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
-              disabled={isSaving || isPublishing || !previewUrl}
+          {previewList && previewList.length > 0 ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
+                  disabled={isSaving || isPublishing}
+                >
+                  <Eye size={16} className="text-foreground" />
+                  预览
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                {previewList.map((item, index) => (
+                  <DropdownMenuItem key={index} asChild>
+                    <Link
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full"
+                    >
+                      {item.label}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link
+              href={previewUrl || "#"}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <Eye size={16} className="text-foreground" />
-              预览
-            </Button>
-          </Link>
+              <Button
+                type="button"
+                variant="ghost"
+                className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
+                disabled={isSaving || isPublishing || !previewUrl}
+              >
+                <Eye size={16} className="text-foreground" />
+                预览
+              </Button>
+            </Link>
+          )}
         </div>
         <Button
           className="h-8 gap-1.5 rounded-lg px-3"

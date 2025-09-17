@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 
 import { PageTitle } from "@/components/page-title";
+import { settings } from "@/config";
 import {
   PrivacyPolicyPage,
   UserAgreementPage,
@@ -35,27 +36,27 @@ export default async function Page() {
 
   const privacyPolicyData = privacyPolicyResult.success
     ? (privacyPolicyResult.data || []).reduce(
-      (acc, page) => {
-        // 如果当前语言没有数据，或者新数据是 DRAFT 状态，则设置/覆盖
-        if (!acc[page.langCode] || page.status === "DRAFT") {
-          acc[page.langCode] = page;
-        }
-        return acc;
-      },
-      {} as Record<string, PrivacyPolicyPage>,
-    )
+        (acc, page) => {
+          // 如果当前语言没有数据，或者新数据是 DRAFT 状态，则设置/覆盖
+          if (!acc[page.langCode] || page.status === "DRAFT") {
+            acc[page.langCode] = page;
+          }
+          return acc;
+        },
+        {} as Record<string, PrivacyPolicyPage>,
+      )
     : {};
 
   const userAgreementData = userAgreementResult.success
     ? (userAgreementResult.data || []).reduce(
-      (acc, page) => {
-        if (!acc[page.langCode] || page.status === "DRAFT") {
-          acc[page.langCode] = page;
-        }
-        return acc;
-      },
-      {} as Record<string, UserAgreementPage>,
-    )
+        (acc, page) => {
+          if (!acc[page.langCode] || page.status === "DRAFT") {
+            acc[page.langCode] = page;
+          }
+          return acc;
+        },
+        {} as Record<string, UserAgreementPage>,
+      )
     : {};
 
   return (
@@ -63,6 +64,7 @@ export default async function Page() {
       documents={documents}
       privacyPolicyData={privacyPolicyData}
       userAgreementData={userAgreementData}
+      wwwEndpoint={settings.www.endpoint}
     >
       <div className="flex h-[calc(100vh-192px)] flex-col gap-y-6 overflow-hidden">
         <PageTitle

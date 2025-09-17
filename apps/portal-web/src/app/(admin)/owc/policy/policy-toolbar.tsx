@@ -18,6 +18,7 @@ export function PolicyToolbar() {
     handleCancelSwitch,
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
+    wwwEndpoint,
   } = usePolicy();
   const toast = useToast();
 
@@ -79,6 +80,17 @@ export function PolicyToolbar() {
       return { success: false, message };
     }
   };
+  const previewList = [
+    {
+      label: "隐私政策",
+      url: `${wwwEndpoint}/${language}/privacy-policy?preview`,
+    },
+    {
+      label: "用户协议",
+      url: `${wwwEndpoint}/${language}/user-agreement?preview`,
+    },
+  ];
+
   const onSave = handleSubmit((values) => handleSave(values));
   const onSaveAndSwitch = handleSubmit((values) =>
     handleSave(values, handleSaveAndSwitch),
@@ -91,6 +103,7 @@ export function PolicyToolbar() {
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
         onPublish={onPublish}
+        previewList={previewList}
       />
 
       <LanguageSwitchDialog

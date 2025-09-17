@@ -16,12 +16,14 @@ interface HookProp {
   documents: MarkdownContent[];
   privacyPolicyData: Record<string, PrivacyPolicyPage>;
   userAgreementData: Record<string, UserAgreementPage>;
+  wwwEndpoint: string;
 }
 
 const useHook = ({
   documents,
   privacyPolicyData,
   userAgreementData,
+  wwwEndpoint,
 }: HookProp) => {
   const [language, setLanguage] = useState<string>("zh");
   const [showLanguageChangeDialog, setShowLanguageChangeDialog] =
@@ -110,6 +112,7 @@ const useHook = ({
     handleSaveAndSwitch,
     switchLanguage,
     documentOptions,
+    wwwEndpoint,
   };
 };
 
