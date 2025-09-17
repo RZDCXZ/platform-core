@@ -9,7 +9,7 @@ import {
   WindowSizeProvider,
 } from "src/contexts";
 
-import { getShop, labelImgList } from "src/features/home";
+import { getShop, labelImgList } from "src/features/shop";
 import { I18nProvider, switchLang } from "src/lib/i18n";
 
 import type { Metadata, Viewport } from "next";
