@@ -9,9 +9,10 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { type AboutUsPageSchemaType } from "./schema";
 interface HookProp {
   data: Record<string, AboutUsPage>;
+  previewEndpoint: string;
 }
 
-const useHook = ({ data }: HookProp) => {
+const useHook = ({ data, previewEndpoint }: HookProp) => {
   const [language, setLanguage] = useState<string>("zh");
   const [showLanguageChangeDialog, setShowLanguageChangeDialog] =
     useState(false);
@@ -84,6 +85,7 @@ const useHook = ({ data }: HookProp) => {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     switchLanguage,
+    previewEndpoint,
   };
 };
 

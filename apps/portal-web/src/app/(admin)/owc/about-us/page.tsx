@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 
 import { PageTitle } from "@/components/page-title";
+import { settings } from "@/config";
 import { listAboutUsContents } from "@/features/website-content/about-us/service";
 import { AboutUsPage } from "@/features/website-content/about-us/types";
 import { routes } from "@/lib/route";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 export default async function Page() {
   // 获取所有语言的数据列表
   const list = await listAboutUsContents();
+  const previewEndpoint = settings.www.endpoint;
   const data = list.reduce(
     (acc, page) => {
       // 如果当前语言没有数据，或者新数据是 DRAFT 状态，则设置/覆盖
@@ -28,7 +30,7 @@ export default async function Page() {
     {} as Record<string, AboutUsPage>,
   );
   return (
-    <AboutUsProvider data={data}>
+    <AboutUsProvider data={data} previewEndpoint={previewEndpoint}>
       <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6 overflow-hidden">
         <PageTitle
           breadCrumbItems={[

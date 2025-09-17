@@ -17,8 +17,11 @@ export function AboutUsToolbar() {
     handleCancelSwitch,
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
+    previewEndpoint,
   } = useAboutUs();
   const toast = useToast();
+
+  const previewUrl = `${previewEndpoint}/${language}/about-us?preview`;
 
   const handleSave = async (
     values: AboutUsPageSchemaType,
@@ -69,6 +72,7 @@ export function AboutUsToolbar() {
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
         onPublish={onPublish}
+        previewUrl={previewUrl}
       />
       <LanguageSwitchDialog
         open={showLanguageChangeDialog}

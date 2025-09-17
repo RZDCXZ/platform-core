@@ -13,6 +13,9 @@ interface ComponentProps {
   params: Promise<{
     lang: string;
   }>;
+  searchParams: Promise<{
+    preview?: string;
+  }>;
 }
 
 export async function generateMetadata(props: {
@@ -29,10 +32,14 @@ export async function generateMetadata(props: {
 
 export default async function Page(props: ComponentProps) {
   const params = await props.params;
+  const searchParams = await props.searchParams;
+
+  const isPreview = searchParams.preview !== undefined;
+  const status = isPreview ? "DRAFT" : "PUBLISHED";
 
   const { lang } = params;
 
-  const aboutUsContent = await getAboutUsContent(lang);
+  const aboutUsContent = await getAboutUsContent(lang, status);
 
   return (
     <div className="w-full overflow-hidden" id="about-page">
