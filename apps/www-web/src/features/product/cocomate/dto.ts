@@ -3,7 +3,7 @@ import { mergeObject } from "@repo/ts-utils/object";
 import { cocomateDefault } from "./data";
 import { CocomatePage } from "./type";
 
-export function toCocomatePage(data: BaseCocomatePage): CocomatePage {
+export function toCocomatePage(data?: BaseCocomatePage): CocomatePage {
   const merged = mergeObject(cocomateDefault, data);
   return {
     hero: merged.hero,

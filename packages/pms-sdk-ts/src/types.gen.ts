@@ -4206,6 +4206,12 @@ export type GetCocomateContentData = {
     path: {
         langCode: string;
     };
+    query?: {
+        /**
+         * 内容状态
+         */
+        status?: WebsiteContentStatus;
+    };
 };
 
 export type GetCocomateContentResponse = (CocomatePage);

@@ -15,14 +15,20 @@ interface ComponentProps {
   params: Promise<{
     lang: string;
   }>;
+  searchParams: Promise<{
+    preview?: string;
+  }>;
 }
 
 export default async function Page(props: ComponentProps) {
   const params = await props.params;
+  const searchParams = await props.searchParams;
 
   const { lang } = params;
+  const isPreview = searchParams.preview !== undefined;
+  const status = isPreview ? "DRAFT" : "PUBLISHED";
 
-  const cocomateContent = await getCocomateContent(lang);
+  const cocomateContent = await getCocomateContent(lang, status);
   return (
     <div>
       <Header initTextWhite={false} />

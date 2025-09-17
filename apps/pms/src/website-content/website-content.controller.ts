@@ -306,8 +306,9 @@ export class WebsiteContentController {
   @Get("/cocomate-page/:langCode")
   getCocomatePage(
     @Param("langCode") langCode: string,
+    @Query() query: ListWebsiteContentQuery,
   ): Promise<CocomatePage> {
-    return this.websiteContentService.getCocomatePage(langCode);
+    return this.websiteContentService.getCocomatePage(langCode, query);
   }
 
   /**

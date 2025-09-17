@@ -1,5 +1,5 @@
 {
-  "hash": "568040036a9440982775cc2e1035cba62714f1a16b491b2d3528e15d998017ac",
+  "hash": "cb023fd3a6c3e2d55256dee55237dce7bdc11774bc64e7ff97fa3b6e9bb57aa9",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -6737,6 +6737,15 @@
             "in": "path",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "内容状态",
+            "schema": {
+              "$ref": "#/components/schemas/WebsiteContentStatus"
             }
           }
         ],
