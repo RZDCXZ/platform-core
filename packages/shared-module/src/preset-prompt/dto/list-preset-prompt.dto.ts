@@ -7,37 +7,36 @@ import {
 import { Type } from "class-transformer";
 import {
   IsDate,
-  IsMongoId,
   IsNumber,
   IsOptional,
   IsString,
 } from "class-validator";
 
-import { QueryDto } from "src/common";
-import { getSortParams } from "src/lib/sort";
-
 import { UpdatePresetPromptDto } from "./update-preset-prompt.dto";
-import { PresetPromptDoc } from "../entities/preset-prompt.entity";
+import { QueryDto } from "../../common/query.dto";
+import { getSortParams } from "../../common/sort/sortable";
+import { PresetPromptBaseDoc } from "../entities/preset-prompt.entity";
 
-const sortParams = getSortParams(PresetPromptDoc);
+const sortParams = getSortParams(PresetPromptBaseDoc);
 
 export class ListPresetPromptQuery extends IntersectionType(
   PickType(UpdatePresetPromptDto, ["title"] as const),
   OmitType(QueryDto, ["_sort"]),
 ) {
-  /**
-   * 按id筛选
-   */
-  @IsOptional()
-  @IsMongoId({ each: true })
-  id?: string[];
-
-  @ApiProperty({ required: false })
+  @ApiProperty({
+    type: String,
+    required: false,
+    description: "提示词标题模糊匹配",
+  })
   @IsOptional()
   @IsString()
   title_like?: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({
+    type: String,
+    required: false,
+    description: "提示词内容模糊匹配",
+  })
   @IsOptional()
   @IsString()
   prompt_like?: string;
@@ -45,7 +44,11 @@ export class ListPresetPromptQuery extends IntersectionType(
   /**
    * 创建时间大于等于
    */
-  @ApiProperty({ required: false })
+  @ApiProperty({
+    type: Date,
+    required: false,
+    description: "创建时间大于等于",
+  })
   @IsOptional()
   @IsDate()
   @Type(() => Date)
@@ -54,7 +57,11 @@ export class ListPresetPromptQuery extends IntersectionType(
   /**
    * 创建时间大于
    */
-  @ApiProperty({ required: false })
+  @ApiProperty({
+    type: Date,
+    required: false,
+    description: "创建时间大于",
+  })
   @IsOptional()
   @IsDate()
   @Type(() => Date)
@@ -63,7 +70,11 @@ export class ListPresetPromptQuery extends IntersectionType(
   /**
    * 创建时间小于
    */
-  @ApiProperty({ required: false })
+  @ApiProperty({
+    type: Date,
+    required: false,
+    description: "创建时间小于",
+  })
   @IsOptional()
   @IsDate()
   @Type(() => Date)
@@ -72,7 +83,11 @@ export class ListPresetPromptQuery extends IntersectionType(
   /**
    * 创建时间小于等于
    */
-  @ApiProperty({ required: false })
+  @ApiProperty({
+    type: Date,
+    required: false,
+    description: "创建时间小于等于",
+  })
   @IsOptional()
   @IsDate()
   @Type(() => Date)
@@ -81,6 +96,11 @@ export class ListPresetPromptQuery extends IntersectionType(
   /**
    * 排序值
    */
+  @ApiProperty({
+    type: Number,
+    description: "排序值",
+    required: false,
+  })
   @IsOptional()
   @IsNumber()
   @Type(() => Number)
@@ -91,6 +111,10 @@ export class ListPresetPromptQuery extends IntersectionType(
    */
   @IsOptional()
   @IsString()
-  @ApiProperty({ enum: sortParams })
+  @ApiProperty({
+    enum: sortParams,
+    required: false,
+    description: "排序参数",
+  })
   _sort?: (typeof sortParams)[number];
 }

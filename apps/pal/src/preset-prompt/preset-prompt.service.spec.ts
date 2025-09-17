@@ -1,10 +1,10 @@
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { CreatePresetPromptDto } from "@repo/shared-module/preset-prompt/dto/create-preset-prompt.dto";
 import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
 
-import { CreatePresetPromptDto } from "./dto/create-preset-prompt.dto";
 import {
   PresetPrompt,
   PresetPromptSchema,

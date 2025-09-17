@@ -1,5 +1,5 @@
 {
-  "hash": "293451f8619db03af305d12e8900f2f188825bf55f0f54c21b301a5ba376d4a0",
+  "hash": "94be8cc1f1dd0229ff9a22d9200f71d943ea30ab67772b92959c52dd263d4b7e",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -3152,6 +3152,7 @@
             "name": "title_like",
             "required": false,
             "in": "query",
+            "description": "提示词标题模糊匹配",
             "schema": {
               "type": "string"
             }
@@ -3160,16 +3161,8 @@
             "name": "prompt_like",
             "required": false,
             "in": "query",
+            "description": "提示词内容模糊匹配",
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "createdAt",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "format": "date-time",
               "type": "string"
             }
           },
@@ -3214,6 +3207,15 @@
             }
           },
           {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -3231,20 +3233,11 @@
             }
           },
           {
-            "name": "displayOrder_gt",
+            "name": "createdAt",
             "required": false,
             "in": "query",
-            "description": "排序值",
             "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "title",
-            "required": false,
-            "in": "query",
-            "description": "提示词标题",
-            "schema": {
+              "format": "date-time",
               "type": "string"
             }
           }
@@ -8220,6 +8213,22 @@
       "PalAppPresetPrompt": {
         "type": "object",
         "properties": {
+          "title": {
+            "type": "string",
+            "description": "提示词标题"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "提示词内容"
+          },
+          "icon": {
+            "type": "string",
+            "description": "提示词图标"
+          },
+          "displayOrder": {
+            "type": "number",
+            "description": "展示顺序"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -8241,27 +8250,12 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
-          },
-          "title": {
-            "type": "string",
-            "description": "提示词标题"
-          },
-          "prompt": {
-            "type": "string",
-            "description": "提示词内容"
-          },
-          "icon": {
-            "type": "string",
-            "description": "提示词图标"
-          },
-          "displayOrder": {
-            "type": "number"
           }
         },
         "required": [
-          "id",
           "title",
-          "prompt"
+          "prompt",
+          "id"
         ]
       },
       "PalAppVirtualDevice": {

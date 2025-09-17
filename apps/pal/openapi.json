@@ -1,5 +1,5 @@
 {
-  "hash": "1ddc511f68e97d4833e27c80ba69ff09025bb7a240881cc812b9dc8d1be40d78",
+  "hash": "0f2fccf357819b4167aacc97ddba7ef9fcb5de0a4239fdcbe5413e05883ae637",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -3866,6 +3866,15 @@
         "description": "List preset prompts",
         "parameters": [
           {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "提示词标题",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -3989,6 +3998,7 @@
             "name": "title_like",
             "required": false,
             "in": "query",
+            "description": "提示词标题模糊匹配",
             "schema": {
               "type": "string"
             }
@@ -3997,6 +4007,7 @@
             "name": "prompt_like",
             "required": false,
             "in": "query",
+            "description": "提示词内容模糊匹配",
             "schema": {
               "type": "string"
             }
@@ -4042,6 +4053,15 @@
             }
           },
           {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -4055,24 +4075,6 @@
                 "displayOrder",
                 "-displayOrder"
               ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "displayOrder_gt",
-            "required": false,
-            "in": "query",
-            "description": "排序值",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "title",
-            "required": false,
-            "in": "query",
-            "description": "提示词标题",
-            "schema": {
               "type": "string"
             }
           }
@@ -20640,6 +20642,22 @@
       "PresetPrompt": {
         "type": "object",
         "properties": {
+          "title": {
+            "type": "string",
+            "description": "提示词标题"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "提示词内容"
+          },
+          "icon": {
+            "type": "string",
+            "description": "提示词图标"
+          },
+          "displayOrder": {
+            "type": "number",
+            "description": "展示顺序"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -20661,27 +20679,12 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
-          },
-          "title": {
-            "type": "string",
-            "description": "提示词标题"
-          },
-          "prompt": {
-            "type": "string",
-            "description": "提示词内容"
-          },
-          "icon": {
-            "type": "string",
-            "description": "提示词图标"
-          },
-          "displayOrder": {
-            "type": "number"
           }
         },
         "required": [
-          "id",
           "title",
-          "prompt"
+          "prompt",
+          "id"
         ]
       },
       "ChatSettings": {
@@ -22833,7 +22836,8 @@
             "description": "提示词图标"
           },
           "displayOrder": {
-            "type": "number"
+            "type": "number",
+            "description": "展示顺序"
           }
         },
         "required": [
@@ -22857,7 +22861,8 @@
             "description": "提示词图标"
           },
           "displayOrder": {
-            "type": "number"
+            "type": "number",
+            "description": "展示顺序"
           }
         }
       },

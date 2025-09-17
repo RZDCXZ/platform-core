@@ -1699,6 +1699,22 @@ export type PalAppPointBalanceChange = {
 
 export type PalAppPresetPrompt = {
     /**
+     * 提示词标题
+     */
+    title: string;
+    /**
+     * 提示词内容
+     */
+    prompt: string;
+    /**
+     * 提示词图标
+     */
+    icon?: string;
+    /**
+     * 展示顺序
+     */
+    displayOrder?: number;
+    /**
      * Entity id
      */
     id: string;
@@ -1718,19 +1734,6 @@ export type PalAppPresetPrompt = {
      * Entity updated by who
      */
     updateBy?: string;
-    /**
-     * 提示词标题
-     */
-    title: string;
-    /**
-     * 提示词内容
-     */
-    prompt: string;
-    /**
-     * 提示词图标
-     */
-    icon?: string;
-    displayOrder?: number;
 };
 
 export type PalAppPrivacySettings = {
@@ -3787,11 +3790,13 @@ export type ListPresetPromptsData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 提示词内容模糊匹配
+         */
         prompt_like?: string;
         /**
-         * 提示词标题
+         * 提示词标题模糊匹配
          */
-        title?: string;
         title_like?: string;
         /**
          * 更新时间大于该时间

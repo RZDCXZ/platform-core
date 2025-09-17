@@ -1600,6 +1600,9 @@ export type CreatePresetPromptDto = {
      * 提示词图标
      */
     icon?: string;
+    /**
+     * 展示顺序
+     */
     displayOrder?: number;
 };
 
@@ -3645,6 +3648,22 @@ export type PointUpdateType = 'USER_CHECK_IN' | 'GEAR_CHECK_IN' | 'ADJUST';
 
 export type PresetPrompt = {
     /**
+     * 提示词标题
+     */
+    title: string;
+    /**
+     * 提示词内容
+     */
+    prompt: string;
+    /**
+     * 提示词图标
+     */
+    icon?: string;
+    /**
+     * 展示顺序
+     */
+    displayOrder?: number;
+    /**
      * Entity id
      */
     id: string;
@@ -3664,19 +3683,6 @@ export type PresetPrompt = {
      * Entity updated by who
      */
     updateBy?: string;
-    /**
-     * 提示词标题
-     */
-    title: string;
-    /**
-     * 提示词内容
-     */
-    prompt: string;
-    /**
-     * 提示词图标
-     */
-    icon?: string;
-    displayOrder?: number;
 };
 
 export type PrivacySettings = {
@@ -4868,6 +4874,9 @@ export type UpdatePresetPromptDto = {
      * 提示词图标
      */
     icon?: string;
+    /**
+     * 展示顺序
+     */
     displayOrder?: number;
 };
 
@@ -7178,11 +7187,17 @@ export type ListPresetPromptsData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 提示词内容模糊匹配
+         */
         prompt_like?: string;
         /**
          * 提示词标题
          */
         title?: string;
+        /**
+         * 提示词标题模糊匹配
+         */
         title_like?: string;
         /**
          * 更新时间大于该时间
