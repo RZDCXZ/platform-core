@@ -1,12 +1,13 @@
 "use client";
 
+import { t } from "@lingui/core/macro";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 
-export function ProductProgressDesktop({ dict }: { dict: any }) {
+export function ProductProgressDesktop() {
   const lang = useLang();
   const { scale } = useWindowSizeContext();
 
@@ -71,22 +72,22 @@ export function ProductProgressDesktop({ dict }: { dict: any }) {
           <div className="relative h-[128px] w-[460px] bg-[url('/assets/product-progress/bottom-left.svg')] bg-cover bg-center bg-no-repeat pl-[140px]">
             {lang === LANGUAGES.EN ? (
               <pre className="font-poppins flex h-full flex-col items-start justify-center text-left text-[16px] font-light leading-[20px] text-black">
-                {dict["Product Progress desc 1"]}
+                {t`Product Progress desc 1`}
               </pre>
             ) : (
               <pre className="font-poppins flex h-full flex-col items-start justify-center text-left text-[16px] font-normal text-black">
-                {dict["Product Progress desc 1"]}
+                {t`Product Progress desc 1`}
               </pre>
             )}
           </div>
           <div className="relative ml-[20px] h-[128px] w-[460px] bg-[url('/assets/product-progress/bottom-right.svg')] bg-cover bg-center bg-no-repeat pl-[140px]">
             {lang === LANGUAGES.EN ? (
               <pre className="font-poppins flex h-full flex-col items-start justify-center text-left text-[16px] font-light leading-[20px] text-black">
-                {dict["Product Progress desc 2"]}
+                {t`Product Progress desc 2`}
               </pre>
             ) : (
               <pre className="font-poppins flex h-full flex-col items-start justify-center text-left text-[16px] font-normal text-black">
-                {dict["Product Progress desc 2"]}
+                {t`Product Progress desc 2`}
               </pre>
             )}
           </div>

@@ -1,5 +1,5 @@
+import { t } from "@lingui/core/macro";
 import { Header } from "src/components/header";
-import { getDictionary } from "src/dictionaries";
 
 import { getFaqContent } from "src/features/support";
 import SupportBanner from "./components";
@@ -15,16 +15,10 @@ interface ComponentProps {
   }>;
 }
 
-export async function generateMetadata(props: {
-  params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
-  const params = await props.params;
-  const { lang } = params;
-  const dict = await getDictionary(lang);
-
+export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: dict["Support Page Title"],
-    description: dict["Support Page Description"],
+    title: t`Support Page Title`,
+    description: t`Support Page Description`,
   };
 }
 
@@ -36,14 +30,13 @@ export default async function Page(props: ComponentProps) {
   const isPreview = searchParams.preview !== undefined;
   const status = isPreview ? "DRAFT" : "PUBLISHED";
 
-  const dict = await getDictionary(lang);
-  const supportContent = await getFaqContent(lang, dict, status);
+  const supportContent = await getFaqContent(lang, status);
 
   return (
     <div className="min-h-screen w-full overflow-hidden">
       <Header initTextWhite={false} />
 
-      <SupportBanner dict={dict} supportContent={supportContent?.content} />
+      <SupportBanner supportContent={supportContent?.content} />
     </div>
   );
 }

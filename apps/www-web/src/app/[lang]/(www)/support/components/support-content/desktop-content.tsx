@@ -3,12 +3,12 @@
 import { Disclosure, Transition } from "@headlessui/react";
 import { MinusIcon, PlusIcon } from "@heroicons/react/24/outline";
 
+import { t } from "@lingui/core/macro";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 import type { CSSProperties } from "react";
 import type { FaqItem, FaqSection } from "src/features/support";
 
 interface ComponentProps {
-  dict: any;
   supportContent?: FaqSection[];
 }
 
@@ -83,10 +83,7 @@ function FaqContainer({
   );
 }
 
-export function SupportContentWithDesktop({
-  dict,
-  supportContent
-}: ComponentProps) {
+export function SupportContentWithDesktop({ supportContent }: ComponentProps) {
   return (
     <div className="flex w-full items-center justify-center bg-white text-black">
       <div className="flex w-[32em] flex-col items-center justify-center">
@@ -95,7 +92,7 @@ export function SupportContentWithDesktop({
           className="animate__animated animate__fadeInUp w-full text-start text-[1em] font-bold leading-[1.3em]"
           style={{ animationDelay: "1s" }}
         >
-          {dict["Support faqs"]}
+          {t`Support faqs`}
         </div>
         <div className="h-2" />
         {supportContent?.map((faqs, index) => (
@@ -111,4 +108,3 @@ export function SupportContentWithDesktop({
     </div>
   );
 }
-

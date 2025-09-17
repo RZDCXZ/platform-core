@@ -1,18 +1,14 @@
 "use client";
 
+import { t } from "@lingui/core/macro";
 import { useEffect } from "react";
 
 interface ComponentProps {
-  dict: any;
   appAndroidUrl: string;
   appIosUrl: string;
 }
 
-export default function Tips({
-  dict,
-  appAndroidUrl,
-  appIosUrl,
-}: ComponentProps) {
+export default function Tips({ appAndroidUrl, appIosUrl }: ComponentProps) {
   useEffect(() => {
     const isAndroid = /android/i.test(navigator.userAgent);
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -21,8 +17,7 @@ export default function Tips({
         document.getElementsByClassName("cancelDownload"),
       );
       const timeoutId = setTimeout(() => {
-
-        if (window.confirm(dict.autoDownloadTips)) {
+        if (window.confirm(t`autoDownloadTips`)) {
           if (isIOS && appIosUrl) {
             location.href = appIosUrl;
           }

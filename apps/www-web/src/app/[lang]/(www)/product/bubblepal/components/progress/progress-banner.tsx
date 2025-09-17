@@ -1,10 +1,10 @@
 import { ProductProgressDesktop } from "./progress-desktop";
 import { ProductProgressMobile } from "./progress-mobile";
 
-export function ProductProgressBanner({ dict }: { dict: any }) {
+export function ProductProgressBanner() {
   return (
     <>
-      <ProductProgressDesktop dict={dict} />
+      <ProductProgressDesktop />
       <ProductProgressMobile />
     </>
   );

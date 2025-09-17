@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
+import { t } from "@lingui/core/macro";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -8,7 +9,7 @@ import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 
-export function ProductSafetyDesktop({ dict }: { dict: any }) {
+export function ProductSafety() {
   const lang = useLang();
   const { scale } = useWindowSizeContext();
 
@@ -44,7 +45,7 @@ export function ProductSafetyDesktop({ dict }: { dict: any }) {
                     fontSize={60}
                     fromColor="black"
                     lineHeight={66}
-                    text={dict["Product Safety title"]}
+                    text={t`Product Safety title`}
                   />
                 </div>
                 <div>
@@ -62,16 +63,14 @@ export function ProductSafetyDesktop({ dict }: { dict: any }) {
                 </div>
                 <div className="h-4" />
                 <pre className="font-poppins flex flex-col items-start justify-center text-left text-[16px] font-light text-black">
-                  {dict["Product Safety desc"]}
+                  {t`Product Safety desc`}
                 </pre>
                 <div className="h-2" />
                 <Link
                   className="flex flex-nowrap items-center justify-center gap-[9px] text-[16px] font-semibold text-[#2CADE4]"
                   href={`/${lang}/privacy-policy`}
                 >
-                  <span className="text-nowrap">
-                    {dict["Product Safety link"]}
-                  </span>
+                  <span className="text-nowrap">{t`Product Safety link`}</span>
                   <ChevronRightIcon className="h-[15px]" />
                 </Link>
               </>
@@ -83,21 +82,19 @@ export function ProductSafetyDesktop({ dict }: { dict: any }) {
                     fontSize={60}
                     fromColor="black"
                     lineHeight={66}
-                    text={dict["Product Safety title"]}
+                    text={t`Product Safety title`}
                   />
                 </div>
                 <div className="h-4" />
                 <pre className="font-poppins flex flex-col items-start justify-center text-left text-[24px] font-normal leading-9 text-black">
-                  {dict["Product Safety desc"]}
+                  {t`Product Safety desc`}
                 </pre>
                 <div className="h-4" />
                 <Link
                   className="flex flex-nowrap items-center justify-center gap-[9px] text-[16px] font-medium text-[#2CADE4]"
                   href={`/${lang}/privacy-policy`}
                 >
-                  <span className="text-nowrap">
-                    {dict["Product Safety link"]}
-                  </span>
+                  <span className="text-nowrap">{t`Product Safety link`}</span>
                   <ChevronRightIcon className="h-[15px]" />
                 </Link>
               </>

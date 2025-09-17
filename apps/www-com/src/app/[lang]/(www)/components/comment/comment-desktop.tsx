@@ -200,7 +200,6 @@ export function HomeCommentDesktop({ comments }: HomeCommentDesktopProps) {
             >
               {comments
                 ? comments.map((item, index) =>
-                    // const userTitle = dict[`Home comment banner user type ${item.type}`];
                     CommentCard({
                       type: item.type,
                       name: item.name,

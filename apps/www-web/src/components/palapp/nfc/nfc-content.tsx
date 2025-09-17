@@ -1,5 +1,4 @@
 "use client";
-
 import Image from "next/image";
 import AudioPlayer from "src/components/audio-player/audio-player";
 import MediaDisplay from "src/components/media-display/media-display";
@@ -20,7 +19,7 @@ export default function NFCContent({
   const lang = useLang();
   return (
     <div className="flex flex-col items-center justify-center">
-      <div className="[@media(min-aspect-ratio:430/816)]:p-0 flex flex-col items-center justify-center p-6 pb-8">
+      <div className="flex flex-col items-center justify-center p-6 pb-8 [@media(min-aspect-ratio:430/816)]:p-0">
         {character ? (
           <div className="h-65 w-65 relative">
             <MediaDisplay assets={character} className="h-full w-full" />
@@ -49,12 +48,14 @@ export default function NFCContent({
               {lang === LANGUAGES.ZH ? "AI 互动玩具" : ""}
             </p>
             <p className="absolute bottom-0 left-0 right-0 flex h-6 flex-row items-center justify-center text-center leading-6">
-              {lang === LANGUAGES.ZH ? "快乐互动随时开启" : "Fun interactions anytime"}
+              {lang === LANGUAGES.ZH
+                ? "快乐互动随时开启"
+                : "Fun interactions anytime"}
             </p>
           </div>
         </div>
       </div>
-      <div className="[@media(min-aspect-ratio:430/816)]:gap-0 flex flex-col items-center justify-center gap-2 px-6 pb-8 pt-4">
+      <div className="flex flex-col items-center justify-center gap-2 px-6 pb-8 pt-4 [@media(min-aspect-ratio:430/816)]:gap-0">
         {signature ? (
           <>
             <p className="text-center text-xl font-medium leading-6 text-black">

@@ -13,6 +13,11 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/components/palapp/invitation-page.tsx:63
+#: src/components/palapp/invitation-page.tsx:77
+msgid "'s"
+msgstr "'s"
+
 #: src/components/contact-us-banner/contact-us-mobile/index.tsx:123
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:39
 msgid "(GMT+8) 周一至周五， 10:00-18:30"
@@ -22,6 +27,66 @@ msgstr "(GMT+8) Monday to Friday, 10:00-18:30"
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:37
 msgid "108 KENG LEE ROAD #03-01 KENG LEE VIEW SINGAPORE"
 msgstr "108 KENG LEE ROAD #03-01 KENG LEE VIEW SINGAPORE"
+
+#: src/app/[lang]/(palapp)/delete-account/complete.tsx:16
+msgid "Account deleted"
+msgstr "Your account has been deleted"
+
+#: src/components/palapp/relationship-select.tsx:40
+msgid "Auntie"
+msgstr "Auntie"
+
+#: src/app/[lang]/(www)/application/components/tips.tsx:20
+msgid "autoDownloadTips"
+msgstr "Would you like to open the link to download the app?"
+
+#: src/components/palapp/relationship-select.tsx:55
+msgid "Brother"
+msgstr "Brother"
+
+#: src/components/palapp/invitation-relationship.tsx:76
+msgid "complete"
+msgstr "complete"
+
+#: src/components/palapp/invitation-complete.tsx:25
+msgid "Completed!"
+msgstr "completed!"
+
+#: src/components/palapp/relationship-select.tsx:25
+msgid "Dad"
+msgstr "Dad"
+
+#: src/app/[lang]/(palapp)/delete-account/delete.tsx:92
+msgid "Delete my account"
+msgstr "Delete My Account"
+
+#: src/components/palapp/login/phone.tsx:133
+#: src/components/palapp/login/phone.tsx:135
+msgid "enter captcha"
+msgstr "enter captcha"
+
+#: src/components/palapp/login/email.tsx:68
+#: src/components/palapp/login/email.tsx:70
+msgid "enter email"
+msgstr "Enter your email"
+
+#: src/components/palapp/login/email.tsx:97
+#: src/components/palapp/login/email.tsx:100
+msgid "enter password"
+msgstr "Enter password"
+
+#: src/components/palapp/login/phone.tsx:106
+#: src/components/palapp/login/phone.tsx:108
+msgid "enter phone"
+msgstr "enter phone"
+
+#: src/components/palapp/relationship-select.tsx:35
+msgid "Gramdpa"
+msgstr "Gramdpa"
+
+#: src/components/palapp/relationship-select.tsx:30
+msgid "Grandma"
+msgstr "Grandma"
 
 #: src/app/[lang]/(www)/components/application/application-desktop.tsx:110
 msgid ""
@@ -40,6 +105,465 @@ msgstr ""
 #: src/app/[lang]/(www)/layout.tsx:24
 msgid "Haivivi 跃然创新 - 官方网站"
 msgstr "Haivivi Offical"
+
+#: src/app/[lang]/(palapp)/delete-account/delete.tsx:82
+msgid "hi"
+msgstr "Hi"
+
+#: src/app/[lang]/(palapp)/layout.tsx:13
+msgid "Home Page Description"
+msgstr "Haivivi Offical"
+
+#: src/app/[lang]/(palapp)/layout.tsx:12
+msgid "Home Page Title"
+msgstr "Haivivi Offical"
+
+#: src/components/palapp/login/email.tsx:73
+msgid "invalid email"
+msgstr "Invalid email"
+
+#: src/components/palapp/login/phone.tsx:109
+msgid "invalid phone"
+msgstr "invalid phone"
+
+#: src/components/palapp/invitation-page.tsx:70
+msgid "invites you to share"
+msgstr "invites you to share"
+
+#: src/components/palapp/login/phone.tsx:156
+#: src/components/palapp/login/email.tsx:127
+msgid "login"
+msgstr "Login"
+
+#: src/app/[lang]/(palapp)/delete-account/delete.tsx:98
+msgid "logout"
+msgstr "Logout"
+
+#: src/components/palapp/relationship-select.tsx:20
+msgid "Mom"
+msgstr "Mom"
+
+#: src/components/palapp/invitation-invalid.tsx:11
+#: src/components/palapp/invitation-invalid.tsx:18
+msgid "Opps! Invitation has expired!"
+msgstr "Opps! Invitation has expired!"
+
+#: src/components/palapp/login/index.tsx:47
+msgid "or login with"
+msgstr "Or login with"
+
+#: src/components/palapp/relationship-select.tsx:60
+msgid "Others"
+msgstr "Others"
+
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:17
+msgid "Privacy Policy Page Description"
+msgstr "Privacy Policy - Haivivi Official"
+
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:16
+msgid "Privacy Policy Page Title"
+msgstr "Privacy Policy - Haivivi Official"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/knowledge/knowledge-desktop.tsx:96
+#: src/app/[lang]/(www)/product/bubblepal/components/knowledge/knowledge-desktop.tsx:100
+msgid "Product Knowledge desc"
+msgstr ""
+"Bubblepal is your ultimate source of knowledge, \n"
+"ready to answer all your questions and become a \"super encyclopedia\" at your fingertips."
+
+#: src/app/[lang]/(www)/product/bubblepal/components/moment/moment-desktop.tsx:79
+#: src/app/[lang]/(www)/product/bubblepal/components/moment/moment-desktop.tsx:122
+msgid "Product Moment desc"
+msgstr ""
+"Each of your doll friends is equipped with long-term bionic memory capabilities,\n"
+"enabling them to remember your name, preferences, and every little detail of your interactions."
+
+#: src/app/[lang]/(www)/product/bubblepal/page.tsx:32
+msgid "Product Page Description"
+msgstr "BubblePal - AI Companion Toy - Haivivi Official"
+
+#: src/app/[lang]/(www)/product/bubblepal/page.tsx:31
+msgid "Product Page Title"
+msgstr "BubblePal - AI Companion Toy - Haivivi Official"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/progress/progress-desktop.tsx:75
+#: src/app/[lang]/(www)/product/bubblepal/components/progress/progress-desktop.tsx:79
+msgid "Product Progress desc 1"
+msgstr ""
+"Parents can track child's growth \n"
+"progress and view their \n"
+"achievement medals, celebrating \n"
+"every milestone along the way."
+
+#: src/app/[lang]/(www)/product/bubblepal/components/progress/progress-desktop.tsx:86
+#: src/app/[lang]/(www)/product/bubblepal/components/progress/progress-desktop.tsx:90
+msgid "Product Progress desc 2"
+msgstr ""
+"Real-time emotional barometer \n"
+"guardians can detect emergencies \n"
+"as they happen, ensuring immediate \n"
+"response and notification."
+
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:66
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:90
+msgid "Product Safety desc"
+msgstr ""
+"The safety and reliability of our products are fundamental \n"
+"rights of our users and our foremost core value. This \n"
+"philosophy guides our product and service design, ensuring \n"
+"that we provide safe, dependable products. We firmly \n"
+"believe that true innovation lies in this commitment to safety \n"
+"and reliability."
+
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-mobile.tsx:99
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:73
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:97
+msgid "Product Safety link"
+msgstr "View more detail"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:48
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:85
+msgid "Product Safety title"
+msgstr "Safety is Our"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:109
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:137
+msgid "Product Specification Battery"
+msgstr "Battery"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:112
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:140
+msgid "Product Specification Battery content"
+msgstr "Built-in lithium-ion battery"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:152
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:178
+msgid "Product Specification Connection environment"
+msgstr "Connection environment"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:157
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:183
+msgid "Product Specification Connection environment content"
+msgstr "Requires 2.4G wireless network"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:218
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:234
+msgid "Product Specification Contents of the package"
+msgstr "Contents of the package"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:223
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:239
+msgid "Product Specification Contents of the package content"
+msgstr "Haivivi BubblePal、Type-C Charging Cable 、Product Manual"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:186
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:205
+msgid "Product Specification Non-operating storage temperature"
+msgstr "Non-operating storage temperature"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:189
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:209
+msgid "Product Specification Non-operating storage temperature content"
+msgstr "-20°C to 45°C (-4°F to 113°F)"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:204
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:222
+msgid "Product Specification Operating altitude"
+msgstr "Operating altitude"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:207
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:225
+msgid "Product Specification Operating altitude content"
+msgstr "0 meters to 3000 meters (0 feet to 10000 feet)"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:166
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:190
+msgid "Product Specification Operating environment"
+msgstr "Operating environment"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:175
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:197
+msgid "Product Specification Operating temperature"
+msgstr "Operating temperature"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:178
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:200
+msgid "Product Specification Operating temperature content"
+msgstr "0°C to 35°C(32°F to 95°F)"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:88
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:116
+msgid "Product Specification Package Materials"
+msgstr "Package Materials"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:93
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:121
+msgid "Product Specification Package Materials content"
+msgstr "100% recyclable paper and biodegradable sugarcane pulp"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:66
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:94
+msgid "Product Specification Package Size"
+msgstr "Package Size"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:76
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:104
+msgid "Product Specification Product Materials"
+msgstr "Product Materials"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:81
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:109
+msgid "Product Specification Product Materials content"
+msgstr "FDA Food-grade silicone & ABS"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:56
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:84
+msgid "Product Specification Product Size"
+msgstr "Product Size"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:100
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:128
+msgid "Product Specification Product weight"
+msgstr "Product weight"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:104
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:132
+msgid "Product Specification Product weight content"
+msgstr "280g(including 230g packaging)"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:195
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:214
+msgid "Product Specification Relative humidity"
+msgstr "Relative humidity"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:198
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:217
+msgid "Product Specification Relative humidity content"
+msgstr "5% to 90% non-condensing"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:118
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:146
+msgid "Product Specification Standby Time"
+msgstr "Standby Time"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:122
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:150
+msgid "Product Specification Standby Time content"
+msgstr "Over 4 days standby"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:38
+msgid "Product Specification subtitle"
+msgstr "AI companion toy"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-mobile.tsx:214
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-desktop.tsx:228
+msgid "Product Stories Dialog 1"
+msgstr ""
+"Can we tell a story about\n"
+"space exploration tonight?"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-mobile.tsx:227
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-desktop.tsx:242
+msgid "Product Stories Dialog 2"
+msgstr ""
+"Of course!\n"
+" In the far outer space, there is\n"
+"a mysterious planet called the\n"
+"\"Valley of Stars.\""
+
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-mobile.tsx:240
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-desktop.tsx:256
+msgid "Product Stories Dialog 3"
+msgstr ""
+"On this planet, there is a special kind\n"
+"of starlight flower that glows at night,\n"
+"illuminating the entire planet."
+
+#: src/components/palapp/login/phone.tsx:143
+msgid "retry in"
+msgstr "'s to retry"
+
+#: src/components/area-selector.tsx:71
+msgid "Search"
+msgstr "Search"
+
+#: src/components/area-selector.tsx:61
+msgid "Select area code"
+msgstr "Select area code"
+
+#: src/components/palapp/login/phone.tsx:143
+msgid "send captcha"
+msgstr "send captcha"
+
+#: src/components/palapp/relationship-select.tsx:50
+msgid "Sister"
+msgstr "Sister"
+
+#: src/features/support/data.ts:11
+msgid "Support BubblePal content"
+msgstr "BubblePal is an AI-powered smart conversational device designed specifically for children. It interacts with children through voice recognition and natural language processing technologies, providing educational and entertaining content. It helps kids learn new knowledge, develop language skills, and also serves as a companion tool."
+
+#: src/features/support/data.ts:10
+msgid "Support BubblePal title"
+msgstr "What is BubblePal?"
+
+#: src/features/support/data.ts:32
+msgid "Support Connect content"
+msgstr ""
+"Parents should download the Haivivi Pal APP, follow the instructions to register an account, and add a new device to connect to the network.\n"
+"\n"
+" Tips:\n"
+" · Ensure that BubblePal is powered on before connecting to the network;\n"
+" · Make sure the smartphone used for the operation is connected to Wi-Fi;\n"
+" · The Wi-Fi frequency should be set to 2.4G."
+
+#: src/features/support/data.ts:31
+msgid "Support Connect title"
+msgstr "How to connect BubblePal to Wi-Fi?"
+
+#: src/features/support/data.ts:37
+msgid "Support Educational"
+msgstr "Educational and Entertainment Content"
+
+#: src/features/support/data.ts:71
+msgid "Support Exchange content"
+msgstr "From the date of product receipt, provided that the product is in good condition and all accessories are complete, a 14-day no-reason return and exchange service is supported, and a free replacement for quality issues is supported within 30 days. If a quality issue arises after 30 days but within one year, a replacement repair service will be provided; if a quality issue occurs after one year, a paid repair service will be offered."
+
+#: src/features/support/data.ts:70
+msgid "Support Exchange title"
+msgstr "What is the return and exchange policy?"
+
+#: src/app/[lang]/(www)/support/components/support-content/desktop-content.tsx:95
+msgid "Support faqs"
+msgstr "FAQs"
+
+#: src/features/support/data.ts:41
+msgid "Support Interactions content"
+msgstr "Children can discuss any topic they wish with BubblePal, whether it's about science, geography, history, or anything else. They can also share their daily fun moments and feelings with BubblePal. BubblePal can tell stories to the children, and of course, they can also co-create imaginative stories with BubblePal."
+
+#: src/features/support/data.ts:40
+msgid "Support Interactions title"
+msgstr "What interactions can children have with BubblePal?"
+
+#: src/features/support/data.ts:54
+msgid "Support Maintenance content"
+msgstr "When your BubblePal needs cleaning, please wipe the surface of the device with a slightly damp cloth. Do not place it in water or rinse it with water."
+
+#: src/features/support/data.ts:53
+msgid "Support Maintenance title"
+msgstr "Maintenance and cleaning recommendations for BubblePal."
+
+#: src/features/support/data.ts:45
+msgid "Support Multilingual content"
+msgstr "BubblePal supports multilingual interaction, allowing children to converse with it in the second language they are learning."
+
+#: src/features/support/data.ts:44
+msgid "Support Multilingual title"
+msgstr "Does BubblePal support multilingual content?"
+
+#: src/features/support/data.ts:28
+msgid "Support Operations content"
+msgstr "The front of BubblePal features a light-up bubble button. Children simply need to press and hold it to talk, and upon release, BubblePal will receive their imaginative thoughts and respond."
+
+#: src/features/support/data.ts:27
+msgid "Support Operations title"
+msgstr "Basic operations of BubblePal?"
+
+#: src/app/[lang]/(www)/support/page.tsx:19
+msgid "Support Page Description"
+msgstr "Support - Haivivi Official"
+
+#: src/app/[lang]/(www)/support/page.tsx:18
+msgid "Support Page Title"
+msgstr "Support - Haivivi Official"
+
+#: src/features/support/data.ts:7
+msgid "Support Product Overview"
+msgstr "Product Overview"
+
+#: src/features/support/data.ts:63
+msgid "Support Purchase"
+msgstr "Purchase and Returns"
+
+#: src/features/support/data.ts:67
+msgid "Support Purchase content"
+msgstr "You can purchase BubblePal on shops.haivivi.com, or by searching for Haivivi on Amazon, TikTok, and YouTube."
+
+#: src/features/support/data.ts:66
+msgid "Support Purchase title"
+msgstr "How to purchase BubblePal?"
+
+#: src/features/support/data.ts:58
+msgid "Support Service content"
+msgstr "You can contact customer service through the purchase channel, or send an email to our after-sales mailbox at cs@haivivi.com"
+
+#: src/features/support/data.ts:57
+msgid "Support Service title"
+msgstr "How to obtain official technical support or customer service help?"
+
+#: src/features/support/data.ts:24
+msgid "Support Start Using content"
+msgstr "Attach BubblePal to a doll chosen by the child, press and hold the power button on the back of the product, and follow the Haivivi Pal APP instructions to connect BubblePal to the network. Once connected, children can start interacting with BubblePal."
+
+#: src/features/support/data.ts:23
+msgid "Support Start Using title"
+msgstr "How to start using BubblePal?"
+
+#: src/features/support/data.ts:15
+msgid "Support Suitable content"
+msgstr "BubblePal is suitable for children aged 3-8 years old. However, adults with a young heart are also welcome to experience BubblePal."
+
+#: src/features/support/data.ts:14
+msgid "Support Suitable title"
+msgstr "Which age group is BubblePal suitable for?"
+
+#: src/features/support/data.ts:50
+msgid "Support Technical"
+msgstr "Technical Support and Maintenance"
+
+#: src/app/[lang]/(www)/support/components/support-title/desktop-title.tsx:16
+msgid "Support Title"
+msgstr "Support"
+
+#: src/app/[lang]/(www)/support/components/support-title/mobile-title.tsx:12
+msgid "Support Title Mobile"
+msgstr "Find the Support You Need"
+
+#: src/features/support/data.ts:20
+msgid "Support Usage"
+msgstr "Usage and Setup"
+
+#: src/features/support/data.ts:75
+msgid "Support Warranty content"
+msgstr "The warranty period is one year from the date of product receipt."
+
+#: src/features/support/data.ts:74
+msgid "Support Warranty title"
+msgstr "What is the warranty period for the product?"
+
+#: src/components/palapp/relationship-select.tsx:45
+msgid "Uncle"
+msgstr "Uncle"
+
+#: src/app/[lang]/(palapp)/delete-account/delete.tsx:84
+msgid "user"
+msgstr "User"
+
+#: src/app/[lang]/(www)/user-agreement/page.tsx:16
+msgid "User Agreement Page Description"
+msgstr "User Agreement - Haivivi Official"
+
+#: src/app/[lang]/(www)/user-agreement/page.tsx:15
+msgid "User Agreement Page Title"
+msgstr "User Agreement - Haivivi Official"
+
+#: src/components/palapp/login/phone.tsx:57
+msgid "wrong captcha"
+msgstr "wrong captcha"
+
+#: src/components/palapp/login/email.tsx:52
+msgid "wrong email or password"
+msgstr "Wrong email or password"
 
 #: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:44
 #: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:52
@@ -89,8 +613,8 @@ msgstr ""
 msgid "关于我们"
 msgstr "About us"
 
-#: src/app/[lang]/(www)/about-us/page.tsx:25
-#: src/app/[lang]/(www)/about-us/page.tsx:26
+#: src/app/[lang]/(www)/about-us/page.tsx:28
+#: src/app/[lang]/(www)/about-us/page.tsx:29
 msgid "关于我们 - Haivivi 跃然创新"
 msgstr "About US - Haivivi Official"
 
@@ -172,8 +696,8 @@ msgstr "Growth Report"
 msgid "应用下载"
 msgstr "Application"
 
-#: src/app/[lang]/(www)/application/page.tsx:24
-#: src/app/[lang]/(www)/application/page.tsx:25
+#: src/app/[lang]/(www)/application/page.tsx:27
+#: src/app/[lang]/(www)/application/page.tsx:28
 msgid "应用下载 - Haivivi 跃然创新"
 msgstr "Application - Haivivi Official"
 

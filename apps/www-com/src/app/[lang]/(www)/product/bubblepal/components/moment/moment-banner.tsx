@@ -1,10 +1,10 @@
-import { ProductMomentDesktop } from "./moment-desktop";
+import { ProductMoment } from "./moment-desktop";
 import { ProductMomentMobile } from "./moment-mobile";
 
-export function ProductMomentBanner({ dict }: { dict: any }) {
+export function ProductMomentBanner() {
   return (
     <>
-      <ProductMomentDesktop dict={dict} />
+      <ProductMoment />
       <ProductMomentMobile />
     </>
   );

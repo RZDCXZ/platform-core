@@ -8,7 +8,6 @@ import type { CSSProperties } from "react";
 import type { FaqItem, FaqSection } from "src/features/support";
 
 interface ComponentProps {
-  dict: any;
   supportContent?: FaqSection[];
 }
 
@@ -73,9 +72,7 @@ function FaqContainerWithMobile({
   );
 }
 
-export function SupportContentWithMobile({
-  supportContent,
-}: ComponentProps) {
+export function SupportContentWithMobile({ supportContent }: ComponentProps) {
   return (
     <div className="relative z-[35] flex w-[19.2em] flex-col items-center justify-center bg-white pb-8 text-black">
       {supportContent?.map((faqs, index) => (
@@ -83,7 +80,6 @@ export function SupportContentWithMobile({
           faqs={faqs.items!}
           key={faqs.title}
           style={{ animationDelay: `${1000 + (index + 1) * 500}ms` }}
-
           title={faqs.title!}
         />
       ))}

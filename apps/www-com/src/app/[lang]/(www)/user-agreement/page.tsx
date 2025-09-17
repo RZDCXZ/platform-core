@@ -1,9 +1,8 @@
+import { t } from "@lingui/core/macro";
+import { Metadata } from "next";
 import { Header } from "src/components/header";
 import MdBanner from "src/components/md-banner";
-import { getDictionary } from "src/dictionaries";
 import { getUserAgreementContent } from "src/features/user-agreement";
-
-import type { Metadata } from "next";
 
 interface ComponentProps {
   params: Promise<{
@@ -11,16 +10,10 @@ interface ComponentProps {
   }>;
 }
 
-export async function generateMetadata(props: {
-  params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
-  const params = await props.params;
-  const { lang } = params;
-  const dict = await getDictionary(lang);
-
+export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: dict["User Agreement Page Title"],
-    description: dict["User Agreement Page Description"],
+    title: t`User Agreement Page Title`,
+    description: t`User Agreement Page Description`,
   };
 }
 

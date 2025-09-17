@@ -1,79 +1,78 @@
+import { t } from "@lingui/core/macro";
 import { FaqSection } from "./type";
 
-export function getSupportContent(
-  dict: any,
-): FaqSection[] {
+export function getSupportContent(): FaqSection[] {
   return [
     {
-      title: dict["Support Product Overview"],
+      title: t`Support Product Overview`,
       items: [
         {
-          question: dict["Support BubblePal title"],
-          answer: dict["Support BubblePal content"],
+          question: t`Support BubblePal title`,
+          answer: t`Support BubblePal content`,
         },
         {
-          question: dict["Support Suitable title"],
-          answer: dict["Support Suitable content"],
+          question: t`Support Suitable title`,
+          answer: t`Support Suitable content`,
         },
       ],
     },
     {
-      title: dict["Support Usage"],
+      title: t`Support Usage`,
       items: [
         {
-          question: dict["Support Start Using title"],
-          answer: dict["Support Start Using content"],
+          question: t`Support Start Using title`,
+          answer: t`Support Start Using content`,
         },
         {
-          question: dict["Support Operations title"],
-          answer: dict["Support Operations content"],
+          question: t`Support Operations title`,
+          answer: t`Support Operations content`,
         },
         {
-          question: dict["Support Connect title"],
-          answer: dict["Support Connect content"],
+          question: t`Support Connect title`,
+          answer: t`Support Connect content`,
         },
       ],
     },
     {
-      title: dict["Support Educational"],
+      title: t`Support Educational`,
       items: [
         {
-          question: dict["Support Interactions title"],
-          answer: dict["Support Interactions content"],
+          question: t`Support Interactions title`,
+          answer: t`Support Interactions content`,
         },
         {
-          question: dict["Support Multilingual title"],
-          answer: dict["Support Multilingual content"],
+          question: t`Support Multilingual title`,
+          answer: t`Support Multilingual content`,
         },
       ],
     },
     {
-      title: dict["Support Technical"],
+      title: t`Support Technical`,
       items: [
         {
-          question: dict["Support Maintenance title"],
-          answer: dict["Support Maintenance content"],
+          question: t`Support Maintenance title`,
+          answer: t`Support Maintenance content`,
         },
         {
-          question: dict["Support Service title"],
-          answer: dict["Support Service content"],
+          question: t`Support Service title`,
+          answer: t`Support Service content`,
         },
       ],
     },
     {
-      title: dict["Support Purchase"],
+      title: t`Support Purchase`,
       items: [
         {
-          question: dict["Support Purchase title"],
-          answer: dict["Support Purchase content"],
+          question: t`Support Purchase title`,
+          answer: t`Support Purchase content`,
         },
         {
-          question: dict["Support Exchange title"],
-          answer: dict["Support Exchange content"],
+          question: t`Support Exchange title`,
+          answer: t`Support Exchange content`,
         },
         {
-          question: dict["Support Warranty title"],
-          answer: dict["Support Warranty content"],
+          question: t`Support Warranty title`,
+          answer: t`Support Warranty content`,
         },
       ],
     },

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import { t } from "@lingui/core/macro";
 import { FamilyMemberRelationship as PalAppFamilyMemberRelationship } from "src/features/palapp";
 
 interface Relationship {
@@ -12,53 +12,52 @@ interface Relationship {
 interface RelationshipSelectProps {
   onChange: (relationship?: PalAppFamilyMemberRelationship) => void;
   relationship?: PalAppFamilyMemberRelationship;
-  dict: any;
 }
 
 const initRelationships: Relationship[] = [
   {
     value: PalAppFamilyMemberRelationship.MOM,
-    lable: "Mom",
+    lable: t`Mom`,
     icon: "🧑",
   },
   {
     value: PalAppFamilyMemberRelationship.DAD,
-    lable: "Dad",
+    lable: t`Dad`,
     icon: "👨‍🦱",
   },
   {
     value: PalAppFamilyMemberRelationship.GRANDMA,
-    lable: "Grandma",
+    lable: t`Grandma`,
     icon: "👵",
   },
   {
     value: PalAppFamilyMemberRelationship.GRANDPA,
-    lable: "Gramdpa",
+    lable: t`Gramdpa`,
     icon: "👴",
   },
   {
     value: PalAppFamilyMemberRelationship.AUNTIE,
-    lable: "Auntie",
+    lable: t`Auntie`,
     icon: "👱‍♀️",
   },
   {
     value: PalAppFamilyMemberRelationship.UNCLE,
-    lable: "Uncle",
+    lable: t`Uncle`,
     icon: "🧔‍♂️",
   },
   {
     value: PalAppFamilyMemberRelationship.SISTER,
-    lable: "Sister",
+    lable: t`Sister`,
     icon: "👧️",
   },
   {
     value: PalAppFamilyMemberRelationship.BROTHER,
-    lable: "Brother",
+    lable: t`Brother`,
     icon: "👦",
   },
   {
     value: PalAppFamilyMemberRelationship.OTHER,
-    lable: "Others",
+    lable: t`Others`,
     icon: "👤️",
   },
 ];
@@ -66,7 +65,6 @@ const initRelationships: Relationship[] = [
 export function RelationshipSelect({
   onChange,
   relationship,
-  dict,
 }: RelationshipSelectProps) {
   const toggleSelected = (value: PalAppFamilyMemberRelationship) => {
     onChange(relationship === value ? undefined : value);
@@ -82,7 +80,7 @@ export function RelationshipSelect({
           }}
         >
           <div>{icon}</div>
-          <div>{dict[lable]}</div>
+          <div>{lable}</div>
         </div>
       ))}
     </div>

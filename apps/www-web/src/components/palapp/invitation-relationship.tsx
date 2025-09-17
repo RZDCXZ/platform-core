@@ -1,8 +1,9 @@
 "use client";
 
 import { ArrowLeftIcon } from "@heroicons/react/20/solid";
+import { t } from "@lingui/core/macro";
 import Image from "next/image";
-import React, { useState } from "react";
+import { useState } from "react";
 import { RelationshipSelect } from "src/components/palapp/relationship-select";
 
 import { LANGUAGES, useLang } from "src/lib/i18n";
@@ -13,14 +14,12 @@ import type {
 } from "src/features/palapp";
 
 interface InvitationLoginProps {
-  dict: any;
   invitation: PalAppInvitation;
   onAccept: (body: AcceptInviteVdFamilyMemberRequest) => Promise<boolean>;
   onBack: () => void;
 }
 
 export function InvitationRelationship({
-  dict,
   invitation,
   onAccept,
   onBack,
@@ -63,7 +62,6 @@ export function InvitationRelationship({
           />
         </div>
         <RelationshipSelect
-          dict={dict}
           onChange={(value) => {
             setRelationship(value);
           }}
@@ -75,7 +73,7 @@ export function InvitationRelationship({
           className="h-[64px] w-full rounded-full bg-[#94CBFF] text-white disabled:bg-[#B8DCFF]"
           onClick={handleAccept}
         >
-          {dict.complete}
+          {t`complete`}
         </button>
       </div>
     </div>

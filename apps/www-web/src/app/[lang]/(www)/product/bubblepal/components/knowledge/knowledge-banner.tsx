@@ -1,10 +1,10 @@
-import { ProductKnowledgeDesktop } from "./knowledge-desktop";
+import { ProductKnowledge } from "./knowledge-desktop";
 import { ProductKnowledgeMobile } from "./knowledge-mobile";
 
-export function ProductKnowledgeBanner({ dict }: { dict: any }) {
+export function ProductKnowledgeBanner() {
   return (
     <>
-      <ProductKnowledgeDesktop dict={dict} />
+      <ProductKnowledge />
       <ProductKnowledgeMobile />
     </>
   );

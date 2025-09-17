@@ -14,14 +14,12 @@ interface AreaCodeSelectProps {
   optionClassName?: string;
   placeholder?: string;
   regions: Region[];
-  dict: any;
 }
 
 export function AreaCodeSelect({
   onChange,
   className,
   regions,
-  dict,
 }: AreaCodeSelectProps) {
   const [selected, setSelected] = useState<string | null>(null);
   const { lang } = useParams();
@@ -29,7 +27,8 @@ export function AreaCodeSelect({
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
-    const defaultCode = query.get("code") || (lang === LANGUAGES.ZH ? "CN" : "US");
+    const defaultCode =
+      query.get("code") || (lang === LANGUAGES.ZH ? "CN" : "US");
 
     const defaultRegion = regions.find((region) => region.code === defaultCode);
     if (defaultRegion) {
@@ -49,7 +48,6 @@ export function AreaCodeSelect({
   if (showAreaSelector) {
     return (
       <AreaSelector
-        dict={dict}
         lang={lang as string}
         onChange={(region) => {
           selectRegion(region);

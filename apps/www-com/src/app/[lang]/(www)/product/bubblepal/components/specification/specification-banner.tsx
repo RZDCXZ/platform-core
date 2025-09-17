@@ -1,11 +1,11 @@
 import { ProductSpecificationDesktop } from "./specification-desktop";
 import { ProductSpecificationMobile } from "./specification-mobile";
 
-export function ProductSpecificationBanner({ dict }: { dict: any }) {
+export function ProductSpecificationBanner() {
   return (
     <>
-      <ProductSpecificationDesktop dict={dict} />
-      <ProductSpecificationMobile dict={dict} />
+      <ProductSpecificationDesktop />
+      <ProductSpecificationMobile />
     </>
   );
 }

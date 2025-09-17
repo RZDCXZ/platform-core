@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import { t } from "@lingui/core/macro";
+import { useState } from "react";
 import { deleteMeAction, logoutAction } from "src/app/[lang]/(palapp)/actions";
 
 interface DeleteMeProps {
-  dict: any;
   token: string;
   sessionKey: string;
   myInfo: any;
@@ -11,7 +11,6 @@ interface DeleteMeProps {
 }
 
 export function DeleteMe({
-  dict,
   token,
   sessionKey,
   myInfo,
@@ -80,9 +79,9 @@ export function DeleteMe({
 
   return (
     <div className="mx-auto mt-[140px] max-w-[320px] text-[16px] leading-6">
-      <p>{dict.hi},</p>
+      <p>{t`hi`},</p>
       <p>
-        {dict.user}: {name}
+        {t`user`}: {name}
         {name ? `(${account})` : account}
       </p>
       <button
@@ -90,13 +89,13 @@ export function DeleteMe({
         disabled={pending}
         onClick={handleDeleteMe}
       >
-        {dict["Delete my account"]}
+        {t`Delete my account`}
       </button>
       <button
         className="fixed right-[24px] top-[24px] block h-[42px] px-2 text-[#15bffb]"
         onClick={handleLogout}
       >
-        {dict.logout}
+        {t`logout`}
       </button>
     </div>
   );

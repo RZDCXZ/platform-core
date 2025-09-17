@@ -1,6 +1,7 @@
 "use client";
 
 import { XMarkIcon } from "@heroicons/react/20/solid";
+import { t } from "@lingui/core/macro";
 import React from "react";
 import { useForm } from "react-hook-form";
 import {
@@ -23,16 +24,11 @@ interface Inputs {
 }
 
 interface PhoneLoginFormProps {
-  dict: any;
   regions: Region[];
   onLogin: (data: LoginData) => void;
 }
 
-export function PhoneLoginForm({
-  dict,
-  regions,
-  onLogin,
-}: PhoneLoginFormProps) {
+export function PhoneLoginForm({ regions, onLogin }: PhoneLoginFormProps) {
   const { captchaTimer, startTimer } = useCaptcha();
   const {
     register,
@@ -58,10 +54,9 @@ export function PhoneLoginForm({
 
     if (res.error) {
       setError("code", {
-        message: dict["wrong captcha"],
+        message: t`wrong captcha`,
       });
     } else {
-
       onLogin(res.data!);
     }
   };
@@ -95,7 +90,6 @@ export function PhoneLoginForm({
         <div className="flex h-[60px] w-full items-center rounded-[8px] border border-[#D4D4D4] px-3">
           <AreaCodeSelect
             className="outline-hidden focus:outline-hidden grow-0 focus:ring-0"
-            dict={dict}
             onChange={(code) => {
               if (code) {
                 setValue("dialingPrefix", code);
@@ -109,10 +103,10 @@ export function PhoneLoginForm({
           <div className="flex grow items-center justify-between">
             <input
               className="outline-hidden focus:outline-hidden w-3 grow border-0 placeholder:text-[#D0D0D1] focus:ring-0"
-              placeholder={dict["enter phone"]}
+              placeholder={t`enter phone`}
               {...register("phone", {
-                required: { value: true, message: dict["enter phone"] },
-                pattern: { value: /^[0-9]+$/i, message: dict["invalid phone"] },
+                required: { value: true, message: t`enter phone` },
+                pattern: { value: /^[0-9]+$/i, message: t`invalid phone` },
               })}
             />
 
@@ -136,9 +130,9 @@ export function PhoneLoginForm({
         <div className="mt-[8px] flex h-[60px] w-full items-center justify-between rounded-[8px] border border-[#D4D4D4] px-3">
           <input
             className="outline-hidden focus:outline-hidden h-full w-3 grow border-0 pl-0 placeholder:text-[#D0D0D1] focus:ring-0"
-            placeholder={dict["enter captcha"]}
+            placeholder={t`enter captcha`}
             {...register("code", {
-              required: { value: true, message: dict["enter captcha"] },
+              required: { value: true, message: t`enter captcha` },
             })}
           />
           <button
@@ -146,10 +140,7 @@ export function PhoneLoginForm({
             disabled={captchaTimer > 0 || !watch("phone")}
             onClick={createCaptcha}
           >
-            {captchaTimer > 0
-              ?
-                captchaTimer + dict["retry in"]
-              : dict["send captcha"]}
+            {captchaTimer > 0 ? captchaTimer + t`retry in` : t`send captcha`}
           </button>
         </div>
         {errors.code && dirtyFields.code ? (
@@ -162,7 +153,7 @@ export function PhoneLoginForm({
         className="mt-[16px] h-[64px] w-full rounded-full bg-[#94CBFF] text-white disabled:bg-[#B8DCFF]"
         disabled={!isValid}
         type="submit"
-        value={dict.login}
+        value={t`login`}
       />
     </form>
   );

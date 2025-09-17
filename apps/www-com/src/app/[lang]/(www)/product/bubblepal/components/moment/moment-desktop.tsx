@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@lingui/core/macro";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
@@ -7,7 +8,7 @@ import MouseMoveImageContainer from "src/components/mouse-move-image-container";
 import { useWindowSizeContext } from "src/contexts";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 
-export function ProductMomentDesktop({ dict }: { dict: any }) {
+export function ProductMoment() {
   const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(870);
@@ -75,7 +76,7 @@ export function ProductMomentDesktop({ dict }: { dict: any }) {
                 />
               </div>
               <pre className="font-poppins text-[24px] font-light text-black">
-                {dict["Product Moment desc"]}
+                {t`Product Moment desc`}
               </pre>
             </>
           ) : (
@@ -118,7 +119,7 @@ export function ProductMomentDesktop({ dict }: { dict: any }) {
               </div>
               <div className="h-4" />
               <pre className="font-poppins text-[16px] font-light text-black">
-                {dict["Product Moment desc"]}
+                {t`Product Moment desc`}
               </pre>
             </>
           )}

@@ -1,12 +1,9 @@
 "use client";
 
+import { t } from "@lingui/core/macro";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 
-interface ComponentProps {
-  dict: any;
-}
-
-export function SupportTitleWithDesktop({ dict }: ComponentProps) {
+export function SupportTitleWithDesktop() {
   const lang = useLang();
   return (
     <div className="flex w-full flex-col items-center justify-start overflow-hidden bg-white">
@@ -16,7 +13,7 @@ export function SupportTitleWithDesktop({ dict }: ComponentProps) {
           className={`animate__animated animate__fadeInUp font-bold leading-[1.8em] text-black ${lang === LANGUAGES.EN ? "text-[2.5em]" : "text-[2em]"}`}
           style={{ animationDelay: "500ms" }}
         >
-          {dict["Support Title"]}
+          {t`Support Title`}
         </div>
       </div>
     </div>

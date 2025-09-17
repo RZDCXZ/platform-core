@@ -1,7 +1,8 @@
 "use client";
 
+import { t } from "@lingui/core/macro";
 import Image from "next/image";
-import React, { useState } from "react";
+import { useState } from "react";
 
 import { EmailLoginForm } from "./email";
 import { PhoneLoginForm } from "./phone";
@@ -17,14 +18,12 @@ const switchIcons = {
 type LoginFormMode = "phone" | "email";
 
 interface PalappLoginProps {
-  dict: any;
   initialMode?: LoginFormMode;
   onLogin: (data: LoginData) => void;
   regions: Region[];
 }
 
 export function PalappLogin({
-  dict,
   initialMode = "email",
   onLogin,
   regions,
@@ -39,13 +38,13 @@ export function PalappLogin({
   return (
     <div className="mt-[32px]">
       {mode === "phone" && (
-        <PhoneLoginForm dict={dict} onLogin={onLogin} regions={regions} />
+        <PhoneLoginForm onLogin={onLogin} regions={regions} />
       )}
-      {mode === "email" && <EmailLoginForm dict={dict} onLogin={onLogin} />}
+      {mode === "email" && <EmailLoginForm onLogin={onLogin} />}
 
       <section className="mt-[24px] w-full">
         <p className="flex flex-row items-center gap-x-[10px] text-[13px] leading-[18px] before:h-px before:grow before:bg-[#D4D4D4] after:h-px after:grow after:bg-[#D4D4D4]">
-          {dict["or login with"]}
+          {t`or login with`}
         </p>
         <button
           className="mx-auto mt-[16px] flex size-[52px] items-center justify-center rounded-full bg-[#F5F6F8]"

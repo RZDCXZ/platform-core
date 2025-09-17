@@ -1,17 +1,17 @@
+import { t } from "@lingui/core/macro";
 import {
-  ProductKnowledgeBanner,
-  ProductHeroBanner,
-  ProductConversationBanner,
   ProductCharacterBanner,
+  ProductConversationBanner,
+  ProductHeroBanner,
+  ProductKnowledgeBanner,
   ProductMomentBanner,
-  ProductStoryBanner,
   ProductProgressBanner,
   ProductSafetyBanner,
   ProductSpecificationBanner,
+  ProductStoryBanner,
 } from "src/app/[lang]/(www)/product/bubblepal/components";
 import { Header } from "src/components/header";
 import ShopNowButton from "src/components/shop-now";
-import { getDictionary } from "src/dictionaries";
 
 import { getBubblepalContent } from "src/features/product/bubblepal";
 import type { Metadata } from "next";
@@ -25,16 +25,10 @@ interface ComponentProps {
   }>;
 }
 
-export async function generateMetadata(props: {
-  params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
-  const params = await props.params;
-  const { lang } = params;
-  const dict = await getDictionary(lang);
-
+export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: dict["Product Page Title"],
-    description: dict["Product Page Description"],
+    title: t`Product Page Title`,
+    description: t`Product Page Description`,
   };
 }
 
@@ -45,8 +39,6 @@ export default async function Page(props: ComponentProps) {
   const { lang } = params;
   const isPreview = searchParams.preview !== undefined;
   const status = isPreview ? "DRAFT" : "PUBLISHED";
-
-  const dict = await getDictionary(lang);
 
   const bubblepalContent = await getBubblepalContent(lang, status);
 
@@ -60,17 +52,17 @@ export default async function Page(props: ComponentProps) {
 
       <ProductCharacterBanner />
 
-      <ProductKnowledgeBanner dict={dict} />
+      <ProductKnowledgeBanner />
 
-      <ProductStoryBanner dict={dict} />
+      <ProductStoryBanner />
 
-      <ProductMomentBanner dict={dict} />
+      <ProductMomentBanner />
 
-      <ProductProgressBanner dict={dict} />
+      <ProductProgressBanner />
 
-      <ProductSafetyBanner dict={dict} />
+      <ProductSafetyBanner />
 
-      <ProductSpecificationBanner dict={dict} />
+      <ProductSpecificationBanner />
 
       <ShopNowButton />
     </div>

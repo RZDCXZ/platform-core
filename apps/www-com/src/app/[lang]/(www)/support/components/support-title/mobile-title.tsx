@@ -1,8 +1,6 @@
-interface ComponentProps {
-  dict: any;
-}
+import { t } from "@lingui/core/macro";
 
-export function SupportTitleWithMobile({ dict }: ComponentProps) {
+export function SupportTitleWithMobile() {
   return (
     <div className="flex w-full flex-col items-center justify-start overflow-hidden bg-white">
       <div className="h-[80px]" />
@@ -11,7 +9,7 @@ export function SupportTitleWithMobile({ dict }: ComponentProps) {
           className="animate__animated animate__fadeInUp w-2/3 text-center text-[1.6em] font-bold leading-[1.25em] text-black"
           style={{ animationDelay: "500ms" }}
         >
-          {dict["Support Title Mobile"]}
+          {t`Support Title Mobile`}
         </div>
       </div>
       <div className="h-5" />

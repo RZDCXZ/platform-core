@@ -1,7 +1,6 @@
 import dayjs from "dayjs";
 import { InvitationInvalid } from "src/components/palapp/invitation-invalid";
 import { Invitation } from "src/components/palapp/invitation-page";
-import { getDictionary } from "src/dictionaries";
 import { getRegionsData } from "src/features/auth";
 import {
   acceptInviteVdFamilyMember,
@@ -29,9 +28,8 @@ const getInvitation = async (id: string): Promise<PalAppInvitation | null> => {
 export default async function InvitationPage(props: ComponentProps) {
   const params = await props.params;
 
-  const { lang, id } = params;
+  const { id } = params;
 
-  const dict = await getDictionary(lang);
   const invitation = await getInvitation(id);
 
   const handleAccept = async (
@@ -52,7 +50,7 @@ export default async function InvitationPage(props: ComponentProps) {
     invitation.status !== InvitationStatus.PENDING ||
     dayjs(invitation.expireAt) <= dayjs()
   ) {
-    return <InvitationInvalid dict={dict} />;
+    return <InvitationInvalid />;
   }
 
   const regions = await getRegionsData();
@@ -60,7 +58,6 @@ export default async function InvitationPage(props: ComponentProps) {
   return (
     <div className="h-full w-full max-w-[480px] p-6">
       <Invitation
-        dict={dict}
         invitation={invitation}
         onAccept={handleAccept}
         regions={regions}

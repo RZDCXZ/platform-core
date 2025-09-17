@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@lingui/core/macro";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
@@ -9,14 +10,11 @@ import { LANGUAGES, useLang } from "src/lib/i18n";
 import { ContextGrid, WaveButton } from "./animations";
 import styles from "./story.module.css";
 
-interface ComponentProps {
-  dict: any;
-}
 const delay = (ms: number) =>
   new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
-export function ProductStoryDesktop({ dict }: ComponentProps) {
+export function ProductStory() {
   const lang = useLang();
   const [tab1, setTab1] = useState(false);
   const [tab2, setTab2] = useState(false);
@@ -227,7 +225,7 @@ export function ProductStoryDesktop({ dict }: ComponentProps) {
           >
             <ContextGrid
               className={`absolute left-16 top-[62px] text-[24px] leading-[32px] ${lang === LANGUAGES.EN ? "font-loveya" : "font-kaisei left-12"}`}
-              context={dict["Product Stories Dialog 1"]}
+              context={t`Product Stories Dialog 1`}
               isMoving={moving1}
             />
           </div>
@@ -241,7 +239,7 @@ export function ProductStoryDesktop({ dict }: ComponentProps) {
           >
             <ContextGrid
               className={`absolute ${lang === LANGUAGES.ZH ? "left-[120px] top-[42px]" : "left-[120px] top-[34px]"} text-[24px] leading-[32px] ${lang === LANGUAGES.EN ? "font-loveya" : "font-kaisei"}`}
-              context={dict["Product Stories Dialog 2"]}
+              context={t`Product Stories Dialog 2`}
               isMoving={moving2}
             />
           </div>
@@ -255,7 +253,7 @@ export function ProductStoryDesktop({ dict }: ComponentProps) {
           >
             <ContextGrid
               className={`absolute left-10 ${lang === LANGUAGES.ZH ? "left-14 top-[40px]" : "top-8"} text-[24px] leading-[32px] ${lang === LANGUAGES.EN ? "font-loveya" : "font-kaisei"}`}
-              context={dict["Product Stories Dialog 3"]}
+              context={t`Product Stories Dialog 3`}
               isMoving={moving3}
             />
           </div>

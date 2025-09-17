@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
+import { t } from "@lingui/core/macro";
 import { cloneDeep, groupBy, orderBy } from "lodash";
 import React, { useEffect, useState } from "react";
 
@@ -10,16 +11,10 @@ import type { Region } from "src/features/auth";
 interface ComponentProps {
   regions: Region[];
   lang: string;
-  dict: any;
   onChange: (region?: Region) => void;
 }
 
-export function AreaSelector({
-  regions,
-  lang,
-  dict,
-  onChange,
-}: ComponentProps) {
+export function AreaSelector({ regions, lang, onChange }: ComponentProps) {
   const [regionGroups, setRegionGroups] = useState<Record<string, Region[]>>(
     {},
   );
@@ -63,7 +58,7 @@ export function AreaSelector({
             }}
           />
         </div>
-        <div className="grow text-center">{dict["Select area code"]}</div>
+        <div className="grow text-center">{t`Select area code`}</div>
         <div />
       </div>
       <div className="mt-4 flex h-[48px] items-center rounded-full border border-[#D4D4D4] px-4 py-2">
@@ -73,7 +68,7 @@ export function AreaSelector({
           onChange={(e) => {
             setSearch(e.target.value);
           }}
-          placeholder={dict.Search}
+          placeholder={t`Search`}
           type="text"
         />
       </div>

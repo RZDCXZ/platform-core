@@ -8,7 +8,7 @@ import MagicWords from "src/components/magic-words";
 import { type HomeComment } from "src/features/home";
 import useOnScreen from "src/hooks/use-on-screen";
 
-import { useLang, LANGUAGES } from "src/lib/i18n";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { useDotButton } from "./embla-carousel-dot-buttons";
 
 function CommentCardWithMobile({
@@ -158,7 +158,6 @@ export function HomeCommentMobile({ comments }: HomeCommentMobileProps) {
             >
               {comments
                 ? comments.map((item, index) =>
-                    // const userTitle = dict[`Home comment banner user type ${item.type}`];
                     CommentCardWithMobile({
                       type: item.type,
                       name: item.name,

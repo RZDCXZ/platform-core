@@ -4,24 +4,14 @@ import { SupportContentWithMobile } from "./mobile-content";
 
 interface ComponentProps {
   lang: string;
-  dict: any;
   supportContent?: FaqSection[];
 }
 
-export function SupportContentBanner({
-  dict,
-  supportContent,
-}: ComponentProps) {
+export function SupportContentBanner({ supportContent }: ComponentProps) {
   return (
     <>
-      <SupportContentWithDesktop
-        dict={dict}
-        supportContent={supportContent}
-      />
-      <SupportContentWithMobile
-        dict={dict}
-        supportContent={supportContent}
-      />
+      <SupportContentWithDesktop supportContent={supportContent} />
+      <SupportContentWithMobile supportContent={supportContent} />
     </>
   );
 }

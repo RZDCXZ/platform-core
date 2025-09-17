@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@lingui/core/macro";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
@@ -7,7 +8,7 @@ import MouseMoveImageContainer from "src/components/mouse-move-image-container";
 import { useWindowSizeContext } from "src/contexts";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 
-export function ProductKnowledgeDesktop({ dict }: { dict: any }) {
+export function ProductKnowledgeDesktop() {
   const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(870);
@@ -92,11 +93,11 @@ export function ProductKnowledgeDesktop({ dict }: { dict: any }) {
             )}
             {lang === LANGUAGES.ZH ? (
               <span className="font-poppins mt-[17px] text-2xl font-light leading-9 text-white">
-                {dict["Product Knowledge desc"]}
+                {t`Product Knowledge desc`}
               </span>
             ) : (
               <pre className="font-poppins mt-[17px] text-2xl font-light leading-9 text-white">
-                {dict["Product Knowledge desc"]}
+                {t`Product Knowledge desc`}
               </pre>
             )}
           </div>

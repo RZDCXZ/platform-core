@@ -4,7 +4,6 @@ import { WebsiteContentStatus } from "./type";
 
 export const getFaqContent = async (
   lang: string,
-  dict: any,
   status: WebsiteContentStatus = "PUBLISHED",
 ) => {
   try {
@@ -17,7 +16,7 @@ export const getFaqContent = async (
       throw new Error("Failed to get faq data");
     }
 
-    return toFaqPage(res.data, dict);
+    return toFaqPage(res.data);
   } catch (error) {
     return null;
   }

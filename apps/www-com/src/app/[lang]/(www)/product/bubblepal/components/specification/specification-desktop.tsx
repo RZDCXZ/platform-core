@@ -1,15 +1,12 @@
 "use client";
 
+import { t } from "@lingui/core/macro";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useWindowSizeContext } from "src/contexts";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 
-interface ComponentProps {
-  dict: any;
-}
-
-export function ProductSpecificationDesktop({ dict }: ComponentProps) {
+export function ProductSpecificationDesktop() {
   const lang = useLang();
   const { scale } = useWindowSizeContext();
 
@@ -38,7 +35,7 @@ export function ProductSpecificationDesktop({ dict }: ComponentProps) {
         <div className="h-3 shrink-0" />
 
         <span className="text-[24px] font-normal leading-9">
-          {dict["Product Specification subtitle"]}
+          {t`Product Specification subtitle`}
         </span>
 
         <div className="h-12 shrink-0" />
@@ -75,14 +72,16 @@ export function ProductSpecificationDesktop({ dict }: ComponentProps) {
           className={`table-fixed ${lang === LANGUAGES.EN ? "w-[872px]" : "w-[634px]"}`}
         >
           <colgroup>
-            <col className={lang === LANGUAGES.EN ? "w-[240px]" : "w-[138px]"} />
+            <col
+              className={lang === LANGUAGES.EN ? "w-[240px]" : "w-[138px]"}
+            />
             <col />
           </colgroup>
           <tbody>
             <tr className="h-12 bg-[#F5F6F8]">
               <td className="text-base font-bold leading-[48px]">
                 <span className="pl-6">
-                  {dict["Product Specification Product Size"]}
+                  {t`Product Specification Product Size`}
                 </span>
               </td>
               <td className="text-base font-light leading-[48px]">
@@ -92,7 +91,7 @@ export function ProductSpecificationDesktop({ dict }: ComponentProps) {
             <tr className="h-12 bg-white">
               <td className="text-base font-bold leading-[48px]">
                 <span className="pl-6">
-                  {dict["Product Specification Package Size"]}
+                  {t`Product Specification Package Size`}
                 </span>
               </td>
               <td className="text-base font-light leading-[48px]">
@@ -102,59 +101,53 @@ export function ProductSpecificationDesktop({ dict }: ComponentProps) {
             <tr className="h-12 bg-[#F5F6F8]">
               <td className="text-base font-bold leading-[48px]">
                 <span className="pl-6">
-                  {dict["Product Specification Product Materials"]}
+                  {t`Product Specification Product Materials`}
                 </span>
               </td>
               <td className="text-base font-light leading-[48px]">
                 <span>
-                  {dict["Product Specification Product Materials content"]}
+                  {t`Product Specification Product Materials content`}
                 </span>
               </td>
             </tr>
             <tr className="h-12 bg-white">
               <td className="text-base font-bold leading-[48px]">
                 <span className="pl-6">
-                  {dict["Product Specification Package Materials"]}
+                  {t`Product Specification Package Materials`}
                 </span>
               </td>
               <td className="text-base font-light leading-[48px]">
                 <span>
-                  {dict["Product Specification Package Materials content"]}
+                  {t`Product Specification Package Materials content`}
                 </span>
               </td>
             </tr>
             <tr className="h-12 bg-[#F5F6F8]">
               <td className="text-base font-bold leading-[48px]">
                 <span className="pl-6">
-                  {dict["Product Specification Product weight"]}
+                  {t`Product Specification Product weight`}
                 </span>
               </td>
               <td className="text-base font-light leading-[48px]">
-                <span>
-                  {dict["Product Specification Product weight content"]}
-                </span>
+                <span>{t`Product Specification Product weight content`}</span>
               </td>
             </tr>
             <tr className="h-12 bg-white">
               <td className="text-base font-bold leading-[48px]">
-                <span className="pl-6">
-                  {dict["Product Specification Battery"]}
-                </span>
+                <span className="pl-6">{t`Product Specification Battery`}</span>
               </td>
               <td className="text-base font-light leading-[48px]">
-                <span>{dict["Product Specification Battery content"]}</span>
+                <span>{t`Product Specification Battery content`}</span>
               </td>
             </tr>
             <tr className="h-12 bg-[#F5F6F8]">
               <td className="text-base font-bold leading-[48px]">
                 <span className="pl-6">
-                  {dict["Product Specification Standby Time"]}
+                  {t`Product Specification Standby Time`}
                 </span>
               </td>
               <td className="text-base font-light leading-[48px]">
-                <span>
-                  {dict["Product Specification Standby Time content"]}
-                </span>
+                <span>{t`Product Specification Standby Time content`}</span>
               </td>
             </tr>
             <tr className="bg-white">
@@ -182,66 +175,54 @@ export function ProductSpecificationDesktop({ dict }: ComponentProps) {
             <tr className="h-12 bg-[#F5F6F8]">
               <td className="text-base font-bold leading-[48px]">
                 <span className="pl-6">
-                  {dict["Product Specification Connection environment"]}
+                  {t`Product Specification Connection environment`}
                 </span>
               </td>
               <td className="text-base font-light leading-[48px]">
                 <span>
-                  {dict["Product Specification Connection environment content"]}
+                  {t`Product Specification Connection environment content`}
                 </span>
               </td>
             </tr>
             <tr className="h-12 bg-white align-top">
               <td className="text-base font-bold leading-[48px]">
                 <div className="pl-6">
-                  {dict["Product Specification Operating environment"]}
+                  {t`Product Specification Operating environment`}
                 </div>
               </td>
               <td className="text-sm font-light leading-[28px]">
                 <div className="h-2" />
                 <div>
                   <span className="font-bold">
-                    {dict["Product Specification Operating temperature"]}:{" "}
+                    {t`Product Specification Operating temperature`}:{" "}
                   </span>
                   <span>
-                    {
-                      dict[
-                      "Product Specification Operating temperature content"
-                      ]
-                    }
+                    {t`Product Specification Operating temperature content`}
                   </span>
                 </div>
                 <div>
                   <span className="font-bold">
-                    {
-                      dict[
-                      "Product Specification Non-operating storage temperature"
-                      ]
-                    }
+                    {t`Product Specification Non-operating storage temperature`}
                     :{" "}
                   </span>
                   <span>
-                    {
-                      dict[
-                      "Product Specification Non-operating storage temperature content"
-                      ]
-                    }
+                    {t`Product Specification Non-operating storage temperature content`}
                   </span>
                 </div>
                 <div>
                   <span className="font-bold">
-                    {dict["Product Specification Relative humidity"]}:{" "}
+                    {t`Product Specification Relative humidity`}:{" "}
                   </span>
                   <span>
-                    {dict["Product Specification Relative humidity content"]}
+                    {t`Product Specification Relative humidity content`}
                   </span>
                 </div>
                 <div>
                   <span className="font-bold">
-                    {dict["Product Specification Operating altitude"]}:{" "}
+                    {t`Product Specification Operating altitude`}:{" "}
                   </span>
                   <span>
-                    {dict["Product Specification Operating altitude content"]}
+                    {t`Product Specification Operating altitude content`}
                   </span>
                 </div>
                 <div className="h-2" />
@@ -250,16 +231,12 @@ export function ProductSpecificationDesktop({ dict }: ComponentProps) {
             <tr className="h-12 bg-[#F5F6F8]">
               <td className="text-base font-bold leading-[48px]">
                 <span className="pl-6">
-                  {dict["Product Specification Contents of the package"]}
+                  {t`Product Specification Contents of the package`}
                 </span>
               </td>
               <td className="text-base font-light leading-[48px]">
                 <span>
-                  {
-                    dict[
-                    "Product Specification Contents of the package content"
-                    ]
-                  }
+                  {t`Product Specification Contents of the package content`}
                 </span>
               </td>
             </tr>

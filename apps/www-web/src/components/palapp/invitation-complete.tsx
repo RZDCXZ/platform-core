@@ -1,14 +1,13 @@
 "use client";
 
 import { ArrowLeftIcon, CheckIcon } from "@heroicons/react/20/solid";
-import React from "react";
+import { t } from "@lingui/core/macro";
 
 interface InvitationProps {
-  dict: any;
   onBack: () => void;
 }
 
-export function InvitationComplete({ dict, onBack }: InvitationProps) {
+export function InvitationComplete({ onBack }: InvitationProps) {
   return (
     <div>
       <div className="fixed top-[24px] h-[44px]" onClick={onBack}>
@@ -23,7 +22,7 @@ export function InvitationComplete({ dict, onBack }: InvitationProps) {
           </div>
         </div>
         <div className="flex w-full items-start justify-center text-[#D0D0D1]">
-          <div className="w-[100px] text-center">{dict["Completed!"]}</div>
+          <div className="w-[100px] text-center">{t`Completed!`}</div>
         </div>
       </div>
     </div>

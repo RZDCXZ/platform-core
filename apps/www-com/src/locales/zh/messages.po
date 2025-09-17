@@ -13,6 +13,11 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/components/palapp/invitation-page.tsx:63
+#: src/components/palapp/invitation-page.tsx:77
+msgid "'s"
+msgstr "的"
+
 #: src/components/contact-us-banner/contact-us-mobile/index.tsx:123
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:39
 msgid "(GMT+8) 周一至周五， 10:00-18:30"
@@ -22,6 +27,66 @@ msgstr "(GMT+8) 周一至周五， 10:00-18:30"
 #: src/components/contact-us-banner/contact-us-labels/index.tsx:37
 msgid "108 KENG LEE ROAD #03-01 KENG LEE VIEW SINGAPORE"
 msgstr "108 KENG LEE ROAD #03-01 KENG LEE VIEW SINGAPORE"
+
+#: src/app/[lang]/(palapp)/delete-account/complete.tsx:16
+msgid "Account deleted"
+msgstr "账号已注销成功"
+
+#: src/components/palapp/relationship-select.tsx:40
+msgid "Auntie"
+msgstr "阿姨"
+
+#: src/app/[lang]/(www)/application/components/tips.tsx:20
+msgid "autoDownloadTips"
+msgstr "是否打开链接下载 app？"
+
+#: src/components/palapp/relationship-select.tsx:55
+msgid "Brother"
+msgstr "兄弟"
+
+#: src/components/palapp/invitation-relationship.tsx:76
+msgid "complete"
+msgstr "完成"
+
+#: src/components/palapp/invitation-complete.tsx:25
+msgid "Completed!"
+msgstr "完成"
+
+#: src/components/palapp/relationship-select.tsx:25
+msgid "Dad"
+msgstr "爸爸"
+
+#: src/app/[lang]/(palapp)/delete-account/delete.tsx:92
+msgid "Delete my account"
+msgstr "删除我的账号"
+
+#: src/components/palapp/login/phone.tsx:133
+#: src/components/palapp/login/phone.tsx:135
+msgid "enter captcha"
+msgstr "请输入验证码"
+
+#: src/components/palapp/login/email.tsx:68
+#: src/components/palapp/login/email.tsx:70
+msgid "enter email"
+msgstr "请输入邮箱"
+
+#: src/components/palapp/login/email.tsx:97
+#: src/components/palapp/login/email.tsx:100
+msgid "enter password"
+msgstr "请输入密码"
+
+#: src/components/palapp/login/phone.tsx:106
+#: src/components/palapp/login/phone.tsx:108
+msgid "enter phone"
+msgstr "请输入手机号"
+
+#: src/components/palapp/relationship-select.tsx:35
+msgid "Gramdpa"
+msgstr "爷爷"
+
+#: src/components/palapp/relationship-select.tsx:30
+msgid "Grandma"
+msgstr "奶奶"
 
 #: src/app/[lang]/(www)/components/application/application-desktop.tsx:110
 msgid ""
@@ -39,6 +104,452 @@ msgstr ""
 #: src/app/[lang]/(www)/layout.tsx:24
 msgid "Haivivi 跃然创新 - 官方网站"
 msgstr "Haivivi 跃然创新 - 官方网站"
+
+#: src/app/[lang]/(palapp)/delete-account/delete.tsx:82
+msgid "hi"
+msgstr "您好"
+
+#: src/app/[lang]/(palapp)/layout.tsx:13
+msgid "Home Page Description"
+msgstr "Haivivi 跃然创新 - 官方网站"
+
+#: src/app/[lang]/(palapp)/layout.tsx:12
+msgid "Home Page Title"
+msgstr "Haivivi 跃然创新 - 官方网站"
+
+#: src/components/palapp/login/email.tsx:73
+msgid "invalid email"
+msgstr "无效的邮箱"
+
+#: src/components/palapp/login/phone.tsx:109
+msgid "invalid phone"
+msgstr "无效的手机号"
+
+#: src/components/palapp/invitation-page.tsx:70
+msgid "invites you to share"
+msgstr "邀请你分享"
+
+#: src/components/palapp/login/phone.tsx:156
+#: src/components/palapp/login/email.tsx:127
+msgid "login"
+msgstr "登录"
+
+#: src/app/[lang]/(palapp)/delete-account/delete.tsx:98
+msgid "logout"
+msgstr "退出登录"
+
+#: src/components/palapp/relationship-select.tsx:20
+msgid "Mom"
+msgstr "妈妈"
+
+#: src/components/palapp/invitation-invalid.tsx:11
+#: src/components/palapp/invitation-invalid.tsx:18
+msgid "Opps! Invitation has expired!"
+msgstr "邀请已过期"
+
+#: src/components/palapp/login/index.tsx:47
+msgid "or login with"
+msgstr "其他登录方式"
+
+#: src/components/palapp/relationship-select.tsx:60
+msgid "Others"
+msgstr "其他"
+
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:17
+msgid "Privacy Policy Page Description"
+msgstr "隐私政策 - Haivivi 跃然创新"
+
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:16
+msgid "Privacy Policy Page Title"
+msgstr "隐私政策 - Haivivi 跃然创新"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/knowledge/knowledge-desktop.tsx:96
+#: src/app/[lang]/(www)/product/bubblepal/components/knowledge/knowledge-desktop.tsx:100
+msgid "Product Knowledge desc"
+msgstr "BubblePal 可以解答你所有的为什么，做你身边的「超级百科」。"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/moment/moment-desktop.tsx:79
+#: src/app/[lang]/(www)/product/bubblepal/components/moment/moment-desktop.tsx:122
+msgid "Product Moment desc"
+msgstr "你的每个玩偶朋友，都拥有长期的仿生记忆能力，记得你的名字与喜好，和你们之间的点点滴滴。"
+
+#: src/app/[lang]/(www)/product/bubblepal/page.tsx:32
+msgid "Product Page Description"
+msgstr "BubblePal - AIGC 交互玩具 - Haivivi 跃然创新"
+
+#: src/app/[lang]/(www)/product/bubblepal/page.tsx:31
+msgid "Product Page Title"
+msgstr "BubblePal - AIGC 交互玩具 - Haivivi 跃然创新"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/progress/progress-desktop.tsx:75
+#: src/app/[lang]/(www)/product/bubblepal/components/progress/progress-desktop.tsx:79
+msgid "Product Progress desc 1"
+msgstr ""
+"通过应用程序，可以看到孩子的成长报\n"
+"告与成就勋章"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/progress/progress-desktop.tsx:86
+#: src/app/[lang]/(www)/product/bubblepal/components/progress/progress-desktop.tsx:90
+msgid "Product Progress desc 2"
+msgstr ""
+"实时的情绪“晴雨表”，当发生紧急事态\n"
+"时监护者可以及时发掘干预"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:66
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:90
+msgid "Product Safety desc"
+msgstr ""
+"产品的安全可靠是用户的基本权利，\n"
+"同时也是我们的一项核心价值观。\n"
+"因此，我们设计产品和服务的理念就是为用户提供安全的产品，\n"
+"并坚信这才是真正的创新。"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-mobile.tsx:99
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:73
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:97
+msgid "Product Safety link"
+msgstr "了解更多关于信息安全"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:48
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:85
+msgid "Product Safety title"
+msgstr "安全第一"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:109
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:137
+msgid "Product Specification Battery"
+msgstr "电池信息"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:112
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:140
+msgid "Product Specification Battery content"
+msgstr "内置锂离子电池"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:152
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:178
+msgid "Product Specification Connection environment"
+msgstr "连接环境"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:157
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:183
+msgid "Product Specification Connection environment content"
+msgstr "需要 2.4G 无线网络"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:218
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:234
+msgid "Product Specification Contents of the package"
+msgstr "包装内容"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:223
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:239
+msgid "Product Specification Contents of the package content"
+msgstr "Haivivi BubblePal、Type-C 充电连接线、使用手册"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:186
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:205
+msgid "Product Specification Non-operating storage temperature"
+msgstr "非工作存放温度"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:189
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:209
+msgid "Product Specification Non-operating storage temperature content"
+msgstr "-20°C 至 45°C (-4°F 至 113°F)"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:204
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:222
+msgid "Product Specification Operating altitude"
+msgstr "工作高度"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:207
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:225
+msgid "Product Specification Operating altitude content"
+msgstr "0 米至 3000 米 (0 英尺至 10000 英尺)"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:166
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:190
+msgid "Product Specification Operating environment"
+msgstr "操作环境"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:175
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:197
+msgid "Product Specification Operating temperature"
+msgstr "工作温度"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:178
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:200
+msgid "Product Specification Operating temperature content"
+msgstr "0°C 至 35°C (32°F 至 95°F)"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:88
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:116
+msgid "Product Specification Package Materials"
+msgstr "包装材质"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:93
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:121
+msgid "Product Specification Package Materials content"
+msgstr "100%可回收纸盒及可降解甘蔗渣纸塑"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:66
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:94
+msgid "Product Specification Package Size"
+msgstr "包装尺寸"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:76
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:104
+msgid "Product Specification Product Materials"
+msgstr "产品材质"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:81
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:109
+msgid "Product Specification Product Materials content"
+msgstr "经 FDA 认证的食品级硅胶 & ABS"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:56
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:84
+msgid "Product Specification Product Size"
+msgstr "产品尺寸"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:100
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:128
+msgid "Product Specification Product weight"
+msgstr "产品重量"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:104
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:132
+msgid "Product Specification Product weight content"
+msgstr "280g（含包装230g）"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:195
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:214
+msgid "Product Specification Relative humidity"
+msgstr "相对湿度"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:198
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:217
+msgid "Product Specification Relative humidity content"
+msgstr "非凝结状态下 5% 至 90%"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:118
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:146
+msgid "Product Specification Standby Time"
+msgstr "待机时间"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:122
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:150
+msgid "Product Specification Standby Time content"
+msgstr "4 天以上"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:38
+msgid "Product Specification subtitle"
+msgstr "智能 AI 陪伴玩具"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-mobile.tsx:214
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-desktop.tsx:228
+msgid "Product Stories Dialog 1"
+msgstr ""
+"哈尼，今晚我们可以创造一个\n"
+"宇宙探险的故事？"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-mobile.tsx:227
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-desktop.tsx:242
+msgid "Product Stories Dialog 2"
+msgstr ""
+"当然可以！\n"
+"在遥远的外太空，有一个被称为\n"
+"「星辰之谷」的神秘星球。"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-mobile.tsx:240
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-desktop.tsx:256
+msgid "Product Stories Dialog 3"
+msgstr ""
+"这个星球上有特殊的星光花，它们能在\n"
+"夜里，照亮整个星球。"
+
+#: src/components/palapp/login/phone.tsx:143
+msgid "retry in"
+msgstr "秒后重新获取"
+
+#: src/components/area-selector.tsx:71
+msgid "Search"
+msgstr "搜索"
+
+#: src/components/area-selector.tsx:61
+msgid "Select area code"
+msgstr "选择区号"
+
+#: src/components/palapp/login/phone.tsx:143
+msgid "send captcha"
+msgstr "获取验证码"
+
+#: src/components/palapp/relationship-select.tsx:50
+msgid "Sister"
+msgstr "姐妹"
+
+#: src/features/support/data.ts:11
+msgid "Support BubblePal content"
+msgstr "BubblePal 是一种采用人工智能技术设计的，专为儿童开发的智能对话设备。它能够通过语音识别、自然语言处理等技术与儿童进行互动对话，提供教育娱乐内容，帮助孩子学习新知识，发展语言能力，同时也能作为一种陪伴工具。"
+
+#: src/features/support/data.ts:10
+msgid "Support BubblePal title"
+msgstr "BubblePal 是什么？"
+
+#: src/features/support/data.ts:32
+msgid "Support Connect content"
+msgstr ""
+"家长下载 Haivivi Pal APP 后，根据引导注册账号，并添加新设备进行联网。\n"
+"Tips：\n"
+" · 在给 BubblePal 连接网络前确保 BubblePal 处于开机状态；\n"
+" · 确保操作联网的手机已连接至 WI-FI ；\n"
+" · Wi-Fi 频段需选择 2.4G。"
+
+#: src/features/support/data.ts:31
+msgid "Support Connect title"
+msgstr "如何给 BubblePal 连接 Wi-Fi？"
+
+#: src/features/support/data.ts:37
+msgid "Support Educational"
+msgstr "教育与娱乐内容"
+
+#: src/features/support/data.ts:71
+msgid "Support Exchange content"
+msgstr "自产品签收之日起，若产品塑封膜未拆、产品未激活使用，可支持7天无理由退换货，30天内质量问题支持免费换新。超出30天未超过一年的，产品若出现质量问题，可提供以换代修服务；超出一年的，产品若出现质量问题，可提供自费维修服务。"
+
+#: src/features/support/data.ts:70
+msgid "Support Exchange title"
+msgstr "关于退换货的政策是什么？"
+
+#: src/app/[lang]/(www)/support/components/support-content/desktop-content.tsx:95
+msgid "Support faqs"
+msgstr "常见问题解答"
+
+#: src/features/support/data.ts:41
+msgid "Support Interactions content"
+msgstr "小朋友可以与 BubblePal 谈论任何 ta 想要谈论的话题，可以是关于科学、地理、历史或是任何的话题。小朋友也可以和 BubblePal 分享每天的趣事和他们的心情。BubblePal 也可以给小朋友讲故事，当然，小朋友也可以和 BubblePal 一起创作充满想象力的故事。"
+
+#: src/features/support/data.ts:40
+msgid "Support Interactions title"
+msgstr "小朋友可以和 BubblePal 产生哪些互动？"
+
+#: src/features/support/data.ts:54
+msgid "Support Maintenance content"
+msgstr "当你的 BubblePal 需要清洁的时候，请用微湿的毛巾擦拭设备表面。切勿将其放置在水中或用水冲洗。"
+
+#: src/features/support/data.ts:53
+msgid "Support Maintenance title"
+msgstr "BubblePal 的维护和清洁建议。"
+
+#: src/features/support/data.ts:45
+msgid "Support Multilingual content"
+msgstr "BubblePal 支持多语言互动，小朋友可以用正在学习的第二语言与它对话"
+
+#: src/features/support/data.ts:44
+msgid "Support Multilingual title"
+msgstr "BubblePal 是否支持多语言内容？"
+
+#: src/features/support/data.ts:28
+msgid "Support Operations content"
+msgstr "BubblePal 正面是一个可以发光的泡泡钮，小朋友只需要长按它，就可以开始和它说话，松开后，BubblePal 就会收到小朋友的奇思妙想，并且做出回应。"
+
+#: src/features/support/data.ts:27
+msgid "Support Operations title"
+msgstr "BubblePal 的基本操作？"
+
+#: src/app/[lang]/(www)/support/page.tsx:19
+msgid "Support Page Description"
+msgstr "支持中心 - Haivivi 跃然创新"
+
+#: src/app/[lang]/(www)/support/page.tsx:18
+msgid "Support Page Title"
+msgstr "支持中心 - Haivivi 跃然创新"
+
+#: src/features/support/data.ts:7
+msgid "Support Product Overview"
+msgstr "产品概述"
+
+#: src/features/support/data.ts:63
+msgid "Support Purchase"
+msgstr "购买与退换"
+
+#: src/features/support/data.ts:67
+msgid "Support Purchase content"
+msgstr "你可以在天猫、抖音、有赞、小红书搜索 Haivivi 进行购买。"
+
+#: src/features/support/data.ts:66
+msgid "Support Purchase title"
+msgstr "如何购买 BubblePal？"
+
+#: src/features/support/data.ts:58
+msgid "Support Service content"
+msgstr "你可以通过购买渠道联系客服，或者发送邮件到我们的售后邮箱 fuwu@haivivi.com"
+
+#: src/features/support/data.ts:57
+msgid "Support Service title"
+msgstr "如何获得官方的技术支持或客服帮助？"
+
+#: src/features/support/data.ts:24
+msgid "Support Start Using content"
+msgstr "将 BubblePal 挂在小朋友选择的玩偶上，长按产品背部的开机键，根据 Haivivi Pal APP 引导为 BubblePal 连接网络。连接成功后，小朋友就可以开始与 BubblePal 开始互动了。"
+
+#: src/features/support/data.ts:23
+msgid "Support Start Using title"
+msgstr "如何开始使用 BubblePal ？"
+
+#: src/features/support/data.ts:15
+msgid "Support Suitable content"
+msgstr "BubblePal 适合3-8岁的儿童使用，当然，作为一个童心未泯的大朋友，也欢迎体验BubblePal。"
+
+#: src/features/support/data.ts:14
+msgid "Support Suitable title"
+msgstr "BubblePal 适合哪个年龄段的儿童使用？"
+
+#: src/features/support/data.ts:50
+msgid "Support Technical"
+msgstr "技术支持与维护"
+
+#: src/app/[lang]/(www)/support/components/support-title/desktop-title.tsx:16
+msgid "Support Title"
+msgstr "支持中心"
+
+#: src/app/[lang]/(www)/support/components/support-title/mobile-title.tsx:12
+msgid "Support Title Mobile"
+msgstr "支持中心"
+
+#: src/features/support/data.ts:20
+msgid "Support Usage"
+msgstr "使用与设置"
+
+#: src/features/support/data.ts:75
+msgid "Support Warranty content"
+msgstr "自产品签收之日起计算一年。"
+
+#: src/features/support/data.ts:74
+msgid "Support Warranty title"
+msgstr "产品保修期是多久？"
+
+#: src/components/palapp/relationship-select.tsx:45
+msgid "Uncle"
+msgstr "叔叔"
+
+#: src/app/[lang]/(palapp)/delete-account/delete.tsx:84
+msgid "user"
+msgstr "用户"
+
+#: src/app/[lang]/(www)/user-agreement/page.tsx:16
+msgid "User Agreement Page Description"
+msgstr "用户协议 - Haivivi 跃然创新"
+
+#: src/app/[lang]/(www)/user-agreement/page.tsx:15
+msgid "User Agreement Page Title"
+msgstr "用户协议 - Haivivi 跃然创新"
+
+#: src/components/palapp/login/phone.tsx:57
+msgid "wrong captcha"
+msgstr "验证码错误"
+
+#: src/components/palapp/login/email.tsx:52
+msgid "wrong email or password"
+msgstr "邮箱或密码错误"
 
 #: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:44
 #: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:52
@@ -86,8 +597,8 @@ msgstr ""
 msgid "关于我们"
 msgstr "关于我们"
 
-#: src/app/[lang]/(www)/about-us/page.tsx:25
-#: src/app/[lang]/(www)/about-us/page.tsx:26
+#: src/app/[lang]/(www)/about-us/page.tsx:28
+#: src/app/[lang]/(www)/about-us/page.tsx:29
 msgid "关于我们 - Haivivi 跃然创新"
 msgstr "关于我们 - Haivivi 跃然创新"
 
@@ -167,8 +678,8 @@ msgstr "对话报告"
 msgid "应用下载"
 msgstr "应用下载"
 
-#: src/app/[lang]/(www)/application/page.tsx:24
-#: src/app/[lang]/(www)/application/page.tsx:25
+#: src/app/[lang]/(www)/application/page.tsx:27
+#: src/app/[lang]/(www)/application/page.tsx:28
 msgid "应用下载 - Haivivi 跃然创新"
 msgstr "应用下载 - Haivivi 跃然创新"
 

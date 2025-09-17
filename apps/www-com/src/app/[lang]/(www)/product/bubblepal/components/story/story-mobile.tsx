@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@lingui/core/macro";
 import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
@@ -7,15 +8,12 @@ import { useWindowSizeContext } from "src/contexts";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 import { ContextGrid, WaveButton } from "./animations";
 
-interface ComponentProps {
-  dict: any;
-}
 const delay = (ms: number) =>
   new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
 
-export function ProductStoryMobile({ dict }: ComponentProps) {
+export function ProductStoryMobile() {
   const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(732);
@@ -213,7 +211,7 @@ export function ProductStoryMobile({ dict }: ComponentProps) {
               context={
                 lang === LANGUAGES.EN
                   ? "Can we tell a story\nabout space exploration\ntonight?"
-                  : dict["Product Stories Dialog 1"]
+                  : t`Product Stories Dialog 1`
               }
               isMoving={moving1}
             />
@@ -226,7 +224,7 @@ export function ProductStoryMobile({ dict }: ComponentProps) {
               context={
                 lang === LANGUAGES.EN
                   ? 'Of course!\nIn the far outer space,\nthere is a mysterious planet\ncalled the "Valley of Stars".'
-                  : dict["Product Stories Dialog 2"]
+                  : t`Product Stories Dialog 2`
               }
               isMoving={moving2}
             />
@@ -239,7 +237,7 @@ export function ProductStoryMobile({ dict }: ComponentProps) {
               context={
                 lang === LANGUAGES.EN
                   ? "On this planet,\nthere is a special kind of\nstarlight flower that glows at night,\nilluminating the entire planet."
-                  : dict["Product Stories Dialog 3"]
+                  : t`Product Stories Dialog 3`
               }
               isMoving={moving3}
             />

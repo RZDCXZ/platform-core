@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import { t } from "@lingui/core/macro";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -8,11 +9,7 @@ import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 
-export function ProductSafetyMobile({
-  dict,
-}: {
-  dict: any;
-}) {
+export function ProductSafetyMobile() {
   const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(660);
@@ -99,7 +96,7 @@ export function ProductSafetyMobile({
           className="flex flex-nowrap items-center justify-center gap-[6px] text-base font-bold leading-6 text-[#2CADE4]"
           href={`/${lang}/privacy-policy`}
         >
-          <span className="text-nowrap">{dict["Product Safety link"]}</span>
+          <span className="text-nowrap">{t`Product Safety link`}</span>
           <ArrowRightIcon className="h-[15px]" />
         </Link>
       </div>
