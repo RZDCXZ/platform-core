@@ -1,7 +1,7 @@
 // get metadata from dynamic
 
 import { getDictionary } from "src/dictionaries";
-
+import { I18nProvider } from "src/lib/i18n";
 import type { Metadata } from "next";
 
 import "../../globals.css";
@@ -21,16 +21,19 @@ export async function generateMetadata(props: {
   };
 }
 
-export default function RootLayout({
-  children,
-}: {
+export default async function RootLayout(props: {
   children: React.ReactNode;
+  params: Promise<{ lang: string }>;
 }) {
+  const { lang } = await props.params;
+  const { children } = props;
   return (
     <html lang="en">
       <link href="/favicon.ico" rel="icon" sizes="any" />
       <body className="flex h-screen justify-center text-[17px]">
-        <div className="w-full overflow-x-hidden">{children}</div>
+        <I18nProvider lang={lang}>
+          <div className="w-full overflow-x-hidden">{children}</div>
+        </I18nProvider>
       </body>
     </html>
   );

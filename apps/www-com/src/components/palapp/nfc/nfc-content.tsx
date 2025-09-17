@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import AudioPlayer from "src/components/audio-player/audio-player";
 import MediaDisplay from "src/components/media-display/media-display";
