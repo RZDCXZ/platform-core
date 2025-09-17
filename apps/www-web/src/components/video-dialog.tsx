@@ -139,7 +139,7 @@ export function VideoDialog({ url, children }: ComponentProps) {
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <Dialog.Panel className="relative flex bg-black transition-all max-h-[80vh] max-w-[80vw] overflow-hidden ">
+                <Dialog.Panel className="relative flex bg-black transition-all max-h-[80vh] max-w-[80vw]">
                   <div
                     className="absolute right-[4px] top-[4px] z-30 flex cursor-pointer justify-end"
                     onClick={closeModal}
@@ -173,7 +173,7 @@ export function VideoDialog({ url, children }: ComponentProps) {
                         onCanPlay={handleVideoCanPlay}
                         onPlay={handlePlay}
                         onPause={handlePause}
-                        className="w-full h-full object-contain"
+                        className="max-h-[80vh] max-w-[80vw] object-contain"
                       />
 
                       {!useVideoControls && (
