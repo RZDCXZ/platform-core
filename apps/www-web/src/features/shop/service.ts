@@ -1,3 +1,5 @@
+"use server";
+
 import { pms } from "src/lib/sdk";
 import { toShop } from "./dto";
 import { WebsiteContentStatus } from "./type";

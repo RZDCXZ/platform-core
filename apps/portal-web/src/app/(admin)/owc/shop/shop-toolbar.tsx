@@ -18,6 +18,7 @@ export function ShopToolbar() {
     handleCancelSwitch,
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
+    wwwEndpoint,
   } = useShop();
   const toast = useToast();
 
@@ -71,6 +72,7 @@ export function ShopToolbar() {
         onLanguageChange={handleLanguageChange}
         onSave={onSave}
         onPublish={onPublish}
+        previewUrl={`${wwwEndpoint}/${language}?preview`}
       />
 
       <LanguageSwitchDialog
