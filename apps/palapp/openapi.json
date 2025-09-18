@@ -1,5 +1,5 @@
 {
-  "hash": "35c4cdf02d7bc1d23052cce954a0ce038930e3097fc79b986571b1a901b6578f",
+  "hash": "8eb7fce768dddd6025029492374a2e27824e0316c071510d6bc672ae9322d26d",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -9473,6 +9473,26 @@
       "PalAppChatTopic": {
         "type": "object",
         "properties": {
+          "avatarUrl": {
+            "type": "string",
+            "description": "聊天主题头像"
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "description": "聊天主题封面图 URL"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "description": {
+            "type": "string",
+            "description": "聊天主题简介"
+          },
+          "virtualDeviceCount": {
+            "type": "number",
+            "description": "设置了此聊天主题的虚拟设备数量"
+          },
           "mediaAssets": {
             "description": "媒体资源",
             "allOf": [
@@ -9480,6 +9500,11 @@
                 "$ref": "#/components/schemas/ChatTopicMediaAssets"
               }
             ]
+          },
+          "triggerCount": {
+            "type": "number",
+            "description": "触发器总数",
+            "default": 0
           },
           "id": {
             "type": "string",
@@ -9503,42 +9528,18 @@
             "type": "string",
             "description": "Entity updated by who"
           },
-          "avatarUrl": {
-            "type": "string",
-            "description": "聊天主题头像"
-          },
-          "coverImageUrl": {
-            "type": "string",
-            "description": "聊天主题封面图 URL"
-          },
-          "title": {
-            "type": "string",
-            "description": "标题"
-          },
           "subtitle": {
             "type": "string",
             "description": "副标题"
           },
-          "description": {
-            "type": "string",
-            "description": "聊天主题简介"
-          },
-          "virtualDeviceCount": {
-            "type": "number",
-            "description": "设置了此聊天主题的虚拟设备数量"
-          },
           "themeColor": {
             "type": "string",
             "description": "主题颜色"
-          },
-          "triggerCount": {
-            "type": "number",
-            "description": "触发器总数"
           }
         },
         "required": [
-          "id",
-          "title"
+          "title",
+          "id"
         ]
       },
       "ProjectSettings": {

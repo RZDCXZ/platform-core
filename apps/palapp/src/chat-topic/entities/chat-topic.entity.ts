@@ -1,8 +1,8 @@
 import { ChatTopic } from "@haivivi/pal-sdk-ts-fetch";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
+import { ChatTopicBaseDoc } from "@repo/shared-module/chat-topic/entities/chat-topic.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
-import { Type } from "class-transformer";
-import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
+import { IsNotEmpty, IsOptional, IsString } from "class-validator";
 
 import { MediaAssets } from "src/common/media-assets.entity";
 import { MongoEntity } from "src/mongo";
@@ -30,28 +30,11 @@ export class ChatTopicMediaAssets {
   cover?: MediaAssets;
 }
 
-export class PalAppChatTopicDoc {
-  /**
-   * 聊天主题头像
-   */
-  @IsOptional()
-  @IsString()
-  avatarUrl?: string;
-
-  /**
-   * 聊天主题封面图 URL
-   */
-  @IsOptional()
-  @IsString()
-  coverImageUrl?: string;
-
-  /**
-   * 标题
-   */
-  @IsNotEmpty()
-  @IsString()
-  title: string;
-
+export class PalAppChatTopicDoc extends OmitType(ChatTopicBaseDoc, [
+  "subtitle",
+  "prompt",
+  "themeColor",
+] as const) {
   /**
    * 副标题
    */
@@ -60,40 +43,11 @@ export class PalAppChatTopicDoc {
   subtitle?: string;
 
   /**
-   * 聊天主题简介
-   */
-  @IsOptional()
-  @IsString()
-  description?: string;
-
-  /**
-   * 设置了此聊天主题的虚拟设备数量
-   */
-  @IsOptional()
-  @IsNumber()
-  virtualDeviceCount?: number;
-
-  /**
-   * 媒体资源
-   */
-  @IsOptional()
-  @ApiProperty({ type: ChatTopicMediaAssets })
-  mediaAssets?: ChatTopicMediaAssets;
-
-  /**
    * 主题颜色
    */
   @IsOptional()
   @IsString()
   themeColor?: string;
-
-  /**
-   * 触发器总数
-   */
-  @IsOptional()
-  @IsNumber()
-  @Type(() => Number)
-  triggerCount?: number;
 }
 
 export class PalAppChatTopic extends IntersectionType(

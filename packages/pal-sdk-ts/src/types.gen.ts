@@ -597,26 +597,6 @@ export type ChatSettings = {
 
 export type ChatTopic = {
     /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
      * 聊天主题头像
      */
     avatarUrl?: string;
@@ -645,14 +625,6 @@ export type ChatTopic = {
      */
     prompt?: string;
     /**
-     * 聊天主题的LLM
-     */
-    tunedLLM?: (TunedLLM);
-    /**
-     * 聊天主题的LLM(备用)
-     */
-    tunedLLMIdBackup?: (TunedLLM);
-    /**
      * 媒体资源
      */
     mediaAssets?: (ChatTopicMediaAssets);
@@ -664,6 +636,34 @@ export type ChatTopic = {
      * 触发器总数
      */
     triggerCount?: number;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 聊天主题的LLM
+     */
+    tunedLLM?: (TunedLLM);
+    /**
+     * 聊天主题的LLM(备用)
+     */
+    tunedLLMIdBackup?: (TunedLLM);
     /**
      * label
      */
@@ -929,18 +929,6 @@ export type CreateCharacterDto = {
 
 export type CreateChatTopicDto = {
     /**
-     * 聊天主题的LLM Id
-     */
-    tunedLLMId?: string;
-    /**
-     * 聊天主题的LLM备用Id
-     */
-    tunedLLMIdBackupId?: string;
-    /**
-     * labels
-     */
-    labelIds?: Array<(string)>;
-    /**
      * 聊天主题头像
      */
     avatarUrl?: string;
@@ -976,6 +964,18 @@ export type CreateChatTopicDto = {
      * 主题颜色
      */
     themeColor?: string;
+    /**
+     * 聊天主题的LLM Id
+     */
+    tunedLLMId?: string;
+    /**
+     * 聊天主题的LLM备用Id
+     */
+    tunedLLMIdBackupId?: string;
+    /**
+     * labels
+     */
+    labelIds?: Array<(string)>;
 };
 
 export type CreateConversationDto = {

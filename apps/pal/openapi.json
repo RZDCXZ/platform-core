@@ -1,5 +1,5 @@
 {
-  "hash": "d4d47ab73aaae2700bbb7c5010629304f1c1919139ed434d23c35d1a810a8262",
+  "hash": "5444723d15830d66cc85fdd0a7dffa15d78df6958d0e43d7cfb900a3044e407a",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -23920,21 +23920,6 @@
       "CreateChatTopicDto": {
         "type": "object",
         "properties": {
-          "tunedLLMId": {
-            "type": "string",
-            "description": "聊天主题的LLM Id"
-          },
-          "tunedLLMIdBackupId": {
-            "type": "string",
-            "description": "聊天主题的LLM备用Id"
-          },
-          "labelIds": {
-            "description": "labels",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
           "avatarUrl": {
             "type": "string",
             "description": "聊天主题头像"
@@ -23974,6 +23959,21 @@
           "themeColor": {
             "type": "string",
             "description": "主题颜色"
+          },
+          "tunedLLMId": {
+            "type": "string",
+            "description": "聊天主题的LLM Id"
+          },
+          "tunedLLMIdBackupId": {
+            "type": "string",
+            "description": "聊天主题的LLM备用Id"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -23983,6 +23983,51 @@
       "ChatTopic": {
         "type": "object",
         "properties": {
+          "avatarUrl": {
+            "type": "string",
+            "description": "聊天主题头像"
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "description": "聊天主题封面图 URL"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "副标题"
+          },
+          "description": {
+            "type": "string",
+            "description": "聊天主题简介"
+          },
+          "virtualDeviceCount": {
+            "type": "number",
+            "description": "设置了此聊天主题的虚拟设备数量"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "用于聊天主题模型的提示词"
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicMediaAssets"
+              }
+            ]
+          },
+          "themeColor": {
+            "type": "string",
+            "description": "主题颜色"
+          },
+          "triggerCount": {
+            "type": "number",
+            "description": "触发器总数",
+            "default": 0
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -24005,34 +24050,6 @@
             "type": "string",
             "description": "Entity updated by who"
           },
-          "avatarUrl": {
-            "type": "string",
-            "description": "聊天主题头像"
-          },
-          "coverImageUrl": {
-            "type": "string",
-            "description": "聊天主题封面图 URL"
-          },
-          "title": {
-            "type": "string",
-            "description": "标题"
-          },
-          "subtitle": {
-            "type": "string",
-            "description": "副标题"
-          },
-          "description": {
-            "type": "string",
-            "description": "聊天主题简介"
-          },
-          "virtualDeviceCount": {
-            "type": "number",
-            "description": "设置了此聊天主题的虚拟设备数量"
-          },
-          "prompt": {
-            "type": "string",
-            "description": "用于聊天主题模型的提示词"
-          },
           "tunedLLM": {
             "description": "聊天主题的LLM",
             "allOf": [
@@ -24049,22 +24066,6 @@
               }
             ]
           },
-          "mediaAssets": {
-            "description": "媒体资源",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ChatTopicMediaAssets"
-              }
-            ]
-          },
-          "themeColor": {
-            "type": "string",
-            "description": "主题颜色"
-          },
-          "triggerCount": {
-            "type": "number",
-            "description": "触发器总数"
-          },
           "labels": {
             "description": "label",
             "type": "array",
@@ -24074,8 +24075,8 @@
           }
         },
         "required": [
-          "id",
-          "title"
+          "title",
+          "id"
         ]
       },
       "UpdateChatTopicDto": {

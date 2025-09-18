@@ -486,9 +486,33 @@ export type PalAppChatSettings = {
 
 export type PalAppChatTopic = {
     /**
+     * 聊天主题头像
+     */
+    avatarUrl?: string;
+    /**
+     * 聊天主题封面图 URL
+     */
+    coverImageUrl?: string;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 聊天主题简介
+     */
+    description?: string;
+    /**
+     * 设置了此聊天主题的虚拟设备数量
+     */
+    virtualDeviceCount?: number;
+    /**
      * 媒体资源
      */
     mediaAssets?: (ChatTopicMediaAssets);
+    /**
+     * 触发器总数
+     */
+    triggerCount?: number;
     /**
      * Entity id
      */
@@ -510,37 +534,13 @@ export type PalAppChatTopic = {
      */
     updateBy?: string;
     /**
-     * 聊天主题头像
-     */
-    avatarUrl?: string;
-    /**
-     * 聊天主题封面图 URL
-     */
-    coverImageUrl?: string;
-    /**
-     * 标题
-     */
-    title: string;
-    /**
      * 副标题
      */
     subtitle?: string;
     /**
-     * 聊天主题简介
-     */
-    description?: string;
-    /**
-     * 设置了此聊天主题的虚拟设备数量
-     */
-    virtualDeviceCount?: number;
-    /**
      * 主题颜色
      */
     themeColor?: string;
-    /**
-     * 触发器总数
-     */
-    triggerCount?: number;
 };
 
 export type PalAppChild = {
