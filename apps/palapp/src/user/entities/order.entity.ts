@@ -1,14 +1,10 @@
 import { Order, OrderStatus, PlanChannel } from "@haivivi/pal-sdk-ts-fetch";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
+import { OrderBaseDoc } from "@repo/shared-module/order/entities/order.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
-import { Type } from "class-transformer";
 import {
-  IsDate,
   IsEnum,
-  IsMongoId,
-  IsNotEmpty,
-  IsOptional,
-  IsString,
+  IsNotEmpty, IsOptional, IsString,
 } from "class-validator";
 
 import { MongoEntity } from "src/mongo";
@@ -31,7 +27,11 @@ export const PlanChannelEnum: { [K in PlanChannel]: K } = {
   DEVICE_FIRST_BIND: "DEVICE_FIRST_BIND",
 };
 
-export class PalAppOrderDoc {
+export class PalAppOrderDoc extends OmitType(OrderBaseDoc, [
+  "status",
+  "channel",
+  "userScope",
+] as const)  {
   /**
    * 用户id
    */
@@ -67,35 +67,6 @@ export class PalAppOrderDoc {
     enumName: "OrderStatus",
   })
   status: OrderStatus;
-
-  /**
-   * 支付时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  purchaseAt?: Date;
-
-  /**
-   * 外部订单编号
-   */
-  @IsOptional()
-  @IsString()
-  externalId?: string;
-
-  /**
-   * 描述
-   */
-  @IsOptional()
-  @IsString()
-  description?: string;
-
-  /**
-   * 套餐ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  planId: string;
 }
 
 export class PalAppOrder extends IntersectionType(PalAppOrderDoc, MongoEntity) {

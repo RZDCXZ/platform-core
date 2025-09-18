@@ -1340,10 +1340,6 @@ export type CreateMembershipDto = {
 export type CreateOrderDto = {
     channel: PlanChannel;
     /**
-     * 用户id
-     */
-    uid: string;
-    /**
      * 支付时间
      */
     purchaseAt?: Date;
@@ -1359,6 +1355,10 @@ export type CreateOrderDto = {
      * 套餐ID
      */
     planId: string;
+    /**
+     * 用户id
+     */
+    uid: string;
 };
 
 export type CreatePalUserDto = {
@@ -3134,8 +3134,28 @@ export type Moderation = {
 };
 
 export type Order = {
+    /**
+     * 用户 scope
+     */
+    userScope?: string;
     channel: PlanChannel;
     status: OrderStatus;
+    /**
+     * 支付时间
+     */
+    purchaseAt?: Date;
+    /**
+     * 外部订单编号
+     */
+    externalId?: string;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 套餐ID
+     */
+    planId: string;
     /**
      * Entity id
      */
@@ -3161,29 +3181,9 @@ export type Order = {
      */
     uid: string;
     /**
-     * 用户 scope
-     */
-    userScope?: string;
-    /**
      * 套餐
      */
     plan: (Plan);
-    /**
-     * 支付时间
-     */
-    purchaseAt?: Date;
-    /**
-     * 外部订单编号
-     */
-    externalId?: string;
-    /**
-     * 描述
-     */
-    description?: string;
-    /**
-     * 套餐ID
-     */
-    planId: string;
 };
 
 /**
@@ -4601,14 +4601,6 @@ export type UpdateModerationDto = {
 export type UpdateOrderDto = {
     channel?: PlanChannel;
     /**
-     * 订单状态
-     */
-    status?: 'CREATED' | 'UNPAID' | 'COMPLETED' | 'CANCELLED';
-    /**
-     * 用户id
-     */
-    uid?: string;
-    /**
      * 支付时间
      */
     purchaseAt?: Date;
@@ -4624,6 +4616,14 @@ export type UpdateOrderDto = {
      * 套餐ID
      */
     planId?: string;
+    /**
+     * 订单状态
+     */
+    status?: 'CREATED' | 'UNPAID' | 'COMPLETED' | 'CANCELLED';
+    /**
+     * 用户id
+     */
+    uid?: string;
 };
 
 /**
@@ -12912,14 +12912,14 @@ export type CreateOrderResponseTransformer = (data: any) => Promise<CreateOrderR
 export type OrderModelResponseTransformer = (data: any) => Order;
 
 export const OrderModelResponseTransformer: OrderModelResponseTransformer = data => {
+    if (data?.purchaseAt) {
+        data.purchaseAt = new Date(data.purchaseAt);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.purchaseAt) {
-        data.purchaseAt = new Date(data.purchaseAt);
     }
     return data;
 };

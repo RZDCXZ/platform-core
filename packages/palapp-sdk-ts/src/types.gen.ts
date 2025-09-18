@@ -1314,6 +1314,22 @@ export type PalAppOnlyToken = {
 
 export type PalAppOrder = {
     /**
+     * 支付时间
+     */
+    purchaseAt?: Date;
+    /**
+     * 外部订单编号
+     */
+    externalId?: string;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 套餐ID
+     */
+    planId: string;
+    /**
      * 套餐
      */
     plan: (PalAppPlan);
@@ -1343,22 +1359,6 @@ export type PalAppOrder = {
      * 用户id
      */
     uid: string;
-    /**
-     * 支付时间
-     */
-    purchaseAt?: Date;
-    /**
-     * 外部订单编号
-     */
-    externalId?: string;
-    /**
-     * 描述
-     */
-    description?: string;
-    /**
-     * 套餐ID
-     */
-    planId: string;
 };
 
 export type PalAppPayment = {

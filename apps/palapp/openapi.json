@@ -1,5 +1,5 @@
 {
-  "hash": "8eb7fce768dddd6025029492374a2e27824e0316c071510d6bc672ae9322d26d",
+  "hash": "27ac69426e8257045afface4989780fb3e40bbe574d9a76276dbbfae23ccd8ee",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -9892,6 +9892,23 @@
       "PalAppOrder": {
         "type": "object",
         "properties": {
+          "purchaseAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "支付时间"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "外部订单编号"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "planId": {
+            "type": "string",
+            "description": "套餐ID"
+          },
           "plan": {
             "description": "套餐",
             "allOf": [
@@ -9931,32 +9948,15 @@
           "uid": {
             "type": "string",
             "description": "用户id"
-          },
-          "purchaseAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "支付时间"
-          },
-          "externalId": {
-            "type": "string",
-            "description": "外部订单编号"
-          },
-          "description": {
-            "type": "string",
-            "description": "描述"
-          },
-          "planId": {
-            "type": "string",
-            "description": "套餐ID"
           }
         },
         "required": [
+          "planId",
           "plan",
           "channel",
           "status",
           "id",
-          "uid",
-          "planId"
+          "uid"
         ]
       },
       "PalAppPayment": {

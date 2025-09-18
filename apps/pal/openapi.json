@@ -1,5 +1,5 @@
 {
-  "hash": "5444723d15830d66cc85fdd0a7dffa15d78df6958d0e43d7cfb900a3044e407a",
+  "hash": "26650b1f8f1c6ca42cbe06be6edd00ecc281ad48fd3f5e43e0146bebf92582da",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -5803,6 +5803,24 @@
             }
           },
           {
+            "name": "externalId",
+            "required": false,
+            "in": "query",
+            "description": "外部订单编号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "planId",
+            "required": false,
+            "in": "query",
+            "description": "套餐ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "status",
             "required": false,
             "in": "query",
@@ -5926,6 +5944,15 @@
             }
           },
           {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -5994,33 +6021,6 @@
             "required": false,
             "in": "query",
             "description": "用户id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "planId",
-            "required": false,
-            "in": "query",
-            "description": "套餐ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "externalId",
-            "required": false,
-            "in": "query",
-            "description": "外部订单编号",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userScope",
-            "required": false,
-            "in": "query",
-            "description": "用户 scope",
             "schema": {
               "type": "string"
             }
@@ -23546,10 +23546,6 @@
           "channel": {
             "$ref": "#/components/schemas/PlanChannel"
           },
-          "uid": {
-            "type": "string",
-            "description": "用户id"
-          },
           "purchaseAt": {
             "format": "date-time",
             "type": "string",
@@ -23566,12 +23562,16 @@
           "planId": {
             "type": "string",
             "description": "套餐ID"
+          },
+          "uid": {
+            "type": "string",
+            "description": "用户id"
           }
         },
         "required": [
           "channel",
-          "uid",
-          "planId"
+          "planId",
+          "uid"
         ]
       },
       "OrderStatus": {
@@ -23695,11 +23695,32 @@
       "Order": {
         "type": "object",
         "properties": {
+          "userScope": {
+            "type": "string",
+            "description": "用户 scope"
+          },
           "channel": {
             "$ref": "#/components/schemas/PlanChannel"
           },
           "status": {
             "$ref": "#/components/schemas/OrderStatus"
+          },
+          "purchaseAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "支付时间"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "外部订单编号"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "planId": {
+            "type": "string",
+            "description": "套餐ID"
           },
           "id": {
             "type": "string",
@@ -23727,10 +23748,6 @@
             "type": "string",
             "description": "用户id"
           },
-          "userScope": {
-            "type": "string",
-            "description": "用户 scope"
-          },
           "plan": {
             "description": "套餐",
             "allOf": [
@@ -23738,6 +23755,22 @@
                 "$ref": "#/components/schemas/Plan"
               }
             ]
+          }
+        },
+        "required": [
+          "channel",
+          "status",
+          "planId",
+          "id",
+          "uid",
+          "plan"
+        ]
+      },
+      "UpdateOrderDto": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
           },
           "purchaseAt": {
             "format": "date-time",
@@ -23755,22 +23788,6 @@
           "planId": {
             "type": "string",
             "description": "套餐ID"
-          }
-        },
-        "required": [
-          "channel",
-          "status",
-          "id",
-          "uid",
-          "plan",
-          "planId"
-        ]
-      },
-      "UpdateOrderDto": {
-        "type": "object",
-        "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
           },
           "status": {
             "description": "订单状态",
@@ -23785,23 +23802,6 @@
           "uid": {
             "type": "string",
             "description": "用户id"
-          },
-          "purchaseAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "支付时间"
-          },
-          "externalId": {
-            "type": "string",
-            "description": "外部订单编号"
-          },
-          "description": {
-            "type": "string",
-            "description": "描述"
-          },
-          "planId": {
-            "type": "string",
-            "description": "套餐ID"
           }
         }
       },
