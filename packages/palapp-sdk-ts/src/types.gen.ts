@@ -863,6 +863,18 @@ export type PalAppFeedback = {
 
 export type PalAppFigurine = {
     /**
+     * 形象
+     */
+    figure?: (MediaAssets);
+    /**
+     * 封面
+     */
+    cover?: (MediaAssets);
+    /**
+     * 头像
+     */
+    avatar?: (MediaAssets);
+    /**
      * Entity id
      */
     id: string;
@@ -886,21 +898,29 @@ export type PalAppFigurine = {
      * 角色
      */
     character: (PalAppCharacter);
-    /**
-     * 媒体资源
-     */
-    figure?: (MediaAssets);
-    /**
-     * 封面
-     */
-    cover?: (MediaAssets);
-    /**
-     * 头像
-     */
-    avatar?: (MediaAssets);
 };
 
 export type PalAppFigurineCard = {
+    /**
+     * code
+     */
+    code: string;
+    /**
+     * 使用时间
+     */
+    useAt?: Date;
+    /**
+     * 使用者ID
+     */
+    useBy?: string;
+    /**
+     * 生成记录ID
+     */
+    genRecordId?: string;
+    /**
+     * UFT ID
+     */
+    uftId?: string;
     /**
      * Entity id
      */
@@ -925,26 +945,6 @@ export type PalAppFigurineCard = {
      * figurine ID
      */
     figurine: (PalAppFigurine);
-    /**
-     * code 唯一键
-     */
-    code: string;
-    /**
-     * 使用时间
-     */
-    useAt?: Date;
-    /**
-     * 使用者ID
-     */
-    useBy?: string;
-    /**
-     * 生成记录ID
-     */
-    genRecordId?: string;
-    /**
-     * UFT ID
-     */
-    uftId?: string;
 };
 
 export type PalAppGearBattery = {
@@ -2226,6 +2226,26 @@ export type PalAppUserDevice = {
 
 export type PalAppUserFigurineToken = {
     /**
+     * 昵称
+     */
+    nickname?: string;
+    /**
+     * 状态
+     */
+    state: string;
+    /**
+     * 拥有者userId
+     */
+    owner: string;
+    /**
+     * 转移目标用户 userId
+     */
+    transferringTo?: string;
+    /**
+     * 在此时间后，拥有者可以取消转移
+     */
+    withdrawableAfter?: Date;
+    /**
      * Entity id
      */
     id: string;
@@ -2246,14 +2266,6 @@ export type PalAppUserFigurineToken = {
      */
     updateBy?: string;
     /**
-     * 昵称
-     */
-    nickname?: string;
-    /**
-     * 状态
-     */
-    state: string;
-    /**
      * 小塑像资源
      */
     figurine: (PalAppFigurine);
@@ -2262,21 +2274,9 @@ export type PalAppUserFigurineToken = {
      */
     figurineCard?: (PalAppFigurineCard);
     /**
-     * 拥有者userId
-     */
-    owner: string;
-    /**
      * 接收时间
      */
     obtainAt?: Date;
-    /**
-     * 转移目标用户 userId
-     */
-    transferringTo?: string;
-    /**
-     * 在此时间后，拥有者可以取消转移
-     */
-    withdrawableAfter?: Date;
     /**
      * 在此时间后，可以转移
      */
@@ -5884,6 +5884,9 @@ export type ListUserFigurineTokensResponseTransformer = (data: any) => Promise<L
 export type PalAppUserFigurineTokenModelResponseTransformer = (data: any) => PalAppUserFigurineToken;
 
 export const PalAppUserFigurineTokenModelResponseTransformer: PalAppUserFigurineTokenModelResponseTransformer = data => {
+    if (data?.withdrawableAfter) {
+        data.withdrawableAfter = new Date(data.withdrawableAfter);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
@@ -5892,9 +5895,6 @@ export const PalAppUserFigurineTokenModelResponseTransformer: PalAppUserFigurine
     }
     if (data?.obtainAt) {
         data.obtainAt = new Date(data.obtainAt);
-    }
-    if (data?.withdrawableAfter) {
-        data.withdrawableAfter = new Date(data.withdrawableAfter);
     }
     if (data?.transferUnlockAt) {
         data.transferUnlockAt = new Date(data.transferUnlockAt);

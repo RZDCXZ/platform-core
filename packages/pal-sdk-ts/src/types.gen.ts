@@ -1235,21 +1235,21 @@ export type CreateFigurineCardGenRecordDto = {
 
 export type CreateFigurineDto = {
     /**
-     * 角色ID
-     */
-    characterId: string;
-    /**
      * 形象
      */
     figure?: (MediaAssets);
+    /**
+     * 封面
+     */
+    cover?: (MediaAssets);
     /**
      * 头像
      */
     avatar?: (MediaAssets);
     /**
-     * 封面
+     * 角色ID
      */
-    cover?: (MediaAssets);
+    characterId: string;
     /**
      * 小塑像名称
      */
@@ -1845,10 +1845,6 @@ export type CreateUserCheckInRecordDto = {
 
 export type CreateUserFigurineTokenDto = {
     /**
-     * 小塑像资源 ID
-     */
-    figurineId: string;
-    /**
      * 昵称
      */
     nickname?: string;
@@ -1856,6 +1852,10 @@ export type CreateUserFigurineTokenDto = {
      * 拥有者userId
      */
     owner: string;
+    /**
+     * 小塑像资源 ID
+     */
+    figurineId: string;
 };
 
 export type CreateVirtualDeviceDto = {
@@ -2511,6 +2511,18 @@ export type FeedbackType = 'APP_WISH_LIST' | 'ABUSE_REPORT';
 
 export type Figurine = {
     /**
+     * 形象
+     */
+    figure?: (MediaAssets);
+    /**
+     * 封面
+     */
+    cover?: (MediaAssets);
+    /**
+     * 头像
+     */
+    avatar?: (MediaAssets);
+    /**
      * Entity id
      */
     id: string;
@@ -2535,24 +2547,32 @@ export type Figurine = {
      */
     character: (Character);
     /**
-     * 形象
-     */
-    figure?: (MediaAssets);
-    /**
-     * 封面
-     */
-    cover?: (MediaAssets);
-    /**
-     * 头像
-     */
-    avatar?: (MediaAssets);
-    /**
      * 小塑像名称
      */
     name?: string;
 };
 
 export type FigurineCard = {
+    /**
+     * code
+     */
+    code: string;
+    /**
+     * 使用时间
+     */
+    useAt?: Date;
+    /**
+     * 使用者ID
+     */
+    useBy?: string;
+    /**
+     * 生成记录ID
+     */
+    genRecordId?: string;
+    /**
+     * UFT ID
+     */
+    uftId?: string;
     /**
      * Entity id
      */
@@ -2577,26 +2597,6 @@ export type FigurineCard = {
      * figurine ID
      */
     figurine: (Figurine);
-    /**
-     * code 唯一键
-     */
-    code: string;
-    /**
-     * 使用时间
-     */
-    useAt?: Date;
-    /**
-     * 使用者ID
-     */
-    useBy?: string;
-    /**
-     * 生成记录ID
-     */
-    genRecordId?: string;
-    /**
-     * UFT ID
-     */
-    uftId?: string;
 };
 
 export type FigurineCardGenRecord = {
@@ -5109,25 +5109,25 @@ export type UpdateTunedLLMDto = {
 
 export type UpdateUserFigurineTokenDto = {
     /**
-     * 在此时间后，可以转移
+     * 昵称
      */
-    transferUnlockAt?: Date;
-    /**
-     * 在此时间后，拥有者可以取消转移
-     */
-    withdrawableAfter?: Date;
-    /**
-     * 开始转移时间
-     */
-    startTransferAt?: Date;
+    nickname?: string;
     /**
      * 状态
      */
     state?: string;
     /**
-     * 昵称
+     * 在此时间后，拥有者可以取消转移
      */
-    nickname?: string;
+    withdrawableAfter?: Date;
+    /**
+     * 在此时间后，可以转移
+     */
+    transferUnlockAt?: Date;
+    /**
+     * 开始转移时间
+     */
+    startTransferAt?: Date;
 };
 
 export type UpdateVdFamilyMemberDto = {
@@ -5422,6 +5422,26 @@ export type UserCheckInRecordType = 'DAILY_APP_CHECK_IN';
 
 export type UserFigurineToken = {
     /**
+     * 昵称
+     */
+    nickname?: string;
+    /**
+     * 状态
+     */
+    state: string;
+    /**
+     * 拥有者userId
+     */
+    owner: string;
+    /**
+     * 转移目标用户 userId
+     */
+    transferringTo?: string;
+    /**
+     * 在此时间后，拥有者可以取消转移
+     */
+    withdrawableAfter?: Date;
+    /**
      * Entity id
      */
     id: string;
@@ -5442,14 +5462,6 @@ export type UserFigurineToken = {
      */
     updateBy?: string;
     /**
-     * 昵称
-     */
-    nickname?: string;
-    /**
-     * 状态
-     */
-    state: string;
-    /**
      * 小塑像资源ID
      */
     figurine: (Figurine);
@@ -5458,25 +5470,13 @@ export type UserFigurineToken = {
      */
     figurineCard?: (FigurineCard);
     /**
-     * 拥有者userId
-     */
-    owner: string;
-    /**
      * 接收时间
      */
     obtainAt: Date;
     /**
-     * 转移目标用户 userId
-     */
-    transferringTo?: string;
-    /**
      * 开始转移时间
      */
     startTransferAt?: Date;
-    /**
-     * 在此时间后，拥有者可以取消转移
-     */
-    withdrawableAfter?: Date;
     /**
      * 在此时间后，可以转移
      */
@@ -14134,6 +14134,9 @@ export type CreateUserFigurineTokenResponseTransformer = (data: any) => Promise<
 export type UserFigurineTokenModelResponseTransformer = (data: any) => UserFigurineToken;
 
 export const UserFigurineTokenModelResponseTransformer: UserFigurineTokenModelResponseTransformer = data => {
+    if (data?.withdrawableAfter) {
+        data.withdrawableAfter = new Date(data.withdrawableAfter);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
@@ -14145,9 +14148,6 @@ export const UserFigurineTokenModelResponseTransformer: UserFigurineTokenModelRe
     }
     if (data?.startTransferAt) {
         data.startTransferAt = new Date(data.startTransferAt);
-    }
-    if (data?.withdrawableAfter) {
-        data.withdrawableAfter = new Date(data.withdrawableAfter);
     }
     if (data?.transferUnlockAt) {
         data.transferUnlockAt = new Date(data.transferUnlockAt);
@@ -14230,14 +14230,14 @@ export type CreateFigurineCardResponseTransformer = (data: any) => Promise<Creat
 export type FigurineCardModelResponseTransformer = (data: any) => FigurineCard;
 
 export const FigurineCardModelResponseTransformer: FigurineCardModelResponseTransformer = data => {
+    if (data?.useAt) {
+        data.useAt = new Date(data.useAt);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.useAt) {
-        data.useAt = new Date(data.useAt);
     }
     return data;
 };

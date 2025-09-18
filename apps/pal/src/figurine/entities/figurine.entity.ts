@@ -1,16 +1,16 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
+import { FigurineBaseDoc } from "@repo/shared-module/figurine/entities/figurine.entity";
 import { IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
 import { Character } from "src/character/entities/character.entity";
-import { MediaAssets } from "src/common/media-assets.entity";
 import { helper } from "src/lib/mongoose-helper";
-import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { MongoEntity } from "src/mongo";
 
 @Schema()
-export class FigurineDoc extends MongoBaseDoc {
+export class FigurineDoc extends FigurineBaseDoc {
   /**
    * 角色ID
    */
@@ -22,27 +22,6 @@ export class FigurineDoc extends MongoBaseDoc {
     autopopulate: true,
   })
   character: Character;
-
-  /**
-   * 形象
-   */
-  @IsOptional()
-  @Prop({ type: MediaAssets })
-  figure?: MediaAssets;
-
-  /**
-   * 封面
-   */
-  @IsOptional()
-  @Prop({ type: MediaAssets })
-  cover?: MediaAssets;
-
-  /**
-   * 头像
-   */
-  @IsOptional()
-  @Prop({ type: MediaAssets })
-  avatar?: MediaAssets;
 
   /**
    * 小塑像名称

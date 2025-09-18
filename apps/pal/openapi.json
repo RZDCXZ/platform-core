@@ -1,5 +1,5 @@
 {
-  "hash": "62e42a557129524f228baeb59bc81655b9a12dd8d65a1cd4549d8cdaf4366de6",
+  "hash": "0f54bea8b2f94d59f26c17df158e15ec9912488b3fac3e16ac1584a6a780cdd3",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -16363,6 +16363,131 @@
         "description": "List userFigurineTokens",
         "parameters": [
           {
+            "name": "transferringTo_exists",
+            "required": false,
+            "in": "query",
+            "description": "是否在交易状态",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "characterId",
+            "required": false,
+            "in": "query",
+            "description": "角色ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_gte",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_gt",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_lt",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_lte",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "nickname",
+            "required": false,
+            "in": "query",
+            "description": "昵称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner",
+            "required": false,
+            "in": "query",
+            "description": "拥有者userId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferringTo",
+            "required": false,
+            "in": "query",
+            "description": "转移目标用户 userId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -16506,109 +16631,11 @@
             }
           },
           {
-            "name": "transferringTo_exists",
-            "required": false,
-            "in": "query",
-            "description": "是否在交易状态",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
             "name": "relatedTo",
             "required": false,
             "in": "query",
             "description": "用来查询与某个用户有关的数据， owner 或 transferringTo",
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "characterId",
-            "required": false,
-            "in": "query",
-            "description": "角色ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_gte",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_gt",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_lt",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_lte",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
               "type": "string"
             }
           },
@@ -16653,37 +16680,10 @@
             }
           },
           {
-            "name": "nickname",
-            "required": false,
-            "in": "query",
-            "description": "昵称",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "owner",
-            "required": false,
-            "in": "query",
-            "description": "拥有者userId",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "figurineId",
             "required": false,
             "in": "query",
             "description": "小塑像资源 ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferringTo",
-            "required": false,
-            "in": "query",
-            "description": "转移目标用户 userId",
             "schema": {
               "type": "string"
             }
@@ -27857,10 +27857,6 @@
       "CreateUserFigurineTokenDto": {
         "type": "object",
         "properties": {
-          "figurineId": {
-            "type": "string",
-            "description": "小塑像资源 ID"
-          },
           "nickname": {
             "type": "string",
             "description": "昵称"
@@ -27868,16 +27864,44 @@
           "owner": {
             "type": "string",
             "description": "拥有者userId"
+          },
+          "figurineId": {
+            "type": "string",
+            "description": "小塑像资源 ID"
           }
         },
         "required": [
-          "figurineId",
-          "owner"
+          "owner",
+          "figurineId"
         ]
       },
       "Figurine": {
         "type": "object",
         "properties": {
+          "figure": {
+            "description": "形象",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "cover": {
+            "description": "封面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -27908,30 +27932,6 @@
               }
             ]
           },
-          "figure": {
-            "description": "形象",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          },
-          "cover": {
-            "description": "封面",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          },
-          "avatar": {
-            "description": "头像",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          },
           "name": {
             "type": "string",
             "description": "小塑像名称"
@@ -27945,6 +27945,27 @@
       "FigurineCard": {
         "type": "object",
         "properties": {
+          "code": {
+            "type": "string",
+            "description": "code"
+          },
+          "useAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "使用时间"
+          },
+          "useBy": {
+            "type": "string",
+            "description": "使用者ID"
+          },
+          "genRecordId": {
+            "type": "string",
+            "description": "生成记录ID"
+          },
+          "uftId": {
+            "type": "string",
+            "description": "UFT ID"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -27974,38 +27995,38 @@
                 "$ref": "#/components/schemas/Figurine"
               }
             ]
-          },
-          "code": {
-            "type": "string",
-            "description": "code 唯一键"
-          },
-          "useAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "使用时间"
-          },
-          "useBy": {
-            "type": "string",
-            "description": "使用者ID"
-          },
-          "genRecordId": {
-            "type": "string",
-            "description": "生成记录ID"
-          },
-          "uftId": {
-            "type": "string",
-            "description": "UFT ID"
           }
         },
         "required": [
+          "code",
           "id",
-          "figurine",
-          "code"
+          "figurine"
         ]
       },
       "UserFigurineToken": {
         "type": "object",
         "properties": {
+          "nickname": {
+            "type": "string",
+            "description": "昵称"
+          },
+          "state": {
+            "type": "string",
+            "description": "状态"
+          },
+          "owner": {
+            "type": "string",
+            "description": "拥有者userId"
+          },
+          "transferringTo": {
+            "type": "string",
+            "description": "转移目标用户 userId"
+          },
+          "withdrawableAfter": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，拥有者可以取消转移"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -28028,14 +28049,6 @@
             "type": "string",
             "description": "Entity updated by who"
           },
-          "nickname": {
-            "type": "string",
-            "description": "昵称"
-          },
-          "state": {
-            "type": "string",
-            "description": "状态"
-          },
           "figurine": {
             "description": "小塑像资源ID",
             "allOf": [
@@ -28052,28 +28065,15 @@
               }
             ]
           },
-          "owner": {
-            "type": "string",
-            "description": "拥有者userId"
-          },
           "obtainAt": {
             "format": "date-time",
             "type": "string",
             "description": "接收时间"
           },
-          "transferringTo": {
-            "type": "string",
-            "description": "转移目标用户 userId"
-          },
           "startTransferAt": {
             "format": "date-time",
             "type": "string",
             "description": "开始转移时间"
-          },
-          "withdrawableAfter": {
-            "format": "date-time",
-            "type": "string",
-            "description": "在此时间后，拥有者可以取消转移"
           },
           "transferUnlockAt": {
             "format": "date-time",
@@ -28082,10 +28082,10 @@
           }
         },
         "required": [
-          "id",
           "state",
-          "figurine",
           "owner",
+          "id",
+          "figurine",
           "obtainAt",
           "transferUnlockAt"
         ]
@@ -28093,28 +28093,28 @@
       "UpdateUserFigurineTokenDto": {
         "type": "object",
         "properties": {
-          "transferUnlockAt": {
-            "format": "date-time",
+          "nickname": {
             "type": "string",
-            "description": "在此时间后，可以转移"
+            "description": "昵称"
+          },
+          "state": {
+            "type": "string",
+            "description": "状态"
           },
           "withdrawableAfter": {
             "format": "date-time",
             "type": "string",
             "description": "在此时间后，拥有者可以取消转移"
           },
+          "transferUnlockAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，可以转移"
+          },
           "startTransferAt": {
             "format": "date-time",
             "type": "string",
             "description": "开始转移时间"
-          },
-          "state": {
-            "type": "string",
-            "description": "状态"
-          },
-          "nickname": {
-            "type": "string",
-            "description": "昵称"
           }
         }
       },
@@ -28132,12 +28132,16 @@
       "CreateFigurineDto": {
         "type": "object",
         "properties": {
-          "characterId": {
-            "type": "string",
-            "description": "角色ID"
-          },
           "figure": {
             "description": "形象",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "cover": {
+            "description": "封面",
             "allOf": [
               {
                 "$ref": "#/components/schemas/MediaAssets"
@@ -28152,13 +28156,9 @@
               }
             ]
           },
-          "cover": {
-            "description": "封面",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
+          "characterId": {
+            "type": "string",
+            "description": "角色ID"
           },
           "name": {
             "type": "string",

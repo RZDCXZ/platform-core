@@ -1,5 +1,5 @@
 {
-  "hash": "88d56f4b248185b69d3f91ddbe0c1aed184dad8dae9f25f1a3103f4bb98e8b8e",
+  "hash": "7957c5e8c0b9361052f44f6d034f41780300dab87c79268e0f74c12a8e579a8f",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -6127,6 +6127,104 @@
         "summary": "",
         "parameters": [
           {
+            "name": "transferringTo_exists",
+            "required": false,
+            "in": "query",
+            "description": "是否在交易状态",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "characterId",
+            "required": false,
+            "in": "query",
+            "description": "角色ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_gte",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_gt",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_lt",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_lte",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -6273,104 +6371,6 @@
             "in": "query",
             "description": "小塑像资源 ID",
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferringTo_exists",
-            "required": false,
-            "in": "query",
-            "description": "是否在交易状态",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "characterId",
-            "required": false,
-            "in": "query",
-            "description": "角色ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_gte",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_gt",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_lt",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_lte",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
               "type": "string"
             }
           }
@@ -10880,6 +10880,30 @@
       "PalAppFigurine": {
         "type": "object",
         "properties": {
+          "figure": {
+            "description": "形象",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "cover": {
+            "description": "封面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -10909,30 +10933,6 @@
                 "$ref": "#/components/schemas/PalAppCharacter"
               }
             ]
-          },
-          "figure": {
-            "description": "媒体资源",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          },
-          "cover": {
-            "description": "封面",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          },
-          "avatar": {
-            "description": "头像",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
           }
         },
         "required": [
@@ -10943,6 +10943,27 @@
       "PalAppFigurineCard": {
         "type": "object",
         "properties": {
+          "code": {
+            "type": "string",
+            "description": "code"
+          },
+          "useAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "使用时间"
+          },
+          "useBy": {
+            "type": "string",
+            "description": "使用者ID"
+          },
+          "genRecordId": {
+            "type": "string",
+            "description": "生成记录ID"
+          },
+          "uftId": {
+            "type": "string",
+            "description": "UFT ID"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -10972,38 +10993,38 @@
                 "$ref": "#/components/schemas/PalAppFigurine"
               }
             ]
-          },
-          "code": {
-            "type": "string",
-            "description": "code 唯一键"
-          },
-          "useAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "使用时间"
-          },
-          "useBy": {
-            "type": "string",
-            "description": "使用者ID"
-          },
-          "genRecordId": {
-            "type": "string",
-            "description": "生成记录ID"
-          },
-          "uftId": {
-            "type": "string",
-            "description": "UFT ID"
           }
         },
         "required": [
+          "code",
           "id",
-          "figurine",
-          "code"
+          "figurine"
         ]
       },
       "PalAppUserFigurineToken": {
         "type": "object",
         "properties": {
+          "nickname": {
+            "type": "string",
+            "description": "昵称"
+          },
+          "state": {
+            "type": "string",
+            "description": "状态"
+          },
+          "owner": {
+            "type": "string",
+            "description": "拥有者userId"
+          },
+          "transferringTo": {
+            "type": "string",
+            "description": "转移目标用户 userId"
+          },
+          "withdrawableAfter": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，拥有者可以取消转移"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -11026,14 +11047,6 @@
             "type": "string",
             "description": "Entity updated by who"
           },
-          "nickname": {
-            "type": "string",
-            "description": "昵称"
-          },
-          "state": {
-            "type": "string",
-            "description": "状态"
-          },
           "figurine": {
             "description": "小塑像资源",
             "allOf": [
@@ -11050,23 +11063,10 @@
               }
             ]
           },
-          "owner": {
-            "type": "string",
-            "description": "拥有者userId"
-          },
           "obtainAt": {
             "format": "date-time",
             "type": "string",
             "description": "接收时间"
-          },
-          "transferringTo": {
-            "type": "string",
-            "description": "转移目标用户 userId"
-          },
-          "withdrawableAfter": {
-            "format": "date-time",
-            "type": "string",
-            "description": "在此时间后，拥有者可以取消转移"
           },
           "transferUnlockAt": {
             "format": "date-time",
@@ -11075,10 +11075,10 @@
           }
         },
         "required": [
-          "id",
           "state",
-          "figurine",
-          "owner"
+          "owner",
+          "id",
+          "figurine"
         ]
       },
       "RedeemUFTByCodeDto": {
