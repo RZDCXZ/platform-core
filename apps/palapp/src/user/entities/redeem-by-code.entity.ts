@@ -1,17 +1,3 @@
-import { IsMongoId, IsNotEmpty, IsString } from "class-validator";
+import { RedeemByCodeBaseResult } from "@repo/shared-module/membership/entities/redeem-by-code.entity";
 
-export class PalAppRedeemByCodeResult {
-  /**
-   * 促销 ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  campaigId: string;
-
-  /**
-   * 促销名称
-   */
-  @IsNotEmpty()
-  @IsString()
-  campaigName: string;
-}
+export class PalAppRedeemByCodeResult extends RedeemByCodeBaseResult {}

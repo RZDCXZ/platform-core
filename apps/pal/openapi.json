@@ -1,5 +1,5 @@
 {
-  "hash": "0f54bea8b2f94d59f26c17df158e15ec9912488b3fac3e16ac1584a6a780cdd3",
+  "hash": "f2b4ac3683715a75bb147b1011dd74df55abe1a2ae635d9dcd204fb7224e46cc",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -7379,6 +7379,15 @@
         "description": "List memberships",
         "parameters": [
           {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "用户 Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -7499,6 +7508,15 @@
             }
           },
           {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -7545,24 +7563,6 @@
             "required": false,
             "in": "query",
             "description": "过期时间小于等于，左开右闭",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "uid",
-            "required": false,
-            "in": "query",
-            "description": "用户 Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userScope",
-            "required": false,
-            "in": "query",
-            "description": "用户 scope",
             "schema": {
               "type": "string"
             }
@@ -24432,6 +24432,29 @@
       "Membership": {
         "type": "object",
         "properties": {
+          "uid": {
+            "type": "string",
+            "description": "用户 Id"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户 scope"
+          },
+          "palId": {
+            "type": "string",
+            "description": "pal ID"
+          },
+          "gtmLabels": {
+            "description": "gtm 标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pointBalance": {
+            "type": "number",
+            "description": "积分余额"
+          },
           "active": {
             "type": "boolean",
             "description": "激活状态"
@@ -24462,36 +24485,13 @@
             "format": "date-time",
             "type": "string",
             "description": "会员过期时间"
-          },
-          "uid": {
-            "type": "string",
-            "description": "用户 Id"
-          },
-          "userScope": {
-            "type": "string",
-            "description": "用户 scope"
-          },
-          "palId": {
-            "type": "string",
-            "description": "pal ID"
-          },
-          "gtmLabels": {
-            "description": "gtm 标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "pointBalance": {
-            "type": "number",
-            "description": "积分余额"
           }
         },
         "required": [
+          "uid",
           "active",
           "id",
-          "expireAt",
-          "uid"
+          "expireAt"
         ]
       },
       "GetMembershipByUserDto": {

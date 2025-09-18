@@ -1,5 +1,5 @@
 {
-  "hash": "7957c5e8c0b9361052f44f6d034f41780300dab87c79268e0f74c12a8e579a8f",
+  "hash": "94a6dbb323cd6cd58fd635bbd174f55581b5f2e35d5b170060279c160f9866f1",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -9791,6 +9791,21 @@
       "PalAppMembership": {
         "type": "object",
         "properties": {
+          "uid": {
+            "type": "string",
+            "description": "用户 Id"
+          },
+          "palId": {
+            "type": "string",
+            "description": "pal ID"
+          },
+          "gtmLabels": {
+            "description": "gtm 标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "active": {
             "type": "boolean",
             "description": "激活状态"
@@ -9822,31 +9837,16 @@
             "type": "string",
             "description": "会员过期时间"
           },
-          "uid": {
-            "type": "string",
-            "description": "用户 Id"
-          },
-          "gtmLabels": {
-            "description": "gtm 标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
           "pointsBalance": {
             "type": "number",
             "description": "积分余额"
-          },
-          "palId": {
-            "type": "string",
-            "description": "pal ID"
           }
         },
         "required": [
+          "uid",
           "active",
           "id",
-          "expireAt",
-          "uid"
+          "expireAt"
         ]
       },
       "UserProfile": {

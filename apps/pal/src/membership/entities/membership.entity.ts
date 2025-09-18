@@ -1,20 +1,8 @@
-import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import {
-  ApiHideProperty,
-  ApiProperty,
-  IntersectionType,
-} from "@nestjs/swagger";
+import { Schema, SchemaFactory } from "@nestjs/mongoose";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { MembershipBaseDoc } from "@repo/shared-module/membership/entities/membership.entity";
 import { Type } from "class-transformer";
-import {
-  IsBoolean,
-  IsDate,
-  IsInt,
-  IsMongoId,
-  IsNotEmpty,
-  IsNumber,
-  IsOptional,
-  IsString,
-} from "class-validator";
+import { IsBoolean, IsDate, IsNotEmpty } from "class-validator";
 import { Document } from "mongoose";
 
 import { dayjs } from "src/lib/dayjs";
@@ -30,13 +18,7 @@ import { MongoEntity } from "src/mongo";
     virtuals: true,
   },
 })
-export class MembershipDoc {
-  @IsNotEmpty()
-  @IsInt()
-  @Prop()
-  @ApiHideProperty()
-  expiryUnixSec: number;
-
+export class MembershipDoc extends MembershipBaseDoc {
   /**
    * 会员过期时间
    */
@@ -46,52 +28,11 @@ export class MembershipDoc {
   expireAt: Date;
 
   /**
-   * 用户 Id
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop({ unique: true })
-  uid: string;
-
-  /**
-   * 用户 scope
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  userScope?: string;
-
-  /**
-   * pal ID
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  palId?: string;
-
-  /**
    * 激活状态
    */
   @IsBoolean()
   @ApiProperty({ type: "boolean" })
   active: boolean;
-
-  /**
-   * gtm 标签
-   */
-  @IsOptional()
-  @IsString({ each: true })
-  @Prop()
-  gtmLabels?: string[];
-
-  /**
-   * 积分余额
-   */
-  @IsOptional()
-  @IsNumber()
-  @Type(() => Number)
-  @Prop({ default: 0 })
-  pointBalance?: number;
 }
 
 export const MembershipSchema = helper(

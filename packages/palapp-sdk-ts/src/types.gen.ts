@@ -1252,6 +1252,18 @@ export type PalAppJungTheory = {
 
 export type PalAppMembership = {
     /**
+     * 用户 Id
+     */
+    uid: string;
+    /**
+     * pal ID
+     */
+    palId?: string;
+    /**
+     * gtm 标签
+     */
+    gtmLabels?: Array<(string)>;
+    /**
      * 激活状态
      */
     active: boolean;
@@ -1280,21 +1292,9 @@ export type PalAppMembership = {
      */
     expireAt: Date;
     /**
-     * 用户 Id
-     */
-    uid: string;
-    /**
-     * gtm 标签
-     */
-    gtmLabels?: Array<(string)>;
-    /**
      * 积分余额
      */
     pointsBalance?: number;
-    /**
-     * pal ID
-     */
-    palId?: string;
 };
 
 export type PalAppMITheory = {

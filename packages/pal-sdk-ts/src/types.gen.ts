@@ -3065,6 +3065,26 @@ export type MemberRole = 'OWNER' | 'MEMBER';
 
 export type Membership = {
     /**
+     * 用户 Id
+     */
+    uid: string;
+    /**
+     * 用户 scope
+     */
+    userScope?: string;
+    /**
+     * pal ID
+     */
+    palId?: string;
+    /**
+     * gtm 标签
+     */
+    gtmLabels?: Array<(string)>;
+    /**
+     * 积分余额
+     */
+    pointBalance?: number;
+    /**
      * 激活状态
      */
     active: boolean;
@@ -3092,26 +3112,6 @@ export type Membership = {
      * 会员过期时间
      */
     expireAt: Date;
-    /**
-     * 用户 Id
-     */
-    uid: string;
-    /**
-     * 用户 scope
-     */
-    userScope?: string;
-    /**
-     * pal ID
-     */
-    palId?: string;
-    /**
-     * gtm 标签
-     */
-    gtmLabels?: Array<(string)>;
-    /**
-     * 积分余额
-     */
-    pointBalance?: number;
 };
 
 /**
