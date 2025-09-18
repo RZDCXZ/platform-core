@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { Header } from "src/components/header";
 import MdBanner from "src/components/md-banner";
 import { getPrivacyPolicyContent } from "src/features/privacy-policy";
-import { switchLang } from "src/lib/i18n";
+import { initLingui } from "src/lib/i18n";
 
 interface ComponentProps {
   params: Promise<{
@@ -19,10 +19,10 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const params = await props.params;
   const { lang } = params;
-  await switchLang(lang);
+  const { i18n } = await initLingui(lang);
   return {
-    title: t`Privacy Policy Page Title`,
-    description: t`Privacy Policy Page Description`,
+    title: t(i18n)`Privacy Policy Page Title`,
+    description: t(i18n)`Privacy Policy Page Description`,
   };
 }
 

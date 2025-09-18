@@ -2,7 +2,7 @@ import { t } from "@lingui/macro";
 import { Metadata } from "next";
 import { Header } from "src/components/header";
 import { getApplicationContent } from "src/features/application/service";
-import { switchLang } from "src/lib/i18n";
+import { initLingui } from "src/lib/i18n";
 
 import { ApplicationDownloadBanner } from "./components/download/application-download-banner";
 import { ApplicationIntroduceBanner } from "./components/introduce/application-introduce-banner";
@@ -21,11 +21,11 @@ export async function generateMetadata(props: {
 }): Promise<Metadata> {
   const params = await props.params;
   const { lang } = params;
-  switchLang(lang);
+  const { i18n } = await initLingui(lang);
 
   return {
-    title: t`应用下载 - Haivivi 跃然创新`,
-    description: t`应用下载 - Haivivi 跃然创新`,
+    title: t(i18n)`应用下载 - Haivivi 跃然创新`,
+    description: t(i18n)`应用下载 - Haivivi 跃然创新`,
   };
 }
 

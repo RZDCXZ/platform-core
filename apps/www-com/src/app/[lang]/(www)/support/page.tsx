@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 import { Metadata } from "next";
 import { Header } from "src/components/header";
 import { getFaqContent } from "src/features/support";
+import { initLingui } from "src/lib/i18n";
 import SupportBanner from "./components";
 
 interface ComponentProps {
@@ -13,10 +14,15 @@ interface ComponentProps {
   }>;
 }
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata(props: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const params = await props.params;
+  const { lang } = params;
+  const { i18n } = await initLingui(lang);
   return {
-    title: t`Support Page Title`,
-    description: t`Support Page Description`,
+    title: t(i18n)`Support Page Title`,
+    description: t(i18n)`Support Page Description`,
   };
 }
 

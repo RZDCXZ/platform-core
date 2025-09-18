@@ -1,78 +1,82 @@
 import { t } from "@lingui/core/macro";
+import { initLingui } from "src/lib/i18n/server";
 import { FaqSection } from "./type";
 
-export function getSupportContent(): FaqSection[] {
+export async function getSupportContent(
+  langCode: string,
+): Promise<FaqSection[]> {
+  const { i18n } = await initLingui(langCode);
   return [
     {
-      title: t`Support Product Overview`,
+      title: t(i18n)`Support Product Overview`,
       items: [
         {
-          question: t`Support BubblePal title`,
-          answer: t`Support BubblePal content`,
+          question: t(i18n)`Support BubblePal title`,
+          answer: t(i18n)`Support BubblePal content`,
         },
         {
-          question: t`Support Suitable title`,
-          answer: t`Support Suitable content`,
+          question: t(i18n)`Support Suitable title`,
+          answer: t(i18n)`Support Suitable content`,
         },
       ],
     },
     {
-      title: t`Support Usage`,
+      title: t(i18n)`Support Usage`,
       items: [
         {
-          question: t`Support Start Using title`,
-          answer: t`Support Start Using content`,
+          question: t(i18n)`Support Start Using title`,
+          answer: t(i18n)`Support Start Using content`,
         },
         {
-          question: t`Support Operations title`,
-          answer: t`Support Operations content`,
+          question: t(i18n)`Support Operations title`,
+          answer: t(i18n)`Support Operations content`,
         },
         {
-          question: t`Support Connect title`,
-          answer: t`Support Connect content`,
+          question: t(i18n)`Support Connect title`,
+          answer: t(i18n)`Support Connect content`,
         },
       ],
     },
     {
-      title: t`Support Educational`,
+      title: t(i18n)`Support Educational`,
       items: [
         {
-          question: t`Support Interactions title`,
-          answer: t`Support Interactions content`,
+          question: t(i18n)`Support Interactions title`,
+          answer: t(i18n)`Support Interactions content`,
         },
         {
-          question: t`Support Multilingual title`,
-          answer: t`Support Multilingual content`,
+          question: t(i18n)`Support Multilingual title`,
+          answer: t(i18n)`Support Multilingual content`,
         },
       ],
     },
     {
-      title: t`Support Technical`,
+      title: t(i18n)`Support Technical`,
       items: [
         {
-          question: t`Support Maintenance title`,
-          answer: t`Support Maintenance content`,
+          question: t(i18n)`Support Maintenance title`,
+          answer: t(i18n)`Support Maintenance content`,
         },
         {
-          question: t`Support Service title`,
-          answer: t`Support Service content`,
+          question: t(i18n)`Support Service title`,
+          answer: t(i18n)`Support Service content`,
         },
       ],
     },
     {
-      title: t`Support Purchase`,
+      title: t(i18n)`Support Purchase`,
       items: [
         {
-          question: t`Support Purchase title`,
-          answer: t`Support Purchase content`,
+          question: t(i18n)`Support Purchase title`,
+          answer: t(i18n)`Support Purchase content`,
         },
         {
-          question: t`Support Exchange title`,
-          answer: t`Support Exchange content`,
+          question: t(i18n)`Support Exchange title`,
+          answer: t(i18n)`Support Exchange content`,
         },
         {
-          question: t`Support Warranty title`,
-          answer: t`Support Warranty content`,
+          question: t(i18n)`Support Warranty title`,
+          answer: t(i18n)`Support Warranty content`,
         },
       ],
     },

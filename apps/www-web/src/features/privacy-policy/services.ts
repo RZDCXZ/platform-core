@@ -12,8 +12,8 @@ export const getPrivacyPolicyContent = async (
       query: { status },
     });
 
-    return toPrivacyPolicyPage(res.data || {langCode});
+    return await toPrivacyPolicyPage(res.data || { langCode });
   } catch (error) {
-    return toPrivacyPolicyPage({langCode});
+    return await toPrivacyPolicyPage({ langCode });
   }
 };

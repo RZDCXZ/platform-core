@@ -1,5 +1,5 @@
 import { t } from "@lingui/macro";
-import { switchLang } from "src/lib/i18n";
+import { initLingui } from "src/lib/i18n";
 import { replaceLink } from "src/lib/md";
 import { getPrivacyPolicyMarkdownContent } from "./data";
 import type {
@@ -8,25 +8,27 @@ import type {
   MarkdownContent,
 } from "./type";
 
-export function toPrivacyPolicyPage(
+export async function toPrivacyPolicyPage(
   privacyPolicyPage: BasePrivacyPolicyPage,
-): PrivacyPolicyPage {
+): Promise<PrivacyPolicyPage> {
+  const langCode = privacyPolicyPage.langCode;
+
   return {
     ...privacyPolicyPage,
-    markdownContent: toPrivacyPolicyMarkdownContent(
+    markdownContent: await toPrivacyPolicyMarkdownContent(
       privacyPolicyPage.markdownContent ||
-        getPrivacyPolicyMarkdownContent(privacyPolicyPage.langCode),
-      privacyPolicyPage.langCode,
+        getPrivacyPolicyMarkdownContent(langCode),
+      langCode,
     ),
   };
 }
 
-export function toPrivacyPolicyMarkdownContent(
+export async function toPrivacyPolicyMarkdownContent(
   markdownContent: MarkdownContent,
   langCode: string,
-): MarkdownContent {
-  switchLang(langCode);
-  const tos = t`服务条款`;
+): Promise<MarkdownContent> {
+  const { i18n, locale } = await initLingui(langCode);
+  const tos = t(i18n)`服务条款`;
   let content = markdownContent.content;
   content = replaceLink(
     content,
@@ -47,11 +49,14 @@ export function toPrivacyPolicyMarkdownContent(
   content = replaceLink(
     content,
     tos,
-    `/${langCode}/terms-of-service`,
+    `/${locale}/terms-of-service`,
     ` ${tos} `,
     true,
     true,
   );
-  markdownContent.content = content;
-  return markdownContent;
+
+  return {
+    ...markdownContent,
+    content,
+  };
 }

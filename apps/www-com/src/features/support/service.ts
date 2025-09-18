@@ -3,12 +3,12 @@ import { toFaqPage } from "./dto";
 import { WebsiteContentStatus } from "./type";
 
 export const getFaqContent = async (
-  lang: string,
+  langCode: string,
   status: WebsiteContentStatus = "PUBLISHED",
 ) => {
   try {
     const res = await pms.getFaqContent({
-      path: { langCode: lang },
+      path: { langCode },
       query: { status },
     });
 
@@ -16,8 +16,8 @@ export const getFaqContent = async (
       throw new Error("Failed to get faq data");
     }
 
-    return toFaqPage(res.data);
+    return toFaqPage(res.data || { langCode });
   } catch (error) {
-    return null;
+    return toFaqPage({ langCode });
   }
 };

@@ -1,40 +1,53 @@
 "use client";
 
+import { Messages, setupI18n, i18n as coreI18n } from "@lingui/core";
 import { I18nProvider as LinguiProvider } from "@lingui/react";
-import React, { createContext, useContext } from "react";
+import React, { createContext, useContext, useState } from "react";
 
-import { DEFAULT_LANG, i18n, LANGUAGES, switchLang } from "./utils";
+import { Locale } from "./utils";
 
 interface I18nProviderProps {
-  lang: string;
   children: React.ReactNode;
+  initialLocale: Locale;
+  initialMessages: Messages;
 }
 
-export type LangCode = typeof LANGUAGES[keyof typeof LANGUAGES];
-// 创建语言上下文
-const LangContext = createContext<LangCode>(DEFAULT_LANG);
+const LangContext = createContext<Locale | undefined>(undefined);
+
 export function I18nProvider({
-  lang = DEFAULT_LANG,
   children,
+  initialLocale,
+  initialMessages,
 }: I18nProviderProps): React.ReactNode {
-  switchLang(lang);
+  const [i18n] = useState(() => {
+    const instance = setupI18n({
+      locale: initialLocale,
+      messages: {
+        [initialLocale]: initialMessages,
+      },
+    });
+
+    instance.load(initialLocale, initialMessages);
+    instance.activate(initialLocale);
+
+    coreI18n.load(initialLocale, initialMessages);
+    coreI18n.activate(initialLocale);
+
+    return instance;
+  });
 
   return (
-    <LangContext.Provider value={lang as LangCode}>
+    <LangContext.Provider value={initialLocale}>
       <LinguiProvider i18n={i18n}>{children}</LinguiProvider>
     </LangContext.Provider>
   );
 }
 
-/**
- * 获取当前语言的 Hook
- * @returns 当前语言码
- */
-export function useLang(): LangCode {
+export function useLang(): Locale {
   const context = useContext(LangContext);
 
   if (context === undefined) {
-    throw new Error("useLang must be used within an I18nProvider");
+    throw new Error("useLang must be used within a I18nProvider");
   }
 
   return context;

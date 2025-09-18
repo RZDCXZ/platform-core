@@ -4,6 +4,7 @@ import { Header } from "src/components/header";
 import ShopNowButton from "src/components/shop-now";
 
 import { getBubblepalContent } from "src/features/product/bubblepal";
+import { initLingui } from "src/lib/i18n";
 
 import {
   ProductCharacterBanner,
@@ -26,10 +27,15 @@ interface ComponentProps {
   }>;
 }
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata(props: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const params = await props.params;
+  const { lang } = params;
+  const { i18n } = await initLingui(lang);
   return {
-    title: t`Product Page Title`,
-    description: t`Product Page Description`,
+    title: t(i18n)`Product Page Title`,
+    description: t(i18n)`Product Page Description`,
   };
 }
 

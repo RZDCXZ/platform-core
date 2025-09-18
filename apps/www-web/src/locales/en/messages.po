@@ -56,7 +56,7 @@ msgstr "75*75*99.5mm"
 msgid "Account deleted"
 msgstr "Your account has been deleted"
 
-#: src/components/palapp/relationship-select.tsx:40
+#: src/components/palapp/relationship-select.tsx:48
 msgid "Auntie"
 msgstr "Auntie"
 
@@ -64,7 +64,7 @@ msgstr "Auntie"
 msgid "autoDownloadTips"
 msgstr "Would you like to open the link to download the app?"
 
-#: src/components/palapp/relationship-select.tsx:55
+#: src/components/palapp/relationship-select.tsx:63
 msgid "Brother"
 msgstr "Brother"
 
@@ -76,7 +76,7 @@ msgstr "complete"
 msgid "Completed!"
 msgstr "complete!"
 
-#: src/components/palapp/relationship-select.tsx:25
+#: src/components/palapp/relationship-select.tsx:33
 msgid "Dad"
 msgstr "Dad"
 
@@ -104,11 +104,11 @@ msgstr "Enter password"
 msgid "enter phone"
 msgstr "enter phone"
 
-#: src/components/palapp/relationship-select.tsx:35
+#: src/components/palapp/relationship-select.tsx:43
 msgid "Gramdpa"
 msgstr "Gramdpa"
 
-#: src/components/palapp/relationship-select.tsx:30
+#: src/components/palapp/relationship-select.tsx:38
 msgid "Grandma"
 msgstr "Grandma"
 
@@ -141,11 +141,11 @@ msgstr "Haivivi Offical"
 msgid "hi"
 msgstr "Hi"
 
-#: src/app/[lang]/(palapp)/layout.tsx:13
+#: src/app/[lang]/(palapp)/layout.tsx:19
 msgid "Home Page Description"
 msgstr "Haivivi Offical"
 
-#: src/app/[lang]/(palapp)/layout.tsx:12
+#: src/app/[lang]/(palapp)/layout.tsx:18
 msgid "Home Page Title"
 msgstr "Haivivi Offical"
 
@@ -170,7 +170,7 @@ msgstr "Login"
 msgid "logout"
 msgstr "Logout"
 
-#: src/components/palapp/relationship-select.tsx:20
+#: src/components/palapp/relationship-select.tsx:28
 msgid "Mom"
 msgstr "Mom"
 
@@ -179,15 +179,15 @@ msgstr "Mom"
 msgid "Opps! Invitation has expired!"
 msgstr "Opps! Invitation has expired!"
 
-#: src/components/palapp/relationship-select.tsx:60
+#: src/components/palapp/relationship-select.tsx:68
 msgid "Others"
 msgstr "Others"
 
-#: src/app/[lang]/(www)/privacy-policy/page.tsx:16
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:22
 msgid "Privacy Policy Page Description"
 msgstr "Privacy Policy - Haivivi Official"
 
-#: src/app/[lang]/(www)/privacy-policy/page.tsx:15
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:21
 msgid "Privacy Policy Page Title"
 msgstr "Privacy Policy - Haivivi Official"
 
@@ -205,11 +205,11 @@ msgstr ""
 "Each of your doll friends is equipped with long-term bionic memory capabilities,\n"
 "enabling them to remember your name, preferences, and every little detail of your interactions."
 
-#: src/app/[lang]/(www)/product/bubblepal/page.tsx:31
+#: src/app/[lang]/(www)/product/bubblepal/page.tsx:37
 msgid "Product Page Description"
 msgstr "BubblePal - AI Companion Toy - Haivivi Official"
 
-#: src/app/[lang]/(www)/product/bubblepal/page.tsx:30
+#: src/app/[lang]/(www)/product/bubblepal/page.tsx:36
 msgid "Product Page Title"
 msgstr "BubblePal - AI Companion Toy - Haivivi Official"
 
@@ -422,19 +422,19 @@ msgstr "Select area code"
 msgid "send captcha"
 msgstr "send captcha"
 
-#: src/components/palapp/relationship-select.tsx:50
+#: src/components/palapp/relationship-select.tsx:58
 msgid "Sister"
 msgstr "Sister"
 
-#: src/features/support/data.ts:11
+#: src/features/support/data.ts:15
 msgid "Support BubblePal content"
 msgstr "BubblePal is an AI-powered smart conversational device designed specifically for children. It interacts with children through voice recognition and natural language processing technologies, providing educational and entertaining content. It helps kids learn new knowledge, develop language skills, and also serves as a companion tool."
 
-#: src/features/support/data.ts:10
+#: src/features/support/data.ts:14
 msgid "Support BubblePal title"
 msgstr "What is BubblePal?"
 
-#: src/features/support/data.ts:32
+#: src/features/support/data.ts:36
 msgid "Support Connect content"
 msgstr ""
 "Parents should download the Haivivi Pal APP, follow the instructions to register an account, and add a new device to connect to the network.\n"
@@ -444,19 +444,19 @@ msgstr ""
 " · Make sure the smartphone used for the operation is connected to Wi-Fi;\n"
 " · The Wi-Fi frequency should be set to 2.4G."
 
-#: src/features/support/data.ts:31
+#: src/features/support/data.ts:35
 msgid "Support Connect title"
 msgstr "How to connect BubblePal to Wi-Fi?"
 
-#: src/features/support/data.ts:37
+#: src/features/support/data.ts:41
 msgid "Support Educational"
 msgstr "Educational and Entertainment Content"
 
-#: src/features/support/data.ts:71
+#: src/features/support/data.ts:75
 msgid "Support Exchange content"
 msgstr "From the date of product receipt, provided that the product is in good condition and all accessories are complete, a 14-day no-reason return and exchange service is supported, and a free replacement for quality issues is supported within 30 days. If a quality issue arises after 30 days but within one year, a replacement repair service will be provided; if a quality issue occurs after one year, a paid repair service will be offered."
 
-#: src/features/support/data.ts:70
+#: src/features/support/data.ts:74
 msgid "Support Exchange title"
 msgstr "What is the return and exchange policy?"
 
@@ -464,87 +464,87 @@ msgstr "What is the return and exchange policy?"
 msgid "Support faqs"
 msgstr "FAQs"
 
-#: src/features/support/data.ts:41
+#: src/features/support/data.ts:45
 msgid "Support Interactions content"
 msgstr "Children can discuss any topic they wish with BubblePal, whether it's about science, geography, history, or anything else. They can also share their daily fun moments and feelings with BubblePal. BubblePal can tell stories to the children, and of course, they can also co-create imaginative stories with BubblePal."
 
-#: src/features/support/data.ts:40
+#: src/features/support/data.ts:44
 msgid "Support Interactions title"
 msgstr "What interactions can children have with BubblePal?"
 
-#: src/features/support/data.ts:54
+#: src/features/support/data.ts:58
 msgid "Support Maintenance content"
 msgstr "When your BubblePal needs cleaning, please wipe the surface of the device with a slightly damp cloth. Do not place it in water or rinse it with water."
 
-#: src/features/support/data.ts:53
+#: src/features/support/data.ts:57
 msgid "Support Maintenance title"
 msgstr "Maintenance and cleaning recommendations for BubblePal."
 
-#: src/features/support/data.ts:45
+#: src/features/support/data.ts:49
 msgid "Support Multilingual content"
 msgstr "BubblePal supports multilingual interaction, allowing children to converse with it in the second language they are learning."
 
-#: src/features/support/data.ts:44
+#: src/features/support/data.ts:48
 msgid "Support Multilingual title"
 msgstr "Does BubblePal support multilingual content?"
 
-#: src/features/support/data.ts:28
+#: src/features/support/data.ts:32
 msgid "Support Operations content"
 msgstr "The front of BubblePal features a light-up bubble button. Children simply need to press and hold it to talk, and upon release, BubblePal will receive their imaginative thoughts and respond."
 
-#: src/features/support/data.ts:27
+#: src/features/support/data.ts:31
 msgid "Support Operations title"
 msgstr "Basic operations of BubblePal?"
 
-#: src/app/[lang]/(www)/support/page.tsx:21
+#: src/app/[lang]/(www)/support/page.tsx:27
 msgid "Support Page Description"
 msgstr "Support - Haivivi Official"
 
-#: src/app/[lang]/(www)/support/page.tsx:20
+#: src/app/[lang]/(www)/support/page.tsx:26
 msgid "Support Page Title"
 msgstr "Support - Haivivi Official"
 
-#: src/features/support/data.ts:7
+#: src/features/support/data.ts:11
 msgid "Support Product Overview"
 msgstr "Product Overview"
 
-#: src/features/support/data.ts:63
+#: src/features/support/data.ts:67
 msgid "Support Purchase"
 msgstr "Purchase and Returns"
 
-#: src/features/support/data.ts:67
+#: src/features/support/data.ts:71
 msgid "Support Purchase content"
 msgstr "You can purchase BubblePal on shops.haivivi.com, or by searching for Haivivi on Amazon, TikTok, and YouTube."
 
-#: src/features/support/data.ts:66
+#: src/features/support/data.ts:70
 msgid "Support Purchase title"
 msgstr "How to purchase BubblePal?"
 
-#: src/features/support/data.ts:58
+#: src/features/support/data.ts:62
 msgid "Support Service content"
 msgstr "You can contact customer service through the purchase channel, or send an email to our after-sales mailbox at cs@haivivi.com"
 
-#: src/features/support/data.ts:57
+#: src/features/support/data.ts:61
 msgid "Support Service title"
 msgstr "How to obtain official technical support or customer service help?"
 
-#: src/features/support/data.ts:24
+#: src/features/support/data.ts:28
 msgid "Support Start Using content"
 msgstr "Attach BubblePal to a doll chosen by the child, press and hold the power button on the back of the product, and follow the Haivivi Pal APP instructions to connect BubblePal to the network. Once connected, children can start interacting with BubblePal."
 
-#: src/features/support/data.ts:23
+#: src/features/support/data.ts:27
 msgid "Support Start Using title"
 msgstr "How to start using BubblePal?"
 
-#: src/features/support/data.ts:15
+#: src/features/support/data.ts:19
 msgid "Support Suitable content"
 msgstr "BubblePal is suitable for children aged 3-8 years old. However, adults with a young heart are also welcome to experience BubblePal."
 
-#: src/features/support/data.ts:14
+#: src/features/support/data.ts:18
 msgid "Support Suitable title"
 msgstr "Which age group is BubblePal suitable for?"
 
-#: src/features/support/data.ts:50
+#: src/features/support/data.ts:54
 msgid "Support Technical"
 msgstr "Technical Support and Maintenance"
 
@@ -556,19 +556,19 @@ msgstr "Support"
 msgid "Support Title Mobile"
 msgstr "Find the Support You Need"
 
-#: src/features/support/data.ts:20
+#: src/features/support/data.ts:24
 msgid "Support Usage"
 msgstr "Usage and Setup"
 
-#: src/features/support/data.ts:75
+#: src/features/support/data.ts:79
 msgid "Support Warranty content"
 msgstr "The warranty period is one year from the date of product receipt."
 
-#: src/features/support/data.ts:74
+#: src/features/support/data.ts:78
 msgid "Support Warranty title"
 msgstr "What is the warranty period for the product?"
 
-#: src/components/palapp/relationship-select.tsx:45
+#: src/components/palapp/relationship-select.tsx:53
 msgid "Uncle"
 msgstr "Uncle"
 
@@ -576,11 +576,11 @@ msgstr "Uncle"
 msgid "user"
 msgstr "User"
 
-#: src/app/[lang]/(www)/user-agreement/page.tsx:16
+#: src/app/[lang]/(www)/user-agreement/page.tsx:22
 msgid "User Agreement Page Description"
 msgstr "User Agreement - Haivivi Official"
 
-#: src/app/[lang]/(www)/user-agreement/page.tsx:15
+#: src/app/[lang]/(www)/user-agreement/page.tsx:21
 msgid "User Agreement Page Title"
 msgstr "User Agreement - Haivivi Official"
 
@@ -806,6 +806,11 @@ msgstr "Emergency Alert"
 msgid "客户服务"
 msgstr "Customer service"
 
+#: src/app/[lang]/(palapp)/customer-service-wechat/page.tsx:22
+#: src/app/[lang]/(palapp)/customer-service-wechat/page.tsx:23
+msgid "客服微信 - Haivivi 跃然创新"
+msgstr ""
+
 #: src/app/[lang]/(www)/application/components/cards/application-card.tsx:21
 msgid "对话报告"
 msgstr "Growth Report"
@@ -911,7 +916,7 @@ msgstr ""
 msgid "更柔软，才能与你更亲近"
 msgstr ""
 
-#: src/features/privacy-policy/dto.ts:29
+#: src/features/privacy-policy/dto.ts:31
 msgid "服务条款"
 msgstr "Terms of Service"
 

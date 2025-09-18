@@ -18,7 +18,6 @@ export const getCocomateContent = async (
     }
     return toCocomatePage(res.data);
   } catch (error) {
-    console.error("getCocomateContent error", error);
     return toCocomatePage();
   }
 };

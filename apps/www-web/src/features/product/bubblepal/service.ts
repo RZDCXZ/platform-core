@@ -16,9 +16,8 @@ export const getBubblepalContent = async (
     if (res.response.status !== 200) {
       throw new Error("Failed to get bubblepal detail data");
     }
-    return toBubblepalPage(res.data);
+    return toBubblepalPage(res.data || { langCode: lang });
   } catch (error) {
-    console.error("getBubblepalContent error", error);
-    return null;
+    return toBubblepalPage({ langCode: lang });
   }
 };
