@@ -10,6 +10,8 @@ import {
   IsString,
 } from "class-validator";
 
+import { PlanChannel } from "../../plan/entities/enums";
+
 export enum SubscriptionStatus {
   /**
    * 已创建
@@ -23,39 +25,6 @@ export enum SubscriptionStatus {
    * 已取消
    */
   CANCELLED = "CANCELLED",
-}
-
-export enum PlanChannel {
-  /**
-   * App Store
-   */
-  APP_STORE = "APP_STORE",
-  /**
-   * 微信
-   */
-  WECHAT = "WECHAT",
-  /**
-   * 支付宝
-   */
-  ALIPAY = "ALIPAY",
-  /**
-   * 测试渠道
-   */
-  TEST = "TEST",
-  /**
-   * 赠送
-   */
-  DISCOUNT_ORDER_TICKET = "DISCOUNT_ORDER_TICKET",
-
-  /**
-   * 设备礼品卡促销
-   */
-  DEVICE_GIFT_CARD = "DEVICE_GIFT_CARD",
-
-  /**
-   * 设备首次绑定
-   */
-  DEVICE_FIRST_BIND = "DEVICE_FIRST_BIND",
 }
 
 @Schema()
@@ -180,7 +149,7 @@ export class SubscriptionBaseDoc {
   description?: string;
 
   /**
-   * externalId 唯一
+   * externalId
    */
   @IsOptional()
   @IsString()
@@ -190,7 +159,7 @@ export class SubscriptionBaseDoc {
   })
   @ApiProperty({
     type: String,
-    description: "externalId 唯一",
+    description: "externalId",
     required: false,
   })
   externalId?: string;

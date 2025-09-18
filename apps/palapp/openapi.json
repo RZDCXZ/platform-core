@@ -1,5 +1,5 @@
 {
-  "hash": "985fb2f777bbec8692d21d676d38a2d2b862f248076700091e411a3088cfc36d",
+  "hash": "35c4cdf02d7bc1d23052cce954a0ce038930e3097fc79b986571b1a901b6578f",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -2777,6 +2777,15 @@
         "description": "List Plans",
         "parameters": [
           {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "套餐名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "type",
             "required": false,
             "in": "query",
@@ -2948,15 +2957,6 @@
               "items": {
                 "type": "string"
               }
-            }
-          },
-          {
-            "name": "name",
-            "required": false,
-            "in": "query",
-            "description": "套餐名",
-            "schema": {
-              "type": "string"
             }
           }
         ],
@@ -9614,6 +9614,26 @@
       "PalAppPlan": {
         "type": "object",
         "properties": {
+          "name": {
+            "type": "string",
+            "description": "套餐名"
+          },
+          "originalPrice": {
+            "type": "string",
+            "description": "原价"
+          },
+          "discountPrice": {
+            "type": "string",
+            "description": "优惠价"
+          },
+          "firsttimePrice": {
+            "type": "string",
+            "description": "首购优惠价"
+          },
+          "enableFirsttimePrice": {
+            "type": "boolean",
+            "description": "启用首购优惠"
+          },
           "channels": {
             "type": "array",
             "items": {
@@ -9648,42 +9668,22 @@
             "type": "string",
             "description": "Entity updated by who"
           },
-          "name": {
-            "type": "string",
-            "description": "套餐名"
-          },
           "channelItems": {
             "description": "支付渠道配置",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PalAppPlanChannelItem"
             }
-          },
-          "originalPrice": {
-            "type": "string",
-            "description": "原价"
-          },
-          "discountPrice": {
-            "type": "string",
-            "description": "优惠价"
-          },
-          "firsttimePrice": {
-            "type": "string",
-            "description": "首购优惠价"
-          },
-          "enableFirsttimePrice": {
-            "type": "boolean",
-            "description": "启用首购优惠"
           }
         },
         "required": [
+          "name",
+          "discountPrice",
           "channels",
           "type",
           "period",
           "id",
-          "name",
-          "channelItems",
-          "discountPrice"
+          "channelItems"
         ]
       },
       "SubscriptionStatus": {
@@ -9701,10 +9701,6 @@
           "uid": {
             "type": "string",
             "description": "用户id"
-          },
-          "userScope": {
-            "type": "string",
-            "description": "用户 scope"
           },
           "nextRenewAt": {
             "format": "date-time",
@@ -9729,7 +9725,7 @@
           },
           "externalId": {
             "type": "string",
-            "description": "externalId 唯一"
+            "description": "externalId"
           },
           "status": {
             "$ref": "#/components/schemas/SubscriptionStatus"
@@ -10239,11 +10235,11 @@
         "properties": {
           "deviceToken": {
             "type": "string",
-            "description": "推送令牌"
+            "description": "设备Token"
           },
           "deviceModel": {
             "type": "string",
-            "description": "设备型号信息"
+            "description": "设备型号"
           },
           "lastActiveTime": {
             "format": "date-time",
@@ -10274,11 +10270,11 @@
         "properties": {
           "deviceToken": {
             "type": "string",
-            "description": "推送令牌"
+            "description": "设备Token"
           },
           "deviceModel": {
             "type": "string",
-            "description": "设备型号信息"
+            "description": "设备型号"
           },
           "lastActiveTime": {
             "format": "date-time",

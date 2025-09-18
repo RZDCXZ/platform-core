@@ -1485,8 +1485,6 @@ export type CreatePaymentDto = {
 };
 
 export type CreatePlanDto = {
-    type: PlanType;
-    period: PlanPeriod;
     /**
      * 套餐名
      */
@@ -1495,6 +1493,8 @@ export type CreatePlanDto = {
      * 支付渠道配置
      */
     channelItems: Array<PlanChannelItem>;
+    type: PlanType;
+    period: PlanPeriod;
     /**
      * 原价
      */
@@ -1708,7 +1708,7 @@ export type CreateSubscriptionDto = {
      */
     description?: string;
     /**
-     * externalId 唯一
+     * externalId
      */
     externalId?: string;
     /**
@@ -3381,9 +3381,33 @@ export type PingResult = {
 };
 
 export type Plan = {
+    /**
+     * 套餐名
+     */
+    name: string;
     channels: Array<PlanChannel>;
+    /**
+     * 支付渠道配置
+     */
+    channelItems: Array<PlanChannelItem>;
     type: PlanType;
     period: PlanPeriod;
+    /**
+     * 原价
+     */
+    originalPrice?: string;
+    /**
+     * 优惠价
+     */
+    discountPrice: string;
+    /**
+     * 首购优惠价
+     */
+    firsttimePrice?: string;
+    /**
+     * 启用首购优惠
+     */
+    enableFirsttimePrice?: boolean;
     /**
      * Entity id
      */
@@ -3404,30 +3428,6 @@ export type Plan = {
      * Entity updated by who
      */
     updateBy?: string;
-    /**
-     * 套餐名
-     */
-    name: string;
-    /**
-     * 支付渠道配置
-     */
-    channelItems: Array<PlanChannelItem>;
-    /**
-     * 原价
-     */
-    originalPrice?: string;
-    /**
-     * 优惠价
-     */
-    discountPrice: string;
-    /**
-     * 首购优惠价
-     */
-    firsttimePrice?: string;
-    /**
-     * 启用首购优惠
-     */
-    enableFirsttimePrice?: boolean;
 };
 
 /**
@@ -3963,7 +3963,7 @@ export type Subscription = {
      */
     description?: string;
     /**
-     * externalId 唯一
+     * externalId
      */
     externalId?: string;
     /**
@@ -4755,8 +4755,6 @@ export type UpdatePaymentDto = {
 };
 
 export type UpdatePlanDto = {
-    type?: PlanType;
-    period?: PlanPeriod;
     /**
      * 套餐名
      */
@@ -4765,6 +4763,8 @@ export type UpdatePlanDto = {
      * 支付渠道配置
      */
     channelItems?: Array<PlanChannelItem>;
+    type?: PlanType;
+    period?: PlanPeriod;
     /**
      * 原价
      */
@@ -4949,7 +4949,7 @@ export type UpdateSubscriptionDto = {
      */
     description?: string;
     /**
-     * externalId 唯一
+     * externalId
      */
     externalId?: string;
     status?: SubscriptionStatus;
@@ -8471,7 +8471,7 @@ export type ListSubscriptionsData = {
          */
         createAt_lte?: Date;
         /**
-         * externalId 唯一
+         * externalId
          */
         externalId?: string;
         /**

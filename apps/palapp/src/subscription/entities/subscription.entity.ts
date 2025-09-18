@@ -30,6 +30,7 @@ export const PlanChannelEnum: { [K in PlanChannelType]: K } = {
 export class PalAppSubscriptionDoc extends OmitType(SubscriptionBaseDoc, [
   "status",
   "channel",
+  "userScope",
 ] as const) {
   /**
    * 续订状态

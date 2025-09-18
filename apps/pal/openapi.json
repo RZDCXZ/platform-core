@@ -1,5 +1,5 @@
 {
-  "hash": "dfc8a26a92f6dc77c2b78efe987407b29af05c0a039958c9a2b8bdac04c660ca",
+  "hash": "d4d47ab73aaae2700bbb7c5010629304f1c1919139ed434d23c35d1a810a8262",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -6204,6 +6204,15 @@
         "description": "List Plans",
         "parameters": [
           {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "套餐名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "type",
             "required": false,
             "in": "query",
@@ -6375,15 +6384,6 @@
               "items": {
                 "type": "string"
               }
-            }
-          },
-          {
-            "name": "name",
-            "required": false,
-            "in": "query",
-            "description": "套餐名",
-            "schema": {
-              "type": "string"
             }
           }
         ],
@@ -7937,7 +7937,7 @@
             "name": "externalId",
             "required": false,
             "in": "query",
-            "description": "externalId 唯一",
+            "description": "externalId",
             "schema": {
               "type": "string"
             }
@@ -23584,6 +23584,22 @@
           "CANCELLED"
         ]
       },
+      "PlanChannelItem": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
+          "config": {
+            "type": "string",
+            "description": "应用信息"
+          }
+        },
+        "required": [
+          "channel",
+          "config"
+        ]
+      },
       "PlanType": {
         "type": "string",
         "description": "套餐属性",
@@ -23601,29 +23617,24 @@
           "YEAR"
         ]
       },
-      "PlanChannelItem": {
-        "type": "object",
-        "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
-          "config": {
-            "type": "string",
-            "description": "应用信息"
-          }
-        },
-        "required": [
-          "channel",
-          "config"
-        ]
-      },
       "Plan": {
         "type": "object",
         "properties": {
+          "name": {
+            "type": "string",
+            "description": "套餐名"
+          },
           "channels": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PlanChannel"
+            }
+          },
+          "channelItems": {
+            "description": "支付渠道配置",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanChannelItem"
             }
           },
           "type": {
@@ -23631,6 +23642,22 @@
           },
           "period": {
             "$ref": "#/components/schemas/PlanPeriod"
+          },
+          "originalPrice": {
+            "type": "string",
+            "description": "原价"
+          },
+          "discountPrice": {
+            "type": "string",
+            "description": "优惠价"
+          },
+          "firsttimePrice": {
+            "type": "string",
+            "description": "首购优惠价"
+          },
+          "enableFirsttimePrice": {
+            "type": "boolean",
+            "description": "启用首购优惠"
           },
           "id": {
             "type": "string",
@@ -23653,43 +23680,16 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
-          },
-          "name": {
-            "type": "string",
-            "description": "套餐名"
-          },
-          "channelItems": {
-            "description": "支付渠道配置",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlanChannelItem"
-            }
-          },
-          "originalPrice": {
-            "type": "string",
-            "description": "原价"
-          },
-          "discountPrice": {
-            "type": "string",
-            "description": "优惠价"
-          },
-          "firsttimePrice": {
-            "type": "string",
-            "description": "首购优惠价"
-          },
-          "enableFirsttimePrice": {
-            "type": "boolean",
-            "description": "启用首购优惠"
           }
         },
         "required": [
+          "name",
           "channels",
+          "channelItems",
           "type",
           "period",
-          "id",
-          "name",
-          "channelItems",
-          "discountPrice"
+          "discountPrice",
+          "id"
         ]
       },
       "Order": {
@@ -23808,12 +23808,6 @@
       "CreatePlanDto": {
         "type": "object",
         "properties": {
-          "type": {
-            "$ref": "#/components/schemas/PlanType"
-          },
-          "period": {
-            "$ref": "#/components/schemas/PlanPeriod"
-          },
           "name": {
             "type": "string",
             "description": "套餐名"
@@ -23824,6 +23818,12 @@
             "items": {
               "$ref": "#/components/schemas/PlanChannelItem"
             }
+          },
+          "type": {
+            "$ref": "#/components/schemas/PlanType"
+          },
+          "period": {
+            "$ref": "#/components/schemas/PlanPeriod"
           },
           "originalPrice": {
             "type": "string",
@@ -23843,22 +23843,16 @@
           }
         },
         "required": [
-          "type",
-          "period",
           "name",
           "channelItems",
+          "type",
+          "period",
           "discountPrice"
         ]
       },
       "UpdatePlanDto": {
         "type": "object",
         "properties": {
-          "type": {
-            "$ref": "#/components/schemas/PlanType"
-          },
-          "period": {
-            "$ref": "#/components/schemas/PlanPeriod"
-          },
           "name": {
             "type": "string",
             "description": "套餐名"
@@ -23869,6 +23863,12 @@
             "items": {
               "$ref": "#/components/schemas/PlanChannelItem"
             }
+          },
+          "type": {
+            "$ref": "#/components/schemas/PlanType"
+          },
+          "period": {
+            "$ref": "#/components/schemas/PlanPeriod"
           },
           "originalPrice": {
             "type": "string",
@@ -24696,7 +24696,7 @@
           },
           "externalId": {
             "type": "string",
-            "description": "externalId 唯一"
+            "description": "externalId"
           },
           "planId": {
             "type": "string",
@@ -24758,7 +24758,7 @@
           },
           "externalId": {
             "type": "string",
-            "description": "externalId 唯一"
+            "description": "externalId"
           },
           "id": {
             "type": "string",
@@ -24832,7 +24832,7 @@
           },
           "externalId": {
             "type": "string",
-            "description": "externalId 唯一"
+            "description": "externalId"
           },
           "status": {
             "$ref": "#/components/schemas/SubscriptionStatus"

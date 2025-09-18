@@ -662,11 +662,11 @@ export type PalAppCreatePodDto = {
 
 export type PalAppCreateUserDeviceDto = {
     /**
-     * 推送令牌
+     * 设备Token
      */
     deviceToken: string;
     /**
-     * 设备型号信息
+     * 设备型号
      */
     deviceModel?: string;
     /**
@@ -1418,6 +1418,26 @@ export type PalAppPayment = {
 };
 
 export type PalAppPlan = {
+    /**
+     * 套餐名
+     */
+    name: string;
+    /**
+     * 原价
+     */
+    originalPrice?: string;
+    /**
+     * 优惠价
+     */
+    discountPrice: string;
+    /**
+     * 首购优惠价
+     */
+    firsttimePrice?: string;
+    /**
+     * 启用首购优惠
+     */
+    enableFirsttimePrice?: boolean;
     channels: Array<PlanChannel>;
     type: PlanType;
     period: PlanPeriod;
@@ -1442,29 +1462,9 @@ export type PalAppPlan = {
      */
     updateBy?: string;
     /**
-     * 套餐名
-     */
-    name: string;
-    /**
      * 支付渠道配置
      */
     channelItems: Array<PalAppPlanChannelItem>;
-    /**
-     * 原价
-     */
-    originalPrice?: string;
-    /**
-     * 优惠价
-     */
-    discountPrice: string;
-    /**
-     * 首购优惠价
-     */
-    firsttimePrice?: string;
-    /**
-     * 启用首购优惠
-     */
-    enableFirsttimePrice?: boolean;
 };
 
 export type PalAppPlanChannelItem = {
@@ -1860,10 +1860,6 @@ export type PalAppSubscription = {
      */
     uid: string;
     /**
-     * 用户 scope
-     */
-    userScope?: string;
-    /**
      * 下次续订时间
      */
     nextRenewAt?: Date;
@@ -1884,7 +1880,7 @@ export type PalAppSubscription = {
      */
     description?: string;
     /**
-     * externalId 唯一
+     * externalId
      */
     externalId?: string;
     status: SubscriptionStatus;
@@ -2141,11 +2137,11 @@ export type PalAppUserCheckInRecord = {
 
 export type PalAppUserDevice = {
     /**
-     * 推送令牌
+     * 设备Token
      */
     deviceToken: string;
     /**
-     * 设备型号信息
+     * 设备型号
      */
     deviceModel?: string;
     /**
