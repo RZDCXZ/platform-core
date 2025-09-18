@@ -711,8 +711,17 @@ export type Child = {
 };
 
 export type ContentDoc = {
+    /**
+     * 标题
+     */
     title: string;
+    /**
+     * 内容
+     */
     content: string;
+    /**
+     * 颜色
+     */
     color: string;
 };
 
@@ -1639,8 +1648,6 @@ export type CreatePublishMessageDto = {
 };
 
 export type CreateReportDto = {
-    status?: ReportStatus;
-    virtualDeviceId: string;
     /**
      * 标题
      */
@@ -1657,6 +1664,7 @@ export type CreateReportDto = {
      * 结束时间
      */
     endAt?: Date;
+    status?: ReportStatus;
     /**
      * 内容总结
      */
@@ -1677,8 +1685,15 @@ export type CreateReportDto = {
      * highlight word 词表
      */
     highlightWord?: Array<HighlightWordDoc>;
+    /**
+     * 词汇总数
+     */
     wordsCount?: number;
+    /**
+     * 聊天时长(分钟)
+     */
     chatMinutes?: number;
+    virtualDeviceId: string;
 };
 
 export type CreateSubscriptionDto = {
@@ -1959,6 +1974,9 @@ export type CreateVoiceDto = {
 };
 
 export type DailyDurationDoc = {
+    /**
+     * 日期
+     */
     date: Date;
     /**
      * 时长(分钟)
@@ -2418,9 +2436,21 @@ export type DOTOperationItem = {
 export type DOTStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
 export type EmotionStatDoc = {
+    /**
+     * 标题
+     */
     title: string;
+    /**
+     * 内容
+     */
     content: string;
+    /**
+     * 百分比
+     */
     percent: number;
+    /**
+     * 颜色
+     */
     color: string;
 };
 
@@ -2716,10 +2746,25 @@ export type HealthCheckResult = {
 };
 
 export type HighlightWordDoc = {
+    /**
+     * 词语
+     */
     word: string;
+    /**
+     * unicode图标
+     */
     unicodeIcon: string;
+    /**
+     * 图标URL
+     */
     iconUrl: string;
+    /**
+     * 颜色
+     */
     color: string;
+    /**
+     * 百分比
+     */
     percent: number;
 };
 
@@ -3823,7 +3868,59 @@ export type RejectInvitationDto = {
 };
 
 export type Report = {
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 副标题
+     */
+    subtitle: string;
+    /**
+     * 开始时间
+     */
+    startAt?: Date;
+    /**
+     * 结束时间
+     */
+    endAt?: Date;
+    /**
+     * 所属用户
+     */
+    uid?: string;
+    /**
+     * 用户 scope
+     */
+    userScope?: string;
     status?: ReportStatus;
+    /**
+     * 内容总结
+     */
+    summary?: Array<ContentDoc>;
+    /**
+     * 每日对话时长
+     */
+    dailyDuration?: Array<DailyDurationDoc>;
+    /**
+     * 对话时长同上周的环比数值, 百分制
+     */
+    weekOnWeekPercent?: number;
+    /**
+     * 情绪统计
+     */
+    emotionStat?: Array<EmotionStatDoc>;
+    /**
+     * highlight word 词表
+     */
+    highlightWord?: Array<HighlightWordDoc>;
+    /**
+     * 词汇总数
+     */
+    wordsCount?: number;
+    /**
+     * 聊天时长(分钟)
+     */
+    chatMinutes?: number;
     /**
      * Entity id
      */
@@ -3845,55 +3942,9 @@ export type Report = {
      */
     updateBy?: string;
     /**
-     * 标题
-     */
-    title: string;
-    /**
-     * 副标题
-     */
-    subtitle: string;
-    /**
-     * 开始时间
-     */
-    startAt?: Date;
-    /**
-     * 结束时间
-     */
-    endAt?: Date;
-    /**
      * 虚拟设备
      */
     virtualDevice: (VirtualDevice);
-    /**
-     * 所属用户
-     */
-    uid?: string;
-    /**
-     * 用户 scope
-     */
-    userScope?: string;
-    /**
-     * 内容总结
-     */
-    summary?: Array<ContentDoc>;
-    /**
-     * 每日对话时长
-     */
-    dailyDuration?: Array<DailyDurationDoc>;
-    /**
-     * 对话时长同上周的环比数值, 百分制
-     */
-    weekOnWeekPercent?: number;
-    /**
-     * 情绪统计
-     */
-    emotionStat?: Array<EmotionStatDoc>;
-    /**
-     * highlight word 词表
-     */
-    highlightWord?: Array<HighlightWordDoc>;
-    wordsCount?: number;
-    chatMinutes?: number;
 };
 
 /**
@@ -4881,7 +4932,6 @@ export type UpdatePresetPromptDto = {
 };
 
 export type UpdateReportDto = {
-    status?: ReportStatus;
     /**
      * 标题
      */
@@ -4898,6 +4948,7 @@ export type UpdateReportDto = {
      * 结束时间
      */
     endAt?: Date;
+    status?: ReportStatus;
     /**
      * 内容总结
      */
@@ -4918,7 +4969,13 @@ export type UpdateReportDto = {
      * highlight word 词表
      */
     highlightWord?: Array<HighlightWordDoc>;
+    /**
+     * 词汇总数
+     */
     wordsCount?: number;
+    /**
+     * 聊天时长(分钟)
+     */
     chatMinutes?: number;
 };
 
@@ -13470,12 +13527,6 @@ export const DailyDurationDocModelResponseTransformer: DailyDurationDocModelResp
 };
 
 export const ReportModelResponseTransformer: ReportModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
     if (data?.startAt) {
         data.startAt = new Date(data.startAt);
     }
@@ -13484,6 +13535,12 @@ export const ReportModelResponseTransformer: ReportModelResponseTransformer = da
     }
     if (Array.isArray(data?.dailyDuration)) {
         data.dailyDuration.forEach(DailyDurationDocModelResponseTransformer);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
     }
     return data;
 };

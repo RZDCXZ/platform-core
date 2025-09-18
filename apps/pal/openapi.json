@@ -1,5 +1,5 @@
 {
-  "hash": "26650b1f8f1c6ca42cbe06be6edd00ecc281ad48fd3f5e43e0146bebf92582da",
+  "hash": "62e42a557129524f228baeb59bc81655b9a12dd8d65a1cd4549d8cdaf4366de6",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -10767,6 +10767,44 @@
             }
           },
           {
+            "name": "startAt",
+            "required": false,
+            "in": "query",
+            "description": "开始时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt",
+            "required": false,
+            "in": "query",
+            "description": "结束时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "所属用户",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -10904,44 +10942,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userScope",
-            "required": false,
-            "in": "query",
-            "description": "用户 scope",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "uid",
-            "required": false,
-            "in": "query",
-            "description": "所属用户",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "startAt",
-            "required": false,
-            "in": "query",
-            "description": "开始时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "endAt",
-            "required": false,
-            "in": "query",
-            "description": "结束时间",
-            "schema": {
-              "format": "date-time",
               "type": "string"
             }
           }
@@ -25530,13 +25530,16 @@
         "type": "object",
         "properties": {
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "标题"
           },
           "content": {
-            "type": "string"
+            "type": "string",
+            "description": "内容"
           },
           "color": {
-            "type": "string"
+            "type": "string",
+            "description": "颜色"
           }
         },
         "required": [
@@ -25550,7 +25553,8 @@
         "properties": {
           "date": {
             "format": "date-time",
-            "type": "string"
+            "type": "string",
+            "description": "日期"
           },
           "minutes": {
             "type": "number",
@@ -25566,16 +25570,20 @@
         "type": "object",
         "properties": {
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "标题"
           },
           "content": {
-            "type": "string"
+            "type": "string",
+            "description": "内容"
           },
           "percent": {
-            "type": "number"
+            "type": "number",
+            "description": "百分比"
           },
           "color": {
-            "type": "string"
+            "type": "string",
+            "description": "颜色"
           }
         },
         "required": [
@@ -25589,19 +25597,24 @@
         "type": "object",
         "properties": {
           "word": {
-            "type": "string"
+            "type": "string",
+            "description": "词语"
           },
           "unicodeIcon": {
-            "type": "string"
+            "type": "string",
+            "description": "unicode图标"
           },
           "iconUrl": {
-            "type": "string"
+            "type": "string",
+            "description": "图标URL"
           },
           "color": {
-            "type": "string"
+            "type": "string",
+            "description": "颜色"
           },
           "percent": {
-            "type": "number"
+            "type": "number",
+            "description": "百分比"
           }
         },
         "required": [
@@ -25615,12 +25628,6 @@
       "CreateReportDto": {
         "type": "object",
         "properties": {
-          "status": {
-            "$ref": "#/components/schemas/ReportStatus"
-          },
-          "virtualDeviceId": {
-            "type": "string"
-          },
           "title": {
             "type": "string",
             "description": "标题"
@@ -25638,6 +25645,9 @@
             "format": "date-time",
             "type": "string",
             "description": "结束时间"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReportStatus"
           },
           "summary": {
             "description": "内容总结",
@@ -25672,23 +25682,94 @@
             }
           },
           "wordsCount": {
-            "type": "number"
+            "type": "number",
+            "description": "词汇总数"
           },
           "chatMinutes": {
-            "type": "number"
+            "type": "number",
+            "description": "聊天时长(分钟)"
+          },
+          "virtualDeviceId": {
+            "type": "string"
           }
         },
         "required": [
-          "virtualDeviceId",
           "title",
-          "subtitle"
+          "subtitle",
+          "virtualDeviceId"
         ]
       },
       "Report": {
         "type": "object",
         "properties": {
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "副标题"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "开始时间"
+          },
+          "endAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "结束时间"
+          },
+          "uid": {
+            "type": "string",
+            "description": "所属用户"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户 scope"
+          },
           "status": {
             "$ref": "#/components/schemas/ReportStatus"
+          },
+          "summary": {
+            "description": "内容总结",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContentDoc"
+            }
+          },
+          "dailyDuration": {
+            "description": "每日对话时长",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DailyDurationDoc"
+            }
+          },
+          "weekOnWeekPercent": {
+            "type": "number",
+            "description": "对话时长同上周的环比数值, 百分制"
+          },
+          "emotionStat": {
+            "description": "情绪统计",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmotionStatDoc"
+            }
+          },
+          "highlightWord": {
+            "description": "highlight word 词表",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HighlightWordDoc"
+            }
+          },
+          "wordsCount": {
+            "type": "number",
+            "description": "词汇总数"
+          },
+          "chatMinutes": {
+            "type": "number",
+            "description": "聊天时长(分钟)"
           },
           "id": {
             "type": "string",
@@ -25712,24 +25793,6 @@
             "type": "string",
             "description": "Entity updated by who"
           },
-          "title": {
-            "type": "string",
-            "description": "标题"
-          },
-          "subtitle": {
-            "type": "string",
-            "description": "副标题"
-          },
-          "startAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "开始时间"
-          },
-          "endAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "结束时间"
-          },
           "virtualDevice": {
             "description": "虚拟设备",
             "allOf": [
@@ -25737,67 +25800,18 @@
                 "$ref": "#/components/schemas/VirtualDevice"
               }
             ]
-          },
-          "uid": {
-            "type": "string",
-            "description": "所属用户"
-          },
-          "userScope": {
-            "type": "string",
-            "description": "用户 scope"
-          },
-          "summary": {
-            "description": "内容总结",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ContentDoc"
-            }
-          },
-          "dailyDuration": {
-            "description": "每日对话时长",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DailyDurationDoc"
-            }
-          },
-          "weekOnWeekPercent": {
-            "type": "number",
-            "description": "对话时长同上周的环比数值, 百分制"
-          },
-          "emotionStat": {
-            "description": "情绪统计",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EmotionStatDoc"
-            }
-          },
-          "highlightWord": {
-            "description": "highlight word 词表",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HighlightWordDoc"
-            }
-          },
-          "wordsCount": {
-            "type": "number"
-          },
-          "chatMinutes": {
-            "type": "number"
           }
         },
         "required": [
-          "id",
           "title",
           "subtitle",
+          "id",
           "virtualDevice"
         ]
       },
       "UpdateReportDto": {
         "type": "object",
         "properties": {
-          "status": {
-            "$ref": "#/components/schemas/ReportStatus"
-          },
           "title": {
             "type": "string",
             "description": "标题"
@@ -25816,6 +25830,9 @@
             "type": "string",
             "description": "结束时间"
           },
+          "status": {
+            "$ref": "#/components/schemas/ReportStatus"
+          },
           "summary": {
             "description": "内容总结",
             "type": "array",
@@ -25849,10 +25866,12 @@
             }
           },
           "wordsCount": {
-            "type": "number"
+            "type": "number",
+            "description": "词汇总数"
           },
           "chatMinutes": {
-            "type": "number"
+            "type": "number",
+            "description": "聊天时长(分钟)"
           }
         }
       },

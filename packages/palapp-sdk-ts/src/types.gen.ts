@@ -79,12 +79,24 @@ export type ChatTopicMediaAssets = {
 };
 
 export type ContentDoc = {
+    /**
+     * 标题
+     */
     title: string;
+    /**
+     * 内容
+     */
     content: string;
+    /**
+     * 颜色
+     */
     color: string;
 };
 
 export type DailyDurationDoc = {
+    /**
+     * 日期
+     */
     date: Date;
     /**
      * 时长(分钟)
@@ -117,9 +129,21 @@ export type DateTimeRange = {
 export type DevicePlatform = 'iOS' | 'Android' | 'HarmonyOS';
 
 export type EmotionStatDoc = {
+    /**
+     * 标题
+     */
     title: string;
+    /**
+     * 内容
+     */
     content: string;
+    /**
+     * 百分比
+     */
     percent: number;
+    /**
+     * 颜色
+     */
     color: string;
 };
 
@@ -150,10 +174,25 @@ export type HealthCheckResult = {
 };
 
 export type HighlightWordDoc = {
+    /**
+     * 词语
+     */
     word: string;
+    /**
+     * unicode图标
+     */
     unicodeIcon: string;
+    /**
+     * 图标URL
+     */
     iconUrl: string;
+    /**
+     * 颜色
+     */
     color: string;
+    /**
+     * 百分比
+     */
     percent: number;
 };
 
@@ -1778,27 +1817,6 @@ export type PalAppRejectInviteVdFamilyMemberDto = {
 };
 
 export type PalAppReport = {
-    status?: ReportStatus;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * 标题
      */
@@ -1815,10 +1833,6 @@ export type PalAppReport = {
      * 结束时间
      */
     endAt?: Date;
-    /**
-     * 虚拟设备
-     */
-    virtualDevice: (PalAppVirtualDevice);
     /**
      * 所属用户
      */
@@ -1843,8 +1857,39 @@ export type PalAppReport = {
      * highlight word 词表
      */
     highlightWord?: Array<HighlightWordDoc>;
+    /**
+     * 词汇总数
+     */
     wordsCount?: number;
+    /**
+     * 聊天时长(分钟)
+     */
     chatMinutes?: number;
+    status?: ReportStatus;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 虚拟设备
+     */
+    virtualDevice: (PalAppVirtualDevice);
 };
 
 export type PalAppSetPodOwnerDto = {
@@ -5270,12 +5315,6 @@ export const DailyDurationDocModelResponseTransformer: DailyDurationDocModelResp
 };
 
 export const PalAppReportModelResponseTransformer: PalAppReportModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
     if (data?.startAt) {
         data.startAt = new Date(data.startAt);
     }
@@ -5284,6 +5323,12 @@ export const PalAppReportModelResponseTransformer: PalAppReportModelResponseTran
     }
     if (Array.isArray(data?.dailyDuration)) {
         data.dailyDuration.forEach(DailyDurationDocModelResponseTransformer);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
     }
     return data;
 };
