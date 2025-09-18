@@ -1,5 +1,5 @@
 {
-  "hash": "94be8cc1f1dd0229ff9a22d9200f71d943ea30ab67772b92959c52dd263d4b7e",
+  "hash": "8a9c587b55b9f5a89def71d6a68b040c4c5f4b8d94f27b001dcec26f021bd5e0",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -9698,6 +9698,39 @@
       "PalAppSubscription": {
         "type": "object",
         "properties": {
+          "uid": {
+            "type": "string",
+            "description": "用户id"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户 scope"
+          },
+          "nextRenewAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "下次续订时间"
+          },
+          "renewCount": {
+            "type": "number",
+            "description": "续订次数"
+          },
+          "maximumRenewCount": {
+            "type": "number",
+            "description": "最大续订次数"
+          },
+          "paidTotal": {
+            "type": "string",
+            "description": "累计支付金额"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "externalId 唯一"
+          },
           "status": {
             "$ref": "#/components/schemas/SubscriptionStatus"
           },
@@ -9726,10 +9759,6 @@
             "type": "string",
             "description": "Entity updated by who"
           },
-          "uid": {
-            "type": "string",
-            "description": "用户id"
-          },
           "plan": {
             "description": "套餐",
             "allOf": [
@@ -9737,38 +9766,13 @@
                 "$ref": "#/components/schemas/PalAppPlan"
               }
             ]
-          },
-          "nextRenewAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "下次续订时间"
-          },
-          "maximumRenewCount": {
-            "type": "number",
-            "description": "最大续订次数"
-          },
-          "renewCount": {
-            "type": "number",
-            "description": "续订次数"
-          },
-          "paidTotal": {
-            "type": "string",
-            "description": "累计支付金额"
-          },
-          "description": {
-            "type": "string",
-            "description": "描述"
-          },
-          "externalId": {
-            "type": "string",
-            "description": "externalId"
           }
         },
         "required": [
+          "uid",
           "status",
           "channel",
           "id",
-          "uid",
           "plan"
         ]
       },

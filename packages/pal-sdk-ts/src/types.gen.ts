@@ -1682,11 +1682,6 @@ export type CreateReportDto = {
 };
 
 export type CreateSubscriptionDto = {
-    channel: PlanChannel;
-    /**
-     * 套餐 id
-     */
-    planId: string;
     /**
      * 用户id
      */
@@ -1707,6 +1702,7 @@ export type CreateSubscriptionDto = {
      * 累计支付金额
      */
     paidTotal?: string;
+    channel: PlanChannel;
     /**
      * 描述
      */
@@ -1715,6 +1711,10 @@ export type CreateSubscriptionDto = {
      * externalId 唯一
      */
     externalId?: string;
+    /**
+     * 套餐 id
+     */
+    planId: string;
 };
 
 export type CreateTagDto = {
@@ -3932,8 +3932,40 @@ export type SetupDeviceDto = {
 export type Sort = '-createAt' | 'createAt';
 
 export type Subscription = {
+    /**
+     * 用户id
+     */
+    uid: string;
+    /**
+     * 用户 scope
+     */
+    userScope?: string;
+    /**
+     * 下次续订时间
+     */
+    nextRenewAt?: Date;
+    /**
+     * 续订次数
+     */
+    renewCount?: number;
+    /**
+     * 最大续订次数
+     */
+    maximumRenewCount?: number;
+    /**
+     * 累计支付金额
+     */
+    paidTotal?: string;
     status: SubscriptionStatus;
     channel: PlanChannel;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * externalId 唯一
+     */
+    externalId?: string;
     /**
      * Entity id
      */
@@ -3955,41 +3987,9 @@ export type Subscription = {
      */
     updateBy?: string;
     /**
-     * 用户id
-     */
-    uid: string;
-    /**
-     * 用户 scope
-     */
-    userScope?: string;
-    /**
      * 套餐
      */
     plan: (Plan);
-    /**
-     * 下次续订时间
-     */
-    nextRenewAt?: Date;
-    /**
-     * 续订次数
-     */
-    renewCount?: number;
-    /**
-     * 最大续订次数
-     */
-    maximumRenewCount?: number;
-    /**
-     * 累计支付金额
-     */
-    paidTotal?: string;
-    /**
-     * 描述
-     */
-    description?: string;
-    /**
-     * externalId 唯一
-     */
-    externalId?: string;
 };
 
 /**
@@ -4923,8 +4923,6 @@ export type UpdateReportDto = {
 };
 
 export type UpdateSubscriptionDto = {
-    channel?: PlanChannel;
-    status?: SubscriptionStatus;
     /**
      * 用户id
      */
@@ -4945,6 +4943,7 @@ export type UpdateSubscriptionDto = {
      * 累计支付金额
      */
     paidTotal?: string;
+    channel?: PlanChannel;
     /**
      * 描述
      */
@@ -4953,6 +4952,7 @@ export type UpdateSubscriptionDto = {
      * externalId 唯一
      */
     externalId?: string;
+    status?: SubscriptionStatus;
     /**
      * 套餐 id
      */
@@ -13156,14 +13156,14 @@ export type CreateSubscriptionResponseTransformer = (data: any) => Promise<Creat
 export type SubscriptionModelResponseTransformer = (data: any) => Subscription;
 
 export const SubscriptionModelResponseTransformer: SubscriptionModelResponseTransformer = data => {
+    if (data?.nextRenewAt) {
+        data.nextRenewAt = new Date(data.nextRenewAt);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.nextRenewAt) {
-        data.nextRenewAt = new Date(data.nextRenewAt);
     }
     return data;
 };

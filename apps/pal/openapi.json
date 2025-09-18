@@ -1,5 +1,5 @@
 {
-  "hash": "0f2fccf357819b4167aacc97ddba7ef9fcb5de0a4239fdcbe5413e05883ae637",
+  "hash": "9496acd60cfc950686e71e4f73e994d89f4e56f64abd0310f7e14a85c0ee1ec3",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -7916,12 +7916,30 @@
         "description": "List Subscriptions",
         "parameters": [
           {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "用户id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "channel",
             "required": false,
             "in": "query",
             "description": "支付渠道",
             "schema": {
               "$ref": "#/components/schemas/PlanChannel"
+            }
+          },
+          {
+            "name": "externalId",
+            "required": false,
+            "in": "query",
+            "description": "externalId 唯一",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -8054,6 +8072,15 @@
             }
           },
           {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -8109,37 +8136,10 @@
             }
           },
           {
-            "name": "uid",
-            "required": false,
-            "in": "query",
-            "description": "用户id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "planId",
             "required": false,
             "in": "query",
             "description": "套餐 id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "externalId",
-            "required": false,
-            "in": "query",
-            "description": "externalId 唯一",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userScope",
-            "required": false,
-            "in": "query",
-            "description": "用户 scope",
             "schema": {
               "type": "string"
             }
@@ -24666,13 +24666,6 @@
       "CreateSubscriptionDto": {
         "type": "object",
         "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
-          "planId": {
-            "type": "string",
-            "description": "套餐 id"
-          },
           "uid": {
             "type": "string",
             "description": "用户id"
@@ -24694,6 +24687,9 @@
             "type": "string",
             "description": "累计支付金额"
           },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
           "description": {
             "type": "string",
             "description": "描述"
@@ -24701,12 +24697,16 @@
           "externalId": {
             "type": "string",
             "description": "externalId 唯一"
+          },
+          "planId": {
+            "type": "string",
+            "description": "套餐 id"
           }
         },
         "required": [
+          "uid",
           "channel",
-          "planId",
-          "uid"
+          "planId"
         ]
       },
       "SubscriptionStatus": {
@@ -24721,11 +24721,44 @@
       "Subscription": {
         "type": "object",
         "properties": {
+          "uid": {
+            "type": "string",
+            "description": "用户id"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户 scope"
+          },
+          "nextRenewAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "下次续订时间"
+          },
+          "renewCount": {
+            "type": "number",
+            "description": "续订次数"
+          },
+          "maximumRenewCount": {
+            "type": "number",
+            "description": "最大续订次数"
+          },
+          "paidTotal": {
+            "type": "string",
+            "description": "累计支付金额"
+          },
           "status": {
             "$ref": "#/components/schemas/SubscriptionStatus"
           },
           "channel": {
             "$ref": "#/components/schemas/PlanChannel"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "externalId 唯一"
           },
           "id": {
             "type": "string",
@@ -24749,14 +24782,6 @@
             "type": "string",
             "description": "Entity updated by who"
           },
-          "uid": {
-            "type": "string",
-            "description": "用户id"
-          },
-          "userScope": {
-            "type": "string",
-            "description": "用户 scope"
-          },
           "plan": {
             "description": "套餐",
             "allOf": [
@@ -24764,50 +24789,19 @@
                 "$ref": "#/components/schemas/Plan"
               }
             ]
-          },
-          "nextRenewAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "下次续订时间"
-          },
-          "renewCount": {
-            "type": "number",
-            "description": "续订次数"
-          },
-          "maximumRenewCount": {
-            "type": "number",
-            "description": "最大续订次数"
-          },
-          "paidTotal": {
-            "type": "string",
-            "description": "累计支付金额"
-          },
-          "description": {
-            "type": "string",
-            "description": "描述"
-          },
-          "externalId": {
-            "type": "string",
-            "description": "externalId 唯一"
           }
         },
         "required": [
+          "uid",
           "status",
           "channel",
           "id",
-          "uid",
           "plan"
         ]
       },
       "UpdateSubscriptionDto": {
         "type": "object",
         "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
-          "status": {
-            "$ref": "#/components/schemas/SubscriptionStatus"
-          },
           "uid": {
             "type": "string",
             "description": "用户id"
@@ -24829,6 +24823,9 @@
             "type": "string",
             "description": "累计支付金额"
           },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
           "description": {
             "type": "string",
             "description": "描述"
@@ -24836,6 +24833,9 @@
           "externalId": {
             "type": "string",
             "description": "externalId 唯一"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SubscriptionStatus"
           },
           "planId": {
             "type": "string",

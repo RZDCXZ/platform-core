@@ -1855,6 +1855,38 @@ export type PalAppSetPodOwnerDto = {
 };
 
 export type PalAppSubscription = {
+    /**
+     * 用户id
+     */
+    uid: string;
+    /**
+     * 用户 scope
+     */
+    userScope?: string;
+    /**
+     * 下次续订时间
+     */
+    nextRenewAt?: Date;
+    /**
+     * 续订次数
+     */
+    renewCount?: number;
+    /**
+     * 最大续订次数
+     */
+    maximumRenewCount?: number;
+    /**
+     * 累计支付金额
+     */
+    paidTotal?: string;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * externalId 唯一
+     */
+    externalId?: string;
     status: SubscriptionStatus;
     channel: PlanChannel;
     /**
@@ -1878,37 +1910,9 @@ export type PalAppSubscription = {
      */
     updateBy?: string;
     /**
-     * 用户id
-     */
-    uid: string;
-    /**
      * 套餐
      */
     plan: (PalAppPlan);
-    /**
-     * 下次续订时间
-     */
-    nextRenewAt?: Date;
-    /**
-     * 最大续订次数
-     */
-    maximumRenewCount?: number;
-    /**
-     * 续订次数
-     */
-    renewCount?: number;
-    /**
-     * 累计支付金额
-     */
-    paidTotal?: string;
-    /**
-     * 描述
-     */
-    description?: string;
-    /**
-     * externalId
-     */
-    externalId?: string;
 };
 
 export type PalAppSwitchToAIModeDto = {
@@ -5449,14 +5453,14 @@ export type ListSubscriptionsResponseTransformer = (data: any) => Promise<ListSu
 export type PalAppSubscriptionModelResponseTransformer = (data: any) => PalAppSubscription;
 
 export const PalAppSubscriptionModelResponseTransformer: PalAppSubscriptionModelResponseTransformer = data => {
+    if (data?.nextRenewAt) {
+        data.nextRenewAt = new Date(data.nextRenewAt);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.nextRenewAt) {
-        data.nextRenewAt = new Date(data.nextRenewAt);
     }
     return data;
 };

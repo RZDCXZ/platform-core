@@ -1,30 +1,23 @@
 import {
-  PlanChannel,
+  PlanChannel as PlanChannelType,
   Subscription,
-  SubscriptionStatus,
+  SubscriptionStatus as SubscriptionStatusType,
 } from "@haivivi/pal-sdk-ts-fetch";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
+import { SubscriptionBaseDoc } from "@repo/shared-module/subscription/entities/subscription.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
-import { Type } from "class-transformer";
-import {
-  IsDate,
-  IsEnum,
-  IsNotEmpty,
-  IsNumber,
-  IsOptional,
-  IsString,
-} from "class-validator";
+import { IsEnum, IsNotEmpty } from "class-validator";
 
 import { MongoEntity } from "src/mongo";
 import { PalAppPlan } from "src/plan";
 
-export const SubscriptionStatusEnum: { [K in SubscriptionStatus]: K } = {
+export const SubscriptionStatusEnum: { [K in SubscriptionStatusType]: K } = {
   CREATED: "CREATED",
   VALID: "VALID",
   CANCELLED: "CANCELLED",
 };
 
-export const PlanChannelEnum: { [K in PlanChannel]: K } = {
+export const PlanChannelEnum: { [K in PlanChannelType]: K } = {
   APP_STORE: "APP_STORE",
   WECHAT: "WECHAT",
   ALIPAY: "ALIPAY",
@@ -34,49 +27,10 @@ export const PlanChannelEnum: { [K in PlanChannel]: K } = {
   DEVICE_FIRST_BIND: "DEVICE_FIRST_BIND",
 };
 
-export class PalAppSubscriptionDoc {
-  /**
-   * 用户id
-   */
-  @IsOptional()
-  @IsString()
-  uid: string;
-
-  /**
-   * 套餐
-   */
-  @IsNotEmpty()
-  plan: PalAppPlan;
-
-  /**
-   * 下次续订时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  nextRenewAt?: Date;
-
-  /**
-   * 最大续订次数
-   */
-  @IsOptional()
-  @IsNumber()
-  maximumRenewCount?: number;
-
-  /**
-   * 续订次数
-   */
-  @IsOptional()
-  @IsNumber()
-  renewCount?: number;
-
-  /**
-   * 累计支付金额
-   */
-  @IsOptional()
-  @IsString()
-  paidTotal?: string;
-
+export class PalAppSubscriptionDoc extends OmitType(SubscriptionBaseDoc, [
+  "status",
+  "channel",
+] as const) {
   /**
    * 续订状态
    */
@@ -84,7 +38,7 @@ export class PalAppSubscriptionDoc {
     enum: SubscriptionStatusEnum,
     enumName: "SubscriptionStatus",
   })
-  status: SubscriptionStatus;
+  status!: SubscriptionStatusType;
 
   /**
    * 支付渠道
@@ -95,21 +49,13 @@ export class PalAppSubscriptionDoc {
     enum: PlanChannelEnum,
     enumName: "PlanChannel",
   })
-  channel: PlanChannel;
+  channel!: PlanChannelType;
 
   /**
-   * 描述
+   * 套餐
    */
-  @IsOptional()
-  @IsString()
-  description?: string;
-
-  /**
-   * externalId
-   */
-  @IsOptional()
-  @IsString()
-  externalId?: string;
+  @IsNotEmpty()
+  plan!: PalAppPlan;
 }
 
 export class PalAppSubscription extends IntersectionType(
