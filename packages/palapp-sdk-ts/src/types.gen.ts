@@ -2096,6 +2096,26 @@ export type PalAppUpdateVirtualDeviceDto = {
 };
 
 export type PalAppUserCheckInRecord = {
+    /**
+     * 用户ID
+     */
+    userId: string;
+    /**
+     * 打卡时间
+     */
+    checkInAt: Date;
+    /**
+     * 用户来源
+     */
+    userScope?: string;
+    /**
+     * 客户端
+     */
+    userAgent?: string;
+    /**
+     * 打卡IP
+     */
+    checkInIp?: string;
     type: UserCheckInRecordType;
     /**
      * Entity id
@@ -2117,26 +2137,6 @@ export type PalAppUserCheckInRecord = {
      * Entity updated by who
      */
     updateBy?: string;
-    /**
-     * 用户ID
-     */
-    userId: string;
-    /**
-     * 打卡时间
-     */
-    checkInAt: Date;
-    /**
-     * 用户来源
-     */
-    userScope?: string;
-    /**
-     * 客户端
-     */
-    userAgent?: string;
-    /**
-     * 打卡IP
-     */
-    checkInIp?: string;
 };
 
 export type PalAppUserDevice = {
@@ -5568,14 +5568,14 @@ export type AppCheckInResponseTransformer = (data: any) => Promise<AppCheckInRes
 export type PalAppUserCheckInRecordModelResponseTransformer = (data: any) => PalAppUserCheckInRecord;
 
 export const PalAppUserCheckInRecordModelResponseTransformer: PalAppUserCheckInRecordModelResponseTransformer = data => {
+    if (data?.checkInAt) {
+        data.checkInAt = new Date(data.checkInAt);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.checkInAt) {
-        data.checkInAt = new Date(data.checkInAt);
     }
     return data;
 };

@@ -1809,11 +1809,11 @@ export type CreateTunedLLMDto = {
 };
 
 export type CreateUserCheckInRecordDto = {
-    type: UserCheckInRecordType;
     /**
      * 用户ID
      */
     userId: string;
+    type: UserCheckInRecordType;
     /**
      * 打卡时间
      */
@@ -5318,7 +5318,27 @@ export type UploadFileDto = {
 };
 
 export type UserCheckInRecord = {
+    /**
+     * 用户ID
+     */
+    userId: string;
     type: UserCheckInRecordType;
+    /**
+     * 打卡时间
+     */
+    checkInAt: Date;
+    /**
+     * 用户来源
+     */
+    userScope?: string;
+    /**
+     * 客户端
+     */
+    userAgent?: string;
+    /**
+     * 打卡IP
+     */
+    checkInIp?: string;
     /**
      * Entity id
      */
@@ -5339,31 +5359,8 @@ export type UserCheckInRecord = {
      * Entity updated by who
      */
     updateBy?: string;
-    /**
-     * 用户ID
-     */
-    userId: string;
-    /**
-     * 打卡时间
-     */
-    checkInAt: Date;
-    /**
-     * 用户来源
-     */
-    userScope?: string;
-    /**
-     * 客户端
-     */
-    userAgent?: string;
-    /**
-     * 打卡IP
-     */
-    checkInIp?: string;
 };
 
-/**
- * 类型
- */
 export type UserCheckInRecordType = 'DAILY_APP_CHECK_IN';
 
 export type UserFigurineToken = {
@@ -13396,14 +13393,14 @@ export type CreateUserCheckInRecordResponseTransformer = (data: any) => Promise<
 export type UserCheckInRecordModelResponseTransformer = (data: any) => UserCheckInRecord;
 
 export const UserCheckInRecordModelResponseTransformer: UserCheckInRecordModelResponseTransformer = data => {
+    if (data?.checkInAt) {
+        data.checkInAt = new Date(data.checkInAt);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.checkInAt) {
-        data.checkInAt = new Date(data.checkInAt);
     }
     return data;
 };

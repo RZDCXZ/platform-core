@@ -1,5 +1,5 @@
 {
-  "hash": "9496acd60cfc950686e71e4f73e994d89f4e56f64abd0310f7e14a85c0ee1ec3",
+  "hash": "dfc8a26a92f6dc77c2b78efe987407b29af05c0a039958c9a2b8bdac04c660ca",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -25377,7 +25377,6 @@
       },
       "UserCheckInRecordType": {
         "type": "string",
-        "description": "类型",
         "enum": [
           "DAILY_APP_CHECK_IN"
         ]
@@ -25385,12 +25384,12 @@
       "CreateUserCheckInRecordDto": {
         "type": "object",
         "properties": {
-          "type": {
-            "$ref": "#/components/schemas/UserCheckInRecordType"
-          },
           "userId": {
             "type": "string",
             "description": "用户ID"
+          },
+          "type": {
+            "$ref": "#/components/schemas/UserCheckInRecordType"
           },
           "checkInAt": {
             "format": "date-time",
@@ -25407,16 +25406,37 @@
           }
         },
         "required": [
-          "type",
           "userId",
+          "type",
           "checkInAt"
         ]
       },
       "UserCheckInRecord": {
         "type": "object",
         "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
           "type": {
             "$ref": "#/components/schemas/UserCheckInRecordType"
+          },
+          "checkInAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "打卡时间"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户来源"
+          },
+          "userAgent": {
+            "type": "string",
+            "description": "客户端"
+          },
+          "checkInIp": {
+            "type": "string",
+            "description": "打卡IP"
           },
           "id": {
             "type": "string",
@@ -25439,34 +25459,13 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
-          },
-          "userId": {
-            "type": "string",
-            "description": "用户ID"
-          },
-          "checkInAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "打卡时间"
-          },
-          "userScope": {
-            "type": "string",
-            "description": "用户来源"
-          },
-          "userAgent": {
-            "type": "string",
-            "description": "客户端"
-          },
-          "checkInIp": {
-            "type": "string",
-            "description": "打卡IP"
           }
         },
         "required": [
-          "type",
-          "id",
           "userId",
-          "checkInAt"
+          "type",
+          "checkInAt",
+          "id"
         ]
       },
       "CreatePublishMessageDto": {

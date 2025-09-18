@@ -1,5 +1,5 @@
 {
-  "hash": "8a9c587b55b9f5a89def71d6a68b040c4c5f4b8d94f27b001dcec26f021bd5e0",
+  "hash": "965bcd29170f891ad1d8b4baf2a9a451538aff3e8422bba6b3c86b33b357f6cd",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -10081,6 +10081,27 @@
       "PalAppUserCheckInRecord": {
         "type": "object",
         "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "checkInAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "打卡时间"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户来源"
+          },
+          "userAgent": {
+            "type": "string",
+            "description": "客户端"
+          },
+          "checkInIp": {
+            "type": "string",
+            "description": "打卡IP"
+          },
           "type": {
             "$ref": "#/components/schemas/UserCheckInRecordType"
           },
@@ -10105,34 +10126,13 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
-          },
-          "userId": {
-            "type": "string",
-            "description": "用户ID"
-          },
-          "checkInAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "打卡时间"
-          },
-          "userScope": {
-            "type": "string",
-            "description": "用户来源"
-          },
-          "userAgent": {
-            "type": "string",
-            "description": "客户端"
-          },
-          "checkInIp": {
-            "type": "string",
-            "description": "打卡IP"
           }
         },
         "required": [
-          "type",
-          "id",
           "userId",
-          "checkInAt"
+          "checkInAt",
+          "type",
+          "id"
         ]
       },
       "PalAppDeviceLogSource": {

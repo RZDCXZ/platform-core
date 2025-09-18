@@ -3,9 +3,10 @@ import {
   UserCheckInRecordType,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { Schema } from "@nestjs/mongoose";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
+import { UserCheckInRecordBaseDoc } from "@repo/shared-module/user-check-in-record/entities/user-check-in-record.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
-import { IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { IsNotEmpty } from "class-validator";
 
 import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
@@ -16,14 +17,10 @@ export const UserCheckInTypeEnum: { [K in UserCheckInRecordType]: K } = {
 
 @Schema()
 @SortFields(["day"])
-export class PalAppUserCheckInRecordDoc {
-  /**
-   * 用户ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  userId: string;
-
+export class PalAppUserCheckInRecordDoc extends OmitType(
+  UserCheckInRecordBaseDoc,
+  ["type"] as const,
+) {
   /**
    * 类型
    */
@@ -33,33 +30,6 @@ export class PalAppUserCheckInRecordDoc {
     enumName: "UserCheckInRecordType",
   })
   type: UserCheckInRecordType;
-
-  /**
-   * 打卡时间
-   */
-  @IsNotEmpty()
-  checkInAt: Date;
-
-  /**
-   * 用户来源
-   */
-  @IsOptional()
-  @IsString()
-  userScope?: string;
-
-  /**
-   * 客户端
-   */
-  @IsOptional()
-  @IsString()
-  userAgent?: string;
-
-  /**
-   * 打卡IP
-   */
-  @IsOptional()
-  @IsString()
-  checkInIp?: string;
 }
 
 export class PalAppUserCheckInRecord extends IntersectionType(
