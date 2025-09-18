@@ -1,5 +1,5 @@
 {
-  "hash": "965bcd29170f891ad1d8b4baf2a9a451538aff3e8422bba6b3c86b33b357f6cd",
+  "hash": "985fb2f777bbec8692d21d676d38a2d2b862f248076700091e411a3088cfc36d",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -10237,6 +10237,19 @@
       "PalAppCreateUserDeviceDto": {
         "type": "object",
         "properties": {
+          "deviceToken": {
+            "type": "string",
+            "description": "推送令牌"
+          },
+          "deviceModel": {
+            "type": "string",
+            "description": "设备型号信息"
+          },
+          "lastActiveTime": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间"
+          },
           "platform": {
             "$ref": "#/components/schemas/DevicePlatform"
           },
@@ -10247,31 +10260,31 @@
           "providerKey": {
             "type": "string",
             "description": "提供商Key"
-          },
-          "deviceToken": {
-            "type": "string",
-            "description": "设备Token"
-          },
-          "deviceModel": {
-            "type": "string",
-            "description": "设备型号"
-          },
-          "lastActiveTime": {
-            "format": "date-time",
-            "type": "string",
-            "description": "最后活跃时间"
           }
         },
         "required": [
+          "deviceToken",
           "platform",
           "projectKey",
-          "providerKey",
-          "deviceToken"
+          "providerKey"
         ]
       },
       "PalAppUserDevice": {
         "type": "object",
         "properties": {
+          "deviceToken": {
+            "type": "string",
+            "description": "推送令牌"
+          },
+          "deviceModel": {
+            "type": "string",
+            "description": "设备型号信息"
+          },
+          "lastActiveTime": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间"
+          },
           "platform": {
             "$ref": "#/components/schemas/DevicePlatform"
           },
@@ -10304,27 +10317,14 @@
           "providerKey": {
             "type": "string",
             "description": "提供商Key"
-          },
-          "deviceToken": {
-            "type": "string",
-            "description": "设备Token"
-          },
-          "deviceModel": {
-            "type": "string",
-            "description": "设备型号"
-          },
-          "lastActiveTime": {
-            "format": "date-time",
-            "type": "string",
-            "description": "最后活跃时间"
           }
         },
         "required": [
+          "deviceToken",
           "platform",
           "id",
           "projectKey",
-          "providerKey",
-          "deviceToken"
+          "providerKey"
         ]
       },
       "PodType": {

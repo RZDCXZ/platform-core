@@ -661,6 +661,18 @@ export type PalAppCreatePodDto = {
 };
 
 export type PalAppCreateUserDeviceDto = {
+    /**
+     * 推送令牌
+     */
+    deviceToken: string;
+    /**
+     * 设备型号信息
+     */
+    deviceModel?: string;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
     platform: DevicePlatform;
     /**
      * 项目Key
@@ -670,18 +682,6 @@ export type PalAppCreateUserDeviceDto = {
      * 提供商Key
      */
     providerKey: string;
-    /**
-     * 设备Token
-     */
-    deviceToken: string;
-    /**
-     * 设备型号
-     */
-    deviceModel?: string;
-    /**
-     * 最后活跃时间
-     */
-    lastActiveTime?: Date;
 };
 
 export type PalAppCreateVirtualDeviceDto = {
@@ -2140,6 +2140,18 @@ export type PalAppUserCheckInRecord = {
 };
 
 export type PalAppUserDevice = {
+    /**
+     * 推送令牌
+     */
+    deviceToken: string;
+    /**
+     * 设备型号信息
+     */
+    deviceModel?: string;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
     platform: DevicePlatform;
     /**
      * Entity id
@@ -2169,18 +2181,6 @@ export type PalAppUserDevice = {
      * 提供商Key
      */
     providerKey: string;
-    /**
-     * 设备Token
-     */
-    deviceToken: string;
-    /**
-     * 设备型号
-     */
-    deviceModel?: string;
-    /**
-     * 最后活跃时间
-     */
-    lastActiveTime?: Date;
 };
 
 export type PalAppUserFigurineToken = {
@@ -5620,14 +5620,14 @@ export type UpsertUserDeviceResponseTransformer = (data: any) => Promise<UpsertU
 export type PalAppUserDeviceModelResponseTransformer = (data: any) => PalAppUserDevice;
 
 export const PalAppUserDeviceModelResponseTransformer: PalAppUserDeviceModelResponseTransformer = data => {
+    if (data?.lastActiveTime) {
+        data.lastActiveTime = new Date(data.lastActiveTime);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.lastActiveTime) {
-        data.lastActiveTime = new Date(data.lastActiveTime);
     }
     return data;
 };

@@ -1,5 +1,5 @@
 {
-  "hash": "5191ec4cca08ca591134875ffe7c5542c626b2ab799712caeba80aaf9b35320d",
+  "hash": "80bb600b9265531b4688984af044d1fc73c8add5fbf5bdb8e419eca938cc8391",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -6372,6 +6372,19 @@
       "CreateDeviceDto": {
         "type": "object",
         "properties": {
+          "deviceToken": {
+            "type": "string",
+            "description": "推送令牌"
+          },
+          "deviceModel": {
+            "type": "string",
+            "description": "设备型号信息"
+          },
+          "lastActiveTime": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最后活跃时间"
+          },
           "userId": {
             "type": "string",
             "description": "用户 ID"
@@ -6393,10 +6406,21 @@
           "providerKey": {
             "type": "string",
             "description": "服务商key"
-          },
+          }
+        },
+        "required": [
+          "deviceToken",
+          "userId",
+          "projectKey",
+          "providerKey"
+        ]
+      },
+      "Device": {
+        "type": "object",
+        "properties": {
           "deviceToken": {
             "type": "string",
-            "description": "推送令牌 如极光RID"
+            "description": "推送令牌"
           },
           "deviceModel": {
             "type": "string",
@@ -6406,18 +6430,7 @@
             "format": "date-time",
             "type": "string",
             "description": "最后活跃时间"
-          }
-        },
-        "required": [
-          "userId",
-          "projectKey",
-          "providerKey",
-          "deviceToken"
-        ]
-      },
-      "Device": {
-        "type": "object",
-        "properties": {
+          },
           "userId": {
             "type": "string",
             "description": "用户 ID"
@@ -6478,10 +6491,22 @@
                 "$ref": "#/components/schemas/Provider"
               }
             ]
-          },
+          }
+        },
+        "required": [
+          "deviceToken",
+          "userId",
+          "id",
+          "project",
+          "provider"
+        ]
+      },
+      "UpdateDeviceDto": {
+        "type": "object",
+        "properties": {
           "deviceToken": {
             "type": "string",
-            "description": "推送令牌 如极光RID"
+            "description": "推送令牌"
           },
           "deviceModel": {
             "type": "string",
@@ -6491,19 +6516,7 @@
             "format": "date-time",
             "type": "string",
             "description": "最后活跃时间"
-          }
-        },
-        "required": [
-          "userId",
-          "id",
-          "project",
-          "provider",
-          "deviceToken"
-        ]
-      },
-      "UpdateDeviceDto": {
-        "type": "object",
-        "properties": {
+          },
           "userId": {
             "type": "string",
             "description": "用户 ID"
@@ -6517,19 +6530,6 @@
             ],
             "type": "string",
             "example": "Android"
-          },
-          "deviceToken": {
-            "type": "string",
-            "description": "推送令牌 如极光RID"
-          },
-          "deviceModel": {
-            "type": "string",
-            "description": "设备型号信息"
-          },
-          "lastActiveTime": {
-            "format": "date-time",
-            "type": "string",
-            "description": "最后活跃时间"
           },
           "projectKey": {
             "type": "string",

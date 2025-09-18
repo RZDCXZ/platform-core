@@ -1,24 +1,18 @@
 import { Device } from "@haivivi/push-sdk-ts-fetch";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { DevicePlatform , UserDeviceBaseDoc } from "@repo/shared-module/user-device/entities/user-device.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
-import { Type } from "class-transformer";
 import {
   IsEnum,
   IsNotEmpty,
   IsString,
-  IsOptional,
-  IsDate,
 } from "class-validator";
 
 import { MongoEntity } from "src/mongo";
 
-export enum DevicePlatform {
-  iOS = "iOS",
-  Android = "Android",
-  HarmonyOS = "HarmonyOS",
-}
+export { DevicePlatform };
 
-export class PalAppUserDeviceDoc {
+export class PalAppUserDeviceDoc extends UserDeviceBaseDoc {
   /**
    * 项目Key
    */
@@ -34,13 +28,6 @@ export class PalAppUserDeviceDoc {
   providerKey: string;
 
   /**
-   * 设备Token
-   */
-  @IsNotEmpty()
-  @IsString()
-  deviceToken: string;
-
-  /**
    * 设备平台
    */
   @IsNotEmpty()
@@ -49,22 +36,7 @@ export class PalAppUserDeviceDoc {
     enum: DevicePlatform,
     enumName: "DevicePlatform",
   })
-  platform: DevicePlatform;
-
-  /**
-   * 设备型号
-   */
-  @IsOptional()
-  @IsString()
-  deviceModel?: string;
-
-  /**
-   * 最后活跃时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  lastActiveTime?: Date;
+  platform!: DevicePlatform;
 }
 
 export class PalAppUserDevice extends IntersectionType(
