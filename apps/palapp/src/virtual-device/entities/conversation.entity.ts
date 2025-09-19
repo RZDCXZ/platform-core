@@ -1,30 +1,20 @@
-import { DeviceLog } from "@haivivi/pal-sdk-ts-fetch";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import {
+  DeviceLog,
+  DeviceLogSource,
+  DeviceLogType,
+} from "@haivivi/pal-sdk-ts-fetch";
+import { ApiProperty, IntersectionType, PickType } from "@nestjs/swagger";
+import { DeviceLogBaseDoc } from "@repo/shared-module/device-log/entities/device-log.entity";
+import { DeviceLogSource as PalAppConversationSource } from "@repo/shared-module/device-log/entities/enums";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import {
   IsEnum,
-  IsJSON,
-  IsMongoId,
   IsNotEmpty,
-  IsOptional,
 } from "class-validator";
 
 import { MongoEntity } from "src/mongo";
 
-export enum PalAppConversationSource {
-  /**
-   * 用户
-   */
-  USER = "USER",
-  /**
-   * AIOT
-   */
-  AIOT = "AIOT",
-  /**
-   * 系统
-   */
-  SYSTEM = "SYSTEM",
-}
+export { PalAppConversationSource };
 
 export enum PalAppConversationType {
   /**
@@ -45,7 +35,18 @@ export enum PalAppConversationType {
   AITO_OUTPUT_COMMAND = "AITO_OUTPUT_COMMAND",
 }
 
-export class PalAppConversationDoc {
+export class PalAppConversationDoc extends PickType(DeviceLogBaseDoc, [
+  "userId",
+  "userIds",
+  "virtualDeviceIds",
+  "gearIds",
+  "characterIds",
+  "chatTopicIds",
+  "achievementIds",
+  "achievementTypeIds",
+  "achievementProgressIds",
+  "payload",
+] as const) {
   /**
    * 来源
    */
@@ -55,7 +56,7 @@ export class PalAppConversationDoc {
     enum: PalAppConversationSource,
     enumName: "PalAppConversationSource",
   })
-  source: PalAppConversationSource;
+  source: DeviceLogSource;
 
   /**
    * 类别
@@ -66,77 +67,7 @@ export class PalAppConversationDoc {
     enum: PalAppConversationType,
     enumName: "PalAppConversationType",
   })
-  type: PalAppConversationType;
-
-  /**
-   * 用户ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  userId: string;
-
-  /**
-   * 用户ID数组
-   */
-  @IsOptional()
-  @IsMongoId({ each: true })
-  userIds?: string[];
-
-  /**
-   * 虚拟设备 ID 数组数组
-   */
-  @IsOptional()
-  @IsMongoId({ each: true })
-  virtualDeviceIds?: string[];
-
-  /**
-   * 设备 ID 数组
-   */
-  @IsOptional()
-  @IsMongoId({ each: true })
-  gearIds?: string[];
-
-  /**
-   * 角色 ID 数组
-   */
-  @IsOptional()
-  @IsMongoId({ each: true })
-  characterIds?: string[];
-
-  /**
-   * 聊天主题 ID 数组
-   */
-  @IsOptional()
-  @IsMongoId({ each: true })
-  chatTopicIds?: string[];
-
-  /**
-   * 成就 ID 数组
-   */
-  @IsOptional()
-  @IsMongoId({ each: true })
-  achievementIds?: string[];
-
-  /**
-   * 成就类别 ID 数组
-   */
-  @IsOptional()
-  @IsMongoId({ each: true })
-  achievementTypeIds?: string[];
-
-  /**
-   * 成就进度 ID 数组
-   */
-  @IsOptional()
-  @IsMongoId({ each: true })
-  achievementProgressIds?: string[];
-
-  /**
-   * 日志详情
-   */
-  @IsOptional()
-  @IsJSON()
-  payload?: string;
+  type: DeviceLogType;
 }
 
 export class PalAppConversation extends IntersectionType(
@@ -157,8 +88,8 @@ export class PalAppConversation extends IntersectionType(
     palAppConversation.gearIds = deviceLog.gearIds;
     palAppConversation.id = deviceLog.id;
     palAppConversation.payload = deviceLog.payload;
-    palAppConversation.source = PalAppConversationSource[deviceLog.source];
-    palAppConversation.type = PalAppConversationType[deviceLog.type];
+    palAppConversation.source = deviceLog.source;
+    palAppConversation.type = deviceLog.type;
     palAppConversation.updateAt = deviceLog.updateAt;
     palAppConversation.updateBy = deviceLog.updateBy;
     palAppConversation.userId = deviceLog.userId;

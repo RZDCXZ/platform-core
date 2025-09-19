@@ -608,28 +608,6 @@ export type PalAppChild = {
 };
 
 export type PalAppConversation = {
-    source: PalAppConversationSource;
-    type: PalAppConversationType;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * 用户ID
      */
@@ -670,6 +648,28 @@ export type PalAppConversation = {
      * 日志详情
      */
     payload?: string;
+    source: PalAppConversationSource;
+    type: PalAppConversationType;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 /**
@@ -815,7 +815,7 @@ export type PalAppDeviceLogSource = 'USER' | 'AIOT' | 'SYSTEM';
 /**
  * 类别
  */
-export type PalAppDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'VD_EPITHET_UPDATED' | 'UFT_OWNERSHIP_CHANED';
+export type PalAppDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
 
 export type PalAppEpithet = {
     /**
@@ -1692,6 +1692,26 @@ export type PalAppPodSetting = {
 };
 
 export type PalAppPointBalanceChange = {
+    /**
+     * 虚拟设备 ID
+     */
+    virtualDeviceId?: string;
+    /**
+     * 设备 ID
+     */
+    gearId?: string;
+    /**
+     * 角色 ID
+     */
+    characterId?: string;
+    /**
+     * 成就 ID
+     */
+    achievementId?: string;
+    /**
+     * 日志详情
+     */
+    payload?: string;
     source: PalAppDeviceLogSource;
     type: PalAppDeviceLogType;
     /**
@@ -1714,26 +1734,6 @@ export type PalAppPointBalanceChange = {
      * Entity updated by who
      */
     updateBy?: string;
-    /**
-     * 虚拟设备 ID
-     */
-    virtualDeviceId?: string;
-    /**
-     * 设备 ID
-     */
-    gearId?: string;
-    /**
-     * 角色 ID
-     */
-    characterId?: string;
-    /**
-     * 成就 ID
-     */
-    achievementId?: string;
-    /**
-     * 日志详情
-     */
-    payload?: string;
 };
 
 export type PalAppPresetPrompt = {
@@ -2008,28 +2008,6 @@ export type PalAppTransferUserFigurineTokenDto = {
 };
 
 export type PalAppUFTLog = {
-    source: PalAppUFTLogSource;
-    type: PalAppDeviceLogType;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * 虚拟设备 ID
      */
@@ -2058,6 +2036,28 @@ export type PalAppUFTLog = {
      * 日志详情
      */
     payload?: string;
+    source: PalAppUFTLogSource;
+    type: PalAppDeviceLogType;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 /**
@@ -2481,28 +2481,6 @@ export type PalAppVirtualDevice = {
 };
 
 export type PalAppVirtualDeviceLog = {
-    source: PalAppVirtualDeviceLogSource;
-    type: PalAppVirtualDeviceLogType;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * 虚拟设备 ID
      */
@@ -2527,6 +2505,28 @@ export type PalAppVirtualDeviceLog = {
      * 日志详情
      */
     payload?: string;
+    source: PalAppVirtualDeviceLogSource;
+    type: PalAppVirtualDeviceLogType;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 /**
@@ -2537,7 +2537,7 @@ export type PalAppVirtualDeviceLogSource = 'USER' | 'AIOT' | 'SYSTEM';
 /**
  * 类别
  */
-export type PalAppVirtualDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'VD_EPITHET_UPDATED' | 'UFT_OWNERSHIP_CHANED';
+export type PalAppVirtualDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
 
 export type PalAppVoice = {
     /**

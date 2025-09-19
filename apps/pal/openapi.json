@@ -1,5 +1,5 @@
 {
-  "hash": "5e8f8f590edc010b4ed60f2d786181e386408dce0d0d9de113feeb2852555cc7",
+  "hash": "327f642980eb2accf481e6247bcfa8026d26fb7dc4fafb2216be85d531233e22",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -1567,6 +1567,135 @@
             }
           },
           {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "用户ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userIds",
+            "required": false,
+            "in": "query",
+            "description": "用户ID数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "virtualDeviceIds",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备 ID 数组数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "gearIds",
+            "required": false,
+            "in": "query",
+            "description": "设备 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "characterIds",
+            "required": false,
+            "in": "query",
+            "description": "角色 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "chatTopicIds",
+            "required": false,
+            "in": "query",
+            "description": "聊天主题 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementIds",
+            "required": false,
+            "in": "query",
+            "description": "成就 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementTypeIds",
+            "required": false,
+            "in": "query",
+            "description": "成就类别 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementProgressIds",
+            "required": false,
+            "in": "query",
+            "description": "成就进度 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "deviceSeries",
+            "required": false,
+            "in": "query",
+            "description": "series数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "userFigurineTokenIds",
+            "required": false,
+            "in": "query",
+            "description": "uft ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -1687,6 +1816,15 @@
             }
           },
           {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -1729,144 +1867,6 @@
             "description": "内容适度 标志查询",
             "schema": {
               "type": "boolean"
-            }
-          },
-          {
-            "name": "userId",
-            "required": false,
-            "in": "query",
-            "description": "用户ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userIds",
-            "required": false,
-            "in": "query",
-            "description": "用户ID数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "virtualDeviceIds",
-            "required": false,
-            "in": "query",
-            "description": "虚拟设备 ID 数组数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "gearIds",
-            "required": false,
-            "in": "query",
-            "description": "aiot 的设备 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "characterIds",
-            "required": false,
-            "in": "query",
-            "description": "角色 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "chatTopicIds",
-            "required": false,
-            "in": "query",
-            "description": "聊天主题 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementIds",
-            "required": false,
-            "in": "query",
-            "description": "成就 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementTypeIds",
-            "required": false,
-            "in": "query",
-            "description": "成就类别 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementProgressIds",
-            "required": false,
-            "in": "query",
-            "description": "成就进度 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "deviceSeries",
-            "required": false,
-            "in": "query",
-            "description": "series数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              }
-            }
-          },
-          {
-            "name": "userFigurineTokenIds",
-            "required": false,
-            "in": "query",
-            "description": "uft ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "userScope",
-            "required": false,
-            "in": "query",
-            "description": "用户 scope",
-            "schema": {
-              "type": "string"
             }
           }
         ],
@@ -1973,6 +1973,135 @@
             "description": "来源",
             "schema": {
               "$ref": "#/components/schemas/DeviceLogSource"
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "用户ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userIds",
+            "required": false,
+            "in": "query",
+            "description": "用户ID数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "virtualDeviceIds",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备 ID 数组数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "gearIds",
+            "required": false,
+            "in": "query",
+            "description": "设备 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "characterIds",
+            "required": false,
+            "in": "query",
+            "description": "角色 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "chatTopicIds",
+            "required": false,
+            "in": "query",
+            "description": "聊天主题 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementIds",
+            "required": false,
+            "in": "query",
+            "description": "成就 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementTypeIds",
+            "required": false,
+            "in": "query",
+            "description": "成就类别 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementProgressIds",
+            "required": false,
+            "in": "query",
+            "description": "成就进度 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "deviceSeries",
+            "required": false,
+            "in": "query",
+            "description": "series数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "userFigurineTokenIds",
+            "required": false,
+            "in": "query",
+            "description": "uft ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -2087,150 +2216,21 @@
             }
           },
           {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "$ref": "#/components/schemas/Sort"
-            }
-          },
-          {
-            "name": "userId",
-            "required": false,
-            "in": "query",
-            "description": "用户ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userIds",
-            "required": false,
-            "in": "query",
-            "description": "用户ID数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "virtualDeviceIds",
-            "required": false,
-            "in": "query",
-            "description": "虚拟设备 ID 数组数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "gearIds",
-            "required": false,
-            "in": "query",
-            "description": "aiot 的设备 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "characterIds",
-            "required": false,
-            "in": "query",
-            "description": "角色 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "chatTopicIds",
-            "required": false,
-            "in": "query",
-            "description": "聊天主题 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementIds",
-            "required": false,
-            "in": "query",
-            "description": "成就 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementTypeIds",
-            "required": false,
-            "in": "query",
-            "description": "成就类别 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementProgressIds",
-            "required": false,
-            "in": "query",
-            "description": "成就进度 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "deviceSeries",
-            "required": false,
-            "in": "query",
-            "description": "series数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              }
-            }
-          },
-          {
-            "name": "userFigurineTokenIds",
-            "required": false,
-            "in": "query",
-            "description": "uft ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
             "name": "userScope",
             "required": false,
             "in": "query",
             "description": "用户 scope",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "$ref": "#/components/schemas/Sort"
             }
           },
           {
@@ -4257,6 +4257,135 @@
         "description": "List conversations",
         "parameters": [
           {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "用户ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userIds",
+            "required": false,
+            "in": "query",
+            "description": "用户ID数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "virtualDeviceIds",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备 ID 数组数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "gearIds",
+            "required": false,
+            "in": "query",
+            "description": "设备 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "characterIds",
+            "required": false,
+            "in": "query",
+            "description": "角色 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "chatTopicIds",
+            "required": false,
+            "in": "query",
+            "description": "聊天主题 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementIds",
+            "required": false,
+            "in": "query",
+            "description": "成就 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementTypeIds",
+            "required": false,
+            "in": "query",
+            "description": "成就类别 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementProgressIds",
+            "required": false,
+            "in": "query",
+            "description": "成就进度 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "deviceSeries",
+            "required": false,
+            "in": "query",
+            "description": "series数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "userFigurineTokenIds",
+            "required": false,
+            "in": "query",
+            "description": "uft ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -4368,150 +4497,21 @@
             }
           },
           {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "$ref": "#/components/schemas/Sort"
-            }
-          },
-          {
-            "name": "userId",
-            "required": false,
-            "in": "query",
-            "description": "用户ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userIds",
-            "required": false,
-            "in": "query",
-            "description": "用户ID数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "virtualDeviceIds",
-            "required": false,
-            "in": "query",
-            "description": "虚拟设备 ID 数组数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "gearIds",
-            "required": false,
-            "in": "query",
-            "description": "aiot 的设备 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "characterIds",
-            "required": false,
-            "in": "query",
-            "description": "角色 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "chatTopicIds",
-            "required": false,
-            "in": "query",
-            "description": "聊天主题 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementIds",
-            "required": false,
-            "in": "query",
-            "description": "成就 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementTypeIds",
-            "required": false,
-            "in": "query",
-            "description": "成就类别 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementProgressIds",
-            "required": false,
-            "in": "query",
-            "description": "成就进度 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "deviceSeries",
-            "required": false,
-            "in": "query",
-            "description": "series数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              }
-            }
-          },
-          {
-            "name": "userFigurineTokenIds",
-            "required": false,
-            "in": "query",
-            "description": "uft ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
             "name": "userScope",
             "required": false,
             "in": "query",
             "description": "用户 scope",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "$ref": "#/components/schemas/Sort"
             }
           },
           {
@@ -21104,7 +21104,7 @@
             }
           },
           "gearIds": {
-            "description": "aiot 的设备 ID 数组",
+            "description": "设备 ID 数组",
             "type": "array",
             "items": {
               "type": "string"
@@ -21174,7 +21174,8 @@
         "type": "object",
         "properties": {
           "flagged": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "是否被标记"
           }
         },
         "required": [
@@ -21189,28 +21190,6 @@
           },
           "type": {
             "$ref": "#/components/schemas/DeviceLogType"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
           },
           "userId": {
             "type": "string",
@@ -21235,7 +21214,7 @@
             }
           },
           "gearIds": {
-            "description": "aiot 的设备 ID 数组",
+            "description": "设备 ID 数组",
             "type": "array",
             "items": {
               "type": "string"
@@ -21301,13 +21280,35 @@
             "items": {
               "type": "string"
             }
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
           }
         },
         "required": [
           "source",
           "type",
-          "id",
-          "userId"
+          "userId",
+          "id"
         ]
       },
       "Sort": {
@@ -22879,9 +22880,6 @@
       "CreateConversationDto": {
         "type": "object",
         "properties": {
-          "type": {
-            "$ref": "#/components/schemas/ConversationType"
-          },
           "userId": {
             "type": "string",
             "description": "用户ID"
@@ -22901,7 +22899,7 @@
             }
           },
           "gearIds": {
-            "description": "aiot 的设备 ID 数组",
+            "description": "设备 ID 数组",
             "type": "array",
             "items": {
               "type": "string"
@@ -22959,11 +22957,14 @@
             "items": {
               "type": "string"
             }
+          },
+          "type": {
+            "$ref": "#/components/schemas/ConversationType"
           }
         },
         "required": [
-          "type",
-          "userId"
+          "userId",
+          "type"
         ]
       },
       "CreateVirtualDeviceDto": {

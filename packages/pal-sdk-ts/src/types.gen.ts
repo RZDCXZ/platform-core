@@ -988,7 +988,6 @@ export type CreateChatTopicDto = {
 };
 
 export type CreateConversationDto = {
-    type: ConversationType;
     /**
      * 用户ID
      */
@@ -1002,7 +1001,7 @@ export type CreateConversationDto = {
      */
     virtualDeviceIds?: Array<(string)>;
     /**
-     * aiot 的设备 ID 数组
+     * 设备 ID 数组
      */
     gearIds?: Array<(string)>;
     /**
@@ -1037,6 +1036,7 @@ export type CreateConversationDto = {
      * uft ID 数组
      */
     userFigurineTokenIds?: Array<(string)>;
+    type: ConversationType;
 };
 
 export type CreateDeviceGiftCardDto = {
@@ -1125,7 +1125,7 @@ export type CreateDeviceLogDto = {
      */
     virtualDeviceIds?: Array<(string)>;
     /**
-     * aiot 的设备 ID 数组
+     * 设备 ID 数组
      */
     gearIds?: Array<(string)>;
     /**
@@ -2121,26 +2121,6 @@ export type DeviceLog = {
     source: DeviceLogSource;
     type: DeviceLogType;
     /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
      * 用户ID
      */
     userId: string;
@@ -2157,7 +2137,7 @@ export type DeviceLog = {
      */
     virtualDeviceIds?: Array<(string)>;
     /**
-     * aiot 的设备 ID 数组
+     * 设备 ID 数组
      */
     gearIds?: Array<(string)>;
     /**
@@ -2196,6 +2176,26 @@ export type DeviceLog = {
      * uft ID 数组
      */
     userFigurineTokenIds?: Array<(string)>;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 export type DeviceLogBackup = {
@@ -3175,6 +3175,9 @@ export type MITheory = {
 };
 
 export type Moderation = {
+    /**
+     * 是否被标记
+     */
     flagged: boolean;
 };
 
@@ -6468,7 +6471,7 @@ export type ListDeviceLogsData = {
          */
         deviceSeries?: Array<(number)>;
         /**
-         * aiot 的设备 ID 数组
+         * 设备 ID 数组
          */
         gearIds?: Array<(string)>;
         /**
@@ -6609,7 +6612,7 @@ export type ListDeviceLogsByTimelineData = {
          */
         deviceSeries?: Array<(number)>;
         /**
-         * aiot 的设备 ID 数组
+         * 设备 ID 数组
          */
         gearIds?: Array<(string)>;
         /**
@@ -7370,7 +7373,7 @@ export type ListConversationsData = {
          */
         deviceSeries?: Array<(number)>;
         /**
-         * aiot 的设备 ID 数组
+         * 设备 ID 数组
          */
         gearIds?: Array<(string)>;
         /**
