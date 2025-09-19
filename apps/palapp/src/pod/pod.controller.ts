@@ -39,7 +39,7 @@ import { PalAppPod } from "./entities/pod.entity";
 import { PodOwnershipGuard } from "./pod-ownership.guard";
 import { PodService } from "./pod.service";
 
-@ApiTags("pods")
+@ApiTags("virtual-devices")
 @ApiBearerAuth()
 @Controller("virtual-devices/:virtualDeviceId")
 @UseGuards(PodOwnershipGuard)

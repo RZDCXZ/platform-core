@@ -1,5 +1,5 @@
 {
-  "hash": "1fe0410822341aced9dd50edf000cc415eeec12da373436f5b0a83b5df3ea0e3",
+  "hash": "51e9778d6f6e22eb6469158f6d52f6b979934e8d306fc13679fc15fb138abcf0",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -4586,7 +4586,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -4753,7 +4753,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -4798,7 +4798,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -4851,7 +4851,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -4887,7 +4887,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5082,7 +5082,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5135,7 +5135,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5179,7 +5179,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5237,7 +5237,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5282,7 +5282,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5320,7 +5320,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5358,7 +5358,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5421,7 +5421,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5474,7 +5474,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5527,7 +5527,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5582,7 +5582,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5630,7 +5630,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5675,7 +5675,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5720,7 +5720,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5766,7 +5766,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5813,7 +5813,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
@@ -5860,7 +5860,7 @@
           }
         },
         "tags": [
-          "pods"
+          "virtual-devices"
         ],
         "security": [
           {
