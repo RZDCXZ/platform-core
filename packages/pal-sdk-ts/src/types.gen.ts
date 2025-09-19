@@ -1446,15 +1446,6 @@ export type CreatePalUserDto = {
 };
 
 export type CreatePaymentDto = {
-    channel?: PlanChannel;
-    /**
-     * 订阅Id
-     */
-    subscriptionId?: string;
-    /**
-     * 订单Id
-     */
-    orderId?: string;
     /**
      * 用户id
      */
@@ -1487,10 +1478,19 @@ export type CreatePaymentDto = {
      * 购买金额
      */
     amount: string;
+    channel?: PlanChannel;
     /**
      * 取得回执时间
      */
     receiptAt?: Date;
+    /**
+     * 订阅Id
+     */
+    subscriptionId?: string;
+    /**
+     * 订单Id
+     */
+    orderId?: string;
 };
 
 export type CreatePlanDto = {
@@ -3333,27 +3333,6 @@ export type PalUser = {
 };
 
 export type Payment = {
-    channel?: PlanChannel;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * 用户id
      */
@@ -3362,14 +3341,6 @@ export type Payment = {
      * 用户 scope
      */
     userScope?: string;
-    /**
-     * 订阅
-     */
-    subscription?: (Subscription);
-    /**
-     * 订单
-     */
-    order?: (Order);
     /**
      * 套餐ID
      */
@@ -3402,10 +3373,39 @@ export type Payment = {
      * 购买金额
      */
     amount: string;
+    channel?: PlanChannel;
     /**
      * 取得回执时间
      */
     receiptAt?: Date;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 订阅
+     */
+    subscription?: (Subscription);
+    /**
+     * 订单
+     */
+    order?: (Order);
 };
 
 export type Person = {
@@ -4758,7 +4758,6 @@ export type UpdatePalUserDto = {
 };
 
 export type UpdatePaymentDto = {
-    channel?: PlanChannel;
     /**
      * 用户id
      */
@@ -4791,6 +4790,7 @@ export type UpdatePaymentDto = {
      * 购买金额
      */
     amount?: string;
+    channel?: PlanChannel;
     /**
      * 取得回执时间
      */
@@ -13351,12 +13351,6 @@ export type CreatePaymentResponseTransformer = (data: any) => Promise<CreatePaym
 export type PaymentModelResponseTransformer = (data: any) => Payment;
 
 export const PaymentModelResponseTransformer: PaymentModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
     if (data?.orderCreateAt) {
         data.orderCreateAt = new Date(data.orderCreateAt);
     }
@@ -13368,6 +13362,12 @@ export const PaymentModelResponseTransformer: PaymentModelResponseTransformer = 
     }
     if (data?.receiptAt) {
         data.receiptAt = new Date(data.receiptAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
     }
     return data;
 };

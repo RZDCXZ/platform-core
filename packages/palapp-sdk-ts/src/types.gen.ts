@@ -1402,35 +1402,6 @@ export type PalAppOrder = {
 
 export type PalAppPayment = {
     /**
-     * 订阅
-     */
-    subscription?: (PalAppSubscription);
-    /**
-     * 订单
-     */
-    order?: (PalAppOrder);
-    channel?: PlanChannel;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
      * 用户id
      */
     uid: string;
@@ -1454,6 +1425,35 @@ export type PalAppPayment = {
      * 取得回执时间
      */
     receiptAt?: Date;
+    channel?: PlanChannel;
+    /**
+     * 订阅
+     */
+    subscription?: (PalAppSubscription);
+    /**
+     * 订单
+     */
+    order?: (PalAppOrder);
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 export type PalAppPlan = {
@@ -5575,17 +5575,17 @@ export type ListMembershipChangesResponseTransformer = (data: any) => Promise<Li
 export type PalAppPaymentModelResponseTransformer = (data: any) => PalAppPayment;
 
 export const PalAppPaymentModelResponseTransformer: PalAppPaymentModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
     if (data?.purchaseAt) {
         data.purchaseAt = new Date(data.purchaseAt);
     }
     if (data?.receiptAt) {
         data.receiptAt = new Date(data.receiptAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
     }
     return data;
 };

@@ -1,5 +1,5 @@
 {
-  "hash": "f2b4ac3683715a75bb147b1011dd74df55abe1a2ae635d9dcd204fb7224e46cc",
+  "hash": "5e8f8f590edc010b4ed60f2d786181e386408dce0d0d9de113feeb2852555cc7",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -9162,6 +9162,33 @@
         "description": "List Payments",
         "parameters": [
           {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "用户id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "txn",
+            "required": false,
+            "in": "query",
+            "description": "交易流水号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "externalId",
+            "required": false,
+            "in": "query",
+            "description": "订单外部ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "channel",
             "required": false,
             "in": "query",
@@ -9287,6 +9314,15 @@
             "description": "更新时间小于等于该时间",
             "schema": {
               "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
               "type": "string"
             }
           },
@@ -9444,46 +9480,10 @@
             }
           },
           {
-            "name": "uid",
-            "required": false,
-            "in": "query",
-            "description": "用户id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "orderId",
             "required": false,
             "in": "query",
             "description": "订单Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "txn",
-            "required": false,
-            "in": "query",
-            "description": "交易流水号",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "externalId",
-            "required": false,
-            "in": "query",
-            "description": "订单外部ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userScope",
-            "required": false,
-            "in": "query",
-            "description": "用户 scope",
             "schema": {
               "type": "string"
             }
@@ -25052,17 +25052,6 @@
       "CreatePaymentDto": {
         "type": "object",
         "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
-          "subscriptionId": {
-            "type": "string",
-            "description": "订阅Id"
-          },
-          "orderId": {
-            "type": "string",
-            "description": "订单Id"
-          },
           "uid": {
             "type": "string",
             "description": "用户id"
@@ -25098,10 +25087,21 @@
             "type": "string",
             "description": "购买金额"
           },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
           "receiptAt": {
             "format": "date-time",
             "type": "string",
             "description": "取得回执时间"
+          },
+          "subscriptionId": {
+            "type": "string",
+            "description": "订阅Id"
+          },
+          "orderId": {
+            "type": "string",
+            "description": "订单Id"
           }
         },
         "required": [
@@ -25115,31 +25115,6 @@
       "Payment": {
         "type": "object",
         "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
           "uid": {
             "type": "string",
             "description": "用户id"
@@ -25147,22 +25122,6 @@
           "userScope": {
             "type": "string",
             "description": "用户 scope"
-          },
-          "subscription": {
-            "description": "订阅",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Subscription"
-              }
-            ]
-          },
-          "order": {
-            "description": "订单",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Order"
-              }
-            ]
           },
           "planId": {
             "type": "string",
@@ -25199,28 +25158,66 @@
             "type": "string",
             "description": "购买金额"
           },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
           "receiptAt": {
             "format": "date-time",
             "type": "string",
             "description": "取得回执时间"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "subscription": {
+            "description": "订阅",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Subscription"
+              }
+            ]
+          },
+          "order": {
+            "description": "订单",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Order"
+              }
+            ]
           }
         },
         "required": [
-          "id",
           "uid",
           "planId",
           "txn",
           "externalId",
           "purchaseAt",
-          "amount"
+          "amount",
+          "id"
         ]
       },
       "UpdatePaymentDto": {
         "type": "object",
         "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
           "uid": {
             "type": "string",
             "description": "用户id"
@@ -25255,6 +25252,9 @@
           "amount": {
             "type": "string",
             "description": "购买金额"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
           },
           "receiptAt": {
             "format": "date-time",
