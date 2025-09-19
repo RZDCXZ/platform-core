@@ -22,6 +22,7 @@ import {
 } from "./voice.events";
 import { VoiceListener } from "./voice.listener";
 import { VoiceService } from "./voice.service";
+import { Label, LabelSchema } from "../label/entities/label.entity";
 
 const mockVoice = (name: string): CreateVoiceDto => ({
   name: name,
@@ -40,6 +41,8 @@ describe("voiceService", () => {
   let mongoConnection: Connection;
   let voiceModel: Model<Voice>;
   let ttsModelModel: Model<TtsModel>;
+  let labelModel: Model<Label>;
+
   let eventEmitter: EventEmitter2;
   let voiceListener: VoiceListener;
 
@@ -51,6 +54,7 @@ describe("voiceService", () => {
       TtsModel.name,
       TtsModelSchema,
     );
+    labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
 
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
@@ -65,6 +69,10 @@ describe("voiceService", () => {
         {
           provide: getModelToken(TtsModel.name),
           useValue: ttsModelModel,
+        },
+        {
+          provide: getModelToken(Label.name),
+          useValue: labelModel,
         },
         {
           provide: "MQTT_CLIENT",
@@ -106,6 +114,7 @@ describe("voiceService", () => {
 
   it("should be defined", () => {
     expect(voiceModel).toBeDefined();
+    expect(labelModel).toBeDefined();
   });
 
   it("should connect to mongo", () => {

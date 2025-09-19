@@ -1,8 +1,10 @@
 "use client";
 
-import { Eye, ShoppingCart, Trash2 } from "lucide-react";
+import { Eye, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
+import { CharacterPromptsEditCell } from "@/app/(admin)/dce/character/character-prompts-edit-cell.tsx";
+import { createLabelAction } from "@/app/(admin)/dce/components/label/action";
 import { MediaAssetPreview } from "@/app/(admin)/dce/components/media-asset-preview";
 import {
   createColumnHelper,
@@ -22,19 +24,25 @@ import { permissions } from "@/lib/route";
 
 import { AuthorInfoEditCell } from "./author-edit-cell";
 import { editCharacterSchema } from "./schema";
+import { CharacterWithExpandInfo } from "./types";
 import { useCharacter } from "./use-character";
 
-const columnHelper = createColumnHelper<Character>();
+const columnHelper = createColumnHelper<CharacterWithExpandInfo>();
 
 export const useCharacterColumns = () => {
   const {
     currentTab,
     handleUpdateCharacter,
+    handleUpdateCharacterWithAccessPolicy,
     showDeleteConfirm,
-    handleShowShelfDrawer,
+    // handleShowShelfDrawer,
     tagOptions,
+    labelOptions,
     tunedLlmOptions,
     voiceOptions,
+    chatTopicOptions,
+    deviceSeriesOptions,
+    scopesOptions,
     setCharacter,
     setOpenDrawer,
   } = useCharacter();
@@ -50,7 +58,7 @@ export const useCharacterColumns = () => {
         header: "角色名称",
         meta: {
           fixed: "left",
-          tabs: ["base-info", "tech-info", "trigger-info", "figurine-info"],
+          tabs: ["base-info", "tech-info", "trigger-info", "figurine-info", "config-info"],
         },
         maxSize: 480,
         cell: ({ cell, row, table }) => (
@@ -313,6 +321,61 @@ export const useCharacterColumns = () => {
           />
         ),
       }),
+      columnHelper.accessor("labels", {
+        id: "labels",
+        header: "Label",
+        size: 400,
+        meta: { tabs: ["base-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="labelIds"
+            editorProps={{
+              options: labelOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择或创建Label",
+              searchAble: true,
+              createAble: true,
+              onCreateOption: async (inputValue) => {
+                // 创建新label的逻辑
+                const newLabel = await createLabelAction(
+                  {
+                    name: inputValue.trim(),
+                    color: "#8c8c8c",
+                  },
+                  false, // 为了保证交互，不调用这里的revalidatePath，而是通过updateLabelAction的revalidatePath确保labelOptions的同步
+                );
+                //把新Label添加到labelOptions中
+                labelOptions.push({
+                  value: newLabel.data?.id ?? "",
+                  label: newLabel.data?.name ?? "",
+                  color: newLabel.data?.color ?? "#8c8c8c",
+                });
+                // 返回
+                return {
+                  value: newLabel.data?.id ?? "",
+                  label: newLabel.data?.name ?? "",
+                  color: newLabel.data?.color ?? "#8c8c8c",
+                };
+              },
+            }}
+            dataFieldName="labels"
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.labelIds}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacter(row.original.id, columnId, value)
+            }
+            value={row.original.labels?.map((label) => label.id) || []}
+            valueTransformForTable={(value: unknown) => {
+              if (Array.isArray(value)) {
+                return value.map((id: unknown) => ({ id }));
+              }
+              return value;
+            }}
+          />
+        ),
+      }),
       columnHelper.accessor("keywords", {
         id: "keywords",
         header: "搜索关键字",
@@ -483,6 +546,19 @@ export const useCharacterColumns = () => {
           />
         ),
       }),
+      columnHelper.accessor("characterPrompts", {
+        id: "characterPrompts",
+        header: "交互提示词",
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row, table }) => (
+          <CharacterPromptsEditCell
+            characterPrompts={row.original.characterPrompts}
+            id={row.original.id}
+            row={row}
+            table={table}
+          />
+        ),
+      }),
       columnHelper.accessor("tunedLLM", {
         id: "tuned-llm",
         header: "预训练大模型",
@@ -524,20 +600,180 @@ export const useCharacterColumns = () => {
         meta: { tabs: ["figurine-info"] },
         cell: ({ cell }) => <>{cell.getValue()}</>,
       }),
+      columnHelper.accessor("shelfToScopes", {
+        id: "shelfToScopes",
+        header: "已上架于 APP",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfToScopes"
+            editorProps={{
+              options: scopesOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择 APP",
+              searchAble: true,
+            }}
+            dataFieldName="shelfToScopes"
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.shelfToScopes}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacterWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={row.original.shelfToScopes.map(item => item.value) || []}
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+            canEdit={row.original.canShelf}
+          />
+        ),
+      }),
+      columnHelper.accessor("shelfToDeviceSeries", {
+        id: "shelfToDeviceSeries",
+        header: "已上架于设备系列",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfToDeviceSeries"
+            editorProps={{
+              options: deviceSeriesOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择设备系列",
+              searchAble: true,
+            }}
+            dataFieldName="shelfToDeviceSeries"
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.shelfToDeviceSeries}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacterWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={
+              row.original.shelfToDeviceSeries.map(item => item.value) || []
+            }
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+            canEdit={row.original.canShelf}
+          />
+        ),
+      }),
+      columnHelper.accessor("shelfByVoices", {
+        id: "shelfByVoices",
+        header: "已配置声音",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfByVoices"
+            editorProps={{
+              options: voiceOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择声音",
+              searchAble: true,
+            }}
+            dataFieldName="shelfByVoices"
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.shelfByVoices}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacterWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={row.original.shelfByVoices.map(item => item.value) || []}
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+          />
+        ),
+      }),
+      columnHelper.accessor("shelfByChatTopics", {
+        id: "shelfByChatTopics",
+        header: "已配置聊天主题",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfByChatTopics"
+            editorProps={{
+              options: chatTopicOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择聊天主题",
+              searchAble: true,
+            }}
+            dataFieldName="shelfByChatTopics"
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.shelfByChatTopics}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacterWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={row.original.shelfByChatTopics.map(item => item.value) || []}
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+          />
+        ),
+      }),
       columnHelper.display({
         id: "actions",
         header: "操作",
         meta: { fixed: "right", tabs: ["base-info"] },
         cell: ({ row }) => {
           const actions: TableAction<Character>[] = [
-            {
-              type: "button",
-              label: "上架于 APP",
-              icon: ShoppingCart,
-              permissions: [permissions.dce.shelf],
-              handler: (character: Character) =>
-                handleShowShelfDrawer(true, character),
-            },
+            // {
+            //   type: "button",
+            //   label: "上架于 APP",
+            //   icon: ShoppingCart,
+            //   permissions: [permissions.dce.shelf],
+            //   handler: (character: Character) =>
+            //     handleShowShelfDrawer(true, character),
+            // },
             {
               type: "button",
               label: "删除",
@@ -594,7 +830,7 @@ export const useCharacterColumns = () => {
       }),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intended
-    [tagOptions, tunedLlmOptions, voiceOptions, canEdit],
+    [tagOptions, labelOptions, tunedLlmOptions, voiceOptions, canEdit],
   );
 
   const columnVisibility = useMemo(() => {

@@ -1,5 +1,5 @@
 {
-  "hash": "0cc2bbe25e4636718843667275401bf3ec911d8efb4c05ee6b30d0a022b5cadc",
+  "hash": "327f642980eb2accf481e6247bcfa8026d26fb7dc4fafb2216be85d531233e22",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -1567,6 +1567,135 @@
             }
           },
           {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "用户ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userIds",
+            "required": false,
+            "in": "query",
+            "description": "用户ID数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "virtualDeviceIds",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备 ID 数组数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "gearIds",
+            "required": false,
+            "in": "query",
+            "description": "设备 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "characterIds",
+            "required": false,
+            "in": "query",
+            "description": "角色 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "chatTopicIds",
+            "required": false,
+            "in": "query",
+            "description": "聊天主题 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementIds",
+            "required": false,
+            "in": "query",
+            "description": "成就 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementTypeIds",
+            "required": false,
+            "in": "query",
+            "description": "成就类别 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementProgressIds",
+            "required": false,
+            "in": "query",
+            "description": "成就进度 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "deviceSeries",
+            "required": false,
+            "in": "query",
+            "description": "series数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "userFigurineTokenIds",
+            "required": false,
+            "in": "query",
+            "description": "uft ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -1687,6 +1816,15 @@
             }
           },
           {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -1729,144 +1867,6 @@
             "description": "内容适度 标志查询",
             "schema": {
               "type": "boolean"
-            }
-          },
-          {
-            "name": "userId",
-            "required": false,
-            "in": "query",
-            "description": "用户ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userIds",
-            "required": false,
-            "in": "query",
-            "description": "用户ID数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "virtualDeviceIds",
-            "required": false,
-            "in": "query",
-            "description": "虚拟设备 ID 数组数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "gearIds",
-            "required": false,
-            "in": "query",
-            "description": "aiot 的设备 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "characterIds",
-            "required": false,
-            "in": "query",
-            "description": "角色 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "chatTopicIds",
-            "required": false,
-            "in": "query",
-            "description": "聊天主题 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementIds",
-            "required": false,
-            "in": "query",
-            "description": "成就 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementTypeIds",
-            "required": false,
-            "in": "query",
-            "description": "成就类别 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementProgressIds",
-            "required": false,
-            "in": "query",
-            "description": "成就进度 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "deviceSeries",
-            "required": false,
-            "in": "query",
-            "description": "series数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              }
-            }
-          },
-          {
-            "name": "userFigurineTokenIds",
-            "required": false,
-            "in": "query",
-            "description": "uft ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "userScope",
-            "required": false,
-            "in": "query",
-            "description": "用户 scope",
-            "schema": {
-              "type": "string"
             }
           }
         ],
@@ -1973,6 +1973,135 @@
             "description": "来源",
             "schema": {
               "$ref": "#/components/schemas/DeviceLogSource"
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "用户ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userIds",
+            "required": false,
+            "in": "query",
+            "description": "用户ID数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "virtualDeviceIds",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备 ID 数组数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "gearIds",
+            "required": false,
+            "in": "query",
+            "description": "设备 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "characterIds",
+            "required": false,
+            "in": "query",
+            "description": "角色 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "chatTopicIds",
+            "required": false,
+            "in": "query",
+            "description": "聊天主题 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementIds",
+            "required": false,
+            "in": "query",
+            "description": "成就 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementTypeIds",
+            "required": false,
+            "in": "query",
+            "description": "成就类别 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementProgressIds",
+            "required": false,
+            "in": "query",
+            "description": "成就进度 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "deviceSeries",
+            "required": false,
+            "in": "query",
+            "description": "series数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "userFigurineTokenIds",
+            "required": false,
+            "in": "query",
+            "description": "uft ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -2087,150 +2216,21 @@
             }
           },
           {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "$ref": "#/components/schemas/Sort"
-            }
-          },
-          {
-            "name": "userId",
-            "required": false,
-            "in": "query",
-            "description": "用户ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userIds",
-            "required": false,
-            "in": "query",
-            "description": "用户ID数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "virtualDeviceIds",
-            "required": false,
-            "in": "query",
-            "description": "虚拟设备 ID 数组数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "gearIds",
-            "required": false,
-            "in": "query",
-            "description": "aiot 的设备 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "characterIds",
-            "required": false,
-            "in": "query",
-            "description": "角色 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "chatTopicIds",
-            "required": false,
-            "in": "query",
-            "description": "聊天主题 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementIds",
-            "required": false,
-            "in": "query",
-            "description": "成就 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementTypeIds",
-            "required": false,
-            "in": "query",
-            "description": "成就类别 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementProgressIds",
-            "required": false,
-            "in": "query",
-            "description": "成就进度 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "deviceSeries",
-            "required": false,
-            "in": "query",
-            "description": "series数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              }
-            }
-          },
-          {
-            "name": "userFigurineTokenIds",
-            "required": false,
-            "in": "query",
-            "description": "uft ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
             "name": "userScope",
             "required": false,
             "in": "query",
             "description": "用户 scope",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "$ref": "#/components/schemas/Sort"
             }
           },
           {
@@ -3644,6 +3644,18 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "labelIds",
+            "required": false,
+            "in": "query",
+            "description": "labels",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -3854,6 +3866,15 @@
         "description": "List preset prompts",
         "parameters": [
           {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "提示词标题",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -3977,6 +3998,7 @@
             "name": "title_like",
             "required": false,
             "in": "query",
+            "description": "提示词标题模糊匹配",
             "schema": {
               "type": "string"
             }
@@ -3985,6 +4007,7 @@
             "name": "prompt_like",
             "required": false,
             "in": "query",
+            "description": "提示词内容模糊匹配",
             "schema": {
               "type": "string"
             }
@@ -4030,6 +4053,15 @@
             }
           },
           {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -4043,24 +4075,6 @@
                 "displayOrder",
                 "-displayOrder"
               ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "displayOrder_gt",
-            "required": false,
-            "in": "query",
-            "description": "排序值",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "title",
-            "required": false,
-            "in": "query",
-            "description": "提示词标题",
-            "schema": {
               "type": "string"
             }
           }
@@ -4243,6 +4257,135 @@
         "description": "List conversations",
         "parameters": [
           {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "用户ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userIds",
+            "required": false,
+            "in": "query",
+            "description": "用户ID数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "virtualDeviceIds",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备 ID 数组数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "gearIds",
+            "required": false,
+            "in": "query",
+            "description": "设备 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "characterIds",
+            "required": false,
+            "in": "query",
+            "description": "角色 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "chatTopicIds",
+            "required": false,
+            "in": "query",
+            "description": "聊天主题 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementIds",
+            "required": false,
+            "in": "query",
+            "description": "成就 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementTypeIds",
+            "required": false,
+            "in": "query",
+            "description": "成就类别 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "achievementProgressIds",
+            "required": false,
+            "in": "query",
+            "description": "成就进度 ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "deviceSeries",
+            "required": false,
+            "in": "query",
+            "description": "series数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "userFigurineTokenIds",
+            "required": false,
+            "in": "query",
+            "description": "uft ID 数组",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -4354,150 +4497,21 @@
             }
           },
           {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "$ref": "#/components/schemas/Sort"
-            }
-          },
-          {
-            "name": "userId",
-            "required": false,
-            "in": "query",
-            "description": "用户ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userIds",
-            "required": false,
-            "in": "query",
-            "description": "用户ID数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "virtualDeviceIds",
-            "required": false,
-            "in": "query",
-            "description": "虚拟设备 ID 数组数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "gearIds",
-            "required": false,
-            "in": "query",
-            "description": "aiot 的设备 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "characterIds",
-            "required": false,
-            "in": "query",
-            "description": "角色 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "chatTopicIds",
-            "required": false,
-            "in": "query",
-            "description": "聊天主题 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementIds",
-            "required": false,
-            "in": "query",
-            "description": "成就 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementTypeIds",
-            "required": false,
-            "in": "query",
-            "description": "成就类别 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "achievementProgressIds",
-            "required": false,
-            "in": "query",
-            "description": "成就进度 ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "deviceSeries",
-            "required": false,
-            "in": "query",
-            "description": "series数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              }
-            }
-          },
-          {
-            "name": "userFigurineTokenIds",
-            "required": false,
-            "in": "query",
-            "description": "uft ID 数组",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
             "name": "userScope",
             "required": false,
             "in": "query",
             "description": "用户 scope",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "$ref": "#/components/schemas/Sort"
             }
           },
           {
@@ -5789,6 +5803,24 @@
             }
           },
           {
+            "name": "externalId",
+            "required": false,
+            "in": "query",
+            "description": "外部订单编号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "planId",
+            "required": false,
+            "in": "query",
+            "description": "套餐ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "status",
             "required": false,
             "in": "query",
@@ -5912,6 +5944,15 @@
             }
           },
           {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -5980,33 +6021,6 @@
             "required": false,
             "in": "query",
             "description": "用户id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "planId",
-            "required": false,
-            "in": "query",
-            "description": "套餐ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "externalId",
-            "required": false,
-            "in": "query",
-            "description": "外部订单编号",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userScope",
-            "required": false,
-            "in": "query",
-            "description": "用户 scope",
             "schema": {
               "type": "string"
             }
@@ -6190,6 +6204,15 @@
         "description": "List Plans",
         "parameters": [
           {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "套餐名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "type",
             "required": false,
             "in": "query",
@@ -6361,15 +6384,6 @@
               "items": {
                 "type": "string"
               }
-            }
-          },
-          {
-            "name": "name",
-            "required": false,
-            "in": "query",
-            "description": "套餐名",
-            "schema": {
-              "type": "string"
             }
           }
         ],
@@ -6728,6 +6742,18 @@
             "description": "聊天主题的LLM备用Id",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "labelIds",
+            "required": false,
+            "in": "query",
+            "description": "labels",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -7353,6 +7379,15 @@
         "description": "List memberships",
         "parameters": [
           {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "用户 Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -7473,6 +7508,15 @@
             }
           },
           {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -7519,24 +7563,6 @@
             "required": false,
             "in": "query",
             "description": "过期时间小于等于，左开右闭",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "uid",
-            "required": false,
-            "in": "query",
-            "description": "用户 Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userScope",
-            "required": false,
-            "in": "query",
-            "description": "用户 scope",
             "schema": {
               "type": "string"
             }
@@ -7890,12 +7916,30 @@
         "description": "List Subscriptions",
         "parameters": [
           {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "用户id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "channel",
             "required": false,
             "in": "query",
             "description": "支付渠道",
             "schema": {
               "$ref": "#/components/schemas/PlanChannel"
+            }
+          },
+          {
+            "name": "externalId",
+            "required": false,
+            "in": "query",
+            "description": "externalId",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -8028,6 +8072,15 @@
             }
           },
           {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -8083,37 +8136,10 @@
             }
           },
           {
-            "name": "uid",
-            "required": false,
-            "in": "query",
-            "description": "用户id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "planId",
             "required": false,
             "in": "query",
             "description": "套餐 id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "externalId",
-            "required": false,
-            "in": "query",
-            "description": "externalId 唯一",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userScope",
-            "required": false,
-            "in": "query",
-            "description": "用户 scope",
             "schema": {
               "type": "string"
             }
@@ -9136,6 +9162,33 @@
         "description": "List Payments",
         "parameters": [
           {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "用户id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "txn",
+            "required": false,
+            "in": "query",
+            "description": "交易流水号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "externalId",
+            "required": false,
+            "in": "query",
+            "description": "订单外部ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "channel",
             "required": false,
             "in": "query",
@@ -9261,6 +9314,15 @@
             "description": "更新时间小于等于该时间",
             "schema": {
               "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
               "type": "string"
             }
           },
@@ -9418,46 +9480,10 @@
             }
           },
           {
-            "name": "uid",
-            "required": false,
-            "in": "query",
-            "description": "用户id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "orderId",
             "required": false,
             "in": "query",
             "description": "订单Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "txn",
-            "required": false,
-            "in": "query",
-            "description": "交易流水号",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "externalId",
-            "required": false,
-            "in": "query",
-            "description": "订单外部ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userScope",
-            "required": false,
-            "in": "query",
-            "description": "用户 scope",
             "schema": {
               "type": "string"
             }
@@ -10741,6 +10767,44 @@
             }
           },
           {
+            "name": "startAt",
+            "required": false,
+            "in": "query",
+            "description": "开始时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endAt",
+            "required": false,
+            "in": "query",
+            "description": "结束时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "所属用户",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -10878,44 +10942,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userScope",
-            "required": false,
-            "in": "query",
-            "description": "用户 scope",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "uid",
-            "required": false,
-            "in": "query",
-            "description": "所属用户",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "startAt",
-            "required": false,
-            "in": "query",
-            "description": "开始时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "endAt",
-            "required": false,
-            "in": "query",
-            "description": "结束时间",
-            "schema": {
-              "format": "date-time",
               "type": "string"
             }
           }
@@ -12489,6 +12515,18 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "labelIds",
+            "required": false,
+            "in": "query",
+            "description": "labels",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -12920,6 +12958,18 @@
             "description": "虚拟设备数量小于等于",
             "schema": {
               "type": "number"
+            }
+          },
+          {
+            "name": "labelIds",
+            "required": false,
+            "in": "query",
+            "description": "labels",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -16313,6 +16363,131 @@
         "description": "List userFigurineTokens",
         "parameters": [
           {
+            "name": "transferringTo_exists",
+            "required": false,
+            "in": "query",
+            "description": "是否在交易状态",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "characterId",
+            "required": false,
+            "in": "query",
+            "description": "角色ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferUnlockAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "解除锁定时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_gte",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_gt",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_lt",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withdrawableAfter_lte",
+            "required": false,
+            "in": "query",
+            "description": "可撤销转移时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "nickname",
+            "required": false,
+            "in": "query",
+            "description": "昵称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner",
+            "required": false,
+            "in": "query",
+            "description": "拥有者userId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transferringTo",
+            "required": false,
+            "in": "query",
+            "description": "转移目标用户 userId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "id",
             "required": false,
             "in": "query",
@@ -16456,109 +16631,11 @@
             }
           },
           {
-            "name": "transferringTo_exists",
-            "required": false,
-            "in": "query",
-            "description": "是否在交易状态",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
             "name": "relatedTo",
             "required": false,
             "in": "query",
             "description": "用来查询与某个用户有关的数据， owner 或 transferringTo",
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "characterId",
-            "required": false,
-            "in": "query",
-            "description": "角色ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferUnlockAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "解除锁定时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_gte",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_gt",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_lt",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withdrawableAfter_lte",
-            "required": false,
-            "in": "query",
-            "description": "可撤销转移时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
               "type": "string"
             }
           },
@@ -16603,37 +16680,10 @@
             }
           },
           {
-            "name": "nickname",
-            "required": false,
-            "in": "query",
-            "description": "昵称",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "owner",
-            "required": false,
-            "in": "query",
-            "description": "拥有者userId",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "figurineId",
             "required": false,
             "in": "query",
             "description": "小塑像资源 ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "transferringTo",
-            "required": false,
-            "in": "query",
-            "description": "转移目标用户 userId",
             "schema": {
               "type": "string"
             }
@@ -20592,6 +20642,22 @@
       "PresetPrompt": {
         "type": "object",
         "properties": {
+          "title": {
+            "type": "string",
+            "description": "提示词标题"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "提示词内容"
+          },
+          "icon": {
+            "type": "string",
+            "description": "提示词图标"
+          },
+          "displayOrder": {
+            "type": "number",
+            "description": "展示顺序"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -20613,27 +20679,12 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
-          },
-          "title": {
-            "type": "string",
-            "description": "提示词标题"
-          },
-          "prompt": {
-            "type": "string",
-            "description": "提示词内容"
-          },
-          "icon": {
-            "type": "string",
-            "description": "提示词图标"
-          },
-          "displayOrder": {
-            "type": "number"
           }
         },
         "required": [
-          "id",
           "title",
-          "prompt"
+          "prompt",
+          "id"
         ]
       },
       "ChatSettings": {
@@ -21053,7 +21104,7 @@
             }
           },
           "gearIds": {
-            "description": "aiot 的设备 ID 数组",
+            "description": "设备 ID 数组",
             "type": "array",
             "items": {
               "type": "string"
@@ -21123,7 +21174,8 @@
         "type": "object",
         "properties": {
           "flagged": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "是否被标记"
           }
         },
         "required": [
@@ -21138,28 +21190,6 @@
           },
           "type": {
             "$ref": "#/components/schemas/DeviceLogType"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
           },
           "userId": {
             "type": "string",
@@ -21184,7 +21214,7 @@
             }
           },
           "gearIds": {
-            "description": "aiot 的设备 ID 数组",
+            "description": "设备 ID 数组",
             "type": "array",
             "items": {
               "type": "string"
@@ -21250,13 +21280,35 @@
             "items": {
               "type": "string"
             }
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
           }
         },
         "required": [
           "source",
           "type",
-          "id",
-          "userId"
+          "userId",
+          "id"
         ]
       },
       "Sort": {
@@ -22096,6 +22148,13 @@
           "voiceId": {
             "type": "string",
             "description": "声音资源Id"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -22270,6 +22329,51 @@
           "parameter"
         ]
       },
+      "Label": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "标签名称"
+          },
+          "color": {
+            "type": "string",
+            "description": "标签颜色",
+            "example": "#ffffff"
+          },
+          "description": {
+            "type": "string",
+            "description": "标签描述"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "name",
+          "color",
+          "id"
+        ]
+      },
       "Voice": {
         "type": "object",
         "properties": {
@@ -22364,6 +22468,13 @@
                 "$ref": "#/components/schemas/TtsModel"
               }
             ]
+          },
+          "labels": {
+            "description": "label",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
           }
         },
         "required": [
@@ -22545,6 +22656,13 @@
                 "$ref": "#/components/schemas/Voice"
               }
             ]
+          },
+          "labels": {
+            "description": "label",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
           }
         },
         "required": [
@@ -22693,6 +22811,13 @@
           "voiceId": {
             "type": "string",
             "description": "声音资源Id"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -22712,7 +22837,8 @@
             "description": "提示词图标"
           },
           "displayOrder": {
-            "type": "number"
+            "type": "number",
+            "description": "展示顺序"
           }
         },
         "required": [
@@ -22736,7 +22862,8 @@
             "description": "提示词图标"
           },
           "displayOrder": {
-            "type": "number"
+            "type": "number",
+            "description": "展示顺序"
           }
         }
       },
@@ -22753,9 +22880,6 @@
       "CreateConversationDto": {
         "type": "object",
         "properties": {
-          "type": {
-            "$ref": "#/components/schemas/ConversationType"
-          },
           "userId": {
             "type": "string",
             "description": "用户ID"
@@ -22775,7 +22899,7 @@
             }
           },
           "gearIds": {
-            "description": "aiot 的设备 ID 数组",
+            "description": "设备 ID 数组",
             "type": "array",
             "items": {
               "type": "string"
@@ -22833,11 +22957,14 @@
             "items": {
               "type": "string"
             }
+          },
+          "type": {
+            "$ref": "#/components/schemas/ConversationType"
           }
         },
         "required": [
-          "type",
-          "userId"
+          "userId",
+          "type"
         ]
       },
       "CreateVirtualDeviceDto": {
@@ -23420,10 +23547,6 @@
           "channel": {
             "$ref": "#/components/schemas/PlanChannel"
           },
-          "uid": {
-            "type": "string",
-            "description": "用户id"
-          },
           "purchaseAt": {
             "format": "date-time",
             "type": "string",
@@ -23440,12 +23563,16 @@
           "planId": {
             "type": "string",
             "description": "套餐ID"
+          },
+          "uid": {
+            "type": "string",
+            "description": "用户id"
           }
         },
         "required": [
           "channel",
-          "uid",
-          "planId"
+          "planId",
+          "uid"
         ]
       },
       "OrderStatus": {
@@ -23456,6 +23583,22 @@
           "UNPAID",
           "COMPLETED",
           "CANCELLED"
+        ]
+      },
+      "PlanChannelItem": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
+          "config": {
+            "type": "string",
+            "description": "应用信息"
+          }
+        },
+        "required": [
+          "channel",
+          "config"
         ]
       },
       "PlanType": {
@@ -23475,29 +23618,24 @@
           "YEAR"
         ]
       },
-      "PlanChannelItem": {
-        "type": "object",
-        "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
-          "config": {
-            "type": "string",
-            "description": "应用信息"
-          }
-        },
-        "required": [
-          "channel",
-          "config"
-        ]
-      },
       "Plan": {
         "type": "object",
         "properties": {
+          "name": {
+            "type": "string",
+            "description": "套餐名"
+          },
           "channels": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PlanChannel"
+            }
+          },
+          "channelItems": {
+            "description": "支付渠道配置",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanChannelItem"
             }
           },
           "type": {
@@ -23505,6 +23643,22 @@
           },
           "period": {
             "$ref": "#/components/schemas/PlanPeriod"
+          },
+          "originalPrice": {
+            "type": "string",
+            "description": "原价"
+          },
+          "discountPrice": {
+            "type": "string",
+            "description": "优惠价"
+          },
+          "firsttimePrice": {
+            "type": "string",
+            "description": "首购优惠价"
+          },
+          "enableFirsttimePrice": {
+            "type": "boolean",
+            "description": "启用首购优惠"
           },
           "id": {
             "type": "string",
@@ -23527,53 +23681,47 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
-          },
-          "name": {
-            "type": "string",
-            "description": "套餐名"
-          },
-          "channelItems": {
-            "description": "支付渠道配置",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlanChannelItem"
-            }
-          },
-          "originalPrice": {
-            "type": "string",
-            "description": "原价"
-          },
-          "discountPrice": {
-            "type": "string",
-            "description": "优惠价"
-          },
-          "firsttimePrice": {
-            "type": "string",
-            "description": "首购优惠价"
-          },
-          "enableFirsttimePrice": {
-            "type": "boolean",
-            "description": "启用首购优惠"
           }
         },
         "required": [
+          "name",
           "channels",
+          "channelItems",
           "type",
           "period",
-          "id",
-          "name",
-          "channelItems",
-          "discountPrice"
+          "discountPrice",
+          "id"
         ]
       },
       "Order": {
         "type": "object",
         "properties": {
+          "userScope": {
+            "type": "string",
+            "description": "用户 scope"
+          },
           "channel": {
             "$ref": "#/components/schemas/PlanChannel"
           },
           "status": {
             "$ref": "#/components/schemas/OrderStatus"
+          },
+          "purchaseAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "支付时间"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "外部订单编号"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "planId": {
+            "type": "string",
+            "description": "套餐ID"
           },
           "id": {
             "type": "string",
@@ -23601,10 +23749,6 @@
             "type": "string",
             "description": "用户id"
           },
-          "userScope": {
-            "type": "string",
-            "description": "用户 scope"
-          },
           "plan": {
             "description": "套餐",
             "allOf": [
@@ -23612,6 +23756,22 @@
                 "$ref": "#/components/schemas/Plan"
               }
             ]
+          }
+        },
+        "required": [
+          "channel",
+          "status",
+          "planId",
+          "id",
+          "uid",
+          "plan"
+        ]
+      },
+      "UpdateOrderDto": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
           },
           "purchaseAt": {
             "format": "date-time",
@@ -23629,22 +23789,6 @@
           "planId": {
             "type": "string",
             "description": "套餐ID"
-          }
-        },
-        "required": [
-          "channel",
-          "status",
-          "id",
-          "uid",
-          "plan",
-          "planId"
-        ]
-      },
-      "UpdateOrderDto": {
-        "type": "object",
-        "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
           },
           "status": {
             "description": "订单状态",
@@ -23659,35 +23803,12 @@
           "uid": {
             "type": "string",
             "description": "用户id"
-          },
-          "purchaseAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "支付时间"
-          },
-          "externalId": {
-            "type": "string",
-            "description": "外部订单编号"
-          },
-          "description": {
-            "type": "string",
-            "description": "描述"
-          },
-          "planId": {
-            "type": "string",
-            "description": "套餐ID"
           }
         }
       },
       "CreatePlanDto": {
         "type": "object",
         "properties": {
-          "type": {
-            "$ref": "#/components/schemas/PlanType"
-          },
-          "period": {
-            "$ref": "#/components/schemas/PlanPeriod"
-          },
           "name": {
             "type": "string",
             "description": "套餐名"
@@ -23698,6 +23819,12 @@
             "items": {
               "$ref": "#/components/schemas/PlanChannelItem"
             }
+          },
+          "type": {
+            "$ref": "#/components/schemas/PlanType"
+          },
+          "period": {
+            "$ref": "#/components/schemas/PlanPeriod"
           },
           "originalPrice": {
             "type": "string",
@@ -23717,22 +23844,16 @@
           }
         },
         "required": [
-          "type",
-          "period",
           "name",
           "channelItems",
+          "type",
+          "period",
           "discountPrice"
         ]
       },
       "UpdatePlanDto": {
         "type": "object",
         "properties": {
-          "type": {
-            "$ref": "#/components/schemas/PlanType"
-          },
-          "period": {
-            "$ref": "#/components/schemas/PlanPeriod"
-          },
           "name": {
             "type": "string",
             "description": "套餐名"
@@ -23743,6 +23864,12 @@
             "items": {
               "$ref": "#/components/schemas/PlanChannelItem"
             }
+          },
+          "type": {
+            "$ref": "#/components/schemas/PlanType"
+          },
+          "period": {
+            "$ref": "#/components/schemas/PlanPeriod"
           },
           "originalPrice": {
             "type": "string",
@@ -23794,14 +23921,6 @@
       "CreateChatTopicDto": {
         "type": "object",
         "properties": {
-          "tunedLLMId": {
-            "type": "string",
-            "description": "聊天主题的LLM Id"
-          },
-          "tunedLLMIdBackupId": {
-            "type": "string",
-            "description": "聊天主题的LLM备用Id"
-          },
           "avatarUrl": {
             "type": "string",
             "description": "聊天主题头像"
@@ -23841,6 +23960,21 @@
           "themeColor": {
             "type": "string",
             "description": "主题颜色"
+          },
+          "tunedLLMId": {
+            "type": "string",
+            "description": "聊天主题的LLM Id"
+          },
+          "tunedLLMIdBackupId": {
+            "type": "string",
+            "description": "聊天主题的LLM备用Id"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -23850,6 +23984,51 @@
       "ChatTopic": {
         "type": "object",
         "properties": {
+          "avatarUrl": {
+            "type": "string",
+            "description": "聊天主题头像"
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "description": "聊天主题封面图 URL"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "副标题"
+          },
+          "description": {
+            "type": "string",
+            "description": "聊天主题简介"
+          },
+          "virtualDeviceCount": {
+            "type": "number",
+            "description": "设置了此聊天主题的虚拟设备数量"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "用于聊天主题模型的提示词"
+          },
+          "mediaAssets": {
+            "description": "媒体资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicMediaAssets"
+              }
+            ]
+          },
+          "themeColor": {
+            "type": "string",
+            "description": "主题颜色"
+          },
+          "triggerCount": {
+            "type": "number",
+            "description": "触发器总数",
+            "default": 0
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -23872,34 +24051,6 @@
             "type": "string",
             "description": "Entity updated by who"
           },
-          "avatarUrl": {
-            "type": "string",
-            "description": "聊天主题头像"
-          },
-          "coverImageUrl": {
-            "type": "string",
-            "description": "聊天主题封面图 URL"
-          },
-          "title": {
-            "type": "string",
-            "description": "标题"
-          },
-          "subtitle": {
-            "type": "string",
-            "description": "副标题"
-          },
-          "description": {
-            "type": "string",
-            "description": "聊天主题简介"
-          },
-          "virtualDeviceCount": {
-            "type": "number",
-            "description": "设置了此聊天主题的虚拟设备数量"
-          },
-          "prompt": {
-            "type": "string",
-            "description": "用于聊天主题模型的提示词"
-          },
           "tunedLLM": {
             "description": "聊天主题的LLM",
             "allOf": [
@@ -23916,26 +24067,17 @@
               }
             ]
           },
-          "mediaAssets": {
-            "description": "媒体资源",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ChatTopicMediaAssets"
-              }
-            ]
-          },
-          "themeColor": {
-            "type": "string",
-            "description": "主题颜色"
-          },
-          "triggerCount": {
-            "type": "number",
-            "description": "触发器总数"
+          "labels": {
+            "description": "label",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
           }
         },
         "required": [
-          "id",
-          "title"
+          "title",
+          "id"
         ]
       },
       "UpdateChatTopicDto": {
@@ -23988,6 +24130,13 @@
           "tunedLLMIdBackupId": {
             "type": "string",
             "description": "聊天主题的LLM备用Id"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -24284,6 +24433,29 @@
       "Membership": {
         "type": "object",
         "properties": {
+          "uid": {
+            "type": "string",
+            "description": "用户 Id"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户 scope"
+          },
+          "palId": {
+            "type": "string",
+            "description": "pal ID"
+          },
+          "gtmLabels": {
+            "description": "gtm 标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pointBalance": {
+            "type": "number",
+            "description": "积分余额"
+          },
           "active": {
             "type": "boolean",
             "description": "激活状态"
@@ -24314,36 +24486,13 @@
             "format": "date-time",
             "type": "string",
             "description": "会员过期时间"
-          },
-          "uid": {
-            "type": "string",
-            "description": "用户 Id"
-          },
-          "userScope": {
-            "type": "string",
-            "description": "用户 scope"
-          },
-          "palId": {
-            "type": "string",
-            "description": "pal ID"
-          },
-          "gtmLabels": {
-            "description": "gtm 标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "pointBalance": {
-            "type": "number",
-            "description": "积分余额"
           }
         },
         "required": [
+          "uid",
           "active",
           "id",
-          "expireAt",
-          "uid"
+          "expireAt"
         ]
       },
       "GetMembershipByUserDto": {
@@ -24519,13 +24668,6 @@
       "CreateSubscriptionDto": {
         "type": "object",
         "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
-          "planId": {
-            "type": "string",
-            "description": "套餐 id"
-          },
           "uid": {
             "type": "string",
             "description": "用户id"
@@ -24547,19 +24689,26 @@
             "type": "string",
             "description": "累计支付金额"
           },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
           "description": {
             "type": "string",
             "description": "描述"
           },
           "externalId": {
             "type": "string",
-            "description": "externalId 唯一"
+            "description": "externalId"
+          },
+          "planId": {
+            "type": "string",
+            "description": "套餐 id"
           }
         },
         "required": [
+          "uid",
           "channel",
-          "planId",
-          "uid"
+          "planId"
         ]
       },
       "SubscriptionStatus": {
@@ -24574,11 +24723,44 @@
       "Subscription": {
         "type": "object",
         "properties": {
+          "uid": {
+            "type": "string",
+            "description": "用户id"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户 scope"
+          },
+          "nextRenewAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "下次续订时间"
+          },
+          "renewCount": {
+            "type": "number",
+            "description": "续订次数"
+          },
+          "maximumRenewCount": {
+            "type": "number",
+            "description": "最大续订次数"
+          },
+          "paidTotal": {
+            "type": "string",
+            "description": "累计支付金额"
+          },
           "status": {
             "$ref": "#/components/schemas/SubscriptionStatus"
           },
           "channel": {
             "$ref": "#/components/schemas/PlanChannel"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "externalId": {
+            "type": "string",
+            "description": "externalId"
           },
           "id": {
             "type": "string",
@@ -24602,14 +24784,6 @@
             "type": "string",
             "description": "Entity updated by who"
           },
-          "uid": {
-            "type": "string",
-            "description": "用户id"
-          },
-          "userScope": {
-            "type": "string",
-            "description": "用户 scope"
-          },
           "plan": {
             "description": "套餐",
             "allOf": [
@@ -24617,50 +24791,19 @@
                 "$ref": "#/components/schemas/Plan"
               }
             ]
-          },
-          "nextRenewAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "下次续订时间"
-          },
-          "renewCount": {
-            "type": "number",
-            "description": "续订次数"
-          },
-          "maximumRenewCount": {
-            "type": "number",
-            "description": "最大续订次数"
-          },
-          "paidTotal": {
-            "type": "string",
-            "description": "累计支付金额"
-          },
-          "description": {
-            "type": "string",
-            "description": "描述"
-          },
-          "externalId": {
-            "type": "string",
-            "description": "externalId 唯一"
           }
         },
         "required": [
+          "uid",
           "status",
           "channel",
           "id",
-          "uid",
           "plan"
         ]
       },
       "UpdateSubscriptionDto": {
         "type": "object",
         "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
-          "status": {
-            "$ref": "#/components/schemas/SubscriptionStatus"
-          },
           "uid": {
             "type": "string",
             "description": "用户id"
@@ -24682,13 +24825,19 @@
             "type": "string",
             "description": "累计支付金额"
           },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
           "description": {
             "type": "string",
             "description": "描述"
           },
           "externalId": {
             "type": "string",
-            "description": "externalId 唯一"
+            "description": "externalId"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SubscriptionStatus"
           },
           "planId": {
             "type": "string",
@@ -24904,17 +25053,6 @@
       "CreatePaymentDto": {
         "type": "object",
         "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
-          "subscriptionId": {
-            "type": "string",
-            "description": "订阅Id"
-          },
-          "orderId": {
-            "type": "string",
-            "description": "订单Id"
-          },
           "uid": {
             "type": "string",
             "description": "用户id"
@@ -24950,10 +25088,21 @@
             "type": "string",
             "description": "购买金额"
           },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
           "receiptAt": {
             "format": "date-time",
             "type": "string",
             "description": "取得回执时间"
+          },
+          "subscriptionId": {
+            "type": "string",
+            "description": "订阅Id"
+          },
+          "orderId": {
+            "type": "string",
+            "description": "订单Id"
           }
         },
         "required": [
@@ -24967,31 +25116,6 @@
       "Payment": {
         "type": "object",
         "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
           "uid": {
             "type": "string",
             "description": "用户id"
@@ -24999,22 +25123,6 @@
           "userScope": {
             "type": "string",
             "description": "用户 scope"
-          },
-          "subscription": {
-            "description": "订阅",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Subscription"
-              }
-            ]
-          },
-          "order": {
-            "description": "订单",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Order"
-              }
-            ]
           },
           "planId": {
             "type": "string",
@@ -25051,28 +25159,66 @@
             "type": "string",
             "description": "购买金额"
           },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
+          },
           "receiptAt": {
             "format": "date-time",
             "type": "string",
             "description": "取得回执时间"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "subscription": {
+            "description": "订阅",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Subscription"
+              }
+            ]
+          },
+          "order": {
+            "description": "订单",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Order"
+              }
+            ]
           }
         },
         "required": [
-          "id",
           "uid",
           "planId",
           "txn",
           "externalId",
           "purchaseAt",
-          "amount"
+          "amount",
+          "id"
         ]
       },
       "UpdatePaymentDto": {
         "type": "object",
         "properties": {
-          "channel": {
-            "$ref": "#/components/schemas/PlanChannel"
-          },
           "uid": {
             "type": "string",
             "description": "用户id"
@@ -25107,6 +25253,9 @@
           "amount": {
             "type": "string",
             "description": "购买金额"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/PlanChannel"
           },
           "receiptAt": {
             "format": "date-time",
@@ -25230,7 +25379,6 @@
       },
       "UserCheckInRecordType": {
         "type": "string",
-        "description": "类型",
         "enum": [
           "DAILY_APP_CHECK_IN"
         ]
@@ -25238,12 +25386,12 @@
       "CreateUserCheckInRecordDto": {
         "type": "object",
         "properties": {
-          "type": {
-            "$ref": "#/components/schemas/UserCheckInRecordType"
-          },
           "userId": {
             "type": "string",
             "description": "用户ID"
+          },
+          "type": {
+            "$ref": "#/components/schemas/UserCheckInRecordType"
           },
           "checkInAt": {
             "format": "date-time",
@@ -25260,16 +25408,37 @@
           }
         },
         "required": [
-          "type",
           "userId",
+          "type",
           "checkInAt"
         ]
       },
       "UserCheckInRecord": {
         "type": "object",
         "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户ID"
+          },
           "type": {
             "$ref": "#/components/schemas/UserCheckInRecordType"
+          },
+          "checkInAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "打卡时间"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户来源"
+          },
+          "userAgent": {
+            "type": "string",
+            "description": "客户端"
+          },
+          "checkInIp": {
+            "type": "string",
+            "description": "打卡IP"
           },
           "id": {
             "type": "string",
@@ -25292,34 +25461,13 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
-          },
-          "userId": {
-            "type": "string",
-            "description": "用户ID"
-          },
-          "checkInAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "打卡时间"
-          },
-          "userScope": {
-            "type": "string",
-            "description": "用户来源"
-          },
-          "userAgent": {
-            "type": "string",
-            "description": "客户端"
-          },
-          "checkInIp": {
-            "type": "string",
-            "description": "打卡IP"
           }
         },
         "required": [
-          "type",
-          "id",
           "userId",
-          "checkInAt"
+          "type",
+          "checkInAt",
+          "id"
         ]
       },
       "CreatePublishMessageDto": {
@@ -25383,13 +25531,16 @@
         "type": "object",
         "properties": {
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "标题"
           },
           "content": {
-            "type": "string"
+            "type": "string",
+            "description": "内容"
           },
           "color": {
-            "type": "string"
+            "type": "string",
+            "description": "颜色"
           }
         },
         "required": [
@@ -25403,7 +25554,8 @@
         "properties": {
           "date": {
             "format": "date-time",
-            "type": "string"
+            "type": "string",
+            "description": "日期"
           },
           "minutes": {
             "type": "number",
@@ -25419,16 +25571,20 @@
         "type": "object",
         "properties": {
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "标题"
           },
           "content": {
-            "type": "string"
+            "type": "string",
+            "description": "内容"
           },
           "percent": {
-            "type": "number"
+            "type": "number",
+            "description": "百分比"
           },
           "color": {
-            "type": "string"
+            "type": "string",
+            "description": "颜色"
           }
         },
         "required": [
@@ -25442,19 +25598,24 @@
         "type": "object",
         "properties": {
           "word": {
-            "type": "string"
+            "type": "string",
+            "description": "词语"
           },
           "unicodeIcon": {
-            "type": "string"
+            "type": "string",
+            "description": "unicode图标"
           },
           "iconUrl": {
-            "type": "string"
+            "type": "string",
+            "description": "图标URL"
           },
           "color": {
-            "type": "string"
+            "type": "string",
+            "description": "颜色"
           },
           "percent": {
-            "type": "number"
+            "type": "number",
+            "description": "百分比"
           }
         },
         "required": [
@@ -25468,12 +25629,6 @@
       "CreateReportDto": {
         "type": "object",
         "properties": {
-          "status": {
-            "$ref": "#/components/schemas/ReportStatus"
-          },
-          "virtualDeviceId": {
-            "type": "string"
-          },
           "title": {
             "type": "string",
             "description": "标题"
@@ -25491,6 +25646,9 @@
             "format": "date-time",
             "type": "string",
             "description": "结束时间"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReportStatus"
           },
           "summary": {
             "description": "内容总结",
@@ -25525,23 +25683,94 @@
             }
           },
           "wordsCount": {
-            "type": "number"
+            "type": "number",
+            "description": "词汇总数"
           },
           "chatMinutes": {
-            "type": "number"
+            "type": "number",
+            "description": "聊天时长(分钟)"
+          },
+          "virtualDeviceId": {
+            "type": "string"
           }
         },
         "required": [
-          "virtualDeviceId",
           "title",
-          "subtitle"
+          "subtitle",
+          "virtualDeviceId"
         ]
       },
       "Report": {
         "type": "object",
         "properties": {
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "副标题"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "开始时间"
+          },
+          "endAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "结束时间"
+          },
+          "uid": {
+            "type": "string",
+            "description": "所属用户"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户 scope"
+          },
           "status": {
             "$ref": "#/components/schemas/ReportStatus"
+          },
+          "summary": {
+            "description": "内容总结",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContentDoc"
+            }
+          },
+          "dailyDuration": {
+            "description": "每日对话时长",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DailyDurationDoc"
+            }
+          },
+          "weekOnWeekPercent": {
+            "type": "number",
+            "description": "对话时长同上周的环比数值, 百分制"
+          },
+          "emotionStat": {
+            "description": "情绪统计",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmotionStatDoc"
+            }
+          },
+          "highlightWord": {
+            "description": "highlight word 词表",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HighlightWordDoc"
+            }
+          },
+          "wordsCount": {
+            "type": "number",
+            "description": "词汇总数"
+          },
+          "chatMinutes": {
+            "type": "number",
+            "description": "聊天时长(分钟)"
           },
           "id": {
             "type": "string",
@@ -25565,24 +25794,6 @@
             "type": "string",
             "description": "Entity updated by who"
           },
-          "title": {
-            "type": "string",
-            "description": "标题"
-          },
-          "subtitle": {
-            "type": "string",
-            "description": "副标题"
-          },
-          "startAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "开始时间"
-          },
-          "endAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "结束时间"
-          },
           "virtualDevice": {
             "description": "虚拟设备",
             "allOf": [
@@ -25590,67 +25801,18 @@
                 "$ref": "#/components/schemas/VirtualDevice"
               }
             ]
-          },
-          "uid": {
-            "type": "string",
-            "description": "所属用户"
-          },
-          "userScope": {
-            "type": "string",
-            "description": "用户 scope"
-          },
-          "summary": {
-            "description": "内容总结",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ContentDoc"
-            }
-          },
-          "dailyDuration": {
-            "description": "每日对话时长",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DailyDurationDoc"
-            }
-          },
-          "weekOnWeekPercent": {
-            "type": "number",
-            "description": "对话时长同上周的环比数值, 百分制"
-          },
-          "emotionStat": {
-            "description": "情绪统计",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EmotionStatDoc"
-            }
-          },
-          "highlightWord": {
-            "description": "highlight word 词表",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HighlightWordDoc"
-            }
-          },
-          "wordsCount": {
-            "type": "number"
-          },
-          "chatMinutes": {
-            "type": "number"
           }
         },
         "required": [
-          "id",
           "title",
           "subtitle",
+          "id",
           "virtualDevice"
         ]
       },
       "UpdateReportDto": {
         "type": "object",
         "properties": {
-          "status": {
-            "$ref": "#/components/schemas/ReportStatus"
-          },
           "title": {
             "type": "string",
             "description": "标题"
@@ -25669,6 +25831,9 @@
             "type": "string",
             "description": "结束时间"
           },
+          "status": {
+            "$ref": "#/components/schemas/ReportStatus"
+          },
           "summary": {
             "description": "内容总结",
             "type": "array",
@@ -25702,10 +25867,12 @@
             }
           },
           "wordsCount": {
-            "type": "number"
+            "type": "number",
+            "description": "词汇总数"
           },
           "chatMinutes": {
-            "type": "number"
+            "type": "number",
+            "description": "聊天时长(分钟)"
           }
         }
       },
@@ -25991,6 +26158,13 @@
           "ttsModelIdBackupId": {
             "type": "string",
             "description": "声音模型(备用)Id"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -26061,6 +26235,13 @@
           "ttsModelIdBackupId": {
             "type": "string",
             "description": "声音模型(备用)Id"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -26131,6 +26312,20 @@
           "tunedLLMIdBackupId": {
             "type": "string",
             "description": "播客的LLM备用"
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "labels": {
+            "description": "label",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
           }
         },
         "required": [
@@ -26209,6 +26404,13 @@
                 "$ref": "#/components/schemas/TunedLLM"
               }
             ]
+          },
+          "labels": {
+            "description": "label",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
           }
         },
         "required": [
@@ -26257,6 +26459,20 @@
           "tunedLLMIdBackupId": {
             "type": "string",
             "description": "播客的LLM备用"
+          },
+          "labels": {
+            "description": "label",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
+          },
+          "labelIds": {
+            "description": "labels",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -27642,10 +27858,6 @@
       "CreateUserFigurineTokenDto": {
         "type": "object",
         "properties": {
-          "figurineId": {
-            "type": "string",
-            "description": "小塑像资源 ID"
-          },
           "nickname": {
             "type": "string",
             "description": "昵称"
@@ -27653,16 +27865,44 @@
           "owner": {
             "type": "string",
             "description": "拥有者userId"
+          },
+          "figurineId": {
+            "type": "string",
+            "description": "小塑像资源 ID"
           }
         },
         "required": [
-          "figurineId",
-          "owner"
+          "owner",
+          "figurineId"
         ]
       },
       "Figurine": {
         "type": "object",
         "properties": {
+          "figure": {
+            "description": "形象",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "cover": {
+            "description": "封面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "avatar": {
+            "description": "头像",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -27693,30 +27933,6 @@
               }
             ]
           },
-          "figure": {
-            "description": "形象",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          },
-          "cover": {
-            "description": "封面",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          },
-          "avatar": {
-            "description": "头像",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          },
           "name": {
             "type": "string",
             "description": "小塑像名称"
@@ -27730,6 +27946,27 @@
       "FigurineCard": {
         "type": "object",
         "properties": {
+          "code": {
+            "type": "string",
+            "description": "code"
+          },
+          "useAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "使用时间"
+          },
+          "useBy": {
+            "type": "string",
+            "description": "使用者ID"
+          },
+          "genRecordId": {
+            "type": "string",
+            "description": "生成记录ID"
+          },
+          "uftId": {
+            "type": "string",
+            "description": "UFT ID"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -27759,38 +27996,38 @@
                 "$ref": "#/components/schemas/Figurine"
               }
             ]
-          },
-          "code": {
-            "type": "string",
-            "description": "code 唯一键"
-          },
-          "useAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "使用时间"
-          },
-          "useBy": {
-            "type": "string",
-            "description": "使用者ID"
-          },
-          "genRecordId": {
-            "type": "string",
-            "description": "生成记录ID"
-          },
-          "uftId": {
-            "type": "string",
-            "description": "UFT ID"
           }
         },
         "required": [
+          "code",
           "id",
-          "figurine",
-          "code"
+          "figurine"
         ]
       },
       "UserFigurineToken": {
         "type": "object",
         "properties": {
+          "nickname": {
+            "type": "string",
+            "description": "昵称"
+          },
+          "state": {
+            "type": "string",
+            "description": "状态"
+          },
+          "owner": {
+            "type": "string",
+            "description": "拥有者userId"
+          },
+          "transferringTo": {
+            "type": "string",
+            "description": "转移目标用户 userId"
+          },
+          "withdrawableAfter": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，拥有者可以取消转移"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -27813,14 +28050,6 @@
             "type": "string",
             "description": "Entity updated by who"
           },
-          "nickname": {
-            "type": "string",
-            "description": "昵称"
-          },
-          "state": {
-            "type": "string",
-            "description": "状态"
-          },
           "figurine": {
             "description": "小塑像资源ID",
             "allOf": [
@@ -27837,28 +28066,15 @@
               }
             ]
           },
-          "owner": {
-            "type": "string",
-            "description": "拥有者userId"
-          },
           "obtainAt": {
             "format": "date-time",
             "type": "string",
             "description": "接收时间"
           },
-          "transferringTo": {
-            "type": "string",
-            "description": "转移目标用户 userId"
-          },
           "startTransferAt": {
             "format": "date-time",
             "type": "string",
             "description": "开始转移时间"
-          },
-          "withdrawableAfter": {
-            "format": "date-time",
-            "type": "string",
-            "description": "在此时间后，拥有者可以取消转移"
           },
           "transferUnlockAt": {
             "format": "date-time",
@@ -27867,10 +28083,10 @@
           }
         },
         "required": [
-          "id",
           "state",
-          "figurine",
           "owner",
+          "id",
+          "figurine",
           "obtainAt",
           "transferUnlockAt"
         ]
@@ -27878,28 +28094,28 @@
       "UpdateUserFigurineTokenDto": {
         "type": "object",
         "properties": {
-          "transferUnlockAt": {
-            "format": "date-time",
+          "nickname": {
             "type": "string",
-            "description": "在此时间后，可以转移"
+            "description": "昵称"
+          },
+          "state": {
+            "type": "string",
+            "description": "状态"
           },
           "withdrawableAfter": {
             "format": "date-time",
             "type": "string",
             "description": "在此时间后，拥有者可以取消转移"
           },
+          "transferUnlockAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "在此时间后，可以转移"
+          },
           "startTransferAt": {
             "format": "date-time",
             "type": "string",
             "description": "开始转移时间"
-          },
-          "state": {
-            "type": "string",
-            "description": "状态"
-          },
-          "nickname": {
-            "type": "string",
-            "description": "昵称"
           }
         }
       },
@@ -27917,12 +28133,16 @@
       "CreateFigurineDto": {
         "type": "object",
         "properties": {
-          "characterId": {
-            "type": "string",
-            "description": "角色ID"
-          },
           "figure": {
             "description": "形象",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "cover": {
+            "description": "封面",
             "allOf": [
               {
                 "$ref": "#/components/schemas/MediaAssets"
@@ -27937,13 +28157,9 @@
               }
             ]
           },
-          "cover": {
-            "description": "封面",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
+          "characterId": {
+            "type": "string",
+            "description": "角色ID"
           },
           "name": {
             "type": "string",
@@ -28683,51 +28899,6 @@
         "required": [
           "name",
           "color"
-        ]
-      },
-      "Label": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "标签名称"
-          },
-          "color": {
-            "type": "string",
-            "description": "标签颜色",
-            "example": "#ffffff"
-          },
-          "description": {
-            "type": "string",
-            "description": "标签描述"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "name",
-          "color",
-          "id"
         ]
       },
       "UpdateLabelDto": {

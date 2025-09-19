@@ -12,6 +12,16 @@ import { ListPodcastQuery } from "./dto/list-podcast.dto";
 import { UpdatePodcastDto } from "./dto/update-podcast.dto";
 import { Podcast, PodcastDocument } from "./entities/podcast.entity";
 
+const changeDto = (
+  obj: CreatePodcastDto | UpdatePodcastDto | ListPodcastQuery,
+) => {
+  const { labelIds, ...rest } = obj;
+  return {
+    ...rest,
+    ...(labelIds && { labels: labelIds }),
+  };
+};
+
 @Injectable()
 export class PodcastService {
   constructor(
@@ -119,13 +129,14 @@ export class PodcastService {
 
   async create(createDto: CreatePodcastDto) {
     const dto = this.processOpenTimeMinutes(createDto);
-    const createdPodcast = new this.PodcastModel(dto);
+    const labelDto = changeDto(dto);
+    const createdPodcast = new this.PodcastModel(labelDto);
     return await createdPodcast.save();
   }
 
   count(query: ListPodcastQuery): Promise<number> {
     const { openTime, ...rest } = query;
-    const { filter } = buildMongooseQuery(rest);
+    const { filter } = buildMongooseQuery(changeDto(rest));
 
     const mergedFilter = this.mergeOpenTimeFilter(filter, openTime);
 
@@ -134,7 +145,12 @@ export class PodcastService {
 
   list(query: ListPodcastQuery): Promise<PodcastDocument[]> {
     const { openTime, ...rest } = query;
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(rest);
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeDto(rest));
 
     const mergedFilter = this.mergeOpenTimeFilter(filter, openTime);
 
@@ -153,12 +169,13 @@ export class PodcastService {
     id: string,
     updateDto: UpdatePodcastDto,
   ): Promise<PodcastDocument> {
-    const dto = { $set: this.processOpenTimeMinutes(updateDto) };
+    const dto = this.processOpenTimeMinutes(updateDto);
+    const updateQuery = { $set: changeDto(dto) };
     if (updateDto.tunedLLMIdBackup === null) {
-      dto["$unset"] = { tunedLLMIdBackup: "" };
-      delete (dto.$set as any).tunedLLMIdBackup;
+      updateQuery["$unset"] = { tunedLLMIdBackup: "" };
+      delete (updateQuery.$set as any).tunedLLMIdBackup;
     }
-    return await this.PodcastModel.findByIdAndUpdate(id, dto, {
+    return await this.PodcastModel.findByIdAndUpdate(id, updateQuery, {
       new: true,
     }).exec();
   }

@@ -26,6 +26,10 @@ const tabItems: TabItem[] = [
     label: "小塑像信息",
     value: "figurine-info",
   },
+  {
+    label: "配置信息",
+    value: "config-info",
+  },
 ];
 
 export function CharacterTab() {

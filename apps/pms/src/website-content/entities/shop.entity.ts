@@ -1,21 +1,15 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
-import { IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { IsOptional, IsString } from "class-validator";
 import { Document } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 
-@Schema()
-export class ShopDoc {
-  /**
-   * 语言编码
-   */
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  langCode: string;
+import { BaseWebsiteContentDoc } from "./website-content.entity";
 
+@Schema()
+export class ShopDoc extends BaseWebsiteContentDoc {
   /**
    * 天猫商店链接
    */

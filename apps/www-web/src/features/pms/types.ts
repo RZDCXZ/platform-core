@@ -1,16 +1,14 @@
 export type {
   AboutUsPage,
-  ApplicationImage,
-  ApplicationPage,
   FaqItem,
   FaqSection,
   GiztoyApplicationPage,
   HomeApp,
   HomeComment,
+  HomeHero,
   HomeFeature,
   HomePage,
-  PrivacyPolicyPage,
   ProductDetailPage,
   Shop,
-  UserAgreementPage,
+  WebsiteContentStatus,
 } from "@haivivi/pms-sdk-ts-fetch";

@@ -39,6 +39,11 @@ export enum DigitalContentDraftStatus {
    * 批准入库
    */
   APPROVED = "APPROVED",
+
+  /**
+   * 已存储
+   */
+  STORED = "STORED",
 }
 /**
  * 类型

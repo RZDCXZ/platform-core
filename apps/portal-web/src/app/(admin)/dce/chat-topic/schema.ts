@@ -3,6 +3,7 @@ import { z } from "zod";
 export const searchDceChatTopicSchema = z.object({
   title_like: z.string().optional(),
   tunedLLMId: z.string().optional(),
+  labelIds: z.array(z.string()).optional(),
 });
 
 export const createChatTopicSchema = z.object({
@@ -19,6 +20,7 @@ export const editChatTopicSchema = z.object({
   tunedLLMId: z.string().optional(),
   prompt: z.string().optional(),
   triggerCount: z.number().optional(),
+  labelIds: z.array(z.string()).optional(),
 });
 
 export const editTriggerInfoSchema = z.object({

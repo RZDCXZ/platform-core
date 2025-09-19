@@ -1,24 +1,9 @@
-import {
-  DailyDurationDoc as PalDailyDurationDoc,
-  Report,
-  ReportStatus,
-} from "@haivivi/pal-sdk-ts-fetch";
-import { Prop } from "@nestjs/mongoose";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Report, ReportStatus } from "@haivivi/pal-sdk-ts-fetch";
+import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
+import { ReportBaseDoc } from "@repo/shared-module/report/entities/report.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { Type } from "class-transformer";
-import {
-  IsArray,
-  IsDate,
-  IsEnum,
-  IsHexColor,
-  IsMongoId,
-  IsNotEmpty,
-  IsNumber,
-  IsOptional,
-  IsString,
-  Min,
-} from "class-validator";
+import { IsEnum, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 
 import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
@@ -31,151 +16,11 @@ export const ReportStatusEnum: { [K in ReportStatus]: K } = {
   RELEASED: "RELEASED",
 };
 
-/**
- * 内容schema
- */
-class ContentDoc {
-  @IsNotEmpty()
-  @IsString()
-  title: string;
-
-  @IsNotEmpty()
-  @IsString()
-  content: string;
-
-  @IsNotEmpty()
-  @IsHexColor()
-  color: string;
-}
-
-/**
- * 每日时长
- */
-class DailyDurationDoc {
-  @IsNotEmpty()
-  @IsDate()
-  @Type(() => Date)
-  @Prop()
-  date: Date;
-
-  /**
-   * 时长(分钟)
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Type(() => Number)
-  @Min(0)
-  @Prop()
-  minutes: number;
-
-  static transToInstance(dailyDuration: PalDailyDurationDoc) {
-    if (!dailyDuration) return null;
-    const palAppDailyDuration = new DailyDurationDoc();
-    palAppDailyDuration.date = dailyDuration.date;
-    palAppDailyDuration.minutes = dailyDuration.minutes;
-
-    return removeUndefinedProperties(palAppDailyDuration);
-  }
-}
-
-/**
- * 情绪统计
- */
-class EmotionStatDoc {
-  @IsNotEmpty()
-  @IsString()
-  title: string;
-
-  @IsNotEmpty()
-  @IsString()
-  content: string;
-
-  @IsNotEmpty()
-  @IsNumber()
-  @Type(() => Number)
-  @Min(0)
-  percent: number;
-
-  @IsNotEmpty()
-  @IsHexColor()
-  color: string;
-}
-
-/**
- * highlight word 词表
- */
-class HighlightWordDoc {
-  @IsNotEmpty()
-  @IsString()
-  word: string;
-
-  @IsOptional()
-  @IsString()
-  unicodeIcon: string;
-
-  @IsOptional()
-  @IsString()
-  iconUrl: string;
-
-  @IsNotEmpty()
-  @IsHexColor()
-  color: string;
-
-  @IsNotEmpty()
-  @IsNumber()
-  @Type(() => Number)
-  @Min(0)
-  percent: number;
-}
-
 @SortFields(["startAt"])
-export class PalAppReportDoc {
-  /**
-   * 标题
-   */
-  @IsOptional()
-  @IsString()
-  title: string;
-
-  /**
-   * 副标题
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  subtitle: string;
-
-  /**
-   * 开始时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  startAt?: Date;
-
-  /**
-   * 结束时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  endAt?: Date;
-
-  /**
-   * 虚拟设备
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Type(() => PalAppVirtualDevice)
-  virtualDevice: PalAppVirtualDevice;
-
-  /**
-   * 所属用户
-   */
-  @IsOptional()
-  @IsString()
-  uid?: string;
-
+export class PalAppReportDoc extends OmitType(ReportBaseDoc, [
+  "status",
+  "userScope",
+] as const) {
   /**
    * 状态
    */
@@ -184,51 +29,18 @@ export class PalAppReportDoc {
   @ApiProperty({
     enum: ReportStatusEnum,
     enumName: "ReportStatus",
+    description: "状态",
+    required: false,
   })
   status?: ReportStatus;
 
   /**
-   * 内容总结
+   * 虚拟设备
    */
-  @IsOptional()
-  @IsArray()
-  summary?: ContentDoc[];
-
-  /**
-   * 每日对话时长
-   */
-  @IsOptional()
-  @IsArray()
-  dailyDuration?: DailyDurationDoc[];
-
-  /**
-   * 对话时长同上周的环比数值, 百分制
-   */
-  @IsOptional()
-  @IsNumber()
-  weekOnWeekPercent?: number;
-
-  /**
-   * 情绪统计
-   */
-  @IsOptional()
-  @IsArray()
-  emotionStat?: EmotionStatDoc[];
-
-  /**
-   * highlight word 词表
-   */
-  @IsOptional()
-  @IsArray()
-  highlightWord?: HighlightWordDoc[];
-
-  @IsOptional()
-  @IsNumber()
-  wordsCount?: number;
-
-  @IsOptional()
-  @IsNumber()
-  chatMinutes?: number;
+  @IsNotEmpty()
+  @IsMongoId()
+  @Type(() => PalAppVirtualDevice)
+  virtualDevice!: PalAppVirtualDevice;
 }
 
 export class PalAppReport extends IntersectionType(
@@ -240,11 +52,7 @@ export class PalAppReport extends IntersectionType(
     const palAppReport = new PalAppReport();
     palAppReport.createAt = report.createAt;
     palAppReport.createBy = report.createBy;
-    palAppReport.dailyDuration = report.dailyDuration
-      ? report.dailyDuration.map((item) =>
-          DailyDurationDoc.transToInstance(item),
-        )
-      : undefined;
+    palAppReport.dailyDuration = report.dailyDuration;
     palAppReport.emotionStat = report.emotionStat;
     palAppReport.endAt = report.endAt;
     palAppReport.highlightWord = report.highlightWord;

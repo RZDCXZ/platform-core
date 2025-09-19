@@ -6,12 +6,9 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
-        // eslint-disable-next-line turbo/no-undeclared-env-vars -- 历史遗留问题，暂时忽略
         protocol: process.env.OSS_PROTOCOL || "https",
-        // eslint-disable-next-line turbo/no-undeclared-env-vars -- 历史遗留问题，暂时忽略
         hostname: process.env.OSS_HOST || "minio-api.z-ctyun-stage.36node.com",
         port: "",
-        // eslint-disable-next-line turbo/no-undeclared-env-vars -- 历史遗留问题，暂时忽略
         pathname: process.env.OSS_PATHNAME || "/haivivi-uat/**",
       },
       {
@@ -38,6 +35,21 @@ const nextConfig = {
       {
         source: "/bubblepal/getapp",
         destination: "/application",
+        permanent: false, // 如果这是一个永久重定向，请设置为 true
+      },
+      {
+        source: "/product",
+        destination: "/product/bubblepal",
+        permanent: false, // 如果这是一个永久重定向，请设置为 true
+      },
+      {
+        source: "/zh/product",
+        destination: "/zh/product/bubblepal",
+        permanent: false, // 如果这是一个永久重定向，请设置为 true
+      },
+      {
+        source: "/en/product",
+        destination: "/en/product/bubblepal",
         permanent: false, // 如果这是一个永久重定向，请设置为 true
       },
     ];

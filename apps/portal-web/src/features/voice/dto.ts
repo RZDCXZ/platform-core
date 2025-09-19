@@ -1,3 +1,5 @@
+import { toLabel } from "@/features/label";
+
 import type { TtsModel, Voice } from "./types";
 import type {
   TtsModel as BaseTtsModel,
@@ -17,9 +19,11 @@ export function toVoice(voice: BaseVoice): Voice {
     displayOrder: voice.displayOrder,
     originalVoice: voice.originalVoice,
     showcaseAudioDurationMilliSec: voice.showcaseAudioDurationMilliSec,
+    labels: voice.labels?.map(toLabel),
     id: voice.id,
     createAt: voice.createAt,
     updateAt: voice.updateAt,
+    voicePrompts: voice.voicePrompts,
   };
 }
 

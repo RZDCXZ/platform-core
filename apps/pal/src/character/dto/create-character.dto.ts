@@ -10,6 +10,7 @@ export class CreateCharacterDto extends OmitType(CharacterDoc, [
   "deviceNum",
   "triggerCount",
   "figurineCount",
+  "labels",
   "tunedLLMIdBackup",
 ] as const) {
   /**
@@ -39,4 +40,11 @@ export class CreateCharacterDto extends OmitType(CharacterDoc, [
   @IsOptional()
   @IsMongoId()
   voiceId?: string;
+
+  /**
+   * labels
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  labelIds?: string[];
 }

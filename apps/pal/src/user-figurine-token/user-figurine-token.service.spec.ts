@@ -19,6 +19,7 @@ import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import { Figurine, FigurineSchema, FigurineService } from "src/figurine";
 import { CreateFigurineDto } from "src/figurine/dto/create-figurine.dto";
+import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { MembershipService } from "src/membership";
 import { Tag, TagSchema, TagService } from "src/tag";
 import { Trigger, TriggerSchema } from "src/trigger/entities/trigger.entity";
@@ -106,6 +107,7 @@ describe("UserFigurineTokenService", () => {
   let tunedLLMModel: Model<TunedLLM>;
   let tagModel: Model<Tag>;
   let chatTopicModel: Model<ChatTopic>;
+  let labelModel: Model<Label>;
   let triggerModel: Model<Trigger>;
 
   beforeAll(async () => {
@@ -132,6 +134,7 @@ describe("UserFigurineTokenService", () => {
       ChatTopic.name,
       ChatTopicSchema,
     );
+    labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
     triggerModel = mongoConnection.model<Trigger>(Trigger.name, TriggerSchema);
 
     const module: TestingModule = await Test.createTestingModule({
@@ -172,6 +175,10 @@ describe("UserFigurineTokenService", () => {
         {
           provide: getModelToken(ChatTopic.name),
           useValue: chatTopicModel,
+        },
+        {
+          provide: getModelToken(Label.name),
+          useValue: labelModel,
         },
         {
           provide: getModelToken(Trigger.name),

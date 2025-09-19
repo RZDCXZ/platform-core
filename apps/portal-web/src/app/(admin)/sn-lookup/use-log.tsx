@@ -60,6 +60,7 @@ const useHook = ({
   const [timeParams, setTimeParams] = useState<Record<string, string>>({});
   const [hasNextPage, setHasNextPage] = useState(false);
   const [pageSize, setPageSize] = useState(PAGE_SIZE);
+  const [pageIndex, setPageIndex] = useState(0);
   const { control } = useForm({
     defaultValues: {
       type: [],
@@ -103,6 +104,7 @@ const useHook = ({
   const resetPagination = () => {
     setDatetimeStack([]);
     setHasNextPage(false);
+    setPageIndex(0);
   };
 
   // 排序改变回调
@@ -169,6 +171,7 @@ const useHook = ({
       selectedTypes,
     );
     router.push(`?${queryString}`);
+    setPageIndex((prev) => prev + 1);
   };
 
   // 点击上一页回调
@@ -189,6 +192,7 @@ const useHook = ({
       selectedTypes,
     );
     router.push(`?${queryString}`);
+    setPageIndex((prev) => Math.max(prev - 1, 0));
   };
 
   const generateLogUrl = () => {
@@ -247,6 +251,7 @@ const useHook = ({
     onTimeChange,
     hasNextPage,
     canPrevPage: datetimeStack.length > 0,
+    pageIndex,
     onNextPage,
     onPrevPage,
     generateLogUrl,

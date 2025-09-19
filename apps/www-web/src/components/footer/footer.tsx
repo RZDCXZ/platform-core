@@ -9,10 +9,12 @@ import { useSearchParams } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import useElementPosition from "src/hooks/use-element-position";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { Beian } from "../beian";
 import { Language } from "../language";
 
-export function Footer({ lang }: { lang: string }) {
+export function Footer() {
+  const lang = useLang();
   const searchParams = useSearchParams();
   const hideLayout = searchParams.get("hideLayout") === "true";
 
@@ -203,14 +205,15 @@ export function Footer({ lang }: { lang: string }) {
               <Beian />
             </div>
           </div>
-          <Language footer lang={lang} />
+          <Language footer />
         </div>
       </div>
     </footer>
   );
 }
 
-export function FooterMobile({ lang }: { lang: string }) {
+export function FooterMobile() {
+  const lang = useLang();
   const searchParams = useSearchParams();
   const hideLayout = searchParams.get("hideLayout") === "true";
 
@@ -227,7 +230,7 @@ export function FooterMobile({ lang }: { lang: string }) {
     if (hideLayout) return;
     const viewHeight = window.innerHeight;
     // 英文语言下，底部高度为380px（英文字数比中文多，mobile下比中文多换两行，所以高度要大），中文语言下，底部高度为360px
-    const footerHeight = lang === "en" ? 380 : 360;
+    const footerHeight = lang === LANGUAGES.EN ? 380 : 360;
     if (ref.current) {
       if (top < viewHeight) {
         setBgHeight(viewHeight - top);
@@ -245,16 +248,19 @@ export function FooterMobile({ lang }: { lang: string }) {
   return (
     <>
       <footer
-        className={`slim:hidden relative w-full ${lang === "en" ? "h-[380px]" : "h-[360px]"}`}
+        className={`slim:hidden relative w-full ${lang === LANGUAGES.EN ? "h-[380px]" : "h-[360px]"}`}
         ref={ref}
       >
         <div
-          className={`absolute bottom-0 left-0 z-0 w-full bg-[#2CADE4] ${lang === "en" ? "max-h-[380px]" : "max-h-[360px]"}`}
+          className={`absolute bottom-0 left-0 z-0 w-full bg-[#2CADE4] ${lang === LANGUAGES.EN ? "max-h-[380px]" : "max-h-[360px]"}`}
           style={{ height: bgHeight }}
         />
         <div
           className="narrow:px-20 absolute left-0 z-10 flex size-full flex-col items-center justify-between px-12 py-10 text-white"
-          style={{ opacity, top: (lang === "en" ? 380 : 360) - bgHeight }}
+          style={{
+            opacity, top: (
+              lang === LANGUAGES.EN ? 380 : 360) - bgHeight
+          }}
         >
           <div className="flex w-full items-start justify-between text-[13px] leading-[26px]">
             <div className="flex flex-col items-start justify-start space-y-[4px]">
@@ -415,7 +421,7 @@ export function FooterMobile({ lang }: { lang: string }) {
                   <div className="[16px] h-[244px] max-w-md overflow-hidden rounded-2xl bg-white p-2 pt-4 text-center align-middle font-bold text-[#2D2B31] shadow-xl transition-all">
                     <div className="font-[16px]">{t`扫码关注`}</div>
                     <div
-                      className={lang === "zh" ? "mt-1" : ""}
+                      className={lang === LANGUAGES.ZH ? "mt-1" : ""}
                     >{t`Haivivi 官方微信公众号`}</div>
 
                     <Image

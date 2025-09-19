@@ -17,6 +17,7 @@ import {
   DeviceLogType,
 } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { LabelModule } from "src/label/label.module";
 import { dayjs } from "src/lib/dayjs";
 import { PresetPromptModule } from "src/preset-prompt";
 import { ReportModule, ReportStatus } from "src/report";
@@ -56,6 +57,7 @@ describe("create-report (e2e)", () => {
         EventEmitterModule.forRoot(),
         PresetPromptModule,
         SubscriptionModule,
+        LabelModule,
       ],
       providers: [
         {

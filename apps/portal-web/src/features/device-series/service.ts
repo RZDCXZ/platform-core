@@ -25,12 +25,13 @@ import type {
 export async function listDeviceSeries(
   query: ListDeviceSeriesQuery = {},
 ): Promise<IResponsePaginated<DeviceSeries>> {
-  const { limit = 20, offset = 0, sort, ...filter } = query;
+  const { limit = 20, offset = 0, sort, count = true, ...filter } = query;
   const res = await pms.listDeviceSeries({
     query: {
       _limit: limit,
       _offset: offset,
       _sort: sort,
+      _count: count,
       ...filter,
     },
   });

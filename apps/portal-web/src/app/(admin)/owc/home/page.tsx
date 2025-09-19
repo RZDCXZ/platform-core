@@ -1,0 +1,52 @@
+import { Metadata } from "next";
+
+import { PageTitle } from "@/components/page-title";
+import { settings } from "@/config";
+import { getHomeContent, HomePage } from "@/features/website-content";
+import { routes } from "@/lib/route";
+
+import { HomeForm } from "./home-form";
+import { HomeProvider } from "./use-home";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "官网配置 - 首页 - Portal",
+};
+
+export default async function Page() {
+  // 获取所有语言的数据列表
+  const list = await getHomeContent();
+  const previewEndpoint = settings.www.endpoint;
+  // 直接从 list 构建数据对象
+  const data = list.reduce(
+    (acc, page) => {
+      // 如果当前语言没有数据，或者新数据是 DRAFT 状态，则设置/覆盖
+      if (!acc[page.langCode] || page.status === "DRAFT") {
+        acc[page.langCode] = page;
+      }
+      return acc;
+    },
+    {} as Record<string, HomePage>,
+  );
+
+  return (
+    <HomeProvider data={data} previewEndpoint={previewEndpoint}>
+      <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6 overflow-hidden">
+        <PageTitle
+          breadCrumbItems={[
+            {
+              label: "官网配置",
+              path: routes.apps.owc.index.path,
+            },
+            {
+              label: "首页",
+              active: true,
+            },
+          ]}
+        />
+        <HomeForm />
+      </div>
+    </HomeProvider>
+  );
+}

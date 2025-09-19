@@ -20,6 +20,7 @@ export interface ListDeviceSeriesQuery {
   seriesName?: string;
   seriesName_like?: string;
   seriesNo?: number[];
+  count?: boolean;
 }
 
 export interface ListDeviceSeriesByPolicyQuery extends ListDeviceSeriesQuery {

@@ -15,6 +15,7 @@ import {
   Figurine,
   FigurineSchema,
 } from "src/figurine/entities/figurine.entity";
+import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { dayjs } from "src/lib/dayjs";
 import { Tag, TagSchema } from "src/tag";
 import { Trigger, TriggerSchema } from "src/trigger/entities/trigger.entity";
@@ -229,6 +230,7 @@ describe("DataAggAggregationService", () => {
   let hourlyAggregationModel: Model<HourlyAggregation>;
   let characterModel: Model<Character>;
   let tagModel: Model<Tag>;
+  let labelModel: Model<Label>;
   let triggerModel: Model<Trigger>;
   let figurineModel: Model<Figurine>;
 
@@ -243,6 +245,7 @@ describe("DataAggAggregationService", () => {
       CharacterSchema,
     );
     tagModel = mongoConnection.model<Tag>(Tag.name, TagSchema);
+    labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
     triggerModel = mongoConnection.model<Trigger>(Trigger.name, TriggerSchema);
     figurineModel = mongoConnection.model<Figurine>(
       Figurine.name,
@@ -273,6 +276,10 @@ describe("DataAggAggregationService", () => {
         {
           provide: getModelToken(Tag.name),
           useValue: tagModel,
+        },
+        {
+          provide: getModelToken(Label.name),
+          useValue: labelModel,
         },
         {
           provide: getModelToken(Trigger.name),

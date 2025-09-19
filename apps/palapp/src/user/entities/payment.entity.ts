@@ -1,22 +1,18 @@
-import { Payment, PlanChannel } from "@haivivi/pal-sdk-ts-fetch";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
-import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
-import { Type } from "class-transformer";
 import {
-  IsDate,
-  IsEnum,
-  IsMongoId,
-  IsNotEmpty,
-  IsOptional,
-  IsString,
-} from "class-validator";
+  Payment,
+  PlanChannel as PlanChannelType,
+} from "@haivivi/pal-sdk-ts-fetch";
+import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
+import { PaymentBaseDoc } from "@repo/shared-module/payment/entities/payment.entity";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
+import { IsEnum, IsMongoId, IsOptional } from "class-validator";
 
 import { MongoEntity } from "src/mongo";
 import { PalAppSubscription } from "src/subscription";
 
 import { PalAppOrder } from "./order.entity";
 
-export const PlanChannelEnum: { [K in PlanChannel]: K } = {
+export const PlanChannelEnum: { [K in PlanChannelType]: K } = {
   APP_STORE: "APP_STORE",
   WECHAT: "WECHAT",
   ALIPAY: "ALIPAY",
@@ -26,13 +22,24 @@ export const PlanChannelEnum: { [K in PlanChannel]: K } = {
   DEVICE_FIRST_BIND: "DEVICE_FIRST_BIND",
 };
 
-export class PalAppPaymentDoc {
+export class PalAppPaymentDoc extends OmitType(PaymentBaseDoc, [
+  "planId",
+  "data",
+  "userScope",
+  "orderCreateAt",
+  "subscriptionCreateAt",
+  "channel",
+] as const) {
   /**
-   * 用户id
+   * 支付渠道
    */
   @IsOptional()
-  @IsString()
-  uid: string;
+  @IsEnum(PlanChannelEnum)
+  @ApiProperty({
+    enum: PlanChannelEnum,
+    enumName: "PlanChannel",
+  })
+  channel?: PlanChannelType;
 
   /**
    * 订阅
@@ -49,54 +56,6 @@ export class PalAppPaymentDoc {
   @IsMongoId()
   @ApiProperty({ type: PalAppOrder })
   order?: PalAppOrder;
-
-  /**
-   * 交易流水号
-   */
-  @IsNotEmpty()
-  @IsString()
-  txn: string;
-
-  /**
-   * 订单外部ID
-   */
-  @IsNotEmpty()
-  @IsString()
-  externalId: string;
-
-  /**
-   * 购买时间
-   */
-  @IsNotEmpty()
-  @IsDate()
-  @Type(() => Date)
-  purchaseAt: Date;
-
-  /**
-   * 购买金额
-   */
-  @IsNotEmpty()
-  @IsString()
-  amount: string;
-
-  /**
-   * 支付渠道
-   */
-  @IsOptional()
-  @IsEnum(PlanChannelEnum)
-  @ApiProperty({
-    enum: PlanChannelEnum,
-    enumName: "PlanChannel",
-  })
-  channel?: PlanChannel;
-
-  /**
-   * 取得回执时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  receiptAt?: Date;
 }
 
 export class PalAppPayment extends IntersectionType(

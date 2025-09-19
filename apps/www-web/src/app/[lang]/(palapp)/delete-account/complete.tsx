@@ -1,11 +1,7 @@
 import { CheckIcon } from "@heroicons/react/20/solid";
-import React from "react";
+import { t } from "@lingui/core/macro";
 
-interface DeleteProps {
-  dict: any;
-}
-
-export function DeleteComplete({ dict }: DeleteProps) {
+export function DeleteComplete() {
   return (
     <div>
       <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
@@ -17,7 +13,7 @@ export function DeleteComplete({ dict }: DeleteProps) {
           </div>
         </div>
         <div className="flex w-full items-start justify-center text-[#D0D0D1]">
-          <div className="w-[160px] text-center">{dict["Account deleted"]}</div>
+          <div className="w-[160px] text-center">{t`Account deleted`}</div>
         </div>
       </div>
     </div>

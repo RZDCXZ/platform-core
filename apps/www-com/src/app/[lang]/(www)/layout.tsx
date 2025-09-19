@@ -3,7 +3,7 @@ import { t } from "@lingui/macro";
 import Script from "next/script";
 import { Footer, FooterMobile } from "src/components/footer";
 import { SubscribeStoreProvider, WindowSizeProvider } from "src/contexts";
-import { I18nProvider, switchLang } from "src/lib/i18n";
+import { initLingui, I18nProvider } from "src/lib/i18n";
 
 import type { Metadata, Viewport } from "next";
 
@@ -17,11 +17,11 @@ export async function generateMetadata(props: {
 }): Promise<Metadata> {
   const params = await props.params;
   const { lang } = params;
-  switchLang(lang);
+  const { i18n } = await initLingui(lang);
 
   return {
-    title: t`Haivivi 跃然创新 - 官方网站`,
-    description: t`Haivivi 跃然创新 - 官方网站`,
+    title: t(i18n)`Haivivi 跃然创新 - 官方网站`,
+    description: t(i18n)`Haivivi 跃然创新 - 官方网站`,
     icons: ["/assets/icon.svg"],
   };
 }
@@ -38,11 +38,11 @@ export default async function RootLayout(props: {
   params: Promise<{ lang: string }>;
 }) {
   const { children } = props;
-
   const { lang } = await props.params;
+  const { locale, messages } = await initLingui(lang);
 
   return (
-    <html lang={lang}>
+    <html lang={locale}>
       <link href="/favicon.ico" rel="icon" sizes="any" />
       <head>
         <script
@@ -72,12 +72,13 @@ export default async function RootLayout(props: {
       </head>
       <body className="flex min-h-screen flex-col bg-white">
         <WindowSizeProvider>
-          <I18nProvider lang={lang}>
+          <I18nProvider initialLocale={locale} initialMessages={messages}>
             <SubscribeStoreProvider>{children}</SubscribeStoreProvider>
+            <Footer />
+            <FooterMobile />
           </I18nProvider>
         </WindowSizeProvider>
-        <Footer lang={lang} />
-        <FooterMobile lang={lang} />
+
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-ESDH6QP1R5"

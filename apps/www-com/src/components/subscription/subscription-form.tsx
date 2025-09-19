@@ -2,6 +2,7 @@
 "use client";
 import { useForm } from "react-hook-form";
 
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import type { JSX } from "react";
 import type { SubmitHandler } from "react-hook-form";
 
@@ -12,7 +13,6 @@ interface FormInput {
 interface SubscribeFormProps {
   className?: string;
   dialog?: boolean;
-  lang: string;
   doPost: (body: Record<string, string>) => Promise<boolean>;
   onSuccess?: () => void;
   fontSize?: string;
@@ -23,7 +23,6 @@ interface SubscribeFormProps {
 
 export function SubscribeForm({
   className,
-  lang,
   dialog = false,
   doPost,
   onSuccess,
@@ -32,6 +31,7 @@ export function SubscribeForm({
   emailPlaceholder = "输入你的 Email",
   submitButtonText = "订阅 HAIVIVI",
 }: SubscribeFormProps): JSX.Element {
+  const lang = useLang();
   const { register, handleSubmit, formState } = useForm<FormInput>({
     mode: "onChange",
   });
@@ -56,9 +56,8 @@ export function SubscribeForm({
     >
       <div className="customDesktop:mb-[18px] relative mb-[8px] flex w-full items-center">
         <input
-          className={`w-full ${
-            !dialog ? "customDesktop:h-[102px] h-[60px]" : "h-[54px]"
-          } rounded-[10px] border border-[#CBCBCB] text-center text-gray-700 placeholder:text-center placeholder:font-normal placeholder:text-[#999999] focus:ring-2 focus:ring-[#2CADE4] ${lang === "en" ? "placeholder:italic" : ""}`}
+          className={`w-full ${!dialog ? "customDesktop:h-[102px] h-[60px]" : "h-[54px]"
+            } rounded-[10px] border border-[#CBCBCB] text-center text-gray-700 placeholder:text-center placeholder:font-normal placeholder:text-[#999999] focus:ring-2 focus:ring-[#2CADE4] ${lang === LANGUAGES.EN ? "placeholder:italic" : ""}`}
           placeholder={emailPlaceholder}
           style={{
             fontSize,
@@ -88,9 +87,8 @@ export function SubscribeForm({
         ) : null}
       </div>
       <button
-        className={`w-full ${
-          !dialog ? "customDesktop:h-[102px] h-[60px]" : "h-[54px]"
-        } bg-[#2CADE4]! rounded-[10px] text-center font-medium text-white`}
+        className={`w-full ${!dialog ? "customDesktop:h-[102px] h-[60px]" : "h-[54px]"
+          } bg-[#2CADE4]! rounded-[10px] text-center font-medium text-white`}
         disabled={!formState.isValid}
         style={{
           fontSize,

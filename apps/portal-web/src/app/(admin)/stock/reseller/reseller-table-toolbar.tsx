@@ -2,12 +2,15 @@
 
 import { type Table } from "@tanstack/react-table";
 import { Plus } from "lucide-react";
-import Link from "next/link";
+import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { type Reseller } from "@/features/reseller";
-import { routes } from "@/lib/route";
+import { permissions } from "@/lib/route";
+
+import { CreateResellerModal } from "./create-reseller-modal";
+import { useReseller } from "./use-reseller";
 
 interface ResellerTopicTableToolbarProps {
   table?: Table<Reseller>;
@@ -17,24 +20,31 @@ interface ResellerTopicTableToolbarProps {
 export function ResellerTableToolbar({
   pagination,
 }: ResellerTopicTableToolbarProps) {
+  const { bu } = useReseller();
+  const [showCreateModal, setShowCreateModal] = useState(false);
+
   return (
     <div className="bg-card border-border-table flex flex-none justify-start border-b-[0.5px] p-4">
-      <PermissionGuard
-        requiredPermissions={routes.apps.stock.reseller.create.permissions}
-      >
+      <PermissionGuard requiredPermissions={[permissions.reseller.create]}>
         <div className="inline-flex items-center gap-3">
-          <Link
-            aria-label="Create Reseller link"
-            href={routes.apps.stock.reseller.create.path}
+          <Button
+            className="hidden md:flex"
+            variant="outline"
+            size="sm"
+            onClick={() => setShowCreateModal(true)}
           >
-            <Button className="hidden md:flex" variant="outline" size="sm">
-              <Plus size={16} />
-              新建经销商
-            </Button>
-          </Link>
+            <Plus size={16} />
+            新建经销商
+          </Button>
         </div>
       </PermissionGuard>
       <div className="ml-auto">{pagination}</div>
+
+      <CreateResellerModal
+        open={showCreateModal}
+        onOpenChange={setShowCreateModal}
+        bu={bu}
+      />
     </div>
   );
 }

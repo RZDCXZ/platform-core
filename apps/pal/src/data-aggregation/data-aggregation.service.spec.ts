@@ -21,6 +21,7 @@ import {
   DeviceLogSource,
   DeviceLogType,
 } from "src/device-log";
+import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { dayjs } from "src/lib/dayjs";
 import { Tag, TagSchema } from "src/tag";
 import { UserService } from "src/user";
@@ -85,6 +86,7 @@ xdescribe("DataAggregationService", () => {
   let deviceLogModel: Model<DeviceLog>;
   let characterModel: Model<Character>;
   let tagModel: Model<Tag>;
+  let labelModel: Model<Label>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -101,6 +103,7 @@ xdescribe("DataAggregationService", () => {
       CharacterSchema,
     );
     tagModel = mongoConnection.model<Tag>(Tag.name, TagSchema);
+    labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -125,6 +128,10 @@ xdescribe("DataAggregationService", () => {
         {
           provide: getModelToken(Tag.name),
           useValue: tagModel,
+        },
+        {
+          provide: getModelToken(Label.name),
+          useValue: labelModel,
         },
         UserService,
       ],

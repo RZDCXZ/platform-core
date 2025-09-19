@@ -34,10 +34,14 @@ export function replaceLink(
   link: string,
   newText?: string,
   openWithNewPage = true,
+  isMarkdown = false,
 ) {
-  const _egex = new RegExp(text, "g");
+  const _regex = new RegExp(text, "g");
+  const linkText = newText ?? text;
   return content.replace(
-    _egex,
-    `<a href=${link}${openWithNewPage ? ' target="_blank" ' : " "}class='text-[#2CADE4]'>${newText ? newText : text}</a>`,
+    _regex,
+    isMarkdown
+      ? `[${linkText}](${link})`
+      : `<a href=${link}${openWithNewPage ? ' target="_blank" ' : " "}class='text-[#2CADE4]'>${linkText}</a>`,
   );
 }

@@ -132,6 +132,10 @@ export const routes = {
           path: "/dce/character/figurine-info",
           permissions: [permissions.dce.view],
         },
+        configInfo: {
+          path: "/dce/character/config-info",
+          permissions: [permissions.dce.view],
+        },
       },
       voice: {
         index: {
@@ -249,28 +253,6 @@ export const routes = {
           permissions: [permissions.partnerProfile.edit],
         },
       },
-      wdt: {
-        warehouse: {
-          index: {
-            path: "/partner-profile/wdt/warehouse",
-            permissions: [permissions.wdt.view],
-          },
-          edit: {
-            path: "/partner-profile/wdt/warehouse/edit",
-            permissions: [permissions.wdt.edit],
-          },
-        },
-        store: {
-          index: {
-            path: "/partner-profile/wdt/store",
-            permissions: [permissions.wdt.view],
-          },
-          edit: {
-            path: "/partner-profile/wdt/store/edit",
-            permissions: [permissions.wdt.edit],
-          },
-        },
-      },
     },
     partner: {
       index: {
@@ -352,17 +334,23 @@ export const routes = {
           path: "/stock/reseller",
           permissions: [permissions.reseller.view],
         },
-        create: {
-          path: "/stock/reseller/create",
-          permissions: [permissions.reseller.create],
-        },
         show: {
           path: (id: string) => `/stock/reseller/${id}`,
           permissions: [permissions.reseller.view],
         },
-        edit: {
-          path: (id: string) => `/stock/reseller/${id}/edit`,
-          permissions: [permissions.reseller.edit],
+      },
+      wdt: {
+        warehouse: {
+          index: {
+            path: "/stock/wdt/warehouse",
+            permissions: [permissions.wdt.view],
+          },
+        },
+        store: {
+          index: {
+            path: "/stock/wdt/store",
+            permissions: [permissions.wdt.view],
+          },
         },
       },
       erpSync: {
@@ -547,6 +535,49 @@ export const routes = {
           path: (id: string) => `/mpm/delivery-record/${id}`,
           permissions: [permissions.mpm.deliveryRecord.view],
         },
+      },
+    },
+    // 官网配置
+    owc: {
+      index: {
+        path: "/owc/home",
+        permissions: [permissions.owc.home.view],
+      },
+      home: {
+        path: "/owc/home",
+        permissions: [permissions.owc.home.view],
+      },
+      bubblepal: {
+        path: "/owc/bubblepal",
+        permissions: [permissions.owc.bubblepal.view],
+      },
+      cocomate: {
+        path: "/owc/cocomate",
+        permissions: [permissions.owc.cocomate.view],
+      },
+      application: {
+        path: "/owc/application",
+        permissions: [permissions.owc.application.view],
+      },
+      aboutUs: {
+        path: "/owc/about-us",
+        permissions: [permissions.owc.aboutUs.view],
+      },
+      support: {
+        path: "/owc/support",
+        permissions: [permissions.owc.support.view],
+      },
+      shop: {
+        path: "/owc/shop",
+        permissions: [permissions.owc.shop.view],
+      },
+      policy: {
+        path: "/owc/policy",
+        permissions: [permissions.owc.policy.view],
+      },
+      document: {
+        path: "/owc/document",
+        permissions: [permissions.owc.document.view],
       },
     },
   },

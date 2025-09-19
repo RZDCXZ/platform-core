@@ -1,11 +1,13 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { IsOptional, IsString } from "class-validator";
 import { Document } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
+
+import { BaseWebsiteContentDoc } from "./website-content.entity";
 
 @Schema({ _id: false })
 export class ApplicationQrDoc {
@@ -117,7 +119,7 @@ export const ApplicationImageSchema =
 export class ApplicationImage extends ApplicationImageDoc {}
 
 @Schema({ strict: false })
-export class ApplicationPageDoc {
+export class ApplicationPageDoc extends BaseWebsiteContentDoc {
   /**
    * 扫描二维码
    */
@@ -149,11 +151,6 @@ export class ApplicationPageDoc {
   @Type(() => ApplicationImage)
   @Prop({ type: ApplicationImageSchema })
   image?: ApplicationImage;
-
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  langCode: string;
 }
 
 export const ApplicationPageSchema = helper(

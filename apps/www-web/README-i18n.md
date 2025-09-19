@@ -11,8 +11,9 @@ apps/www-web/
 │   ├── lib/
 │   │   └── i18n/
 │   │       ├── index.ts          # 导出文件
-│   │       ├── provider.tsx      # I18nProvider 组件
-│   │       └── utils.ts          # 工具函数
+│   │       ├── provider.tsx      # 客户端 Lingui Provider
+│   │       ├── server.ts         # 服务端 Lingui 实例管理
+│   │       └── utils.ts          # 语言常量与工具
 │   └── locales/
 │       ├── zh/
 │       │   ├── messages.po       # 中文翻译文件
@@ -49,32 +50,37 @@ apps/www-web/
 在 `src/app/[lang]/(www)/layout.tsx` 中：
 
 ```tsx
-import { I18nProvider, switchLang } from "src/lib/i18n";
+import { t } from "@lingui/macro";
+import { initLingui, I18nProvider } from "src/lib/i18n";
 
 export async function generateMetadata(props: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const params = await props.params;
-  const { lang } = params;
-  await switchLang(lang); // 切换语言
+  const { i18n } = await initLingui(params.lang);
 
   return {
-    title: t`Haivivi 跃然创新 - 官方网站`,
-    description: t`Haivivi 跃然创新 - 官方网站`,
+    title: t(i18n)`Haivivi 跃然创新 - 官方网站`,
+    description: t(i18n)`Haivivi 跃然创新 - 官方网站`,
   };
 }
 
-export default async function RootLayout(props: {
+export default async function RootLayout({
+  children,
+  params,
+}: {
   children: React.ReactNode;
   params: Promise<{ lang: string }>;
 }) {
-  const { lang } = await props.params;
-  const { children } = props;
+  const { lang } = await params;
+  const { locale, messages } = await initLingui(lang);
 
   return (
-    <html lang={lang}>
+    <html lang={locale}>
       <body>
-        <I18nProvider lang={lang}>{children}</I18nProvider>
+        <I18nProvider initialLocale={locale} initialMessages={messages}>
+          {children}
+        </I18nProvider>
       </body>
     </html>
   );
@@ -150,7 +156,7 @@ pnpm run i18n:compile
 
 1. 确保已运行 `pnpm run i18n:compile`
 2. 检查 `.po` 文件中的翻译是否正确
-3. 确保 `I18nProvider` 正确设置
+3. 确保 `initLingui` 与 `I18nProvider` 正确设置
 
 ### 构建错误
 

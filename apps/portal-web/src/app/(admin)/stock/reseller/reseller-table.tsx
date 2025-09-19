@@ -4,7 +4,9 @@ import { ResellerTableToolbar } from "@/app/(admin)/stock/reseller/reseller-tabl
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
+import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
+import { permissions } from "@/lib/route";
 
 import { deleteResellerById } from "./action";
 import { useResellerColumns } from "./reseller-columns";
@@ -14,6 +16,11 @@ import { useReseller } from "./use-reseller";
 
 function ResellerTable() {
   const toaster = useToast();
+
+  // 权限检查
+  const { hasPermission: canEdit } = usePermission({
+    requiredPermissions: [permissions.reseller.edit],
+  });
   const {
     resellers,
     resellerToBeDelete,
@@ -54,6 +61,7 @@ function ResellerTable() {
             pageSize={pageSize}
             sorting={sorting ? stringToSortingState(sorting) : []}
             total={total}
+            context={{ disableEdit: !canEdit }}
             showPagination={false}
             toolbarComponent={ResellerTableToolbar}
           />

@@ -15,6 +15,10 @@ export interface TriggerWebsiteSettings {
   redirectTo?: string;
 }
 
+export interface TriggerPrompts {
+  hello?: string;
+}
+
 export type TriggerType =
   | "CHARACTER_SKIN"
   | "CHARACTER_AD"
@@ -30,6 +34,7 @@ export interface Trigger {
   target: string;
   description?: string;
   websiteSettings?: TriggerWebsiteSettings;
+  triggerPrompts?: TriggerPrompts;
   createAt?: Date;
   updateAt?: Date;
   createBy?: string;
@@ -55,6 +60,7 @@ export interface CreateTriggerDto {
   target: string;
   description?: string;
   websiteSettings?: TriggerWebsiteSettings;
+  triggerPrompts?: TriggerPrompts;
 }
 
 export type UpdateTriggerDto = Partial<CreateTriggerDto>;

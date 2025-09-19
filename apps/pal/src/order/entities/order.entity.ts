@@ -1,44 +1,19 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
-import { Type } from "class-transformer";
+import { IntersectionType } from "@nestjs/swagger";
+import { OrderBaseDoc, OrderStatus } from "@repo/shared-module/order/entities/order.entity";
 import {
-  IsDate,
-  IsEnum,
-  IsMongoId,
-  IsNotEmpty,
-  IsOptional,
-  IsString,
+  IsNotEmpty, IsOptional, IsString,
 } from "class-validator";
 import { Document } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
-import { Plan, PlanChannel, PlanSchema } from "src/plan";
+import { Plan, PlanSchema } from "src/plan";
 
-/**
- * 订单状态
- */
-export enum OrderStatus {
-  /**
-   * 已创建
-   */
-  CREATED = "CREATED",
-  /**
-   * 未支付
-   */
-  UNPAID = "UNPAID",
-  /**
-   * 已支付
-   */
-  COMPLETED = "COMPLETED",
-  /**
-   * 已取消
-   */
-  CANCELLED = "CANCELLED",
-}
+export { OrderStatus };
 
 @Schema()
-export class OrderDoc {
+export class OrderDoc extends OrderBaseDoc {
   /**
    * 用户id
    */
@@ -48,79 +23,11 @@ export class OrderDoc {
   uid: string;
 
   /**
-   * 用户 scope
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  userScope?: string;
-
-  /**
    * 套餐
    */
   @IsNotEmpty()
   @Prop({ type: PlanSchema })
   plan: Plan;
-
-  /**
-   * 支付渠道
-   */
-  @IsNotEmpty()
-  @IsEnum(PlanChannel)
-  @ApiProperty({
-    enum: PlanChannel,
-    enumName: "PlanChannel",
-  })
-  @Prop()
-  channel: PlanChannel;
-
-  /**
-   * 订单状态
-   */
-  @IsNotEmpty()
-  @IsEnum(OrderStatus)
-  @ApiProperty({
-    enum: OrderStatus,
-    enumName: "OrderStatus",
-  })
-  @Prop({ default: OrderStatus.CREATED })
-  status: OrderStatus;
-
-  /**
-   * 支付时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  @Prop()
-  purchaseAt?: Date;
-
-  /**
-   * 外部订单编号
-   */
-  @IsOptional()
-  @IsString()
-  @Prop({
-    unique: true,
-    sparse: true,
-  })
-  externalId?: string;
-
-  /**
-   * 描述
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  description?: string;
-
-  /**
-   * 套餐ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop()
-  planId: string;
 }
 
 export const OrderSchema = helper(SchemaFactory.createForClass(OrderDoc));

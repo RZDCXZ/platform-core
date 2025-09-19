@@ -1,3 +1,5 @@
+import { toLabel } from "@/features/label";
+
 import type { ChatTopic } from "./types";
 import type { ChatTopic as BaseChatTopic } from "@haivivi/pal-sdk-ts-fetch";
 
@@ -14,6 +16,7 @@ export function toChatTopic(chatTopic: BaseChatTopic): ChatTopic {
     mediaAssets: chatTopic.mediaAssets,
     themeColor: chatTopic.themeColor,
     triggerCount: chatTopic.triggerCount,
+    labels: chatTopic.labels?.map(toLabel),
     id: chatTopic.id,
     createAt: chatTopic.createAt,
     updateAt: chatTopic.updateAt,

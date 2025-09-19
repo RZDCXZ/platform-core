@@ -1,6 +1,7 @@
 import { isArray } from "lodash";
 import { type Metadata } from "next";
 
+import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
 import { PageTitle } from "@/components/page-title";
 import { settings } from "@/config";
 import { type ListChatTopicQuery } from "@/features/chat-topics";
@@ -35,6 +36,7 @@ export default async function ChatTopicPage(props: {
   const searchParams = await props.searchParams;
   const chatTopicRes = await listAllChatTopics(toQuery(searchParams));
   const tunedLlms = (await listAllTunedLlm({})).data ?? [];
+  const labels = (await listLabelsAction({sort: "-createAt"})).data ?? [];
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -53,13 +55,18 @@ export default async function ChatTopicPage(props: {
 
       <ChatTopicProvider
         chatTopics={chatTopicRes.data?.result ?? []}
-        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+        pageIndex={
+          searchParams.pageIndex ? Number(searchParams.pageIndex) : 0
+        }
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
-          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
+          isArray(searchParams.sort)
+            ? searchParams.sort[0]
+            : searchParams.sort
         }
         total={chatTopicRes.data?.total || 0}
         tunedLlms={tunedLlms}
+        labels={labels}
       >
         <TriggerProvider wwwEndpoint={settings.www.endpoint}>
           <div className="flex grow flex-col gap-y-6 overflow-hidden">

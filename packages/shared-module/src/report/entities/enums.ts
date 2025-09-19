@@ -1,0 +1,6 @@
+export enum ReportStatus {
+  CREATED = "CREATED",
+  GENERATED = "GENERATED",
+  SKIPPED = "SKIPPED",
+  RELEASED = "RELEASED",
+}

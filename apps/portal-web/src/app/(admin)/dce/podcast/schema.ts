@@ -19,12 +19,14 @@ export const editPodcastSchema = z.object({
       openTime: timeRangeSchema.optional(),
     })
     .optional(),
+  labelIds: z.array(z.string()).optional(),
 });
 
 export const searchPodcastSchema = z.object({
   title_like: z.string().optional(),
   description_like: z.string().optional(),
   tunedLLMId: z.string().optional(),
+  labelIds: z.array(z.string()).optional(),
   openTime: z
     .object({
       start: z.string().optional(),

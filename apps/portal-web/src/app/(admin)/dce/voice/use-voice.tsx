@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
+import type { Label } from "@/features/label";
 import type { TtsModel, Voice } from "@/features/voice";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -20,6 +21,7 @@ interface HookProp {
   pageIndex: number;
   sorting?: string;
   ttsModels?: TtsModel[];
+  labels?: Label[];
 }
 
 const useHook = ({
@@ -29,6 +31,7 @@ const useHook = ({
   sorting,
   total,
   ttsModels = [],
+  labels = [],
 }: HookProp) => {
   const searchParams = useSearchParams();
 
@@ -49,10 +52,21 @@ const useHook = ({
     [ttsModels],
   );
 
+  const labelOptions = useMemo(
+    () =>
+      labels.map((item) => ({
+        label: item.name,
+        value: item.id,
+        color: item.color,
+      })),
+    [labels],
+  );
+
   // 使用 useSearchList 管理查询逻辑
   const searchList = useSearchList<SearchDceVoiceSchemaType>({
     defaultValues: {
       name_like: "",
+      labelIds: [],
     },
     schema: searchDceVoiceSchema,
     pageSize,
@@ -94,6 +108,7 @@ const useHook = ({
     total,
     voices,
     ttsModelOptions,
+    labelOptions,
     voice,
     setVoice,
     currentTab,

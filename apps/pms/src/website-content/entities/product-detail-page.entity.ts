@@ -1,11 +1,13 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { IsOptional, IsString } from "class-validator";
 import { Document } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
+
+import { BaseWebsiteContentDoc } from "./website-content.entity";
 
 @Schema({ _id: false })
 export class ProductDetailDoc {
@@ -20,16 +22,11 @@ export const ProductDetailSchema =
 export class ProductDetail extends ProductDetailDoc {}
 
 @Schema({ strict: false })
-export class ProductDetailPageDoc {
+export class ProductDetailPageDoc extends BaseWebsiteContentDoc {
   @IsOptional()
   @Type(() => ProductDetail)
   @Prop({ type: ProductDetailSchema })
   hero?: ProductDetail;
-
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  langCode: string;
 }
 
 export const ProductDetailPageSchema = helper(

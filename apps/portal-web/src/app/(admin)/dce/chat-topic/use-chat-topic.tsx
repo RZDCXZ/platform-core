@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 
 import { type TunedLLM } from "@/features/character";
 import type { ChatTopic } from "@/features/chat-topics";
+import type { Label } from "@/features/label";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
@@ -21,6 +22,7 @@ interface HookProp {
   total: number;
   tunedLlms?: TunedLLM[];
   chatTopics: ChatTopic[];
+  labels?: Label[];
 }
 
 const useHook = ({
@@ -30,6 +32,7 @@ const useHook = ({
   total,
   tunedLlms,
   chatTopics,
+  labels = [],
 }: HookProp) => {
   const searchParams = useSearchParams();
 
@@ -54,11 +57,22 @@ const useHook = ({
     [tunedLlms],
   );
 
+  const labelOptions = useMemo(
+    () =>
+      labels.map((item) => ({
+        label: item.name,
+        value: item.id,
+        color: item.color,
+      })),
+    [labels],
+  );
+
   // 使用 useSearchList 管理查询逻辑
   const searchList = useSearchList<SearchDceChatTopicSchemaType>({
     defaultValues: {
       title_like: "",
       tunedLLMId: "",
+      labelIds: [],
     },
     schema: searchDceChatTopicSchema,
     pageSize,
@@ -103,6 +117,7 @@ const useHook = ({
     ...searchList,
     total,
     tunedLlmOptions,
+    labelOptions,
     chatTopics,
     chatTopic,
     setChatTopic,

@@ -35,6 +35,7 @@ import {
   CharacterSchema,
   CharacterType,
 } from "./entities/character.entity";
+import { Label, LabelSchema } from "../label/entities/label.entity";
 
 const mockCharacter = (name: string, series = []): CreateCharacterDto => ({
   type: CharacterType.IP,
@@ -127,6 +128,7 @@ describe("CharacterService", () => {
   let voiceModel: Model<Voice>;
   let tunedLLMModel: Model<TunedLLM>;
   let tagModel: Model<Tag>;
+  let labelModel: Model<Label>;
   let triggerModel: Model<Trigger>;
   let figurineModel: Model<Figurine>;
   let eventEmitter: EventEmitter2;
@@ -145,6 +147,7 @@ describe("CharacterService", () => {
       TunedLLMSchema,
     );
     tagModel = mongoConnection.model<Tag>(Tag.name, TagSchema);
+    labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
     triggerModel = mongoConnection.model<Trigger>(Trigger.name, TriggerSchema);
     figurineModel = mongoConnection.model<Figurine>(
       Figurine.name,
@@ -174,6 +177,10 @@ describe("CharacterService", () => {
         {
           provide: getModelToken(Tag.name),
           useValue: tagModel,
+        },
+        {
+          provide: getModelToken(Label.name),
+          useValue: labelModel,
         },
         {
           provide: getModelToken(Trigger.name),
@@ -228,6 +235,7 @@ describe("CharacterService", () => {
     expect(voiceModel).toBeDefined();
     expect(tunedLLMModel).toBeDefined();
     expect(tagModel).toBeDefined();
+    expect(labelModel).toBeDefined();
   });
 
   it("should connect to mongo", () => {

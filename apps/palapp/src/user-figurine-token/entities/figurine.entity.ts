@@ -1,37 +1,19 @@
 import { Figurine } from "@haivivi/pal-sdk-ts-fetch";
 import { IntersectionType } from "@nestjs/swagger";
+import { FigurineBaseDoc } from "@repo/shared-module/figurine/entities/figurine.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
-import { IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
+import { IsMongoId, IsNotEmpty } from "class-validator";
 
 import { PalAppCharacter } from "src/character";
-import { MediaAssets } from "src/common/media-assets.entity";
 import { MongoEntity } from "src/mongo";
 
-export class PalAppFigurineDoc {
+export class PalAppFigurineDoc extends FigurineBaseDoc {
   /**
    * 角色
    */
   @IsNotEmpty()
   @IsMongoId()
   character: PalAppCharacter;
-
-  /**
-   * 媒体资源
-   */
-  @IsOptional()
-  figure?: MediaAssets;
-
-  /**
-   * 封面
-   */
-  @IsOptional()
-  cover?: MediaAssets;
-
-  /**
-   * 头像
-   */
-  @IsOptional()
-  avatar?: MediaAssets;
 }
 
 export class PalAppFigurine extends IntersectionType(

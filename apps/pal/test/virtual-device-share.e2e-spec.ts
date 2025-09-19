@@ -20,6 +20,7 @@ import {
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
 import { VdInvitationType } from "src/device-log/entities/payload-vd-invitation.entity";
 import { InvitationModule, InvitationStatus } from "src/invitation";
+import { LabelModule } from "src/label/label.module";
 import { dayjs } from "src/lib/dayjs";
 import { PresetPromptModule } from "src/preset-prompt";
 import { TtsModel, TtsModelModule, TtsModelService } from "src/tts-model";
@@ -60,6 +61,7 @@ describe("Virtual device share (e2e)", () => {
         EventEmitterModule.forRoot(),
         PresetPromptModule,
         InvitationModule,
+        LabelModule,
       ],
       providers: [
         {

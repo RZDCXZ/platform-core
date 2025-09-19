@@ -17,12 +17,12 @@ export type ListPodcastResult = {
 export class PodcastService {
   async list(
     query: PalAppListPodcastQuery,
-    ns: string,
+    scope: string,
   ): Promise<ListPodcastResult> {
     const { characterId, ...rest } = query;
     const scopes = characterId
       ? [`CHARACTER:${characterId}`]
-      : [`USER_SCOPE:${ns}`];
+      : [`USER_SCOPE:${scope}`];
     const res = await listAccessPolicy({
       query: {
         scopes,

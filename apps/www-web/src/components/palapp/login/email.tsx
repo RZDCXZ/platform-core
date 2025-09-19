@@ -2,7 +2,8 @@
 
 import { XMarkIcon } from "@heroicons/react/20/solid";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
-import React, { useState } from "react";
+import { t } from "@lingui/core/macro";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { emailLoginAction } from "src/app/[lang]/(palapp)/actions";
 import { settings } from "src/config";
@@ -16,11 +17,10 @@ interface Inputs {
 }
 
 interface EmailLoginFormProps {
-  dict: any;
   onLogin: (data: LoginData) => void;
 }
 
-export function EmailLoginForm({ dict, onLogin }: EmailLoginFormProps) {
+export function EmailLoginForm({ onLogin }: EmailLoginFormProps) {
   const {
     register,
     handleSubmit,
@@ -49,10 +49,9 @@ export function EmailLoginForm({ dict, onLogin }: EmailLoginFormProps) {
 
     if (res.error) {
       setError("password", {
-        message: dict["wrong email or password"],
+        message: t`wrong email or password`,
       });
     } else {
-
       onLogin(res.data!);
     }
   };
@@ -66,12 +65,12 @@ export function EmailLoginForm({ dict, onLogin }: EmailLoginFormProps) {
         <div className="flex h-[60px] w-full items-center justify-between rounded-[8px] border border-[#D4D4D4] px-3">
           <input
             className="outline-hidden focus:outline-hidden h-full w-3 grow border-0 pl-0 placeholder:text-[#D0D0D1] focus:ring-0"
-            placeholder={dict["enter email"]}
+            placeholder={t`enter email`}
             {...register("login", {
-              required: { value: true, message: dict["enter email"] },
+              required: { value: true, message: t`enter email` },
               pattern: {
                 value: /^\S+@\S+\.\S+$/,
-                message: dict["invalid email"],
+                message: t`invalid email`,
               },
             })}
           />
@@ -95,10 +94,10 @@ export function EmailLoginForm({ dict, onLogin }: EmailLoginFormProps) {
         <div className="mt-[8px] flex h-[60px] w-full items-center justify-between rounded-[8px] border border-[#D4D4D4] px-3">
           <input
             className="outline-hidden focus:outline-hidden h-full w-3 grow border-0 pl-0 placeholder:text-[#D0D0D1] focus:ring-0"
-            placeholder={dict["enter password"]}
+            placeholder={t`enter password`}
             type={showPassword ? "text" : "password"}
             {...register("password", {
-              required: { value: true, message: dict["enter password"] },
+              required: { value: true, message: t`enter password` },
             })}
           />
           {showPassword ? (
@@ -125,7 +124,7 @@ export function EmailLoginForm({ dict, onLogin }: EmailLoginFormProps) {
         className="mt-[16px] h-[64px] w-full rounded-full bg-[#94CBFF] text-white disabled:bg-[#B8DCFF]"
         disabled={!isValid}
         type="submit"
-        value={dict.login}
+        value={t`login`}
       />
     </form>
   );

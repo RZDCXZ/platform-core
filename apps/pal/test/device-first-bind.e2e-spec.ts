@@ -21,6 +21,7 @@ import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import { DeviceLogModule } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { LabelModule } from "src/label/label.module";
 import { OrderModule, OrderService } from "src/order";
 import { PaymentModule, PaymentService } from "src/payment";
 import {
@@ -76,6 +77,7 @@ describe("device-first-bind (e2e)", () => {
         PresetPromptModule,
         DeviceLogModule,
         SubscriptionModule,
+        LabelModule,
       ],
       providers: [
         {

@@ -20,6 +20,12 @@ export const permissions = {
     create: "dce:create",
     delete: "dce:delete",
     shelf: "dce:shelf", // 上架
+    label: {
+      view: "dce:label:view",
+      create: "dce:label:create",
+      edit: "dce:label:edit",
+      delete: "dce:label:delete",
+    },
   },
   dsppm: {
     view: "dsppm:view",
@@ -67,22 +73,22 @@ export const permissions = {
     delete: "rm:delete",
   },
   reseller: {
-    view: "sm:view",
-    edit: "sm:edit",
-    create: "sm:create",
-    delete: "sm:delete",
+    view: "reseller:view",
+    edit: "reseller:edit",
+    create: "reseller:create",
+    delete: "reseller:delete",
   },
   erpSync: {
+    view: "erpSync:view",
+    edit: "erpSync:edit",
+    create: "erpSync:create",
+    delete: "erpSync:delete",
+  },
+  wdt: {
     view: "sm:viewer",
     edit: "sm:editor",
     create: "sm:create",
     delete: "sm:delete",
-  },
-  wdt: {
-    view: "pp:viewer",
-    edit: "pp:editor",
-    create: "pp:create",
-    delete: "pp:delete",
   },
   sn: {
     view: "sl:viewer",
@@ -135,6 +141,45 @@ export const permissions = {
       view: "mpm:deliveryRecord:view",
     },
   },
+  // 官网配置
+  owc: {
+    home: {
+      view: "owc:home:view",
+      edit: "owc:home:edit",
+    },
+    bubblepal: {
+      view: "owc:bubblepal:view",
+      edit: "owc:bubblepal:edit",
+    },
+    cocomate: {
+      view: "owc:cocomate:view",
+      edit: "owc:cocomate:edit",
+    },
+    application: {
+      view: "owc:application:view",
+      edit: "owc:application:edit",
+    },
+    aboutUs: {
+      view: "owc:aboutUs:view",
+      edit: "owc:aboutUs:edit",
+    },
+    support: {
+      view: "owc:support:view",
+      edit: "owc:support:edit",
+    },
+    shop: {
+      view: "owc:shop:view",
+      edit: "owc:shop:edit",
+    },
+    policy: {
+      view: "owc:policy:view",
+      edit: "owc:policy:edit",
+    },
+    document: {
+      view: "owc:document:view",
+      edit: "owc:document:edit",
+    },
+  },
 };
 
 // 定义权限所需的角色
@@ -166,6 +211,14 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.dce.create]: ["pt:hvv.dce:admin"],
   [permissions.dce.delete]: ["pt:hvv.dce:admin"],
   [permissions.dce.shelf]: ["pt:hvv.dce:admin"],
+  [permissions.dce.label.view]: [
+    "pt:hvv.dce:admin",
+    "pt:hvv.dce:editor",
+    "pt:hvv.dce:viewer",
+  ],
+  [permissions.dce.label.create]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
+  [permissions.dce.label.edit]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
+  [permissions.dce.label.delete]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
   [permissions.dsppm.view]: [
     "pt:hvv.dsppm:viewer",
     "pt:hvv.dsppm:editor",
@@ -238,13 +291,13 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.erpSync.create]: ["pt:hvv.sm:admin", "pt:hvv.sm:editor"],
   [permissions.erpSync.delete]: ["pt:hvv.sm:admin"],
   [permissions.wdt.view]: [
-    "pt:hvv.pp:admin",
-    "pt:hvv.pp:editor",
-    "pt:hvv.pp:viewer",
+    "pt:hvv.sm:admin",
+    "pt:hvv.sm:editor",
+    "pt:hvv.sm:viewer",
   ],
-  [permissions.wdt.edit]: ["pt:hvv.pp:admin", "pt:hvv.pp:editor"],
-  [permissions.wdt.create]: ["pt:hvv.pp:admin"],
-  [permissions.wdt.delete]: ["pt:hvv.pp:admin"],
+  [permissions.wdt.edit]: ["pt:hvv.sm:admin", "pt:hvv.sm:editor"],
+  [permissions.wdt.create]: ["pt:hvv.sm:admin"],
+  [permissions.wdt.delete]: ["pt:hvv.sm:admin"],
   [permissions.sn.view]: [
     "pt:hvv.sl:admin",
     "pt:hvv.sl:editor",
@@ -310,6 +363,67 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.mpm:editor",
     "pt:hvv.mpm:viewer",
   ],
+  // 官网配置
+  [permissions.owc.home.view]: [
+    "pt:hvv.owc:admin",
+    "pt:hvv.owc:editor",
+    "pt:hvv.owc:viewer",
+  ],
+  [permissions.owc.home.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.bubblepal.view]: [
+    "pt:hvv.owc:admin",
+    "pt:hvv.owc:editor",
+    "pt:hvv.owc:viewer",
+  ],
+  [permissions.owc.bubblepal.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.cocomate.view]: [
+    "pt:hvv.owc:admin",
+    "pt:hvv.owc:editor",
+    "pt:hvv.owc:viewer",
+  ],
+  [permissions.owc.cocomate.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.application.view]: [
+    "pt:hvv.owc:admin",
+    "pt:hvv.owc:editor",
+    "pt:hvv.owc:viewer",
+  ],
+  [permissions.owc.application.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.aboutUs.view]: [
+    "pt:hvv.owc:admin",
+    "pt:hvv.owc:editor",
+    "pt:hvv.owc:viewer",
+  ],
+  [permissions.owc.aboutUs.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.support.view]: [
+    "pt:hvv.owc:admin",
+    "pt:hvv.owc:editor",
+    "pt:hvv.owc:viewer",
+  ],
+  [permissions.owc.support.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.shop.view]: [
+    "pt:hvv.owc:admin",
+    "pt:hvv.owc:editor",
+    "pt:hvv.owc:viewer",
+  ],
+  [permissions.owc.shop.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.policy.view]: [
+    "pt:hvv.owc:admin",
+    "pt:hvv.owc:editor",
+    "pt:hvv.owc:viewer",
+  ],
+  [permissions.owc.policy.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.document.view]: [
+    "pt:hvv.owc:admin",
+    "pt:hvv.owc:editor",
+    "pt:hvv.owc:viewer",
+  ],
+  [permissions.owc.document.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.support.view]: [
+    "pt:hvv.owc:admin",
+    "pt:hvv.owc:editor",
+    "pt:hvv.owc:viewer",
+  ],
+  [permissions.owc.support.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
 };
 
 // 工具函数：根据角色列表获取权限列表

@@ -1,7 +1,7 @@
 // get metadata from dynamic
 
-import { getDictionary } from "src/dictionaries";
-
+import { t } from "@lingui/core/macro";
+import { initLingui, I18nProvider } from "src/lib/i18n";
 import type { Metadata } from "next";
 
 import "../../globals.css";
@@ -12,25 +12,32 @@ export async function generateMetadata(props: {
 }): Promise<Metadata> {
   const params = await props.params;
   const { lang } = params;
-  const dict = await getDictionary(lang);
+  const { i18n } = await initLingui(lang);
 
   return {
-    title: dict["Home Page Title"],
-    description: dict["Home Page Description"],
+    title: t(i18n)`Home Page Title`,
+    description: t(i18n)`Home Page Description`,
     icons: ["/assets/icon.svg"],
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ lang: string }>;
 }) {
+  const { lang } = await params;
+  const { locale, messages } = await initLingui(lang);
+
   return (
     <html lang="en">
       <link href="/favicon.ico" rel="icon" sizes="any" />
       <body className="flex h-screen justify-center text-[17px]">
-        <div className="w-full overflow-x-hidden">{children}</div>
+        <I18nProvider initialLocale={locale} initialMessages={messages}>
+          <div className="w-full overflow-x-hidden">{children}</div>
+        </I18nProvider>
       </body>
     </html>
   );

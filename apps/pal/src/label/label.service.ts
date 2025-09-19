@@ -2,7 +2,17 @@ import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
+import {
+  Character,
+  CharacterDocument,
+} from "src/character/entities/character.entity";
+import {
+  ChatTopic,
+  ChatTopicDocument,
+} from "src/chat-topic/entities/chat-topic.entity";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { Podcast, PodcastDocument } from "src/podcast/entities/podcast.entity";
+import { Voice, VoiceDocument } from "src/voice/entities/voice.entity";
 
 import { CreateLabelDto } from "./dto/create-label.dto";
 import { ListLabelQuery } from "./dto/list-label.dto";
@@ -13,6 +23,14 @@ import { Label, LabelDocument } from "./entities/label.entity";
 export class LabelService {
   constructor(
     @InjectModel(Label.name) private readonly labelModel: Model<LabelDocument>,
+    @InjectModel(Character.name)
+    private readonly characterModel: Model<CharacterDocument>,
+    @InjectModel(ChatTopic.name)
+    private readonly chatTopicModel: Model<ChatTopicDocument>,
+    @InjectModel(Voice.name)
+    private readonly voiceModel: Model<VoiceDocument>,
+    @InjectModel(Podcast.name)
+    private readonly podcastModel: Model<PodcastDocument>,
   ) {}
 
   async create(createDto: CreateLabelDto) {
@@ -45,7 +63,31 @@ export class LabelService {
     });
   }
 
-  delete(id: string) {
-    return this.labelModel.findByIdAndDelete(id).exec();
+  async delete(id: string) {
+    //删除标签
+    const deleted = await this.labelModel.findByIdAndDelete(id).exec();
+    if (deleted) {
+      //删除角色中的标签
+      await this.characterModel.updateMany(
+        { labels: id }, // 查询条件
+        { $pull: { labels: id } },
+      );
+      //删除聊天主题中的标签
+      await this.chatTopicModel.updateMany(
+        { labels: id }, // 查询条件
+        { $pull: { labels: id } },
+      );
+      //删除声音中的标签
+      await this.voiceModel.updateMany(
+        { labels: id }, // 查询条件
+        { $pull: { labels: id } },
+      );
+      //删除播客中的标签
+      await this.podcastModel.updateMany(
+        { labels: id }, // 查询条件
+        { $pull: { labels: id } },
+      );
+    }
+    return deleted;
   }
 }

@@ -159,6 +159,18 @@ export type CreateDeliveryRecordDto = {
 
 export type CreateDeviceDto = {
     /**
+     * 设备Token
+     */
+    deviceToken: string;
+    /**
+     * 设备型号
+     */
+    deviceModel?: string;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
+    /**
      * 用户 ID
      */
     userId: string;
@@ -174,18 +186,6 @@ export type CreateDeviceDto = {
      * 服务商key
      */
     providerKey: string;
-    /**
-     * 推送令牌 如极光RID
-     */
-    deviceToken: string;
-    /**
-     * 设备型号信息
-     */
-    deviceModel?: string;
-    /**
-     * 最后活跃时间
-     */
-    lastActiveTime?: Date;
 };
 
 /**
@@ -451,6 +451,18 @@ export type DeliveryRecordStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' 
 
 export type Device = {
     /**
+     * 设备Token
+     */
+    deviceToken: string;
+    /**
+     * 设备型号
+     */
+    deviceModel?: string;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
+    /**
      * 用户 ID
      */
     userId: string;
@@ -494,18 +506,6 @@ export type Device = {
      * 提供商
      */
     provider: (Provider);
-    /**
-     * 推送令牌 如极光RID
-     */
-    deviceToken: string;
-    /**
-     * 设备型号信息
-     */
-    deviceModel?: string;
-    /**
-     * 最后活跃时间
-     */
-    lastActiveTime?: Date;
 };
 
 export type EmailAttachment = {
@@ -1192,6 +1192,18 @@ export type UpdateDeliveryRecordDto = {
 
 export type UpdateDeviceDto = {
     /**
+     * 设备Token
+     */
+    deviceToken?: string;
+    /**
+     * 设备型号
+     */
+    deviceModel?: string;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
+    /**
      * 用户 ID
      */
     userId?: string;
@@ -1199,18 +1211,6 @@ export type UpdateDeviceDto = {
      * 设备平台
      */
     platform?: 'iOS' | 'Android' | 'HarmonyOS';
-    /**
-     * 推送令牌 如极光RID
-     */
-    deviceToken?: string;
-    /**
-     * 设备型号信息
-     */
-    deviceModel?: string;
-    /**
-     * 最后活跃时间
-     */
-    lastActiveTime?: Date;
     /**
      * 项目Key
      */
@@ -3148,6 +3148,9 @@ export type CreateDeviceResponseTransformer = (data: any) => Promise<CreateDevic
 export type DeviceModelResponseTransformer = (data: any) => Device;
 
 export const DeviceModelResponseTransformer: DeviceModelResponseTransformer = data => {
+    if (data?.lastActiveTime) {
+        data.lastActiveTime = new Date(data.lastActiveTime);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
@@ -3156,9 +3159,6 @@ export const DeviceModelResponseTransformer: DeviceModelResponseTransformer = da
     }
     if (data?.deleteAt) {
         data.deleteAt = new Date(data.deleteAt);
-    }
-    if (data?.lastActiveTime) {
-        data.lastActiveTime = new Date(data.lastActiveTime);
     }
     return data;
 };

@@ -9,8 +9,8 @@ import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listResellersInPartners } from "./action";
+import ResellerSearchBar from "./reseller-search";
 import { ResellerTable } from "./reseller-table";
-import ResellerSearchBar from "./reseller.search";
 import { ResellerProvider } from "./use-reseller";
 
 import type { Metadata } from "next";
@@ -66,6 +66,7 @@ async function ResellerListPage(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={resellersResp.data?.total || 0}
+        bu={partner.id}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <ResellerSearchBar />

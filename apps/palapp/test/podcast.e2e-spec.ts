@@ -178,16 +178,27 @@ describe("Podcast (e2e)", () => {
   });
 
   it("List podcasts", async () => {
-    // 获取 podcast 列表 characterId=character.id过滤
-    const listPodcastResp = await request(app.getHttpServer())
+    // 获取 podcast 列表 无characterId过滤（用户范围内的播客）
+    let listPodcastResp = await request(app.getHttpServer())
+      .get("/podcasts")
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+    const userScopePodcasts = listPodcastResp.body;
+    expect(userScopePodcasts).toBeDefined();
+    expect(Array.isArray(userScopePodcasts)).toBe(true);
+
+    // 获取 podcast 列表 characterId=character.id过滤（特定角色的播客）
+    listPodcastResp = await request(app.getHttpServer())
       .get(`/podcasts?characterId=${character.id}`)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200);
-    const podcasts = listPodcastResp.body;
-    expect(podcasts).toBeDefined();
-    expect(podcasts.length).toBe(1);
+    const characterScopePodcasts = listPodcastResp.body;
+    expect(characterScopePodcasts).toBeDefined();
+    expect(characterScopePodcasts.length).toBe(1);
   });
 
   it("Get podcasts", async () => {

@@ -3,9 +3,14 @@ import { z } from "zod";
 export const searchDceCharacterSchema = z.object({
   gender: z.string().optional(),
   tagIds: z.array(z.string()).optional(),
+  labelIds: z.array(z.string()).optional(),
   tunedLLMId: z.string().optional(),
   voiceId: z.string().optional(),
   name_like: z.string().optional(),
+  searchShelfToScopes: z.array(z.string()).optional(),
+  searchShelfToDeviceSeries: z.array(z.string()).optional(),
+  searchShelfByVoices: z.array(z.string()).optional(),
+  searchShelfByChatTopics: z.array(z.string()).optional(),
 });
 
 export const createCharacterSchema = z.object({
@@ -27,6 +32,7 @@ export const editCharacterSchema = z.object({
   gender: z.enum(["MALE", "FEMALE", "UNKNOWN"]).optional(),
   keywords: z.string().optional(),
   tagIds: z.array(z.string()).optional(),
+  labelIds: z.array(z.string()).optional(),
   bgColor: z.string().optional(),
   intro: z.string().optional(),
   story: z.string().optional(),
@@ -35,6 +41,10 @@ export const editCharacterSchema = z.object({
   prompt: z.string().optional(),
   triggerCount: z.number().optional(),
   figurineCount: z.number().optional(),
+  shelfToScopes: z.array(z.string()).optional(),
+  shelfToDeviceSeries: z.array(z.string()).optional(),
+  shelfByVoices: z.array(z.string()).optional(),
+  shelfByChatTopics: z.array(z.string()).optional(),
 });
 
 export const editCharacterAuthorInfoSchema = z.object({
@@ -61,6 +71,13 @@ export const editTriggerInfoSchema = z.object({
 
 export const listTriggersQuerySchema = z.object({
   key: z.string().optional(),
+});
+
+export const editCharacterPromptsSchema = z.object({
+  hello: z.string().optional(),
+  redeem: z.string().optional(),
+  wakeUp: z.string().optional(),
+  lowBattery: z.string().optional(),
 });
 
 export type SearchDceCharacterSchemaType = z.infer<
@@ -91,3 +108,6 @@ export const editFigurineInfoSchema = z.object({
 });
 
 export type EditFigurineInfoSchemaType = z.infer<typeof editFigurineInfoSchema>;
+export type EditCharacterPromptsSchemaType = z.infer<
+  typeof editCharacterPromptsSchema
+>;

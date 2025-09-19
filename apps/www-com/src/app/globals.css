@@ -2,7 +2,6 @@
 
 @config "../../tailwind.config.ts";
 
-
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -189,7 +188,7 @@
       --background-end-rgb: 0, 0, 0;
     }
   }
-  
+
   @supports (height: 100dvh) {
     :root {
       --viewport-height: 100dvh;
@@ -212,6 +211,26 @@
   --font-noto: "Noto Sans S Chinese";
 
   --color-appblue: var(--appblue);
+
+  /* 
+    适配 Haivivi 官网的断点，参考 https://tailwindcss.com/docs/responsive-design
+    --breakpoint-*: initial 移除 tailwindcss 默认的断点
+    --breakpoint-sm: 26.938rem; 适配屏幕宽度 >=431px
+    --breakpoint-md: 52.563rem; 适配屏幕宽度 >=841px
+    --breakpoint-lg: 120.063rem; 适配屏幕宽度 >=1921px
+
+    Tailwind CSS 的响应式设计理念是 mobile-first，即默认样式适用于移动设备（小屏幕），而在更大屏幕上应用媒体查询来调整布局和样式。
+    具体对于 Haivivi 官网的设计需求，可以遵循这样的规范：
+    <div class="text-left sm:text-center md:text-lg lg:text-right"><div>
+    - 在小屏幕设备（<431px）上，内容左对齐（text-left）。
+    - 在中等屏幕设备（>=431px）上，内容居中对齐（text-center）。
+    - 在大屏幕设备（>=841px）上，内容大号居中对齐（text-lg）。
+    - 在超大屏幕设备（>=1921px）上，内容右对齐（text-right）。
+  */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 26.938rem;
+  --breakpoint-md: 52.563rem;
+  --breakpoint-lg: 120.063rem;
 
   --breakpoint-mobile: 45rem;
   --breakpoint-tablet: 60rem;
@@ -295,4 +314,14 @@ select {
 
 .md-custom-center {
   text-align: center;
+}
+
+/* 隐藏所有滚动条但保留滚动功能 */
+::-webkit-scrollbar {
+  display: none !important;
+}
+
+html {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
 }

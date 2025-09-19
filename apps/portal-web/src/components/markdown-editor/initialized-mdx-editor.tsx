@@ -3,6 +3,7 @@
 import {
   BlockTypeSelect,
   BoldItalicUnderlineToggles,
+  ButtonWithTooltip,
   ChangeCodeMirrorLanguage,
   codeBlockPlugin,
   codeMirrorPlugin,
@@ -11,11 +12,14 @@ import {
   CreateLink,
   diffSourcePlugin,
   DiffSourceToggleWrapper,
+  DirectiveDescriptor,
+  directivesPlugin,
   frontmatterPlugin,
   headingsPlugin,
   imagePlugin,
   InsertCodeBlock,
   InsertImage,
+  insertMarkdown$,
   InsertTable,
   InsertThematicBreak,
   linkDialogPlugin,
@@ -24,6 +28,7 @@ import {
   ListsToggle,
   markdownShortcutPlugin,
   MDXEditor,
+  NestedLexicalEditor,
   quotePlugin,
   Separator,
   StrikeThroughSupSubToggles,
@@ -31,10 +36,80 @@ import {
   thematicBreakPlugin,
   toolbarPlugin,
   UndoRedo,
+  usePublisher,
   type MDXEditorMethods,
   type MDXEditorProps,
 } from "@mdxeditor/editor";
+import { AlignCenter } from "lucide-react";
+import { ContainerDirective } from "mdast-util-directive";
 import { useMemo, type ForwardedRef } from "react";
+
+const CenterDirectiveDescriptor: DirectiveDescriptor = {
+  name: "center",
+  type: "containerDirective",
+  testNode(node) {
+    return node.name === "center";
+  },
+  attributes: [],
+  hasChildren: true,
+  Editor: () => {
+    return (
+      <div className="mdx-center-block border text-center">
+        <NestedLexicalEditor<ContainerDirective>
+          block
+          getContent={(node) => node.children}
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any -- ignore next line
+          getUpdatedMdastNode={(mdastNode, children: any) => ({
+            ...mdastNode,
+            children: children,
+          })}
+        />
+      </div>
+    );
+  },
+};
+
+const CenterButton = () => {
+  const insertMarkdown = usePublisher(insertMarkdown$);
+
+  return (
+    <ButtonWithTooltip title="Align Center">
+      <AlignCenter
+        size={24}
+        onClick={() => {
+          const selection = window.getSelection();
+          if (
+            !selection ||
+            selection.rangeCount === 0 ||
+            !document
+              .querySelector(".mdxeditor")
+              ?.contains(selection.getRangeAt(0).commonAncestorContainer)
+          ) {
+            return;
+          }
+
+          const range = selection.getRangeAt(0);
+          const selectedElement = range.commonAncestorContainer.parentElement;
+          const isCentered =
+            selectedElement?.closest(".mdx-center-block") !== null;
+
+          // 如果已经居中，则不进行操作
+          if (isCentered) {
+            return;
+          }
+
+          const selectedText = selection.toString();
+          // 如果有选中文本则居中选中文本，否则插入空的居中块
+          if (selectedText && selectedText.trim() !== "") {
+            insertMarkdown(`:::center\n${selectedText}\n:::`);
+          } else {
+            insertMarkdown(":::center\n\n:::");
+          }
+        }}
+      />
+    </ButtonWithTooltip>
+  );
+};
 
 export default function InitializedMDXEditor({
   editorRef,
@@ -98,6 +173,9 @@ export default function InitializedMDXEditor({
       }),
       diffSourcePlugin({ viewMode: "rich-text", diffMarkdown: "boo" }),
       markdownShortcutPlugin(),
+      directivesPlugin({
+        directiveDescriptors: [CenterDirectiveDescriptor],
+      }),
     ];
     if (showToolbar) {
       base.unshift(
@@ -121,6 +199,8 @@ export default function InitializedMDXEditor({
                         <StrikeThroughSupSubToggles />
                         <Separator />
                         <ListsToggle />
+                        <Separator />
+                        <CenterButton />
                         <Separator />
                         <BlockTypeSelect />
                         <Separator />

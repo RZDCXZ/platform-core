@@ -1,6 +1,7 @@
 import { Trash2 } from "lucide-react";
 
 import { editTriggerInfoSchema } from "@/app/(admin)/dce/chat-topic/schema";
+import {TriggerPromptsEditCell} from "@/app/(admin)/dce/components/trigger-prompts-edit-cell/trigger-prompts-edit-cell";
 import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trigger-website-setting-cell";
 import {
   createColumnHelper,
@@ -59,6 +60,18 @@ export const getTriggerEditColumns = ({
         id={row.original.id}
         table={table}
         handleUpdateWebsiteSettingInfo={handleUpdateWebsiteSettingInfo}
+      />
+    ),
+  }),
+  columnHelper.accessor("triggerPrompts", {
+    id: "triggerPrompts",
+    header: "触发器提示词",
+    cell: ({ row, table }) => (
+      <TriggerPromptsEditCell
+        triggerPrompts={row.original.triggerPrompts}
+        id={row.original.id}
+        row={row}
+        table={table}
       />
     ),
   }),

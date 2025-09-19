@@ -1,40 +1,11 @@
 import { PresetPrompt } from "@haivivi/pal-sdk-ts-fetch";
 import { IntersectionType } from "@nestjs/swagger";
+import { PresetPromptBaseDoc } from "@repo/shared-module/preset-prompt/entities/preset-prompt.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
-import { Type } from "class-transformer";
-import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 
-import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
 
-@SortFields(["displayOrder"])
-export class PalAppPresetPromptDoc {
-  /**
-   * 提示词标题
-   */
-  @IsNotEmpty()
-  @IsString()
-  title: string;
-
-  /**
-   * 提示词内容
-   */
-  @IsNotEmpty()
-  @IsString()
-  prompt: string;
-
-  /**
-   * 提示词图标
-   */
-  @IsOptional()
-  @IsString()
-  icon?: string;
-
-  @IsOptional()
-  @IsNumber()
-  @Type(() => Number)
-  displayOrder?: number;
-}
+export class PalAppPresetPromptDoc extends PresetPromptBaseDoc {}
 
 export class PalAppPresetPrompt extends IntersectionType(
   PalAppPresetPromptDoc,

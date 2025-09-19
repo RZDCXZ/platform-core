@@ -1,6 +1,6 @@
 import { Test, TestingModule } from "@nestjs/testing";
+import { CreatePresetPromptDto } from "@repo/shared-module/preset-prompt/dto/create-preset-prompt.dto";
 
-import { CreatePresetPromptDto } from "./dto/create-preset-prompt.dto";
 import { PresetPromptController } from "./preset-prompt.controller";
 import { PresetPromptService } from "./preset-prompt.service";
 

@@ -17,6 +17,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { cn } from "@/lib/utils";
 
 export interface FormUploadProps<T extends FieldValues>
   extends Omit<FileUploadProps, "value" | "onChange"> {
@@ -26,14 +27,16 @@ export interface FormUploadProps<T extends FieldValues>
   description?: string;
   defaultFiles?: (UploadFile | string)[];
   onUploadResult?: (files: UploadFile[]) => void;
+  labelClassName?: string;
 }
 export function FormUpload<T extends FieldValues>({
   name,
   control,
   label,
   description,
-  defaultFiles = [],
+  defaultFiles,
   onUploadResult,
+  labelClassName,
   ...rest
 }: FormUploadProps<T>) {
   return (
@@ -43,14 +46,21 @@ export function FormUpload<T extends FieldValues>({
       render={({ field }) => (
         <FormItem>
           {label ? (
-            <FormLabel className="text-foreground/60 text-sm font-normal leading-5">
+            <FormLabel className={cn(labelClassName, "text-foreground/60 text-sm font-normal leading-5")}>
               {label}
             </FormLabel>
           ) : null}
           <FormControl>
             <FileUpload
               {...rest}
-              defaultFiles={defaultFiles}
+              defaultFiles={
+                defaultFiles ??
+                (field.value
+                  ? rest.multiple || (rest.maxFiles ?? 1) > 1
+                    ? field.value // 多文件模式，field.value 已经是数组
+                    : [field.value] // 单文件模式，需要包装成数组
+                  : [])
+              }
               onUploadDone={(files) => {
                 const result =
                   rest.multiple || (rest.maxFiles ?? 1) > 1

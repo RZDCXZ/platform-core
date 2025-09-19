@@ -115,7 +115,7 @@ export const deleteResellerById = makeAction(
 );
 
 export const updateResellerById = makeAction(
-  async (id: string, dto: Pick<UpdateResellerDto, "name" | "bu">) => {
+  async (id: string, dto: UpdateResellerDto) => {
     const updated = await updateReseller(id, dto);
     revalidatePath(routes.apps.stock.reseller.index.path);
     return updated;

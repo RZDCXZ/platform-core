@@ -19,6 +19,7 @@ import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import { DeviceLogModule } from "src/device-log";
 import { DeviceLogBackupProcessor } from "src/device-log/device-log-backup.processor";
+import { LabelModule } from "src/label/label.module";
 import { dayjs } from "src/lib/dayjs";
 import { PresetPromptModule } from "src/preset-prompt";
 import { TagModule } from "src/tag";
@@ -60,6 +61,7 @@ describe("character-switch (e2e)", () => {
         TagModule,
         PresetPromptModule,
         DeviceLogModule,
+        LabelModule,
       ],
       providers: [
         {

@@ -1,12 +1,12 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import { CreatePresetPromptDto } from "@repo/shared-module/preset-prompt/dto/create-preset-prompt.dto";
+import { ListPresetPromptQuery } from "@repo/shared-module/preset-prompt/dto/list-preset-prompt.dto";
+import { UpdatePresetPromptDto } from "@repo/shared-module/preset-prompt/dto/update-preset-prompt.dto";
 import { Model } from "mongoose";
 
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
-import { CreatePresetPromptDto } from "./dto/create-preset-prompt.dto";
-import { ListPresetPromptQuery } from "./dto/list-preset-prompt.dto";
-import { UpdatePresetPromptDto } from "./dto/update-preset-prompt.dto";
 import {
   PresetPrompt,
   PresetPromptDocument,

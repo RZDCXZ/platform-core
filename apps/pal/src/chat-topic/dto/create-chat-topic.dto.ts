@@ -7,6 +7,7 @@ export class CreateChatTopicDto extends OmitType(ChatTopicDoc, [
   "tunedLLM",
   "triggerCount",
   "tunedLLMIdBackup",
+  "labels",
 ] as const) {
   /**
    * 聊天主题的LLM Id
@@ -20,4 +21,11 @@ export class CreateChatTopicDto extends OmitType(ChatTopicDoc, [
   @IsOptional()
   @IsMongoId()
   tunedLLMIdBackupId?: string;
+
+  /**
+   * labels
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  labelIds?: string[];
 }

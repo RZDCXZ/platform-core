@@ -19,11 +19,11 @@ import {
 } from "src/pod-member/entities/pod-member.entity";
 import { VirtualDeviceService } from "src/virtual-device";
 
+import { buildMongooseQuery } from "../lib/mongoose-helper";
 import { CreatePodDto } from "./dto/create-pod.dto";
 import { ListPodQuery } from "./dto/list-pod.dto";
 import { UpdatePodDto } from "./dto/update-pod.dto";
 import { Pod, PodDocument } from "./entities/pod.entity";
-import { buildMongooseQuery } from "../lib/mongoose-helper";
 
 const MAX_RETRIES = 10;
 
@@ -114,6 +114,8 @@ export class PodService {
       podStatus: ApprovalStatus.APPROVED,
     });
     await podMember.save();
+
+    await this.updateMemberThumbnail(pod.id);
 
     return pod;
   }
@@ -353,19 +355,22 @@ export class PodService {
         if (member.virtualDevice?.characterId) {
           try {
             const character = await this.characterService.get(
-              member.virtualDevice.characterId
+              member.virtualDevice.characterId,
             );
             if (character?.avatar) {
               return character.avatar;
             }
           } catch (error) {
             // 如果获取角色失败，继续使用null
-            console.warn(`Failed to get character for virtual device ${member.virtualDevice.id}:`, error);
+            console.warn(
+              `Failed to get character for virtual device ${member.virtualDevice.id}:`,
+              error,
+            );
           }
         }
         return null;
-      })
-    ).then(avatars => avatars.filter(Boolean)); // 过滤掉空值
+      }),
+    ).then((avatars) => avatars.filter(Boolean)); // 过滤掉空值
 
     // 更新 Pod 的 memberThumbnail 字段
     return await this.podModel

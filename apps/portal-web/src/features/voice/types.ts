@@ -1,5 +1,6 @@
 import type { AccessPolicy } from "@/features/access-policy";
 import { ShelfStatus } from "@/features/common/shelf";
+import { Label } from "@/features/label";
 export interface TtsModel {
   secrets: string;
   name: string;
@@ -11,6 +12,9 @@ export interface TtsModel {
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
+}
+export interface VoicePrompts {
+  hello?: string;
 }
 export interface Voice {
   showcaseAudioWaveSamples?: number[];
@@ -24,9 +28,11 @@ export interface Voice {
   displayOrder?: number;
   originalVoice?: string;
   showcaseAudioDurationMilliSec?: number;
+  labels?: Label[];
   id: string;
   createAt?: Date;
   updateAt?: Date;
+  voicePrompts?: VoicePrompts;
 }
 export interface ListVoiceQuery {
   limit?: number;
@@ -48,6 +54,8 @@ export interface ListVoiceQuery {
   showcaseAudio_exists?: boolean;
   ttsModelId?: string;
   voicer?: string;
+  count?: boolean;
+  labelIds?: string[];
 }
 export interface CreateVoiceDto {
   showcaseAudioWaveSamples?: number[];
@@ -61,6 +69,8 @@ export interface CreateVoiceDto {
   displayOrder?: number;
   originalVoice?: string;
   showcaseAudioDurationMilliSec?: number;
+  voicePrompts?: VoicePrompts;
+  labelIds?: string[];
 }
 
 export type UpdateVoiceDto = Partial<CreateVoiceDto>;

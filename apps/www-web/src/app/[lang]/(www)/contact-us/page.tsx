@@ -5,40 +5,30 @@ import {
 } from "src/components/contact-us-banner";
 import ContactUsMobile from "src/components/contact-us-banner/contact-us-mobile";
 import { Header } from "src/components/header";
-import { switchLang } from "src/lib/i18n";
+import { initLingui } from "src/lib/i18n";
 
 import type { Metadata } from "next";
-
-interface ComponentProps {
-  params: Promise<{
-    lang: string;
-  }>;
-}
 
 export async function generateMetadata(props: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const params = await props.params;
   const { lang } = params;
-  switchLang(lang);
+  const { i18n } = await initLingui(lang);
   return {
-    title: t`联系我们 - Haivivi 跃然创新`,
-    description: t`联系我们 - Haivivi 跃然创新`,
+    title: t(i18n)`联系我们 - Haivivi 跃然创新`,
+    description: t(i18n)`联系我们 - Haivivi 跃然创新`,
   };
 }
 
-export default async function Page(props: ComponentProps) {
-  const params = await props.params;
-
-  const { lang } = params;
-
+export default async function Page() {
   return (
     <div id="contact-us-page">
-      <Header initTextWhite={false} lang={lang} />
-      <ContactUsTitle lang={lang} />
-      <ContactUsLabels lang={lang} />
+      <Header initTextWhite={false} />
+      <ContactUsTitle />
+      <ContactUsLabels />
 
-      <ContactUsMobile lang={lang} />
+      <ContactUsMobile />
     </div>
   );
 }

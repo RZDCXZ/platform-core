@@ -13,58 +13,676 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/home-banners/application/index.tsx:109
-msgid ""
-"Haivivi Pal 应用中拥有许多用户创造出的经典角色，\n"
-" 每个被创建的角色都有着独特的个性，\n"
-"并伴随着有趣的故事待你探索。\n"
-"此外，你还可以自由的捏出属于你自己的角色哦。"
-msgstr ""
-"Bubblepal supports multiple classic characters, \n"
-"each transforming in appearance and \n"
-" accompanied by unique stories. Additionally, \n"
-" you have the freedom to create and define your \n"
-"own characters."
+#: src/components/palapp/invitation-page.tsx:63
+#: src/components/palapp/invitation-page.tsx:77
+msgid "'s"
+msgstr "'s"
 
-#: src/components/footer/footer.tsx:419
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:77
+msgid "*CocoMate 内置 4G SIM 卡，仅支持中国大陆地区 4G 信号（不含香港、澳门、台湾）。"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:93
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:183
+msgid "*CocoMate 内置 4G 数据卡，4G 网络仅支持中国境内使用（不含香港、澳门及台湾地区）。"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:55
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:97
+msgid "100%可回收纸盒及可降解甘蔗渣纸塑"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:43
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:67
+msgid "152*94.5*222mm"
+msgstr "152*94.5*222mm"
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:60
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:111
+msgid "165g"
+msgstr "165g"
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:70
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:139
+msgid "3000mAh"
+msgstr "3000mAh"
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:37
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:52
+msgid "75*75*99.5mm"
+msgstr "75*75*99.5mm"
+
+#: src/app/[lang]/(palapp)/delete-account/complete.tsx:16
+msgid "Account deleted"
+msgstr "Your account has been deleted"
+
+#: src/components/palapp/relationship-select.tsx:48
+msgid "Auntie"
+msgstr "Auntie"
+
+#: src/app/[lang]/(www)/application/components/tips.tsx:20
+msgid "autoDownloadTips"
+msgstr "Would you like to open the link to download the app?"
+
+#: src/components/palapp/relationship-select.tsx:63
+msgid "Brother"
+msgstr "Brother"
+
+#: src/components/palapp/invitation-relationship.tsx:76
+msgid "complete"
+msgstr "complete"
+
+#: src/components/palapp/invitation-complete.tsx:25
+msgid "Completed!"
+msgstr "complete!"
+
+#: src/components/palapp/relationship-select.tsx:33
+msgid "Dad"
+msgstr "Dad"
+
+#: src/app/[lang]/(palapp)/delete-account/delete.tsx:92
+msgid "Delete my account"
+msgstr "Delete My Account"
+
+#: src/components/palapp/login/phone.tsx:132
+#: src/components/palapp/login/phone.tsx:134
+msgid "enter captcha"
+msgstr "enter captcha"
+
+#: src/components/palapp/login/email.tsx:68
+#: src/components/palapp/login/email.tsx:70
+msgid "enter email"
+msgstr "Enter your email"
+
+#: src/components/palapp/login/email.tsx:97
+#: src/components/palapp/login/email.tsx:100
+msgid "enter password"
+msgstr "Enter password"
+
+#: src/components/palapp/login/phone.tsx:105
+#: src/components/palapp/login/phone.tsx:107
+msgid "enter phone"
+msgstr "enter phone"
+
+#: src/components/palapp/relationship-select.tsx:43
+msgid "Gramdpa"
+msgstr "Gramdpa"
+
+#: src/components/palapp/relationship-select.tsx:38
+msgid "Grandma"
+msgstr "Grandma"
+
+#: src/app/[lang]/(www)/components/application/application-mobile.tsx:24
+msgid "Haivivi Pal APP"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/application/application-mobile.tsx:20
+msgid "HAIVIVI PAL APP"
+msgstr ""
+
+#: src/app/[lang]/(www)/components/application/application-desktop.tsx:25
+msgid "Haivivi Pal APP 乐趣加码"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/application/application-desktop.tsx:22
+msgid "HAIVIVI PAL APP 常伴常新"
+msgstr ""
+
+#: src/components/footer/footer.tsx:425
 msgid "Haivivi 官方微信公众号"
 msgstr "follow Haivivi on WeChat"
 
-#: src/app/[lang]/(www)/layout.tsx:31
-#: src/app/[lang]/(www)/layout.tsx:32
+#: src/app/[lang]/(www)/layout.tsx:33
+#: src/app/[lang]/(www)/layout.tsx:34
 msgid "Haivivi 跃然创新 - 官方网站"
 msgstr "Haivivi Offical"
 
-#: src/components/home-banners/hero/index.tsx:150
-#: src/components/home-banners/hero/index.tsx:267
-msgid "了解更多"
-msgstr "Learn More"
+#: src/app/[lang]/(palapp)/delete-account/delete.tsx:82
+msgid "hi"
+msgstr "Hi"
 
-#: src/components/footer/footer.tsx:422
+#: src/app/[lang]/(palapp)/layout.tsx:19
+msgid "Home Page Description"
+msgstr "Haivivi Offical"
+
+#: src/app/[lang]/(palapp)/layout.tsx:18
+msgid "Home Page Title"
+msgstr "Haivivi Offical"
+
+#: src/components/palapp/login/email.tsx:73
+msgid "invalid email"
+msgstr "Invalid email"
+
+#: src/components/palapp/login/phone.tsx:108
+msgid "invalid phone"
+msgstr "invalid phone"
+
+#: src/components/palapp/invitation-page.tsx:70
+msgid "invites you to share"
+msgstr "invites you to share "
+
+#: src/components/palapp/login/phone.tsx:155
+#: src/components/palapp/login/email.tsx:127
+msgid "login"
+msgstr "Login"
+
+#: src/app/[lang]/(palapp)/delete-account/delete.tsx:98
+msgid "logout"
+msgstr "Logout"
+
+#: src/components/palapp/relationship-select.tsx:28
+msgid "Mom"
+msgstr "Mom"
+
+#: src/components/palapp/invitation-invalid.tsx:11
+#: src/components/palapp/invitation-invalid.tsx:18
+msgid "Opps! Invitation has expired!"
+msgstr "Opps! Invitation has expired!"
+
+#: src/components/palapp/relationship-select.tsx:68
+msgid "Others"
+msgstr "Others"
+
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:22
+msgid "Privacy Policy Page Description"
+msgstr "Privacy Policy - Haivivi Official"
+
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:21
+msgid "Privacy Policy Page Title"
+msgstr "Privacy Policy - Haivivi Official"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/knowledge/knowledge-desktop.tsx:101
+#: src/app/[lang]/(www)/product/bubblepal/components/knowledge/knowledge-desktop.tsx:105
+msgid "Product Knowledge desc"
+msgstr ""
+"Bubblepal is your ultimate source of knowledge, \n"
+"ready to answer all your questions and become a \"super encyclopedia\" at your fingertips."
+
+#: src/app/[lang]/(www)/product/bubblepal/components/moment/moment-desktop.tsx:84
+#: src/app/[lang]/(www)/product/bubblepal/components/moment/moment-desktop.tsx:127
+msgid "Product Moment desc"
+msgstr ""
+"Each of your doll friends is equipped with long-term bionic memory capabilities,\n"
+"enabling them to remember your name, preferences, and every little detail of your interactions."
+
+#: src/app/[lang]/(www)/product/bubblepal/page.tsx:37
+msgid "Product Page Description"
+msgstr "BubblePal - AI Companion Toy - Haivivi Official"
+
+#: src/app/[lang]/(www)/product/bubblepal/page.tsx:36
+msgid "Product Page Title"
+msgstr "BubblePal - AI Companion Toy - Haivivi Official"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/progress/progress-desktop.tsx:75
+#: src/app/[lang]/(www)/product/bubblepal/components/progress/progress-desktop.tsx:79
+msgid "Product Progress desc 1"
+msgstr ""
+"Parents can track child's growth \n"
+"progress and view their \n"
+"achievement medals, celebrating \n"
+"every milestone along the way."
+
+#: src/app/[lang]/(www)/product/bubblepal/components/progress/progress-desktop.tsx:86
+#: src/app/[lang]/(www)/product/bubblepal/components/progress/progress-desktop.tsx:90
+msgid "Product Progress desc 2"
+msgstr ""
+"Real-time emotional barometer \n"
+"guardians can detect emergencies \n"
+"as they happen, ensuring immediate \n"
+"response and notification."
+
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:66
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:90
+msgid "Product Safety desc"
+msgstr ""
+"The safety and reliability of our products are fundamental \n"
+"rights of our users and our foremost core value. This \n"
+"philosophy guides our product and service design, ensuring \n"
+"that we provide safe, dependable products. We firmly \n"
+"believe that true innovation lies in this commitment to safety \n"
+"and reliability."
+
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-mobile.tsx:99
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:73
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:97
+msgid "Product Safety link"
+msgstr "View more detail"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:48
+#: src/app/[lang]/(www)/product/bubblepal/components/safety/safety-desktop.tsx:85
+msgid "Product Safety title"
+msgstr "Safety is Our"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:109
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:137
+msgid "Product Specification Battery"
+msgstr "Battery"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:112
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:140
+msgid "Product Specification Battery content"
+msgstr "Built-in lithium-ion battery"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:152
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:178
+msgid "Product Specification Connection environment"
+msgstr "Connection environment"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:157
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:183
+msgid "Product Specification Connection environment content"
+msgstr "Requires 2.4G wireless network"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:218
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:234
+msgid "Product Specification Contents of the package"
+msgstr "Contents of the package"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:223
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:239
+msgid "Product Specification Contents of the package content"
+msgstr "Haivivi BubblePal、Type-C Charging Cable 、Product Manual"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:186
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:205
+msgid "Product Specification Non-operating storage temperature"
+msgstr "Non-operating storage temperature"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:189
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:209
+msgid "Product Specification Non-operating storage temperature content"
+msgstr "-20°C to 45°C (-4°F to 113°F)"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:204
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:222
+msgid "Product Specification Operating altitude"
+msgstr "Operating altitude"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:207
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:225
+msgid "Product Specification Operating altitude content"
+msgstr "0 meters to 3000 meters (0 feet to 10000 feet)"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:166
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:190
+msgid "Product Specification Operating environment"
+msgstr "Operating environment"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:175
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:197
+msgid "Product Specification Operating temperature"
+msgstr "Operating temperature"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:178
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:200
+msgid "Product Specification Operating temperature content"
+msgstr "0°C to 35°C(32°F to 95°F)"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:88
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:116
+msgid "Product Specification Package Materials"
+msgstr "Package Materials"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:93
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:121
+msgid "Product Specification Package Materials content"
+msgstr "100% recyclable paper and biodegradable sugarcane pulp"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:66
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:94
+msgid "Product Specification Package Size"
+msgstr "Package Size"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:76
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:104
+msgid "Product Specification Product Materials"
+msgstr "Product Materials"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:81
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:109
+msgid "Product Specification Product Materials content"
+msgstr "FDA Food-grade silicone & ABS"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:56
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:84
+msgid "Product Specification Product Size"
+msgstr "Product Size"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:100
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:128
+msgid "Product Specification Product weight"
+msgstr "Product weight"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:104
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:132
+msgid "Product Specification Product weight content"
+msgstr "280g(including 230g packaging)"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:195
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:214
+msgid "Product Specification Relative humidity"
+msgstr "Relative humidity"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:198
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:217
+msgid "Product Specification Relative humidity content"
+msgstr "5% to 90% non-condensing"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:118
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:146
+msgid "Product Specification Standby Time"
+msgstr "Standby Time"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-mobile.tsx:122
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:150
+msgid "Product Specification Standby Time content"
+msgstr "Over 4 days standby"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/specification/specification-desktop.tsx:38
+msgid "Product Specification subtitle"
+msgstr "AI companion toy"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-mobile.tsx:211
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-desktop.tsx:226
+msgid "Product Stories Dialog 1"
+msgstr ""
+"Can we tell a story about\n"
+"space exploration tonight?"
+
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-mobile.tsx:224
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-desktop.tsx:240
+msgid "Product Stories Dialog 2"
+msgstr ""
+"Of course!\n"
+" In the far outer space, there is\n"
+"a mysterious planet called the\n"
+"\"Valley of Stars.\""
+
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-mobile.tsx:237
+#: src/app/[lang]/(www)/product/bubblepal/components/story/story-desktop.tsx:254
+msgid "Product Stories Dialog 3"
+msgstr ""
+"On this planet, there is a special kind\n"
+"of starlight flower that glows at night,\n"
+"illuminating the entire planet."
+
+#: src/components/palapp/login/phone.tsx:142
+msgid "retry in"
+msgstr "'s to retry"
+
+#: src/components/area-selector.tsx:71
+msgid "Search"
+msgstr "Search"
+
+#: src/components/area-selector.tsx:61
+msgid "Select area code"
+msgstr "Select area code"
+
+#: src/components/palapp/login/phone.tsx:142
+msgid "send captcha"
+msgstr "send captcha"
+
+#: src/components/palapp/relationship-select.tsx:58
+msgid "Sister"
+msgstr "Sister"
+
+#: src/features/support/data.ts:15
+msgid "Support BubblePal content"
+msgstr "BubblePal is an AI-powered smart conversational device designed specifically for children. It interacts with children through voice recognition and natural language processing technologies, providing educational and entertaining content. It helps kids learn new knowledge, develop language skills, and also serves as a companion tool."
+
+#: src/features/support/data.ts:14
+msgid "Support BubblePal title"
+msgstr "What is BubblePal?"
+
+#: src/features/support/data.ts:36
+msgid "Support Connect content"
+msgstr ""
+"Parents should download the Haivivi Pal APP, follow the instructions to register an account, and add a new device to connect to the network.\n"
+"\n"
+" Tips:\n"
+" · Ensure that BubblePal is powered on before connecting to the network;\n"
+" · Make sure the smartphone used for the operation is connected to Wi-Fi;\n"
+" · The Wi-Fi frequency should be set to 2.4G."
+
+#: src/features/support/data.ts:35
+msgid "Support Connect title"
+msgstr "How to connect BubblePal to Wi-Fi?"
+
+#: src/features/support/data.ts:41
+msgid "Support Educational"
+msgstr "Educational and Entertainment Content"
+
+#: src/features/support/data.ts:75
+msgid "Support Exchange content"
+msgstr "From the date of product receipt, provided that the product is in good condition and all accessories are complete, a 14-day no-reason return and exchange service is supported, and a free replacement for quality issues is supported within 30 days. If a quality issue arises after 30 days but within one year, a replacement repair service will be provided; if a quality issue occurs after one year, a paid repair service will be offered."
+
+#: src/features/support/data.ts:74
+msgid "Support Exchange title"
+msgstr "What is the return and exchange policy?"
+
+#: src/app/[lang]/(www)/support/components/support-content/desktop-content.tsx:95
+msgid "Support faqs"
+msgstr "FAQs"
+
+#: src/features/support/data.ts:45
+msgid "Support Interactions content"
+msgstr "Children can discuss any topic they wish with BubblePal, whether it's about science, geography, history, or anything else. They can also share their daily fun moments and feelings with BubblePal. BubblePal can tell stories to the children, and of course, they can also co-create imaginative stories with BubblePal."
+
+#: src/features/support/data.ts:44
+msgid "Support Interactions title"
+msgstr "What interactions can children have with BubblePal?"
+
+#: src/features/support/data.ts:58
+msgid "Support Maintenance content"
+msgstr "When your BubblePal needs cleaning, please wipe the surface of the device with a slightly damp cloth. Do not place it in water or rinse it with water."
+
+#: src/features/support/data.ts:57
+msgid "Support Maintenance title"
+msgstr "Maintenance and cleaning recommendations for BubblePal."
+
+#: src/features/support/data.ts:49
+msgid "Support Multilingual content"
+msgstr "BubblePal supports multilingual interaction, allowing children to converse with it in the second language they are learning."
+
+#: src/features/support/data.ts:48
+msgid "Support Multilingual title"
+msgstr "Does BubblePal support multilingual content?"
+
+#: src/features/support/data.ts:32
+msgid "Support Operations content"
+msgstr "The front of BubblePal features a light-up bubble button. Children simply need to press and hold it to talk, and upon release, BubblePal will receive their imaginative thoughts and respond."
+
+#: src/features/support/data.ts:31
+msgid "Support Operations title"
+msgstr "Basic operations of BubblePal?"
+
+#: src/app/[lang]/(www)/support/page.tsx:27
+msgid "Support Page Description"
+msgstr "Support - Haivivi Official"
+
+#: src/app/[lang]/(www)/support/page.tsx:26
+msgid "Support Page Title"
+msgstr "Support - Haivivi Official"
+
+#: src/features/support/data.ts:11
+msgid "Support Product Overview"
+msgstr "Product Overview"
+
+#: src/features/support/data.ts:67
+msgid "Support Purchase"
+msgstr "Purchase and Returns"
+
+#: src/features/support/data.ts:71
+msgid "Support Purchase content"
+msgstr "You can purchase BubblePal on shops.haivivi.com, or by searching for Haivivi on Amazon, TikTok, and YouTube."
+
+#: src/features/support/data.ts:70
+msgid "Support Purchase title"
+msgstr "How to purchase BubblePal?"
+
+#: src/features/support/data.ts:62
+msgid "Support Service content"
+msgstr "You can contact customer service through the purchase channel, or send an email to our after-sales mailbox at cs@haivivi.com"
+
+#: src/features/support/data.ts:61
+msgid "Support Service title"
+msgstr "How to obtain official technical support or customer service help?"
+
+#: src/features/support/data.ts:28
+msgid "Support Start Using content"
+msgstr "Attach BubblePal to a doll chosen by the child, press and hold the power button on the back of the product, and follow the Haivivi Pal APP instructions to connect BubblePal to the network. Once connected, children can start interacting with BubblePal."
+
+#: src/features/support/data.ts:27
+msgid "Support Start Using title"
+msgstr "How to start using BubblePal?"
+
+#: src/features/support/data.ts:19
+msgid "Support Suitable content"
+msgstr "BubblePal is suitable for children aged 3-8 years old. However, adults with a young heart are also welcome to experience BubblePal."
+
+#: src/features/support/data.ts:18
+msgid "Support Suitable title"
+msgstr "Which age group is BubblePal suitable for?"
+
+#: src/features/support/data.ts:54
+msgid "Support Technical"
+msgstr "Technical Support and Maintenance"
+
+#: src/app/[lang]/(www)/support/components/support-title/desktop-title.tsx:16
+msgid "Support Title"
+msgstr "Support"
+
+#: src/app/[lang]/(www)/support/components/support-title/mobile-title.tsx:12
+msgid "Support Title Mobile"
+msgstr "Find the Support You Need"
+
+#: src/features/support/data.ts:24
+msgid "Support Usage"
+msgstr "Usage and Setup"
+
+#: src/features/support/data.ts:79
+msgid "Support Warranty content"
+msgstr "The warranty period is one year from the date of product receipt."
+
+#: src/features/support/data.ts:78
+msgid "Support Warranty title"
+msgstr "What is the warranty period for the product?"
+
+#: src/components/palapp/relationship-select.tsx:53
+msgid "Uncle"
+msgstr "Uncle"
+
+#: src/app/[lang]/(palapp)/delete-account/delete.tsx:84
+msgid "user"
+msgstr "User"
+
+#: src/app/[lang]/(www)/user-agreement/page.tsx:22
+msgid "User Agreement Page Description"
+msgstr "User Agreement - Haivivi Official"
+
+#: src/app/[lang]/(www)/user-agreement/page.tsx:21
+msgid "User Agreement Page Title"
+msgstr "User Agreement - Haivivi Official"
+
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-mobile.tsx:36
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:43
+msgid "Wi-Fi + 4G 蜂窝网络*，解锁更多使用场景"
+msgstr ""
+
+#: src/components/palapp/login/phone.tsx:56
+msgid "wrong captcha"
+msgstr "wrong captcha"
+
+#: src/components/palapp/login/email.tsx:52
+msgid "wrong email or password"
+msgstr "Wrong email or password"
+
+#: src/app/[lang]/(www)/product/cocomate/components/character/character-mobile.tsx:108
+msgid "一台 CocoMate"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/character/character-desktop.tsx:103
+msgid "一台 CocoMate，也是一把通往多元 IP 宇宙的万能钥匙"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:30
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:58
+msgid "一触即发"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-mobile.tsx:21
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:27
+msgid "一起去探索更辽阔的世界"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:37
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:65
+msgid "不知道聊什么？主题卡给你思路"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:17
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:45
+msgid "主题世界"
+msgstr ""
+
+#: src/app/[lang]/(www)/components/application/application-mobile.tsx:33
+msgid "乐趣加码"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/character/character-mobile.tsx:111
+msgid "也是一把通往多元 IP 宇宙的万能钥匙"
+msgstr ""
+
+#: src/components/footer/footer.tsx:428
 msgid "二维码"
 msgstr "Qr Code"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:164
-#: src/components/home-banners/subscription-dialog/index.tsx:261
-#: src/components/home-banners/subscribe/index.tsx:59
-#: src/components/home-banners/subscribe/index.tsx:157
-#: src/components/home-banners/subscribe/index.tsx:166
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:44
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:52
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:46
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:55
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:59
 msgid "交个朋友吧!"
 msgstr "Let’s be friends!"
 
-#: src/components/header/header.tsx:66
-#: src/components/header/header.tsx:152
-#: src/components/footer/footer.tsx:71
-#: src/components/footer/footer.tsx:266
+#: src/components/header/mobile-header.tsx:83
+#: src/components/header/desktop-header.tsx:52
+#: src/components/footer/footer.tsx:73
+#: src/components/footer/footer.tsx:272
 msgid "产品"
 msgstr "Product"
 
-#: src/components/application-banner/cards/index.tsx:15
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:35
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:45
+msgid "产品尺寸"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:47
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:75
+msgid "产品材质"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:59
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:105
+msgid "产品重量"
+msgstr ""
+
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:10
 msgid "全天候情绪陪伴"
 msgstr "Guarding safety at all times."
 
-#: src/components/about-us-banner/about-us-content/mobile-content.tsx:42
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:120
+#: src/app/[lang]/(www)/product/cocomate/components/certification/certification-mobile.tsx:20
+#: src/app/[lang]/(www)/product/cocomate/components/certification/certification-desktop.tsx:21
+msgid "全球认证"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:33
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:38
+msgid "全球首款端到端 AI 互动玩具"
+msgstr ""
+
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:40
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:118
 msgid ""
 "六年之后，正如 HAIVIVI 的名字，\n"
 "公司希望通过新科技打造独特而又美好的玩具产品，\n"
@@ -80,29 +698,54 @@ msgstr ""
 "their imagination, and ultimately reach emotional\n"
 "resonance deep in their hearts."
 
-#: src/components/footer/footer.tsx:98
-#: src/components/footer/footer.tsx:292
-#: src/components/about-us-banner/about-us-title/mobile-title.tsx:15
-#: src/components/about-us-banner/about-us-title/desktop-title.tsx:39
+#: src/components/footer/footer.tsx:100
+#: src/components/footer/footer.tsx:298
+#: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:16
+#: src/app/[lang]/(www)/about-us/components/about-us-title/desktop-title.tsx:40
 msgid "关于我们"
 msgstr "About us"
 
-#: src/app/[lang]/(www)/about-us/page.tsx:31
-#: src/app/[lang]/(www)/about-us/page.tsx:32
+#: src/app/[lang]/(www)/about-us/page.tsx:27
+#: src/app/[lang]/(www)/about-us/page.tsx:28
 msgid "关于我们 - Haivivi 跃然创新"
 msgstr "About US - Haivivi Official"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:226
-#: src/components/home-banners/subscription-dialog/index.tsx:327
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:109
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:113
 msgid "关闭"
 msgstr "Close"
 
-#: src/components/home-banners/application/index.tsx:116
-#: src/components/home-banners/application/index.tsx:226
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:94
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:184
+msgid "具体需根据当地运营商网络和业务部署情况确定是否支持。"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:65
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:125
+msgid "内置锂离子电池"
+msgstr ""
+
+#: src/app/[lang]/(www)/components/application/application-mobile.tsx:50
+#: src/app/[lang]/(www)/components/application/application-desktop.tsx:34
 msgid "前往下载"
 msgstr "Download HAIVIVI PAL"
 
-#: src/components/application-banner/introduce/index.tsx:148
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:41
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:60
+msgid "包装尺寸"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:53
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:90
+msgid "包装材质"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:35
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-desktop.tsx:27
+msgid "可水洗，不怕脏，尽情开玩"
+msgstr ""
+
+#: src/app/[lang]/(www)/application/components/introduce/desktop-application-introduce.tsx:150
 msgid ""
 "同步用户当前的情绪状态，\n"
 "可以更好的捕捉用户对于不同话题的喜爱或者厌恶程度。\n"
@@ -114,8 +757,8 @@ msgstr ""
 "Understand one's own emotions\n"
 "and conversation experiences."
 
-#: src/components/about-us-banner/about-us-content/mobile-content.tsx:35
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:26
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:33
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:24
 msgid ""
 "向每一个鲜艳的生命\n"
 "招手问好"
@@ -123,26 +766,12 @@ msgstr ""
 "Waving Hello to\n"
 "Every Vivid Life"
 
-#: src/components/home-banners/feature/index.tsx:129
-msgid ""
-"嗨，伙伴！\n"
-"好久不见你啦，\n"
-"让我们\n"
-"一起跳进泥坑\n"
-"玩游戏吧！"
-msgstr ""
-"Hi buddy!\n"
-"Ride my\n"
-"somersault cloud!\n"
-"Let’s see what\n"
-"lies ahead!"
-
 #: src/components/store-button.tsx:28
 msgid "在线商店"
 msgstr "STORE"
 
-#: src/components/contact-us-banner/contact-us-labels/index.tsx:43
-#: src/components/contact-us-banner/contact-us-labels/index.tsx:56
+#: src/components/contact-us-banner/contact-us-labels/index.tsx:41
+#: src/components/contact-us-banner/contact-us-labels/index.tsx:54
 msgid ""
 "地址：中国深圳·前海深港合作区南山街道前海鸿荣源中心A座12F \n"
 "时间：(GMT+8) 周一至周五， 10:00-18:30 \n"
@@ -152,69 +781,146 @@ msgstr ""
 "Time: (GMT+8) Monday to Friday, 10:00-18:30 \n"
 "Phone: 400-081-7878"
 
-#: src/components/application-banner/cards/index.tsx:16
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:75
+msgid ""
+"地球的伙伴，\n"
+"光之奇旅即刻程 ！\n"
+"一起探索和平与正义\n"
+"的力量吧 ！"
+msgstr ""
+"地球的伙伴，\n"
+"光之奇旅即刻程 ！\n"
+"一起探索和平与正义\n"
+"的力量吧 ！"
+
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:11
 msgid "多重角色"
 msgstr "Multi-character"
 
-#: src/components/application-banner/cards/index.tsx:22
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:16
 msgid "安全预警"
 msgstr "Emergency Alert"
 
-#: src/components/contact-us-banner/contact-us-mobile/index.tsx:87
-#: src/components/contact-us-banner/contact-us-labels/index.tsx:111
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:85
+#: src/components/contact-us-banner/contact-us-labels/index.tsx:109
 msgid "客户服务"
 msgstr "Customer service"
 
-#: src/components/application-banner/cards/index.tsx:28
+#: src/app/[lang]/(palapp)/customer-service-wechat/page.tsx:22
+#: src/app/[lang]/(palapp)/customer-service-wechat/page.tsx:23
+msgid "客服微信 - Haivivi 跃然创新"
+msgstr ""
+
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:21
 msgid "对话报告"
 msgstr "Growth Report"
 
-#: src/components/header/header.tsx:72
-#: src/components/header/header.tsx:158
-#: src/components/footer/footer.tsx:79
-#: src/components/footer/footer.tsx:274
+#: src/app/[lang]/(www)/product/cocomate/components/application/application-mobile.tsx:29
+msgid "常伴常新"
+msgstr ""
+
+#: src/components/header/mobile-header.tsx:139
+#: src/components/header/desktop-header.tsx:90
+#: src/components/footer/footer.tsx:81
+#: src/components/footer/footer.tsx:280
 msgid "应用下载"
 msgstr "Application"
 
-#: src/app/[lang]/(www)/application/page.tsx:30
-#: src/app/[lang]/(www)/application/page.tsx:31
+#: src/app/[lang]/(www)/application/page.tsx:27
+#: src/app/[lang]/(www)/application/page.tsx:28
 msgid "应用下载 - Haivivi 跃然创新"
 msgstr "Application - Haivivi Official"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:219
-#: src/components/home-banners/subscription-dialog/index.tsx:320
-#: src/components/home-banners/subscribe/index.tsx:101
-#: src/components/home-banners/subscribe/index.tsx:218
+#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-mobile.tsx:17
+#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-desktop.tsx:45
+msgid "开口即聊"
+msgstr ""
+
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:102
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:106
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:106
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:100
 msgid "感谢你对 Haivivi 的关注和支持"
 msgstr "Thank you for your attention and support."
 
-#: src/components/contact-us-banner/contact-us-mobile/index.tsx:57
-#: src/components/contact-us-banner/contact-us-labels/index.tsx:75
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:55
+#: src/components/contact-us-banner/contact-us-labels/index.tsx:73
 msgid "成为经销商"
 msgstr "Dealer Inquiries"
 
-#: src/components/footer/footer.tsx:416
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:160
+msgid ""
+"我会守护你的\n"
+"每一个奇思妙想， \n"
+"来我的发明空间\n"
+"见证超多妙趣脑洞 ！"
+msgstr ""
+"我会守护你的\n"
+"每一个奇思妙想， \n"
+"来我的发明空间\n"
+"见证超多妙趣脑洞 ！"
+
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:29
+msgid "才能与你更亲近"
+msgstr ""
+
+#: src/components/footer/footer.tsx:422
 msgid "扫码关注"
 msgstr "Scan the QR code to"
 
-#: src/components/contact-us-banner/contact-us-mobile/index.tsx:102
-#: src/components/contact-us-banner/contact-us-labels/index.tsx:129
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:100
+#: src/components/contact-us-banner/contact-us-labels/index.tsx:127
 msgid "投资意向"
 msgstr "Investment intention"
 
-#: src/components/contact-us-banner/contact-us-mobile/index.tsx:72
-#: src/components/contact-us-banner/contact-us-labels/index.tsx:93
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:39
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:67
+msgid "拓宽想象力的边界，和你永远有得聊"
+msgstr ""
+
+#: src/components/contact-us-banner/contact-us-mobile/index.tsx:70
+#: src/components/contact-us-banner/contact-us-labels/index.tsx:91
 msgid "推广合作"
 msgstr "Promotion of cooperation"
 
-#: src/components/header/header.tsx:78
-#: src/components/header/header.tsx:164
-#: src/components/footer/footer.tsx:87
-#: src/components/footer/footer.tsx:282
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:87
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:177
+msgid "支持 4G 蜂窝移动数据*及 2.4G 无线网络"
+msgstr ""
+
+#: src/components/header/mobile-header.tsx:145
+#: src/components/header/desktop-header.tsx:96
+#: src/components/footer/footer.tsx:89
+#: src/components/footer/footer.tsx:288
 msgid "支持中心"
 msgstr "Support"
 
-#: src/components/footer/footer.tsx:383
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:22
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:28
+msgid "智能 AI 陪伴玩具"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:20
+msgid "智能交互体验"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:26
+msgid "智能交互体验 轻松唤醒好朋友"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-mobile.tsx:20
+msgid "更柔软"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/safety/safety-desktop.tsx:21
+msgid "更柔软，才能与你更亲近"
+msgstr ""
+
+#: src/features/privacy-policy/dto.ts:31
+msgid "服务条款"
+msgstr "Terms of Service"
+
+#: src/components/footer/footer.tsx:389
 msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告” （包装及参数、售后保障等商品信息除外）"
 msgstr ""
 "Any direct or indirect promotion of goods or services to consumers\n"
@@ -222,9 +928,9 @@ msgstr ""
 "(excluding product information such as packaging,\n"
 "specifications, after-sales guarantees, etc.)."
 
-#: src/components/footer/footer.tsx:198
-#: src/components/footer/footer.tsx:201
-#: src/components/footer/footer.tsx:380
+#: src/components/footer/footer.tsx:200
+#: src/components/footer/footer.tsx:203
+#: src/components/footer/footer.tsx:386
 msgid "本网站直接或间接向消费者推销商品或者服务的商业宣传均属于“广告”（包装及参数、售后保障等商品信息除外）"
 msgstr ""
 "Any direct or indirect promotion of goods or services to consumers\n"
@@ -232,13 +938,37 @@ msgstr ""
 "(excluding product information such as packaging,\n"
 "specifications, after-sales guarantees, etc.)."
 
-#: src/components/footer/footer.tsx:127
-#: src/components/footer/footer.tsx:322
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:45
+msgid "查看视频"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-mobile.tsx:30
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:36
+msgid "灵感时刻在线"
+msgstr ""
+
+#: src/components/footer/footer.tsx:129
+#: src/components/footer/footer.tsx:328
 msgid "用户协议"
 msgstr "User agreement"
 
-#: src/components/about-us-banner/about-us-content/mobile-content.tsx:38
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:70
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:63
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:118
+msgid "电池信息"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:69
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:133
+msgid "电池容量"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:73
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:149
+msgid "硬件控制"
+msgstr ""
+
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:36
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:68
 msgid ""
 "科技的持续进步帮我们高效解决了太多问题，\n"
 "却似乎遗忘了陪伴所带来的乐趣。"
@@ -248,76 +978,119 @@ msgstr ""
 " yet it seems to have forgotten the joy\n"
 " that companionship brings."
 
-#: src/components/home-banners/introductory/index.tsx:72
-#: src/components/home-banners/introductory/index.tsx:140
-#: src/components/home-banners/introductory/index.tsx:208
-#: src/components/home-banners/introductory/index.tsx:654
-#: src/components/home-banners/introductory/index.tsx:669
+#: src/app/[lang]/(www)/product/cocomate/components/network/network-desktop.tsx:78
+msgid "移动数据网络使用，需根据当地运营商网络和业务部署情况确定是否支持。"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:51
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:56
+#: src/app/[lang]/(www)/components/introductory/introductory-mobile.tsx:254
+#: src/app/[lang]/(www)/components/introductory/introductory-mobile.tsx:269
+#: src/app/[lang]/(www)/components/introductory/introductory-desktop.tsx:75
+#: src/app/[lang]/(www)/components/introductory/introductory-desktop.tsx:143
+#: src/app/[lang]/(www)/components/introductory/introductory-desktop.tsx:211
+#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:29
+#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:46
+#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:47
+#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:65
 msgid "立即购买"
 msgstr "Shop Now"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:170
-#: src/components/home-banners/subscription-dialog/index.tsx:264
-#: src/components/home-banners/subscribe/index.tsx:63
-#: src/components/home-banners/subscribe/index.tsx:173
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:47
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:58
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:62
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:63
 msgid "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 msgstr "Be the first to hear about exclusive HAIVIVI offers and our latest updates！"
 
-#: src/components/footer/footer.tsx:106
-#: src/components/footer/footer.tsx:300
+#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-mobile.tsx:30
+#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-desktop.tsx:58
+msgid "紧随你的节奏"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:49
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:82
+msgid "经 FDA 认证的食品级硅胶 & ABS"
+msgstr ""
+
+#: src/components/footer/footer.tsx:108
+#: src/components/footer/footer.tsx:306
 msgid "联系我们"
 msgstr "Contact us"
 
-#: src/app/[lang]/(www)/contact-us/page.tsx:25
-#: src/app/[lang]/(www)/contact-us/page.tsx:26
+#: src/app/[lang]/(www)/contact-us/page.tsx:19
+#: src/app/[lang]/(www)/contact-us/page.tsx:20
 msgid "联系我们 - Haivivi 跃然创新"
 msgstr "Contact - Haivivi Official"
 
-#: src/components/about-us-banner/about-us-title/mobile-title.tsx:19
-#: src/components/about-us-banner/about-us-title/mobile-title.tsx:20
+#: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:20
+#: src/app/[lang]/(www)/about-us/components/about-us-title/mobile-title.tsx:21
 msgid "致力于打造全新游戏体验的玩具公司"
 msgstr ""
 "Haivivi is a toy company dedicated\n"
 "to creating new experiential products."
 
-#: src/components/home-banners/subscribe/index.tsx:37
-#: src/components/home-banners/subscribe/index.tsx:44
-#: src/components/home-banners/subscribe/index.tsx:108
-#: src/components/home-banners/subscribe/index.tsx:115
-#: src/components/home-banners/subscribe/index.tsx:179
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:40
+msgid "观看视频"
+msgstr ""
+
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:68
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:37
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:44
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:107
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:114
 msgid "订阅"
 msgstr "Subscribe"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:184
-#: src/components/home-banners/subscription-dialog/index.tsx:285
-#: src/components/home-banners/subscribe/index.tsx:75
-#: src/components/home-banners/subscribe/index.tsx:192
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:67
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:71
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:80
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:74
 msgid "订阅 HAIVIVI"
 msgstr "Join HAIVIVI joyful club"
 
-#: src/components/home-banners/subscription-dialog/index.tsx:209
-#: src/components/home-banners/subscription-dialog/index.tsx:310
-#: src/components/home-banners/subscribe/index.tsx:96
-#: src/components/home-banners/subscribe/index.tsx:213
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:92
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:96
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:101
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:95
 msgid "订阅成功"
 msgstr "Succeed!"
 
-#: src/components/application-banner/cards/index.tsx:27
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:20
 msgid "记录和总结对话主题"
 msgstr "Update on every week"
 
-#: src/components/about-us-banner/about-us-title/desktop-title.tsx:50
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:35
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:32
+msgid "语音智能感应，无需触碰，一声呼唤立即现身"
+msgstr ""
+
+#: src/app/[lang]/(www)/about-us/components/about-us-title/desktop-title.tsx:51
 msgid "跃然创新，是一家致力于打造全新游戏体验的玩具公司。"
 msgstr "Haivivi is a toy company dedicated to creating new experiential products."
 
-#: src/components/home-banners/subscription-dialog/index.tsx:177
-#: src/components/home-banners/subscription-dialog/index.tsx:278
-#: src/components/home-banners/subscribe/index.tsx:68
-#: src/components/home-banners/subscribe/index.tsx:187
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:29
+msgid "轻松唤醒好朋友"
+msgstr ""
+
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-mobile.tsx:37
+#: src/app/[lang]/(www)/product/cocomate/components/intelligence/intelligence-desktop.tsx:34
+msgid "轻轻摇一摇，心意一动，即刻唤醒 AI 好伙伴"
+msgstr ""
+
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:61
+#: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:65
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:76
+#: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:68
 msgid "输入你的 Email"
 msgstr "Enter your email"
 
-#: src/components/application-banner/download/index.tsx:148
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-mobile.tsx:85
+#: src/app/[lang]/(www)/product/cocomate/components/specification/specification-desktop.tsx:170
+msgid "连接环境"
+msgstr ""
+
+#: src/app/[lang]/(www)/application/components/download/desktop-application-download.tsx:138
 msgid ""
 "通过 Haivivi Pal 应用程序，\n"
 "用户可以通过切换角色，赋予玩偶百变性格；\n"
@@ -330,7 +1103,7 @@ msgstr ""
 "users can also view reports to stay updated\n"
 "on conversation topics and emotional changes."
 
-#: src/components/application-banner/introduce/index.tsx:69
+#: src/app/[lang]/(www)/application/components/introduce/desktop-application-introduce.tsx:71
 msgid ""
 "通过聊天分析用户的对话记录，\n"
 "智能输出报告，帮助用户全面了解他们的沟通情况，\n"
@@ -344,8 +1117,8 @@ msgstr ""
 "This enables them to track their interactions \n"
 "while preserving precious memories."
 
-#: src/components/about-us-banner/about-us-content/mobile-content.tsx:33
-#: src/components/about-us-banner/about-us-content/desktop-content.tsx:24
+#: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:31
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:22
 msgid ""
 "陪伴是\n"
 "最好的答案"
@@ -353,19 +1126,11 @@ msgstr ""
 "Companionship\n"
 "is the best answer"
 
-#: src/components/footer/footer.tsx:118
-#: src/components/footer/footer.tsx:312
+#: src/components/footer/footer.tsx:120
+#: src/components/footer/footer.tsx:318
 msgid "隐私政策"
 msgstr "Privacy Policy"
 
-#: src/components/application-banner/cards/index.tsx:21
+#: src/app/[lang]/(www)/application/components/cards/application-card.tsx:15
 msgid "随时关注情绪健康"
 msgstr "Diverse dialogue experiences"
-
-#: src/components/home-banners/feature/index.tsx:92
-msgid ""
-"黑洞呀，就像一\n"
-"个超级吸尘器，\n"
-"能够吸入其附近\n"
-"的任何东西！"
-msgstr "A black hole is like a super vacuum cleaner, capable of sucking up anything in its vicinity!"

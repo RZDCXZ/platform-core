@@ -32,8 +32,8 @@ export class PodcastController {
     @Request() req: RequestWithPassport,
     @Res() res: Response,
   ) {
-    const ns = req.user.ns;
-    const { count, list } = await this.podcastService.list(query, ns);
+    const scope = req.user.ns.split("/")[0];
+    const { count, list } = await this.podcastService.list(query, scope);
     if (query._count) {
       res.set({ "X-Total-Count": count.toString() }).json(list);
     } else {

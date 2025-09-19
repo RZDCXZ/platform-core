@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
-import { IsMongoId, IsNotEmpty, IsString } from "class-validator";
+import { IsMongoId, IsNotEmpty } from "class-validator";
 import { Document } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
@@ -8,13 +8,10 @@ import { helper } from "src/lib/mongoose-helper";
 import { MarkdownContent } from "src/markdown-content";
 import { MongoEntity } from "src/mongo";
 
-@Schema()
-export class PrivacyPolicyPageDoc {
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  langCode: string;
+import { BaseWebsiteContentDoc } from "./website-content.entity";
 
+@Schema()
+export class PrivacyPolicyPageDoc extends BaseWebsiteContentDoc {
   @IsNotEmpty()
   @IsMongoId()
   @Prop({

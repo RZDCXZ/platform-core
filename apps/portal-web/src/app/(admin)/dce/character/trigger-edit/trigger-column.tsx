@@ -1,6 +1,7 @@
 import { Trash2 } from "lucide-react";
 
 import { editTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
+import {TriggerPromptsEditCell} from "@/app/(admin)/dce/components/trigger-prompts-edit-cell/trigger-prompts-edit-cell";
 import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trigger-website-setting-cell";
 import {
   createColumnHelper,
@@ -71,6 +72,18 @@ export const getTriggerEditColumns = ({
       />
     ),
   }),
+  columnHelper.accessor("triggerPrompts", {
+    id: "triggerPrompts",
+    header: "触发器提示词",
+    cell: ({ row, table }) => (
+      <TriggerPromptsEditCell
+        triggerPrompts={row.original.triggerPrompts}
+        id={row.original.id}
+        row={row}
+        table={table}
+      />
+    ),
+  }),
   columnHelper.accessor("key", {
     header: "*唯一 KEY",
     maxSize: 320,
@@ -82,6 +95,11 @@ export const getTriggerEditColumns = ({
         table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
+        editorProps={{
+          classNames: {
+            input: "field-sizing-content",
+          },
+        }}
       />
     ),
   }),

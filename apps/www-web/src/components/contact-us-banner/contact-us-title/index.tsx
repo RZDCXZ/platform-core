@@ -3,12 +3,10 @@
 import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
-interface ComponentProps {
-  lang: string;
-}
-
-export function ContactUsTitle({ lang }: ComponentProps) {
+export function ContactUsTitle() {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(146);
   useEffect(() => {
@@ -27,7 +25,7 @@ export function ContactUsTitle({ lang }: ComponentProps) {
         >
           <div className="h-[66px]" />
           <div className="h-[81px] shrink-0">
-            {lang === "en" ? (
+            {lang === LANGUAGES.EN ? (
               <MagicWords
                 delay={0.05}
                 fontSize={75}

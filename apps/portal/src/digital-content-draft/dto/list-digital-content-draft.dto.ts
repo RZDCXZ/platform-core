@@ -24,6 +24,7 @@ export enum ListDigitalContentDraftStatus {
   ASSIGNED = "ASSIGNED",
   REJECTED = "REJECTED",
   APPROVED = "APPROVED",
+  STORED = "STORED",
   EMTPY = "EMTPY", // 新增无状态
 }
 export class ListDigitalContentDraftQuery extends IntersectionType(

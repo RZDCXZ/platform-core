@@ -7,7 +7,8 @@ export type DigitalContentDraftStatus =
   | "PENDING"
   | "ASSIGNED"
   | "REJECTED"
-  | "APPROVED";
+  | "APPROVED"
+  | "STORED";
 /**
  * 类型
  */
@@ -52,7 +53,7 @@ export interface ListDigitalContentDraftQuery {
   createAt_gte?: Date;
   createAt_lt?: Date;
   createAt_lte?: Date;
-  status?: ("PENDING" | "ASSIGNED" | "REJECTED" | "APPROVED" | "EMTPY")[];
+  status?: ("PENDING" | "ASSIGNED" | "REJECTED" | "APPROVED" | "EMTPY" | "STORED")[];
   type?: "AUDIO_TRACK"[];
   updateAt_gt?: Date;
   updateAt_gte?: Date;

@@ -5,12 +5,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { useWindowSizeContext } from "src/contexts";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
-interface ComponentProps {
-  lang: string;
-}
-
-export default function ContactUsMobile({ lang }: ComponentProps) {
+export default function ContactUsMobile() {
+  const lang = useLang();
   const { scale } = useWindowSizeContext();
   const [bannerHeight, setBannerHeight] = useState(870);
   useEffect(() => {
@@ -26,7 +24,7 @@ export default function ContactUsMobile({ lang }: ComponentProps) {
         style={{ scale, transformOrigin: "center" }}
       >
         <div className="h-6 shrink-0" />
-        {lang === "en" ? (
+        {lang === LANGUAGES.EN ? (
           <MagicWords
             delay={0.05}
             fontSize={32}

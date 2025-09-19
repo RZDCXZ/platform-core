@@ -79,12 +79,24 @@ export type ChatTopicMediaAssets = {
 };
 
 export type ContentDoc = {
+    /**
+     * 标题
+     */
     title: string;
+    /**
+     * 内容
+     */
     content: string;
+    /**
+     * 颜色
+     */
     color: string;
 };
 
 export type DailyDurationDoc = {
+    /**
+     * 日期
+     */
     date: Date;
     /**
      * 时长(分钟)
@@ -117,9 +129,21 @@ export type DateTimeRange = {
 export type DevicePlatform = 'iOS' | 'Android' | 'HarmonyOS';
 
 export type EmotionStatDoc = {
+    /**
+     * 标题
+     */
     title: string;
+    /**
+     * 内容
+     */
     content: string;
+    /**
+     * 百分比
+     */
     percent: number;
+    /**
+     * 颜色
+     */
     color: string;
 };
 
@@ -150,10 +174,25 @@ export type HealthCheckResult = {
 };
 
 export type HighlightWordDoc = {
+    /**
+     * 词语
+     */
     word: string;
+    /**
+     * unicode图标
+     */
     unicodeIcon: string;
+    /**
+     * 图标URL
+     */
     iconUrl: string;
+    /**
+     * 颜色
+     */
     color: string;
+    /**
+     * 百分比
+     */
     percent: number;
 };
 
@@ -162,7 +201,7 @@ export type HighlightWordDoc = {
  */
 export type InvitationStatus = 'PENDING' | 'ACCEPTED' | 'REJECTED';
 
-export type ListPodsType = 'JOINED' | 'INVITED' | 'REQUESTED';
+export type ListPodsType = 'JOINED' | 'INVITED' | 'REQUESTED' | 'PENDING';
 
 export type MediaAssets = {
     /**
@@ -486,9 +525,33 @@ export type PalAppChatSettings = {
 
 export type PalAppChatTopic = {
     /**
+     * 聊天主题头像
+     */
+    avatarUrl?: string;
+    /**
+     * 聊天主题封面图 URL
+     */
+    coverImageUrl?: string;
+    /**
+     * 标题
+     */
+    title: string;
+    /**
+     * 聊天主题简介
+     */
+    description?: string;
+    /**
+     * 设置了此聊天主题的虚拟设备数量
+     */
+    virtualDeviceCount?: number;
+    /**
      * 媒体资源
      */
     mediaAssets?: (ChatTopicMediaAssets);
+    /**
+     * 触发器总数
+     */
+    triggerCount?: number;
     /**
      * Entity id
      */
@@ -510,37 +573,13 @@ export type PalAppChatTopic = {
      */
     updateBy?: string;
     /**
-     * 聊天主题头像
-     */
-    avatarUrl?: string;
-    /**
-     * 聊天主题封面图 URL
-     */
-    coverImageUrl?: string;
-    /**
-     * 标题
-     */
-    title: string;
-    /**
      * 副标题
      */
     subtitle?: string;
     /**
-     * 聊天主题简介
-     */
-    description?: string;
-    /**
-     * 设置了此聊天主题的虚拟设备数量
-     */
-    virtualDeviceCount?: number;
-    /**
      * 主题颜色
      */
     themeColor?: string;
-    /**
-     * 触发器总数
-     */
-    triggerCount?: number;
 };
 
 export type PalAppChild = {
@@ -569,28 +608,6 @@ export type PalAppChild = {
 };
 
 export type PalAppConversation = {
-    source: PalAppConversationSource;
-    type: PalAppConversationType;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * 用户ID
      */
@@ -631,6 +648,28 @@ export type PalAppConversation = {
      * 日志详情
      */
     payload?: string;
+    source: PalAppConversationSource;
+    type: PalAppConversationType;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 /**
@@ -661,15 +700,6 @@ export type PalAppCreatePodDto = {
 };
 
 export type PalAppCreateUserDeviceDto = {
-    platform: DevicePlatform;
-    /**
-     * 项目Key
-     */
-    projectKey: string;
-    /**
-     * 提供商Key
-     */
-    providerKey: string;
     /**
      * 设备Token
      */
@@ -682,6 +712,15 @@ export type PalAppCreateUserDeviceDto = {
      * 最后活跃时间
      */
     lastActiveTime?: Date;
+    platform: DevicePlatform;
+    /**
+     * 项目Key
+     */
+    projectKey: string;
+    /**
+     * 提供商Key
+     */
+    providerKey: string;
 };
 
 export type PalAppCreateVirtualDeviceDto = {
@@ -776,7 +815,7 @@ export type PalAppDeviceLogSource = 'USER' | 'AIOT' | 'SYSTEM';
 /**
  * 类别
  */
-export type PalAppDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'VD_EPITHET_UPDATED' | 'UFT_OWNERSHIP_CHANED';
+export type PalAppDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
 
 export type PalAppEpithet = {
     /**
@@ -824,6 +863,18 @@ export type PalAppFeedback = {
 
 export type PalAppFigurine = {
     /**
+     * 形象
+     */
+    figure?: (MediaAssets);
+    /**
+     * 封面
+     */
+    cover?: (MediaAssets);
+    /**
+     * 头像
+     */
+    avatar?: (MediaAssets);
+    /**
      * Entity id
      */
     id: string;
@@ -847,21 +898,29 @@ export type PalAppFigurine = {
      * 角色
      */
     character: (PalAppCharacter);
-    /**
-     * 媒体资源
-     */
-    figure?: (MediaAssets);
-    /**
-     * 封面
-     */
-    cover?: (MediaAssets);
-    /**
-     * 头像
-     */
-    avatar?: (MediaAssets);
 };
 
 export type PalAppFigurineCard = {
+    /**
+     * code
+     */
+    code: string;
+    /**
+     * 使用时间
+     */
+    useAt?: Date;
+    /**
+     * 使用者ID
+     */
+    useBy?: string;
+    /**
+     * 生成记录ID
+     */
+    genRecordId?: string;
+    /**
+     * UFT ID
+     */
+    uftId?: string;
     /**
      * Entity id
      */
@@ -886,26 +945,6 @@ export type PalAppFigurineCard = {
      * figurine ID
      */
     figurine: (PalAppFigurine);
-    /**
-     * code 唯一键
-     */
-    code: string;
-    /**
-     * 使用时间
-     */
-    useAt?: Date;
-    /**
-     * 使用者ID
-     */
-    useBy?: string;
-    /**
-     * 生成记录ID
-     */
-    genRecordId?: string;
-    /**
-     * UFT ID
-     */
-    uftId?: string;
 };
 
 export type PalAppGearBattery = {
@@ -1213,6 +1252,18 @@ export type PalAppJungTheory = {
 
 export type PalAppMembership = {
     /**
+     * 用户 Id
+     */
+    uid: string;
+    /**
+     * pal ID
+     */
+    palId?: string;
+    /**
+     * gtm 标签
+     */
+    gtmLabels?: Array<(string)>;
+    /**
      * 激活状态
      */
     active: boolean;
@@ -1241,21 +1292,9 @@ export type PalAppMembership = {
      */
     expireAt: Date;
     /**
-     * 用户 Id
-     */
-    uid: string;
-    /**
-     * gtm 标签
-     */
-    gtmLabels?: Array<(string)>;
-    /**
      * 积分余额
      */
     pointsBalance?: number;
-    /**
-     * pal ID
-     */
-    palId?: string;
 };
 
 export type PalAppMITheory = {
@@ -1314,6 +1353,22 @@ export type PalAppOnlyToken = {
 
 export type PalAppOrder = {
     /**
+     * 支付时间
+     */
+    purchaseAt?: Date;
+    /**
+     * 外部订单编号
+     */
+    externalId?: string;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 套餐ID
+     */
+    planId: string;
+    /**
      * 套餐
      */
     plan: (PalAppPlan);
@@ -1343,54 +1398,9 @@ export type PalAppOrder = {
      * 用户id
      */
     uid: string;
-    /**
-     * 支付时间
-     */
-    purchaseAt?: Date;
-    /**
-     * 外部订单编号
-     */
-    externalId?: string;
-    /**
-     * 描述
-     */
-    description?: string;
-    /**
-     * 套餐ID
-     */
-    planId: string;
 };
 
 export type PalAppPayment = {
-    /**
-     * 订阅
-     */
-    subscription?: (PalAppSubscription);
-    /**
-     * 订单
-     */
-    order?: (PalAppOrder);
-    channel?: PlanChannel;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * 用户id
      */
@@ -1415,9 +1425,58 @@ export type PalAppPayment = {
      * 取得回执时间
      */
     receiptAt?: Date;
+    channel?: PlanChannel;
+    /**
+     * 订阅
+     */
+    subscription?: (PalAppSubscription);
+    /**
+     * 订单
+     */
+    order?: (PalAppOrder);
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 export type PalAppPlan = {
+    /**
+     * 套餐名
+     */
+    name: string;
+    /**
+     * 原价
+     */
+    originalPrice?: string;
+    /**
+     * 优惠价
+     */
+    discountPrice: string;
+    /**
+     * 首购优惠价
+     */
+    firsttimePrice?: string;
+    /**
+     * 启用首购优惠
+     */
+    enableFirsttimePrice?: boolean;
     channels: Array<PlanChannel>;
     type: PlanType;
     period: PlanPeriod;
@@ -1442,29 +1501,9 @@ export type PalAppPlan = {
      */
     updateBy?: string;
     /**
-     * 套餐名
-     */
-    name: string;
-    /**
      * 支付渠道配置
      */
     channelItems: Array<PalAppPlanChannelItem>;
-    /**
-     * 原价
-     */
-    originalPrice?: string;
-    /**
-     * 优惠价
-     */
-    discountPrice: string;
-    /**
-     * 首购优惠价
-     */
-    firsttimePrice?: string;
-    /**
-     * 启用首购优惠
-     */
-    enableFirsttimePrice?: boolean;
 };
 
 export type PalAppPlanChannelItem = {
@@ -1496,6 +1535,21 @@ export type PalAppPod = {
      * 存储当前泡泡屋内按照加入顺序的前9个人的头像地址
      */
     memberThumbnail?: Array<(string)>;
+    userStatus: ApprovalStatus;
+    podStatus: ApprovalStatus;
+    status: MemberStatus;
+    /**
+     * 接收时间
+     */
+    joinAt?: Date;
+    /**
+     * 拒绝时间
+     */
+    rejectAt?: Date;
+    /**
+     * 发送时间
+     */
+    sendAt?: Date;
     type: PodType;
     /**
      * Entity id
@@ -1637,66 +1691,27 @@ export type PalAppPodSetting = {
     openTime?: PalAppDateTimeRange;
 };
 
-export type PalAppPodWithMember = {
-    /**
-     * 泡泡屋编号
-     */
-    digitalId: string;
-    /**
-     * 泡泡屋名称
-     */
-    title: string;
-    /**
-     * 已加入的成员数量
-     */
-    memberCount: number;
-    /**
-     * 存储当前泡泡屋内按照加入顺序的前9个人的头像地址
-     */
-    memberThumbnail?: Array<(string)>;
-    type: PodType;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    userStatus: ApprovalStatus;
-    podStatus: ApprovalStatus;
-    status: MemberStatus;
-    /**
-     * 接收时间
-     */
-    joinAt?: Date;
-    /**
-     * 拒绝时间
-     */
-    rejectAt?: Date;
-    /**
-     * 拥有者 ID
-     */
-    owner: (PalAppVirtualDevice);
-    /**
-     * 泡泡屋设置
-     */
-    settings: (PalAppPodSetting);
-};
-
 export type PalAppPointBalanceChange = {
+    /**
+     * 虚拟设备 ID
+     */
+    virtualDeviceId?: string;
+    /**
+     * 设备 ID
+     */
+    gearId?: string;
+    /**
+     * 角色 ID
+     */
+    characterId?: string;
+    /**
+     * 成就 ID
+     */
+    achievementId?: string;
+    /**
+     * 日志详情
+     */
+    payload?: string;
     source: PalAppDeviceLogSource;
     type: PalAppDeviceLogType;
     /**
@@ -1719,29 +1734,25 @@ export type PalAppPointBalanceChange = {
      * Entity updated by who
      */
     updateBy?: string;
-    /**
-     * 虚拟设备 ID
-     */
-    virtualDeviceId?: string;
-    /**
-     * 设备 ID
-     */
-    gearId?: string;
-    /**
-     * 角色 ID
-     */
-    characterId?: string;
-    /**
-     * 成就 ID
-     */
-    achievementId?: string;
-    /**
-     * 日志详情
-     */
-    payload?: string;
 };
 
 export type PalAppPresetPrompt = {
+    /**
+     * 提示词标题
+     */
+    title: string;
+    /**
+     * 提示词内容
+     */
+    prompt: string;
+    /**
+     * 提示词图标
+     */
+    icon?: string;
+    /**
+     * 展示顺序
+     */
+    displayOrder?: number;
     /**
      * Entity id
      */
@@ -1762,19 +1773,6 @@ export type PalAppPresetPrompt = {
      * Entity updated by who
      */
     updateBy?: string;
-    /**
-     * 提示词标题
-     */
-    title: string;
-    /**
-     * 提示词内容
-     */
-    prompt: string;
-    /**
-     * 提示词图标
-     */
-    icon?: string;
-    displayOrder?: number;
 };
 
 export type PalAppPrivacySettings = {
@@ -1819,27 +1817,6 @@ export type PalAppRejectInviteVdFamilyMemberDto = {
 };
 
 export type PalAppReport = {
-    status?: ReportStatus;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * 标题
      */
@@ -1856,10 +1833,6 @@ export type PalAppReport = {
      * 结束时间
      */
     endAt?: Date;
-    /**
-     * 虚拟设备
-     */
-    virtualDevice: (PalAppVirtualDevice);
     /**
      * 所属用户
      */
@@ -1884,8 +1857,39 @@ export type PalAppReport = {
      * highlight word 词表
      */
     highlightWord?: Array<HighlightWordDoc>;
+    /**
+     * 词汇总数
+     */
     wordsCount?: number;
+    /**
+     * 聊天时长(分钟)
+     */
     chatMinutes?: number;
+    status?: ReportStatus;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 虚拟设备
+     */
+    virtualDevice: (PalAppVirtualDevice);
 };
 
 export type PalAppSetPodOwnerDto = {
@@ -1896,6 +1900,34 @@ export type PalAppSetPodOwnerDto = {
 };
 
 export type PalAppSubscription = {
+    /**
+     * 用户id
+     */
+    uid: string;
+    /**
+     * 下次续订时间
+     */
+    nextRenewAt?: Date;
+    /**
+     * 续订次数
+     */
+    renewCount?: number;
+    /**
+     * 最大续订次数
+     */
+    maximumRenewCount?: number;
+    /**
+     * 累计支付金额
+     */
+    paidTotal?: string;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * externalId
+     */
+    externalId?: string;
     status: SubscriptionStatus;
     channel: PlanChannel;
     /**
@@ -1919,37 +1951,9 @@ export type PalAppSubscription = {
      */
     updateBy?: string;
     /**
-     * 用户id
-     */
-    uid: string;
-    /**
      * 套餐
      */
     plan: (PalAppPlan);
-    /**
-     * 下次续订时间
-     */
-    nextRenewAt?: Date;
-    /**
-     * 最大续订次数
-     */
-    maximumRenewCount?: number;
-    /**
-     * 续订次数
-     */
-    renewCount?: number;
-    /**
-     * 累计支付金额
-     */
-    paidTotal?: string;
-    /**
-     * 描述
-     */
-    description?: string;
-    /**
-     * externalId
-     */
-    externalId?: string;
 };
 
 export type PalAppSwitchToAIModeDto = {
@@ -2004,28 +2008,6 @@ export type PalAppTransferUserFigurineTokenDto = {
 };
 
 export type PalAppUFTLog = {
-    source: PalAppUFTLogSource;
-    type: PalAppDeviceLogType;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * 虚拟设备 ID
      */
@@ -2054,6 +2036,28 @@ export type PalAppUFTLog = {
      * 日志详情
      */
     payload?: string;
+    source: PalAppUFTLogSource;
+    type: PalAppDeviceLogType;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 /**
@@ -2133,6 +2137,26 @@ export type PalAppUpdateVirtualDeviceDto = {
 };
 
 export type PalAppUserCheckInRecord = {
+    /**
+     * 用户ID
+     */
+    userId: string;
+    /**
+     * 打卡时间
+     */
+    checkInAt: Date;
+    /**
+     * 用户来源
+     */
+    userScope?: string;
+    /**
+     * 客户端
+     */
+    userAgent?: string;
+    /**
+     * 打卡IP
+     */
+    checkInIp?: string;
     type: UserCheckInRecordType;
     /**
      * Entity id
@@ -2154,29 +2178,21 @@ export type PalAppUserCheckInRecord = {
      * Entity updated by who
      */
     updateBy?: string;
-    /**
-     * 用户ID
-     */
-    userId: string;
-    /**
-     * 打卡时间
-     */
-    checkInAt: Date;
-    /**
-     * 用户来源
-     */
-    userScope?: string;
-    /**
-     * 客户端
-     */
-    userAgent?: string;
-    /**
-     * 打卡IP
-     */
-    checkInIp?: string;
 };
 
 export type PalAppUserDevice = {
+    /**
+     * 设备Token
+     */
+    deviceToken: string;
+    /**
+     * 设备型号
+     */
+    deviceModel?: string;
+    /**
+     * 最后活跃时间
+     */
+    lastActiveTime?: Date;
     platform: DevicePlatform;
     /**
      * Entity id
@@ -2206,21 +2222,29 @@ export type PalAppUserDevice = {
      * 提供商Key
      */
     providerKey: string;
-    /**
-     * 设备Token
-     */
-    deviceToken: string;
-    /**
-     * 设备型号
-     */
-    deviceModel?: string;
-    /**
-     * 最后活跃时间
-     */
-    lastActiveTime?: Date;
 };
 
 export type PalAppUserFigurineToken = {
+    /**
+     * 昵称
+     */
+    nickname?: string;
+    /**
+     * 状态
+     */
+    state: string;
+    /**
+     * 拥有者userId
+     */
+    owner: string;
+    /**
+     * 转移目标用户 userId
+     */
+    transferringTo?: string;
+    /**
+     * 在此时间后，拥有者可以取消转移
+     */
+    withdrawableAfter?: Date;
     /**
      * Entity id
      */
@@ -2242,14 +2266,6 @@ export type PalAppUserFigurineToken = {
      */
     updateBy?: string;
     /**
-     * 昵称
-     */
-    nickname?: string;
-    /**
-     * 状态
-     */
-    state: string;
-    /**
      * 小塑像资源
      */
     figurine: (PalAppFigurine);
@@ -2258,21 +2274,9 @@ export type PalAppUserFigurineToken = {
      */
     figurineCard?: (PalAppFigurineCard);
     /**
-     * 拥有者userId
-     */
-    owner: string;
-    /**
      * 接收时间
      */
     obtainAt?: Date;
-    /**
-     * 转移目标用户 userId
-     */
-    transferringTo?: string;
-    /**
-     * 在此时间后，拥有者可以取消转移
-     */
-    withdrawableAfter?: Date;
     /**
      * 在此时间后，可以转移
      */
@@ -2477,28 +2481,6 @@ export type PalAppVirtualDevice = {
 };
 
 export type PalAppVirtualDeviceLog = {
-    source: PalAppVirtualDeviceLogSource;
-    type: PalAppVirtualDeviceLogType;
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * 虚拟设备 ID
      */
@@ -2523,6 +2505,28 @@ export type PalAppVirtualDeviceLog = {
      * 日志详情
      */
     payload?: string;
+    source: PalAppVirtualDeviceLogSource;
+    type: PalAppVirtualDeviceLogType;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 /**
@@ -2533,7 +2537,7 @@ export type PalAppVirtualDeviceLogSource = 'USER' | 'AIOT' | 'SYSTEM';
 /**
  * 类别
  */
-export type PalAppVirtualDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'VD_EPITHET_UPDATED' | 'UFT_OWNERSHIP_CHANED';
+export type PalAppVirtualDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
 
 export type PalAppVoice = {
     /**
@@ -3588,7 +3592,7 @@ export type PlayPodcastResponse = (PalAppVirtualDevice);
 export type PlayPodcastError = unknown;
 
 export type GetChatTopicsData = {
-    query: {
+    query?: {
         /**
          * 是否查询总数
          */
@@ -3605,7 +3609,7 @@ export type GetChatTopicsData = {
         /**
          * 角色ID
          */
-        characterId: string;
+        characterId?: string;
         /**
          * 创建时间大于该时间
          */
@@ -3831,11 +3835,13 @@ export type ListPresetPromptsData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 提示词内容模糊匹配
+         */
         prompt_like?: string;
         /**
-         * 提示词标题
+         * 提示词标题模糊匹配
          */
-        title?: string;
         title_like?: string;
         /**
          * 更新时间大于该时间
@@ -4345,7 +4351,7 @@ export type ListPodsData = {
     };
 };
 
-export type ListPodsResponse = (Array<PalAppPodWithMember>);
+export type ListPodsResponse = (Array<PalAppPod>);
 
 export type ListPodsError = unknown;
 
@@ -4356,7 +4362,7 @@ export type GetPodData = {
     };
 };
 
-export type GetPodResponse = (PalAppPodWithMember);
+export type GetPodResponse = (PalAppPod);
 
 export type GetPodError = unknown;
 
@@ -4528,7 +4534,6 @@ export type LeavePodError = unknown;
 export type UpdatePodMemberAliasData = {
     body: PalAppUpdatePodMemberAliasDto;
     path: {
-        memberId: string;
         searchCriteria: string;
         virtualDeviceId: string;
     };
@@ -4980,7 +4985,7 @@ export type GetUftLogFromBackupResponse = (PalAppUFTLog);
 export type GetUftLogFromBackupError = unknown;
 
 export type ListPodcastsData = {
-    query: {
+    query?: {
         /**
          * 是否查询总数
          */
@@ -4997,7 +5002,7 @@ export type ListPodcastsData = {
         /**
          * 角色ID
          */
-        characterId: string;
+        characterId?: string;
         /**
          * 创建时间大于该时间
          */
@@ -5310,12 +5315,6 @@ export const DailyDurationDocModelResponseTransformer: DailyDurationDocModelResp
 };
 
 export const PalAppReportModelResponseTransformer: PalAppReportModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
     if (data?.startAt) {
         data.startAt = new Date(data.startAt);
     }
@@ -5324,6 +5323,12 @@ export const PalAppReportModelResponseTransformer: PalAppReportModelResponseTran
     }
     if (Array.isArray(data?.dailyDuration)) {
         data.dailyDuration.forEach(DailyDurationDocModelResponseTransformer);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
     }
     return data;
 };
@@ -5489,14 +5494,14 @@ export type ListSubscriptionsResponseTransformer = (data: any) => Promise<ListSu
 export type PalAppSubscriptionModelResponseTransformer = (data: any) => PalAppSubscription;
 
 export const PalAppSubscriptionModelResponseTransformer: PalAppSubscriptionModelResponseTransformer = data => {
+    if (data?.nextRenewAt) {
+        data.nextRenewAt = new Date(data.nextRenewAt);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.nextRenewAt) {
-        data.nextRenewAt = new Date(data.nextRenewAt);
     }
     return data;
 };
@@ -5570,17 +5575,17 @@ export type ListMembershipChangesResponseTransformer = (data: any) => Promise<Li
 export type PalAppPaymentModelResponseTransformer = (data: any) => PalAppPayment;
 
 export const PalAppPaymentModelResponseTransformer: PalAppPaymentModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
     if (data?.purchaseAt) {
         data.purchaseAt = new Date(data.purchaseAt);
     }
     if (data?.receiptAt) {
         data.receiptAt = new Date(data.receiptAt);
+    }
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
     }
     return data;
 };
@@ -5604,14 +5609,14 @@ export type AppCheckInResponseTransformer = (data: any) => Promise<AppCheckInRes
 export type PalAppUserCheckInRecordModelResponseTransformer = (data: any) => PalAppUserCheckInRecord;
 
 export const PalAppUserCheckInRecordModelResponseTransformer: PalAppUserCheckInRecordModelResponseTransformer = data => {
+    if (data?.checkInAt) {
+        data.checkInAt = new Date(data.checkInAt);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.checkInAt) {
-        data.checkInAt = new Date(data.checkInAt);
     }
     return data;
 };
@@ -5656,14 +5661,14 @@ export type UpsertUserDeviceResponseTransformer = (data: any) => Promise<UpsertU
 export type PalAppUserDeviceModelResponseTransformer = (data: any) => PalAppUserDevice;
 
 export const PalAppUserDeviceModelResponseTransformer: PalAppUserDeviceModelResponseTransformer = data => {
+    if (data?.lastActiveTime) {
+        data.lastActiveTime = new Date(data.lastActiveTime);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.lastActiveTime) {
-        data.lastActiveTime = new Date(data.lastActiveTime);
     }
     return data;
 };
@@ -5678,6 +5683,15 @@ export type CreatePodResponseTransformer = (data: any) => Promise<CreatePodRespo
 export type PalAppPodModelResponseTransformer = (data: any) => PalAppPod;
 
 export const PalAppPodModelResponseTransformer: PalAppPodModelResponseTransformer = data => {
+    if (data?.joinAt) {
+        data.joinAt = new Date(data.joinAt);
+    }
+    if (data?.rejectAt) {
+        data.rejectAt = new Date(data.rejectAt);
+    }
+    if (data?.sendAt) {
+        data.sendAt = new Date(data.sendAt);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
@@ -5694,27 +5708,9 @@ export const CreatePodResponseTransformer: CreatePodResponseTransformer = async 
 
 export type ListPodsResponseTransformer = (data: any) => Promise<ListPodsResponse>;
 
-export type PalAppPodWithMemberModelResponseTransformer = (data: any) => PalAppPodWithMember;
-
-export const PalAppPodWithMemberModelResponseTransformer: PalAppPodWithMemberModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.joinAt) {
-        data.joinAt = new Date(data.joinAt);
-    }
-    if (data?.rejectAt) {
-        data.rejectAt = new Date(data.rejectAt);
-    }
-    return data;
-};
-
 export const ListPodsResponseTransformer: ListPodsResponseTransformer = async (data) => {
     if (Array.isArray(data)) {
-        data.forEach(PalAppPodWithMemberModelResponseTransformer);
+        data.forEach(PalAppPodModelResponseTransformer);
     }
     return data;
 };
@@ -5722,7 +5718,7 @@ export const ListPodsResponseTransformer: ListPodsResponseTransformer = async (d
 export type GetPodResponseTransformer = (data: any) => Promise<GetPodResponse>;
 
 export const GetPodResponseTransformer: GetPodResponseTransformer = async (data) => {
-    PalAppPodWithMemberModelResponseTransformer(data);
+    PalAppPodModelResponseTransformer(data);
     return data;
 };
 
@@ -5888,6 +5884,9 @@ export type ListUserFigurineTokensResponseTransformer = (data: any) => Promise<L
 export type PalAppUserFigurineTokenModelResponseTransformer = (data: any) => PalAppUserFigurineToken;
 
 export const PalAppUserFigurineTokenModelResponseTransformer: PalAppUserFigurineTokenModelResponseTransformer = data => {
+    if (data?.withdrawableAfter) {
+        data.withdrawableAfter = new Date(data.withdrawableAfter);
+    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }
@@ -5896,9 +5895,6 @@ export const PalAppUserFigurineTokenModelResponseTransformer: PalAppUserFigurine
     }
     if (data?.obtainAt) {
         data.obtainAt = new Date(data.obtainAt);
-    }
-    if (data?.withdrawableAfter) {
-        data.withdrawableAfter = new Date(data.withdrawableAfter);
     }
     if (data?.transferUnlockAt) {
         data.transferUnlockAt = new Date(data.transferUnlockAt);

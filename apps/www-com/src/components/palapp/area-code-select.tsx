@@ -3,6 +3,7 @@ import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { LANGUAGES } from "src/lib/i18n";
 import { AreaSelector } from "../area-selector";
 
 import type { Region } from "src/features/auth";
@@ -13,14 +14,12 @@ interface AreaCodeSelectProps {
   optionClassName?: string;
   placeholder?: string;
   regions: Region[];
-  dict: any;
 }
 
 export function AreaCodeSelect({
   onChange,
   className,
   regions,
-  dict,
 }: AreaCodeSelectProps) {
   const [selected, setSelected] = useState<string | null>(null);
   const { lang } = useParams();
@@ -28,7 +27,8 @@ export function AreaCodeSelect({
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
-    const defaultCode = query.get("code") || (lang === "zh" ? "CN" : "US");
+    const defaultCode =
+      query.get("code") || (lang === LANGUAGES.ZH ? "CN" : "US");
 
     const defaultRegion = regions.find((region) => region.code === defaultCode);
     if (defaultRegion) {
@@ -48,7 +48,6 @@ export function AreaCodeSelect({
   if (showAreaSelector) {
     return (
       <AreaSelector
-        dict={dict}
         lang={lang as string}
         onChange={(region) => {
           selectRegion(region);

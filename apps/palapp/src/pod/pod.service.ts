@@ -1,41 +1,42 @@
 import {
-  createPod,
-  Pod,
+  ListPodMembersData,
+  PodMember,
   PodSetting,
-  listPodMembers,
-  getPod,
-  updatePod,
+  approvePodMember,
+  createPod,
+  createPodMember,
   deletePod,
   deletePodMember,
+  getChatTopic,
+  getPod,
   getPodMember,
-  setPodOwner,
-  updatePodMember,
-  createPodMember,
+  getRecentInviteList,
+  getVirtualDevice,
+  listPodMembers,
   podApprovePodMember,
   podRejectPodMember,
-  approvePodMember,
   rejectPodMember,
-  PodMember,
-  getVirtualDevice,
+  setPodOwner,
+  updatePod,
+  updatePodMember,
   updateVirtualDevice,
-  getChatTopic,
-  ListPodMembersData,
-  getRecentInviteList,
 } from "@haivivi/pal-sdk-ts-fetch";
 import {
+  ForbiddenException,
   Injectable,
   NotFoundException,
-  UnauthorizedException,
   PreconditionFailedException,
+  UnauthorizedException,
 } from "@nestjs/common";
 import { MemberRole } from "@repo/shared-module/pod/entities/enums";
 
 import { PalAppVirtualDevice } from "src/virtual-device";
 
+import { errCodes } from "../common/err-code";
 import { PalAppCreatePodDto } from "./dto/create-pod.dto";
 import { PalAppInvitePodDto } from "./dto/invite-pod.dto";
 import { PalAppListPodMembersQuery } from "./dto/list-pod-members.dto";
-import { PalAppListPodsQuery, ListPodsType } from "./dto/list-pods.dto";
+import { ListPodsType, PalAppListPodsQuery } from "./dto/list-pods.dto";
 import { PalAppSetPodOwnerDto } from "./dto/set-pod-owner.dto";
 import { PalAppSwitchToAIModeDto } from "./dto/switch-to-ai-mode.dto";
 import { PalAppSwitchToPodChatModeDto } from "./dto/switch-to-pod-chat-mode.dto";
@@ -46,16 +47,14 @@ import {
   MemberStatusEnum,
   PalAppPodMember,
 } from "./entities/pod-member.entity";
-import { PalAppPodWithMember } from "./entities/pod-with-member.entity";
 import { PalAppPod } from "./entities/pod.entity";
-import { errCodes } from "../common/err-code";
 
 @Injectable()
 export class PodService {
   async createPod(
     virtualDeviceId: string,
     createDto: PalAppCreatePodDto,
-  ): Promise<Pod> {
+  ): Promise<PalAppPod> {
     const { data: pod } = await createPod({
       path: { virtualDeviceId },
       body: {
@@ -66,7 +65,16 @@ export class PodService {
       },
     });
 
-    return PalAppPod.transToInstance(pod);
+    const { data: podMembers } = await listPodMembers({
+      query: {
+        podId: pod.id,
+        virtualDeviceId,
+      },
+    });
+
+    const podMember = podMembers[0];
+
+    return PalAppPod.transToInstance(podMember);
   }
 
   async listPods(virtualDeviceId: string, query: PalAppListPodsQuery) {
@@ -96,13 +104,17 @@ export class PodService {
           queryParams.query.inviter_exists = false;
           queryParams.query.role = ["MEMBER"];
           break;
+        case ListPodsType.PENDING:
+          // 待处理的：status=PENDING_JOIN
+          queryParams.query.status = ["PENDING_JOIN"];
+          break;
       }
     }
 
     const res = await listPodMembers(queryParams);
 
     const list = res.data.map((podMember) =>
-      PalAppPodWithMember.transToInstance(podMember),
+      PalAppPod.transToInstance(podMember),
     );
 
     if (query._count) {
@@ -116,10 +128,10 @@ export class PodService {
     return { list };
   }
 
-  async getPod(
+  async getOriginalPodMember(
     virtualDeviceId: string,
     searchCriteria: string,
-  ): Promise<PalAppPodWithMember> {
+  ): Promise<PodMember> {
     const { data: pod } = await getPod({
       path: { searchCriteria },
     });
@@ -144,9 +156,19 @@ export class PodService {
       });
     }
 
-    const podMember = podMembers[0];
+    return podMembers[0];
+  }
 
-    return PalAppPodWithMember.transToInstance(podMember);
+  async getPod(
+    virtualDeviceId: string,
+    searchCriteria: string,
+  ): Promise<PalAppPod> {
+    const podMember = await this.getOriginalPodMember(
+      virtualDeviceId,
+      searchCriteria,
+    );
+
+    return PalAppPod.transToInstance(podMember);
   }
 
   async updatePod(
@@ -154,10 +176,7 @@ export class PodService {
     searchCriteria: string,
     updateDto: PalAppUpdatePodDto,
   ) {
-    const pod: PalAppPodWithMember = await this.getPod(
-      virtualDeviceId,
-      searchCriteria,
-    );
+    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
 
     if (pod.owner.id !== virtualDeviceId) {
       throw new UnauthorizedException({
@@ -172,7 +191,7 @@ export class PodService {
       });
     }
 
-    const { data: updatedPod } = await updatePod({
+    await updatePod({
       path: { searchCriteria },
       body: {
         title: updateDto.title ?? pod.title,
@@ -181,14 +200,20 @@ export class PodService {
       },
     });
 
-    return PalAppPod.transToInstance(updatedPod);
+    const { data: podMembers } = await listPodMembers({
+      query: {
+        podId: pod.id,
+        virtualDeviceId,
+      },
+    });
+
+    const podMember = podMembers[0];
+
+    return PalAppPod.transToInstance(podMember);
   }
 
   async deletePod(virtualDeviceId: string, searchCriteria: string) {
-    const pod: PalAppPodWithMember = await this.getPod(
-      virtualDeviceId,
-      searchCriteria,
-    );
+    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
 
     if (pod.owner.id !== virtualDeviceId) {
       throw new UnauthorizedException({
@@ -209,10 +234,7 @@ export class PodService {
   }
 
   async leavePod(virtualDeviceId: string, searchCriteria: string) {
-    const pod: PalAppPodWithMember = await this.getPod(
-      virtualDeviceId,
-      searchCriteria,
-    );
+    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
 
     const { data: podMembers } = await listPodMembers({
       query: {
@@ -261,10 +283,7 @@ export class PodService {
     searchCriteria: string,
     memberId: string,
   ) {
-    const pod: PalAppPodWithMember = await this.getPod(
-      virtualDeviceId,
-      searchCriteria,
-    );
+    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
 
     if (pod.owner.id !== virtualDeviceId) {
       throw new UnauthorizedException({
@@ -303,10 +322,19 @@ export class PodService {
     searchCriteria: string,
     query: PalAppListPodMembersQuery,
   ) {
-    const pod: PalAppPodWithMember = await this.getPod(
-      virtualDeviceId,
-      searchCriteria,
-    );
+    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
+    if (pod.status !== MemberStatusEnum.JOINED) {
+      throw new ForbiddenException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_JOIN,
+        message: `Virtual device ${virtualDeviceId} has not joined pod ${searchCriteria}.`,
+        details: [
+          {
+            field: "virtualDeviceId",
+            message: `Virtual device ${virtualDeviceId} has not joined pod ${searchCriteria}.`,
+          },
+        ],
+      });
+    }
 
     const { userStatus, podStatus, status, ...rest } = query;
 
@@ -340,10 +368,20 @@ export class PodService {
     searchCriteria: string,
     memberId: string,
   ) {
-    const pod: PalAppPodWithMember = await this.getPod(
-      virtualDeviceId,
-      searchCriteria,
-    );
+    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
+
+    if (pod.status !== MemberStatusEnum.JOINED) {
+      throw new ForbiddenException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_JOIN,
+        message: `Virtual device ${virtualDeviceId} has not joined pod ${searchCriteria}.`,
+        details: [
+          {
+            field: "virtualDeviceId",
+            message: `Virtual device ${virtualDeviceId} has not joined pod ${searchCriteria}.`,
+          },
+        ],
+      });
+    }
 
     const { data: podMember } = await getPodMember({
       path: { memberId },
@@ -370,10 +408,7 @@ export class PodService {
     searchCriteria: string,
     setPodOwnerDto: PalAppSetPodOwnerDto,
   ) {
-    const pod: PalAppPodWithMember = await this.getPod(
-      virtualDeviceId,
-      searchCriteria,
-    );
+    const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
 
     if (pod.owner.id !== virtualDeviceId) {
       throw new UnauthorizedException({
@@ -393,26 +428,33 @@ export class PodService {
       return null;
     }
 
-    const { data: updatedPod } = await setPodOwner({
+    await setPodOwner({
       path: { searchCriteria },
       body: {
         ownerId: setPodOwnerDto.ownerId,
       },
     });
 
-    return PalAppPod.transToInstance(updatedPod as Pod);
+    const { data: podMembers } = await listPodMembers({
+      query: {
+        podId: pod.id,
+        virtualDeviceId,
+      },
+    });
+
+    const podMember = podMembers[0];
+
+    return PalAppPod.transToInstance(podMember);
   }
 
   async updatePodMemberAlias(
     virtualDeviceId: string,
     searchCriteria: string,
-    memberId: string,
     updateAliasDto: PalAppUpdatePodMemberAliasDto,
   ) {
-    const podMember: PalAppPodMember = await this.getPodMember(
+    const podMember = await this.getOriginalPodMember(
       virtualDeviceId,
       searchCriteria,
-      memberId,
     );
 
     if (virtualDeviceId !== podMember.virtualDevice.id) {
@@ -429,7 +471,7 @@ export class PodService {
     }
 
     const { data: updatedMember } = await updatePodMember({
-      path: { memberId },
+      path: { memberId: podMember.id },
       body: {
         userStatus: podMember.userStatus,
         podStatus: podMember.podStatus,
@@ -758,11 +800,11 @@ export class PodService {
     searchCriteria: string,
     memberId: string,
   ) {
-    const podMember: PalAppPodMember = await this.getPodMember(
-      virtualDeviceId,
-      searchCriteria,
-      memberId,
-    );
+    await getPod({ path: { searchCriteria } });
+
+    const { data: podMember } = await getPodMember({
+      path: { memberId },
+    });
 
     if (podMember.inviter?.id !== virtualDeviceId) {
       throw new PreconditionFailedException({

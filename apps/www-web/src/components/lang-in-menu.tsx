@@ -4,8 +4,10 @@
 import { Dialog, Transition } from "@headlessui/react";
 import Image from "next/image";
 import { Fragment, useState } from "react";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
-export default function LangInMenu({ lang }: { lang: string }) {
+export default function LangInMenu() {
+  const lang = useLang();
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
@@ -22,7 +24,7 @@ export default function LangInMenu({ lang }: { lang: string }) {
           width={24}
         />
         <span className="text-white">
-          {lang === "zh" ? "简体中文" : "English"}
+          {lang === LANGUAGES.ZH ? "简体中文" : "English"}
         </span>
       </button>
 

@@ -36,9 +36,9 @@ export class CharacterController {
     @Request() req: RequestWithPassport,
     @Res({ passthrough: true }) res: Response,
   ) {
-    const ns = req.user.ns;
+    const scope = req.user.ns.split("/")[0];
     const uid = req.user.subject;
-    const { count, list } = await this.characterService.list(query, ns, uid);
+    const { count, list } = await this.characterService.list(query, scope, uid);
     res.set({ "X-Total-Count": count.toString() });
     return list;
   }

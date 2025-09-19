@@ -21,6 +21,7 @@ import {
   Figurine,
   FigurineSchema,
 } from "src/figurine/entities/figurine.entity";
+import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { Order, OrderDocument, OrderSchema, OrderService } from "src/order";
 import { Plan, PlanSchema, PlanService } from "src/plan";
 import { Podcast, PodcastSchema, PodcastService } from "src/podcast";
@@ -100,6 +101,7 @@ describe("AccessPolicyScheduleService", () => {
   let chatTopicModel: Model<ChatTopic>;
   let podcastModel: Model<Podcast>;
   let userFigurineTokenModel: Model<UserFigurineToken>;
+  let labelModel: Model<Label>;
   let triggerModel: Model<Trigger>;
   let figurineModel: Model<Figurine>;
 
@@ -134,6 +136,7 @@ describe("AccessPolicyScheduleService", () => {
       UserFigurineToken.name,
       UserFigurineTokenSchema,
     );
+    labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
     triggerModel = mongoConnection.model<Trigger>(Trigger.name, TriggerSchema);
     figurineModel = mongoConnection.model<Figurine>(
       Figurine.name,
@@ -204,6 +207,10 @@ describe("AccessPolicyScheduleService", () => {
         {
           provide: getModelToken(Podcast.name),
           useValue: podcastModel,
+        },
+        {
+          provide: getModelToken(Label.name),
+          useValue: labelModel,
         },
         {
           provide: getModelToken(Trigger.name),

@@ -1,10 +1,7 @@
-import { PenLine } from "lucide-react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getResellerById } from "@/app/(admin)/stock/reseller/action";
 import { PageContainer } from "@/components/page-container";
-import { PermissionGuard } from "@/components/permission-guard";
 import type { Reseller } from "@/features/reseller";
 import { routes } from "@/lib/route";
 
@@ -44,20 +41,7 @@ async function ResellerDetailPage(props: { params: Promise<{ id: string }> }) {
         },
       ]}
       title={
-        <div className="flex items-center justify-start gap-3">
-          <div>经销商: {reseller.name}</div>
-          <PermissionGuard
-            requiredPermissions={routes.apps.stock.reseller.edit.permissions}
-          >
-            <Link href={routes.apps.stock.reseller.edit.path(params.id)}>
-              <PenLine
-                size={20}
-                className="text-primary text-2xl"
-                data-cy="ad-edit-button"
-              />
-            </Link>
-          </PermissionGuard>
-        </div>
+        <div>经销商: {reseller.name}</div>
       }
       contentClassName="bg-transparent"
     >

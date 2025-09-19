@@ -33,7 +33,7 @@ export class CharacterService {
 
   async list(
     query: PalAppListCharacterQuery,
-    ns: string,
+    scope: string,
     uid: string,
   ): Promise<ListCharacterResult> {
     const { type, series, virtualDeviceId, figurine, ...rest } = query;
@@ -68,7 +68,7 @@ export class CharacterService {
           `DEVICE_SERIES_CODE:${SerialNumber.decodeSn(deviceSn).model.toString()}`,
         );
     }
-    scopes.push(`USER_SCOPE:${ns}`);
+    scopes.push(`USER_SCOPE:${scope}`);
     scopes.push(`USER:${uid}`);
     const resourceType = figurine ? "CHARACTER_FIGURINE" : "CHARACTER";
     const res = await listAccessPolicy({

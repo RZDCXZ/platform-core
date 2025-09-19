@@ -1,5 +1,6 @@
 import { UserFigurineToken } from "@haivivi/pal-sdk-ts-fetch";
 import { IntersectionType } from "@nestjs/swagger";
+import { UserFigurineTokenBaseDoc } from "@repo/shared-module/user-figurine-token/entities/user-figurine-token.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { Type } from "class-transformer";
 import {
@@ -7,7 +8,6 @@ import {
   IsMongoId,
   IsNotEmpty,
   IsOptional,
-  IsString,
 } from "class-validator";
 
 import { SortFields } from "src/lib/sort";
@@ -17,20 +17,7 @@ import { PalAppFigurineCard } from "./figurine-card.entity";
 import { PalAppFigurine } from "./figurine.entity";
 
 @SortFields(["obtainAt", "withdrawableAfter", "transferUnlockAt"])
-export class PalAppUserFigurineTokenDoc {
-  /**
-   * 昵称
-   */
-  @IsOptional()
-  @IsString()
-  nickname?: string;
-
-  /**
-   * 状态
-   */
-  @IsNotEmpty()
-  @IsString()
-  state: string;
+export class PalAppUserFigurineTokenDoc extends UserFigurineTokenBaseDoc {
 
   /**
    * 小塑像资源
@@ -47,34 +34,12 @@ export class PalAppUserFigurineTokenDoc {
   figurineCard?: PalAppFigurineCard;
 
   /**
-   * 拥有者userId
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  owner: string;
-
-  /**
    * 接收时间
    */
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   obtainAt?: Date;
-
-  /**
-   * 转移目标用户 userId
-   */
-  @IsOptional()
-  @IsMongoId()
-  transferringTo?: string;
-
-  /**
-   * 在此时间后，拥有者可以取消转移
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  withdrawableAfter?: Date;
 
   /**
    * 在此时间后，可以转移

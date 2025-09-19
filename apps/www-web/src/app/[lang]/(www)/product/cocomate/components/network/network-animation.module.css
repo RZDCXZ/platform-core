@@ -1,0 +1,36 @@
+.svg {
+  transform-origin: top center;
+  transform-box: fill-box;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.play .svg {
+  animation: networkTextFull 1.6s linear forwards;
+  will-change: opacity, transform;
+}
+
+.final .svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 原始动画：
+   - 帧 1–11：opacity=1, scale=1（不变）
+   - 帧 12：opacity 跳到 0，同时 scale 跳到 0.9
+   - 帧 12–22：scale 0.9 -> 1 渐变
+   - 帧 12–32：opacity 0 -> 1 渐变 */
+@keyframes networkTextFull {
+  /* 帧 1–11：0%–34.374% */
+  0%, 34.374% { opacity: 1; transform: scale(1); }
+
+  /* 帧 12 起点：34.375% */
+  34.375% { opacity: 0; transform: scale(0.9); }
+
+  /* 帧 22 边界：68.75%（scale 回到 1）*/
+  68.75% { transform: scale(1); }
+
+  /* 帧 32：100%（opacity 回到 1）*/
+  100% { opacity: 1; transform: scale(1); }
+}
+

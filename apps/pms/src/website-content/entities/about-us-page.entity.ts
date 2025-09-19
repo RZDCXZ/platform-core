@@ -1,11 +1,13 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { IsOptional, IsString } from "class-validator";
 import { Document } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
+
+import { BaseWebsiteContentDoc } from "./website-content.entity";
 
 @Schema({ _id: false })
 export class AboutUsImageDoc {
@@ -30,7 +32,7 @@ export const AboutUsImageSchema = SchemaFactory.createForClass(AboutUsImageDoc);
 export class AboutUsImage extends AboutUsImageDoc {}
 
 @Schema()
-export class AboutUsPageDoc {
+export class AboutUsPageDoc extends BaseWebsiteContentDoc {
   /**
    * 配图
    */
@@ -38,11 +40,6 @@ export class AboutUsPageDoc {
   @Type(() => AboutUsImage)
   @Prop({ type: AboutUsImageSchema })
   image?: AboutUsImage;
-
-  @IsNotEmpty()
-  @IsString()
-  @Prop()
-  langCode: string;
 }
 export const AboutUsPageSchema = helper(
   SchemaFactory.createForClass(AboutUsPageDoc),

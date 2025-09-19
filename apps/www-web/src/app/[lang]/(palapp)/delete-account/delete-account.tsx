@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import React, { useState } from "react";
+import { useState } from "react";
 import { PalappLogin } from "src/components/palapp/login";
 
 import { DeleteComplete } from "./complete";
@@ -11,16 +11,10 @@ import type { LoginData } from "../actions";
 import type { Region } from "src/features/auth";
 
 interface DeleteAccountProps {
-  lang: string;
-  dict: any;
   regions: Region[];
 }
 
-export default function DeleteAccount({
-  lang,
-  dict,
-  regions,
-}: DeleteAccountProps) {
+export default function DeleteAccount({ regions }: DeleteAccountProps) {
   const [stage, setStage] = useState<"login" | "delete" | "complete">("login");
   const [token, setToken] = useState<string>("");
   const [key, setKey] = useState<string>("");
@@ -59,12 +53,7 @@ export default function DeleteAccount({
           src="/assets/logo.svg"
           width={110}
         />
-        <PalappLogin
-          dict={dict}
-          lang={lang}
-          onLogin={onLogin}
-          regions={regions}
-        />
+        <PalappLogin onLogin={onLogin} regions={regions} />
       </div>
     );
   }
@@ -72,7 +61,6 @@ export default function DeleteAccount({
   if (stage === "delete") {
     return (
       <DeleteMe
-        dict={dict}
         myInfo={myInfo}
         onDeleteMe={onDeleteMe}
         onLogout={onLogout}
@@ -83,6 +71,6 @@ export default function DeleteAccount({
   }
 
   if (stage === "complete") {
-    return <DeleteComplete dict={dict} />;
+    return <DeleteComplete />;
   }
 }

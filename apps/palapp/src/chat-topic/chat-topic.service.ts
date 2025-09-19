@@ -17,11 +17,15 @@ export type ListCharacterChatTopicResult = {
 export class ChatTopicService {
   async list(
     query: PalAppListChatTopicQuery,
+    scope: string,
   ): Promise<ListCharacterChatTopicResult> {
     const { characterId, ...rest } = query;
+    const scopes = characterId
+      ? [`CHARACTER:${characterId}`]
+      : [`USER_SCOPE:${scope}`];
     const accessPoliciesRes = await listAccessPolicy({
       query: {
-        scopes: [`CHARACTER:${characterId}`],
+        scopes,
         resourceType: "CHAT_TOPIC",
         populate: true,
         ...rest,

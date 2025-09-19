@@ -22,11 +22,12 @@ import {
 } from "./voice.events";
 
 const changeDto = (obj: CreateVoiceDto | UpdateVoiceDto | ListVoiceQuery) => {
-  const { ttsModelId, ttsModelIdBackupId, ...rest } = obj;
+  const { ttsModelId, ttsModelIdBackupId, labelIds, ...rest } = obj;
   return {
     ...rest,
     ...(ttsModelId && { ttsModel: ttsModelId }),
     ...(ttsModelIdBackupId && { ttsModelIdBackup: ttsModelIdBackupId }),
+    ...(labelIds && { labels: labelIds }),
   };
 };
 

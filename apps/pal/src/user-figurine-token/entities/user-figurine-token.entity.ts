@@ -1,13 +1,12 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
-import { IsValidUftStateString } from "@repo/shared-module/common/validate";
+import { UftState, UserFigurineTokenBaseDoc } from "@repo/shared-module/user-figurine-token/entities/user-figurine-token.entity";
 import { Type } from "class-transformer";
 import {
   IsDate,
   IsMongoId,
   IsNotEmpty,
   IsOptional,
-  IsString,
 } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
@@ -16,26 +15,9 @@ import { Figurine } from "src/figurine/entities/figurine.entity";
 import { FigurineCard } from "src/figurine-card/entities/figurine-card.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
-import { MongoBaseDoc, MongoEntity } from "src/mongo";
+import { MongoEntity } from "src/mongo";
 
-export enum UftState {
-  /**
-   * 通用
-   */
-  IDLE = "0.0.0",
-  /**
-   * 通用
-   */
-  PENDING = "0.0.10",
-  /**
-   * 转移中
-   */
-  TRANSFERRING = "0.0.20",
-  /**
-   * 开始转移
-   */
-  START_TRANSFERRING = "0.0.21",
-}
+export { UftState };
 
 @Schema()
 @SortFields([
@@ -44,24 +26,7 @@ export enum UftState {
   "transferUnlockAt",
   "startTransferAt",
 ])
-export class UserFigurineTokenDoc extends MongoBaseDoc {
-  /**
-   * 昵称
-   */
-  @IsOptional()
-  @IsString()
-  @Prop()
-  nickname?: string;
-
-  /**
-   * 状态
-   */
-  @IsNotEmpty()
-  @IsString()
-  @IsValidUftStateString()
-  @Prop({ default: UftState.PENDING })
-  state: string;
-
+export class UserFigurineTokenDoc extends UserFigurineTokenBaseDoc {
   /**
    * 小塑像资源ID
    */
@@ -87,14 +52,6 @@ export class UserFigurineTokenDoc extends MongoBaseDoc {
   figurineCard?: FigurineCard;
 
   /**
-   * 拥有者userId
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop()
-  owner: string;
-
-  /**
    * 接收时间
    */
   @IsNotEmpty()
@@ -104,14 +61,6 @@ export class UserFigurineTokenDoc extends MongoBaseDoc {
   obtainAt: Date;
 
   /**
-   * 转移目标用户 userId
-   */
-  @IsOptional()
-  @IsMongoId()
-  @Prop()
-  transferringTo?: string;
-
-  /**
    * 开始转移时间
    */
   @IsOptional()
@@ -119,15 +68,6 @@ export class UserFigurineTokenDoc extends MongoBaseDoc {
   @Type(() => Date)
   @Prop()
   startTransferAt?: Date;
-
-  /**
-   * 在此时间后，拥有者可以取消转移
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  @Prop()
-  withdrawableAfter?: Date;
 
   /**
    * 在此时间后，可以转移

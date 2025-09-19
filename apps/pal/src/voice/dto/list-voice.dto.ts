@@ -26,6 +26,7 @@ export class ListVoiceQuery extends IntersectionType(
     "ttsModelId",
     "ttsModelIdBackupId",
     "voicer",
+    "labelIds",
   ] as const),
   OmitType(QueryDto, ["_sort"]),
 ) {

@@ -20,13 +20,13 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { CreatePresetPromptDto } from "@repo/shared-module/preset-prompt/dto/create-preset-prompt.dto";
+import { ListPresetPromptQuery } from "@repo/shared-module/preset-prompt/dto/list-preset-prompt.dto";
+import { UpdatePresetPromptDto } from "@repo/shared-module/preset-prompt/dto/update-preset-prompt.dto";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
 
-import { CreatePresetPromptDto } from "./dto/create-preset-prompt.dto";
-import { ListPresetPromptQuery } from "./dto/list-preset-prompt.dto";
-import { UpdatePresetPromptDto } from "./dto/update-preset-prompt.dto";
 import { PresetPrompt } from "./entities/preset-prompt.entity";
 import { PresetPromptService } from "./preset-prompt.service";
 

@@ -18,6 +18,7 @@ import {
   Figurine,
   FigurineSchema,
 } from "src/figurine/entities/figurine.entity";
+import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { Tag, TagSchema, TagService } from "src/tag";
 import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 import { Voice, VoiceSchema, VoiceService } from "src/voice";
@@ -57,6 +58,7 @@ describe("TriggerService", () => {
   let tagModel: Model<Tag>;
   let figurineModel: Model<Figurine>;
   let chatTopicModel: Model<ChatTopic>;
+  let labelModel: Model<Label>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -79,6 +81,7 @@ describe("TriggerService", () => {
       ChatTopic.name,
       ChatTopicSchema,
     );
+    labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
 
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
@@ -116,6 +119,10 @@ describe("TriggerService", () => {
         {
           provide: getModelToken(ChatTopic.name),
           useValue: chatTopicModel,
+        },
+        {
+          provide: getModelToken(Label.name),
+          useValue: labelModel,
         },
       ],
     }).compile();

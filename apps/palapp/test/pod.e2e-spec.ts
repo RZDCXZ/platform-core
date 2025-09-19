@@ -758,7 +758,7 @@ describe("pod (e2e)", () => {
     const newAlias = "新别名";
     const updateAliasResp = await request(app.getHttpServer())
       .post(
-        `/virtual-devices/${ownerVirtualDevice.id}/pods/${pod.id}/members/${ownerMember.id}/@alias`,
+        `/virtual-devices/${ownerVirtualDevice.id}/pods/${pod.id}/members/@alias`,
       )
       .send({
         alias: newAlias,
@@ -769,20 +769,6 @@ describe("pod (e2e)", () => {
       .expect(200);
     const updatedMember = updateAliasResp.body;
     expect(updatedMember.alias).toBe(newAlias);
-
-    // 测试更新不存在的成员别名
-    const nonExistentMemberId = "507f1f77bcf86cd799439011";
-    await request(app.getHttpServer())
-      .post(
-        `/virtual-devices/${ownerVirtualDevice.id}/pods/${pod.id}/members/${nonExistentMemberId}/@alias`,
-      )
-      .send({
-        alias: "测试别名",
-      })
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept", "application/json")
-      .expect(404);
   });
 
   it("complete pod join workflow - no approval required", async () => {

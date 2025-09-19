@@ -13,6 +13,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
 export type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement>;
 
@@ -29,6 +30,7 @@ export function FormTextarea<T extends FieldValues>({
   control,
   label,
   description,
+  className,
   ...textareaProps
 }: FormControlledTextareaProps<T>) {
   return (
@@ -56,7 +58,7 @@ export function FormTextarea<T extends FieldValues>({
                 }
                 field.onBlur();
               }}
-              className="resize-vertical overflow-y-auto max-h-[calc(90vh-240px)]"
+              className={cn("resize-vertical overflow-y-auto max-h-[calc(90vh-240px)]", className)}
             />
           </FormControl>
           {description ? (

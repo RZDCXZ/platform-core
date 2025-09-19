@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { type TunedLLM } from "@/features/character";
+import type { Label } from "@/features/label";
 import type { PodcastWithAccessPolicy } from "@/features/podcast";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -20,6 +21,7 @@ interface HookProp {
   total: number;
   tunedLlms?: TunedLLM[];
   podcasts: PodcastWithAccessPolicy[];
+  labels?: Label[];
 }
 
 const useHook = ({
@@ -29,6 +31,7 @@ const useHook = ({
   total,
   tunedLlms,
   podcasts,
+  labels = [],
 }: HookProp) => {
   const searchParams = useSearchParams();
   const currentTab = searchParams.get("tab") || "base-info";
@@ -49,6 +52,7 @@ const useHook = ({
       title_like: "",
       description_like: "",
       tunedLLMId: "",
+      labelIds: [],
       openTime: {
         start: "",
         end: "",
@@ -69,6 +73,16 @@ const useHook = ({
         value: item.id,
       })) ?? [],
     [tunedLlms],
+  );
+
+  const labelOptions = useMemo(
+    () =>
+      labels.map((item) => ({
+        label: item.name,
+        value: item.id,
+        color: item.color,
+      })),
+    [labels],
   );
 
   const handleUpdate = async (
@@ -119,6 +133,7 @@ const useHook = ({
     total,
     podcasts,
     tunedLlmOptions,
+    labelOptions,
     currentTab,
     handleUpdate,
     handleDeletePodcast,

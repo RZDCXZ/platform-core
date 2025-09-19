@@ -1,4 +1,5 @@
 import { ShelfStatus } from "@/features/common/shelf";
+import { Label } from "@/features/label";
 
 import type {
   Gender,
@@ -55,6 +56,13 @@ export interface CharacterMediaAssets {
   background?: MediaAssets;
 }
 
+export interface CharacterPrompts {
+  hello?: string;
+  redeem?: string;
+  wakeUp?: string;
+  lowBattery?: string;
+}
+
 interface Character {
   type: CharacterType;
   gender?: Gender;
@@ -69,6 +77,7 @@ interface Character {
   parameter?: string;
   portraitPhotoUrl?: string;
   prompt?: string;
+  characterPrompts?: CharacterPrompts;
   story?: string;
   tags?: Tag[];
   tunedLLM?: TunedLLM;
@@ -82,6 +91,7 @@ interface Character {
   genderString?: string;
   triggerCount?: number;
   figurineCount?: number;
+  labels?: Label[];
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -120,6 +130,7 @@ interface ListCharactersQuery {
   keywords?: string;
   limit?: number;
   offset?: number;
+  labelIds?: string[];
 }
 
 interface CreateCharacterDto
@@ -138,8 +149,10 @@ interface CreateCharacterDto
   parameter?: string;
   portraitPhotoUrl?: string;
   prompt?: string;
+  characterPrompts?: CharacterPrompts;
   story?: string;
   displayOrder?: number;
+  labelIds?: string[];
 }
 
 interface UpdateCharacterDto extends Omit<CreateCharacterDto, "type" | "name"> {

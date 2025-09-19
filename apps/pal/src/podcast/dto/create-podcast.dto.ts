@@ -11,6 +11,7 @@ export class CreatePodcastDto extends PickType(PodcastDoc, [
   "settings",
   "prompt",
   "virtualDeviceCount",
+  "labels",
 ] as const) {
   @IsOptional()
   @IsMongoId()
@@ -26,4 +27,11 @@ export class CreatePodcastDto extends PickType(PodcastDoc, [
   @Expose({ name: "tunedLLMIdBackupId" })
   @ApiProperty({ name: "tunedLLMIdBackupId" })
   tunedLLMIdBackup?: string;
+
+  /**
+   * labels
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  labelIds?: string[];
 }

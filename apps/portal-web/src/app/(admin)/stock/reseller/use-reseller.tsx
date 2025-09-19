@@ -5,7 +5,9 @@ import { useState } from "react";
 import type { Reseller } from "@/features/reseller";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
+import { useToast } from "@/hooks/use-toast";
 
+import { updateResellerById } from "./action";
 import { searchResellerSchema } from "./schema";
 
 import type { SearchResellerSchemaType } from "./schema";
@@ -16,6 +18,7 @@ interface HookProp {
   pageSize: number;
   pageIndex: number;
   sorting?: string;
+  bu: string;
 }
 
 const useHook = ({
@@ -24,7 +27,9 @@ const useHook = ({
   pageIndex,
   sorting,
   total,
+  bu,
 }: HookProp) => {
+  const toaster = useToast();
   const [resellerToBeDelete, setResellerToBeDelete] = useState<Reseller>();
   const [resellerDetail, setResellerDetail] = useState<Reseller | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
@@ -53,16 +58,37 @@ const useHook = ({
     setResellerDetail(null);
     setShowDetailDialog(false);
   };
+
+  const handleUpdateReseller = async (
+    id: string,
+    columnId: string,
+    value: unknown,
+  ) => {
+    try {
+      const response = await updateResellerById(id, {
+        [columnId]: value,
+      });
+      if (response.success) {
+        toaster.success("经销商更新成功");
+      } else {
+        toaster.error(response.message || "经销商更新失败");
+      }
+    } catch {
+      toaster.error("更新失败，请重试");
+    }
+  };
   return {
     ...searchList,
     resellers,
     total,
+    bu,
     resellerToBeDelete,
     showDeleteResellerConfirmation,
     showResellerDetail,
     resellerDetail,
     showDetailDialog,
     hideResellerDetail,
+    handleUpdateReseller,
   };
 };
 

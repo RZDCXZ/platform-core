@@ -1,22 +1,28 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/time";
-import { Eye, PenLine, Trash2 } from "lucide-react";
+import { Eye, Trash2 } from "lucide-react";
 
 import {
   createColumnHelper,
+  EditableCellInput,
   TableAction,
   TableActions,
 } from "@/components/data-table";
 import type { Reseller } from "@/features/reseller";
 import { permissions, routes } from "@/lib/route";
 
+import { editResellerSchema } from "./schema";
 import { useReseller } from "./use-reseller";
 
 const columnHelper = createColumnHelper<Reseller>();
 
 export const useResellerColumns = () => {
-  const { showDeleteResellerConfirmation, showResellerDetail } = useReseller();
+  const {
+    showDeleteResellerConfirmation,
+    showResellerDetail,
+    handleUpdateReseller,
+  } = useReseller();
 
   return [
     columnHelper.accessor("name", {
@@ -25,6 +31,44 @@ export const useResellerColumns = () => {
       meta: {
         fixed: "left",
       },
+      cell: ({ cell, row, table }) => (
+        <EditableCellInput
+          columnId="name"
+          rowIndex={row.index}
+          schema={editResellerSchema.shape.name}
+          table={table}
+          updateField={({ columnId, value }) =>
+            handleUpdateReseller(row.original.id, columnId, value)
+          }
+          value={cell.getValue()}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
+        />
+      ),
+    }),
+    columnHelper.accessor("description", {
+      header: "描述",
+      maxSize: 480,
+      cell: ({ cell, row, table }) => (
+        <EditableCellInput
+          columnId="description"
+          rowIndex={row.index}
+          schema={editResellerSchema.shape.description}
+          table={table}
+          updateField={({ columnId, value }) =>
+            handleUpdateReseller(row.original.id, columnId, value)
+          }
+          value={cell.getValue() || ""}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
+        />
+      ),
     }),
     columnHelper.accessor("lastOutboundQty", {
       header: "最近出库数量",
@@ -48,13 +92,6 @@ export const useResellerColumns = () => {
       },
       cell: ({ row }) => {
         const actions: TableAction<Reseller>[] = [
-          {
-            type: "link",
-            label: "编辑",
-            icon: PenLine,
-            href: routes.apps.stock.reseller.edit.path(row.original.id),
-            permissions: routes.apps.stock.reseller.edit.permissions,
-          },
           {
             type: "button",
             label: "详细信息",

@@ -1,13 +1,17 @@
 import { isArray } from "lodash";
 import { type Metadata } from "next";
 
+import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
 import { PageTitle } from "@/components/page-title";
 import type { listPodcastQuery } from "@/features/podcast";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { type SearchParamsType } from "@/types/search";
 
-import { listAllTunedLlm, listPodcastsWithAccessPolicies } from "./action";
+import {
+  listAllTunedLlm,
+  listPodcastsWithAccessPolicies,
+} from "./action";
 import { PodcastSearchBar } from "./podcast-search";
 import { PodcastTable } from "./podcast-table";
 import { PodcastProvider } from "./use-podcast";
@@ -54,6 +58,7 @@ export default async function PodcastPage(props: {
     toQuery(searchParams),
   );
   const tunedLlms = (await listAllTunedLlm({})).data ?? [];
+  const labels = (await listLabelsAction({sort: "-createAt"})).data ?? [];
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -72,13 +77,18 @@ export default async function PodcastPage(props: {
 
       <PodcastProvider
         podcasts={podcastRes.data?.result ?? []}
-        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+        pageIndex={
+          searchParams.pageIndex ? Number(searchParams.pageIndex) : 0
+        }
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
         sorting={
-          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
+          isArray(searchParams.sort)
+            ? searchParams.sort[0]
+            : searchParams.sort
         }
         total={podcastRes.data?.total || 0}
         tunedLlms={tunedLlms}
+        labels={labels}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <PodcastSearchBar />

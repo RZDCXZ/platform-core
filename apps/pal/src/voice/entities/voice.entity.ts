@@ -1,13 +1,15 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
 import { VoiceBaseDoc } from "@repo/shared-module/voice/entities/voice.entity";
-import { IsMongoId, IsOptional } from "class-validator";
-import { Document } from "mongoose";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
+import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 import { TtsModel } from "src/tts-model";
+
+import { Label } from "../../label/entities/label.entity";
 
 @Schema()
 export class VoiceDoc extends VoiceBaseDoc {
@@ -33,6 +35,21 @@ export class VoiceDoc extends VoiceBaseDoc {
     autopopulate: true,
   })
   ttsModelIdBackup?: TtsModel;
+  /**
+   * label
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  @Prop({
+    type: [
+      {
+        type: SchemaTypes.ObjectId,
+        ref: Label.name,
+        autopopulate: true,
+      },
+    ],
+  })
+  labels?: Label[];
 }
 
 export const VoiceSchema = helper(SchemaFactory.createForClass(VoiceDoc));

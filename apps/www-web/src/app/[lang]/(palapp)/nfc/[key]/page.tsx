@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 export default async function NFCPage(props: NFCPageProps) {
   const params = await props.params;
 
-  const { lang, key } = params;
+  const { key } = params;
 
   const res = await getTrigger(key);
   if (!res?.data.websiteSettings) {
@@ -77,15 +77,14 @@ export default async function NFCPage(props: NFCPageProps) {
       <AudioProvider>
         <div className="flex h-full w-full min-w-[320px] flex-col items-center gap-10 overflow-y-auto">
           <NFCHeader />
-          <div className="pt-18 pb-42 flex w-full flex-1 items-center justify-center">
+          <div className="[@media(min-aspect-ratio:430/816)]:pb-32 pt-18 pb-38 flex w-full flex-1 items-center justify-center">
             <NFCContent
               character={character}
               signature={signature}
               audioUrl={audioUrl}
-              lang={lang}
             />
           </div>
-          <NFCFooter lang={lang} buyLink={buyLink} />
+          <NFCFooter buyLink={buyLink} />
         </div>
       </AudioProvider>
     </div>
