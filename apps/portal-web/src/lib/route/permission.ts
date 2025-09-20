@@ -180,6 +180,15 @@ export const permissions = {
       edit: "owc:document:edit",
     },
   },
+  // 曲库
+  mm: {
+    audioTrack: {
+      view: "mm:audioTrack:view",
+      edit: "mm:audioTrack:edit",
+      create: "mm:audioTrack:create",
+      delete: "mm:audioTrack:delete",
+    },
+  }
 };
 
 // 定义权限所需的角色
@@ -424,6 +433,16 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.owc:viewer",
   ],
   [permissions.owc.support.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+
+  // 曲库
+  [permissions.mm.audioTrack.view]: [
+    "pt:hvv.mm:admin",
+    "pt:hvv.mm:editor",
+    "pt:hvv.mm:viewer",
+  ],
+  [permissions.mm.audioTrack.edit]: ["pt:hvv.mm:admin", "pt:hvv.mm:editor"],
+  [permissions.mm.audioTrack.create]: ["pt:hvv.mm:admin"],
+  [permissions.mm.audioTrack.delete]: ["pt:hvv.mm:admin"],
 };
 
 // 工具函数：根据角色列表获取权限列表

@@ -580,6 +580,19 @@ export const routes = {
         permissions: [permissions.owc.document.view],
       },
     },
+    // 曲库
+    mm: {
+      index: {
+        path: "/owc/audio-track",
+        permissions: [permissions.mm.audioTrack.view],
+      },
+      audioTrack: {
+        index: {
+          path: "/mm/audio-track",
+          permissions: [permissions.mm.audioTrack.view],
+        },
+      },
+    },
   },
 };
 
