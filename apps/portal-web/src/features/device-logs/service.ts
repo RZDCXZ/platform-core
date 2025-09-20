@@ -48,7 +48,7 @@ export async function listDeviceLogsByTimeline(
     if (userIds.length > 0) {
       const userResponse = await listUsers({
         id: userIds,
-        limit: 1000, // 获取所有相关用户
+        limit: userIds.length,
       });
       users = userResponse.result;
       // 创建用户映射便于查找
@@ -62,7 +62,7 @@ export async function listDeviceLogsByTimeline(
     if (gearIds.length > 0) {
       const gears = await listProjectGears(`key:${settings.aiot.project.key}`, {
         id: gearIds,
-        limit: 1000,
+        limit: gearIds.length,
       });
       gearSnMap = new Map(gears.map((gear) => [gear.id, gear.sn]));
     }
