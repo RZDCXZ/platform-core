@@ -63,6 +63,7 @@ import { cookUserFigurineTokens } from "./pal/user-figurine-token";
 import { cookVirtualDevices } from "./pal/virtual-device";
 import { cookCharacters } from "./pal/character/character";
 import { cookLabels } from "./pal/label";
+import { cookAudioTracks } from "./pal/audio-track";
 
 type PalUserWithToken = PalUser & {
   token?: string;
@@ -366,6 +367,11 @@ export const taskList: TaskType[] = [
     id: "init-digital-content-draft",
     name: "初始化数字内容评审",
     handle: cookDigitalContentDraft,
+  },
+  {
+    id: "init-audio-tracks",
+    name: "初始化曲库",
+    handle: cookAudioTracks,
   },
   {
     id: "init-portal-website-config",
