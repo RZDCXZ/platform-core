@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { IntersectionType } from "@nestjs/swagger";
+import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import { IsArray, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 import { Document } from "mongoose";
@@ -36,8 +36,12 @@ export class DeviceSellerDoc {
   @IsOptional()
   @IsArray()
   @IsEnum(LicenseType, { each: true })
+  @ApiProperty({
+    enum: LicenseType,
+    isArray: true,
+  })
   @Prop({ default: [] })
-  licenseType?: LicenseType[];
+  licenseType?: string[];
 }
 
 export const DeviceSellerSchema = helper(

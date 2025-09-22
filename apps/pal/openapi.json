@@ -1,5 +1,5 @@
 {
-  "hash": "aa5cf8daebea7b12bc43c7a9bbfbfbb7868d3b098318ba47fec91ae0c268245d",
+  "hash": "452c0de567379426e37b4548f99e1e6445e491bb59bbd5bc4a2b77668fa6b857",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -3274,6 +3274,454 @@
         },
         "tags": [
           "users"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/audio-tracks": {
+      "post": {
+        "operationId": "createAudioTrack",
+        "summary": "",
+        "description": "Create audioTrack",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAudioTrackDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The audioTrack has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioTrack"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "audio-tracks"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listAudioTracks",
+        "summary": "",
+        "description": "List audioTracks",
+        "parameters": [
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "description": "歌曲标题模糊搜索",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "artist_like",
+            "required": false,
+            "in": "query",
+            "description": "作者模糊搜索",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "歌曲标题",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "description",
+            "required": false,
+            "in": "query",
+            "description": "歌曲描述",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "artist",
+            "required": false,
+            "in": "query",
+            "description": "作者",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "genre",
+            "required": false,
+            "in": "query",
+            "description": "风格",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "albumName",
+            "required": false,
+            "in": "query",
+            "description": "专辑名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags",
+            "required": false,
+            "in": "query",
+            "description": "标签",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of audioTrack.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AudioTrack"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "audio-tracks"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/audio-tracks/@suggestTags": {
+      "get": {
+        "operationId": "suggestTags",
+        "summary": "",
+        "description": "Get suggested tags",
+        "parameters": [
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get suggested tags list.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "audio-tracks"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/audio-tracks/{audioTrackId}": {
+      "get": {
+        "operationId": "getAudioTrack",
+        "summary": "",
+        "description": "Find audioTrack by id",
+        "parameters": [
+          {
+            "name": "audioTrackId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The audioTrack with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioTrack"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "audio-tracks"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateAudioTrack",
+        "summary": "",
+        "description": "Update audioTrack",
+        "parameters": [
+          {
+            "name": "audioTrackId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAudioTrackDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The audioTrack updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioTrack"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "audio-tracks"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteAudioTrack",
+        "summary": "",
+        "description": "Delete audioTrack",
+        "parameters": [
+          {
+            "name": "audioTrackId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "audio-tracks"
         ],
         "security": [
           {
@@ -21889,6 +22337,193 @@
           "name": {
             "type": "string",
             "description": "姓名"
+          }
+        }
+      },
+      "CreateAudioTrackDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "歌曲标题"
+          },
+          "url": {
+            "type": "string",
+            "description": "存储地址"
+          },
+          "description": {
+            "type": "string",
+            "description": "歌曲描述"
+          },
+          "artist": {
+            "type": "string",
+            "description": "作者"
+          },
+          "lyrics": {
+            "type": "string",
+            "description": "歌词"
+          },
+          "genre": {
+            "type": "string",
+            "description": "风格"
+          },
+          "coverUrl": {
+            "type": "string",
+            "description": "封面图片URL"
+          },
+          "publishTime": {
+            "type": "string",
+            "description": "发布时间"
+          },
+          "albumName": {
+            "type": "string",
+            "description": "专辑名称"
+          },
+          "durationMillisec": {
+            "type": "number",
+            "description": "歌曲时长（毫秒）"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "url"
+        ]
+      },
+      "AudioTrack": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "title": {
+            "type": "string",
+            "description": "歌曲标题"
+          },
+          "url": {
+            "type": "string",
+            "description": "存储地址"
+          },
+          "description": {
+            "type": "string",
+            "description": "歌曲描述"
+          },
+          "artist": {
+            "type": "string",
+            "description": "作者"
+          },
+          "lyrics": {
+            "type": "string",
+            "description": "歌词"
+          },
+          "genre": {
+            "type": "string",
+            "description": "风格"
+          },
+          "coverUrl": {
+            "type": "string",
+            "description": "封面图片URL"
+          },
+          "publishTime": {
+            "type": "string",
+            "description": "发布时间"
+          },
+          "albumName": {
+            "type": "string",
+            "description": "专辑名称"
+          },
+          "durationMillisec": {
+            "type": "number",
+            "description": "歌曲时长（毫秒）"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "url"
+        ]
+      },
+      "UpdateAudioTrackDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "歌曲标题"
+          },
+          "url": {
+            "type": "string",
+            "description": "存储地址"
+          },
+          "description": {
+            "type": "string",
+            "description": "歌曲描述"
+          },
+          "artist": {
+            "type": "string",
+            "description": "作者"
+          },
+          "lyrics": {
+            "type": "string",
+            "description": "歌词"
+          },
+          "genre": {
+            "type": "string",
+            "description": "风格"
+          },
+          "coverUrl": {
+            "type": "string",
+            "description": "封面图片URL"
+          },
+          "publishTime": {
+            "type": "string",
+            "description": "发布时间"
+          },
+          "albumName": {
+            "type": "string",
+            "description": "专辑名称"
+          },
+          "durationMillisec": {
+            "type": "number",
+            "description": "歌曲时长（毫秒）"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },

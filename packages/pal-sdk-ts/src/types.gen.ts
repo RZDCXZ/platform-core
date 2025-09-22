@@ -293,6 +293,73 @@ export type Asset = {
     settings?: string;
 };
 
+export type AudioTrack = {
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 歌曲标题
+     */
+    title: string;
+    /**
+     * 存储地址
+     */
+    url: string;
+    /**
+     * 歌曲描述
+     */
+    description?: string;
+    /**
+     * 作者
+     */
+    artist?: string;
+    /**
+     * 歌词
+     */
+    lyrics?: string;
+    /**
+     * 风格
+     */
+    genre?: string;
+    /**
+     * 封面图片URL
+     */
+    coverUrl?: string;
+    /**
+     * 发布时间
+     */
+    publishTime?: string;
+    /**
+     * 专辑名称
+     */
+    albumName?: string;
+    /**
+     * 歌曲时长（毫秒）
+     */
+    durationMillisec?: number;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+};
+
 export type BindDeviceDto = {
     /**
      * gear eid
@@ -819,6 +886,53 @@ export type CreateAchievementTypeDto = {
      * 展示顺序
      */
     displayOrder?: number;
+};
+
+export type CreateAudioTrackDto = {
+    /**
+     * 歌曲标题
+     */
+    title: string;
+    /**
+     * 存储地址
+     */
+    url: string;
+    /**
+     * 歌曲描述
+     */
+    description?: string;
+    /**
+     * 作者
+     */
+    artist?: string;
+    /**
+     * 歌词
+     */
+    lyrics?: string;
+    /**
+     * 风格
+     */
+    genre?: string;
+    /**
+     * 封面图片URL
+     */
+    coverUrl?: string;
+    /**
+     * 发布时间
+     */
+    publishTime?: string;
+    /**
+     * 专辑名称
+     */
+    albumName?: string;
+    /**
+     * 歌曲时长（毫秒）
+     */
+    durationMillisec?: number;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
 };
 
 export type CreateCampaignDto = {
@@ -4351,6 +4465,53 @@ export type UpdateAchievementTypeDto = {
     displayOrder?: number;
 };
 
+export type UpdateAudioTrackDto = {
+    /**
+     * 歌曲标题
+     */
+    title?: string;
+    /**
+     * 存储地址
+     */
+    url?: string;
+    /**
+     * 歌曲描述
+     */
+    description?: string;
+    /**
+     * 作者
+     */
+    artist?: string;
+    /**
+     * 歌词
+     */
+    lyrics?: string;
+    /**
+     * 风格
+     */
+    genre?: string;
+    /**
+     * 封面图片URL
+     */
+    coverUrl?: string;
+    /**
+     * 发布时间
+     */
+    publishTime?: string;
+    /**
+     * 专辑名称
+     */
+    albumName?: string;
+    /**
+     * 歌曲时长（毫秒）
+     */
+    durationMillisec?: number;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+};
+
 export type UpdateCampaignDto = {
     gtmLabels?: Array<(string)>;
     /**
@@ -6990,6 +7151,159 @@ export type DeleteUserData = {
 export type DeleteUserResponse = (void);
 
 export type DeleteUserError = unknown;
+
+export type CreateAudioTrackData = {
+    body: CreateAudioTrackDto;
+};
+
+export type CreateAudioTrackResponse = (AudioTrack);
+
+export type CreateAudioTrackError = unknown;
+
+export type ListAudioTracksData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 专辑名称
+         */
+        albumName?: string;
+        /**
+         * 作者
+         */
+        artist?: string;
+        /**
+         * 作者模糊搜索
+         */
+        artist_like?: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 歌曲描述
+         */
+        description?: string;
+        /**
+         * 风格
+         */
+        genre?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 标签
+         */
+        tags?: Array<(string)>;
+        /**
+         * 歌曲标题
+         */
+        title?: string;
+        /**
+         * 歌曲标题模糊搜索
+         */
+        title_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListAudioTracksResponse = (Array<AudioTrack>);
+
+export type ListAudioTracksError = unknown;
+
+export type SuggestTagsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+    };
+};
+
+export type SuggestTagsResponse = (Array<(string)>);
+
+export type SuggestTagsError = unknown;
+
+export type GetAudioTrackData = {
+    path: {
+        audioTrackId: string;
+    };
+};
+
+export type GetAudioTrackResponse = (AudioTrack);
+
+export type GetAudioTrackError = unknown;
+
+export type UpdateAudioTrackData = {
+    body: UpdateAudioTrackDto;
+    path: {
+        audioTrackId: string;
+    };
+};
+
+export type UpdateAudioTrackResponse = (AudioTrack);
+
+export type UpdateAudioTrackError = unknown;
+
+export type DeleteAudioTrackData = {
+    path: {
+        audioTrackId: string;
+    };
+};
+
+export type DeleteAudioTrackResponse = (void);
+
+export type DeleteAudioTrackError = unknown;
 
 export type CreateCharacterData = {
     body: CreateCharacterDto;
@@ -12658,6 +12972,48 @@ export type UpdateUserResponseTransformer = (data: any) => Promise<UpdateUserRes
 
 export const UpdateUserResponseTransformer: UpdateUserResponseTransformer = async (data) => {
     PalUserModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateAudioTrackResponseTransformer = (data: any) => Promise<CreateAudioTrackResponse>;
+
+export type AudioTrackModelResponseTransformer = (data: any) => AudioTrack;
+
+export const AudioTrackModelResponseTransformer: AudioTrackModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateAudioTrackResponseTransformer: CreateAudioTrackResponseTransformer = async (data) => {
+    AudioTrackModelResponseTransformer(data);
+    return data;
+};
+
+export type ListAudioTracksResponseTransformer = (data: any) => Promise<ListAudioTracksResponse>;
+
+export const ListAudioTracksResponseTransformer: ListAudioTracksResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(AudioTrackModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetAudioTrackResponseTransformer = (data: any) => Promise<GetAudioTrackResponse>;
+
+export const GetAudioTrackResponseTransformer: GetAudioTrackResponseTransformer = async (data) => {
+    AudioTrackModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateAudioTrackResponseTransformer = (data: any) => Promise<UpdateAudioTrackResponse>;
+
+export const UpdateAudioTrackResponseTransformer: UpdateAudioTrackResponseTransformer = async (data) => {
+    AudioTrackModelResponseTransformer(data);
     return data;
 };
 

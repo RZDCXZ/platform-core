@@ -1,5 +1,5 @@
 {
-  "hash": "cb023fd3a6c3e2d55256dee55237dce7bdc11774bc64e7ff97fa3b6e9bb57aa9",
+  "hash": "f28beb7985807f08289ead3dfab332ea51cbcb1b903b7983d4ff2c5bb551dfdf",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -8788,6 +8788,15 @@
       "DeviceSeller": {
         "type": "object",
         "properties": {
+          "licenseType": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "MIIT"
+              ]
+            }
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -8817,12 +8826,6 @@
           "sellerNo": {
             "type": "number",
             "description": "销售渠道编号"
-          },
-          "licenseType": {
-            "type": "string",
-            "enum": [
-              "MIIT"
-            ]
           }
         },
         "required": [
@@ -9061,15 +9064,18 @@
       "CreateDeviceSellerDto": {
         "type": "object",
         "properties": {
+          "licenseType": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "MIIT"
+              ]
+            }
+          },
           "sellerName": {
             "type": "string",
             "description": "销售渠道名称"
-          },
-          "licenseType": {
-            "type": "string",
-            "enum": [
-              "MIIT"
-            ]
           }
         },
         "required": [
@@ -9079,15 +9085,18 @@
       "UpdateDeviceSellerDto": {
         "type": "object",
         "properties": {
+          "licenseType": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "MIIT"
+              ]
+            }
+          },
           "sellerName": {
             "type": "string",
             "description": "销售渠道名称"
-          },
-          "licenseType": {
-            "type": "string",
-            "enum": [
-              "MIIT"
-            ]
           }
         }
       },

@@ -17,6 +17,7 @@ import { AchievementModule } from "./achievement";
 import { AchievementProgressModule } from "./achievement-progress/achievement-progress.module";
 import { AchievementTypeModule } from "./achievement-type";
 import { AiotClientModule } from "./aiot-client";
+import { AudioTrackModule } from "./audio-track";
 import { AuthModule } from "./auth";
 import { AuthClientModule } from "./auth-client";
 import { CampaignModule } from "./campaign";
@@ -86,6 +87,7 @@ import { VoiceModule } from "./voice";
     AchievementTypeModule,
     AchievementModule,
     AchievementProgressModule,
+    AudioTrackModule,
     AuthModule,
     AiotClientModule,
     AuthClientModule,
