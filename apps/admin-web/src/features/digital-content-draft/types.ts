@@ -1,7 +1,7 @@
 /**
  * 状态
  */
-export type DigitalContentDraftStatus = 'PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED';
+export type DigitalContentDraftStatus = 'PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED' | 'STORED';
 /**
  * 类型
  */
