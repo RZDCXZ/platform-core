@@ -68,6 +68,7 @@ export const useWdtWarehouseColumns = () => {
     columnHelper.accessor("name", {
       header: "仓库名",
       maxSize: 480,
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="name"
@@ -87,6 +88,7 @@ export const useWdtWarehouseColumns = () => {
     columnHelper.accessor("type", {
       header: "仓库属性",
       size: 120,
+      meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellCombobox
           columnId="type"

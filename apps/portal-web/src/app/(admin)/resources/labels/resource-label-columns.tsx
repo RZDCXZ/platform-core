@@ -90,6 +90,7 @@ export const useResourceLabelColumns = () => {
     columnHelper.accessor("name", {
       header: "标签名",
       maxSize: 480,
+      meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="name"
@@ -108,6 +109,7 @@ export const useResourceLabelColumns = () => {
     }),
     columnHelper.accessor("key", {
       header: "标签key",
+      meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="key"
@@ -128,6 +130,7 @@ export const useResourceLabelColumns = () => {
     columnHelper.accessor("description", {
       header: "标签描述",
       maxSize: 480,
+      meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="description"

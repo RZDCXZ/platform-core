@@ -53,6 +53,7 @@ export const useProductColumns = () => {
       maxSize: 480,
       meta: {
         fixed: "left",
+        inlineEditing: true,
       },
       cell: ({ row, table }) => (
         <EditableCellInput
@@ -76,6 +77,7 @@ export const useProductColumns = () => {
     }),
     columnHelper.accessor("model", {
       header: "产品代号",
+      meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="model"
@@ -94,6 +96,7 @@ export const useProductColumns = () => {
     }),
     columnHelper.accessor("sku", {
       header: "SKU",
+      meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="sku"
@@ -112,6 +115,7 @@ export const useProductColumns = () => {
     }),
     columnHelper.accessor("barcode", {
       header: "条码",
+      meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="barcode"
@@ -169,6 +173,7 @@ export const useProductColumns = () => {
     columnHelper.accessor("capatibilities", {
       header: "功能列表",
       size: 320,
+      meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellCombobox
           columnId="capatibilities"
@@ -190,6 +195,7 @@ export const useProductColumns = () => {
     }),
     columnHelper.accessor("guaranteeDays", {
       header: "保修天数",
+      meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellInput
           columnId="guaranteeDays"

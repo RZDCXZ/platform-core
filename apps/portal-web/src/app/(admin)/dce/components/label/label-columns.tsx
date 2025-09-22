@@ -32,6 +32,7 @@ export const useLabelColumns = () => {
         id: "name",
         header: "Label名",
         maxSize: 184,
+        meta: { inlineEditing: true },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="name"
@@ -54,6 +55,7 @@ export const useLabelColumns = () => {
       columnHelper.accessor("description", {
         id: "description",
         header: "描述",
+        meta: { inlineEditing: true },
         maxSize: 190,
         cell: ({ cell, row, table }) => (
           <EditableCellInput

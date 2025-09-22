@@ -64,6 +64,7 @@ export const useStoreColumns = () => {
     columnHelper.accessor("name", {
       header: "店铺名",
       maxSize: 480,
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="name"
@@ -83,6 +84,7 @@ export const useStoreColumns = () => {
     columnHelper.accessor("reseller", {
       header: "经销商",
       size: 480,
+      meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellCombobox
           columnId="reseller"
@@ -102,6 +104,7 @@ export const useStoreColumns = () => {
     columnHelper.accessor("outboundType", {
       header: "销售类型",
       size: 120,
+      meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellCombobox
           columnId="outboundType"

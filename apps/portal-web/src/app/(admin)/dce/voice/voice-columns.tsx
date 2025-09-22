@@ -43,7 +43,7 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("name", {
         id: "name",
         header: "声音名称",
-        meta: { fixed: "left", tabs: ["base-info", "tech-info"] },
+        meta: { fixed: "left", tabs: ["base-info", "tech-info"], inlineEditing: true },
         maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
@@ -66,7 +66,7 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("voicer", {
         id: "voicer",
         header: "声音作者",
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
@@ -121,7 +121,7 @@ export const useVoiceColumns = () => {
         id: "labels",
         header: "Label",
         size: 400,
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="labelIds"
@@ -175,7 +175,7 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("showcase", {
         id: "showcase",
         header: "演示文本",
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ row, getValue, table }) => (
           <EditableCellTextarea
             columnId="showcase"
@@ -230,7 +230,7 @@ export const useVoiceColumns = () => {
         header: "声音模型",
         minSize: 400,
         maxSize: 400,
-        meta: { tabs: ["tech-info"] },
+        meta: { tabs: ["tech-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="ttsModelId"

@@ -63,6 +63,7 @@ declare module "@tanstack/react-table" {
     fixed?: "left" | "right" | boolean;
     tabs?: string[];
     ellipsis?: boolean; // 是否启用文本省略，默认 false
+    inlineEditing?: boolean; // 是否为行内编辑列，用于调整表头对齐
   }
 }
 
@@ -579,13 +580,18 @@ function ControlledDataTable({
                         table.getHeaderGroups(),
                       );
 
+                      // 检查当前列是否包含行内编辑组件
+                      const hasInlineEditing =
+                        header.column.columnDef.meta?.inlineEditing || false;
                       return (
                         <TableHead
                           ref={(el) => {
                             headerRefs.current[headerIndex] = el;
                           }}
                           key={header.id}
-                          className={cn("relative p-4", {
+                          className={cn("relative", {
+                            "p-4": !hasInlineEditing,
+                            "pl-7": hasInlineEditing,
                             "[&::after]:pointer-events-none [&::after]:absolute [&::after]:-right-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":
                               isFixed === "left" || isFixed === true,
                             "[&::after]:pointer-events-none [&::after]:absolute [&::after]:-left-[8px] [&::after]:bottom-0 [&::after]:top-0 [&::after]:w-[8px] [&::after]:opacity-0 [&::after]:shadow-[inset_-8px_0_6px_-4px_rgba(0,0,0,0.06)] [&::after]:transition-opacity [&::after]:duration-200 [&::after]:content-['']":

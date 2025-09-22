@@ -30,6 +30,7 @@ export const useResellerColumns = () => {
       maxSize: 480,
       meta: {
         fixed: "left",
+        inlineEditing: true,
       },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
@@ -52,6 +53,7 @@ export const useResellerColumns = () => {
     columnHelper.accessor("description", {
       header: "描述",
       maxSize: 480,
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="description"

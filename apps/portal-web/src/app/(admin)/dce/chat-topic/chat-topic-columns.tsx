@@ -49,6 +49,7 @@ export const useChatTopicColumns = () => {
         meta: {
           fixed: "left",
           tabs: ["base-info", "tech-info", "trigger-info"],
+          inlineEditing: true,
         },
         maxSize: 480,
         cell: ({ cell, row, table }) => (
@@ -73,7 +74,7 @@ export const useChatTopicColumns = () => {
         id: "subtitle",
         header: "副标题",
         maxSize: 480,
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="subtitle"
@@ -227,7 +228,7 @@ export const useChatTopicColumns = () => {
         id: "labels",
         header: "Label",
         size: 400,
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="labelIds"
@@ -301,7 +302,7 @@ export const useChatTopicColumns = () => {
         header: "预训练大模型",
         minSize: 400,
         maxSize: 400,
-        meta: { tabs: ["tech-info"] },
+        meta: { tabs: ["tech-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="tunedLLMId"

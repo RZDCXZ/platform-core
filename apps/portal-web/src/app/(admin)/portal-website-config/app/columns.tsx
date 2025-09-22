@@ -31,6 +31,7 @@ export const usePortalAppEditColumns = () => {
       maxSize: 480,
       meta: {
         fixed: "left",
+        inlineEditing: true,
       },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
@@ -78,6 +79,7 @@ export const usePortalAppEditColumns = () => {
     columnHelper.accessor("appId", {
       header: "APP ID",
       maxSize: 480,
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="appId"
@@ -97,6 +99,7 @@ export const usePortalAppEditColumns = () => {
     columnHelper.accessor("notes", {
       header: "备注",
       maxSize: 480,
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="notes"
@@ -116,6 +119,7 @@ export const usePortalAppEditColumns = () => {
     columnHelper.accessor("runParams", {
       header: "APP Run Params",
       maxSize: 480,
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="runParams"
@@ -134,6 +138,7 @@ export const usePortalAppEditColumns = () => {
     }),
     columnHelper.accessor("appPermId", {
       header: "APP Permission ID",
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="appPermId"

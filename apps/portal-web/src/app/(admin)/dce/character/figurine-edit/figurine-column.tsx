@@ -31,6 +31,7 @@ export const getFigurineEditColumns = ({
   columnHelper.accessor("name", {
     header: "小塑像名称",
     size: 160,
+    meta: { inlineEditing: true },
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
