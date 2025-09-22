@@ -163,7 +163,9 @@ const useHook = ({
       const updatePayload =
         columnId === "_batch"
           ? (value as Record<string, unknown>)
-          : { [columnId]: value };
+          : columnId === "tunedLLMIdBackupId" && value === ""
+            ? { [columnId]: null }
+            : { [columnId]: value };
       const response = await updateCharacterAction(characterId, updatePayload);
       if (response.success) {
         toaster.success("角色列表更新成功");

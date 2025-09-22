@@ -58,7 +58,13 @@ export const useCharacterColumns = () => {
         header: "角色名称",
         meta: {
           fixed: "left",
-          tabs: ["base-info", "tech-info", "trigger-info", "figurine-info", "config-info"],
+          tabs: [
+            "base-info",
+            "tech-info",
+            "trigger-info",
+            "figurine-info",
+            "config-info",
+          ],
           inlineEditing: true,
         },
         maxSize: 480,
@@ -210,7 +216,7 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("type", {
         id: "type",
         header: "角色类型",
-        meta: { tabs: ["base-info"], inlineEditing: true, },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="type"
@@ -589,6 +595,35 @@ export const useCharacterColumns = () => {
           />
         ),
       }),
+      columnHelper.accessor("tunedLLMIdBackup.name", {
+        id: "tuned-llm-backup",
+        header: "备用模型",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="tunedLLMIdBackupId"
+            dataFieldName="tunedLLMIdBackup"
+            editorProps={{
+              options: tunedLlmOptions,
+              allowClear: true,
+              classNames: "w-full text-sm",
+              searchAble: true,
+            }}
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.tunedLLMIdBackupId}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacter(row.original.id, columnId, value)
+            }
+            valueTransformForTable={(value: unknown) =>
+              value ? { id: value } : null
+            }
+            value={row.original.tunedLLMIdBackup?.id}
+          />
+        ),
+      }),
       columnHelper.accessor("triggerCount", {
         id: "trigger-count",
         header: "触发器总数",
@@ -628,7 +663,7 @@ export const useCharacterColumns = () => {
                 value,
               )
             }
-            value={row.original.shelfToScopes.map(item => item.value) || []}
+            value={row.original.shelfToScopes.map((item) => item.value) || []}
             valueTransformForTable={(val: unknown) => {
               if (Array.isArray(val)) {
                 return val.map((val: unknown) => ({
@@ -669,7 +704,7 @@ export const useCharacterColumns = () => {
               )
             }
             value={
-              row.original.shelfToDeviceSeries.map(item => item.value) || []
+              row.original.shelfToDeviceSeries.map((item) => item.value) || []
             }
             valueTransformForTable={(val: unknown) => {
               if (Array.isArray(val)) {
@@ -710,7 +745,7 @@ export const useCharacterColumns = () => {
                 value,
               )
             }
-            value={row.original.shelfByVoices.map(item => item.value) || []}
+            value={row.original.shelfByVoices.map((item) => item.value) || []}
             valueTransformForTable={(val: unknown) => {
               if (Array.isArray(val)) {
                 return val.map((val: unknown) => ({
@@ -749,7 +784,9 @@ export const useCharacterColumns = () => {
                 value,
               )
             }
-            value={row.original.shelfByChatTopics.map(item => item.value) || []}
+            value={
+              row.original.shelfByChatTopics.map((item) => item.value) || []
+            }
             valueTransformForTable={(val: unknown) => {
               if (Array.isArray(val)) {
                 return val.map((val: unknown) => ({
