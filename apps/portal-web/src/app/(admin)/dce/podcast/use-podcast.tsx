@@ -101,7 +101,14 @@ const useHook = ({
         set(updatePayload, columnId, value);
       }
 
-      const response = await updatePodcastAction(podcastId, updatePayload);
+      const updateDto = {
+        ...updatePayload,
+        tunedLLMIdBackupId:
+          updatePayload.tunedLLMIdBackupId === ""
+            ? null
+            : (updatePayload.tunedLLMIdBackupId as string),
+      };
+      const response = await updatePodcastAction(podcastId, updateDto);
       if (response.success) {
         toaster.success("播客列表更新成功");
       } else {

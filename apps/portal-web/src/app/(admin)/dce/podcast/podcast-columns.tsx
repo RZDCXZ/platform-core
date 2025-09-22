@@ -300,6 +300,35 @@ export const usePodcastColumns = () => {
           />
         ),
       }),
+      columnHelper.accessor("tunedLLMIdBackup", {
+        id: "tuned-llm-backup",
+        header: "备用模型",
+        size: 400,
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="tunedLLMIdBackupId"
+            dataFieldName="tunedLLMIdBackup"
+            editorProps={{
+              allowClear: true,
+              options: tunedLlmOptions,
+              classNames: "w-full text-sm",
+              placeholder: "请选择备用模型",
+              searchAble: true,
+            }}
+            rowIndex={row.index}
+            schema={editPodcastSchema.shape.tunedLLMIdBackupId}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, value)
+            }
+            valueTransformForTable={(value: unknown) =>
+              value ? { id: value } : null
+            }
+            value={row.original.tunedLLMIdBackup?.id}
+          />
+        ),
+      }),
       columnHelper.accessor("prompt", {
         id: "prompt",
         header: "提示词",

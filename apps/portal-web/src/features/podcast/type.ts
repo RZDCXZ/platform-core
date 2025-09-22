@@ -73,6 +73,7 @@ export interface Podcast {
   createBy?: string;
   updateBy?: string;
   tunedLLM?: TunedLLM;
+  tunedLLMIdBackup?: TunedLLM;
 }
 
 export interface PodcastWithAccessPolicy extends Podcast {
@@ -87,6 +88,7 @@ export interface CreatePodcastDto {
   prompt?: string;
   virtualDeviceCount?: number;
   tunedLLMId?: string;
+  tunedLLMIdBackupId?: string;
   labelIds?: string[];
 }
 
@@ -98,5 +100,6 @@ export interface UpdatePodcastDto {
   prompt?: string;
   virtualDeviceCount?: number;
   tunedLLMId?: string;
+  tunedLLMIdBackupId?: string | null;
   labelIds?: string[];
 }

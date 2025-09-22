@@ -1,7 +1,8 @@
+import { Podcast as BasePodcast } from "@haivivi/pal-sdk-ts-fetch";
+
 import { toLabel } from "@/features/label";
 
 import type { Podcast } from "./type";
-import type { Podcast as BasePodcast } from "@haivivi/pal-sdk-ts-fetch";
 
 export function toPodcast(podcast: BasePodcast): Podcast {
   return {
@@ -18,5 +19,6 @@ export function toPodcast(podcast: BasePodcast): Podcast {
     createBy: podcast.createBy,
     updateBy: podcast.updateBy,
     tunedLLM: podcast.tunedLLM,
+    tunedLLMIdBackup: podcast.tunedLLMIdBackup,
   };
 }
