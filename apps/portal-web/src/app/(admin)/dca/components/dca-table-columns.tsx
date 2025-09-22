@@ -56,6 +56,7 @@ export const useDcaColumns = () => {
     columnHelper.accessor("title", {
       header: "数字内容名称",
       maxSize: 480,
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="title"

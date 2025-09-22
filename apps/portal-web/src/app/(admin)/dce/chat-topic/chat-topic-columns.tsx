@@ -121,91 +121,91 @@ export const useChatTopicColumns = () => {
       }),
       ...(canEdit
         ? [
-            columnHelper.accessor("mediaAssets", {
-              id: "media-assets",
-              header: "多媒体资源",
-              meta: { tabs: ["base-info"] },
-              cell: ({ row, table }) => {
-                const mediaAssets = [
-                  {
-                    label: "头像",
-                    field: "avatar",
-                    mediaAssets: row.original.mediaAssets?.avatar || {},
-                    presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_AVATAR],
-                  },
-                  {
-                    label: "广告头像",
-                    field: "advertiseAvatar",
-                    mediaAssets:
-                      row.original.mediaAssets?.advertiseAvatar || {},
-                    presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_AD_AVATAR],
-                  },
-                  {
-                    label: "封面图",
-                    field: "cover",
-                    mediaAssets: row.original.mediaAssets?.cover || {},
-                    presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_COVER],
-                  },
-                ];
+          columnHelper.accessor("mediaAssets", {
+            id: "media-assets",
+            header: "多媒体资源",
+            meta: { tabs: ["base-info"] },
+            cell: ({ row, table }) => {
+              const mediaAssets = [
+                {
+                  label: "头像",
+                  field: "avatar",
+                  mediaAssets: row.original.mediaAssets?.avatar || {},
+                  presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_AVATAR],
+                },
+                {
+                  label: "广告头像",
+                  field: "advertiseAvatar",
+                  mediaAssets:
+                    row.original.mediaAssets?.advertiseAvatar || {},
+                  presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_AD_AVATAR],
+                },
+                {
+                  label: "封面图",
+                  field: "cover",
+                  mediaAssets: row.original.mediaAssets?.cover || {},
+                  presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_COVER],
+                },
+              ];
 
-                return (
-                  <MediaAssetsEditCell
-                    dir="portal/chat-topic"
-                    mediaAssets={mediaAssets}
-                    id={row.original.id}
-                    row={row}
-                    table={table}
-                    hideView
-                    onUpdate={(data) => {
-                      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
-                      const norm = (v: any) =>
-                        v == null || v === "" ? null : v;
-                      // 提取头像和封面图URL，优先级：gif > image
-                      const avatarUrl =
-                        data.mediaAssets?.avatar?.gif?.url ||
-                        data.mediaAssets?.avatar?.image?.url ||
-                        null;
-                      const coverUrl =
-                        data.mediaAssets?.cover?.gif?.url ||
-                        data.mediaAssets?.cover?.image?.url ||
-                        null;
+              return (
+                <MediaAssetsEditCell
+                  dir="portal/chat-topic"
+                  mediaAssets={mediaAssets}
+                  id={row.original.id}
+                  row={row}
+                  table={table}
+                  hideView
+                  onUpdate={(data) => {
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
+                    const norm = (v: any) =>
+                      v == null || v === "" ? null : v;
+                    // 提取头像和封面图URL，优先级：gif > image
+                    const avatarUrl =
+                      data.mediaAssets?.avatar?.gif?.url ||
+                      data.mediaAssets?.avatar?.image?.url ||
+                      null;
+                    const coverUrl =
+                      data.mediaAssets?.cover?.gif?.url ||
+                      data.mediaAssets?.cover?.image?.url ||
+                      null;
 
-                      // 原始url（从mediaAssets对象里提取）
-                      const oldAvatarUrl =
-                        row.original.mediaAssets?.avatar?.gif?.url ||
-                        row.original.mediaAssets?.avatar?.image?.url ||
-                        null;
-                      const oldCoverUrl =
-                        row.original.mediaAssets?.cover?.gif?.url ||
-                        row.original.mediaAssets?.cover?.image?.url ||
-                        null;
+                    // 原始url（从mediaAssets对象里提取）
+                    const oldAvatarUrl =
+                      row.original.mediaAssets?.avatar?.gif?.url ||
+                      row.original.mediaAssets?.avatar?.image?.url ||
+                      null;
+                    const oldCoverUrl =
+                      row.original.mediaAssets?.cover?.gif?.url ||
+                      row.original.mediaAssets?.cover?.image?.url ||
+                      null;
 
-                      // 构建批量更新的数据对象
-                      const updateData: Record<string, unknown> = {
-                        mediaAssets: data.mediaAssets,
-                      };
+                    // 构建批量更新的数据对象
+                    const updateData: Record<string, unknown> = {
+                      mediaAssets: data.mediaAssets,
+                    };
 
-                      // 只有当值发生变化时才添加到更新数据中
-                      if (norm(avatarUrl) !== norm(oldAvatarUrl)) {
-                        updateData.avatarUrl = avatarUrl;
-                      }
+                    // 只有当值发生变化时才添加到更新数据中
+                    if (norm(avatarUrl) !== norm(oldAvatarUrl)) {
+                      updateData.avatarUrl = avatarUrl;
+                    }
 
-                      if (norm(coverUrl) !== norm(oldCoverUrl)) {
-                        updateData.coverImageUrl = coverUrl;
-                      }
+                    if (norm(coverUrl) !== norm(oldCoverUrl)) {
+                      updateData.coverImageUrl = coverUrl;
+                    }
 
-                      // 一次性批量更新所有字段
-                      handleUpdateChatTopic(
-                        row.original.id,
-                        "_batch",
-                        updateData,
-                      );
-                    }}
-                  />
-                );
-              },
-            }),
-          ]
+                    // 一次性批量更新所有字段
+                    handleUpdateChatTopic(
+                      row.original.id,
+                      "_batch",
+                      updateData,
+                    );
+                  }}
+                />
+              );
+            },
+          }),
+        ]
         : []),
       columnHelper.accessor("themeColor", {
         id: "theme-color",
@@ -323,6 +323,36 @@ export const useChatTopicColumns = () => {
               value ? { id: value } : null
             }
             value={row.original.tunedLLM?.id || "--"}
+          />
+        ),
+      }),
+      columnHelper.accessor("tunedLLMIdBackup", {
+        id: "tuned-llm-backup",
+        header: "备用模型",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["tech-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="tunedLLMIdBackupId"
+            dataFieldName="tunedLLMIdBackup"
+            editorProps={{
+              allowClear: true,
+              options: tunedLlmOptions,
+              classNames: "w-full text-sm",
+              placeholder: "请选择备用模型",
+              searchAble: true,
+            }}
+            rowIndex={row.index}
+            schema={editChatTopicSchema.shape.tunedLLMIdBackupId}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateChatTopic(row.original.id, columnId, value)
+            }
+            valueTransformForTable={(value: unknown) =>
+              value ? { id: value } : null
+            }
+            value={row.original.tunedLLMIdBackup?.id || "--"}
           />
         ),
       }),

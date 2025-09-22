@@ -54,6 +54,7 @@ export interface ChatTopic {
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
+  tunedLLMIdBackup?: TunedLLM;
 }
 export interface ListChatTopicQuery {
   limit?: number;
@@ -66,6 +67,7 @@ export interface ListChatTopicQuery {
   tunedLLMId?: string;
   count?: boolean;
   labelIds?: string[];
+  tunedLLMIdBackupId?: string;
 }
 export interface CreateChatTopicDto {
   tunedLLMId?: string;
@@ -77,6 +79,7 @@ export interface CreateChatTopicDto {
   virtualDeviceCount?: number;
   prompt?: string;
   labelIds?: string[];
+  tunedLLMIdBackupId?: string | null;
 }
 export interface UpdateChatTopicDto {
   avatarUrl?: string;
@@ -88,6 +91,7 @@ export interface UpdateChatTopicDto {
   prompt?: string;
   tunedLLMId?: string;
   labelIds?: string[];
+  tunedLLMIdBackupId?: string | null;
 }
 export interface ListChatTopicWithAccessPolicyQuery extends ListChatTopicQuery {
   scope?: string[];

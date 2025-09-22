@@ -258,7 +258,7 @@ export const useVoiceColumns = () => {
         header: "备用模型",
         minSize: 400,
         maxSize: 400,
-        meta: { tabs: ["tech-info"] },
+        meta: { tabs: ["tech-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="ttsModelIdBackupId"

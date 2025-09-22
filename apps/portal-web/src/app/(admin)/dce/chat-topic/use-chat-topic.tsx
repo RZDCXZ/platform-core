@@ -92,8 +92,14 @@ const useHook = ({
         columnId === "_batch"
           ? (value as Record<string, unknown>)
           : { [columnId]: value };
-
-      const response = await updateChatTopicAction(chatTopicId, updatePayload);
+      const updateDto = {
+        ...updatePayload,
+        tunedLLMIdBackupId:
+          updatePayload.tunedLLMIdBackupId === ""
+            ? null
+            : (updatePayload.tunedLLMIdBackupId as string | null),
+      };
+      const response = await updateChatTopicAction(chatTopicId, updateDto);
       if (response.success) {
         toaster.success("聊天主题更新成功");
       } else {
