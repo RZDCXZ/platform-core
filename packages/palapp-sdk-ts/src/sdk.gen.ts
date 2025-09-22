@@ -722,7 +722,7 @@ export const leavePod = <ThrowOnError extends boolean = true>(options: OptionsLe
 export const updatePodMemberAlias = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<UpdatePodMemberAliasData, ThrowOnError>) => {
     return (options?.client ?? client).post<UpdatePodMemberAliasResponse, UpdatePodMemberAliasError, ThrowOnError>({
         ...options,
-        url: '/palapp/v1/virtual-devices/{virtualDeviceId}/pods/{searchCriteria}/members/@alias',
+        url: '/palapp/v1/virtual-devices/{virtualDeviceId}/pods/{searchCriteria}/@alias',
         responseTransformer: UpdatePodMemberAliasResponseTransformer
     });
 };

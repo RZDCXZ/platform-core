@@ -1,5 +1,5 @@
 {
-  "hash": "66ae790aa9d4946fe31a5f5c5acca7d0033734554621f36d228211622ff8bdb7",
+  "hash": "6cd6c0350e37763dae1af0ba9f7eaa809be1a141391b7c80864425da23b23915",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -5360,7 +5360,7 @@
         ]
       }
     },
-    "/palapp/v1/virtual-devices/{virtualDeviceId}/pods/{searchCriteria}/members/@alias": {
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/pods/{searchCriteria}/@alias": {
       "post": {
         "operationId": "updatePodMemberAlias",
         "summary": "",

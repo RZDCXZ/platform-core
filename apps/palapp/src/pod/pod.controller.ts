@@ -270,7 +270,7 @@ export class PodController {
     type: PalAppPodMember,
   })
   @HttpCode(HttpStatus.OK)
-  @Post("pods/:searchCriteria/members/@alias")
+  @Post("pods/:searchCriteria/@alias")
   updateMemberAlias(
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Param("searchCriteria") searchCriteria: string,
