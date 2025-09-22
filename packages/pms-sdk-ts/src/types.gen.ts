@@ -301,14 +301,12 @@ export type CreateDeviceMfrDto = {
 };
 
 export type CreateDeviceSellerDto = {
+    licenseType?: Array<('MIIT')>;
     /**
      * 销售渠道名称
      */
     sellerName: string;
-    licenseType?: 'MIIT';
 };
-
-export type licenseType = 'MIIT';
 
 export type CreateDeviceSeriesDto = {
     /**
@@ -694,6 +692,7 @@ export type DeviceMfr = {
 };
 
 export type DeviceSeller = {
+    licenseType?: Array<('MIIT')>;
     /**
      * Entity id
      */
@@ -722,7 +721,6 @@ export type DeviceSeller = {
      * 销售渠道编号
      */
     sellerNo: number;
-    licenseType?: 'MIIT';
 };
 
 export type DeviceSeries = {
@@ -1745,11 +1743,11 @@ export type UpdateDeviceMfrDto = {
 };
 
 export type UpdateDeviceSellerDto = {
+    licenseType?: Array<('MIIT')>;
     /**
      * 销售渠道名称
      */
     sellerName?: string;
-    licenseType?: 'MIIT';
 };
 
 export type UpdateDeviceSeriesDto = {
