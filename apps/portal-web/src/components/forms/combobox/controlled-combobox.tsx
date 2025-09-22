@@ -230,8 +230,8 @@ export function ControlledCombobox({
     () =>
       createAble &&
       searchValue &&
-      !completeOptions.some((opt) =>
-        opt.label.toLowerCase().includes(searchValue.toLowerCase()),
+      !completeOptions.some(
+        (opt) => opt.label.toLowerCase() === searchValue.toLowerCase(),
       ) &&
       (validateCreateValue ? validateCreateValue(searchValue) : true),
     [createAble, searchValue, completeOptions, validateCreateValue],
@@ -404,9 +404,9 @@ export function ControlledCombobox({
             <CommandEmpty>
               {canCreateNew ? "按回车创建新选项" : "未找到选项"}
             </CommandEmpty>
-            <CommandGroup>
-              {/* 创建新选项 */}
-              {canCreateNew ? (
+            {/* 创建新选项 */}
+            {canCreateNew && (
+              <CommandGroup>
                 <CommandItem
                   value={`create-${searchValue}`}
                   onSelect={() => void handleSelect(searchValue, true)}
@@ -417,42 +417,51 @@ export function ControlledCombobox({
                     创建 &ldquo;{searchValue}&rdquo;
                   </span>
                 </CommandItem>
-              ) : null}
+              </CommandGroup>
+            )}
 
-              {/* 现有选项 */}
-              {completeOptions.map((option) => {
-                const isSelected = multiple
-                  ? Array.isArray(value) && value.includes(option.value)
-                  : value === option.value;
-                return (
-                  <CommandItem
-                    key={option.value}
-                    value={`${option.label}:${option.value}`}
-                    disabled={option.disabled}
-                    onSelect={() => {
-                      void handleSelect(option.value);
-                    }}
-                    className={cn(
-                      option.disabled && "cursor-not-allowed opacity-50",
-                    )}
-                  >
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <span
-                          className="flex-1 truncate text-left"
-                          style={{ color: option.color || undefined }}
-                        >
-                          {option.label}
-                        </span>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>{option.label}</p>
-                      </TooltipContent>
-                    </Tooltip>
-                    {isSelected ? <Check className="h-4 w-4" /> : null}
-                  </CommandItem>
-                );
-              })}
+            {/* 现有选项 */}
+            <CommandGroup>
+              {completeOptions
+                .filter((option) => {
+                  if (!searchValue) return true;
+                  return option.label
+                    .toLowerCase()
+                    .includes(searchValue.toLowerCase());
+                })
+                .map((option) => {
+                  const isSelected = multiple
+                    ? Array.isArray(value) && value.includes(option.value)
+                    : value === option.value;
+                  return (
+                    <CommandItem
+                      key={option.value}
+                      value={`${option.label}:${option.value}`}
+                      disabled={option.disabled}
+                      onSelect={() => {
+                        void handleSelect(option.value);
+                      }}
+                      className={cn(
+                        option.disabled && "cursor-not-allowed opacity-50",
+                      )}
+                    >
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <span
+                            className="flex-1 truncate text-left"
+                            style={{ color: option.color || undefined }}
+                          >
+                            {option.label}
+                          </span>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p>{option.label}</p>
+                        </TooltipContent>
+                      </Tooltip>
+                      {isSelected ? <Check className="h-4 w-4" /> : null}
+                    </CommandItem>
+                  );
+                })}
             </CommandGroup>
           </CommandList>
         </Command>
