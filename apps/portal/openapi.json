@@ -1,5 +1,5 @@
 {
-  "hash": "2903949659b5bd739067f51f5118122b95a96ca293e918a6e7f5bbb04653a4ea",
+  "hash": "48c2a6edb0b55b25b9d28f91ca75572adccd8824f019432ebd0c13eae4f7a59e",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -2445,6 +2445,18 @@
             }
           },
           {
+            "name": "tags",
+            "required": false,
+            "in": "query",
+            "description": "标签筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -2484,6 +2496,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "audioTrackId",
+            "required": false,
+            "in": "query",
+            "description": "曲库ID，关联曲库资源",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2495,6 +2516,66 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/DigitalContentDraft"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "digitalContentDraft"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/portal/v1/digitalContentDrafts/@suggestTags": {
+      "get": {
+        "operationId": "suggestTags",
+        "summary": "",
+        "description": "Get suggested tags",
+        "parameters": [
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get suggested tags list.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
                   }
                 }
               }
@@ -4424,6 +4505,17 @@
                 "$ref": "#/components/schemas/AudioTrackMetadata"
               }
             ]
+          },
+          "audioTrackId": {
+            "type": "string",
+            "description": "曲库ID，关联曲库资源"
+          },
+          "tags": {
+            "description": "由AI生成并评审的标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -4485,6 +4577,17 @@
                 "$ref": "#/components/schemas/AudioTrackMetadata"
               }
             ]
+          },
+          "audioTrackId": {
+            "type": "string",
+            "description": "曲库ID，关联曲库资源"
+          },
+          "tags": {
+            "description": "由AI生成并评审的标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -4496,6 +4599,22 @@
       "UpdateDigitalContentDraftDto": {
         "type": "object",
         "properties": {
+          "status": {
+            "$ref": "#/components/schemas/DigitalContentDraftStatus"
+          },
+          "assignTo": {
+            "type": "string",
+            "nullable": true,
+            "description": "被分配人 ID"
+          },
+          "tags": {
+            "nullable": true,
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "title": {
             "type": "string",
             "description": "数字内容名称"
@@ -4511,6 +4630,10 @@
                 "$ref": "#/components/schemas/AudioTrackMetadata"
               }
             ]
+          },
+          "audioTrackId": {
+            "type": "string",
+            "description": "曲库ID，关联曲库资源"
           }
         }
       },

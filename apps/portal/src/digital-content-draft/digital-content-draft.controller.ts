@@ -30,6 +30,7 @@ import { DigitalContentDraftService } from "./digital-content-draft.service";
 import { AssignToDigitalContentDraftDto } from "./dto/assignto-digital-content-draft.dto";
 import { CreateDigitalContentDraftDto } from "./dto/create-digital-content-draft.dto";
 import { ListDigitalContentDraftQuery } from "./dto/list-digital-content-draft.dto";
+import { SuggestTagsDto } from "./dto/suggest-tags.dto";
 import { UpdateStatusDto } from "./dto/update-digital-content-draft-status.dto";
 import { UpdateDigitalContentDraftDto } from "./dto/update-digital-content-draft.dto";
 import { DigitalContentDraft } from "./entities/digital-content-draft.entity";
@@ -79,6 +80,27 @@ export class DigitalContentDraftController {
     }
 
     return data;
+  }
+
+  /**
+   * Get suggested tags
+   */
+  @ApiOperation({ operationId: "suggestTags" })
+  @ApiOkResponse({
+    description: "Get suggested tags list.",
+    type: [String],
+  })
+  @Get("@suggestTags")
+  async suggestTags(@Query() queryDto: SuggestTagsDto, @Res() res: Response) {
+    const tags = await this.digitalContentDraftService.suggestTags(queryDto);
+
+    if (queryDto._count) {
+      const totalCount =
+        await this.digitalContentDraftService.countSuggestTags(queryDto);
+      res.set({ "X-Total-Count": totalCount.toString() }).json(tags);
+    } else {
+      res.json(tags);
+    }
   }
 
   /**

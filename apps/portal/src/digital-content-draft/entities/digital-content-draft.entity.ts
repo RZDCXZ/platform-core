@@ -208,6 +208,22 @@ export class DigitalContentDraftDoc extends MongoBaseDoc {
   @Type(() => AudioTrackMetadata)
   @Prop({ type: AudioTrackMetadatachema })
   audioTrackMetadata?: AudioTrackMetadata;
+
+  /**
+   * 曲库ID，关联曲库资源
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Prop()
+  audioTrackId?: string;
+
+  /**
+   * 由AI生成并评审的标签
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  @Prop([String])
+  tags?: string[];
 }
 
 export const DigitalContentDraftSchema = helper(

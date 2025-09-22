@@ -28,7 +28,7 @@ export enum ListDigitalContentDraftStatus {
   EMTPY = "EMTPY", // 新增无状态
 }
 export class ListDigitalContentDraftQuery extends IntersectionType(
-  PickType(DigitalContentDraftDoc, ["assignTo", "title"]),
+  PickType(DigitalContentDraftDoc, ["assignTo", "title", "audioTrackId"]),
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**
@@ -76,6 +76,19 @@ export class ListDigitalContentDraftQuery extends IntersectionType(
     description: "标题模糊搜索",
   })
   title_like?: string;
+
+  /**
+   * 标签筛选
+   */
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  @ApiPropertyOptional({
+    description: "标签筛选",
+    isArray: true,
+  })
+  @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
+  tags?: string[];
 
   @IsOptional()
   @IsString()
