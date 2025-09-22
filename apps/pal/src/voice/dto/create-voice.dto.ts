@@ -19,7 +19,7 @@ export class CreateVoiceDto extends OmitType(VoiceDoc, [
    */
   @IsOptional()
   @IsMongoId()
-  ttsModelIdBackupId?: string;
+  ttsModelIdBackupId?: string | null;
 
   /**
    * labels

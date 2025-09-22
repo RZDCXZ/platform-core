@@ -253,6 +253,35 @@ export const useVoiceColumns = () => {
           />
         ),
       }),
+      columnHelper.accessor("ttsModelIdBackup.name", {
+        id: "tts-ttsModelIdBackup",
+        header: "备用模型",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="ttsModelIdBackupId"
+            dataFieldName="ttsModelIdBackup"
+            editorProps={{
+              options: ttsModelOptions,
+              allowClear: true,
+              classNames: "w-full text-sm",
+              searchAble: true,
+            }}
+            rowIndex={row.index}
+            schema={editVoiceSchema.shape.ttsModelIdBackupId}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateVoice(row.original.id, columnId, value)
+            }
+            valueTransformForTable={(value: unknown) =>
+              value ? { id: value } : null
+            }
+            value={row.original.ttsModelIdBackup?.id}
+          />
+        ),
+      }),
       columnHelper.accessor("showcaseAudio", {
         id: "showcase-audio",
         header: "演示URL",

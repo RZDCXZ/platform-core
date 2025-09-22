@@ -925,7 +925,7 @@ export type CreateCharacterDto = {
     /**
      * 备用预训练模型Id
      */
-    tunedLLMIdBackupId?: string;
+    tunedLLMIdBackupId?: (string) | null;
     /**
      * 声音资源Id
      */
@@ -980,7 +980,7 @@ export type CreateChatTopicDto = {
     /**
      * 聊天主题的LLM备用Id
      */
-    tunedLLMIdBackupId?: string;
+    tunedLLMIdBackupId?: (string) | null;
     /**
      * labels
      */
@@ -1551,7 +1551,7 @@ export type CreatePodcastDto = {
     /**
      * 播客的LLM备用
      */
-    tunedLLMIdBackupId?: string;
+    tunedLLMIdBackupId?: (string) | null;
     /**
      * labels
      */
@@ -1966,7 +1966,7 @@ export type CreateVoiceDto = {
     /**
      * 声音模型(备用)Id
      */
-    ttsModelIdBackupId?: string;
+    ttsModelIdBackupId?: (string) | null;
     /**
      * labels
      */
@@ -4471,7 +4471,7 @@ export type UpdateCharacterDto = {
     /**
      * 备用预训练模型Id
      */
-    tunedLLMIdBackupId?: string;
+    tunedLLMIdBackupId?: (string) | null;
     /**
      * 声音资源Id
      */
@@ -4526,7 +4526,7 @@ export type UpdateChatTopicDto = {
     /**
      * 聊天主题的LLM备用Id
      */
-    tunedLLMIdBackupId?: string;
+    tunedLLMIdBackupId?: (string) | null;
     /**
      * labels
      */
@@ -4866,7 +4866,7 @@ export type UpdatePodcastDto = {
     /**
      * 播客的LLM备用
      */
-    tunedLLMIdBackupId?: string;
+    tunedLLMIdBackupId?: (string) | null;
     /**
      * label
      */
@@ -5342,7 +5342,7 @@ export type UpdateVoiceDto = {
     /**
      * 声音模型(备用)Id
      */
-    ttsModelIdBackupId?: string;
+    ttsModelIdBackupId?: (string) | null;
     /**
      * labels
      */
@@ -7101,7 +7101,7 @@ export type ListCharactersData = {
         /**
          * 备用预训练模型Id
          */
-        tunedLLMIdBackupId?: string;
+        tunedLLMIdBackupId?: (string) | null;
         /**
          * 类型
          */
@@ -8131,7 +8131,7 @@ export type ListChatTopicsData = {
         /**
          * 聊天主题的LLM备用Id
          */
-        tunedLLMIdBackupId?: string;
+        tunedLLMIdBackupId?: (string) | null;
         /**
          * 更新时间大于该时间
          */
@@ -10046,7 +10046,7 @@ export type ListVoicesData = {
         /**
          * 声音模型(备用)Id
          */
-        ttsModelIdBackupId?: string;
+        ttsModelIdBackupId?: (string) | null;
         /**
          * 更新时间大于该时间
          */
@@ -10186,7 +10186,7 @@ export type ListPodcastsData = {
         /**
          * 播客的LLM备用
          */
-        tunedLLMIdBackupId?: string;
+        tunedLLMIdBackupId?: (string) | null;
         /**
          * 更新时间大于该时间
          */

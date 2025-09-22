@@ -33,6 +33,7 @@ export interface Voice {
   createAt?: Date;
   updateAt?: Date;
   voicePrompts?: VoicePrompts;
+  ttsModelIdBackup?: TtsModel;
 }
 export interface ListVoiceQuery {
   limit?: number;
@@ -56,6 +57,7 @@ export interface ListVoiceQuery {
   voicer?: string;
   count?: boolean;
   labelIds?: string[];
+  ttsModelIdBackupId?: string;
 }
 export interface CreateVoiceDto {
   showcaseAudioWaveSamples?: number[];
@@ -71,6 +73,7 @@ export interface CreateVoiceDto {
   showcaseAudioDurationMilliSec?: number;
   voicePrompts?: VoicePrompts;
   labelIds?: string[];
+  ttsModelIdBackupId?: string | null;
 }
 
 export type UpdateVoiceDto = Partial<CreateVoiceDto>;
