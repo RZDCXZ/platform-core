@@ -19,7 +19,7 @@ export function ApplicationDesktop() {
             delay={0.05}
             fontSize={1}
             fromColor="black"
-            fontFamily="Noto Sans SC"
+            fontFamily="Noto Sans S Chinese"
             lineHeight={66 / 54}
             unit="em"
             text={t`Haivivi Pal APP 乐趣加码`}

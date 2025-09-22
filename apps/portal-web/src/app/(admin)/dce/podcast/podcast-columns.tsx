@@ -304,7 +304,7 @@ export const usePodcastColumns = () => {
         id: "tuned-llm-backup",
         header: "备用模型",
         size: 400,
-        meta: { tabs: ["tech-info"] },
+        meta: { tabs: ["tech-info"] ,inlineEditing: true},
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="tunedLLMIdBackupId"

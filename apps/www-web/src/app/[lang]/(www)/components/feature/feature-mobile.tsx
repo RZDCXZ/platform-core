@@ -31,7 +31,8 @@ export function HomeFeatureMobile({ imageUrls }: HomeFeatureMobileProps) {
               fontSize={1.2}
               fromColor="black"
               lineHeight={1.5}
-              text="与你一同"
+              fontFamily="Noto Sans S Chinese"
+              text="Get Ready for"
               unit="em"
             />
             <MagicWords
@@ -39,8 +40,9 @@ export function HomeFeatureMobile({ imageUrls }: HomeFeatureMobileProps) {
               delay={0.05}
               fontSize={1.2}
               fromColor="black"
+              fontFamily="Noto Sans S Chinese"
               lineHeight={1.5}
-              text="踏上这场 AI 奇旅"
+              text="a Fantastic AI Ride!"
               totalDelay={0.9}
               unit="em"
             />

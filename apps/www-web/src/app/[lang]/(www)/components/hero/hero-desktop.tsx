@@ -41,7 +41,7 @@ export function HeroDesktop({ hero }: HeroDesktopProps) {
     {
       id: 1,
       background: "/assets/hero-banner2-bg.png",
-      titleEn: ["奇思妙想不设限"],
+      titleEn: ["Play must go on!"],
       titleZh: ["奇思妙想不设限"],
       logo: "/assets/cocomate.png",
       ctaText: t`立即购买`,
@@ -59,7 +59,7 @@ export function HeroDesktop({ hero }: HeroDesktopProps) {
     {
       id: 2,
       background: "/assets/hero-banner-bg.svg",
-      titleEn: ["回应每一个奇思妙想"],
+      titleEn: ["Hugging every fun thoughts!"],
       titleZh: ["回应每一个奇思妙想"],
       logo: "/assets/bubblepal.png",
       ctaText: t`立即购买`,
@@ -105,7 +105,7 @@ export function HeroDesktop({ hero }: HeroDesktopProps) {
             }}
           >
             {lang === LANGUAGES.EN ? (
-              <div className="desktop:text-[70px] desktop:leading-[70px] space-y-4 text-start text-[36px] font-bold italic leading-[36px] text-white">
+              <div className="desktop:text-[70px] desktop:leading-[70px] space-y-4 text-start text-[36px] font-bold leading-[36px] text-white">
                 <Image
                   alt="button"
                   width={400}
@@ -117,7 +117,7 @@ export function HeroDesktop({ hero }: HeroDesktopProps) {
                   <MagicWords
                     className="flex justify-start"
                     delay={0.05}
-                    fontSize={96}
+                    fontSize={70}
                     fromColor="white"
                     lineHeight={114}
                     showOnce

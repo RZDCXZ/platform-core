@@ -37,20 +37,13 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
           {lang === LANGUAGES.EN ? (
             <>
               <MagicWords
-                className="flex items-center justify-center font-bold"
-                delay={0.05}
-                fontSize={54}
-                fromColor="black"
-                lineHeight={66}
-                text="与你一同"
-              />
-              <MagicWords
                 className="mb-12 flex items-center justify-center font-bold"
                 delay={0.05}
                 fontSize={54}
                 fromColor="black"
+                fontFamily="Noto Sans S Chinese"
                 lineHeight={66}
-                text="踏上这场 AI 奇旅"
+                text="Get Ready for a Fantastic AI Ride!"
                 totalDelay={0.9}
               />
             </>
@@ -113,7 +106,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                     height={120}
                     src={
                       lang === LANGUAGES.EN
-                        ? "/assets/learn-more-zh.png"
+                        ? "/assets/view-more-en.svg"
                         : "/assets/learn-more-zh.png"
                     }
                     width={120}
@@ -137,7 +130,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                     height={120}
                     src={
                       lang === LANGUAGES.EN
-                        ? "/assets/learn-more-zh.png"
+                        ? "/assets/view-more-en.svg"
                         : "/assets/learn-more-zh.png"
                     }
                     width={120}

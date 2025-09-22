@@ -156,11 +156,11 @@ msgstr "Or login with"
 msgid "Others"
 msgstr "Others"
 
-#: src/app/[lang]/(www)/privacy-policy/page.tsx:23
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:25
 msgid "Privacy Policy Page Description"
 msgstr "Privacy Policy - Haivivi Official"
 
-#: src/app/[lang]/(www)/privacy-policy/page.tsx:22
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:24
 msgid "Privacy Policy Page Title"
 msgstr "Privacy Policy - Haivivi Official"
 
@@ -549,11 +549,11 @@ msgstr "Uncle"
 msgid "user"
 msgstr "User"
 
-#: src/app/[lang]/(www)/user-agreement/page.tsx:22
+#: src/app/[lang]/(www)/user-agreement/page.tsx:25
 msgid "User Agreement Page Description"
 msgstr "User Agreement - Haivivi Official"
 
-#: src/app/[lang]/(www)/user-agreement/page.tsx:21
+#: src/app/[lang]/(www)/user-agreement/page.tsx:24
 msgid "User Agreement Page Title"
 msgstr "User Agreement - Haivivi Official"
 

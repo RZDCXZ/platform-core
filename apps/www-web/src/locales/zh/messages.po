@@ -183,11 +183,11 @@ msgstr "邀请已过期"
 msgid "Others"
 msgstr "其他"
 
-#: src/app/[lang]/(www)/privacy-policy/page.tsx:22
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:25
 msgid "Privacy Policy Page Description"
 msgstr "隐私政策 - Haivivi 跃然创新"
 
-#: src/app/[lang]/(www)/privacy-policy/page.tsx:21
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:24
 msgid "Privacy Policy Page Title"
 msgstr "隐私政策 - Haivivi 跃然创新"
 
@@ -563,11 +563,11 @@ msgstr "叔叔"
 msgid "user"
 msgstr "用户"
 
-#: src/app/[lang]/(www)/user-agreement/page.tsx:22
+#: src/app/[lang]/(www)/user-agreement/page.tsx:25
 msgid "User Agreement Page Description"
 msgstr "用户协议 - Haivivi 跃然创新"
 
-#: src/app/[lang]/(www)/user-agreement/page.tsx:21
+#: src/app/[lang]/(www)/user-agreement/page.tsx:24
 msgid "User Agreement Page Title"
 msgstr "用户协议 - Haivivi 跃然创新"
 
@@ -764,7 +764,7 @@ msgstr ""
 "时间：(GMT+8) 周一至周五， 10:00-18:30 \n"
 "电话：400-081-7878"
 
-#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:75
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:68
 msgid ""
 "地球的伙伴，\n"
 "光之奇旅即刻程 ！\n"
@@ -831,7 +831,7 @@ msgstr "感谢你对 Haivivi 的关注和支持"
 msgid "成为经销商"
 msgstr "成为经销商"
 
-#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:160
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:153
 msgid ""
 "我会守护你的\n"
 "每一个奇思妙想， \n"
@@ -962,8 +962,8 @@ msgstr "移动数据网络使用，需根据当地运营商网络和业务部署
 #: src/app/[lang]/(www)/components/introductory/introductory-desktop.tsx:75
 #: src/app/[lang]/(www)/components/introductory/introductory-desktop.tsx:143
 #: src/app/[lang]/(www)/components/introductory/introductory-desktop.tsx:211
-#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:29
-#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:46
+#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:28
+#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:45
 #: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:47
 #: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:65
 msgid "立即购买"

@@ -352,7 +352,7 @@ export const useChatTopicColumns = () => {
             valueTransformForTable={(value: unknown) =>
               value ? { id: value } : null
             }
-            value={row.original.tunedLLMIdBackup?.id || "--"}
+            value={row.original.tunedLLMIdBackup?.id}
           />
         ),
       }),

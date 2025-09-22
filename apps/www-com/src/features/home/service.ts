@@ -30,8 +30,8 @@ export const getHomeContent = async (
       throw new Error("Failed to get home page data");
     }
 
-    return toHomePage(res.data);
+    return toHomePage(res.data, lang);
   } catch (error) {
-    return null;
+    return toHomePage(null, lang);
   }
 };
