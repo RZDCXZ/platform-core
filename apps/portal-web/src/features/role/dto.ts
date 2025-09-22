@@ -66,6 +66,10 @@ export const ptAppTextList = [
     value: "hvv.owc",
     text: "官网配置",
   },
+  {
+    value: "hvv.mm",
+    text: "曲库",
+  },
 ];
 
 /**
