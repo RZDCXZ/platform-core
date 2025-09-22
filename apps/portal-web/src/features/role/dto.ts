@@ -62,6 +62,10 @@ export const ptAppTextList = [
     value: "hvv.mpm",
     text: "消息与推送管理",
   },
+  {
+    value: "hvv.owc",
+    text: "官网配置",
+  },
 ];
 
 /**
