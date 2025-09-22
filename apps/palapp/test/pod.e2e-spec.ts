@@ -757,9 +757,7 @@ describe("pod (e2e)", () => {
     // 测试更新成员别名
     const newAlias = "新别名";
     const updateAliasResp = await request(app.getHttpServer())
-      .post(
-        `/virtual-devices/${ownerVirtualDevice.id}/pods/${pod.id}/members/@alias`,
-      )
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/pods/${pod.id}/@alias`)
       .send({
         alias: newAlias,
       })
