@@ -15,6 +15,7 @@ import {
   ListDigitalContentDraftQuery,
   ListDigitalContentDraftStatus,
 } from "./dto/list-digital-content-draft.dto";
+import { SuggestTagsDto } from "./dto/suggest-tags.dto";
 import { UpdateDigitalContentDraftDto } from "./dto/update-digital-content-draft.dto";
 import {
   DigitalContentDraft,
@@ -86,6 +87,12 @@ export class DigitalContentDraftService {
       delete (baseFilter as any).author;
       baseFilter["audioTrackMetadata.author"] = query.author;
     }
+
+    // 处理 tags 数组查询
+    if (query.tags && query.tags.length > 0) {
+      delete (baseFilter as any).tags;
+      baseFilter.tags = { $in: query.tags };
+    }
     // 处理 status 多选和 EMTPY
     if (query.status) {
       const statusArr = Array.isArray(query.status)
@@ -147,9 +154,12 @@ export class DigitalContentDraftService {
     updateDto: UpdateDigitalContentDraftDto,
   ): Promise<DigitalContentDraftDocument | null> {
     this.checkperms(updateDto);
+
+    // 查找文档是否存在
     const digitalContentDraft = await this.digitalContentDraftModel
       .findById(digitalContentDraftId)
       .exec();
+
     if (!digitalContentDraft) {
       throw new NotFoundException({
         code: errCodes.DIGITAL_CONTENT_DRAFT_NOT_FOUND,
@@ -162,14 +172,24 @@ export class DigitalContentDraftService {
         ],
       });
     }
+
+    // 处理需要支持清空的字段
+    const updateData: any = { ...updateDto };
+
+    // 如果 assignTo 传入 null，则清空该字段
+    if (updateDto.assignTo === null) {
+      updateData.$unset = { ...updateData.$unset, assignTo: true };
+      delete updateData.assignTo;
+    }
+
+    // 如果 tags 传入 null，则清空该字段
+    if (updateDto.tags === null) {
+      updateData.$unset = { ...updateData.$unset, tags: true };
+      delete updateData.tags;
+    }
+
     return this.digitalContentDraftModel
-      .findByIdAndUpdate(
-        digitalContentDraftId,
-        {
-          ...updateDto,
-        },
-        { new: true },
-      )
+      .findByIdAndUpdate(digitalContentDraftId, updateData, { new: true })
       .exec();
   }
   delete(digitalContentDraftId: string) {
@@ -231,5 +251,43 @@ export class DigitalContentDraftService {
         { new: true },
       )
       .exec();
+  }
+
+  async countSuggestTags(_queryDto: SuggestTagsDto): Promise<number> {
+    const result = await this.digitalContentDraftModel
+      .aggregate([
+        // 展开 tags 数组
+        { $unwind: "$tags" },
+        // 按 tag 分组
+        { $group: { _id: "$tags" } },
+        // 统计总数
+        { $count: "total" },
+      ])
+      .exec();
+
+    return result.length > 0 ? result[0].total : 0;
+  }
+
+  async suggestTags(queryDto: SuggestTagsDto): Promise<string[]> {
+    const result = await this.digitalContentDraftModel
+      .aggregate([
+        // 展开 tags 数组
+        { $unwind: "$tags" },
+        // 按 tag 分组，获取最后使用时间
+        {
+          $group: {
+            _id: "$tags",
+            lastUsedAt: { $max: "$createAt" },
+          },
+        },
+        // 按最后使用时间倒序排列
+        { $sort: { lastUsedAt: -1 } },
+        // 条件性添加分页阶段
+        ...(queryDto._offset ? [{ $skip: queryDto._offset }] : []),
+        ...(queryDto._limit ? [{ $limit: queryDto._limit }] : []),
+      ])
+      .exec();
+
+    return result.map((item) => item._id);
   }
 }

@@ -73,6 +73,14 @@ export type CreateDigitalContentDraftDto = {
      * 音轨类型的数字内容元数据
      */
     audioTrackMetadata?: (AudioTrackMetadata);
+    /**
+     * 曲库ID，关联曲库资源
+     */
+    audioTrackId?: string;
+    /**
+     * 由AI生成并评审的标签
+     */
+    tags?: Array<(string)>;
 };
 
 export type CreateERPSyncRecordDto = {
@@ -266,6 +274,14 @@ export type DigitalContentDraft = {
      * 音轨类型的数字内容元数据
      */
     audioTrackMetadata?: (AudioTrackMetadata);
+    /**
+     * 曲库ID，关联曲库资源
+     */
+    audioTrackId?: string;
+    /**
+     * 由AI生成并评审的标签
+     */
+    tags?: Array<(string)>;
 };
 
 /**
@@ -859,6 +875,15 @@ export type SyncSource = 'WDT';
 export type SyncStatus = 'PENDING' | 'SYNCING' | 'SUCCESS' | 'FAILED';
 
 export type UpdateDigitalContentDraftDto = {
+    status?: DigitalContentDraftStatus;
+    /**
+     * 被分配人 ID
+     */
+    assignTo?: (string) | null;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)> | null;
     /**
      * 数字内容名称
      */
@@ -871,6 +896,10 @@ export type UpdateDigitalContentDraftDto = {
      * 音轨类型的数字内容元数据
      */
     audioTrackMetadata?: (AudioTrackMetadata);
+    /**
+     * 曲库ID，关联曲库资源
+     */
+    audioTrackId?: string;
 };
 
 export type UpdateERPSyncRecordDto = {
@@ -1798,6 +1827,10 @@ export type ListDigitalContentDraftData = {
          */
         assignTo?: string;
         /**
+         * 曲库ID，关联曲库资源
+         */
+        audioTrackId?: string;
+        /**
          * 作者
          */
         author?: string;
@@ -1825,6 +1858,10 @@ export type ListDigitalContentDraftData = {
          * 状态筛选，支持多个值。格式: status[]=PENDING&status[]=ASSIGNED 或 status=ASSIGNED
          */
         status?: Array<('PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED' | 'STORED' | 'EMTPY')>;
+        /**
+         * 标签筛选
+         */
+        tags?: Array<(string)>;
         /**
          * 数字内容名称
          */
@@ -1859,6 +1896,27 @@ export type ListDigitalContentDraftData = {
 export type ListDigitalContentDraftResponse = (Array<DigitalContentDraft>);
 
 export type ListDigitalContentDraftError = unknown;
+
+export type SuggestTagsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+    };
+};
+
+export type SuggestTagsResponse = (Array<(string)>);
+
+export type SuggestTagsError = unknown;
 
 export type GetDigitalContentDraftData = {
     path: {
