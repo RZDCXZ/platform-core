@@ -132,6 +132,7 @@ interface ListCharactersQuery {
   limit?: number;
   offset?: number;
   labelIds?: string[];
+  tunedLLMName_like?: string;
 }
 
 interface CreateCharacterDto

@@ -45,6 +45,20 @@ const changeDto = (
   };
 };
 
+const buildSortStage = (sort?: string): Record<string, 1 | -1> => {
+  if (!sort) {
+    return { createAt: -1, updateAt: -1 };
+  }
+  const stage: Record<string, 1 | -1> = {};
+  const sortParams = sort.split(" ");
+  for (const param of sortParams) {
+    const key = param.startsWith("-") ? param.slice(1) : param;
+    const num = param.startsWith("-") ? -1 : 1;
+    stage[key] = num;
+  }
+  return stage;
+};
+
 const changeQueryDto = (obj: ListCharacterQuery) => {
   const { tagIds_nin, tunedLLMId_ne, voiceIdId_ne, ...rest } = obj;
   return {
@@ -85,6 +99,9 @@ export class CharacterService {
   }
 
   list(query: ListCharacterQuery): Promise<CharacterDocument[]> {
+    if (query.tunedLLMName_like || query.name) {
+      return this.aggregate(query);
+    }
     const {
       limit = 10,
       sort,
@@ -97,6 +114,97 @@ export class CharacterService {
       .sort(sort)
       .skip(offset)
       .limit(limit)
+      .exec();
+  }
+
+  aggregate(query: ListCharacterQuery): Promise<CharacterDocument[]> {
+    const {
+      limit = 1000,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(query);
+    const { tunedLLMName, name, ...rest } = filter;
+    return this.characterModel
+      .aggregate([
+        {
+          $lookup: {
+            from: "tunedllms",
+            let: { tunedLLMId: { $toObjectId: "$tunedLLM" } },
+            pipeline: [
+              { $match: { $expr: { $eq: ["$_id", "$$tunedLLMId"] } } },
+            ],
+            as: "tune",
+          },
+        },
+        {
+          $unwind: {
+            path: "$tune",
+          },
+        },
+        // 用 tune 替换 tunedLLM
+        {
+          $set: { tunedLLM: "$tune" },
+        },
+        // 移除 tune
+        {
+          $unset: "tune",
+        },
+        // 备用模型
+        {
+          $lookup: {
+            from: "tunedllms",
+            let: { tunedLLMIdBackupId: { $toObjectId: "$tunedLLMIdBackup" } },
+            pipeline: [
+              { $match: { $expr: { $eq: ["$_id", "$$tunedLLMIdBackupId"] } } },
+            ],
+            as: "tuneBackup",
+          },
+        },
+        {
+          $unwind: {
+            path: "$tuneBackup",
+            preserveNullAndEmptyArrays: true,
+          },
+        },
+        { $set: { tunedLLMIdBackup: "$tuneBackup" } },
+        { $unset: "tuneBackup" },
+        {
+          $match: {
+            ...rest,
+            ...(tunedLLMName || name
+              ? {
+                  $or: [
+                    ...(tunedLLMName
+                      ? [
+                          {
+                            "tunedLLM.name":
+                              tunedLLMName instanceof RegExp
+                                ? { $regex: tunedLLMName }
+                                : { $regex: tunedLLMName, $options: "i" },
+                          },
+                        ]
+                      : []),
+                    ...(name
+                      ? [
+                          {
+                            name:
+                              name instanceof RegExp
+                                ? { $regex: name }
+                                : { $regex: name, $options: "i" },
+                          },
+                        ]
+                      : []),
+                  ],
+                }
+              : {}),
+          },
+        },
+        { $sort: buildSortStage(sort) },
+        { $skip: offset },
+        { $limit: limit },
+        { $addFields: { id: "$_id" } },
+      ])
       .exec();
   }
 

@@ -1,5 +1,5 @@
 {
-  "hash": "fa4e794d89c05d1883fe4dfaa5cf8bd27ffa41d5d6f19a1f065ba12be4c72468",
+  "hash": "1be057de4795531a10b8c0f56ce4e432c6ddfddedd5b00d28be7fb499c34e254",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -3973,6 +3973,15 @@
             "required": false,
             "in": "query",
             "description": "关键词 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tunedLLMName_like",
+            "required": false,
+            "in": "query",
+            "description": "模型名称 模糊查询",
             "schema": {
               "type": "string"
             }

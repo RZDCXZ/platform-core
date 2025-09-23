@@ -17,6 +17,7 @@ import type {
   UpdateCharacterDto,
 } from "@/features/character";
 import {
+  characterSwitchTunedLlm,
   createCharacter,
   deleteCharacter,
   listCharacters,
@@ -49,7 +50,11 @@ import { listVoices } from "@/features/voice";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
-import { CharacterWithExpandInfo, ListCharactersExpandQuery, ShelfItem } from "./types";
+import {
+  CharacterWithExpandInfo,
+  ListCharactersExpandQuery,
+  ShelfItem,
+} from "./types";
 
 export const listAllTags = makeAction(
   async (query: ListTagsQuery) => {
@@ -90,7 +95,7 @@ export const listAllCharacters = makeAction(
       apWithChatTopicResourceResp,
       apWithVoiceResourceResp,
     ] = await Promise.all([
-      listCharacters({...rest, limit: 1000}),
+      listCharacters({ ...rest, limit: 1000 }),
       listAccessPolicies({
         scopes: ["USER_SCOPE:", "DEVICE_SERIES_CODE:"],
         resourceType: "CHARACTER",
@@ -145,38 +150,33 @@ export const listAllCharacters = makeAction(
 
     const chatTopicPolicies = apWithChatTopicResourceResp.result.reduce<
       Record<string, ShelfItem[]>
-    >(
-      (acc, ap) => {
-        (acc[ap.scope] ||= []).push({
-          accessPolicyId: ap.id!,
-          value: ap.resource,
-        });
-        return acc;
-      },
-      {},
-    );
+    >((acc, ap) => {
+      (acc[ap.scope] ||= []).push({
+        accessPolicyId: ap.id!,
+        value: ap.resource,
+      });
+      return acc;
+    }, {});
 
     const voicePolicies = apWithVoiceResourceResp.result.reduce<
       Record<string, ShelfItem[]>
-    >(
-      (acc, ap) => {
-        (acc[ap.scope] ||= []).push({
-          accessPolicyId: ap.id!,
-          value: ap.resource,
-        });
-        return acc;
-      },
-      {},
-    );
+    >((acc, ap) => {
+      (acc[ap.scope] ||= []).push({
+        accessPolicyId: ap.id!,
+        value: ap.resource,
+      });
+      return acc;
+    }, {});
 
     // 过滤 + 分页，一次循环解决
     const filtered: CharacterWithExpandInfo[] = [];
     let total = 0;
 
     for (const character of allCharacters.result) {
-      const policies =
-        characterPolicies[character.id] ||
-        { USER_SCOPE: [], DEVICE_SERIES_CODE: [] };
+      const policies = characterPolicies[character.id] || {
+        USER_SCOPE: [],
+        DEVICE_SERIES_CODE: [],
+      };
       const charData: CharacterWithExpandInfo = {
         ...character,
         shelfToScopes: policies.USER_SCOPE,
@@ -186,7 +186,8 @@ export const listAllCharacters = makeAction(
         canShelf:
           !!character.name &&
           !!character.type &&
-          Array.isArray(character.tags) && character.tags.length > 0 &&
+          Array.isArray(character.tags) &&
+          character.tags.length > 0 &&
           !!character.designer?.avatar &&
           !!character.designer?.name &&
           !!character.animator?.avatar &&
@@ -199,42 +200,34 @@ export const listAllCharacters = makeAction(
       };
       // 过滤条件
       const isMatch =
-        (
-          searchShelfByChatTopics.length === 0 ||
+        (searchShelfByChatTopics.length === 0 ||
           intersection(
             charData.shelfByChatTopics.map((item) => item.value),
             isArray(searchShelfByChatTopics)
               ? searchShelfByChatTopics
-              : [searchShelfByChatTopics]
-          ).length > 0
-        ) &&
-        (
-          searchShelfByVoices.length === 0 ||
+              : [searchShelfByChatTopics],
+          ).length > 0) &&
+        (searchShelfByVoices.length === 0 ||
           intersection(
             charData.shelfByVoices.map((item) => item.value),
             isArray(searchShelfByVoices)
               ? searchShelfByVoices
-              : [searchShelfByVoices]
-          ).length > 0
-        ) &&
-        (
-          searchShelfToDeviceSeries.length === 0 ||
+              : [searchShelfByVoices],
+          ).length > 0) &&
+        (searchShelfToDeviceSeries.length === 0 ||
           intersection(
             charData.shelfToDeviceSeries.map((item) => item.value),
             isArray(searchShelfToDeviceSeries)
               ? searchShelfToDeviceSeries
-              : [searchShelfToDeviceSeries]
-          ).length > 0
-        ) &&
-        (
-          searchShelfToScopes.length === 0 ||
+              : [searchShelfToDeviceSeries],
+          ).length > 0) &&
+        (searchShelfToScopes.length === 0 ||
           intersection(
             charData.shelfToScopes.map((item) => item.value),
             isArray(searchShelfToScopes)
               ? searchShelfToScopes
-              : [searchShelfToScopes]
-          ).length > 0
-        );
+              : [searchShelfToScopes],
+          ).length > 0);
       if (isMatch) {
         total++;
         // 只 push 分页范围内的
@@ -576,6 +569,24 @@ export const deleteCharacterAccessPolicyAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dce.shelf],
+    },
+  },
+);
+
+/**
+ * 角色切换模型
+ * @param id
+ * @returns Promise 结果
+ */
+export const characterSwitchModelAction = makeAction(
+  async (id: string) => {
+    await characterSwitchTunedLlm(id);
+    revalidatePath(routes.apps.dce.character.index.path);
+    return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.switch],
     },
   },
 );

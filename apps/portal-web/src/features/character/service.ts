@@ -277,3 +277,12 @@ export async function listCharacterInSeriesWithAccessPolicy(
 
   return result;
 }
+
+export async function characterSwitchTunedLlm(id: string): Promise<void> {
+  const res = await pal.switchTunedLlm({
+    path: {
+      characterId: id,
+    },
+  });
+  return res.data;
+}

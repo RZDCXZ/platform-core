@@ -7417,6 +7417,10 @@ export type ListCharactersData = {
          */
         tunedLLMIdBackupId?: (string) | null;
         /**
+         * 模型名称 模糊查询
+         */
+        tunedLLMName_like?: string;
+        /**
          * 类型
          */
         type?: CharacterType;

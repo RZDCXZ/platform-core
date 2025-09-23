@@ -1,7 +1,7 @@
 "use client";
 
 import { type Table } from "@tanstack/react-table";
-import { Plus, Tag } from "lucide-react";
+import { Plus, Repeat, Tag } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { type Character } from "@/features/character";
 import { permissions } from "@/lib/route";
 
+import { CharacterSwitchTunedLLM } from "./character-switch-tunedllm";
 import { CharacterTab } from "./character-tab";
 import { CreateCharacterModal } from "./create-character";
 interface CharacterTableToolbarProps {
@@ -24,6 +25,8 @@ export function CharacterTableToolbar({
   const router = useRouter();
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showLabelDialog, setShowLabelDialog] = useState(false);
+  const [showSwitchDrawer, setShowSwitchDrawer] = useState(false);
+
   const handleLabelDialogChange = (open: boolean) => {
     setShowLabelDialog(open);
     if (!open) {
@@ -57,6 +60,18 @@ export function CharacterTableToolbar({
             管理label
           </Button>
         </PermissionGuard>
+        <PermissionGuard requiredPermissions={[permissions.dce.switch]}>
+          <Button
+            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            onClick={() => {
+              setShowSwitchDrawer(true);
+            }}
+            variant="outline"
+          >
+            <Repeat size={16} />
+            切换模型
+          </Button>
+        </PermissionGuard>
         <div className="ml-auto">{pagination}</div>
       </div>
 
@@ -70,6 +85,11 @@ export function CharacterTableToolbar({
       <LabelManageDialog
         open={showLabelDialog}
         onOpenChange={handleLabelDialogChange}
+      />
+
+      <CharacterSwitchTunedLLM
+        open={showSwitchDrawer}
+        onOpenChange={setShowSwitchDrawer}
       />
     </div>
   );
