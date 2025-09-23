@@ -151,6 +151,15 @@ export const cookPortalWebsiteConfig = async () => {
       runParams: "/owc/home",
       showInList: true,
     },
+    {
+      icon: faker.image.avatar(),
+      name: "曲库",
+      notes: "Music Manager Config",
+      appId: "com.haivivi.music_manager",
+      appPermId: "hvv.mm",
+      runParams: "/mm/audio-track",
+      showInList: true,
+    },
   ];
 
   await upsertPortalAppList({

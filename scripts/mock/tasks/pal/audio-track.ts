@@ -1,7 +1,10 @@
 import { fakerZH_CN as faker } from "@faker-js/faker";
-import { createAudioTrack, CreateAudioTrackDto } from "@haivivi/pal-sdk-ts-fetch";
-import { settings } from "../../settings";
+import {
+  createAudioTrack,
+  CreateAudioTrackDto,
+} from "@haivivi/pal-sdk-ts-fetch";
 import pLimit from "p-limit";
+import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
 function generateMockLyrics(paragraphCount = 4, linesPerParagraph = 4): string {
@@ -25,10 +28,7 @@ export const cookAudioTracks = async (count: number = 100) => {
         const dto: CreateAudioTrackDto = {
           title: faker.music.songName(),
           url: faker.helpers.arrayElement([
-            "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v23/resource/1752037587637_e275e394.mp3",
-            "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v23/resource/1752037643247_96ec93a9.mp3",
-            "https://music.163.com/song/media/outer/url?id=447925558.mp3",
-            "https://music.163.com/song/media/outer/url?id=1901371649.mp3",
+            "https://s3.z-aliyun-stage.36node.com/haivivi-dev/platform-core-1230/portal/resources/1758620505977_c1dfe6bd.mp3",
           ]),
           description: faker.lorem.paragraph(),
           artist: faker.person.fullName(),
@@ -50,7 +50,8 @@ export const cookAudioTracks = async (count: number = 100) => {
             "新世纪",
             "世界音乐",
           ]),
-          coverUrl: faker.image.url({ width: 400, height: 400 }),
+          coverUrl:
+            "https://s3.z-aliyun-stage.36node.com/haivivi-dev/platform-core-1230/portal/resources/1758620800632_da821ef2.jpg",
           publishTime: faker.date.past({ years: 5 }).toISOString(),
           albumName: faker.music.songName(),
           durationMillisec,
