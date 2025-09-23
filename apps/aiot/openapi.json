@@ -1,5 +1,5 @@
 {
-  "hash": "a5af6d1dfed4b8dc3f2c045a748d9226f27eeaa7fe224690225691003076d27b",
+  "hash": "c820d3b2ddf8d7ffe09dc3f61f18447062313e87313cf4f2e688a9734a6ff63b",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
@@ -2209,6 +2209,10 @@
             "type": "string",
             "description": "ssid"
           },
+          "bssid": {
+            "type": "string",
+            "description": "bssid"
+          },
           "security": {
             "type": "string",
             "description": "security"
@@ -2283,6 +2287,43 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/WifiStore"
+            }
+          }
+        }
+      },
+      "WifiScan": {
+        "type": "object",
+        "properties": {
+          "ssid": {
+            "type": "string",
+            "description": "ssid"
+          },
+          "rssi": {
+            "type": "number",
+            "description": "rssi"
+          },
+          "security": {
+            "type": "string",
+            "description": "security"
+          },
+          "bssid": {
+            "type": "string",
+            "description": "bssid"
+          }
+        }
+      },
+      "GearWifiScan": {
+        "type": "object",
+        "properties": {
+          "update_at": {
+            "type": "number",
+            "format": "epoch-millis"
+          },
+          "list": {
+            "description": "list",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WifiScan"
             }
           }
         }
@@ -2384,6 +2425,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/GearWifiStore"
+              }
+            ]
+          },
+          "wifi_scan": {
+            "description": "WiFi 扫描结果",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GearWifiScan"
               }
             ]
           },

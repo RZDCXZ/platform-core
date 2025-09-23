@@ -20,6 +20,12 @@ export class WifiScan {
    */
   @IsOptional()
   security?: string;
+
+  /**
+   * bssid
+   */
+  @IsOptional()
+  bssid?: string;
 }
 
 export class GearWifiScan {

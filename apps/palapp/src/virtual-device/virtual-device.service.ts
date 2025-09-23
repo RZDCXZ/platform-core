@@ -332,7 +332,36 @@ export class VirtualDeviceService {
         gearSearchCriteria: gearId,
       },
     });
-    return res.data;
+    return this.filterGearStateData(res.data);
+  }
+
+  /**
+   * Filter gear state data to remove sensitive fields for client consumption
+   * @param data
+   * @returns
+   */
+  private filterGearStateData(data: any): any {
+    if (!data || typeof data !== "object") {
+      return data;
+    }
+
+    const filtered = { ...data };
+
+    // Remove wifi_scan from stats
+    if (filtered.stats && filtered.stats.wifi_scan) {
+      delete filtered.stats.wifi_scan;
+    }
+
+    // Remove bssid from wifi_network
+    if (
+      filtered.stats &&
+      filtered.stats.wifi_network &&
+      filtered.stats.wifi_network.bssid
+    ) {
+      delete filtered.stats.wifi_network.bssid;
+    }
+
+    return filtered;
   }
 
   /**

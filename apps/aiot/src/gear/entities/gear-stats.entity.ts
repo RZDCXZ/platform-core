@@ -9,6 +9,7 @@ import { GearSystemMem } from "./gear-system-mem.entity";
 import { GearSystemVersion } from "./gear-system-version.entity";
 import { GearVolume } from "./gear-volume.entity ";
 import { GearWifiNetwork } from "./gear-wifi-network.entity";
+import { GearWifiScan } from "./gear-wifi-scan.entity";
 import { GearWifiStore } from "./gear-wifi-store.entity";
 
 export class GearStats {
@@ -68,6 +69,13 @@ export class GearStats {
   @IsOptional()
   @Type(() => GearWifiStore)
   wifi_store?: GearWifiStore;
+
+  /**
+   * WiFi 扫描结果
+   */
+  @IsOptional()
+  @Type(() => GearWifiScan)
+  wifi_scan?: GearWifiScan;
 
   /**
    * 系统CPU

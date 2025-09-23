@@ -282,6 +282,10 @@ export type GearStats = {
      */
     wifi_store?: (GearWifiStore);
     /**
+     * WiFi 扫描结果
+     */
+    wifi_scan?: (GearWifiScan);
+    /**
      * 系统CPU
      */
     system_cpu?: (GearSystemCpu);
@@ -385,6 +389,10 @@ export type GearWifiNetwork = {
      */
     ssid?: string;
     /**
+     * bssid
+     */
+    bssid?: string;
+    /**
      * security
      */
     security?: string;
@@ -396,6 +404,14 @@ export type GearWifiNetwork = {
      * mac
      */
     mac?: string;
+};
+
+export type GearWifiScan = {
+    update_at?: number;
+    /**
+     * list
+     */
+    list?: Array<WifiScan>;
 };
 
 export type GearWifiStore = {
@@ -567,6 +583,25 @@ export type VerifySignatureRes = {
      * 设备 EID
      */
     eid: string;
+};
+
+export type WifiScan = {
+    /**
+     * ssid
+     */
+    ssid?: string;
+    /**
+     * rssi
+     */
+    rssi?: number;
+    /**
+     * security
+     */
+    security?: string;
+    /**
+     * bssid
+     */
+    bssid?: string;
 };
 
 export type WifiStore = {

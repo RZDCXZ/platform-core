@@ -26,6 +26,12 @@ export class GearWifiNetwork {
   ssid?: string;
 
   /**
+   * bssid
+   */
+  @IsOptional()
+  bssid?: string;
+
+  /**
    * security
    */
   @IsOptional()
