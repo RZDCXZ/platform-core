@@ -5,6 +5,7 @@ import Image from "next/image";
 import { CSSProperties, ReactNode, useEffect, useState } from "react";
 import { NextButton, PrevButton } from "src/components/carousel";
 import { MOBILE_MAX_WIDTH } from "src/config";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { cn } from "src/lib/utils";
 import "./animate.css";
 import { carouselData, nextButtonSvg, prevButtonSvg } from "./assets";
@@ -61,7 +62,7 @@ export function CharacterDesktop() {
     handleInteractive,
     scrollProgress,
   } = useCharacterContext();
-
+  const lang = useLang();
   /*
    * 关于下面5行代码的解释
    * 由于 embla 加载的慢, 所以当 embla 加载完毕后,页面会有一个突然的抖动, 这是 embla 加载后突然跳至轮播初始位置导致的.
@@ -97,7 +98,7 @@ export function CharacterDesktop() {
             fontSize={54 * (scale || 1)}
             fromColor="black"
             lineHeight={66 * (scale || 1)}
-            text="一机解锁 多重角色宇宙"
+            text={t`一机解锁 多重角色宇宙`}
           />
           <div className="mb-[min(3.96vw,76px)] text-center text-[min(1.25vw,24px)] font-light leading-[1.75] text-black">
             {t`一台 CocoMate，也是一把通往多元 IP 宇宙的万能钥匙`}
@@ -140,7 +141,11 @@ export function CharacterDesktop() {
             style={{ opacity: artFontOpacity }}
           >
             <Image
-              src={carouselData[selectedIndex].wordSrc}
+              src={
+                lang === LANGUAGES.EN
+                  ? carouselData[selectedIndex].wordSrcEn
+                  : carouselData[selectedIndex].wordSrc
+              }
               alt={carouselData[selectedIndex].wordAlt}
               fill
               draggable={false}

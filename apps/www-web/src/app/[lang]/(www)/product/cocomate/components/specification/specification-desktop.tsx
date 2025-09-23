@@ -36,7 +36,7 @@ export function SpecificationDesktop() {
         width={336}
       />
 
-      <div className="mt-[min(1.82vw,35px)] w-[min(41.67vw,800px)] text-[min(1.04vw,20px)] leading-[1.3] text-black">
+      <div className="mt-[min(1.82vw,35px)] w-[min(41.67vw,832px)] text-[min(1.04vw,20px)] leading-[1.3] text-black">
         <div className="flex h-[min(3.33vw,64px)] items-center bg-[#F5F6F8]">
           <span
             className={cn("pl-[min(2.08vw,40px)] font-bold", {
@@ -179,7 +179,7 @@ export function SpecificationDesktop() {
         </div>
       </div>
 
-      <div className="mt-[min(1.25vw,24px)] w-[min(41.67vw,805px)] text-left text-[min(0.63vw,12px)] font-normal leading-[min(0.94vw,18px)] text-[#989898]">
+      <div className="mt-[min(1.25vw,24px)] w-[min(41.67vw,832px)] text-left text-[min(0.63vw,12px)] font-normal leading-[min(0.94vw,18px)] text-[#989898]">
         {t`*CocoMate 内置 4G 数据卡，4G 网络仅支持中国境内使用（不含香港、澳门及台湾地区）。`}
         {t`具体需根据当地运营商网络和业务部署情况确定是否支持。`}
       </div>

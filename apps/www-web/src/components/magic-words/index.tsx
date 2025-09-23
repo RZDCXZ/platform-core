@@ -12,7 +12,8 @@ interface MagicWordsProps {
   totalDelay?: number;
   fromColor?: string;
   endColor?: string;
-  displayType?: "none" | "linear" | "block";
+  middleColor?: string;
+  displayType?: "none" | "linear" | "block" | "triple";
   fontFamily?: string;
   fontSize?: number;
   unit?: "px" | "em" | "rem";
@@ -36,6 +37,7 @@ export default function MagicWords({
   totalDelay = 0,
   fromColor = "#55AAE0",
   endColor = "#EC655C",
+  middleColor = "#D1FBC2",
   displayType = "none",
   fontFamily = "Poppins",
   fontSize = 48,
@@ -51,6 +53,31 @@ export default function MagicWords({
   const length = text.length;
   const { r: fromR, g: fromG, b: fromB } = hexToRGB(fromColor);
   const { r: endR, g: endG, b: endB } = hexToRGB(endColor);
+  const { r: middleR, g: middleG, b: middleB } = hexToRGB(middleColor);
+
+  // 计算三色渐变的颜色分布
+  const getTripleGradientColor = (index: number) => {
+    const progress = index / (length - 1);
+    let r, g, b;
+
+    if (progress <= 0.5) {
+      // 前半段：从fromColor到middleColor
+      const localProgress = progress * 2;
+      r = Math.round(fromR + (middleR - fromR) * localProgress);
+      g = Math.round(fromG + (middleG - fromG) * localProgress);
+      b = Math.round(fromB + (middleB - fromB) * localProgress);
+    } else {
+      // 后半段：从middleColor到endColor
+      const localProgress = (progress - 0.5) * 2;
+      r = Math.round(middleR + (endR - middleR) * localProgress);
+      g = Math.round(middleG + (endG - middleG) * localProgress);
+      b = Math.round(middleB + (endB - middleB) * localProgress);
+    }
+
+    return `rgb(${r}, ${g}, ${b})`;
+  };
+
+  // 保持原有的两色渐变计算逻辑
   const rDiff = Math.floor((endR - fromR) / length);
   const gDiff = Math.floor((endG - fromG) / length);
   const bDiff = Math.floor((endB - fromB) / length);
@@ -113,6 +140,15 @@ export default function MagicWords({
               color: "transparent",
             };
             break;
+          case "triple":
+            {
+              const tripleColor = getTripleGradientColor(index);
+              spanStyle = {
+                color: tripleColor,
+                fontFamily,
+              };
+              break;
+            }
           case "block":
             spanStyle = {
               color: fromSpanColor,

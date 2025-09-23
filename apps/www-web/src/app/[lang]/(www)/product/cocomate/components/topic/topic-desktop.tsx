@@ -38,8 +38,11 @@ export function TopicDesktop() {
             <MagicWords
               delay={0.05}
               fontSize={1}
-              fromColor="white"
-              fontFamily={'"Muyao-Softbrush", "Muyao"'}
+              fromColor={lang === LANGUAGES.EN ? "#2CADE4" : "white"}
+              endColor={lang === LANGUAGES.EN ? "#FFE55E" : "white"}
+              middleColor={lang === LANGUAGES.EN ? "#D1FBC2" : "white"}
+              displayType={lang === LANGUAGES.EN ? "triple" : "none"}
+              fontFamily={lang === LANGUAGES.EN ? "Caveat" : '"Muyao-Softbrush", "Muyao"'}
               lineHeight={1.28}
               unit="em"
               text={t`主题世界`}
@@ -47,18 +50,18 @@ export function TopicDesktop() {
               className="flex w-full items-center justify-start font-normal"
             />
           </div>
-          <div className="-mt-[min(2.86vw,55px)] text-[min(6.25vw,120px)] leading-[1.28]">
+          <div className={cn("-mt-[min(2.86vw,55px)] text-[min(6.25vw,120px)] leading-[1.28]", { "text-[min(2.81vw,54px)] mb-5 leading-[1.5] -mt-4": lang === LANGUAGES.EN })}>
             <MagicWords
               delay={0.05}
               fontSize={1}
               fromColor="white"
-              fontFamily={'"Muyao-Softbrush", "Muyao"'}
-              lineHeight={1.22}
+              fontFamily={lang === LANGUAGES.EN ? "Poppins" : '"Muyao-Softbrush", "Muyao"'}
+              lineHeight={lang === LANGUAGES.EN ? 0.7 : 1.22}
               unit="em"
               text={t`一触即发`}
               totalDelay={0.45}
               marginX="0.4_0,-0.283_0,-0.283_0,-0.275_0"
-              className="flex w-full items-center justify-center font-normal"
+              className={cn("flex w-full items-center justify-center font-normal", { "justify-start font-bold mb-11": lang === LANGUAGES.EN })}
             />
           </div>
           <div className="font-noto -mt-[min(1.25vw,24px)] justify-start text-[min(1.25vw,24px)] font-light leading-[1.75] text-white [text-shadow:_6px_6px_4px_rgb(0_0_0_/_0.25)]">

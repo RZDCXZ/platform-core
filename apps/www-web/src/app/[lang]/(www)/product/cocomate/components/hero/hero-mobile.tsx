@@ -22,12 +22,12 @@ export function HeroMobile({ hero }: HeroBannerProps) {
         src={cocomateUrl}
         width={288}
       />
-      <div className="mb-[min(3.72vw,16px)] mt-[min(1.86vw,8px)] text-[min(4.65vw,20px)] font-medium leading-loose text-black">
+      <div className="mb-[min(3.72vw,16px)] mt-[min(1.86vw,8px)] text-[min(4.65vw,16px)] font-medium leading-loose text-black">
         <MagicWords
           delay={0.05}
           fontSize={1}
           fromColor="black"
-          fontFamily="Noto Sans SC"
+          fontFamily="Noto Sans S Chinese"
           lineHeight={2}
           unit="em"
           text={t`全球首款端到端 AI 互动玩具`}
