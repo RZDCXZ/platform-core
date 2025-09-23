@@ -19,6 +19,7 @@ import {
   deleteVoice,
   listTTSModels,
   updateVoice,
+  voiceSwitchTtsModel,
 } from "@/features/voice/service";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -169,6 +170,24 @@ export const deleteVoiceAccessPolicyAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dce.shelf],
+    },
+  },
+);
+
+/**
+ * 声音切换 TTS 模型
+ * @param id
+ * @returns Promise 结果
+ */
+export const voiceSwitchTtsModelAction = makeAction(
+  async (id: string) => {
+    await voiceSwitchTtsModel(id);
+    revalidatePath(routes.apps.dce.voice.index.path);
+    return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.switch],
     },
   },
 );

@@ -102,3 +102,12 @@ export async function listVoicesWithAccessPolicy(
 
   return result as IResponsePaginated<VoiceWithAccessPolicy>;
 }
+
+export async function voiceSwitchTtsModel(id: string): Promise<void> {
+  const res = await pal.voiceSwitchTtsModel({
+    path: {
+      voiceId: id,
+    },
+  });
+  return res.data;
+}

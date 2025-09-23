@@ -10362,6 +10362,10 @@ export type ListVoicesData = {
          */
         ttsModelIdBackupId?: (string) | null;
         /**
+         * 模型名称 模糊查询
+         */
+        ttsModelName_like?: string;
+        /**
          * 更新时间大于该时间
          */
         updateAt_gt?: Date;

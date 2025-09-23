@@ -1,5 +1,5 @@
 {
-  "hash": "452c0de567379426e37b4548f99e1e6445e491bb59bbd5bc4a2b77668fa6b857",
+  "hash": "72eb6b49b99e14d71ddb35043f6143b0d3c8b3f977713a1c1248bf3009ad5b33",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -12917,6 +12917,15 @@
             "required": false,
             "in": "query",
             "description": "演示文本 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ttsModelName_like",
+            "required": false,
+            "in": "query",
+            "description": "模型名称 模糊查询",
             "schema": {
               "type": "string"
             }

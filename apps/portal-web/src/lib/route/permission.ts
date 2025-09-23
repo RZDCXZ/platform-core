@@ -20,6 +20,7 @@ export const permissions = {
     create: "dce:create",
     delete: "dce:delete",
     shelf: "dce:shelf", // 上架
+    switch: "dce:switch",
     label: {
       view: "dce:label:view",
       create: "dce:label:create",
@@ -188,7 +189,7 @@ export const permissions = {
       create: "mm:audioTrack:create",
       delete: "mm:audioTrack:delete",
     },
-  }
+  },
 };
 
 // 定义权限所需的角色
@@ -220,6 +221,7 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.dce.create]: ["pt:hvv.dce:admin"],
   [permissions.dce.delete]: ["pt:hvv.dce:admin"],
   [permissions.dce.shelf]: ["pt:hvv.dce:admin"],
+  [permissions.dce.switch]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
   [permissions.dce.label.view]: [
     "pt:hvv.dce:admin",
     "pt:hvv.dce:editor",

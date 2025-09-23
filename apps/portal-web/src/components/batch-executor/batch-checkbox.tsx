@@ -25,7 +25,7 @@ import {
 } from "./use-batch-executor";
 
 export interface BatchCheckboxItem {
-  label: string;
+  label: React.ReactNode;
   value: string;
   checked?: boolean;
 }
@@ -43,6 +43,7 @@ export interface BatchCheckboxProps<T extends BatchCheckboxItem, R>
   loading?: boolean;
   submitButtonText?: string;
   cancelButtonText?: string;
+  placeholder?: string;
 }
 
 export function BatchCheckbox<T extends BatchCheckboxItem, R>({
@@ -60,6 +61,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
   readOnly = false,
   canCheckAll = true,
   multiple = true,
+  placeholder = "请输入",
 }: BatchCheckboxProps<T, R>) {
   const [keywords, setKeywords] = useState<string>("");
   const [checkedOptions, setCheckedOptions] = useState<string[]>([]);
@@ -139,7 +141,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
           <div className="mt-5 px-4">
             <ControlledInput
               onChange={handleChange}
-              placeholder="请输入"
+              placeholder={placeholder}
               value={keywords}
               allowClear
               suffix={<Search size={16} className="text-foreground" />}
