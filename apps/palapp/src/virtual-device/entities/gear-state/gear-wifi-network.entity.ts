@@ -26,12 +26,6 @@ export class PalAppGearWifiNetwork {
   ssid?: string;
 
   /**
-   * bssid
-   */
-  @IsOptional()
-  bssid?: string;
-
-  /**
    * security
    */
   @IsOptional()

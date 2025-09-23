@@ -22,6 +22,7 @@ import request from "supertest";
 
 import { AuthModule, JwtPayload } from "src/auth";
 import { GearService } from "src/gear";
+import { GearController } from "src/gear/gear.controller";
 import { MongoErrorsInterceptor } from "src/mongo";
 import { CreateProjectDto, ProjectModule, ProjectService } from "src/project";
 
@@ -42,6 +43,7 @@ const defaultJwtpayload: JwtPayload = {
 describe("Gear crud (e2e)", () => {
   let app: INestApplication;
   let gearService: GearService;
+  let gearController: GearController;
   let projectService: ProjectService;
   let token: string;
   let user: User;
@@ -67,6 +69,7 @@ describe("Gear crud (e2e)", () => {
     await app.init();
 
     gearService = moduleFixture.get<GearService>(GearService);
+    gearController = moduleFixture.get<GearController>(GearController);
     projectService = moduleFixture.get<ProjectService>(ProjectService);
     jwtService = moduleFixture.get<JwtService>(JwtService);
 
@@ -196,5 +199,82 @@ describe("Gear crud (e2e)", () => {
       .expect(200);
     expect(resp.body?.state?.time).toEqual(time);
     expect(resp.body?.state?.state).toEqual(state);
+  });
+
+  it("Should handle MQTT stats message with wifi_scan field", async () => {
+    // 1. 创建项目和设备
+    const project = await projectService.create(user.id, {
+      ...mockProject(),
+    });
+    const gear = await gearService.create(project.id, user.id, {
+      eid: faker.lorem.words(),
+      sn: faker.lorem.words(),
+    });
+
+    // 2. 模拟包含 wifi_scan 的 MQTT 消息（旧设备可能发送的数据）
+    const currentTime = Date.now();
+    const mqttPayload = {
+      version: 1,
+      time: currentTime,
+      wifi_scan: {
+        list: [
+          {
+            ssid: "TestNetwork",
+            rssi: -45,
+            security: "WPA2",
+            bssid: "aa:bb:cc:dd:ee:ff",
+          },
+        ],
+        update_at: currentTime,
+      },
+      volume: {
+        percentage: 75,
+        update_at: currentTime,
+      },
+      battery: {
+        percentage: 80,
+        is_charging: false,
+        voltage: 3700,
+        temperature: 25.5,
+        original_capacity: 3000,
+        current_capacity: 2400,
+        cycle_count: 120,
+      },
+    };
+
+    // 3. 模拟 MQTT 上下文
+    const mockMqttContext = {
+      getTopic: () => `haivivi/device/${gear.id}/stats`,
+    };
+
+    // 4. 直接调用 gear controller 的 MQTT 处理方法
+    await gearController.subscribeGearStats(
+      mqttPayload,
+      mockMqttContext as any,
+    );
+
+    // 5. 通过 HTTP API 验证状态
+    const resp = await request(app.getHttpServer())
+      .get(`/projects/key:${project.key}/gears/${gear.id}/state`)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+
+    // 6. 验证返回的数据
+    expect(resp.body?.stats?.volume?.percentage).toBe(75);
+    expect(resp.body?.stats?.battery?.percentage).toBe(80);
+    expect(resp.body?.stats?.battery?.is_charging).toBe(false);
+
+    // 7. 验证 wifi_scan 字段被正确保存（作为动态字段）
+    expect(resp.body?.stats?.wifi_scan).toBeDefined();
+    expect(resp.body?.stats?.wifi_scan?.list).toHaveLength(1);
+    expect(resp.body?.stats?.wifi_scan?.list[0]?.ssid).toBe("TestNetwork");
+    expect(resp.body?.stats?.wifi_scan?.list[0]?.bssid).toBe(
+      "aa:bb:cc:dd:ee:ff",
+    );
+
+    // 8. 验证时间戳正确更新
+    expect(resp.body?.stats?.time).toBe(currentTime);
   });
 });

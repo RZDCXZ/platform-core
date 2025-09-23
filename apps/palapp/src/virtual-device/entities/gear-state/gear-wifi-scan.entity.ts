@@ -20,12 +20,6 @@ export class PalAppWifiScan {
    */
   @IsOptional()
   security?: string;
-
-  /**
-   * bssid
-   */
-  @IsOptional()
-  bssid?: string;
 }
 
 export class PalAppGearWifiScan {

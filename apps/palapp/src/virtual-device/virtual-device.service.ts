@@ -52,7 +52,6 @@ import { PalAppUpdateVdFamilyMemberDto } from "./dto/update-family-member.dto";
 import { PalAppUpdateVirtualDeviceDto } from "./dto/update-virtual-device.dto";
 import { PalAppAchievementProgress } from "./entities/achievement-progress.entity";
 import { PalAppConversation } from "./entities/conversation.entity";
-import { PalAppGearStateResult } from "./entities/gear-state/gear-state-result.entity";
 import { PalAppVdInvitationResult } from "./entities/invitation.entity";
 import { PalAppReport, ReportStatusEnum } from "./entities/report.entity";
 import { PalAppVirtualDeviceLog } from "./entities/virtual-device-log.entity";
@@ -326,14 +325,14 @@ export class VirtualDeviceService {
    * @param gearId
    * @returns
    */
-  async getGearState(gearId: string): Promise<PalAppGearStateResult> {
+  async getGearState(gearId: string): Promise<any> {
     const res = await getGearState({
       path: {
         projectSearchCriteria: `key:${settings.aiot.project.key}`,
         gearSearchCriteria: gearId,
       },
     });
-    return PalAppGearStateResult.transToInstance(res.data);
+    return res.data;
   }
 
   /**
