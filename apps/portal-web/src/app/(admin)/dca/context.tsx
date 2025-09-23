@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { type DigitalContentDraft } from "@/features/digital-content-draft";
-import { digitalContentDraftStatusUiList } from "@/features/digital-content-draft/dto";
+import { digitalContentDraftStatusSearchUiList } from "@/features/digital-content-draft/dto";
 import { type User } from "@/features/user";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -61,7 +61,7 @@ const useHook = ({
   useEffect(() => {
     if (defaultStatus.length > 0) {
       const statusFromUrl = searchParams.getAll("status");
-      const validStatusList = digitalContentDraftStatusUiList.map(
+      const validStatusList = digitalContentDraftStatusSearchUiList.map(
         (item) => item.value,
       );
 

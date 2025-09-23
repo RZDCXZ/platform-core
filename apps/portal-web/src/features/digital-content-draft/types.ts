@@ -9,6 +9,9 @@ export type DigitalContentDraftStatus =
   | "REJECTED"
   | "APPROVED"
   | "STORED";
+export type DigitalContentDraftSearchStatus =
+  | DigitalContentDraftStatus
+  | "EMTPY";
 /**
  * 类型
  */

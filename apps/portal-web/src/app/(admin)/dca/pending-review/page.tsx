@@ -45,8 +45,8 @@ const toQuery = (
     ) as DigitalContentDraftStatus[];
     Array.isArray(_status)
       ? (status = (_status as DigitalContentDraftStatus[]).filter((s) =>
-          allStatus.includes(s),
-        ))
+        allStatus.includes(s),
+      ))
       : _status === "ALL"
         ? (status = undefined)
         : (status = [_status as DigitalContentDraftStatus]);

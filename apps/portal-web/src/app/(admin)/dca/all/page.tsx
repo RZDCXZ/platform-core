@@ -8,7 +8,12 @@ import { DcaSearch } from "@/app/(admin)/dca/components/dca-search";
 import { DcaTable } from "@/app/(admin)/dca/components/dca-table";
 import { DcaProvider } from "@/app/(admin)/dca/context";
 import { PageTitle } from "@/components/page-title";
-import type { ListDigitalContentDraftQuery } from "@/features/digital-content-draft";
+import {
+  DigitalContentDraftAllDefaultStatus,
+  type ListDigitalContentDraftQuery,
+  DigitalContentDraftSearchStatus,
+  digitalContentDraftStatusSearchUiList,
+} from "@/features/digital-content-draft";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
@@ -23,15 +28,34 @@ export const metadata: Metadata = {
 const toQuery = (
   searchParams: SearchParamsType,
 ): ListDigitalContentDraftQuery => {
-  const pageIndex = Number(searchParams.pageIndex) || 0;
-  const pageSize = Number(searchParams.pageSize) || 50; // 默认50条/页
-  const limit = pageSize;
-  const offset = pageIndex * pageSize;
+  const { status: _status, pageIndex, pageSize, ...rest } = searchParams;
+  const limit = Number(pageSize) || 50;
+  const offset = (Number(pageIndex) || 0) * limit;
+  let status: DigitalContentDraftSearchStatus[] | undefined;
+  if (
+    !_status ||
+    !_status.length ||
+    (Array.isArray(_status) && _status.every((s) => !s))
+  ) {
+    status = [DigitalContentDraftAllDefaultStatus.EMTPY];
+  } else {
+    const allStatus = digitalContentDraftStatusSearchUiList.map(
+      (item) => item.value,
+    ) as DigitalContentDraftSearchStatus[];
+    Array.isArray(_status)
+      ? (status = (_status as DigitalContentDraftSearchStatus[]).filter((s) =>
+        allStatus.includes(s),
+      ))
+      : _status === "ALL"
+        ? (status = undefined)
+        : (status = [_status as DigitalContentDraftSearchStatus]);
+  }
   return {
-    ...searchParams,
+    ...rest,
     offset,
     limit,
     sort: "-createAt",
+    status,
   };
 };
 
@@ -71,6 +95,7 @@ export default async function DcdListPage(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={digitalContentDraftRes.data?.total ?? 0}
+        defaultStatus={[DigitalContentDraftAllDefaultStatus.EMTPY]}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <DcaSearch />
