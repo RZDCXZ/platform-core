@@ -22,6 +22,7 @@ import {
   deletePodcast,
   listPodcast,
   listPodcastsWithAccessPolicy,
+  podcastSwitchTtsModel,
   updatePodcast,
 } from "@/features/podcast";
 import { makeAction } from "@/lib/action";
@@ -173,6 +174,24 @@ export const deletePodcastAccessPolicyAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dce.edit],
+    },
+  },
+);
+
+/**
+ * 播客切换模型
+ * @param id
+ * @returns Promise 返回删除操作结果
+ */
+export const podcastSwitchTtsModelAction = makeAction(
+  async (id: string) => {
+    await podcastSwitchTtsModel(id);
+    revalidatePath(routes.apps.dce.podcast.index.path);
+    return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.switch],
     },
   },
 );

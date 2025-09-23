@@ -24,6 +24,7 @@ export interface listPodcastQuery {
   status?: string;
   title?: string;
   title_like?: string;
+  tunedLLMName_like?: string;
   labelIds?: string[];
   updateAt_gt?: Date;
   updateAt_gte?: Date;

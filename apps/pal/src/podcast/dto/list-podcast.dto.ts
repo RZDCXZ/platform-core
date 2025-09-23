@@ -46,6 +46,13 @@ export class ListPodcastQuery extends IntersectionType(
   description_like?: string;
 
   /**
+   * 模型名称 模糊查询
+   */
+  @IsOptional()
+  @IsString()
+  tunedLLMName_like?: string;
+
+  /**
    * 虚拟设备数量大于
    */
   @IsOptional()

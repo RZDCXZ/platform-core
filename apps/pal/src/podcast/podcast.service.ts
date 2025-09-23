@@ -22,6 +22,20 @@ const changeDto = (
   };
 };
 
+const buildSortStage = (sort?: string): Record<string, 1 | -1> => {
+  if (!sort) {
+    return { createAt: -1, updateAt: -1 };
+  }
+  const stage: Record<string, 1 | -1> = {};
+  const sortParams = sort.split(" ");
+  for (const param of sortParams) {
+    const key = param.startsWith("-") ? param.slice(1) : param;
+    const num = param.startsWith("-") ? -1 : 1;
+    stage[key] = num;
+  }
+  return stage;
+};
+
 @Injectable()
 export class PodcastService {
   constructor(
@@ -145,6 +159,9 @@ export class PodcastService {
 
   list(query: ListPodcastQuery): Promise<PodcastDocument[]> {
     const { openTime, ...rest } = query;
+    if (query.title_like || query.tunedLLMName_like) {
+      return this.aggregate(query);
+    }
     const {
       limit = 10,
       sort,
@@ -159,6 +176,95 @@ export class PodcastService {
       .skip(offset)
       .limit(limit)
       .exec();
+  }
+
+  /**
+   * 聚合查询：支持按 tunedLLM 名称与标题模糊查询，同时保留 openTime 过滤、排序与分页
+   */
+  aggregate(query: ListPodcastQuery): Promise<PodcastDocument[]> {
+    const { openTime, ...rest } = query;
+    const {
+      limit = 1000,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeDto(rest));
+
+    const { tunedLLMName, title, ...otherFilters } = filter as any;
+
+    const mergedFilter = this.mergeOpenTimeFilter(
+      { ...otherFilters },
+      openTime,
+    );
+
+    // 组合 $match 条件
+    const matchStage: any = {
+      ...mergedFilter,
+      ...(tunedLLMName || title
+        ? {
+            $or: [
+              ...(tunedLLMName
+                ? [
+                    {
+                      "tunedLLM.name":
+                        tunedLLMName instanceof RegExp
+                          ? { $regex: tunedLLMName }
+                          : { $regex: tunedLLMName, $options: "i" },
+                    },
+                  ]
+                : []),
+              ...(title
+                ? [
+                    {
+                      title:
+                        title instanceof RegExp
+                          ? { $regex: title }
+                          : { $regex: title, $options: "i" },
+                    },
+                  ]
+                : []),
+            ],
+          }
+        : {}),
+    };
+
+    return this.PodcastModel.aggregate([
+      // 关联主模型 tunedLLM
+      {
+        $lookup: {
+          from: "tunedllms",
+          let: { tunedLLMId: { $toObjectId: "$tunedLLM" } },
+          pipeline: [{ $match: { $expr: { $eq: ["$_id", "$$tunedLLMId"] } } }],
+          as: "llm",
+        },
+      },
+      {
+        $unwind: { path: "$llm", preserveNullAndEmptyArrays: true },
+      },
+      { $set: { tunedLLM: "$llm" } },
+      { $unset: "llm" },
+
+      // 关联备用模型 tunedLLMIdBackup
+      {
+        $lookup: {
+          from: "tunedllms",
+          let: { tunedLLMIdBackupId: { $toObjectId: "$tunedLLMIdBackup" } },
+          pipeline: [
+            { $match: { $expr: { $eq: ["$_id", "$$tunedLLMIdBackupId"] } } },
+          ],
+          as: "llmBackup",
+        },
+      },
+      { $unwind: { path: "$llmBackup", preserveNullAndEmptyArrays: true } },
+      { $set: { tunedLLMIdBackup: "$llmBackup" } },
+      { $unset: "llmBackup" },
+
+      { $match: matchStage },
+      { $sort: buildSortStage(sort) },
+      { $skip: offset },
+      { $limit: limit },
+      { $addFields: { id: "$_id" } },
+    ]).exec();
   }
 
   get(id: string): Promise<PodcastDocument> {
