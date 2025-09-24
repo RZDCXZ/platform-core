@@ -45,8 +45,8 @@ const toQuery = (
     ) as DigitalContentDraftSearchStatus[];
     Array.isArray(_status)
       ? (status = (_status as DigitalContentDraftSearchStatus[]).filter((s) =>
-        allStatus.includes(s),
-      ))
+          allStatus.includes(s),
+        ))
       : _status === "ALL"
         ? (status = undefined)
         : (status = [_status as DigitalContentDraftSearchStatus]);
@@ -104,7 +104,7 @@ export default async function DcdListPage(props: {
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <DcaSearch />
-          <DcaTable />
+          <DcaTable canReset={true} />
         </div>
       </DcaProvider>
     </div>

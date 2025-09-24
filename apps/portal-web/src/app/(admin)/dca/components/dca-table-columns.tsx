@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, FilePen } from "lucide-react";
+import { Eye, FilePen, TimerReset } from "lucide-react";
 import { z } from "zod";
 
 import { useDca } from "@/app/(admin)/dca/context";
@@ -26,14 +26,15 @@ const editDigitalContentDraftSchema = z.object({
 
 const columnHelper = createColumnHelper<DigitalContentDraft>();
 
-export const useDcaColumns = () => {
+export const useDcaColumns = (canReset?: boolean) => {
   const {
     showAssignTo,
+    showResetStatusConfirm,
     setSelectedDraft,
     setEditingDraft,
+    handleUpdate,
+    tagOptions,
   } = useDca();
-
-  const { handleUpdate, tagOptions } = useDca();
 
   const baseColumns = [
     columnHelper.accessor("title", {
@@ -79,13 +80,15 @@ export const useDcaColumns = () => {
             createAble: true,
             onCreateOption: async (inputValue) => {
               const value = inputValue.trim();
-              if (!value) return null as unknown as {
-                value: string; label: string
-              };
+              if (!value)
+                return null as unknown as {
+                  value: string;
+                  label: string;
+                };
               // 如果不存在则添加到选项
-              const exists = tagOptions.some((opt: {
-                value: string; label: string
-              }) => opt.value === value);
+              const exists = tagOptions.some(
+                (opt: { value: string; label: string }) => opt.value === value,
+              );
               if (!exists) {
                 tagOptions.push({ value, label: value });
               }
@@ -161,6 +164,8 @@ export const useDcaColumns = () => {
       id: "actions",
       header: "操作",
       cell: ({ row }) => {
+        const status = row.original.status;
+
         const actions: TableAction<DigitalContentDraft>[] = [
           {
             type: "button",
@@ -176,6 +181,17 @@ export const useDcaColumns = () => {
             handler: (data) => setEditingDraft(data),
           },
         ];
+
+        if (canReset && status === "STORED") {
+          actions.push({
+            type: "button",
+            label: "重置状态",
+            icon: TimerReset,
+            permissions: [permissions.dca.reset],
+            handler: (digitalContentDraft: DigitalContentDraft) =>
+              showResetStatusConfirm(digitalContentDraft),
+          });
+        }
 
         return <TableActions actions={actions} data={row.original} />;
       },

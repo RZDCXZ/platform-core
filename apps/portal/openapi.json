@@ -1,5 +1,5 @@
 {
-  "hash": "48c2a6edb0b55b25b9d28f91ca75572adccd8824f019432ebd0c13eae4f7a59e",
+  "hash": "da6ef179785efbd08eaffd271f3792433a79e8a6191bfec69845cce34f5ef69d",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -4600,6 +4600,7 @@
         "type": "object",
         "properties": {
           "status": {
+            "nullable": true,
             "$ref": "#/components/schemas/DigitalContentDraftStatus"
           },
           "assignTo": {

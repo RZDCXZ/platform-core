@@ -49,6 +49,10 @@ const useHook = ({
   const [batchAssignDialogOpen, setBatchAssignDialogOpen] =
     useState<boolean>(false);
 
+  const [toBeResetStatusDraft, setToBeResetStatusDraft] = useState<
+    DigitalContentDraft | undefined
+  >();
+
   const searchList = useSearchList<SearchDcaListSchemaType>({
     defaultValues: {
       title_like: "",
@@ -116,6 +120,11 @@ const useHook = ({
     }
   }, [searchParams, searchList.filterForm, defaultStatus]);
 
+  const showResetStatusConfirm = (
+    digitalContentDraft?: DigitalContentDraft,
+  ) => {
+    setToBeResetStatusDraft(digitalContentDraft);
+  };
   return {
     ...searchList,
     total,
@@ -132,6 +141,9 @@ const useHook = ({
     setEditingDraft,
     batchAssignDialogOpen,
     setBatchAssignDialogOpen,
+    showResetStatusConfirm,
+    toBeResetStatusDraft,
+    setToBeResetStatusDraft,
   };
 };
 

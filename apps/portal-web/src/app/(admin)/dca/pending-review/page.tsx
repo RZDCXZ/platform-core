@@ -1,6 +1,9 @@
 import { isArray } from "lodash";
 
-import { listDigitalContentDraftsAction, suggestTagsAction } from "@/app/(admin)/dca/action";
+import {
+  listDigitalContentDraftsAction,
+  suggestTagsAction,
+} from "@/app/(admin)/dca/action";
 import { DcaSearch } from "@/app/(admin)/dca/components/dca-search";
 import { DcaTable } from "@/app/(admin)/dca/components/dca-table";
 import { DcaProvider } from "@/app/(admin)/dca/context";
@@ -45,8 +48,8 @@ const toQuery = (
     ) as DigitalContentDraftStatus[];
     Array.isArray(_status)
       ? (status = (_status as DigitalContentDraftStatus[]).filter((s) =>
-        allStatus.includes(s),
-      ))
+          allStatus.includes(s),
+        ))
       : _status === "ALL"
         ? (status = undefined)
         : (status = [_status as DigitalContentDraftStatus]);

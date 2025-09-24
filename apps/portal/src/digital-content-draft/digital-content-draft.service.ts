@@ -188,6 +188,12 @@ export class DigitalContentDraftService {
       delete updateData.tags;
     }
 
+    // 如果 status 传入 null，则清空该字段
+    if (updateDto.status === null) {
+      updateData.$unset = { ...updateData.$unset, status: true };
+      delete updateData.status;
+    }
+
     return this.digitalContentDraftModel
       .findByIdAndUpdate(digitalContentDraftId, updateData, { new: true })
       .exec();

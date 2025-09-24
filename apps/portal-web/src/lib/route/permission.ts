@@ -106,6 +106,7 @@ export const permissions = {
     edit: "dca:edit",
     create: "dca:create",
     delete: "dca:delete",
+    reset: "dca:reset",
   },
   dlm: {
     license: {
@@ -330,6 +331,7 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.dca:editor",
     "pt:hvv.dca:viewer",
   ],
+  [permissions.dca.reset]: ["pt:hvv.dca:admin"],
   [permissions.dca.edit]: ["pt:hvv.dca:admin", "pt:hvv.dca:editor"],
   [permissions.dlm.license.view]: [
     "pt:hvv.dlm:admin",

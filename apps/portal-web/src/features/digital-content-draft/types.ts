@@ -37,7 +37,7 @@ export interface DigitalContentDraft {
   assignTo?: string;
   assignToUser?: User;
   audioTrackMetadata?: AudioTrackMetadata;
-  tags?: Array<(string)>;
+  tags?: Array<string>;
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -57,7 +57,14 @@ export interface ListDigitalContentDraftQuery {
   createAt_gte?: Date;
   createAt_lt?: Date;
   createAt_lte?: Date;
-  status?: ("PENDING" | "ASSIGNED" | "REJECTED" | "APPROVED" | "EMTPY" | "STORED")[];
+  status?: (
+    | "PENDING"
+    | "ASSIGNED"
+    | "REJECTED"
+    | "APPROVED"
+    | "EMTPY"
+    | "STORED"
+  )[];
   type?: "AUDIO_TRACK"[];
   updateAt_gt?: Date;
   updateAt_gte?: Date;
@@ -76,5 +83,7 @@ export interface UpdateDigitalContentDraftDto {
   title?: string;
   annotation?: string;
   audioTrackMetadata?: AudioTrackMetadata;
-  tags?: Array<(string)>;
+  status?: DigitalContentDraftStatus | null;
+  assignTo?: string | null;
+  tags?: string[] | null;
 }
