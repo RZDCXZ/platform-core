@@ -1,5 +1,6 @@
 "use client";
 
+import { copyToClipboard } from "@repo/ts-utils/copy";
 import { set } from "lodash";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -120,6 +121,15 @@ const useHook = ({
     }
   }, [searchParams, searchList.filterForm, defaultStatus]);
 
+  const handleCopyLink = (audioTrackUrl?: string) => {
+    if (audioTrackUrl) {
+      copyToClipboard(audioTrackUrl);
+      toaster.success("复制成功");
+    } else {
+      toaster.error("复制链接失败，无链接内容");
+    }
+  };
+
   const showResetStatusConfirm = (
     digitalContentDraft?: DigitalContentDraft,
   ) => {
@@ -144,6 +154,7 @@ const useHook = ({
     showResetStatusConfirm,
     toBeResetStatusDraft,
     setToBeResetStatusDraft,
+    handleCopyLink,
   };
 };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, FilePen, TimerReset } from "lucide-react";
+import { Eye, FilePen, Link, TimerReset } from "lucide-react";
 import { z } from "zod";
 
 import { useDca } from "@/app/(admin)/dca/context";
@@ -34,6 +34,7 @@ export const useDcaColumns = (canReset?: boolean) => {
     setEditingDraft,
     handleUpdate,
     tagOptions,
+    handleCopyLink,
   } = useDca();
 
   const baseColumns = [
@@ -193,6 +194,17 @@ export const useDcaColumns = (canReset?: boolean) => {
           });
         }
 
+        if (status==="STORED") {
+          actions.push({
+            type: "button",
+            label: "复制链接",
+            icon: Link,
+            permissions: [permissions.dca.view],
+            handler: (digitalContentDraft: DigitalContentDraft) => {
+              handleCopyLink(digitalContentDraft?.audioTrack?.url);
+            }
+          });
+        }
         return <TableActions actions={actions} data={row.original} />;
       },
     }),

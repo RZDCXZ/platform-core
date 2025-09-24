@@ -66,9 +66,10 @@ export default async function DcdListPage(props: {
   const searchParams = await props.searchParams;
 
   // 获取数字内容评审数据
-  const digitalContentDraftRes = await listDigitalContentDraftsAction(
-    toQuery(searchParams),
-  );
+  const digitalContentDraftRes = await listDigitalContentDraftsAction({
+    ...toQuery(searchParams),
+    withAudioTrack: true,
+  });
 
   // 获取标签
   const tags = (await suggestTagsAction()).data ?? [];

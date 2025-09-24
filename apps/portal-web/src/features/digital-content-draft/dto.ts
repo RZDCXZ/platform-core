@@ -1,3 +1,4 @@
+import { type AudioTrack } from "@/features/audio-track/type";
 import { type User } from "@/features/user";
 
 import type {
@@ -10,6 +11,7 @@ import type { DigitalContentDraft as BaseDigitalContentDraft } from "@haivivi/po
 export function toDigitalContentDraft(
   digitalContentDraft: BaseDigitalContentDraft,
   assignToUser?: User,
+  audioTrack?: AudioTrack,
 ): DigitalContentDraft {
   return {
     status: digitalContentDraft.status as DigitalContentDraftStatus,
@@ -20,6 +22,7 @@ export function toDigitalContentDraft(
     assignTo: digitalContentDraft.assignTo,
     assignToUser,
     audioTrackMetadata: digitalContentDraft.audioTrackMetadata,
+    audioTrack,
     tags: digitalContentDraft.tags,
     id: digitalContentDraft.id,
     createAt: digitalContentDraft.createAt,

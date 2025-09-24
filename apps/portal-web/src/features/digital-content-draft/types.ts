@@ -1,3 +1,4 @@
+import { type AudioTrack } from "@/features/audio-track/type";
 import { type User } from "@/features/user";
 
 /**
@@ -38,6 +39,7 @@ export interface DigitalContentDraft {
   assignToUser?: User;
   audioTrackMetadata?: AudioTrackMetadata;
   tags?: Array<string>;
+  audioTrack?: AudioTrack;
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -70,6 +72,7 @@ export interface ListDigitalContentDraftQuery {
   updateAt_gte?: Date;
   updateAt_lt?: Date;
   updateAt_lte?: Date;
+  withAudioTrack?: boolean;
 }
 
 export interface CreateDigitalContentDraftDto {

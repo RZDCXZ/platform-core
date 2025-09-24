@@ -73,6 +73,7 @@ export default async function DcdListPage(props: {
   const digitalContentDraftRes = await listDigitalContentDraftsAction({
     ...toQuery(searchParams),
     assignTo: me.id ?? "",
+    withAudioTrack: true,
   });
 
   // 获取标签
