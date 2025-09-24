@@ -1,12 +1,14 @@
 import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
+import dayjs from "@/dayjs-config";
 import { listAudioTrack, listSuggestTags } from "@/features/audio-track";
 import { ListAudioTrackQuery } from "@/features/audio-track/type";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
+import { AudioTrackSearchBar } from "./audio-track-search";
 import { AudioTrackTable } from "./audio-track-table";
 import { AudioTrackProvider } from "./use-audio-track";
 
@@ -17,11 +19,40 @@ export const metadata: Metadata = {
 };
 const toQuery = (searchParams: SearchParamsType): ListAudioTrackQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
+  const updateAtStart = Array.isArray(searchParams["updateAt.start"])
+    ? searchParams["updateAt.start"][0]
+    : searchParams["updateAt.start"];
+  const updateAtEnd = Array.isArray(searchParams["updateAt.end"])
+    ? searchParams["updateAt.end"][0]
+    : searchParams["updateAt.end"];
+  const updateAt_gt = updateAtStart ? dayjs(updateAtStart).toDate() : undefined;
+  const updateAt_lte = updateAtEnd ? dayjs(updateAtEnd).toDate() : undefined;
+  let tags: string[] | undefined;
+  if (typeof searchParams.tags === "string") {
+    tags = searchParams.tags
+      .split(",")
+      .map((tag) => tag.trim())
+      .filter((tag) => tag.length > 0);
+  } else if (Array.isArray(searchParams.tags)) {
+    tags = searchParams.tags.filter(
+      (tag): tag is string => typeof tag === "string",
+    );
+  } else {
+    tags = undefined;
+  }
+  const restParams = Object.fromEntries(
+    Object.entries(searchParams).filter(
+      ([key]) => !key.startsWith("updateAt."),
+    ),
+  );
   return {
-    ...searchParams,
-    limit,
     offset,
+    limit,
     sort: "-createAt",
+    ...restParams,
+    updateAt_gt,
+    updateAt_lte,
+    tags,
   };
 };
 export default async function Page(props: {
@@ -58,6 +89,7 @@ export default async function Page(props: {
         }
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <AudioTrackSearchBar />
           <AudioTrackTable />
         </div>
       </AudioTrackProvider>
