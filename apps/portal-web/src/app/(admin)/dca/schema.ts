@@ -6,6 +6,7 @@ export const searchDcaListSchema = z.object({
   status: z.array(z.string()).optional(),
   assignTo: z.string().optional(),
   author: z.string().optional(),
+  tags: z.string().optional(),
 });
 
 export type SearchDcaListSchemaType = z.infer<typeof searchDcaListSchema>;

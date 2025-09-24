@@ -132,6 +132,20 @@ export function DcaSearch() {
         />
       ),
     },
+    {
+      label: "标签",
+      name: "tags",
+      renderComponent: (
+        <FormInput
+          control={filterForm.control}
+          id="tags"
+          name="tags"
+          placeholder="请输入"
+          allowClear
+          classNames={searchFormInputClassName}
+        />
+      ),
+    },
   ];
 
   // 覆盖 handleSearch 方法，当有默认状态且用户清空所有状态选项时添加 status=ALL

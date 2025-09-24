@@ -61,6 +61,7 @@ const useHook = ({
       status: defaultStatus,
       assignTo: assignTo,
       author: "",
+      tags: "",
     },
     schema: searchDcaListSchema,
     pageSize,
