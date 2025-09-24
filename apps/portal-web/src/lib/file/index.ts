@@ -1,1 +1,1 @@
-export { downloadFile } from "./file-download";
+export { getDownloadUrl } from "./get-download-url";
