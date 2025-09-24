@@ -875,7 +875,7 @@ export type SyncSource = 'WDT';
 export type SyncStatus = 'PENDING' | 'SYNCING' | 'SUCCESS' | 'FAILED';
 
 export type UpdateDigitalContentDraftDto = {
-    status?: DigitalContentDraftStatus;
+    status?: (DigitalContentDraftStatus) | null;
     /**
      * 被分配人 ID
      */
