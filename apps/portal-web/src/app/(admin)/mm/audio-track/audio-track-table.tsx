@@ -9,6 +9,7 @@ import { permissions } from "@/lib/route";
 import { useAudioTrackColumns } from "./audio-track-columns";
 import { AudioTrackDetailDrawer } from "./audio-track-detail-drawer";
 import { AudioTrackTableToolbar } from "./audio-trakc-table-toolbar";
+import { DeleteAudioTrackModal } from "./delete-audio-track";
 import { useAudioTrack } from "./use-audio-track";
 
 export function AudioTrackTable() {
@@ -43,6 +44,7 @@ export function AudioTrackTable() {
         </CardContent>
       </Card>
       <AudioTrackDetailDrawer />
+      <DeleteAudioTrackModal />
     </>
   );
 }

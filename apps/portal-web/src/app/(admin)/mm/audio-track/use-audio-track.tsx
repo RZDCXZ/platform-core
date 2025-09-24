@@ -44,6 +44,15 @@ const useHook = ({
     sorting,
   });
 
+  const [toBeDelete, setToBeDelete] = useState<AudioTrack>();
+  const showDeleteConfirm = (id?: AudioTrack["id"]) => {
+    if (id) {
+      setToBeDelete(audioTracks.find(({ id: aid }) => aid === id));
+    } else {
+      setToBeDelete(undefined);
+    }
+  };
+
   return {
     ...searchList,
     audioTracks,
@@ -51,6 +60,9 @@ const useHook = ({
     suggestTags,
     selectedAudioTrack,
     setSelectedAudioTrack,
+    showDeleteConfirm,
+    toBeDelete,
+    setToBeDelete,
   };
 };
 

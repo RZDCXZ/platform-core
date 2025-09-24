@@ -53,3 +53,13 @@ export async function updateAudioTrack(
   });
   return toAudioTrack(res.data);
 }
+
+// 删除曲库
+export async function deleteAudioTrack(id: string): Promise<void> {
+  const res = await pal.deleteAudioTrack({
+    path: {
+      audioTrackId: id,
+    },
+  });
+  return res.data;
+}

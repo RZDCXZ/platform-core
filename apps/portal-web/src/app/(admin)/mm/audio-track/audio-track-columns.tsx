@@ -20,7 +20,11 @@ const columnHelper = createColumnHelper<AudioTrack>();
 
 export const useAudioTrackColumns = () => {
   const toaster = useToast();
-  const { suggestTags, setSelectedAudioTrack } = useAudioTrack();
+  const {
+    suggestTags,
+    setSelectedAudioTrack,
+    showDeleteConfirm,
+  } = useAudioTrack();
   const tagOptions = suggestTags.map((tag) => ({
     label: tag,
     value: tag,
@@ -113,6 +117,9 @@ export const useAudioTrackColumns = () => {
             icon: Trash2,
             permissions: [permissions.mm.audioTrack.delete],
             className: "text-error/70!",
+            handler: () => {
+              showDeleteConfirm(row.original.id);
+            },
           },
         ];
 
