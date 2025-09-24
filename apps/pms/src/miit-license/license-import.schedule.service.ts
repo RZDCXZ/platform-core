@@ -420,6 +420,19 @@ export class LicenseImportScheduleService {
     return url;
   }
 
+  async uploadErrorLog(
+    recordId: string,
+    errorFilePath: string,
+  ): Promise<string> {
+    const objName = `${settings.licenseImportRecordLogDir}/license-import/error-${recordId}.txt`;
+    const { url } = await mutiload({
+      objName,
+      file: fs.createReadStream(errorFilePath),
+      originalname: `${recordId}.txt`,
+    });
+    return url;
+  }
+
   async downloadFile(url: string, filePath: string) {
     const writer = fs.createWriteStream(filePath);
     const stream = (await getObjectStream(url)) as Readable;

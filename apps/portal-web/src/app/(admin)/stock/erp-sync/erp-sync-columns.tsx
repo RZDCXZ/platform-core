@@ -2,6 +2,7 @@
 
 import { ymdhms } from "@repo/ts-utils/time";
 import { Trash2 } from "lucide-react";
+import Link from "next/link";
 
 import {
   createColumnHelper,
@@ -13,7 +14,7 @@ import {
   toERPSyncRecordStatusText,
   type ERPSyncRecord,
 } from "@/features/erp-sync";
-import { downloadFile } from "@/lib/file";
+import { getDownloadUrl } from "@/lib/file";
 import { permissions } from "@/lib/route";
 
 import { useErpSync } from "./use-erp-sync";
@@ -32,15 +33,15 @@ export const useErpSyncColumns = () => {
         fixed: "left",
       },
       cell: ({ row }) => (
-        <div
-          className="text-primary w-fit max-w-full cursor-pointer overflow-hidden text-ellipsis underline"
-          onClick={() =>
-            downloadFile(row.original.filename, row.original.input)
-          }
+        <Link
+          href={getDownloadUrl(row.original.input, row.original.filename)}
+          className="text-primary hover:text-primary/80 w-fit max-w-full cursor-pointer overflow-hidden text-ellipsis underline"
           title={row.original.filename}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           {row.original.filename}
-        </div>
+        </Link>
       ),
     }),
     columnHelper.accessor(
@@ -84,16 +85,14 @@ export const useErpSyncColumns = () => {
         return (
           <>
             {log ? (
-              <span
-                className="text-primary inline-flex w-fit cursor-pointer underline"
-                onClick={() => {
-                  if (log) {
-                    void downloadFile("日志", log);
-                  }
-                }}
+              <Link
+                href={getDownloadUrl(log, "日志.txt")}
+                className="text-primary hover:text-primary/80 inline-flex w-fit cursor-pointer underline"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 点击下载
-              </span>
+              </Link>
             ) : (
               <span>--</span>
             )}

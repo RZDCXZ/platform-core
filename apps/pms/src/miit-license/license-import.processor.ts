@@ -38,6 +38,7 @@ export class LicenseImportProcessor {
     const total = 0;
     const successCount = 0;
     const failCount = 0;
+    let errorPath: string | null = null;
 
     try {
       // 获取导入记录并检查数据
@@ -132,20 +133,59 @@ export class LicenseImportProcessor {
         timestamp: new Date().toISOString(),
       };
 
-      job.log("updateLicenseImportRecord started");
-      await this.licenseImportScheduleService.updateLicenseImportRecord(
-        licenseImportRecordId,
-        {
-          status: "FAILED",
-          result: {
-            total,
-            success: successCount,
-            failed: failCount,
+      // 将错误信息写入本地临时.txt文件并上传，保存地址到log
+      try {
+        await this.licenseImportScheduleService.ensureTmpDir();
+        errorPath = path.join(
+          settings.licenseImportTmp,
+          `${licenseImportRecordId}_error.txt`,
+        );
+        fs.writeFileSync(
+          errorPath,
+          JSON.stringify(errorDetails, null, 2),
+          {
+            encoding: "utf8",
           },
-          log: JSON.stringify(errorDetails, null, 2),
-        },
-      );
-      job.log("updateLicenseImportRecord finished");
+        );
+
+        job.log("uploadErrorLog started");
+        const errorUrl =
+          await this.licenseImportScheduleService.uploadErrorLog(
+            licenseImportRecordId,
+            errorPath,
+          );
+        job.log(`uploadErrorLog finished, errorUrl: ${errorUrl}`);
+
+        job.log("updateLicenseImportRecord started");
+        await this.licenseImportScheduleService.updateLicenseImportRecord(
+          licenseImportRecordId,
+          {
+            status: "FAILED",
+            result: {
+              total,
+              success: successCount,
+              failed: failCount,
+            },
+            log: errorUrl,
+          },
+        );
+        job.log("updateLicenseImportRecord finished");
+      } catch (uploadErr) {
+        // 如果上传失败，退化为直接写入字符串到log
+        job.log(`uploadErrorLog failed: ${uploadErr}`);
+        await this.licenseImportScheduleService.updateLicenseImportRecord(
+          licenseImportRecordId,
+          {
+            status: "FAILED",
+            result: {
+              total,
+              success: successCount,
+              failed: failCount,
+            },
+            log: JSON.stringify(errorDetails, null, 2),
+          },
+        );
+      }
     } finally {
       job.log("remove tmp file started");
       fs.existsSync(filePath) && fs.unlinkSync(filePath);
@@ -154,6 +194,12 @@ export class LicenseImportProcessor {
       job.log("remove result file started");
       fs.existsSync(resultPath) && fs.unlinkSync(resultPath);
       job.log("remove result file finished");
+
+      if (errorPath) {
+        job.log("remove error file started");
+        fs.existsSync(errorPath) && fs.unlinkSync(errorPath);
+        job.log("remove error file finished");
+      }
     }
     return result;
   }
