@@ -20,6 +20,7 @@ export function toDigitalContentDraft(
     assignTo: digitalContentDraft.assignTo,
     assignToUser,
     audioTrackMetadata: digitalContentDraft.audioTrackMetadata,
+    tags: digitalContentDraft.tags,
     id: digitalContentDraft.id,
     createAt: digitalContentDraft.createAt,
     updateAt: digitalContentDraft.updateAt,

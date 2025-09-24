@@ -37,6 +37,7 @@ export interface DigitalContentDraft {
   assignTo?: string;
   assignToUser?: User;
   audioTrackMetadata?: AudioTrackMetadata;
+  tags?: Array<(string)>;
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -75,4 +76,5 @@ export interface UpdateDigitalContentDraftDto {
   title?: string;
   annotation?: string;
   audioTrackMetadata?: AudioTrackMetadata;
+  tags?: Array<(string)>;
 }

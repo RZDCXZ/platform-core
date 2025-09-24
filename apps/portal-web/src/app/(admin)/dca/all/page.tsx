@@ -3,6 +3,7 @@ import { isArray } from "lodash";
 import {
   listAllUsersByPartner,
   listDigitalContentDraftsAction,
+  suggestTagsAction,
 } from "@/app/(admin)/dca/action";
 import { DcaSearch } from "@/app/(admin)/dca/components/dca-search";
 import { DcaTable } from "@/app/(admin)/dca/components/dca-table";
@@ -69,6 +70,9 @@ export default async function DcdListPage(props: {
     toQuery(searchParams),
   );
 
+  // 获取标签
+  const tags = (await suggestTagsAction()).data ?? [];
+
   // 获取可用的评审人列表，即 partner 下的用户列表
   const { data: users } = await listAllUsersByPartner({});
 
@@ -96,6 +100,7 @@ export default async function DcdListPage(props: {
         }
         total={digitalContentDraftRes.data?.total ?? 0}
         defaultStatus={[DigitalContentDraftAllDefaultStatus.EMTPY]}
+        tags={tags}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <DcaSearch />

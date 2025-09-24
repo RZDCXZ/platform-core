@@ -1,14 +1,17 @@
 "use client";
 
+import { set } from "lodash";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { type DigitalContentDraft } from "@/features/digital-content-draft";
 import { digitalContentDraftStatusSearchUiList } from "@/features/digital-content-draft/dto";
 import { type User } from "@/features/user";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
+import { useToast } from "@/hooks/use-toast";
 
+import { updateDigitalContentDraftAction } from "./action";
 import { searchDcaListSchema, type SearchDcaListSchemaType } from "./schema";
 
 interface HookProps {
@@ -21,6 +24,7 @@ interface HookProps {
   defaultStatus?: string[];
   assignTo?: string;
   showAssignTo?: boolean;
+  tags?: string[];
 }
 
 const useHook = ({
@@ -33,7 +37,9 @@ const useHook = ({
   defaultStatus = [],
   assignTo,
   showAssignTo = true,
+  tags = [],
 }: HookProps) => {
+  const toaster = useToast();
   const searchParams = useSearchParams();
   const [selectedDraft, setSelectedDraft] =
     useState<DigitalContentDraft | null>(null);
@@ -56,6 +62,35 @@ const useHook = ({
     pageIndex,
     sorting,
   });
+
+  const tagOptions = useMemo(
+    () => tags.map((item) => ({ label: item, value: item })),
+    [tags],
+  );
+
+  const handleUpdate = async (
+    draftId: string,
+    columnId: string,
+    value: unknown,
+  ) => {
+    try {
+      let updatePayload: Record<string, unknown>;
+      if (columnId === "_batch") {
+        updatePayload = value as Record<string, unknown>;
+      } else {
+        updatePayload = {};
+        set(updatePayload, columnId, value);
+      }
+      const res = await updateDigitalContentDraftAction(draftId, updatePayload);
+      if (res.success) {
+        toaster.success("数字内容评审列表更新成功");
+      } else {
+        toaster.error(res.message || "数字内容评审列表更新失败");
+      }
+    } catch {
+      toaster.error("更新失败，请重试");
+    }
+  };
 
   // 如果有默认状态，检查 URL 中的状态参数并过滤无效值
   useEffect(() => {
@@ -89,6 +124,8 @@ const useHook = ({
     defaultStatus,
     assignTo,
     showAssignTo,
+    tagOptions,
+    handleUpdate,
     selectedDraft,
     setSelectedDraft,
     editingDraft,

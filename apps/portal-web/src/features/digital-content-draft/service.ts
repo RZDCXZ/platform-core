@@ -93,3 +93,10 @@ export async function assignDigitalContentDraft(
   });
   return toDigitalContentDraft(res.data);
 }
+
+export async function suggestTags(): Promise<string[]> {
+  const res = await portal.suggestTags({
+    query: { _limit: 1000 },
+  });
+  return res.data ?? [];
+}

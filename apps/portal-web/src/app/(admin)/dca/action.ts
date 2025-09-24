@@ -17,6 +17,7 @@ import {
   getDigitalContentDraft,
   updateDigitalContentDraft,
   updateDigitalContentDraftStatus,
+  suggestTags,
 } from "@/features/digital-content-draft";
 import { listUsers, type ListUsersQuery } from "@/features/user";
 import { makeAction } from "@/lib/action";
@@ -243,6 +244,18 @@ export const assignDraftsToDigitalContentBatchAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dca.edit],
+    },
+  },
+);
+
+export const suggestTagsAction = makeAction(
+  async () => {
+    const list = await suggestTags();
+    return list;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dca.view],
     },
   },
 );
