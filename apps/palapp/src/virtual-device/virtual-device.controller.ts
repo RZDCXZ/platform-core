@@ -38,7 +38,6 @@ import { PalAppUpdateVdFamilyMemberDto } from "./dto/update-family-member.dto";
 import { PalAppUpdateVirtualDeviceDto } from "./dto/update-virtual-device.dto";
 import { PalAppAchievementProgress } from "./entities/achievement-progress.entity";
 import { PalAppConversation } from "./entities/conversation.entity";
-import { PalAppGearStateResult } from "./entities/gear-state/gear-state-result.entity";
 import { PalAppVdInvitationResult } from "./entities/invitation.entity";
 import { PalAppReport } from "./entities/report.entity";
 import { PalAppVirtualDeviceLog } from "./entities/virtual-device-log.entity";
@@ -278,7 +277,7 @@ export class VirtualDeviceController {
   @ApiOperation({ operationId: "getGearState" })
   @ApiOkResponse({
     description: "The device state with expected id",
-    type: PalAppGearStateResult,
+    type: Object,
   })
   @Get(":virtualDeviceId/state")
   async getState(

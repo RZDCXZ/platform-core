@@ -62,7 +62,6 @@ const mockGearStats: GearStats = {
     gateway: "192.168.1.1/24",
     dns: ["192.168.1.1"],
     ssid: "HAIVIVI-IoT",
-    bssid: "4a:81:d4:8a:4a:93",
     security: "WPA2",
     rssi: -30,
     mac: "4a:81:d4:8a:4a:93",
@@ -81,17 +80,6 @@ const mockGearStats: GearStats = {
         ssid: "Network1",
         security: "WPA2",
         last_connect_at: 1704627672474,
-      },
-    ],
-    update_at: 1704627672474,
-  },
-  wifi_scan: {
-    list: [
-      {
-        ssid: "Network1",
-        rssi: -45,
-        security: "WPA2",
-        bssid: "00:1A:2B:3C:4D:5F",
       },
     ],
     update_at: 1704627672474,
@@ -467,17 +455,6 @@ describe("GearService", () => {
 
       await service.saveGearStats("1234", {
         version: 1,
-        wifi_scan: {
-          list: [
-            {
-              ssid: "11111",
-              rssi: -45,
-              security: "11111",
-              bssid: "1111",
-            },
-          ],
-          update_at: mockGearStats.wifi_scan.update_at - 100,
-        },
         time: mockGearStats.time + 1000,
       });
       expect(await service.getGearStateResult("1234")).toMatchObject({
@@ -498,6 +475,58 @@ describe("GearService", () => {
         stats: mockGearStats,
         state: mockGearState,
       });
+    });
+
+    it("should handle MQTT message with wifi_scan field gracefully", async () => {
+      // 模拟包含 wifi_scan 的 MQTT 消息（旧设备可能发送的数据）
+      const mqttPayloadWithWifiScan = {
+        version: 1,
+        time: Date.now(),
+        wifi_scan: {
+          list: [
+            {
+              ssid: "TestNetwork",
+              rssi: -45,
+              security: "WPA2",
+              bssid: "aa:bb:cc:dd:ee:ff",
+            },
+          ],
+          update_at: Date.now(),
+        },
+        volume: {
+          percentage: 50,
+          update_at: Date.now(),
+        },
+        battery: {
+          percentage: 80,
+          is_charging: false,
+          voltage: 3700,
+          temperature: 25.5,
+          original_capacity: 3000,
+          current_capacity: 2400,
+          cycle_count: 120,
+        },
+      };
+
+      // 应该能正常保存包含 wifi_scan 的数据
+      await service.saveGearStats("test-gear-id", mqttPayloadWithWifiScan);
+
+      // 验证数据被正确保存
+      const result = await service.getGearStateResult("test-gear-id");
+
+      // 其他字段应该正常保存
+      expect(result.stats.volume).toBeDefined();
+      expect(result.stats.volume.percentage).toBe(50);
+      expect(result.stats.battery).toBeDefined();
+      expect(result.stats.battery.percentage).toBe(80);
+
+      // wifi_scan 字段应该也被保存（作为动态字段）
+      expect(result.stats.wifi_scan).toBeDefined();
+      expect(result.stats.wifi_scan.list).toHaveLength(1);
+      expect(result.stats.wifi_scan.list[0].ssid).toBe("TestNetwork");
+
+      // 验证时间戳正确更新
+      expect(result.stats.time).toBe(mqttPayloadWithWifiScan.time);
     });
   });
 

@@ -62,7 +62,6 @@ import { CountGearsQuery } from "src/gear/dto/count-gears.dto";
 import { GetGearBySnDto } from "src/gear/dto/get-gear-by-sn.dto";
 import { GearCountByScopeResult } from "src/gear/entities/gear-count-by-scope-result.entity";
 import { GearCountResult } from "src/gear/entities/gear-count-result.entity";
-import { GearStateResult } from "src/gear/entities/gear-state-result.entity";
 
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { ListProjectsQuery } from "./dto/list-projects.dto";
@@ -474,7 +473,7 @@ export class ProjectController {
   @ApiOperation({ operationId: "getGearState" })
   @ApiOkResponse({
     description: "The gear state with expected gear id",
-    type: GearStateResult,
+    type: Object,
   })
   @ApiParam({
     name: "projectSearchCriteria",

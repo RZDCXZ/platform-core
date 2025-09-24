@@ -52,7 +52,6 @@ import { PalAppUpdateVdFamilyMemberDto } from "./dto/update-family-member.dto";
 import { PalAppUpdateVirtualDeviceDto } from "./dto/update-virtual-device.dto";
 import { PalAppAchievementProgress } from "./entities/achievement-progress.entity";
 import { PalAppConversation } from "./entities/conversation.entity";
-import { PalAppGearStateResult } from "./entities/gear-state/gear-state-result.entity";
 import { PalAppVdInvitationResult } from "./entities/invitation.entity";
 import { PalAppReport, ReportStatusEnum } from "./entities/report.entity";
 import { PalAppVirtualDeviceLog } from "./entities/virtual-device-log.entity";
@@ -326,14 +325,43 @@ export class VirtualDeviceService {
    * @param gearId
    * @returns
    */
-  async getGearState(gearId: string): Promise<PalAppGearStateResult> {
+  async getGearState(gearId: string): Promise<any> {
     const res = await getGearState({
       path: {
         projectSearchCriteria: `key:${settings.aiot.project.key}`,
         gearSearchCriteria: gearId,
       },
     });
-    return PalAppGearStateResult.transToInstance(res.data);
+    return this.filterGearStateData(res.data);
+  }
+
+  /**
+   * Filter gear state data to remove sensitive fields for client consumption
+   * @param data
+   * @returns
+   */
+  private filterGearStateData(data: any): any {
+    if (!data || typeof data !== "object") {
+      return data;
+    }
+
+    const filtered = { ...data };
+
+    // Remove wifi_scan from stats
+    if (filtered.stats && filtered.stats.wifi_scan) {
+      delete filtered.stats.wifi_scan;
+    }
+
+    // Remove bssid from wifi_network
+    if (
+      filtered.stats &&
+      filtered.stats.wifi_network &&
+      filtered.stats.wifi_network.bssid
+    ) {
+      delete filtered.stats.wifi_network.bssid;
+    }
+
+    return filtered;
   }
 
   /**

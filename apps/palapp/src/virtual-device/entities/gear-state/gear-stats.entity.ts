@@ -9,7 +9,6 @@ import { PalAppGearSystemMem } from "./gear-system-mem.entity";
 import { PalAppGearSystemVersion } from "./gear-system-version.entity";
 import { PalAppGearVolume } from "./gear-volume.entity ";
 import { PalAppGearWifiNetwork } from "./gear-wifi-network.entity";
-import { PalAppGearWifiScan } from "./gear-wifi-scan.entity";
 import { PalAppGearWifiStore } from "./gear-wifi-store.entity";
 
 export class PalAppGearStats {
@@ -69,13 +68,6 @@ export class PalAppGearStats {
   @IsOptional()
   @Type(() => PalAppGearWifiStore)
   wifi_store?: PalAppGearWifiStore;
-
-  /**
-   * WiFi 扫描结果
-   */
-  @IsOptional()
-  @Type(() => PalAppGearWifiScan)
-  wifi_scan?: PalAppGearWifiScan;
 
   /**
    * 系统CPU

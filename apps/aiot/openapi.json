@@ -1,5 +1,5 @@
 {
-  "hash": "8a0ff32365727b25c9410f8aa77b09edfdf058c4c860bfb8818cbad7d8e8fd6d",
+  "hash": "c820d3b2ddf8d7ffe09dc3f61f18447062313e87313cf4f2e688a9734a6ff63b",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
@@ -1469,7 +1469,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GearStateResult"
+                  "type": "object"
                 }
               }
             }

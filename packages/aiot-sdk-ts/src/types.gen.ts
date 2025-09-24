@@ -1133,7 +1133,9 @@ export type GetGearStateData = {
     };
 };
 
-export type GetGearStateResponse = (GearStateResult);
+export type GetGearStateResponse = ({
+    [key: string]: unknown;
+});
 
 export type GetGearStateError = unknown;
 

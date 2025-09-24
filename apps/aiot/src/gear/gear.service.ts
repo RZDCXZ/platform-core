@@ -1,7 +1,6 @@
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import { BadRequestException, Inject, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { plainToInstance } from "class-transformer";
 import { isValidObjectId, Model } from "mongoose";
 import { RedisClientType } from "redis";
 
@@ -296,9 +295,9 @@ export class GearService {
     });
   }
 
-  async getGearStateResult(gearId: string): Promise<GearStateResult> {
+  async getGearStateResult(gearId: string): Promise<any> {
     const state = await this.redisClient.get(getRedisKey(gearId));
-    return state ? plainToInstance(GearStateResult, JSON.parse(state)) : {};
+    return state ? JSON.parse(state) : {};
   }
 
   async saveGearStateResult(
