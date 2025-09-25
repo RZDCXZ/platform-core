@@ -11,15 +11,15 @@ const DeviceLogBackupDetailResourcePage: React.FC = () => {
 
   if (!backupDeviceLog) return <Spin />;
   const {
-    userIds,
-    virtualDeviceIds,
-    gearIds,
-    characterIds,
-    achievementIds,
-    achievementTypeIds,
-    achievementProgressIds,
-    chatTopicIds,
-    userFigurineTokenIds,
+    userIds = [],
+    virtualDeviceIds = [],
+    gearIds = [],
+    characterIds = [],
+    achievementIds = [],
+    achievementTypeIds = [],
+    achievementProgressIds = [],
+    chatTopicIds = [],
+    userFigurineTokenIds = [],
   } = backupDeviceLog;
   return (
     <PageBox>
