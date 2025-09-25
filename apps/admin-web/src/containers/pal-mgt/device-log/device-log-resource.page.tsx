@@ -11,15 +11,15 @@ const DeviceLogResourcePage: React.FC = () => {
 
   if (!deviceLog) return <Spin />;
   const {
-    userIds,
-    virtualDeviceIds,
-    gearIds,
-    characterIds,
-    achievementIds,
-    achievementTypeIds,
-    achievementProgressIds,
-    chatTopicIds,
-    userFigurineTokenIds,
+    userIds = [],
+    virtualDeviceIds = [],
+    gearIds = [],
+    characterIds = [],
+    achievementIds = [],
+    achievementTypeIds = [],
+    achievementProgressIds = [],
+    chatTopicIds = [],
+    userFigurineTokenIds = [],
   } = deviceLog;
   return (
     <PageBox>
