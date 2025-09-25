@@ -583,13 +583,17 @@ export const routes = {
     // 曲库
     mm: {
       index: {
-        path: "/owc/audio-track",
+        path: "/mm/audio-track",
         permissions: [permissions.mm.audioTrack.view],
       },
       audioTrack: {
         index: {
           path: "/mm/audio-track",
           permissions: [permissions.mm.audioTrack.view],
+        },
+        bulkUpload: {
+          path: "/mm/audio-track/bulk-upload",
+          permissions: [permissions.mm.audioTrack.create],
         },
       },
     },

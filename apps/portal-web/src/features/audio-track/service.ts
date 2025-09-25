@@ -4,6 +4,7 @@ import { IResponsePaginated } from "@/types/actions";
 import { toAudioTrack } from "./dto";
 import {
   AudioTrack,
+  CreateAudioTrackDto,
   ListAudioTrackQuery,
   SuggestTagsQuery,
   UpdateAudioTrackDto,
@@ -39,6 +40,15 @@ export async function listSuggestTags(query: SuggestTagsQuery) {
     result: res.data,
     total: _total != null ? Number(_total) : 0,
   };
+}
+
+export async function createAudioTrack(
+  dto: CreateAudioTrackDto,
+): Promise<AudioTrack> {
+  const res = await pal.createAudioTrack({
+    body: dto,
+  });
+  return toAudioTrack(res.data);
 }
 
 export async function updateAudioTrack(

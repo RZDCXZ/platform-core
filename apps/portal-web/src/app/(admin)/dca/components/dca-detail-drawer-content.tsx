@@ -283,15 +283,17 @@ export function DcaDetailDrawerContent({
                   <SelectValue placeholder="评审状态" />
                 </SelectTrigger>
                 <SelectContent>
-                  {digitalContentDraftStatusUiList.map((item) => (
-                    <SelectItem
-                      key={item.value}
-                      value={item.value}
-                      disabled={item.value === "ASSIGNED"}
-                    >
-                      {item.text}
-                    </SelectItem>
-                  ))}
+                  {digitalContentDraftStatusUiList
+                    .filter((item) => item.value !== "STORED")
+                    .map((item) => (
+                      <SelectItem
+                        key={item.value}
+                        value={item.value}
+                        disabled={item.value === "ASSIGNED"}
+                      >
+                        {item.text}
+                      </SelectItem>
+                    ))}
                 </SelectContent>
               </Select>
             </PermissionGuard>

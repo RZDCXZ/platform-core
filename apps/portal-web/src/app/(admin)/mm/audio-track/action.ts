@@ -2,10 +2,30 @@
 
 import { revalidatePath } from "next/cache";
 
-import { deleteAudioTrack, updateAudioTrack } from "@/features/audio-track";
-import { UpdateAudioTrackDto } from "@/features/audio-track/type";
+import {
+  deleteAudioTrack,
+  updateAudioTrack,
+  createAudioTrack,
+} from "@/features/audio-track";
+import {
+  UpdateAudioTrackDto,
+  CreateAudioTrackDto,
+} from "@/features/audio-track/type";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
+
+export const createAudioTrackAction = makeAction(
+  async (dto: CreateAudioTrackDto) => {
+    const created = await createAudioTrack(dto);
+    revalidatePath(routes.apps.mm.audioTrack.index.path, "layout");
+    return created;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.mm.audioTrack.create],
+    },
+  },
+);
 
 export const updateAudioTrackAction = makeAction(
   async (id: string, dto: UpdateAudioTrackDto) => {
