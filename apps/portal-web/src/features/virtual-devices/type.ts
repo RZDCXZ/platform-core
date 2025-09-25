@@ -117,6 +117,9 @@ export interface VirtualDeviceWithChar {
   chatMilliSec?: number;
   chatCount?: number;
   id: string;
+  chatTopicId?: string;
+  podId?: string;
+  podcastId?: string;
   createAt?: Date;
   updateAt?: Date;
   createBy?: string;
