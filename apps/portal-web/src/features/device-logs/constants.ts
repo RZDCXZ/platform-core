@@ -41,6 +41,10 @@ export const deviceLogTypeUiList = [
     label: "成就更新",
   },
   {
+    value: "VD_CHANGE_CHAT_TYPE",
+    label: "切换聊天模式",
+  },
+  {
     value: "AIOT_INPUT_MESSAGE",
     label: "输入消息",
   },
@@ -161,6 +165,7 @@ export enum DeviceLogTypeEnum {
   VD_JT_UPDATED = "VD_JT_UPDATED",
   VD_EPITHET_UPDATED = "VD_EPITHET_UPDATED",
   VD_ACHIEVEMENT_UPDATED = "VD_ACHIEVEMENT_UPDATED",
+  VD_CHANGE_CHAT_TYPE = "VD_CHANGE_CHAT_TYPE",
   AIOT_INPUT_MESSAGE = "AIOT_INPUT_MESSAGE",
   AITO_OUTPUT_MESSAGE = "AITO_OUTPUT_MESSAGE",
   AITO_INPUT_COMMAND = "AITO_INPUT_COMMAND",

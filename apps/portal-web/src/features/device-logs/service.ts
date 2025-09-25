@@ -16,6 +16,7 @@ import type {
   DeviceLogPayloadAiotOutputCommand,
   DeviceLogPayloadAiotOutputMessage,
   DeviceLogPayloadUftChanged,
+  DeviceLogPayloadVdChangeChatType,
 } from "./type";
 
 export async function listDeviceLogsByTimeline(
@@ -271,6 +272,14 @@ function translateLogContent(
     } else if (uftData.type === "DESTROYED") {
       results.push(`用户${ownerUser?.phone}销毁UFT：${uftId}`);
     }
+  } else if (logType === "VD_CHANGE_CHAT_TYPE") {
+    // 切换聊天模式翻译
+    const userId = log.userIds?.[0]; // 取数组第一个用户ID
+    const user = userId ? userMap.get(userId) : undefined;
+    const payload = data as DeviceLogPayloadVdChangeChatType;
+    results.push(
+      `切换聊天模式。用户=${user?.phone || userId}，虚拟设备=${payload.virtualDeviceId}，模式=${payload.changeChatTypeReq?.chatMode}，ID=${log.id}`,
+    );
   }
 
   return results.join("；");

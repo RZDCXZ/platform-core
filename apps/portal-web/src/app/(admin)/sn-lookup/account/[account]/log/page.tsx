@@ -10,7 +10,6 @@ import { toLogQuery } from "@/app/(admin)/sn-lookup/helper";
 import { LogProvider } from "@/app/(admin)/sn-lookup/use-log";
 import { PageTitle } from "@/components/page-title";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { settings } from "@/config";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
@@ -83,7 +82,6 @@ async function AccountLogPage(props: {
         </Tabs>
 
         <LogProvider
-          adminWebEndpoint={settings.adminWeb.endpoint}
           userId={account}
           localDateTime={localDateTime}
           deviceLogs={deviceLogs}
