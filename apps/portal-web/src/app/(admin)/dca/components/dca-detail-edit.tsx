@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { type UseFormReturn } from "react-hook-form";
 
 import { AudioCropper } from "@/components/audio-cropper";
@@ -63,7 +64,7 @@ export function DcaDetailEdit({
             accept="image/*"
             control={editForm.control}
             defaultFiles={audioMeta?.coverUrl ? [audioMeta.coverUrl] : []}
-            dir="portal/dca"
+            dir={uploadPaths.portal.dca}
             listType="media"
             mode="media"
             name="audioTrackMetadata.coverUrl"

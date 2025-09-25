@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Trash2 } from "lucide-react";
 
 import {
@@ -18,12 +19,8 @@ import { portalAppEditSchema } from "./schema";
 import { useEditPortalAppList } from "./use-edit-app";
 const columnHelper = createColumnHelper<PortalApp>();
 export const usePortalAppEditColumns = () => {
-  const {
-    handleUpdateField,
-    canEdit,
-    showAppInfo,
-    showDeleteConfirmation
-  } = useEditPortalAppList();
+  const { handleUpdateField, canEdit, showAppInfo, showDeleteConfirmation } =
+    useEditPortalAppList();
 
   return [
     columnHelper.accessor("name", {
@@ -62,7 +59,7 @@ export const usePortalAppEditColumns = () => {
             defaultFiles: getValue() ? [getValue()] : [],
             multiple: false,
             maxFiles: 1,
-            dir: "portal/settings",
+            dir: uploadPaths.portal.settings,
           }}
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.icon}
@@ -192,4 +189,3 @@ export const usePortalAppEditColumns = () => {
     }),
   ];
 };
-

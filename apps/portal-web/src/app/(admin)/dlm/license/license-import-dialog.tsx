@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Check, Download } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { read, utils } from "xlsx";
@@ -138,42 +139,42 @@ export function LicenseImportDialog() {
         <DialogBody className="p-0">
           <div className="px-5">
             <div className="mb-4 flex justify-start">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleDownloadTemplate}
-              className="flex items-center gap-2 text-xs"
-            >
-              <Download className="size-4" />
-              下载表格模板
-            </Button>
-          </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleDownloadTemplate}
+                className="flex items-center gap-2 text-xs"
+              >
+                <Download className="size-4" />
+                下载表格模板
+              </Button>
+            </div>
 
-          {filePickerVisible ? (
-            <FileUpload
-              accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-              uploadInputClassName="h-42"
-              uploadItemClassName="border-border border-dashed border-2 h-42"
-              dir="portal/license-import"
-              fileFilter={(file) => handleValidateFile(file)}
-              maxFiles={1}
-              mode="drag"
-              multiple={false}
-              errorInfo={
-                errorFile || errorMessage
-                  ? {
-                      name: errorFile?.name || "",
-                      message: errorMessage || "",
-                    }
-                  : null
-              }
-              onClearError={clearError}
-              onUploadDone={(files) => {
-                handleProcessFile(files);
-              }}
-            />
-          ) : null}
-        </div>
+            {filePickerVisible ? (
+              <FileUpload
+                accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                uploadInputClassName="h-42"
+                uploadItemClassName="border-border border-dashed border-2 h-42"
+                dir={uploadPaths.portal.licenseImport}
+                fileFilter={(file) => handleValidateFile(file)}
+                maxFiles={1}
+                mode="drag"
+                multiple={false}
+                errorInfo={
+                  errorFile || errorMessage
+                    ? {
+                        name: errorFile?.name || "",
+                        message: errorMessage || "",
+                      }
+                    : null
+                }
+                onClearError={clearError}
+                onUploadDone={(files) => {
+                  handleProcessFile(files);
+                }}
+              />
+            ) : null}
+          </div>
         </DialogBody>
         <DialogFooter className="border-border border-t px-5 py-3">
           <Button

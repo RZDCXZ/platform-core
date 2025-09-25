@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Check } from "lucide-react";
 import {
   type Control,
@@ -271,7 +272,7 @@ export function MediaAssetsEditCell({
   id,
   mediaAssets,
   onUpdate,
-  dir = "portal/",
+  dir = uploadPaths.portal.resources,
   row,
   table,
   columnId = "mediaAssets",

@@ -1,3 +1,5 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
+
 import { FormUpload } from "@/components/forms/upload/form-upload";
 
 import { useBubblePal } from "./use-bubblepal";
@@ -14,7 +16,7 @@ export function BubblePalVideo() {
       label="播放视频"
       accept="video/*"
       mode="media"
-      dir="bubblepal"
+      dir={uploadPaths.portal.bubblepal}
       listType="media"
       maxFiles={1}
       uploadInputClassName="w-36 h-20 rounded"

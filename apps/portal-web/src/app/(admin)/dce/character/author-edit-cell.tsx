@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -167,7 +168,7 @@ export function AuthorInfoEditCell({
               allowedResourceTypes={["image", "gif"]} // 允许的资源类型
               control={control}
               defaultFiles={designer?.avatar ? [designer.avatar] : []}
-              dir="portal/character"
+              dir={uploadPaths.portal.character}
               listType="media"
               mode="media"
               name="designer.avatar"
@@ -187,7 +188,7 @@ export function AuthorInfoEditCell({
               allowedResourceTypes={["image", "gif"]} // 允许的资源类型
               control={control}
               defaultFiles={animator?.avatar ? [animator.avatar] : []}
-              dir="portal/character"
+              dir={uploadPaths.portal.character}
               listType="media"
               mode="media"
               name="animator.avatar"

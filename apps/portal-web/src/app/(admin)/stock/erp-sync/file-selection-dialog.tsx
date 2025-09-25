@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { read, utils } from "xlsx";
@@ -190,7 +191,7 @@ export function FileSelectionDialog({
                 accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                 uploadInputClassName="h-42"
                 uploadItemClassName="border-border border-dashed border-2 h-42"
-                dir="portal/erp-sync"
+                dir={uploadPaths.portal.erpSync}
                 fileFilter={(file) => handleValidateFile(file)}
                 maxFiles={1}
                 mode="drag"

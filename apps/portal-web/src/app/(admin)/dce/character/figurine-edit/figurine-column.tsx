@@ -1,3 +1,4 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Trash2 } from "lucide-react";
 
 import { editFigurineInfoSchema } from "@/app/(admin)/dce/character/schema";
@@ -71,7 +72,7 @@ export const getFigurineEditColumns = ({
 
       return (
         <MediaAssetsEditCell
-          dir="portal/figure"
+          dir={uploadPaths.portal.figure}
           id={row.original.id}
           mediaAssets={mediaAssets}
           tilte="小塑像内容"

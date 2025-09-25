@@ -1,4 +1,5 @@
 import { CreateAccessPolicyDto } from '@haivivi/pal-sdk-ts';
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
 import { isMongoId } from 'class-validator';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -176,7 +177,7 @@ const PolicyEditorPage = () => {
           </Form.Item>
 
           <Form.Item label="缩略图" name="thumbnail">
-            <CommonUploader dir="access-policy" maxFiles={1} />
+            <CommonUploader dir={uploadPaths.admin.accessPolicy} maxFiles={1} />
           </Form.Item>
 
           <Form.Item wrapperCol={{ offset: 5 }}>

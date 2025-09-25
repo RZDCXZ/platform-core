@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Trash2 } from "lucide-react";
 
 import {
@@ -24,11 +25,7 @@ import { useProduct } from "./use-product";
 const columnHelper = createColumnHelper<Product>();
 
 export const useProductColumns = () => {
-  const {
-    showDeleteConfirm,
-    canDelete,
-    products
-  } = useProduct();
+  const { showDeleteConfirm, canDelete, products } = useProduct();
   const toaster = useToast();
   const handleUpdateProduct = async ({
     rowIndex,
@@ -143,7 +140,7 @@ export const useProductColumns = () => {
             defaultFiles: row.original.picture ? [row.original.picture] : [],
             multiple: false,
             maxFiles: 1,
-            dir: "portal/product",
+            dir: uploadPaths.portal.product,
           }}
           rowIndex={row.index}
           schema={editProductSchema.shape.picture}
@@ -258,7 +255,7 @@ export const useProductColumns = () => {
         return (
           <MediaAssetsEditCell
             columnId="media"
-            dir="portal/product"
+            dir={uploadPaths.portal.product}
             mediaAssets={mediaAssets}
             id={row.original.id}
             onUpdate={(data) => {
@@ -276,28 +273,28 @@ export const useProductColumns = () => {
     }),
     ...(canDelete
       ? [
-        columnHelper.display({
-          id: "actions",
-          header: "操作",
-          meta: {
-            fixed: "right",
-          },
-          cell: ({ row }) => {
-            const actions: TableAction<Product>[] = [
-              {
-                type: "button",
-                label: "删除",
-                icon: Trash2,
-                handler: () => {
-                  showDeleteConfirm(row.original.id);
+          columnHelper.display({
+            id: "actions",
+            header: "操作",
+            meta: {
+              fixed: "right",
+            },
+            cell: ({ row }) => {
+              const actions: TableAction<Product>[] = [
+                {
+                  type: "button",
+                  label: "删除",
+                  icon: Trash2,
+                  handler: () => {
+                    showDeleteConfirm(row.original.id);
+                  },
+                  className: "text-error hover:text-error",
                 },
-                className: "text-error hover:text-error",
-              },
-            ];
-            return <TableActions actions={actions} data={row.original} />;
-          },
-        }),
-      ]
+              ];
+              return <TableActions actions={actions} data={row.original} />;
+            },
+          }),
+        ]
       : []),
   ];
 };

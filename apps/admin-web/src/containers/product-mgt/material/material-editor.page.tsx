@@ -1,4 +1,5 @@
 import { CreateMaterialDto } from '@haivivi/pms-sdk-ts';
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, DatePicker, Form, Input, message, Space, Spin } from 'antd';
 import dayjs from 'dayjs';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -151,7 +152,7 @@ const MaterialEditorPage = () => {
             <Input.TextArea rows={4} placeholder="请输入规格描述" />
           </Form.Item>
           <Form.Item name="picture" label="物料图片">
-            <CommonUploader dir="material" maxFiles={1} />
+            <CommonUploader dir={uploadPaths.admin.material} maxFiles={1} />
           </Form.Item>
 
           <Form.Item wrapperCol={{ offset: 5 }}>

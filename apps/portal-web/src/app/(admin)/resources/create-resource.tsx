@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Check, Loader2, X } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -19,7 +20,10 @@ import {
 import { Form } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 
-import { createResourceWithBaseInfo, createResourceWithLabelMerge } from "./action";
+import {
+  createResourceWithBaseInfo,
+  createResourceWithLabelMerge,
+} from "./action";
 import { DuplicateConfirmDialog } from "./resource-duplicate-confirm-dialog";
 import { createResourceSchema, CreateResourceSchemaType } from "./schema";
 import { useResource } from "./use-resource";
@@ -30,7 +34,7 @@ export function CreateResourceModal() {
     setShowCreateModal,
     resourceLabelOptions,
     partnerId,
-    initialLabelId
+    initialLabelId,
   } = useResource();
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -128,12 +132,12 @@ export function CreateResourceModal() {
         </DialogHeader>
         <Form {...createForm}>
           <form onSubmit={handleCreateResource} className="contents">
-            <DialogBody className="p-0" >
+            <DialogBody className="p-0">
               <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
                 <FormUpload
                   label="内容"
                   control={createForm.control}
-                  dir="portal/resources"
+                  dir={uploadPaths.portal.resources}
                   listType="media"
                   mode="media"
                   name="url"

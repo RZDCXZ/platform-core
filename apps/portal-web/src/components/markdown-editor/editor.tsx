@@ -1,6 +1,7 @@
 "use client";
 
 import { type MDXEditorMethods } from "@mdxeditor/editor";
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { debounce } from "lodash";
 import dynamic from "next/dynamic";
 import React, { useEffect, useMemo } from "react";
@@ -48,7 +49,7 @@ export const MarkdownEditor = ({
 
       const formData = new FormData();
       formData.append("image", image);
-      formData.append("dir", uploadDir || "md");
+      formData.append("dir", uploadDir || uploadPaths.portal.markdown);
 
       const response = await fetch("/oss/upload", {
         method: "POST",

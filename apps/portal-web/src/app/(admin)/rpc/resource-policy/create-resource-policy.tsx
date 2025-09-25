@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Loader2, Check, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -228,7 +229,7 @@ export function CreateResourcePolicyModal() {
                   label="缩略图 (非必填)"
                   accept="image/*"
                   control={form.control}
-                  dir="portal/resource-policy"
+                  dir={uploadPaths.portal.resourcePolicy}
                   defaultFiles={
                     isEditMode && currentPolicy?.thumbnail
                       ? [currentPolicy.thumbnail]

@@ -1,3 +1,4 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Form, Input, message, Space, Spin } from 'antd';
 import { isArray } from 'lodash';
 import { useEffect, useState } from 'react';
@@ -156,7 +157,7 @@ const PartnerEditor: React.FC = () => {
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="营业执照" name="licensePic">
-            <CommonUploader dir="portal/partner" maxFiles={1} />
+            <CommonUploader dir={uploadPaths.admin.partner} maxFiles={1} />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>

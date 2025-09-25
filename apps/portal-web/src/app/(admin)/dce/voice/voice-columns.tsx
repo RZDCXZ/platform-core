@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { ShoppingCart, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
@@ -43,7 +44,11 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("name", {
         id: "name",
         header: "声音名称",
-        meta: { fixed: "left", tabs: ["base-info", "tech-info"], inlineEditing: true },
+        meta: {
+          fixed: "left",
+          tabs: ["base-info", "tech-info"],
+          inlineEditing: true,
+        },
         maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
@@ -101,7 +106,7 @@ export const useVoiceColumns = () => {
               defaultFiles: row.original.avatar ? [row.original.avatar] : [],
               multiple: false,
               maxFiles: 1,
-              dir: "portal/voice",
+              dir: uploadPaths.portal.voice,
             }}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.avatar}
@@ -209,7 +214,7 @@ export const useVoiceColumns = () => {
                 : [],
               multiple: false,
               maxFiles: 1,
-              dir: "portal/voice",
+              dir: uploadPaths.portal.voice,
             }}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.originalVoice}
@@ -298,7 +303,7 @@ export const useVoiceColumns = () => {
                 : [],
               multiple: false,
               maxFiles: 1,
-              dir: "portal/voice",
+              dir: uploadPaths.portal.voice,
             }}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.showcaseAudio}

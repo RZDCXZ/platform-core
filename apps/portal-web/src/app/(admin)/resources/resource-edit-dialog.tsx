@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Check, Loader2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -31,7 +32,7 @@ function ResourceEditDialog() {
     showEditDialog,
     setResourceToEdit,
     setShowEditDialog,
-    partnerId
+    partnerId,
   } = useResource();
   const toaster = useToast();
   const [editPendingData, setEditPendingData] =
@@ -157,7 +158,7 @@ function ResourceEditDialog() {
                       defaultFiles={
                         resourceToEdit.url ? [resourceToEdit.url] : []
                       }
-                      dir="portal/resources"
+                      dir={uploadPaths.portal.resources}
                       listType="media"
                       mode="media"
                       name="url"
@@ -237,7 +238,7 @@ function ResourceEditDialog() {
             </Form>
           </div>
         </DialogContent>
-      </Dialog >
+      </Dialog>
 
       <DuplicateConfirmDialog
         open={showEditDuplicateConfirm}

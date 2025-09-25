@@ -162,6 +162,9 @@ importers:
       '@ngneat/falso':
         specifier: ^7.2.0
         version: 7.3.0
+      '@repo/shared-module':
+        specifier: workspace:*
+        version: link:../../packages/shared-module
       '@rive-app/react-canvas':
         specifier: ^4.18.7
         version: 4.18.8(react@19.1.0)
@@ -2204,6 +2207,9 @@ importers:
       '@radix-ui/react-tooltip':
         specifier: ^1.2.7
         version: 1.2.7(@types/react-dom@19.1.5(@types/react@19.1.4))(@types/react@19.1.4)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      '@repo/shared-module':
+        specifier: workspace:*
+        version: link:../../packages/shared-module
       '@repo/ts-utils':
         specifier: workspace:*
         version: link:../../packages/ts-utils

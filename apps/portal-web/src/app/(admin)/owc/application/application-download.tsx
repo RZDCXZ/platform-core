@@ -1,3 +1,5 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
+
 import { FormInput } from "@/components/forms/input/form-input";
 import { FormUpload } from "@/components/forms/upload/form-upload";
 
@@ -16,7 +18,7 @@ export function ApplicationDownload() {
         label="二维码图片 (建议尺寸 100*100)"
         accept="image/*"
         mode="media"
-        dir="application"
+        dir={uploadPaths.portal.application}
         listType="media"
         maxFiles={1}
         uploadInputClassName="w-[80px] h-[80px] rounded"

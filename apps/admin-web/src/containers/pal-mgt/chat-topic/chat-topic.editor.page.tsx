@@ -1,4 +1,5 @@
 import { CreateChatTopicDto } from '@haivivi/pal-sdk-ts';
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, ColorPicker, Form, Input, message, Space, Spin } from 'antd';
 import { Color } from 'antd/es/color-picker';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -122,7 +123,7 @@ const ChatTopicEditorPage = () => {
                 }
                 form.setFieldsValue({ avatarUrl: newValue.url });
               }}
-              dir="resource"
+              dir={uploadPaths.admin.chatTopic}
               maxFiles={1}
               fileType="file"
             />
@@ -140,7 +141,7 @@ const ChatTopicEditorPage = () => {
                 }
                 form.setFieldsValue({ coverImageUrl: newValue.url });
               }}
-              dir="resource"
+              dir={uploadPaths.admin.chatTopic}
               maxFiles={1}
               fileType="file"
             />
@@ -164,9 +165,9 @@ const ChatTopicEditorPage = () => {
           <Form.Item label="主题颜色" name="themeColor">
             <ColorPicker onChange={(color: Color) => form.setFieldValue('themeColor', color.toHexString())} showText />
           </Form.Item>
-          <MediaAssetsUploader label="头像" fieldName={['mediaAssets', 'avatar']} form={form} />
-          <MediaAssetsUploader label="广告头像" fieldName={['mediaAssets', 'advertiseAvatar']} form={form} />
-          <MediaAssetsUploader label="封面图" fieldName={['mediaAssets', 'cover']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.admin.chatTopic} label="头像" fieldName={['mediaAssets', 'avatar']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.admin.chatTopic} label="广告头像" fieldName={['mediaAssets', 'advertiseAvatar']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.admin.chatTopic} label="封面图" fieldName={['mediaAssets', 'cover']} form={form} />
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>

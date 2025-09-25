@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Loader2, Save, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -135,7 +136,7 @@ function EditPartner() {
               accept="image/*"
               control={form.control}
               defaultFiles={partner.licensePic ? [partner.licensePic] : []}
-              dir="portal/partner"
+              dir={uploadPaths.portal.partner}
               listType="media"
               mode="media"
               name="licensePic"

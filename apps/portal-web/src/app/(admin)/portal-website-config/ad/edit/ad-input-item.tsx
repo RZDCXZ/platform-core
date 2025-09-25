@@ -10,6 +10,7 @@ import {
   type Edge,
   extractClosestEdge,
 } from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { GripVertical, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import invariant from "tiny-invariant";
@@ -178,7 +179,7 @@ export function AdInputItem({
             accept="image/*"
             control={control}
             defaultFiles={field.image ? [field.image] : []}
-            dir="portal/settings"
+            dir={uploadPaths.portal.settings}
             listType="media"
             mode="media"
             name={`items.${index}.image`}

@@ -1,4 +1,5 @@
 import { CreateTriggerDto, TriggerWebsiteType } from '@haivivi/pal-sdk-ts';
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Form, Input, message, Space, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -122,7 +123,7 @@ const TriggerEditor: React.FC = () => {
               <MediaAssetsUploader label="头像:" fieldName={['websiteSettings', 'h201', 'character']} form={form} />
               <MediaAssetsUploader label="签名:" fieldName={['websiteSettings', 'h201', 'signature']} form={form} />
               <Form.Item label="展示音频" name={['websiteSettings', 'h201', 'audioUrl']}>
-                <MultiSourceUploader fileType="audio" dir="trigger" maxFiles={1} />
+                <MultiSourceUploader fileType="audio" dir={uploadPaths.admin.trigger} maxFiles={1} />
               </Form.Item>
 
               <Form.Item label="购买链接:" name={['websiteSettings', 'h201', 'buyLink']}>

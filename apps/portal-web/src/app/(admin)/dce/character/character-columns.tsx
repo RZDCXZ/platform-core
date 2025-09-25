@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Eye, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
@@ -157,7 +158,7 @@ export const useCharacterColumns = () => {
 
                 return (
                   <MediaAssetsEditCell
-                    dir="portal/character"
+                    dir={uploadPaths.portal.character}
                     mediaAssets={mediaAssets}
                     id={row.original.id}
                     row={row}

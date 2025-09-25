@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
@@ -26,7 +27,7 @@ export function EditUserProfile() {
               accept="image/*"
               control={form.control}
               defaultFiles={myInfo?.avatar ? [myInfo.avatar] : []}
-              dir="portal/personal"
+              dir={uploadPaths.portal.personal}
               listType="media"
               mode="media"
               name="avatar"

@@ -1,4 +1,5 @@
 import { CreateUserDto } from '@haivivi/auth-sdk-ts';
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Form, Input, message, Space, Spin } from 'antd';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from 'styled-components';
@@ -150,7 +151,7 @@ const OrganizationUserEditPage: React.FC = () => {
               onChange={(newValue: MultiSourceUploadFile) => {
                 form.setFieldsValue({ avatar: newValue ? newValue.url : '' });
               }}
-              dir="avatar"
+              dir={uploadPaths.admin.personal}
               maxFiles={1}
               fileType="image"
             />

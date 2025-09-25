@@ -1,4 +1,5 @@
 import { CreateVirtualDeviceDto, VirtualDevice } from '@haivivi/pal-sdk-ts';
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, DatePicker, Form, Input, message, Space, Spin } from 'antd';
 import { useForm } from 'antd/es/form/Form';
 import dayjs from 'dayjs';
@@ -163,7 +164,7 @@ const VirtualDeviceEditorPage: React.FC = () => {
             <Input placeholder="请输入" />
           </Form.Item>
           <Form.Item label="儿童头像" name={['child', 'avatarUrl']}>
-            <CommonUploader dir="virtualDevice" maxFiles={1} />
+            <CommonUploader dir={uploadPaths.admin.virtualDevice} maxFiles={1} />
           </Form.Item>
 
           <Form.Item label="儿童生日" name={['child', 'birthday']}>

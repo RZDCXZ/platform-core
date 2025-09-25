@@ -1,3 +1,4 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Card, Form, Input, Space } from 'antd';
 import { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -70,7 +71,7 @@ function ProfileEditPage() {
             </Form.Item>
 
             <Form.Item label="头像" name="avatar">
-              <CommonUploader dir="avatar" maxFiles={1} />
+              <CommonUploader dir={uploadPaths.admin.personal} maxFiles={1} />
             </Form.Item>
 
             <Form.Item wrapperCol={{ offset: 4 }}>

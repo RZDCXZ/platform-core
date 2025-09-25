@@ -1,3 +1,4 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Form, FormInstance, message } from 'antd';
 
 import { MultiSourceUploader, MultiSourceUploadFile } from 'src/components/uploader';
@@ -6,6 +7,7 @@ interface MediaAssetsUploaderProps {
   label: string;
   fieldName: string[];
   form: FormInstance<any>;
+  dir?: string;
 }
 
 // 文件类型配置
@@ -28,7 +30,7 @@ const fileTypeConfig = {
   },
 };
 
-export const MediaAssetsUploader: React.FC<MediaAssetsUploaderProps> = ({ label, fieldName, form }) => {
+export const MediaAssetsUploader: React.FC<MediaAssetsUploaderProps> = ({ label, fieldName, form, dir }) => {
   // 通用的上传处理逻辑
   const handleUploadChange = (field: string[], newValue: MultiSourceUploadFile) => {
     if (!newValue) {
@@ -57,7 +59,7 @@ export const MediaAssetsUploader: React.FC<MediaAssetsUploaderProps> = ({ label,
                   handleUploadChange([...fieldName, type], newValue);
                 }
               }}
-              dir="resource"
+              dir={dir || uploadPaths.admin.resources}
               maxFiles={1}
               accept={config.accept}
               uploadButtonText={config.uploadButtonText}

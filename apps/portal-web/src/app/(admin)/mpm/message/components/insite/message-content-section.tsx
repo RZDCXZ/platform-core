@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Plus, X } from "lucide-react";
 import { type Control, useFieldArray, useWatch } from "react-hook-form";
 
@@ -112,7 +113,7 @@ export function InsiteMessageContentSection({
             control={control}
             showToolbar={true}
             height={200}
-            uploadDir="message/insite"
+            uploadDir={uploadPaths.portal.messageInsite}
             className="border-border focus-visible:border-border rounded border-[0.5px]"
           />
           <FormRadioGroup

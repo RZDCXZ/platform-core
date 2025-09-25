@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { ShoppingCart, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
@@ -46,7 +47,11 @@ export const usePodcastColumns = () => {
         id: "title",
         header: "播客标题",
         maxSize: 480,
-        meta: { fixed: "left", tabs: ["base-info", "tech-info"], inlineEditing: true },
+        meta: {
+          fixed: "left",
+          tabs: ["base-info", "tech-info"],
+          inlineEditing: true,
+        },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="title"
@@ -91,7 +96,7 @@ export const usePodcastColumns = () => {
 
                 return (
                   <MediaAssetsEditCell
-                    dir="portal/podcast"
+                    dir={uploadPaths.portal.podcast}
                     mediaAssets={mediaAssets}
                     id={row.original.id}
                     row={row}
@@ -276,7 +281,7 @@ export const usePodcastColumns = () => {
         id: "tuned-llm",
         header: "预训练大模型",
         size: 400,
-        meta: { tabs: ["tech-info"] ,inlineEditing: true},
+        meta: { tabs: ["tech-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="tunedLLMId"
@@ -304,7 +309,7 @@ export const usePodcastColumns = () => {
         id: "tuned-llm-backup",
         header: "备用模型",
         size: 400,
-        meta: { tabs: ["tech-info"] ,inlineEditing: true},
+        meta: { tabs: ["tech-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="tunedLLMIdBackupId"

@@ -1,5 +1,6 @@
 import { UploadFile } from '@haivivi/pal-sdk-ts';
 import { MaterialResource } from '@haivivi/pms-sdk-ts';
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Drawer, Flex, Form, message } from 'antd';
 import { useState } from 'react';
 import { styled } from 'styled-components';
@@ -76,7 +77,7 @@ export const MaterialResourceEditor: React.FC<MaterialResourceEditorProps> = ({
         >
           <br />
           <Form.Item label="上传资源" name="files" rules={[{ required: true, message: '请上传资源' }]}>
-            <CommonUploader dir="material" onlyUrl={false} multiple={true} fileType="file" dragger />
+            <CommonUploader dir={uploadPaths.admin.material} onlyUrl={false} multiple={true} fileType="file" dragger />
           </Form.Item>
         </Form>
       </DrawerBox>
