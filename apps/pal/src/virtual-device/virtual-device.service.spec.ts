@@ -4,9 +4,12 @@ import {
   updateProjectGear,
 } from "@haivivi/aiot-sdk-ts-fetch";
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { BadRequestException } from "@nestjs/common";
 import { EventEmitter2, EventEmitterModule } from "@nestjs/event-emitter";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-type";
+import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
 import { CharacterService } from "src/character";
@@ -405,38 +408,6 @@ describe("VirtualDeviceService", () => {
       );
       expect(updated).toMatchObject({ epithet: epithetDto });
     });
-
-    it("should update virtual device with podId and podcastId", async () => {
-      const updateDoc = {
-        podId: "507f1f77bcf86cd799439011",
-        podcastId: "507f1f77bcf86cd799439012",
-      };
-      const toBeUpdated =
-        await virtualDeviceService.create(mockVirtualDevice());
-
-      const updated = await virtualDeviceService.update(
-        toBeUpdated.id,
-        updateDoc,
-      );
-      expect(updated).toMatchObject(updateDoc);
-    });
-
-    it("should update virtual device with null podId and podcastId", async () => {
-      const updateDoc = {
-        podId: null,
-        podcastId: null,
-      };
-      const toBeUpdated =
-        await virtualDeviceService.create(mockVirtualDevice());
-
-      const updated = await virtualDeviceService.update(
-        toBeUpdated.id,
-        updateDoc,
-      );
-      expect(updated).toMatchObject(updateDoc);
-      expect(updated.podId).toBeNull();
-      expect(updated.podcastId).toBeNull();
-    });
   });
 
   describe("bindVirtualDevice", () => {
@@ -592,6 +563,87 @@ describe("VirtualDeviceService", () => {
       const vdAfterUpdate1 = await virtualDeviceService.get(virtualDevice.id);
       expect(vdAfterUpdate1.chatMilliSec).toBe(244);
       expect(vdAfterUpdate1.chatCount).toBe(2);
+    });
+  });
+
+  describe("changeChatType", () => {
+    it("should change chat type to chat topic", async () => {
+      const virtualDevice =
+        await virtualDeviceService.create(mockVirtualDevice());
+      const chatTopicId = new ObjectId().toString();
+      const changed = await virtualDeviceService.changeChatType(
+        virtualDevice.id,
+        {
+          chatMode: VirtualDeviceChatMode.CHAT_TOPIC,
+          id: chatTopicId,
+        },
+      );
+      expect(changed.chatTopicId).toBe(chatTopicId);
+      expect(changed.podId).toBeNull();
+      expect(changed.podcastId).toBeNull();
+    });
+
+    it("should reset chat type", async () => {
+      const virtualDevice =
+        await virtualDeviceService.create(mockVirtualDevice());
+      const changed = await virtualDeviceService.changeChatType(
+        virtualDevice.id,
+        {
+          chatMode: VirtualDeviceChatMode.CHAT_TOPIC,
+          id: null,
+        },
+      );
+      expect(changed.chatTopicId).toBeNull();
+      expect(changed.podId).toBeNull();
+      expect(changed.podcastId).toBeNull();
+    });
+
+    it("should change chat type to pod", async () => {
+      const virtualDevice =
+        await virtualDeviceService.create(mockVirtualDevice());
+      const podId = new ObjectId().toString();
+      const changed = await virtualDeviceService.changeChatType(
+        virtualDevice.id,
+        {
+          chatMode: VirtualDeviceChatMode.POD,
+          id: podId,
+        },
+      );
+      expect(changed.podId).toBe(podId);
+      expect(changed.podcastId).toBeNull();
+    });
+
+    it("should throw an error if id is null", async () => {
+      const virtualDevice =
+        await virtualDeviceService.create(mockVirtualDevice());
+        await expect(
+          virtualDeviceService.changeChatType(virtualDevice.id, {
+            chatMode: VirtualDeviceChatMode.POD,
+            id: null,
+          }),
+        ).rejects.toThrow(BadRequestException);
+
+        await expect(
+          virtualDeviceService.changeChatType(virtualDevice.id, {
+            chatMode: VirtualDeviceChatMode.PODCAST,
+            id: null,
+          }),
+        ).rejects.toThrow(BadRequestException);
+    });
+
+    it("should change chat type to podcast", async () => {
+      const virtualDevice =
+        await virtualDeviceService.create(mockVirtualDevice());
+      const podcastId = new ObjectId().toString();
+      const changed = await virtualDeviceService.changeChatType(
+        virtualDevice.id,
+        {
+          chatMode: VirtualDeviceChatMode.PODCAST,
+          id: podcastId,
+        },
+      );
+      expect(changed.podcastId).toBe(podcastId);
+      expect(changed.podId).toBeNull();
     });
   });
 });

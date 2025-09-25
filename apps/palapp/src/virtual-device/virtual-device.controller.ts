@@ -22,10 +22,10 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { ChangeVirtualDeviceChatTypeDto } from "@repo/shared-module/virtual-device/dto/change-chat-type";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
-import { PalAppPlayPodcastDto } from "src/podcast/dto/play-podcast.dto";
 
 import { PalAppAcceptInviteVdFamilyMemberDto } from "./dto/accept-invite-family-member.dto";
 import { PalAppCreateVirtualDeviceDto } from "./dto/create-virtual-device.dto";
@@ -125,6 +125,32 @@ export class VirtualDeviceController {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canUpdate(req.user.subject, virtualDevice);
     return await this.virtualDeviceService.update(virtualDeviceId, updateDto);
+  }
+
+  /**
+   * Change virtualDevice chat type
+   */
+  @ApiOperation({ operationId: "changeVirtualDeviceChatType" })
+  @ApiOkResponse({
+    description: "The virtualDevice chat type changed.",
+    type: PalAppVirtualDevice,
+  })
+  @Post(":virtualDeviceId/@changeChatType")
+  @HttpCode(200)
+  async changeChatType(
+    @Request() req: RequestWithPassport,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Body() changeChatTypeDto: ChangeVirtualDeviceChatTypeDto,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canChangeChatType(
+      req.user.subject,
+      virtualDevice,
+    );
+    return await this.virtualDeviceService.changeChatType(
+      virtualDeviceId,
+      changeChatTypeDto,
+    );
   }
 
   /**
@@ -636,25 +662,5 @@ export class VirtualDeviceController {
       );
 
     return deviceLog;
-  }
-
-  /**
-   * Switch to Podcast mode
-   */
-  @ApiOperation({ operationId: "playPodcast" })
-  @ApiOkResponse({
-    description: "Switch to Podcast mode successfully.",
-    type: PalAppVirtualDevice,
-  })
-  @Post(":virtualDeviceId/@playPodcast")
-  @HttpCode(HttpStatus.OK)
-  async playPodcast(
-    @Param("virtualDeviceId") virtualDeviceId: string,
-    @Body() playPodcastDto: PalAppPlayPodcastDto,
-  ) {
-    return await this.virtualDeviceService.playPodcast(
-      virtualDeviceId,
-      playPodcastDto,
-    );
   }
 }

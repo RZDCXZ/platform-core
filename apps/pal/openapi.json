@@ -1,5 +1,5 @@
 {
-  "hash": "b42c0021230704eded84a96f5c4c8a3dda27d133937bdddeaa2ae049209daa7c",
+  "hash": "41625b3ebd2d695e8e9ec494f2e63cf7e482182e7d49b143ef5063a4493e8cea",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -5180,15 +5180,6 @@
             }
           },
           {
-            "name": "chatTopicId",
-            "required": false,
-            "in": "query",
-            "description": "聊天主题 id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "uid",
             "required": false,
             "in": "query",
@@ -5220,6 +5211,15 @@
             "required": false,
             "in": "query",
             "description": "设备sn",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chatTopicId",
+            "required": false,
+            "in": "query",
+            "description": "聊天主题 id",
             "schema": {
               "type": "string"
             }
@@ -5440,15 +5440,6 @@
             }
           },
           {
-            "name": "chatTopicId",
-            "required": false,
-            "in": "query",
-            "description": "聊天主题 id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "uid",
             "required": false,
             "in": "query",
@@ -5480,6 +5471,15 @@
             "required": false,
             "in": "query",
             "description": "设备sn",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chatTopicId",
+            "required": false,
+            "in": "query",
+            "description": "聊天主题 id",
             "schema": {
               "type": "string"
             }
@@ -6184,6 +6184,53 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/VirtualDeviceWithChar"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/virtual-devices/{virtualDeviceId}/@changeChatType": {
+      "post": {
+        "operationId": "changeVirtualDeviceChatType",
+        "summary": "",
+        "description": "Change virtualDevice chat type",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeVirtualDeviceChatTypeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The virtualDevice chat type changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualDevice"
                 }
               }
             }
@@ -21510,6 +21557,7 @@
           "VD_INVITATION",
           "VD_CREATED",
           "VD_DELETED",
+          "VD_CHANGE_CHAT_TYPE",
           "VD_REPORT_CREATED",
           "VD_MIT_UPDATED",
           "VD_JT_UPDATED",
@@ -23726,18 +23774,6 @@
             "type": "string",
             "description": "角色声音ID"
           },
-          "chatTopicId": {
-            "type": "string",
-            "description": "聊天主题 id"
-          },
-          "podId": {
-            "type": "string",
-            "description": "Pod ID"
-          },
-          "podcastId": {
-            "type": "string",
-            "description": "Podcast ID"
-          },
           "child": {
             "description": "儿童信息",
             "allOf": [
@@ -24161,6 +24197,30 @@
           "digitalId",
           "id",
           "presetPrompts"
+        ]
+      },
+      "VirtualDeviceChatMode": {
+        "type": "string",
+        "description": "虚拟设备聊天模式",
+        "enum": [
+          "CHAT_TOPIC",
+          "POD",
+          "PODCAST"
+        ]
+      },
+      "ChangeVirtualDeviceChatTypeDto": {
+        "type": "object",
+        "properties": {
+          "chatMode": {
+            "$ref": "#/components/schemas/VirtualDeviceChatMode"
+          },
+          "id": {
+            "type": "string",
+            "description": "对应的聊天模式资源 ID"
+          }
+        },
+        "required": [
+          "chatMode"
         ]
       },
       "PlanChannel": {

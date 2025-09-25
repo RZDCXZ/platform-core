@@ -5,12 +5,14 @@ import {
   updateProjectGear,
 } from "@haivivi/aiot-sdk-ts-fetch";
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
+import { ChangeVirtualDeviceChatTypeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-type";
 import { randomDigits } from "@repo/ts-utils/random";
 import { isMongoId } from "class-validator";
 import { last } from "lodash";
@@ -182,6 +184,21 @@ export class VirtualDeviceService {
   ): Promise<VirtualDeviceDocument> {
     const virtualDevice = await this.virtualDeviceModel
       .findByIdAndUpdate(id, changeDto(updateDto), { new: true })
+      .exec();
+    if (virtualDevice) {
+      this.eventEmitter.emit(
+        EVENT_VIRTUAL_DEVICE_UPDATED,
+        new VirtualDeviceUpdatedEvent(virtualDevice),
+      );
+    }
+    return virtualDevice;
+  }
+
+  async clearPodId(
+    id: string,
+  ): Promise<VirtualDeviceDocument> {
+    const virtualDevice = await this.virtualDeviceModel
+      .findByIdAndUpdate(id, { podId: null }, { new: true })
       .exec();
     if (virtualDevice) {
       this.eventEmitter.emit(
@@ -529,5 +546,66 @@ export class VirtualDeviceService {
       signToken: signTokenResp.data,
       unbind,
     };
+  }
+
+  async changeChatType(
+    virtualDeviceId: string,
+    dto: ChangeVirtualDeviceChatTypeDto,
+  ) {
+    const { chatMode, id } = dto;
+
+    let updateDto: Record<string, any> = {};
+
+    switch (chatMode) {
+      case VirtualDeviceChatMode.CHAT_TOPIC:
+        updateDto = {
+          chatTopicId: id || null,
+          podcastId: null,
+          podId: null,
+        };
+        break;
+
+      case VirtualDeviceChatMode.POD:
+        if (!id) {
+          throw new BadRequestException({
+            code: errCodes.POD_ID_REQUIRED,
+            message: "Pod id is required",
+            details: [{ field: "id", message: "Pod id is required" }],
+          });
+        }
+        updateDto = { podId: id, podcastId: null };
+        break;
+
+      case VirtualDeviceChatMode.PODCAST:
+        if (!id) {
+          throw new BadRequestException({
+            code: errCodes.PODCAST_ID_REQUIRED,
+            message: "Podcast id is required",
+            details: [{ field: "id", message: "Podcast id is required" }],
+          });
+        }
+        updateDto = { podcastId: id, podId: null };
+        break;
+
+      default:
+        throw new BadRequestException({
+          code: errCodes.INVALID_CHAT_MODE,
+          message: "Invalid chat mode",
+          details: [{ field: "chatMode", message: "Unsupported chat mode" }],
+        });
+    }
+
+    const virtualDevice = await this.virtualDeviceModel
+      .findByIdAndUpdate(virtualDeviceId, updateDto, { new: true })
+      .exec();
+
+    if (virtualDevice) {
+      this.eventEmitter.emit(
+        EVENT_VIRTUAL_DEVICE_UPDATED,
+        new VirtualDeviceUpdatedEvent(virtualDevice),
+      );
+    }
+
+    return virtualDevice;
   }
 }

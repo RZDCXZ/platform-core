@@ -5,6 +5,8 @@ import { APP_GUARD } from "@nestjs/core";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
+import { VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-type";
+import { ObjectId } from "mongodb";
 import { Connection } from "mongoose";
 import request from "supertest";
 
@@ -2102,8 +2104,8 @@ describe("pod (e2e)", () => {
 
     // 测试1: 切换到AI聊天模式（不传chatTopicId）
     const switchToAIResp1 = await request(app.getHttpServer())
-      .post(`/virtual-devices/${ownerVirtualDevice.id}/@chatWithAI`)
-      .send({})
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/@changeChatType`)
+      .send({ chatMode: VirtualDeviceChatMode.CHAT_TOPIC })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -2114,12 +2116,14 @@ describe("pod (e2e)", () => {
     expect(aiModeDevice1.id).toBe(ownerVirtualDevice.id);
     expect(aiModeDevice1.podId).toBeNull();
     expect(aiModeDevice1.podcastId).toBeNull();
+    expect(aiModeDevice1.chatTopicId).toBeNull();
 
     // 测试2: 切换到泡泡屋聊天模式
     const switchToPodResp = await request(app.getHttpServer())
-      .post(`/virtual-devices/${ownerVirtualDevice.id}/@chatInPod`)
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/@changeChatType`)
       .send({
-        podId: pod.id,
+        chatMode: VirtualDeviceChatMode.POD,
+        id: pod.id,
       })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -2134,9 +2138,10 @@ describe("pod (e2e)", () => {
 
     // 测试3: 成员也可以切换到泡泡屋聊天模式
     const memberSwitchToPodResp = await request(app.getHttpServer())
-      .post(`/virtual-devices/${memberVirtualDevice.id}/@chatInPod`)
+      .post(`/virtual-devices/${memberVirtualDevice.id}/@changeChatType`)
       .send({
-        podId: pod.id,
+        chatMode: VirtualDeviceChatMode.POD,
+        id: pod.id,
       })
       .set("Authorization", `Bearer ${otherToken}`)
       .set("Content-Type", "application/json")
@@ -2148,26 +2153,12 @@ describe("pod (e2e)", () => {
     expect(memberPodModeDevice.id).toBe(memberVirtualDevice.id);
     expect(memberPodModeDevice.podId).toBe(pod.id);
 
-    // 测试4: 从泡泡屋模式切换回AI模式
-    const switchBackToAIResp = await request(app.getHttpServer())
-      .post(`/virtual-devices/${ownerVirtualDevice.id}/@chatWithAI`)
-      .send({})
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept", "application/json")
-      .expect(200);
-
-    const backToAIModeDevice = switchBackToAIResp.body;
-    expect(backToAIModeDevice).toBeDefined();
-    expect(backToAIModeDevice.id).toBe(ownerVirtualDevice.id);
-    expect(backToAIModeDevice.podId).toBeNull();
-    expect(backToAIModeDevice.podcastId).toBeNull();
-
     // 错误场景 - 传入无效的chatTopicId格式
     await request(app.getHttpServer())
-      .post(`/virtual-devices/${ownerVirtualDevice.id}/@chatWithAI`)
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/@changeChatType`)
       .send({
-        chatTopicId: "invalid-id-format",
+        chatMode: VirtualDeviceChatMode.CHAT_TOPIC,
+        id: "invalid-id-format",
       })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -2176,8 +2167,10 @@ describe("pod (e2e)", () => {
 
     // 错误场景 - 缺少必需的podId参数
     await request(app.getHttpServer())
-      .post(`/virtual-devices/${ownerVirtualDevice.id}/@chatInPod`)
-      .send({})
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/@changeChatType`)
+      .send({
+        chatMode: VirtualDeviceChatMode.POD
+      })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -2186,9 +2179,10 @@ describe("pod (e2e)", () => {
     // 错误场景 - 不存在的podId
     const nonExistentPodId = "507f1f77bcf86cd799439011";
     await request(app.getHttpServer())
-      .post(`/virtual-devices/${ownerVirtualDevice.id}/@chatInPod`)
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/@changeChatType`)
       .send({
-        podId: nonExistentPodId,
+        chatMode: VirtualDeviceChatMode.POD,
+        id: nonExistentPodId,
       })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -2198,9 +2192,23 @@ describe("pod (e2e)", () => {
     // 错误场景 - 不存在的chatTopicId
     const nonExistentChatTopicId = "507f1f77bcf86cd799439011";
     await request(app.getHttpServer())
-      .post(`/virtual-devices/${ownerVirtualDevice.id}/@chatWithAI`)
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/@changeChatType`)
       .send({
-        chatTopicId: nonExistentChatTopicId,
+        chatMode: VirtualDeviceChatMode.CHAT_TOPIC,
+        id: nonExistentChatTopicId,
+      })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(404);
+
+    // 错误场景 - 不存在的 podcastId
+    const nonExistentPodcastId = "507f1f77bcf86cd799439013";
+    await request(app.getHttpServer())
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/@changeChatType`)
+      .send({
+        chatMode: VirtualDeviceChatMode.PODCAST,
+        id: nonExistentPodcastId,
       })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")

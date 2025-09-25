@@ -22,15 +22,11 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
-import { PalAppVirtualDevice } from "src/virtual-device";
-
 import { PalAppCreatePodDto } from "./dto/create-pod.dto";
 import { PalAppInvitePodDto } from "./dto/invite-pod.dto";
 import { PalAppListPodMembersQuery } from "./dto/list-pod-members.dto";
 import { PalAppListPodsQuery } from "./dto/list-pods.dto";
 import { PalAppSetPodOwnerDto } from "./dto/set-pod-owner.dto";
-import { PalAppSwitchToAIModeDto } from "./dto/switch-to-ai-mode.dto";
-import { PalAppSwitchToPodChatModeDto } from "./dto/switch-to-pod-chat-mode.dto";
 import { PalAppUpdatePodMemberAliasDto } from "./dto/update-pod-member-alias.dto";
 import { PalAppUpdatePodDto } from "./dto/update-pod.dto";
 import { PalAppPodMember } from "./entities/pod-member.entity";
@@ -442,39 +438,5 @@ export class PodController {
       searchCriteria,
       memberId,
     );
-  }
-
-  /**
-   * 切换为和 AI 模式
-   */
-  @ApiOperation({ operationId: "switchToAIMode" })
-  @ApiOkResponse({
-    description: "Successfully switched to AI mode.",
-    type: PalAppVirtualDevice,
-  })
-  @HttpCode(HttpStatus.OK)
-  @Post("@chatWithAI")
-  switchToAIMode(
-    @Param("virtualDeviceId") virtualDeviceId: string,
-    @Body() switchDto: PalAppSwitchToAIModeDto,
-  ) {
-    return this.podService.switchToAIMode(virtualDeviceId, switchDto);
-  }
-
-  /**
-   * 切换为 Pod 聊天模式
-   */
-  @ApiOperation({ operationId: "switchToPodChatMode" })
-  @ApiOkResponse({
-    description: "Successfully switched to Pod chat mode.",
-    type: PalAppVirtualDevice,
-  })
-  @HttpCode(HttpStatus.OK)
-  @Post("@chatInPod")
-  switchToPodChatMode(
-    @Param("virtualDeviceId") virtualDeviceId: string,
-    @Body() switchDto: PalAppSwitchToPodChatModeDto,
-  ) {
-    return this.podService.switchToPodChatMode(virtualDeviceId, switchDto);
   }
 }

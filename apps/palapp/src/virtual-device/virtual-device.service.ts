@@ -28,18 +28,22 @@ import {
   updateVdFamilyMember,
   updateVirtualDevice,
   UpdateVirtualDeviceDto,
+  changeVirtualDeviceChatType as palChangeVirtualDeviceChatType,
+  getChatTopic,
+  getPod,
+  getPodcast,
 } from "@haivivi/pal-sdk-ts-fetch";
 import {
   ForbiddenException,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
+import { ChangeVirtualDeviceChatTypeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-type";
 import { intersection, uniqBy } from "lodash";
 
 import { errCodes } from "src/common";
 import { ResourceRole } from "src/common/resource-role";
 import { settings } from "src/config";
-import { PalAppPlayPodcastDto } from "src/podcast/dto/play-podcast.dto";
 
 import { PalAppAcceptInviteVdFamilyMemberDto } from "./dto/accept-invite-family-member.dto";
 import { PalAppCreateVirtualDeviceDto } from "./dto/create-virtual-device.dto";
@@ -884,20 +888,73 @@ export class VirtualDeviceService {
     return PalAppVirtualDeviceLog.transToInstance(virtualDeviceId, res.data);
   }
 
-  /**
-   * switch to podcast mode
-   * @param virtualDeviceId
-   * @param dto
+    /**
+   * 判断是否可以更改聊天类型
+   * @param userId
+   * @param vd
    * @returns
    */
-  async playPodcast(virtualDeviceId: string, dto: PalAppPlayPodcastDto) {
-    const { podcastId } = dto;
-    const res = await updateVirtualDevice({
-      path: { virtualDeviceId },
-      body: {
-        podcastId,
-        podId: null,
+  canChangeChatType(
+    userId: string,
+    vd: PalAppVirtualDevice,
+  ): PalAppVirtualDevice {
+    const roles = this.getRoles(userId, vd);
+    if (roles.includes(ResourceRole.OWNER)) {
+      return vd;
+    }
+    throw new ForbiddenException({
+      code: errCodes.VIRTUAL_DEVICE_CHANGE_CHAT_TYPE_FORBIDDEN,
+      message: `The user ${userId} has no permission to change the chat type of the virtual device ${vd.id}.`,
+      details: [
+        {
+          message: `The user ${userId} has no permission to change the chat type of the virtual device ${vd.id}.`,
+          field: "userId",
+        },
+        {
+          message: `The user ${userId} has no permission to change the chat type of the virtual device ${vd.id}.`,
+          field: "virtualDeviceId",
+        },
+      ],
+    });
+  }
+
+  /**
+   * Change the chat type of a virtual device
+   * @param id virtual device id
+   * @param dto change virtual device chat type dto
+   * @returns updated virtual device
+   */
+  async changeChatType(
+    id: string,
+    dto: ChangeVirtualDeviceChatTypeDto,
+  ): Promise<PalAppVirtualDevice> {
+    const { chatMode, id: resourceId } = dto;
+    if (chatMode === VirtualDeviceChatMode.CHAT_TOPIC && resourceId) {
+      await getChatTopic({
+        path: {
+          chatTopicId: resourceId,
+        },
+      });
+    }
+    if (chatMode === VirtualDeviceChatMode.POD && resourceId) {
+      await getPod({
+        path: {
+          searchCriteria: resourceId,
+        },
+      });
+    }
+    if (chatMode === VirtualDeviceChatMode.PODCAST && resourceId) {
+      await getPodcast({
+        path: {
+          podcastId: resourceId,
+        },
+      });
+    }
+    const res = await palChangeVirtualDeviceChatType({
+      path: {
+        virtualDeviceId: id,
       },
+      body: dto,
     });
     return PalAppVirtualDevice.transToInstance(res.data);
   }

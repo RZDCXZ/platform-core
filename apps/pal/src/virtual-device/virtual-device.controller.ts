@@ -24,6 +24,7 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { ChangeVirtualDeviceChatTypeDto } from "@repo/shared-module/virtual-device/dto/change-chat-type";
 import { map, pick } from "lodash";
 
 import { CharacterService } from "src/character";
@@ -38,6 +39,7 @@ import {
 } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
 import { CreateDeviceLogVdBindingChangedDto } from "src/device-log/dto/create-device-log-vd-binding-changed.dto";
+import { CreateDeviceLogVdChangedChatTypeDto } from "src/device-log/dto/create-device-log-vd-change-chat-type.dto";
 import { CreateDeviceLogVdCreatedDto } from "src/device-log/dto/create-device-log-vd-created.dto";
 import { CreateDeviceLogVdDeletedDto } from "src/device-log/dto/create-device-log-vd-deleted.dto";
 import { CreateDeviceLogVdEpithetUpdatedDto } from "src/device-log/dto/create-device-log-vd-epithet-updated.dto";
@@ -809,5 +811,61 @@ export class VirtualDeviceController {
       ...virtualDevice.toJSON(),
       character,
     };
+  }
+
+  /**
+   * Change virtualDevice chat type
+   */
+  @ApiOperation({ operationId: "changeVirtualDeviceChatType" })
+  @ApiOkResponse({
+    description: "The virtualDevice chat type changed.",
+    type: VirtualDevice,
+  })
+  @Post(":virtualDeviceId/@changeChatType")
+  @HttpCode(200)
+  @LogRecord({ type: DeviceLogType.VD_CHANGE_CHAT_TYPE })
+  async changeChatType(
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Body() changeChatTypeDto: ChangeVirtualDeviceChatTypeDto,
+    @Res() res: Response,
+  ) {
+    const vdOrigin = await this.virtualDeviceService.get(virtualDeviceId);
+    if (!vdOrigin) {
+      throw new NotFoundException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
+        message: `Virtual device ${virtualDeviceId} not found`,
+        details: [
+          {
+            field: "virtualDeviceId",
+            message: `Virtual device ${virtualDeviceId} not found`,
+          },
+        ],
+      });
+    }
+
+    // 更新虚拟设备的聊天类型
+    const vdUpdated = await this.virtualDeviceService.changeChatType(
+      vdOrigin.id,
+      changeChatTypeDto,
+    );
+
+    const deviceLogContext: Omit<
+      CreateDeviceLogVdChangedChatTypeDto,
+      "userId" | "source"
+    > = {
+      userIds: [vdUpdated.uid],
+      virtualDeviceIds: [vdUpdated.id],
+      gearIds: [vdUpdated.gearId],
+      characterIds: [vdUpdated.characterId],
+      chatTopicIds: [vdUpdated.chatTopicId, vdOrigin.chatTopicId],
+      payload: {
+        virtualDeviceId: vdUpdated.id,
+        changeChatTypeReq: changeChatTypeDto,
+      },
+    };
+    setDeviceLogContext(res, deviceLogContext);
+    res.json(vdUpdated);
+
+    return vdUpdated;
   }
 }

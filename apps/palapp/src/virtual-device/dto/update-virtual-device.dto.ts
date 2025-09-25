@@ -15,6 +15,5 @@ export class PalAppUpdateVirtualDeviceDto extends PartialType(
     "voiceId",
     "chatSettings",
     "privacySettings",
-    "chatTopicId",
   ] as const),
 ) {}

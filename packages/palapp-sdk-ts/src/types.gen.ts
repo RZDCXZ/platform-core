@@ -20,6 +20,14 @@ export type Asset = {
     settings?: string;
 };
 
+export type ChangeVirtualDeviceChatTypeDto = {
+    chatMode: VirtualDeviceChatMode;
+    /**
+     * 对应的聊天模式资源 ID
+     */
+    id?: string;
+};
+
 export type CharacterMediaAssets = {
     /**
      * 头像
@@ -815,7 +823,7 @@ export type PalAppDeviceLogSource = 'USER' | 'AIOT' | 'SYSTEM';
 /**
  * 类别
  */
-export type PalAppDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
+export type PalAppDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_CHANGE_CHAT_TYPE' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
 
 export type PalAppEpithet = {
     /**
@@ -1293,10 +1301,6 @@ export type PalAppPlanChannelItem = {
     config: string;
 };
 
-export type PalAppPlayPodcastDto = {
-    podcastId: string;
-};
-
 export type PalAppPod = {
     /**
      * 泡泡屋编号
@@ -1735,20 +1739,6 @@ export type PalAppSubscription = {
     plan: (PalAppPlan);
 };
 
-export type PalAppSwitchToAIModeDto = {
-    /**
-     * 聊天主题ID
-     */
-    chatTopicId?: string;
-};
-
-export type PalAppSwitchToPodChatModeDto = {
-    /**
-     * 泡泡屋 Id
-     */
-    podId: string;
-};
-
 export type PalAppTag = {
     /**
      * Entity id
@@ -1892,10 +1882,6 @@ export type PalAppUpdateVirtualDeviceDto = {
      * 角色声音ID
      */
     voiceId?: string;
-    /**
-     * 聊天主题 id
-     */
-    chatTopicId?: string;
     gender?: Gender;
     /**
      * 儿童信息
@@ -2316,7 +2302,7 @@ export type PalAppVirtualDeviceLogSource = 'USER' | 'AIOT' | 'SYSTEM';
 /**
  * 类别
  */
-export type PalAppVirtualDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
+export type PalAppVirtualDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_CHANGE_CHAT_TYPE' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
 
 export type PalAppVoice = {
     /**
@@ -2534,6 +2520,11 @@ export type UserProfile = {
      */
     name?: string;
 };
+
+/**
+ * 虚拟设备聊天模式
+ */
+export type VirtualDeviceChatMode = 'CHAT_TOPIC' | 'POD' | 'PODCAST';
 
 export type VoicePrompts = {
     /**
@@ -2901,6 +2892,17 @@ export type DeleteVirtualDeviceData = {
 export type DeleteVirtualDeviceResponse = (void);
 
 export type DeleteVirtualDeviceError = unknown;
+
+export type ChangeVirtualDeviceChatTypeData = {
+    body: ChangeVirtualDeviceChatTypeDto;
+    path: {
+        virtualDeviceId: string;
+    };
+};
+
+export type ChangeVirtualDeviceChatTypeResponse = (PalAppVirtualDevice);
+
+export type ChangeVirtualDeviceChatTypeError = unknown;
 
 export type ListVdFamilyMembersData = {
     path: {
@@ -3326,17 +3328,6 @@ export type GetVirtualDeviceLogFromBackupData = {
 export type GetVirtualDeviceLogFromBackupResponse = (PalAppVirtualDeviceLog);
 
 export type GetVirtualDeviceLogFromBackupError = unknown;
-
-export type PlayPodcastData = {
-    body: PalAppPlayPodcastDto;
-    path: {
-        virtualDeviceId: string;
-    };
-};
-
-export type PlayPodcastResponse = (PalAppVirtualDevice);
-
-export type PlayPodcastError = unknown;
 
 export type GetChatTopicsData = {
     query?: {
@@ -4371,28 +4362,6 @@ export type CancelInvitePodResponse = (void);
 
 export type CancelInvitePodError = unknown;
 
-export type SwitchToAiModeData = {
-    body: PalAppSwitchToAIModeDto;
-    path: {
-        virtualDeviceId: string;
-    };
-};
-
-export type SwitchToAiModeResponse = (PalAppVirtualDevice);
-
-export type SwitchToAiModeError = unknown;
-
-export type SwitchToPodChatModeData = {
-    body: PalAppSwitchToPodChatModeDto;
-    path: {
-        virtualDeviceId: string;
-    };
-};
-
-export type SwitchToPodChatModeResponse = (PalAppVirtualDevice);
-
-export type SwitchToPodChatModeError = unknown;
-
 export type UploadFileData = {
     body: UploadFileDto;
 };
@@ -4990,6 +4959,13 @@ export const UpdateVirtualDeviceResponseTransformer: UpdateVirtualDeviceResponse
     return data;
 };
 
+export type ChangeVirtualDeviceChatTypeResponseTransformer = (data: any) => Promise<ChangeVirtualDeviceChatTypeResponse>;
+
+export const ChangeVirtualDeviceChatTypeResponseTransformer: ChangeVirtualDeviceChatTypeResponseTransformer = async (data) => {
+    PalAppVirtualDeviceModelResponseTransformer(data);
+    return data;
+};
+
 export type ListVdFamilyMembersResponseTransformer = (data: any) => Promise<ListVdFamilyMembersResponse>;
 
 export const ListVdFamilyMembersResponseTransformer: ListVdFamilyMembersResponseTransformer = async (data) => {
@@ -5154,13 +5130,6 @@ export type GetVirtualDeviceLogFromBackupResponseTransformer = (data: any) => Pr
 
 export const GetVirtualDeviceLogFromBackupResponseTransformer: GetVirtualDeviceLogFromBackupResponseTransformer = async (data) => {
     PalAppVirtualDeviceLogModelResponseTransformer(data);
-    return data;
-};
-
-export type PlayPodcastResponseTransformer = (data: any) => Promise<PlayPodcastResponse>;
-
-export const PlayPodcastResponseTransformer: PlayPodcastResponseTransformer = async (data) => {
-    PalAppVirtualDeviceModelResponseTransformer(data);
     return data;
 };
 
@@ -5565,20 +5534,6 @@ export type RejectInviteResponseTransformer = (data: any) => Promise<RejectInvit
 
 export const RejectInviteResponseTransformer: RejectInviteResponseTransformer = async (data) => {
     PalAppPodMemberModelResponseTransformer(data);
-    return data;
-};
-
-export type SwitchToAiModeResponseTransformer = (data: any) => Promise<SwitchToAiModeResponse>;
-
-export const SwitchToAiModeResponseTransformer: SwitchToAiModeResponseTransformer = async (data) => {
-    PalAppVirtualDeviceModelResponseTransformer(data);
-    return data;
-};
-
-export type SwitchToPodChatModeResponseTransformer = (data: any) => Promise<SwitchToPodChatModeResponse>;
-
-export const SwitchToPodChatModeResponseTransformer: SwitchToPodChatModeResponseTransformer = async (data) => {
-    PalAppVirtualDeviceModelResponseTransformer(data);
     return data;
 };
 

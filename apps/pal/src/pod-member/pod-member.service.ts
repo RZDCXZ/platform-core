@@ -138,7 +138,7 @@ export class PodMemberService {
 
       const vd = await this.virtualDeviceService.get(memberVdId);
       if (vd.podId === memberPodId) {
-        await this.virtualDeviceService.update(memberVdId, { podId: null });
+        await this.virtualDeviceService.clearPodId(memberVdId);
       }
 
       await this.podService.updateMemberCount(memberPodId);
