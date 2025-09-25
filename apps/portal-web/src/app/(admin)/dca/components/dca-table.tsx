@@ -32,6 +32,9 @@ export function DcaTable({ canReset = false }: { canReset?: boolean }) {
   } = useDca();
 
   const columns = useDcaColumns(canReset);
+  const toolbars = (props: { pagination?: React.ReactNode }) => (
+    <DcaTableToolbar {...props} canReset={canReset} />
+  );
 
   return (
     <>
@@ -50,7 +53,7 @@ export function DcaTable({ canReset = false }: { canReset?: boolean }) {
               total={total}
               context={{ disableEdit: !hasPermission }}
               showPagination={false}
-              toolbarComponent={DcaTableToolbar}
+              toolbarComponent={toolbars}
             />
           </div>
         </CardContent>

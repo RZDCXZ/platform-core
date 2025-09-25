@@ -73,6 +73,7 @@ export interface ListDigitalContentDraftQuery {
   updateAt_lt?: Date;
   updateAt_lte?: Date;
   withAudioTrack?: boolean;
+  title_like?: string;
 }
 
 export interface CreateDigitalContentDraftDto {
