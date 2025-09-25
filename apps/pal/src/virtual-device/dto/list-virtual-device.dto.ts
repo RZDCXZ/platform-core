@@ -18,7 +18,6 @@ export class ListVirtualDeviceQuery extends IntersectionType(
   PickType(UpdateVirtualDeviceDto, [
     "presetPromptIds",
     "characterId",
-    "chatTopicId",
   ] as const),
   PartialType(
     PickType(VirtualDeviceDoc, [
@@ -27,6 +26,7 @@ export class ListVirtualDeviceQuery extends IntersectionType(
       "uid",
       "userScope",
       "digitalId",
+      "chatTopicId",
     ] as const),
   ),
   OmitType(QueryDto, ["_sort"]),

@@ -1,5 +1,5 @@
 {
-  "hash": "a63eeb2ab3a33f2f3ec30606f2cd7cfac0d6808bc683db8c6b6fad9e5337711c",
+  "hash": "065aa2f9426806236f5fa03ece0d3a4136421b81d89ce01188774389009622a1",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -1053,6 +1053,53 @@
         "responses": {
           "204": {
             "description": "No content."
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/@changeChatType": {
+      "post": {
+        "operationId": "changeVirtualDeviceChatType",
+        "summary": "",
+        "description": "Change virtualDevice chat type",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeVirtualDeviceChatTypeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The virtualDevice chat type changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppVirtualDevice"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -2407,53 +2454,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PalAppVirtualDeviceLog"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "virtual-devices"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/palapp/v1/virtual-devices/{virtualDeviceId}/@playPodcast": {
-      "post": {
-        "operationId": "playPodcast",
-        "summary": "",
-        "description": "Switch to Podcast mode",
-        "parameters": [
-          {
-            "name": "virtualDeviceId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PalAppPlayPodcastDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Switch to Podcast mode successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PalAppVirtualDevice"
                 }
               }
             }
@@ -5760,100 +5760,6 @@
         ]
       }
     },
-    "/palapp/v1/virtual-devices/{virtualDeviceId}/@chatWithAI": {
-      "post": {
-        "operationId": "switchToAIMode",
-        "summary": "",
-        "description": "切换为和 AI 模式",
-        "parameters": [
-          {
-            "name": "virtualDeviceId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PalAppSwitchToAIModeDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successfully switched to AI mode.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PalAppVirtualDevice"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "virtual-devices"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/palapp/v1/virtual-devices/{virtualDeviceId}/@chatInPod": {
-      "post": {
-        "operationId": "switchToPodChatMode",
-        "summary": "",
-        "description": "切换为 Pod 聊天模式",
-        "parameters": [
-          {
-            "name": "virtualDeviceId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PalAppSwitchToPodChatModeDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successfully switched to Pod chat mode.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PalAppVirtualDevice"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "virtual-devices"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
     "/palapp/v1/upload-file": {
       "post": {
         "operationId": "uploadFile",
@@ -8471,10 +8377,6 @@
             "type": "string",
             "description": "角色声音ID"
           },
-          "chatTopicId": {
-            "type": "string",
-            "description": "聊天主题 id"
-          },
           "gender": {
             "$ref": "#/components/schemas/Gender"
           },
@@ -8510,6 +8412,30 @@
             ]
           }
         }
+      },
+      "VirtualDeviceChatMode": {
+        "type": "string",
+        "description": "虚拟设备聊天模式",
+        "enum": [
+          "CHAT_TOPIC",
+          "POD",
+          "PODCAST"
+        ]
+      },
+      "ChangeVirtualDeviceChatTypeDto": {
+        "type": "object",
+        "properties": {
+          "chatMode": {
+            "$ref": "#/components/schemas/VirtualDeviceChatMode"
+          },
+          "id": {
+            "type": "string",
+            "description": "对应的聊天模式资源 ID"
+          }
+        },
+        "required": [
+          "chatMode"
+        ]
       },
       "PalAppUpdateVdFamilyMemberDto": {
         "type": "object",
@@ -9012,6 +8938,7 @@
           "VD_INVITATION",
           "VD_CREATED",
           "VD_DELETED",
+          "VD_CHANGE_CHAT_TYPE",
           "VD_REPORT_CREATED",
           "VD_MIT_UPDATED",
           "VD_JT_UPDATED",
@@ -9086,17 +9013,6 @@
           "source",
           "type",
           "id"
-        ]
-      },
-      "PalAppPlayPodcastDto": {
-        "type": "object",
-        "properties": {
-          "podcastId": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "podcastId"
         ]
       },
       "ChatTopicMediaAssets": {
@@ -9808,6 +9724,7 @@
           "VD_INVITATION",
           "VD_CREATED",
           "VD_DELETED",
+          "VD_CHANGE_CHAT_TYPE",
           "VD_REPORT_CREATED",
           "VD_MIT_UPDATED",
           "VD_JT_UPDATED",
@@ -10334,27 +10251,6 @@
         },
         "required": [
           "digitalId"
-        ]
-      },
-      "PalAppSwitchToAIModeDto": {
-        "type": "object",
-        "properties": {
-          "chatTopicId": {
-            "type": "string",
-            "description": "聊天主题ID"
-          }
-        }
-      },
-      "PalAppSwitchToPodChatModeDto": {
-        "type": "object",
-        "properties": {
-          "podId": {
-            "type": "string",
-            "description": "泡泡屋 Id"
-          }
-        },
-        "required": [
-          "podId"
         ]
       },
       "UploadFileDto": {

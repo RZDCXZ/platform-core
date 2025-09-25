@@ -7,7 +7,6 @@ import {
   createPodMember,
   deletePod,
   deletePodMember,
-  getChatTopic,
   getPod,
   getPodMember,
   getRecentInviteList,
@@ -19,7 +18,6 @@ import {
   setPodOwner,
   updatePod,
   updatePodMember,
-  updateVirtualDevice,
 } from "@haivivi/pal-sdk-ts-fetch";
 import {
   ForbiddenException,
@@ -30,16 +28,12 @@ import {
 } from "@nestjs/common";
 import { MemberRole } from "@repo/shared-module/pod/entities/enums";
 
-import { PalAppVirtualDevice } from "src/virtual-device";
-
 import { errCodes } from "../common/err-code";
 import { PalAppCreatePodDto } from "./dto/create-pod.dto";
 import { PalAppInvitePodDto } from "./dto/invite-pod.dto";
 import { PalAppListPodMembersQuery } from "./dto/list-pod-members.dto";
 import { ListPodsType, PalAppListPodsQuery } from "./dto/list-pods.dto";
 import { PalAppSetPodOwnerDto } from "./dto/set-pod-owner.dto";
-import { PalAppSwitchToAIModeDto } from "./dto/switch-to-ai-mode.dto";
-import { PalAppSwitchToPodChatModeDto } from "./dto/switch-to-pod-chat-mode.dto";
 import { PalAppUpdatePodMemberAliasDto } from "./dto/update-pod-member-alias.dto";
 import { PalAppUpdatePodDto } from "./dto/update-pod.dto";
 import {
@@ -929,44 +923,5 @@ export class PodService {
     });
 
     return PalAppPodMember.transToInstance(updatedMember as PodMember);
-  }
-
-  async switchToAIMode(
-    virtualDeviceId: string,
-    switchDto: PalAppSwitchToAIModeDto,
-  ) {
-    if (switchDto.chatTopicId) {
-      await getChatTopic({
-        path: { chatTopicId: switchDto.chatTopicId },
-      });
-    }
-
-    const { data: updatedDevice } = await updateVirtualDevice({
-      path: { virtualDeviceId },
-      body: {
-        chatTopicId: switchDto.chatTopicId,
-        podId: null,
-        podcastId: null,
-      },
-    });
-
-    return PalAppVirtualDevice.transToInstance(updatedDevice);
-  }
-
-  async switchToPodChatMode(
-    virtualDeviceId: string,
-    switchDto: PalAppSwitchToPodChatModeDto,
-  ) {
-    await this.getPod(virtualDeviceId, switchDto.podId);
-
-    const { data: updatedDevice } = await updateVirtualDevice({
-      path: { virtualDeviceId },
-      body: {
-        podId: switchDto.podId,
-        podcastId: null,
-      },
-    });
-
-    return PalAppVirtualDevice.transToInstance(updatedDevice);
   }
 }

@@ -52,6 +52,7 @@ export const DeviceLogTypeEnum: { [K in DeviceLogType]: K } = {
   USER_POINT_ADDED: "USER_POINT_ADDED",
   USER_POINT_SUBTRACTED: "USER_POINT_SUBTRACTED",
   UFT_OWNERSHIP_CHANED: "UFT_OWNERSHIP_CHANED",
+  VD_CHANGE_CHAT_TYPE: "VD_CHANGE_CHAT_TYPE"
 };
 
 describe("Conversation (e2e)", () => {
