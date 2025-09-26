@@ -159,11 +159,11 @@ export type CreateDeliveryRecordDto = {
 
 export type CreateDeviceDto = {
     /**
-     * 推送令牌
+     * 设备Token
      */
     deviceToken: string;
     /**
-     * 设备型号信息
+     * 设备型号
      */
     deviceModel?: string;
     /**
@@ -451,11 +451,11 @@ export type DeliveryRecordStatus = 'PENDING' | 'SENDING' | 'SENT' | 'DELIVERED' 
 
 export type Device = {
     /**
-     * 推送令牌
+     * 设备Token
      */
     deviceToken: string;
     /**
-     * 设备型号信息
+     * 设备型号
      */
     deviceModel?: string;
     /**
@@ -1192,11 +1192,11 @@ export type UpdateDeliveryRecordDto = {
 
 export type UpdateDeviceDto = {
     /**
-     * 推送令牌
+     * 设备Token
      */
     deviceToken?: string;
     /**
-     * 设备型号信息
+     * 设备型号
      */
     deviceModel?: string;
     /**

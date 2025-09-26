@@ -1,5 +1,5 @@
 {
-  "hash": "80bb600b9265531b4688984af044d1fc73c8add5fbf5bdb8e419eca938cc8391",
+  "hash": "7fa2929d35e343421819246d1bad045e98ca4d461eb72e85c6a9d0ff7af86daa",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -6374,11 +6374,11 @@
         "properties": {
           "deviceToken": {
             "type": "string",
-            "description": "推送令牌"
+            "description": "设备Token"
           },
           "deviceModel": {
             "type": "string",
-            "description": "设备型号信息"
+            "description": "设备型号"
           },
           "lastActiveTime": {
             "format": "date-time",
@@ -6420,11 +6420,11 @@
         "properties": {
           "deviceToken": {
             "type": "string",
-            "description": "推送令牌"
+            "description": "设备Token"
           },
           "deviceModel": {
             "type": "string",
-            "description": "设备型号信息"
+            "description": "设备型号"
           },
           "lastActiveTime": {
             "format": "date-time",
@@ -6506,11 +6506,11 @@
         "properties": {
           "deviceToken": {
             "type": "string",
-            "description": "推送令牌"
+            "description": "设备Token"
           },
           "deviceModel": {
             "type": "string",
-            "description": "设备型号信息"
+            "description": "设备型号"
           },
           "lastActiveTime": {
             "format": "date-time",

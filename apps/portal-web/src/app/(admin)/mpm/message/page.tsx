@@ -1,9 +1,12 @@
 import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
-import dayjs from "@/dayjs-config";
 import type { ListMessagesQuery } from "@/features/message";
-import { parsePaginationParams } from "@/helpers/search";
+import {
+  parsePaginationParams,
+  parseTimeRange,
+  parseToArray,
+} from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
@@ -23,39 +26,19 @@ export const metadata: Metadata = {
 
 const toQuery = (searchParams: SearchParamsType): ListMessagesQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
-  const createAtStart = Array.isArray(searchParams["createAt.start"])
-    ? searchParams["createAt.start"][0]
-    : searchParams["createAt.start"];
-  const createAtEnd = Array.isArray(searchParams["createAt.end"])
-    ? searchParams["createAt.end"][0]
-    : searchParams["createAt.end"];
-  const createAt_gt = createAtStart ? dayjs(createAtStart).toDate() : undefined;
-  const createAt_lte = createAtEnd ? dayjs(createAtEnd).toDate() : undefined;
-  let tags: string[] | undefined;
-  if (typeof searchParams.tags === "string") {
-    tags = searchParams.tags
-      .split(",")
-      .map((tag) => tag.trim())
-      .filter((tag) => tag.length > 0);
-  } else if (Array.isArray(searchParams.tags)) {
-    tags = searchParams.tags.filter(
-      (tag): tag is string => typeof tag === "string",
-    );
-  } else {
-    tags = undefined;
-  }
+
+  const timeParams = parseTimeRange(searchParams);
+  const tags = parseToArray(searchParams.tags);
   const restParams = Object.fromEntries(
-    Object.entries(searchParams).filter(
-      ([key]) => !key.startsWith("createAt."),
-    ),
+    Object.entries(searchParams).filter(([key]) => !/(\.start|\.end)$/.test(key)),
   );
+
   return {
     offset,
     limit,
-    sort: "-createAt", // 默认按创建时间逆序
+    sort: "-createAt",
     ...restParams,
-    createAt_gt,
-    createAt_lte,
+    ...timeParams,
     tags,
   };
 };
