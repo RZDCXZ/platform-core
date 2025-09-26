@@ -39,7 +39,31 @@ export function parseAndSetFormValues<TSchema>(
         !Array.isArray(value) &&
         value !== null
       ) {
-        setValue(typedKey, value);
+        // 在从 URL 回填对象类型（如时间范围）时，将 start/end 的字符串转换为 Date，以避免 zod 校验失败
+        const defaultObj =
+          typeof defaultValue === "object" && defaultValue !== null
+            ? (defaultValue as Record<string, unknown>)
+            : undefined;
+
+        const normalized = Object.fromEntries(
+          Object.entries(value as Record<string, unknown>).map(([k, v]) => {
+            if (typeof v === "string" && (k === "start" || k === "end")) {
+              const d = dayjs(v);
+              return [k, d.isValid() ? d.toDate() : null];
+            }
+            if (
+              defaultObj &&
+              defaultObj[k] instanceof Date &&
+              typeof v === "string"
+            ) {
+              const d = dayjs(v);
+              return [k, d.isValid() ? d.toDate() : defaultObj[k]];
+            }
+            return [k, v];
+          }),
+        );
+
+        setValue(typedKey, normalized);
       }
       // 处理数组类型
       else if (Array.isArray(defaultValue)) {
@@ -96,6 +120,10 @@ export function generateQueryString(data: Record<string, any>): string {
     Object.entries(data).filter(([_, value]) => {
       if (isArray(value)) {
         return value.length > 0; // 只保留非空数组
+      }
+      // 数字类型：允许 0（例如 pageIndex: 0）
+      if (typeof value === "number") {
+        return !Number.isNaN(value);
       }
       if (typeof value === "string") {
         return value.trim() !== ""; // 对字符串类型，去除空字符串
