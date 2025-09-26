@@ -448,10 +448,17 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.mm.audioTrack.create]: ["pt:hvv.mm:admin"],
   [permissions.mm.audioTrack.delete]: ["pt:hvv.mm:admin"],
 };
+//角色
+export const superAdminRoles = ["pt:hvv:admin"];
 
 // 工具函数：根据角色列表获取权限列表
 export function getPermissionsByRoles(roles: string[]): string[] {
   const permissionsSet = new Set<string>();
+
+  // 超级管理员直接拥有所有权限
+  if (roles.some((role) => superAdminRoles.includes(role))) {
+    return Object.keys(permissionRoles);
+  }
 
   for (const [permission, requiredRoles] of Object.entries(permissionRoles)) {
     if (roles.some((role) => requiredRoles.includes(role))) {
@@ -473,6 +480,13 @@ export const checkPermission = ({
   userPermissions,
   matchAll = false,
 }: PermissionCheckDto): boolean => {
+  // 如果用户是超级管理员，直接返回 true
+  if (
+    userPermissions &&
+    userPermissions.some((role) => superAdminRoles.includes(role))
+  ) {
+    return true;
+  }
   if (!requiredPermissions) {
     return false; // 如果没有要求的权限，默认不通过
   }

@@ -3,6 +3,10 @@
  */
 export const ptAppTextList = [
   {
+    value: "pt:hvv:admin",
+    text: "超级管理员",
+  },
+  {
     value: "hvv.pwc",
     text: "Portal 配置",
   },
@@ -78,6 +82,10 @@ export const ptAppTextList = [
  * @returns
  */
 export const getRoleText = (roleId: string) => {
+  if (roleId === "pt:hvv:admin") {
+    const foundItem = ptAppTextList.find((item) => item.value === roleId);
+    return foundItem ? foundItem.text : roleId;
+  }
   if (roleId.startsWith("pt:")) {
     const firstIndex = roleId.indexOf(":");
     const secondIndex = roleId.indexOf(":", firstIndex + 1);
@@ -85,7 +93,6 @@ export const getRoleText = (roleId: string) => {
     if (secondIndex !== -1) {
       const ptApp = roleId.slice(firstIndex + 1, secondIndex);
       const operateRole = roleId.slice(secondIndex + 1);
-
       const foundItem = ptAppTextList.find((item) => item.value === ptApp);
       if (foundItem) {
         return `${foundItem.text}/${operateRole}`;

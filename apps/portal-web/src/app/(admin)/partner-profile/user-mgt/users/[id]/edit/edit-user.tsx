@@ -21,6 +21,7 @@ import { User } from "@/features/user";
 import { useToast } from "@/hooks/use-toast";
 import { makeErrorSequence } from "@/lib/error";
 import { routes } from "@/lib/route";
+import { superAdminRoles } from "@/lib/route/permission";
 
 interface EditUserProps {
   user: User;
@@ -32,11 +33,18 @@ export function EditUser({ user, roles }: EditUserProps) {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const roleOptions = useMemo(
-    () =>
-      roles.map((role) => ({
+    () => [
+      // 超级管理员选项
+      ...superAdminRoles.map((role) => ({
         label: getRoleText(role),
         value: role,
       })),
+      // 其它角色选项
+      ...roles.map((role) => ({
+        label: getRoleText(role),
+        value: role,
+      })),
+    ],
     [roles],
   );
 
