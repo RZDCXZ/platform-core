@@ -99,6 +99,7 @@ export function CharacterDesktop() {
             fromColor="black"
             lineHeight={66 * (scale || 1)}
             text={t`一机解锁 多重角色宇宙`}
+            fontFamily="Noto Sans S Chinese"
           />
           <div className="mb-[min(3.96vw,76px)] text-center text-[min(1.25vw,24px)] font-light leading-[1.75] text-black">
             {t`一台 CocoMate，也是一把通往多元 IP 宇宙的万能钥匙`}

@@ -94,6 +94,7 @@ export function CharacterMobile() {
               fromColor="black"
               lineHeight={40 * (scale || 1)}
               text={t`一机解锁`}
+              fontFamily="Noto Sans SC"
             />
             <MagicWords
               className="flex w-full items-center justify-center font-bold"
@@ -103,6 +104,7 @@ export function CharacterMobile() {
               lineHeight={40 * (scale || 1)}
               text={t`多重角色宇宙`}
               totalDelay={0.2}
+              fontFamily="Noto Sans SC"
             />
           </div>
           {lang === LANGUAGES.ZH && (

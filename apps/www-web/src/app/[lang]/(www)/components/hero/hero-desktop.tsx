@@ -105,19 +105,18 @@ export function HeroDesktop({ hero }: HeroDesktopProps) {
             }}
           >
             {lang === LANGUAGES.EN ? (
-              <div className="desktop:text-[70px] desktop:leading-[70px] space-y-4 text-start text-[36px] font-bold leading-[36px] text-white">
+              <div className="desktop:text-[70px] desktop:leading-[70px] space-y-1 text-start text-[36px] font-bold leading-[36px] text-white">
                 <Image
                   alt="button"
                   width={400}
                   height={64}
-                  className="ml-2"
                   src={item.logo || ""}
                 />
                 <div className="flex items-center justify-start gap-8">
                   <MagicWords
                     className="flex justify-start"
                     delay={0.05}
-                    fontSize={70}
+                    fontSize={item.id === 1 ? 80 : 70}
                     fromColor="white"
                     lineHeight={114}
                     showOnce
@@ -166,9 +165,9 @@ export function HeroDesktop({ hero }: HeroDesktopProps) {
               </div>
             )}
 
-            <a className="mt-[20px] block" href={item.href}>
+            <a className="mt-[35px] block" href={item.href}>
               <div
-                className={`${lang === LANGUAGES.ZH ? "w-[233px]" : "w-[250px]"} flex h-[96px] items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]`}
+                className={`${lang === LANGUAGES.ZH ? "w-[233px]" : "w-[272px]"} flex h-[96px] items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]`}
               >
                 <div className="w-4" />
                 <p className="text-[32px] font-bold leading-[48px] text-white">

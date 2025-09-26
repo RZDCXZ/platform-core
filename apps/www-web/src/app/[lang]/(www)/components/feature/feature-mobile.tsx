@@ -28,19 +28,19 @@ export function HomeFeatureMobile({ imageUrls }: HomeFeatureMobileProps) {
             <MagicWords
               className="flex items-center justify-center font-bold"
               delay={0.05}
-              fontSize={1.2}
+              fontSize={1.6}
               fromColor="black"
               lineHeight={1.5}
-              fontFamily="Noto Sans S Chinese"
+              fontFamily="Noto Sans SC"
               text="Get Ready for"
               unit="em"
             />
             <MagicWords
               className="flex items-center justify-center font-bold"
               delay={0.05}
-              fontSize={1.2}
+              fontSize={1.6}
               fromColor="black"
-              fontFamily="Noto Sans S Chinese"
+              fontFamily="Noto Sans SC"
               lineHeight={1.5}
               text="a Fantastic AI Ride!"
               totalDelay={0.9}

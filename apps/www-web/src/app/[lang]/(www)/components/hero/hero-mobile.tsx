@@ -75,7 +75,7 @@ export function HeroMobile({ hero }: HeroMobileProps) {
 
       <div className="absolute inset-0 z-20 flex items-center justify-start">
         <div className="flex size-full flex-col justify-end">
-          <div className={`${item.mobileTitleLinesEn?.length === 1 ? "-mb-2" : "mb-5"} flex justify-center`}>
+          <div className={`${lang === LANGUAGES.EN && item.mobileTitleLinesEn?.length === 1 ? "-mb-2" : "mb-5"} flex justify-center`}>
             <Image alt="button" width={162} height={28} src={item.logo || ""} />
           </div>
           <div className="text-center h-20 text-[44px] font-bold leading-[40px] text-white">
@@ -129,8 +129,8 @@ export function HeroMobile({ hero }: HeroMobileProps) {
           <div className="flex h-16 w-full items-center justify-center space-x-2">
             <a className="flex justify-center" href={item.href}>
               <div className="flex h-16 w-[144px] items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]">
-                <div className="w-4" />
-                <p className="text-[20px] font-bold text-white">
+                <div className="w-2" />
+                <p className="text-[20px] font-bold text-white ">
                   {item.ctaText}
                 </p>
                 <Image
@@ -142,7 +142,7 @@ export function HeroMobile({ hero }: HeroMobileProps) {
               </div>
             </a>
             <VideoDialog url={item.dialogVideoUrl || ""}>
-              <div className="flex h-16 w-[144px] items-center justify-center space-x-2 rounded-full border-2 border-white text-[20px] font-bold">
+              <div className="flex h-16 w-[144px] items-center justify-center space-x-3 rounded-full border-2 border-white text-[20px] font-bold">
                 <p>{lang === LANGUAGES.ZH ? "观看视频" : "Video"}</p>
                 <Image
                   alt="icon"
@@ -153,7 +153,7 @@ export function HeroMobile({ hero }: HeroMobileProps) {
               </div>
             </VideoDialog>
           </div>
-          <div className="h-[7.5%]" />
+          <div className="h-[13.5%]" />
         </div>
       </div>
       {item.isShowImg && (

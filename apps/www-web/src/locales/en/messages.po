@@ -593,11 +593,11 @@ msgstr "wrong captcha"
 msgid "wrong email or password"
 msgstr "Wrong email or password"
 
-#: src/app/[lang]/(www)/product/cocomate/components/character/character-mobile.tsx:119
+#: src/app/[lang]/(www)/product/cocomate/components/character/character-mobile.tsx:121
 msgid "一台 CocoMate,也是一把通往多元 IP 宇宙的万能钥匙"
 msgstr "CocoMate + Official Toy = New  Character"
 
-#: src/app/[lang]/(www)/product/cocomate/components/character/character-desktop.tsx:104
+#: src/app/[lang]/(www)/product/cocomate/components/character/character-desktop.tsx:105
 msgid "一台 CocoMate，也是一把通往多元 IP 宇宙的万能钥匙"
 msgstr "CocoMate + Official Toy = New  Character"
 
@@ -609,7 +609,7 @@ msgstr "Unlock Multiple"
 msgid "一机解锁 多重角色宇宙"
 msgstr "Unlock Multiple Character Worlds"
 
-#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:35
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:36
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:61
 msgid "一触即发"
 msgstr "One Tap Away."
@@ -619,12 +619,12 @@ msgstr "One Tap Away."
 msgid "一起去探索更辽阔的世界"
 msgstr "Discover a Wider World"
 
-#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:42
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:43
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:68
 msgid "不知道聊什么？主题卡给你思路"
 msgstr "Need a spark? Use a Topic Card."
 
-#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:22
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:23
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:48
 msgid "主题世界"
 msgstr "Themed Worlds"
@@ -676,7 +676,7 @@ msgstr "Guarding safety at all times."
 msgid "全球认证"
 msgstr "Global Certifications"
 
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:33
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:35
 #: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:38
 msgid "全球首款端到端 AI 互动玩具"
 msgstr "The world's first AI toy with End-to-End Model"
@@ -798,7 +798,7 @@ msgstr ""
 msgid "多重角色"
 msgstr "Multi-character"
 
-#: src/app/[lang]/(www)/product/cocomate/components/character/character-mobile.tsx:104
+#: src/app/[lang]/(www)/product/cocomate/components/character/character-mobile.tsx:105
 msgid "多重角色宇宙"
 msgstr "Character Worlds"
 
@@ -832,7 +832,7 @@ msgstr "Application"
 msgid "应用下载 - Haivivi 跃然创新"
 msgstr "Application - Haivivi Official"
 
-#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-mobile.tsx:22
+#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-mobile.tsx:23
 #: src/app/[lang]/(www)/product/cocomate/components/chat/chat-desktop.tsx:53
 msgid "开口即聊"
 msgstr "Speak freely"
@@ -875,7 +875,7 @@ msgstr "Scan the QR code to"
 msgid "投资意向"
 msgstr "Investment intention"
 
-#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:44
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:45
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:70
 msgid "拓宽想象力的边界，和你永远有得聊"
 msgstr "Endless Topics, Boundless Imagination."
@@ -984,7 +984,7 @@ msgstr ""
 msgid "移动数据网络使用，需根据当地运营商网络和业务部署情况确定是否支持。"
 msgstr "The availability of mobile data network services depends on the local carrier’s network and business deployment."
 
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:51
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:53
 #: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:56
 #: src/app/[lang]/(www)/components/introductory/introductory-mobile.tsx:254
 #: src/app/[lang]/(www)/components/introductory/introductory-mobile.tsx:269
@@ -1005,7 +1005,6 @@ msgstr "Shop Now"
 msgid "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 msgstr "Be the first to hear about exclusive HAIVIVI offers and our latest updates！"
 
-#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-mobile.tsx:35
 #: src/app/[lang]/(www)/product/cocomate/components/chat/chat-desktop.tsx:66
 msgid "紧随你的节奏"
 msgstr "and it listens and follows."
@@ -1032,7 +1031,7 @@ msgstr ""
 "Haivivi is a toy company dedicated\n"
 "to creating new experiential products."
 
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:40
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:42
 msgid "观看视频"
 msgstr "Watch Video"
 

@@ -580,11 +580,11 @@ msgstr "验证码错误"
 msgid "wrong email or password"
 msgstr "邮箱或密码错误"
 
-#: src/app/[lang]/(www)/product/cocomate/components/character/character-mobile.tsx:119
+#: src/app/[lang]/(www)/product/cocomate/components/character/character-mobile.tsx:121
 msgid "一台 CocoMate,也是一把通往多元 IP 宇宙的万能钥匙"
 msgstr "一台 CocoMate,也是一把通往多元 IP 宇宙的万能钥匙"
 
-#: src/app/[lang]/(www)/product/cocomate/components/character/character-desktop.tsx:104
+#: src/app/[lang]/(www)/product/cocomate/components/character/character-desktop.tsx:105
 msgid "一台 CocoMate，也是一把通往多元 IP 宇宙的万能钥匙"
 msgstr "一台 CocoMate，也是一把通往多元 IP 宇宙的万能钥匙"
 
@@ -596,7 +596,7 @@ msgstr "一机解锁"
 msgid "一机解锁 多重角色宇宙"
 msgstr "一机解锁 多重角色宇宙"
 
-#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:35
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:36
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:61
 msgid "一触即发"
 msgstr "一触即发"
@@ -606,12 +606,12 @@ msgstr "一触即发"
 msgid "一起去探索更辽阔的世界"
 msgstr "一起去探索更辽阔的世界"
 
-#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:42
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:43
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:68
 msgid "不知道聊什么？主题卡给你思路"
 msgstr "不知道聊什么？主题卡给你思路"
 
-#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:22
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:23
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:48
 msgid "主题世界"
 msgstr "主题世界"
@@ -663,7 +663,7 @@ msgstr "全天候情绪陪伴"
 msgid "全球认证"
 msgstr "全球认证"
 
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:33
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:35
 #: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:38
 msgid "全球首款端到端 AI 互动玩具"
 msgstr "全球首款端到端 AI 互动玩具"
@@ -780,7 +780,7 @@ msgstr ""
 msgid "多重角色"
 msgstr "多重角色"
 
-#: src/app/[lang]/(www)/product/cocomate/components/character/character-mobile.tsx:104
+#: src/app/[lang]/(www)/product/cocomate/components/character/character-mobile.tsx:105
 msgid "多重角色宇宙"
 msgstr "多重角色宇宙"
 
@@ -814,7 +814,7 @@ msgstr "应用下载"
 msgid "应用下载 - Haivivi 跃然创新"
 msgstr "应用下载 - Haivivi 跃然创新"
 
-#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-mobile.tsx:22
+#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-mobile.tsx:23
 #: src/app/[lang]/(www)/product/cocomate/components/chat/chat-desktop.tsx:53
 msgid "开口即聊"
 msgstr "开口即聊"
@@ -856,7 +856,7 @@ msgstr "扫码关注"
 msgid "投资意向"
 msgstr "投资意向"
 
-#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:44
+#: src/app/[lang]/(www)/product/cocomate/components/topic/topic-mobile.tsx:45
 #: src/app/[lang]/(www)/product/cocomate/components/topic/topic-desktop.tsx:70
 msgid "拓宽想象力的边界，和你永远有得聊"
 msgstr "拓宽想象力的边界，和你永远有得聊"
@@ -955,7 +955,7 @@ msgstr ""
 msgid "移动数据网络使用，需根据当地运营商网络和业务部署情况确定是否支持。"
 msgstr "移动数据网络使用，需根据当地运营商网络和业务部署情况确定是否支持。"
 
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:51
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:53
 #: src/app/[lang]/(www)/product/cocomate/components/hero/hero-desktop.tsx:56
 #: src/app/[lang]/(www)/components/introductory/introductory-mobile.tsx:254
 #: src/app/[lang]/(www)/components/introductory/introductory-mobile.tsx:269
@@ -976,7 +976,6 @@ msgstr "立即购买"
 msgid "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 msgstr "第一时间了解 HAIVIVI 独家优惠和最新动态！"
 
-#: src/app/[lang]/(www)/product/cocomate/components/chat/chat-mobile.tsx:35
 #: src/app/[lang]/(www)/product/cocomate/components/chat/chat-desktop.tsx:66
 msgid "紧随你的节奏"
 msgstr "紧随你的节奏"
@@ -1001,7 +1000,7 @@ msgstr "联系我们 - Haivivi 跃然创新"
 msgid "致力于打造全新游戏体验的玩具公司"
 msgstr "致力于打造全新游戏体验的玩具公司"
 
-#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:40
+#: src/app/[lang]/(www)/product/cocomate/components/hero/hero-mobile.tsx:42
 msgid "观看视频"
 msgstr "观看视频"
 
