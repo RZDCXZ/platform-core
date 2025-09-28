@@ -42,7 +42,7 @@ import {
 } from "@mdxeditor/editor";
 import { AlignCenter } from "lucide-react";
 import { ContainerDirective } from "mdast-util-directive";
-import { useMemo, type ForwardedRef } from "react";
+import { useMemo, useRef, type ForwardedRef } from "react";
 
 const CenterDirectiveDescriptor: DirectiveDescriptor = {
   name: "center",
@@ -69,7 +69,11 @@ const CenterDirectiveDescriptor: DirectiveDescriptor = {
   },
 };
 
-const CenterButton = () => {
+const CenterButton = ({
+  editorRef,
+}: {
+  editorRef: React.RefObject<HTMLDivElement | null>;
+}) => {
   const insertMarkdown = usePublisher(insertMarkdown$);
 
   return (
@@ -81,9 +85,9 @@ const CenterButton = () => {
           if (
             !selection ||
             selection.rangeCount === 0 ||
-            !document
-              .querySelector(".mdxeditor")
-              ?.contains(selection.getRangeAt(0).commonAncestorContainer)
+            !editorRef.current?.contains(
+              selection.getRangeAt(0).commonAncestorContainer,
+            )
           ) {
             return;
           }
@@ -121,6 +125,8 @@ export default function InitializedMDXEditor({
 } & MDXEditorProps & {
     imageUploadHandler?: (file: File) => Promise<string>;
   }) {
+  const editorContainerRef = useRef<HTMLDivElement>(null);
+
   const plugins = useMemo(() => {
     const base = [
       listsPlugin(),
@@ -200,7 +206,7 @@ export default function InitializedMDXEditor({
                         <Separator />
                         <ListsToggle />
                         <Separator />
-                        <CenterButton />
+                        <CenterButton editorRef={editorContainerRef} />
                         <Separator />
                         <BlockTypeSelect />
                         <Separator />
@@ -223,14 +229,16 @@ export default function InitializedMDXEditor({
     }
     return base;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intended
-  }, [showToolbar]);
+  }, [showToolbar, editorContainerRef]);
 
   return (
-    <MDXEditor
-      contentEditableClassName="prose prose-editor max-w-none"
-      plugins={plugins}
-      {...props}
-      ref={editorRef}
-    />
+    <div ref={editorContainerRef} className="mdxeditor">
+      <MDXEditor
+        contentEditableClassName="prose prose-editor max-w-none"
+        plugins={plugins}
+        {...props}
+        ref={editorRef}
+      />
+    </div>
   );
 }

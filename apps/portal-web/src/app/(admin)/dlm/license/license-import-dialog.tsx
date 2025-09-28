@@ -2,6 +2,7 @@
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Check, Download } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { read, utils } from "xlsx";
 
@@ -56,15 +57,6 @@ export function LicenseImportDialog() {
   const handleProcessFile = (files?: UploadFile[]) => {
     setFileUrl(files?.[0]?.url ?? "");
     setFileName(files?.[0]?.name ?? "");
-  };
-
-  const handleDownloadTemplate = () => {
-    const link = document.createElement("a");
-    link.href = "/templates/入网许可导入表格模版.xlsx";
-    link.download = "入网许可导入表格模版.xlsx";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
   };
 
   const validateExcelHeaders = async (file: File): Promise<boolean> => {
@@ -139,15 +131,14 @@ export function LicenseImportDialog() {
         <DialogBody className="p-0">
           <div className="px-5">
             <div className="mb-4 flex justify-start">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleDownloadTemplate}
-                className="flex items-center gap-2 text-xs"
+              <Link
+                className="border-border hover:bg-accent flex h-8 items-center gap-2 rounded-lg border px-2.5 text-xs"
+                href="/templates/入网许可导入表格模版.xlsx"
+                download="入网许可导入表格模版.xlsx"
               >
                 <Download className="size-4" />
                 下载表格模板
-              </Button>
+              </Link>
             </div>
 
             {filePickerVisible ? (
