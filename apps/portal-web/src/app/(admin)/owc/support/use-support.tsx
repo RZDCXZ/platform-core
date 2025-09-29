@@ -276,6 +276,7 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
     setSections,
     currentSection,
     isContentChanged,
+    setIsContentChanged,
     isLoading,
     showLanguageChangeDialog,
     form,

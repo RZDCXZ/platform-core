@@ -34,6 +34,7 @@ export function FaqEditor() {
     addFaqItem,
     updateFaqItem,
     deleteFaqItem,
+    setIsContentChanged,
   } = useSupport();
 
   const [editNameDialogOpen, setEditNameDialogOpen] = useState(false);
@@ -53,8 +54,9 @@ export function FaqEditor() {
       );
       setSections(nextSections);
       selectSection(updatedSection);
+      setIsContentChanged(true);
     },
-    [currentSection, sections, setSections, selectSection],
+    [currentSection, sections, setSections, selectSection, setIsContentChanged],
   );
 
   // 没有选择分类时的显示

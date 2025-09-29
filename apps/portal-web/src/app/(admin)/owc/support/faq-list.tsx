@@ -16,6 +16,7 @@ export function FaqList() {
     isLoading,
     createSection,
     setSections,
+    setIsContentChanged,
   } = useSupport();
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
@@ -41,7 +42,10 @@ export function FaqList() {
         ) : (
           <SortList
             items={sections}
-            onItemsChange={setSections}
+            onItemsChange={(newSections) => {
+              setSections(newSections);
+              setIsContentChanged(true);
+            }}
             currentItem={currentSection}
             onSelectItem={selectSection}
             isLoading={isLoading}
