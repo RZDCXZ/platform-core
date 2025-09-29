@@ -110,7 +110,7 @@ export default async function DcdListPage(props: {
         tags={tags}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <DcaSearch />
+          <DcaSearch pageType="pending-review" />
           <DcaTable />
         </div>
       </DcaProvider>

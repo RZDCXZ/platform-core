@@ -15,7 +15,7 @@ import {
 import { type User } from "@/features/user";
 import { generateQueryString } from "@/helpers/search";
 
-export function DcaSearch() {
+export function DcaSearch({ pageType }: { pageType?: string }) {
   const router = useRouter();
   const {
     filterForm,
@@ -38,11 +38,17 @@ export function DcaSearch() {
 
   const statusSearchOptions = useMemo(
     () =>
-      digitalContentDraftStatusSearchUiList.map((item) => ({
-        label: item.text,
-        value: item.value,
-      })),
-    [],
+      digitalContentDraftStatusSearchUiList
+        .filter((item) =>
+          pageType === "pending-review"
+            ? item.value !== "EMTPY" // pending-review 页面不显示“无状态”
+            : true,
+        )
+        .map((item) => ({
+          label: item.text,
+          value: item.value,
+        })),
+    [pageType],
   );
 
   const userOptions = useMemo(
