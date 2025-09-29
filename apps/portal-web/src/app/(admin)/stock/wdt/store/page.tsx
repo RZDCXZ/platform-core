@@ -42,7 +42,7 @@ export default async function WdtStorePage() {
         },
         {
           label: "「 旺店通委外序列 」 导入配置",
-          path: routes.apps.stock.wdt.store.index.path,
+          active: true,
         },
         {
           label: "店铺",

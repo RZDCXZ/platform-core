@@ -37,7 +37,7 @@ async function WdtWarehouselicationPage() {
           },
           {
             label: "「 旺店通委外序列 」 导入配置",
-            path: routes.apps.stock.wdt.warehouse.index.path,
+            active: true,
           },
           {
             label: "仓库",

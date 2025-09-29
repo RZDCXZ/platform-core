@@ -38,6 +38,7 @@ const menuItems: IMenuItem[] = [
     key: "stock-wdt",
     label: "「 旺店通委外序列 」 导入配置",
     icon: <Import className="size-4" />,
+    disabled: true,
     children: [
       {
         key: "stock-wdt-store",
