@@ -22,6 +22,7 @@ import {
 import invariant from "tiny-invariant";
 
 import { DropIndicator } from "@/app/(admin)/portal-website-config/ad/edit/drop-indicator";
+import TextTruncate from "@/components/text-truncate/text-truncate";
 
 interface SortListItemProps<T> {
   index: number;
@@ -215,19 +216,21 @@ export function SortListItem<T>({
           </div>
         )}
         <div
-          className="flex grow items-center cursor-pointer"
+          className="flex grow items-center cursor-pointer min-w-0"
           onClick={onSelect}
         >
-          <div className="inline-flex items-center justify-start gap-2 flex-1">
+          <div className="flex items-center justify-start gap-2 flex-1 min-w-0">
             {renderItem ? (
               renderItem(item, index)
             ) : (
-              <span className="text-sm leading-6 truncate">
-                {typeof item === "object" && item !== null && "title" in item
+              <TextTruncate
+                text={typeof item === "object" && item !== null && "title" in item
                   ? (item as { title: string }).title
                   : String(item)
                 }
-              </span>
+                lines={1}
+                className="text-sm leading-6"
+              />
             )}
           </div>
         </div>

@@ -8,7 +8,7 @@ export function FaqContent() {
     <div className="w-full flex-1 overflow-hidden">
       <div className="bg-card border-border flex h-full w-full flex-row items-stretch overflow-hidden rounded-sm border">
         {/* 左侧分类列表 */}
-        <div className="w-50 flex flex-shrink-0 flex-col">
+        <div className="w-70 flex flex-shrink-0 flex-col">
           <FaqList />
         </div>
 

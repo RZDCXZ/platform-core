@@ -83,10 +83,12 @@ export function FaqEditor() {
     <>
       <div className="flex h-full flex-col">
         <div className="border-border mb-3 flex items-center justify-between border-b-[0.5px] p-3">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
             <h2 className="font-medium">
               {currentSection.title || "基本信息"}
             </h2>
+          </div>
+          <div className="flex items-center gap-3 flex-shrink-0">
             <Tooltip>
               <TooltipTrigger asChild>
                 <PenLine
