@@ -98,9 +98,9 @@ export function MenuItem({ item, activeKeys }: MenuItemProps) {
         asChild
         isActive={activeKeys.has(item.key)}
         disabled={item.disabled}
-        className="data-[active=true]:bg-sidebar-primary data-[active=true]:rounded-lg data-[active=true]:font-normal"
+        className={`data-[active=true]:bg-sidebar-primary data-[active=true]:rounded-lg data-[active=true]:font-normal ${item.disabled ? "hover:bg-transparent focus:bg-transparent" : ""}`}
       >
-        <Link href={item.url || ""} className="px-3">
+        <Link href={item.url || ""} className={`px-3 ${item.disabled ? "pointer-events-none" : ""}`}>
           {Icon ? Icon : null}
           <span>{item.label}</span>
         </Link>

@@ -35,7 +35,7 @@ export function CharacterPromptsView({
             {characterPrompts?.hello || "--"}
           </div>
         </DescriptionItem>
-        <DescriptionItem key="2" label="F卡兑换成功">
+        <DescriptionItem key="2" label="F卡兑换成功提示词">
           <div className="whitespace-pre-line">
             {characterPrompts?.redeem || "--"}
           </div>
@@ -148,7 +148,7 @@ export function CharacterPromptsEditCell({
                  "focus:outline-0! ring-0! w-full border p-2 h-[90]",
                )}
                key={`${formKey}-redeem`} // 强制重置
-               label="F卡兑换成功"
+               label="F卡兑换成功提示词"
                name="redeem"
                control={form.control}
                placeholder="请输入"
