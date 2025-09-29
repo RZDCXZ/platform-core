@@ -1,11 +1,82 @@
 "use client";
 
+import dayjs from "dayjs";
 import { Download } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 
 import { CpbTabContent } from "@/app/(admin)/cpb/overview/cpb-tab-content";
 import { Button } from "@/components/ui/button";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
+import {
+  DailyTimeline as DataType,
+  getDailyTimeline,
+  GetDailyTimelineQuery,
+} from "@/features/daily-dashboard";
+
+const chartConfig: Record<
+  Exclude<keyof DataType, "cutoffDate">,
+  { label: string; color: string; yAxis: number }
+> = {
+  onlineDevicesCount: {
+    label: "在线设备数总数",
+    color: "var(--chart-1)",
+    yAxis: 0,
+  },
+  activatedDevicesCount: {
+    label: "激活设备",
+    color: "var(--chart-2)",
+    yAxis: 0,
+  },
+  onlineRate: {
+    label: "设备在线率",
+    color: "var(--chart-3)",
+    yAxis: 1,
+  },
+  totalActivatedDevices: {
+    label: "总激活设备",
+    color: "var(--chart-4)",
+    yAxis: 0,
+  },
+  averageConversationRounds: {
+    label: "每设备平均对话轮次",
+    color: "var(--chart-5)",
+    yAxis: 0,
+  },
+  humanInputWordsTotal: {
+    label: "人类输入字数和",
+    color: "var(--chart-6)",
+    yAxis: 0,
+  },
+  aiOutputWordsTotal: {
+    label: "AI输出字数和",
+    color: "var(--chart-7)",
+    yAxis: 0,
+  },
+};
 
 export function DailyTimeline() {
+  const [data, setData] = useState<Array<DataType>>([]);
+  const [activeLines, setActiveLines] = useState<Array<keyof DataType>>([
+    "onlineDevicesCount",
+    "activatedDevicesCount",
+    "onlineRate",
+  ]);
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 这里做下临时处理 后续接入筛选后请将这行注释删掉
+  const fetchData = async (query: GetDailyTimelineQuery) => {
+    const res = await getDailyTimeline({});
+    setData(res);
+  };
+
+  useEffect(() => {
+    fetchData({});
+  }, []);
+
   return (
     <CpbTabContent
       title="每日报告"
@@ -16,7 +87,112 @@ export function DailyTimeline() {
         </Button>
       }
     >
-      <></>
+      <div className="flex w-full px-[90px]">
+        <ChartContainer
+          config={chartConfig}
+          className="h-[234px] w-3/4 shrink-0"
+        >
+          <LineChart
+            accessibilityLayer
+            data={data}
+            margin={{ left: 24, right: 24 }}
+          >
+            <CartesianGrid vertical={false} />
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey="cutoffDate"
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+              minTickGap={32}
+              tickFormatter={(value) => {
+                return dayjs(value).format("MM/DD");
+              }}
+            />
+            <YAxis
+              yAxisId={0}
+              orientation="left"
+              tickLine={false}
+              axisLine={{ strokeDasharray: "3 3" }}
+            />
+            <YAxis
+              yAxisId={1}
+              orientation="right"
+              tickLine={false}
+              axisLine={{ strokeDasharray: "3 3" }}
+            />
+            <ChartTooltip
+              content={
+                <ChartTooltipContent
+                  className="w-[200px] gap-2"
+                  labelFormatter={(value) => {
+                    return dayjs(value).format("MM/DD");
+                  }}
+                  formatter={(value, name) => {
+                    const config =
+                      chartConfig[name as keyof typeof chartConfig];
+                    return (
+                      <div className="flex w-full items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <div
+                            className="size-2.5 rounded-full"
+                            style={{ backgroundColor: config.color }}
+                          />
+                          <span>{config.label}</span>
+                        </div>
+                        <span>{value}</span>
+                      </div>
+                    );
+                  }}
+                />
+              }
+            />
+
+            {activeLines.map((key) => {
+              const config = chartConfig[key as keyof typeof chartConfig];
+
+              return (
+                <Line
+                  dataKey={key}
+                  key={key}
+                  type="monotone"
+                  strokeWidth={2}
+                  stroke={config.color}
+                  yAxisId={config.yAxis}
+                />
+              );
+            })}
+          </LineChart>
+        </ChartContainer>
+
+        <div className="mb-6 flex grow items-end justify-center">
+          <div className="flex flex-col gap-2">
+            {Object.entries(chartConfig).map(([key, value]) => (
+              <Button
+                key={key}
+                className="text-foreground flex h-auto cursor-pointer items-center justify-start gap-2 bg-transparent p-0 font-normal shadow-none hover:bg-transparent"
+                onClick={() => {
+                  setActiveLines((prev) =>
+                    prev.includes(key as keyof DataType)
+                      ? prev.filter((item) => item !== key)
+                      : [...prev, key as keyof DataType],
+                  );
+                }}
+              >
+                <div
+                  className="size-2.5 rounded-full p-0"
+                  style={{
+                    backgroundColor: activeLines.includes(key as keyof DataType)
+                      ? value.color
+                      : "var(--chart-disable)",
+                  }}
+                />
+                <span className="text-xs">{value.label}</span>
+              </Button>
+            ))}
+          </div>
+        </div>
+      </div>
     </CpbTabContent>
   );
 }

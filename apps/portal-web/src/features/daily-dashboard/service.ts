@@ -3,9 +3,18 @@
 import { listCharacters } from "@/features/character/service";
 import { pal } from "@/lib/sdk";
 
-import { toCharStatsResult, toCharStatsWithCharacterResult } from "./dto";
+import {
+  toCharStatsResult,
+  toCharStatsWithCharacterResult,
+  toDailyTimeline,
+} from "./dto";
 
-import type { GetCharStatsData, CharStatsWithCharacter } from "./type";
+import type {
+  CharStatsWithCharacter,
+  DailyTimeline,
+  GetCharStatsData,
+  GetDailyTimelineQuery,
+} from "./type";
 
 export async function getCharStats(data: GetCharStatsData) {
   const res = await pal.getCharStats({
@@ -39,4 +48,11 @@ export async function getCharStatsWithCharacter(
 
   // 4. 合并数据并返回
   return toCharStatsWithCharacterResult(charStats, characters);
+}
+
+export async function getDailyTimeline(
+  query: GetDailyTimelineQuery,
+): Promise<Array<DailyTimeline>> {
+  const res = await pal.getDailyTimeline({ query });
+  return res.data.map(toDailyTimeline);
 }

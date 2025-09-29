@@ -1,7 +1,15 @@
+import {
+  CharStatsResult as BaseCharStatsResult,
+  DailyTimelineResult as BaseType,
+} from "@haivivi/pal-sdk-ts-fetch";
+
 import type { Character } from "@/features/character";
 
-import type { CharStatsResult, CharStatsWithCharacter } from "./type";
-import type { CharStatsResult as BaseCharStatsResult } from "@haivivi/pal-sdk-ts-fetch";
+import type {
+  CharStatsResult,
+  CharStatsWithCharacter,
+  DailyTimeline,
+} from "./type";
 
 export function toCharStatsResult(
   data: BaseCharStatsResult[],
@@ -27,4 +35,17 @@ export function toCharStatsWithCharacterResult(
     ...item,
     character: characterMap.get(item.characterId),
   }));
+}
+
+export function toDailyTimeline(data: BaseType): DailyTimeline {
+  return {
+    cutoffDate: data.cutoffDate,
+    onlineDevicesCount: data.onlineDevicesCount,
+    aiOutputWordsTotal: data.aiOutputWordsTotal,
+    humanInputWordsTotal: data.humanInputWordsTotal,
+    activatedDevicesCount: data.activatedDevicesCount,
+    averageConversationRounds: data.averageConversationRounds,
+    totalActivatedDevices: data.totalActivatedDevices,
+    onlineRate: data.onlineRate,
+  };
 }
