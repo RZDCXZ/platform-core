@@ -13,7 +13,7 @@ export function CpbTabContent({
   return (
     <div className="flex size-full flex-col">
       <div className="border-separator flex h-16 w-full shrink-0 items-center gap-3 border-b p-4">
-        <span className="text-sm font-medium text-black/85">{title}</span>
+        <span className="text-foreground text-sm font-medium">{title}</span>
         {toolbar}
       </div>
       <div className="w-full grow overflow-hidden">

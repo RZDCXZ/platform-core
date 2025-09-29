@@ -1,0 +1,42 @@
+"use server";
+
+import { listCharacters } from "@/features/character/service";
+import { pal } from "@/lib/sdk";
+
+import { toCharStatsResult, toCharStatsWithCharacterResult } from "./dto";
+
+import type { GetCharStatsData, CharStatsWithCharacter } from "./type";
+
+export async function getCharStats(data: GetCharStatsData) {
+  const res = await pal.getCharStats({
+    query: {
+      ...data,
+    },
+  });
+  return toCharStatsResult(res.data);
+}
+
+export async function getCharStatsWithCharacter(
+  data: GetCharStatsData,
+): Promise<CharStatsWithCharacter[]> {
+  // 1. 获取基础统计数据
+  const charStats = await getCharStats(data);
+
+  // 2. 提取所有唯一的 characterId
+  const characterIds = Array.from(
+    new Set(
+      charStats
+        .map((item) => item.characterId)
+        .filter((id): id is string => Boolean(id)),
+    ),
+  );
+
+  // 3. 批量查询角色信息
+  const { result: characters } = await listCharacters({
+    id: characterIds,
+    limit: characterIds.length,
+  });
+
+  // 4. 合并数据并返回
+  return toCharStatsWithCharacterResult(charStats, characters);
+}
