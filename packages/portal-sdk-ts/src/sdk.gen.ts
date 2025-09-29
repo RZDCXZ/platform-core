@@ -412,7 +412,7 @@ export const deleteErpSyncRecord = <ThrowOnError extends boolean = true>(options
 export const createDigitalContentDraft = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<CreateDigitalContentDraftData, ThrowOnError>) => {
     return (options?.client ?? client).post<CreateDigitalContentDraftResponse, CreateDigitalContentDraftError, ThrowOnError>({
         ...options,
-        url: '/portal/v1/digitalContentDrafts',
+        url: '/portal/v1/digital-content-drafts',
         responseTransformer: CreateDigitalContentDraftResponseTransformer
     });
 };
@@ -423,7 +423,7 @@ export const createDigitalContentDraft = <ThrowOnError extends boolean = true>(o
 export const listDigitalContentDraft = <ThrowOnError extends boolean = true>(options?: OptionsLegacyParser<ListDigitalContentDraftData, ThrowOnError>) => {
     return (options?.client ?? client).get<ListDigitalContentDraftResponse, ListDigitalContentDraftError, ThrowOnError>({
         ...options,
-        url: '/portal/v1/digitalContentDrafts',
+        url: '/portal/v1/digital-content-drafts',
         responseTransformer: ListDigitalContentDraftResponseTransformer
     });
 };
@@ -434,7 +434,7 @@ export const listDigitalContentDraft = <ThrowOnError extends boolean = true>(opt
 export const suggestTags = <ThrowOnError extends boolean = true>(options?: OptionsLegacyParser<SuggestTagsData, ThrowOnError>) => {
     return (options?.client ?? client).get<SuggestTagsResponse, SuggestTagsError, ThrowOnError>({
         ...options,
-        url: '/portal/v1/digitalContentDrafts/@suggestTags'
+        url: '/portal/v1/digital-content-drafts/@suggestTags'
     });
 };
 
@@ -444,7 +444,7 @@ export const suggestTags = <ThrowOnError extends boolean = true>(options?: Optio
 export const getDigitalContentDraft = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<GetDigitalContentDraftData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetDigitalContentDraftResponse, GetDigitalContentDraftError, ThrowOnError>({
         ...options,
-        url: '/portal/v1/digitalContentDrafts/{digitalContentDraftId}',
+        url: '/portal/v1/digital-content-drafts/{digitalContentDraftId}',
         responseTransformer: GetDigitalContentDraftResponseTransformer
     });
 };
@@ -455,7 +455,7 @@ export const getDigitalContentDraft = <ThrowOnError extends boolean = true>(opti
 export const updateDigitalContentDraft = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<UpdateDigitalContentDraftData, ThrowOnError>) => {
     return (options?.client ?? client).patch<UpdateDigitalContentDraftResponse, UpdateDigitalContentDraftError, ThrowOnError>({
         ...options,
-        url: '/portal/v1/digitalContentDrafts/{digitalContentDraftId}',
+        url: '/portal/v1/digital-content-drafts/{digitalContentDraftId}',
         responseTransformer: UpdateDigitalContentDraftResponseTransformer
     });
 };
@@ -466,7 +466,7 @@ export const updateDigitalContentDraft = <ThrowOnError extends boolean = true>(o
 export const deleteDigitalContentDraft = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<DeleteDigitalContentDraftData, ThrowOnError>) => {
     return (options?.client ?? client).delete<DeleteDigitalContentDraftResponse, DeleteDigitalContentDraftError, ThrowOnError>({
         ...options,
-        url: '/portal/v1/digitalContentDrafts/{digitalContentDraftId}'
+        url: '/portal/v1/digital-content-drafts/{digitalContentDraftId}'
     });
 };
 
@@ -476,7 +476,7 @@ export const deleteDigitalContentDraft = <ThrowOnError extends boolean = true>(o
 export const updateDigitalContentDraftStatus = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<UpdateDigitalContentDraftStatusData, ThrowOnError>) => {
     return (options?.client ?? client).post<UpdateDigitalContentDraftStatusResponse, UpdateDigitalContentDraftStatusError, ThrowOnError>({
         ...options,
-        url: '/portal/v1/digitalContentDrafts/{digitalContentDraftId}/@updateStatus',
+        url: '/portal/v1/digital-content-drafts/{digitalContentDraftId}/@updateStatus',
         responseTransformer: UpdateDigitalContentDraftStatusResponseTransformer
     });
 };
@@ -487,7 +487,7 @@ export const updateDigitalContentDraftStatus = <ThrowOnError extends boolean = t
 export const assignDigitalContentDraft = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<AssignDigitalContentDraftData, ThrowOnError>) => {
     return (options?.client ?? client).post<AssignDigitalContentDraftResponse, AssignDigitalContentDraftError, ThrowOnError>({
         ...options,
-        url: '/portal/v1/digitalContentDrafts/{digitalContentDraftId}/@assign',
+        url: '/portal/v1/digital-content-drafts/{digitalContentDraftId}/@assign',
         responseTransformer: AssignDigitalContentDraftResponseTransformer
     });
 };
