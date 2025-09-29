@@ -18,7 +18,7 @@ export function DocumentList() {
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col w-50">
       {/* 新建按钮 */}
       <div className="mb-4 mt-5 flex items-center justify-center">
         <Button
