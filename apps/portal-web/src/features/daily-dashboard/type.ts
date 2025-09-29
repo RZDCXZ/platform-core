@@ -44,3 +44,11 @@ export type GetDailyTimelineQuery = {
   timezone?: string;
   userScopes?: Array<string>;
 };
+
+export interface CharRankResult {
+  rank: number;
+  characterId: string;
+  characterName: string;
+  deviceNum: number;
+  deviceRatio: number;
+}

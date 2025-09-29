@@ -2,14 +2,17 @@
 
 import { listCharacters } from "@/features/character/service";
 import { pal } from "@/lib/sdk";
+import { IResponsePaginated } from "@/types/actions";
 
 import {
+  toCharRankResult,
   toCharStatsResult,
   toCharStatsWithCharacterResult,
   toDailyTimeline,
 } from "./dto";
 
 import type {
+  CharRankResult,
   CharStatsWithCharacter,
   DailyTimeline,
   GetCharStatsData,
@@ -55,4 +58,21 @@ export async function getDailyTimeline(
 ): Promise<Array<DailyTimeline>> {
   const res = await pal.getDailyTimeline({ query });
   return res.data.map(toDailyTimeline);
+}
+/**
+ * 获取角色排行榜数据
+ */
+export async function getCharRank(params: {
+  series?: Array<number>;
+}): Promise<IResponsePaginated<CharRankResult>> {
+  const res = await pal.getCharRank({
+    query: {
+      series: params.series,
+    },
+  });
+  const _total = res.response.headers.get("x-total-count");
+  return {
+    result: res.data.map(toCharRankResult),
+    total: _total !== null ? Number(_total) : 0,
+  };
 }

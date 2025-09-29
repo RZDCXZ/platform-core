@@ -6,10 +6,12 @@ import {
 import type { Character } from "@/features/character";
 
 import type {
+  CharRankResult,
   CharStatsResult,
   CharStatsWithCharacter,
   DailyTimeline,
 } from "./type";
+import type { CharRankResult as BaseCharRankResult } from "@haivivi/pal-sdk-ts-fetch";
 
 export function toCharStatsResult(
   data: BaseCharStatsResult[],
@@ -47,5 +49,15 @@ export function toDailyTimeline(data: BaseType): DailyTimeline {
     averageConversationRounds: data.averageConversationRounds,
     totalActivatedDevices: data.totalActivatedDevices,
     onlineRate: data.onlineRate,
+  };
+}
+
+export function toCharRankResult(data: BaseCharRankResult): CharRankResult {
+  return {
+    rank: data.rank,
+    characterId: data.characterId,
+    characterName: data.characterName,
+    deviceNum: data.deviceNum,
+    deviceRatio: data.deviceRatio,
   };
 }
