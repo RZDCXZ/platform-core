@@ -160,6 +160,15 @@ export const cookPortalWebsiteConfig = async () => {
       runParams: "/mm/audio-track",
       showInList: true,
     },
+    {
+      icon: faker.image.avatar(),
+      name: "角色活跃度看板",
+      notes: "Character Popularity Board",
+      appId: "com.haivivi.character_popularity_board",
+      appPermId: "hvv.cpb",
+      runParams: "/cpb/overview",
+      showInList: true,
+    },
   ];
 
   await upsertPortalAppList({

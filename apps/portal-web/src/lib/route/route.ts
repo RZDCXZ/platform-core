@@ -597,6 +597,17 @@ export const routes = {
         },
       },
     },
+    // 角色活跃度看板
+    cpb: {
+      index: {
+        path: "/cpb/overview",
+        permissions: [permissions.cpb.overview.view],
+      },
+      overview: {
+        path: "/cpb/overview",
+        permissions: [permissions.cpb.overview.view],
+      },
+    },
   },
 };
 

@@ -74,6 +74,10 @@ export const ptAppTextList = [
     value: "hvv.mm",
     text: "曲库",
   },
+  {
+    value: "hvv.cpb",
+    text: "角色活跃度看板",
+  },
 ];
 
 /**

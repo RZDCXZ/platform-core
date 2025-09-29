@@ -191,6 +191,15 @@ export const permissions = {
       delete: "mm:audioTrack:delete",
     },
   },
+  // 角色活跃度看板
+  cpb: {
+    overview: {
+      view: "cpb:overview:view",
+      edit: "cpb:overview:edit",
+      create: "cpb:overview:create",
+      delete: "cpb:overview:delete",
+    },
+  },
 };
 
 // 定义权限所需的角色
@@ -447,6 +456,14 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.mm.audioTrack.edit]: ["pt:hvv.mm:admin", "pt:hvv.mm:editor"],
   [permissions.mm.audioTrack.create]: ["pt:hvv.mm:admin"],
   [permissions.mm.audioTrack.delete]: ["pt:hvv.mm:admin"],
+  [permissions.cpb.overview.view]: [
+    "pt:hvv.cpb:admin",
+    "pt:hvv.cpb:editor",
+    "pt:hvv.cpb:viewer",
+  ],
+  [permissions.cpb.overview.edit]: ["pt:hvv.cpb:admin", "pt:hvv.cpb:editor"],
+  [permissions.cpb.overview.create]: ["pt:hvv.cpb:admin"],
+  [permissions.cpb.overview.delete]: ["pt:hvv.cpb:admin"],
 };
 //角色
 export const superAdminRoles = ["pt:hvv:admin"];
