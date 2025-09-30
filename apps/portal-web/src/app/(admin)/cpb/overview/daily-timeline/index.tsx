@@ -102,7 +102,6 @@ export function DailyTimeline() {
             <XAxis
               dataKey="cutoffDate"
               tickLine={false}
-              axisLine={false}
               tickMargin={8}
               minTickGap={32}
               tickFormatter={(value) => {
@@ -114,12 +113,30 @@ export function DailyTimeline() {
               orientation="left"
               tickLine={false}
               axisLine={{ strokeDasharray: "3 3" }}
+              domain={([min, max]) => {
+                if (
+                  (min === Number.POSITIVE_INFINITY &&
+                    max === Number.NEGATIVE_INFINITY) ||
+                  max === 0
+                ) {
+                  return [0, 1];
+                }
+
+                const magnitude = Math.pow(10, Math.floor(Math.log10(max)));
+                let leading = Math.ceil(max / magnitude);
+                if (leading !== 1 && leading % 2 !== 0) {
+                  leading += 1;
+                }
+                return [0, leading * magnitude];
+              }}
             />
             <YAxis
               yAxisId={1}
               orientation="right"
               tickLine={false}
               axisLine={{ strokeDasharray: "3 3" }}
+              tickFormatter={(value) => `${value}%`}
+              domain={[0, 1]}
             />
             <ChartTooltip
               content={
