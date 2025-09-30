@@ -1318,21 +1318,10 @@ export type PalAppPod = {
      * 存储当前泡泡屋内按照加入顺序的前9个人的头像地址
      */
     memberThumbnail?: Array<(string)>;
-    userStatus: ApprovalStatus;
-    podStatus: ApprovalStatus;
-    status: MemberStatus;
     /**
-     * 接收时间
+     * 当前成员信息
      */
-    joinAt?: Date;
-    /**
-     * 拒绝时间
-     */
-    rejectAt?: Date;
-    /**
-     * 发送时间
-     */
-    sendAt?: Date;
+    me: (PalAppPodMemberWithoutPodDoc);
     type: PodType;
     /**
      * Entity id
@@ -1456,6 +1445,53 @@ export type PalAppPodMember = {
      * 泡泡屋
      */
     pod: (PalAppPod);
+    /**
+     * 成员虚拟设备
+     */
+    virtualDevice: (PalAppVirtualDevice);
+    /**
+     * 邀请人虚拟设备
+     */
+    inviter?: (PalAppVirtualDevice);
+};
+
+export type PalAppPodMemberWithoutPodDoc = {
+    /**
+     * 成员别名
+     */
+    alias?: string;
+    /**
+     * 接收时间
+     */
+    joinAt?: Date;
+    /**
+     * 拒绝时间
+     */
+    rejectAt?: Date;
+    userStatus: ApprovalStatus;
+    podStatus: ApprovalStatus;
+    status: MemberStatus;
+    role: MemberRole;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
     /**
      * 成员虚拟设备
      */
@@ -5399,15 +5435,6 @@ export type CreatePodResponseTransformer = (data: any) => Promise<CreatePodRespo
 export type PalAppPodModelResponseTransformer = (data: any) => PalAppPod;
 
 export const PalAppPodModelResponseTransformer: PalAppPodModelResponseTransformer = data => {
-    if (data?.joinAt) {
-        data.joinAt = new Date(data.joinAt);
-    }
-    if (data?.rejectAt) {
-        data.rejectAt = new Date(data.rejectAt);
-    }
-    if (data?.sendAt) {
-        data.sendAt = new Date(data.sendAt);
-    }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
     }

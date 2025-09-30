@@ -1,7 +1,5 @@
 import {
-  ApprovalStatus as ApprovalStatusType,
   DateTimeRange as DateTimeRangeType,
-  MemberStatus as MemberStatusType,
   PodMember as PodMemberType,
   PodSetting as PodSettingType,
   PodType as TypeofPodType,
@@ -17,14 +15,13 @@ import {
   IsEnum,
   IsMongoId,
   IsNotEmpty,
-  IsOptional,
   ValidateNested,
 } from "class-validator";
 
 import { MongoEntity } from "src/mongo";
 import { PalAppVirtualDevice } from "src/virtual-device";
 
-import { ApprovalStatusEnum, MemberStatusEnum } from "./pod-member.entity";
+import { PalAppPodMember, PalAppPodMemberWithoutPod } from "./pod-member.entity";
 export { PodType as PodTypeEnum };
 
 export class PalAppDateTimeRange extends OmitType(DateTimeRangeBase, [
@@ -69,81 +66,26 @@ export class PalAppPodSetting extends OmitType(PodSettingBase, [
   }
 }
 
+export class PalAppPodMemberWithoutPodDoc extends OmitType(PalAppPodMember, [
+  "pod",
+] as const) {}
+
 export class PalAppPodDoc extends OmitType(PodBaseDoc, [
   "settings",
   "type",
 ] as const) {
   /**
-   * 用户审核状态
+   * 当前成员信息
    */
   @IsNotEmpty()
-  @IsEnum(ApprovalStatusEnum)
+  @ValidateNested()
+  @Type(() => PalAppPodMemberWithoutPodDoc)
   @ApiProperty({
-    enum: ApprovalStatusEnum,
-    enumName: "ApprovalStatus",
-    description: "用户审核状态",
+    type: PalAppPodMemberWithoutPodDoc,
+    description: "当前成员信息",
     required: true,
   })
-  userStatus!: ApprovalStatusType;
-
-  /**
-   * 泡泡屋审核状态
-   */
-  @IsNotEmpty()
-  @IsEnum(ApprovalStatusEnum)
-  @ApiProperty({
-    enum: ApprovalStatusEnum,
-    enumName: "ApprovalStatus",
-    description: "泡泡屋审核状态",
-    required: true,
-  })
-  podStatus!: ApprovalStatusType;
-
-  /**
-   * 成员状态
-   */
-  @IsNotEmpty()
-  @IsEnum(MemberStatusEnum)
-  @ApiProperty({
-    enum: MemberStatusEnum,
-    enumName: "MemberStatus",
-    description: "成员状态",
-    required: true,
-  })
-  status!: MemberStatusType;
-
-  /**
-   * 接收时间
-   */
-  @IsOptional()
-  @ApiProperty({
-    type: Date,
-    description: "接收时间",
-    required: false,
-  })
-  joinAt?: Date;
-
-  /**
-   * 拒绝时间
-   */
-  @IsOptional()
-  @ApiProperty({
-    type: Date,
-    description: "拒绝时间",
-    required: false,
-  })
-  rejectAt?: Date;
-
-  /**
-   * 发送时间
-   */
-  @IsOptional()
-  @ApiProperty({
-    type: Date,
-    description: "发送时间",
-    required: false,
-  })
-  sendAt?: Date;
+  me!: PalAppPodMemberWithoutPodDoc;
 
   /**
    * 泡泡屋类型
@@ -180,13 +122,7 @@ export class PalAppPod extends IntersectionType(PalAppPodDoc, MongoEntity) {
 
     const palAppPod = new PalAppPod();
 
-    // 添加 Member 的属性
-    palAppPod.userStatus = podMember.userStatus;
-    palAppPod.podStatus = podMember.podStatus;
-    palAppPod.status = podMember.status;
-    palAppPod.joinAt = podMember.joinAt;
-    palAppPod.rejectAt = podMember.rejectAt;
-    palAppPod.sendAt = podMember.createAt;
+    // 设置 Pod 的基本属性
     palAppPod.createAt = podMember.pod.createAt;
     palAppPod.createBy = podMember.pod.createBy;
     palAppPod.digitalId = podMember.pod.digitalId;
@@ -203,6 +139,11 @@ export class PalAppPod extends IntersectionType(PalAppPodDoc, MongoEntity) {
     palAppPod.type = podMember.pod.type;
     palAppPod.updateAt = podMember.pod.updateAt;
     palAppPod.updateBy = podMember.pod.updateBy;
+
+    // me（不含 pod）
+    palAppPod.me = PalAppPodMember.transToInstanceWithoutPod(
+      podMember,
+    ) as PalAppPodMemberWithoutPod;
 
     return removeUndefinedProperties(palAppPod);
   }

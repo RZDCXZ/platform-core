@@ -317,7 +317,7 @@ export class PodService {
     query: PalAppListPodMembersQuery,
   ) {
     const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
-    if (pod.status !== MemberStatusEnum.JOINED) {
+    if (pod.me.status !== MemberStatusEnum.JOINED) {
       throw new ForbiddenException({
         code: errCodes.VIRTUAL_DEVICE_NOT_JOIN,
         message: `Virtual device ${virtualDeviceId} has not joined pod ${searchCriteria}.`,
@@ -364,7 +364,7 @@ export class PodService {
   ) {
     const pod: PalAppPod = await this.getPod(virtualDeviceId, searchCriteria);
 
-    if (pod.status !== MemberStatusEnum.JOINED) {
+    if (pod.me.status !== MemberStatusEnum.JOINED) {
       throw new ForbiddenException({
         code: errCodes.VIRTUAL_DEVICE_NOT_JOIN,
         message: `Virtual device ${virtualDeviceId} has not joined pod ${searchCriteria}.`,
