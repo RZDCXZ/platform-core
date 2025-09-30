@@ -30,8 +30,16 @@ export default function MouseMoveImageContainer({
         const pLeft = parentRect.left;
         const pRight = parentRect.right;
 
+        // 找到背景图(第一个 img 元素)
+        const bgImage =
+          ref.current.parentElement.querySelector("img:first-child");
+
         if (x <= pRight && x >= pLeft && y <= pBottom && y >= pTop) {
           setIsShow(true);
+          // 鼠标在区域内,添加缩放效果
+          if (bgImage) {
+            bgImage.classList.add("scale-110");
+          }
           const maxHalfWidth = Math.min(pRight - x, x - pLeft);
           const maxHalfHeight = Math.min(pBottom - y, y - pTop);
           const edge = Math.min(2 * maxHalfHeight, 2 * maxHalfWidth);
@@ -42,6 +50,10 @@ export default function MouseMoveImageContainer({
           ref.current.style.height = `${edge}px`;
         } else {
           setIsShow(false);
+          // 鼠标离开区域,移除缩放效果
+          if (bgImage) {
+            bgImage.classList.remove("scale-110");
+          }
         }
       }
     };

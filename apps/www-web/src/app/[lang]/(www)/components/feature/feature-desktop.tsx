@@ -10,6 +10,7 @@ import { useShopDialog, useWindowSizeContext } from "src/contexts";
 
 import { LANGUAGES, useLang } from "src/lib/i18n";
 import { FeatureCard } from "./feature-card";
+import { RiveAnimation } from "./rive-animation";
 
 interface HomeFeatureDesktopProps {
   imageUrls?: string[];
@@ -26,7 +27,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
   }, [scale]);
   return (
     <div
-      className="customDesktop:block mt-[180px] hidden"
+      className="customDesktop:block mt-[min(9.375vw,180px)] hidden"
       style={{ height: `calc(${lastHeight}px)` }}
     >
       <div className="size-full overflow-x-hidden">
@@ -61,7 +62,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
           <div className="flex w-full items-center justify-center">
             <div className="w-24" />
             <div className="flex h-[640px] w-full items-center justify-center space-x-6">
-              <div className="h-[640px] w-[384px] shrink-0">
+              <div className="relative h-[640px] w-[384px] shrink-0">
                 <div className="flex size-full flex-col items-center justify-between">
                   <div className="h-[232px] w-[384px]">
                     <FeatureCard
@@ -74,8 +75,8 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                           : "right-[-2%] top-1/2 w-[56.25%] -translate-y-11"
                       }
                       imagePositionClass="absolute -left-[26%] bottom-0"
-                      imageSrc="/assets/home-feature/dagga.riv"
                       iconSrc="/assets/home-feature/comet.svg"
+                      // imageSrc="/assets/home-feature/dagga.riv"
                     />
                   </div>
                   <div className="group size-[384px] overflow-hidden rounded-[20px]">
@@ -88,11 +89,14 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                     />
                   </div>
                 </div>
+                <div className="absolute -left-[150px] -top-[185px] z-50 h-[900px] w-[960px]">
+                  <RiveAnimation src="/assets/home-feature/dagga3.riv" />
+                </div>
               </div>
-              <div className="group relative h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px]">
+              <div className="relative h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px]">
                 <Image
                   alt="bg1"
-                  className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
+                  className="size-full transition-transform duration-300 ease-in-out"
                   height={640}
                   src={imageUrls?.[1] || "/assets/video-cover-1.png"}
                   width={384}
@@ -102,7 +106,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                 >
                   <Image
                     alt="点击了解"
-                    className="z-30 cursor-pointer select-none"
+                    className="pointer-events-auto z-30 cursor-pointer select-none"
                     height={120}
                     src={
                       lang === LANGUAGES.EN
@@ -113,10 +117,10 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                   />
                 </MouseMoveImageContainer>
               </div>
-              <div className="group relative h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px]">
+              <div className="relative h-[640px] w-[384px] shrink-0 overflow-hidden rounded-[20px]">
                 <Image
                   alt="bg5"
-                  className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
+                  className="size-full transition-transform duration-300 ease-in-out"
                   height={640}
                   src={imageUrls?.[2] || "/assets/video-cover-5.png"}
                   width={384}
@@ -126,7 +130,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                 >
                   <Image
                     alt="点击了解"
-                    className="z-30 cursor-pointer select-none"
+                    className="pointer-events-auto z-30 cursor-pointer select-none"
                     height={120}
                     src={
                       lang === LANGUAGES.EN
@@ -137,7 +141,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                   />
                 </MouseMoveImageContainer>
               </div>
-              <div className="h-[640px] w-[384px] shrink-0">
+              <div className="relative h-[640px] w-[384px] shrink-0">
                 <div className="flex size-full flex-col items-center justify-between">
                   <div className="group size-[384px] overflow-hidden rounded-[20px]">
                     <Image
@@ -155,9 +159,12 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                       textColorClass="text-[#007FBF]"
                       textPositionClass="absolute left-[9%] top-1/2 w-[56.25%] -translate-y-[48px]"
                       imagePositionClass="absolute -right-[14%] !bottom-[-1.5px]"
-                      imageSrc="/assets/home-feature/bubble.riv"
+                      // imageSrc="/assets/home-feature/bubble.riv"
                     />
                   </div>
+                </div>
+                <div className="absolute -left-[405px] -top-[175px] z-50 h-[900px] w-[960px]">
+                  <RiveAnimation src="/assets/home-feature/bubble3.riv" />
                 </div>
               </div>
             </div>

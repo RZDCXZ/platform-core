@@ -1,9 +1,9 @@
 "use client";
 
-import { Alignment, Fit, Layout, useRive } from "@rive-app/react-canvas";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { LANGUAGES, useLang } from "src/lib/i18n";
+import { RiveAnimation } from "./rive-animation";
 
 interface FeatureCardProps {
   context: string;
@@ -11,7 +11,7 @@ interface FeatureCardProps {
   textColorClass: string;
   textPositionClass: string;
   imagePositionClass: string;
-  imageSrc: string;
+  imageSrc?: string;
   imageTransformClass?: string;
   iconSrc?: string;
 }
@@ -80,11 +80,17 @@ export function FeatureCard({
       onMouseEnter={() => setIsHover(true)}
       onMouseLeave={() => setIsHover(false)}
     >
-      <div className={`absolute inset-0 z-0 rounded-[30px] ${backgroundColorClass}`} />
+      <div
+        className={`absolute inset-0 z-0 rounded-[30px] ${backgroundColorClass}`}
+      />
 
       {/* Icon (optional) */}
       {iconSrc && (
-        <div className={"absolute right-[12%] top-0 aspect-square w-[28%] -translate-y-15"}>
+        <div
+          className={
+            "-translate-y-15 absolute right-[12%] top-0 aspect-square w-[28%]"
+          }
+        >
           <Image
             alt="quote"
             className="size-full"
@@ -97,32 +103,21 @@ export function FeatureCard({
 
       {/* Text Content */}
       <div className={`absolute z-10 ${textColorClass} ${textPositionClass}`}>
-        <Context
-          context={context}
-          hover={isHover}
-        />
+        <Context context={context} hover={isHover} />
       </div>
 
       {/* Character Image */}
-      <div className={`aspect-5/4 ${imagePositionClass} z-10 h-[95%] overflow-hidden`}>
-        <div className={`absolute left-0 bottom-0 h-[105%] w-full ${imageTransformClass || ""}`}>
-          <RiveAnimation src={imageSrc} />
+      {imageSrc && (
+        <div
+          className={`aspect-5/4 ${imagePositionClass} z-10 h-[95%] overflow-hidden`}
+        >
+          <div
+            className={`absolute bottom-0 left-0 h-[105%] w-full ${imageTransformClass || ""}`}
+          >
+            <RiveAnimation src={imageSrc} />
+          </div>
         </div>
-      </div>
+      )}
     </div>
-  );
-}
-function RiveAnimation({ src }: { src: string }) {
-  const { RiveComponent } = useRive({
-    src,
-    autoplay: true,
-    layout: new Layout({
-      fit: Fit.Contain,
-      alignment: Alignment.Center,
-    }),
-  });
-
-  return (
-    <RiveComponent className="h-full w-full" />
   );
 }
