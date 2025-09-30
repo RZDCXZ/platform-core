@@ -3,7 +3,7 @@ import { mergeObject } from "@repo/ts-utils/object";
 import { aboutUsDefault } from "./data";
 import { AboutUsPage } from "./type";
 
-export function toAboutUsPage(data: BaseAboutUsPage): AboutUsPage {
+export function toAboutUsPage(data?: BaseAboutUsPage): AboutUsPage {
   const merged = mergeObject(aboutUsDefault, data);
   return {
     lang: merged.langCode,

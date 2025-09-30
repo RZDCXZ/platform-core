@@ -270,8 +270,18 @@ describe("WebsiteContentService", () => {
       let chnPage = await websiteContentService.getAboutUsPage("chn", {
         status: WebsiteContentStatus.DRAFT,
       });
+      expect(chnPage).toBeNull();
+      const publishDto = mockAboutUsPage();
+      await websiteContentService.upsertAboutUsPage("chn", {
+        ...publishDto,
+        publish: true,
+      });
+
+      chnPage = await websiteContentService.getAboutUsPage("chn", {
+        status: WebsiteContentStatus.PUBLISHED,
+      });
       expect(chnPage.langCode).toEqual("chn");
-      expect(chnPage.image).toBeUndefined();
+      expect(chnPage.toObject()).toMatchObject(publishDto);
 
       const dto = mockAboutUsPage();
       await websiteContentService.upsertAboutUsPage("chn", {
@@ -318,8 +328,17 @@ describe("WebsiteContentService", () => {
       let chnPage = await websiteContentService.getApplicationPage("chn", {
         status: WebsiteContentStatus.DRAFT,
       });
+      expect(chnPage).toBeNull();
+      const publishDto = mockApplicationPage();
+      await websiteContentService.upsertApplicationPage("chn", {
+        ...publishDto,
+        publish: true,
+      });
+      chnPage = await websiteContentService.getApplicationPage("chn", {
+        status: WebsiteContentStatus.PUBLISHED,
+      });
       expect(chnPage.langCode).toEqual("chn");
-      expect(chnPage.qr).toBeUndefined();
+      expect(chnPage.toObject()).toMatchObject(publishDto);
 
       const dto = mockApplicationPage();
       await websiteContentService.upsertApplicationPage("chn", {
@@ -366,8 +385,18 @@ describe("WebsiteContentService", () => {
       let chnPage = await websiteContentService.getFaqPage("chn", {
         status: WebsiteContentStatus.DRAFT,
       });
+      expect(chnPage).toBeNull();
+
+      const publishDto = mockFaqPage();
+      await websiteContentService.upsertFaqPage("chn", {
+        ...publishDto,
+        publish: true,
+      });
+      chnPage = await websiteContentService.getFaqPage("chn", {
+        status: WebsiteContentStatus.PUBLISHED,
+      });
       expect(chnPage.langCode).toEqual("chn");
-      expect(chnPage.content).toEqual([]);
+      expect(chnPage.toObject()).toMatchObject(publishDto);
 
       const dto = mockFaqPage();
       await websiteContentService.upsertFaqPage("chn", {
@@ -414,8 +443,18 @@ describe("WebsiteContentService", () => {
       let chnPage = await websiteContentService.getHomePage("chn", {
         status: WebsiteContentStatus.DRAFT,
       });
+      expect(chnPage).toBeNull();
+
+      const publishDto = mockHomePage();
+      await websiteContentService.upsertHomePage("chn", {
+        ...publishDto,
+        publish: true,
+      });
+      chnPage = await websiteContentService.getHomePage("chn", {
+        status: WebsiteContentStatus.PUBLISHED,
+      });
       expect(chnPage.langCode).toEqual("chn");
-      expect(chnPage.hero).toEqual([]);
+      expect(chnPage.toObject()).toMatchObject(publishDto);
 
       const dto = mockHomePage();
       await websiteContentService.upsertHomePage("chn", {
@@ -462,8 +501,18 @@ describe("WebsiteContentService", () => {
       let chnPage = await websiteContentService.getProductDetailPage("chn", {
         status: WebsiteContentStatus.DRAFT,
       });
+      expect(chnPage).toBeNull();
+
+      const publishDto = mockProductDetailPage();
+      await websiteContentService.upsertProductDetailPage("chn", {
+        ...publishDto,
+        publish: true,
+      });
+      chnPage = await websiteContentService.getProductDetailPage("chn", {
+        status: WebsiteContentStatus.PUBLISHED,
+      });
       expect(chnPage.langCode).toEqual("chn");
-      expect(chnPage.hero).toBeUndefined();
+      expect(chnPage.toObject()).toMatchObject(publishDto);
 
       const dto = mockProductDetailPage();
       await websiteContentService.upsertProductDetailPage("chn", {
@@ -511,7 +560,26 @@ describe("WebsiteContentService", () => {
       let chnPage = await websiteContentService.getPrivacyPolicyPage("chn", {
         status: WebsiteContentStatus.DRAFT,
       });
+      expect(chnPage).toBeNull();
+
+      const publishMarkdown = await markdownService.create({
+        name: "publishmarkdown",
+        content: "test",
+      });
+
+      const publishDto: UpsertPrivacyPolicyPageDto = {
+        markdownContentId: publishMarkdown.id,
+      };
+      await websiteContentService.upsertPrivacyPagePolicy("chn", {
+        ...publishDto,
+        publish: true,
+      });
+
+      chnPage = await websiteContentService.getPrivacyPolicyPage("chn", {
+        status: WebsiteContentStatus.PUBLISHED,
+      });
       expect(chnPage.langCode).toEqual("chn");
+      expect(chnPage.status).toEqual("PUBLISHED");
 
       const markdown = await markdownService.create({
         name: "markdown1",
@@ -543,7 +611,23 @@ describe("WebsiteContentService", () => {
       let chnPage = await websiteContentService.getUserAgreementPage("chn", {
         status: WebsiteContentStatus.DRAFT,
       });
+      expect(chnPage).toBeNull();
+      const publishMarkdown = await markdownService.create({
+        name: "publishmarkdown",
+        content: "test",
+      });
+      const publishDto: UpsertUserAgreementPageDto = {
+        markdownContentId: publishMarkdown.id,
+      };
+      await websiteContentService.upsertUserAgreementPage("chn", {
+        ...publishDto,
+        publish: true,
+      });
+      chnPage = await websiteContentService.getUserAgreementPage("chn", {
+        status: WebsiteContentStatus.PUBLISHED,
+      });
       expect(chnPage.langCode).toEqual("chn");
+      expect(chnPage.status).toEqual("PUBLISHED");
 
       const markdown = await markdownService.create({
         name: "markdown1",
@@ -573,7 +657,7 @@ describe("WebsiteContentService", () => {
   describe("upsertShop", () => {
     it("should upsert a shop", async () => {
       const dto = mockShop();
-      await websiteContentService.upsertShop("chn", { ...dto, publish: true });
+      await websiteContentService.upsertShop("chn", { ...dto, publish: false });
       let chnPage = await websiteContentService.getShop("chn", {
         status: WebsiteContentStatus.DRAFT,
       });
@@ -584,7 +668,7 @@ describe("WebsiteContentService", () => {
       dto.tikTokCommand = "test";
       await websiteContentService.upsertShop("chn", { ...dto, publish: true });
       chnPage = await websiteContentService.getShop("chn", {
-        status: WebsiteContentStatus.DRAFT,
+        status: WebsiteContentStatus.PUBLISHED,
       });
       expect(chnPage.langCode).toEqual("chn");
       expect(chnPage.toObject()).toMatchObject(dto);
@@ -599,8 +683,18 @@ describe("WebsiteContentService", () => {
           status: WebsiteContentStatus.DRAFT,
         },
       );
+      expect(chnPage).toBeNull();
+
+      const publishDto = mockGiztoyApplicationPage();
+      await websiteContentService.upsertGiztoyApplicationPage("chn", {
+        ...publishDto,
+        publish: false,
+      });
+      chnPage = await websiteContentService.getGiztoyApplicationPage("chn", {
+        status: WebsiteContentStatus.DRAFT,
+      });
       expect(chnPage.langCode).toEqual("chn");
-      expect(chnPage.qr).toBeUndefined();
+      expect(chnPage.toObject()).toMatchObject(publishDto);
 
       const dto = mockGiztoyApplicationPage();
       await websiteContentService.upsertGiztoyApplicationPage("chn", {

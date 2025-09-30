@@ -8,15 +8,26 @@ export const getBubblepalContent = async (
   status: WebsiteContentStatus = "PUBLISHED",
 ) => {
   try {
-    const res = await pms.getProductDetailContent({
+    // 获取所有 bubblepal 内容（包含 draft 和 published）
+    const res = await pms.listProductDetailContents({
       path: { langCode: lang },
-      query: { status },
     });
 
     if (res.response.status !== 200) {
       throw new Error("Failed to get bubblepal detail data");
     }
-    return toBubblepalPage(res.data || { langCode: lang });
+    const list = res.data ?? [];
+    let data: any = null;
+    //预览的情况下优先展示草稿数据，没有的话就展示已发布的数据
+    if (status === "DRAFT") {
+      data =
+        list.find((item: any) => item.status === "DRAFT") ||
+        list.find((item: any) => item.status === "PUBLISHED");
+    } else {
+      data = list.find((item: any) => item.status === "PUBLISHED");
+    }
+
+    return toBubblepalPage(data || { langCode: lang });
   } catch (error) {
     return toBubblepalPage({ langCode: lang });
   }

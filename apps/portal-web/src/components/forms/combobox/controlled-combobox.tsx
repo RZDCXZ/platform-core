@@ -82,6 +82,7 @@ export function ControlledCombobox({
   const containerRef = useRef<HTMLDivElement>(null);
   const [tagWidths, setTagWidths] = useState<number[]>([]);
   const tagRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const plusNRef = useRef<HTMLSpanElement>(null);
 
   // 获取完整的选项列表（包括动态创建的选项）
   const completeOptions = useMemo(() => {
@@ -256,19 +257,43 @@ export function ControlledCombobox({
       containerWidth > 0 &&
       tagWidths.length === selectedOptions.length
     ) {
-      const availableSpace = containerWidth - 30; //+n宽度
-      const paddedTagWidths = tagWidths.map((w) => w + 30); // tag+清除按钮
-      let totalWidth = 0;
+      // 动态计算可用空间，考虑 +n 的实际宽度
+      const tagSpacing = 8; // 标签之间的间距
+      const tagPadding = 32; // 标签内部padding + 清除按钮宽度
+      const paddedTagWidths = tagWidths.map((w) => w + tagPadding);
       let count = 0;
-      for (const width of paddedTagWidths) {
-        const nextWidth = totalWidth + width;
-        if (nextWidth <= availableSpace) {
-          totalWidth = nextWidth;
-          count++;
+
+      // 尝试不同的可见标签数量，找到最佳组合
+      for (let i = 0; i < selectedOptions.length; i++) {
+        const testCount = i + 1;
+        const testHiddenCount = selectedOptions.length - testCount;
+
+        // 计算当前测试组合的总宽度（包括标签间距）
+        const testTotalWidth = paddedTagWidths
+          .slice(0, testCount)
+          .reduce((sum, w) => sum + w, 0) + (testCount - 1) * tagSpacing;
+
+        // 如果有隐藏项，需要加上 +n 的宽度
+        let testPlusNWidth = 0;
+        if (testHiddenCount > 0) {
+          // 临时更新 +n 文本来测量实际宽度
+          if (plusNRef.current) {
+            plusNRef.current.textContent = `+${testHiddenCount}`;
+            testPlusNWidth = plusNRef.current.offsetWidth + tagSpacing; // 加上间距
+          }
+        }
+
+        const testTotalWidthWithPlusN = testTotalWidth + testPlusNWidth;
+
+        // 预留一些缓冲空间，确保不会溢出
+        const bufferSpace = 16; // 预留缓冲空间
+        if (testTotalWidthWithPlusN <= containerWidth - bufferSpace) {
+          count = testCount;
         } else {
           break;
         }
       }
+
       visibleTags = selectedOptions.slice(0, count);
       hiddenCount = selectedOptions.length - count;
     } else if (typeof maxTagCount === "number") {
@@ -277,7 +302,7 @@ export function ControlledCombobox({
     }
 
     return (
-      <div className="flex flex-1 flex-wrap items-center gap-2">
+      <div className="flex flex-1 items-center gap-2">
         {/* 用于测量宽度的隐藏 span */}
         <span className="pointer-events-none invisible absolute h-0 overflow-hidden">
           {selectedOptions.map((opt, idx) => (
@@ -290,11 +315,18 @@ export function ControlledCombobox({
               {opt.label}
             </span>
           ))}
+          {/* 用于测量 +n 宽度的隐藏元素 */}
+          <span
+            ref={plusNRef}
+            className="text-muted-foreground"
+          >
+            +0
+          </span>
         </span>
         {visibleTags.map((opt) => (
           <div
             key={opt.value}
-            className="bg-foreground/5 group flex items-center rounded px-2 py-0.5 text-xs"
+            className="bg-foreground/5 group flex flex-shrink-0 items-center rounded px-2 text-xs"
             style={{
               backgroundColor: opt.color ? `${opt.color}1A` : "",
               color: opt.color || undefined,
@@ -312,7 +344,7 @@ export function ControlledCombobox({
           </div>
         ))}
         {hiddenCount > 0 && (
-          <span className="text-muted-foreground">+{hiddenCount}</span>
+          <span className="text-muted-foreground flex-shrink-0">+{hiddenCount}</span>
         )}
       </div>
     );
@@ -344,12 +376,12 @@ export function ControlledCombobox({
           )}
         >
           <div
-            className="flex min-w-0 flex-1 flex-wrap items-center gap-2"
+            className="flex min-w-0 flex-1 items-center gap-2"
             ref={containerRef}
           >
             {multiple &&
-            Array.isArray(selectedOptions) &&
-            selectedOptions.length > 0 ? (
+              Array.isArray(selectedOptions) &&
+              selectedOptions.length > 0 ? (
               renderTags()
             ) : (
               <span
