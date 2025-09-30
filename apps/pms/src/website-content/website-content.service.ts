@@ -452,31 +452,18 @@ export class WebsiteContentService {
     queryDto?: ListWebsiteContentQuery,
   ) {
     const { status = WebsiteContentStatus.PUBLISHED } = queryDto ?? {};
+    // 如果请求草稿，先查找草稿
     if (status === WebsiteContentStatus.DRAFT) {
-      // 先查找已发布内容作为草稿模板（排除系统字段）
-      const published = await model
-        .findOne({
-          key,
-          langCode,
-          status: WebsiteContentStatus.PUBLISHED,
-        })
-        .select("-_id -createAt -updateAt -createBy -updateBy -__v")
-        .lean();
+      // 查找草稿
+      const draft = await model.findOne({
+        key,
+        langCode,
+        status: WebsiteContentStatus.DRAFT,
+      });
 
-      // 使用 findOneAndUpdate 实现 upsert
-      const draft = await model.findOneAndUpdate(
-        { key, langCode, status: WebsiteContentStatus.DRAFT },
-        {
-          $setOnInsert: published
-            ? { ...published, status: WebsiteContentStatus.DRAFT }
-            : { key, langCode, status: WebsiteContentStatus.DRAFT },
-        },
-        { new: true, upsert: true },
-      );
-
+      //返回草稿内容如果不存在则返回null
       return draft;
     }
-
     // 返回已发布内容，如果不存在则返回null
     return model.findOne({
       key,

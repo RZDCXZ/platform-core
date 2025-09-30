@@ -7,16 +7,27 @@ export const getFaqContent = async (
   status: WebsiteContentStatus = "PUBLISHED",
 ) => {
   try {
-    const res = await pms.getFaqContent({
+    // 获取所有 faq 内容（包含 draft 和 published）
+    const res = await pms.listFaqContents({
       path: { langCode },
-      query: { status },
     });
 
     if (res.response.status !== 200) {
       throw new Error("Failed to get faq data");
     }
 
-    return toFaqPage(res.data || { langCode });
+    const list = res.data ?? [];
+    let data: any = null;
+    //预览的情况下优先展示草稿数据，没有的话就展示已发布的数据
+    if (status === "DRAFT") {
+      data =
+        list.find((item: any) => item.status === "DRAFT") ||
+        list.find((item: any) => item.status === "PUBLISHED");
+    } else {
+      data = list.find((item: any) => item.status === "PUBLISHED");
+    }
+
+    return toFaqPage(data || { langCode });
   } catch (error) {
     return toFaqPage({ langCode });
   }
