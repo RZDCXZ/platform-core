@@ -36,7 +36,7 @@ function renderCarousel({
   const imageOpacity = calcImageOpacity(index, progress);
 
   return (
-    <div className="relative h-full flex-[0_0_50%]" key={index}>
+    <div className="relative h-full flex-[0_0_100%]" key={index}>
       <div
         className={cn(
           "absolute left-1/2 top-0 size-[calc(var(--banner-scale)_*_508px)] -translate-x-1/2",
@@ -103,7 +103,7 @@ export function CharacterDesktop() {
             {t`一台 CocoMate，也是一把通往多元 IP 宇宙的万能钥匙`}
           </div>
         </div>
-        <div className="relative w-[150%] grow">
+        <div className="relative w-full grow">
           <div
             className="relative z-20 size-full"
             ref={
@@ -149,14 +149,14 @@ export function CharacterDesktop() {
           <PrevButton
             onClick={handleClickPrev}
             disabled={false}
-            className={cn("absolute left-1/3 top-1/2 z-50 -translate-y-1/2")}
+            className={cn("absolute left-[22%] top-1/2 z-50 -translate-y-1/2")}
             style={{ scale, transformOrigin: "center" }}
             svg={prevButtonSvg}
           />
           <NextButton
             onClick={handleClickNext}
             disabled={false}
-            className={cn("absolute right-1/3 top-1/2 z-50 -translate-y-1/2")}
+            className={cn("absolute right-[22%] top-1/2 z-50 -translate-y-1/2")}
             style={{ scale, transformOrigin: "center" }}
             svg={nextButtonSvg}
           />
