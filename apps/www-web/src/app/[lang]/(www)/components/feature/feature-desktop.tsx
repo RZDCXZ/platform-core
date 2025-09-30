@@ -96,7 +96,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                     />
                   </div>
                 </div>
-                <div className="absolute -left-[150px] -top-[185px] z-50 h-[900px] w-[960px]">
+                <div className="pointer-events-none absolute -left-[150px] -top-[185px] z-50 h-[900px] w-[960px]">
                   <RiveAnimation src="/assets/home-feature/dagga3.riv" />
                 </div>
               </div>
@@ -170,7 +170,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                     />
                   </div>
                 </div>
-                <div className="absolute -left-[405px] -top-[175px] z-50 h-[900px] w-[960px]">
+                <div className="pointer-events-none absolute -left-[405px] -top-[175px] z-50 h-[900px] w-[960px]">
                   <RiveAnimation src="/assets/home-feature/bubble3.riv" />
                 </div>
               </div>
