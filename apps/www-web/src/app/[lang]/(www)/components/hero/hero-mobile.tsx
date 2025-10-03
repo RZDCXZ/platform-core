@@ -24,7 +24,7 @@ export function HeroMobile({ hero }: HeroMobileProps) {
         hero?.[0]?.bgImgMobileUrl || "/assets/hero-banner2-bg-mobile.png",
       logo: "/assets/cocomate.png",
       mobileTitleLinesEn: ["Play must go on!"],
-      mobileTitleLinesZh: ["端到端 AI 玩具", "奇思妙想不设限"],
+      mobileTitleLinesZh: ["奇思妙想不设限"],
       ctaText: t`立即购买`,
       href:
         lang === LANGUAGES.ZH ? "/zh/product/cocomate" : "/en/product/cocomate",
@@ -75,10 +75,12 @@ export function HeroMobile({ hero }: HeroMobileProps) {
 
       <div className="absolute inset-0 z-20 flex items-center justify-start">
         <div className="flex size-full flex-col justify-end">
-          <div className={`${lang === LANGUAGES.EN && item.mobileTitleLinesEn?.length === 1 ? "-mb-2" : "mb-5"} flex justify-center`}>
+          <div
+            className={`${(lang === LANGUAGES.EN && item.mobileTitleLinesEn?.length === 1) || (lang === LANGUAGES.ZH && item.mobileTitleLinesZh?.length === 1) ? "-mb-2" : "mb-5"} flex justify-center`}
+          >
             <Image alt="button" width={162} height={28} src={item.logo || ""} />
           </div>
-          <div className="text-center h-20 text-[44px] font-bold leading-[40px] text-white">
+          <div className="h-20 text-center text-[44px] font-bold leading-[40px] text-white">
             {lang === LANGUAGES.EN ? (
               <>
                 <MagicWords
@@ -108,7 +110,7 @@ export function HeroMobile({ hero }: HeroMobileProps) {
                   delay={0.05}
                   fontSize={36}
                   fromColor="white"
-                  lineHeight={50}
+                  lineHeight={item.mobileTitleLinesZh?.length === 1 ? 80 : 50}
                   showOnce
                   text={item.mobileTitleLinesZh?.[0] || ""}
                 />
@@ -125,12 +127,12 @@ export function HeroMobile({ hero }: HeroMobileProps) {
               </>
             )}
           </div>
-          <div className="h-8 shrink-0" />
+          <div className={`${lang === LANGUAGES.ZH && item.mobileTitleLinesZh?.length === 1 ? "h-0" : "h-8"} shrink-0`} />
           <div className="flex h-16 w-full items-center justify-center space-x-2">
             <a className="flex justify-center" href={item.href}>
               <div className="flex h-16 w-[144px] items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]">
                 <div className="w-2" />
-                <p className="text-[20px] font-bold text-white ">
+                <p className="text-[20px] font-bold text-white">
                   {item.ctaText}
                 </p>
                 <Image

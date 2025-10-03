@@ -47,7 +47,7 @@ export function HeroDesktop({ hero }: HeroDesktopProps) {
       ctaText: t`立即购买`,
       videoSrc:
         hero?.[0]?.bgVideoWebUrl ||
-        "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v26/portal/resources/1757552506479_96c10314.mp4",
+        "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1759303054543_b3c2e2a8.mp4",
       href:
         lang === LANGUAGES.ZH ? "/zh/product/cocomate" : "/en/product/cocomate",
       dialogVideoUrl:

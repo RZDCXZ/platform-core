@@ -68,7 +68,7 @@ export function Footer() {
               <div>
                 <Link
                   className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
-                  href={`/${lang}/product`}
+                  href={`/${lang}/product/cocomate`}
                 >
                   {t`产品`}
                 </Link>
@@ -267,7 +267,7 @@ export function FooterMobile() {
               <div>
                 <a
                   className="font-light text-white! hover:text-[#201F52]! active:text-[#201F52]!"
-                  href={`/${lang}/product`}
+                  href={`/${lang}/product/cocomate`}
                 >
                   {t`产品`}
                 </a>

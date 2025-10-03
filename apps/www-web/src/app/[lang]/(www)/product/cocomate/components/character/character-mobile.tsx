@@ -108,14 +108,14 @@ export function CharacterMobile() {
             />
           </div>
           {lang === LANGUAGES.ZH && (
-            <>
+            <div>
               <div className="text-center text-[min(3.72vw,16px)] font-light leading-normal text-black">
                 一台 CocoMate
               </div>
               <div className="text-center text-[min(3.72vw,16px)] font-light leading-normal text-black">
                 也是一把通往多元 IP 宇宙的万能钥匙
               </div>
-            </>
+            </div>
           )}
           {lang === LANGUAGES.EN && <div className="text-center text-[min(3.72vw,16px)] font-light leading-normal text-black">
             {t`一台 CocoMate,也是一把通往多元 IP 宇宙的万能钥匙`}

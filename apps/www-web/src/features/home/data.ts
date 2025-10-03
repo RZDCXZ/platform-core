@@ -140,8 +140,8 @@ export const getHomePageDefault = (lang: string): HomePage => {
       {
         bgVideoWebUrl:
           lang === LANGUAGES.ZH
-            ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v26/portal/resources/1757552506479_96c10314.mp4"
-            : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v26/portal/resources/1757552506479_96c10314.mp4",
+            ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1759303054543_b3c2e2a8.mp4"
+            : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1759303054543_b3c2e2a8.mp4",
         bgImgMobileUrl:
           lang === LANGUAGES.ZH
             ? "/assets/hero-banner2-bg-mobile.png"

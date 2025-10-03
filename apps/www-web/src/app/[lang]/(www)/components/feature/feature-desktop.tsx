@@ -2,11 +2,12 @@
 
 import { t } from "@lingui/macro";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import MouseMoveImageContainer from "src/components/mouse-move-image-container";
-import { useShopDialog, useWindowSizeContext } from "src/contexts";
+import { useWindowSizeContext } from "src/contexts";
 
 import { LANGUAGES, useLang } from "src/lib/i18n";
 import { FeatureCard } from "./feature-card";
@@ -18,9 +19,9 @@ interface HomeFeatureDesktopProps {
 
 export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
   const lang = useLang();
+  const router = useRouter();
 
   const { scale } = useWindowSizeContext();
-  const { setIsShow: setShopDialogShow } = useShopDialog();
   const [lastHeight, setLastHeight] = useState(860);
   useEffect(() => {
     setLastHeight(860 * (scale || 1));
@@ -79,14 +80,29 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                       // imageSrc="/assets/home-feature/dagga.riv"
                     />
                   </div>
-                  <div className="group size-[384px] overflow-hidden rounded-[20px]">
+                  <div className="group relative size-[384px] overflow-hidden rounded-[20px]">
                     <Image
                       alt="bg2"
-                      className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
+                      className="size-full transition-transform duration-300 ease-in-out"
                       height={384}
                       src={imageUrls?.[0] || "/assets/video-cover-2.png"}
                       width={384}
                     />
+                    <MouseMoveImageContainer
+                      onClick={() => router.push(`/${lang}/product/bubblepal`)}
+                    >
+                      <Image
+                        alt="点击了解"
+                        className="pointer-events-auto z-30 cursor-pointer select-none"
+                        height={120}
+                        src={
+                          lang === LANGUAGES.EN
+                            ? "/assets/view-more-en.svg"
+                            : "/assets/learn-more-zh.png"
+                        }
+                        width={120}
+                      />
+                    </MouseMoveImageContainer>
                   </div>
                 </div>
                 <div className="pointer-events-none absolute -left-[150px] -top-[185px] z-50 h-[900px] w-[960px]">
@@ -102,7 +118,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                   width={384}
                 />
                 <MouseMoveImageContainer
-                  onClick={() => setShopDialogShow(true)}
+                  onClick={() => router.push(`/${lang}/product/cocomate`)}
                 >
                   <Image
                     alt="点击了解"
@@ -126,7 +142,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                   width={384}
                 />
                 <MouseMoveImageContainer
-                  onClick={() => setShopDialogShow(true)}
+                  onClick={() => router.push(`/${lang}/product/cocomate`)}
                 >
                   <Image
                     alt="点击了解"
@@ -143,14 +159,29 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
               </div>
               <div className="relative h-[640px] w-[384px] shrink-0">
                 <div className="flex size-full flex-col items-center justify-between">
-                  <div className="group size-[384px] overflow-hidden rounded-[20px]">
+                  <div className="group relative size-[384px] overflow-hidden rounded-[20px]">
                     <Image
                       alt="bg3"
-                      className="size-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:cursor-pointer"
+                      className="size-full transition-transform duration-300 ease-in-out"
                       height={384}
                       src={imageUrls?.[3] || "/assets/video-cover-3.png"}
                       width={384}
                     />
+                    <MouseMoveImageContainer
+                      onClick={() => router.push(`/${lang}/product/bubblepal`)}
+                    >
+                      <Image
+                        alt="点击了解"
+                        className="pointer-events-auto z-30 cursor-pointer select-none"
+                        height={120}
+                        src={
+                          lang === LANGUAGES.EN
+                            ? "/assets/view-more-en.svg"
+                            : "/assets/learn-more-zh.png"
+                        }
+                        width={120}
+                      />
+                    </MouseMoveImageContainer>
                   </div>
                   <div className="h-[232px] w-[384px]">
                     <FeatureCard
