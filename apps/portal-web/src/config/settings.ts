@@ -16,7 +16,7 @@ export const settings = env({
   pal: {
     endpoint: "http://localhost:9529",
     user: {
-      scopes: "bubblepal.haivivi.cn",
+      scopes: "bubblepal.haivivi.cn,giztoy.haivivi.cn",
     },
   },
   aiot: {

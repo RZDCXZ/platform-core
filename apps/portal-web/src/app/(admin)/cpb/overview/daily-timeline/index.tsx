@@ -152,7 +152,7 @@ export function DailyTimeline() {
                 orientation="right"
                 tickLine={false}
                 axisLine={{ strokeDasharray: "3 3" }}
-                tickFormatter={(value) => `${value}%`}
+                tickFormatter={(value) => `${value * 100}%`}
                 domain={[0, 1]}
               />
               <ChartTooltip
