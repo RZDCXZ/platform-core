@@ -9,6 +9,7 @@ import {
   toCharStatsResult,
   toCharStatsWithCharacterResult,
   toDailyTimeline,
+  toWeeklyTimeline,
 } from "./dto";
 
 import type {
@@ -17,6 +18,8 @@ import type {
   DailyTimeline,
   GetCharStatsData,
   GetDailyTimelineQuery,
+  WeeklyTimeline,
+  GetWeeklyTimelineQuery,
 } from "./type";
 
 export async function getCharStats(data: GetCharStatsData) {
@@ -58,6 +61,13 @@ export async function getDailyTimeline(
 ): Promise<Array<DailyTimeline>> {
   const res = await pal.getDailyTimeline({ query });
   return res.data.map(toDailyTimeline);
+}
+
+export async function getWeeklyTimeline(
+  query: GetWeeklyTimelineQuery,
+): Promise<Array<WeeklyTimeline>> {
+  const res = await pal.getWeeklyTimeline({ query });
+  return res.data.map(toWeeklyTimeline);
 }
 /**
  * 获取角色排行榜数据

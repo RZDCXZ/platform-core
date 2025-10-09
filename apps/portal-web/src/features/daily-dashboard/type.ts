@@ -52,3 +52,24 @@ export interface CharRankResult {
   deviceNum: number;
   deviceRatio: number;
 }
+
+export type WeeklyTimeline = {
+  cutoffTime: string;
+  onlineDevicesCount: number;
+  aiOutputWordsTotal: number;
+  humanInputWordsTotal: number;
+  activatedDevicesCount: number;
+  averageConversationRounds: number;
+  totalActivatedDevices: number;
+  onlineRate: number;
+};
+
+export type GetWeeklyTimelineQuery = {
+  characterId?: string;
+  chatTopicId?: string;
+  endTime?: string;
+  series?: Array<number>;
+  startTime?: string;
+  timezone?: string;
+  userScopes?: Array<string>;
+};

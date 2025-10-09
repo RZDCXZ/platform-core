@@ -1,6 +1,7 @@
 import {
   CharStatsResult as BaseCharStatsResult,
   DailyTimelineResult as BaseType,
+  WeeklyTimelineAggResult as BaseWeeklyTimeline,
 } from "@haivivi/pal-sdk-ts-fetch";
 
 import type { Character } from "@/features/character";
@@ -10,6 +11,7 @@ import type {
   CharStatsResult,
   CharStatsWithCharacter,
   DailyTimeline,
+  WeeklyTimeline,
 } from "./type";
 import type { CharRankResult as BaseCharRankResult } from "@haivivi/pal-sdk-ts-fetch";
 
@@ -59,5 +61,18 @@ export function toCharRankResult(data: BaseCharRankResult): CharRankResult {
     characterName: data.characterName,
     deviceNum: data.deviceNum,
     deviceRatio: data.deviceRatio,
+  };
+}
+
+export function toWeeklyTimeline(data: BaseWeeklyTimeline): WeeklyTimeline {
+  return {
+    cutoffTime: data.cutoffTime,
+    onlineDevicesCount: data.onlineDevicesCount,
+    aiOutputWordsTotal: data.aiOutputWordsTotal,
+    humanInputWordsTotal: data.humanInputWordsTotal,
+    activatedDevicesCount: data.activatedDevicesCount,
+    averageConversationRounds: data.averageConversationRounds,
+    totalActivatedDevices: data.totalActivatedDevices,
+    onlineRate: data.onlineRate,
   };
 }
