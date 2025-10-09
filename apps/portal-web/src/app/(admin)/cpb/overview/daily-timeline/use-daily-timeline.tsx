@@ -23,6 +23,7 @@ const defaultValues: DailyTimelineSearchSchemaType = {
 const useHook = () => {
   const [data, setData] = useState<DailyTimeline[]>([]);
   const [loading, setLoading] = useState(true);
+  const [exportVisible, setExportVisible] = useState(false);
   const { setValue, getValues, watch } = useForm<DailyTimelineSearchSchemaType>(
     {
       defaultValues,
@@ -59,6 +60,18 @@ const useHook = () => {
     handleSearch();
   }, [handleSearch]);
 
+  const handleExport = async () => {
+    const res = {
+      result: data,
+      total: data.length,
+    };
+    return res;
+  };
+
+  const handleCloseExport = () => {
+    setExportVisible(false);
+  };
+
   return {
     data,
     loading,
@@ -66,6 +79,10 @@ const useHook = () => {
     getValues,
     setValue,
     handleSearch,
+    exportVisible,
+    setExportVisible,
+    handleExport,
+    handleCloseExport,
   };
 };
 

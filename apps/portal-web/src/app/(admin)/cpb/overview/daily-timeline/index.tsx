@@ -13,10 +13,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { ExportModal } from "@/components/xlsx-export-modal";
-import {
-  DailyTimeline as DataType,
-  getDailyTimeline,
-} from "@/features/daily-dashboard";
+import { DailyTimeline as DataType } from "@/features/daily-dashboard";
 
 import { useDailyTimelineExportColumns } from "./daily-timeline-columns";
 import { DailyTimelineSearchBar } from "./daily-timeline-search-bar";
@@ -64,8 +61,13 @@ const chartConfig: Record<
 };
 
 function DailyTimelineContent() {
-  const { data } = useDailyTimeline();
-  const [exportVisible, setExportVisible] = useState(false);
+  const {
+    data,
+    handleExport,
+    exportVisible,
+    setExportVisible,
+    handleCloseExport,
+  } = useDailyTimeline();
   const [activeLines, setActiveLines] = useState<Array<keyof DataType>>([
     "onlineDevicesCount",
     "activatedDevicesCount",
@@ -73,10 +75,6 @@ function DailyTimelineContent() {
   ]);
 
   const exportColumns = useDailyTimelineExportColumns();
-
-  const handleCloseExport = () => {
-    setExportVisible(false);
-  };
 
   return (
     <>
@@ -226,13 +224,7 @@ function DailyTimelineContent() {
       </CpbTabContent>
       {exportVisible && data && (
         <ExportModal
-          api={async () => {
-            const data = await getDailyTimeline({});
-            return {
-              result: data,
-              total: data.length,
-            };
-          }}
+          api={handleExport}
           columns={exportColumns}
           filename={`每日报告${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={handleCloseExport}
