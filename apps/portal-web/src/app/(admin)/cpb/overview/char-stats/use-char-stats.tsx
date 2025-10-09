@@ -1,9 +1,9 @@
 "use client";
 
-import dayjs from "dayjs";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import dayjs from "@/dayjs-config";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
 import {
@@ -18,7 +18,7 @@ const defaultValues: CharStatsSearchSchemaType = {
   userScopes: [],
   staticAt: {
     start: dayjs().subtract(30, "day").startOf("day").toDate(),
-    end: dayjs().subtract(1, "day").endOf("day").toDate(),
+    end: dayjs().startOf("day").toDate(),
   },
 };
 

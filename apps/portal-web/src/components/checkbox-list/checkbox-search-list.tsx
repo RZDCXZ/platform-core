@@ -10,6 +10,7 @@ import { ControlledInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Sheet,
   SheetContent,
@@ -93,16 +94,10 @@ export function CheckboxSearchList({
   };
 
   const handleCheckSingle = (checked: boolean, value: string) => {
-    if (!multiple) {
-      setCheckedOptions(checked ? [value] : []);
+    if (checked) {
+      setCheckedOptions([...checkedOptions, value]);
     } else {
-      if (checked) {
-        setCheckedOptions([...checkedOptions, value]);
-      } else {
-        setCheckedOptions(
-          checkedOptions.filter((val) => String(val) !== value),
-        );
-      }
+      setCheckedOptions(checkedOptions.filter((val) => String(val) !== value));
     }
   };
 
@@ -203,7 +198,6 @@ export function CheckboxSearchList({
       visibleTags = checked.slice(0, maxTagCount);
       hiddenCount = checked.length - visibleTags.length;
     }
-
     return (
       <div className="flex flex-1 items-center gap-2">
         {/* 用于测量宽度的隐藏 span */}
@@ -347,33 +341,85 @@ export function CheckboxSearchList({
               </div>
             )}
             <div className="h-full grow overflow-y-auto">
-              <div className="flex flex-col gap-6">
-                {filterOptions.map((item) => (
-                  <div
-                    className="flex flex-nowrap items-center gap-2"
-                    key={item[valueProp]}
-                  >
-                    <Checkbox
-                      checked={
-                        checkedOptions.findIndex(
-                          (val) => String(val) === String(item[valueProp]),
-                        ) >= 0
-                      }
-                      id={item[valueProp]}
-                      color="primary"
-                      onCheckedChange={(checked) =>
-                        handleCheckSingle(
-                          checked as boolean,
-                          String(item[valueProp]),
-                        )
-                      }
-                    />
-                    <Label htmlFor={item[valueProp]} className="font-normal">
-                      {item[labelProp]}
-                    </Label>
-                  </div>
-                ))}
-              </div>
+              {multiple ? (
+                <div className="flex flex-col gap-6">
+                  {filterOptions.map((item) => {
+                    return (
+                      <div
+                        className="flex flex-nowrap items-center gap-2"
+                        key={item[valueProp]}
+                      >
+                        <Checkbox
+                          checked={
+                            checkedOptions.findIndex(
+                              (val) => String(val) === String(item[valueProp]),
+                            ) >= 0
+                          }
+                          id={item[valueProp]}
+                          color="primary"
+                          onCheckedChange={(checked) =>
+                            handleCheckSingle(
+                              checked as boolean,
+                              String(item[valueProp]),
+                            )
+                          }
+                        />
+                        <Label
+                          htmlFor={item[valueProp]}
+                          className="font-normal"
+                        >
+                          {item[labelProp]}
+                        </Label>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <RadioGroup
+                  className="flex flex-col gap-6"
+                  value={checkedOptions[0] || ""}
+                  onValueChange={(value) => {
+                    setCheckedOptions([value]);
+                  }}
+                >
+                  {filterOptions.map((item) => {
+                    return (
+                      <div
+                        className="flex flex-nowrap items-center justify-between"
+                        key={item[valueProp]}
+                      >
+                        <div className="flex items-center gap-2">
+                          <RadioGroupItem
+                            value={item[valueProp]}
+                            id={item[valueProp]}
+                          />
+                          <Label
+                            htmlFor={item[valueProp]}
+                            className="font-normal"
+                          >
+                            {item[labelProp]}
+                          </Label>
+                        </div>
+
+                        {checkedOptions.includes(item[valueProp]) && (
+                          <button
+                            type="button"
+                            className="cursor-pointer rounded pr-5"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              setCheckedOptions([]);
+                            }}
+                            aria-label="取消选择"
+                          >
+                            <X size={16} className="text-gray-500" />
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </RadioGroup>
+              )}
             </div>
           </div>
 

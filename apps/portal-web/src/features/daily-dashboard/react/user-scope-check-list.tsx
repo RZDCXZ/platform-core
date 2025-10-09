@@ -20,7 +20,7 @@ export function UserScopeCheckList({
   value,
   disabled,
   placeholder = "请选择",
-  multiple = true,
+  multiple = false,
   onChange,
 }: UserScopeCheckListProps) {
   const [options, setOptions] = useState<OptionType[]>([]);
