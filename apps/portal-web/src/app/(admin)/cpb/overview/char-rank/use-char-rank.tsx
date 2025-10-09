@@ -16,6 +16,7 @@ const defaultValues: CharRankSearchSchemaType = {
 const useHook = () => {
   const [data, setData] = useState<CharRankResult[]>([]);
   const [loading, setLoading] = useState(true);
+  const [exportVisible, setExportVisible] = useState(false);
   const { setValue, getValues, watch } = useForm<CharRankSearchSchemaType>({
     defaultValues,
   });
@@ -45,7 +46,18 @@ const useHook = () => {
   useEffect(() => {
     handleSearch();
   }, [handleSearch]);
-
+  const handleExport = async () => {
+    // 格式化数据，将占比字段格式化为带%的字符串
+    const formattedData = data.map(item => ({
+      ...item,
+      deviceRatio: `${Number(item.deviceRatio).toFixed(2)}%`
+    }));
+    const res = {
+      result: formattedData,
+      total: formattedData.length,
+    };
+    return res;
+  };
   return {
     data,
     loading,
@@ -53,6 +65,9 @@ const useHook = () => {
     getValues,
     setValue,
     handleSearch,
+    exportVisible,
+    setExportVisible,
+    handleExport
   };
 };
 

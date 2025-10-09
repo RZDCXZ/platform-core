@@ -1,7 +1,5 @@
 "use client";
 
-import { useMemo } from "react";
-
 import { DataTable, createColumnHelper } from "@/components/data-table";
 import TextTruncate from "@/components/text-truncate/text-truncate";
 import { Avatar } from "@/components/ui/avatar";
@@ -31,59 +29,57 @@ const customColors = [
   "#4682B4",
   "#4542B4",
 ];
+export const columns =
+  [
+    columnHelper.accessor("rank", {
+      id: "rank",
+      header: "排名序号",
+      size: 100,
+      cell: ({ getValue }) => (
+        <span className="font-medium">{getValue()}</span>
+      ),
+    }),
+    columnHelper.accessor("characterName", {
+      id: "characterName",
+      header: "角色名称",
+      size: 330,
+      cell: ({ getValue, row }) => {
+        const rankIndex = row.original.rank - 1;
+        const color = customColors[
+          Math.min(rankIndex, customColors.length - 1)
+        ];
+        return (
+          <div className="flex items-center gap-2 min-w-0">
+            <Avatar
+              className="w-3 h-3"
+              style={{ backgroundColor: color }}
+            />
+            <TextTruncate
+              text={getValue()}
+              lines={1}
+            />
+          </div>
+        );
+      },
+    }),
+    columnHelper.accessor("deviceNum", {
+      id: "deviceNum",
+      header: "数量",
+      size: 100,
+      cell: ({ getValue }) => <span>{getValue()}</span>,
+    }),
+    columnHelper.accessor("deviceRatio", {
+      id: "deviceRatio",
+      header: "占比",
+      size: 100,
+      cell: ({ getValue }) => <span>{Number(getValue()).toFixed(2)}%</span>,
+    }),
+  ];
 
 export function CharRankTable({
   data,
   loading = false,
 }: CharRankTableProps) {
-  const columns = useMemo(
-    () => [
-      columnHelper.accessor("rank", {
-        id: "rank",
-        header: "排名序号",
-        size: 100,
-        cell: ({ getValue }) => (
-          <span className="font-medium">{getValue()}</span>
-        ),
-      }),
-      columnHelper.accessor("characterName", {
-        id: "characterName",
-        header: "角色名称",
-        size: 330,
-        cell: ({ getValue, row }) => {
-          const rankIndex = row.original.rank - 1;
-          const color = customColors[
-            Math.min(rankIndex, customColors.length - 1)
-          ];
-          return (
-            <div className="flex items-center gap-2 min-w-0">
-              <Avatar
-                className="w-3 h-3"
-                style={{ backgroundColor: color }}
-              />
-              <TextTruncate
-                text={getValue()}
-                lines={1}
-              />
-            </div>
-          );
-        },
-      }),
-      columnHelper.accessor("deviceNum", {
-        id: "deviceNum",
-        header: "数量",
-        size: 100,
-        cell: ({ getValue }) => <span>{getValue()}</span>,
-      }),
-      columnHelper.accessor("deviceRatio", {
-        id: "deviceRatio",
-        header: "占比",
-        size: 100,
-        cell: ({ getValue }) => <span>{Number(getValue()).toFixed(2)}%</span>,
-      }),
-    ],
-    [],
-  );
 
   return (
     <DataTable

@@ -1,9 +1,14 @@
 "use client";
 
+import dayjs from "dayjs";
+import { Download } from "lucide-react";
+
 import { CpbTabContent } from "@/app/(admin)/cpb/overview/cpb-tab-content";
+import { Button } from "@/components/ui/button";
+import { ExportModal } from "@/components/xlsx-export-modal";
 
 import { CharRankSearchBar } from "./char-rank-search-bar";
-import { CharRankTable } from "./char-rank-table";
+import { CharRankTable, columns } from "./char-rank-table";
 import { PieChart } from "./pie-chart";
 import { CharRankProvider, useCharRank } from "./use-char-rank";
 
@@ -14,7 +19,13 @@ interface PieChartData {
 }
 
 function CharRankContent() {
-  const { data: charRankData, loading } = useCharRank();
+  const {
+    data: charRankData,
+    loading,
+    handleExport,
+    exportVisible,
+    setExportVisible,
+  } = useCharRank();
 
   // 计算饼图数据
   const total = charRankData.reduce((sum, item) => sum + item.deviceNum, 0);
@@ -40,28 +51,53 @@ function CharRankContent() {
   }
 
   return (
-    <CpbTabContent
-      title="角色热度排名"
-    >
-      <CharRankSearchBar />
-      <div className="flex gap-6">
-        {/* 左侧饼图 */}
-        <div className="flex-shrink-0">
-          <PieChart
-            data={pieChartData}
-            total={total}
-            className="w-[400px]"
-          />
+    <>
+      <CpbTabContent
+        title="角色热度排名"
+        toolbar={
+          <Button
+            variant="outline"
+            className="rounded-lg"
+            onClick={() => {
+              setExportVisible(true);
+            }}
+          >
+            <Download />
+            数据导出
+          </Button>
+        }
+      >
+        <CharRankSearchBar />
+        <div className="flex gap-6">
+          {/* 左侧饼图 */}
+          <div className="flex-shrink-0">
+            <PieChart
+              data={pieChartData}
+              total={total}
+              className="w-[400px]"
+            />
+          </div>
+          {/* 右侧数据表格 */}
+          <div className="flex-1 min-w-0 overflow-hidden h-[386px]">
+            <CharRankTable
+              data={charRankData}
+              loading={loading}
+            />
+          </div>
         </div>
-        {/* 右侧数据表格 */}
-        <div className="flex-1 min-w-0 overflow-hidden h-[386px]">
-          <CharRankTable
-            data={charRankData}
-            loading={loading}
-          />
-        </div>
-      </div>
-    </CpbTabContent>
+      </CpbTabContent>
+      {exportVisible && charRankData && (
+        <ExportModal
+          api={handleExport}
+          columns={columns}
+          filename={`角色热度排名${dayjs().format("YYYY-MM-DD")}.xlsx`}
+          onClose={() => {
+            setExportVisible(false);
+          }}
+          title="角色热度排名数据导出"
+        />
+      )}
+    </>
   );
 }
 
