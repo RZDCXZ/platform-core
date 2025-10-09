@@ -26,7 +26,7 @@ export function ChatTopicCheckList({
   const [options, setOptions] = useState<OptionType[]>([]);
   const fetchOptions = async () => {
     try {
-      const resp = await listChatTopics({});
+      const resp = await listChatTopics({ limit: 1000 });
       const chatTopics = resp.result;
       setOptions(
         chatTopics.map((item) => ({

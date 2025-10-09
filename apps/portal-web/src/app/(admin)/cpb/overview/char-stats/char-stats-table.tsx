@@ -9,7 +9,7 @@ import { useCharStats } from "./use-char-stats";
 
 const columnHelper = createColumnHelper<CharStatsWithCharacter>();
 
-const columns = [
+export const columns = [
   columnHelper.accessor("rank", {
     header: "排名序号",
     size: 88,
@@ -21,14 +21,17 @@ const columns = [
       <TextTruncate lines={1} text={row.original.character?.name || "--"} />
     ),
   }),
-  columnHelper.accessor("character.type", {
-    header: "类型",
-    size: 84,
-    cell: ({ row }) => {
-      const type = row.original.character?.type;
+  columnHelper.accessor(
+    (row) => {
+      const type = row.character?.type;
       return type ? toTypeName(type) : "--";
     },
-  }),
+    {
+      id: "character.type",
+      header: "类型",
+      size: 84,
+    },
+  ),
   columnHelper.accessor("dailyConversationCountAgg", {
     header: "每天对话条数",
     size: 138,

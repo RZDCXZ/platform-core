@@ -25,6 +25,7 @@ const defaultValues: CharStatsSearchSchemaType = {
 const useHook = () => {
   const [data, setData] = useState<CharStatsWithCharacter[]>([]);
   const [loading, setLoading] = useState(true);
+  const [exportVisible, setExportVisible] = useState(false);
   const { setValue, getValues, watch } = useForm<CharStatsSearchSchemaType>({
     defaultValues,
   });
@@ -63,6 +64,14 @@ const useHook = () => {
     handleSearch();
   }, [handleSearch]);
 
+  const handleExport = async () => {
+    const res = {
+      result: data,
+      total: data.length,
+    };
+    return res;
+  };
+
   return {
     data,
     loading,
@@ -70,6 +79,9 @@ const useHook = () => {
     getValues,
     setValue,
     handleSearch,
+    exportVisible,
+    setExportVisible,
+    handleExport,
   };
 };
 
