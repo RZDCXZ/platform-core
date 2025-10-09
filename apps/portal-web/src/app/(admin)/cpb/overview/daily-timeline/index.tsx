@@ -2,7 +2,7 @@
 
 import dayjs from "dayjs";
 import { Download } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 
 import { CpbTabContent } from "@/app/(admin)/cpb/overview/cpb-tab-content";
@@ -16,10 +16,11 @@ import { ExportModal } from "@/components/xlsx-export-modal";
 import {
   DailyTimeline as DataType,
   getDailyTimeline,
-  GetDailyTimelineQuery,
 } from "@/features/daily-dashboard";
 
 import { useDailyTimelineExportColumns } from "./daily-timeline-columns";
+import { DailyTimelineSearchBar } from "./daily-timeline-search-bar";
+import { DailyTimelineProvider, useDailyTimeline } from "./use-daily-timeline";
 
 const chartConfig: Record<
   Exclude<keyof DataType, "cutoffDate">,
@@ -63,7 +64,7 @@ const chartConfig: Record<
 };
 
 export function DailyTimeline() {
-  const [data, setData] = useState<Array<DataType>>([]);
+  const { data } = useDailyTimeline();
   const [exportVisible, setExportVisible] = useState(false);
   const [activeLines, setActiveLines] = useState<Array<keyof DataType>>([
     "onlineDevicesCount",
@@ -73,22 +74,12 @@ export function DailyTimeline() {
 
   const exportColumns = useDailyTimelineExportColumns();
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 这里做下临时处理 后续接入筛选后请将这行注释删掉
-  const fetchData = async (query: GetDailyTimelineQuery) => {
-    const res = await getDailyTimeline({});
-    setData(res);
-  };
-
-  useEffect(() => {
-    fetchData({});
-  }, []);
-
   const handleCloseExport = () => {
     setExportVisible(false);
   };
 
   return (
-    <>
+    <DailyTimelineProvider>
       <CpbTabContent
         title="每日报告"
         toolbar={
@@ -104,128 +95,131 @@ export function DailyTimeline() {
           </Button>
         }
       >
-        <div className="flex w-full px-[90px]">
-          <ChartContainer
-            config={chartConfig}
-            className="h-[234px] w-3/4 shrink-0"
-          >
-            <LineChart
-              accessibilityLayer
-              data={data}
-              margin={{ left: 24, right: 24 }}
+        <div className="flex size-full flex-col">
+          <DailyTimelineSearchBar />
+          <div className="flex w-full px-[90px]">
+            <ChartContainer
+              config={chartConfig}
+              className="h-[234px] w-3/4 shrink-0"
             >
-              <CartesianGrid vertical={false} />
-              <CartesianGrid vertical={false} />
-              <XAxis
-                dataKey="cutoffDate"
-                tickLine={false}
-                tickMargin={8}
-                minTickGap={32}
-                tickFormatter={(value) => {
-                  return dayjs(value).format("MM/DD");
-                }}
-              />
-              <YAxis
-                yAxisId={0}
-                orientation="left"
-                tickLine={false}
-                axisLine={{ strokeDasharray: "3 3" }}
-                domain={([min, max]) => {
-                  if (
-                    (min === Number.POSITIVE_INFINITY &&
-                      max === Number.NEGATIVE_INFINITY) ||
-                    max === 0
-                  ) {
-                    return [0, 1];
-                  }
+              <LineChart
+                accessibilityLayer
+                data={data}
+                margin={{ left: 24, right: 24 }}
+              >
+                <CartesianGrid vertical={false} />
+                <CartesianGrid vertical={false} />
+                <XAxis
+                  dataKey="cutoffDate"
+                  tickLine={false}
+                  tickMargin={8}
+                  minTickGap={32}
+                  tickFormatter={(value) => {
+                    return dayjs(value).format("MM/DD");
+                  }}
+                />
+                <YAxis
+                  yAxisId={0}
+                  orientation="left"
+                  tickLine={false}
+                  axisLine={{ strokeDasharray: "3 3" }}
+                  domain={([min, max]) => {
+                    if (
+                      (min === Number.POSITIVE_INFINITY &&
+                        max === Number.NEGATIVE_INFINITY) ||
+                      max === 0
+                    ) {
+                      return [0, 1];
+                    }
 
-                  const magnitude = Math.pow(10, Math.floor(Math.log10(max)));
-                  let leading = Math.ceil(max / magnitude);
-                  if (leading !== 1 && leading % 2 !== 0) {
-                    leading += 1;
-                  }
-                  return [0, leading * magnitude];
-                }}
-              />
-              <YAxis
-                yAxisId={1}
-                orientation="right"
-                tickLine={false}
-                axisLine={{ strokeDasharray: "3 3" }}
-                tickFormatter={(value) => `${value * 100}%`}
-                domain={[0, 1]}
-              />
-              <ChartTooltip
-                content={
-                  <ChartTooltipContent
-                    className="w-[200px] gap-2"
-                    labelFormatter={(value) => {
-                      return dayjs(value).format("MM/DD");
-                    }}
-                    formatter={(value, name) => {
-                      const config =
-                        chartConfig[name as keyof typeof chartConfig];
-                      return (
-                        <div className="flex w-full items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <div
-                              className="size-2.5 rounded-full"
-                              style={{ backgroundColor: config.color }}
-                            />
-                            <span>{config.label}</span>
+                    const magnitude = Math.pow(10, Math.floor(Math.log10(max)));
+                    let leading = Math.ceil(max / magnitude);
+                    if (leading !== 1 && leading % 2 !== 0) {
+                      leading += 1;
+                    }
+                    return [0, leading * magnitude];
+                  }}
+                />
+                <YAxis
+                  yAxisId={1}
+                  orientation="right"
+                  tickLine={false}
+                  axisLine={{ strokeDasharray: "3 3" }}
+                  tickFormatter={(value) => `${value * 100}%`}
+                  domain={[0, 1]}
+                />
+                <ChartTooltip
+                  content={
+                    <ChartTooltipContent
+                      className="w-[200px] gap-2"
+                      labelFormatter={(value) => {
+                        return dayjs(value).format("MM/DD");
+                      }}
+                      formatter={(value, name) => {
+                        const config =
+                          chartConfig[name as keyof typeof chartConfig];
+                        return (
+                          <div className="flex w-full items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <div
+                                className="size-2.5 rounded-full"
+                                style={{ backgroundColor: config.color }}
+                              />
+                              <span>{config.label}</span>
+                            </div>
+                            <span>{value}</span>
                           </div>
-                          <span>{value}</span>
-                        </div>
+                        );
+                      }}
+                    />
+                  }
+                />
+
+                {activeLines.map((key) => {
+                  const config = chartConfig[key as keyof typeof chartConfig];
+
+                  return (
+                    <Line
+                      dataKey={key}
+                      key={key}
+                      type="monotone"
+                      strokeWidth={2}
+                      stroke={config.color}
+                      yAxisId={config.yAxis}
+                    />
+                  );
+                })}
+              </LineChart>
+            </ChartContainer>
+
+            <div className="mb-6 flex grow items-end justify-center">
+              <div className="flex flex-col gap-2">
+                {Object.entries(chartConfig).map(([key, value]) => (
+                  <Button
+                    key={key}
+                    className="text-foreground flex h-auto cursor-pointer items-center justify-start gap-2 bg-transparent p-0 font-normal shadow-none hover:bg-transparent"
+                    onClick={() => {
+                      setActiveLines((prev) =>
+                        prev.includes(key as keyof DataType)
+                          ? prev.filter((item) => item !== key)
+                          : [...prev, key as keyof DataType],
                       );
                     }}
-                  />
-                }
-              />
-
-              {activeLines.map((key) => {
-                const config = chartConfig[key as keyof typeof chartConfig];
-
-                return (
-                  <Line
-                    dataKey={key}
-                    key={key}
-                    type="monotone"
-                    strokeWidth={2}
-                    stroke={config.color}
-                    yAxisId={config.yAxis}
-                  />
-                );
-              })}
-            </LineChart>
-          </ChartContainer>
-
-          <div className="mb-6 flex grow items-end justify-center">
-            <div className="flex flex-col gap-2">
-              {Object.entries(chartConfig).map(([key, value]) => (
-                <Button
-                  key={key}
-                  className="text-foreground flex h-auto cursor-pointer items-center justify-start gap-2 bg-transparent p-0 font-normal shadow-none hover:bg-transparent"
-                  onClick={() => {
-                    setActiveLines((prev) =>
-                      prev.includes(key as keyof DataType)
-                        ? prev.filter((item) => item !== key)
-                        : [...prev, key as keyof DataType],
-                    );
-                  }}
-                >
-                  <div
-                    className="size-2.5 rounded-full p-0"
-                    style={{
-                      backgroundColor: activeLines.includes(
-                        key as keyof DataType,
-                      )
-                        ? value.color
-                        : "var(--chart-disable)",
-                    }}
-                  />
-                  <span className="text-xs">{value.label}</span>
-                </Button>
-              ))}
+                  >
+                    <div
+                      className="size-2.5 rounded-full p-0"
+                      style={{
+                        backgroundColor: activeLines.includes(
+                          key as keyof DataType,
+                        )
+                          ? value.color
+                          : "var(--chart-disable)",
+                      }}
+                    />
+                    <span className="text-xs">{value.label}</span>
+                  </Button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -245,6 +239,6 @@ export function DailyTimeline() {
           title="每日报告数据导出"
         />
       )}
-    </>
+    </DailyTimelineProvider>
   );
 }
