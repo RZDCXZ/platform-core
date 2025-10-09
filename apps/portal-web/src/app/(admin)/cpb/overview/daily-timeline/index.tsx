@@ -63,7 +63,7 @@ const chartConfig: Record<
   },
 };
 
-export function DailyTimeline() {
+function DailyTimelineContent() {
   const { data } = useDailyTimeline();
   const [exportVisible, setExportVisible] = useState(false);
   const [activeLines, setActiveLines] = useState<Array<keyof DataType>>([
@@ -79,7 +79,7 @@ export function DailyTimeline() {
   };
 
   return (
-    <DailyTimelineProvider>
+    <>
       <CpbTabContent
         title="每日报告"
         toolbar={
@@ -239,6 +239,14 @@ export function DailyTimeline() {
           title="每日报告数据导出"
         />
       )}
+    </>
+  );
+}
+
+export function DailyTimeline() {
+  return (
+    <DailyTimelineProvider>
+      <DailyTimelineContent />
     </DailyTimelineProvider>
   );
 }
