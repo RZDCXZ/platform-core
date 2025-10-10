@@ -23,6 +23,7 @@ const defaultValues: WeeklyTimelineSearchSchemaType = {
 const useHook = () => {
   const [data, setData] = useState<WeeklyTimeline[]>([]);
   const [loading, setLoading] = useState(true);
+  const [exportVisible, setExportVisible] = useState(false);
   const { setValue, getValues, watch } = useForm<
     WeeklyTimelineSearchSchemaType
   >({
@@ -59,6 +60,14 @@ const useHook = () => {
     handleSearch();
   }, [handleSearch]);
 
+  const handleExport = async () => {
+    const res = {
+      result: data,
+      total: data.length,
+    };
+    return res;
+  };
+
   return {
     data,
     loading,
@@ -66,6 +75,9 @@ const useHook = () => {
     getValues,
     setValue,
     handleSearch,
+    exportVisible,
+    setExportVisible,
+    handleExport,
   };
 };
 
