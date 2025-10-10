@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.57.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.57.0...platform-core-v1.57.1) (2025-10-10)
+
+
+### Bug Fixes
+
+* video src ([0fbc648](https://github.com/haivivi/platform-core/commit/0fbc64816ec22051878485490cb4231078200dfc))
+
 ## [1.57.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.56.0...platform-core-v1.57.0) (2025-09-30)
 
 

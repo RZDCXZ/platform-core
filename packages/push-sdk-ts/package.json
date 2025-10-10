@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/push-sdk-ts-fetch",
-  "version": "1.57.0",
+  "version": "1.57.1",
   "description": "haivivi push sdk ts",
   "source": "src/index.ts",
   "main": "dist/index.js",
