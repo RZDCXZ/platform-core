@@ -27,6 +27,18 @@ interface SearchListOption<T extends FieldValues> {
   pageIndex: number;
   sorting?: string;
   currentTab?: string; // 当前选中的标签页
+  syncToUrl?: boolean; // 是否与 URL 同步（默认 true）
+  // 当 syncToUrl 为 false 时触发的回调
+  onSearch?: (data: T) => void | Promise<void>;
+  onPageChange?: (
+    data: T,
+    pageIndex: number,
+    pageSize: number,
+  ) => void | Promise<void>;
+  onSortChange?: (
+    data: T,
+    sortingState: SortingState,
+  ) => void | Promise<void>;
 }
 
 interface SearchListReturn<T extends FieldValues> {
@@ -47,6 +59,10 @@ export function useSearchList<T extends FieldValues>({
   pageIndex,
   sorting,
   currentTab,
+  syncToUrl = true,
+  onSearch,
+  onPageChange,
+  onSortChange,
 }: SearchListOption<T>): SearchListReturn<T> {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -68,6 +84,10 @@ export function useSearchList<T extends FieldValues>({
   }, [searchParams, setValue, getValues]);
 
   const handleSearch = handleSubmit((data) => {
+    if (!syncToUrl) {
+      void onSearch?.(data);
+      return;
+    }
     const queryString = generateQueryString({
       ...data,
       pageIndex: 0,
@@ -79,6 +99,10 @@ export function useSearchList<T extends FieldValues>({
   });
 
   const handlePageChange = (index: number, size: number) => {
+    if (!syncToUrl) {
+      void onPageChange?.(getValues(), index, size);
+      return;
+    }
     const queryString = generateQueryString({
       ...getValues(),
       pageIndex: index,
@@ -90,6 +114,10 @@ export function useSearchList<T extends FieldValues>({
   };
 
   const handleSortChange = (sortingState: SortingState) => {
+    if (!syncToUrl) {
+      void onSortChange?.(getValues(), sortingState);
+      return;
+    }
     const queryString = generateQueryString({
       ...getValues(),
       pageIndex: 0,
