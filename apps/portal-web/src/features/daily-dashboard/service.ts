@@ -10,6 +10,7 @@ import {
   toCharStatsWithCharacterResult,
   toDailyTimeline,
   toWeeklyTimeline,
+  toHourlyTimeline,
 } from "./dto";
 
 import type {
@@ -20,6 +21,8 @@ import type {
   GetDailyTimelineQuery,
   WeeklyTimeline,
   GetWeeklyTimelineQuery,
+  GetHourlyTimelineQuery,
+  HourlyTimelineResult,
 } from "./type";
 
 export async function getCharStats(data: GetCharStatsData) {
@@ -85,4 +88,11 @@ export async function getCharRank(params: {
     result: res.data.map(toCharRankResult),
     total: _total !== null ? Number(_total) : 0,
   };
+}
+
+export async function getHourlyTimeline(
+  query: GetHourlyTimelineQuery,
+): Promise<Array<HourlyTimelineResult>> {
+  const res = await pal.getHourlyTimeline({ query });
+  return res.data.map(toHourlyTimeline);
 }

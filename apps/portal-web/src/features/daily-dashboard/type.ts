@@ -73,3 +73,24 @@ export type GetWeeklyTimelineQuery = {
   timezone?: string;
   userScopes?: Array<string>;
 };
+
+export type GetHourlyTimelineQuery = {
+  characterId?: string;
+  chatTopicId?: string;
+  endTime?: string;
+  series?: Array<number>;
+  startTime?: string;
+  timezone?: string;
+  userScopes?: Array<string>;
+};
+
+export interface HourlyTimelineResult {
+  cutoffTime: string;
+  onlineDevicesCount: number;
+  aiOutputWordsTotal: number;
+  humanInputWordsTotal: number;
+  activatedDevicesCount: number;
+  averageConversationRounds: number;
+  totalActivatedDevices: number;
+  onlineRate: number;
+}

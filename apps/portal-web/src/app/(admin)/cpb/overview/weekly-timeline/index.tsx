@@ -13,11 +13,12 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { ExportModal } from "@/components/xlsx-export-modal";
-import {
-  WeeklyTimeline as DataType,
-} from "@/features/daily-dashboard";
+import { WeeklyTimeline as DataType } from "@/features/daily-dashboard";
 
-import { useWeeklyTimeline, WeeklyTimelineProvider } from "./use-weekly-timeline";
+import {
+  useWeeklyTimeline,
+  WeeklyTimelineProvider,
+} from "./use-weekly-timeline";
 import { useWeeklyTimelineExportColumns } from "./weekly-timeline-columns";
 import { WeeklyTimelineSearchBar } from "./weekly-timeline-search-bar";
 
@@ -63,12 +64,8 @@ const chartConfig: Record<
 };
 
 function WeeklyTimelineContent() {
-  const {
-    data,
-    handleExport,
-    exportVisible,
-    setExportVisible,
-  } = useWeeklyTimeline();
+  const { data, handleExport, exportVisible, setExportVisible } =
+    useWeeklyTimeline();
   const [activeLines, setActiveLines] = useState<Array<keyof DataType>>([
     "onlineDevicesCount",
     "activatedDevicesCount",
@@ -147,8 +144,7 @@ function WeeklyTimelineContent() {
                   orientation="right"
                   tickLine={false}
                   axisLine={{ strokeDasharray: "3 3" }}
-                  tickFormatter={(value) => `${value * 100}%`}
-                  domain={[0, 1]}
+                  tickFormatter={(value) => `${value}%`}
                 />
                 <ChartTooltip
                   content={
@@ -163,6 +159,9 @@ function WeeklyTimelineContent() {
                       formatter={(value, name) => {
                         const config =
                           chartConfig[name as keyof typeof chartConfig];
+                        // 根据 yAxis 类型决定显示格式
+                        const displayValue =
+                          config.yAxis === 1 ? `${value}%` : value;
                         return (
                           <div className="flex w-full items-center justify-between">
                             <div className="flex items-center gap-2">
@@ -172,7 +171,7 @@ function WeeklyTimelineContent() {
                               />
                               <span>{config.label}</span>
                             </div>
-                            <span>{value}</span>
+                            <span>{displayValue}</span>
                           </div>
                         );
                       }}

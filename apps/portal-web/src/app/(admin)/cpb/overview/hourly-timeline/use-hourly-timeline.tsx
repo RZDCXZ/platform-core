@@ -1,0 +1,75 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+
+import dayjs from "@/dayjs-config";
+import {
+  getHourlyTimeline,
+  HourlyTimelineResult,
+} from "@/features/daily-dashboard";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+
+import { HourlyTimelineSearchSchemaType } from "./schema";
+
+const defaultValues: HourlyTimelineSearchSchemaType = {
+  chatTopicId: undefined,
+  series: [],
+  userScopes: [],
+  staticAt: {
+    start: dayjs().subtract(1, "day").startOf("day").toDate(),
+    end: dayjs().startOf("day").toDate(),
+  },
+};
+
+const useHook = () => {
+  const [data, setData] = useState<HourlyTimelineResult[]>([]);
+  const [loading, setLoading] = useState(true);
+  const { setValue, getValues, watch } =
+    useForm<HourlyTimelineSearchSchemaType>({
+      defaultValues,
+    });
+
+  const handleSearch = useCallback(async () => {
+    const { series, staticAt, ...rest } = getValues();
+    try {
+      setLoading(true);
+      const result = await getHourlyTimeline({
+        ...rest,
+        startTime: staticAt?.start
+          ? dayjs(staticAt?.start).format("YYYY-MM-DD HH:mm:ss")
+          : undefined,
+        endTime: staticAt?.end
+          ? dayjs(staticAt?.end).format("YYYY-MM-DD HH:mm:ss")
+          : undefined,
+        timezone: dayjs.tz.guess(),
+        series:
+          series && series.length
+            ? series.map((item) => Number(item))
+            : undefined,
+      });
+      setData(result);
+    } catch (error) {
+      console.error("加载数据失败:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, [getValues]);
+
+  useEffect(() => {
+    handleSearch();
+  }, [handleSearch]);
+
+  return {
+    data,
+    loading,
+    watch,
+    getValues,
+    setValue,
+    handleSearch,
+  };
+};
+
+const [useHourlyTimeline, HourlyTimelineProvider] =
+  createHookedContext(useHook);
+export { HourlyTimelineProvider, useHourlyTimeline };

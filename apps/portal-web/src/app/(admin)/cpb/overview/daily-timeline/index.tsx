@@ -143,8 +143,7 @@ function DailyTimelineContent() {
                   orientation="right"
                   tickLine={false}
                   axisLine={{ strokeDasharray: "3 3" }}
-                  tickFormatter={(value) => `${value * 100}%`}
-                  domain={[0, 1]}
+                  tickFormatter={(value) => `${value}%`}
                 />
                 <ChartTooltip
                   content={
@@ -156,6 +155,9 @@ function DailyTimelineContent() {
                       formatter={(value, name) => {
                         const config =
                           chartConfig[name as keyof typeof chartConfig];
+                        // 根据 yAxis 类型决定显示格式
+                        const displayValue =
+                          config.yAxis === 1 ? `${value}%` : value;
                         return (
                           <div className="flex w-full items-center justify-between">
                             <div className="flex items-center gap-2">
@@ -165,7 +167,7 @@ function DailyTimelineContent() {
                               />
                               <span>{config.label}</span>
                             </div>
-                            <span>{value}</span>
+                            <span>{displayValue}</span>
                           </div>
                         );
                       }}

@@ -10,6 +10,11 @@ export interface TimePickerContentProps {
   onChange?: (time: Date | undefined) => void;
   disabled?: boolean;
   className?: string;
+  showColumns?: {
+    hour?: boolean;
+    minute?: boolean;
+    second?: boolean;
+  };
 }
 
 interface TimeColumnProps {
@@ -81,6 +86,7 @@ export function TimePickerContent({
   onChange,
   disabled = false,
   className,
+  showColumns = { hour: true, minute: true, second: true },
 }: TimePickerContentProps) {
   const hours = Array.from({ length: 24 }, (_, i) => i);
   const minutes = Array.from({ length: 60 }, (_, i) => i);
@@ -90,13 +96,27 @@ export function TimePickerContent({
   const currentMinute = value?.getMinutes() ?? 0;
   const currentSecond = value?.getSeconds() ?? 0;
 
+  // 计算显示的列数，用于动态调整宽度
+  const visibleColumnsCount = [
+    showColumns.hour,
+    showColumns.minute,
+    showColumns.second,
+  ].filter((col) => col !== false).length;
+
   const formatCurrentTime = () => {
     if (!value) return "";
 
-    const hour = currentHour.toString().padStart(2, "0");
-    const minute = currentMinute.toString().padStart(2, "0");
-    const second = currentSecond.toString().padStart(2, "0");
-    return `${hour}:${minute}:${second}`;
+    const parts: string[] = [];
+    if (showColumns.hour !== false) {
+      parts.push(currentHour.toString().padStart(2, "0"));
+    }
+    if (showColumns.minute !== false) {
+      parts.push(currentMinute.toString().padStart(2, "0"));
+    }
+    if (showColumns.second !== false) {
+      parts.push(currentSecond.toString().padStart(2, "0"));
+    }
+    return parts.join(":");
   };
 
   const updateTime = useCallback(
@@ -123,42 +143,68 @@ export function TimePickerContent({
     updateTime(currentHour, currentMinute, second);
   };
 
+  // 根据显示的列数动态计算宽度
+  const getContainerWidth = () => {
+    // 每列宽度约 48px，加上边距和边框
+    return visibleColumnsCount * 48 + 16; // 16px 为内边距
+  };
+
   return (
-    <div className={cn("flex flex-col", className)}>
+    <div
+      className={cn("flex flex-col", className)}
+      style={{ width: `${getContainerWidth()}px` }}
+    >
       <div className="text-foreground flex h-11 items-center justify-center border-b p-3 text-sm">
         {formatCurrentTime()}
       </div>
 
       <div className="flex">
-        <div className="flex-1 border-r p-1">
-          <TimeColumn
-            values={hours}
-            selectedValue={currentHour}
-            onSelect={handleHourChange}
-            disabled={disabled}
-            hasValue={!!value}
-          />
-        </div>
+        {showColumns.hour !== false && (
+          <div
+            className={cn(
+              "flex-1 p-1",
+              (showColumns.minute !== false || showColumns.second !== false) &&
+                "border-r",
+            )}
+          >
+            <TimeColumn
+              values={hours}
+              selectedValue={currentHour}
+              onSelect={handleHourChange}
+              disabled={disabled}
+              hasValue={!!value}
+            />
+          </div>
+        )}
 
-        <div className="flex-1 border-r p-1">
-          <TimeColumn
-            values={minutes}
-            selectedValue={currentMinute}
-            onSelect={handleMinuteChange}
-            disabled={disabled}
-            hasValue={!!value}
-          />
-        </div>
+        {showColumns.minute !== false && (
+          <div
+            className={cn(
+              "flex-1 p-1",
+              showColumns.second !== false && "border-r",
+            )}
+          >
+            <TimeColumn
+              values={minutes}
+              selectedValue={currentMinute}
+              onSelect={handleMinuteChange}
+              disabled={disabled}
+              hasValue={!!value}
+            />
+          </div>
+        )}
 
-        <div className="flex-1 p-1">
-          <TimeColumn
-            values={seconds}
-            selectedValue={currentSecond}
-            onSelect={handleSecondChange}
-            disabled={disabled}
-            hasValue={!!value}
-          />
-        </div>
+        {showColumns.second !== false && (
+          <div className="flex-1 p-1">
+            <TimeColumn
+              values={seconds}
+              selectedValue={currentSecond}
+              onSelect={handleSecondChange}
+              disabled={disabled}
+              hasValue={!!value}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

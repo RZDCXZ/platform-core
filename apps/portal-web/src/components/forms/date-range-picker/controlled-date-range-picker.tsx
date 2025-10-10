@@ -16,6 +16,11 @@ export interface ControlledDateRangePickerProps {
   allowClear?: boolean;
   displayFormatter?: (date: Date) => string;
   showTime?: boolean;
+  showTimeColumns?: {
+    hour?: boolean;
+    minute?: boolean;
+    second?: boolean;
+  };
   separator?: string;
   classNames?: {
     input?: string;
@@ -25,6 +30,8 @@ export interface ControlledDateRangePickerProps {
     clearButton?: string;
   };
   "aria-invalid"?: boolean;
+  extraTool?: React.ReactNode;
+  onPopoverOpenChange?: (open: boolean) => void;
 }
 
 export function ControlledDateRangePicker(
@@ -38,9 +45,12 @@ export function ControlledDateRangePicker(
     allowClear = true,
     displayFormatter,
     showTime = false,
+    showTimeColumns,
     separator = "~",
     classNames,
     "aria-invalid": ariaInvalid,
+    extraTool,
+    onPopoverOpenChange,
   } = props;
 
   // 规范化输入数据类型，支持 Date 对象和有效的日期字符串
@@ -118,8 +128,11 @@ export function ControlledDateRangePicker(
             allowClear={false}
             displayFormatter={displayFormatter}
             showTime={showTime}
+            showTimeColumns={showTimeColumns}
             showIcon={false}
             classNames={classNames}
+            extraTool={extraTool}
+            onPopoverOpenChange={onPopoverOpenChange}
           />
         </div>
 
@@ -136,8 +149,11 @@ export function ControlledDateRangePicker(
             allowClear={false}
             displayFormatter={displayFormatter}
             showTime={showTime}
+            showTimeColumns={showTimeColumns}
             showIcon={false}
             classNames={classNames}
+            extraTool={extraTool}
+            onPopoverOpenChange={onPopoverOpenChange}
           />
         </div>
       </div>
