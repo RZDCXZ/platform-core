@@ -100,18 +100,15 @@ export function UploadableTextarea({
     const rows = readXlsx(fileData);
 
     // Merge with existing content and remove duplicates
-    setContent((prevContent) => {
-      const existingValue = prevContent
-        ? prevContent.split("\n").filter((line) => line.trim() !== "")
-        : [];
-      const newValueArray = Array.from(new Set([...existingValue, ...rows]));
-      const newContent = newValueArray.join("\n");
+    const existingValue = content
+      ? content.split("\n").filter((line) => line.trim() !== "")
+      : [];
+    const newValueArray = Array.from(new Set([...existingValue, ...rows]));
+    const newContent = newValueArray.join("\n");
 
-      // Call onChange with the new merged array
-      onChange?.(newValueArray);
-
-      return newContent;
-    });
+    setContent(newContent);
+    // Call onChange after state update to avoid render-time state updates
+    onChange?.(newValueArray);
   };
 
   // When the user modifies the textarea, update the state and call onChange
@@ -123,6 +120,7 @@ export function UploadableTextarea({
       new Set(newContent.split("\n").filter((line) => line.trim() !== "")),
     );
     setContent(newContent);
+    // Call onChange after state update to avoid render-time state updates
     onChange?.(newValue);
   };
 
