@@ -47,14 +47,14 @@ export function HeroDesktop({ hero }: HeroDesktopProps) {
       ctaText: t`立即购买`,
       videoSrc:
         hero?.[0]?.bgVideoWebUrl ||
-        "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1759303054543_b3c2e2a8.mp4",
+        `${domain}/public/assets/videos/cocomate_tvc_2510_bg.mp4`,
       href:
         lang === LANGUAGES.ZH ? "/zh/product/cocomate" : "/en/product/cocomate",
       dialogVideoUrl:
         hero?.[0]?.videoUrl ||
         (lang === LANGUAGES.ZH
-          ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"
-          : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"),
+            ? `${domain}/public/assets/videos/cocomate_tvc_2510_zh.mp4`
+            : `${domain}/public/assets/videos/cocomate_tvc_2510_zh.mp4`),
     },
     {
       id: 2,

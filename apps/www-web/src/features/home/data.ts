@@ -140,16 +140,16 @@ export const getHomePageDefault = (lang: string): HomePage => {
       {
         bgVideoWebUrl:
           lang === LANGUAGES.ZH
-            ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1759303054543_b3c2e2a8.mp4"
-            : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1759303054543_b3c2e2a8.mp4",
+            ? `${domain}/public/assets/videos/cocomate_tvc_2510_bg.mp4`
+            : `${domain}/public/assets/videos/cocomate_tvc_2510_bg.mp4`,
         bgImgMobileUrl:
           lang === LANGUAGES.ZH
             ? "/assets/hero-banner2-bg-mobile.png"
             : "/assets/hero-banner2-bg-mobile.png",
         videoUrl:
           lang === LANGUAGES.ZH
-            ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"
-            : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4",
+            ? `${domain}/public/assets/videos/cocomate_tvc_2510_zh.mp4`
+            : `${domain}/public/assets/videos/cocomate_tvc_2510_zh.mp4`,
       },
       {
         bgVideoWebUrl:

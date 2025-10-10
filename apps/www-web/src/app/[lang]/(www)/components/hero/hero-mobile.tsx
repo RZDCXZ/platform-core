@@ -31,8 +31,8 @@ export function HeroMobile({ hero }: HeroMobileProps) {
       dialogVideoUrl:
         hero?.[0]?.videoUrl ||
         (lang === LANGUAGES.ZH
-          ? "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"
-          : "https://s3.z-aliyun-stage.36node.com/haivivi-dev/portal/resources/1756973012273_09840576.mp4"),
+            ? `${domain}/public/assets/videos/cocomate_tvc_2510_zh.mp4`
+            : `${domain}/public/assets/videos/cocomate_tvc_2510_zh.mp4`),
       isShowImg: true,
     },
     {
