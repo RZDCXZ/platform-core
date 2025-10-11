@@ -781,10 +781,10 @@ msgstr ""
 "Time: (GMT+8) Monday to Friday, 10:00-18:30 \n"
 "Phone: 400-081-7878"
 
-#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:68
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:70
 msgid ""
 "地球的伙伴，\n"
-"光之奇旅即刻程 ！\n"
+"光之奇旅即刻启程 ！\n"
 "一起探索和平与正义\n"
 "的力量吧 ！"
 msgstr ""
@@ -849,7 +849,7 @@ msgstr "Thank you for your attention and support."
 msgid "成为经销商"
 msgstr "Dealer Inquiries"
 
-#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:153
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:188
 msgid ""
 "我会守护你的\n"
 "每一个奇思妙想， \n"

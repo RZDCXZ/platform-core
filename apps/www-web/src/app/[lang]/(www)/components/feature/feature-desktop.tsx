@@ -67,7 +67,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                 <div className="flex size-full flex-col items-center justify-between">
                   <div className="h-[232px] w-[384px]">
                     <FeatureCard
-                      context={t`地球的伙伴，\n光之奇旅即刻程 ！\n一起探索和平与正义\n的力量吧 ！`}
+                      context={t`地球的伙伴，\n光之奇旅即刻启程 ！\n一起探索和平与正义\n的力量吧 ！`}
                       backgroundColorClass="bg-[#FFF4BB]"
                       textColorClass="text-[#AC5F3B]"
                       textPositionClass={

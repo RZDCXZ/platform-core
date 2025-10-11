@@ -764,15 +764,15 @@ msgstr ""
 "时间：(GMT+8) 周一至周五， 10:00-18:30 \n"
 "电话：400-081-7878"
 
-#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:68
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:70
 msgid ""
 "地球的伙伴，\n"
-"光之奇旅即刻程 ！\n"
+"光之奇旅即刻启程 ！\n"
 "一起探索和平与正义\n"
 "的力量吧 ！"
 msgstr ""
 "地球的伙伴，\n"
-"光之奇旅即刻程 ！\n"
+"光之奇旅即刻启程 ！\n"
 "一起探索和平与正义\n"
 "的力量吧 ！"
 
@@ -831,7 +831,7 @@ msgstr "感谢你对 Haivivi 的关注和支持"
 msgid "成为经销商"
 msgstr "成为经销商"
 
-#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:153
+#: src/app/[lang]/(www)/components/feature/feature-desktop.tsx:188
 msgid ""
 "我会守护你的\n"
 "每一个奇思妙想， \n"
