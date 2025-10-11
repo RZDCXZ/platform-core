@@ -25,6 +25,7 @@ const defaultValues: HourlyTimelineSearchSchemaType = {
 const useHook = () => {
   const [data, setData] = useState<HourlyTimelineResult[]>([]);
   const [loading, setLoading] = useState(true);
+  const [exportVisible, setExportVisible] = useState(false);
   const { setValue, getValues, watch } =
     useForm<HourlyTimelineSearchSchemaType>({
       defaultValues,
@@ -60,6 +61,14 @@ const useHook = () => {
     handleSearch();
   }, [handleSearch]);
 
+  const handleExport = async () => {
+    const res = {
+      result: data,
+      total: data.length,
+    };
+    return res;
+  };
+
   return {
     data,
     loading,
@@ -67,6 +76,9 @@ const useHook = () => {
     getValues,
     setValue,
     handleSearch,
+    exportVisible,
+    setExportVisible,
+    handleExport,
   };
 };
 
