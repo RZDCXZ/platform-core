@@ -1,3 +1,4 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -154,7 +155,7 @@ const DigitalContentDraftEditorPage = () => {
             <Input placeholder="请输入数字内容名字" allowClear />
           </Form.Item>
           <Form.Item label="封面图" name={['audioTrackMetadata', 'coverUrl']}>
-            <CommonUploader dir="digital-content-draft" maxFiles={1} />
+            <CommonUploader dir={uploadPaths.admin.dca} maxFiles={1} />
           </Form.Item>
 
           <Form.Item label="文件名" name={['audioTrackMetadata', 'title']}>

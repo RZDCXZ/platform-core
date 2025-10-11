@@ -3,6 +3,7 @@
 import { FileText, X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 
 import { generateItemsQueryString } from "@/app/(admin)/stock/stats/helper";
@@ -76,6 +77,7 @@ function createCustomTooltip(
   trend: StatsCardProps["trend"],
   title: string,
   primaryColor: string,
+  isDarkMode: boolean,
 ) {
   return function custom({
     series,
@@ -96,8 +98,6 @@ function createCustomTooltip(
       formattedDate = `${year}-${month}-${day}`;
     }
     const value = formatNumber(series[seriesIndex][dataPointIndex]);
-    // 检测是否为暗色模式
-    const isDarkMode = document.documentElement.classList.contains("dark");
     const titleBg = isDarkMode ? "#121416" : "#e6e6e6";
     const tooltipBg = isDarkMode ? "#121416" : "";
     return `<div style="width:160px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); background:${tooltipBg}">
@@ -148,6 +148,7 @@ function ChartModal({
   const searchParams = useSearchParams();
   const [itemsQueryString, setItemsQueryString] = useState("");
   const { sellers, mfrs, series } = useStockStats();
+  const { resolvedTheme } = useTheme();
 
   // 计算 itemsQueryString
   useEffect(() => {
@@ -171,7 +172,12 @@ function ChartModal({
       dropShadow: dropShadowConfig,
     },
     tooltip: {
-      custom: createCustomTooltip(trend, title, primaryColor),
+      custom: createCustomTooltip(
+        trend,
+        title,
+        primaryColor,
+        resolvedTheme === "dark",
+      ),
     },
     yaxis: {
       labels: {
@@ -243,6 +249,7 @@ export function StatsCard({
 }: StatsCardProps) {
   const [visible, setVisible] = useState(false);
   const linkParamString = generateQueryString(linkParams[id]);
+  const { resolvedTheme } = useTheme();
 
   const miniChartOptions: ApexOptions = {
     chart: {
@@ -276,7 +283,12 @@ export function StatsCard({
       show: false,
     },
     tooltip: {
-      custom: createCustomTooltip(trend, title, primaryColor),
+      custom: createCustomTooltip(
+        trend,
+        title,
+        primaryColor,
+        resolvedTheme === "dark",
+      ),
     },
   };
 

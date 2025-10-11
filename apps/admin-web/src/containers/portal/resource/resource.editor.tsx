@@ -1,3 +1,4 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Form, Input, message, Space, Spin } from 'antd';
 import { isArray } from 'lodash';
 import { useEffect, useState } from 'react';
@@ -113,7 +114,7 @@ const ResourceEditor: React.FC = () => {
                 form.setFieldsValue({ contentType: newValue && newValue.type ? newValue.type : '' });
                 form.setFieldsValue({ url: newValue.url });
               }}
-              dir="resource"
+              dir={uploadPaths.admin.resources}
               maxFiles={1}
               fileType="file"
             />

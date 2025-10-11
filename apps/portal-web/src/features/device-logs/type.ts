@@ -2,7 +2,7 @@ import type { User } from "@/features/user/types";
 
 import type {
   DeviceLog as DeviceLogBase,
-  VirtualDevice
+  VirtualDevice,
 } from "@haivivi/pal-sdk-ts-fetch";
 
 // Virtual Device Updated Payload
@@ -75,6 +75,15 @@ export interface DeviceLogPayloadUftChanged {
   recipientPalId?: string;
 }
 
+// VD Change Chat Type Payload
+export interface DeviceLogPayloadVdChangeChatType {
+  virtualDeviceId: string;
+  changeChatTypeReq: {
+    chatMode: string;
+    id: string;
+  };
+}
+
 // Union type for all possible payloads
 export type DeviceLogPayload =
   | DeviceLogPayloadVdUpdated
@@ -82,14 +91,12 @@ export type DeviceLogPayload =
   | DeviceLogPayloadAiotInputMessage
   | DeviceLogPayloadAiotOutputCommand
   | DeviceLogPayloadAiotOutputMessage
-  | DeviceLogPayloadUftChanged;
+  | DeviceLogPayloadUftChanged
+  | DeviceLogPayloadVdChangeChatType;
 
 export interface DeviceLog extends DeviceLogBase {
   contentTranslated?: string;
   users?: User[];
 }
 
-export type {
-  DeviceLogSource,
-  DeviceLogType,
-} from "@haivivi/pal-sdk-ts-fetch";
+export type { DeviceLogSource, DeviceLogType } from "@haivivi/pal-sdk-ts-fetch";

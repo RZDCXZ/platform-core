@@ -1,5 +1,6 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -148,11 +149,11 @@ export function TriggerWebsiteSettingEditCell({
     const h200 =
       data.type === "H200" && data.h200
         ? {
-          ...data.h200,
-          ...assetsValues,
-          audioUrl: data.h200.audioUrl || undefined,
-          buyLink: data.h200.buyLink || undefined,
-        }
+            ...data.h200,
+            ...assetsValues,
+            audioUrl: data.h200.audioUrl || undefined,
+            buyLink: data.h200.buyLink || undefined,
+          }
         : undefined;
     const redirectTo = data.type === "REDIRECT" ? data.redirectTo : "";
     const dto: TriggerWebsiteSettings = {
@@ -199,7 +200,7 @@ export function TriggerWebsiteSettingEditCell({
                   mediaAssets={mediaAssets}
                   control={assetsControl}
                   setValue={setAssetsValue}
-                  dir="portal/character"
+                  dir={uploadPaths.portal.trigger}
                 />
                 <FormUploadWithResource
                   accept="audio/*"
@@ -209,7 +210,7 @@ export function TriggerWebsiteSettingEditCell({
                   defaultFiles={
                     setting?.h200?.audioUrl ? [setting.h200.audioUrl] : []
                   }
-                  dir="portal/character"
+                  dir={uploadPaths.portal.trigger}
                   listType="media"
                   mode="media"
                   name="h200.audioUrl"

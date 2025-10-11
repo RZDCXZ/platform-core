@@ -1,3 +1,5 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
+
 import { FormInput } from "@/components/forms/input/form-input";
 import { FormTextarea } from "@/components/forms/textarea/form-textarea";
 import { FormUpload } from "@/components/forms/upload/form-upload";
@@ -24,7 +26,7 @@ export function ShopLinks() {
         label="天猫二维码 (建议尺寸 184*200)"
         accept="image/*"
         mode="media"
-        dir="shop"
+        dir={uploadPaths.portal.shop}
         listType="media"
         maxFiles={1}
         uploadInputClassName="w-[80px] h-[87px] rounded"
@@ -39,7 +41,7 @@ export function ShopLinks() {
         label="抖音二维码 (建议尺寸 184*200)"
         accept="image/*"
         mode="media"
-        dir="shop"
+        dir={uploadPaths.portal.shop}
         listType="media"
         maxFiles={1}
         uploadInputClassName="w-[80px] h-[87px] rounded"
@@ -62,7 +64,7 @@ export function ShopLinks() {
         label="Haivivi官方二维码 (建议尺寸 184*200)"
         accept="image/*"
         mode="media"
-        dir="shop"
+        dir={uploadPaths.portal.shop}
         listType="media"
         maxFiles={1}
         uploadInputClassName="w-[80px] h-[87px] rounded"

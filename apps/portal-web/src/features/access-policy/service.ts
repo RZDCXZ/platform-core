@@ -95,3 +95,12 @@ export async function deleteAccessPolicy(
   });
   return res.data;
 }
+
+export async function chatTopicSwitchTunedLlm(id: string): Promise<void> {
+  const res = await pal.chatTopicSwitchTunedLlm({
+    path: {
+      chatTopicId: id,
+    },
+  });
+  return res.data;
+}

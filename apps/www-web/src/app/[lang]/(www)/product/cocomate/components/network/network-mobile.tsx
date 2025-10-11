@@ -3,10 +3,12 @@
 import { t } from "@lingui/macro";
 import Image from "next/image";
 import MagicWords from "src/components/magic-words";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 import { NetworkAnimation } from "./network-animation";
 
 export function NetworkMobile() {
-  const imageUrl = "/assets/cocomate/network-mobile-zh.png";
+  const lang = useLang();
+  const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/network-mobile-en.png" : "/assets/cocomate/network-mobile-zh.png";
 
   return (
     <div className="flex w-full flex-col items-center justify-center py-[min(18.60vw,80px)] sm:hidden">
@@ -45,6 +47,15 @@ export function NetworkMobile() {
       />
 
       <NetworkAnimation className="mt-[min(16.28vw,70px)] h-[min(16.05vw,69px)] w-[min(93.02vw,400px)]" />
+      <div className={`mt-6 text-[10px] font-sans font-light text-center leading-normal text-[#999] ${lang === LANGUAGES.EN ? "block" : "hidden"}`}>
+        *CocoMate has a built-in 4G SIM card and only supports 4G signals in
+        <br />
+        mainland China (excluding Hong Kong, Macao, and Taiwan).
+        <br />
+        The availability of mobile data network services depends on the local
+        <br />
+        carrier’s network and business deployment.
+      </div>
     </div>
   );
 }

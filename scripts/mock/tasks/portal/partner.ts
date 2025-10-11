@@ -1,6 +1,6 @@
 import { createPartner, CreatePartnerDto } from "@haivivi/portal-sdk-ts-fetch";
-import { settings } from "../../settings";
 import pLimit from "p-limit";
+import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
 
 export const cookPartner = async (count: number = 100) => {
@@ -21,6 +21,8 @@ export const cookPartner = async (count: number = 100) => {
     "pt:hvv.rpc:admin",
     "pt:hvv.mpm:admin",
     "pt:hvv.owc:admin",
+    "pt:hvv.mm:admin",
+    "pt:hvv.cpb:admin",
   ];
   const randomPartner: CreatePartnerDto[] = [
     {

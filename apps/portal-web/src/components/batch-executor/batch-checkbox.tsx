@@ -25,7 +25,7 @@ import {
 } from "./use-batch-executor";
 
 export interface BatchCheckboxItem {
-  label: string;
+  label: React.ReactNode;
   value: string;
   checked?: boolean;
 }
@@ -43,6 +43,8 @@ export interface BatchCheckboxProps<T extends BatchCheckboxItem, R>
   loading?: boolean;
   submitButtonText?: string;
   cancelButtonText?: string;
+  placeholder?: string;
+  keepSelectionOnSearch?: boolean; // 是否在搜索时保持选中状态，默认 true
 }
 
 export function BatchCheckbox<T extends BatchCheckboxItem, R>({
@@ -60,16 +62,32 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
   readOnly = false,
   canCheckAll = true,
   multiple = true,
+  placeholder = "请输入",
+  keepSelectionOnSearch = true,
 }: BatchCheckboxProps<T, R>) {
   const [keywords, setKeywords] = useState<string>("");
   const [checkedOptions, setCheckedOptions] = useState<string[]>([]);
 
   useEffect(() => {
-    // 初始化时设置已选中的选项
-    setCheckedOptions(
-      items.filter((item) => item.checked).map((item) => item.value),
-    );
-  }, [items]);
+    // 如果启用了 keepSelectionOnSearch，则合并已有选中项和 items 中的选中项
+    // 否则直接使用 items 中的选中项
+    if (keepSelectionOnSearch) {
+      const itemCheckedValues = items
+        .filter((item) => item.checked)
+        .map((item) => item.value);
+
+      // 合并：保留原有选中 + 新增的选中项
+      setCheckedOptions((prev) => {
+        const merged = new Set([...prev, ...itemCheckedValues]);
+        return Array.from(merged);
+      });
+    } else {
+      // 原有逻辑：直接使用 items 的选中状态
+      setCheckedOptions(
+        items.filter((item) => item.checked).map((item) => item.value),
+      );
+    }
+  }, [items, keepSelectionOnSearch]);
 
   // 内部使用 useBatchExecutor
   const executor = useBatchExecutor({
@@ -98,7 +116,27 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
   }, [executor, onCancel, processing]);
 
   const handleCheckAll = (checked: boolean) => {
-    setCheckedOptions(checked ? items.map((item) => item.value) : []);
+    if (checked) {
+      // 全选：合并当前可见的 items 到已选中列表
+      if (keepSelectionOnSearch) {
+        setCheckedOptions((prev) => {
+          const merged = new Set([...prev, ...items.map((item) => item.value)]);
+          return Array.from(merged);
+        });
+      } else {
+        setCheckedOptions(items.map((item) => item.value));
+      }
+    } else {
+      // 取消全选：移除当前可见的 items
+      if (keepSelectionOnSearch) {
+        const currentItemValues = items.map((item) => item.value);
+        setCheckedOptions((prev) =>
+          prev.filter((value) => !currentItemValues.includes(value)),
+        );
+      } else {
+        setCheckedOptions([]);
+      }
+    }
   };
 
   // 用 useMemo 确保 debounce 函数不会每次渲染都重新创建
@@ -139,7 +177,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
           <div className="mt-5 px-4">
             <ControlledInput
               onChange={handleChange}
-              placeholder="请输入"
+              placeholder={placeholder}
               value={keywords}
               allowClear
               suffix={<Search size={16} className="text-foreground" />}
@@ -150,12 +188,23 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
             <div className="flex flex-nowrap items-center gap-2 px-4 pt-5">
               <Checkbox
                 className="!ring-0"
-                checked={
-                  checkedOptions.length > 0 &&
-                  checkedOptions.length < items.length
-                    ? "indeterminate"
-                    : checkedOptions.length === items.length
-                }
+                checked={(() => {
+                  // 计算当前可见项中有多少被选中
+                  const currentItemValues = items.map((item) => item.value);
+                  const selectedCurrentItems = checkedOptions.filter((value) =>
+                    currentItemValues.includes(value),
+                  );
+
+                  if (selectedCurrentItems.length === 0) {
+                    return false;
+                  } else if (
+                    selectedCurrentItems.length === currentItemValues.length
+                  ) {
+                    return true;
+                  } else {
+                    return "indeterminate";
+                  }
+                })()}
                 color="primary"
                 onCheckedChange={handleCheckAll}
                 id="select-all"

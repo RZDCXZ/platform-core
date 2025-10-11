@@ -32,7 +32,7 @@ export function HeroDesktop({ hero }: HeroBannerProps) {
                 delay={0.05}
                 fontSize={1}
                 fromColor="black"
-                fontFamily="Noto Sans SC"
+                fontFamily="Noto Sans S Chinese"
                 lineHeight={48 / 32}
                 unit="em"
                 text={t`全球首款端到端 AI 互动玩具`}

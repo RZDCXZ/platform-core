@@ -32,7 +32,7 @@ export class CreateCharacterDto extends OmitType(CharacterDoc, [
    */
   @IsOptional()
   @IsMongoId()
-  tunedLLMIdBackupId?: string;
+  tunedLLMIdBackupId?: string | null;
 
   /**
    * 声音资源Id

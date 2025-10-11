@@ -6,8 +6,12 @@ import { mergeObject } from "@repo/ts-utils/object";
 import { getHomePageDefault } from "./data";
 import { HomePage, Leads } from "./type";
 
-export const toHomePage = (data: BaseHomePage): HomePage => {
-  const mergeData = mergeObject(getHomePageDefault(data.langCode), data);
+export const toHomePage = (
+  data: BaseHomePage | null,
+  langCode?: string,
+): HomePage => {
+  const targetLang = data?.langCode || langCode || "zh";
+  const mergeData = mergeObject(getHomePageDefault(targetLang), data);
 
   return {
     lang: mergeData.langCode,

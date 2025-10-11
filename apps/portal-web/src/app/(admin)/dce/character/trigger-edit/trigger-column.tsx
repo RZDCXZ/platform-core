@@ -45,6 +45,7 @@ export const getTriggerEditColumns = ({
   columnHelper.accessor("name", {
     header: "触发器名称",
     maxSize: 320,
+    meta: { inlineEditing: true },
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -87,6 +88,7 @@ export const getTriggerEditColumns = ({
   columnHelper.accessor("key", {
     header: "*唯一 KEY",
     maxSize: 320,
+    meta: { inlineEditing: true },
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="key"
@@ -105,6 +107,7 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("type", {
     header: "*触发器类型",
+    meta: { inlineEditing: true },
     cell: ({ row, cell, table }) => (
       <EditableCellCombobox
         columnId="type"
@@ -124,6 +127,7 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("description", {
     header: "触发器描述",
+    meta: { inlineEditing: true },
     maxSize: 320,
     cell: ({ cell, row, table }) => (
       <EditableCellInput

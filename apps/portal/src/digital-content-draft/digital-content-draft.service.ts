@@ -88,10 +88,12 @@ export class DigitalContentDraftService {
       baseFilter["audioTrackMetadata.author"] = query.author;
     }
 
-    // 处理 tags 数组查询
+    // 处理 tags 数组查询(模糊搜索)
     if (query.tags && query.tags.length > 0) {
       delete (baseFilter as any).tags;
-      baseFilter.tags = { $in: query.tags };
+      baseFilter.tags = {
+        $in: query.tags.map((tag) => new RegExp(tag, "i")),
+      };
     }
     // 处理 status 多选和 EMTPY
     if (query.status) {

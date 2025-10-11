@@ -72,6 +72,7 @@ export const useResourceCreationColumns = () => {
   return [
     columnHelper.accessor("file", {
       header: "资源",
+      meta: { inlineEditing: true },
       cell: ({ row }) => (
         <div className="flex items-center gap-3 pl-4">
           <FilePreview file={row.original.file} objectFit="cover" className="rounded" />
@@ -85,6 +86,7 @@ export const useResourceCreationColumns = () => {
     }),
     columnHelper.accessor("name", {
       header: "资源名",
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="name"
@@ -94,11 +96,17 @@ export const useResourceCreationColumns = () => {
           table={table}
           updateField={handleUpdateField}
           value={cell.getValue()}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),
     columnHelper.accessor("contentType", {
       header: "文件类型",
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="contentType"
@@ -108,6 +116,11 @@ export const useResourceCreationColumns = () => {
           table={table}
           updateField={handleUpdateField}
           value={cell.getValue()}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
         />
       ),
     }),

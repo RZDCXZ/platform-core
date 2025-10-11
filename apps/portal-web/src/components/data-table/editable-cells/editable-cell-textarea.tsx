@@ -130,7 +130,7 @@ export function EditableCellTextarea({
           </div>
         ) : (
           <div
-            className={`flex min-h-6 w-full max-w-[250px] items-center overflow-hidden text-ellipsis whitespace-pre-line px-2 py-1 ${!disableEdit && "hover:cursor-pointer hover:border"}`}
+            className={`flex min-h-6 w-full max-w-[250px] items-center overflow-hidden text-ellipsis whitespace-pre-line px-3 py-1 ${!disableEdit && "hover:cursor-pointer hover:border"}`}
             onClick={
               !disableEdit
                 ? () => {

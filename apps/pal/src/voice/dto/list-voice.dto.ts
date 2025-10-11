@@ -59,6 +59,13 @@ export class ListVoiceQuery extends IntersectionType(
   showcase_like?: string;
 
   /**
+   * 模型名称 模糊查询
+   */
+  @IsOptional()
+  @IsString()
+  ttsModelName_like?: string;
+
+  /**
    * 排序值
    */
   @IsOptional()

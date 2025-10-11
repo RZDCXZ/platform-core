@@ -1,7 +1,7 @@
 "use client";
 
 import { type Table } from "@tanstack/react-table";
-import { Plus, Tag } from "lucide-react";
+import { Plus, Tag, Repeat } from "lucide-react";
 import { useState } from "react";
 
 import { LabelManageDialog } from "@/app/(admin)/dce/components/label";
@@ -11,6 +11,7 @@ import { type Voice } from "@/features/voice";
 import { permissions } from "@/lib/route";
 
 import { CreateVoiceModal } from "./create-voice";
+import { VoiceSwitchTtsModel } from "./voice-switch-ttsmodel";
 import { VoiceTab } from "./voice-tab";
 
 interface VoiceTableToolbarProps {
@@ -21,6 +22,7 @@ interface VoiceTableToolbarProps {
 export function VoiceTableToolbar({ pagination }: VoiceTableToolbarProps) {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showLabelDialog, setShowLabelDialog] = useState(false);
+  const [showSwitchDrawer, setShowSwitchDrawer] = useState(false);
 
   return (
     <div className="bg-card border-border-table flex flex-none flex-col border-b-[0.5px]">
@@ -50,6 +52,18 @@ export function VoiceTableToolbar({ pagination }: VoiceTableToolbarProps) {
             管理label
           </Button>
         </PermissionGuard>
+        <PermissionGuard requiredPermissions={[permissions.dce.switch]}>
+          <Button
+            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            onClick={() => {
+              setShowSwitchDrawer(true);
+            }}
+            variant="outline"
+          >
+            <Repeat size={16} />
+            切换模型
+          </Button>
+        </PermissionGuard>
         <div className="ml-auto">{pagination}</div>
       </div>
 
@@ -63,6 +77,10 @@ export function VoiceTableToolbar({ pagination }: VoiceTableToolbarProps) {
       <LabelManageDialog
         open={showLabelDialog}
         onOpenChange={setShowLabelDialog}
+      />
+      <VoiceSwitchTtsModel
+        open={showSwitchDrawer}
+        onOpenChange={setShowSwitchDrawer}
       />
     </div>
   );

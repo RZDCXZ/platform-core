@@ -16,6 +16,7 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, message, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -67,7 +68,7 @@ const SortableItem = ({
       <Button type="text" icon={<MenuOutlined />} {...listeners} />
       <div style={{ width: '100%', maxWidth: 640 }}>
         <MultiSourceUploader
-          dir="portal/portal-website-config"
+          dir={uploadPaths.admin.settings}
           maxFiles={1}
           value={image || undefined}
           onChange={(url) => {

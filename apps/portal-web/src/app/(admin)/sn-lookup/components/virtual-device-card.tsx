@@ -17,12 +17,24 @@ function VirtualDeviceCard({
 }: {
   virtualDevice: VirtualDeviceWithChar | undefined;
 }) {
+  const getChatMode = (virtualDevice: VirtualDeviceWithChar) => {
+    if (virtualDevice.podId) {
+      return "泡泡屋";
+    }
+    if (virtualDevice.podcastId) {
+      return "主题泡泡屋";
+    }
+    if (virtualDevice.chatTopicId) {
+      return "主题聊天";
+    }
+    return "聊天";
+  };
   return (
     <ContentCard large>
       <Description>
         <DescriptionTitle
           className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
-          title="虚拟设备信息"
+          title="虚拟设备参数信息"
         />
         {virtualDevice ? (
           <DescriptionContent className="grid grid-cols-4 gap-6 p-4">
@@ -127,6 +139,12 @@ function VirtualDeviceCard({
                 : virtualDevice.chatSettings?.babblingMode
                   ? "是"
                   : "否"}
+            </DescriptionItem>
+            <DescriptionItem
+              className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
+              label="聊天模式："
+            >
+              {getChatMode(virtualDevice)}
             </DescriptionItem>
             <hr className="border-border col-span-full my-1 border-t" />
             <DescriptionItem

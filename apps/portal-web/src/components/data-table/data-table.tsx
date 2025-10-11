@@ -50,6 +50,7 @@ export interface DataTableProps<TData, TValue> {
     pagination?: React.ReactNode;
   }>;
   fixedHeader?: boolean;
+  pageSize?: number;
 }
 
 export interface TableInstaceProps<TData> {
@@ -65,13 +66,14 @@ function DataTable({
   showPagination = true,
   toolbarComponent: DataTableToolbar,
   fixedHeader = true,
+  pageSize,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The DataTable component is generic and can accept any type of data.
 }: DataTableProps<any, any> & {
   ref?: React.RefObject<unknown>;
 }) {
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
-    pageSize: 10,
+    pageSize: pageSize || 10,
   });
   const [sorting, setSorting] = useState<SortingState>([]);
 
@@ -149,9 +151,9 @@ function DataTable({
                         {header.isPlaceholder
                           ? null
                           : flexRender(
-                              header.column.columnDef.header,
-                              header.getContext(),
-                            )}
+                            header.column.columnDef.header,
+                            header.getContext(),
+                          )}
                         {header.column.getCanSort() &&
                           header.column.columnDef.enableSorting === true &&
                           (() => {

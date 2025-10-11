@@ -7,31 +7,33 @@ import MagicWords from "src/components/magic-words";
 import { VideoDialog } from "src/components/video-dialog";
 import { useShopDialog } from "src/contexts";
 import { CocomateHero } from "src/features/product/cocomate/type";
+import { LANGUAGES, useLang } from "src/lib/i18n";
+import { cn } from "src/lib/utils";
 interface HeroBannerProps {
   hero?: CocomateHero;
 }
 export function HeroMobile({ hero }: HeroBannerProps) {
   const { setIsShow } = useShopDialog();
   const cocomateUrl = "/assets/cocomate/cocomate.png";
+  const lang = useLang();
   return (
     <div className="flex h-[min(187.21vw,805px)] w-full flex-col items-center justify-center bg-[url('/assets/cocomate/hero-mobile-bg.png')] bg-cover bg-center bg-no-repeat pt-[min(112.79vw,485px)] sm:hidden">
       <Image
         alt="cocomate"
-        className="animate__animated animate__fadeInDown h-[min(11.63vw,50px)] w-[min(66.98vw,288px)]"
+        className="animate__animated animate__fadeInDown h-[min(11.63vw,49px)] w-[min(66.98vw,288px)]"
         height={50}
         src={cocomateUrl}
         width={288}
       />
-      <div className="mb-[min(3.72vw,16px)] mt-[min(1.86vw,8px)] text-[min(4.65vw,20px)] font-medium leading-loose text-black">
+      <div className={cn("mb-[min(3.72vw,16px)] mt-[min(1.86vw,8px)] text-[min(4.65vw,16px)] font-medium leading-loose text-black", { "text-[min(3.9vw,16px)]": lang === LANGUAGES.EN })}>
         <MagicWords
           delay={0.05}
           fontSize={1}
           fromColor="black"
-          fontFamily="Noto Sans SC"
           lineHeight={2}
           unit="em"
           text={t`全球首款端到端 AI 互动玩具`}
-          className="flex w-full items-center justify-center font-medium"
+          className={cn("flex w-full items-center justify-start font-medium", { "!font-normal ml-4": lang === LANGUAGES.EN })}
         />
       </div>
       <div className="flex flex-row justify-between gap-[min(1.86vw,8px)]">

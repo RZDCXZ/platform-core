@@ -20,7 +20,7 @@ export class CreateChatTopicDto extends OmitType(ChatTopicDoc, [
    */
   @IsOptional()
   @IsMongoId()
-  tunedLLMIdBackupId?: string;
+  tunedLLMIdBackupId?: string | null;
 
   /**
    * labels

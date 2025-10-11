@@ -164,16 +164,15 @@ describe("pod (e2e)", () => {
     expect(podsList).toHaveLength(1);
     expect(podsList[0].id).toBe(pod.id);
 
-    // 验证返回的是 PodWithMember 结构
+    // 验证返回的是 PalAppPod 结构
     const podWithMember = podsList[0];
-    expect(podWithMember).toHaveProperty("userStatus");
-    expect(podWithMember).toHaveProperty("podStatus");
-    expect(podWithMember).toHaveProperty("status");
+    expect(podWithMember).toHaveProperty("me");
     expect(podWithMember).toHaveProperty("memberThumbnail");
     expect(podWithMember).toHaveProperty("memberCount");
-    expect(podWithMember.userStatus).toBeDefined();
-    expect(podWithMember.podStatus).toBeDefined();
-    expect(podWithMember.status).toBeDefined();
+    expect(podWithMember.me).toBeDefined();
+    expect(podWithMember.me.userStatus).toBeDefined();
+    expect(podWithMember.me.podStatus).toBeDefined();
+    expect(podWithMember.me.status).toBeDefined();
 
     // 非成员获取泡泡屋列表应该返回空
     const listPodsOtherResp = await request(app.getHttpServer())
@@ -2356,12 +2355,12 @@ describe("pod (e2e)", () => {
     const joinedPodB = joinedPods.find((p) => p.id === podB.id);
 
     expect(joinedPodA).toBeDefined();
-    expect(joinedPodA.status).toBe(MemberStatusEnum.JOINED);
-    expect(joinedPodA.userStatus).toBe(ApprovalStatusEnum.APPROVED);
-    expect(joinedPodA.podStatus).toBe(ApprovalStatusEnum.APPROVED);
+    expect(joinedPodA.me.status).toBe(MemberStatusEnum.JOINED);
+    expect(joinedPodA.me.userStatus).toBe(ApprovalStatusEnum.APPROVED);
+    expect(joinedPodA.me.podStatus).toBe(ApprovalStatusEnum.APPROVED);
 
     expect(joinedPodB).toBeDefined();
-    expect(joinedPodB.status).toBe(MemberStatusEnum.JOINED);
+    expect(joinedPodB.me.status).toBe(MemberStatusEnum.JOINED);
 
     // 验证2: 测试 INVITED 查询 - applicantVirtualDevice 应该看到被邀请的 podA
     const invitedPodsResp = await request(app.getHttpServer())
@@ -2374,8 +2373,8 @@ describe("pod (e2e)", () => {
     const invitedPods = invitedPodsResp.body;
     expect(invitedPods).toHaveLength(1);
     expect(invitedPods[0].id).toBe(podA.id);
-    expect(invitedPods[0].status).toBe(MemberStatusEnum.PENDING_JOIN);
-    expect(invitedPods[0].userStatus).toBe(ApprovalStatusEnum.PENDING);
+    expect(invitedPods[0].me.status).toBe(MemberStatusEnum.PENDING_JOIN);
+    expect(invitedPods[0].me.userStatus).toBe(ApprovalStatusEnum.PENDING);
 
     // 验证3: 测试 REQUESTED 查询 - 我主动申请加入的泡泡屋（包括我创建的）
     const requestedPodsResp = await request(app.getHttpServer())
@@ -2398,9 +2397,10 @@ describe("pod (e2e)", () => {
     expect(podWithMember).toHaveProperty("memberCount");
     expect(podWithMember).toHaveProperty("memberThumbnail");
     expect(podWithMember).toHaveProperty("settings");
-    expect(podWithMember).toHaveProperty("userStatus");
-    expect(podWithMember).toHaveProperty("podStatus");
-    expect(podWithMember).toHaveProperty("status");
+    expect(podWithMember).toHaveProperty("me");
+    expect(podWithMember.me).toHaveProperty("userStatus");
+    expect(podWithMember.me).toHaveProperty("podStatus");
+    expect(podWithMember.me).toHaveProperty("status");
     expect(podWithMember).toHaveProperty("createAt");
     expect(podWithMember).toHaveProperty("updateAt");
   });

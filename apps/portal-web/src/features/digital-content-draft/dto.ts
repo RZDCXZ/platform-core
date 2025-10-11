@@ -1,3 +1,4 @@
+import { type AudioTrack } from "@/features/audio-track/type";
 import { type User } from "@/features/user";
 
 import type {
@@ -10,9 +11,10 @@ import type { DigitalContentDraft as BaseDigitalContentDraft } from "@haivivi/po
 export function toDigitalContentDraft(
   digitalContentDraft: BaseDigitalContentDraft,
   assignToUser?: User,
+  audioTrack?: AudioTrack,
 ): DigitalContentDraft {
   return {
-    status: digitalContentDraft.status,
+    status: digitalContentDraft.status as DigitalContentDraftStatus,
     type: digitalContentDraft.type,
     title: digitalContentDraft.title,
     url: digitalContentDraft.url,
@@ -20,6 +22,8 @@ export function toDigitalContentDraft(
     assignTo: digitalContentDraft.assignTo,
     assignToUser,
     audioTrackMetadata: digitalContentDraft.audioTrackMetadata,
+    audioTrack,
+    tags: digitalContentDraft.tags,
     id: digitalContentDraft.id,
     createAt: digitalContentDraft.createAt,
     updateAt: digitalContentDraft.updateAt,
@@ -40,6 +44,7 @@ export const digitalContentDraftStatusUiList = [
   { value: "ASSIGNED", text: "未评审" },
   { value: "REJECTED", text: "拒绝入库" },
   { value: "APPROVED", text: "批准入库" },
+  { value: "STORED", text: "已入库" },
 ];
 export const digitalContentDraftStatusSearchUiList = [
   ...digitalContentDraftStatusUiList,
@@ -54,4 +59,7 @@ export const toDigitalContentDraftStatusText = (
 export enum DigitalContentDraftDefaultStatus {
   PENDING = "PENDING",
   ASSIGNED = "ASSIGNED",
+}
+export enum DigitalContentDraftAllDefaultStatus {
+  EMTPY = "EMTPY",
 }

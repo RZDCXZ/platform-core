@@ -1,3 +1,5 @@
+import { listAudioTrack } from "@/features/audio-track/service";
+import type { AudioTrack } from "@/features/audio-track/type.ts";
 import { listUsers, getUser } from "@/features/user";
 import { portal } from "@/lib/sdk";
 import { type IResponsePaginated } from "@/types/actions";
@@ -14,7 +16,13 @@ import type {
 export async function listDigitalContentDrafts(
   query: ListDigitalContentDraftQuery = {},
 ): Promise<IResponsePaginated<DigitalContentDraft>> {
-  const { limit = 20, offset = 0, sort, ...filter } = query;
+  const {
+    limit = 20,
+    offset = 0,
+    sort,
+    withAudioTrack = false,
+    ...filter
+  } = query;
 
   const res = await portal.listDigitalContentDraft({
     query: {
@@ -34,12 +42,33 @@ export async function listDigitalContentDrafts(
     id: userIds as string[],
   });
 
+  // 查询曲库信息
+  let audioTracksMap: Map<string, AudioTrack> = new Map();
+  if (withAudioTrack) {
+    // 提取所有数字内容草稿的状态为已入库，用于查询对应的曲库资源
+    const audioTrackIds = res.data
+      .filter((item) => item.status === "STORED" && item.audioTrackId)
+      .map((item) => item.audioTrackId as string);
+    if (audioTrackIds.length > 0) {
+      const audioTracks = await listAudioTrack({
+        limit: audioTrackIds.length,
+        id: audioTrackIds as string[],
+      });
+      audioTracksMap = new Map(
+        audioTracks.result.map((track) => [track.id, track])
+      );
+    }
+  }
+
   return {
     result: res.data.map((item) => {
       const assignToUser = users.result.find(
         (user) => user.id === item.assignTo,
       );
-      return toDigitalContentDraft(item, assignToUser);
+      const audioTrack = withAudioTrack && item.audioTrackId
+        ? audioTracksMap.get(item.audioTrackId)
+        : undefined;
+      return toDigitalContentDraft(item, assignToUser, audioTrack);
     }),
     total: _total !== null ? Number(_total) : 0,
   };
@@ -92,4 +121,11 @@ export async function assignDigitalContentDraft(
     body: { assignTo },
   });
   return toDigitalContentDraft(res.data);
+}
+
+export async function suggestTags(): Promise<string[]> {
+  const res = await portal.suggestTags({
+    query: { _limit: 1000 },
+  });
+  return res.data ?? [];
 }

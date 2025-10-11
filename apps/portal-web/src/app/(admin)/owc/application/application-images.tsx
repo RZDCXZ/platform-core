@@ -1,12 +1,17 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Info } from "lucide-react";
 import Image from "next/image";
 
 import { NakedCard } from "@/components/card-container";
 import { FormUpload } from "@/components/forms/upload/form-upload";
 import { Separator } from "@/components/ui/separator";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 import { useApplication } from "./use-application";
 
@@ -18,16 +23,16 @@ export function ApplicationImages() {
   return (
     <div className="space-y-3">
       <NakedCard className="space-y-6">
-        <div className="text-sm w-full font-medium text-foreground h-13 flex items-center mb-0 ml-5">
+        <div className="text-foreground h-13 mb-0 ml-5 flex w-full items-center text-sm font-medium">
           网页端
         </div>
         <Separator className="h-[0.5px]! bg-card-foreground/5" />
         <div className="mx-5 mb-5 grid gap-3">
-          <div className="flex items-center gap-3 text-sm font-normal text-foreground/60 mb-[-4px]">
+          <div className="text-foreground/60 mb-[-4px] flex items-center gap-3 text-sm font-normal">
             <span>APP图片素材（建议尺寸 1668*900）</span>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Info className="h-5 leading-5 w-4 text-foreground" />
+                <Info className="text-foreground h-5 w-4 leading-5" />
               </TooltipTrigger>
               <TooltipContent side="top" className="max-w-xs">
                 <Image
@@ -35,7 +40,7 @@ export function ApplicationImages() {
                   alt="APP图片素材示例"
                   width={300}
                   height={200}
-                  className="w-full h-auto rounded my-1"
+                  className="my-1 h-auto w-full rounded"
                 />
               </TooltipContent>
             </Tooltip>
@@ -45,7 +50,7 @@ export function ApplicationImages() {
             control={control}
             accept="image/*"
             mode="media"
-            dir="application"
+            dir={uploadPaths.portal.application}
             listType="media"
             maxFiles={1}
             uploadInputClassName="w-[148px] h-[80px] rounded"
@@ -54,16 +59,20 @@ export function ApplicationImages() {
             fileThumbnailClassName="w-[148px] h-[80px] rounded"
             overlayClassName="w-[148px] h-[80px] rounded"
           />
-          <div className="text-sm font-normal text-foreground/60 mb-[-4px]">文字配图（建议尺寸均为 630*450）</div>
+          <div className="text-foreground/60 mb-[-4px] text-sm font-normal">
+            文字配图（建议尺寸均为 630*450）
+          </div>
           <div className="space-y-4">
             <div className="flex items-center gap-4">
-              <span className="text-sm text-foreground w-[112px] text-center">动态数据报告</span>
+              <span className="text-foreground w-[112px] text-center text-sm">
+                动态数据报告
+              </span>
               <FormUpload
                 name="progressImageWebUrl"
                 control={control}
                 accept="image/*"
                 mode="media"
-                dir="application"
+                dir={uploadPaths.portal.application}
                 listType="media"
                 maxFiles={1}
                 uploadInputClassName="w-[112px] h-[80px] rounded"
@@ -79,7 +88,7 @@ export function ApplicationImages() {
                 control={control}
                 accept="image/*"
                 mode="media"
-                dir="application"
+                dir={uploadPaths.portal.application}
                 listType="media"
                 maxFiles={1}
                 uploadInputClassName="w-[112px] h-[80px] rounded"
@@ -88,22 +97,24 @@ export function ApplicationImages() {
                 fileThumbnailClassName="w-[112px] h-[80px] rounded"
                 overlayClassName="w-[112px] h-[80px] rounded"
               />
-              <span className="text-sm text-foreground w-[112px] text-center">实时情绪捕捉</span>
+              <span className="text-foreground w-[112px] text-center text-sm">
+                实时情绪捕捉
+              </span>
             </div>
           </div>
         </div>
       </NakedCard>
       <NakedCard className="space-y-6">
-        <div className="text-sm w-full font-medium text-foreground h-13 flex items-center mb-0 ml-5">
+        <div className="text-foreground h-13 mb-0 ml-5 flex w-full items-center text-sm font-medium">
           移动端
         </div>
         <Separator className="h-[0.5px]! bg-card-foreground/5" />
         <div className="mx-5 mb-5 grid gap-3">
-          <div className="flex items-center gap-3 text-sm font-normal text-foreground/60 mb-[-4px]">
+          <div className="text-foreground/60 mb-[-4px] flex items-center gap-3 text-sm font-normal">
             <span>APP图片素材（建议尺寸 304*464）</span>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Info className="h-5 leading-5 w-4 text-foreground" />
+                <Info className="text-foreground h-5 w-4 leading-5" />
               </TooltipTrigger>
               <TooltipContent side="top" className="max-w-xs">
                 <Image
@@ -111,7 +122,7 @@ export function ApplicationImages() {
                   alt="移动端APP图片素材示例"
                   width={300}
                   height={200}
-                  className="w-full h-auto rounded my-1"
+                  className="my-1 h-auto w-full rounded"
                 />
               </TooltipContent>
             </Tooltip>
@@ -121,7 +132,7 @@ export function ApplicationImages() {
             control={control}
             accept="image/*"
             mode="media"
-            dir="application"
+            dir={uploadPaths.portal.application}
             listType="media"
             maxFiles={1}
             uploadInputClassName="w-[80px] h-[112px] rounded"
@@ -130,11 +141,11 @@ export function ApplicationImages() {
             fileThumbnailClassName="w-[80px] h-[112px] rounded"
             overlayClassName="w-[80px] h-[112px] rounded"
           />
-          <div className="flex items-center gap-3 text-sm font-normal text-foreground/60 mb-[-4px]">
+          <div className="text-foreground/60 mb-[-4px] flex items-center gap-3 text-sm font-normal">
             <span>动态数据报告配图（建议尺寸 384*360）</span>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Info className="h-5 leading-5 w-4 text-foreground" />
+                <Info className="text-foreground h-5 w-4 leading-5" />
               </TooltipTrigger>
               <TooltipContent>
                 <Image
@@ -142,7 +153,7 @@ export function ApplicationImages() {
                   alt="移动端动态数据报告配图"
                   width={300}
                   height={200}
-                  className="w-full h-auto rounded my-1"
+                  className="my-1 h-auto w-full rounded"
                 />
               </TooltipContent>
             </Tooltip>
@@ -152,7 +163,7 @@ export function ApplicationImages() {
             control={control}
             accept="image/*"
             mode="media"
-            dir="application"
+            dir={uploadPaths.portal.application}
             listType="media"
             maxFiles={1}
             uploadInputClassName="w-[85px] h-[80px] rounded"
@@ -161,11 +172,11 @@ export function ApplicationImages() {
             fileThumbnailClassName="w-[85px] h-[80px] rounded"
             overlayClassName="w-[85px] h-[80px] rounded"
           />
-          <div className="flex items-center gap-3 text-sm font-normal text-foreground/60 mb-[-4px]">
+          <div className="text-foreground/60 mb-[-4px] flex items-center gap-3 text-sm font-normal">
             <span>实时情绪捕捉配图（建议尺寸 384*360）</span>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Info className="h-5 leading-5 w-4 text-foreground" />
+                <Info className="text-foreground h-5 w-4 leading-5" />
               </TooltipTrigger>
               <TooltipContent>
                 <Image
@@ -173,7 +184,7 @@ export function ApplicationImages() {
                   alt="移动端实时情绪捕捉配图"
                   width={300}
                   height={200}
-                  className="w-full h-auto rounded my-1"
+                  className="my-1 h-auto w-full rounded"
                 />
               </TooltipContent>
             </Tooltip>
@@ -183,7 +194,7 @@ export function ApplicationImages() {
             control={control}
             accept="image/*"
             mode="media"
-            dir="application"
+            dir={uploadPaths.portal.application}
             listType="media"
             maxFiles={1}
             uploadInputClassName="w-[85px] h-[80px] rounded"

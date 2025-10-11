@@ -1,3 +1,4 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import React from "react";
 import { ControllerProps } from "react-hook-form";
 
@@ -32,7 +33,7 @@ const Banner: React.FC<{
           control={control}
           accept="video/*"
           mode="media"
-          dir="home"
+          dir={uploadPaths.portal.home}
           listType="media"
           maxFiles={1}
           uploadInputClassName="w-38 h-20 rounded"
@@ -50,7 +51,7 @@ const Banner: React.FC<{
           control={control}
           accept="image/*"
           mode="media"
-          dir="home"
+          dir={uploadPaths.portal.home}
           listType="media"
           maxFiles={1}
           uploadInputClassName="h-38 w-20 rounded"
@@ -66,7 +67,7 @@ const Banner: React.FC<{
           control={control}
           accept="video/*"
           mode="media"
-          dir="home"
+          dir={uploadPaths.portal.home}
           listType="media"
           maxFiles={1}
           uploadInputClassName="w-38 h-20 rounded"

@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { ShoppingCart, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
@@ -46,7 +47,11 @@ export const usePodcastColumns = () => {
         id: "title",
         header: "播客标题",
         maxSize: 480,
-        meta: { fixed: "left", tabs: ["base-info", "tech-info"] },
+        meta: {
+          fixed: "left",
+          tabs: ["base-info", "tech-info"],
+          inlineEditing: true,
+        },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="title"
@@ -91,7 +96,7 @@ export const usePodcastColumns = () => {
 
                 return (
                   <MediaAssetsEditCell
-                    dir="portal/podcast"
+                    dir={uploadPaths.portal.podcast}
                     mediaAssets={mediaAssets}
                     id={row.original.id}
                     row={row}
@@ -130,7 +135,7 @@ export const usePodcastColumns = () => {
         id: "labels",
         header: "Label",
         size: 400,
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="labelIds"
@@ -184,7 +189,7 @@ export const usePodcastColumns = () => {
       columnHelper.accessor("settings", {
         id: "open-time",
         header: "开放时间",
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellTimeRangePicker
             columnId="settings.openTime"
@@ -276,7 +281,7 @@ export const usePodcastColumns = () => {
         id: "tuned-llm",
         header: "预训练大模型",
         size: 400,
-        meta: { tabs: ["tech-info"] },
+        meta: { tabs: ["tech-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="tunedLLMId"
@@ -297,6 +302,35 @@ export const usePodcastColumns = () => {
               value ? { id: value } : null
             }
             value={row.original.tunedLLM?.id}
+          />
+        ),
+      }),
+      columnHelper.accessor("tunedLLMIdBackup", {
+        id: "tuned-llm-backup",
+        header: "备用模型",
+        size: 400,
+        meta: { tabs: ["tech-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="tunedLLMIdBackupId"
+            dataFieldName="tunedLLMIdBackup"
+            editorProps={{
+              allowClear: true,
+              options: tunedLlmOptions,
+              classNames: "w-full text-sm",
+              placeholder: "请选择备用模型",
+              searchAble: true,
+            }}
+            rowIndex={row.index}
+            schema={editPodcastSchema.shape.tunedLLMIdBackupId}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, value)
+            }
+            valueTransformForTable={(value: unknown) =>
+              value ? { id: value } : null
+            }
+            value={row.original.tunedLLMIdBackup?.id}
           />
         ),
       }),

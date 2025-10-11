@@ -42,6 +42,11 @@ export interface ControlledDatePickerProps {
   minDate?: Date;
   maxDate?: Date;
   showTime?: boolean;
+  showTimeColumns?: {
+    hour?: boolean;
+    minute?: boolean;
+    second?: boolean;
+  };
   showIcon?: boolean;
   classNames?: {
     input?: string;
@@ -50,7 +55,9 @@ export interface ControlledDatePickerProps {
     wrapper?: string;
     clearButton?: string;
   };
-  "aria-invalid"?: boolean; // 添加错误状态支持
+  "aria-invalid"?: boolean;
+  extraTool?: React.ReactNode;
+  onPopoverOpenChange?: (open: boolean) => void;
 }
 
 export function ControlledDatePicker(props: ControlledDatePickerProps) {
@@ -64,9 +71,12 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
     minDate,
     maxDate,
     showTime = false,
+    showTimeColumns,
     showIcon = true,
     classNames,
     "aria-invalid": ariaInvalid,
+    extraTool,
+    onPopoverOpenChange: externalOnPopoverOpenChange,
   } = props;
 
   const [isOpen, setIsOpen] = React.useState(false);
@@ -124,6 +134,8 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
       setTempDate(value ?? null);
     }
     setIsOpen(open);
+    // 调用外部回调
+    externalOnPopoverOpenChange?.(open);
   };
 
   const handleClear = (e: React.MouseEvent) => {
@@ -211,21 +223,24 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
                     value={tempDate ?? undefined}
                     onChange={handleTimeChange}
                     disabled={disabled}
-                    className="w-32"
+                    showColumns={showTimeColumns}
                   />
                 </div>
               )}
             </div>
             {showTime && (
-              <div className="bg-card flex justify-end border-t p-2">
-                <Button
-                  size="sm"
-                  onClick={handleConfirm}
-                  className="h-7 rounded-lg px-3 text-xs"
-                  disabled={!tempDate}
-                >
-                  确认
-                </Button>
+              <div className="bg-card flex items-center border-t p-2">
+                {extraTool && <div className="flex-1">{extraTool}</div>}
+                <div className={cn(!extraTool && "ml-auto")}>
+                  <Button
+                    size="sm"
+                    onClick={handleConfirm}
+                    className="h-7 rounded-lg px-3 text-xs"
+                    disabled={!tempDate}
+                  >
+                    确认
+                  </Button>
+                </div>
               </div>
             )}
           </div>

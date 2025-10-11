@@ -1,3 +1,4 @@
+import { type AudioTrack } from "@/features/audio-track/type";
 import { type User } from "@/features/user";
 
 /**
@@ -9,6 +10,9 @@ export type DigitalContentDraftStatus =
   | "REJECTED"
   | "APPROVED"
   | "STORED";
+export type DigitalContentDraftSearchStatus =
+  | DigitalContentDraftStatus
+  | "EMTPY";
 /**
  * 类型
  */
@@ -34,6 +38,8 @@ export interface DigitalContentDraft {
   assignTo?: string;
   assignToUser?: User;
   audioTrackMetadata?: AudioTrackMetadata;
+  tags?: Array<string>;
+  audioTrack?: AudioTrack;
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -53,12 +59,21 @@ export interface ListDigitalContentDraftQuery {
   createAt_gte?: Date;
   createAt_lt?: Date;
   createAt_lte?: Date;
-  status?: ("PENDING" | "ASSIGNED" | "REJECTED" | "APPROVED" | "EMTPY" | "STORED")[];
+  status?: (
+    | "PENDING"
+    | "ASSIGNED"
+    | "REJECTED"
+    | "APPROVED"
+    | "EMTPY"
+    | "STORED"
+  )[];
   type?: "AUDIO_TRACK"[];
   updateAt_gt?: Date;
   updateAt_gte?: Date;
   updateAt_lt?: Date;
   updateAt_lte?: Date;
+  withAudioTrack?: boolean;
+  title_like?: string;
 }
 
 export interface CreateDigitalContentDraftDto {
@@ -72,4 +87,7 @@ export interface UpdateDigitalContentDraftDto {
   title?: string;
   annotation?: string;
   audioTrackMetadata?: AudioTrackMetadata;
+  status?: DigitalContentDraftStatus | null;
+  assignTo?: string | null;
+  tags?: string[] | null;
 }

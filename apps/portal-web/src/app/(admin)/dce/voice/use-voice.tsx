@@ -81,9 +81,11 @@ const useHook = ({
     value: unknown,
   ) => {
     try {
-      const response = await updateVoiceAction(voiceId, {
-        [columnId]: value,
-      });
+      const updatePayload =
+        columnId === "ttsModelIdBackupId" && value === ""
+          ? { [columnId]: null }
+          : { [columnId]: value };
+      const response = await updateVoiceAction(voiceId, updatePayload);
       if (response.success) {
         toaster.success("声音列表已更新");
       } else {

@@ -1,3 +1,4 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Trash2 } from "lucide-react";
 
 import { editFigurineInfoSchema } from "@/app/(admin)/dce/character/schema";
@@ -31,6 +32,7 @@ export const getFigurineEditColumns = ({
   columnHelper.accessor("name", {
     header: "小塑像名称",
     size: 160,
+    meta: { inlineEditing: true },
     cell: ({ cell, row, table }) => (
       <EditableCellInput
         columnId="name"
@@ -70,7 +72,7 @@ export const getFigurineEditColumns = ({
 
       return (
         <MediaAssetsEditCell
-          dir="portal/figure"
+          dir={uploadPaths.portal.figure}
           id={row.original.id}
           mediaAssets={mediaAssets}
           tilte="小塑像内容"

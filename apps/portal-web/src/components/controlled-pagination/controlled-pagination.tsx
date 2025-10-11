@@ -30,7 +30,7 @@ function ControlledPagination({
   current = 0,
   pageSize = 10,
   total = 0,
-  pageSizeOptions = [10, 20, 50, 100],
+  pageSizeOptions = [5, 10, 20, 50, 100],
   showTotal = true,
   showSizeChanger,
   onPageChange,
@@ -100,11 +100,10 @@ function ControlledPagination({
             }}
             size="sm"
             variant={current === Number(page) - 1 ? "default" : "outline"}
-            className={`border-input/50 h-8 w-8 rounded p-0 text-xs font-medium shadow-none ${
-              current === Number(page) - 1
-                ? "bg-primary text-primary-foreground"
-                : "bg-transparent"
-            }`}
+            className={`border-input/50 h-8 w-8 rounded p-0 text-xs font-medium shadow-none ${current === Number(page) - 1
+              ? "bg-primary text-primary-foreground"
+              : "bg-transparent"
+              }`}
           >
             {page}
           </Button>

@@ -37,7 +37,7 @@ import { DigitalContentDraft } from "./entities/digital-content-draft.entity";
 
 @ApiTags("digitalContentDraft")
 @ApiBearerAuth()
-@Controller("digitalContentDrafts")
+@Controller("digital-content-drafts")
 @UseInterceptors(ByWhoInterceptor)
 export class DigitalContentDraftController {
   constructor(

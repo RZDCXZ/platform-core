@@ -1,3 +1,4 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Form, Input, message, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -60,7 +61,7 @@ const PortalInfoEditPage = () => {
         labelCol={{ span: 8 }}
       >
         <Form.Item label="logo" name="logo" help="推荐尺寸120*40">
-          <MultiSourceUploader dir="portal/portal-website-config" maxFiles={1} />
+          <MultiSourceUploader dir={uploadPaths.admin.settings} maxFiles={1} />
         </Form.Item>
 
         <Form.Item label="联系电话：" name="contactNum" rules={[{ required: true, message: '请输入联系电话' }]}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Loader2, Save, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
@@ -22,7 +23,6 @@ interface HookProp {
   baseInfo?: PortalBaseInfo | null;
 }
 export function EditPortalBaseInfo({ baseInfo }: HookProp) {
-
   const toaster = useToast();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
@@ -68,7 +68,7 @@ export function EditPortalBaseInfo({ baseInfo }: HookProp) {
               accept="image/*"
               control={form.control}
               defaultFiles={baseInfo?.logo ? [baseInfo.logo] : []}
-              dir="portal/settings"
+              dir={uploadPaths.portal.settings}
               listType="media"
               mode="media"
               name="logo"

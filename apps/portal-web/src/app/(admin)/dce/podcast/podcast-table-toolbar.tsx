@@ -1,8 +1,8 @@
 "use client";
 
 import { type Table } from "@tanstack/react-table";
-import { Plus, Tag } from "lucide-react";
-import { useState } from "react";
+import { Plus, Tag, Repeat } from "lucide-react";
+import React, { useState } from "react";
 
 import { LabelManageDialog } from "@/app/(admin)/dce/components/label";
 import { PermissionGuard } from "@/components/permission-guard";
@@ -11,6 +11,7 @@ import { type Podcast } from "@/features/podcast";
 import { permissions } from "@/lib/route";
 
 import { CreatePodcastModal } from "./create-podcast";
+import { PodcastSwitchTunedLLMS } from "./podcast-switch-tunedllm";
 import { PodcastTab } from "./podcast-tab";
 
 interface PodcastTableToolbarProps {
@@ -21,6 +22,7 @@ interface PodcastTableToolbarProps {
 export function PodcastTableToolbar({ pagination }: PodcastTableToolbarProps) {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showLabelDialog, setShowLabelDialog] = useState(false);
+  const [showTunedLLMShelfDrawer, setShowTunedLLMShelfDrawer] = useState(false);
 
   return (
     <div className="bg-card border-border-table flex flex-none flex-col border-b-[0.5px]">
@@ -49,6 +51,18 @@ export function PodcastTableToolbar({ pagination }: PodcastTableToolbarProps) {
             管理label
           </Button>
         </PermissionGuard>
+        <PermissionGuard requiredPermissions={[permissions.dce.switch]}>
+          <Button
+            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            onClick={() => {
+              setShowTunedLLMShelfDrawer(true);
+            }}
+            variant="outline"
+          >
+            <Repeat size={16} />
+            切换模型
+          </Button>
+        </PermissionGuard>
         <div className="ml-auto">{pagination}</div>
       </div>
 
@@ -62,6 +76,11 @@ export function PodcastTableToolbar({ pagination }: PodcastTableToolbarProps) {
       <LabelManageDialog
         open={showLabelDialog}
         onOpenChange={setShowLabelDialog}
+      />
+
+      <PodcastSwitchTunedLLMS
+        open={showTunedLLMShelfDrawer}
+        onOpenChange={setShowTunedLLMShelfDrawer}
       />
     </div>
   );

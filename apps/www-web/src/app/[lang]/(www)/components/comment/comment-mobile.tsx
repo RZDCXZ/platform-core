@@ -79,7 +79,7 @@ export function HomeCommentWithMobile({
 
   return (
     <div className="block sm:hidden">
-      <div className="flex h-[60vh] flex-col items-center justify-start overflow-hidden bg-white">
+      <div className="flex h-[50vh] flex-col items-center justify-start overflow-hidden bg-white">
         <div className="mb-[1.5em] text-center font-bold">
           {lang === LANGUAGES.EN ? (
             <>
@@ -175,9 +175,7 @@ export function HomeCommentWithMobile({
             <div className="embla__dots">
               {scrollSnaps.map((_, index) => (
                 <div
-                  className={"embla__dot".concat(
-                    index === selectedIndex ? "embla__dot--selected" : "",
-                  )}
+                  className={`embla__dot ${index === selectedIndex ? "embla__dot--selected rounded-lg!" : ""}`}
                   key={`${index + 1}`}
                 />
               ))}

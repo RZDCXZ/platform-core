@@ -131,4 +131,31 @@ export class PalAppPodMember extends IntersectionType(
     palAppPodMember.updateBy = podMember.updateBy;
     return removeUndefinedProperties(palAppPodMember);
   }
+
+  // 构造不包含 pod 字段的成员，避免递归调用
+  static transToInstanceWithoutPod(podMember: PodMemberType) {
+    if (!podMember) return null;
+    const pal = new PalAppPodMember();
+    pal.createAt = podMember.createAt;
+    pal.createBy = podMember.createBy;
+    pal.id = podMember.id;
+    pal.virtualDevice = podMember.virtualDevice
+      ? PalAppVirtualDevice.transToInstance(podMember.virtualDevice)
+      : undefined;
+    pal.inviter = podMember.inviter
+      ? PalAppVirtualDevice.transToInstance(podMember.inviter)
+      : undefined;
+    pal.userStatus = podMember.userStatus;
+    pal.podStatus = podMember.podStatus;
+    pal.status = podMember.status;
+    pal.role = podMember.role;
+    pal.alias = podMember.alias;
+    pal.joinAt = podMember.joinAt;
+    pal.rejectAt = podMember.rejectAt;
+    pal.updateAt = podMember.updateAt;
+    pal.updateBy = podMember.updateBy;
+    return removeUndefinedProperties(pal) as PalAppPodMemberWithoutPod;
+  }
 }
+
+export type PalAppPodMemberWithoutPod = Omit<PalAppPodMember, "pod">;

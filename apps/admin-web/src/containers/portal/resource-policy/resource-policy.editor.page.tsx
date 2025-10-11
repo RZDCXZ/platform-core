@@ -1,3 +1,4 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
 import { isMongoId } from 'class-validator';
 import { useEffect, useState } from 'react';
@@ -182,7 +183,7 @@ const ResourcePolicyEditorPage = () => {
           </Form.Item>
 
           <Form.Item label="缩略图" name="thumbnail">
-            <CommonUploader dir="resource-policy" maxFiles={1} />
+            <CommonUploader dir={uploadPaths.admin.resourcePolicy} maxFiles={1} />
           </Form.Item>
 
           <Form.Item wrapperCol={{ offset: 5 }}>

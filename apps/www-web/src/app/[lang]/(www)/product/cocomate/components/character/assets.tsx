@@ -38,24 +38,28 @@ export const carouselData: {
   toySrc: string;
   toyAlt: string;
   wordSrc: string;
+  wordSrcEn: string;
   wordAlt: string;
 }[] = [
   {
     toySrc: "/assets/product/ultraman-zero.png",
     toyAlt: "zero",
     wordSrc: "/assets/art-fonts-svg/ultraman-zero.svg",
+    wordSrcEn: "/assets/art-fonts-svg/ultraman-zero-en.svg",
     wordAlt: "zero",
   },
   {
     toySrc: "/assets/product/ultraman-tiga.png",
     toyAlt: "tiga",
     wordSrc: "/assets/art-fonts-svg/ultraman-tiga.svg",
+    wordSrcEn: "/assets/art-fonts-svg/ultraman-tiga-en.svg",
     wordAlt: "tiga",
   },
   {
     toySrc: "/assets/product/bubble-toy.png",
     toyAlt: "bubble",
     wordSrc: "/assets/art-fonts-svg/bubble.svg",
+    wordSrcEn: "/assets/art-fonts-svg/bubble-en.svg",
     wordAlt: "bubble",
   },
 ];

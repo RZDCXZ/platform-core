@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { triggerErrCodes } from "@/constants";
 import {
+  chatTopicSwitchTunedLlm,
   createAccessPolicy,
   deleteAccessPolicy,
   listAccessPolicies,
@@ -222,6 +223,24 @@ export const deleteChatTopicAccessPolicyAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dce.shelf],
+    },
+  },
+);
+
+/**
+ * 聊天主题切换模型
+ * @param id
+ * @returns Promise 结果
+ */
+export const chatTopicSwitchModelAction = makeAction(
+  async (id: string) => {
+    await chatTopicSwitchTunedLlm(id);
+    revalidatePath(routes.apps.dce.chatTopic.index.path);
+    return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.switch],
     },
   },
 );

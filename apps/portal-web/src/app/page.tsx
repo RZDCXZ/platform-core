@@ -4,13 +4,9 @@ import defaultAvatar from "@/assets/images/avatars/default-avatar.png";
 import darkLogo from "@/assets/images/logo/logo-blue.png";
 import lightLogo from "@/assets/images/logo/logo.svg";
 import { getMyInfo } from "@/features/auth";
+import { superAdminRoles } from "@/lib/route/permission";
 
-import {
-  getAd,
-  getAppList,
-  getBaseInfo,
-  getMenu,
-} from "./action";
+import { getAd, getAppList, getBaseInfo, getMenu } from "./action";
 import { AdCard, AppListCard, Topbar, UserInfoCard } from "./components";
 
 export const dynamic = "force-dynamic";
@@ -29,6 +25,10 @@ export default async function LandingPage() {
   const visibleApps = appList?.filter((app) => {
     if (!myInfo?.roles || !app.showInList) {
       return false;
+    }
+    // 超级管理员直接可见所有 app
+    if (myInfo.roles.some((role) => superAdminRoles.includes(role))) {
+      return true;
     }
     return myInfo.roles.some((role) => startsWith(role, `pt:${app.appPermId}`));
   });

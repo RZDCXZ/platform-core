@@ -580,6 +580,34 @@ export const routes = {
         permissions: [permissions.owc.document.view],
       },
     },
+    // 曲库
+    mm: {
+      index: {
+        path: "/mm/audio-track",
+        permissions: [permissions.mm.audioTrack.view],
+      },
+      audioTrack: {
+        index: {
+          path: "/mm/audio-track",
+          permissions: [permissions.mm.audioTrack.view],
+        },
+        bulkUpload: {
+          path: "/mm/audio-track/bulk-upload",
+          permissions: [permissions.mm.audioTrack.create],
+        },
+      },
+    },
+    // 角色活跃度看板
+    cpb: {
+      index: {
+        path: "/cpb/overview",
+        permissions: [permissions.cpb.overview.view],
+      },
+      overview: {
+        path: "/cpb/overview",
+        permissions: [permissions.cpb.overview.view],
+      },
+    },
   },
 };
 

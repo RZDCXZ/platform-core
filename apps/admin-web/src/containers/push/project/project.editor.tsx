@@ -1,3 +1,4 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Form, Input, message, Space, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -100,7 +101,7 @@ const PushProjectEditor: React.FC = () => {
             <Input.TextArea placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="项目图标" name="icon">
-            <CommonUploader dir="push/project" maxFiles={1} />
+            <CommonUploader dir={uploadPaths.admin.pushProject} maxFiles={1} />
           </Form.Item>
           <Form.Item label="bundle ID" name="bundleId">
             <Input placeholder="请输入" allowClear />

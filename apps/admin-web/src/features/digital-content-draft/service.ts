@@ -23,7 +23,7 @@ export async function listDigitalContentDraft(
 ): Promise<IResponsePaginated<DigitalContentDraft>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await portalClient.get<BaseDigitalContentDraft[]>({
-    url: '/digitalContentDrafts',
+    url: '/digital-content-drafts',
     query: {
       _limit: limit,
       _offset: offset,
@@ -46,7 +46,7 @@ export async function listDigitalContentDraft(
 export async function createDigitalContentDraft(dto: CreateDigitalContentDraftDto): Promise<DigitalContentDraft> {
   try {
     const res = await portalClient.post<BaseDigitalContentDraft>({
-      url: `/digitalContentDrafts`,
+      url: `/digital-content-drafts`,
       body: dto as unknown as Record<string, unknown>,
     });
     return toDigitalContentDraft(res.data);
@@ -63,7 +63,7 @@ export async function createDigitalContentDraft(dto: CreateDigitalContentDraftDt
 export async function deleteDigitalContentDraft(id: string): Promise<void> {
   try {
     await portalClient.delete({
-      url: `/digitalContentDrafts/${id}`,
+      url: `/digital-content-drafts/${id}`,
       path: {
         digitalContentDraftId: id,
       },
@@ -86,7 +86,7 @@ export async function updateDigitalContentDraft(
 ): Promise<DigitalContentDraft> {
   try {
     const res = await portalClient.patch<BaseDigitalContentDraft>({
-      url: `/digitalContentDrafts/${id}`,
+      url: `/digital-content-drafts/${id}`,
       path: {
         digitalContentDraftId: id,
       },
@@ -106,7 +106,7 @@ export async function updateDigitalContentDraft(
  */
 export async function getDigitalContentDraft(id: string): Promise<DigitalContentDraft | undefined> {
   const res = await portalClient.get<BaseDigitalContentDraft>({
-    url: `/digitalContentDrafts/${id}`,
+    url: `/digital-content-drafts/${id}`,
     path: {
       digitalContentDraftId: id,
     },
@@ -126,7 +126,7 @@ export async function updateDigitalContentDraftStatus(
 ): Promise<DigitalContentDraft> {
   try {
     const res = await portalClient.post<BaseDigitalContentDraft>({
-      url: `/digitalContentDrafts/${id}/@updateStatus`,
+      url: `/digital-content-drafts/${id}/@updateStatus`,
       path: {
         digitalContentDraftId: id,
       },
@@ -142,7 +142,7 @@ export async function updateDigitalContentDraftStatus(
 export async function updateAssignTo(id: string, dto: AssignToDigitalContentDraftDto) {
   try {
     const res = await portalClient.post<BaseDigitalContentDraft>({
-      url: `/digitalContentDrafts/${id}/@assign`,
+      url: `/digital-content-drafts/${id}/@assign`,
       path: {
         digitalContentDraftId: id,
       },

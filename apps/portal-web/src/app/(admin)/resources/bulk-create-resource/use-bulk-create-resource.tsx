@@ -1,12 +1,13 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { useRouter } from "next/navigation";
 import pLimit from "p-limit";
 import { useRef, useState } from "react";
 
 import {
   createResourceWithBaseInfo,
-  createResourceWithLabelMerge
+  createResourceWithLabelMerge,
 } from "@/app/(admin)/resources/action";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
@@ -62,7 +63,7 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
       // 使用 tus 上传
       const uploadResult = await uploadFileWithTus({
         file: dto.file,
-        dir: "portal/resources",
+        dir: uploadPaths.portal.resources,
         hashFile: true,
       });
       const fileUrl = uploadResult.url;
@@ -70,21 +71,21 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
       // 根据是否有初始标签选择不同的创建策略
       const createResp = initialLabelId
         ? await createResourceWithLabelMerge({
-          name: dto.name,
-          url: fileUrl,
-          contentType: dto.contentType,
-          labelIds: [initialLabelId],
-          partnerId: id,
-          key: hash || undefined,
-        })
+            name: dto.name,
+            url: fileUrl,
+            contentType: dto.contentType,
+            labelIds: [initialLabelId],
+            partnerId: id,
+            key: hash || undefined,
+          })
         : await createResourceWithBaseInfo({
-          name: dto.name,
-          url: fileUrl,
-          contentType: dto.contentType,
-          labelIds: [],
-          partnerId: id,
-          key: hash || undefined,
-        });
+            name: dto.name,
+            url: fileUrl,
+            contentType: dto.contentType,
+            labelIds: [],
+            partnerId: id,
+            key: hash || undefined,
+          });
 
       if (createResp.success) {
         updateState(index, ResourceCreationState.SUCCESS);
@@ -150,13 +151,9 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
 
         if (shouldRedirectRef.current) {
           if (initialLabelId) {
-            router.push(
-              `${routes.apps.resource.byLabel.path(initialLabelId)}`,
-            );
+            router.push(`${routes.apps.resource.byLabel.path(initialLabelId)}`);
           } else {
-            router.push(
-              `${routes.apps.resource.index.path}`,
-            );
+            router.push(`${routes.apps.resource.index.path}`);
           }
         }
       }

@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { PenLine, Check, Trash2, Loader2 } from "lucide-react";
 import { useState } from "react";
 
@@ -135,7 +136,7 @@ export function DocumentEditor() {
             showToolbar={true}
             height="100%"
             className="border-border h-full rounded-lg"
-            uploadDir="document"
+            uploadDir={uploadPaths.portal.document}
           />
         </div>
       </div>

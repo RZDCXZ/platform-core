@@ -3,9 +3,11 @@
 import { t } from "@lingui/macro";
 import Image from "next/image";
 import MagicWords from "src/components/magic-words";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
 export function ApplicationDesktop() {
-  const imageUrl = "/assets/cocomate/application-desktop-zh.png";
+  const lang = useLang();
+  const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/application-desktop-en.png" : "/assets/cocomate/application-desktop-zh.png";
 
   return (
     <div className="hidden w-full bg-gradient-to-b from-[#eff9ff] to-[#fffbe0] sm:block">

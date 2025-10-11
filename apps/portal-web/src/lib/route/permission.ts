@@ -20,6 +20,7 @@ export const permissions = {
     create: "dce:create",
     delete: "dce:delete",
     shelf: "dce:shelf", // 上架
+    switch: "dce:switch",
     label: {
       view: "dce:label:view",
       create: "dce:label:create",
@@ -105,6 +106,7 @@ export const permissions = {
     edit: "dca:edit",
     create: "dca:create",
     delete: "dca:delete",
+    reset: "dca:reset",
   },
   dlm: {
     license: {
@@ -180,6 +182,24 @@ export const permissions = {
       edit: "owc:document:edit",
     },
   },
+  // 曲库
+  mm: {
+    audioTrack: {
+      view: "mm:audioTrack:view",
+      edit: "mm:audioTrack:edit",
+      create: "mm:audioTrack:create",
+      delete: "mm:audioTrack:delete",
+    },
+  },
+  // 角色活跃度看板
+  cpb: {
+    overview: {
+      view: "cpb:overview:view",
+      edit: "cpb:overview:edit",
+      create: "cpb:overview:create",
+      delete: "cpb:overview:delete",
+    },
+  },
 };
 
 // 定义权限所需的角色
@@ -211,6 +231,7 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.dce.create]: ["pt:hvv.dce:admin"],
   [permissions.dce.delete]: ["pt:hvv.dce:admin"],
   [permissions.dce.shelf]: ["pt:hvv.dce:admin"],
+  [permissions.dce.switch]: ["pt:hvv.dce:admin", "pt:hvv.dce:editor"],
   [permissions.dce.label.view]: [
     "pt:hvv.dce:admin",
     "pt:hvv.dce:editor",
@@ -319,6 +340,7 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.dca:editor",
     "pt:hvv.dca:viewer",
   ],
+  [permissions.dca.reset]: ["pt:hvv.dca:admin"],
   [permissions.dca.edit]: ["pt:hvv.dca:admin", "pt:hvv.dca:editor"],
   [permissions.dlm.license.view]: [
     "pt:hvv.dlm:admin",
@@ -424,11 +446,36 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.owc:viewer",
   ],
   [permissions.owc.support.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+
+  // 曲库
+  [permissions.mm.audioTrack.view]: [
+    "pt:hvv.mm:admin",
+    "pt:hvv.mm:editor",
+    "pt:hvv.mm:viewer",
+  ],
+  [permissions.mm.audioTrack.edit]: ["pt:hvv.mm:admin", "pt:hvv.mm:editor"],
+  [permissions.mm.audioTrack.create]: ["pt:hvv.mm:admin"],
+  [permissions.mm.audioTrack.delete]: ["pt:hvv.mm:admin"],
+  [permissions.cpb.overview.view]: [
+    "pt:hvv.cpb:admin",
+    "pt:hvv.cpb:editor",
+    "pt:hvv.cpb:viewer",
+  ],
+  [permissions.cpb.overview.edit]: ["pt:hvv.cpb:admin", "pt:hvv.cpb:editor"],
+  [permissions.cpb.overview.create]: ["pt:hvv.cpb:admin"],
+  [permissions.cpb.overview.delete]: ["pt:hvv.cpb:admin"],
 };
+//角色
+export const superAdminRoles = ["pt:hvv:admin"];
 
 // 工具函数：根据角色列表获取权限列表
 export function getPermissionsByRoles(roles: string[]): string[] {
   const permissionsSet = new Set<string>();
+
+  // 超级管理员直接拥有所有权限
+  if (roles.some((role) => superAdminRoles.includes(role))) {
+    return Object.keys(permissionRoles);
+  }
 
   for (const [permission, requiredRoles] of Object.entries(permissionRoles)) {
     if (roles.some((role) => requiredRoles.includes(role))) {
@@ -450,6 +497,13 @@ export const checkPermission = ({
   userPermissions,
   matchAll = false,
 }: PermissionCheckDto): boolean => {
+  // 如果用户是超级管理员，直接返回 true
+  if (
+    userPermissions &&
+    userPermissions.some((role) => superAdminRoles.includes(role))
+  ) {
+    return true;
+  }
   if (!requiredPermissions) {
     return false; // 如果没有要求的权限，默认不通过
   }

@@ -1,17 +1,15 @@
 "use client";
 
-import { Eye, FilePen } from "lucide-react";
-import { useCallback } from "react";
+import { Eye, FilePen, Link, TimerReset } from "lucide-react";
 import { z } from "zod";
 
-import { updateDigitalContentDraftAction } from "@/app/(admin)/dca/action";
 import { useDca } from "@/app/(admin)/dca/context";
 import {
   createColumnHelper,
   EditableCellInput,
   TableActions,
   type TableAction,
-  type UpdateFieldDto,
+  EditableCellCombobox,
 } from "@/components/data-table";
 import dayjs from "@/dayjs-config";
 import {
@@ -19,50 +17,40 @@ import {
   toDigitalContentDraftStatusText,
   toDigitalContentDraftTypeText,
 } from "@/features/digital-content-draft";
-import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
 const editDigitalContentDraftSchema = z.object({
   title: z.string().min(1, "请输入数字内容名称"),
+  tags: z.array(z.string()),
 });
 
 const columnHelper = createColumnHelper<DigitalContentDraft>();
 
-export const useDcaColumns = () => {
+export const useDcaColumns = (canReset?: boolean) => {
   const {
-    digitalContentDrafts,
     showAssignTo,
+    showResetStatusConfirm,
     setSelectedDraft,
     setEditingDraft,
+    handleUpdate,
+    tagOptions,
+    handleCopyLink,
   } = useDca();
-  const toaster = useToast();
-
-  const handleUpdateDigitalContentDraft = useCallback(
-    async ({ rowIndex, columnId, value }: UpdateFieldDto) => {
-      const digitalContentDraft = digitalContentDrafts[rowIndex];
-      try {
-        await updateDigitalContentDraftAction(digitalContentDraft.id, {
-          [columnId]: value,
-        });
-        toaster.success("数字内容已成功更新");
-      } catch (error) {
-        toaster.error("更新数字内容失败");
-      }
-    },
-    [digitalContentDrafts, toaster],
-  );
 
   const baseColumns = [
     columnHelper.accessor("title", {
       header: "数字内容名称",
       maxSize: 480,
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="title"
           rowIndex={row.index}
           schema={editDigitalContentDraftSchema.shape.title}
           table={table}
-          updateField={handleUpdateDigitalContentDraft}
+          updateField={({ columnId, value }) =>
+            handleUpdate(row.original.id, columnId, value)
+          }
           value={cell.getValue() || ""}
           editorProps={{
             classNames: {
@@ -75,6 +63,54 @@ export const useDcaColumns = () => {
     columnHelper.accessor("audioTrackMetadata.title", {
       header: "文件名称",
       maxSize: 480,
+    }),
+    columnHelper.accessor("tags", {
+      id: "tags",
+      header: "标签",
+      size: 400,
+      meta: { inlineEditing: true },
+      cell: ({ row, table }) => (
+        <EditableCellCombobox
+          columnId="tags"
+          editorProps={{
+            options: tagOptions,
+            classNames: "w-full",
+            multiple: true,
+            placeholder: "请选择或创建标签",
+            searchAble: true,
+            createAble: true,
+            onCreateOption: async (inputValue) => {
+              const value = inputValue.trim();
+              if (!value)
+                return null as unknown as {
+                  value: string;
+                  label: string;
+                };
+              // 如果不存在则添加到选项
+              const exists = tagOptions.some(
+                (opt: { value: string; label: string }) => opt.value === value,
+              );
+              if (!exists) {
+                tagOptions.push({ value, label: value });
+              }
+              return { value, label: value };
+            },
+          }}
+          dataFieldName="tags"
+          rowIndex={row.index}
+          schema={editDigitalContentDraftSchema.shape.tags}
+          table={table}
+          updateField={({ columnId, value }) =>
+            handleUpdate(row.original.id, columnId, value)
+          }
+          value={row.original.tags || []}
+          valueTransformForTable={(value: unknown) =>
+            Array.isArray(value)
+              ? (value as string[])
+              : (value as string[] | null)
+          }
+        />
+      ),
     }),
     columnHelper.accessor("audioTrackMetadata.author", {
       header: "作者",
@@ -129,6 +165,8 @@ export const useDcaColumns = () => {
       id: "actions",
       header: "操作",
       cell: ({ row }) => {
+        const status = row.original.status;
+
         const actions: TableAction<DigitalContentDraft>[] = [
           {
             type: "button",
@@ -145,6 +183,28 @@ export const useDcaColumns = () => {
           },
         ];
 
+        if (canReset && status === "STORED") {
+          actions.push({
+            type: "button",
+            label: "重置状态",
+            icon: TimerReset,
+            permissions: [permissions.dca.reset],
+            handler: (digitalContentDraft: DigitalContentDraft) =>
+              showResetStatusConfirm(digitalContentDraft),
+          });
+        }
+
+        if (status==="STORED") {
+          actions.push({
+            type: "button",
+            label: "复制链接",
+            icon: Link,
+            permissions: [permissions.dca.view],
+            handler: (digitalContentDraft: DigitalContentDraft) => {
+              handleCopyLink(digitalContentDraft?.audioTrack?.url);
+            }
+          });
+        }
         return <TableActions actions={actions} data={row.original} />;
       },
     }),

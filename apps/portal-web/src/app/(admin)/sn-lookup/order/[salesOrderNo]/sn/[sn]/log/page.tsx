@@ -7,7 +7,6 @@ import { toLogQuery } from "@/app/(admin)/sn-lookup/helper";
 import { LogProvider } from "@/app/(admin)/sn-lookup/use-log";
 import { PageTitle } from "@/components/page-title";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { settings } from "@/config";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
@@ -27,7 +26,7 @@ async function SnLogPage(props: {
   const { data: { deviceLogs, localDateTime } = { deviceLogs: [] } } =
     await listLogsAction({
       ...toLogQuery(searchParams, {
-        gearId: gearId
+        gearId: gearId,
       }),
       sn: params.sn,
     });
@@ -81,7 +80,6 @@ async function SnLogPage(props: {
         </Tabs>
 
         <LogProvider
-          adminWebEndpoint={settings.adminWeb.endpoint}
           gearId={gearId}
           localDateTime={localDateTime}
           deviceLogs={deviceLogs}

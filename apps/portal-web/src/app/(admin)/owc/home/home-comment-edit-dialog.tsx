@@ -1,4 +1,5 @@
 "use client";
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Check, X } from "lucide-react";
 
 import { FormControlledCheckbox } from "@/components/forms/checkbox/form-checkbox";
@@ -64,7 +65,7 @@ export function HomeEditCommentDialog() {
                   label="图片（非必填）"
                   accept="image/*"
                   control={control}
-                  dir="home-page/comments"
+                  dir={uploadPaths.portal.comments}
                   defaultFiles={
                     currentEditComment && currentEditComment.imageUrl
                       ? [currentEditComment.imageUrl]

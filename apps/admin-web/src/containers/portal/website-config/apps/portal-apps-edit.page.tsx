@@ -1,4 +1,5 @@
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Form, Input, message, Popconfirm, Select, Table, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -119,7 +120,7 @@ const PortalAppsEditPage = () => {
         >
           <MultiSourceUploader
             maxFiles={1}
-            dir="portal/portal-website-config"
+            dir={uploadPaths.admin.settings}
             fileType="image"
             style={{ width: 30, height: 30 }}
             listType="picture-card"

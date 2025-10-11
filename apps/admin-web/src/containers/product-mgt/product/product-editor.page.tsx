@@ -1,4 +1,5 @@
 import { CreateProductDto } from '@haivivi/pms-sdk-ts';
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, ColorPicker, Form, Input, InputNumber, message, Space, Spin } from 'antd';
 import { Color } from 'antd/es/color-picker';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -125,7 +126,7 @@ const ProductEditorPage = () => {
           </Form.Item>
 
           <Form.Item label="产品图片" name="picture">
-            <CommonUploader dir="product" maxFiles={1} />
+            <CommonUploader dir={uploadPaths.admin.product} maxFiles={1} />
           </Form.Item>
           <Form.Item label="主题颜色" name="themeCssColor">
             <ColorPicker
@@ -150,12 +151,12 @@ const ProductEditorPage = () => {
               min={1}
             />
           </Form.Item>
-          <MediaAssetsUploader label="聚焦图标" fieldName={['media', 'focusIcon']} form={form} />
-          <MediaAssetsUploader label="图标" fieldName={['media', 'icon']} form={form} />
-          <MediaAssetsUploader label="灰色图标" fieldName={['media', 'greyIcon']} form={form} />
-          <MediaAssetsUploader label="正面" fieldName={['media', 'portrait']} form={form} />
-          <MediaAssetsUploader label="45°角" fieldName={['media', 'portraitAlt']} form={form} />
-          <MediaAssetsUploader label="配对" fieldName={['media', 'pairing']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.admin.product} label="聚焦图标" fieldName={['media', 'focusIcon']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.admin.product} label="图标" fieldName={['media', 'icon']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.admin.product} label="灰色图标" fieldName={['media', 'greyIcon']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.admin.product} label="正面" fieldName={['media', 'portrait']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.admin.product} label="45°角" fieldName={['media', 'portraitAlt']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.admin.product} label="配对" fieldName={['media', 'pairing']} form={form} />
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>

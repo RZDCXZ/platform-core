@@ -1,7 +1,7 @@
 "use client";
 
 import { type Table } from "@tanstack/react-table";
-import { Plus, Tag } from "lucide-react";
+import { Plus, Repeat, Tag } from "lucide-react";
 import { useState } from "react";
 
 import { LabelManageDialog } from "@/app/(admin)/dce/components/label";
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { type ChatTopic } from "@/features/chat-topics";
 import { permissions } from "@/lib/route";
 
+import { ChatTopicSwitchTunedLLM } from "./chat-topic-switch-tunedllm";
 import { ChatTopicTab } from "./chat-topic-tab";
 import { CreateChatTopicModal } from "./create-chat-topic";
 
@@ -23,6 +24,7 @@ export function ChatTopicTableToolbar({
 }: ChatTopicTableToolbarProps) {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showLabelDialog, setShowLabelDialog] = useState(false);
+  const [showSwitchDrawer, setShowSwitchDrawer] = useState(false);
 
   return (
     <div className="bg-card border-border-table flex flex-none flex-col border-b-[0.5px]">
@@ -51,6 +53,18 @@ export function ChatTopicTableToolbar({
             管理label
           </Button>
         </PermissionGuard>
+        <PermissionGuard requiredPermissions={[permissions.dce.switch]}>
+          <Button
+            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            onClick={() => {
+              setShowSwitchDrawer(true);
+            }}
+            variant="outline"
+          >
+            <Repeat size={16} />
+            切换模型
+          </Button>
+        </PermissionGuard>
         <div className="ml-auto">{pagination}</div>
       </div>
 
@@ -64,6 +78,11 @@ export function ChatTopicTableToolbar({
       <LabelManageDialog
         open={showLabelDialog}
         onOpenChange={setShowLabelDialog}
+      />
+
+      <ChatTopicSwitchTunedLLM
+        open={showSwitchDrawer}
+        onOpenChange={setShowSwitchDrawer}
       />
     </div>
   );

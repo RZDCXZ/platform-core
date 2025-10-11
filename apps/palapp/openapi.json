@@ -1,5 +1,5 @@
 {
-  "hash": "065aa2f9426806236f5fa03ece0d3a4136421b81d89ce01188774389009622a1",
+  "hash": "25f25b7058009fd30783949f6cf9d1e22bad5b585ac080c54a25c655d88becbc",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -9986,6 +9986,92 @@
           "NOT_JOINED"
         ]
       },
+      "MemberRole": {
+        "type": "string",
+        "description": "成员角色，默认为 MEMBER",
+        "default": "MEMBER",
+        "enum": [
+          "OWNER",
+          "MEMBER"
+        ]
+      },
+      "PalAppPodMemberWithoutPodDoc": {
+        "type": "object",
+        "properties": {
+          "alias": {
+            "type": "string",
+            "description": "成员别名"
+          },
+          "joinAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "接收时间"
+          },
+          "rejectAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "拒绝时间"
+          },
+          "userStatus": {
+            "$ref": "#/components/schemas/ApprovalStatus"
+          },
+          "podStatus": {
+            "$ref": "#/components/schemas/ApprovalStatus"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MemberStatus"
+          },
+          "role": {
+            "$ref": "#/components/schemas/MemberRole"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "virtualDevice": {
+            "description": "成员虚拟设备",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppVirtualDevice"
+              }
+            ]
+          },
+          "inviter": {
+            "description": "邀请人虚拟设备",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppVirtualDevice"
+              }
+            ]
+          }
+        },
+        "required": [
+          "userStatus",
+          "podStatus",
+          "status",
+          "role",
+          "id",
+          "virtualDevice"
+        ]
+      },
       "PalAppPod": {
         "type": "object",
         "properties": {
@@ -10014,29 +10100,13 @@
               "type": "string"
             }
           },
-          "userStatus": {
-            "$ref": "#/components/schemas/ApprovalStatus"
-          },
-          "podStatus": {
-            "$ref": "#/components/schemas/ApprovalStatus"
-          },
-          "status": {
-            "$ref": "#/components/schemas/MemberStatus"
-          },
-          "joinAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "接收时间"
-          },
-          "rejectAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "拒绝时间"
-          },
-          "sendAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "发送时间"
+          "me": {
+            "description": "当前成员信息",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppPodMemberWithoutPodDoc"
+              }
+            ]
           },
           "type": {
             "$ref": "#/components/schemas/PodType"
@@ -10084,9 +10154,7 @@
           "digitalId",
           "title",
           "memberCount",
-          "userStatus",
-          "podStatus",
-          "status",
+          "me",
           "type",
           "id",
           "owner",
@@ -10100,15 +10168,6 @@
           "INVITED",
           "REQUESTED",
           "PENDING"
-        ]
-      },
-      "MemberRole": {
-        "type": "string",
-        "description": "成员角色，默认为 MEMBER",
-        "default": "MEMBER",
-        "enum": [
-          "OWNER",
-          "MEMBER"
         ]
       },
       "PalAppPodMember": {

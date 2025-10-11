@@ -155,11 +155,11 @@ msgstr "其他登录方式"
 msgid "Others"
 msgstr "其他"
 
-#: src/app/[lang]/(www)/privacy-policy/page.tsx:23
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:25
 msgid "Privacy Policy Page Description"
 msgstr "隐私政策 - Haivivi 跃然创新"
 
-#: src/app/[lang]/(www)/privacy-policy/page.tsx:22
+#: src/app/[lang]/(www)/privacy-policy/page.tsx:24
 msgid "Privacy Policy Page Title"
 msgstr "隐私政策 - Haivivi 跃然创新"
 
@@ -535,11 +535,11 @@ msgstr "叔叔"
 msgid "user"
 msgstr "用户"
 
-#: src/app/[lang]/(www)/user-agreement/page.tsx:22
+#: src/app/[lang]/(www)/user-agreement/page.tsx:25
 msgid "User Agreement Page Description"
 msgstr "用户协议 - Haivivi 跃然创新"
 
-#: src/app/[lang]/(www)/user-agreement/page.tsx:21
+#: src/app/[lang]/(www)/user-agreement/page.tsx:24
 msgid "User Agreement Page Title"
 msgstr "用户协议 - Haivivi 跃然创新"
 

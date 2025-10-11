@@ -112,17 +112,15 @@ export function EditableCellTimeRangePicker({
   };
 
   // 处理失焦事件，只有当焦点完全离开组件时才提交
-  const handleBlur = () => {
-    // 使用 setTimeout 确保新的 activeElement 已经设置
-    setTimeout(() => {
-      const container = containerRef.current;
-      const activeElement = document.activeElement;
+  const handleBlur = (e: React.FocusEvent) => {
+    // 使用 relatedTarget 检查焦点转移的目标
+    const container = containerRef.current;
+    const focusTarget = e.relatedTarget as Element | null;
 
-      // 检查焦点是否仍在组件内部
-      if (container && !container.contains(activeElement)) {
-        handleSubmit();
-      }
-    }, 0);
+    // 检查焦点是否仍在组件内部
+    if (container && (!focusTarget || !container.contains(focusTarget))) {
+      handleSubmit();
+    }
   };
 
   return (

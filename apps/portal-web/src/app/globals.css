@@ -44,7 +44,7 @@
 
   --color-border: var(--border);
   --color-separator: var(--separator);
-  
+
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-placeholder: var(--placeholder);
@@ -54,6 +54,9 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-disable: var(--chart-disable);
 
   --color-error: var(--error);
   --color-success: var(--success);
@@ -139,11 +142,14 @@
   --input: hsla(210, 14%, 14%, 0.2);
   --input-foreground: hsla(210, 14%, 14%, 1);
   --ring: hsl(0 0% 3.9%);
-  --chart-1: hsl(12 76% 61%);
-  --chart-2: hsl(173 58% 39%);
-  --chart-3: hsl(197 37% 24%);
-  --chart-4: hsl(43 74% 66%);
-  --chart-5: hsl(27 87% 67%);
+  --chart-1: hsl(229, 43%, 55%);
+  --chart-2: hsl(98, 44%, 65%);
+  --chart-3: hsl(41, 86%, 68%);
+  --chart-4: hsl(2, 61%, 65%);
+  --chart-5: hsl(201, 54%, 69%);
+  --chart-6: hsl(145, 29%, 49%);
+  --chart-7: hsl(18, 80%, 65%);
+  --chart-disable: hsl(0, 0%, 80%);
   --radius: 0.25rem;
   --error: hsla(339, 90%, 51%, 1);
   --success: hsla(146, 95%, 34%, 1);
@@ -185,11 +191,14 @@
   --separator: hsla(0, 0%, 87%, 0.05);
   --input: hsl(0 0% 14.9%);
   --ring: hsl(0 0% 83.1%);
-  --chart-1: hsl(220 70% 50%);
-  --chart-2: hsl(160 60% 45%);
-  --chart-3: hsl(30 80% 55%);
-  --chart-4: hsl(280 65% 60%);
-  --chart-5: hsl(340 75% 55%);
+  --chart-1: hsl(229, 43%, 55%);
+  --chart-2: hsl(98, 44%, 65%);
+  --chart-3: hsl(41, 86%, 68%);
+  --chart-4: hsl(2, 61%, 65%);
+  --chart-5: hsl(201, 54%, 69%);
+  --chart-6: hsl(145, 29%, 49%);
+  --chart-7: hsl(18, 80%, 65%);
+  --chart-disable: hsl(0, 0%, 80%);
   --error: hsl(330 90% 51%);
   --success: hsl(146 95% 34%);
   --warning: hsl(48 85% 52%);
@@ -202,7 +211,7 @@
   --sidebar-border: hsl(240 3.7% 15.9%);
   --sidebar-ring: hsl(217.2 91.2% 59.8%);
   --sidebar: hsl(240 5.9% 10%);
-  --placeholder:hsla(30, 14%, 86%, 0.4);
+  --placeholder: hsla(30, 14%, 86%, 0.4);
   --wavesurfer-region: hsla(198, 77%, 83%, 0.6);
   --wavesurfer-region-handle: hsla(198, 90%, 90%, 1);
 }

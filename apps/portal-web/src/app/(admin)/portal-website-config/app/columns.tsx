@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Trash2 } from "lucide-react";
 
 import {
@@ -18,12 +19,8 @@ import { portalAppEditSchema } from "./schema";
 import { useEditPortalAppList } from "./use-edit-app";
 const columnHelper = createColumnHelper<PortalApp>();
 export const usePortalAppEditColumns = () => {
-  const {
-    handleUpdateField,
-    canEdit,
-    showAppInfo,
-    showDeleteConfirmation
-  } = useEditPortalAppList();
+  const { handleUpdateField, canEdit, showAppInfo, showDeleteConfirmation } =
+    useEditPortalAppList();
 
   return [
     columnHelper.accessor("name", {
@@ -31,6 +28,7 @@ export const usePortalAppEditColumns = () => {
       maxSize: 480,
       meta: {
         fixed: "left",
+        inlineEditing: true,
       },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
@@ -61,7 +59,7 @@ export const usePortalAppEditColumns = () => {
             defaultFiles: getValue() ? [getValue()] : [],
             multiple: false,
             maxFiles: 1,
-            dir: "portal/settings",
+            dir: uploadPaths.portal.settings,
           }}
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.icon}
@@ -78,6 +76,7 @@ export const usePortalAppEditColumns = () => {
     columnHelper.accessor("appId", {
       header: "APP ID",
       maxSize: 480,
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="appId"
@@ -97,6 +96,7 @@ export const usePortalAppEditColumns = () => {
     columnHelper.accessor("notes", {
       header: "备注",
       maxSize: 480,
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="notes"
@@ -116,6 +116,7 @@ export const usePortalAppEditColumns = () => {
     columnHelper.accessor("runParams", {
       header: "APP Run Params",
       maxSize: 480,
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="runParams"
@@ -134,6 +135,7 @@ export const usePortalAppEditColumns = () => {
     }),
     columnHelper.accessor("appPermId", {
       header: "APP Permission ID",
+      meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="appPermId"
@@ -187,4 +189,3 @@ export const usePortalAppEditColumns = () => {
     }),
   ];
 };
-

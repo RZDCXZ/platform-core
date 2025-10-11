@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Check, Loader2, X } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -24,11 +25,8 @@ import { portalAppEditSchema, PortalAppEditSchemaType } from "./schema";
 import { useEditPortalAppList } from "./use-edit-app";
 
 export function CreateAppModal() {
-  const {
-    showCreateModal,
-    setShowCreateModal,
-    appList
-  } = useEditPortalAppList();
+  const { showCreateModal, setShowCreateModal, appList } =
+    useEditPortalAppList();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const toaster = useToast();
 
@@ -72,7 +70,6 @@ export function CreateAppModal() {
     });
   };
   return (
-
     <Dialog
       open={showCreateModal}
       onOpenChange={(open) => {
@@ -87,14 +84,14 @@ export function CreateAppModal() {
           <DialogTitle className="text-sm font-normal">新增APP</DialogTitle>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={handleCreatePortalApp} className="contents" >
-            <DialogBody className="p-0" >
+          <form onSubmit={handleCreatePortalApp} className="contents">
+            <DialogBody className="p-0">
               <div className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
                 <FormUploadWithResource
                   accept="image/*"
                   allowedResourceTypes={["image"]}
                   control={form.control}
-                  dir="portal/settings"
+                  dir={uploadPaths.portal.settings}
                   listType="media"
                   mode="media"
                   name="icon"

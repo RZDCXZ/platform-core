@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Eye, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
@@ -58,7 +59,14 @@ export const useCharacterColumns = () => {
         header: "角色名称",
         meta: {
           fixed: "left",
-          tabs: ["base-info", "tech-info", "trigger-info", "figurine-info", "config-info"],
+          tabs: [
+            "base-info",
+            "tech-info",
+            "trigger-info",
+            "figurine-info",
+            "config-info",
+          ],
+          inlineEditing: true,
         },
         maxSize: 480,
         cell: ({ cell, row, table }) => (
@@ -150,7 +158,7 @@ export const useCharacterColumns = () => {
 
                 return (
                   <MediaAssetsEditCell
-                    dir="portal/character"
+                    dir={uploadPaths.portal.character}
                     mediaAssets={mediaAssets}
                     id={row.original.id}
                     row={row}
@@ -209,7 +217,7 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("type", {
         id: "type",
         header: "角色类型",
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="type"
@@ -231,7 +239,7 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("gender", {
         id: "gender",
         header: "角色性别",
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="gender"
@@ -254,7 +262,7 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("age", {
         id: "age",
         header: "角色年龄",
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
@@ -278,7 +286,7 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("genderString", {
         id: "gender-string",
         header: "自定义性别",
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         maxSize: 120,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
@@ -302,7 +310,7 @@ export const useCharacterColumns = () => {
         id: "age-string",
         header: "自定义年龄",
         maxSize: 120,
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="ageString"
@@ -325,7 +333,7 @@ export const useCharacterColumns = () => {
         id: "labels",
         header: "Label",
         size: 400,
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="labelIds"
@@ -380,7 +388,7 @@ export const useCharacterColumns = () => {
         id: "keywords",
         header: "搜索关键字",
         maxSize: 480,
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="keywords"
@@ -404,7 +412,7 @@ export const useCharacterColumns = () => {
         header: "角色标签",
         minSize: 400,
         maxSize: 400,
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="tagIds"
@@ -504,7 +512,7 @@ export const useCharacterColumns = () => {
         header: "声音资源",
         minSize: 400,
         maxSize: 400,
-        meta: { tabs: ["tech-info"] },
+        meta: { tabs: ["tech-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="voiceId"
@@ -564,7 +572,7 @@ export const useCharacterColumns = () => {
         header: "预训练大模型",
         minSize: 400,
         maxSize: 400,
-        meta: { tabs: ["tech-info"] },
+        meta: { tabs: ["tech-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="tunedLLMId"
@@ -588,6 +596,35 @@ export const useCharacterColumns = () => {
           />
         ),
       }),
+      columnHelper.accessor("tunedLLMIdBackup.name", {
+        id: "tuned-llm-backup",
+        header: "备用模型",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["tech-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="tunedLLMIdBackupId"
+            dataFieldName="tunedLLMIdBackup"
+            editorProps={{
+              options: tunedLlmOptions,
+              allowClear: true,
+              classNames: "w-full text-sm",
+              searchAble: true,
+            }}
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.tunedLLMIdBackupId}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacter(row.original.id, columnId, value)
+            }
+            valueTransformForTable={(value: unknown) =>
+              value ? { id: value } : null
+            }
+            value={row.original.tunedLLMIdBackup?.id}
+          />
+        ),
+      }),
       columnHelper.accessor("triggerCount", {
         id: "trigger-count",
         header: "触发器总数",
@@ -605,7 +642,7 @@ export const useCharacterColumns = () => {
         header: "已上架于 APP",
         minSize: 400,
         maxSize: 400,
-        meta: { tabs: ["config-info"] },
+        meta: { tabs: ["config-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="shelfToScopes"
@@ -627,7 +664,7 @@ export const useCharacterColumns = () => {
                 value,
               )
             }
-            value={row.original.shelfToScopes.map(item => item.value) || []}
+            value={row.original.shelfToScopes.map((item) => item.value) || []}
             valueTransformForTable={(val: unknown) => {
               if (Array.isArray(val)) {
                 return val.map((val: unknown) => ({
@@ -645,7 +682,7 @@ export const useCharacterColumns = () => {
         header: "已上架于设备系列",
         minSize: 400,
         maxSize: 400,
-        meta: { tabs: ["config-info"] },
+        meta: { tabs: ["config-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="shelfToDeviceSeries"
@@ -668,7 +705,7 @@ export const useCharacterColumns = () => {
               )
             }
             value={
-              row.original.shelfToDeviceSeries.map(item => item.value) || []
+              row.original.shelfToDeviceSeries.map((item) => item.value) || []
             }
             valueTransformForTable={(val: unknown) => {
               if (Array.isArray(val)) {
@@ -687,7 +724,7 @@ export const useCharacterColumns = () => {
         header: "已配置声音",
         minSize: 400,
         maxSize: 400,
-        meta: { tabs: ["config-info"] },
+        meta: { tabs: ["config-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="shelfByVoices"
@@ -709,7 +746,7 @@ export const useCharacterColumns = () => {
                 value,
               )
             }
-            value={row.original.shelfByVoices.map(item => item.value) || []}
+            value={row.original.shelfByVoices.map((item) => item.value) || []}
             valueTransformForTable={(val: unknown) => {
               if (Array.isArray(val)) {
                 return val.map((val: unknown) => ({
@@ -726,7 +763,7 @@ export const useCharacterColumns = () => {
         header: "已配置聊天主题",
         minSize: 400,
         maxSize: 400,
-        meta: { tabs: ["config-info"] },
+        meta: { tabs: ["config-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="shelfByChatTopics"
@@ -748,7 +785,9 @@ export const useCharacterColumns = () => {
                 value,
               )
             }
-            value={row.original.shelfByChatTopics.map(item => item.value) || []}
+            value={
+              row.original.shelfByChatTopics.map((item) => item.value) || []
+            }
             valueTransformForTable={(val: unknown) => {
               if (Array.isArray(val)) {
                 return val.map((val: unknown) => ({

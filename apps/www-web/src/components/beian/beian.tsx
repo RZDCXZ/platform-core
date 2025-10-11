@@ -14,17 +14,17 @@ export function Beian() {
   return (
     <>
       {host ? (
-        <>
+        <div className="mt-2 flex justify-start text-xs leading-normal">
           <a
-            className="mt-6 flex justify-start hover:text-white!"
+            className="hover:text-white!"
             href="https://beian.miit.gov.cn/"
             rel="noopener"
             target="_blank"
           >
             粤ICP备2024162626号-2
           </a>
-          <div className="ml-2">跃然创新官网</div>
-        </>
+          <span className="ml-2">跃然创新官网</span>
+        </div>
       ) : null}
     </>
   );

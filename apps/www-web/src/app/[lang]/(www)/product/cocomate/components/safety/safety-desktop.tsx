@@ -3,9 +3,11 @@
 import { t } from "@lingui/macro";
 import Image from "next/image";
 import MagicWords from "src/components/magic-words";
+import { LANGUAGES, useLang } from "src/lib/i18n";
 
 export function SafetyDesktop() {
-  const imageUrl = "/assets/cocomate/safety-desktop-zh.png";
+  const lang = useLang();
+  const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/safety-desktop-en.png" : "/assets/cocomate/safety-desktop-zh.png";
 
   return (
     <div className="mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center py-[min(6.25vw,120px)] sm:flex">

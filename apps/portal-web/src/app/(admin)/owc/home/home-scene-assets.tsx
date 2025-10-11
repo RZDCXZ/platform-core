@@ -1,3 +1,4 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import clsx from "clsx";
 import React from "react";
 import { ControllerProps } from "react-hook-form";
@@ -46,7 +47,7 @@ const ImageUploadGroup: React.FC<{
                   control={control}
                   accept="image/*"
                   mode="media"
-                  dir="home"
+                  dir={uploadPaths.portal.home}
                   listType="media"
                   maxFiles={1}
                   uploadInputClassName={uploadClasses}

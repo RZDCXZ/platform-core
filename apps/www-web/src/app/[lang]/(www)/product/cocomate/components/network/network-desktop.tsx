@@ -11,7 +11,7 @@ import { NetworkAnimation } from "./network-animation";
 
 export function NetworkDesktop() {
   const lang = useLang();
-  const imageUrl = "/assets/cocomate/network-desktop-zh.png";
+  const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/network-desktop-en.png" : "/assets/cocomate/network-desktop-zh.png";
   const { setIsShow, isShow } = useShopDialog();
   return (
     <div className="mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center py-[min(6.25vw,120px)] sm:flex">
@@ -75,6 +75,7 @@ export function NetworkDesktop() {
 
       <div className="mt-[min(3.49vw,67px)] text-center text-[min(0.63vw,12px)] font-normal leading-normal text-[#989898]">
         {t`*CocoMate 内置 4G SIM 卡，仅支持中国大陆地区 4G 信号（不含香港、澳门、台湾）。`}
+        {lang === LANGUAGES.EN && <br />}
         {t`移动数据网络使用，需根据当地运营商网络和业务部署情况确定是否支持。`}
       </div>
     </div>

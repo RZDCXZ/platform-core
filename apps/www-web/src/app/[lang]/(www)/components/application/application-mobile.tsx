@@ -9,7 +9,7 @@ import MagicWords from "src/components/magic-words";
 
 export function ApplicationMobile() {
   const { lang } = useParams();
-  const imageUrl = "/assets/application/application-mobile-zh.png";
+  const imageUrl = `/assets/application/application-mobile-${lang}.png`;
 
   return (
     <div className="bg-linear-to-b flex w-full flex-col items-center justify-center from-[#F8E892] to-[#FFF] pb-[min(20.93vw,90px)] pt-[min(14.88vw,64px)] sm:hidden">
@@ -18,7 +18,7 @@ export function ApplicationMobile() {
           delay={0.05}
           fontSize={1}
           fromColor="black"
-          fontFamily="Noto Sans SC"
+         fontFamily="Noto Sans SC"
           lineHeight={40 / 30}
           unit="em"
           text={t`Haivivi Pal APP`}

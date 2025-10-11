@@ -1,6 +1,6 @@
 "use client";
 
-import { isArray, trim } from "lodash";
+import { isArray } from "lodash";
 import { useRouter, useSearchParams } from "next/navigation";
 import { parse } from "qs";
 import { useEffect, useMemo, useState } from "react";
@@ -24,7 +24,6 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 interface HookProp {
   gearId?: string;
   userId?: string;
-  adminWebEndpoint: string;
   deviceLogs: DeviceLog[];
   localDateTime?: string;
 }
@@ -44,20 +43,13 @@ function generateLogQueryString(
   return queryString;
 }
 
-const useHook = ({
-  gearId,
-  userId,
-  adminWebEndpoint,
-  deviceLogs,
-  localDateTime,
-}: HookProp) => {
+const useHook = ({ gearId, userId, deviceLogs, localDateTime }: HookProp) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [sorting, setSorting] = useState<SortingState>(SORTING_DESC);
   const [selectedTypes, setSelectedTypes] = useState<DeviceLogType[]>([]);
   const [currentTime, setCurrentTime] = useState<Date | null>(null);
   const [datetimeStack, setDatetimeStack] = useState<Dayjs[]>([]);
-  const [timeParams, setTimeParams] = useState<Record<string, string>>({});
   const [hasNextPage, setHasNextPage] = useState(false);
   const [pageSize, setPageSize] = useState(PAGE_SIZE);
   const [pageIndex, setPageIndex] = useState(0);
@@ -75,16 +67,7 @@ const useHook = ({
   useEffect(() => {
     setHasNextPage(deviceLogs.length > pageSize);
     localDateTime && setCurrentTime(dayjs(localDateTime).toDate());
-
-    let timeQuery = {};
-    if (localDateTime) {
-      const isDesc = sorting[0]?.desc ?? true;
-      timeQuery = isDesc
-        ? { createAt_lt: dayjs(localDateTime).toDate() }
-        : { createAt_gt: dayjs(localDateTime).toDate() };
-      setTimeParams(timeQuery);
-    }
-  }, [localDateTime, deviceLogs, pageSize, sorting]);
+  }, [localDateTime, deviceLogs, pageSize]);
 
   useEffect(() => {
     const {
@@ -195,37 +178,6 @@ const useHook = ({
     setPageIndex((prev) => Math.max(prev - 1, 0));
   };
 
-  const generateLogUrl = () => {
-    const baseUrl = `${trim(adminWebEndpoint, "/")}/pal/logs/device-log-timeline`;
-    const params: Record<string, string | string[]> = {};
-
-    // 添加排序参数
-    const sortParam = sortingStateToString(sorting);
-    if (sortParam) {
-      params._sort = sortParam;
-    }
-
-    // 添加设备ID参数
-    if (gearId) {
-      params.gearIds = gearId;
-    }
-
-    // 添加用户参数
-    if (userId) {
-      params.userIds = userId;
-    }
-
-    // 添加类型参数
-    if (selectedTypes.length > 0) {
-      params.types = selectedTypes;
-    }
-
-    return `${baseUrl}?${generateQueryString({
-      ...params,
-      ...timeParams,
-    })}`;
-  };
-
   // 为接下来配置 pageSize 做准备
   const handlePageChange = (_: number, size: number) => {
     setPageSize(size);
@@ -254,7 +206,6 @@ const useHook = ({
     pageIndex,
     onNextPage,
     onPrevPage,
-    generateLogUrl,
     control,
     handlePageChange,
   };

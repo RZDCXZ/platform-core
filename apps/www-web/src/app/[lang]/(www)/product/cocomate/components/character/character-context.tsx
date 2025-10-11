@@ -63,12 +63,11 @@ export function CharacterContextProvider({ children }: CharacterContextProps) {
       setSelectedIndex(emblaApi.selectedScrollSnap());
     });
     emblaApi.on("scroll", (e) => {
-      timeRef.current = Date.now();
       const progress = Number(e.scrollProgress().toFixed(3));
       setScrollProgress(progress);
     });
     const interval = setInterval(() => {
-      if (timeRef.current && Date.now() - timeRef.current > 10000) {
+      if (timeRef.current && Date.now() - timeRef.current > 5000) {
         handleClickNext();
       }
     }, 100);

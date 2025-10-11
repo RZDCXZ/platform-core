@@ -12,8 +12,9 @@ import { DcaDetailDrawer } from "./dca-detail-drawer";
 import { useDcaColumns } from "./dca-table-columns";
 import { DcaTableToolbar } from "./dca-table-toolbar";
 import { DcaUpdateAnnotation } from "./dca-update-annotation";
+import { ResetStatusDialog } from "./reset-status-dialog";
 
-export function DcaTable() {
+export function DcaTable({ canReset = false }: { canReset?: boolean }) {
   const { hasPermission } = usePermission({
     requiredPermissions: [permissions.dca.edit],
   });
@@ -22,13 +23,18 @@ export function DcaTable() {
     digitalContentDrafts,
     handlePageChange,
     handleSortChange,
+    toBeResetStatusDraft,
+    setToBeResetStatusDraft,
     pageIndex,
     pageSize,
     sorting,
     total,
   } = useDca();
 
-  const columns = useDcaColumns();
+  const columns = useDcaColumns(canReset);
+  const toolbars = (props: { pagination?: React.ReactNode }) => (
+    <DcaTableToolbar {...props} canReset={canReset} />
+  );
 
   return (
     <>
@@ -47,7 +53,7 @@ export function DcaTable() {
               total={total}
               context={{ disableEdit: !hasPermission }}
               showPagination={false}
-              toolbarComponent={DcaTableToolbar}
+              toolbarComponent={toolbars}
             />
           </div>
         </CardContent>
@@ -55,6 +61,10 @@ export function DcaTable() {
       <DcaDetailDrawer />
       <BatchAssignDialog />
       <DcaUpdateAnnotation />
+      <ResetStatusDialog
+        digitalContentDraft={toBeResetStatusDraft}
+        onClose={() => setToBeResetStatusDraft(undefined)}
+      />
     </>
   );
 }

@@ -1,5 +1,5 @@
 {
-  "hash": "41625b3ebd2d695e8e9ec494f2e63cf7e482182e7d49b143ef5063a4493e8cea",
+  "hash": "ce965f51efc323f17e6d3c81555ca4daf3cccac210056c9c2caf67cb9be59140",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -3978,6 +3978,15 @@
             }
           },
           {
+            "name": "tunedLLMName_like",
+            "required": false,
+            "in": "query",
+            "description": "模型名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "displayOrder_gt",
             "required": false,
             "in": "query",
@@ -4081,6 +4090,7 @@
             "in": "query",
             "description": "备用预训练模型Id",
             "schema": {
+              "nullable": true,
               "type": "string"
             }
           },
@@ -7222,6 +7232,15 @@
             }
           },
           {
+            "name": "tunedLLMName_like",
+            "required": false,
+            "in": "query",
+            "description": "模型名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "tunedLLMId",
             "required": false,
             "in": "query",
@@ -7236,6 +7255,7 @@
             "in": "query",
             "description": "聊天主题的LLM备用Id",
             "schema": {
+              "nullable": true,
               "type": "string"
             }
           },
@@ -12967,6 +12987,15 @@
             }
           },
           {
+            "name": "ttsModelName_like",
+            "required": false,
+            "in": "query",
+            "description": "模型名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "displayOrder_gt",
             "required": false,
             "in": "query",
@@ -13008,6 +13037,7 @@
             "in": "query",
             "description": "声音模型(备用)Id",
             "schema": {
+              "nullable": true,
               "type": "string"
             }
           },
@@ -13263,6 +13293,7 @@
             "in": "query",
             "description": "播客的LLM备用",
             "schema": {
+              "nullable": true,
               "type": "string"
             }
           },
@@ -13415,6 +13446,15 @@
             "required": false,
             "in": "query",
             "description": "描述 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tunedLLMName_like",
+            "required": false,
+            "in": "query",
+            "description": "模型名称 模糊查询",
             "schema": {
               "type": "string"
             }
@@ -22826,6 +22866,7 @@
           },
           "tunedLLMIdBackupId": {
             "type": "string",
+            "nullable": true,
             "description": "备用预训练模型Id"
           },
           "voiceId": {
@@ -23489,6 +23530,7 @@
           },
           "tunedLLMIdBackupId": {
             "type": "string",
+            "nullable": true,
             "description": "备用预训练模型Id"
           },
           "voiceId": {
@@ -24662,6 +24704,7 @@
           },
           "tunedLLMIdBackupId": {
             "type": "string",
+            "nullable": true,
             "description": "聊天主题的LLM备用Id"
           },
           "labelIds": {
@@ -24824,6 +24867,7 @@
           },
           "tunedLLMIdBackupId": {
             "type": "string",
+            "nullable": true,
             "description": "聊天主题的LLM备用Id"
           },
           "labelIds": {
@@ -26852,6 +26896,7 @@
           },
           "ttsModelIdBackupId": {
             "type": "string",
+            "nullable": true,
             "description": "声音模型(备用)Id"
           },
           "labelIds": {
@@ -26929,6 +26974,7 @@
           },
           "ttsModelIdBackupId": {
             "type": "string",
+            "nullable": true,
             "description": "声音模型(备用)Id"
           },
           "labelIds": {
@@ -27006,6 +27052,7 @@
           },
           "tunedLLMIdBackupId": {
             "type": "string",
+            "nullable": true,
             "description": "播客的LLM备用"
           },
           "labelIds": {
@@ -27153,6 +27200,7 @@
           },
           "tunedLLMIdBackupId": {
             "type": "string",
+            "nullable": true,
             "description": "播客的LLM备用"
           },
           "labels": {

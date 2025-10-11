@@ -31,6 +31,20 @@ const changeDto = (obj: CreateVoiceDto | UpdateVoiceDto | ListVoiceQuery) => {
   };
 };
 
+const buildSortStage = (sort?: string): Record<string, 1 | -1> => {
+  if (!sort) {
+    return { createAt: -1, updateAt: -1 };
+  }
+  const stage: Record<string, 1 | -1> = {};
+  const sortParams = sort.split(" ");
+  for (const param of sortParams) {
+    const key = param.startsWith("-") ? param.slice(1) : param;
+    const num = param.startsWith("-") ? -1 : 1;
+    stage[key] = num;
+  }
+  return stage;
+};
+
 @Injectable()
 export class VoiceService {
   constructor(
@@ -56,6 +70,9 @@ export class VoiceService {
   }
 
   list(query: ListVoiceQuery): Promise<VoiceDocument[]> {
+    if (query.ttsModelName_like || query.name_like) {
+      return this.aggregate(query);
+    }
     const {
       limit = 10,
       sort,
@@ -67,6 +84,87 @@ export class VoiceService {
       .skip(offset)
       .limit(limit)
       .exec();
+  }
+  aggregate(query: ListVoiceQuery): Promise<VoiceDocument[]> {
+    const {
+      limit = 1000,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(query);
+    const { ttsModelName, name, ...rest } = filter;
+    return this.VoiceModel.aggregate([
+      {
+        $lookup: {
+          from: "ttsmodels",
+          let: { ttsModelId: { $toObjectId: "$ttsModel" } },
+          pipeline: [{ $match: { $expr: { $eq: ["$_id", "$$ttsModelId"] } } }],
+          as: "tts",
+        },
+      },
+      {
+        $unwind: {
+          path: "$tts",
+        },
+      },
+      // 用 tts 替换 ttsModel
+      {
+        $set: { ttsModel: "$tts" },
+      },
+      // 移除 tts
+      {
+        $unset: "tts",
+      },
+      // 备用模型
+      {
+        $lookup: {
+          from: "ttsmodels",
+          let: { ttsModelIdBackupId: { $toObjectId: "$ttsModelIdBackup" } },
+          pipeline: [
+            { $match: { $expr: { $eq: ["$_id", "$$ttsModelIdBackupId"] } } },
+          ],
+          as: "ttsBackup",
+        },
+      },
+      { $unwind: { path: "$ttsBackup", preserveNullAndEmptyArrays: true } },
+      { $set: { ttsModelIdBackup: "$ttsBackup" } },
+      { $unset: "ttsBackup" },
+      {
+        $match: {
+          ...rest,
+          ...(ttsModelName || name
+            ? {
+                $or: [
+                  ...(ttsModelName
+                    ? [
+                        {
+                          "ttsModel.name":
+                            ttsModelName instanceof RegExp
+                              ? { $regex: ttsModelName }
+                              : { $regex: ttsModelName, $options: "i" },
+                        },
+                      ]
+                    : []),
+                  ...(name
+                    ? [
+                        {
+                          name:
+                            name instanceof RegExp
+                              ? { $regex: name }
+                              : { $regex: name, $options: "i" },
+                        },
+                      ]
+                    : []),
+                ],
+              }
+            : {}),
+        },
+      },
+      { $sort: buildSortStage(sort) },
+      { $skip: offset },
+      { $limit: limit },
+      { $addFields: { id: "$_id" } },
+    ]).exec();
   }
 
   get(id: string): Promise<VoiceDocument> {
@@ -126,7 +224,6 @@ export class VoiceService {
           },
         ],
       });
-
     // 当ttsModelIdBackup 为空时不进行操作
     if (!voice.ttsModelIdBackup || voice.ttsModelIdBackup === null) return;
 

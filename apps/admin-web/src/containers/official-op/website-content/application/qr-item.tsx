@@ -1,3 +1,4 @@
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Form, Input } from 'antd';
 import { isEqual } from 'lodash';
 import React, { useContext, useEffect } from 'react';
@@ -58,7 +59,7 @@ export function ApplicationQrItem() {
         onValuesChange={handleChange}
       >
         <Form.Item label="图片" name="download">
-          <CommonUploader dir="website" maxFiles={1} />
+          <CommonUploader dir={uploadPaths.admin.application} maxFiles={1} />
         </Form.Item>
         <Form.Item label="图片地址" name="downloadUrl">
           <Input placeholder="请输入" />

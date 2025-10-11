@@ -1,6 +1,9 @@
 import { isArray } from "lodash";
 
-import { listDigitalContentDraftsAction } from "@/app/(admin)/dca/action";
+import {
+  listDigitalContentDraftsAction,
+  suggestTagsAction,
+} from "@/app/(admin)/dca/action";
 import { DcaSearch } from "@/app/(admin)/dca/components/dca-search";
 import { DcaTable } from "@/app/(admin)/dca/components/dca-table";
 import { DcaProvider } from "@/app/(admin)/dca/context";
@@ -70,7 +73,11 @@ export default async function DcdListPage(props: {
   const digitalContentDraftRes = await listDigitalContentDraftsAction({
     ...toQuery(searchParams),
     assignTo: me.id ?? "",
+    withAudioTrack: true,
   });
+
+  // 获取标签
+  const tags = (await suggestTagsAction()).data ?? [];
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -100,6 +107,7 @@ export default async function DcdListPage(props: {
           DigitalContentDraftDefaultStatus.ASSIGNED,
         ]}
         showAssignTo={false}
+        tags={tags}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <DcaSearch pageType="pending-review" />

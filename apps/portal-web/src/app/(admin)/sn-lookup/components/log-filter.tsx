@@ -1,25 +1,14 @@
 "use client";
 
-import { copyToClipboard } from "@repo/ts-utils/copy";
-import {
-  Copy,
-  ArrowLeftToLine,
-  ArrowRightToLine,
-} from "lucide-react";
+import { ArrowLeftToLine, ArrowRightToLine } from "lucide-react";
 
 import { useLog } from "@/app/(admin)/sn-lookup/use-log";
 import { ControlledCombobox } from "@/components/forms/combobox";
 import { ControlledDatePicker } from "@/components/forms/date-picker";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import type { DeviceLogType } from "@/features/device-logs";
 import { deviceLogTypeUiList } from "@/features/device-logs";
-import { useToast } from "@/hooks/use-toast";
 
 export function LogFilter() {
   const {
@@ -30,11 +19,8 @@ export function LogFilter() {
     onNextPage,
     onTypeChange,
     onTimeChange,
-    generateLogUrl,
     selectedTypes,
   } = useLog();
-
-  const toaster = useToast();
 
   return (
     <Card className="min-h-18 flex justify-center rounded-lg px-5">
@@ -96,25 +82,6 @@ export function LogFilter() {
             <ArrowRightToLine className="size-4" />
             下一页
           </Button>
-
-          <Tooltip>
-            <TooltipTrigger asChild className="flex items-center">
-              <Button
-                className="ml-3 rounded-lg"
-                size="sm"
-                onClick={() => {
-                  copyToClipboard(generateLogUrl());
-                  toaster.success("链接已复制到剪贴板");
-                }}
-              >
-                <Copy className="size-4" />
-                复制
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>复制内容并发送给工程师检查</p>
-            </TooltipContent>
-          </Tooltip>
         </div>
       </CardContent>
     </Card>

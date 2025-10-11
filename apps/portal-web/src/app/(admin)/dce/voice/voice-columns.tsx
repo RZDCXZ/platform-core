@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { ShoppingCart, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
@@ -43,7 +44,11 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("name", {
         id: "name",
         header: "声音名称",
-        meta: { fixed: "left", tabs: ["base-info", "tech-info"] },
+        meta: {
+          fixed: "left",
+          tabs: ["base-info", "tech-info"],
+          inlineEditing: true,
+        },
         maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
@@ -66,7 +71,7 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("voicer", {
         id: "voicer",
         header: "声音作者",
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
@@ -101,7 +106,7 @@ export const useVoiceColumns = () => {
               defaultFiles: row.original.avatar ? [row.original.avatar] : [],
               multiple: false,
               maxFiles: 1,
-              dir: "portal/voice",
+              dir: uploadPaths.portal.voice,
             }}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.avatar}
@@ -121,7 +126,7 @@ export const useVoiceColumns = () => {
         id: "labels",
         header: "Label",
         size: 400,
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="labelIds"
@@ -175,7 +180,7 @@ export const useVoiceColumns = () => {
       columnHelper.accessor("showcase", {
         id: "showcase",
         header: "演示文本",
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ row, getValue, table }) => (
           <EditableCellTextarea
             columnId="showcase"
@@ -209,7 +214,7 @@ export const useVoiceColumns = () => {
                 : [],
               multiple: false,
               maxFiles: 1,
-              dir: "portal/voice",
+              dir: uploadPaths.portal.voice,
             }}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.originalVoice}
@@ -230,7 +235,7 @@ export const useVoiceColumns = () => {
         header: "声音模型",
         minSize: 400,
         maxSize: 400,
-        meta: { tabs: ["tech-info"] },
+        meta: { tabs: ["tech-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
             columnId="ttsModelId"
@@ -253,6 +258,35 @@ export const useVoiceColumns = () => {
           />
         ),
       }),
+      columnHelper.accessor("ttsModelIdBackup.name", {
+        id: "tts-ttsModelIdBackup",
+        header: "备用模型",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["tech-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="ttsModelIdBackupId"
+            dataFieldName="ttsModelIdBackup"
+            editorProps={{
+              options: ttsModelOptions,
+              allowClear: true,
+              classNames: "w-full text-sm",
+              searchAble: true,
+            }}
+            rowIndex={row.index}
+            schema={editVoiceSchema.shape.ttsModelIdBackupId}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateVoice(row.original.id, columnId, value)
+            }
+            valueTransformForTable={(value: unknown) =>
+              value ? { id: value } : null
+            }
+            value={row.original.ttsModelIdBackup?.id}
+          />
+        ),
+      }),
       columnHelper.accessor("showcaseAudio", {
         id: "showcase-audio",
         header: "演示URL",
@@ -269,7 +303,7 @@ export const useVoiceColumns = () => {
                 : [],
               multiple: false,
               maxFiles: 1,
-              dir: "portal/voice",
+              dir: uploadPaths.portal.voice,
             }}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.showcaseAudio}

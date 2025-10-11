@@ -1,4 +1,5 @@
 import { CreateVoiceDto } from '@haivivi/pal-sdk-ts';
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
 import { useMemo } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -118,7 +119,7 @@ const VoiceEditorPage: React.FC = () => {
           </Form.Item>
 
           <Form.Item label="作者头像" name="avatar" rules={[{ required: true, message: '请上传作者头像' }]}>
-            <CommonUploader dir="voice" maxFiles={1} />
+            <CommonUploader dir={uploadPaths.admin.voice} maxFiles={1} />
           </Form.Item>
 
           <Form.Item name="ttsModelId" label="声音模型" rules={[{ required: true, message: '请选择声音模型' }]}>
