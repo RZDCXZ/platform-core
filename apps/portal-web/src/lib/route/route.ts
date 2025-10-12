@@ -486,6 +486,19 @@ export const routes = {
         },
       },
     },
+    // 访问策略配置
+    apc: {
+      index: {
+        path: "/apc/access-policy",
+        permissions: [permissions.apc.accessPolicy.view],
+      },
+      accessPolicy: {
+        index: {
+          path: "/apc/access-policy",
+          permissions: [permissions.apc.accessPolicy.view],
+        },
+      },
+    },
     // 消息与推送管理
     mpm: {
       index: {
@@ -606,6 +619,21 @@ export const routes = {
       overview: {
         path: "/cpb/overview",
         permissions: [permissions.cpb.overview.view],
+      },
+    },
+    // BOM 管理
+    bm: {
+      index: {
+        path: "/bm/material",
+        permissions: [permissions.bm.material.view],
+      },
+      material: {
+        path: "/bm/material",
+        permissions: [permissions.bm.material.view],
+      },
+      materialArchived: {
+        path: "/bm/material-archived",
+        permissions: [permissions.bm.materialArchived.view],
       },
     },
   },

@@ -169,6 +169,24 @@ export const cookPortalWebsiteConfig = async () => {
       runParams: "/cpb/overview",
       showInList: true,
     },
+    {
+      icon: faker.image.avatar(),
+      name: "访问策略配置",
+      notes: "Access Policy Config",
+      appId: "com.haivivi.access_policy_config",
+      appPermId: "hvv.apc",
+      runParams: "/apc/access-policy",
+      showInList: true,
+    },
+    {
+      icon: faker.image.avatar(),
+      name: "BOM 管理",
+      notes: "BOM Management",
+      appId: "com.haivivi.bom_management",
+      appPermId: "hvv.bm",
+      runParams: "/bm/material",
+      showInList: true,
+    },
   ];
 
   await upsertPortalAppList({
