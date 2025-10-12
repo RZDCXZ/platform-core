@@ -17,7 +17,7 @@ const menuItems: IMenuItem[] = [
     key: "rpc-resource-policy",
     label: "资源访问策略",
     url: routes.apps.rpc.resourcePolicy.index.path,
-    // permissions: routes.apps.rpc.resourcePolicy.index.permissions,
+    permissions: routes.apps.rpc.resourcePolicy.index.permissions,
     icon: <KeySquare size={16} />,
   },
 ];

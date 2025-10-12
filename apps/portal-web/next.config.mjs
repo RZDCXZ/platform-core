@@ -109,6 +109,11 @@ const nextConfig = {
         destination: "/mm/audio-track",
         permanent: true, // 如果这是一个永久重定向，请设置为 true
       },
+      {
+        source: "/cpb",
+        destination: "/cpb/overview",
+        permanent: true, // 如果这是一个永久重定向，请设置为 true
+      },
     ];
   },
 };
