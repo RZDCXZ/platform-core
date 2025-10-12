@@ -776,7 +776,7 @@ export type DeviceSeriesCountResult = {
 export type DeviceStatus = 'WAITING' | 'SHIPPED' | 'RETURNED' | 'DESTROYED' | 'UNSPECIFIED';
 
 /**
- * PMS状态
+ * 库存状态
  */
 export type DeviceStockStatus = 'STOCK_OUT' | 'IN_STOCK';
 
@@ -961,6 +961,170 @@ export type Leads = {
      */
     email?: string;
 };
+
+export type ListDeviceQuery = {
+    /**
+     * IMEI numbers associated with the device
+     */
+    imei?: Array<(string)>;
+    /**
+     * 按id筛选
+     */
+    id?: Array<(string)>;
+    /**
+     * 分页大小
+     */
+    _limit?: number;
+    /**
+     * 分页偏移
+     */
+    _offset?: number;
+    /**
+     * 是否查询总数
+     */
+    _count?: boolean;
+    /**
+     * 创建时间大于等于该时间
+     */
+    createAt_gte?: Date;
+    /**
+     * 创建时间大于该时间
+     */
+    createAt_gt?: Date;
+    /**
+     * 创建时间小于该时间
+     */
+    createAt_lt?: Date;
+    /**
+     * 创建时间小于等于该时间
+     */
+    createAt_lte?: Date;
+    /**
+     * 更新时间大于等于该时间
+     */
+    updateAt_gte?: Date;
+    /**
+     * 更新时间大于该时间
+     */
+    updateAt_gt?: Date;
+    /**
+     * 更新时间小于该时间
+     */
+    updateAt_lt?: Date;
+    /**
+     * 更新时间小于等于该时间
+     */
+    updateAt_lte?: Date;
+    /**
+     * 排序参数
+     */
+    _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'lastSeeAt' | '-lastSeeAt' | 'stockState.updateAt' | '-stockState.updateAt';
+    status?: Array<DeviceStatus>;
+    abnormalStates?: Array<DeviceAbnormalState>;
+    'stockState.status'?: Array<DeviceStockStatus>;
+    'stockState.outboundType'?: StockTxnOutboundType;
+    /**
+     * 设备 eid
+     */
+    eid?: Array<(string)>;
+    /**
+     * 名称 模糊查询
+     */
+    name_like?: string;
+    /**
+     * 用户 id
+     */
+    uid?: Array<(string)>;
+    /**
+     * 激活时间大于等于该时间
+     */
+    activateAt_gte?: Date;
+    /**
+     * 激活时间大于该时间
+     */
+    activateAt_gt?: Date;
+    /**
+     * 激活时间小于该时间
+     */
+    activateAt_lt?: Date;
+    /**
+     * 激活时间小于等于该时间
+     */
+    activateAt_lte?: Date;
+    /**
+     * 生产批次
+     */
+    mfrWeek?: Array<(string)>;
+    /**
+     * 最新出入库时间
+     */
+    'stockState.updateAt'?: Date;
+    /**
+     * 最新出入库时间大于等于该时间
+     */
+    'stockState.updateAt_gte'?: Date;
+    /**
+     * 最新出入库时间大于该时间
+     */
+    'stockState.updateAt_gt'?: Date;
+    /**
+     * 最新出入库时间小于该时间
+     */
+    'stockState.updateAt_lt'?: Date;
+    /**
+     * 最新出入库时间小于等于该时间
+     */
+    'stockState.updateAt_lte'?: Date;
+    /**
+     * 经销商ID
+     */
+    'stockState.reseller'?: Array<(string)>;
+    /**
+     * 设备 SN
+     */
+    sn?: Array<(string)>;
+    /**
+     * SKU
+     */
+    sku?: Array<(string)>;
+    /**
+     * 设备系列
+     */
+    seriesId?: Array<(string)>;
+    /**
+     * 销售渠道
+     */
+    sellerId?: Array<(string)>;
+    /**
+     * 制造商
+     */
+    mfrId?: Array<(string)>;
+    /**
+     * 销售订单号
+     */
+    salesOrderNo?: Array<(string)>;
+    /**
+     * 激活城市
+     */
+    activateCity?: string;
+    /**
+     * 保修天数
+     */
+    guaranteeDays?: number;
+    /**
+     * 设备名称
+     */
+    name?: string;
+    /**
+     * 批量生成 Id
+     */
+    genRecordId?: string;
+};
+
+/**
+ * 排序参数
+ */
+export type _sort = 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'lastSeeAt' | '-lastSeeAt' | 'stockState.updateAt' | '-stockState.updateAt';
 
 export type MarkdownContent = {
     /**
@@ -2843,6 +3007,16 @@ export type ListDevicesData = {
 export type ListDevicesResponse = (Array<Device>);
 
 export type ListDevicesError = unknown;
+
+export type SearchDevicesData = {
+    body: ListDeviceQuery;
+};
+
+export type SearchDevicesResponse = (Array<Device> | Array<{
+    [key: string]: unknown;
+}>);
+
+export type SearchDevicesError = unknown;
 
 export type GetDeviceData = {
     path: {

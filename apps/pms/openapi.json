@@ -1,5 +1,5 @@
 {
-  "hash": "f28beb7985807f08289ead3dfab332ea51cbcb1b903b7983d4ff2c5bb551dfdf",
+  "hash": "c9ec8628ddcd41282c0266638b188b4f461bd94e7c1838cd1b7a914fa37f3ce9",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -2174,6 +2174,60 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/Device"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/devices/@search": {
+      "post": {
+        "operationId": "searchDevices",
+        "summary": "",
+        "description": "Search devices with POST (支持大参数体量)",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListDeviceQuery"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A paged array of devices searched with POST body.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Device"
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
                   }
                 }
               }
@@ -9196,7 +9250,7 @@
       },
       "DeviceStockStatus": {
         "type": "string",
-        "description": "PMS状态",
+        "description": "库存状态",
         "enum": [
           "STOCK_OUT",
           "IN_STOCK"
@@ -9669,6 +9723,252 @@
           "sn",
           "sku"
         ]
+      },
+      "ListDeviceQuery": {
+        "type": "object",
+        "properties": {
+          "imei": {
+            "description": "IMEI numbers associated with the device",
+            "example": [
+              "867322040001234",
+              "867322040001235"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "description": "按id筛选",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "_limit": {
+            "type": "number",
+            "description": "分页大小"
+          },
+          "_offset": {
+            "type": "number",
+            "description": "分页偏移"
+          },
+          "_count": {
+            "type": "boolean",
+            "description": "是否查询总数",
+            "default": true
+          },
+          "createAt_gte": {
+            "format": "date-time",
+            "type": "string",
+            "description": "创建时间大于等于该时间"
+          },
+          "createAt_gt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "创建时间大于该时间"
+          },
+          "createAt_lt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "创建时间小于该时间"
+          },
+          "createAt_lte": {
+            "format": "date-time",
+            "type": "string",
+            "description": "创建时间小于等于该时间"
+          },
+          "updateAt_gte": {
+            "format": "date-time",
+            "type": "string",
+            "description": "更新时间大于等于该时间"
+          },
+          "updateAt_gt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "更新时间大于该时间"
+          },
+          "updateAt_lt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "更新时间小于该时间"
+          },
+          "updateAt_lte": {
+            "format": "date-time",
+            "type": "string",
+            "description": "更新时间小于等于该时间"
+          },
+          "_sort": {
+            "type": "string",
+            "description": "排序参数",
+            "enum": [
+              "createAt",
+              "-createAt",
+              "updateAt",
+              "-updateAt",
+              "lastSeeAt",
+              "-lastSeeAt",
+              "stockState.updateAt",
+              "-stockState.updateAt"
+            ]
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceStatus"
+            }
+          },
+          "abnormalStates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceAbnormalState"
+            }
+          },
+          "stockState.status": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceStockStatus"
+            }
+          },
+          "stockState.outboundType": {
+            "$ref": "#/components/schemas/StockTxnOutboundType"
+          },
+          "eid": {
+            "description": "设备 eid",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name_like": {
+            "type": "string",
+            "description": "名称 模糊查询"
+          },
+          "uid": {
+            "description": "用户 id",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "activateAt_gte": {
+            "format": "date-time",
+            "type": "string",
+            "description": "激活时间大于等于该时间"
+          },
+          "activateAt_gt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "激活时间大于该时间"
+          },
+          "activateAt_lt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "激活时间小于该时间"
+          },
+          "activateAt_lte": {
+            "format": "date-time",
+            "type": "string",
+            "description": "激活时间小于等于该时间"
+          },
+          "mfrWeek": {
+            "description": "生产批次",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "stockState.updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最新出入库时间"
+          },
+          "stockState.updateAt_gte": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最新出入库时间大于等于该时间"
+          },
+          "stockState.updateAt_gt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最新出入库时间大于该时间"
+          },
+          "stockState.updateAt_lt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最新出入库时间小于该时间"
+          },
+          "stockState.updateAt_lte": {
+            "format": "date-time",
+            "type": "string",
+            "description": "最新出入库时间小于等于该时间"
+          },
+          "stockState.reseller": {
+            "description": "经销商ID",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sn": {
+            "description": "设备 SN",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sku": {
+            "description": "SKU",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "seriesId": {
+            "description": "设备系列",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sellerId": {
+            "description": "销售渠道",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mfrId": {
+            "description": "制造商",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "salesOrderNo": {
+            "description": "销售订单号",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "activateCity": {
+            "type": "string",
+            "description": "激活城市"
+          },
+          "guaranteeDays": {
+            "type": "number",
+            "description": "保修天数"
+          },
+          "name": {
+            "type": "string",
+            "description": "设备名称"
+          },
+          "genRecordId": {
+            "type": "string",
+            "description": "批量生成 Id"
+          }
+        }
       },
       "UpdateDeviceDto": {
         "type": "object",

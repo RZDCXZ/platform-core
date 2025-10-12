@@ -3,9 +3,9 @@
 import { revalidatePath } from "next/cache";
 
 import {
-  listDevice,
   type ListDeviceQuery,
   type DeviceStatus,
+  searchDevice,
 } from "@/features/device";
 import { listDeviceMfrs } from "@/features/device-mfr";
 import { listDeviceSellers } from "@/features/device-seller";
@@ -44,32 +44,6 @@ export const getStats = makeAction(
 type ResourcePolicyWithDeviceSeries = ResourcePolicyListResult & {
   deviceSeries: DeviceSeries;
 };
-export const listAllDevices = makeAction(
-  async (
-    query: Pick<
-      ListDeviceQuery,
-      | "sn"
-      | "abnormalStates"
-      | "status"
-      | "stockState.status"
-      | "mfrWeek"
-      | "stockState.reseller"
-      | "sku"
-      | "salesOrderNo"
-    >,
-  ) => {
-    const res = await listDevice({
-      ...query,
-      limit: 1000,
-    });
-    return res.result;
-  },
-  {
-    permission: {
-      requiredPermissions: [permissions.stock.view],
-    },
-  },
-);
 
 export const listAllResellers = makeAction(
   async () => {
@@ -149,7 +123,7 @@ export const listAllMfrs = makeAction(
 
 export const listStockItem = makeAction(
   async (query: ListDeviceQuery) => {
-    const { result, total } = await listDevice(query);
+    const { result, total } = await searchDevice(query);
     return {
       result,
       total,
