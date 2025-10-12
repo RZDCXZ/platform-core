@@ -116,6 +116,28 @@ export class DeviceController {
   }
 
   /**
+   * Search devices with POST (支持大参数体量)
+   */
+  @ApiOperation({ operationId: "searchDevices" })
+  @ApiOkResponse({
+    description: "A paged array of devices searched with POST body.",
+    type: [Device],
+  })
+  @Post("@search")
+  async search(@Body() query: ListDeviceQuery, @Res() res: Response) {
+    const data = await this.deviceService.list(query);
+
+    if (query._count) {
+      const count = await this.deviceService.count(query);
+      res.set({ "X-Total-Count": count.toString() }).json(data);
+    } else {
+      res.json(data);
+    }
+
+    return data;
+  }
+
+  /**
    * Find device by id
    */
   @ApiOperation({ operationId: "getDevice" })
