@@ -24,7 +24,7 @@ export default async function Page() {
         ]}
       />
 
-      <div>访问策略</div>
+      <div>已存档物料</div>
     </div>
   );
 }
