@@ -104,7 +104,6 @@ export const cookPartner = async (count: number = 100) => {
   await Promise.all(
     randomPartner.map((item) =>
       limit(async () => {
-        console.log(`Creating partner: ${item.acl?.roles}`);
         await createPartner({ body: item });
       }),
     ),
