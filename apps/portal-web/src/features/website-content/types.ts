@@ -90,3 +90,30 @@ export type UserAgreementPage = {
   markdownContent: MarkdownContent;
   status: WebsiteContentStatus;
 };
+
+export interface ListLeadsQuery {
+  count?: boolean;
+  limit?: number;
+  offset?: number;
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
+  createAt_gt?: Date;
+  createAt_gte?: Date;
+  createAt_lt?: Date;
+  createAt_lte?: Date;
+  email?: string;
+  email_like?: string;
+  id?: Array<string>;
+  updateAt_gt?: Date;
+  updateAt_gte?: Date;
+  updateAt_lt?: Date;
+  updateAt_lte?: Date;
+}
+
+export interface Leads {
+  id: string;
+  createAt?: Date;
+  updateAt?: Date;
+  createBy?: string;
+  updateBy?: string;
+  email?: string;
+}

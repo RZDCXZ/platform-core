@@ -191,6 +191,9 @@ export const permissions = {
       view: "owc:document:view",
       edit: "owc:document:edit",
     },
+    leads: {
+      view: "owc:leads:view",
+    },
   },
   // 曲库
   mm: {
@@ -223,8 +226,8 @@ export const permissions = {
       edit: "bm:materialArchived:edit",
       create: "bm:materialArchived:create",
       delete: "bm:materialArchived:delete",
-    }
-  }
+    },
+  },
 };
 
 // 定义权限所需的角色
@@ -482,6 +485,11 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.owc:viewer",
   ],
   [permissions.owc.support.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.leads.view]: [
+    "pt:hvv.owc:admin",
+    "pt:hvv.owc:editor",
+    "pt:hvv.owc:viewer",
+  ],
 
   // 曲库
   [permissions.mm.audioTrack.view]: [
@@ -517,9 +525,18 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.bm:editor",
     "pt:hvv.bm:viewer",
   ],
-  [permissions.bm.materialArchived.edit]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
-  [permissions.bm.materialArchived.create]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
-  [permissions.bm.materialArchived.delete]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
+  [permissions.bm.materialArchived.edit]: [
+    "pt:hvv.bm:admin",
+    "pt:hvv.bm:editor",
+  ],
+  [permissions.bm.materialArchived.create]: [
+    "pt:hvv.bm:admin",
+    "pt:hvv.bm:editor",
+  ],
+  [permissions.bm.materialArchived.delete]: [
+    "pt:hvv.bm:admin",
+    "pt:hvv.bm:editor",
+  ],
 };
 //角色
 export const superAdminRoles = ["pt:hvv:admin"];

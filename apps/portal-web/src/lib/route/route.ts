@@ -592,6 +592,10 @@ export const routes = {
         path: "/owc/document",
         permissions: [permissions.owc.document.view],
       },
+      leads: {
+        path: "/owc/leads",
+        permissions: [permissions.owc.leads.view],
+      },
     },
     // 曲库
     mm: {

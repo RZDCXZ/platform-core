@@ -1,6 +1,7 @@
 import { HomePage, UpsertHomePageDto } from "@haivivi/pms-sdk-ts-fetch";
 
 import { pms } from "@/lib/sdk";
+import { IResponsePaginated } from "@/types/actions";
 
 import {
   toCocomatePage,
@@ -15,8 +16,9 @@ import {
   type UpsertShopDto,
   UpsertPrivacyPolicyPageDto,
   UpsertUserAgreementPageDto,
+  toLeads,
 } from "./dto";
-import { FaqPage } from "./types";
+import { FaqPage, Leads, ListLeadsQuery } from "./types";
 
 export async function getProductDetailPageList() {
   const res = await pms.listProductDetailContents();
@@ -133,4 +135,22 @@ export async function upsertHomePage(
     body: data,
   });
   return res.data;
+}
+export async function listLeads(
+  query: ListLeadsQuery = {},
+): Promise<IResponsePaginated<Leads>> {
+  const { limit = 20, offset = 0, sort, ...filter } = query;
+  const res = await pms.listLeads({
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...filter,
+    },
+  });
+  const _total = res.response.headers.get("x-total-count");
+  return {
+    result: res.data.map(toLeads),
+    total: _total !== null ? Number(_total) : 0,
+  };
 }

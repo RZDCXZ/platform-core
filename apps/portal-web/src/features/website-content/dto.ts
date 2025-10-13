@@ -14,11 +14,13 @@ import {
   UpsertShopDto,
   UpsertPrivacyPolicyPageDto,
   UpsertUserAgreementPageDto,
+  Leads as BaseLeads,
 } from "@haivivi/pms-sdk-ts-fetch";
 
 import {
   CocomatePage,
   FaqPage,
+  Leads,
   PrivacyPolicyPage,
   ProductDetailPage,
   Shop,
@@ -120,4 +122,16 @@ export function toCocomatePage(data: BaseCocomatePage): CocomatePage {
     updateBy: data.updateBy,
   };
 }
+
+export function toLeads(data: BaseLeads): Leads {
+  return {
+    id: data.id,
+    createAt: data.createAt,
+    updateAt: data.updateAt,
+    createBy: data.createBy,
+    updateBy: data.updateBy,
+    email: data.email,
+  };
+}
+
 export type { HomeComment, HomePage, UpsertHomePageDto };
