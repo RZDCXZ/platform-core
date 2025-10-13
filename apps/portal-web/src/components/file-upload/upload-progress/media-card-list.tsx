@@ -49,6 +49,7 @@ function MediaCard({
   customActions,
   iconClassName,
   overlayClassName,
+  disabled = false,
 }: {
   id: string;
   upload: Upload;
@@ -60,6 +61,7 @@ function MediaCard({
   customActions?: UploadMediaCustomAction[];
   iconClassName?: string;
   overlayClassName?: string;
+  disabled?: boolean;
 }) {
   const { url, state, success } = upload;
   const [showPreview, setShowPreview] = useState(false);
@@ -129,59 +131,61 @@ function MediaCard({
               }}
               size={18}
             />
-            <DropdownMenu>
-              <DropdownMenuTrigger>
-                <Edit3 className={cn("text-white! cursor-pointer", iconClassName)} size={18} />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem
-                  className="cursor-pointer text-nowrap"
-                  onClick={handleClickUpload}
-                >
-                  <div className="flex items-center gap-1 text-nowrap">
-                    <UploadIcon size={18} />
-                    <div className="text-nowrap">文件</div>
-                  </div>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="cursor-pointer"
-                  onClick={() => {
-                    setIsUrlInputOpen(true);
-                  }}
-                >
-                  <div className="flex items-center gap-1">
-                    <LinkIcon size={18} />
-                    <div className="text-nowrap">URL</div>
-                  </div>
-                </DropdownMenuItem>
-                {customActions?.map((action, idx) => (
+            { !disabled && (
+              <DropdownMenu>
+                <DropdownMenuTrigger>
+                  <Edit3 className={cn("text-white! cursor-pointer", iconClassName)} size={18} />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
                   <DropdownMenuItem
-                    key={`${idx + 1}`}
+                    className="cursor-pointer text-nowrap"
+                    onClick={handleClickUpload}
+                  >
+                    <div className="flex items-center gap-1 text-nowrap">
+                      <UploadIcon size={18} />
+                      <div className="text-nowrap">文件</div>
+                    </div>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
                     className="cursor-pointer"
                     onClick={() => {
-                      setReplaceFileId(id);
-                      action.onClick(appendToList);
+                      setIsUrlInputOpen(true);
                     }}
                   >
                     <div className="flex items-center gap-1">
-                      {action.icon}
-                      <div className="text-nowrap">{action.label}</div>
+                      <LinkIcon size={18} />
+                      <div className="text-nowrap">URL</div>
                     </div>
                   </DropdownMenuItem>
-                ))}
-                <DropdownMenuItem
-                  className="cursor-pointer"
-                  onClick={() => {
-                    onDelete(id);
-                  }}
-                >
-                  <div className="flex items-center gap-1">
-                    <Trash className="text-error" size={18} />
-                    <div className="text-error text-nowrap">删除</div>
-                  </div>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                  {customActions?.map((action, idx) => (
+                    <DropdownMenuItem
+                      key={`${idx + 1}`}
+                      className="cursor-pointer"
+                      onClick={() => {
+                        setReplaceFileId(id);
+                        action.onClick(appendToList);
+                      }}
+                    >
+                      <div className="flex items-center gap-1">
+                        {action.icon}
+                        <div className="text-nowrap">{action.label}</div>
+                      </div>
+                    </DropdownMenuItem>
+                  ))}
+                  <DropdownMenuItem
+                    className="cursor-pointer"
+                    onClick={() => {
+                      onDelete(id);
+                    }}
+                  >
+                    <div className="flex items-center gap-1">
+                      <Trash className="text-error" size={18} />
+                      <div className="text-error text-nowrap">删除</div>
+                    </div>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </div>
         </div>
 
@@ -232,6 +236,7 @@ export function MediaCardList({
   customActions,
   iconClassName,
   overlayClassName,
+  disabled = false,
 }: {
   uploads: UploadsState;
   onDelete: (id: string) => void;
@@ -242,6 +247,7 @@ export function MediaCardList({
   customActions?: UploadMediaCustomAction[];
   iconClassName?: string;
   overlayClassName?: string;
+  disabled?: boolean;
 }) {
   return (
     <div className="flex flex-wrap gap-3">
@@ -258,6 +264,7 @@ export function MediaCardList({
           key={id}
           onDelete={onDelete}
           upload={upload}
+          disabled={disabled}
         />
       ))}
     </div>

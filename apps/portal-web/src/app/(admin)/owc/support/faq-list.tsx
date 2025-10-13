@@ -17,13 +17,14 @@ export function FaqList() {
     createSection,
     setSections,
     setIsContentChanged,
+    canEdit
   } = useSupport();
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
   return (
     <div className="flex h-full flex-col">
       {/* 添加分类按钮 */}
-      <div className="mb-4 mt-5 flex items-center justify-center">
+      { canEdit && (<div className="mb-4 mt-5 flex items-center justify-center">
         <Button
           onClick={() => setCreateDialogOpen(true)}
           className="w-18 h-8 rounded-lg text-xs"
@@ -31,7 +32,7 @@ export function FaqList() {
         >
           添加分类
         </Button>
-      </div>
+      </div>)}
 
       {/* 分类列表 */}
       <div className="flex-1 overflow-auto">
@@ -50,6 +51,8 @@ export function FaqList() {
             onSelectItem={selectSection}
             isLoading={isLoading}
             dragId="sections"
+            showDragHandle={canEdit}
+            disabled={!canEdit}
           />
         )}
       </div>

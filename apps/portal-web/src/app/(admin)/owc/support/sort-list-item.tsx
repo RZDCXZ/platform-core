@@ -39,6 +39,7 @@ interface SortListItemProps<T> {
   dragId?: string;
   showDragHandle?: boolean;
   itemClassName?: string;
+  disabled?: boolean;
 }
 
 type ItemState =
@@ -103,6 +104,7 @@ export function SortListItem<T>({
   dragId,
   showDragHandle = true,
   itemClassName = "",
+  disabled = false,
 }: SortListItemProps<T>) {
   const ref = useRef<HTMLDivElement>(null);
   const dragHandleRef = useRef<HTMLDivElement>(null);
@@ -155,6 +157,9 @@ export function SortListItem<T>({
       dropTargetForElements({
         element,
         canDrop({ source }) {
+          if (disabled) {
+            return false;
+          }
           // not allowing dropping on yourself
           if (source.element === element) {
             return false;
@@ -200,7 +205,7 @@ export function SortListItem<T>({
         },
       }),
     );
-  }, [item, index, dragId]);
+  }, [item, index, dragId, disabled]);
 
   return (
     <div className="relative w-full">

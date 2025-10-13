@@ -5,6 +5,8 @@ import { useForm } from "react-hook-form";
 
 import { Shop } from "@/features/website-content/types";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route";
 
 import { type ShopSchemaType } from "./schema";
 
@@ -19,6 +21,10 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
     useState(false);
   const [pendingLanguage, setPendingLanguage] = useState<string | null>(null);
 
+  const { hasPermission: canEdit} = usePermission({
+    requiredPermissions: [permissions.owc.shop.edit],
+  });
+
   const currentData = data[language];
 
   const form = useForm<ShopSchemaType>({
@@ -30,6 +36,7 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
       officialUrl: currentData?.officialUrl || "",
       officialQr: currentData?.officialQr || "",
     },
+    disabled: !canEdit,
   });
 
   const { formState, reset } = form;
@@ -98,6 +105,7 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
     handleSaveAndSwitch,
     switchLanguage,
     wwwEndpoint,
+    canEdit,
   };
 };
 

@@ -7,6 +7,8 @@ import { useFieldArray, useForm } from "react-hook-form";
 import { OWCContentType } from "@/app/(admin)/owc/components/owc-content";
 import { HomeComment, HomePage } from "@/features/website-content/dto";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route";
 
 import {
   homeCommentSchema,
@@ -43,9 +45,13 @@ const useHook = ({ data, previewEndpoint }: HookProp) => {
     HomeComment | undefined
   >(undefined);
   const [currentEditIndex, setCurrentEditIndex] = useState<number | null>(null);
+  const { hasPermission: canEdit} = usePermission({
+    requiredPermissions: [permissions.owc.home.edit],
+  });
 
   const form = useForm<HomePageSchemaType>({
     defaultValues: getDefaultValues(data[language]),
+    disabled: !canEdit,
   });
 
   const { formState, reset, control } = form;
@@ -180,7 +186,8 @@ const useHook = ({ data, previewEndpoint }: HookProp) => {
     currentEditIndex,
     commentFields,
     commentForm,
-    previewEndpoint
+    previewEndpoint,
+    canEdit,
   };
 };
 

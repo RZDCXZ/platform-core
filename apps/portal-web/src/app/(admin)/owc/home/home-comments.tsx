@@ -9,7 +9,7 @@ import { useHome } from "./use-home";
 
 export default function HomeComments() {
   const {
-    form: { watch, setValue },
+    form: { watch, setValue, formState },
   } = useHome();
 
   const comments = watch("comments");
@@ -19,14 +19,20 @@ export default function HomeComments() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-start gap-3">
-        <AppendCard />
+        {!formState.disabled && <AppendCard />}
         <SortList
           items={comments || []}
           onItemsChange={handleReorderComments}
           renderItem={(comment, index) => (
-            <CommentsCard key={index} comment={comment} index={index} />
+            <CommentsCard
+              disabled={formState.disabled}
+              key={index}
+              comment={comment}
+              index={index}
+            />
           )}
           dragId="home-comments"
+          disabled={formState.disabled}
         />
       </div>
       <HomeEditCommentDialog />

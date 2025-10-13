@@ -25,6 +25,7 @@ interface SortListProps<T> {
   renderItem?: (item: T, index: number) => ReactNode;
   /** 拖拽区域ID，用于区分不同的拖拽区域 */
   dragId?: string;
+  disabled?: boolean;
 }
 
 export function SortList<T>({
@@ -35,6 +36,7 @@ export function SortList<T>({
   isLoading = false,
   renderItem,
   dragId = "default",
+  disabled = false,
 }: SortListProps<T>) {
   const reorderItem = useCallback(
     ({
@@ -150,6 +152,7 @@ export function SortList<T>({
           isLoading={isLoading}
           renderItem={renderItem}
           dragId={dragId}
+          disabled={disabled}
         />
       ))}
     </>

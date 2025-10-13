@@ -53,6 +53,7 @@ export function FormUpload<T extends FieldValues>({
           <FormControl>
             <FileUpload
               {...rest}
+              disabled={field.disabled || rest.disabled}
               defaultFiles={
                 defaultFiles ??
                 (field.value

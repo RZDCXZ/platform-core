@@ -18,6 +18,7 @@ export function AboutUsToolbar() {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     previewEndpoint,
+    canEdit
   } = useAboutUs();
   const toast = useToast();
 
@@ -73,6 +74,7 @@ export function AboutUsToolbar() {
         onSave={onSave}
         onPublish={onPublish}
         previewUrl={previewUrl}
+        canEdit={canEdit}
       />
       <LanguageSwitchDialog
         open={showLanguageChangeDialog}

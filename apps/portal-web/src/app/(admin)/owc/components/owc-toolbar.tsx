@@ -26,6 +26,7 @@ interface OWCToolbarProps {
   onPublish?: () => void | Promise<void>;
   previewUrl?: string;
   previewList?: PreviewItem[];
+  canEdit?: boolean;
 }
 
 export function OWCToolbar({
@@ -35,6 +36,7 @@ export function OWCToolbar({
   onPublish,
   previewUrl,
   previewList,
+  canEdit = true,
 }: OWCToolbarProps) {
   const [isSaving, setIsSaving] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
@@ -69,7 +71,7 @@ export function OWCToolbar({
           切换语言前，请先保存当前语言设置
         </span>
       </div>
-      <div className="flex items-center justify-center gap-3">
+      { canEdit && <div className="flex items-center justify-center gap-3">
         <div className="flex items-center justify-center">
           <Button
             type="button"
@@ -145,7 +147,7 @@ export function OWCToolbar({
           )}
           保存并发布
         </Button>
-      </div>
+      </div>}
     </NakedCard>
   );
 }

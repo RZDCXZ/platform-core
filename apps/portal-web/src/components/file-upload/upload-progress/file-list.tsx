@@ -13,11 +13,13 @@ function UploadItem({
   id,
   onDelete,
   className,
+  disabled = false,
 }: {
   upload: Upload;
   id: string;
   onDelete: (id: string) => void;
   className?: string;
+  disabled?: boolean;
 }) {
   const { name, progress, url, success, state } = upload;
   const lastProgress = progress[progress.length - 1];
@@ -44,18 +46,20 @@ function UploadItem({
           ) : (
             <div className="text-error text-sm">{name}</div>
           )}
-          <Button
-            aria-label="Remove file"
-            className="text-error/70! hover:bg-error/20!"
-            variant="ghost"
-            onClick={(event) => {
-              event.stopPropagation();
-              onDelete(id);
-            }}
-            size="sm"
-          >
-            <Trash2 size={14} />
-          </Button>
+          {!disabled && (
+            <Button
+              aria-label="Remove file"
+              className="text-error/70! hover:bg-error/20!"
+              variant="ghost"
+              onClick={(event) => {
+                event.stopPropagation();
+                onDelete(id);
+              }}
+              size="sm"
+            >
+              <Trash2 size={14} />
+            </Button>
+          )}
         </div>
       </div>
     );
@@ -104,10 +108,12 @@ export function FileList({
   uploads,
   onDelete,
   uploadItemClassName,
+  disabled,
 }: {
   uploads: UploadsState;
   onDelete: (id: string) => void;
   uploadItemClassName?: string;
+  disabled?: boolean;
 }) {
   return (
     <div className="space-y-2 py-2">
@@ -118,6 +124,7 @@ export function FileList({
           key={id}
           onDelete={onDelete}
           upload={upload}
+          disabled={disabled}
         />
       ))}
     </div>

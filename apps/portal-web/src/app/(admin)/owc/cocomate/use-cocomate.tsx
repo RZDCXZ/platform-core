@@ -5,6 +5,8 @@ import { useForm } from "react-hook-form";
 
 import { CocomatePage } from "@/features/website-content/types";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route/permission";
 
 import { type CocomatePageSchemaType } from "./schema";
 
@@ -21,10 +23,15 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
 
   const currentData = data[language];
 
+  const { hasPermission: canEdit } = usePermission({
+    requiredPermissions: [permissions.owc.cocomate.edit],
+  });
+
   const form = useForm<CocomatePageSchemaType>({
     defaultValues: {
       videoUrl: currentData?.hero?.videoUrl || "",
     },
+    disabled: !canEdit,
   });
 
   const { formState, reset } = form;
@@ -88,6 +95,7 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
     handleSaveAndSwitch,
     switchLanguage,
     wwwEndpoint,
+    canEdit
   };
 };
 

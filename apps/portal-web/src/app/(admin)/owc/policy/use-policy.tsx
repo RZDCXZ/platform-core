@@ -9,6 +9,8 @@ import {
   UserAgreementPage,
 } from "@/features/website-content/types";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route";
 
 import { type PolicyPageSchemaType } from "./schema";
 
@@ -30,6 +32,10 @@ const useHook = ({
     useState(false);
   const [pendingLanguage, setPendingLanguage] = useState<string | null>(null);
 
+  const { hasPermission: canEdit} = usePermission({
+    requiredPermissions: [permissions.owc.policy.edit],
+  });
+
   const currentPrivacyPolicy = privacyPolicyData[language];
   const currentUserAgreement = userAgreementData[language];
 
@@ -38,6 +44,7 @@ const useHook = ({
       privacyPolicyContentId: currentPrivacyPolicy?.markdownContent?.id || "",
       userAgreementContentId: currentUserAgreement?.markdownContent?.id || "",
     },
+    disabled: !canEdit,
   });
 
   const { formState, reset } = form;
@@ -113,6 +120,7 @@ const useHook = ({
     switchLanguage,
     documentOptions,
     wwwEndpoint,
+    canEdit
   };
 };
 

@@ -45,7 +45,11 @@ export function FormCombobox<T extends FieldValues>({
             </FormLabel>
           ) : null}
           <FormControl>
-            <ControlledCombobox {...comboboxProps} {...field} />
+            {field.disabled ? (
+              <div>{ comboboxProps.options.find(option => option.value === field.value)?.label || "--" }</div>
+            ) : (
+              <ControlledCombobox {...comboboxProps} {...field} />
+            )}
           </FormControl>
           {description ? (
             <FormDescription>{description}</FormDescription>

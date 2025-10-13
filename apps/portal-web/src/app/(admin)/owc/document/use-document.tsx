@@ -5,6 +5,8 @@ import { toast } from "sonner";
 
 import type { MarkdownContent } from "@/features/document";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route";
 
 import {
   createDocumentAction,
@@ -26,6 +28,10 @@ const useHook = ({ documents = [] }: HookProp) => {
   );
   const [isContentChanged, setIsContentChanged] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const { hasPermission: canEdit} = usePermission({
+    requiredPermissions: [permissions.owc.document.edit],
+  });
 
   // 选择文档
   const selectDocument = async (document: MarkdownContent) => {
@@ -177,6 +183,7 @@ const useHook = ({ documents = [] }: HookProp) => {
     updateDocumentName,
     deleteDocument,
     handleMarkdownChange,
+    canEdit,
   };
 };
 

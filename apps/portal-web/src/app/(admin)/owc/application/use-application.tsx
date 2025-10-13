@@ -5,6 +5,8 @@ import { useForm } from "react-hook-form";
 
 import { ApplicationPage } from "@/features/website-content/application/types";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route/permission";
 
 import { type ApplicationPageSchemaType } from "./schema";
 
@@ -18,6 +20,10 @@ const useHook = ({ data, previewEndpoint }: HookProp) => {
   const [showLanguageChangeDialog, setShowLanguageChangeDialog] =
     useState(false);
   const [pendingLanguage, setPendingLanguage] = useState<string | null>(null);
+
+  const { hasPermission: canEdit } = usePermission({
+    requiredPermissions: [permissions.owc.application.edit],
+  });
 
   const currentData = data[language];
 
@@ -36,6 +42,7 @@ const useHook = ({ data, previewEndpoint }: HookProp) => {
       conversationImageMobileUrl:
         currentData?.image?.conversationImageMobileUrl || "",
     },
+    disabled: !canEdit,
   });
 
   const { formState, reset } = form;
@@ -109,6 +116,7 @@ const useHook = ({ data, previewEndpoint }: HookProp) => {
     handleSaveAndSwitch,
     switchLanguage,
     previewEndpoint,
+    canEdit
   };
 };
 

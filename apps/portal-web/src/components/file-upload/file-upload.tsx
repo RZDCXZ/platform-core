@@ -63,6 +63,7 @@ export type FileUploadProps = HTMLAttributes<HTMLDivElement> &
     plugins?: Plugin[]; // Action plugins for extending upload functionality
     iconClassName?: string;
     overlayClassName?: string;
+    disabled?: boolean;
   };
 
 function FileUpload({
@@ -93,6 +94,7 @@ function FileUpload({
   plugins = [],
   iconClassName = "",
   overlayClassName = "",
+  disabled = false,
   ...props
 }: FileUploadProps) {
   const [uploads, setUploads] = useState<UploadsState>({});
@@ -289,7 +291,7 @@ function FileUpload({
   }, [plugins, pluginContext]);
 
   // 是否隐藏上传按钮
-  const hideUpload = Object.keys(uploads).length >= maxFiles;
+  const hideUpload = Object.keys(uploads).length >= maxFiles || disabled;
 
   return (
     <FileUploadProvider>
@@ -328,6 +330,9 @@ function FileUpload({
               iconClassName={iconClassName}
             />
           )}
+          { hideUpload && Object.keys(uploads).length === 0 && (
+            <div className="text-sm text-muted-foreground">暂无文件</div>
+          )}
           <UploadProgress
             listType={listType}
             onDelete={onDelete}
@@ -342,6 +347,7 @@ function FileUpload({
             downloadFile={downloadFile}
             iconClassName={iconClassName}
             overlayClassName={overlayClassName}
+            disabled={disabled}
           />
         </Uploady>
       </div>

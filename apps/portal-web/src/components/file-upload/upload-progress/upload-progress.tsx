@@ -37,6 +37,7 @@ interface UploadProgressProps {
   downloadFile?: boolean; // Whether to download URL files to get detailed info (size, hash), default false
   iconClassName?: string;
   overlayClassName?: string;
+  disabled?: boolean;
 }
 
 export function UploadProgress({
@@ -53,6 +54,7 @@ export function UploadProgress({
   downloadFile = false,
   iconClassName,
   overlayClassName,
+  disabled = false,
 }: UploadProgressProps) {
   const { replaceFileId, setReplaceFileId } = useFileUpload();
   // 添加新文件（上传前展示）
@@ -363,6 +365,7 @@ export function UploadProgress({
         onDelete={handleDelete}
         uploadItemClassName={uploadItemClassName}
         uploads={uploads}
+        disabled={disabled}
       />
     );
   }
@@ -377,6 +380,7 @@ export function UploadProgress({
       iconClassName={iconClassName}
       overlayClassName={overlayClassName}
       uploads={uploads}
+      disabled={disabled}
     />
   );
 }

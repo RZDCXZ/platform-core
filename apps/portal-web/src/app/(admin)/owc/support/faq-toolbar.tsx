@@ -20,6 +20,7 @@ export function FaqToolbar() {
     handleSaveAndSwitch,
     markSaved,
     wwwEndpoint,
+    canEdit
   } = useSupport();
   const toast = useToast();
 
@@ -64,6 +65,7 @@ export function FaqToolbar() {
         onSave={onSave}
         onPublish={handlePublish}
         previewUrl={`${wwwEndpoint}/${language}/support?preview`}
+        canEdit={canEdit}
       />
 
       <LanguageSwitchDialog
