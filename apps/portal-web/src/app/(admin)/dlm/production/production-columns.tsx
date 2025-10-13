@@ -48,10 +48,6 @@ export const useProductionColumns = () => {
       id: "quantity",
       header: "生产数量",
     }),
-    columnHelper.accessor((row) => getDeviceGenRecordStatusText(row.status), {
-      id: "status",
-      header: "状态",
-    }),
     columnHelper.accessor((row) => row?.guaranteeDays ?? "--", {
       id: "guaranteeDays",
       header: "保修天数",
@@ -64,6 +60,14 @@ export const useProductionColumns = () => {
         enableSorting: true,
       },
     ),
+    columnHelper.accessor((row) => getDeviceGenRecordStatusText(row.status), {
+      id: "status",
+      header: "状态",
+    }),
+    columnHelper.accessor((row) => row.id, {
+      id: "id",
+      header: "生成记录ID",
+    }),
     ...(canDownload
       ? [
           columnHelper.display({
