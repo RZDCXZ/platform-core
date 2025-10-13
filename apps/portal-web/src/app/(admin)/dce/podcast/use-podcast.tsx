@@ -4,8 +4,10 @@ import { set } from "lodash";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
-import { type TunedLLM } from "@/features/character";
+import { type Character, type TunedLLM } from "@/features/character";
+import { DeviceSeries } from "@/features/device-series";
 import type { Label } from "@/features/label";
+import { Namespace } from "@/features/namespace";
 import type { PodcastWithAccessPolicy } from "@/features/podcast";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -13,6 +15,7 @@ import { useToast } from "@/hooks/use-toast";
 
 import { updatePodcastAction } from "./action";
 import { searchPodcastSchema, type SearchPodcastSchemaType } from "./schema";
+import { PodcastWithExpandInfo } from "./types";
 
 interface HookProp {
   pageSize: number;
@@ -20,8 +23,11 @@ interface HookProp {
   sorting?: string;
   total: number;
   tunedLlms?: TunedLLM[];
-  podcasts: PodcastWithAccessPolicy[];
+  podcasts: PodcastWithExpandInfo[];
   labels?: Label[];
+  scopes?: Namespace[];
+  deviceSeries?: DeviceSeries[];
+  characters?: Character[];
 }
 
 const useHook = ({
@@ -32,6 +38,9 @@ const useHook = ({
   tunedLlms,
   podcasts,
   labels = [],
+  scopes = [],
+  deviceSeries = [],
+  characters = [],
 }: HookProp) => {
   const searchParams = useSearchParams();
   const currentTab = searchParams.get("tab") || "base-info";
@@ -39,10 +48,6 @@ const useHook = ({
     id: string;
     title: string;
   } | null>(null);
-  const [showShelfDrawer, setShowShelfDrawer] = useState(false);
-  const [shelfPodcast, setShelfPodcast] = useState<
-    PodcastWithAccessPolicy | undefined
-  >(undefined);
 
   const toaster = useToast();
 
@@ -85,6 +90,33 @@ const useHook = ({
     [labels],
   );
 
+  const scopesOptions = useMemo(
+    () =>
+      scopes.map((item) => ({
+        label: item.name,
+        value: item.key,
+      })),
+    [scopes],
+  );
+
+  const deviceSeriesOptions = useMemo(
+    () =>
+      deviceSeries.map((item) => ({
+        label: item.seriesName,
+        value: String(item.seriesNo),
+      })),
+    [deviceSeries],
+  );
+
+  const characterOptions = useMemo(
+    () =>
+      characters.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
+    [characters],
+  );
+
   const handleUpdate = async (
     podcastId: string,
     columnId: string,
@@ -123,33 +155,20 @@ const useHook = ({
     setDeletingPodcast({ id: podcast.id, title: podcast.title });
   };
 
-  const handleShowShelfDrawer = (
-    show: boolean,
-    podcast?: PodcastWithAccessPolicy,
-  ) => {
-    setShowShelfDrawer(show);
-    if (show && podcast) {
-      setShelfPodcast(podcast);
-    } else {
-      setShelfPodcast(undefined);
-    }
-  };
-
   return {
     ...searchList,
     total,
     podcasts,
     tunedLlmOptions,
     labelOptions,
+    scopesOptions,
+    deviceSeriesOptions,
+    characterOptions,
     currentTab,
     handleUpdate,
     handleDeletePodcast,
-    handleShowShelfDrawer,
     deletingPodcast,
     setDeletingPodcast,
-    showShelfDrawer,
-    setShowShelfDrawer,
-    shelfPodcast,
   };
 };
 

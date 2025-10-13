@@ -21,6 +21,9 @@ export const editPodcastSchema = z.object({
     })
     .optional(),
   labelIds: z.array(z.string()).optional(),
+  shelfToScopes: z.array(z.string()).optional(),
+  shelfToDeviceSeries: z.array(z.string()).optional(),
+  shelfToCharacters: z.array(z.string()).optional(),
 });
 
 export const searchPodcastSchema = z.object({

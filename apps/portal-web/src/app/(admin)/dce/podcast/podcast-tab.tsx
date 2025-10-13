@@ -17,6 +17,10 @@ const tabItems: TabItem[] = [
     label: "技术信息",
     value: "tech-info",
   },
+  {
+    label: "配置信息",
+    value: "config-info",
+  },
 ];
 
 export function PodcastTab() {

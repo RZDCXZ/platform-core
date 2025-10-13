@@ -28,6 +28,8 @@ import {
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
+import { PodcastWithExpandInfo, ShelfItem } from "./types";
+
 export const listAllTunedLlm = makeAction(
   async (query: ListTunedLlmQuery) => {
     const res = await listTunedLlm({
@@ -40,9 +42,100 @@ export const listAllTunedLlm = makeAction(
 );
 
 export const listAllPodcasts = makeAction(
-  async (query: listPodcastQuery) => {
-    const res = await listPodcast(query);
-    return res;
+  async ({
+    limit = 20,
+    offset = 0,
+    ...rest
+  }: listPodcastQuery) => {
+    // 并发请求
+    const [
+      allPodcasts,
+      apWithPodcastResourceResp,
+    ] = await Promise.all([
+      listPodcast({ ...rest, limit: 1000 }),
+      listAccessPolicies({
+        scopes: ["USER_SCOPE:", "DEVICE_SERIES_CODE:", "CHARACTER:"],
+        resourceType: "PODCAST",
+        limit: 1000,
+      }),
+    ]);
+
+    // 策略分组，避免每次 filter
+    const podcastPolicies = apWithPodcastResourceResp.result.reduce<
+      Record<
+        string,
+        {
+          USER_SCOPE: ShelfItem[];
+          DEVICE_SERIES_CODE: ShelfItem[];
+          CHARACTER: ShelfItem[];
+        }
+      >
+    >((acc, ap) => {
+      const buckets = (acc[ap.resource] ??= {
+        USER_SCOPE: [],
+        DEVICE_SERIES_CODE: [],
+        CHARACTER: [],
+      });
+
+      switch (ap.scopeLevel) {
+        case "USER_SCOPE":
+          buckets.USER_SCOPE.push({
+            accessPolicyId: ap.id!,
+            value: ap.scope,
+          });
+          break;
+        case "DEVICE_SERIES_CODE":
+          buckets.DEVICE_SERIES_CODE.push({
+            accessPolicyId: ap.id!,
+            value: ap.scope,
+          });
+          break;
+        case "CHARACTER":
+          buckets.CHARACTER.push({
+            accessPolicyId: ap.id!,
+            value: ap.scope,
+          });
+          break;
+        default:
+          // 其它 level
+          break;
+      }
+      return acc;
+    }, {});
+
+    // 过滤 + 分页，一次循环解决
+    const filtered: PodcastWithExpandInfo[] = [];
+    let currentIndex = 0;
+
+    for (const podcast of allPodcasts.result) {
+      // 跳过 offset 之前的数据
+      if (currentIndex < offset) {
+        currentIndex++;
+        continue;
+      }
+
+      // 达到 limit 时停止
+      if (filtered.length >= limit) {
+        break;
+      }
+      const policies = podcastPolicies[podcast.id] || {
+        USER_SCOPE: [],
+        DEVICE_SERIES_CODE: [],
+        CHARACTER: [],
+      };
+      const podcastData: PodcastWithExpandInfo = {
+        ...podcast,
+        shelfToScopes: policies.USER_SCOPE,
+        shelfToDeviceSeries: policies.DEVICE_SERIES_CODE,
+        shelfToCharacters: policies.CHARACTER,
+      };
+      filtered.push(podcastData);
+      currentIndex++;
+    }
+    return {
+      result: filtered,
+      total: allPodcasts.result.length,
+    };
   },
   { permission: { requiredPermissions: [permissions.dce.view] } },
 );

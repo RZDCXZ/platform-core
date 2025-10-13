@@ -8,7 +8,6 @@ import { permissions } from "@/lib/route";
 
 import { DeletePodcastModal } from "./delete-podcast";
 import { usePodcastColumns } from "./podcast-columns";
-import { PodcastShelf } from "./podcast-shelf";
 import { PodcastTableToolbar } from "./podcast-table-toolbar";
 import { usePodcast } from "./use-podcast";
 
@@ -27,9 +26,6 @@ export function PodcastTable() {
     total,
     deletingPodcast,
     setDeletingPodcast,
-    showShelfDrawer,
-    setShowShelfDrawer,
-    shelfPodcast,
   } = usePodcast();
 
   const { columns, columnVisibility } = usePodcastColumns();
@@ -58,11 +54,6 @@ export function PodcastTable() {
       <DeletePodcastModal
         podcast={deletingPodcast}
         onClose={() => setDeletingPodcast(null)}
-      />
-      <PodcastShelf
-        open={showShelfDrawer}
-        onOpenChange={setShowShelfDrawer}
-        podcast={shelfPodcast}
       />
     </>
   );
