@@ -7,7 +7,6 @@ import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
 import { useChatTopicColumns } from "./chat-topic-columns";
-import { ChatTopicShelf } from "./chat-topic-shelf";
 import { ChatTopicTableToolbar } from "./chat-topic-table-toolbar";
 import { DeleteChatTopicModal } from "./delete-chat-topic";
 import { useChatTopic } from "./use-chat-topic";
@@ -27,9 +26,6 @@ export function ChatTopicTable() {
     total,
     toBeDeleteChatTopic,
     setToBeDeleteChatTopic,
-    showShelfDrawer,
-    setShowShelfDrawer,
-    shelfChatTopic,
   } = useChatTopic();
 
   const { columns, columnVisibility } = useChatTopicColumns();
@@ -58,11 +54,6 @@ export function ChatTopicTable() {
       <DeleteChatTopicModal
         chatTopic={toBeDeleteChatTopic}
         onClose={() => setToBeDeleteChatTopic(undefined)}
-      />
-      <ChatTopicShelf
-        open={showShelfDrawer}
-        onOpenChange={setShowShelfDrawer}
-        chatTopic={shelfChatTopic}
       />
     </>
   );

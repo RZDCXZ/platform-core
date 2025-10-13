@@ -5,11 +5,17 @@ import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
 import { PageTitle } from "@/components/page-title";
 import { settings } from "@/config";
 import { type ListChatTopicQuery } from "@/features/chat-topics";
+import { listDeviceSeries } from "@/features/device-series";
+import { listScopes } from "@/features/namespace";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { type SearchParamsType } from "@/types/search";
 
-import { listAllChatTopics, listAllTunedLlm } from "./action";
+import {
+  fetchAllCharactersAction,
+  listAllChatTopics,
+  listAllTunedLlm,
+} from "./action";
 import { ChatTopicSearchBar } from "./chat-topic-search";
 import { ChatTopicTable } from "./chat-topic-table";
 import TriggerInfoDrawer from "./trigger-edit/trigger-edit-drawer";
@@ -36,7 +42,14 @@ export default async function ChatTopicPage(props: {
   const searchParams = await props.searchParams;
   const chatTopicRes = await listAllChatTopics(toQuery(searchParams));
   const tunedLlms = (await listAllTunedLlm({})).data ?? [];
-  const labels = (await listLabelsAction({sort: "-createAt"})).data ?? [];
+  const labels = (await listLabelsAction({ sort: "-createAt" })).data ?? [];
+
+  // 获取配置信息相关的数据
+  const scopes = (await listScopes({ limit: 1000, count: false })).result ?? [];
+  const deviceSeries = (await listDeviceSeries({
+    limit: 1000, count: false
+  })).result ?? [];
+  const characters = (await fetchAllCharactersAction()).data?.result ?? [];
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -67,6 +80,9 @@ export default async function ChatTopicPage(props: {
         total={chatTopicRes.data?.total || 0}
         tunedLlms={tunedLlms}
         labels={labels}
+        scopes={scopes}
+        deviceSeries={deviceSeries}
+        characters={characters}
       >
         <TriggerProvider wwwEndpoint={settings.www.endpoint}>
           <div className="flex grow flex-col gap-y-6 overflow-hidden">

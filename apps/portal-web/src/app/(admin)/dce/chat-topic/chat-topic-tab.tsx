@@ -21,6 +21,10 @@ const tabItems: TabItem[] = [
     label: "触发器信息",
     value: "trigger-info",
   },
+  {
+    label: "配置信息",
+    value: "config-info",
+  },
 ];
 
 export function ChatTopicTab() {

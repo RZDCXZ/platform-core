@@ -3,15 +3,18 @@
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
-import { type TunedLLM } from "@/features/character";
+import { type TunedLLM, type Character } from "@/features/character";
 import type { ChatTopic } from "@/features/chat-topics";
+import { DeviceSeries } from "@/features/device-series";
 import type { Label } from "@/features/label";
+import { Namespace } from "@/features/namespace";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
 
 import { updateChatTopicAction } from "./action";
 import { searchDceChatTopicSchema } from "./schema";
+import { ChatTopicWithExpandInfo } from "./types";
 
 import type { SearchDceChatTopicSchemaType } from "./schema";
 
@@ -21,8 +24,11 @@ interface HookProp {
   sorting?: string;
   total: number;
   tunedLlms?: TunedLLM[];
-  chatTopics: ChatTopic[];
+  chatTopics: ChatTopicWithExpandInfo[];
   labels?: Label[];
+  scopes?: Namespace[];
+  deviceSeries?: DeviceSeries[];
+  characters?: Character[];
 }
 
 const useHook = ({
@@ -33,6 +39,9 @@ const useHook = ({
   tunedLlms,
   chatTopics,
   labels = [],
+  scopes = [],
+  deviceSeries = [],
+  characters = [],
 }: HookProp) => {
   const searchParams = useSearchParams();
 
@@ -43,8 +52,6 @@ const useHook = ({
   const [toBeDeleteChatTopic, setToBeDeleteChatTopic] = useState<
     ChatTopic | undefined
   >();
-  const [showShelfDrawer, setShowShelfDrawer] = useState(false);
-  const [shelfChatTopic, setShelfChatTopic] = useState<ChatTopic | undefined>();
 
   const toaster = useToast();
 
@@ -65,6 +72,33 @@ const useHook = ({
         color: item.color,
       })),
     [labels],
+  );
+
+  const scopesOptions = useMemo(
+    () =>
+      scopes.map((item) => ({
+        label: item.name,
+        value: item.key,
+      })),
+    [scopes],
+  );
+
+  const deviceSeriesOptions = useMemo(
+    () =>
+      deviceSeries.map((item) => ({
+        label: item.seriesName,
+        value: String(item.seriesNo),
+      })),
+    [deviceSeries],
+  );
+
+  const characterOptions = useMemo(
+    () =>
+      characters.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
+    [characters],
   );
 
   // 使用 useSearchList 管理查询逻辑
@@ -114,11 +148,6 @@ const useHook = ({
     setToBeDeleteChatTopic(chatTopic);
   };
 
-  const handleShowShelfDrawer = (open: boolean, chatTopic?: ChatTopic) => {
-    setShelfChatTopic(chatTopic);
-    setShowShelfDrawer(open);
-  };
-
   return {
     ...searchList,
     total,
@@ -132,12 +161,12 @@ const useHook = ({
     currentTab,
     handleUpdateChatTopic,
     showDeleteConfirm,
-    handleShowShelfDrawer,
     toBeDeleteChatTopic,
     setToBeDeleteChatTopic,
-    showShelfDrawer,
-    setShowShelfDrawer,
-    shelfChatTopic,
+    // 配置信息相关
+    scopesOptions,
+    deviceSeriesOptions,
+    characterOptions,
   };
 };
 

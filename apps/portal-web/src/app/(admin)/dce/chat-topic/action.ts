@@ -34,6 +34,11 @@ import {
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
+import {
+  ChatTopicWithExpandInfo,
+  ShelfItem,
+} from "./types";
+
 export const listAllTunedLlm = makeAction(
   async (query: ListTunedLlmQuery) => {
     const res = await listTunedLlm({
@@ -46,9 +51,95 @@ export const listAllTunedLlm = makeAction(
 );
 
 export const listAllChatTopics = makeAction(
-  async (query: ListChatTopicQuery) => {
-    const res = await listChatTopics(query);
-    return res;
+  async ({ limit = 20, offset = 0, ...rest }: ListChatTopicQuery) => {
+    // 并发请求
+    const [allChatTopics, apWithChatTopicResourceResp] = await Promise.all([
+      listChatTopics({ ...rest, limit: 1000 }),
+      listAccessPolicies({
+        scopes: ["USER_SCOPE:", "DEVICE_SERIES_CODE:", "CHARACTER:"],
+        resourceType: "CHAT_TOPIC",
+        limit: 1000,
+      }),
+    ]);
+
+    // 策略分组，避免每次 filter
+    const chatTopicPolicies = apWithChatTopicResourceResp.result.reduce<
+      Record<
+        string,
+        {
+          USER_SCOPE: ShelfItem[];
+          DEVICE_SERIES_CODE: ShelfItem[];
+          CHARACTER: ShelfItem[];
+        }
+      >
+    >((acc, ap) => {
+      const buckets = (acc[ap.resource] ??= {
+        USER_SCOPE: [],
+        DEVICE_SERIES_CODE: [],
+        CHARACTER: [],
+      });
+
+      switch (ap.scopeLevel) {
+        case "USER_SCOPE":
+          buckets.USER_SCOPE.push({
+            accessPolicyId: ap.id!,
+            value: ap.scope,
+          });
+          break;
+        case "DEVICE_SERIES_CODE":
+          buckets.DEVICE_SERIES_CODE.push({
+            accessPolicyId: ap.id!,
+            value: ap.scope,
+          });
+          break;
+        case "CHARACTER":
+          buckets.CHARACTER.push({
+            accessPolicyId: ap.id!,
+            value: ap.scope,
+          });
+          break;
+        default:
+          break;
+      }
+      return acc;
+    }, {});
+
+    // 数据合并 + 分页
+    const result: ChatTopicWithExpandInfo[] = [];
+    let currentIndex = 0;
+
+    for (const chatTopic of allChatTopics.result) {
+      // 跳过 offset 之前的数据
+      if (currentIndex < offset) {
+        currentIndex++;
+        continue;
+      }
+
+      // 达到 limit 时停止
+      if (result.length >= limit) {
+        break;
+      }
+
+      const policies = chatTopicPolicies[chatTopic.id] || {
+        USER_SCOPE: [],
+        DEVICE_SERIES_CODE: [],
+        CHARACTER: [],
+      };
+      const chatTopicData: ChatTopicWithExpandInfo = {
+        ...chatTopic,
+        shelfToScopes: policies.USER_SCOPE,
+        shelfToDeviceSeries: policies.DEVICE_SERIES_CODE,
+        shelfToCharacters: policies.CHARACTER,
+      };
+
+      result.push(chatTopicData);
+      currentIndex++;
+    }
+
+    return {
+      result,
+      total: allChatTopics.result.length,
+    };
   },
   { permission: { requiredPermissions: [permissions.dce.view] } },
 );
