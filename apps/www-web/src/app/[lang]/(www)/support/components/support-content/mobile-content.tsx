@@ -56,7 +56,7 @@ function FaqContainerWithMobile({
                   <div className="h-2" />
                   <div>
                     <pre
-                      className={`${lang === "en" ? "font-poppins" : "font-sans"} w-full text-wrap text-[0.7em] font-normal leading-[1.5em]`}
+                      className={`${lang === "en" ? "font-poppins" : "font-sans"} w-full break-words text-[0.7em] font-normal leading-[1.5em]`}
                     >
                       {faq.answer}
                     </pre>

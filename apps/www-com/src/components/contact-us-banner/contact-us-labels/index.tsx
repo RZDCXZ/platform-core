@@ -29,7 +29,7 @@ export function ContactUsLabels() {
             </p>
             <div className="h-2 shrink-0" />
             <p
-              className="w-[800px] text-wrap text-[24px] font-normal leading-9 text-[#2D2B31]"
+              className="w-[800px] break-words text-[24px] font-normal leading-9 text-[#2D2B31]"
               style={{
                 fontFamily: "Noto Sans S Chinese",
               }}

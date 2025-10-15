@@ -24,7 +24,7 @@ export function HomeSubscribeDesktop({ doPost }: HomeSubscribeDesktopProps) {
   }, [scale]);
   return (
     <div
-      className="customDesktop:block hidden"
+      className="customDesktop:block hidden overflow-x-hidden"
       id="home-banner-subscribe"
       style={{ height: bannerHeight }}
     >

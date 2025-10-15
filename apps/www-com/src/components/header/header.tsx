@@ -141,7 +141,7 @@ export function Header({ initTextWhite = true }: HeaderProps) {
           style={{ height: "calc(100% - 60px)" }}
         >
           <a
-            className="flex h-20 w-full shrink-0 items-center justify-center rounded-[20px] text-white! hover:bg-white! active:bg-white! hover:text-[#2CADE4]! active:text-[#2CADE4]!"
+            className="flex h-20 w-full shrink-0 items-center justify-center rounded-[20px] !text-white hover:!bg-white active:!bg-white hover:!text-[#2CADE4] active:!text-[#2CADE4]"
             href={SHOP_URL}
             rel="noopener"
             target="_blank"
@@ -149,13 +149,13 @@ export function Header({ initTextWhite = true }: HeaderProps) {
             <div>{t`产品`}</div>
           </a>
           <a
-            className="flex h-20 w-full shrink-0 items-center justify-center rounded-[20px] text-white! hover:bg-white! active:bg-white! hover:text-[#2CADE4]! active:text-[#2CADE4]!"
+            className="flex h-20 w-full shrink-0 items-center justify-center rounded-[20px] !text-white hover:!bg-white active:!bg-white hover:!text-[#2CADE4] active:!text-[#2CADE4]"
             href={`/${lang}/application`}
           >
             <div>{t`应用下载`}</div>
           </a>
           <a
-            className="flex h-20 w-full shrink-0 items-center justify-center rounded-[20px] text-white! hover:bg-white! active:bg-white! hover:text-[#2CADE4]! active:text-[#2CADE4]!"
+            className="flex h-20 w-full shrink-0 items-center justify-center rounded-[20px] !text-white hover:!bg-white active:!bg-white hover:!text-[#2CADE4] active:!text-[#2CADE4]"
             href={`/${lang}/support`}
           >
             <div>{t`支持中心`}</div>

@@ -4,12 +4,8 @@
 
 
 /*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+  Setting default border color to maintain consistent styling across elements.
+  This ensures elements have a light gray border instead of currentcolor.
 */
 @layer base {
   *,
@@ -17,13 +13,15 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: #e5e7eb;
   }
 }
 
 @layer utilities {
   .text-balance {
-    text-wrap: balance;
+    /* Using word-spacing for better text distribution as text-wrap: balance is CSS4 */
+    word-spacing: 0.05em;
+    line-height: 1.4;
   }
   /* devanagari */
   @font-face {
