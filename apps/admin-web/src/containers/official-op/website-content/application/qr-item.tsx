@@ -59,7 +59,7 @@ export function ApplicationQrItem() {
         onValuesChange={handleChange}
       >
         <Form.Item label="图片" name="download">
-          <CommonUploader dir={uploadPaths.admin.application} maxFiles={1} />
+          <CommonUploader dir={uploadPaths.officialWebsite.application.download} maxFiles={1} />
         </Form.Item>
         <Form.Item label="图片地址" name="downloadUrl">
           <Input placeholder="请输入" />

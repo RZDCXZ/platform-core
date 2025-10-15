@@ -68,7 +68,7 @@ const SortableItem = ({
       <Button type="text" icon={<MenuOutlined />} {...listeners} />
       <div style={{ width: '100%', maxWidth: 640 }}>
         <MultiSourceUploader
-          dir={uploadPaths.admin.settings}
+          dir={uploadPaths.portalWebsiteConfig.ad.image}
           maxFiles={1}
           value={image || undefined}
           onChange={(url) => {

@@ -26,7 +26,7 @@ export class ListPodcastQuery extends IntersectionType(
     "title",
     "description",
     "tunedLLM",
-    "tunedLLMIdBackup",
+    "tunedLLMBackup",
     "labelIds",
   ] as const),
   OmitType(QueryDto, ["_sort"]),

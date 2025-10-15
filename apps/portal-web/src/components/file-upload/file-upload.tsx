@@ -64,6 +64,7 @@ export type FileUploadProps = HTMLAttributes<HTMLDivElement> &
     iconClassName?: string;
     overlayClassName?: string;
     disabled?: boolean;
+    enableCache?: boolean; // 是否启用 localStorage 缓存，默认 false
   };
 
 function FileUpload({
@@ -95,6 +96,7 @@ function FileUpload({
   iconClassName = "",
   overlayClassName = "",
   disabled = false,
+  enableCache = false, // 默认不启用缓存
   ...props
 }: FileUploadProps) {
   const [uploads, setUploads] = useState<UploadsState>({});
@@ -313,6 +315,7 @@ function FileUpload({
             dir,
             hashFile,
             downloadFile,
+            enableCache,
           }}
           send={send}
           sendWithFormData

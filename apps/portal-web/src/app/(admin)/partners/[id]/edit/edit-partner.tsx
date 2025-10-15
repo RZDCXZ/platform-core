@@ -136,7 +136,7 @@ function EditPartner() {
               accept="image/*"
               control={form.control}
               defaultFiles={partner.licensePic ? [partner.licensePic] : []}
-              dir={uploadPaths.portal.partner}
+              dir={uploadPaths.partner.licensePic(partner.id)}
               listType="media"
               mode="media"
               name="licensePic"

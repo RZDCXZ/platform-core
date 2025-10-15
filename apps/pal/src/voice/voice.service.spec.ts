@@ -28,7 +28,7 @@ const mockVoice = (name: string): CreateVoiceDto => ({
   name: name,
   voicer: "Test voicer",
   ttsModelId: new ObjectId().toString(),
-  ttsModelIdBackupId: new ObjectId().toString(),
+  ttsModelBackupId: new ObjectId().toString(),
   parameter: "Test voice parameter",
   showcase: "Test voice showcase",
 });
@@ -134,11 +134,11 @@ describe("voiceService", () => {
 
       const voice = await voiceService.create(toBeCreated);
       expect(voice).toBeDefined();
-      const { ttsModelId, ttsModelIdBackupId, ...rest } = toBeCreated;
+      const { ttsModelId, ttsModelBackupId, ...rest } = toBeCreated;
       expect(voice).toMatchObject({
         ...rest,
         ttsModel: await ttsModelService.get(ttsModelId),
-        ttsModelIdBackup: await ttsModelService.get(ttsModelIdBackupId),
+        ttsModelBackup: await ttsModelService.get(ttsModelBackupId),
       });
       expect(emitSpy).toHaveBeenCalledWith(
         EVENT_VOICE_CREATED,
@@ -164,11 +164,11 @@ describe("voiceService", () => {
 
       const updated = await voiceService.update(voice.id, updateDoc);
       expect(updated).toBeDefined();
-      const { ttsModelId, ttsModelIdBackupId, ...rest } = toBeCreated;
+      const { ttsModelId, ttsModelBackupId, ...rest } = toBeCreated;
       expect(updated).toMatchObject({
         ...rest,
         ttsModel: await ttsModelService.get(ttsModelId),
-        ttsModelIdBackup: await ttsModelService.get(ttsModelIdBackupId),
+        ttsModelBackup: await ttsModelService.get(ttsModelBackupId),
         ...updateDoc,
       });
       expect(emitSpy).toHaveBeenCalledWith(
@@ -209,11 +209,11 @@ describe("voiceService", () => {
       const voice = await voiceService.create(toBeCreated);
       const found = await voiceService.get(voice.id);
       expect(found).toBeDefined();
-      const { ttsModelId, ttsModelIdBackupId, ...rest } = toBeCreated;
+      const { ttsModelId, ttsModelBackupId, ...rest } = toBeCreated;
       expect(found).toMatchObject({
         ...rest,
         ttsModel: await ttsModelService.get(ttsModelId),
-        ttsModelIdBackup: await ttsModelService.get(ttsModelIdBackupId),
+        ttsModelBackup: await ttsModelService.get(ttsModelBackupId),
       });
     });
   });
@@ -231,11 +231,11 @@ describe("voiceService", () => {
 
       const deleted = await voiceService.delete(voice.id);
       expect(deleted).toBeDefined();
-      const { ttsModelId, ttsModelIdBackupId, ...rest } = toBeCreated;
+      const { ttsModelId, ttsModelBackupId, ...rest } = toBeCreated;
       expect(deleted).toMatchObject({
         ...rest,
         ttsModel: await ttsModelService.get(ttsModelId),
-        ttsModelIdBackup: await ttsModelService.get(ttsModelIdBackupId),
+        ttsModelBackup: await ttsModelService.get(ttsModelBackupId),
       });
       expect(emitSpy).toHaveBeenCalledWith(
         EVENT_VOICE_DELETED,
@@ -252,8 +252,8 @@ describe("voiceService", () => {
       const voice = await voiceService.create(toBeCreated);
       const updated = await voiceService.switchTtsModel(voice.id);
       const found = await voiceService.get(voice.id);
-      expect(voice.ttsModel).toBe(found.ttsModelIdBackup);
-      expect(voice.ttsModelIdBackup).toBe(found.ttsModel);
+      expect(voice.ttsModel).toBe(found.ttsModelBackup);
+      expect(voice.ttsModelBackup).toBe(found.ttsModel);
     });
   });
 });

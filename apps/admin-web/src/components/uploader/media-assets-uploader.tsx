@@ -59,7 +59,7 @@ export const MediaAssetsUploader: React.FC<MediaAssetsUploaderProps> = ({ label,
                   handleUploadChange([...fieldName, type], newValue);
                 }
               }}
-              dir={dir || uploadPaths.admin.resources}
+              dir={dir || uploadPaths.common.resource}
               maxFiles={1}
               accept={config.accept}
               uploadButtonText={config.uploadButtonText}

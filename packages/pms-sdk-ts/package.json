@@ -2,19 +2,11 @@
   "name": "@haivivi/pms-sdk-ts-fetch",
   "version": "1.57.1",
   "description": "haivivi pms sdk ts",
-  "source": "src/index.ts",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": [
-    "dist"
-  ],
+  "license": "MIT",
   "scripts": {
     "build": "tsc"
-  },
-  "keywords": [],
-  "license": "MIT",
-  "publishConfig": {
-    "access": "public"
   },
   "dependencies": {
     "@hey-api/client-fetch": "^0.5.3",
@@ -22,6 +14,14 @@
   },
   "devDependencies": {
     "ts-node": "^10.0.0",
-    "typescript": "~5.1.0"
-  }
+    "typescript": "5.5.4"
+  },
+  "keywords": [],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "source": "src/index.ts"
 }

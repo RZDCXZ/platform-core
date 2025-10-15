@@ -49,7 +49,7 @@ export const MarkdownEditor = ({
 
       const formData = new FormData();
       formData.append("image", image);
-      formData.append("dir", uploadDir || uploadPaths.portal.markdown);
+      formData.append("dir", uploadDir || uploadPaths.common.markdown);
 
       const response = await fetch("/oss/upload", {
         method: "POST",

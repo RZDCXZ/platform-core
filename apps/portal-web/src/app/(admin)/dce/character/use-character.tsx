@@ -163,7 +163,7 @@ const useHook = ({
       const updatePayload =
         columnId === "_batch"
           ? (value as Record<string, unknown>)
-          : columnId === "tunedLLMIdBackupId" && value === ""
+          : columnId === "tunedLLMBackupId" && value === ""
             ? { [columnId]: null }
             : { [columnId]: value };
       const response = await updateCharacterAction(characterId, updatePayload);

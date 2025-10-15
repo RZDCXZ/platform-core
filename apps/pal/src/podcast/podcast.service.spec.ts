@@ -17,7 +17,7 @@ const mockPodcast = (title: string): CreatePodcastDto => ({
   prompt: "Test podcast prompt",
   virtualDeviceCount: 0,
   tunedLLM: new ObjectId().toString(),
-  tunedLLMIdBackup: new ObjectId().toString(),
+  tunedLLMBackup: new ObjectId().toString(),
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pal-podcast-test`;
@@ -211,8 +211,8 @@ describe("podcastService", () => {
       const podcast = await podcastService.create(toBeCreated);
       const updated = await podcastService.switchTunedLLM(podcast.id);
       const found = await podcastService.get(podcast.id);
-      expect(podcast.tunedLLM).toBe(found.tunedLLMIdBackup);
-      expect(podcast.tunedLLMIdBackup).toBe(found.tunedLLM);
+      expect(podcast.tunedLLM).toBe(found.tunedLLMBackup);
+      expect(podcast.tunedLLMBackup).toBe(found.tunedLLM);
     });
   });
 });

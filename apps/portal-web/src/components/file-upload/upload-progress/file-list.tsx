@@ -89,8 +89,8 @@ function UploadItem({
   }
 
   return (
-    <div className="flex w-full items-start justify-start gap-2">
-      <Loading />
+    <div className="flex w-full items-center justify-start gap-2">
+      <Loading size={16} />
       <div className="w-full">
         <div className="text-sm">{name}</div>
         <Progress

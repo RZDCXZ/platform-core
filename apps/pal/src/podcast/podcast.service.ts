@@ -244,19 +244,19 @@ export class PodcastService {
       { $set: { tunedLLM: "$llm" } },
       { $unset: "llm" },
 
-      // 关联备用模型 tunedLLMIdBackup
+      // 关联备用模型 tunedLLMBackup
       {
         $lookup: {
           from: "tunedllms",
-          let: { tunedLLMIdBackupId: { $toObjectId: "$tunedLLMIdBackup" } },
+          let: { tunedLLMBackupId: { $toObjectId: "$tunedLLMBackup" } },
           pipeline: [
-            { $match: { $expr: { $eq: ["$_id", "$$tunedLLMIdBackupId"] } } },
+            { $match: { $expr: { $eq: ["$_id", "$$tunedLLMBackupId"] } } },
           ],
           as: "llmBackup",
         },
       },
       { $unwind: { path: "$llmBackup", preserveNullAndEmptyArrays: true } },
-      { $set: { tunedLLMIdBackup: "$llmBackup" } },
+      { $set: { tunedLLMBackup: "$llmBackup" } },
       { $unset: "llmBackup" },
 
       { $match: matchStage },
@@ -277,9 +277,9 @@ export class PodcastService {
   ): Promise<PodcastDocument> {
     const dto = this.processOpenTimeMinutes(updateDto);
     const updateQuery = { $set: changeDto(dto) };
-    if (updateDto.tunedLLMIdBackup === null) {
-      updateQuery["$unset"] = { tunedLLMIdBackup: "" };
-      delete (updateQuery.$set as any).tunedLLMIdBackup;
+    if (updateDto.tunedLLMBackup === null) {
+      updateQuery["$unset"] = { tunedLLMBackup: "" };
+      delete (updateQuery.$set as any).tunedLLMBackup;
     }
     return await this.PodcastModel.findByIdAndUpdate(id, updateQuery, {
       new: true,
@@ -309,16 +309,16 @@ export class PodcastService {
         ],
       });
 
-    // 当tunedLLMIdBackup 为空时不进行操作
-    if (!podcast.tunedLLMIdBackup || podcast.tunedLLMIdBackup === null) return;
+    // 当tunedLLMBackup 为空时不进行操作
+    if (!podcast.tunedLLMBackup || podcast.tunedLLMBackup === null) return;
 
     // 交换模型和备用模型字段
     return this.PodcastModel.findByIdAndUpdate(
       podcastId,
       {
         $set: {
-          tunedLLM: podcast.tunedLLMIdBackup,
-          tunedLLMIdBackup: podcast.tunedLLM,
+          tunedLLM: podcast.tunedLLMBackup,
+          tunedLLMBackup: podcast.tunedLLM,
         },
       },
       { new: true },

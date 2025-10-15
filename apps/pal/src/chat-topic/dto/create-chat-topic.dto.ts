@@ -6,7 +6,7 @@ import { ChatTopicDoc } from "../entities/chat-topic.entity";
 export class CreateChatTopicDto extends OmitType(ChatTopicDoc, [
   "tunedLLM",
   "triggerCount",
-  "tunedLLMIdBackup",
+  "tunedLLMBackup",
   "labels",
 ] as const) {
   /**
@@ -20,7 +20,7 @@ export class CreateChatTopicDto extends OmitType(ChatTopicDoc, [
    */
   @IsOptional()
   @IsMongoId()
-  tunedLLMIdBackupId?: string | null;
+  tunedLLMBackupId?: string | null;
 
   /**
    * labels

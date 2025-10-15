@@ -81,7 +81,7 @@ interface Character {
   story?: string;
   tags?: Tag[];
   tunedLLM?: TunedLLM;
-  tunedLLMIdBackup?: TunedLLM;
+  tunedLLMBackup?: TunedLLM;
   voice?: Voice;
   displayOrder?: number;
   series?: number[];
@@ -155,7 +155,7 @@ interface CreateCharacterDto
   story?: string;
   displayOrder?: number;
   labelIds?: string[];
-  tunedLLMIdBackupId?: string | null;
+  tunedLLMBackupId?: string | null;
 }
 
 interface UpdateCharacterDto extends Omit<CreateCharacterDto, "type" | "name"> {

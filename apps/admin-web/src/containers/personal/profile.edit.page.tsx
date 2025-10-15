@@ -71,7 +71,7 @@ function ProfileEditPage() {
             </Form.Item>
 
             <Form.Item label="头像" name="avatar">
-              <CommonUploader dir={uploadPaths.admin.personal} maxFiles={1} />
+              <CommonUploader dir={uploadPaths.userProfile.avatar(login.id)} maxFiles={1} />
             </Form.Item>
 
             <Form.Item wrapperCol={{ offset: 4 }}>

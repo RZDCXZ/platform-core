@@ -279,7 +279,7 @@ export function HomeCommentsItem() {
               <Input placeholder="请输入" />
             </Form.Item>
             <Form.Item label="图片" name="imageUrl" extra="无论图片尺寸如何，将按高度等比例压缩。">
-              <CommonUploader dir={uploadPaths.admin.comments} maxFiles={1} />
+              <CommonUploader dir={uploadPaths.officialWebsite.home.comment.image} maxFiles={1} />
             </Form.Item>
             <Form.Item label="图片展示" name="imageCircle" valuePropName="checked">
               <Checkbox>切为圆形</Checkbox>

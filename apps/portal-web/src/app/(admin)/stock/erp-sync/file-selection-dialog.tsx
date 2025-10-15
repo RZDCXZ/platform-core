@@ -191,7 +191,7 @@ export function FileSelectionDialog({
                 accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                 uploadInputClassName="h-42"
                 uploadItemClassName="border-border border-dashed border-2 h-42"
-                dir={uploadPaths.portal.erpSync}
+                dir={uploadPaths.erpSync.input()}
                 fileFilter={(file) => handleValidateFile(file)}
                 maxFiles={1}
                 mode="drag"

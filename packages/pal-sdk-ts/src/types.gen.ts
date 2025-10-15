@@ -531,9 +531,9 @@ export type Character = {
      */
     tunedLLM?: (TunedLLM);
     /**
-     * 预训练大模型(备用)
+     * 大模型(备用)
      */
-    tunedLLMIdBackup?: (TunedLLM);
+    tunedLLMBackup?: (TunedLLM);
     /**
      * 声音资源
      */
@@ -738,7 +738,7 @@ export type ChatTopic = {
     /**
      * 聊天主题的LLM(备用)
      */
-    tunedLLMIdBackup?: (TunedLLM);
+    tunedLLMBackup?: (TunedLLM);
     /**
      * label
      */
@@ -1047,7 +1047,7 @@ export type CreateCharacterDto = {
     /**
      * 备用预训练模型Id
      */
-    tunedLLMIdBackupId?: (string) | null;
+    tunedLLMBackupId?: (string) | null;
     /**
      * 声音资源Id
      */
@@ -1102,7 +1102,7 @@ export type CreateChatTopicDto = {
     /**
      * 聊天主题的LLM备用Id
      */
-    tunedLLMIdBackupId?: (string) | null;
+    tunedLLMBackupId?: (string) | null;
     /**
      * labels
      */
@@ -1673,7 +1673,7 @@ export type CreatePodcastDto = {
     /**
      * 播客的LLM备用
      */
-    tunedLLMIdBackupId?: (string) | null;
+    tunedLLMBackupId?: (string) | null;
     /**
      * labels
      */
@@ -2088,7 +2088,7 @@ export type CreateVoiceDto = {
     /**
      * 声音模型(备用)Id
      */
-    ttsModelIdBackupId?: (string) | null;
+    ttsModelBackupId?: (string) | null;
     /**
      * labels
      */
@@ -3723,7 +3723,7 @@ export type Podcast = {
     /**
      * 大模型(备用)
      */
-    tunedLLMIdBackup?: (TunedLLM);
+    tunedLLMBackup?: (TunedLLM);
     /**
      * label
      */
@@ -4640,7 +4640,7 @@ export type UpdateCharacterDto = {
     /**
      * 备用预训练模型Id
      */
-    tunedLLMIdBackupId?: (string) | null;
+    tunedLLMBackupId?: (string) | null;
     /**
      * 声音资源Id
      */
@@ -4695,7 +4695,7 @@ export type UpdateChatTopicDto = {
     /**
      * 聊天主题的LLM备用Id
      */
-    tunedLLMIdBackupId?: (string) | null;
+    tunedLLMBackupId?: (string) | null;
     /**
      * labels
      */
@@ -5035,7 +5035,7 @@ export type UpdatePodcastDto = {
     /**
      * 播客的LLM备用
      */
-    tunedLLMIdBackupId?: (string) | null;
+    tunedLLMBackupId?: (string) | null;
     /**
      * label
      */
@@ -5499,7 +5499,7 @@ export type UpdateVoiceDto = {
     /**
      * 声音模型(备用)Id
      */
-    ttsModelIdBackupId?: (string) | null;
+    ttsModelBackupId?: (string) | null;
     /**
      * labels
      */
@@ -6041,7 +6041,7 @@ export type Voice = {
     /**
      * 声音模型(备用)
      */
-    ttsModelIdBackup?: (TtsModel);
+    ttsModelBackup?: (TtsModel);
     /**
      * label
      */
@@ -7406,6 +7406,10 @@ export type ListCharactersData = {
          */
         tagIds_nin?: Array<(string)>;
         /**
+         * 备用预训练模型Id
+         */
+        tunedLLMBackupId?: (string) | null;
+        /**
          * 预训练模型Id
          */
         tunedLLMId?: string;
@@ -7413,10 +7417,6 @@ export type ListCharactersData = {
          * 不等于预训练大模型
          */
         tunedLLMId_ne?: string;
-        /**
-         * 备用预训练模型Id
-         */
-        tunedLLMIdBackupId?: (string) | null;
         /**
          * 模型名称 模糊查询
          */
@@ -8455,13 +8455,13 @@ export type ListChatTopicsData = {
          */
         title_like?: string;
         /**
+         * 聊天主题的LLM备用Id
+         */
+        tunedLLMBackupId?: (string) | null;
+        /**
          * 聊天主题的LLM Id
          */
         tunedLLMId?: string;
-        /**
-         * 聊天主题的LLM备用Id
-         */
-        tunedLLMIdBackupId?: (string) | null;
         /**
          * 模型名称 模糊查询
          */
@@ -10374,13 +10374,13 @@ export type ListVoicesData = {
          */
         showcaseAudio_exists?: boolean;
         /**
+         * 声音模型(备用)Id
+         */
+        ttsModelBackupId?: (string) | null;
+        /**
          * 声音模型Id
          */
         ttsModelId?: string;
-        /**
-         * 声音模型(备用)Id
-         */
-        ttsModelIdBackupId?: (string) | null;
         /**
          * 模型名称 模糊查询
          */
@@ -10520,11 +10520,11 @@ export type ListPodcastsData = {
          * 标题 模糊查询
          */
         title_like?: string;
-        tunedLLMId?: string;
         /**
          * 播客的LLM备用
          */
-        tunedLLMIdBackupId?: (string) | null;
+        tunedLLMBackupId?: (string) | null;
+        tunedLLMId?: string;
         /**
          * 模型名称 模糊查询
          */

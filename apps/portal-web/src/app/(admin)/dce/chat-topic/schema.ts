@@ -21,7 +21,7 @@ export const editChatTopicSchema = z.object({
   prompt: z.string().optional(),
   triggerCount: z.number().optional(),
   labelIds: z.array(z.string()).optional(),
-  tunedLLMIdBackupId: z.string().optional(),
+  tunedLLMBackupId: z.string().optional(),
 });
 
 export const editTriggerInfoSchema = z.object({

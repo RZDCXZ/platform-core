@@ -24,7 +24,7 @@ export function toVoice(voice: BaseVoice): Voice {
     createAt: voice.createAt,
     updateAt: voice.updateAt,
     voicePrompts: voice.voicePrompts,
-    ttsModelIdBackup: voice.ttsModelIdBackup,
+    ttsModelBackup: voice.ttsModelBackup,
   };
 }
 

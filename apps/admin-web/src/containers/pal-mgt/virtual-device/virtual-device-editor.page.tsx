@@ -92,6 +92,9 @@ const VirtualDeviceEditorPage: React.FC = () => {
       return <ErrorBoundary error={error} resourceName="虚拟设备" />;
     }
   }
+  console.log(uploadPaths.virtualDevice.child.avatar(
+                isEdit ? virtualDevice?.id : undefined
+              ));
 
   const loading = createState.loading || updateState.loading;
   const initialValue: VirtualDevice & any = isEdit
@@ -164,7 +167,12 @@ const VirtualDeviceEditorPage: React.FC = () => {
             <Input placeholder="请输入" />
           </Form.Item>
           <Form.Item label="儿童头像" name={['child', 'avatarUrl']}>
-            <CommonUploader dir={uploadPaths.admin.virtualDevice} maxFiles={1} />
+            <CommonUploader
+              dir={uploadPaths.virtualDevice.child.avatar(
+                isEdit ? virtualDevice?.id : undefined
+              )}
+              maxFiles={1}
+            />
           </Form.Item>
 
           <Form.Item label="儿童生日" name={['child', 'birthday']}>

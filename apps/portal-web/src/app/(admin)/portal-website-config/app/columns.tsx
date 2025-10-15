@@ -59,7 +59,7 @@ export const usePortalAppEditColumns = () => {
             defaultFiles: getValue() ? [getValue()] : [],
             multiple: false,
             maxFiles: 1,
-            dir: uploadPaths.portal.settings,
+            dir: uploadPaths.portalWebsiteConfig.app.icon,
           }}
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.icon}

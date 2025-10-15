@@ -36,10 +36,78 @@ async function handleHashFile(
   return md5;
 }
 
+/**
+ * TUS S3Store 标签机制说明：
+ *
+ * 启用 useTags: true 和 expirationPeriodInMilliseconds 后，S3Store 会为 TUS 临时文件添加标签：
+ *
+ * 1. .info 文件标签：
+ *    - 上传开始时：创建 uploadId.info，标签 Tus-Completed="false"
+ *    - 上传完成时：更新 uploadId.info，标签 Tus-Completed="true"
+ *
+ * 2. .part 文件标签：
+ *    - 分片上传过程中的临时文件，也会有相应标签
+ *
+ * 3. 最终上传文件：
+ *    - 通过 completeMultipartUpload 生成的最终文件 NO 标签
+ *    - 标签只存在于 TUS 的临时管理文件上
+ *
+ * 建议在 S3/MinIO 中配置生命周期策略来自动清理 TUS 临时文件：
+ *
+ * 1. 清理已完成上传的 .info 文件 (Tus-Completed = "true")：
+ *    - 可以在 1 天后删除，因为已经不需要断点续传信息了
+ *
+ * 2. 清理未完成上传的临时文件 (Tus-Completed = "false")：
+ *    - 可以在 3-7 天后删除，给用户足够时间重新上传
+ *
+ * 示例生命周期策略（JSON格式）：
+ * {
+ *   "Rules": [
+ *     {
+ *       "ID": "CleanupCompletedTusFiles",
+ *       "Status": "Enabled",
+ *       "Filter": {
+ *         "Tag": {
+ *           "Key": "Tus-Completed",
+ *           "Value": "true"
+ *         }
+ *       },
+ *       "Expiration": {
+ *         "Days": 1
+ *       }
+ *     },
+ *     {
+ *       "ID": "CleanupIncompleteTusFiles",
+ *       "Status": "Enabled",
+ *       "Filter": {
+ *         "Tag": {
+ *           "Key": "Tus-Completed",
+ *           "Value": "false"
+ *         }
+ *       },
+ *       "Expiration": {
+ *         "Days": 1
+ *       }
+ *     }
+ *   ]
+ * }
+ */
+
 const tusServer = new Server({
   path: "/api/tus-upload",
   datastore: new S3Store({
     partSize: 1024 * 1024 * 5,
+    // 启用标签功能，用于标识上传完成状态和自动清理
+    useTags: true,
+    // 设置过期时间（1天），这个参数有两个重要作用：
+    // 1. 启用标签功能的必要条件（只有 > 0 才会添加 Tus-Completed 等标签）
+    // 2. 定义未完成上传的清理策略：
+    //    - 用户开始上传后，如果网络中断或其他原因导致上传未完成
+    //    - 系统会在 S3 中保留 .part 分片文件和 .info 元数据文件
+    //    - 超过 1 天后，这些未完成的上传会被标记为过期
+    //    - 可以通过调用 deleteExpired() 或 S3 生命周期策略自动清理
+    //    - 避免 S3 存储空间被大量未完成的上传碎片占用
+    expirationPeriodInMilliseconds: 1 * 24 * 60 * 60 * 1000, // 1 days
     s3ClientConfig: {
       bucket: settings.oss.bucket,
       region: settings.oss.region,
@@ -99,23 +167,40 @@ const tusServer = new Server({
     return Promise.resolve({ metadata });
   },
   onUploadFinish: async (_req, upload) => {
-    const url = `${settings.oss.domain}/${settings.oss.bucket}/${upload.id}`;
-    const originalname = upload.metadata?.filename ?? "";
-    const hashFile = upload.metadata?.hashFile === "true";
+    try {
+      const url = `${settings.oss.domain}/${settings.oss.bucket}/${upload.id}`;
+      const originalname = upload.metadata?.filename ?? "";
+      const hashFile = upload.metadata?.hashFile === "true";
 
-    const md5 = hashFile ? await handleHashFile(url, originalname) : undefined;
+      const md5 = hashFile
+        ? await handleHashFile(url, originalname)
+        : undefined;
 
-    return {
-      status_code: 200,
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name: originalname,
-        url,
-        ...(hashFile && { hash: md5 }),
-      }),
-    };
+      // console.warn("Upload finished successfully:", {
+      //   uploadId: upload.id,
+      //   filename: originalname,
+      //   url,
+      //   hasHash: !!md5,
+      // });
+
+      return {
+        status_code: 200,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: originalname,
+          url,
+          ...(hashFile && { hash: md5 }),
+        }),
+      };
+    } catch (error) {
+      console.error("Upload finish failed:", {
+        uploadId: upload.id,
+        error: error instanceof Error ? error.message : String(error),
+      });
+      throw error;
+    }
   },
 });
 

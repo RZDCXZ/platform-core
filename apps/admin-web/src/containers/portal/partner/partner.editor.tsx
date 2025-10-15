@@ -157,7 +157,7 @@ const PartnerEditor: React.FC = () => {
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="营业执照" name="licensePic">
-            <CommonUploader dir={uploadPaths.admin.partner} maxFiles={1} />
+            <CommonUploader dir={uploadPaths.partner.licensePic(params.id)} maxFiles={1} />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>

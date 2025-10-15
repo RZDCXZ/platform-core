@@ -168,7 +168,7 @@ export function AuthorInfoEditCell({
               allowedResourceTypes={["image", "gif"]} // 允许的资源类型
               control={control}
               defaultFiles={designer?.avatar ? [designer.avatar] : []}
-              dir={uploadPaths.portal.character}
+              dir={uploadPaths.character.designer.avatar(id)}
               listType="media"
               mode="media"
               name="designer.avatar"
@@ -188,7 +188,7 @@ export function AuthorInfoEditCell({
               allowedResourceTypes={["image", "gif"]} // 允许的资源类型
               control={control}
               defaultFiles={animator?.avatar ? [animator.avatar] : []}
-              dir={uploadPaths.portal.character}
+              dir={uploadPaths.character.animator.avatar(id)}
               listType="media"
               mode="media"
               name="animator.avatar"

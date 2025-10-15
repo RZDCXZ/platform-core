@@ -114,7 +114,7 @@ const ResourceEditor: React.FC = () => {
                 form.setFieldsValue({ contentType: newValue && newValue.type ? newValue.type : '' });
                 form.setFieldsValue({ url: newValue.url });
               }}
-              dir={uploadPaths.admin.resources}
+              dir={uploadPaths.resource.url(params.id)}
               maxFiles={1}
               fileType="file"
             />

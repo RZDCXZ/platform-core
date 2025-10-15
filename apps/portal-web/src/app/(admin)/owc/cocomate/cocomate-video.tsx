@@ -16,7 +16,7 @@ export function CocomateVideo() {
       label="播放视频"
       accept="video/*"
       mode="media"
-      dir={uploadPaths.portal.cocomate}
+      dir={uploadPaths.officialWebsite.cocomate.videoUrl}
       listType="media"
       maxFiles={1}
       uploadInputClassName="w-36 h-20 rounded"

@@ -141,14 +141,17 @@ const AchievementEditorPage = () => {
             name="badge"
             rules={[{ required: true, message: '请上传成就激活时的徽章图片' }]}
           >
-            <CommonUploader dir={uploadPaths.admin.achievement} maxFiles={1} />
+            <CommonUploader dir={uploadPaths.achievement.badge(isEdit ? achievement?.id : undefined)} maxFiles={1} />
           </Form.Item>
           <Form.Item
             label="徽章图片-未完成"
             name="badgeInactive"
             rules={[{ required: true, message: '请上传成就未激活时的徽章图片' }]}
           >
-            <CommonUploader dir={uploadPaths.admin.achievement} maxFiles={1} />
+            <CommonUploader
+              dir={uploadPaths.achievement.badgeInactive(isEdit ? achievement?.id : undefined)}
+              maxFiles={1}
+            />
           </Form.Item>
 
           <Form.Item label="展示顺序" name="displayOrder">

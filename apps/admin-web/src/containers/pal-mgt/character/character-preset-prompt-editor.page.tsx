@@ -129,7 +129,12 @@ const CharacterPresetPromptEditorPage = () => {
             <Input.TextArea rows={12} placeholder="请填写提示词内容" />
           </Form.Item>
           <Form.Item label="图标" name="icon">
-            <CommonUploader dir={uploadPaths.admin.presetPrompt} maxFiles={1} />
+            <CommonUploader
+              dir={uploadPaths.presetPrompt.icon(
+                isEdit ? characterPresetPrompt?.id : undefined
+              )}
+              maxFiles={1}
+            />
           </Form.Item>
           <Form.Item label="展示顺序" name="displayOrder">
             <InputNumber style={{ minWidth: 150 }} placeholder="请填写展示顺序" />

@@ -106,7 +106,7 @@ export const useVoiceColumns = () => {
               defaultFiles: row.original.avatar ? [row.original.avatar] : [],
               multiple: false,
               maxFiles: 1,
-              dir: uploadPaths.portal.voice,
+              dir: uploadPaths.voice.avatar(row.original.id),
             }}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.avatar}
@@ -214,7 +214,7 @@ export const useVoiceColumns = () => {
                 : [],
               multiple: false,
               maxFiles: 1,
-              dir: uploadPaths.portal.voice,
+              dir: uploadPaths.voice.originalVoice(row.original.id),
             }}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.originalVoice}
@@ -258,16 +258,16 @@ export const useVoiceColumns = () => {
           />
         ),
       }),
-      columnHelper.accessor("ttsModelIdBackup.name", {
-        id: "tts-ttsModelIdBackup",
+      columnHelper.accessor("ttsModelBackup.name", {
+        id: "tts-ttsModelBackup",
         header: "备用模型",
         minSize: 400,
         maxSize: 400,
         meta: { tabs: ["tech-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
-            columnId="ttsModelIdBackupId"
-            dataFieldName="ttsModelIdBackup"
+            columnId="ttsModelBackupId"
+            dataFieldName="ttsModelBackup"
             editorProps={{
               options: ttsModelOptions,
               allowClear: true,
@@ -275,7 +275,7 @@ export const useVoiceColumns = () => {
               searchAble: true,
             }}
             rowIndex={row.index}
-            schema={editVoiceSchema.shape.ttsModelIdBackupId}
+            schema={editVoiceSchema.shape.ttsModelBackupId}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateVoice(row.original.id, columnId, value)
@@ -283,7 +283,7 @@ export const useVoiceColumns = () => {
             valueTransformForTable={(value: unknown) =>
               value ? { id: value } : null
             }
-            value={row.original.ttsModelIdBackup?.id}
+            value={row.original.ttsModelBackup?.id}
           />
         ),
       }),
@@ -303,7 +303,7 @@ export const useVoiceColumns = () => {
                 : [],
               multiple: false,
               maxFiles: 1,
-              dir: uploadPaths.portal.voice,
+              dir: uploadPaths.voice.showcaseAudio(row.original.id),
             }}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.showcaseAudio}

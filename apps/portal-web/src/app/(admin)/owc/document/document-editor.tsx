@@ -149,7 +149,7 @@ export function DocumentEditor() {
               showToolbar={true}
               height="100%"
               className="border-border h-full rounded-lg"
-              uploadDir={uploadPaths.portal.document}
+              uploadDir={uploadPaths.officialWebsite.document.file}
             />
           ) : (
             <MarkdownPreviewer content={currentDocument.content || ""} />

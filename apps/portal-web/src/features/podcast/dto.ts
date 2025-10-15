@@ -19,6 +19,6 @@ export function toPodcast(podcast: BasePodcast): Podcast {
     createBy: podcast.createBy,
     updateBy: podcast.updateBy,
     tunedLLM: podcast.tunedLLM,
-    tunedLLMIdBackup: podcast.tunedLLMIdBackup,
+    tunedLLMBackup: podcast.tunedLLMBackup,
   };
 }

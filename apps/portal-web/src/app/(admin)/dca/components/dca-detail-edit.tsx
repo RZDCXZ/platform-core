@@ -64,7 +64,11 @@ export function DcaDetailEdit({
             accept="image/*"
             control={editForm.control}
             defaultFiles={audioMeta?.coverUrl ? [audioMeta.coverUrl] : []}
-            dir={uploadPaths.portal.dca}
+            dir={
+              uploadPaths.digitalContentDraft.audioTrackMetadata.cover(
+                data.id
+              )
+            }
             listType="media"
             mode="media"
             name="audioTrackMetadata.coverUrl"

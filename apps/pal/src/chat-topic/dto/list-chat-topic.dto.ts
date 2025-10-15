@@ -17,7 +17,7 @@ const sortParams = getSortParams(ChatTopicDoc);
 export class ListChatTopicQuery extends IntersectionType(
   PickType(UpdateChatTopicDto, [
     "tunedLLMId",
-    "tunedLLMIdBackupId",
+    "tunedLLMBackupId",
     "labelIds",
   ] as const),
   OmitType(QueryDto, ["_sort"]),

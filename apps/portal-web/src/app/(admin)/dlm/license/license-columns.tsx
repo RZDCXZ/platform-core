@@ -35,9 +35,8 @@ export const useLicenseRecordColumns = () => {
     const { log, createAt } = data;
     if (!log) return null;
 
-    const extension = log.split(".").pop() || "xlsx";
     const dateStr = createAt ? dayjs(createAt).format("YYYY-MM-DD") : "";
-    const fileName = `入网许可返回日志${dateStr}.${extension}`;
+    const fileName = `入网许可返回日志${dateStr}`;
 
     return getDownloadUrl(log, fileName);
   };

@@ -40,7 +40,7 @@ export function ChatTopicSwitchTunedLLM({
         const ChatTopics: ChatTopic[] = (
           chatTopicData.data?.result || []
         ).filter((chatTopic) =>
-          Boolean(chatTopic.tunedLLM && chatTopic.tunedLLMIdBackup),
+          Boolean(chatTopic.tunedLLM && chatTopic.tunedLLMBackup),
         );
 
         setItems(
@@ -54,8 +54,8 @@ export function ChatTopicSwitchTunedLLM({
                 </span>{" "}
                 <Repeat size={16} />
                 <span className="text-foreground/35">
-                  {chatTopic.tunedLLMIdBackup?.name ? (
-                    <> {chatTopic.tunedLLMIdBackup.name}</>
+                  {chatTopic.tunedLLMBackup?.name ? (
+                    <> {chatTopic.tunedLLMBackup.name}</>
                   ) : (
                     <> --</>
                   )}

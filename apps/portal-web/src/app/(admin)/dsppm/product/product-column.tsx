@@ -140,7 +140,7 @@ export const useProductColumns = () => {
             defaultFiles: row.original.picture ? [row.original.picture] : [],
             multiple: false,
             maxFiles: 1,
-            dir: uploadPaths.portal.product,
+            dir: uploadPaths.product.picture(row.original.id),
           }}
           rowIndex={row.index}
           schema={editProductSchema.shape.picture}
@@ -219,29 +219,34 @@ export const useProductColumns = () => {
             field: "focusIcon",
             mediaAssets: row.original.media?.focusIcon || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_FOCUS_ICON],
+            dir: uploadPaths.product.mediaAsset.focusIcon(row.original.id),
           },
           {
             label: "图标",
             field: "icon",
             mediaAssets: row.original.media?.icon || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_ICON],
+            dir: uploadPaths.product.mediaAsset.icon(row.original.id),
           },
           {
             label: "灰色图标",
             field: "greyIcon",
             mediaAssets: row.original.media?.greyIcon || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_GRAY_ICON],
+            dir: uploadPaths.product.mediaAsset.greyIcon(row.original.id),
           },
           {
             label: "正面",
             field: "portrait",
             mediaAssets: row.original.media?.portrait || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_FRONT_VIEW],
+            dir: uploadPaths.product.mediaAsset.portrait(row.original.id),
           },
           {
             label: "45°角",
             field: "portraitAlt",
             mediaAssets: row.original.media?.portraitAlt || {},
+            dir: uploadPaths.product.mediaAsset.portraitAlt(row.original.id),
             presetLabelKeys: [PresetLabelKey.PRODUCT_ANGLE_VIEW],
           },
           {
@@ -249,13 +254,14 @@ export const useProductColumns = () => {
             field: "pairing",
             mediaAssets: row.original.media?.pairing || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_PAIRING_VIDEO],
+            dir: uploadPaths.product.mediaAsset.pairing(row.original.id),
           },
         ];
 
         return (
           <MediaAssetsEditCell
             columnId="media"
-            dir={uploadPaths.portal.product}
+            dir={uploadPaths.common.resource}
             mediaAssets={mediaAssets}
             id={row.original.id}
             onUpdate={(data) => {

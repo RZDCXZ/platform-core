@@ -28,7 +28,7 @@ export function AboutUsImages() {
           label="图片素材（建议尺寸 1620*600）"
           accept="image/*"
           mode="media"
-          dir={uploadPaths.portal.about}
+          dir={uploadPaths.officialWebsite.aboutUs.imageWeb}
           listType="media"
           maxFiles={1}
           uploadInputClassName="w-[216px] h-[80px] rounded"
@@ -51,7 +51,7 @@ export function AboutUsImages() {
           label="图片素材（建议尺寸 384*400）"
           accept="image/*"
           mode="media"
-          dir={uploadPaths.portal.about}
+          dir={uploadPaths.officialWebsite.aboutUs.imageMobile}
           listType="media"
           maxFiles={1}
           uploadInputClassName="w-[80px] h-[83px] rounded"

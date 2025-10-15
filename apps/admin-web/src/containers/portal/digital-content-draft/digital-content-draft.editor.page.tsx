@@ -155,7 +155,7 @@ const DigitalContentDraftEditorPage = () => {
             <Input placeholder="请输入数字内容名字" allowClear />
           </Form.Item>
           <Form.Item label="封面图" name={['audioTrackMetadata', 'coverUrl']}>
-            <CommonUploader dir={uploadPaths.admin.dca} maxFiles={1} />
+            <CommonUploader dir={uploadPaths.digitalContentDraft.audioTrackMetadata.cover(params.id)} maxFiles={1} />
           </Form.Item>
 
           <Form.Item label="文件名" name={['audioTrackMetadata', 'title']}>

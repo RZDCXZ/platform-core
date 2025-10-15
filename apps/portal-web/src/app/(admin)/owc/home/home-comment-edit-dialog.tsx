@@ -65,7 +65,7 @@ export function HomeEditCommentDialog() {
                   label="图片（非必填）"
                   accept="image/*"
                   control={control}
-                  dir={uploadPaths.portal.comments}
+                  dir={uploadPaths.officialWebsite.home.comment.image}
                   defaultFiles={
                     currentEditComment && currentEditComment.imageUrl
                       ? [currentEditComment.imageUrl]

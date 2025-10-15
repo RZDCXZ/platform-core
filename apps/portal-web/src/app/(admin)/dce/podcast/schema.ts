@@ -13,7 +13,7 @@ export const editPodcastSchema = z.object({
   title: z.string().min(1, "播客标题不能为空"),
   description: z.string().optional(),
   tunedLLMId: z.string().optional(),
-  tunedLLMIdBackupId: z.string().optional(),
+  tunedLLMBackupId: z.string().optional(),
   prompt: z.string().optional(),
   settings: z
     .object({

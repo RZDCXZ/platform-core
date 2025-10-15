@@ -27,7 +27,7 @@ export function EditUserProfile() {
               accept="image/*"
               control={form.control}
               defaultFiles={myInfo?.avatar ? [myInfo.avatar] : []}
-              dir={uploadPaths.portal.personal}
+              dir={uploadPaths.userProfile.avatar(myInfo?.id)}
               listType="media"
               mode="media"
               name="avatar"

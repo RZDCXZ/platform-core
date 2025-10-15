@@ -134,6 +134,9 @@ export const useCharacterColumns = () => {
                     field: "avatar",
                     mediaAssets: row.original.mediaAssets?.avatar || {},
                     presetLabelKeys: [PresetLabelKey.CHARACTER_AVATAR],
+                    dir: uploadPaths.character.mediaAsset.avatar(
+                      row.original.id,
+                    ),
                   },
                   {
                     label: "广告头像",
@@ -141,24 +144,33 @@ export const useCharacterColumns = () => {
                     mediaAssets:
                       row.original.mediaAssets?.advertiseAvatar || {},
                     presetLabelKeys: [PresetLabelKey.CHARACTER_AD_AVATAR],
+                    dir: uploadPaths.character.mediaAsset.advertiseAvatar(
+                      row.original.id,
+                    ),
                   },
                   {
                     label: "肖像图",
                     field: "portrait",
                     mediaAssets: row.original.mediaAssets?.portrait || {},
                     presetLabelKeys: [PresetLabelKey.CHARACTER_PORTRAIT_PHOTO],
+                    dir: uploadPaths.character.mediaAsset.portrait(
+                      row.original.id,
+                    ),
                   },
                   {
                     label: "背景",
                     field: "background",
                     mediaAssets: row.original.mediaAssets?.background || {},
                     presetLabelKeys: [PresetLabelKey.CHARACTER_BACKGROUND],
+                    dir: uploadPaths.character.mediaAsset.background(
+                      row.original.id,
+                    ),
                   },
                 ];
 
                 return (
                   <MediaAssetsEditCell
-                    dir={uploadPaths.portal.character}
+                    dir={uploadPaths.common.resource}
                     mediaAssets={mediaAssets}
                     id={row.original.id}
                     row={row}
@@ -596,7 +608,7 @@ export const useCharacterColumns = () => {
           />
         ),
       }),
-      columnHelper.accessor("tunedLLMIdBackup.name", {
+      columnHelper.accessor("tunedLLMBackup.name", {
         id: "tuned-llm-backup",
         header: "备用模型",
         minSize: 400,
@@ -604,8 +616,8 @@ export const useCharacterColumns = () => {
         meta: { tabs: ["tech-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
-            columnId="tunedLLMIdBackupId"
-            dataFieldName="tunedLLMIdBackup"
+            columnId="tunedLLMBackupId"
+            dataFieldName="tunedLLMBackup"
             editorProps={{
               options: tunedLlmOptions,
               allowClear: true,
@@ -613,7 +625,7 @@ export const useCharacterColumns = () => {
               searchAble: true,
             }}
             rowIndex={row.index}
-            schema={editCharacterSchema.shape.tunedLLMIdBackupId}
+            schema={editCharacterSchema.shape.tunedLLMBackupId}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateCharacter(row.original.id, columnId, value)
@@ -621,7 +633,7 @@ export const useCharacterColumns = () => {
             valueTransformForTable={(value: unknown) =>
               value ? { id: value } : null
             }
-            value={row.original.tunedLLMIdBackup?.id}
+            value={row.original.tunedLLMBackup?.id}
           />
         ),
       }),

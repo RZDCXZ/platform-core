@@ -9,10 +9,11 @@ export interface TusUploadOptions {
   dir?: string;
   onProgress?: (bytesUploaded: number, bytesTotal: number) => void;
   autoResume?: boolean;
+  enableCache?: boolean; // 是否启用 localStorage 缓存，默认 false
 }
 
 export const tusUploadFile = (options: TusUploadOptions): Promise<{ name: string; url: string }> => {
-  const { autoResume = true, ...rest } = options;
+  const { autoResume = true, enableCache = false, ...rest } = options;
 
   const doUpload = (resume: boolean) => {
     const { file, dir, onProgress } = rest;
@@ -41,6 +42,7 @@ export const tusUploadFile = (options: TusUploadOptions): Promise<{ name: string
         headers: {
           Authorization: `Bearer ${token}`,
         },
+        storeFingerprintForResuming: enableCache, // 根据配置决定是否启用缓存
         onError: (error: Error) => {
           reject(error);
         },

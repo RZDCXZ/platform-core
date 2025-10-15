@@ -29,11 +29,11 @@ import { ChatTopic, ChatTopicDocument } from "./entities/chat-topic.entity";
 const changeDto = (
   obj: CreateChatTopicDto | UpdateChatTopicDto | ListChatTopicQuery,
 ) => {
-  const { tunedLLMId, tunedLLMIdBackupId, labelIds, ...rest } = obj;
+  const { tunedLLMId, tunedLLMBackupId, labelIds, ...rest } = obj;
   return {
     ...rest,
     ...(tunedLLMId && { tunedLLM: tunedLLMId }),
-    ...(tunedLLMIdBackupId && { tunedLLMIdBackup: tunedLLMIdBackupId }),
+    ...(tunedLLMBackupId && { tunedLLMBackup: tunedLLMBackupId }),
     ...(labelIds && { labels: labelIds }),
   };
 };
@@ -134,9 +134,9 @@ export class ChatTopicService {
         {
           $lookup: {
             from: "tunedllms",
-            let: { tunedLLMIdBackupId: { $toObjectId: "$tunedLLMIdBackup" } },
+            let: { tunedLLMBackupId: { $toObjectId: "$tunedLLMBackup" } },
             pipeline: [
-              { $match: { $expr: { $eq: ["$_id", "$$tunedLLMIdBackupId"] } } },
+              { $match: { $expr: { $eq: ["$_id", "$$tunedLLMBackupId"] } } },
             ],
             as: "tuneBackup",
           },
@@ -147,7 +147,7 @@ export class ChatTopicService {
             preserveNullAndEmptyArrays: true,
           },
         },
-        { $set: { tunedLLMIdBackup: "$tuneBackup" } },
+        { $set: { tunedLLMBackup: "$tuneBackup" } },
         { $unset: "tuneBackup" },
         {
           $match: {
@@ -197,9 +197,9 @@ export class ChatTopicService {
     updateDto: UpdateChatTopicDto,
   ): Promise<ChatTopicDocument> {
     const updateData: any = { $set: changeDto(updateDto) };
-    if (updateDto.tunedLLMIdBackupId === null) {
-      updateData["$unset"] = { tunedLLMIdBackup: "" };
-      delete (updateData.$set as any).tunedLLMIdBackup;
+    if (updateDto.tunedLLMBackupId === null) {
+      updateData["$unset"] = { tunedLLMBackup: "" };
+      delete (updateData.$set as any).tunedLLMBackup;
     }
     const updatedChatTopic = await this.chatTopicModel
       .findByIdAndUpdate(id, updateData, {
@@ -271,8 +271,8 @@ export class ChatTopicService {
         ],
       });
 
-    // 当tunedLLMIdBackup 为空时不进行操作
-    if (!chatTopic.tunedLLMIdBackup || chatTopic.tunedLLMIdBackup === null)
+    // 当tunedLLMBackup 为空时不进行操作
+    if (!chatTopic.tunedLLMBackup || chatTopic.tunedLLMBackup === null)
       return;
 
     // 交换模型和备用模型字段
@@ -281,8 +281,8 @@ export class ChatTopicService {
         chatTopicId,
         {
           $set: {
-            tunedLLM: chatTopic.tunedLLMIdBackup,
-            tunedLLMIdBackup: chatTopic.tunedLLM,
+            tunedLLM: chatTopic.tunedLLMBackup,
+            tunedLLMBackup: chatTopic.tunedLLM,
           },
         },
         { new: true },

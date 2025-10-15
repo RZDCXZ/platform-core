@@ -101,7 +101,7 @@ const PushProjectEditor: React.FC = () => {
             <Input.TextArea placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="项目图标" name="icon">
-            <CommonUploader dir={uploadPaths.admin.pushProject} maxFiles={1} />
+            <CommonUploader dir={uploadPaths.pushProject.icon(isEdit ? params.id : undefined)} maxFiles={1} />
           </Form.Item>
           <Form.Item label="bundle ID" name="bundleId">
             <Input placeholder="请输入" allowClear />

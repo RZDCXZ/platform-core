@@ -91,12 +91,13 @@ export const usePodcastColumns = () => {
                     field: "cover",
                     mediaAssets: row.original.mediaAssets?.cover || {},
                     presetLabelKeys: [PresetLabelKey.PODCASTS_COVER],
+                    dir: uploadPaths.podcast.mediaAssets.cover(row.original.id),
                   },
                 ];
 
                 return (
                   <MediaAssetsEditCell
-                    dir={uploadPaths.portal.podcast}
+                    dir={uploadPaths.common.resource}
                     mediaAssets={mediaAssets}
                     id={row.original.id}
                     row={row}
@@ -305,15 +306,15 @@ export const usePodcastColumns = () => {
           />
         ),
       }),
-      columnHelper.accessor("tunedLLMIdBackup", {
+      columnHelper.accessor("tunedLLMBackup", {
         id: "tuned-llm-backup",
         header: "备用模型",
         size: 400,
         meta: { tabs: ["tech-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
-            columnId="tunedLLMIdBackupId"
-            dataFieldName="tunedLLMIdBackup"
+            columnId="tunedLLMBackupId"
+            dataFieldName="tunedLLMBackup"
             editorProps={{
               allowClear: true,
               options: tunedLlmOptions,
@@ -322,7 +323,7 @@ export const usePodcastColumns = () => {
               searchAble: true,
             }}
             rowIndex={row.index}
-            schema={editPodcastSchema.shape.tunedLLMIdBackupId}
+            schema={editPodcastSchema.shape.tunedLLMBackupId}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdate(row.original.id, columnId, value)
@@ -330,7 +331,7 @@ export const usePodcastColumns = () => {
             valueTransformForTable={(value: unknown) =>
               value ? { id: value } : null
             }
-            value={row.original.tunedLLMIdBackup?.id}
+            value={row.original.tunedLLMBackup?.id}
           />
         ),
       }),

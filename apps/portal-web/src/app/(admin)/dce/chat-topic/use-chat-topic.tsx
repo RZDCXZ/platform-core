@@ -94,10 +94,10 @@ const useHook = ({
           : { [columnId]: value };
       const updateDto = {
         ...updatePayload,
-        tunedLLMIdBackupId:
-          updatePayload.tunedLLMIdBackupId === ""
+        tunedLLMBackupId:
+          updatePayload.tunedLLMBackupId === ""
             ? null
-            : (updatePayload.tunedLLMIdBackupId as string | null),
+            : (updatePayload.tunedLLMBackupId as string | null),
       };
       const response = await updateChatTopicAction(chatTopicId, updateDto);
       if (response.success) {

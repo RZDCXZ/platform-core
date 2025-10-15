@@ -38,7 +38,7 @@ export function VoiceSwitchTtsModel({
         });
         //去除没有模型或者备用模型的声音
         const voices: Voice[] = (voiceData.data?.result || []).filter((voice) =>
-          Boolean(voice.ttsModel && voice.ttsModelIdBackup),
+          Boolean(voice.ttsModel && voice.ttsModelBackup),
         );
 
         setItems(
@@ -52,8 +52,8 @@ export function VoiceSwitchTtsModel({
                 </span>{" "}
                 <Repeat size={16} />
                 <span className="text-foreground/35">
-                  {voice.ttsModelIdBackup?.name ? (
-                    <> {voice.ttsModelIdBackup.name}</>
+                  {voice.ttsModelBackup?.name ? (
+                    <> {voice.ttsModelBackup.name}</>
                   ) : (
                     <> --</>
                   )}

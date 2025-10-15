@@ -177,7 +177,10 @@ const PolicyEditorPage = () => {
           </Form.Item>
 
           <Form.Item label="缩略图" name="thumbnail">
-            <CommonUploader dir={uploadPaths.admin.accessPolicy} maxFiles={1} />
+            <CommonUploader
+              dir={uploadPaths.accessPolicy.thumbnail(isEdit ? params?.id : undefined)}
+              maxFiles={1}
+            />
           </Form.Item>
 
           <Form.Item wrapperCol={{ offset: 5 }}>

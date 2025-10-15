@@ -123,7 +123,7 @@ const ChatTopicEditorPage = () => {
                 }
                 form.setFieldsValue({ avatarUrl: newValue.url });
               }}
-              dir={uploadPaths.admin.chatTopic}
+              dir={uploadPaths.chatTopic.avatar(isEdit ? chatTopic?.id : undefined)}
               maxFiles={1}
               fileType="file"
             />
@@ -141,7 +141,7 @@ const ChatTopicEditorPage = () => {
                 }
                 form.setFieldsValue({ coverImageUrl: newValue.url });
               }}
-              dir={uploadPaths.admin.chatTopic}
+              dir={uploadPaths.chatTopic.cover(isEdit ? chatTopic?.id : undefined)}
               maxFiles={1}
               fileType="file"
             />
@@ -165,9 +165,9 @@ const ChatTopicEditorPage = () => {
           <Form.Item label="主题颜色" name="themeColor">
             <ColorPicker onChange={(color: Color) => form.setFieldValue('themeColor', color.toHexString())} showText />
           </Form.Item>
-          <MediaAssetsUploader dir={uploadPaths.admin.chatTopic} label="头像" fieldName={['mediaAssets', 'avatar']} form={form} />
-          <MediaAssetsUploader dir={uploadPaths.admin.chatTopic} label="广告头像" fieldName={['mediaAssets', 'advertiseAvatar']} form={form} />
-          <MediaAssetsUploader dir={uploadPaths.admin.chatTopic} label="封面图" fieldName={['mediaAssets', 'cover']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.chatTopic.mediaAsset.avatar(params.id)} label="头像" fieldName={['mediaAssets', 'avatar']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.chatTopic.mediaAsset.advertiseAvatar(params.id)} label="广告头像" fieldName={['mediaAssets', 'advertiseAvatar']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.chatTopic.mediaAsset.cover(params.id)} label="封面图" fieldName={['mediaAssets', 'cover']} form={form} />
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>

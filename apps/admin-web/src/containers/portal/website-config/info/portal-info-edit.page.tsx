@@ -61,7 +61,7 @@ const PortalInfoEditPage = () => {
         labelCol={{ span: 8 }}
       >
         <Form.Item label="logo" name="logo" help="推荐尺寸120*40">
-          <MultiSourceUploader dir={uploadPaths.admin.settings} maxFiles={1} />
+          <MultiSourceUploader dir={uploadPaths.portalWebsiteConfig.basicInfo.logo} maxFiles={1} />
         </Form.Item>
 
         <Form.Item label="联系电话：" name="contactNum" rules={[{ required: true, message: '请输入联系电话' }]}>
