@@ -26,7 +26,7 @@ export function ShopLinks() {
         label="天猫二维码 (建议尺寸 184*200)"
         accept="image/*"
         mode="media"
-        dir={uploadPaths.portal.shop}
+        dir={uploadPaths.officialWebsite.shop.tmallQr}
         listType="media"
         maxFiles={1}
         uploadInputClassName="w-[80px] h-[87px] rounded"
@@ -41,7 +41,7 @@ export function ShopLinks() {
         label="抖音二维码 (建议尺寸 184*200)"
         accept="image/*"
         mode="media"
-        dir={uploadPaths.portal.shop}
+        dir={uploadPaths.officialWebsite.shop.tikTokQr}
         listType="media"
         maxFiles={1}
         uploadInputClassName="w-[80px] h-[87px] rounded"
@@ -64,7 +64,7 @@ export function ShopLinks() {
         label="Haivivi官方二维码 (建议尺寸 184*200)"
         accept="image/*"
         mode="media"
-        dir={uploadPaths.portal.shop}
+        dir={uploadPaths.officialWebsite.shop.officialQr}
         listType="media"
         maxFiles={1}
         uploadInputClassName="w-[80px] h-[87px] rounded"

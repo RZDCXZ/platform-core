@@ -127,7 +127,7 @@ const DigitalContentDraftCreatePage = () => {
             <Input placeholder="请输入数字内容名字" allowClear />
           </Form.Item>
           <Form.Item label="封面图" name={['audioTrackMetadata', 'coverUrl']}>
-            <CommonUploader dir={uploadPaths.admin.dca} maxFiles={1} />
+            <CommonUploader dir={uploadPaths.digitalContentDraft.audioTrackMetadata.cover()} maxFiles={1} />
           </Form.Item>
 
           <Form.Item label="音频" name="url" rules={[{ required: true, message: '请上传音频' }]}>
@@ -164,7 +164,7 @@ const DigitalContentDraftCreatePage = () => {
                   });
                 }
               }}
-              dir={uploadPaths.admin.dca}
+              dir={uploadPaths.digitalContentDraft.url()}
               maxFiles={1}
               fileType="audio"
             />

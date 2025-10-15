@@ -117,12 +117,46 @@ export const mutiload = async ({
 };
 
 /**
+ * 从文件 URL 提取 S3 对象 key
+ * @param fileUrl 文件url
+ * @returns S3 对象 key
+ */
+const extractKeyFromUrl = (fileUrl: string): string => {
+  const bucket = settings.oss.bucket;
+  try {
+    // 从 URL 中提取 key，格式通常是 https://domain/bucket/key
+    const url = new URL(fileUrl);
+    const pathParts = url.pathname.split("/").filter(Boolean);
+    // 找到 bucket 在路径中的位置
+    const bucketIndex = pathParts.indexOf(bucket);
+    if (bucketIndex !== -1 && bucketIndex < pathParts.length - 1) {
+      // 返回 bucket 后面的所有路径部分
+      return pathParts.slice(bucketIndex + 1).join("/");
+    }
+    // 如果找不到 bucket，尝试直接从路径提取（去掉开头的 /）
+    return url.pathname.startsWith("/") ? url.pathname.slice(1) : url.pathname;
+  } catch (error) {
+    console.error("Error parsing URL:", {
+      fileUrl,
+      error: error instanceof Error ? error.message : String(error),
+    });
+    // 降级处理：直接使用简单的字符串分割
+    const parts = fileUrl.split("/");
+    const bucketIndex = parts.indexOf(bucket);
+    if (bucketIndex !== -1 && bucketIndex < parts.length - 1) {
+      return parts.slice(bucketIndex + 1).join("/");
+    }
+    return fileUrl;
+  }
+};
+
+/**
  * 删除文件
  * @param fileUrl 文件url
  */
 export const deleteObject = async (fileUrl: string) => {
   const bucket = settings.oss.bucket;
-  const [, key] = fileUrl.split(bucket);
+  const key = extractKeyFromUrl(fileUrl);
   try {
     await client.send(
       new DeleteObjectCommand({
@@ -131,7 +165,11 @@ export const deleteObject = async (fileUrl: string) => {
       }),
     );
   } catch (err) {
-    console.error("Error deleting object:", err);
+    console.error("Error deleting object:", {
+      fileUrl,
+      key,
+      error: err instanceof Error ? err.message : String(err),
+    });
   }
 };
 
@@ -143,16 +181,21 @@ export const getObjectMetadata = async (
   fileUrl: string,
 ): Promise<HeadObjectCommandOutput | undefined> => {
   const bucket = settings.oss.bucket;
-  const [, key] = fileUrl.split(bucket);
+  const key = extractKeyFromUrl(fileUrl);
   try {
-    return await client.send(
+    const result = await client.send(
       new HeadObjectCommand({
         Bucket: bucket,
         Key: key,
       }),
     );
+    return result;
   } catch (err) {
-    console.error("Error deleting object:", err);
+    console.error("Error getting object metadata:", {
+      fileUrl,
+      key,
+      error: err instanceof Error ? err.message : String(err),
+    });
     return undefined;
   }
 };
@@ -167,7 +210,7 @@ export const setObjectMetadata = async (
   metadata: Record<string, string>,
 ): Promise<CopyObjectCommandOutput | undefined> => {
   const bucket = settings.oss.bucket;
-  const [, key] = fileUrl.split(bucket);
+  const key = extractKeyFromUrl(fileUrl);
 
   const input: CopyObjectCommandInput = {
     Bucket: bucket,
@@ -181,7 +224,11 @@ export const setObjectMetadata = async (
     const result = await client.send(new CopyObjectCommand(input));
     return result;
   } catch (err) {
-    console.error("Error setting object metadata:", err);
+    console.error("Error setting object metadata:", {
+      fileUrl,
+      key,
+      error: err instanceof Error ? err.message : String(err),
+    });
     return undefined;
   }
 };
@@ -192,7 +239,7 @@ export const setObjectMetadata = async (
  */
 export const getObject = async (fileUrl: string): Promise<Blob | undefined> => {
   const bucket = settings.oss.bucket;
-  const [, key] = fileUrl.split(bucket);
+  const key = extractKeyFromUrl(fileUrl);
 
   try {
     const command = new GetObjectCommand({
@@ -204,7 +251,7 @@ export const getObject = async (fileUrl: string): Promise<Blob | undefined> => {
 
     // 检查是否有文件数据流
     if (!response.Body) {
-      console.error("Error: No file data received");
+      console.error("Error: No file data received", { fileUrl, key });
       return undefined;
     }
 
@@ -219,7 +266,11 @@ export const getObject = async (fileUrl: string): Promise<Blob | undefined> => {
 
     return blob;
   } catch (err) {
-    console.error("Error downloading file:", err);
+    console.error("Error downloading file:", {
+      fileUrl,
+      key,
+      error: err instanceof Error ? err.message : String(err),
+    });
     return undefined;
   }
 };

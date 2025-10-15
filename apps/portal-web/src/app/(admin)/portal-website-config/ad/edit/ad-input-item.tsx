@@ -179,7 +179,7 @@ export function AdInputItem({
             accept="image/*"
             control={control}
             defaultFiles={field.image ? [field.image] : []}
-            dir={uploadPaths.portal.settings}
+            dir={uploadPaths.portalWebsiteConfig.ad.image}
             listType="media"
             mode="media"
             name={`items.${index}.image`}

@@ -46,6 +46,7 @@ export function ApplicationToolbar() {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     previewEndpoint,
+    canEdit
   } = useApplication();
   const toast = useToast();
   const previewUrl = `${previewEndpoint}/${language}/application?preview`;
@@ -92,6 +93,7 @@ export function ApplicationToolbar() {
         onSave={onSave}
         onPublish={onPublish}
         previewUrl={previewUrl}
+        canEdit={canEdit}
       />
 
       <LanguageSwitchDialog

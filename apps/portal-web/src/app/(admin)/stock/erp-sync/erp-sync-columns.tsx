@@ -86,7 +86,7 @@ export const useErpSyncColumns = () => {
           <>
             {log ? (
               <Link
-                href={getDownloadUrl(log, "日志.txt")}
+                href={getDownloadUrl(log, "日志")}
                 className="text-primary hover:text-primary/80 inline-flex w-fit cursor-pointer underline"
                 target="_blank"
                 rel="noopener noreferrer"

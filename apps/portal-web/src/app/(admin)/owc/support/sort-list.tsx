@@ -36,6 +36,7 @@ interface SortListProps<T> {
   showDragHandle?: boolean;
   /** 项目容器的CSS类名 */
   itemClassName?: string;
+  disabled?: boolean;
 }
 
 export function SortList<T>({
@@ -49,6 +50,7 @@ export function SortList<T>({
   className = "",
   showDragHandle = true,
   itemClassName = "",
+  disabled = false,
 }: SortListProps<T>) {
   const reorderItem = useCallback(
     ({
@@ -166,6 +168,7 @@ export function SortList<T>({
           dragId={dragId}
           showDragHandle={showDragHandle}
           itemClassName={itemClassName}
+          disabled={disabled}
         />
       ))}
     </div>

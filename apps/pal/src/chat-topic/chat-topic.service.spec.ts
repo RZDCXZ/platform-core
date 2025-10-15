@@ -37,7 +37,7 @@ const mockChatTopic = (
   description: "description",
   prompt: "Test chatTopic prompt",
   tunedLLMId: tunedLLMId || new ObjectId().toString(),
-  tunedLLMIdBackupId: new ObjectId().toString(),
+  tunedLLMBackupId: new ObjectId().toString(),
   themeColor: "#00ff00",
   mediaAssets: {
     avatar: {
@@ -185,11 +185,11 @@ describe("ChatTopicService", () => {
 
       const chatTopic = await chatTopicService.create(toBeCreated);
       expect(chatTopic).toBeDefined();
-      const { tunedLLMId, tunedLLMIdBackupId, ...rest } = toBeCreated;
+      const { tunedLLMId, tunedLLMBackupId, ...rest } = toBeCreated;
       expect(chatTopic).toMatchObject({
         ...rest,
         tunedLLM: await tunedLLMService.get(tunedLLMId),
-        tunedLLMIdBackup: await tunedLLMService.get(tunedLLMIdBackupId),
+        tunedLLMBackup: await tunedLLMService.get(tunedLLMBackupId),
       });
       expect(emitSpy).toHaveBeenCalledWith(
         EVENT_CHAT_TOPIC_CREATED,
@@ -215,11 +215,11 @@ describe("ChatTopicService", () => {
 
       const updated = await chatTopicService.update(chatTopic.id, updateDoc);
       expect(updated).toBeDefined();
-      const { tunedLLMId, tunedLLMIdBackupId, ...rest } = toBeCreated;
+      const { tunedLLMId, tunedLLMBackupId, ...rest } = toBeCreated;
       expect(updated).toMatchObject({
         ...rest,
         tunedLLM: await tunedLLMService.get(tunedLLMId),
-        tunedLLMIdBackup: await tunedLLMService.get(tunedLLMIdBackupId),
+        tunedLLMBackup: await tunedLLMService.get(tunedLLMBackupId),
         ...updateDoc,
       });
       expect(emitSpy).toHaveBeenCalledWith(
@@ -260,11 +260,11 @@ describe("ChatTopicService", () => {
       const chatTopic = await chatTopicService.create(toBeCreated);
       const found = await chatTopicService.get(chatTopic.id);
       expect(found).toBeDefined();
-      const { tunedLLMId, tunedLLMIdBackupId, ...rest } = toBeCreated;
+      const { tunedLLMId, tunedLLMBackupId, ...rest } = toBeCreated;
       expect(found).toMatchObject({
         ...rest,
         tunedLLM: await tunedLLMService.get(tunedLLMId),
-        tunedLLMIdBackup: await tunedLLMService.get(tunedLLMIdBackupId),
+        tunedLLMBackup: await tunedLLMService.get(tunedLLMBackupId),
       });
     });
   });
@@ -282,11 +282,11 @@ describe("ChatTopicService", () => {
 
       const deleted = await chatTopicService.delete(chatTopic.id);
       expect(deleted).toBeDefined();
-      const { tunedLLMId, tunedLLMIdBackupId, ...rest } = toBeCreated;
+      const { tunedLLMId, tunedLLMBackupId, ...rest } = toBeCreated;
       expect(deleted).toMatchObject({
         ...rest,
         tunedLLM: await tunedLLMService.get(tunedLLMId),
-        tunedLLMIdBackup: await tunedLLMService.get(tunedLLMIdBackupId),
+        tunedLLMBackup: await tunedLLMService.get(tunedLLMBackupId),
       });
       expect(emitSpy).toHaveBeenCalledWith(
         EVENT_CHAT_TOPIC_DELETED,
@@ -303,8 +303,8 @@ describe("ChatTopicService", () => {
       const chatTopic = await chatTopicService.create(toBeCreated);
       const updated = await chatTopicService.switchTunedLLM(chatTopic.id);
       const found = await chatTopicService.get(chatTopic.id);
-      expect(chatTopic.tunedLLM).toBe(found.tunedLLMIdBackup);
-      expect(chatTopic.tunedLLMIdBackup).toBe(found.tunedLLM);
+      expect(chatTopic.tunedLLM).toBe(found.tunedLLMBackup);
+      expect(chatTopic.tunedLLMBackup).toBe(found.tunedLLM);
     });
   });
 });

@@ -21,7 +21,7 @@ export const editChatTopicSchema = z.object({
   prompt: z.string().optional(),
   triggerCount: z.number().optional(),
   labelIds: z.array(z.string()).optional(),
-  tunedLLMIdBackupId: z.string().optional(),
+  tunedLLMBackupId: z.string().optional(),
   // 配置信息相关字段
   shelfToScopes: z.array(z.string()).optional(),
   shelfToDeviceSeries: z.array(z.string()).optional(),

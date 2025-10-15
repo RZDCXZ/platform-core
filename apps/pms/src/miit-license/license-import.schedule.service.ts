@@ -9,6 +9,9 @@ import {
 } from "@haivivi/portal-sdk-ts-fetch";
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import {
+  uploadPaths
+} from "@repo/shared-module/common/upload-paths.config";
 import { Model } from "mongoose";
 import * as xlsx from "xlsx";
 
@@ -411,7 +414,7 @@ export class LicenseImportScheduleService {
     recordId: string,
     resultPath: string,
   ): Promise<string> {
-    const objName = `${settings.licenseImportRecordLogDir}/license-import/result-${recordId}.xlsx`;
+    const objName = `${uploadPaths.licenseImport.log(recordId)}/import-result.xlsx`;
     const { url } = await mutiload({
       objName,
       file: fs.createReadStream(resultPath),
@@ -437,8 +440,8 @@ export class LicenseImportScheduleService {
     const writer = fs.createWriteStream(filePath);
     const stream = (await getObjectStream(url)) as Readable;
     stream.pipe(writer);
-    return new Promise((resolve, reject) => {
-      writer.on("finish", resolve);
+    return new Promise<void>((resolve, reject) => {
+      writer.on("finish", () => resolve());
       writer.on("error", reject);
       stream.on("error", reject);
     });

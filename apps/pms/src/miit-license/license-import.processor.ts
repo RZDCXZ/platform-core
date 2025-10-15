@@ -27,11 +27,11 @@ export class LicenseImportProcessor {
       message: "ok",
     };
     const licenseImportRecordId = job.data;
-    const filePath = path.join(
+    const localInputFilePath = path.join(
       settings.licenseImportTmp,
       `${licenseImportRecordId}_input.xlsx`,
     );
-    const resultPath = path.join(
+    const localResultPath = path.join(
       settings.licenseImportTmp,
       `${licenseImportRecordId}_result.xlsx`,
     );
@@ -68,16 +68,16 @@ export class LicenseImportProcessor {
       job.log("downloadFile started");
       await this.licenseImportScheduleService.downloadFile(
         licenseImportRecord.input,
-        filePath,
+        localInputFilePath,
       );
-      job.log(`downloadFile finished, filePath: ${filePath}`);
+      job.log(`downloadFile finished, filePath: ${localInputFilePath}`);
 
       // 读取文件执行数据导入
       job.log("validateAndCreateLicense started");
       const validateAndCreateLicenseRes =
         await this.licenseImportScheduleService.validateAndCreateLicense(
-          resultPath,
-          filePath,
+          localResultPath,
+          localInputFilePath,
         );
       const { successCount, failCount, total } = validateAndCreateLicenseRes;
       job.log(
@@ -89,7 +89,7 @@ export class LicenseImportProcessor {
       const resultUrl =
         await this.licenseImportScheduleService.uploadResultFile(
           licenseImportRecordId,
-          resultPath,
+          localResultPath,
         );
       job.log(`uploadResultFile finished, resultUrl: ${resultUrl}`);
 
@@ -125,10 +125,12 @@ export class LicenseImportProcessor {
         },
         context: {
           licenseImportRecordId,
-          filePath,
-          resultPath,
-          fileExists: fs.existsSync(filePath),
-          fileSize: fs.existsSync(filePath) ? fs.statSync(filePath).size : 0,
+          localInputFilePath,
+          localResultPath,
+          fileExists: fs.existsSync(localInputFilePath),
+          fileSize: fs.existsSync(localInputFilePath)
+            ? fs.statSync(localInputFilePath).size
+            : 0,
         },
         timestamp: new Date().toISOString(),
       };
@@ -188,11 +190,11 @@ export class LicenseImportProcessor {
       }
     } finally {
       job.log("remove tmp file started");
-      fs.existsSync(filePath) && fs.unlinkSync(filePath);
+      fs.existsSync(localInputFilePath) && fs.unlinkSync(localInputFilePath);
       job.log("remove tmp file finished");
 
       job.log("remove result file started");
-      fs.existsSync(resultPath) && fs.unlinkSync(resultPath);
+      fs.existsSync(localResultPath) && fs.unlinkSync(localResultPath);
       job.log("remove result file finished");
 
       if (errorPath) {

@@ -158,7 +158,7 @@ function ResourceEditDialog() {
                       defaultFiles={
                         resourceToEdit.url ? [resourceToEdit.url] : []
                       }
-                      dir={uploadPaths.portal.resources}
+                      dir={uploadPaths.resource.url(resourceToEdit.id)}
                       listType="media"
                       mode="media"
                       name="url"

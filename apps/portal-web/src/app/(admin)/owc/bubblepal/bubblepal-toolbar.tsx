@@ -19,6 +19,7 @@ export function BubblePalToolbar() {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     wwwEndpoint,
+    canEdit
   } = useBubblePal();
   const toast = useToast();
 
@@ -67,6 +68,7 @@ export function BubblePalToolbar() {
         onSave={onSave}
         onPublish={onPublish}
         previewUrl={`${wwwEndpoint}/${language}/product?preview`}
+        canEdit={canEdit}
       />
 
       <LanguageSwitchDialog

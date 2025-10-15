@@ -68,7 +68,7 @@ export function EditPortalBaseInfo({ baseInfo }: HookProp) {
               accept="image/*"
               control={form.control}
               defaultFiles={baseInfo?.logo ? [baseInfo.logo] : []}
-              dir={uploadPaths.portal.settings}
+              dir={uploadPaths.portalWebsiteConfig.basicInfo.logo}
               listType="media"
               mode="media"
               name="logo"

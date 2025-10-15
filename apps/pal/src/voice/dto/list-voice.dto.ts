@@ -24,7 +24,7 @@ export class ListVoiceQuery extends IntersectionType(
   PickType(UpdateVoiceDto, [
     "name",
     "ttsModelId",
-    "ttsModelIdBackupId",
+    "ttsModelBackupId",
     "voicer",
     "labelIds",
   ] as const),

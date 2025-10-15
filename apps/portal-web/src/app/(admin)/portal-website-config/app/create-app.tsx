@@ -91,7 +91,7 @@ export function CreateAppModal() {
                   accept="image/*"
                   allowedResourceTypes={["image"]}
                   control={form.control}
-                  dir={uploadPaths.portal.settings}
+                  dir={uploadPaths.portalWebsiteConfig.app.icon}
                   listType="media"
                   mode="media"
                   name="icon"

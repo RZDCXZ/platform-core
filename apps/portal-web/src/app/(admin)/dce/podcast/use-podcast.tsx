@@ -135,10 +135,10 @@ const useHook = ({
 
       const updateDto = {
         ...updatePayload,
-        tunedLLMIdBackupId:
-          updatePayload.tunedLLMIdBackupId === ""
+        tunedLLMBackupId:
+          updatePayload.tunedLLMBackupId === ""
             ? null
-            : (updatePayload.tunedLLMIdBackupId as string),
+            : (updatePayload.tunedLLMBackupId as string),
       };
       const response = await updatePodcastAction(podcastId, updateDto);
       if (response.success) {

@@ -35,6 +35,7 @@ export function FaqEditor() {
     updateFaqItem,
     deleteFaqItem,
     setIsContentChanged,
+    canEdit
   } = useSupport();
 
   const [editNameDialogOpen, setEditNameDialogOpen] = useState(false);
@@ -90,67 +91,69 @@ export function FaqEditor() {
               {currentSection.title || "基本信息"}
             </h2>
           </div>
-          <div className="flex items-center gap-3 flex-shrink-0">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <PenLine
-                  onClick={() => setEditNameDialogOpen(true)}
-                  className="size-4 cursor-pointer"
-                />
-              </TooltipTrigger>
-              <TooltipContent>重命名</TooltipContent>
-            </Tooltip>
-            <Popover
-              open={deletePopoverOpen}
-              onOpenChange={setDeletePopoverOpen}
-            >
+          { canEdit && (
+            <div className="flex items-center gap-3 flex-shrink-0">
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <PopoverTrigger asChild>
-                    <Trash2 className="text-error size-4 cursor-pointer" />
-                  </PopoverTrigger>
+                  <PenLine
+                    onClick={() => setEditNameDialogOpen(true)}
+                    className="size-4 cursor-pointer"
+                  />
                 </TooltipTrigger>
-                <TooltipContent>删除</TooltipContent>
+                <TooltipContent>重命名</TooltipContent>
               </Tooltip>
-              <PopoverContent className="w-80">
-                <div className="space-y-3">
-                  <div className="space-y-1">
-                    <h4 className="font-medium">确认删除</h4>
-                    <p className="text-muted-foreground text-sm">
-                      您即将删除分类 "{currentSection.title}"。确定要继续吗？
-                    </p>
+              <Popover
+                open={deletePopoverOpen}
+                onOpenChange={setDeletePopoverOpen}
+              >
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <PopoverTrigger asChild>
+                      <Trash2 className="text-error size-4 cursor-pointer" />
+                    </PopoverTrigger>
+                  </TooltipTrigger>
+                  <TooltipContent>删除</TooltipContent>
+                </Tooltip>
+                <PopoverContent className="w-80">
+                  <div className="space-y-3">
+                    <div className="space-y-1">
+                      <h4 className="font-medium">确认删除</h4>
+                      <p className="text-muted-foreground text-sm">
+                        您即将删除分类 "{currentSection.title}"。确定要继续吗？
+                      </p>
+                    </div>
+                    <div className="flex justify-end space-x-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setDeletePopoverOpen(false)}
+                        disabled={isLoading}
+                      >
+                        取消
+                      </Button>
+                      <Button
+                        variant="destructive"
+                        size="sm"
+                        onClick={handleDelete}
+                        disabled={isLoading}
+                      >
+                        确定
+                      </Button>
+                    </div>
                   </div>
-                  <div className="flex justify-end space-x-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setDeletePopoverOpen(false)}
-                      disabled={isLoading}
-                    >
-                      取消
-                    </Button>
-                    <Button
-                      variant="destructive"
-                      size="sm"
-                      onClick={handleDelete}
-                      disabled={isLoading}
-                    >
-                      确定
-                    </Button>
-                  </div>
-                </div>
-              </PopoverContent>
-            </Popover>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Plus
-                  onClick={() => addFaqItem()}
-                  className="size-4 cursor-pointer"
-                />
-              </TooltipTrigger>
-              <TooltipContent>添加FAQ</TooltipContent>
-            </Tooltip>
-          </div>
+                </PopoverContent>
+              </Popover>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Plus
+                    onClick={() => addFaqItem()}
+                    className="size-4 cursor-pointer"
+                  />
+                </TooltipTrigger>
+                <TooltipContent>添加FAQ</TooltipContent>
+              </Tooltip>
+            </div>
+          ) }
         </div>
 
         <div className="-m-4 flex-1 overflow-auto px-2">
@@ -167,8 +170,10 @@ export function FaqEditor() {
                 index={index}
                 onUpdate={updateFaqItem}
                 onDelete={deleteFaqItem}
+                disabled={!canEdit}
               />
             )}
+            disabled={!canEdit}
           />
         </div>
       </div>

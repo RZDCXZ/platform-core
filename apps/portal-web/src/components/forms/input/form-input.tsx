@@ -42,7 +42,11 @@ export function FormInput<T extends FieldValues>({
             </FormLabel>
           ) : null}
           <FormControl>
-            <ControlledInput {...inputProps} {...field} />
+            {field.disabled ? (
+              <div>{ field.value || "--" }</div>
+            ) : (
+              <ControlledInput {...inputProps} {...field} />
+            )}
           </FormControl>
           {description ? (
             <FormDescription>{description}</FormDescription>

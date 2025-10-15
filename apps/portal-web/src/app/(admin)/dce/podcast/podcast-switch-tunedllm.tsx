@@ -42,7 +42,7 @@ export function PodcastSwitchTunedLLMS({
           sort: "-createAt",
         });
         podcasts = (res.data?.result || []).filter(
-          (podcast) => Boolean(podcast.tunedLLM && podcast.tunedLLMIdBackup),
+          (podcast) => Boolean(podcast.tunedLLM && podcast.tunedLLMBackup),
         );
       } catch (error) {
         console.error("获取播客列表失败", error);
@@ -59,8 +59,8 @@ export function PodcastSwitchTunedLLMS({
             </span>{" "}
             <Repeat size={16} />
             <span className="text-foreground/35">
-              {podcast.tunedLLMIdBackup?.name ? (
-                <> {podcast.tunedLLMIdBackup.name}</>
+              {podcast.tunedLLMBackup?.name ? (
+                <> {podcast.tunedLLMBackup.name}</>
               ) : (
                 <> --</>
               )}

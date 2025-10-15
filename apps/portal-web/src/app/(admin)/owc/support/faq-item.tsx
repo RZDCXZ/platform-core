@@ -23,9 +23,16 @@ interface FaqItemProps {
   index: number;
   onUpdate: (item: FaqItemType, index: number) => void;
   onDelete: (index: number) => void;
+  disabled?: boolean;
 }
 
-export function FaqItem({ item, index, onUpdate, onDelete }: FaqItemProps) {
+export function FaqItem({
+  item,
+  index,
+  onUpdate,
+  onDelete,
+  disabled = false,
+}: FaqItemProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [deletePopoverOpen, setDeletePopoverOpen] = useState(false);
 
@@ -49,10 +56,13 @@ export function FaqItem({ item, index, onUpdate, onDelete }: FaqItemProps) {
       onMouseLeave={() => !deletePopoverOpen && setIsHovered(false)}
     >
       {/* 拖拽图标 */}
-      <div className="absolute left-4 top-1/2 -translate-y-1/2 cursor-grab    ">
-        <GripVertical size={16} />
-      </div>
-      {isHovered && (
+      {!disabled && (
+        <div className="absolute left-4 top-1/2 -translate-y-1/2 cursor-grab    ">
+          <GripVertical size={16} />
+        </div>
+      )}
+
+      {(isHovered && !disabled) && (
         <Popover open={deletePopoverOpen} onOpenChange={setDeletePopoverOpen}>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -88,21 +98,29 @@ export function FaqItem({ item, index, onUpdate, onDelete }: FaqItemProps) {
       )}
 
       <div className="space-y-3 pl-10">
-        <Textarea
-          value={item.question || ""}
-          onChange={(e) => handleQuestionChange(e.target.value)}
-          placeholder="输入问题文本"
-          className="resize-none border-none p-0 font-semibold text-blue-600 shadow-none focus-visible:ring-0"
-          style={{ minHeight: "auto" }}
-        />
-
-        <Textarea
-          value={item.answer || ""}
-          onChange={(e) => handleAnswerChange(e.target.value)}
-          placeholder="输入回答文本"
-          className="resize-none border-none p-0 shadow-none focus-visible:ring-0"
-          style={{ minHeight: "auto" }}
-        />
+        {!disabled ? (
+          <>
+            <Textarea
+              value={item.question || ""}
+              onChange={(e) => handleQuestionChange(e.target.value)}
+              placeholder="输入问题文本"
+              className="resize-none border-none p-0 font-semibold text-blue-600 shadow-none focus-visible:ring-0"
+              style={{ minHeight: "auto" }}
+            />
+            <Textarea
+              value={item.answer || ""}
+              onChange={(e) => handleAnswerChange(e.target.value)}
+              placeholder="输入回答文本"
+              className="resize-none border-none p-0 shadow-none focus-visible:ring-0"
+              style={{ minHeight: "auto" }}
+            />
+          </>
+        ) : (
+          <>
+            <div className="font-semibold text-blue-600 shadow-none">{item.question || ""}</div>
+            <div>{item.answer || ""}</div>
+          </>
+        )}
       </div>
     </Card>
   );

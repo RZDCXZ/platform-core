@@ -41,6 +41,7 @@ export interface MediaAssetData {
   field: string;
   mediaAssets: MediaAssets;
   presetLabelKeys?: PresetLabelKey[];
+  dir?: string;
 }
 
 export type MediaAssetsFormData = Partial<
@@ -139,6 +140,7 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
     assetType: MediaAssetResourceType,
     accept: string,
     allowedResourceTypes: ResourceSelectType[],
+    fieldDir?: string,
   ) => {
     const field = item.field;
     const defaultFiles = item.mediaAssets[assetType]?.url
@@ -160,7 +162,7 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
         className="gap-0!"
         control={control}
         defaultFiles={defaultFiles}
-        dir={dir}
+        dir={fieldDir || dir}
         listType="media"
         mode="media"
         showInfoEdit
@@ -247,16 +249,16 @@ export function MediaAssetsEdit<T extends Record<string, MediaAssets>>({
             {item.label}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            {renderEditableAsset(item, "image", "image/*", ["image"])}
+            {renderEditableAsset(item, "image", "image/*", ["image"], item.dir)}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            {renderEditableAsset(item, "gif", "image/gif", ["gif"])}
+            {renderEditableAsset(item, "gif", "image/gif", ["gif"], item.dir)}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            {renderEditableAsset(item, "riv", ".riv", ["riv"])}
+            {renderEditableAsset(item, "riv", ".riv", ["riv"], item.dir)}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            {renderEditableAsset(item, "mp4", "video/*", ["mp4"])}
+            {renderEditableAsset(item, "mp4", "video/*", ["mp4"], item.dir)}
           </div>
           <div className="col-span-1 flex items-center justify-center">
             {hasAnyAsset(item.mediaAssets) ? <Check size={20} /> : null}
@@ -272,7 +274,7 @@ export function MediaAssetsEditCell({
   id,
   mediaAssets,
   onUpdate,
-  dir = uploadPaths.portal.resources,
+  dir = uploadPaths.common.resource,
   row,
   table,
   columnId = "mediaAssets",

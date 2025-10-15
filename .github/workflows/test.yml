@@ -113,7 +113,7 @@ jobs:
       - uses: pnpm/action-setup@v3
         name: Install pnpm
         with:
-          version: 9.6.0
+          version: 10.18.2
           run_install: false
 
       - name: Get pnpm store directory
@@ -202,47 +202,45 @@ jobs:
       - name: Check openapi.json & SDK
         if: steps.backend-changes.outputs.backend_changed == 'true'
         run: |
-          # 服务配置映射
-          declare -A services=(
-            ["pal"]="${{ inputs.pal_changed }}"
-            ["auth"]="${{ inputs.auth_changed }}"
-            ["aiot"]="${{ inputs.aiot_changed }}"
-            ["pms"]="${{ inputs.pms_changed }}"
-            ["palapp"]="${{ inputs.palapp_changed }}"
-            ["portal"]="${{ inputs.portal_changed }}"
-            ["push"]="${{ inputs.push_changed }}"
-            ["palgear"]="${{ inputs.palgear_changed }}"
+          # 所有后端服务列表
+          services=(
+            "pal"
+            "auth"
+            "aiot"
+            "pms"
+            "palapp"
+            "portal"
+            "push"
+            "palgear"
           )
 
-          # 只检查有变化的服务
-          for SERVICE in "${!services[@]}"; do
-            if [[ "${services[$SERVICE]}" == "true" ]]; then
-              echo "🔍 Checking $SERVICE..."
+          # 检查所有服务
+          for SERVICE in "${services[@]}"; do
+            echo "🔍 Checking $SERVICE..."
 
-              APP_PATH="apps/$SERVICE"
-              SDK_PATH="packages/${SERVICE}-sdk-ts"
-              OPEN_API_FILE="$APP_PATH/openapi.json"
-              FILTER="@haivivi/$SERVICE"
+            APP_PATH="apps/$SERVICE"
+            SDK_PATH="packages/${SERVICE}-sdk-ts"
+            OPEN_API_FILE="$APP_PATH/openapi.json"
+            FILTER="@haivivi/$SERVICE"
 
-              echo "👉 Checking openapi.json"
-              cd "$APP_PATH"
-              if git diff --name-only | grep "$OPEN_API_FILE"; then
-                echo "❌ openapi.json for $SERVICE does not match the code."
-                exit 1
-              else
-                echo "✅ openapi.json for $SERVICE matches the code."
-              fi
-              cd -
+            echo "👉 Checking openapi.json"
+            cd "$APP_PATH"
+            if git diff --name-only | grep "$OPEN_API_FILE"; then
+              echo "❌ openapi.json for $SERVICE does not match the code."
+              exit 1
+            else
+              echo "✅ openapi.json for $SERVICE matches the code."
+            fi
+            cd -
 
-              echo "👉 Checking SDK"
-              pnpm gen:sdk --filter=$FILTER
-              if git diff --name-only | grep "$SDK_PATH/"; then
-                echo "❌ SDK for $SERVICE is out of sync."
-                echo "Please run 'pnpm gen:sdk --filter=$FILTER' locally and commit the changes."
-                exit 1
-              else
-                echo "✅ SDK for $SERVICE is up to date."
-              fi
+            echo "👉 Checking SDK"
+            pnpm gen:sdk --filter=$FILTER
+            if git diff --name-only | grep "$SDK_PATH/"; then
+              echo "❌ SDK for $SERVICE is out of sync."
+              echo "Please run 'pnpm gen:sdk --filter=$FILTER' locally and commit the changes."
+              exit 1
+            else
+              echo "✅ SDK for $SERVICE is up to date."
             fi
           done
 

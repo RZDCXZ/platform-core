@@ -7,6 +7,7 @@ export interface TusUploadOptions {
   onProgress?: (bytesUploaded: number, bytesTotal: number) => void;
   autoResume?: boolean;
   endpoint?: string;
+  enableCache?: boolean; // 是否启用 localStorage 缓存，默认 false
 }
 
 export const uploadFileWithTus = (
@@ -16,6 +17,7 @@ export const uploadFileWithTus = (
     autoResume = true,
     hashFile = true,
     endpoint = "/api/tus-upload",
+    enableCache = false, // 默认不启用缓存
     ...rest
   } = options;
 
@@ -38,6 +40,7 @@ export const uploadFileWithTus = (
           endpoint,
           retryDelays: [0, 1000, 3000, 5000],
           metadata,
+          storeFingerprintForResuming: enableCache, // 根据配置决定是否启用缓存
           onError: (error: Error) => {
             reject(error);
           },

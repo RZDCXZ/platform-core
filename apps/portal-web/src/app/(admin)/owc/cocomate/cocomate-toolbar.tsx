@@ -19,6 +19,7 @@ export function CocomateToolbar() {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     wwwEndpoint,
+    canEdit
   } = useCocomate();
   const toast = useToast();
 
@@ -67,6 +68,7 @@ export function CocomateToolbar() {
         onSave={onSave}
         onPublish={onPublish}
         previewUrl={`${wwwEndpoint}/${language}/product/cocomate?preview`}
+        canEdit={canEdit}
       />
 
       <LanguageSwitchDialog

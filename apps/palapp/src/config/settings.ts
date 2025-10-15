@@ -32,9 +32,10 @@ export const settings = env({
   oss: {
     domain: "https://s3.z-aliyun-stage.36node.com",
     endpoint: "https://s3.z-aliyun-stage.36node.com",
-    accessKeyId: "5VkEPkKhSY1qyepIKEw1",
-    accessKeySecret: "s4Zi1LaGJ8BQJ4G1QCgJinSJT5MvwGEIpYoWGF3o",
+    accessKeyId: "g9YxzCl4Rrohj8Obhrst",
+    accessKeySecret: "JWxBtBRpjapHc5BEn94ozswqvsTpDssrcZHt1AhX",
     bucket: "haivivi-dev",
+    archiveBucket: "haivivi-archive",
     region: "cn",
     forcePathStyle: true,
     requestTimeout: 3000,

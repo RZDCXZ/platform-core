@@ -55,24 +55,27 @@ export const getFigurineEditColumns = ({
           field: "figure",
           mediaAssets: row.original.figure || {},
           presetLabelKeys: [PresetLabelKey.FIGURINE_FORM],
+          dir: uploadPaths.figurine.mediaAsset.figure(row.original.id),
         },
         {
           label: "封面",
           field: "cover",
           mediaAssets: row.original.cover || {},
           presetLabelKeys: [PresetLabelKey.FIGURINE_COVER],
+          dir: uploadPaths.figurine.mediaAsset.cover(row.original.id),
         },
         {
           label: "头像",
           field: "avatar",
           mediaAssets: row.original.avatar || {},
           presetLabelKeys: [PresetLabelKey.FIGURINE_AVATAR],
+          dir: uploadPaths.figurine.mediaAsset.avatar(row.original.id),
         },
       ];
 
       return (
         <MediaAssetsEditCell
-          dir={uploadPaths.portal.figure}
+          dir={uploadPaths.common.resource}
           id={row.original.id}
           mediaAssets={mediaAssets}
           tilte="小塑像内容"

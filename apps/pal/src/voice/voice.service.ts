@@ -22,11 +22,11 @@ import {
 } from "./voice.events";
 
 const changeDto = (obj: CreateVoiceDto | UpdateVoiceDto | ListVoiceQuery) => {
-  const { ttsModelId, ttsModelIdBackupId, labelIds, ...rest } = obj;
+  const { ttsModelId, ttsModelBackupId, labelIds, ...rest } = obj;
   return {
     ...rest,
     ...(ttsModelId && { ttsModel: ttsModelId }),
-    ...(ttsModelIdBackupId && { ttsModelIdBackup: ttsModelIdBackupId }),
+    ...(ttsModelBackupId && { ttsModelBackup: ttsModelBackupId }),
     ...(labelIds && { labels: labelIds }),
   };
 };
@@ -119,15 +119,15 @@ export class VoiceService {
       {
         $lookup: {
           from: "ttsmodels",
-          let: { ttsModelIdBackupId: { $toObjectId: "$ttsModelIdBackup" } },
+          let: { ttsModelBackupId: { $toObjectId: "$ttsModelBackup" } },
           pipeline: [
-            { $match: { $expr: { $eq: ["$_id", "$$ttsModelIdBackupId"] } } },
+            { $match: { $expr: { $eq: ["$_id", "$$ttsModelBackupId"] } } },
           ],
           as: "ttsBackup",
         },
       },
       { $unwind: { path: "$ttsBackup", preserveNullAndEmptyArrays: true } },
-      { $set: { ttsModelIdBackup: "$ttsBackup" } },
+      { $set: { ttsModelBackup: "$ttsBackup" } },
       { $unset: "ttsBackup" },
       {
         $match: {
@@ -178,9 +178,9 @@ export class VoiceService {
       updateData["$unset"] = { showcaseAudio: "" }; // 使用 `$unset` 移除 `showcaseAudio` 字段
       delete (updateData.$set as any).showcaseAudio; // 删除原始的 `showcaseAudio` 字段以避免冲突
     }
-    if (updateDto.ttsModelIdBackupId === null) {
-      updateData["$unset"] = { ttsModelIdBackup: "" };
-      delete (updateData.$set as any).ttsModelIdBackup;
+    if (updateDto.ttsModelBackupId === null) {
+      updateData["$unset"] = { ttsModelBackup: "" };
+      delete (updateData.$set as any).ttsModelBackup;
     }
     const updatedVoice = await this.VoiceModel.findByIdAndUpdate(
       id,
@@ -224,16 +224,16 @@ export class VoiceService {
           },
         ],
       });
-    // 当ttsModelIdBackup 为空时不进行操作
-    if (!voice.ttsModelIdBackup || voice.ttsModelIdBackup === null) return;
+    // 当ttsModelBackup 为空时不进行操作
+    if (!voice.ttsModelBackup || voice.ttsModelBackup === null) return;
 
     // 交换模型和备用模型字段
     return this.VoiceModel.findByIdAndUpdate(
       voiceId,
       {
         $set: {
-          ttsModel: voice.ttsModelIdBackup,
-          ttsModelIdBackup: voice.ttsModel,
+          ttsModel: voice.ttsModelBackup,
+          ttsModelBackup: voice.ttsModel,
         },
       },
       { new: true },

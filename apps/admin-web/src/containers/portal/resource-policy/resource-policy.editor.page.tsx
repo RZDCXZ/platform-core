@@ -183,7 +183,7 @@ const ResourcePolicyEditorPage = () => {
           </Form.Item>
 
           <Form.Item label="缩略图" name="thumbnail">
-            <CommonUploader dir={uploadPaths.admin.resourcePolicy} maxFiles={1} />
+            <CommonUploader dir={uploadPaths.resourcePolicy.thumbnail(params.id)} maxFiles={1} />
           </Form.Item>
 
           <Form.Item wrapperCol={{ offset: 5 }}>

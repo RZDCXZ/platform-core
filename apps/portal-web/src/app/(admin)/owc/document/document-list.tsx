@@ -14,20 +14,23 @@ export function DocumentList() {
     selectDocument,
     isLoading,
     createDocument,
+    canEdit,
   } = useDocument();
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
   return (
-    <div className="flex h-full flex-col w-50">
+    <div className="w-50 flex h-full flex-col">
       {/* 新建按钮 */}
       <div className="mb-4 mt-5 flex items-center justify-center">
-        <Button
-          onClick={() => setCreateDialogOpen(true)}
-          className="w-18 h-8 rounded-lg text-xs"
-          variant="outline"
-        >
-          新建文档
-        </Button>
+        {canEdit && (
+          <Button
+            onClick={() => setCreateDialogOpen(true)}
+            className="w-18 h-8 rounded-lg text-xs"
+            variant="outline"
+          >
+            新建文档
+          </Button>
+        )}
       </div>
 
       {/* 文档列表 */}

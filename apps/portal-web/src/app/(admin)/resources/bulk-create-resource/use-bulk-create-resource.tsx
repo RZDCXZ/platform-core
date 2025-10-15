@@ -63,7 +63,7 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
       // 使用 tus 上传
       const uploadResult = await uploadFileWithTus({
         file: dto.file,
-        dir: uploadPaths.portal.resources,
+        dir: uploadPaths.resource.url(),
         hashFile: true,
       });
       const fileUrl = uploadResult.url;

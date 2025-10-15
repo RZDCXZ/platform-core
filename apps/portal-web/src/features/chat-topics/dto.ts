@@ -22,6 +22,6 @@ export function toChatTopic(chatTopic: BaseChatTopic): ChatTopic {
     updateAt: chatTopic.updateAt,
     createBy: chatTopic.createBy,
     updateBy: chatTopic.updateBy,
-    tunedLLMIdBackup: chatTopic.tunedLLMIdBackup,
+    tunedLLMBackup: chatTopic.tunedLLMBackup,
   };
 }

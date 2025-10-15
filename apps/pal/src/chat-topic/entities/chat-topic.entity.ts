@@ -34,7 +34,7 @@ export class ChatTopicDoc extends ChatTopicBaseDoc {
     ref: TunedLLM.name,
     autopopulate: true,
   })
-  tunedLLMIdBackup?: TunedLLM;
+  tunedLLMBackup?: TunedLLM;
 
   /**
    * label

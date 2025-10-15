@@ -119,7 +119,7 @@ const VoiceEditorPage: React.FC = () => {
           </Form.Item>
 
           <Form.Item label="作者头像" name="avatar" rules={[{ required: true, message: '请上传作者头像' }]}>
-            <CommonUploader dir={uploadPaths.admin.voice} maxFiles={1} />
+            <CommonUploader dir={uploadPaths.voice.avatar(isEdit ? voice?.id : undefined)} maxFiles={1} />
           </Form.Item>
 
           <Form.Item name="ttsModelId" label="声音模型" rules={[{ required: true, message: '请选择声音模型' }]}>

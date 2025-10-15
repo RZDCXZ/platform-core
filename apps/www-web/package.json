@@ -3,14 +3,14 @@
   "version": "1.57.1",
   "private": true,
   "scripts": {
-    "dev": "next dev",
     "build": "next build",
     "build:docker": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-www:main .",
-    "start": "next start",
-    "lint": "next lint --max-warnings 0",
-    "type-check": "tsc --noEmit",
+    "dev": "next dev",
+    "i18n:compile": "lingui compile --typescript",
     "i18n:extract": "lingui extract --clean",
-    "i18n:compile": "lingui compile --typescript"
+    "lint": "next lint --max-warnings 0",
+    "start": "next start",
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource/noto-sans-sc": "^5.2.6",
@@ -36,7 +36,6 @@
     "embla-carousel-autoplay": "^8.1.6",
     "embla-carousel-react": "^8.1.6",
     "gsap": "^3.13.0",
-    "lodash": "^4.17.21",
     "markdown-it": "^14.1.0",
     "markdown-it-container": "^4.0.0",
     "negotiator": "^0.6.3",
@@ -62,22 +61,15 @@
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.5.0",
     "@testing-library/react": "^16.0.0",
-    "@types/lodash": "^4.17.0",
     "@types/markdown-it": "^14.1.1",
     "@types/markdown-it-container": "^2.0.10",
     "@types/negotiator": "^0.6.3",
-    "@types/node": "^20.11.24",
     "@types/react": "19.1.4",
     "@types/react-dom": "19.1.5",
-    "eslint": "^9.20.0",
-    "eslint-import-resolver-typescript": "^4.3.4",
-    "eslint-plugin-import": "^2.31.0",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^15.15.0",
     "postcss": "^8.4.35",
     "tailwindcss": "^4.1.10",
     "typescript": "5.5.4",
-    "typescript-eslint": "^8.37.0"
+    "typescript-eslint": "^8.46.1"
   }
 }

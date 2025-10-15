@@ -1,30 +1,45 @@
 {
   "name": "@haivivi/platform-core",
   "version": "1.57.1",
-  "private": true,
   "description": "",
+  "private": true,
   "author": "",
   "license": "UNLICENSED",
   "scripts": {
-    "dev": "turbo dev --ui tui --concurrency=5",
     "build": "turbo build --ui tui --concurrency=5",
-    "build:sdk": "turbo build --ui tui --concurrency=5 --filter=@haivivi/*-sdk-ts-fetch",
-    "build:package": "turbo build --ui tui --concurrency=5 --filter=@repo/*",
-    "build:docker:auth": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-platform-auth:main -f apps/auth/Dockerfile .",
-    "build:docker:aiot": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-platform-aiot:main -f apps/aiot/Dockerfile .",
-    "build:docker:www-com": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-www-com:main -f apps/www-com/Dockerfile .",
-    "build:docker:www-web": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-www-web:main -f apps/www-web/Dockerfile .",
     "build:docker:admin-web": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-admin-web:main -f apps/admin-web/Dockerfile .",
+    "build:docker:aiot": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-platform-aiot:main -f apps/aiot/Dockerfile .",
+    "build:docker:auth": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-platform-auth:main -f apps/auth/Dockerfile .",
     "build:docker:portal-web": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-portal-web:main -f apps/portal-web/Dockerfile .",
     "build:docker:storybook": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-storybook:main -f packages/ui/.storybook/Dockerfile .",
-    "test": "turbo test --ui tui --concurrency=3",
-    "test:e2e": "turbo test:e2e --ui tui --concurrency=3",
-    "lint": "turbo lint --ui tui --concurrency=3",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "prepare": "husky",
-    "gen:sdk": "turbo gen:sdk --ui tui --concurrency=5",
+    "build:docker:www-com": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-www-com:main -f apps/www-com/Dockerfile .",
+    "build:docker:www-web": "docker buildx build --secret id=github_token,env=GITHUB_TOKEN --platform=linux/amd64 --push -t registry.cn-hongkong.aliyuncs.com/36node/haivivi-www-web:main -f apps/www-web/Dockerfile .",
+    "build:package": "turbo build --ui tui --concurrency=5 --filter=@repo/*",
+    "build:sdk": "turbo build --ui tui --concurrency=5 --filter=@haivivi/*-sdk-ts-fetch",
     "cache:clean": "node scripts/clean.mjs",
-    "mock": "tsx scripts/mock/index.ts"
+    "dev": "turbo dev --ui tui --concurrency=5",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "gen:sdk": "turbo gen:sdk --ui tui --concurrency=5",
+    "lint": "turbo lint --ui tui --concurrency=3",
+    "mock": "tsx scripts/mock/index.ts",
+    "prepare": "husky",
+    "test": "turbo test --ui tui --concurrency=3",
+    "test:e2e": "turbo test:e2e --ui tui --concurrency=3"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.9.0",
+    "@haivivi/aiot-sdk-ts-fetch": "workspace:*",
+    "@haivivi/auth-sdk-ts-fetch": "workspace:*",
+    "@haivivi/pal-sdk-ts-fetch": "workspace:*",
+    "@haivivi/palapp-sdk-ts-fetch": "workspace:*",
+    "@haivivi/palgear-sdk-ts-fetch": "workspace:*",
+    "@haivivi/pms-sdk-ts-fetch": "workspace:*",
+    "@haivivi/portal-sdk-ts-fetch": "workspace:*",
+    "@haivivi/push-sdk-ts-fetch": "workspace:*",
+    "@repo/ts-utils": "workspace:*",
+    "dayjs": "^1.11.11",
+    "lodash": "^4.17.21",
+    "p-limit": "^6.2.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",
@@ -34,48 +49,15 @@
     "@types/lodash": "^4.17.0",
     "commander": "^11.1.0",
     "dotenv": "^16.3.1",
+    "eslint": "^9.31.0",
     "globby": "^14.1.0",
     "husky": "^9.1.7",
     "prettier": "^3.2.5",
     "tsx": "^4.20.3",
     "turbo": "^2.3.2"
   },
-  "packageManager": "pnpm@9.6.0",
   "engines": {
     "node": ">=20"
-  },
-  "pnpm": {
-    "overrides": {
-      "@nestjs/common": "9.4.3",
-      "@nestjs/core": "9.4.3",
-      "@nestjs/microservices": "9.4.3",
-      "@nestjs/testing": "9.4.3",
-      "@nestjs/platform-express": "9.4.3",
-      "@nestjs/cli": "9.5.0",
-      "@nestjs/schematics": "9.2.0",
-      "axios": "1.6.7",
-      "chokidar": "3.5.3",
-      "reflect-metadata": "0.1.14",
-      "typescript": "5.5.4",
-      "@types/react": "19.1.4",
-      "@types/react-dom": "19.1.5",
-      "next": "15.3.2",
-      "react": "19.1.0",
-      "react-dom": "19.1.0"
-    },
-    "peerDependencyRules": {
-      "allowedVersions": {},
-      "ignoreMissing": [
-        "@babel/*",
-        "@eslint/*",
-        "react-is",
-        "react-refresh",
-        "require-from-string"
-      ]
-    }
-  },
-  "patchedDependencies": {
-    "@testboxlab/react-bubble-chart-d3@2.2.1": "apps/admin-web/patches/@testboxlab__react-bubble-chart-d3@2.2.1.patch"
   },
   "lingui": {
     "locales": [
@@ -95,19 +77,56 @@
       }
     ]
   },
-  "dependencies": {
-    "@faker-js/faker": "^9.9.0",
-    "@haivivi/aiot-sdk-ts-fetch": "workspace:*",
-    "@haivivi/auth-sdk-ts-fetch": "workspace:*",
-    "@haivivi/pal-sdk-ts-fetch": "workspace:*",
-    "@haivivi/palapp-sdk-ts-fetch": "workspace:*",
-    "@haivivi/palgear-sdk-ts-fetch": "workspace:*",
-    "@haivivi/pms-sdk-ts-fetch": "workspace:*",
-    "@haivivi/portal-sdk-ts-fetch": "workspace:*",
-    "@haivivi/push-sdk-ts-fetch": "workspace:*",
-    "@repo/ts-utils": "workspace:*",
-    "lodash": "^4.17.21",
-    "p-limit": "^6.2.0",
-    "dayjs": "^1.11.11"
+  "packageManager": "pnpm@10.18.2",
+  "patchedDependencies": {
+    "@testboxlab/react-bubble-chart-d3@2.2.1": "apps/admin-web/patches/@testboxlab__react-bubble-chart-d3@2.2.1.patch"
+  },
+  "pnpm": {
+    "overrides": {
+      "@nestjs/common": "9.4.3",
+      "@nestjs/core": "9.4.3",
+      "@nestjs/microservices": "9.4.3",
+      "@nestjs/testing": "9.4.3",
+      "@nestjs/platform-express": "9.4.3",
+      "@nestjs/cli": "9.5.0",
+      "@nestjs/schematics": "9.2.0",
+      "axios": "1.6.7",
+      "chokidar": "3.5.3",
+      "reflect-metadata": "0.1.14",
+      "typescript": "5.5.4",
+      "@types/react": "19.1.4",
+      "@types/react-dom": "19.1.5",
+      "next": "15.3.2",
+      "react": "19.1.0",
+      "react-dom": "19.1.0",
+      "eslint": "9.31.0",
+      "eslint-plugin-unused-imports": "4.1.4",
+      "eslint-config-prettier": "10.1.5",
+      "eslint-plugin-prettier": "5.2.1",
+      "eslint-plugin-tailwindcss": "4.0.0-beta.0",
+      "eslint-import-resolver-typescript": "4.3.4",
+      "eslint-plugin-import": "2.31.0",
+      "eslint-plugin-react": "7.37.5",
+      "eslint-plugin-react-hooks": "5.2.0",
+      "eslint-config-next": "15.3.2",
+      "eslint-plugin-jsx-a11y": "6.10.0",
+      "i18next": "25.6.0",
+      "apexcharts": "5.3.5",
+      "react-apexcharts": "1.8.0",
+      "lodash": "4.17.21",
+      "@types/lodash": "4.17.0",
+      "prettier": "3.3.2",
+      "@types/node": "22.14.0"
+    },
+    "peerDependencyRules": {
+      "allowedVersions": {},
+      "ignoreMissing": [
+        "@babel/*",
+        "@eslint/*",
+        "react-is",
+        "react-refresh",
+        "require-from-string"
+      ]
+    }
   }
 }

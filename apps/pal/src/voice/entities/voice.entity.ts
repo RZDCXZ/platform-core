@@ -34,7 +34,7 @@ export class VoiceDoc extends VoiceBaseDoc {
     ref: TtsModel.name,
     autopopulate: true,
   })
-  ttsModelIdBackup?: TtsModel;
+  ttsModelBackup?: TtsModel;
   /**
    * label
    */

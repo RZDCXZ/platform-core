@@ -1,4 +1,5 @@
 import { CreateFigurineDto } from '@haivivi/pal-sdk-ts';
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, Form, Input, message, Space, Spin } from 'antd';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
@@ -119,9 +120,9 @@ const FigurineEditorPage = () => {
           <Form.Item label="小塑像名称:" name="name">
             <Input placeholder="请输入小塑像名称" allowClear />
           </Form.Item>
-          <MediaAssetsUploader label="小塑像形象" fieldName={['figure']} form={form} />
-          <MediaAssetsUploader label="小塑像封面" fieldName={['cover']} form={form} />
-          <MediaAssetsUploader label="小塑像头像" fieldName={['avatar']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.figurine.mediaAsset.figure(params.id)} label="小塑像形象" fieldName={['figure']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.figurine.mediaAsset.cover(params.id)} label="小塑像封面" fieldName={['cover']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.figurine.mediaAsset.avatar(params.id)} label="小塑像头像" fieldName={['avatar']} form={form} />
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>

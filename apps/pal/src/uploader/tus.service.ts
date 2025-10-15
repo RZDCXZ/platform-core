@@ -19,6 +19,16 @@ export class TusService {
     // 使用现有的S3配置
     const datastore = new S3Store({
       partSize: 1024 * 1024 * 5,
+      useTags: true,
+      // 设置过期时间（1天），这个参数有两个重要作用：
+      // 1. 启用标签功能的必要条件（只有 > 0 才会添加 Tus-Completed 等标签）
+      // 2. 定义未完成上传的清理策略：
+      //    - 用户开始上传后，如果网络中断或其他原因导致上传未完成
+      //    - 系统会在 S3 中保留 .part 分片文件和 .info 元数据文件
+      //    - 超过 1 天后，这些未完成的上传会被标记为过期
+      //    - 可以通过调用 deleteExpired() 或 S3 生命周期策略自动清理
+      //    - 避免 S3 存储空间被大量未完成的上传碎片占用
+      expirationPeriodInMilliseconds: 1 * 24 * 60 * 60 * 1000, // 1 days
       s3ClientConfig: {
         bucket: settings.oss.bucket,
         region: settings.oss.region,

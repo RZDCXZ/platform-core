@@ -19,6 +19,7 @@ export function PolicyToolbar() {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     wwwEndpoint,
+    canEdit
   } = usePolicy();
   const toast = useToast();
 
@@ -104,6 +105,7 @@ export function PolicyToolbar() {
         onSave={onSave}
         onPublish={onPublish}
         previewList={previewList}
+        canEdit={canEdit}
       />
 
       <LanguageSwitchDialog

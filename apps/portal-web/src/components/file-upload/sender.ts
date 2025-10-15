@@ -18,6 +18,7 @@ export const send: UploadyProps["send"] = (
     const params = sendOptions.params || {};
     const dir = (params.dir || "") as string;
     const hashFile = (params.hashFile || false) as boolean;
+    const enableCache = (params.enableCache || false) as boolean;
 
     // 进度回调适配
     const progressCallback = onProgress
@@ -41,6 +42,7 @@ export const send: UploadyProps["send"] = (
         file: item.file,
         dir,
         hashFile,
+        enableCache,
         onProgress: progressCallback,
         endpoint,
       });

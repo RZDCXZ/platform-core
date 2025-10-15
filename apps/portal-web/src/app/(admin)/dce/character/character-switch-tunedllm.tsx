@@ -40,7 +40,7 @@ export function CharacterSwitchTunedLLM({
         const Characters: Character[] = (
           characterData.data?.result || []
         ).filter((character) =>
-          Boolean(character.tunedLLM && character.tunedLLMIdBackup),
+          Boolean(character.tunedLLM && character.tunedLLMBackup),
         );
 
         setItems(
@@ -54,8 +54,8 @@ export function CharacterSwitchTunedLLM({
                 </span>{" "}
                 <Repeat size={16} />
                 <span className="text-foreground/35">
-                  {character.tunedLLMIdBackup?.name ? (
-                    <> {character.tunedLLMIdBackup.name}</>
+                  {character.tunedLLMBackup?.name ? (
+                    <> {character.tunedLLMBackup.name}</>
                   ) : (
                     <> --</>
                   )}

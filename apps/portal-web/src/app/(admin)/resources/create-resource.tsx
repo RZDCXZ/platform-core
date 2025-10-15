@@ -137,7 +137,7 @@ export function CreateResourceModal() {
                 <FormUpload
                   label="内容"
                   control={createForm.control}
-                  dir={uploadPaths.portal.resources}
+                  dir={uploadPaths.resource.url()}
                   listType="media"
                   mode="media"
                   name="url"

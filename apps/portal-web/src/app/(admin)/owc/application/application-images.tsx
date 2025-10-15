@@ -50,7 +50,7 @@ export function ApplicationImages() {
             control={control}
             accept="image/*"
             mode="media"
-            dir={uploadPaths.portal.application}
+            dir={uploadPaths.officialWebsite.application.appImageWeb}
             listType="media"
             maxFiles={1}
             uploadInputClassName="w-[148px] h-[80px] rounded"
@@ -72,7 +72,7 @@ export function ApplicationImages() {
                 control={control}
                 accept="image/*"
                 mode="media"
-                dir={uploadPaths.portal.application}
+                dir={uploadPaths.officialWebsite.application.progressImageWeb}
                 listType="media"
                 maxFiles={1}
                 uploadInputClassName="w-[112px] h-[80px] rounded"
@@ -88,7 +88,9 @@ export function ApplicationImages() {
                 control={control}
                 accept="image/*"
                 mode="media"
-                dir={uploadPaths.portal.application}
+                dir={
+                  uploadPaths.officialWebsite.application.conversationImageWeb
+                }
                 listType="media"
                 maxFiles={1}
                 uploadInputClassName="w-[112px] h-[80px] rounded"
@@ -132,7 +134,7 @@ export function ApplicationImages() {
             control={control}
             accept="image/*"
             mode="media"
-            dir={uploadPaths.portal.application}
+            dir={uploadPaths.officialWebsite.application.appImageMobile}
             listType="media"
             maxFiles={1}
             uploadInputClassName="w-[80px] h-[112px] rounded"
@@ -163,7 +165,7 @@ export function ApplicationImages() {
             control={control}
             accept="image/*"
             mode="media"
-            dir={uploadPaths.portal.application}
+            dir={uploadPaths.officialWebsite.application.progressImageMobile}
             listType="media"
             maxFiles={1}
             uploadInputClassName="w-[85px] h-[80px] rounded"
@@ -194,7 +196,9 @@ export function ApplicationImages() {
             control={control}
             accept="image/*"
             mode="media"
-            dir={uploadPaths.portal.application}
+            dir={
+              uploadPaths.officialWebsite.application.conversationImageMobile
+            }
             listType="media"
             maxFiles={1}
             uploadInputClassName="w-[85px] h-[80px] rounded"

@@ -45,21 +45,28 @@ export function FormTextarea<T extends FieldValues>({
             </FormLabel>
           ) : null}
           <FormControl>
-            <Textarea
-              {...textareaProps}
-              {...field}
-              onBlur={(e) => {
-                // 失去焦点时自动去除前后空格，但保留换行符
-                const trimmedValue = e.target.value
-                  .replace(/^[ \t]+/, "")
-                  .replace(/[ \t]+$/, "");
-                if (trimmedValue !== e.target.value) {
-                  field.onChange(trimmedValue);
-                }
-                field.onBlur();
-              }}
-              className={cn("resize-vertical overflow-y-auto max-h-[calc(90vh-240px)]", className)}
-            />
+            {field.disabled ? (
+              <div>{field.value || "--"}</div>
+            ) : (
+              <Textarea
+                {...textareaProps}
+                {...field}
+                onBlur={(e) => {
+                  // 失去焦点时自动去除前后空格，但保留换行符
+                  const trimmedValue = e.target.value
+                    .replace(/^[ \t]+/, "")
+                    .replace(/[ \t]+$/, "");
+                  if (trimmedValue !== e.target.value) {
+                    field.onChange(trimmedValue);
+                  }
+                  field.onBlur();
+                }}
+                className={cn(
+                  "resize-vertical max-h-[calc(90vh-240px)] overflow-y-auto",
+                  className,
+                )}
+              />
+            )}
           </FormControl>
           {description ? (
             <FormDescription>{description}</FormDescription>

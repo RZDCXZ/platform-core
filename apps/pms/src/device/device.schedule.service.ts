@@ -12,6 +12,9 @@ import {
   Warehouse,
 } from "@haivivi/portal-sdk-ts-fetch";
 import { Injectable } from "@nestjs/common";
+import {
+  uploadPaths
+} from "@repo/shared-module/common/upload-paths.config";
 import { excelStreamingReader } from "@repo/ts-utils/excel";
 import dayjs from "dayjs";
 
@@ -293,11 +296,11 @@ export class DeviceScheduleService {
   }
 
   async uploadLogFile(recordId: string, logPath: string): Promise<string> {
-    const objName = `${settings.erpSyncRecordLogDir}/erp-sync/log-${recordId}.log`;
+    const objName = `${uploadPaths.erpSync.log(recordId)}/sync-result.log`;
     const { url } = await mutiload({
       objName,
       file: fs.createReadStream(logPath),
-      originalname: `${recordId}.log`,
+      originalname: "sync-result.log",
     });
     return url;
   }

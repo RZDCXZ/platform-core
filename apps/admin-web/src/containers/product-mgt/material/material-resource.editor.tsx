@@ -77,7 +77,7 @@ export const MaterialResourceEditor: React.FC<MaterialResourceEditorProps> = ({
         >
           <br />
           <Form.Item label="上传资源" name="files" rules={[{ required: true, message: '请上传资源' }]}>
-            <CommonUploader dir={uploadPaths.admin.material} onlyUrl={false} multiple={true} fileType="file" dragger />
+            <CommonUploader dir={uploadPaths.material.resource(materialId)} onlyUrl={false} multiple={true} fileType="file" dragger />
           </Form.Item>
         </Form>
       </DrawerBox>

@@ -13,6 +13,7 @@ interface UploadConfig {
   label: string; // 卡片标题
   hint: string; // 提示文字
   namePrefix: "feature.imageMobileUrls" | "feature.imageWebUrls"; // form 字段前缀
+  dir: string; // 上传路径
   count: number; // 上传数量
   sizes: string[]; // 每个上传框的尺寸 class
   aligns?: string[]; // 每个上传框的对齐方式
@@ -47,7 +48,7 @@ const ImageUploadGroup: React.FC<{
                   control={control}
                   accept="image/*"
                   mode="media"
-                  dir={uploadPaths.portal.home}
+                  dir={config.dir}
                   listType="media"
                   maxFiles={1}
                   uploadInputClassName={uploadClasses}
@@ -78,6 +79,7 @@ export default function HomeSceneAssets() {
           label: "网页端",
           hint: "网页端图片（建议尺寸分别为 388*388、388*650、388*650、388*388）",
           namePrefix: "feature.imageWebUrls",
+          dir: uploadPaths.officialWebsite.home.feature.imageWeb,
           count: 4,
           sizes: ["h-20 w-20", "h-33.5 w-20", "h-33.5 w-20", "h-20 w-20"],
           aligns: ["self-end", "self-end", "self-end", "self-start"],
@@ -90,6 +92,7 @@ export default function HomeSceneAssets() {
           label: "移动端",
           hint: "移动端图片（建议尺寸均为 340*400）",
           namePrefix: "feature.imageMobileUrls",
+          dir: uploadPaths.officialWebsite.home.feature.imageMobile,
           count: 4,
           sizes: Array(4).fill("h-23.5 w-20"),
         }}

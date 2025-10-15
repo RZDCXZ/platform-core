@@ -5,6 +5,8 @@ import { useForm } from "react-hook-form";
 
 import { AboutUsPage } from "@/features/website-content/about-us/types";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route";
 
 import { type AboutUsPageSchemaType } from "./schema";
 interface HookProp {
@@ -19,12 +21,16 @@ const useHook = ({ data, previewEndpoint }: HookProp) => {
   const [pendingLanguage, setPendingLanguage] = useState<string | null>(null);
 
   const currentData = data[language];
+  const { hasPermission: canEdit} = usePermission({
+    requiredPermissions: [permissions.owc.aboutUs.edit],
+  });
 
   const form = useForm<AboutUsPageSchemaType>({
     defaultValues: {
       webUrl: currentData?.image?.webUrl || "",
       mobileUrl: currentData?.image?.mobileUrl || "",
     },
+    disabled: !canEdit,
   });
 
   const { formState, reset } = form;
@@ -86,6 +92,7 @@ const useHook = ({ data, previewEndpoint }: HookProp) => {
     handleSaveAndSwitch,
     switchLanguage,
     previewEndpoint,
+    canEdit,
   };
 };
 

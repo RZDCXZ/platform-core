@@ -1,5 +1,5 @@
 {
-  "hash": "ce965f51efc323f17e6d3c81555ca4daf3cccac210056c9c2caf67cb9be59140",
+  "hash": "c808b225ffcb397e6e42c851bac6c310a3f88aa035b37c34e1ad317d7d32a959",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -4085,7 +4085,7 @@
             }
           },
           {
-            "name": "tunedLLMIdBackupId",
+            "name": "tunedLLMBackupId",
             "required": false,
             "in": "query",
             "description": "备用预训练模型Id",
@@ -7250,7 +7250,7 @@
             }
           },
           {
-            "name": "tunedLLMIdBackupId",
+            "name": "tunedLLMBackupId",
             "required": false,
             "in": "query",
             "description": "聊天主题的LLM备用Id",
@@ -13032,7 +13032,7 @@
             }
           },
           {
-            "name": "ttsModelIdBackupId",
+            "name": "ttsModelBackupId",
             "required": false,
             "in": "query",
             "description": "声音模型(备用)Id",
@@ -13288,7 +13288,7 @@
             }
           },
           {
-            "name": "tunedLLMIdBackupId",
+            "name": "tunedLLMBackupId",
             "required": false,
             "in": "query",
             "description": "播客的LLM备用",
@@ -22864,7 +22864,7 @@
             "type": "string",
             "description": "预训练模型Id"
           },
-          "tunedLLMIdBackupId": {
+          "tunedLLMBackupId": {
             "type": "string",
             "nullable": true,
             "description": "备用预训练模型Id"
@@ -23185,7 +23185,7 @@
               }
             ]
           },
-          "ttsModelIdBackup": {
+          "ttsModelBackup": {
             "description": "声音模型(备用)",
             "allOf": [
               {
@@ -23365,8 +23365,8 @@
               }
             ]
           },
-          "tunedLLMIdBackup": {
-            "description": "预训练大模型(备用)",
+          "tunedLLMBackup": {
+            "description": "大模型(备用)",
             "allOf": [
               {
                 "$ref": "#/components/schemas/TunedLLM"
@@ -23528,7 +23528,7 @@
             "type": "string",
             "description": "预训练模型Id"
           },
-          "tunedLLMIdBackupId": {
+          "tunedLLMBackupId": {
             "type": "string",
             "nullable": true,
             "description": "备用预训练模型Id"
@@ -24702,7 +24702,7 @@
             "type": "string",
             "description": "聊天主题的LLM Id"
           },
-          "tunedLLMIdBackupId": {
+          "tunedLLMBackupId": {
             "type": "string",
             "nullable": true,
             "description": "聊天主题的LLM备用Id"
@@ -24797,7 +24797,7 @@
               }
             ]
           },
-          "tunedLLMIdBackup": {
+          "tunedLLMBackup": {
             "description": "聊天主题的LLM(备用)",
             "allOf": [
               {
@@ -24865,7 +24865,7 @@
             "type": "string",
             "description": "聊天主题的LLM Id"
           },
-          "tunedLLMIdBackupId": {
+          "tunedLLMBackupId": {
             "type": "string",
             "nullable": true,
             "description": "聊天主题的LLM备用Id"
@@ -26894,7 +26894,7 @@
             "type": "string",
             "description": "声音模型Id"
           },
-          "ttsModelIdBackupId": {
+          "ttsModelBackupId": {
             "type": "string",
             "nullable": true,
             "description": "声音模型(备用)Id"
@@ -26972,7 +26972,7 @@
             "type": "string",
             "description": "声音模型Id"
           },
-          "ttsModelIdBackupId": {
+          "ttsModelBackupId": {
             "type": "string",
             "nullable": true,
             "description": "声音模型(备用)Id"
@@ -27050,7 +27050,7 @@
           "tunedLLMId": {
             "type": "string"
           },
-          "tunedLLMIdBackupId": {
+          "tunedLLMBackupId": {
             "type": "string",
             "nullable": true,
             "description": "播客的LLM备用"
@@ -27139,7 +27139,7 @@
               }
             ]
           },
-          "tunedLLMIdBackup": {
+          "tunedLLMBackup": {
             "description": "大模型(备用)",
             "allOf": [
               {
@@ -27198,7 +27198,7 @@
           "tunedLLMId": {
             "type": "string"
           },
-          "tunedLLMIdBackupId": {
+          "tunedLLMBackupId": {
             "type": "string",
             "nullable": true,
             "description": "播客的LLM备用"

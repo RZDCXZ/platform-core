@@ -5,6 +5,8 @@ import { useForm } from "react-hook-form";
 
 import { FaqPage, FaqSection, FaqItem } from "@/features/website-content/types";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route";
 
 import { type SupportFormSchemaType } from "./schema";
 
@@ -26,6 +28,9 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
     () => currentData?.content || [],
     [currentData],
   );
+  const { hasPermission: canEdit} = usePermission({
+    requiredPermissions: [permissions.owc.support.edit],
+  });
   const [sections, setSections] = useState<FaqSection[]>(initialSections);
 
   // 获取第一个分类作为当前选中分类
@@ -39,6 +44,7 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
     defaultValues: {
       title: currentSection?.title || "",
     },
+    disabled: !canEdit,
   });
 
   const { formState, reset } = form;
@@ -296,6 +302,7 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
     deleteFaqItem,
     markSaved,
     wwwEndpoint,
+    canEdit
   };
 };
 

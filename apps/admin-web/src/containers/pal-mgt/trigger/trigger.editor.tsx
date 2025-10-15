@@ -120,10 +120,10 @@ const TriggerEditor: React.FC = () => {
           </Form.Item>
           {websiteType === TriggerWebsiteType.H201 && (
             <>
-              <MediaAssetsUploader label="头像:" fieldName={['websiteSettings', 'h201', 'character']} form={form} />
-              <MediaAssetsUploader label="签名:" fieldName={['websiteSettings', 'h201', 'signature']} form={form} />
+              <MediaAssetsUploader dir={uploadPaths.trigger.h200.mediaAsset.character(params.id)} label="头像:" fieldName={['websiteSettings', 'h201', 'character']} form={form} />
+              <MediaAssetsUploader dir={uploadPaths.trigger.h200.mediaAsset.signature(params.id)} label="签名:" fieldName={['websiteSettings', 'h201', 'signature']} form={form} />
               <Form.Item label="展示音频" name={['websiteSettings', 'h201', 'audioUrl']}>
-                <MultiSourceUploader fileType="audio" dir={uploadPaths.admin.trigger} maxFiles={1} />
+                <MultiSourceUploader fileType="audio" dir={uploadPaths.trigger.h200.audioUrl(params.id)} maxFiles={1} />
               </Form.Item>
 
               <Form.Item label="购买链接:" name={['websiteSettings', 'h201', 'buyLink']}>

@@ -229,7 +229,11 @@ export function CreateResourcePolicyModal() {
                   label="缩略图 (非必填)"
                   accept="image/*"
                   control={form.control}
-                  dir={uploadPaths.portal.resourcePolicy}
+                  dir={uploadPaths.resourcePolicy.thumbnail(
+                    isEditMode && currentPolicy?.id
+                      ? currentPolicy.id
+                      : undefined
+                  )}
                   defaultFiles={
                     isEditMode && currentPolicy?.thumbnail
                       ? [currentPolicy.thumbnail]

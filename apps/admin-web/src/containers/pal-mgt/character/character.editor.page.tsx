@@ -1,4 +1,5 @@
 import { CharacterType, CreateCharacterDto } from '@haivivi/pal-sdk-ts';
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Button, ColorPicker, Form, Input, InputNumber, message, Space, Spin } from 'antd';
 import { Color } from 'antd/es/color-picker';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -182,11 +183,11 @@ const CharacterEditorPage = () => {
           </Form.Item>
 
           <Form.Item label="角色头像" name="avatar" rules={[{ required: true, message: '请上传角色头像' }]}>
-            <CommonUploader dir="character" maxFiles={1} />
+            <CommonUploader dir={uploadPaths.character.avatar(isEdit ? params.id : undefined)} maxFiles={1} />
           </Form.Item>
 
           <Form.Item label="肖像图" name="portraitPhotoUrl" rules={[{ required: true, message: '请上传肖像图' }]}>
-            <CommonUploader dir="character" maxFiles={1} />
+            <CommonUploader dir={uploadPaths.character.portraitPhoto(isEdit ? params.id : undefined)} maxFiles={1} />
           </Form.Item>
 
           <Form.Item label="背景色" name="bgColor" rules={[{ required: true, message: '请选择背景色' }]}>
@@ -224,7 +225,7 @@ const CharacterEditorPage = () => {
             name={['designer', 'avatar']}
             rules={[{ required: true, message: '请上传角色创作者头像' }]}
           >
-            <CommonUploader dir="character" maxFiles={1} />
+            <CommonUploader dir={uploadPaths.character.designer.avatar(isEdit ? params.id : undefined)} maxFiles={1} />
           </Form.Item>
 
           <Form.Item
@@ -240,7 +241,7 @@ const CharacterEditorPage = () => {
             name={['animator', 'avatar']}
             rules={[{ required: true, message: '请上传动画作者头像' }]}
           >
-            <CommonUploader dir="character" maxFiles={1} />
+            <CommonUploader dir={uploadPaths.character.animator.avatar(isEdit ? params.id : undefined)} maxFiles={1} />
           </Form.Item>
 
           <Form.Item label="扩展参数" name="parameter">
@@ -250,10 +251,10 @@ const CharacterEditorPage = () => {
           <Form.Item label="展示顺序" name="displayOrder">
             <InputNumber style={{ minWidth: 150 }} placeholder="请填写展示顺序" />
           </Form.Item>
-          <MediaAssetsUploader label="头像" fieldName={['mediaAssets', 'avatar']} form={form} />
-          <MediaAssetsUploader label="广告头像" fieldName={['mediaAssets', 'advertiseAvatar']} form={form} />
-          <MediaAssetsUploader label="肖像图" fieldName={['mediaAssets', 'portrait']} form={form} />
-          <MediaAssetsUploader label="背景" fieldName={['mediaAssets', 'background']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.character.mediaAsset.avatar(params.id)} label="头像" fieldName={['mediaAssets', 'avatar']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.character.mediaAsset.advertiseAvatar(params.id)} label="广告头像" fieldName={['mediaAssets', 'advertiseAvatar']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.character.mediaAsset.portrait(params.id)} label="肖像图" fieldName={['mediaAssets', 'portrait']} form={form} />
+          <MediaAssetsUploader dir={uploadPaths.character.mediaAsset.background(params.id)} label="背景" fieldName={['mediaAssets', 'background']} form={form} />
           <Form.Item label="布局" name="layout">
             <Input placeholder="请填写布局信息" />
           </Form.Item>

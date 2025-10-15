@@ -24,9 +24,9 @@ export class CreatePodcastDto extends PickType(PodcastDoc, [
    */
   @IsOptional()
   @IsMongoId()
-  @Expose({ name: "tunedLLMIdBackupId" })
-  @ApiProperty({ name: "tunedLLMIdBackupId" })
-  tunedLLMIdBackup?: string | null;
+  @Expose({ name: "tunedLLMBackupId" })
+  @ApiProperty({ name: "tunedLLMBackupId" })
+  tunedLLMBackup?: string | null;
 
   /**
    * labels

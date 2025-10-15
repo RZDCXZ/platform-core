@@ -71,7 +71,7 @@ export function toCharacter(character: BaseCharacter): Character {
     tags: character.tags?.map(toTag),
     labels: character.labels?.map(toLabel),
     tunedLLM: character.tunedLLM,
-    tunedLLMIdBackup: character.tunedLLMIdBackup,
+    tunedLLMBackup: character.tunedLLMBackup,
     voice: character.voice,
     displayOrder: character.displayOrder,
     series: character.series,

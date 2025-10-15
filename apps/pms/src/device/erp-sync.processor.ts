@@ -22,11 +22,11 @@ export class ErpSyncProcessor {
       message: "ok",
     };
     const erpSyncRecordId = job.data;
-    const filePath = path.join(
+    const localInputFilePath = path.join(
       settings.erpSyncTmp,
       `${erpSyncRecordId}_input.xlsx`,
     );
-    const logPath = path.join(settings.erpSyncTmp, `${erpSyncRecordId}.log`);
+    const localLogPath = path.join(settings.erpSyncTmp, `${erpSyncRecordId}.log`);
     let total = 0;
     let successCount = 0;
     let failCount = 0;
@@ -53,14 +53,14 @@ export class ErpSyncProcessor {
       job.log("downloadFile started");
       await this.deviceScheduleService.downloadFile(
         erpSyncRecord.input,
-        filePath,
+        localInputFilePath,
       );
-      job.log(`downloadFile finished, filePath: ${filePath}`);
+      job.log(`downloadFile finished, filePath: ${localInputFilePath}`);
 
       // 读取文件获取有效的数据集
       job.log("getValidRowsData started");
       const getValidRowsDataRes =
-        await this.deviceScheduleService.getValidRowsData(filePath);
+        await this.deviceScheduleService.getValidRowsData(localInputFilePath);
       const { validSnRowNumberMap } = getValidRowsDataRes;
       total = getValidRowsDataRes.total;
       job.log(`getValidRowsData finished, total count: ${total}`);
@@ -70,9 +70,9 @@ export class ErpSyncProcessor {
 
       const validateAndUpdateDeviceRes =
         await this.deviceScheduleService.validateAndUpdateDevice(
-          logPath,
+          localLogPath,
           erpSyncRecord.input,
-          filePath,
+          localInputFilePath,
           validSnRowNumberMap,
           erpSyncRecord.partner.syncConfigWdtWeiWaiXuLie.warehouse,
           erpSyncRecord.partner.syncConfigWdtWeiWaiXuLie.store,
@@ -88,7 +88,7 @@ export class ErpSyncProcessor {
       job.log("uploadErpSyncLog started");
       const logUrl = await this.deviceScheduleService.uploadLogFile(
         erpSyncRecordId,
-        logPath,
+        localLogPath,
       );
       job.log(`uploadErpSyncLog finished, logUrl: ${logUrl}`);
 
@@ -114,13 +114,13 @@ export class ErpSyncProcessor {
       job.log(`erp sync error: ${error}`);
       result.success = false;
       result.message = (error as any).message;
-      this.deviceScheduleService.appendMultipleLines(logPath, [
+      this.deviceScheduleService.appendMultipleLines(localLogPath, [
         `同步异常：${error}`,
       ]);
       job.log("uploadLogFile started");
       const logUrl = await this.deviceScheduleService.uploadLogFile(
         erpSyncRecordId,
-        logPath,
+        localLogPath,
       );
       job.log("uploadLogFile finished");
 
@@ -137,11 +137,11 @@ export class ErpSyncProcessor {
       job.log("updateErpSyncRecord finished");
     } finally {
       job.log("remove tmp file started");
-      fs.existsSync(filePath) && fs.unlinkSync(filePath);
+      fs.existsSync(localInputFilePath) && fs.unlinkSync(localInputFilePath);
       job.log("remove tmp file finished");
 
       job.log("remove log file started");
-      fs.existsSync(logPath) && fs.unlinkSync(logPath);
+      fs.existsSync(localLogPath) && fs.unlinkSync(localLogPath);
       job.log("remove log file finished");
     }
     return result;

@@ -137,6 +137,9 @@ export const useChatTopicColumns = () => {
                     field: "avatar",
                     mediaAssets: row.original.mediaAssets?.avatar || {},
                     presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_AVATAR],
+                    dir: uploadPaths.chatTopic.mediaAsset.avatar(
+                      row.original.id,
+                    ),
                   },
                   {
                     label: "广告头像",
@@ -144,18 +147,24 @@ export const useChatTopicColumns = () => {
                     mediaAssets:
                       row.original.mediaAssets?.advertiseAvatar || {},
                     presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_AD_AVATAR],
+                    dir: uploadPaths.chatTopic.mediaAsset.advertiseAvatar(
+                      row.original.id,
+                    ),
                   },
                   {
                     label: "封面图",
                     field: "cover",
                     mediaAssets: row.original.mediaAssets?.cover || {},
                     presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_COVER],
+                    dir: uploadPaths.chatTopic.mediaAsset.cover(
+                      row.original.id,
+                    ),
                   },
                 ];
 
                 return (
                   <MediaAssetsEditCell
-                    dir={uploadPaths.portal.chatTopic}
+                    dir={uploadPaths.common.resource}
                     mediaAssets={mediaAssets}
                     id={row.original.id}
                     row={row}
@@ -331,7 +340,7 @@ export const useChatTopicColumns = () => {
           />
         ),
       }),
-      columnHelper.accessor("tunedLLMIdBackup", {
+      columnHelper.accessor("tunedLLMBackup", {
         id: "tuned-llm-backup",
         header: "备用模型",
         minSize: 400,
@@ -339,8 +348,8 @@ export const useChatTopicColumns = () => {
         meta: { tabs: ["tech-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellCombobox
-            columnId="tunedLLMIdBackupId"
-            dataFieldName="tunedLLMIdBackup"
+            columnId="tunedLLMBackupId"
+            dataFieldName="tunedLLMBackup"
             editorProps={{
               allowClear: true,
               options: tunedLlmOptions,
@@ -349,7 +358,7 @@ export const useChatTopicColumns = () => {
               searchAble: true,
             }}
             rowIndex={row.index}
-            schema={editChatTopicSchema.shape.tunedLLMIdBackupId}
+            schema={editChatTopicSchema.shape.tunedLLMBackupId}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateChatTopic(row.original.id, columnId, value)
@@ -357,7 +366,7 @@ export const useChatTopicColumns = () => {
             valueTransformForTable={(value: unknown) =>
               value ? { id: value } : null
             }
-            value={row.original.tunedLLMIdBackup?.id}
+            value={row.original.tunedLLMBackup?.id}
           />
         ),
       }),

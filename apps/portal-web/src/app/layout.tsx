@@ -38,7 +38,11 @@ export default async function RootLayout({ children }: Readonly<{
     const authCookie = await getAuthCookie();
     let session: SessionWithToken | null = null;
     if (authCookie) {
-      session = await refreshSession(authCookie.sessionKey);
+      try {
+        session = await refreshSession(authCookie.sessionKey);
+      } catch (error) {
+        console.error("Failed to refresh session:", error);
+      }
     }
   return (
     <html lang="en" suppressHydrationWarning>

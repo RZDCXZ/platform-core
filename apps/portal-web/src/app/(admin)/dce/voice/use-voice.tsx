@@ -82,7 +82,7 @@ const useHook = ({
   ) => {
     try {
       const updatePayload =
-        columnId === "ttsModelIdBackupId" && value === ""
+        columnId === "ttsModelBackupId" && value === ""
           ? { [columnId]: null }
           : { [columnId]: value };
       const response = await updateVoiceAction(voiceId, updatePayload);

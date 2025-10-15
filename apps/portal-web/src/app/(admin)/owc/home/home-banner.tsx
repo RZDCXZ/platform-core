@@ -33,7 +33,7 @@ const Banner: React.FC<{
           control={control}
           accept="video/*"
           mode="media"
-          dir={uploadPaths.portal.home}
+          dir={uploadPaths.officialWebsite.home.hero.bgVideoWeb}
           listType="media"
           maxFiles={1}
           uploadInputClassName="w-38 h-20 rounded"
@@ -51,7 +51,7 @@ const Banner: React.FC<{
           control={control}
           accept="image/*"
           mode="media"
-          dir={uploadPaths.portal.home}
+          dir={uploadPaths.officialWebsite.home.hero.bgImgMobile}
           listType="media"
           maxFiles={1}
           uploadInputClassName="h-38 w-20 rounded"
@@ -67,7 +67,7 @@ const Banner: React.FC<{
           control={control}
           accept="video/*"
           mode="media"
-          dir={uploadPaths.portal.home}
+          dir={uploadPaths.officialWebsite.home.hero.videoUrl}
           listType="media"
           maxFiles={1}
           uploadInputClassName="w-38 h-20 rounded"

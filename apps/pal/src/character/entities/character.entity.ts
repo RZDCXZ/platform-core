@@ -47,16 +47,16 @@ export class CharacterDoc extends CharacterBaseDoc {
   tunedLLM?: TunedLLM;
 
   /**
-   * 预训练大模型(备用)
+   * 大模型(备用)
    */
   @IsOptional()
   @IsMongoId()
   @Prop({
-    type: String, // 存储为 ObjectId 字符串
-    ref: TunedLLM.name, // 关联 TunedLLM 集合
-    autopopulate: true, // 查询时自动填充关联对象
+    type: String,
+    ref: TunedLLM.name,
+    autopopulate: true,
   })
-  tunedLLMIdBackup?: TunedLLM;
+  tunedLLMBackup?: TunedLLM;
 
   /**
    * 声音资源

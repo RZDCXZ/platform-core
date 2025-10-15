@@ -107,12 +107,14 @@ export function TriggerWebsiteSettingEditCell({
       field: "character",
       mediaAssets: setting?.h200?.character || {},
       presetLabelKeys: [PresetLabelKey.TRIGGER_H200_CHARACTER],
+      dir: uploadPaths.trigger.h200.mediaAsset.character(id),
     },
     {
       label: "签名",
       field: "signature",
       mediaAssets: setting?.h200?.signature || {},
       presetLabelKeys: [PresetLabelKey.TRIGGER_H200_SIGNATURE],
+      dir: uploadPaths.trigger.h200.mediaAsset.signature(id),
     },
   ];
 
@@ -200,7 +202,7 @@ export function TriggerWebsiteSettingEditCell({
                   mediaAssets={mediaAssets}
                   control={assetsControl}
                   setValue={setAssetsValue}
-                  dir={uploadPaths.portal.trigger}
+                  dir={uploadPaths.common.resource}
                 />
                 <FormUploadWithResource
                   accept="audio/*"
@@ -210,7 +212,7 @@ export function TriggerWebsiteSettingEditCell({
                   defaultFiles={
                     setting?.h200?.audioUrl ? [setting.h200.audioUrl] : []
                   }
-                  dir={uploadPaths.portal.trigger}
+                  dir={uploadPaths.trigger.h200.audioUrl(id)}
                   listType="media"
                   mode="media"
                   name="h200.audioUrl"

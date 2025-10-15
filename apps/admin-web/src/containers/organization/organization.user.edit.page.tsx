@@ -151,7 +151,7 @@ const OrganizationUserEditPage: React.FC = () => {
               onChange={(newValue: MultiSourceUploadFile) => {
                 form.setFieldsValue({ avatar: newValue ? newValue.url : '' });
               }}
-              dir={uploadPaths.admin.personal}
+              dir={uploadPaths.userProfile.avatar(params.id)}
               maxFiles={1}
               fileType="image"
             />

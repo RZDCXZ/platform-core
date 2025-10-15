@@ -47,7 +47,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
         markdown={value || ''}
         onChange={onChange}
         plugins={ALL_PLUGINS}
-        translation={(key, defaultValue, interpolations) => i18next.t(key, defaultValue, interpolations)}
+        translation={(key, defaultValue, interpolations) => String(i18next.t(key, defaultValue, interpolations))}
       />
     );
   }

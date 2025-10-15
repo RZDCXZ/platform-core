@@ -18,7 +18,7 @@ export function ApplicationDownload() {
         label="二维码图片 (建议尺寸 100*100)"
         accept="image/*"
         mode="media"
-        dir={uploadPaths.portal.application}
+        dir={uploadPaths.officialWebsite.application.download}
         listType="media"
         maxFiles={1}
         uploadInputClassName="w-[80px] h-[80px] rounded"

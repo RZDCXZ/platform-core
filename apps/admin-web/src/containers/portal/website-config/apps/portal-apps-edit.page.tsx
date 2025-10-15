@@ -120,7 +120,7 @@ const PortalAppsEditPage = () => {
         >
           <MultiSourceUploader
             maxFiles={1}
-            dir={uploadPaths.admin.settings}
+            dir={uploadPaths.portalWebsiteConfig.app.icon}
             fileType="image"
             style={{ width: 30, height: 30 }}
             listType="picture-card"

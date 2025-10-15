@@ -113,7 +113,7 @@ export function InsiteMessageContentSection({
             control={control}
             showToolbar={true}
             height={200}
-            uploadDir={uploadPaths.portal.messageInsite}
+            uploadDir={uploadPaths.message.insite.file()}
             className="border-border focus-visible:border-border rounded border-[0.5px]"
           />
           <FormRadioGroup

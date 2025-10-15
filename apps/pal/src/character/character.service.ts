@@ -33,12 +33,12 @@ import { Character, CharacterDocument } from "./entities/character.entity";
 const changeDto = (
   obj: CreateCharacterDto | UpdateCharacterDto | ListCharacterQuery,
 ) => {
-  const { tunedLLMId, tunedLLMIdBackupId, voiceId, tagIds, labelIds, ...rest } =
+  const { tunedLLMId, tunedLLMBackupId, voiceId, tagIds, labelIds, ...rest } =
     obj;
   return {
     ...rest,
     ...(tunedLLMId && { tunedLLM: tunedLLMId }),
-    ...(tunedLLMIdBackupId && { tunedLLMIdBackup: tunedLLMIdBackupId }),
+    ...(tunedLLMBackupId && { tunedLLMBackup: tunedLLMBackupId }),
     ...(voiceId && { voice: voiceId }),
     ...(tagIds && { tags: tagIds }),
     ...(labelIds && { labels: labelIds }),
@@ -154,9 +154,9 @@ export class CharacterService {
         {
           $lookup: {
             from: "tunedllms",
-            let: { tunedLLMIdBackupId: { $toObjectId: "$tunedLLMIdBackup" } },
+            let: { tunedLLMBackupId: { $toObjectId: "$tunedLLMBackup" } },
             pipeline: [
-              { $match: { $expr: { $eq: ["$_id", "$$tunedLLMIdBackupId"] } } },
+              { $match: { $expr: { $eq: ["$_id", "$$tunedLLMBackupId"] } } },
             ],
             as: "tuneBackup",
           },
@@ -167,7 +167,7 @@ export class CharacterService {
             preserveNullAndEmptyArrays: true,
           },
         },
-        { $set: { tunedLLMIdBackup: "$tuneBackup" } },
+        { $set: { tunedLLMBackup: "$tuneBackup" } },
         { $unset: "tuneBackup" },
         {
           $match: {
@@ -217,9 +217,9 @@ export class CharacterService {
     updateDto: UpdateCharacterDto,
   ): Promise<CharacterDocument> {
     const updateData: any = { $set: changeDto(updateDto) };
-    if (updateDto.tunedLLMIdBackupId === null) {
-      updateData["$unset"] = { tunedLLMIdBackup: "" };
-      delete (updateData.$set as any).tunedLLMIdBackup;
+    if (updateDto.tunedLLMBackupId === null) {
+      updateData["$unset"] = { tunedLLMBackup: "" };
+      delete (updateData.$set as any).tunedLLMBackup;
     }
     const updatedCharacter = await this.characterModel
       .findByIdAndUpdate(id, updateData, { new: true })
@@ -317,8 +317,8 @@ export class CharacterService {
         ],
       });
 
-    // 当tunedLLMIdBackup 为空时不进行操作
-    if (!character.tunedLLMIdBackup || character.tunedLLMIdBackup === null)
+    // 当tunedLLMBackup 为空时不进行操作
+    if (!character.tunedLLMBackup || character.tunedLLMBackup === null)
       return;
 
     // 交换模型和备用模型字段
@@ -327,8 +327,8 @@ export class CharacterService {
         characterId,
         {
           $set: {
-            tunedLLM: character.tunedLLMIdBackup,
-            tunedLLMIdBackup: character.tunedLLM,
+            tunedLLM: character.tunedLLMBackup,
+            tunedLLMBackup: character.tunedLLM,
           },
         },
         { new: true },

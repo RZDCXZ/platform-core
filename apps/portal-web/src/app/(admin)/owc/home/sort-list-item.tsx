@@ -29,6 +29,7 @@ interface SortListItemProps<T> {
   isSelected: boolean;
   onSelect: () => void;
   isLoading?: boolean;
+  disabled?: boolean;
   reorderItem: (args: {
     startIndex: number;
     indexOfTarget: number;
@@ -98,6 +99,7 @@ export function SortListItem<T>({
   onSelect,
   renderItem,
   dragId,
+  disabled = false,
 }: SortListItemProps<T>) {
   const ref = useRef<HTMLDivElement>(null);
   const dragHandleRef = useRef<HTMLDivElement>(null);
@@ -150,6 +152,7 @@ export function SortListItem<T>({
       dropTargetForElements({
         element,
         canDrop({ source }) {
+          if (disabled) return false;
           // not allowing dropping on yourself
           if (source.element === element) {
             return false;
@@ -187,7 +190,7 @@ export function SortListItem<T>({
         },
       }),
     );
-  }, [item, index, dragId]);
+  }, [item, index, dragId, disabled]);
 
   return (
     <div className="relative">
@@ -198,9 +201,11 @@ export function SortListItem<T>({
         ref={ref}
       >
         {/* 拖拽手柄 */}
-        <div className="absolute left-2 top-1/2 -translate-y-1/2 z-10 cursor-grab opacity-0 group-hover:opacity-100 transition-opacity" ref={dragHandleRef}>
-          <GripVertical size={16} className="text-white" />
-        </div>
+        { !disabled && (
+          <div className="absolute left-2 top-1/2 -translate-y-1/2 z-10 cursor-grab opacity-0 group-hover:opacity-100 transition-opacity" ref={dragHandleRef}>
+            <GripVertical size={16} className="text-white" />
+          </div>
+        )}
         <div
           className="cursor-pointer"
           onClick={onSelect}

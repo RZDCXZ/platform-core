@@ -21,9 +21,11 @@ import { useHome } from "./use-home";
 export function CommentsCard({
   comment,
   index,
+  disabled,
 }: {
   comment: HomeComment;
   index: number;
+  disabled?: boolean;
 }) {
   const { handleEditComment, handleDeleteComment } = useHome();
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
@@ -69,22 +71,24 @@ export function CommentsCard({
             <span>{comment.name}</span>
           </div>
         </div>
-        <div className="absolute inset-0 hidden size-full items-center justify-center gap-[22px] rounded-lg bg-black/65 text-white group-hover:flex">
-          <div
-            className="flex cursor-pointer flex-col items-center justify-center gap-1"
-            onClick={() => handleEditComment(index, comment)}
-          >
-            <PenLine size={16} />
-            <span className="text-xs leading-6">编辑</span>
+        {!disabled && (
+          <div className="absolute inset-0 hidden size-full items-center justify-center gap-[22px] rounded-lg bg-black/65 text-white group-hover:flex">
+            <div
+              className="flex cursor-pointer flex-col items-center justify-center gap-1"
+              onClick={() => handleEditComment(index, comment)}
+            >
+              <PenLine size={16} />
+              <span className="text-xs leading-6">编辑</span>
+            </div>
+            <div
+              className="flex cursor-pointer flex-col items-center justify-center gap-1"
+              onClick={handleDeleteClick}
+            >
+              <Trash2 size={16} />
+              <span className="text-xs leading-6">删除</span>
+            </div>
           </div>
-          <div
-            className="flex cursor-pointer flex-col items-center justify-center gap-1"
-            onClick={handleDeleteClick}
-          >
-            <Trash2 size={16} />
-            <span className="text-xs leading-6">删除</span>
-          </div>
-        </div>
+        )}
       </div>
 
       <AlertDialog open={showDeleteDialog}>
