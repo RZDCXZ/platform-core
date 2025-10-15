@@ -111,7 +111,7 @@ export function HomeApplicationDesktop({ app }: HomeApplicationDesktopProps) {
               </div>
             </div>
             <Link
-              className={`flex h-[78px] flex-nowrap items-center justify-center gap-[9px] rounded-full bg-black text-[24px] leading-[32px] !text-white hover:bg-[#2CADE4] ${lang === LANGUAGES.EN ? "px-[36px]" : "px-[40px]"}`}
+              className={`flex h-[78px] flex-nowrap items-center justify-center gap-[9px] rounded-full !bg-black text-[24px] leading-[32px] text-white hover:bg-[#2CADE4] ${lang === LANGUAGES.EN ? "px-[36px]" : "px-[40px]"}`}
               href={
                 lang === LANGUAGES.EN ? "/en/application" : "/zh/application"
               }

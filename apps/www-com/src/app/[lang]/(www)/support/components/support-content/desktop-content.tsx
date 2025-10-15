@@ -66,7 +66,7 @@ function FaqContainer({
                   <div className="h-2" />
                   <div>
                     <pre
-                      className={`${lang === "en" ? "font-poppins" : "font-sans"} w-full text-wrap text-base font-normal leading-6`}
+                      className={`${lang === "en" ? "font-poppins" : "font-sans"} w-full break-words text-base font-normal leading-6`}
                     >
                       {faq.answer}
                     </pre>

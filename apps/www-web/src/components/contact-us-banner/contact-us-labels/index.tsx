@@ -33,7 +33,7 @@ export function ContactUsLabels() {
                 </p>
                 <div className="h-2 shrink-0" />
                 <pre
-                  className="w-[940px] text-wrap text-[24px] font-normal leading-9 text-[#2D2B31]"
+                  className="w-[940px] break-words text-[24px] font-normal leading-9 text-[#2D2B31]"
                   style={{
                     fontFamily: "Noto Sans S Chinese",
                   }}
@@ -46,7 +46,7 @@ export function ContactUsLabels() {
                 <p className="text-[32px] font-bold leading-[48px]">公司总部</p>
                 <div className="h-2 shrink-0" />
                 <pre
-                  className="w-[940px] text-wrap text-[24px] font-normal leading-9 text-[#2D2B31]"
+                  className="w-[940px] break-words text-[24px] font-normal leading-9 text-[#2D2B31]"
                   style={{
                     fontFamily: "Noto Sans S Chinese",
                   }}

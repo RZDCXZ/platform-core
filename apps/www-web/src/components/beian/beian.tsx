@@ -16,7 +16,7 @@ export function Beian() {
       {host ? (
         <div className="mt-2 flex justify-start text-xs leading-normal">
           <a
-            className="hover:text-white!"
+            className="hover:!text-white"
             href="https://beian.miit.gov.cn/"
             rel="noopener"
             target="_blank"

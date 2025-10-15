@@ -189,7 +189,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                       backgroundColorClass="bg-[#B3E8FF]"
                       textColorClass="text-[#007FBF]"
                       textPositionClass="absolute left-[9%] top-1/2 w-[56.25%] -translate-y-[48px]"
-                      imagePositionClass="absolute -right-[14%] !bottom-[-1.5px]"
+                      imagePositionClass="absolute -right-[14%] bottom-[-1.5px]"
                       // imageSrc="/assets/home-feature/bubble.riv"
                     />
                   </div>

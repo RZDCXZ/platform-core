@@ -47,7 +47,7 @@ export default async function IndexPage(props: IndexPageProps) {
   const homePageContent = await getHomeContent(lang, status);
 
   return (
-    <div id="home-banner">
+    <div id="home-banner" className="overflow-x-hidden">
       <HomeWelcome />
       <Header />
 

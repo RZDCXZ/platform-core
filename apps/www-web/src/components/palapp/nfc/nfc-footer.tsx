@@ -27,7 +27,7 @@ export default function NFCFooter({ buyLink }: NFCFooterProps) {
       <Link
         href={buyLink ?? "#"}
         onClick={handleLinkClick}
-        className="pointer-events-auto inline-flex h-16 w-full max-w-[1280px] items-center justify-center rounded-full bg-[#50B9FA] text-xl font-medium !text-white hover:!text-white active:!text-white"
+        className="pointer-events-auto inline-flex h-16 w-full max-w-[1280px] items-center justify-center rounded-full !bg-[#50B9FA] text-xl font-medium text-white hover:!text-white active:!text-white"
       >
         {lang === LANGUAGES.ZH ? "Hai！一起玩耍吧！" : "Hai! Let's play Together!"}
       </Link>

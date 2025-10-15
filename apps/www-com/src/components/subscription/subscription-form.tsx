@@ -88,7 +88,7 @@ export function SubscribeForm({
       </div>
       <button
         className={`w-full ${!dialog ? "customDesktop:h-[102px] h-[60px]" : "h-[54px]"
-          } bg-[#2CADE4]! rounded-[10px] text-center font-medium text-white`}
+          } !bg-[#2CADE4] rounded-[10px] text-center font-medium text-white`}
         disabled={!formState.isValid}
         style={{
           fontSize,
