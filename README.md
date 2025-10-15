@@ -37,6 +37,46 @@ pnpm install
 - `@repo/ts-utils`: 工具函数
 - `@repo/ui`: UI 组件库
 
+## Tailwind CSS 版本管理
+
+本项目中维护了两个不同版本的 Tailwind CSS：
+
+### 版本分布
+
+| 应用 | Tailwind CSS 版本 | 配置方式 |
+|------|-------------------|----------|
+| `www-web` | v3.4.17 | 标准 v3 配置（@tailwind 指令） |
+| `www-com` | v3.4.17 | 标准 v3 配置（@tailwind 指令） |
+| `portal-web` | v4.1.7 | v4 配置（@import "tailwindcss" + @config） |
+
+### 版本隔离机制
+
+pnpm 工作区自动为每个包维护独立的依赖树，确保：
+- 每个包使用其 `package.json` 中指定的确切版本
+- 依赖不会在包之间冲突
+- 每个包的 `node_modules` 中只包含其需要的版本
+
+### 验证版本
+
+```bash
+# 检查各应用的 Tailwind CSS 版本
+pnpm list tailwindcss --filter=@haivivi/www-web
+pnpm list tailwindcss --filter=@haivivi/www-com  
+pnpm list tailwindcss --filter=@haivivi/portal-web
+```
+
+### 配置差异
+
+**v3 应用 (www-web, www-com)**：
+- CSS: 使用 `@tailwind base/components/utilities` 指令
+- 配置: 标准的 `tailwind.config.ts` 与 `theme.extend`
+- PostCSS: `tailwindcss` + `autoprefixer`
+
+**v4 应用 (portal-web 等)**：
+- CSS: 使用 `@import "tailwindcss"` + `@config`
+- 配置: v4 风格的配置文件
+- PostCSS: `@tailwindcss/postcss`
+
 ## 开发
 
 ### 启动单个应用
