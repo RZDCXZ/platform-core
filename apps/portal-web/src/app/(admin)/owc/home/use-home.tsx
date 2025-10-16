@@ -35,7 +35,10 @@ const getDefaultValues = (page?: HomePage): HomePageSchemaType => ({
 
 const useHook = ({ data, previewEndpoint }: HookProp) => {
   const [language, setLanguage] = useState<string>("zh");
-  const [selectedContent, setSelectedContent] = useState<OWCContentType>({ key: "banner", title: "banner" });
+  const [selectedContent, setSelectedContent] = useState<OWCContentType>({
+    key: "banner",
+    title: "banner",
+  });
   const [showLanguageChangeDialog, setShowLanguageChangeDialog] =
     useState(false);
   const [pendingLanguage, setPendingLanguage] = useState<string | null>(null);
@@ -45,7 +48,7 @@ const useHook = ({ data, previewEndpoint }: HookProp) => {
     HomeComment | undefined
   >(undefined);
   const [currentEditIndex, setCurrentEditIndex] = useState<number | null>(null);
-  const { hasPermission: canEdit} = usePermission({
+  const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.owc.home.edit],
   });
 
@@ -114,7 +117,7 @@ const useHook = ({ data, previewEndpoint }: HookProp) => {
       name: "",
       content: "",
       imageUrl: "",
-      imageCircle: false,
+      imageCircle: true,
     });
     setCurrentEditComment(undefined);
     setCurrentEditIndex(null);
