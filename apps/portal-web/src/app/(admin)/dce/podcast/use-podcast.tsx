@@ -1,9 +1,11 @@
 "use client";
 
+import dayjs from "dayjs";
 import { set } from "lodash";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
+import { type CreateAccessPolicyDto } from "@/features/access-policy";
 import { type Character, type TunedLLM } from "@/features/character";
 import { DeviceSeries } from "@/features/device-series";
 import type { Label } from "@/features/label";
@@ -13,9 +15,13 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
 
-import { updatePodcastAction } from "./action";
+import {
+  createAccessPolicyAction,
+  deleteAccessPolicyAction,
+  updatePodcastAction,
+} from "./action";
 import { searchPodcastSchema, type SearchPodcastSchemaType } from "./schema";
-import { PodcastWithExpandInfo } from "./types";
+import { PodcastWithExpandInfo, ShelfItem } from "./types";
 
 interface HookProp {
   pageSize: number;
@@ -151,6 +157,133 @@ const useHook = ({
     }
   };
 
+  /**
+   * 通用的更新访问策略函数
+   */
+  const updateAccessPolicies = async ({
+    currentItems,
+    nextValues,
+    createConfig,
+  }: {
+    currentItems: ShelfItem[];
+    nextValues: string[];
+    createConfig: (
+      value: string,
+      index: number,
+    ) => Omit<CreateAccessPolicyDto, "displayOrder">;
+  }) => {
+    const currentValues = new Set(currentItems.map((s) => s.value));
+    const next = new Set(nextValues);
+
+    const added = nextValues.filter((v) => !currentValues.has(v));
+    const removed = currentItems.filter((s) => !next.has(s.value));
+
+    const baseOrder = dayjs().unix();
+
+    // 新增
+    if (added.length > 0) {
+      await Promise.all(
+        added.map((value, i) =>
+          createAccessPolicyAction({
+            ...createConfig(value, i),
+            displayOrder: baseOrder + i / 1000,
+          }),
+        ),
+      );
+    }
+
+    // 移除
+    if (removed.length > 0) {
+      await Promise.all(
+        removed.map((shelfItem) =>
+          deleteAccessPolicyAction(shelfItem.accessPolicyId),
+        ),
+      );
+    }
+  };
+
+  // 上架 APP
+  const handleUpdateShelfToScopes = async (
+    podcast: PodcastWithExpandInfo,
+    scopes: string[],
+  ) => {
+    await updateAccessPolicies({
+      currentItems: podcast.shelfToScopes,
+      nextValues: scopes,
+      createConfig: (scope) => ({
+        scopeLevel: "USER_SCOPE",
+        scope,
+        resourceType: "PODCAST",
+        resource: podcast.id,
+      }),
+    });
+  };
+
+  // 上架设备系列
+  const handleUpdateShelfToDeviceSeries = async (
+    podcast: PodcastWithExpandInfo,
+    deviceSeries: string[],
+  ) => {
+    await updateAccessPolicies({
+      currentItems: podcast.shelfToDeviceSeries,
+      nextValues: deviceSeries,
+      createConfig: (seriesNo) => ({
+        scopeLevel: "DEVICE_SERIES_CODE",
+        scope: seriesNo,
+        resourceType: "PODCAST",
+        resource: podcast.id,
+      }),
+    });
+  };
+
+  // 上架角色
+  const handleUpdateShelfToCharacters = async (
+    podcast: PodcastWithExpandInfo,
+    characters: string[],
+  ) => {
+    await updateAccessPolicies({
+      currentItems: podcast.shelfToCharacters,
+      nextValues: characters,
+      createConfig: (characterId) => ({
+        scopeLevel: "CHARACTER",
+        scope: characterId,
+        resourceType: "PODCAST",
+        resource: podcast.id,
+      }),
+    });
+  };
+
+  const columnHandlers: Record<
+    string,
+    (podcast: PodcastWithExpandInfo, value: string[]) => Promise<void>
+  > = {
+    shelfToScopes: handleUpdateShelfToScopes,
+    shelfToDeviceSeries: handleUpdateShelfToDeviceSeries,
+    shelfToCharacters: handleUpdateShelfToCharacters,
+  };
+
+  const handleUpdatePodcastWithAccessPolicy = async (
+    podcastId: string,
+    columnId: string,
+    value: unknown,
+  ) => {
+    const podcastToUpdate = podcasts.find(
+      (podcast) => podcast.id === podcastId,
+    );
+    if (!podcastToUpdate) return;
+
+    const handler = columnHandlers[columnId];
+    if (!handler) return;
+
+    try {
+      await handler(podcastToUpdate, value as string[]);
+      toaster.success("播客列表更新成功");
+    } catch (error) {
+      console.error(error);
+      toaster.error("更新失败，请重试");
+    }
+  };
+
   const handleDeletePodcast = (podcast: PodcastWithAccessPolicy) => {
     setDeletingPodcast({ id: podcast.id, title: podcast.title });
   };
@@ -166,6 +299,7 @@ const useHook = ({
     characterOptions,
     currentTab,
     handleUpdate,
+    handleUpdatePodcastWithAccessPolicy,
     handleDeletePodcast,
     deletingPodcast,
     setDeletingPodcast,

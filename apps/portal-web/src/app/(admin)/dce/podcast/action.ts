@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import {
   createAccessPolicy,
+  CreateAccessPolicyDto,
   deleteAccessPolicy,
   listAccessPolicies,
 } from "@/features/access-policy";
@@ -285,6 +286,42 @@ export const podcastSwitchTtsModelAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dce.switch],
+    },
+  },
+);
+
+/**
+ * 创建访问策略
+ * @param dto - 创建访问策略所需的参数
+ * @returns Promise 返回创建的访问策略
+ */
+export const createAccessPolicyAction = makeAction(
+  async (dto: CreateAccessPolicyDto) => {
+    const created = await createAccessPolicy(dto);
+    revalidatePath(routes.apps.dce.podcast.index.path, "layout");
+    return created;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.edit],
+    },
+  },
+);
+
+/**
+ * 删除访问策略
+ * @param id - 访问策略 ID
+ * @returns Promise 返回删除操作结果
+ */
+export const deleteAccessPolicyAction = makeAction(
+  async (id: string) => {
+    await deleteAccessPolicy(id);
+    revalidatePath(routes.apps.dce.podcast.index.path, "layout");
+    return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.edit],
     },
   },
 );

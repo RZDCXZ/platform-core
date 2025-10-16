@@ -31,6 +31,7 @@ export const usePodcastColumns = () => {
   const {
     currentTab,
     handleUpdate,
+    handleUpdatePodcastWithAccessPolicy,
     handleDeletePodcast,
     tunedLlmOptions,
     labelOptions,
@@ -254,7 +255,13 @@ export const usePodcastColumns = () => {
             rowIndex={row.index}
             schema={editPodcastSchema.shape.shelfToScopes}
             table={table}
-            updateField={() => { }}
+            updateField={({ columnId, value }) =>
+              handleUpdatePodcastWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
             value={row.original.shelfToScopes?.map((item) => item.value) || []}
             valueTransformForTable={(val: unknown) => {
               if (Array.isArray(val)) {
@@ -287,7 +294,13 @@ export const usePodcastColumns = () => {
             rowIndex={row.index}
             schema={editPodcastSchema.shape.shelfToDeviceSeries}
             table={table}
-            updateField={() => { }}
+            updateField={({ columnId, value }) =>
+              handleUpdatePodcastWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
             value={
               row.original.shelfToDeviceSeries?.map((item) => item.value) || []
             }
@@ -322,7 +335,13 @@ export const usePodcastColumns = () => {
             rowIndex={row.index}
             schema={editPodcastSchema.shape.shelfToCharacters}
             table={table}
-            updateField={() => { }}
+            updateField={({ columnId, value }) =>
+              handleUpdatePodcastWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
             value={
               row.original.shelfToCharacters?.map((item) => item.value) || []
             }
