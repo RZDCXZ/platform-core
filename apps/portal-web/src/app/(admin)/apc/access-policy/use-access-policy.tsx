@@ -1,0 +1,43 @@
+"use client";
+
+import { type AccessPolicy } from "@/features/access-policy";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useSearchList } from "@/hooks/use-search-list";
+import { useToast } from "@/hooks/use-toast";
+
+interface HookProps {
+  accessPolicies: AccessPolicy[];
+  total: number;
+  pageSize: number;
+  pageIndex: number;
+  sorting?: string;
+}
+
+const useHook = ({
+  accessPolicies,
+  total,
+  pageSize,
+  sorting,
+  pageIndex,
+}: HookProps) => {
+  const toaster = useToast();
+
+  const searchList = useSearchList({
+    defaultValues: {
+    },
+    pageSize,
+    pageIndex,
+    sorting,
+  });
+
+  return {
+    accessPolicies,
+    total,
+    ...searchList,
+    toaster,
+  };
+};
+
+const [useAccessPolicy, AccessPolicyProvider] =
+  createHookedContext(useHook);
+export { useAccessPolicy, AccessPolicyProvider };

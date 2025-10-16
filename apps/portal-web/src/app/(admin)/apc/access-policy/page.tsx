@@ -1,5 +1,16 @@
+import { isArray } from "lodash";
+
 import { PageTitle } from "@/components/page-title";
+import type {
+  ListAccessPolicyQuery,
+  AccessPolicy,
+} from "@/features/access-policy";
+import { listAccessPolicies } from "@/features/access-policy/service";
 import { routes } from "@/lib/route";
+import type { SearchParamsType } from "@/types/search";
+
+import { AccessPolicyTable } from "./access-policy-table";
+import { AccessPolicyProvider } from "./use-access-policy";
 
 import type { Metadata } from "next";
 
@@ -7,8 +18,27 @@ export const metadata: Metadata = {
   title: "访问策略配置 - 访问策略 - Portal",
 };
 
-export default async function Page() {
+const toQuery = (searchParams: SearchParamsType): ListAccessPolicyQuery => {
+  const pageIndex = Number(searchParams.pageIndex) || 0;
+  const pageSize = Number(searchParams.pageSize) || 10;
+  const limit = pageSize;
+  const offset = pageIndex * pageSize;
 
+  return {
+    offset,
+    limit,
+    sort: "-updateAt",
+    populate: true, // 启用资源信息填充
+    scopePopulate: true, // 启用范围信息填充
+    ...searchParams,
+  };
+};
+
+export default async function AccessPolicyListPage(props: {
+  searchParams: Promise<SearchParamsType>;
+}) {
+  const searchParams = await props.searchParams;
+  const accessPoliciesResp = await listAccessPolicies(toQuery(searchParams));
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
@@ -24,7 +54,21 @@ export default async function Page() {
         ]}
       />
 
-      <div>访问策略</div>
+      <AccessPolicyProvider
+        accessPolicies={
+          (accessPoliciesResp.result as AccessPolicy[]) || []
+        }
+        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
+        sorting={
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
+        }
+        total={accessPoliciesResp.total || 0}
+      >
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <AccessPolicyTable />
+        </div>
+      </AccessPolicyProvider>
     </div>
   );
 }
