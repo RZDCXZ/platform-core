@@ -2,6 +2,7 @@
 
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
+import { stringToSortingState } from "@/helpers/search";
 
 import { useResourcePolicyColumns } from "./resource-policy-columns";
 import { ResourcePolicyTableToolbar } from "./resource-policy-table-toolbar";
@@ -14,7 +15,9 @@ export function ResourcePolicyTable() {
     total,
     pageIndex,
     pageSize,
+    sorting,
     handlePageChange,
+    handleSortChange,
     showSyncDialog,
     currentPolicy,
   } = useResourcePolicy();
@@ -30,6 +33,8 @@ export function ResourcePolicyTable() {
           pageIndex={pageIndex}
           pageSize={pageSize}
           total={total}
+          sorting={sorting ? stringToSortingState(sorting) : []}
+          onSortChange={handleSortChange}
           tableScroll={false}
           onPageChange={handlePageChange}
           showPagination={false}
