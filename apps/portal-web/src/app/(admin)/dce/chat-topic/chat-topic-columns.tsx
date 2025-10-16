@@ -32,6 +32,7 @@ export const useChatTopicColumns = () => {
   const {
     currentTab,
     handleUpdateChatTopic,
+    handleUpdateChatTopicWithAccessPolicy,
     showDeleteConfirm,
     tunedLlmOptions,
     labelOptions,
@@ -415,7 +416,13 @@ export const useChatTopicColumns = () => {
             rowIndex={row.index}
             schema={editChatTopicSchema.shape.shelfToScopes}
             table={table}
-            updateField={() => { }}
+            updateField={({ columnId, value }) =>
+              handleUpdateChatTopicWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
             value={row.original.shelfToScopes?.map((item) => item.value) || []}
             valueTransformForTable={(val: unknown) => {
               if (Array.isArray(val)) {
@@ -425,6 +432,7 @@ export const useChatTopicColumns = () => {
               }
               return val;
             }}
+            canEdit={row.original.canShelf}
           />
         ),
       }),
@@ -448,7 +456,13 @@ export const useChatTopicColumns = () => {
             rowIndex={row.index}
             schema={editChatTopicSchema.shape.shelfToDeviceSeries}
             table={table}
-            updateField={() => { }}
+            updateField={({ columnId, value }) =>
+              handleUpdateChatTopicWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
             value={
               row.original.shelfToDeviceSeries?.map((item) => item.value) || []
             }
@@ -460,6 +474,7 @@ export const useChatTopicColumns = () => {
               }
               return val;
             }}
+            canEdit={row.original.canShelf}
           />
         ),
       }),
@@ -483,7 +498,13 @@ export const useChatTopicColumns = () => {
             rowIndex={row.index}
             schema={editChatTopicSchema.shape.shelfToCharacters}
             table={table}
-            updateField={() => { }}
+            updateField={({ columnId, value }) =>
+              handleUpdateChatTopicWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
             value={
               row.original.shelfToCharacters?.map((item) => item.value) || []
             }
@@ -495,6 +516,7 @@ export const useChatTopicColumns = () => {
               }
               return val;
             }}
+            canEdit={row.original.canShelf}
           />
         ),
       }),

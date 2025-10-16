@@ -9,7 +9,8 @@ import {
   createAccessPolicy,
   deleteAccessPolicy,
   listAccessPolicies,
-} from "@/features/access-policy/service";
+  CreateAccessPolicyDto,
+} from "@/features/access-policy";
 import type { ListTunedLlmQuery } from "@/features/character";
 import { listCharacters, listTunedLlm } from "@/features/character";
 import type {
@@ -58,8 +59,8 @@ export const listAllChatTopics = makeAction(
     searchShelfToScopes = [],
     searchShelfToDeviceSeries = [],
     searchShelfToCharacters = [],
-     ...rest
-    }: ListChatTopicsExpandQuery) => {
+    ...rest
+  }: ListChatTopicsExpandQuery) => {
     // 并发请求
     const [allChatTopics, apWithChatTopicResourceResp] = await Promise.all([
       listChatTopics({ ...rest, limit: 1000 }),
@@ -127,6 +128,11 @@ export const listAllChatTopics = makeAction(
         shelfToScopes: policies.USER_SCOPE,
         shelfToDeviceSeries: policies.DEVICE_SERIES_CODE,
         shelfToCharacters: policies.CHARACTER,
+        canShelf:
+          !!chatTopic.title &&
+          !!chatTopic.themeColor &&
+          !!chatTopic.mediaAssets &&
+          Object.keys(chatTopic.mediaAssets).length > 0,
       };
 
       // 过滤条件
@@ -358,6 +364,42 @@ export const chatTopicSwitchModelAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dce.switch],
+    },
+  },
+);
+
+/**
+ * 创建访问策略
+ * @param dto - 创建访问策略所需的参数
+ * @returns Promise 返回创建的访问策略
+ */
+export const createAccessPolicyAction = makeAction(
+  async (dto: CreateAccessPolicyDto) => {
+    const created = await createAccessPolicy(dto);
+    revalidatePath(routes.apps.dce.chatTopic.index.path, "layout");
+    return created;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.edit],
+    },
+  },
+);
+
+/**
+ * 删除访问策略
+ * @param id - 访问策略 ID
+ * @returns Promise 返回删除操作结果
+ */
+export const deleteAccessPolicyAction = makeAction(
+  async (id: string) => {
+    await deleteAccessPolicy(id);
+    revalidatePath(routes.apps.dce.chatTopic.index.path, "layout");
+    return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.edit],
     },
   },
 );
