@@ -4,6 +4,9 @@ export const searchDceChatTopicSchema = z.object({
   title_like: z.string().optional(),
   tunedLLMId: z.string().optional(),
   labelIds: z.array(z.string()).optional(),
+  searchShelfToScopes: z.array(z.string()).optional(),
+  searchShelfToDeviceSeries: z.array(z.string()).optional(),
+  searchShelfToCharacters: z.array(z.string()).optional(),
 });
 
 export const createChatTopicSchema = z.object({

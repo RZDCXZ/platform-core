@@ -4,7 +4,6 @@ import { type Metadata } from "next";
 import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
 import { PageTitle } from "@/components/page-title";
 import { settings } from "@/config";
-import { type ListChatTopicQuery } from "@/features/chat-topics";
 import { listDeviceSeries } from "@/features/device-series";
 import { listScopes } from "@/features/namespace";
 import { parsePaginationParams } from "@/helpers/search";
@@ -19,6 +18,7 @@ import {
 import { ChatTopicSearchBar } from "./chat-topic-search";
 import { ChatTopicTable } from "./chat-topic-table";
 import TriggerInfoDrawer from "./trigger-edit/trigger-edit-drawer";
+import { type ListChatTopicsExpandQuery } from "./types";
 import { ChatTopicProvider } from "./use-chat-topic";
 import { TriggerProvider } from "./use-trigger";
 
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   title: "聊天主题编辑 - 数字内容编辑 - Portal",
 };
 
-const toQuery = (searchParams: SearchParamsType): ListChatTopicQuery => {
+const toQuery = (searchParams: SearchParamsType): ListChatTopicsExpandQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
   return {
     ...searchParams,

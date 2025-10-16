@@ -1,5 +1,6 @@
 "use server";
 
+import { intersection, isArray } from "lodash";
 import { revalidatePath } from "next/cache";
 
 import { triggerErrCodes } from "@/constants";
@@ -13,7 +14,6 @@ import type { ListTunedLlmQuery } from "@/features/character";
 import { listCharacters, listTunedLlm } from "@/features/character";
 import type {
   CreateChatTopicDto,
-  ListChatTopicQuery,
   UpdateChatTopicDto,
 } from "@/features/chat-topics";
 import {
@@ -36,6 +36,7 @@ import { permissions, routes } from "@/lib/route";
 
 import {
   ChatTopicWithExpandInfo,
+  ListChatTopicsExpandQuery,
   ShelfItem,
 } from "./types";
 
@@ -51,7 +52,14 @@ export const listAllTunedLlm = makeAction(
 );
 
 export const listAllChatTopics = makeAction(
-  async ({ limit = 20, offset = 0, ...rest }: ListChatTopicQuery) => {
+  async ({
+    limit = 20,
+    offset = 0,
+    searchShelfToScopes = [],
+    searchShelfToDeviceSeries = [],
+    searchShelfToCharacters = [],
+     ...rest
+    }: ListChatTopicsExpandQuery) => {
     // 并发请求
     const [allChatTopics, apWithChatTopicResourceResp] = await Promise.all([
       listChatTopics({ ...rest, limit: 1000 }),
@@ -105,21 +113,10 @@ export const listAllChatTopics = makeAction(
     }, {});
 
     // 数据合并 + 分页
-    const result: ChatTopicWithExpandInfo[] = [];
-    let currentIndex = 0;
+    const filtered: ChatTopicWithExpandInfo[] = [];
+    let total = 0;
 
     for (const chatTopic of allChatTopics.result) {
-      // 跳过 offset 之前的数据
-      if (currentIndex < offset) {
-        currentIndex++;
-        continue;
-      }
-
-      // 达到 limit 时停止
-      if (result.length >= limit) {
-        break;
-      }
-
       const policies = chatTopicPolicies[chatTopic.id] || {
         USER_SCOPE: [],
         DEVICE_SERIES_CODE: [],
@@ -132,13 +129,42 @@ export const listAllChatTopics = makeAction(
         shelfToCharacters: policies.CHARACTER,
       };
 
-      result.push(chatTopicData);
-      currentIndex++;
+      // 过滤条件
+      const isMatch =
+        (searchShelfToScopes.length === 0 ||
+          intersection(
+            chatTopicData.shelfToScopes.map((item) => item.value),
+            isArray(searchShelfToScopes)
+              ? searchShelfToScopes
+              : [searchShelfToScopes],
+          ).length > 0) &&
+        (searchShelfToDeviceSeries.length === 0 ||
+          intersection(
+            chatTopicData.shelfToDeviceSeries.map((item) => item.value),
+            isArray(searchShelfToDeviceSeries)
+              ? searchShelfToDeviceSeries
+              : [searchShelfToDeviceSeries],
+          ).length > 0) &&
+        (searchShelfToCharacters.length === 0 ||
+          intersection(
+            chatTopicData.shelfToCharacters.map((item) => item.value),
+            isArray(searchShelfToCharacters)
+              ? searchShelfToCharacters
+              : [searchShelfToCharacters],
+          ).length > 0);
+
+      if (isMatch) {
+        total++;
+        // 只 push 分页范围内的
+        if (filtered.length < limit && total > offset) {
+          filtered.push(chatTopicData);
+        }
+      }
     }
 
     return {
-      result,
-      total: allChatTopics.result.length,
+      result: filtered,
+      total,
     };
   },
   { permission: { requiredPermissions: [permissions.dce.view] } },

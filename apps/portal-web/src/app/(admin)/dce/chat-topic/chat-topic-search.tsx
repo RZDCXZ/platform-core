@@ -14,6 +14,9 @@ export function ChatTopicSearchBar() {
     handleSearch,
     tunedLlmOptions,
     labelOptions,
+    scopesOptions,
+    deviceSeriesOptions,
+    characterOptions,
   } = useChatTopic();
 
   const columns = [
@@ -59,6 +62,54 @@ export function ChatTopicSearchBar() {
           placeholder="请选择Label"
           allowClear
           classNames="border-0 p-0"
+        />
+      ),
+    },
+    {
+      label: "已上架于 APP",
+      name: "searchShelfToScopes",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="searchShelfToScopes"
+          options={scopesOptions}
+          placeholder="请选择"
+          allowClear
+          searchAble
+          classNames="border-0 p-0"
+          multiple
+        />
+      ),
+    },
+    {
+      label: "已上架于设备系列",
+      name: "searchShelfToDeviceSeries",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="searchShelfToDeviceSeries"
+          options={deviceSeriesOptions}
+          placeholder="请选择"
+          allowClear
+          searchAble
+          classNames="border-0 p-0"
+          multiple
+        />
+      ),
+    },
+    {
+      label: "已上架于角色",
+      name: "searchShelfToCharacters",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="searchShelfToCharacters"
+          options={characterOptions}
+          placeholder="请选择"
+          allowClear
+          searchAble
+          classNames="border-0 p-0"
+          multiple
         />
       ),
     },
