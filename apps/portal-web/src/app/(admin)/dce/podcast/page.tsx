@@ -6,7 +6,6 @@ import { PageTitle } from "@/components/page-title";
 import { listCharacters } from "@/features/character";
 import { listDeviceSeries } from "@/features/device-series";
 import { listScopes } from "@/features/namespace";
-import type { listPodcastQuery } from "@/features/podcast";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { type SearchParamsType } from "@/types/search";
@@ -19,11 +18,13 @@ import { PodcastSearchBar } from "./podcast-search";
 import { PodcastTable } from "./podcast-table";
 import { PodcastProvider } from "./use-podcast";
 
+import type { ListPodcastsExpandQuery } from "./types";
+
 export const metadata: Metadata = {
   title: "播客编辑 - 数字内容编辑 - Portal",
 };
 
-const toQuery = (searchParams: SearchParamsType): listPodcastQuery => {
+const toQuery = (searchParams: SearchParamsType): ListPodcastsExpandQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
 
   // 处理 openTime 参数

@@ -1,5 +1,6 @@
 "use server";
 
+import { intersection, isArray } from "lodash";
 import { revalidatePath } from "next/cache";
 
 import {
@@ -29,7 +30,7 @@ import {
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
-import { PodcastWithExpandInfo, ShelfItem } from "./types";
+import { PodcastWithExpandInfo, ShelfItem, ListPodcastsExpandQuery } from "./types";
 
 export const listAllTunedLlm = makeAction(
   async (query: ListTunedLlmQuery) => {
@@ -46,8 +47,11 @@ export const listAllPodcasts = makeAction(
   async ({
     limit = 20,
     offset = 0,
+    searchShelfToScopes = [],
+    searchShelfToDeviceSeries = [],
+    searchShelfToCharacters = [],
     ...rest
-  }: listPodcastQuery) => {
+  }: ListPodcastsExpandQuery) => {
     // 并发请求
     const [
       allPodcasts,
@@ -106,19 +110,9 @@ export const listAllPodcasts = makeAction(
 
     // 过滤 + 分页，一次循环解决
     const filtered: PodcastWithExpandInfo[] = [];
-    let currentIndex = 0;
+    let total = 0;
 
     for (const podcast of allPodcasts.result) {
-      // 跳过 offset 之前的数据
-      if (currentIndex < offset) {
-        currentIndex++;
-        continue;
-      }
-
-      // 达到 limit 时停止
-      if (filtered.length >= limit) {
-        break;
-      }
       const policies = podcastPolicies[podcast.id] || {
         USER_SCOPE: [],
         DEVICE_SERIES_CODE: [],
@@ -130,12 +124,42 @@ export const listAllPodcasts = makeAction(
         shelfToDeviceSeries: policies.DEVICE_SERIES_CODE,
         shelfToCharacters: policies.CHARACTER,
       };
-      filtered.push(podcastData);
-      currentIndex++;
+
+      // 过滤条件
+      const isMatch =
+        (searchShelfToScopes.length === 0 ||
+          intersection(
+            podcastData.shelfToScopes.map((item) => item.value),
+            isArray(searchShelfToScopes)
+              ? searchShelfToScopes
+              : [searchShelfToScopes],
+          ).length > 0) &&
+        (searchShelfToDeviceSeries.length === 0 ||
+          intersection(
+            podcastData.shelfToDeviceSeries.map((item) => item.value),
+            isArray(searchShelfToDeviceSeries)
+              ? searchShelfToDeviceSeries
+              : [searchShelfToDeviceSeries],
+          ).length > 0) &&
+        (searchShelfToCharacters.length === 0 ||
+          intersection(
+            podcastData.shelfToCharacters.map((item) => item.value),
+            isArray(searchShelfToCharacters)
+              ? searchShelfToCharacters
+              : [searchShelfToCharacters],
+          ).length > 0);
+
+      if (isMatch) {
+        total++;
+        // 只 push 分页范围内的
+        if (filtered.length < limit && total > offset) {
+          filtered.push(podcastData);
+        }
+      }
     }
     return {
       result: filtered,
-      total: allPodcasts.result.length,
+      total,
     };
   },
   { permission: { requiredPermissions: [permissions.dce.view] } },

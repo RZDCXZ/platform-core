@@ -38,6 +38,9 @@ export const searchPodcastSchema = z.object({
     })
     .optional(),
   status: z.string().optional(),
+  searchShelfToScopes: z.array(z.string()).optional(),
+  searchShelfToDeviceSeries: z.array(z.string()).optional(),
+  searchShelfToCharacters: z.array(z.string()).optional(),
 });
 
 export type CreatePodcastSchemaType = z.infer<typeof createPodcastSchema>;
