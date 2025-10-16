@@ -3,11 +3,12 @@ import { Metadata } from "next";
 
 import { PageTitle } from "@/components/page-title";
 import type { ListLeadsQuery } from "@/features/website-content";
-import { parsePaginationParams } from "@/helpers/search";
+import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listLeadsAction } from "./action";
+import { LeadsSearchBar } from "./leads-search";
 import { LeadsTable } from "./leads-table";
 import { LeadsProvider } from "./use-leads";
 
@@ -19,6 +20,12 @@ export const metadata: Metadata = {
 
 const toQuery = (searchParams: SearchParamsType): ListLeadsQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
+  const timeRange = parseTimeRange(searchParams);
+  const restParams = Object.fromEntries(
+    Object.entries(searchParams).filter(
+      ([key]) => !key.startsWith("createAt."),
+    ),
+  );
   const sort = isArray(searchParams.sort)
     ? searchParams.sort[0]
     : searchParams.sort;
@@ -26,7 +33,8 @@ const toQuery = (searchParams: SearchParamsType): ListLeadsQuery => {
   return {
     offset,
     limit: limit || 20,
-    ...searchParams,
+    ...restParams,
+    ...timeRange,
     sort: (sort as ListLeadsQuery["sort"]) || "-createAt",
   };
 };
@@ -64,6 +72,7 @@ async function LeadsPage(props: { searchParams: Promise<SearchParamsType> }) {
           ]}
         />
         <div className="flex grow flex-col overflow-hidden">
+          <LeadsSearchBar />
           <LeadsTable />
         </div>
       </div>
