@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Loader2, Check, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { FormInput } from "@/components/forms/input";
@@ -24,10 +24,13 @@ import { FormResourceSelect, FormScopeSelect } from "@/features/access-policy/re
 
 import {
   createAccessPolicyAction,
+  updateAccessPolicyAction,
 } from "./action";
 import {
   createAccessPolicySchema,
   CreateAccessPolicySchemaType,
+  editAccessPolicySchema,
+  EditAccessPolicySchemaType,
 } from "./schema";
 import { useAccessPolicy } from "./use-access-policy";
 
@@ -35,9 +38,13 @@ export function CreateAccessPolicyModal() {
   const {
     showCreateModal,
     setShowCreateModal,
+    showEditModal,
+    setShowEditModal,
+    currentPolicy,
     toaster,
   } = useAccessPolicy();
   const [isLoading, setIsLoading] = useState(false);
+  const [isEditMode, setIsEditMode] = useState(false);
 
   const createForm = useForm<CreateAccessPolicySchemaType>({
     resolver: zodResolver(createAccessPolicySchema),
@@ -54,22 +61,64 @@ export function CreateAccessPolicyModal() {
     },
   });
 
+  const editForm = useForm<EditAccessPolicySchemaType>({
+    resolver: zodResolver(editAccessPolicySchema),
+    defaultValues: {
+      scopeLevel: undefined,
+      resourceType: undefined,
+      displayName: "",
+      title: "",
+      scope: "",
+      resource: "",
+      displayOrder: undefined,
+      description: "",
+      thumbnail: "",
+    },
+  });
+
   const {
     handleSubmit: handleSubmitCreate,
-    reset,
-    setError,
+    reset: resetCreate,
+    setError: setErrorCreate,
   } = createForm;
+
+  const {
+    handleSubmit: handleSubmitEdit,
+    reset: resetEdit,
+    setError: setErrorEdit,
+  } = editForm;
+
+  // 当编辑模式开启时，初始化表单数据
+  useEffect(() => {
+    if (showEditModal && currentPolicy) {
+      setIsEditMode(true);
+      resetEdit({
+        scopeLevel: currentPolicy.scopeLevel,
+        resourceType: currentPolicy.resourceType,
+        displayName: currentPolicy.displayName || "",
+        title: currentPolicy.title || "",
+        scope: currentPolicy.scope.split(":")[0] || "",
+        resource: currentPolicy.resource || "",
+        displayOrder: currentPolicy.displayOrder,
+        description: currentPolicy.discription || "",
+        thumbnail: currentPolicy.thumbnail || "",
+      });
+    } else if (showCreateModal) {
+      setIsEditMode(false);
+      resetCreate();
+    }
+  }, [showEditModal, showCreateModal, currentPolicy, resetEdit, resetCreate]);
 
   const handleCreateAccessPolicy = handleSubmitCreate(async (data) => {
     setIsLoading(true);
-    const response = await createAccessPolicyAction({...data});
+    const response = await createAccessPolicyAction({ ...data });
     if (response.success) {
       toaster.success("访问策略创建成功");
-      reset();
+      resetCreate();
       setShowCreateModal(false);
     } else if (response.errors) {
       Object.entries(response.errors).forEach(([key, value]) => {
-        setError(key as keyof CreateAccessPolicySchemaType, {
+        setErrorCreate(key as keyof CreateAccessPolicySchemaType, {
           message: value,
         });
       });
@@ -79,12 +128,46 @@ export function CreateAccessPolicyModal() {
     setIsLoading(false);
   });
 
-  const title = "新建资源访问策略";
-  const handleSubmit = handleCreateAccessPolicy;
-  const form = createForm;
+  const handleEditAccessPolicy = handleSubmitEdit(async (data) => {
+    if (!currentPolicy) return;
+    setIsLoading(true);
+    const { ...updateData } = data;
+    const response = await updateAccessPolicyAction(
+      currentPolicy.id,
+      updateData,
+    );
+    if (response.success) {
+      toaster.success("访问策略更新成功");
+      resetEdit();
+      setShowEditModal(false);
+    } else if (response.errors) {
+      Object.entries(response.errors).forEach(([key, value]) => {
+        setErrorEdit(key as keyof EditAccessPolicySchemaType, {
+          message: value,
+        });
+      });
+    } else {
+      toaster.error(response.message || "访问策略更新失败");
+    }
+    setIsLoading(false);
+  });
+
+  const isOpen = showCreateModal || showEditModal;
+  const setIsOpen = (open: boolean) => {
+    if (!open) {
+      setShowCreateModal(false);
+      setShowEditModal(false);
+    }
+  };
+
+  const title = isEditMode ? "编辑访问策略" : "新建访问策略";
+  const handleSubmit = isEditMode
+    ? handleEditAccessPolicy
+    : handleCreateAccessPolicy;
+  const form = isEditMode ? editForm : createForm;
 
   return (
-    <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent className="bg-card w-[460px] gap-0 p-0">
         <DialogHeader className="border-b-[0.5px] border-[#2222220D] px-5 py-4">
           <DialogTitle className="text-sm font-medium">{title}</DialogTitle>
@@ -143,8 +226,16 @@ export function CreateAccessPolicyModal() {
                   label="缩略图 (非必填)"
                   accept="image/*"
                   control={form.control}
-                  dir={uploadPaths.accessPolicy.thumbnail()}
-                  defaultFiles={[]}
+                  dir={uploadPaths.accessPolicy.thumbnail(
+                    isEditMode && currentPolicy?.id
+                      ? currentPolicy.id
+                      : undefined
+                  )}
+                  defaultFiles={
+                    isEditMode && currentPolicy?.thumbnail
+                      ? [currentPolicy.thumbnail]
+                      : []
+                  }
                   listType="media"
                   mode="media"
                   name="thumbnail"

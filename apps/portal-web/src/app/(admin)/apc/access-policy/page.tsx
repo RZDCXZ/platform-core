@@ -12,6 +12,7 @@ import type { SearchParamsType } from "@/types/search";
 import { AccessPolicySearch } from "./access-policy-search";
 import { AccessPolicyTable } from "./access-policy-table";
 import { CreateAccessPolicyModal } from "./create-access-policy";
+import { DeleteAccessPolicyModal } from "./delete-access-policy";
 import { AccessPolicyProvider } from "./use-access-policy";
 
 import type { Metadata } from "next";
@@ -69,6 +70,7 @@ export default async function AccessPolicyListPage(props: {
           <AccessPolicySearch />
           <AccessPolicyTable />
           <CreateAccessPolicyModal />
+          <DeleteAccessPolicyModal />
         </div>
       </AccessPolicyProvider>
     </div>

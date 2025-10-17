@@ -22,7 +22,13 @@ import { useAccessPolicy } from "./use-access-policy";
 const columnHelper = createColumnHelper<AccessPolicy>();
 
 export const useAccessPolicyColumns = () => {
-  const { setSelectedPolicy } = useAccessPolicy();
+  const {
+    setSelectedPolicy,
+    handleDeleteAccessPolicy,
+    handleEditAccessPolicy,
+    canDelete,
+    canEdit,
+  } = useAccessPolicy();
 
   return [
     columnHelper.accessor("scopeLevel", {
@@ -89,7 +95,6 @@ export const useAccessPolicyColumns = () => {
       header: "操作",
       cell: ({ row }) => {
         const actions: TableAction<AccessPolicy>[] = [];
-
         actions.push({
           type: "button",
           label: "查看",
@@ -98,28 +103,32 @@ export const useAccessPolicyColumns = () => {
             setSelectedPolicy(row.original);
           },
         });
-
-        actions.push({
-          type: "button",
-          label: "编辑",
-          icon: PenLine,
-          handler: () => {},
-        });
-
         actions.push({
           type: "button",
           label: "同步",
           icon: RefreshCcw,
-          handler: () => {},
+          handler: () => { },
         });
-
-        actions.push({
-          type: "button",
-          label: "删除",
-          icon: Trash2,
-          handler: () => {},
-          className: "text-error hover:text-error",
-        });
+        canEdit &&
+          actions.push({
+            type: "button",
+            label: "编辑",
+            icon: PenLine,
+            handler: handleEditAccessPolicy,
+          });
+        canDelete &&
+          actions.push({
+            type: "button",
+            label: "删除",
+            icon: Trash2,
+            handler: () => {
+              handleDeleteAccessPolicy(
+                row.original.id,
+                row.original.displayName,
+              );
+            },
+            className: "text-error hover:text-error",
+          });
         return <TableActions actions={actions} data={row.original} />;
       },
     }),
