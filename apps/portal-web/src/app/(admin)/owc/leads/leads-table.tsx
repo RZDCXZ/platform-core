@@ -20,7 +20,6 @@ function LeadsTable() {
   } = useLeads();
 
   const columns = useLeadsColumns();
-
   return (
     <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
       <div className="bg-card grow overflow-hidden">
