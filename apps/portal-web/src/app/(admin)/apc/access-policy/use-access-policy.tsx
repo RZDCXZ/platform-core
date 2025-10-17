@@ -26,6 +26,7 @@ const useHook = ({
   const [selectedPolicy, setSelectedPolicy] = useState<
     AccessPolicy | undefined
   >(undefined);
+  const [showCreateModal, setShowCreateModal] = useState(false);
 
   const searchList = useSearchList({
     defaultValues: {
@@ -45,6 +46,8 @@ const useHook = ({
     toaster,
     selectedPolicy,
     setSelectedPolicy,
+    showCreateModal,
+    setShowCreateModal,
   };
 };
 

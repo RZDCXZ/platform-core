@@ -48,6 +48,11 @@ export const resourcePolicyErrCodes: Record<string, string> = {
   DUPLICATE_DISPLAY_ORDER: "重复的展示顺序",
 };
 
+export const accessPolicyErrCodes: Record<string, string> = {
+  DUPLICATE_SCOPE_RESOURCE: "该访问策略已存在",
+  DUPLICATE_DISPLAY_ORDER: "重复的展示顺序",
+};
+
 export const messageErrCodes: Record<string, string> = {
   // Validation errors
   VALIDATE_FAILED_SCHEDULED_AT: "计划发送时间校验失败，请重新选择时间",

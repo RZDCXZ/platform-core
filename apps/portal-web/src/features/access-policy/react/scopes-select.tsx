@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   type Control,
   type FieldValues,
@@ -11,7 +11,7 @@ import {
 } from "react-hook-form";
 
 import { ControlledCombobox } from "@/components/forms/combobox/controlled-combobox";
-import { FormControl, FormItem } from "@/components/ui/form";
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { settings } from "@/config/settings";
 import { Character } from "@/features/character";
 import { listCharacters } from "@/features/character/service";
@@ -129,8 +129,7 @@ function useScopeOptions(scopeLevel?: ScopeLevel) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 依赖项中添加 scopeLevel
   }, [scopeLevel]);
 
-  const memoOptions = useMemo(() => options, [options]);
-  return { options: memoOptions, loading };
+  return { options, loading };
 }
 
 interface FormScopesSelectProps<T extends FieldValues> {
@@ -138,6 +137,7 @@ interface FormScopesSelectProps<T extends FieldValues> {
   scopesField: Path<T>;
   setValue: UseFormSetValue<T>;
   containerClassName?: string;
+  label?: string;
 }
 
 export function FormScopesSelect<T extends FieldValues>({
@@ -145,37 +145,34 @@ export function FormScopesSelect<T extends FieldValues>({
   scopesField,
   setValue,
   containerClassName,
+  label,
 }: FormScopesSelectProps<T>) {
   const scopes = useWatch({
     control, name: scopesField
   }) as string[] | string | undefined;
-  const scopesArray = Array.isArray(scopes) ? scopes : scopes ? [scopes] : [];
-  const current = scopesArray[0];
 
+  const current = Array.isArray(scopes) ? scopes[0] : scopes;
   const [rawLevel, rawValue] = current?.includes(":") ? current.split(":", 2) : [current, undefined];
   const isValidScopeLevel = scopeLevelOptions.some((o) => o.value === rawLevel);
-  const { options, loading } = useScopeOptions(isValidScopeLevel ?
-    (rawLevel as ScopeLevel) : undefined);
+
   const handleScopeLevelChange = (value?: ScopeLevel) => {
-    if (!value) {
-      setValue(scopesField, [] as PathValue<T, Path<T>>);
-      return;
-    }
-    setValue(scopesField, [value] as PathValue<T, Path<T>>);
+    setValue(scopesField, (value ? [value] : []) as PathValue<T, Path<T>>);
   };
 
   const handleScopeChange = (val?: string) => {
     if (!rawLevel) return;
-    if (!val) {
-      // 清除具体资源时只保留 level 部分： ["LEVEL"]
-      setValue(scopesField, [rawLevel] as PathValue<T, Path<T>>);
-      return;
-    }
-    setValue(scopesField, [`${rawLevel}:${val}`] as PathValue<T, Path<T>>);
+    setValue(scopesField, (val ? [`${rawLevel}:${val}`] : [rawLevel]) as PathValue<T, Path<T>>);
   };
+
+  const { options, loading } = useScopeOptions(
+    isValidScopeLevel ? (rawLevel as ScopeLevel) : undefined
+  );
 
   return (
     <FormItem className="w-full gap-0 ">
+      {label ? (
+        <FormLabel className="text-foreground/60 text-sm font-normal mb-2">{label}</FormLabel>
+      ) : null}
       <FormControl>
         <div
           className={cn(
@@ -186,7 +183,7 @@ export function FormScopesSelect<T extends FieldValues>({
           <ControlledCombobox
             options={scopeLevelOptions}
             value={isValidScopeLevel ? rawLevel : undefined}
-            onChange={(v) => handleScopeLevelChange(v as ScopeLevel)}
+            onChange={(value) => handleScopeLevelChange(value as ScopeLevel)}
             placeholder="范围类型"
             allowClear
             classNames="w-20 border-0 p-0 text-xs"
@@ -198,7 +195,7 @@ export function FormScopesSelect<T extends FieldValues>({
           <ControlledCombobox
             options={isValidScopeLevel && rawLevel ? options : []}
             value={rawValue}
-            onChange={(v) => handleScopeChange(v as string)}
+            onChange={(value) => handleScopeChange(value as string)}
             placeholder={loading ? "加载中..." : "请选择范围"}
             allowClear
             searchAble
@@ -207,6 +204,96 @@ export function FormScopesSelect<T extends FieldValues>({
           />
         </div>
       </FormControl>
+    </FormItem>
+  );
+}
+
+interface FormScopeSelectProps<T extends FieldValues> {
+  control: Control<T>;
+  scopeLevelField: Path<T>;
+  scopeField: Path<T>;
+  setValue: UseFormSetValue<T>;
+  containerClassName?: string;
+  label?: string;
+}
+
+export function FormScopeSelect<T extends FieldValues>({
+  control,
+  scopeLevelField,
+  scopeField,
+  setValue,
+  containerClassName,
+  label,
+}: FormScopeSelectProps<T>) {
+  const scopeLevel = useWatch(
+    { control, name: scopeLevelField }
+  ) as ScopeLevel | undefined;
+  const { options, loading } = useScopeOptions(scopeLevel);
+
+  return (
+    <FormItem className="w-full gap-0 ">
+      {label ? (
+        <FormLabel className="text-foreground/60 text-sm font-normal mb-2">{label}</FormLabel>
+      ) : null}
+      <FormControl>
+        <div
+          className={cn(
+            "flex w-full min-w-0 flex-row items-center gap-2",
+            containerClassName,
+          )}
+        >
+          <FormField
+            name={scopeLevelField}
+            control={control}
+            render={({ field }) => (
+              <ControlledCombobox
+                options={scopeLevelOptions}
+                value={field.value}
+                onChange={(value) => {
+                  field.onChange(value);
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里无法确定类型
+                  setValue?.(scopeField, "" as any);
+                }}
+                placeholder="范围类型"
+                allowClear
+                classNames="w-20 border-0 p-0 text-xs"
+                popoverClassName="min-w-24"
+              />
+            )}
+          />
+
+          <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
+
+          <FormField
+            name={scopeField}
+            control={control}
+            render={({ field }) => (
+              <ControlledCombobox
+                options={scopeLevel ? options : []}
+                value={field.value}
+                onChange={(value) => {
+                  field.onChange(value);
+                }}
+                placeholder={loading ? "加载中..." : "请选择范围"}
+                allowClear
+                searchAble
+                classNames="flex-1 min-w-0 border-0 p-0"
+                disabled={!scopeLevel || loading}
+              />
+            )}
+          />
+        </div>
+      </FormControl>
+      <FormField
+        name={scopeLevelField}
+        control={control}
+        render={() => <FormMessage />}
+      />
+      <FormField
+        name={scopeField}
+        control={control}
+        render={() => <FormMessage />}
+      />
     </FormItem>
   );
 }

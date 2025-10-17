@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   type Control,
   type FieldValues,
@@ -10,7 +10,7 @@ import {
 } from "react-hook-form";
 
 import { ControlledCombobox } from "@/components/forms/combobox/controlled-combobox";
-import { FormControl, FormField, FormItem } from "@/components/ui/form";
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Character } from "@/features/character";
 import { listCharacters } from "@/features/character/service";
 import { ChatTopic } from "@/features/chat-topics";
@@ -112,8 +112,7 @@ function useResourceOptions(resourceType?: ResourceType) {
      // eslint-disable-next-line react-hooks/exhaustive-deps -- 依赖项中添加 resourceType
   }, [resourceType]);
 
-  const memoOptions = useMemo(() => options, [options]);
-  return { options: memoOptions, loading };
+  return { options, loading };
 }
 
 interface FormResourceSelectProps<T extends FieldValues> {
@@ -122,6 +121,7 @@ interface FormResourceSelectProps<T extends FieldValues> {
   resourceField: Path<T>;
   setValue?: UseFormSetValue<T>;
   containerClassName?: string;
+  label?: string;
 }
 
 export function FormResourceSelect<T extends FieldValues>({
@@ -130,6 +130,7 @@ export function FormResourceSelect<T extends FieldValues>({
   resourceField,
   setValue,
   containerClassName,
+  label,
 }: FormResourceSelectProps<T>) {
   const resourceType = useWatch({ control, name: resourceTypeField }) as
     | ResourceType
@@ -139,6 +140,9 @@ export function FormResourceSelect<T extends FieldValues>({
 
   return (
     <FormItem className="w-full gap-0 ">
+      {label ? (
+        <FormLabel className="text-foreground/60 text-sm font-normal mb-2">{label}</FormLabel>
+      ) : null}
       <FormControl>
         <div
           className={cn(
@@ -188,6 +192,16 @@ export function FormResourceSelect<T extends FieldValues>({
           />
         </div>
       </FormControl>
+      <FormField
+        name={resourceTypeField}
+        control={control}
+        render={() => <FormMessage />}
+      />
+      <FormField
+        name={resourceField}
+        control={control}
+        render={() => <FormMessage />}
+      />
     </FormItem>
   );
 }

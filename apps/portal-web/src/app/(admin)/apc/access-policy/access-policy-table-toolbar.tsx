@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { type AccessPolicy } from "@/features/access-policy";
 import { permissions } from "@/lib/route";
 
+import { useAccessPolicy } from "./use-access-policy";
+
 interface AccessPolicyTableToolbarProps {
   table?: Table<AccessPolicy>;
   pagination?: React.ReactNode;
@@ -16,6 +18,7 @@ interface AccessPolicyTableToolbarProps {
 export function AccessPolicyTableToolbar({
   pagination,
 }: AccessPolicyTableToolbarProps) {
+  const { setShowCreateModal } = useAccessPolicy();
 
   return (
     <div className="bg-card border-border-table flex items-center justify-between border-b-[0.5px] p-4">
@@ -28,6 +31,7 @@ export function AccessPolicyTableToolbar({
             variant="outline"
             size="sm"
             onClick={() => {
+              setShowCreateModal(true);
             }}
           >
             <Plus size={16} />
