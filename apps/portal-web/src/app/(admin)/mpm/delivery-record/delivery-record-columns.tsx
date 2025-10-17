@@ -82,7 +82,9 @@ export const useDeliveryRecordColumns = () => {
         // 如果没有手机号，展示收件人ID后六位
         if (recipient?.id) {
           const idLength = recipient.id.length;
-          return idLength > 6 ? recipient.id.slice(-6) : recipient.id;
+          const displayId =
+            idLength > 6 ? recipient.id.slice(-6) : recipient.id;
+          return <span className="font-mono">{displayId}</span>;
         }
         return "--";
       },

@@ -47,7 +47,9 @@ const columnHelper = createColumnHelper<DeviceLog>();
 export const getLogAccountColumns = () => [
   columnHelper.accessor("id", {
     header: "日志 ID",
-    cell: ({ row }) => row.original.id.slice(-6),
+    cell: ({ row }) => (
+      <span className="font-mono">{row.original.id.slice(-6)}</span>
+    ),
   }),
   columnHelper.accessor("createAt", {
     header: "发生时间",
@@ -69,16 +71,16 @@ export const getLogAccountColumns = () => [
       if (users.length === 0) {
         return <span>--</span>;
       }
-      const displayValues = users.map(
-        (user) => user.phone || user.id.slice(-6),
-      );
-
       return (
         <div className="flex">
-          {displayValues.map((value, index) => (
+          {users.map((user, index) => (
             <span key={`${row.id}-${index}`}>
-              {value || "--"}
-              {index < displayValues.length - 1 && <span>，</span>}
+              {user.phone ? (
+                user.phone
+              ) : (
+                <span className="font-mono">{user.id.slice(-6)}</span>
+              )}
+              {index < users.length - 1 && <span>，</span>}
             </span>
           ))}
         </div>

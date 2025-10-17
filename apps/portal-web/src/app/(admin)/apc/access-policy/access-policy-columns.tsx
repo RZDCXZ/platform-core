@@ -20,7 +20,6 @@ import {
 const columnHelper = createColumnHelper<AccessPolicy>();
 
 export const useAccessPolicyColumns = () => {
-
   return [
     columnHelper.accessor("scopeLevel", {
       header: "范围类型",
@@ -38,7 +37,7 @@ export const useAccessPolicyColumns = () => {
             <TextTruncate
               text={idText}
               lines={1}
-              className="text-foreground/40 text-xs"
+              className="text-foreground/40 font-mono text-xs"
             />
           </div>
         );
@@ -60,7 +59,7 @@ export const useAccessPolicyColumns = () => {
             <TextTruncate
               text={idText}
               lines={1}
-              className="text-foreground/40 text-xs"
+              className="text-foreground/40 font-mono text-xs"
             />
           </div>
         );
@@ -91,32 +90,28 @@ export const useAccessPolicyColumns = () => {
           type: "button",
           label: "查看",
           icon: Eye,
-          handler: () => {
-          },
+          handler: () => {},
         });
 
         actions.push({
           type: "button",
           label: "编辑",
           icon: PenLine,
-          handler: () => {
-          },
+          handler: () => {},
         });
 
         actions.push({
           type: "button",
           label: "同步",
           icon: RefreshCcw,
-          handler: () => {
-          },
+          handler: () => {},
         });
 
         actions.push({
           type: "button",
           label: "删除",
           icon: Trash2,
-          handler: () => {
-          },
+          handler: () => {},
           className: "text-error hover:text-error",
         });
         return <TableActions actions={actions} data={row.original} />;

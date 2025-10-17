@@ -70,7 +70,7 @@ export const useProductColumns = () => {
     }),
     columnHelper.accessor("id", {
       header: "产品 ID",
-      cell: ({ cell }) => <span>{cell.getValue()}</span>,
+      cell: ({ cell }) => <span className="font-mono">{cell.getValue()}</span>,
     }),
 
     columnHelper.accessor("media", {

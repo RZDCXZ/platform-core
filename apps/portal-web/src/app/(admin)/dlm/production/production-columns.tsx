@@ -67,6 +67,7 @@ export const useProductionColumns = () => {
     columnHelper.accessor((row) => row.id, {
       id: "id",
       header: "生成记录ID",
+      cell: ({ getValue }) => <span className="font-mono">{getValue()}</span>,
     }),
     ...(canDownload
       ? [

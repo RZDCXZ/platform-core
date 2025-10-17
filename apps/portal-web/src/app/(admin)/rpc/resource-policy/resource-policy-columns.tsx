@@ -44,7 +44,7 @@ export const useResourcePolicyColumns = () => {
             <TextTruncate
               text={partnerId}
               lines={1}
-              className="text-foreground/40 text-xs"
+              className="text-foreground/40 font-mono text-xs"
             />
           </div>
         );
@@ -84,7 +84,7 @@ export const useResourcePolicyColumns = () => {
             <TextTruncate
               text={resourceId}
               lines={1}
-              className="text-foreground/40 text-xs"
+              className="text-foreground/40 font-mono text-xs"
             />
           </div>
         );
