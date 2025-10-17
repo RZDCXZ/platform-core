@@ -29,6 +29,9 @@ const useHook = ({
 
   const searchList = useSearchList({
     defaultValues: {
+      resourceType: "",
+      resource: "",
+      scopes: [],
     },
     pageSize,
     pageIndex,

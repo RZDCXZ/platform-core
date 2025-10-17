@@ -9,6 +9,7 @@ import { listAccessPolicies } from "@/features/access-policy/service";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
+import { AccessPolicySearch } from "./access-policy-search";
 import { AccessPolicyTable } from "./access-policy-table";
 import { AccessPolicyProvider } from "./use-access-policy";
 
@@ -64,6 +65,7 @@ export default async function AccessPolicyListPage(props: {
         total={accessPoliciesResp.total || 0}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <AccessPolicySearch />
           <AccessPolicyTable />
         </div>
       </AccessPolicyProvider>
