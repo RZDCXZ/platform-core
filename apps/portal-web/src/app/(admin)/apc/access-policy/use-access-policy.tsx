@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { type AccessPolicy } from "@/features/access-policy";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -21,6 +23,9 @@ const useHook = ({
   pageIndex,
 }: HookProps) => {
   const toaster = useToast();
+  const [selectedPolicy, setSelectedPolicy] = useState<
+    AccessPolicy | undefined
+  >(undefined);
 
   const searchList = useSearchList({
     defaultValues: {
@@ -35,6 +40,8 @@ const useHook = ({
     total,
     ...searchList,
     toaster,
+    selectedPolicy,
+    setSelectedPolicy,
   };
 };
 

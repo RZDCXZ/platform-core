@@ -17,9 +17,13 @@ import {
   getResourceDisplay,
 } from "@/features/access-policy";
 
+import { useAccessPolicy } from "./use-access-policy";
+
 const columnHelper = createColumnHelper<AccessPolicy>();
 
 export const useAccessPolicyColumns = () => {
+  const { setSelectedPolicy } = useAccessPolicy();
+
   return [
     columnHelper.accessor("scopeLevel", {
       header: "范围类型",
@@ -90,7 +94,9 @@ export const useAccessPolicyColumns = () => {
           type: "button",
           label: "查看",
           icon: Eye,
-          handler: () => {},
+          handler: () => {
+            setSelectedPolicy(row.original);
+          },
         });
 
         actions.push({

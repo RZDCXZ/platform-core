@@ -5,6 +5,7 @@ import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
 import { useAccessPolicyColumns } from "./access-policy-columns";
+import { AccessPolicyDetailDrawer } from "./access-policy-detail-drawer";
 import { AccessPolicyTableToolbar } from "./access-policy-table-toolbar";
 import { useAccessPolicy } from "./use-access-policy";
 
@@ -38,7 +39,7 @@ export function AccessPolicyTable() {
           toolbarComponent={AccessPolicyTableToolbar}
         />
       </NakedCard>
-
+      <AccessPolicyDetailDrawer />
     </>
   );
 }

@@ -55,9 +55,7 @@ export default async function AccessPolicyListPage(props: {
       />
 
       <AccessPolicyProvider
-        accessPolicies={
-          (accessPoliciesResp.result as AccessPolicy[]) || []
-        }
+        accessPolicies={(accessPoliciesResp.result as AccessPolicy[]) || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
         sorting={
